@@ -1,0 +1,3322 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-2.jpg},
+  student = {Ako},
+  quote = {Along characteristic curves, a partial differential equation reveals the ordinary dynamics hidden within it.},
+  mission = {Develop the method of characteristics from linear transport to quasilinear and fully nonlinear first-order equations, and understand how characteristic geometry governs local solvability and breakdown.},
+  label = {CHAPTER}
+}
+
+\chapter[First-Order Partial Differential Equations: Method of Characteristics]{\fontsize{19}{23}\selectfont First-Order Partial Differential Equations:\\Method of Characteristics}
+\label{ch:first-order-pde-characteristics}
+
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Make straight paths for your feet.
+\end{tcolorbox4}
+
+
+\BAChapterBriefing{
+  name = {Ako},
+  school = {Gehenna},
+  role = {Characteristic Operations Officer},
+  focus = {Characteristic curves, Cauchy data, transversality, and local solvability},
+  advice = {Follow the direction selected by the equation, but check whether the initial data crosses it.},
+  duty = {Translate first-order partial differential equations into characteristic systems and track the geometry of their solutions.},
+  image = {assets/character/Ako.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {CHARACTERISTIC ROUTE},
+  objective = {Understand how first-order PDE reduce to ODE along characteristic curves and how characteristic geometry controls existence, uniqueness, and breakdown.},
+  prerequisites = {The analytical preliminaries of Chapter~\ref{ch:pde-introduction-preliminaries}, especially ODE local theory and the inverse and implicit function theorems.},
+  route = {\raggedright\BACheckpoint{01}{Construct characteristics for linear and quasilinear equations.}\BACheckpoint{02}{Relate transversality and noncharacteristic data to local solvability.}\BACheckpoint{03}{Extend the characteristic method to nonlinear equations and Hamilton--Jacobi systems.}},
+  output = {A geometric and analytical framework for first-order PDE, together with the first examples where classical solutions cease to persist.}
+}
+
+% ============================================================
+% 2.1 Introduction
+% ============================================================
+
+\section{Introduction}
+\label{sec:first-order-introduction}
+
+The method of characteristics is the basic geometric tool for first-order
+partial differential equations. Its central idea is simple: although a
+first-order PDE involves several independent variables, there are distinguished
+curves in the domain along which the equation reduces to an ordinary
+differential equation.
+
+The simplest example already contains essentially the whole mechanism.
+
+\begin{example}[The constant-coefficient transport equation]
+\label{ex:constant-transport}
+
+Consider
+\[
+u_t+c\,u_x=0,
+\qquad x\in\mathbb R,\quad t>0,
+\]
+where $c>0$ is constant, together with the initial condition
+\[
+u(x,0)=u_0(x).
+\]
+
+Let $x=x(t)$ be a curve satisfying
+\[
+\dot x(t)=c.
+\]
+Hence
+\[
+x(t)=x_0+ct,
+\]
+or equivalently,
+\[
+x-ct=x_0.
+\]
+Along such a curve define
+\[
+U(t)=u(x(t),t).
+\]
+By the chain rule,
+\[
+\frac{dU}{dt}
+=
+u_x(x(t),t)\dot x(t)+u_t(x(t),t)
+=
+c\,u_x+u_t.
+\]
+The PDE therefore gives
+\[
+\frac{dU}{dt}=0.
+\]
+Thus $u$ is constant along every line
+\[
+x-ct=x_0.
+\]
+
+These lines are the \emph{characteristic curves} of the transport equation.
+Since the characteristic through $(x,t)$ meets the initial line $t=0$ at
+$(x-ct,0)$, we obtain
+\[
+u(x,t)=u(x-ct,0)=u_0(x-ct).
+\]
+Hence
+\[
+\boxed{
+u(x,t)=u_0(x-ct).
+}
+\]
+\end{example}
+
+The formula has a direct geometric interpretation. The value initially located
+at $x_0$ is transported with constant velocity $c$ and reaches the point
+$x=x_0+ct$ at time $t$. No deformation of the profile occurs:
+\[
+u(\cdot,t)=u_0(\,\cdot-ct\,).
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+
+  % Axes
+  \draw[->] (-0.3,0) -- (7.1,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.8) node[above] {$t$};
+
+  % Characteristics
+  \foreach \a in {0.7,1.8,2.9,4.0}
+  {
+    \draw[BAThemePrimary,thick]
+      (\a,0) -- ({\a+2.4},4.2);
+  }
+
+  % One characteristic highlighted
+  \draw[very thick]
+    (1.8,0) -- (4.2,4.2);
+
+  \fill (1.8,0) circle (1.8pt);
+  \node[below] at (1.8,0) {$x_0$};
+
+  \fill (3.6,3.15) circle (1.8pt);
+  \draw[thin,black!65] (3.6,3.23) -- (3.6,4.42);
+  \node at (3.6,4.74) {$(x(t),t)$};
+
+  \node[rotate=60.25] at (5.72,2.10)
+    {$x-ct=\text{constant}$};
+
+\end{tikzpicture}
+\caption{Characteristics of the constant-coefficient transport equation.}
+\label{fig:transport-characteristics}
+\end{figure}
+
+\begin{observation}[PDE along a distinguished direction]
+\label{obs:pde-to-ode-characteristic}
+
+For the transport equation, the differential operator
+\[
+\partial_t+c\,\partial_x
+\]
+is precisely differentiation along the curves satisfying
+\[
+\dot x=c.
+\]
+Thus the PDE becomes an ODE once the solution is restricted to a
+characteristic.
+\end{observation}
+
+This elementary computation is the model for the general theory. A first-order
+PDE determines a direction field; its integral curves form the characteristic
+family, and the restriction of the unknown function to those curves satisfies
+an ordinary differential equation.
+
+\subsection{Initial curves and characteristic data}
+
+The initial values need not always be prescribed on the horizontal line
+$t=0$. More generally, one may prescribe the values of $u$ along a smooth
+curve. However, the curve cannot be chosen independently of the characteristic
+geometry.
+
+Suppose, for example, that an initial curve $\Gamma$ crosses the characteristic
+family transversely. Then nearby characteristics meet $\Gamma$ at nearby
+points, so the values assigned on $\Gamma$ can be propagated along the
+characteristics.
+
+In contrast, if $\Gamma$ is itself tangent to a characteristic, the initial
+data may fail to determine a solution uniquely, or may even be incompatible
+with the equation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82]
+
+% ------------------------------------------------
+% Left panel
+% ------------------------------------------------
+\begin{scope}[xshift=0cm]
+
+  \draw[->] (-0.2,0) -- (5.1,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,4.3) node[above] {$t$};
+
+  \foreach \a in {-0.2,0.8,1.8,2.8}
+  {
+    \draw[BAThemePrimary,thick]
+      (\a,0) -- ({\a+2.0},3.7);
+  }
+
+  \draw[very thick]
+    plot[smooth] coordinates
+    {(0.4,0.4) (1.2,1.0) (1.7,1.8) (2.3,2.5) (3.1,3.0)};
+
+  \node at (3.10,3.40) {$\Gamma$};
+  \node at (2.4,-0.75) {\small transverse initial curve};
+
+\end{scope}
+
+% ------------------------------------------------
+% Right panel
+% ------------------------------------------------
+\begin{scope}[xshift=7cm]
+
+  \draw[->] (-0.2,0) -- (5.1,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,4.3) node[above] {$t$};
+
+  \foreach \a in {-0.2,0.8,1.8,2.8}
+  {
+    \draw[BAThemePrimary,thick]
+      (\a,0) -- ({\a+2.0},3.7);
+  }
+
+  \draw[very thick]
+    (0.8,0) -- (2.8,3.7);
+
+  \node at (3.1,3.45) {$\Gamma$};
+  \node at (2.4,-0.75) {\small characteristic initial curve};
+
+\end{scope}
+
+\end{tikzpicture}
+\caption{An admissible initial curve should cross the characteristic flow rather
+than follow it.}
+\label{fig:initial-curve-characteristics}
+\end{figure}
+
+\begin{remark}[Transversality]
+\label{rem:first-transversality}
+
+The requirement that the initial curve cross the characteristic direction is
+called a \emph{transversality} or \emph{noncharacteristic} condition. Its
+precise analytic form will emerge naturally when the characteristic
+parameterization is inverted.
+\end{remark}
+
+The elementary transport equation therefore contains three ideas that will
+persist throughout the chapter:
+\[
+\boxed{
+\text{characteristic flow}
+\quad\longrightarrow\quad
+\text{ODE along the flow}
+\quad\longrightarrow\quad
+\text{propagation of Cauchy data}.
+}
+\]
+
+
+% ============================================================
+% 2.2 Linear Equations
+% ============================================================
+
+\section{Linear Equations}
+\label{sec:first-order-linear-equations}
+
+We now pass from constant transport to a general first-order linear equation in
+two independent variables:
+\begin{equation}
+\label{eq:general-linear-first-order}
+a(x,y)u_x+b(x,y)u_y
+=
+c(x,y)u+d(x,y),
+\end{equation}
+where $(x,y)$ belongs to a domain $\Omega\subset\mathbb R^2$, and
+$a,b,c,d$ are given sufficiently smooth real-valued functions.
+
+The geometric content of the equation is already visible on the left-hand
+side:
+\[
+a(x,y)u_x+b(x,y)u_y
+=
+(a(x,y),b(x,y))\cdot\nabla u.
+\]
+Thus the principal part of the equation is the directional derivative of $u$
+in the direction of the vector field
+\[
+V(x,y)=\bigl(a(x,y),b(x,y)\bigr).
+\]
+
+\subsection{Characteristic curves}
+
+We therefore seek curves
+\[
+t\longmapsto (x(t),y(t))
+\]
+whose tangent vector agrees with $V$. They satisfy
+\begin{equation}
+\label{eq:linear-characteristic-xy}
+\begin{cases}
+\dot x(t)=a(x(t),y(t)),\\[2mm]
+\dot y(t)=b(x(t),y(t)).
+\end{cases}
+\end{equation}
+
+Whenever the quotient notation is meaningful, one may also write
+\[
+\frac{dx}{a(x,y)}
+=
+\frac{dy}{b(x,y)},
+\]
+or
+\[
+\frac{dy}{dx}
+=
+\frac{b(x,y)}{a(x,y)}.
+\]
+
+\begin{definition}[Characteristic curve]
+\label{def:linear-characteristic}
+
+A solution
+\[
+t\longmapsto (x(t),y(t))
+\]
+of \eqref{eq:linear-characteristic-xy} is called a
+\emph{characteristic curve} of the linear equation
+\eqref{eq:general-linear-first-order}.
+\end{definition}
+
+Restricting $u$ to such a curve gives
+\[
+U(t)=u(x(t),y(t)).
+\]
+Then
+\begin{align*}
+\dot U(t)
+&=
+u_x(x(t),y(t))\dot x(t)
++
+u_y(x(t),y(t))\dot y(t)
+\\
+&=
+a(x(t),y(t))u_x(x(t),y(t))
++
+b(x(t),y(t))u_y(x(t),y(t)).
+\end{align*}
+Using \eqref{eq:general-linear-first-order},
+\begin{equation}
+\label{eq:linear-characteristic-u}
+\dot U(t)
+=
+c(x(t),y(t))U(t)
++
+d(x(t),y(t)).
+\end{equation}
+
+Hence the PDE is replaced by the characteristic system
+\begin{equation}
+\label{eq:linear-full-characteristic-system}
+\boxed{
+\begin{aligned}
+\dot x&=a(x,y),\\
+\dot y&=b(x,y),\\
+\dot U&=c(x,y)U+d(x,y).
+\end{aligned}}
+\end{equation}
+
+The first two equations determine the characteristic geometry, while the third
+is a linear ODE governing the evolution of $u$ along each characteristic.
+
+\begin{remark}[A useful simplification in the linear case]
+\label{rem:linear-characteristics-independent-u}
+
+The equations for $x$ and $y$ in
+\eqref{eq:linear-full-characteristic-system} do not involve the unknown $u$.
+Thus the characteristic curves can be constructed first, after which the
+scalar equation for $U$ is solved along each of them. This separation will no
+longer persist for general quasilinear equations.
+\end{remark}
+
+
+\subsection{The Cauchy problem}
+
+Let the initial curve be given parametrically by
+\[
+\Gamma_0
+=
+\left\{
+\bigl(x_0(s),y_0(s)\bigr):
+0\leq s\leq 1
+\right\},
+\]
+where $x_0,y_0\in C^1([0,1])$. Suppose that the value of the solution is
+prescribed on $\Gamma_0$:
+\begin{equation}
+\label{eq:linear-cauchy-data}
+u(x_0(s),y_0(s))
+=
+u_0(s),
+\qquad
+0\leq s\leq 1.
+\end{equation}
+
+The local Cauchy problem is to find a function $u$ satisfying
+\eqref{eq:general-linear-first-order} in a neighborhood of $\Gamma_0$ together
+with the initial condition \eqref{eq:linear-cauchy-data}.
+
+For each fixed $s$, solve
+\begin{equation}
+\label{eq:linear-characteristic-family}
+\begin{cases}
+\dfrac{\partial X}{\partial t}(t,s)
+=
+a(X(t,s),Y(t,s)),
+\\[2mm]
+\dfrac{\partial Y}{\partial t}(t,s)
+=
+b(X(t,s),Y(t,s)),
+\\[2mm]
+X(0,s)=x_0(s),
+\\
+Y(0,s)=y_0(s).
+\end{cases}
+\end{equation}
+
+Under the usual local hypotheses from ODE theory, this system has a unique
+solution for $|t|$ sufficiently small. Varying $s$ produces a one-parameter
+family of characteristics issuing from $\Gamma_0$.
+
+Along each member of the family, solve
+\begin{equation}
+\label{eq:linear-U-family}
+\begin{cases}
+\dfrac{\partial U}{\partial t}(t,s)
+=
+c(X(t,s),Y(t,s))U(t,s)
++
+d(X(t,s),Y(t,s)),
+\\[2mm]
+U(0,s)=u_0(s).
+\end{cases}
+\end{equation}
+
+For every fixed $s$, this is an ordinary linear initial value problem.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+
+  \draw[->] (-0.4,0) -- (7.2,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,4.9) node[above] {$y$};
+
+  % Initial curve
+  \draw[very thick]
+    plot[smooth] coordinates
+    {(0.6,0.7) (1.7,1.0) (2.8,1.15) (4.0,1.05) (5.2,0.75)};
+
+  \node at (5.6,1.05) {$\Gamma_0$};
+
+  % Characteristics
+  \draw[BAThemePrimary,thick]
+    plot[smooth] coordinates
+    {(1.0,0.82) (1.15,1.5) (1.45,2.3) (1.95,3.25) (2.6,4.25)};
+
+  \draw[BAThemePrimary,thick]
+    plot[smooth] coordinates
+    {(2.0,1.05) (2.2,1.7) (2.65,2.45) (3.3,3.25) (4.1,4.05)};
+
+  \draw[BAThemePrimary,thick]
+    plot[smooth] coordinates
+    {(3.1,1.13) (3.45,1.75) (4.0,2.4) (4.75,3.05) (5.7,3.65)};
+
+  \draw[BAThemePrimary,thick]
+    plot[smooth] coordinates
+    {(4.3,0.98) (4.75,1.45) (5.35,1.95) (6.0,2.4) (6.7,2.75)};
+
+  \fill (2.0,1.05) circle (1.8pt);
+  \node at (2.0,0.42)
+    {$(x_0(s),y_0(s))$};
+
+  \fill (3.25,3.18) circle (1.8pt);
+  \draw[thin,black!65] (3.33,3.20) -- (4.73,4.43);
+  \node[right] at (4.73,4.43)
+    {$(X(t,s),Y(t,s))$};
+
+\end{tikzpicture}
+\caption{A family of characteristics emanating from the initial curve
+$\Gamma_0$.}
+\label{fig:linear-characteristic-family}
+\end{figure}
+
+
+\subsection{From characteristic coordinates back to $(x,y)$}
+
+Solving \eqref{eq:linear-characteristic-family} and
+\eqref{eq:linear-U-family} produces the solution in the characteristic
+parameters $(t,s)$:
+\[
+(X(t,s),Y(t,s),U(t,s)).
+\]
+To obtain an ordinary function $u=u(x,y)$, one must recover $t$ and $s$ from
+the equations
+\begin{equation}
+\label{eq:linear-inverse-problem}
+x=X(t,s),
+\qquad
+y=Y(t,s).
+\end{equation}
+
+If the map
+\[
+\Phi(t,s)
+=
+(X(t,s),Y(t,s))
+\]
+is locally invertible, write
+\[
+t=t(x,y),
+\qquad
+s=s(x,y).
+\]
+Then
+\begin{equation}
+\label{eq:linear-u-from-characteristic-coordinates}
+u(x,y)
+=
+U(t(x,y),s(x,y)).
+\end{equation}
+
+Thus the characteristic construction contains two distinct steps:
+\[
+\boxed{
+\begin{array}{c}
+\text{solve the characteristic ODEs in $(t,s)$}
+\\[1mm]
+\Downarrow
+\\[1mm]
+\text{invert $(t,s)\mapsto(X,Y)$}
+\\[1mm]
+\Downarrow
+\\[1mm]
+\text{recover $u(x,y)$}.
+\end{array}}
+\]
+
+The second step is exactly where the geometry of the initial curve enters.
+
+At $t=0$,
+\[
+X(0,s)=x_0(s),
+\qquad
+Y(0,s)=y_0(s),
+\]
+and
+\[
+X_t(0,s)=a(x_0(s),y_0(s)),
+\qquad
+Y_t(0,s)=b(x_0(s),y_0(s)).
+\]
+Hence
+\begin{align}
+\det D_{(s,t)}(X,Y)\big|_{t=0}
+&=
+\det
+\begin{pmatrix}
+x_0'(s) & a(x_0(s),y_0(s))
+\\
+y_0'(s) & b(x_0(s),y_0(s))
+\end{pmatrix}
+\nonumber
+\\
+&=
+x_0'(s)b(x_0(s),y_0(s))
+-
+y_0'(s)a(x_0(s),y_0(s)).
+\label{eq:linear-transversality-jacobian}
+\end{align}
+
+Consequently, the inverse function theorem applies locally whenever this
+determinant is nonzero.
+
+\begin{observation}[Geometric meaning of transversality]
+\label{obs:linear-transversality}
+
+The condition
+\[
+x_0'(s)b(x_0(s),y_0(s))
+-
+y_0'(s)a(x_0(s),y_0(s))
+\neq0
+\]
+means precisely that the tangent vector
+\[
+(x_0'(s),y_0'(s))
+\]
+to the initial curve is not parallel to the characteristic direction
+\[
+(a(x_0(s),y_0(s)),b(x_0(s),y_0(s))).
+\]
+Thus local invertibility is the analytic expression of the geometric
+requirement that the initial curve cross the characteristic flow.
+\end{observation}
+
+A full local existence theorem will be formulated in the quasilinear setting,
+where the same condition appears in its natural general form.
+
+
+\Needspace{9\baselineskip}
+\subsection{Two elementary examples}
+
+\begin{example}[Constant transport in the plane]
+\label{ex:linear-transport-plane}
+
+Consider
+\[
+u_y+k\,u_x=0,
+\qquad
+u(x,0)=u_0(x),
+\]
+where $k$ is constant.
+
+Here
+\[
+a=k,
+\qquad
+b=1,
+\qquad
+c=d=0.
+\]
+The characteristic equations are
+\[
+\dot x=k,
+\qquad
+\dot y=1.
+\]
+Eliminating the parameter gives
+\[
+\frac{dy}{dx}=\frac1k,
+\]
+and therefore
+\[
+x-ky=\text{constant}.
+\]
+
+Since
+\[
+\frac{d}{dt}u(x(t),y(t))=0,
+\]
+the solution is constant along each characteristic. The characteristic through
+$(x,y)$ meets $y=0$ at $(x-ky,0)$, so
+\[
+\boxed{
+u(x,y)=u_0(x-ky).
+}
+\]
+\end{example}
+
+This is the same translation mechanism as in
+\cref{ex:constant-transport}, with $y$ playing the role of the evolution
+variable.
+
+
+\begin{example}[Radial characteristics]
+\label{ex:radial-linear-characteristics}
+
+Consider
+\begin{equation}
+\label{eq:radial-first-order-example}
+x\,u_x+y\,u_y=\alpha u
+\end{equation}
+with initial data
+\[
+u(x,1)=\phi(x).
+\]
+
+The characteristic equations in the $(x,y)$-plane are
+\[
+\dot x=x,
+\qquad
+\dot y=y.
+\]
+Equivalently,
+\[
+\frac{dy}{dx}
+=
+\frac{y}{x},
+\]
+and hence
+\[
+y=Cx.
+\]
+Thus the characteristics are straight lines through the origin.
+
+Fix one such line,
+\[
+y=Cx.
+\]
+Using $x$ as a parameter along the line,
+\begin{align*}
+\frac{d}{dx}u(x,Cx)
+&=
+u_x(x,Cx)+C\,u_y(x,Cx)
+\\
+&=
+u_x+\frac{y}{x}u_y
+\\
+&=
+\frac{\alpha}{x}u.
+\end{align*}
+Therefore
+\[
+u(x,Cx)=K(C)x^\alpha,
+\]
+where the constant of integration may depend on the characteristic. Hence the
+general characteristic form is
+\[
+u(x,y)
+=
+x^\alpha K\left(\frac{y}{x}\right).
+\]
+
+On the initial line $y=1$,
+\[
+\phi(x)
+=
+x^\alpha K\left(\frac1x\right).
+\]
+Writing $r=1/x$ gives
+\[
+K(r)=r^\alpha\phi\left(\frac1r\right).
+\]
+Substitution yields
+\[
+\boxed{
+u(x,y)
+=
+y^\alpha\phi\left(\frac{x}{y}\right),
+}
+\]
+where the expression is defined.
+\end{example}
+
+The same equation also illustrates why Cauchy data cannot be assigned
+arbitrarily. The vector field
+\[
+(x,y)
+\]
+is tangent to every ray through the origin. In particular, prescribing data on
+a curve that itself follows such a characteristic direction does not provide
+independent information from one characteristic to the next.
+
+\begin{remark}[Why the $x$-axis is different]
+\label{rem:radial-characteristic-initial-axis}
+
+For \eqref{eq:radial-first-order-example}, the $x$-axis is itself composed of
+characteristics. Therefore data prescribed there do not determine values on
+the neighboring characteristic rays. This is precisely the failure of
+transversality anticipated in \cref{rem:first-transversality}.
+\end{remark}
+
+
+\subsection{The linear characteristic mechanism}
+
+The preceding discussion may be summarized by the following scheme. For
+\[
+a(x,y)u_x+b(x,y)u_y=c(x,y)u+d(x,y),
+\]
+one first solves
+\[
+\dot x=a(x,y),
+\qquad
+\dot y=b(x,y),
+\]
+starting from the initial curve. Along each resulting characteristic one then
+solves
+\[
+\dot U=c(x,y)U+d(x,y).
+\]
+Finally, provided the characteristic coordinates $(t,s)$ can be inverted,
+\[
+u(x,y)=U(t(x,y),s(x,y)).
+\]
+
+Thus a linear first-order PDE is converted locally into ordinary differential
+equations together with a geometric change of coordinates.
+
+The next step is more subtle. If the coefficients $a$ and $b$ depend on the
+unknown $u$ itself, the characteristic curves can no longer be constructed
+before $u$ is known. The characteristic system must then evolve the independent
+variables and the unknown simultaneously. This is the quasilinear theory.
+
+% ============================================================
+% 2.3 Quasilinear Equations
+% ============================================================
+
+\section{Quasilinear Equations}
+\label{sec:quasilinear-equations}
+
+We now consider the general first-order quasilinear equation
+\begin{equation}
+\label{eq:quasilinear-general}
+a(x,y,u)u_x+b(x,y,u)u_y=c(x,y,u),
+\end{equation}
+where $a$, $b$, and $c$ are given sufficiently smooth functions.
+
+The main difference from the linear equation studied in
+\cref{sec:first-order-linear-equations} is that the characteristic direction
+itself now depends on the unknown $u$. Formally one would like to write
+\[
+\dot x=a(x,y,u),
+\qquad
+\dot y=b(x,y,u),
+\]
+but these two equations do not form a closed system because $u$ is not yet
+known.
+
+The natural remedy is to evolve $u$ together with $x$ and $y$. Before
+developing this general construction, we examine a fundamental example in
+which a new phenomenon already appears.
+
+% ------------------------------------------------------------
+\subsection{Burgers' equation}
+% ------------------------------------------------------------
+
+Consider the Cauchy problem
+\begin{equation}
+\label{eq:burgers-cauchy}
+\begin{cases}
+u_t+u\,u_x=0,
+& x\in\mathbb R,\quad t>0,
+\\[1mm]
+u(x,0)=u_0(x),
+& x\in\mathbb R.
+\end{cases}
+\end{equation}
+
+Although \eqref{eq:burgers-cauchy} is one of the simplest nonlinear
+first-order equations, its characteristic geometry already reveals the
+limitations of classical solutions.
+
+Let
+\[
+t\longmapsto x(t)
+\]
+be a characteristic curve and impose
+\begin{equation}
+\label{eq:burgers-characteristic-x}
+\dot x(t)=u(x(t),t).
+\end{equation}
+Along the curve,
+\[
+U(t)=u(x(t),t)
+\]
+satisfies
+\begin{align*}
+\dot U(t)
+&=
+u_t(x(t),t)
++
+u_x(x(t),t)\dot x(t)
+\\
+&=
+u_t+u\,u_x
+\\
+&=0.
+\end{align*}
+Hence
+\[
+U(t)=\text{constant}
+\]
+along every characteristic.
+
+Suppose the characteristic starts at $x=x_0$ on $t=0$. Then
+\[
+U(t)=u_0(x_0),
+\]
+so \eqref{eq:burgers-characteristic-x} becomes
+\[
+\dot x=u_0(x_0).
+\]
+Therefore
+\begin{equation}
+\label{eq:burgers-parametric-representation}
+\boxed{
+x=x_0+t\,u_0(x_0),
+\qquad
+u(x,t)=u_0(x_0).
+}
+\end{equation}
+
+Thus the characteristics are straight lines, but their slopes depend on the
+initial data.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+
+  \draw[->] (-0.4,0) -- (6.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.8) node[above] {$t$};
+
+  \draw[BAThemePrimary,thick]
+    (1.0,0) -- (2.2,4.1);
+
+  \fill (1.0,0) circle (1.8pt);
+  \node[below] at (1.0,0) {$x_0$};
+
+  \fill (1.83,2.84) circle (1.8pt);
+  \node[right] at (1.83,2.84) {$(x(t),t)$};
+
+  \node[right] at (2.40,3.85)
+    {$x=x_0+t\,u_0(x_0)$};
+
+\end{tikzpicture}
+\caption{A characteristic of Burgers' equation. Its velocity is the value
+$u_0(x_0)$ transported from the initial line.}
+\label{fig:burgers-single-characteristic}
+\end{figure}
+
+The representation \eqref{eq:burgers-parametric-representation} is not yet an
+explicit formula for $u(x,t)$: for a prescribed point $(x,t)$ one must solve
+\begin{equation}
+\label{eq:burgers-inversion}
+x=x_0+t\,u_0(x_0)
+\end{equation}
+for $x_0$.
+
+The implicit function theorem applies locally whenever
+\begin{equation}
+\label{eq:burgers-invertibility-condition}
+1+t\,u_0'(x_0)\neq0.
+\end{equation}
+Under this condition, $x_0=x_0(x,t)$ is locally determined and
+\[
+u(x,t)=u_0(x_0(x,t)).
+\]
+
+Differentiating \eqref{eq:burgers-inversion} with respect to $x$ gives
+\[
+1
+=
+\frac{\partial x_0}{\partial x}
+\bigl(1+t\,u_0'(x_0)\bigr),
+\]
+and hence
+\[
+\frac{\partial x_0}{\partial x}
+=
+\frac{1}{1+t\,u_0'(x_0)}.
+\]
+Therefore
+\begin{equation}
+\label{eq:burgers-gradient-formula}
+\boxed{
+u_x(x,t)
+=
+\frac{u_0'(x_0)}
+     {1+t\,u_0'(x_0)}.
+}
+\end{equation}
+
+This formula makes the mechanism of breakdown explicit: a bounded solution may
+remain continuous while its gradient becomes unbounded.
+
+\begin{theorem}[Classical solutions of Burgers' equation]
+\label{thm:burgers-classical-solution}
+
+Assume $u_0\in C^1(\mathbb R)$.
+
+\begin{enumerate}
+  \item If
+  \[
+  u_0'(\xi)\geq0
+  \qquad
+  \text{for every }\xi\in\mathbb R,
+  \]
+  then the Cauchy problem \eqref{eq:burgers-cauchy} has a unique solution
+  \[
+  u\in C^1(\mathbb R\times[0,\infty)).
+  \]
+
+  \item Suppose $u_0'$ is negative somewhere and
+  \[
+  \sup_{u_0'(\xi)<0}|u_0'(\xi)|<\infty.
+  \]
+  Then there is a unique classical solution
+  \[
+  u\in C^1(\mathbb R\times[0,T)),
+  \]
+  where
+  \[
+  T^{-1}
+  =
+  \sup_{u_0'(\xi)<0}|u_0'(\xi)|.
+  \]
+\end{enumerate}
+
+In both cases the solution is given parametrically by
+\[
+x=x_0+t\,u_0(x_0),
+\qquad
+u(x,t)=u_0(x_0).
+\]
+\end{theorem}
+
+\begin{proof}
+The map
+\[
+\Phi_t(x_0)
+=
+x_0+t\,u_0(x_0)
+\]
+has derivative
+\[
+\Phi_t'(x_0)
+=
+1+t\,u_0'(x_0).
+\]
+
+If $u_0'\geq0$, then
+\[
+\Phi_t'(x_0)\geq1
+\]
+for every $t\geq0$, so the characteristic parameterization remains
+invertible for all positive time.
+
+If $u_0'$ is negative somewhere, invertibility is guaranteed only as long as
+\[
+1+t\,u_0'(x_0)>0
+\]
+for every $x_0$. The first possible loss of invertibility occurs at
+\[
+T^{-1}
+=
+\sup_{u_0'(\xi)<0}|u_0'(\xi)|.
+\]
+The parametric formula then defines the unique $C^1$ solution on the stated
+time interval.
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection{Crossing characteristics and classical breakdown}
+% ------------------------------------------------------------
+
+The geometric meaning of the preceding theorem is particularly transparent.
+
+If $u_0$ is nondecreasing, then characteristics issuing from different points
+cannot intersect for $t>0$. Indeed, a larger initial value produces a larger
+characteristic velocity.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+  \draw[->] (-0.4,0) -- (7.0,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.8) node[above] {$t$};
+
+  \draw[BAThemePrimary,thick] (0.8,0) -- (1.0,4.2);
+  \draw[BAThemePrimary,thick] (1.8,0) -- (2.7,4.2);
+  \draw[BAThemePrimary,thick] (2.8,0) -- (4.3,4.2);
+  \draw[BAThemePrimary,thick] (3.8,0) -- (5.9,4.2);
+
+  \node at (4.8,4.45) {\small diverging characteristics};
+
+\end{tikzpicture}
+\caption{When $u_0$ is nondecreasing, the characteristics diverge and the
+classical solution persists.}
+\label{fig:burgers-diverging-characteristics}
+\end{figure}
+
+If instead $u_0'<0$ on some interval, then characteristics starting farther to
+the left may move faster than those ahead of them. Consequently the
+characteristics can intersect.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+
+  \draw[->] (-0.4,0) -- (7.0,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.8) node[above] {$t$};
+
+  \draw[BAThemePrimary,thick]
+    (1.1,0) -- (4.2,4.2);
+
+  \draw[BAThemePrimary,thick]
+    (3.2,0) -- (4.2,4.2);
+
+  \fill (1.1,0) circle (1.7pt);
+  \fill (3.2,0) circle (1.7pt);
+  \fill (4.2,4.2) circle (2pt);
+
+  \node[below] at (1.1,0) {$x_1$};
+  \node[below] at (3.2,0) {$x_2$};
+  \node[right] at (4.2,4.2) {$P$};
+
+\end{tikzpicture}
+\caption{Two characteristics may meet when the initial profile decreases.}
+\label{fig:burgers-crossing-characteristics}
+\end{figure}
+
+If the two characteristics meeting at $P$ originate from $x_1$ and $x_2$,
+then they carry the values
+\[
+u_0(x_1)
+\qquad\text{and}\qquad
+u_0(x_2).
+\]
+Unless these coincide, the classical characteristic construction would assign
+two different values to the same point.
+
+Equivalently, by \eqref{eq:burgers-gradient-formula},
+\[
+1+t\,u_0'(x_0)\longrightarrow0
+\]
+forces
+\[
+|u_x(x,t)|\longrightarrow\infty.
+\]
+
+\begin{observation}[Finite-time breakdown]
+\label{obs:burgers-gradient-catastrophe}
+
+The first singularity in Burgers' equation need not be caused by $u$ becoming
+unbounded. Instead the characteristic map loses invertibility and the
+gradient of the solution blows up.
+
+Thus smooth initial data can generate a finite-time loss of classical
+regularity.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{Rarefaction and shock formation}
+% ------------------------------------------------------------
+
+The same geometry becomes even more visible for discontinuous or
+piecewise-defined initial data.
+
+Consider first an increasing transition. For example, suppose that
+\[
+u_0(x)=0
+\quad\text{for }x\leq0,
+\qquad
+u_0(x)=1
+\quad\text{for }x\geq1,
+\]
+with $u_0$ smooth and nondecreasing on $[0,1]$. The characteristic speeds
+increase with $x_0$, and the characteristics spread apart.
+
+If one idealizes this transition by the discontinuous data
+\begin{equation}
+\label{eq:burgers-rarefaction-data}
+u_0(x)
+=
+\begin{cases}
+0, & x<0,\\
+1, & x\geq0,
+\end{cases}
+\end{equation}
+then the characteristics leaving the two sides no longer fill the whole upper
+half-plane. A region appears between them in which the classical
+characteristic construction does not prescribe a value.
+
+This is the geometric origin of a \emph{rarefaction}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+  \draw[->] (-3.4,0) -- (4.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,4.8) node[above] {$t$};
+
+  % left vertical chars: speed 0
+  \foreach \x in {-2.8,-2.0,-1.2,-0.4}
+    \draw[BAThemePrimary,thick] (\x,0) -- (\x,4.2);
+
+  % right chars: speed 1
+  \foreach \x in {0.4,1.2,2.0,2.8}
+    \draw[BAThemePrimary,thick] (\x,0) -- ({\x+2.0},4.2);
+
+  \draw[dashed] (0,0) -- (2.0,4.2);
+
+  \node[rotate=77] at (0.65,2.90) {\small rarefaction};
+
+\end{tikzpicture}
+\caption{A gap in the characteristic family produced by increasing jump data.}
+\label{fig:burgers-rarefaction}
+\end{figure}
+
+The opposite behavior occurs for decreasing data. Suppose, for example, that
+the initial profile decreases from $1$ to $0$. The larger values behind move
+faster than the smaller values ahead, so the characteristics eventually
+intersect.
+
+This is the geometric mechanism leading to a \emph{shock}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.6]
+
+  \draw[->] (-3.2,0) -- (7.2,0) node[right] {$x$};
+  \draw[->] (0,-0.45) -- (0,7.2) node[above] {$t$};
+
+  % Extend the original rays from t=4.2 to t=6.72 without changing their slopes.
+  \foreach \xa/\xb in {-2.5/0.4,-1.7/0.8,-0.9/1.2,0.2/1.55,1.2/1.7,2.2/2.2}
+    \draw[BAThemePrimary,thick] (\xa,0) -- ({\xa+1.6*(\xb-(\xa))},6.72);
+
+  \draw[thin,black!65] (2.36,6.10) -- (3.40,5.15);
+  \node[right] at (3.40,5.15) {\small crossing region};
+
+\end{tikzpicture}
+\caption{Converging characteristics and the formation of a shock.}
+\label{fig:burgers-shock}
+\end{figure}
+
+\begin{remark}[A first glimpse beyond classical solutions]
+\label{rem:burgers-beyond-classical}
+
+When characteristics leave gaps or intersect, the classical characteristic
+formula no longer defines a global smooth solution. The equation must then be
+interpreted in a broader sense.
+
+Rarefaction and shock waves will be developed systematically when we study
+scalar conservation laws.
+\end{remark}
+
+Burgers' equation is the special case
+\[
+f(u)=\frac{u^2}{2}
+\]
+of the scalar conservation law
+\begin{equation}
+\label{eq:scalar-conservation-law-preview}
+u_t+(f(u))_x=0.
+\end{equation}
+Where $u$ is smooth,
+\[
+u_t+f'(u)u_x=0,
+\]
+so the characteristic speed is
+\[
+\dot x=f'(u).
+\]
+Since $u$ is constant along a smooth characteristic, the characteristics are
+again straight lines whose velocities depend on the initial values.
+
+The appearance of shocks shows, however, that the non-divergence form
+\[
+u_t+f'(u)u_x=0
+\]
+cannot be used globally once differentiability is lost. We return to this
+point in the chapter on conservation laws.
+
+% ------------------------------------------------------------
+\subsection{Integral surfaces and characteristic directions}
+% ------------------------------------------------------------
+
+We now return to the general quasilinear equation
+\[
+a(x,y,u)u_x+b(x,y,u)u_y=c(x,y,u).
+\]
+
+The correct geometry takes place in three-dimensional space.
+
+\begin{definition}[Integral surface]
+\label{def:integral-surface-quasilinear}
+
+Let $u\in C^1(\Omega)$ solve \eqref{eq:quasilinear-general}. The graph
+\[
+\mathcal S
+=
+\{(x,y,z)\in\mathbb R^3:z=u(x,y)\}
+\]
+is called an \emph{integral surface} of the quasilinear equation.
+\end{definition}
+
+At a point $(x,y,u(x,y))$ of the graph, a normal vector is
+\[
+(u_x,u_y,-1).
+\]
+Equation \eqref{eq:quasilinear-general} may therefore be written as
+\begin{equation}
+\label{eq:quasilinear-geometric-dot}
+(a,b,c)\cdot(u_x,u_y,-1)=0.
+\end{equation}
+Hence the vector
+\[
+(a(x,y,u),b(x,y,u),c(x,y,u))
+\]
+is tangent to the integral surface.
+
+This motivates the following characteristic system:
+\begin{equation}
+\label{eq:quasilinear-characteristic-system}
+\boxed{
+\begin{aligned}
+\dot x(t)
+&=
+a(x(t),y(t),z(t)),
+\\
+\dot y(t)
+&=
+b(x(t),y(t),z(t)),
+\\
+\dot z(t)
+&=
+c(x(t),y(t),z(t)).
+\end{aligned}}
+\end{equation}
+
+Equivalently,
+\[
+\frac{dx}{a}
+=
+\frac{dy}{b}
+=
+\frac{dz}{c},
+\]
+whenever this notation is meaningful.
+
+\begin{definition}[Characteristic curve]
+\label{def:quasilinear-characteristic}
+
+A solution
+\[
+t\longmapsto(x(t),y(t),z(t))
+\]
+of \eqref{eq:quasilinear-characteristic-system} is called a
+\emph{characteristic curve} of the quasilinear equation.
+\end{definition}
+
+Unlike the linear case, the characteristic curves are generally curves in
+$\mathbb R^3$, not merely curves in the $(x,y)$-plane.
+
+\begin{observation}[Integral surfaces are generated by characteristics]
+\label{obs:integral-surface-characteristics}
+
+If $z=u(x,y)$ is an integral surface and
+\[
+(x_0,y_0,u(x_0,y_0))
+\]
+is a point on it, then the characteristic through that point remains on the
+surface.
+
+Conversely, a surface generated locally by characteristic curves is an
+integral surface.
+\end{observation}
+
+Indeed, let $x(t),y(t)$ solve
+\[
+\dot x=a(x,y,u(x,y)),
+\qquad
+\dot y=b(x,y,u(x,y)).
+\]
+Set
+\[
+z(t)=u(x(t),y(t)).
+\]
+Then
+\begin{align*}
+\dot z(t)
+&=
+u_x\dot x+u_y\dot y
+\\
+&=
+a\,u_x+b\,u_y
+\\
+&=
+c.
+\end{align*}
+Thus
+\[
+(x(t),y(t),z(t))
+\]
+satisfies the complete characteristic system
+\eqref{eq:quasilinear-characteristic-system}.
+
+In particular, if two integral surfaces meet at a point, the characteristic
+through that point lies on both surfaces wherever both are defined.
+
+% ------------------------------------------------------------
+\subsection{The Cauchy problem}
+% ------------------------------------------------------------
+
+Let
+\[
+\Gamma_0
+=
+\left\{
+(x_0(s),y_0(s)):
+0\leq s\leq1
+\right\}
+\]
+be an initial curve in the $(x,y)$-plane, and prescribe
+\begin{equation}
+\label{eq:quasilinear-cauchy-data}
+u(x_0(s),y_0(s))
+=
+u_0(s).
+\end{equation}
+
+Since the characteristic equations now live in $\mathbb R^3$, the initial
+curve must be lifted to the graph of the initial data.
+
+\begin{definition}[Lifted initial curve]
+\label{def:lifted-initial-curve}
+
+The curve
+\[
+\overline{\Gamma}_0
+=
+\left\{
+(x_0(s),y_0(s),u_0(s)):
+0\leq s\leq1
+\right\}
+\subset\mathbb R^3
+\]
+is called the \emph{initial space curve}.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88]
+
+  % base plane
+  \draw[->] (0,0) -- (6.0,0) node[right] {$x$};
+  \draw[->] (0,0) -- (-1.7,-1.4) node[left] {$y$};
+  \draw[->] (0,0) -- (0,4.8) node[above] {$u$};
+
+  \draw[dashed]
+    (0,0) -- (4.6,-1.1);
+
+  % projected initial curve
+  \draw[BAThemePrimary,thick]
+    plot[smooth] coordinates
+    {(0.7,-0.25) (1.8,-0.45) (3.0,-0.5) (4.2,-0.35)};
+
+  % lifted initial curve
+  \draw[very thick]
+    plot[smooth] coordinates
+    {(0.7,1.1) (1.8,1.7) (3.0,2.4) (4.2,3.15)};
+
+  % projection lines
+  \foreach \x/\yb/\yt in
+  {0.7/-0.25/1.1,1.8/-0.45/1.7,3.0/-0.5/2.4,4.2/-0.35/3.15}
+  {
+    \draw[dashed] (\x,\yt) -- (\x,\yb);
+  }
+
+  \node[right] at (4.2,-0.35) {$\Gamma_0$};
+  \node[right] at (4.2,3.15) {$\overline{\Gamma}_0$};
+
+\end{tikzpicture}
+\caption{The initial curve is lifted into $\mathbb R^3$ by adjoining the
+prescribed values of $u$.}
+\label{fig:lifted-initial-curve}
+\end{figure}
+
+For each fixed $s$, solve
+\begin{equation}
+\label{eq:quasilinear-characteristic-family}
+\begin{cases}
+X_t(t,s)
+=
+a(X(t,s),Y(t,s),U(t,s)),
+\\[1mm]
+Y_t(t,s)
+=
+b(X(t,s),Y(t,s),U(t,s)),
+\\[1mm]
+U_t(t,s)
+=
+c(X(t,s),Y(t,s),U(t,s)),
+\end{cases}
+\end{equation}
+with
+\begin{equation}
+\label{eq:quasilinear-characteristic-initial}
+X(0,s)=x_0(s),
+\qquad
+Y(0,s)=y_0(s),
+\qquad
+U(0,s)=u_0(s).
+\end{equation}
+
+ODE theory gives a unique local characteristic through every point of the
+initial space curve.
+
+The remaining problem is again to recover $(t,s)$ from
+\[
+x=X(t,s),
+\qquad
+y=Y(t,s).
+\]
+
+At $t=0$,
+\[
+X_s(0,s)=x_0'(s),
+\qquad
+Y_s(0,s)=y_0'(s),
+\]
+while
+\[
+X_t(0,s)=a(x_0(s),y_0(s),u_0(s)),
+\]
+and
+\[
+Y_t(0,s)=b(x_0(s),y_0(s),u_0(s)).
+\]
+Hence
+\begin{align}
+\frac{\partial(X,Y)}{\partial(s,t)}
+\bigg|_{t=0}
+&=
+\det
+\begin{pmatrix}
+x_0'(s) & a(x_0,y_0,u_0)
+\\
+y_0'(s) & b(x_0,y_0,u_0)
+\end{pmatrix}
+\nonumber
+\\
+&=
+b(x_0,y_0,u_0)x_0'(s)
+-
+a(x_0,y_0,u_0)y_0'(s).
+\label{eq:quasilinear-transversality-jacobian}
+\end{align}
+
+Thus the relevant nondegeneracy condition is
+\begin{equation}
+\label{eq:quasilinear-transversality}
+\boxed{
+a(x_0(s),y_0(s),u_0(s))\,y_0'(s)
+-
+b(x_0(s),y_0(s),u_0(s))\,x_0'(s)
+\neq0.
+}
+\end{equation}
+
+Geometrically, the tangent direction to the initial curve must not be parallel
+to the projection $(a,b)$ of the characteristic direction.
+
+% ------------------------------------------------------------
+\subsection{Local existence and uniqueness}
+% ------------------------------------------------------------
+
+\begin{theorem}[Local existence and uniqueness for quasilinear equations]
+\label{thm:quasilinear-local-existence}
+
+Consider
+\[
+a(x,y,u)u_x+b(x,y,u)u_y=c(x,y,u),
+\]
+where $a$, $b$, and $c$ are $C^1$ functions in a domain of $\mathbb R^3$.
+
+Let
+\[
+\Gamma_0
+=
+\{(x_0(s),y_0(s)):0\leq s\leq1\},
+\]
+where $x_0$, $y_0$, and $u_0$ are continuously differentiable, and prescribe
+\[
+u(x_0(s),y_0(s))=u_0(s).
+\]
+
+Assume that the transversality condition
+\[
+a(x_0(s),y_0(s),u_0(s))y_0'(s)
+-
+b(x_0(s),y_0(s),u_0(s))x_0'(s)
+\neq0
+\]
+holds along the initial curve.
+
+Then there exists a neighborhood of $\Gamma_0$ in which the Cauchy problem
+has a unique $C^1$ solution.
+\end{theorem}
+
+\begin{proof}
+For each $s$, solve the characteristic system
+\[
+\begin{cases}
+X_t=a(X,Y,U),
+\\
+Y_t=b(X,Y,U),
+\\
+U_t=c(X,Y,U),
+\end{cases}
+\]
+with
+\[
+X(0,s)=x_0(s),
+\qquad
+Y(0,s)=y_0(s),
+\qquad
+U(0,s)=u_0(s).
+\]
+The local existence, uniqueness, and $C^1$ dependence on the initial data
+follow from the corresponding ODE theory.
+
+Consider the map
+\[
+\Phi(t,s)
+=
+(X(t,s),Y(t,s)).
+\]
+At $t=0$,
+\[
+\det D_{(s,t)}\Phi
+=
+b(x_0,y_0,u_0)x_0'
+-
+a(x_0,y_0,u_0)y_0'.
+\]
+By the transversality assumption this determinant is nonzero. Hence the
+inverse function theorem gives local functions
+\[
+t=t(x,y),
+\qquad
+s=s(x,y)
+\]
+such that
+\[
+x=X(t(x,y),s(x,y)),
+\qquad
+y=Y(t(x,y),s(x,y)).
+\]
+
+Define
+\[
+u(x,y)
+=
+U(t(x,y),s(x,y)).
+\]
+The characteristic equations imply
+\[
+a\,u_x+b\,u_y=c,
+\]
+and at $t=0$,
+\[
+u(x_0(s),y_0(s))
+=
+U(0,s)
+=
+u_0(s).
+\]
+Thus $u$ solves the Cauchy problem locally.
+
+Uniqueness follows from uniqueness of the characteristic ODE system together
+with the local invertibility of $\Phi$.
+\end{proof}
+
+\begin{remark}[Why the theorem is local]
+\label{rem:quasilinear-local-only}
+
+The theorem guarantees invertibility of the characteristic coordinates only
+near the initial curve. Farther away, distinct projected characteristics may
+intersect, and the map
+\[
+(t,s)\longmapsto(X(t,s),Y(t,s))
+\]
+may cease to be one-to-one.
+
+Burgers' equation is the simplest explicit example of precisely this
+phenomenon.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection{A constructive example}
+% ------------------------------------------------------------
+
+\begin{example}
+\label{ex:quasilinear-constructive}
+
+Consider
+\begin{equation}
+\label{eq:quasilinear-example}
+u\,u_x+u_y=1
+\end{equation}
+with the initial data
+\[
+x=s,
+\qquad
+y=s,
+\qquad
+u=\frac{s}{2},
+\qquad
+0\leq s\leq1.
+\]
+
+Here
+\[
+a=u,
+\qquad
+b=1,
+\qquad
+c=1.
+\]
+The transversality quantity is
+\[
+a\,y_0'-b\,x_0'
+=
+\frac{s}{2}-1,
+\]
+which does not vanish for $0\leq s\leq1$.
+
+The characteristic system is
+\[
+\dot x=u,
+\qquad
+\dot y=1,
+\qquad
+\dot u=1,
+\]
+with
+\[
+x(0,s)=s,
+\qquad
+y(0,s)=s,
+\qquad
+u(0,s)=\frac{s}{2}.
+\]
+Integrating,
+\[
+u(t,s)=t+\frac{s}{2},
+\]
+\[
+y(t,s)=t+s,
+\]
+and
+\[
+x(t,s)
+=
+\frac{t^2}{2}
++
+\frac{st}{2}
++s.
+\]
+
+Thus
+\begin{equation}
+\label{eq:quasilinear-example-parametric}
+\boxed{
+x=\frac{t^2}{2}+\frac{st}{2}+s,
+\qquad
+y=t+s,
+\qquad
+u=t+\frac{s}{2}.
+}
+\end{equation}
+
+From
+\[
+t=y-s
+\]
+and the first relation in
+\eqref{eq:quasilinear-example-parametric}, one obtains
+\[
+s
+=
+\frac{x-y^2/2}{1-y/2},
+\qquad
+t
+=
+\frac{y-x}{1-y/2}.
+\]
+Therefore
+\[
+u(x,y)
+=
+t+\frac{s}{2},
+\]
+and hence
+\[
+\boxed{
+u(x,y)
+=
+\frac{2(y-x)+(x-y^2/2)}
+     {2-y}.
+}
+\]
+\end{example}
+
+The example illustrates the complete characteristic procedure:
+\[
+\boxed{
+\text{Cauchy data}
+\longrightarrow
+\text{characteristic ODE system}
+\longrightarrow
+(X,Y,U)
+\longrightarrow
+(t,s)(x,y)
+\longrightarrow
+u(x,y).
+}
+\]
+
+For quasilinear equations the method remains conceptually close to the linear
+case, but the characteristic geometry now evolves together with the unknown.
+The next step is more substantial. For a fully nonlinear equation
+\[
+F(x,y,u,u_x,u_y)=0,
+\]
+even the tangent direction of the characteristic cannot be determined from
+$(x,y,u)$ alone. One must also evolve the derivative variables
+\[
+p=u_x,
+\qquad
+q=u_y,
+\]
+leading to the geometry of Monge cones and characteristic strips.
+
+% ============================================================
+% 2.4 General First-Order Equation in Two Variables
+% ============================================================
+
+\section{General First-Order Equation in Two Variables}
+\label{sec:general-first-order-two-variables}
+
+We now consider a general first-order equation in two independent variables,
+\begin{equation}
+\label{eq:general-first-order-F}
+F(x,y,u,u_x,u_y)=0.
+\end{equation}
+It is convenient to introduce the classical notation
+\[
+z=u(x,y),
+\qquad
+p=u_x=z_x,
+\qquad
+q=u_y=z_y,
+\]
+so that the equation becomes
+\begin{equation}
+\label{eq:general-first-order-F-zpq}
+\boxed{
+F(x,y,z,p,q)=0.
+}
+\end{equation}
+Throughout this section we assume that $F$ is a sufficiently smooth
+real-valued function, say $F\in C^2$, on a domain of $\mathbb R^5$.
+
+As in the linear and quasilinear cases, the aim is to reduce the Cauchy
+problem to a system of ordinary differential equations. The geometry is now
+more involved because the characteristic direction depends not only on the
+point $(x,y,z)$, but also on the tangent plane to the unknown integral
+surface.
+
+Indeed, the quasilinear equation
+\[
+a(x,y,z)p+b(x,y,z)q-c(x,y,z)=0
+\]
+is the special case
+\[
+F(x,y,z,p,q)
+=
+a(x,y,z)p+b(x,y,z)q-c(x,y,z).
+\]
+The general theory should therefore recover the characteristic system of
+\cref{sec:quasilinear-equations} when $F$ is affine in $(p,q)$.
+
+% ------------------------------------------------------------
+\subsection{Tangent planes and the Monge cone}
+% ------------------------------------------------------------
+
+Suppose that $z=u(x,y)$ is a $C^1$ solution of
+\eqref{eq:general-first-order-F-zpq}. At a fixed point
+\[
+P_0=(x_0,y_0,z_0)
+\]
+on its graph, the tangent plane is
+\begin{equation}
+\label{eq:general-tangent-plane}
+z-z_0
+=
+p(x-x_0)+q(y-y_0),
+\end{equation}
+where
+\[
+p=u_x(x_0,y_0),
+\qquad
+q=u_y(x_0,y_0).
+\]
+The pair $(p,q)$ is constrained by
+\begin{equation}
+\label{eq:F-at-fixed-point}
+F(x_0,y_0,z_0,p,q)=0.
+\end{equation}
+
+Thus, at a fixed point $P_0$, the differential equation does not generally
+select one tangent plane. Instead, \eqref{eq:F-at-fixed-point} determines a
+one-parameter family of admissible tangent planes.
+
+Geometrically, this family envelops a surface called the \emph{Monge cone}.
+
+\begin{definition}[Monge cone]
+\label{def:monge-cone}
+
+At a point $(x_0,y_0,z_0)$, the envelope of the family of planes
+\[
+z-z_0
+=
+p(x-x_0)+q(y-y_0),
+\]
+where $(p,q)$ satisfies
+\[
+F(x_0,y_0,z_0,p,q)=0,
+\]
+is called the \emph{Monge cone} associated with the first-order equation
+\[
+F(x,y,z,p,q)=0.
+\]
+\end{definition}
+
+An integral surface of the PDE must be tangent, at each of its points, to the
+corresponding Monge cone.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+  % central characteristic curve
+  \draw[very thick]
+    plot[smooth] coordinates
+    {(0,0) (0.2,0.8) (-0.1,1.7) (0.15,2.6) (0.4,3.5)};
+
+  % small cone sections
+  \draw[BAThemePrimary,thick]
+    (-0.45,0.9) .. controls (-0.15,1.15) and (0.35,1.15) .. (0.65,0.9);
+
+  \draw[BAThemePrimary,thick]
+    (-0.55,2.05) .. controls (-0.2,2.35) and (0.45,2.35) .. (0.75,2.05);
+
+  \draw[BAThemePrimary,thick]
+    (-0.35,3.15) .. controls (0.0,3.45) and (0.55,3.45) .. (0.85,3.15);
+
+  \draw[BAThemePrimary,dashed]
+    (-0.45,0.9) -- (0.1,0.35);
+  \draw[BAThemePrimary,dashed]
+    (0.65,0.9) -- (0.1,0.35);
+
+  \draw[BAThemePrimary,dashed]
+    (-0.55,2.05) -- (0.1,1.45);
+  \draw[BAThemePrimary,dashed]
+    (0.75,2.05) -- (0.1,1.45);
+
+  \draw[BAThemePrimary,dashed]
+    (-0.35,3.15) -- (0.35,2.55);
+  \draw[BAThemePrimary,dashed]
+    (0.85,3.15) -- (0.35,2.55);
+
+  \node[right] at (1.0,2.15) {\small Monge cones};
+
+\end{tikzpicture}
+\caption{Schematic representation of a field of Monge cones. An integral
+surface must be tangent to the corresponding cone at every point.}
+\label{fig:monge-cone-field}
+\end{figure}
+
+\begin{remark}[Quasilinear degeneration]
+\label{rem:monge-cone-quasilinear-preview}
+
+For a quasilinear equation the Monge cone degenerates to a straight line.
+Thus the characteristic direction is already determined by $(x,y,z)$.
+For a genuinely nonlinear equation, one must also keep track of the tangent
+plane variables $(p,q)$.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection{Characteristic directions}
+% ------------------------------------------------------------
+
+We now determine the line along which an admissible tangent plane touches the
+Monge cone.
+
+Locally suppose that \eqref{eq:F-at-fixed-point} can be solved for $q$ as a
+function of $p$. Then
+\[
+q=q(x_0,y_0,z_0,p),
+\]
+and the family of planes becomes
+\[
+z-z_0
+=
+p(x-x_0)
++
+q(x_0,y_0,z_0,p)(y-y_0).
+\]
+Differentiating with respect to $p$ gives
+\begin{equation}
+\label{eq:monge-envelope-derivative}
+0
+=
+(x-x_0)
++
+(y-y_0)\frac{dq}{dp}.
+\end{equation}
+On the other hand, differentiating
+\[
+F(x_0,y_0,z_0,p,q(p))=0
+\]
+gives
+\begin{equation}
+\label{eq:F-p-envelope}
+F_p+F_q\frac{dq}{dp}=0.
+\end{equation}
+Eliminating $dq/dp$ between
+\eqref{eq:monge-envelope-derivative} and
+\eqref{eq:F-p-envelope}, we obtain
+\[
+\frac{x-x_0}{F_p}
+=
+\frac{y-y_0}{F_q}.
+\]
+Together with the tangent-plane relation
+\eqref{eq:general-tangent-plane}, this yields
+\begin{equation}
+\label{eq:monge-cone-characteristic-direction}
+\boxed{
+\frac{x-x_0}{F_p}
+=
+\frac{y-y_0}{F_q}
+=
+\frac{z-z_0}{pF_p+qF_q}.
+}
+\end{equation}
+
+All derivatives of $F$ in this formula are evaluated at
+\[
+(x_0,y_0,z_0,p,q).
+\]
+
+The line determined by
+\eqref{eq:monge-cone-characteristic-direction} is the line of contact between
+the tangent plane and the Monge cone. It therefore gives the characteristic
+direction on an integral surface.
+
+Consequently, if
+\[
+t\longmapsto(x(t),y(t),z(t))
+\]
+is a characteristic curve, then
+\begin{equation}
+\label{eq:general-first-three-characteristic-equations}
+\boxed{
+\begin{aligned}
+\dot x &= F_p,\\
+\dot y &= F_q,\\
+\dot z &= pF_p+qF_q.
+\end{aligned}}
+\end{equation}
+
+Unlike the quasilinear case, this is not yet a closed system. The quantities
+\[
+p(t)=u_x(x(t),y(t)),
+\qquad
+q(t)=u_y(x(t),y(t))
+\]
+must also be determined.
+
+% ------------------------------------------------------------
+\subsection{Evolution of the tangent-plane variables}
+% ------------------------------------------------------------
+
+Along a characteristic curve,
+\[
+p(t)=u_x(x(t),y(t)).
+\]
+Hence
+\begin{equation}
+\label{eq:p-chain-rule}
+\dot p
+=
+p_x\dot x+p_y\dot y
+=
+p_xF_p+p_yF_q.
+\end{equation}
+Similarly,
+\begin{equation}
+\label{eq:q-chain-rule}
+\dot q
+=
+q_xF_p+q_yF_q.
+\end{equation}
+
+These expressions contain second derivatives of $u$. They can be eliminated
+by differentiating the PDE itself.
+
+Differentiating
+\[
+F(x,y,u,u_x,u_y)=0
+\]
+with respect to $x$ gives
+\begin{equation}
+\label{eq:F-differentiate-x}
+F_x+F_zp+F_pp_x+F_qq_x=0.
+\end{equation}
+Differentiating with respect to $y$ gives
+\begin{equation}
+\label{eq:F-differentiate-y}
+F_y+F_zq+F_pp_y+F_qq_y=0.
+\end{equation}
+Since
+\[
+p_y=u_{xy}=u_{yx}=q_x,
+\]
+equations \eqref{eq:p-chain-rule}--\eqref{eq:F-differentiate-y}
+give
+\begin{equation}
+\label{eq:pq-characteristic-equations}
+\boxed{
+\begin{aligned}
+\dot p&=-F_x-pF_z,\\
+\dot q&=-F_y-qF_z.
+\end{aligned}}
+\end{equation}
+
+Combining
+\eqref{eq:general-first-three-characteristic-equations} and
+\eqref{eq:pq-characteristic-equations}, we arrive at the complete
+characteristic system.
+
+\begin{theorem}[Characteristic system for a general first-order equation]
+\label{thm:general-first-order-characteristic-system}
+
+Let
+\[
+F(x,y,z,p,q)=0.
+\]
+Along every characteristic strip associated with a sufficiently smooth
+integral surface, the five variables $(x,y,z,p,q)$ satisfy
+\begin{equation}
+\label{eq:complete-general-characteristic-system}
+\boxed{
+\begin{aligned}
+\dot x &= F_p,\\
+\dot y &= F_q,\\
+\dot z &= pF_p+qF_q,\\
+\dot p &= -F_x-pF_z,\\
+\dot q &= -F_y-qF_z.
+\end{aligned}}
+\end{equation}
+\end{theorem}
+
+Thus a single first-order PDE has been replaced by a system of five
+first-order ODEs.
+
+% ------------------------------------------------------------
+\subsection{The equation is preserved along characteristics}
+% ------------------------------------------------------------
+
+The characteristic system has an important consistency property.
+
+Along a solution of
+\eqref{eq:complete-general-characteristic-system},
+\begin{align*}
+\frac{dF}{dt}
+&=
+F_x\dot x
++
+F_y\dot y
++
+F_z\dot z
++
+F_p\dot p
++
+F_q\dot q
+\\
+&=
+F_xF_p
++
+F_yF_q
++
+F_z(pF_p+qF_q)
+\\
+&\qquad
++
+F_p(-F_x-pF_z)
++
+F_q(-F_y-qF_z)
+\\
+&=0.
+\end{align*}
+Hence
+\begin{equation}
+\label{eq:F-conserved-characteristics}
+\boxed{
+\frac{d}{dt}F(x(t),y(t),z(t),p(t),q(t))=0.
+}
+\end{equation}
+
+Therefore, if
+\[
+F(x(0),y(0),z(0),p(0),q(0))=0,
+\]
+then
+\[
+F(x(t),y(t),z(t),p(t),q(t))=0
+\]
+for as long as the characteristic solution exists.
+
+\begin{observation}[Propagation of the PDE constraint]
+\label{obs:F-constant-characteristic}
+
+The five-dimensional characteristic flow preserves the hypersurface
+\[
+F=0
+\]
+in $(x,y,z,p,q)$-space. Thus it suffices to impose the PDE constraint on the
+initial elements of the characteristic system.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{Strips and characteristic strips}
+% ------------------------------------------------------------
+
+The variables $(p,q)$ record more than the position of a curve in
+$\mathbb R^3$. At each point
+\[
+(x(t),y(t),z(t)),
+\]
+they determine the plane
+\[
+Z-z(t)
+=
+p(t)(X-x(t))
++
+q(t)(Y-y(t)).
+\]
+
+This leads to the geometric object appropriate for a fully nonlinear
+first-order equation.
+
+\begin{definition}[Strip]
+\label{def:strip}
+
+A \emph{strip} consists of a space curve
+\[
+t\longmapsto(x(t),y(t),z(t))
+\]
+together with a continuously varying family of planes whose normal vectors
+are
+\[
+(p(t),q(t),-1).
+\]
+
+The five numbers
+\[
+(x(t),y(t),z(t),p(t),q(t))
+\]
+at a fixed value of $t$ form an \emph{element} of the strip.
+\end{definition}
+
+For these planes to be tangent to the underlying curve, one must have
+\begin{equation}
+\label{eq:strip-condition}
+\boxed{
+\dot z
+=
+p\,\dot x+q\,\dot y.
+}
+\end{equation}
+This is called the \emph{strip condition}.
+
+For a characteristic solution,
+\[
+p\dot x+q\dot y
+=
+pF_p+qF_q
+=
+\dot z,
+\]
+so the strip condition is automatically satisfied.
+
+\begin{definition}[Characteristic strip]
+\label{def:characteristic-strip}
+
+A strip satisfying the characteristic system
+\eqref{eq:complete-general-characteristic-system} is called a
+\emph{characteristic strip}. Its underlying space curve is called a
+\emph{characteristic curve}.
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+  % curve
+  \draw[very thick]
+    plot[smooth] coordinates
+    {(0,0) (0.8,0.65) (1.5,1.45) (2.0,2.35) (2.2,3.25)};
+
+  % planes represented as parallelograms
+  \foreach \x/\y/\ang in
+  {0.65/0.55/18,1.45/1.40/32,2.02/2.45/48}
+  {
+    \begin{scope}[shift={(\x,\y)},rotate=\ang]
+      \draw[BAThemePrimary,thick]
+        (-0.85,-0.25) -- (0.65,-0.25) --
+        (0.95,0.25) -- (-0.55,0.25) -- cycle;
+    \end{scope}
+  }
+
+  \node[right] at (2.88,2.6) {\small tangent planes};
+  \node[right] at (2.88,3.25) {\small space curve};
+
+\end{tikzpicture}
+\caption{A strip consists of a space curve together with a continuously
+varying family of tangent planes.}
+\label{fig:characteristic-strip}
+\end{figure}
+
+% ------------------------------------------------------------
+\subsection{Characteristic strips on integral surfaces}
+% ------------------------------------------------------------
+
+Characteristic strips play the same role for the fully nonlinear equation
+that characteristic curves played in the quasilinear case.
+
+Suppose that $z=u(x,y)$ is a $C^2$ integral surface and that a characteristic
+strip has one element
+\[
+(x_0,y_0,z_0,p_0,q_0)
+\]
+in common with it, where
+\[
+z_0=u(x_0,y_0),
+\qquad
+p_0=u_x(x_0,y_0),
+\qquad
+q_0=u_y(x_0,y_0).
+\]
+
+Consider the two-dimensional system
+\[
+\dot x
+=
+F_p(x,y,u,u_x,u_y),
+\qquad
+\dot y
+=
+F_q(x,y,u,u_x,u_y)
+\]
+with
+\[
+x(0)=x_0,
+\qquad
+y(0)=y_0.
+\]
+Define
+\[
+z(t)=u(x(t),y(t)),
+\]
+\[
+p(t)=u_x(x(t),y(t)),
+\qquad
+q(t)=u_y(x(t),y(t)).
+\]
+Then
+\[
+\dot z
+=
+pF_p+qF_q,
+\]
+and, by the calculations above,
+\[
+\dot p=-F_x-pF_z,
+\qquad
+\dot q=-F_y-qF_z.
+\]
+Hence
+\[
+(x(t),y(t),z(t),p(t),q(t))
+\]
+satisfies the complete characteristic system.
+
+By uniqueness for the ODE system, this is precisely the characteristic strip
+through the given initial element.
+
+\begin{observation}
+\label{obs:characteristic-strip-integral-surface}
+
+If a characteristic strip has one element in common with a smooth integral
+surface, then locally the entire characteristic strip lies on that integral
+surface.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{Initial strips and the Cauchy problem}
+% ------------------------------------------------------------
+
+We now formulate the Cauchy problem.
+
+Let an initial space curve be given by
+\[
+\Gamma_0
+=
+\left\{
+(x_0(s),y_0(s),z_0(s)):
+s\in I
+\right\}.
+\]
+To initiate the five-dimensional characteristic system, values of $p$ and
+$q$ must also be assigned along $\Gamma_0$.
+
+Thus we seek functions
+\[
+p_0(s),
+\qquad
+q_0(s),
+\]
+such that
+\begin{equation}
+\label{eq:initial-strip-F-condition}
+\boxed{
+F(x_0(s),y_0(s),z_0(s),p_0(s),q_0(s))=0
+}
+\end{equation}
+and
+\begin{equation}
+\label{eq:initial-strip-condition}
+\boxed{
+z_0'(s)
+=
+p_0(s)x_0'(s)
++
+q_0(s)y_0'(s).
+}
+\end{equation}
+
+The first condition places every initial element on the PDE hypersurface
+$F=0$, while the second guarantees that the assigned planes are tangent to
+the initial space curve.
+
+\begin{definition}[Initial strip]
+\label{def:initial-strip}
+
+A family
+\[
+\bigl(
+x_0(s),y_0(s),z_0(s),p_0(s),q_0(s)
+\bigr)
+\]
+satisfying
+\eqref{eq:initial-strip-F-condition} and
+\eqref{eq:initial-strip-condition}
+is called an \emph{initial strip}.
+\end{definition}
+
+For each fixed $s$, solve
+\begin{equation}
+\label{eq:characteristic-strip-family}
+\begin{cases}
+X_t=F_p,\\
+Y_t=F_q,\\
+Z_t=PF_p+QF_q,\\
+P_t=-F_x-PF_z,\\
+Q_t=-F_y-QF_z,
+\end{cases}
+\end{equation}
+with
+\[
+X(0,s)=x_0(s),
+\qquad
+Y(0,s)=y_0(s),
+\qquad
+Z(0,s)=z_0(s),
+\]
+\[
+P(0,s)=p_0(s),
+\qquad
+Q(0,s)=q_0(s).
+\]
+
+As $s$ varies, these solutions generate a family of characteristic strips.
+
+To recover an integral surface $z=u(x,y)$, the projection
+\[
+(t,s)
+\longmapsto
+(X(t,s),Y(t,s))
+\]
+must again be locally invertible.
+
+At $t=0$,
+\[
+X_s=x_0',
+\qquad
+Y_s=y_0',
+\qquad
+X_t=F_p,
+\qquad
+Y_t=F_q.
+\]
+Therefore
+\begin{equation}
+\label{eq:general-first-order-noncharacteristic}
+\det
+\begin{pmatrix}
+x_0'(s) & F_p\\
+y_0'(s) & F_q
+\end{pmatrix}
+=
+x_0'(s)F_q-y_0'(s)F_p.
+\end{equation}
+
+This gives the appropriate noncharacteristic condition.
+
+\begin{definition}[Noncharacteristic initial strip]
+\label{def:general-noncharacteristic-strip}
+
+An initial strip is called \emph{noncharacteristic} if
+\begin{equation}
+\label{eq:noncharacteristic-general-two-variable}
+\boxed{
+x_0'(s)F_q
+-
+y_0'(s)F_p
+\neq0
+}
+\end{equation}
+along the initial curve, where the derivatives of $F$ are evaluated at
+\[
+(x_0(s),y_0(s),z_0(s),p_0(s),q_0(s)).
+\]
+\end{definition}
+
+Geometrically, the projected tangent to the initial curve,
+\[
+(x_0'(s),y_0'(s)),
+\]
+must be transverse to the projected characteristic direction
+\[
+(F_p,F_q).
+\]
+
+% ------------------------------------------------------------
+\subsection{Local existence}
+% ------------------------------------------------------------
+
+\begin{theorem}[Local existence for the general first-order equation]
+\label{thm:general-first-order-local-existence}
+
+Let
+\[
+F(x,y,z,p,q)=0,
+\]
+and let
+\[
+(x_0(s),y_0(s),z_0(s),p_0(s),q_0(s))
+\]
+be an initial strip satisfying
+\[
+F(x_0,y_0,z_0,p_0,q_0)=0
+\]
+and
+\[
+z_0'
+=
+p_0x_0'+q_0y_0'.
+\]
+
+Assume that $x_0$, $y_0$, and $z_0$ have continuous derivatives, that
+$p_0$ and $q_0$ are continuously differentiable, and that
+\[
+x_0'F_q-y_0'F_p\neq0
+\]
+along the initial strip.
+
+Then, in a sufficiently small neighborhood of the initial curve, there
+exists an integral surface
+\[
+z=u(x,y)
+\]
+containing the initial strip. In particular,
+\[
+u(x_0(s),y_0(s))=z_0(s),
+\]
+\[
+u_x(x_0(s),y_0(s))=p_0(s),
+\qquad
+u_y(x_0(s),y_0(s))=q_0(s).
+\]
+\end{theorem}
+
+The proof follows the same local inversion mechanism used for quasilinear
+equations. One solves the characteristic-strip system with the given initial
+elements and then applies the inverse function theorem to
+\[
+(t,s)\longmapsto(X(t,s),Y(t,s)).
+\]
+The noncharacteristic condition is precisely the nonvanishing of the
+Jacobian at $t=0$.
+
+There is, however, an important new issue: the functions $p_0$ and $q_0$
+need not be uniquely determined by the initial space curve. Consequently,
+the Cauchy problem for a general nonlinear equation may fail to be unique.
+
+% ------------------------------------------------------------
+\subsection{Nonuniqueness}
+% ------------------------------------------------------------
+
+\begin{example}[Two integral surfaces through the same initial curve]
+\label{ex:eikonal-two-solutions}
+
+Consider
+\begin{equation}
+\label{eq:eikonal-two-variable}
+p^2+q^2=1
+\end{equation}
+with the initial condition
+\[
+u(x,y)=0
+\qquad
+\text{on }x+y=1.
+\]
+
+The two functions
+\[
+u_+(x,y)
+=
+\frac{x+y-1}{\sqrt2},
+\]
+and
+\[
+u_-(x,y)
+=
+-\frac{x+y-1}{\sqrt2}
+\]
+both satisfy the prescribed initial condition.
+
+For $u_+$,
+\[
+p=q=\frac1{\sqrt2},
+\]
+and hence
+\[
+p^2+q^2=1.
+\]
+For $u_-$,
+\[
+p=q=-\frac1{\sqrt2},
+\]
+and again
+\[
+p^2+q^2=1.
+\]
+
+Therefore the same initial curve admits two distinct integral surfaces.
+\end{example}
+
+The source of nonuniqueness is visible already in the initial-strip
+conditions. Along the line $x+y=1$, the requirement
+\[
+z_0'=p_0x_0'+q_0y_0'
+\]
+together with
+\[
+p_0^2+q_0^2=1
+\]
+can admit more than one compatible choice of $(p_0,q_0)$.
+
+\begin{remark}[Existence is not automatic]
+\label{rem:general-first-order-existence-not-automatic}
+
+The nonlinear relation defining the initial derivatives may also have no
+real solution. For instance,
+\[
+p^2+q^2+1=0
+\]
+admits no real pair $(p,q)$.
+
+Thus, for a fully nonlinear first-order equation, both existence and
+uniqueness may already depend on the solvability of the initial tangent-plane
+conditions.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection{Recovery of the quasilinear theory}
+% ------------------------------------------------------------
+
+The general characteristic system contains the quasilinear theory as a
+special case.
+
+Suppose
+\[
+F(x,y,z,p,q)
+=
+a(x,y,z)p
++
+b(x,y,z)q
+-
+c(x,y,z).
+\]
+Then
+\[
+F_p=a,
+\qquad
+F_q=b.
+\]
+Moreover, on the hypersurface $F=0$,
+\[
+pF_p+qF_q
+=
+ap+bq
+=
+c.
+\]
+Therefore the first three characteristic equations become
+\[
+\boxed{
+\dot x=a(x,y,z),
+\qquad
+\dot y=b(x,y,z),
+\qquad
+\dot z=c(x,y,z),
+}
+\]
+which is exactly the quasilinear characteristic system obtained in
+\cref{sec:quasilinear-equations}.
+
+The Monge-cone relation also reduces to
+\[
+\boxed{
+\frac{x-x_0}{a}
+=
+\frac{y-y_0}{b}
+=
+\frac{z-z_0}{c}.
+}
+\]
+This is the equation of a straight line. Hence, in the quasilinear case,
+the Monge cone degenerates to the single characteristic direction
+\[
+(a,b,c).
+\]
+
+If, in addition, $a$ and $b$ are independent of $z$, the equations
+\[
+\dot x=a(x,y),
+\qquad
+\dot y=b(x,y)
+\]
+form a closed system in the $(x,y)$-plane. This recovers the geometry of
+linear and semilinear first-order equations.
+
+\begin{observation}[Hierarchy of characteristic geometry]
+\label{obs:hierarchy-characteristic-geometry}
+
+The three levels of first-order theory can now be summarized as
+\[
+\boxed{
+\begin{array}{ccl}
+\text{linear}
+&:&
+\text{characteristics determined in the base variables},
+\\[1mm]
+\text{quasilinear}
+&:&
+\text{characteristics evolve in }(x,y,z),
+\\[1mm]
+\text{fully nonlinear}
+&:&
+\text{characteristic strips evolve in }(x,y,z,p,q).
+\end{array}}
+\]
+
+Thus the passage from linear to fully nonlinear equations does not replace
+the method of characteristics; it enlarges the geometric space in which the
+characteristic dynamics must be followed.
+\end{observation}
+
+The same construction extends to equations with an arbitrary number of
+independent variables. The essential formulas remain remarkably similar,
+although the geometric language of curves and Monge cones is replaced by
+hypersurfaces and higher-dimensional characteristic systems.
+
+% ============================================================
+% 2.5 First-Order Equation in Several Variables
+% ============================================================
+
+\section{First-Order Equation in Several Variables}
+\label{sec:first-order-several-variables}
+
+The characteristic method extends naturally to first-order equations with
+several independent variables. The formulas are essentially the same as in
+two dimensions, although the geometric picture becomes less explicit.
+
+Let
+\[
+x=(x_1,\dots,x_n)\in\mathbb R^n,
+\qquad
+z=u(x),
+\qquad
+p=Du=(p_1,\dots,p_n),
+\]
+where
+\[
+p_i=u_{x_i}.
+\]
+A general first-order equation is written as
+\begin{equation}
+\label{eq:general-first-order-n}
+F(x,z,p)=0.
+\end{equation}
+
+Its characteristic system is
+\begin{equation}
+\label{eq:general-characteristic-n}
+\boxed{
+\begin{aligned}
+\dot x_i &= F_{p_i},
+\\
+\dot z &= \sum_{i=1}^n p_iF_{p_i},
+\\
+\dot p_i &= -F_{x_i}-p_iF_z,
+\qquad 1\leq i\leq n.
+\end{aligned}}
+\end{equation}
+Thus a single first-order PDE is replaced by a system of $2n+1$ ordinary
+differential equations.
+
+The derivation is identical to the two-dimensional calculation in
+\cref{sec:general-first-order-two-variables}: one differentiates
+\[
+F(x,u,Du)=0
+\]
+with respect to the spatial variables and uses the equality of mixed
+derivatives to eliminate the second derivatives of $u$.
+
+% ------------------------------------------------------------
+\subsection{Linear equations}
+% ------------------------------------------------------------
+
+Consider first
+\begin{equation}
+\label{eq:linear-first-order-n}
+Lu
+\equiv
+a(x)\cdot Du+a_0(x)u
+=
+f(x),
+\end{equation}
+where
+\[
+a(x)=(a_1(x),\dots,a_n(x)).
+\]
+
+The characteristic curves are the integral curves of the vector field $a$:
+\begin{equation}
+\label{eq:linear-char-n}
+\dot x(t)=a(x(t)).
+\end{equation}
+Along such a curve,
+\[
+\frac{d}{dt}u(x(t))
+=
+a(x(t))\cdot Du(x(t)),
+\]
+and therefore
+\begin{equation}
+\label{eq:linear-u-char-n}
+\frac{d}{dt}u(x(t))
+=
+f(x(t))-a_0(x(t))u(x(t)).
+\end{equation}
+
+Thus the $n$-dimensional linear theory has exactly the same structure as the
+two-dimensional one:
+\[
+\boxed{
+\text{characteristic flow}
+\quad+\quad
+\text{linear ODE for }u.
+}
+\]
+
+Let
+\[
+S=\{x\in\mathbb R^n:\psi(x)=0\},
+\qquad
+\nabla\psi\neq0,
+\]
+be a $C^1$ hypersurface. Its normal vector is
+\[
+\nu(x)=\frac{\nabla\psi(x)}{|\nabla\psi(x)|}.
+\]
+
+\begin{definition}[Characteristic hypersurface]
+\label{def:characteristic-hypersurface-linear}
+
+The hypersurface $S$ is \emph{characteristic} for
+\eqref{eq:linear-first-order-n} at $x\in S$ if
+\[
+a(x)\cdot\nu(x)=0.
+\]
+Equivalently, the characteristic vector field $a(x)$ is tangent to $S$.
+
+It is \emph{noncharacteristic} if
+\[
+a(x)\cdot\nu(x)\neq0
+\]
+at every point under consideration.
+\end{definition}
+
+This is precisely the higher-dimensional form of the transversality
+condition encountered earlier.
+
+\begin{theorem}[Local solvability for linear equations]
+\label{thm:linear-first-order-n-local}
+
+Let $S$ be a $C^1$ noncharacteristic hypersurface and suppose that
+$a_i$, $a_0$, $f$, and the prescribed data $g$ are $C^1$.
+
+Then, in a sufficiently small neighborhood of $S$, there exists a unique
+$C^1$ solution of
+\[
+a(x)\cdot Du+a_0(x)u=f(x)
+\]
+satisfying
+\[
+u=g
+\qquad\text{on }S.
+\]
+\end{theorem}
+
+The proof is the same as before: solve the characteristic ODE starting from
+$S$, solve the scalar equation for $u$, and use the noncharacteristic
+condition to invert the characteristic coordinates locally.
+
+% ------------------------------------------------------------
+\subsection{Quasilinear equations}
+% ------------------------------------------------------------
+
+Now consider
+\begin{equation}
+\label{eq:quasilinear-first-order-n}
+a(x,u)\cdot Du
+=
+a_0(x,u).
+\end{equation}
+
+If the initial data are prescribed on a hypersurface
+\[
+S=\{h(s):s\in V\subset\mathbb R^{n-1}\},
+\]
+in the form
+\[
+u=g
+\qquad\text{on }S,
+\]
+then $S$ is lifted to
+\[
+\widetilde S
+=
+\{(h(s),g(h(s))):s\in V\}
+\subset\mathbb R^{n+1}.
+\]
+
+The characteristic system is now
+\begin{equation}
+\label{eq:quasilinear-char-n}
+\boxed{
+\begin{aligned}
+\dot x &= a(x,z),
+\\
+\dot z &= a_0(x,z).
+\end{aligned}}
+\end{equation}
+For each starting point of $\widetilde S$, this is a complete ODE system.
+
+The relevant noncharacteristic condition is that the characteristic
+direction
+\[
+a(h(s),g(h(s)))
+\]
+not belong to the tangent space of $S$. In a local parameterization this is
+equivalent to the nonvanishing of
+\[
+\det
+\begin{pmatrix}
+\dfrac{\partial h_1}{\partial s_1}
+&
+\cdots
+&
+\dfrac{\partial h_1}{\partial s_{n-1}}
+&
+a_1
+\\
+\vdots
+&
+&
+\vdots
+&
+\vdots
+\\
+\dfrac{\partial h_n}{\partial s_1}
+&
+\cdots
+&
+\dfrac{\partial h_n}{\partial s_{n-1}}
+&
+a_n
+\end{pmatrix}.
+\]
+
+\begin{theorem}[Local solvability for quasilinear equations]
+\label{thm:quasilinear-first-order-n-local}
+
+Assume that $a$, $a_0$, and the initial data are $C^1$, and that the initial
+hypersurface $S$ is noncharacteristic.
+
+Then the Cauchy problem
+\[
+a(x,u)\cdot Du=a_0(x,u),
+\qquad
+u=g\quad\text{on }S,
+\]
+has a unique $C^1$ solution in a sufficiently small neighborhood of $S$.
+\end{theorem}
+
+Again, the proof is simply the higher-dimensional form of
+\cref{thm:quasilinear-local-existence}.
+
+% ------------------------------------------------------------
+\subsection{The fully nonlinear case}
+% ------------------------------------------------------------
+
+For the general equation
+\[
+F(x,z,p)=0,
+\]
+the characteristic system must evolve the gradient variables as well:
+\[
+\boxed{
+\dot x=D_pF,
+\qquad
+\dot z=p\cdot D_pF,
+\qquad
+\dot p=-D_xF-pF_z.
+}
+\]
+
+The only additional difficulty is the determination of the initial value of
+$p=Du$.
+
+Suppose
+\[
+x=h(s),
+\qquad
+z=g(h(s)),
+\qquad
+s=(s_1,\dots,s_{n-1}).
+\]
+Along the initial hypersurface, the tangential derivatives satisfy
+\begin{equation}
+\label{eq:initial-p-tangent}
+\frac{\partial}{\partial s_i}g(h(s))
+=
+\sum_{j=1}^n
+p_j
+\frac{\partial h_j}{\partial s_i},
+\qquad
+1\leq i\leq n-1.
+\end{equation}
+Together with
+\begin{equation}
+\label{eq:initial-p-F}
+F(h(s),g(h(s)),p)=0,
+\end{equation}
+these give $n$ equations for the $n$ components of the initial gradient
+$p$.
+
+Unlike the quasilinear case, this nonlinear algebraic system need not have a
+unique solution---and it may have no real solution at all.
+
+Once a compatible initial $p$ has been chosen, the characteristic system
+\eqref{eq:general-characteristic-n} can be solved. Local reconstruction of
+$u$ again requires the initial hypersurface to be noncharacteristic with
+respect to the projected characteristic direction
+\[
+D_pF.
+\]
+
+\begin{remark}[What should be retained from the several-variable theory]
+\label{rem:several-variable-characteristics-summary}
+
+For later use, the essential facts are the following:
+\[
+\boxed{
+\begin{array}{c}
+\text{characteristic direction}=D_pF,
+\\[1mm]
+\dot z=p\cdot D_pF,
+\\[1mm]
+\dot p=-D_xF-pF_z,
+\\[1mm]
+\text{Cauchy data must be noncharacteristic}.
+\end{array}}
+\]
+The detailed algebra of higher-dimensional characteristic inversion will not
+be needed in the present course.
+\end{remark}
+
+
+% ============================================================
+% 2.6 Hamilton--Jacobi Equation
+% ============================================================
+
+\section{Hamilton--Jacobi Equation}
+\label{sec:hamilton-jacobi-introduction}
+
+We conclude the chapter with a brief introduction to one of the most important
+classes of nonlinear first-order equations.
+
+A Hamilton--Jacobi equation has the form
+\begin{equation}
+\label{eq:HJ-basic}
+\boxed{
+u_t+H(x,Du)=0,
+}
+\end{equation}
+where
+\[
+x\in\mathbb R^n,
+\qquad
+Du=(u_{x_1},\dots,u_{x_n}),
+\]
+and $H=H(x,p)$ is called the \emph{Hamiltonian}.
+
+More generally, the Hamiltonian may also depend on $t$ and $u$, but
+\eqref{eq:HJ-basic} already contains the essential structure.
+
+% ------------------------------------------------------------
+\subsection{Why classical solutions are not enough}
+% ------------------------------------------------------------
+
+Even very simple Hamilton--Jacobi equations may fail to possess classical
+solutions.
+
+\begin{example}
+\label{ex:HJ-no-classical-solution}
+
+Consider
+\[
+|u'(x)|^2=1,
+\qquad
+-1<x<1,
+\]
+with
+\[
+u(-1)=u(1)=0.
+\]
+If $u\in C^1([-1,1])$, then continuity of $u'$ and
+\[
+|u'|=1
+\]
+force either
+\[
+u'\equiv1
+\qquad\text{or}\qquad
+u'\equiv-1,
+\]
+and neither possibility satisfies both boundary conditions.
+
+Nevertheless,
+\[
+u(x)=1-|x|
+\]
+and
+\[
+u(x)=|x|-1
+\]
+satisfy the equation away from $x=0$ and satisfy the boundary conditions.
+
+Thus natural solutions may be Lipschitz continuous without being
+continuously differentiable.
+\end{example}
+
+\begin{observation}[A recurring theme]
+\label{obs:HJ-classical-breakdown}
+
+The difficulty is similar to that encountered for Burgers' equation:
+classical differentiability may be destroyed even when the underlying
+problem remains meaningful.
+
+For Hamilton--Jacobi equations, finding the correct generalized notion of
+solution is therefore part of the theory itself.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{Hamiltonian characteristics}
+% ------------------------------------------------------------
+
+The special form of \eqref{eq:HJ-basic} gives a particularly elegant
+characteristic system.
+
+Let
+\[
+p=Du.
+\]
+Applying the general characteristic equations of
+\cref{sec:first-order-several-variables}, the spatial variables and the
+gradient satisfy
+\begin{equation}
+\label{eq:Hamilton-ODE}
+\boxed{
+\begin{aligned}
+\dot x &= D_pH(x,p),
+\\
+\dot p &= -D_xH(x,p).
+\end{aligned}}
+\end{equation}
+These equations are known as \emph{Hamilton's equations}.
+
+Since the time variable itself may be used as the characteristic parameter,
+the value of $u$ along a characteristic satisfies
+\begin{align}
+\frac{d}{dt}u(t,x(t))
+&=
+u_t+Du\cdot\dot x
+\nonumber
+\\
+&=
+-H(x,p)+p\cdot D_pH(x,p).
+\label{eq:HJ-u-characteristic}
+\end{align}
+
+Thus the Hamilton--Jacobi equation reduces to
+\[
+\boxed{
+\begin{aligned}
+\dot x &= D_pH(x,p),
+\\
+\dot p &= -D_xH(x,p),
+\\
+\dot u &= p\cdot D_pH-H.
+\end{aligned}}
+\]
+
+This decoupling is one of the main reasons that Hamilton--Jacobi equations
+occupy a distinguished position among nonlinear first-order PDE.
+
+% ------------------------------------------------------------
+\Needspace{18\baselineskip}
+\subsection{Variational origin}
+% ------------------------------------------------------------
+
+Hamilton--Jacobi equations arise naturally in the calculus of variations and
+optimal control.
+
+Very roughly, one begins with a functional of the form
+\[
+J(w)
+=
+\int L(w(s),\dot w(s))\,ds,
+\]
+and minimizes $J$ over an admissible class of trajectories. The minimum cost
+associated with a starting point defines a \emph{value function}. Under
+suitable hypotheses, this value function is related to a Hamilton--Jacobi
+equation.
+
+The corresponding variational dynamics can also be expressed through a
+Hamiltonian system of the form
+\[
+\dot x=D_pH,
+\qquad
+\dot p=-D_xH.
+\]
+In classical mechanics, these are the equations governing position and
+momentum.
+
+For the present chapter, the important point is not the full variational
+derivation but the structural connection
+\[
+\boxed{
+\begin{aligned}
+&\text{variational problem}
+\longrightarrow
+\text{Hamiltonian}\\
+&\qquad\longrightarrow
+\text{Hamilton--Jacobi PDE}
+\longrightarrow
+\text{Hamiltonian characteristics}.
+\end{aligned}
+}
+\]
+
+% ------------------------------------------------------------
+\subsection{Toward nonsmooth solutions}
+% ------------------------------------------------------------
+
+Value functions arising from optimization problems are often not smooth.
+They may instead possess only Lipschitz regularity, and ordinary
+pointwise interpretations of
+\[
+u_t+H(x,Du)=0
+\]
+then become inadequate.
+
+Simply enlarging the class of solutions is not enough: generalized solutions
+may fail to be unique unless an additional admissibility principle is imposed.
+
+\begin{remark}[Forward view]
+\label{rem:HJ-forward-view}
+
+Hamilton--Jacobi equations will be studied more systematically in the next
+chapter. There we will return to their variational structure and to formulas
+that remain meaningful beyond the classical characteristic regime.
+
+The present section should therefore be viewed only as the interface between
+the classical method of characteristics and the nonsmooth first-order theory
+that follows.
+\end{remark}

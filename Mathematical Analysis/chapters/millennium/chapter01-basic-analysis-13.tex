@@ -1,0 +1,4903 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch13.jpg},
+  student = {Kei},
+  quote = {Differential operators reveal the local structure of a field; integral formulas recover its global behavior.},
+  mission = {Develop gradient, curl, divergence, integral field formulas, and potential fields as the classical vector form of exterior differentiation and Stokes' principle.},
+  label = {CHAPTER}
+}
+
+\chapter{Elements of Vector Analysis}
+\label{ch:vector-analysis-field-theory}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+For in him we live, and move, and have our being.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Kei},
+  school = {Millennium},
+  role = {Vector Field Analyst},
+  focus = {Scalar and vector fields, gradient, curl, divergence, the Laplacian, classical integral formulas of field theory, and potential fields},
+  advice = {Treat grad, curl, and div not as isolated coordinate formulas but as different manifestations of exterior differentiation; once this structure is visible, both the identities and the integral theorems become natural.},
+  duty = {Translate the differential-form and integration theory of the preceding chapters into the classical language of vector fields and expose the local-to-global structure underlying field theory.},
+  image = {assets/character/Kei.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {LOCAL STRUCTURE OF VECTOR FIELDS},
+  objective = {Develop the differential and integral machinery of vector analysis, interpret its principal operators geometrically and physically, and conclude with the theory of potential fields.},
+  prerequisites = {Multivariable differential calculus, scalar and vector fields, differential forms, exterior differentiation, line and surface integrals, orientation, and the Green--Gauss--Stokes formulas.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Relate scalar and vector fields in $\mathbb{R}^3$ to differential forms, and develop gradient, curl, divergence, the nabla operator, the Laplacian, and their principal differential identities.}
+    \BACheckpoint{02}{Rewrite the fundamental integral formulas in vector notation and use them to interpret gradient, curl, and divergence through work, circulation, flux, and local field behavior.}
+    \BACheckpoint{03}{Develop scalar and vector potentials, path independence, irrotational fields, and the distinction between local differential conditions and global topological obstructions.}
+  },
+  output = {A compact structural theory of vector fields connecting exterior differentiation, classical field operators, global integral identities, and potential theory.}
+}
+
+\section{The Differential Operations of Vector Analysis}
+\label{sec:differential-operations-vector-analysis}
+
+The preceding chapters developed differential forms and their integrals over
+oriented curves and surfaces.  We now return to the classical language of vector
+analysis.  In three-dimensional oriented Euclidean space, scalar fields, vector
+fields, and differential forms are tied together by the Euclidean inner product and
+the volume form.  Under this correspondence, the exterior derivative becomes the
+familiar differential operators
+\[
+  \operatorname{grad},
+  \qquad
+  \operatorname{curl},
+  \qquad
+  \operatorname{div}.
+\]
+This point of view is more than a convenient translation.  It explains why many
+identities of vector calculus have the forms they do and, in particular, why
+\[
+  \operatorname{curl}\operatorname{grad}f=0,
+  \qquad
+  \operatorname{div}\operatorname{curl}\mathbf A=0.
+\]
+Both are manifestations of the single identity
+\[
+  d^2=0
+\]
+for the exterior derivative.
+
+Throughout this section, unless stated otherwise, $D$ denotes a domain in the
+oriented Euclidean space $\mathbb R^3$ equipped with its standard inner product
+and orientation.
+
+
+% ============================================================
+\subsection{Scalar and Vector Fields}
+\label{subsec:scalar-vector-fields}
+
+Field theory studies quantities attached pointwise to a region of space.  In its
+most general form one may attach a tensor to each point, but for the present
+purposes the two fundamental cases are scalar and vector fields.
+
+\begin{definition}[Scalar and vector fields]
+\label{def:scalar-vector-fields}
+Let $D\subseteq\mathbb R^n$.
+
+A \emph{scalar field} on $D$ is a function
+\[
+  f:D\longrightarrow\mathbb R.
+\]
+
+A \emph{vector field} on $D$ is a mapping
+\[
+  \mathbf A:D\longrightarrow\mathbb R^n,
+  \qquad
+  x\longmapsto\mathbf A(x).
+\]
+Equivalently, $\mathbf A(x)$ may be regarded as a vector in the tangent space
+$T_x\mathbb R^n$ attached to the point $x$.
+\end{definition}
+
+Thus a scalar field assigns one number to each point, whereas a vector field
+assigns a directed magnitude.  Temperature and density are typical scalar fields;
+velocity, force, and electric or magnetic intensity are typical vector fields.
+
+A differential $p$-form
+\[
+  x\longmapsto\omega_x
+\]
+may similarly be viewed as a field whose value at $x$ is an alternating
+$p$-linear functional on $T_x\mathbb R^n$.
+
+\begin{remark}[Why three dimensions are special]
+\label{rem:why-three-dimensions-special}
+The exterior derivative exists in every dimension, but the familiar vector
+operators $\operatorname{curl}$ and the three-dimensional cross product depend
+essentially on the special geometry of $\mathbb R^3$.
+
+The theory below therefore distinguishes between two levels:
+
+\begin{itemize}
+  \item the intrinsic operation is the exterior derivative $d$;
+  \item the operators $\operatorname{grad}$, $\operatorname{curl}$, and
+  $\operatorname{div}$ are its classical three-dimensional vector realizations.
+\end{itemize}
+\end{remark}
+
+
+% ============================================================
+\subsection{Vector Fields and Differential Forms in \texorpdfstring{$\mathbb R^3$}{R3}}
+\label{subsec:vector-fields-forms-r3}
+
+Let $\langle\cdot,\cdot\rangle$ denote the Euclidean inner product on
+$\mathbb R^3$.  By the Riesz representation theorem in finite dimensions, every
+linear functional on $\mathbb R^3$ can be represented uniquely by an inner
+product with a vector.  Hence a vector $\mathbf A$ determines a $1$-form by
+\[
+  \xi\longmapsto\langle\mathbf A,\xi\rangle.
+\]
+
+The orientation of $\mathbb R^3$ gives a volume form $dV$.  Consequently a vector
+$\mathbf B$ also determines an alternating bilinear form through the scalar triple
+product.
+
+\begin{definition}[Work and flux forms]
+\label{def:work-flux-forms}
+Let $\mathbf A$ and $\mathbf B$ be vector fields on $D\subseteq\mathbb R^3$.
+
+The \emph{work form} associated with $\mathbf A$ is the $1$-form
+\[
+  \omega_{\mathbf A}^{1}(x)(\xi)
+  :=
+  \langle\mathbf A(x),\xi\rangle.
+\]
+
+The \emph{flux form} associated with $\mathbf B$ is the $2$-form
+\[
+  \omega_{\mathbf B}^{2}(x)(\xi_1,\xi_2)
+  :=
+  dV\bigl(\mathbf B(x),\xi_1,\xi_2\bigr).
+\]
+Equivalently,
+\[
+  \omega_{\mathbf B}^{2}(x)(\xi_1,\xi_2)
+  =
+  \mathbf B(x)\cdot(\xi_1\times\xi_2).
+\]
+\end{definition}
+
+A scalar field can be identified both with a $0$-form and, after multiplication
+by the volume element, with a $3$-form:
+\[
+  \omega_f^0:=f,
+  \qquad
+  \omega_\rho^3:=\rho\,dV.
+\]
+
+Thus in oriented Euclidean three-space we obtain the correspondence
+\[
+  \boxed{
+  \begin{array}{ccl}
+    \text{scalar field }f
+      &\longleftrightarrow&
+    \text{$0$-form }\omega_f^0,
+    \\[1mm]
+    \text{vector field }\mathbf A
+      &\longleftrightarrow&
+    \text{$1$-form }\omega_{\mathbf A}^1,
+    \\[1mm]
+    \text{vector field }\mathbf B
+      &\longleftrightarrow&
+    \text{$2$-form }\omega_{\mathbf B}^2,
+    \\[1mm]
+    \text{scalar field }\rho
+      &\longleftrightarrow&
+    \text{$3$-form }\omega_\rho^3.
+  \end{array}}
+\]
+
+Fix positively oriented Cartesian coordinates $(x_1,x_2,x_3)$ and the associated
+orthonormal basis
+\[
+  \mathbf e_1,\mathbf e_2,\mathbf e_3.
+\]
+If
+\[
+  \mathbf A
+  =
+  A_1\mathbf e_1+A_2\mathbf e_2+A_3\mathbf e_3,
+\]
+then
+\[
+  \boxed{
+  \omega_{\mathbf A}^{1}
+  =
+  A_1\,dx_1+A_2\,dx_2+A_3\,dx_3.
+  }
+\]
+Likewise, if
+\[
+  \mathbf B
+  =
+  B_1\mathbf e_1+B_2\mathbf e_2+B_3\mathbf e_3,
+\]
+then
+\[
+  \boxed{
+  \omega_{\mathbf B}^{2}
+  =
+  B_1\,dx_2\wedge dx_3
+  +
+  B_2\,dx_3\wedge dx_1
+  +
+  B_3\,dx_1\wedge dx_2.
+  }
+\]
+Finally,
+\[
+  dV=dx_1\wedge dx_2\wedge dx_3,
+  \qquad
+  \omega_\rho^3
+  =
+  \rho\,dx_1\wedge dx_2\wedge dx_3.
+\]
+
+The exterior product of forms now reproduces the principal algebraic operations
+on vectors.
+
+\begin{proposition}[Exterior products and vector products]
+\label{prop:wedge-vector-products}
+Let $\mathbf A_1$, $\mathbf A_2$, $\mathbf A$, and $\mathbf B$ be vector fields
+on $D$.  Then
+\[
+  \boxed{
+  \omega_{\mathbf A_1}^{1}\wedge\omega_{\mathbf A_2}^{1}
+  =
+  \omega_{\mathbf A_1\times\mathbf A_2}^{2},
+  }
+\]
+and
+\[
+  \boxed{
+  \omega_{\mathbf A}^{1}\wedge\omega_{\mathbf B}^{2}
+  =
+  (\mathbf A\cdot\mathbf B)\,dV.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  \omega_{\mathbf A_1}^{1}
+  =
+  A_{11}\,dx_1+A_{12}\,dx_2+A_{13}\,dx_3
+\]
+and
+\[
+  \omega_{\mathbf A_2}^{1}
+  =
+  A_{21}\,dx_1+A_{22}\,dx_2+A_{23}\,dx_3.
+\]
+Using antisymmetry of the exterior product gives
+\begin{align*}
+  \omega_{\mathbf A_1}^{1}\wedge\omega_{\mathbf A_2}^{1}
+  &=
+  (A_{12}A_{23}-A_{13}A_{22})\,dx_2\wedge dx_3
+  \\
+  &\quad
+  +(A_{13}A_{21}-A_{11}A_{23})\,dx_3\wedge dx_1
+  \\
+  &\quad
+  +(A_{11}A_{22}-A_{12}A_{21})\,dx_1\wedge dx_2.
+\end{align*}
+These coefficients are precisely the components of
+$\mathbf A_1\times\mathbf A_2$, proving the first identity.
+
+For the second,
+\begin{align*}
+  \omega_{\mathbf A}^{1}\wedge\omega_{\mathbf B}^{2}
+  &=
+  (A_1\,dx_1+A_2\,dx_2+A_3\,dx_3)
+  \\
+  &\qquad\wedge
+  \left(
+    B_1\,dx_2\wedge dx_3
+    +
+    B_2\,dx_3\wedge dx_1
+    +
+    B_3\,dx_1\wedge dx_2
+  \right)
+  \\
+  &=
+  (A_1B_1+A_2B_2+A_3B_3)
+  \,dx_1\wedge dx_2\wedge dx_3
+  \\
+  &=
+  (\mathbf A\cdot\mathbf B)\,dV.
+\end{align*}
+\end{proof}
+
+\begin{observation}[The algebraic dictionary]
+\label{obs:vector-form-algebraic-dictionary}
+In oriented Euclidean three-space,
+\[
+  \mathbf A_1\times\mathbf A_2
+  \quad\longleftrightarrow\quad
+  \omega_{\mathbf A_1}^1\wedge\omega_{\mathbf A_2}^1,
+\]
+whereas
+\[
+  \mathbf A\cdot\mathbf B
+  \quad\longleftrightarrow\quad
+  \omega_{\mathbf A}^1\wedge\omega_{\mathbf B}^2.
+\]
+This dictionary will allow differential identities of vector analysis to be
+obtained from the product rule for the exterior derivative instead of by long
+coordinate calculations.
+\end{observation}
+
+
+% ============================================================
+\subsection{Gradient, Curl, Divergence, and the Nabla Operator}
+\label{subsec:grad-curl-div-nabla}
+
+We now transport the exterior derivative through the correspondence above.
+
+\begin{definition}[Gradient, curl, and divergence]
+\label{def:grad-curl-div}
+Let $f$ be a differentiable scalar field and let $\mathbf A$ and $\mathbf B$ be
+differentiable vector fields on $D\subseteq\mathbb R^3$.
+
+The \emph{gradient} of $f$, the \emph{curl} of $\mathbf A$, and the
+\emph{divergence} of $\mathbf B$ are defined by
+\[
+  \boxed{
+  d\omega_f^0
+  :=
+  \omega_{\operatorname{grad}f}^{1},
+  }
+\]
+\[
+  \boxed{
+  d\omega_{\mathbf A}^{1}
+  :=
+  \omega_{\operatorname{curl}\mathbf A}^{2},
+  }
+\]
+and
+\[
+  \boxed{
+  d\omega_{\mathbf B}^{2}
+  :=
+  \omega_{\operatorname{div}\mathbf B}^{3}.
+  }
+\]
+\end{definition}
+
+The three classical operators are therefore not introduced independently.
+They are the images of the same operation
+\[
+  d
+\]
+acting on forms of different degrees:
+\[
+  \boxed{
+  \Omega^0(D)
+  \xrightarrow{\ d\ }
+  \Omega^1(D)
+  \xrightarrow{\ d\ }
+  \Omega^2(D)
+  \xrightarrow{\ d\ }
+  \Omega^3(D).
+  }
+\]
+
+Under the scalar/vector-field identifications this becomes schematically
+\[
+  f
+  \xmapsto{\ d\ }
+  \operatorname{grad}f,
+  \qquad
+  \mathbf A
+  \xmapsto{\ d\ }
+  \operatorname{curl}\mathbf A,
+  \qquad
+  \mathbf B
+  \xmapsto{\ d\ }
+  \operatorname{div}\mathbf B.
+\]
+
+We next recover the familiar coordinate expressions.
+
+\begin{proposition}[Gradient in Cartesian coordinates]
+\label{prop:gradient-cartesian}
+Let
+\[
+  f=f(x_1,x_2,x_3).
+\]
+Then
+\[
+  \boxed{
+  \operatorname{grad}f
+  =
+  \frac{\partial f}{\partial x_1}\mathbf e_1
+  +
+  \frac{\partial f}{\partial x_2}\mathbf e_2
+  +
+  \frac{\partial f}{\partial x_3}\mathbf e_3.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  \omega_f^0=f,
+\]
+we have
+\[
+  d\omega_f^0
+  =
+  df
+  =
+  \frac{\partial f}{\partial x_1}\,dx_1
+  +
+  \frac{\partial f}{\partial x_2}\,dx_2
+  +
+  \frac{\partial f}{\partial x_3}\,dx_3.
+\]
+Comparing with
+\[
+  \omega_{\mathbf A}^1
+  =
+  A_1\,dx_1+A_2\,dx_2+A_3\,dx_3
+\]
+gives the stated formula.
+\end{proof}
+
+\begin{proposition}[Curl in Cartesian coordinates]
+\label{prop:curl-cartesian}
+For
+\[
+  \mathbf A
+  =
+  A_1\mathbf e_1+A_2\mathbf e_2+A_3\mathbf e_3,
+\]
+one has
+\[
+  \boxed{
+  \begin{aligned}
+  \operatorname{curl}\mathbf A
+  &=
+  \left(
+    \frac{\partial A_3}{\partial x_2}
+    -
+    \frac{\partial A_2}{\partial x_3}
+  \right)\mathbf e_1
+  \\
+  &\quad+
+  \left(
+    \frac{\partial A_1}{\partial x_3}
+    -
+    \frac{\partial A_3}{\partial x_1}
+  \right)\mathbf e_2
+  \\
+  &\quad+
+  \left(
+    \frac{\partial A_2}{\partial x_1}
+    -
+    \frac{\partial A_1}{\partial x_2}
+  \right)\mathbf e_3.
+  \end{aligned}}
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  \omega_{\mathbf A}^{1}
+  =
+  A_1\,dx_1+A_2\,dx_2+A_3\,dx_3,
+\]
+we obtain
+\begin{align*}
+  d\omega_{\mathbf A}^{1}
+  &=
+  dA_1\wedge dx_1
+  +
+  dA_2\wedge dx_2
+  +
+  dA_3\wedge dx_3
+  \\
+  &=
+  \left(
+    \frac{\partial A_3}{\partial x_2}
+    -
+    \frac{\partial A_2}{\partial x_3}
+  \right)dx_2\wedge dx_3
+  \\
+  &\quad+
+  \left(
+    \frac{\partial A_1}{\partial x_3}
+    -
+    \frac{\partial A_3}{\partial x_1}
+  \right)dx_3\wedge dx_1
+  \\
+  &\quad+
+  \left(
+    \frac{\partial A_2}{\partial x_1}
+    -
+    \frac{\partial A_1}{\partial x_2}
+  \right)dx_1\wedge dx_2.
+\end{align*}
+Comparison with the coordinate representation of a flux form gives the desired
+vector field.
+\end{proof}
+
+As a mnemonic, the formula is often written formally as
+\[
+  \operatorname{curl}\mathbf A
+  =
+  \begin{vmatrix}
+    \mathbf e_1 & \mathbf e_2 & \mathbf e_3 \\
+    \dfrac{\partial}{\partial x_1}
+      & \dfrac{\partial}{\partial x_2}
+      & \dfrac{\partial}{\partial x_3}
+      \\
+    A_1 & A_2 & A_3
+  \end{vmatrix}.
+\]
+The determinant here is symbolic: its second row consists of differential
+operators rather than numerical entries.
+
+\begin{proposition}[Divergence in Cartesian coordinates]
+\label{prop:divergence-cartesian}
+For
+\[
+  \mathbf B
+  =
+  B_1\mathbf e_1+B_2\mathbf e_2+B_3\mathbf e_3,
+\]
+one has
+\[
+  \boxed{
+  \operatorname{div}\mathbf B
+  =
+  \frac{\partial B_1}{\partial x_1}
+  +
+  \frac{\partial B_2}{\partial x_2}
+  +
+  \frac{\partial B_3}{\partial x_3}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Using
+\[
+  \omega_{\mathbf B}^{2}
+  =
+  B_1\,dx_2\wedge dx_3
+  +
+  B_2\,dx_3\wedge dx_1
+  +
+  B_3\,dx_1\wedge dx_2,
+\]
+we obtain
+\[
+  d\omega_{\mathbf B}^{2}
+  =
+  \left(
+    \frac{\partial B_1}{\partial x_1}
+    +
+    \frac{\partial B_2}{\partial x_2}
+    +
+    \frac{\partial B_3}{\partial x_3}
+  \right)
+  dx_1\wedge dx_2\wedge dx_3.
+\]
+The coefficient of the volume form is therefore
+$\operatorname{div}\mathbf B$.
+\end{proof}
+
+Thus the three operators have different input and output types:
+\[
+  \operatorname{grad}:
+  \{\text{scalar fields}\}
+  \longrightarrow
+  \{\text{vector fields}\},
+\]
+\[
+  \operatorname{curl}:
+  \{\text{vector fields}\}
+  \longrightarrow
+  \{\text{vector fields}\},
+\]
+and
+\[
+  \operatorname{div}:
+  \{\text{vector fields}\}
+  \longrightarrow
+  \{\text{scalar fields}\}.
+\]
+
+\begin{definition}[The nabla operator]
+\label{def:nabla-operator}
+In Cartesian coordinates define the symbolic differential operator
+\[
+  \boxed{
+  \nabla
+  :=
+  \mathbf e_1\frac{\partial}{\partial x_1}
+  +
+  \mathbf e_2\frac{\partial}{\partial x_2}
+  +
+  \mathbf e_3\frac{\partial}{\partial x_3}.
+  }
+\]
+It is called the \emph{nabla operator} or \emph{Hamilton operator}.
+\end{definition}
+
+With this notation,
+\[
+  \boxed{
+  \operatorname{grad}f=\nabla f,
+  \qquad
+  \operatorname{curl}\mathbf A=\nabla\times\mathbf A,
+  \qquad
+  \operatorname{div}\mathbf A=\nabla\cdot\mathbf A.
+  }
+\]
+
+\begin{remark}[Nabla is an operator, not an ordinary vector]
+\label{rem:nabla-is-operator}
+The notation makes $\nabla$ look like a vector, and many useful formal
+manipulations imitate vector algebra.  Nevertheless its entries are differential
+operators.
+
+For example,
+\[
+  \phi\nabla
+\]
+means the differential operator obtained by multiplying $\nabla$ on the left by
+the scalar field $\phi$, whereas
+\[
+  \nabla\phi
+\]
+means the gradient of $\phi$.  These are different objects.
+
+As with the one-dimensional operator
+\[
+  D=\frac{d}{dx},
+\]
+the operator acts on what lies to its right.
+\end{remark}
+
+
+\begin{example}[Maxwell's equations]
+\label{ex:maxwell-vector-operators}
+The differential operators of vector analysis occur naturally in the equations
+of electromagnetism.  In vacuum one may write
+\[
+  \nabla\cdot\mathbf E
+  =
+  \frac{\rho}{\varepsilon_0},
+  \qquad
+  \nabla\cdot\mathbf B
+  =
+  0,
+\]
+and
+\[
+  \nabla\times\mathbf E
+  =
+  -\frac{\partial\mathbf B}{\partial t},
+  \qquad
+  \nabla\times\mathbf B
+  =
+  \frac{\mathbf j}{\varepsilon_0c^2}
+  +
+  \frac{1}{c^2}
+  \frac{\partial\mathbf E}{\partial t}.
+\]
+Here $\rho$ denotes charge density, $\mathbf j$ current density,
+$\mathbf E$ the electric field, and $\mathbf B$ the magnetic field.
+
+This example is not used to develop electromagnetic theory here; it illustrates
+that divergence and curl are precisely the differential operations naturally
+appearing in field equations.
+\end{example}
+
+
+% ============================================================
+\subsection{Differential Identities and the Laplacian}
+\label{subsec:vector-differential-identities}
+
+The relation between vector fields and differential forms turns the graded
+Leibniz rule
+\[
+  d(\alpha\wedge\beta)
+  =
+  d\alpha\wedge\beta
+  +
+  (-1)^{\deg\alpha}\alpha\wedge d\beta
+\]
+into familiar product identities of vector analysis.
+
+\begin{proposition}[Basic product formulas]
+\label{prop:basic-vector-product-formulas}
+Let $f$ be a differentiable scalar field and let $\mathbf A,\mathbf B$ be
+differentiable vector fields.  Then
+\[
+  \boxed{
+  \operatorname{curl}(f\mathbf A)
+  =
+  f\,\operatorname{curl}\mathbf A
+  +
+  \operatorname{grad}f\times\mathbf A,
+  }
+\]
+\[
+  \boxed{
+  \operatorname{div}(f\mathbf A)
+  =
+  \mathbf A\cdot\operatorname{grad}f
+  +
+  f\,\operatorname{div}\mathbf A,
+  }
+\]
+and
+\[
+  \boxed{
+  \operatorname{div}(\mathbf A\times\mathbf B)
+  =
+  \mathbf B\cdot\operatorname{curl}\mathbf A
+  -
+  \mathbf A\cdot\operatorname{curl}\mathbf B.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+We prove the third identity; the others follow from the same mechanism.
+
+By \cref{prop:wedge-vector-products},
+\[
+  \omega_{\mathbf A\times\mathbf B}^{2}
+  =
+  \omega_{\mathbf A}^{1}\wedge\omega_{\mathbf B}^{1}.
+\]
+Therefore
+\begin{align*}
+  \omega_{\operatorname{div}(\mathbf A\times\mathbf B)}^{3}
+  &=
+  d\omega_{\mathbf A\times\mathbf B}^{2}
+  \\
+  &=
+  d\left(
+    \omega_{\mathbf A}^{1}\wedge\omega_{\mathbf B}^{1}
+  \right)
+  \\
+  &=
+  d\omega_{\mathbf A}^{1}\wedge\omega_{\mathbf B}^{1}
+  -
+  \omega_{\mathbf A}^{1}\wedge d\omega_{\mathbf B}^{1}
+  \\
+  &=
+  \omega_{\operatorname{curl}\mathbf A}^{2}
+  \wedge\omega_{\mathbf B}^{1}
+  -
+  \omega_{\mathbf A}^{1}
+  \wedge
+  \omega_{\operatorname{curl}\mathbf B}^{2}
+  \\
+  &=
+  \left(
+    \mathbf B\cdot\operatorname{curl}\mathbf A
+    -
+    \mathbf A\cdot\operatorname{curl}\mathbf B
+  \right)dV.
+\end{align*}
+Equality of the coefficients of $dV$ proves the result.
+\end{proof}
+
+In nabla notation these formulas become
+\[
+  \nabla\times(f\mathbf A)
+  =
+  f(\nabla\times\mathbf A)
+  +
+  (\nabla f)\times\mathbf A,
+\]
+\[
+  \nabla\cdot(f\mathbf A)
+  =
+  (\nabla f)\cdot\mathbf A
+  +
+  f(\nabla\cdot\mathbf A),
+\]
+and
+\[
+  \nabla\cdot(\mathbf A\times\mathbf B)
+  =
+  \mathbf B\cdot(\nabla\times\mathbf A)
+  -
+  \mathbf A\cdot(\nabla\times\mathbf B).
+\]
+
+The next identities are even more fundamental.
+
+\begin{theorem}[The identities generated by \texorpdfstring{$d^2=0$}{d2=0}]
+\label{thm:d2-vector-identities}
+If $f\in C^2(D)$ and $\mathbf A\in C^2(D,\mathbb R^3)$, then
+\[
+  \boxed{
+  \operatorname{curl}\operatorname{grad}f=0,
+  }
+\]
+and
+\[
+  \boxed{
+  \operatorname{div}\operatorname{curl}\mathbf A=0.
+  }
+\]
+Equivalently,
+\[
+  \boxed{
+  \nabla\times(\nabla f)=0,
+  \qquad
+  \nabla\cdot(\nabla\times\mathbf A)=0.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+By definition,
+\[
+  \omega_{\operatorname{grad}f}^{1}
+  =
+  d\omega_f^0.
+\]
+Hence
+\[
+  \omega_{\operatorname{curl}\operatorname{grad}f}^{2}
+  =
+  d\omega_{\operatorname{grad}f}^{1}
+  =
+  d(d\omega_f^0)
+  =
+  d^2\omega_f^0
+  =
+  0.
+\]
+Thus
+\[
+  \operatorname{curl}\operatorname{grad}f=0.
+\]
+
+Likewise,
+\[
+  \omega_{\operatorname{curl}\mathbf A}^{2}
+  =
+  d\omega_{\mathbf A}^{1},
+\]
+so
+\[
+  \omega_{\operatorname{div}\operatorname{curl}\mathbf A}^{3}
+  =
+  d\omega_{\operatorname{curl}\mathbf A}^{2}
+  =
+  d(d\omega_{\mathbf A}^{1})
+  =
+  0.
+\]
+Therefore
+\[
+  \operatorname{div}\operatorname{curl}\mathbf A=0.
+\]
+\end{proof}
+
+\begin{observation}[One identity behind two vector formulas]
+\label{obs:d2-unifies-vector-identities}
+A direct coordinate verification of
+\[
+  \nabla\times\nabla f=0
+\]
+uses equality of mixed second derivatives.  The same is true for
+\[
+  \nabla\cdot(\nabla\times\mathbf A)=0.
+\]
+The language of differential forms shows that the two computations are not
+independent accidents:
+\[
+  \boxed{d^2=0}
+\]
+is the common structural reason for both.
+\end{observation}
+
+
+\begin{definition}[The Laplace operator]
+\label{def:laplace-operator-vector-analysis}
+The second-order differential operator
+\[
+  \boxed{
+  \Delta f
+  :=
+  \operatorname{div}\operatorname{grad}f
+  =
+  \nabla\cdot\nabla f
+  }
+\]
+is called the \emph{Laplace operator} or \emph{Laplacian}.
+\end{definition}
+
+In Cartesian coordinates,
+\[
+  \boxed{
+  \Delta f
+  =
+  \frac{\partial^2f}{\partial x_1^2}
+  +
+  \frac{\partial^2f}{\partial x_2^2}
+  +
+  \frac{\partial^2f}{\partial x_3^2}.
+  }
+\]
+Symbolically one therefore writes
+\[
+  \boxed{\Delta=\nabla^2.}
+\]
+
+For a vector field
+\[
+  \mathbf A
+  =
+  A_1\mathbf e_1+A_2\mathbf e_2+A_3\mathbf e_3,
+\]
+its Cartesian vector Laplacian is defined componentwise:
+\[
+  \Delta\mathbf A
+  :=
+  (\Delta A_1)\mathbf e_1
+  +
+  (\Delta A_2)\mathbf e_2
+  +
+  (\Delta A_3)\mathbf e_3.
+\]
+
+The remaining natural second-order combinations are
+\[
+  \operatorname{grad}\operatorname{div}\mathbf A,
+  \qquad
+  \operatorname{curl}\operatorname{curl}\mathbf A,
+  \qquad
+  \operatorname{div}\operatorname{grad}f.
+\]
+
+\begin{proposition}[Curl--curl identity]
+\label{prop:curl-curl-identity}
+For a $C^2$ vector field $\mathbf A$ in Cartesian coordinates,
+\[
+  \boxed{
+  \operatorname{curl}\operatorname{curl}\mathbf A
+  =
+  \operatorname{grad}\operatorname{div}\mathbf A
+  -
+  \Delta\mathbf A.
+  }
+\]
+Equivalently,
+\[
+  \boxed{
+  \nabla\times(\nabla\times\mathbf A)
+  =
+  \nabla(\nabla\cdot\mathbf A)
+  -
+  \Delta\mathbf A.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  \mathbf A=(A_1,A_2,A_3).
+\]
+The first component of the left-hand side is
+\begin{align*}
+  \bigl[
+    \nabla\times(\nabla\times\mathbf A)
+  \bigr]_1
+  &=
+  \frac{\partial}{\partial x_2}
+  \left(
+    \frac{\partial A_2}{\partial x_1}
+    -
+    \frac{\partial A_1}{\partial x_2}
+  \right)
+  \\
+  &\quad-
+  \frac{\partial}{\partial x_3}
+  \left(
+    \frac{\partial A_1}{\partial x_3}
+    -
+    \frac{\partial A_3}{\partial x_1}
+  \right)
+  \\
+  &=
+  \frac{\partial}{\partial x_1}
+  \left(
+    \frac{\partial A_2}{\partial x_2}
+    +
+    \frac{\partial A_3}{\partial x_3}
+  \right)
+  -
+  \frac{\partial^2A_1}{\partial x_2^2}
+  -
+  \frac{\partial^2A_1}{\partial x_3^2}
+  \\
+  &=
+  \frac{\partial}{\partial x_1}
+  (\nabla\cdot\mathbf A)
+  -
+  \Delta A_1.
+\end{align*}
+The other two components follow cyclically.
+\end{proof}
+
+\begin{remark}[A first glimpse toward PDE]
+\label{rem:laplacian-toward-pde}
+The Laplacian will later become one of the principal operators in partial
+differential equations.  Harmonic functions satisfy
+\[
+  \Delta f=0,
+\]
+while Poisson's equation has the form
+\[
+  \Delta f=g.
+\]
+The appearance of $\Delta$ here is therefore not merely an exercise in symbolic
+vector manipulation: it is one of the first places where classical vector analysis
+connects directly with the structure of elliptic PDE.
+\end{remark}
+
+
+% ============================================================
+\subsection{Orthogonal Curvilinear Coordinates}
+\label{subsec:orthogonal-curvilinear-coordinates}
+
+Cartesian coordinates are particularly simple because their coordinate basis is
+fixed and orthonormal.  In applications, however, the geometry of a problem often
+suggests cylindrical, spherical, or more general curvilinear coordinates.
+
+A sphere, for instance, is awkwardly described by
+\[
+  x^2+y^2+z^2=R^2
+\]
+in Cartesian coordinates but simply by
+\[
+  r=R
+\]
+in spherical coordinates.  It is therefore useful to know how the differential
+operators of vector analysis appear in non-Cartesian systems.
+
+We restrict attention to \emph{orthogonal curvilinear coordinates}, which already
+cover the most important coordinate systems used in analysis and mathematical
+physics.
+
+\begin{definition}[Orthogonal curvilinear coordinates]
+\label{def:orthogonal-curvilinear-coordinates}
+Let
+\[
+  \Phi:
+  D_q\subseteq\mathbb R^3
+  \longrightarrow
+  D\subseteq\mathbb R^3
+\]
+be a diffeomorphism,
+\[
+  \mathbf x
+  =
+  \Phi(q_1,q_2,q_3).
+\]
+The coordinates $(q_1,q_2,q_3)$ are called \emph{orthogonal curvilinear
+coordinates} if the coordinate tangent vectors
+\[
+  \frac{\partial\Phi}{\partial q_1},
+  \qquad
+  \frac{\partial\Phi}{\partial q_2},
+  \qquad
+  \frac{\partial\Phi}{\partial q_3}
+\]
+are pairwise orthogonal.
+\end{definition}
+
+Define the \emph{Lamé coefficients}, or scale factors,
+\[
+  \boxed{
+  h_i
+  :=
+  \left|
+    \frac{\partial\Phi}{\partial q_i}
+  \right|,
+  \qquad
+  i=1,2,3.
+  }
+\]
+The corresponding unit vectors are
+\[
+  \mathbf e_i
+  :=
+  \frac{1}{h_i}
+  \frac{\partial\Phi}{\partial q_i}.
+\]
+Thus
+\[
+  \left\{
+    \mathbf e_1,\mathbf e_2,\mathbf e_3
+  \right\}
+\]
+is an orthonormal frame adapted to the coordinate directions.
+
+The Euclidean metric becomes
+\[
+  \boxed{
+  ds^2
+  =
+  h_1^2\,dq_1^2
+  +
+  h_2^2\,dq_2^2
+  +
+  h_3^2\,dq_3^2.
+  }
+\]
+
+\begin{remark}[Constant components need not define a constant field]
+\label{rem:curvilinear-components-not-constant-field}
+In Cartesian coordinates the basis vectors are fixed.  In curvilinear coordinates
+the adapted unit vectors usually vary from point to point.
+
+For example, in polar coordinates on the plane,
+\[
+  \mathbf A=\mathbf e_r
+\]
+has constant coordinate components $(1,0)$, but the direction of $\mathbf e_r$
+changes with position.  Thus $\mathbf A$ is not a constant vector field.
+
+This distinction is essential when differentiating vector fields in curvilinear
+coordinates.
+\end{remark}
+
+Because the coordinate frame is orthogonal, the volume element is
+\[
+  \boxed{
+  dV
+  =
+  h_1h_2h_3
+  \,dq_1\wedge dq_2\wedge dq_3.
+  }
+\]
+
+Suppose
+\[
+  \mathbf A
+  =
+  A_1\mathbf e_1
+  +
+  A_2\mathbf e_2
+  +
+  A_3\mathbf e_3.
+\]
+Since
+\[
+  dq_i(\mathbf e_j)
+  =
+  \frac{\delta_{ij}}{h_i},
+\]
+the associated work form is
+\[
+  \boxed{
+  \omega_{\mathbf A}^{1}
+  =
+  h_1A_1\,dq_1
+  +
+  h_2A_2\,dq_2
+  +
+  h_3A_3\,dq_3.
+  }
+\]
+
+Similarly, for
+\[
+  \mathbf B
+  =
+  B_1\mathbf e_1
+  +
+  B_2\mathbf e_2
+  +
+  B_3\mathbf e_3,
+\]
+the flux form is
+\[
+  \boxed{
+  \omega_{\mathbf B}^{2}
+  =
+  h_2h_3B_1\,dq_2\wedge dq_3
+  +
+  h_3h_1B_2\,dq_3\wedge dq_1
+  +
+  h_1h_2B_3\,dq_1\wedge dq_2.
+  }
+\]
+
+These three formulas,
+\[
+  \omega_{\mathbf A}^{1},
+  \qquad
+  \omega_{\mathbf B}^{2},
+  \qquad
+  dV,
+\]
+contain essentially all the information needed to derive the classical vector
+operators in orthogonal curvilinear coordinates.
+
+
+% ------------------------------------------------------------
+\subsubsection{Gradient}
+
+Let
+\[
+  \operatorname{grad}f
+  =
+  G_1\mathbf e_1+G_2\mathbf e_2+G_3\mathbf e_3.
+\]
+Since
+\[
+  d f
+  =
+  \frac{\partial f}{\partial q_1}\,dq_1
+  +
+  \frac{\partial f}{\partial q_2}\,dq_2
+  +
+  \frac{\partial f}{\partial q_3}\,dq_3
+\]
+and
+\[
+  d f
+  =
+  \omega_{\operatorname{grad}f}^{1},
+\]
+comparison with the work-form formula gives
+\[
+  h_iG_i
+  =
+  \frac{\partial f}{\partial q_i}.
+\]
+Hence
+
+\begin{proposition}[Gradient in orthogonal coordinates]
+\label{prop:gradient-orthogonal-coordinates}
+In an orthogonal coordinate system with scale factors $h_1,h_2,h_3$,
+\[
+  \boxed{
+  \operatorname{grad}f
+  =
+  \frac{1}{h_1}
+  \frac{\partial f}{\partial q_1}\mathbf e_1
+  +
+  \frac{1}{h_2}
+  \frac{\partial f}{\partial q_2}\mathbf e_2
+  +
+  \frac{1}{h_3}
+  \frac{\partial f}{\partial q_3}\mathbf e_3.
+  }
+\]
+\end{proposition}
+
+
+% ------------------------------------------------------------
+\subsubsection{Divergence}
+
+Let
+\[
+  \mathbf A
+  =
+  A_1\mathbf e_1+A_2\mathbf e_2+A_3\mathbf e_3.
+\]
+Using the flux form,
+\begin{align*}
+  d\omega_{\mathbf A}^{2}
+  &=
+  d\left(
+    h_2h_3A_1\,dq_2\wedge dq_3
+    +
+    h_3h_1A_2\,dq_3\wedge dq_1
+  \right.
+  \\
+  &\qquad\left.
+    +
+    h_1h_2A_3\,dq_1\wedge dq_2
+  \right)
+  \\
+  &=
+  \left[
+    \frac{\partial(h_2h_3A_1)}{\partial q_1}
+    +
+    \frac{\partial(h_3h_1A_2)}{\partial q_2}
+    +
+    \frac{\partial(h_1h_2A_3)}{\partial q_3}
+  \right]
+  dq_1\wedge dq_2\wedge dq_3.
+\end{align*}
+Comparison with
+\[
+  \omega_{\operatorname{div}\mathbf A}^{3}
+  =
+  (\operatorname{div}\mathbf A)
+  h_1h_2h_3
+  \,dq_1\wedge dq_2\wedge dq_3
+\]
+gives the divergence formula.
+
+\begin{proposition}[Divergence in orthogonal coordinates]
+\label{prop:divergence-orthogonal-coordinates}
+One has
+\[
+  \boxed{
+  \operatorname{div}\mathbf A
+  =
+  \frac{1}{h_1h_2h_3}
+  \left[
+    \frac{\partial(h_2h_3A_1)}{\partial q_1}
+    +
+    \frac{\partial(h_3h_1A_2)}{\partial q_2}
+    +
+    \frac{\partial(h_1h_2A_3)}{\partial q_3}
+  \right].
+  }
+\]
+\end{proposition}
+
+
+% ------------------------------------------------------------
+\subsubsection{Curl}
+
+Starting from
+\[
+  \omega_{\mathbf A}^{1}
+  =
+  h_1A_1\,dq_1
+  +
+  h_2A_2\,dq_2
+  +
+  h_3A_3\,dq_3,
+\]
+we obtain
+\begin{align*}
+  d\omega_{\mathbf A}^{1}
+  &=
+  \left[
+    \frac{\partial(h_3A_3)}{\partial q_2}
+    -
+    \frac{\partial(h_2A_2)}{\partial q_3}
+  \right]
+  dq_2\wedge dq_3
+  \\
+  &\quad+
+  \left[
+    \frac{\partial(h_1A_1)}{\partial q_3}
+    -
+    \frac{\partial(h_3A_3)}{\partial q_1}
+  \right]
+  dq_3\wedge dq_1
+  \\
+  &\quad+
+  \left[
+    \frac{\partial(h_2A_2)}{\partial q_1}
+    -
+    \frac{\partial(h_1A_1)}{\partial q_2}
+  \right]
+  dq_1\wedge dq_2.
+\end{align*}
+Comparison with the corresponding flux form yields the following formula.
+
+\begin{proposition}[Curl in orthogonal coordinates]
+\label{prop:curl-orthogonal-coordinates}
+For
+\[
+  \mathbf A
+  =
+  A_1\mathbf e_1+A_2\mathbf e_2+A_3\mathbf e_3,
+\]
+\[
+  \boxed{
+  \begin{aligned}
+  \operatorname{curl}\mathbf A
+  &=
+  \frac{1}{h_2h_3}
+  \left[
+    \frac{\partial(h_3A_3)}{\partial q_2}
+    -
+    \frac{\partial(h_2A_2)}{\partial q_3}
+  \right]\mathbf e_1
+  \\
+  &\quad+
+  \frac{1}{h_3h_1}
+  \left[
+    \frac{\partial(h_1A_1)}{\partial q_3}
+    -
+    \frac{\partial(h_3A_3)}{\partial q_1}
+  \right]\mathbf e_2
+  \\
+  &\quad+
+  \frac{1}{h_1h_2}
+  \left[
+    \frac{\partial(h_2A_2)}{\partial q_1}
+    -
+    \frac{\partial(h_1A_1)}{\partial q_2}
+  \right]\mathbf e_3.
+  \end{aligned}}
+\]
+Equivalently,
+\[
+  \boxed{
+  \operatorname{curl}\mathbf A
+  =
+  \frac{1}{h_1h_2h_3}
+  \begin{vmatrix}
+    h_1\mathbf e_1 & h_2\mathbf e_2 & h_3\mathbf e_3
+    \\
+    \dfrac{\partial}{\partial q_1}
+      & \dfrac{\partial}{\partial q_2}
+      & \dfrac{\partial}{\partial q_3}
+    \\
+    h_1A_1 & h_2A_2 & h_3A_3
+  \end{vmatrix}.
+  }
+\]
+\end{proposition}
+
+
+% ------------------------------------------------------------
+\subsubsection{The Laplacian}
+
+Combining the formulas for gradient and divergence gives the scalar Laplacian.
+
+\begin{proposition}[Laplacian in orthogonal coordinates]
+\label{prop:laplacian-orthogonal-coordinates}
+For a $C^2$ scalar field $f$,
+\[
+  \boxed{
+  \begin{aligned}
+  \Delta f
+  &=
+  \frac{1}{h_1h_2h_3}
+  \Bigg[
+    \frac{\partial}{\partial q_1}
+    \left(
+      \frac{h_2h_3}{h_1}
+      \frac{\partial f}{\partial q_1}
+    \right)
+    \\
+    &\qquad\qquad+
+    \frac{\partial}{\partial q_2}
+    \left(
+      \frac{h_3h_1}{h_2}
+      \frac{\partial f}{\partial q_2}
+    \right)
+    \\
+    &\qquad\qquad+
+    \frac{\partial}{\partial q_3}
+    \left(
+      \frac{h_1h_2}{h_3}
+      \frac{\partial f}{\partial q_3}
+    \right)
+  \Bigg].
+  \end{aligned}}
+\]
+\end{proposition}
+
+\begin{observation}[Why the scale factors are enough]
+\label{obs:scale-factors-enough}
+For an orthogonal coordinate system, once
+\[
+  h_1,\qquad h_2,\qquad h_3
+\]
+are known, the formulas for
+\[
+  \operatorname{grad},
+  \qquad
+  \operatorname{curl},
+  \qquad
+  \operatorname{div},
+  \qquad
+  \Delta
+\]
+follow mechanically.
+
+Thus one need not memorize separate collections of formulas for every coordinate
+system.  The Lamé coefficients provide the common generating rule.
+\end{observation}
+
+
+% ============================================================
+\subsubsection{Cylindrical Coordinates}
+\label{subsubsec:cylindrical-vector-operators}
+
+We use cylindrical coordinates
+\[
+  x=r\cos\varphi,
+  \qquad
+  y=r\sin\varphi,
+  \qquad
+  z=z.
+\]
+The metric is
+\[
+  ds^2
+  =
+  dr^2+r^2\,d\varphi^2+dz^2,
+\]
+so
+\[
+  h_r=1,
+  \qquad
+  h_\varphi=r,
+  \qquad
+  h_z=1.
+\]
+
+For
+\[
+  \mathbf A
+  =
+  A_r\mathbf e_r
+  +
+  A_\varphi\mathbf e_\varphi
+  +
+  A_z\mathbf e_z,
+\]
+the gradient is
+\[
+  \boxed{
+  \nabla f
+  =
+  \frac{\partial f}{\partial r}\mathbf e_r
+  +
+  \frac{1}{r}
+  \frac{\partial f}{\partial\varphi}\mathbf e_\varphi
+  +
+  \frac{\partial f}{\partial z}\mathbf e_z.
+  }
+\]
+
+The divergence is
+\[
+  \boxed{
+  \nabla\cdot\mathbf A
+  =
+  \frac{1}{r}
+  \frac{\partial(rA_r)}{\partial r}
+  +
+  \frac{1}{r}
+  \frac{\partial A_\varphi}{\partial\varphi}
+  +
+  \frac{\partial A_z}{\partial z}.
+  }
+\]
+
+The curl is
+\[
+  \boxed{
+  \begin{aligned}
+  \nabla\times\mathbf A
+  &=
+  \left(
+    \frac{1}{r}
+    \frac{\partial A_z}{\partial\varphi}
+    -
+    \frac{\partial A_\varphi}{\partial z}
+  \right)\mathbf e_r
+  \\
+  &\quad+
+  \left(
+    \frac{\partial A_r}{\partial z}
+    -
+    \frac{\partial A_z}{\partial r}
+  \right)\mathbf e_\varphi
+  \\
+  &\quad+
+  \frac{1}{r}
+  \left[
+    \frac{\partial(rA_\varphi)}{\partial r}
+    -
+    \frac{\partial A_r}{\partial\varphi}
+  \right]\mathbf e_z.
+  \end{aligned}}
+\]
+
+Finally,
+\[
+  \boxed{
+  \Delta f
+  =
+  \frac{1}{r}
+  \frac{\partial}{\partial r}
+  \left(
+    r\frac{\partial f}{\partial r}
+  \right)
+  +
+  \frac{1}{r^2}
+  \frac{\partial^2f}{\partial\varphi^2}
+  +
+  \frac{\partial^2f}{\partial z^2}.
+  }
+\]
+
+
+% ============================================================
+\subsubsection{Spherical Coordinates}
+\label{subsubsec:spherical-vector-operators}
+
+We adopt the standard modern convention
+\[
+  x=r\sin\theta\cos\varphi,
+  \qquad
+  y=r\sin\theta\sin\varphi,
+  \qquad
+  z=r\cos\theta,
+\]
+where
+\[
+  r>0,
+  \qquad
+  0<\theta<\pi,
+  \qquad
+  0<\varphi<2\pi.
+\]
+Here $\theta$ is the polar angle and $\varphi$ the azimuthal angle.
+
+The Euclidean metric becomes
+\[
+  ds^2
+  =
+  dr^2+r^2\,d\theta^2+r^2\sin^2\theta\,d\varphi^2,
+\]
+so
+\[
+  h_r=1,
+  \qquad
+  h_\theta=r,
+  \qquad
+  h_\varphi=r\sin\theta.
+\]
+
+Consequently,
+\[
+  \boxed{
+  \nabla f
+  =
+  \frac{\partial f}{\partial r}\mathbf e_r
+  +
+  \frac{1}{r}
+  \frac{\partial f}{\partial\theta}\mathbf e_\theta
+  +
+  \frac{1}{r\sin\theta}
+  \frac{\partial f}{\partial\varphi}\mathbf e_\varphi.
+  }
+\]
+
+For
+\[
+  \mathbf A
+  =
+  A_r\mathbf e_r
+  +
+  A_\theta\mathbf e_\theta
+  +
+  A_\varphi\mathbf e_\varphi,
+\]
+the divergence is
+\[
+  \boxed{
+  \nabla\cdot\mathbf A
+  =
+  \frac{1}{r^2}
+  \frac{\partial(r^2A_r)}{\partial r}
+  +
+  \frac{1}{r\sin\theta}
+  \frac{\partial(\sin\theta\,A_\theta)}{\partial\theta}
+  +
+  \frac{1}{r\sin\theta}
+  \frac{\partial A_\varphi}{\partial\varphi}.
+  }
+\]
+
+The curl is
+\[
+  \boxed{
+  \begin{aligned}
+  \nabla\times\mathbf A
+  &=
+  \frac{1}{r\sin\theta}
+  \left[
+    \frac{\partial(\sin\theta\,A_\varphi)}{\partial\theta}
+    -
+    \frac{\partial A_\theta}{\partial\varphi}
+  \right]\mathbf e_r
+  \\
+  &\quad+
+  \frac{1}{r}
+  \left[
+    \frac{1}{\sin\theta}
+    \frac{\partial A_r}{\partial\varphi}
+    -
+    \frac{\partial(rA_\varphi)}{\partial r}
+  \right]\mathbf e_\theta
+  \\
+  &\quad+
+  \frac{1}{r}
+  \left[
+    \frac{\partial(rA_\theta)}{\partial r}
+    -
+    \frac{\partial A_r}{\partial\theta}
+  \right]\mathbf e_\varphi.
+  \end{aligned}}
+\]
+
+The scalar Laplacian is
+\[
+  \boxed{
+  \begin{aligned}
+  \Delta f
+  &=
+  \frac{1}{r^2}
+  \frac{\partial}{\partial r}
+  \left(
+    r^2\frac{\partial f}{\partial r}
+  \right)
+  \\
+  &\quad+
+  \frac{1}{r^2\sin\theta}
+  \frac{\partial}{\partial\theta}
+  \left(
+    \sin\theta
+    \frac{\partial f}{\partial\theta}
+  \right)
+  +
+  \frac{1}{r^2\sin^2\theta}
+  \frac{\partial^2f}{\partial\varphi^2}.
+  \end{aligned}}
+\]
+
+\begin{remark}[Spherical-coordinate convention]
+\label{rem:spherical-coordinate-convention}
+Different texts interchange the roles of $\theta$ and $\varphi$, and some measure
+one angular coordinate from the equatorial plane rather than from the positive
+$z$-axis.  Such conventions change the appearance of the scale factors.
+
+The formulas above use
+\[
+  \theta=\text{polar angle from the positive $z$-axis},
+  \qquad
+  \varphi=\text{azimuthal angle},
+\]
+which will be used consistently throughout these notes.
+\end{remark}
+
+
+% ============================================================
+\subsubsection{A Radial Calculation}
+\label{subsubsec:radial-vector-calculation}
+
+The advantage of adapted coordinates is especially clear for radial fields.
+
+\begin{example}[The field generated by \texorpdfstring{$1/r$}{1/r}]
+\label{ex:gradient-one-over-r}
+Let
+\[
+  f(x)
+  =
+  \frac{1}{|x|}
+  =
+  \frac{1}{r},
+  \qquad
+  x\neq0.
+\]
+Since $f$ depends only on $r$, the spherical-coordinate gradient formula gives
+\[
+  \nabla f
+  =
+  \frac{d}{dr}
+  \left(
+    \frac1r
+  \right)\mathbf e_r
+  =
+  -\frac{1}{r^2}\mathbf e_r.
+\]
+Because
+\[
+  \mathbf e_r=\frac{x}{|x|},
+\]
+this is equivalently
+\[
+  \boxed{
+  \nabla\frac1{|x|}
+  =
+  -\frac{x}{|x|^3}.
+  }
+\]
+
+Since this is a gradient field,
+\[
+  \nabla\times
+  \left(
+    -\frac{x}{|x|^3}
+  \right)
+  =
+  0
+  \qquad
+  (x\neq0).
+\]
+
+Furthermore,
+\begin{align*}
+  \Delta\frac1r
+  &=
+  \frac1{r^2}
+  \frac{d}{dr}
+  \left(
+    r^2
+    \frac{d}{dr}\frac1r
+  \right)
+  \\
+  &=
+  \frac1{r^2}
+  \frac{d}{dr}(-1)
+  \\
+  &=
+  0.
+\end{align*}
+Hence
+\[
+  \boxed{
+  \Delta\frac1{|x|}=0
+  \qquad
+  \text{for }x\neq0.
+  }
+\]
+\end{example}
+
+\begin{remark}[The omitted point matters]
+\label{rem:one-over-r-singularity}
+The statement
+\[
+  \Delta\frac1{|x|}=0
+\]
+holds only away from the origin.  The singularity at $x=0$ cannot be discarded
+when global integral identities are considered.  This phenomenon will reappear
+when fluxes and potential fields are studied.
+\end{remark}
+
+
+% ============================================================
+\subsection{Selected Problems and Exercises}
+\label{subsec:vector-analysis-selected-exercises}
+
+The following exercises are chosen to reinforce the two principal structural
+ideas of the section: the algebra of the nabla operator and the geometric meaning
+of curl.
+
+\begin{exercise}[A vector identity]
+\label{ex:curl-cross-product-identity}
+Let $\mathbf A,\mathbf B\in C^1(D,\mathbb R^3)$.  Prove that
+\[
+  \boxed{
+  \nabla\times(\mathbf A\times\mathbf B)
+  =
+  (\mathbf B\cdot\nabla)\mathbf A
+  -
+  (\mathbf A\cdot\nabla)\mathbf B
+  +
+  (\nabla\cdot\mathbf B)\mathbf A
+  -
+  (\nabla\cdot\mathbf A)\mathbf B.
+  }
+\]
+Here
+\[
+  (\mathbf A\cdot\nabla)
+  :=
+  A_1\frac{\partial}{\partial x_1}
+  +
+  A_2\frac{\partial}{\partial x_2}
+  +
+  A_3\frac{\partial}{\partial x_3}.
+\]
+\end{exercise}
+
+\begin{solution}
+Using index notation with the Levi--Civita symbol,
+\[
+  (\mathbf A\times\mathbf B)_k
+  =
+  \varepsilon_{klm}A_lB_m.
+\]
+Hence
+\begin{align*}
+  \bigl[
+    \nabla\times(\mathbf A\times\mathbf B)
+  \bigr]_i
+  &=
+  \varepsilon_{ijk}
+  \partial_j
+  \left(
+    \varepsilon_{klm}A_lB_m
+  \right)
+  \\
+  &=
+  (\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})
+  \partial_j(A_lB_m)
+  \\
+  &=
+  \partial_j(A_iB_j)
+  -
+  \partial_j(A_jB_i)
+  \\
+  &=
+  B_j\partial_jA_i
+  +
+  A_i\partial_jB_j
+  -
+  A_j\partial_jB_i
+  -
+  B_i\partial_jA_j.
+\end{align*}
+Thus
+\[
+  \nabla\times(\mathbf A\times\mathbf B)
+  =
+  (\mathbf B\cdot\nabla)\mathbf A
+  -
+  (\mathbf A\cdot\nabla)\mathbf B
+  +
+  (\nabla\cdot\mathbf B)\mathbf A
+  -
+  (\nabla\cdot\mathbf A)\mathbf B.
+\]
+\end{solution}
+
+
+\begin{exercise}[Rigid rotation and curl]
+\label{ex:rigid-rotation-curl}
+Let a rigid body rotate with constant angular velocity vector
+$\boldsymbol\Omega$.  At a fixed instant, its velocity field is
+\[
+  \mathbf v(x)
+  =
+  \boldsymbol\Omega\times x.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+    \operatorname{div}\mathbf v=0.
+  \]
+
+  \item Prove that
+  \[
+    \boxed{
+    \operatorname{curl}\mathbf v
+    =
+    2\boldsymbol\Omega.
+    }
+  \]
+
+  \item Interpret the direction and magnitude of
+  $\operatorname{curl}\mathbf v$ geometrically.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Choose Cartesian coordinates so that
+\[
+  \boldsymbol\Omega
+  =
+  (\Omega_1,\Omega_2,\Omega_3).
+\]
+Then
+\[
+  \mathbf v
+  =
+  \boldsymbol\Omega\times x
+  =
+  \begin{pmatrix}
+    \Omega_2x_3-\Omega_3x_2
+    \\
+    \Omega_3x_1-\Omega_1x_3
+    \\
+    \Omega_1x_2-\Omega_2x_1
+  \end{pmatrix}.
+\]
+
+For the divergence,
+\[
+  \nabla\cdot\mathbf v
+  =
+  \frac{\partial v_1}{\partial x_1}
+  +
+  \frac{\partial v_2}{\partial x_2}
+  +
+  \frac{\partial v_3}{\partial x_3}
+  =
+  0.
+\]
+
+For the curl,
+\begin{align*}
+  (\nabla\times\mathbf v)_1
+  &=
+  \frac{\partial v_3}{\partial x_2}
+  -
+  \frac{\partial v_2}{\partial x_3}
+  =
+  \Omega_1-(-\Omega_1)
+  =
+  2\Omega_1,
+  \\
+  (\nabla\times\mathbf v)_2
+  &=
+  \frac{\partial v_1}{\partial x_3}
+  -
+  \frac{\partial v_3}{\partial x_1}
+  =
+  \Omega_2-(-\Omega_2)
+  =
+  2\Omega_2,
+  \\
+  (\nabla\times\mathbf v)_3
+  &=
+  \frac{\partial v_2}{\partial x_1}
+  -
+  \frac{\partial v_1}{\partial x_2}
+  =
+  \Omega_3-(-\Omega_3)
+  =
+  2\Omega_3.
+\end{align*}
+Therefore
+\[
+  \boxed{
+  \nabla\times\mathbf v
+  =
+  2\boldsymbol\Omega.
+  }
+\]
+
+Thus the curl is parallel to the axis of rotation and points according to the
+right-hand rule.  Its magnitude is
+\[
+  |\operatorname{curl}\mathbf v|
+  =
+  2|\boldsymbol\Omega|.
+\]
+For rigid rotation the local rotational character of the velocity field is
+therefore the same at every point of the body.
+\end{solution}
+
+
+\begin{observation}[Section summary]
+\label{obs:vector-differential-operations-summary}
+The principal constructions of vector analysis can now be organized as
+\[
+  \boxed{
+  \begin{array}{ccccc}
+    f
+    &
+    \xrightarrow{\operatorname{grad}}
+    &
+    \mathbf A
+    &
+    \xrightarrow{\operatorname{curl}}
+    &
+    \mathbf B
+    \xrightarrow{\operatorname{div}}
+    \rho
+    \\[2mm]
+    \updownarrow
+    &&
+    \updownarrow
+    &&
+    \updownarrow
+    \qquad
+    \updownarrow
+    \\[2mm]
+    \Omega^0(D)
+    &
+    \xrightarrow{d}
+    &
+    \Omega^1(D)
+    &
+    \xrightarrow{d}
+    &
+    \Omega^2(D)
+    \xrightarrow{d}
+    \Omega^3(D).
+  \end{array}}
+\]
+In particular,
+\[
+  d^2=0
+\]
+appears in vector notation as
+\[
+  \operatorname{curl}\operatorname{grad}=0,
+  \qquad
+  \operatorname{div}\operatorname{curl}=0.
+\]
+
+The next section turns from these local differential operations to their global
+integral counterparts.
+\end{observation}
+
+\section{The Integral Formulas of Field Theory}
+\label{sec:integral-formulas-field-theory}
+
+The preceding section translated exterior differentiation into the classical
+operators
+\[
+  \operatorname{grad},
+  \qquad
+  \operatorname{curl},
+  \qquad
+  \operatorname{div}.
+\]
+We now perform the corresponding translation on the integral side.
+
+The fundamental formula
+\[
+  \int_M d\omega
+  =
+  \int_{\partial M}\omega
+\]
+was established in the preceding chapter for differential forms on oriented
+surfaces.  In three-dimensional Euclidean space, the correspondence between
+differential forms and scalar or vector fields converts this single formula into
+the classical integral identities of vector analysis.
+
+The purpose of this section is therefore not to prove Green's, Stokes', and
+Gauss' formulas again from the beginning.  Instead, we shall express them in the
+language of vector fields, interpret the operators
+\[
+  \nabla f,
+  \qquad
+  \nabla\times\mathbf A,
+  \qquad
+  \nabla\cdot\mathbf B
+\]
+geometrically and physically, and derive several useful integral identities that
+will later reappear throughout analysis and partial differential equations.
+
+
+% ============================================================
+\subsection{Vector Notation and the Classical Integral Formulas}
+\label{subsec:classical-integral-formulas-vector-notation}
+
+Let $\gamma$ be an oriented smooth curve in $\mathbb R^3$.  Denote by
+$\mathbf t$ its positively oriented unit tangent vector and by $ds$ the element
+of arc length.  We introduce the \emph{vector element of length}
+\[
+  \boxed{
+  d\mathbf s
+  :=
+  \mathbf t\,ds.
+  }
+\]
+
+Likewise, if $S$ is an oriented smooth surface, let $\mathbf n$ denote the unit
+normal determining its orientation and let $d\sigma$ denote the area element.
+The \emph{vector element of area} is
+\[
+  \boxed{
+  d\boldsymbol{\sigma}
+  :=
+  \mathbf n\,d\sigma.
+  }
+\]
+
+Recall from the preceding chapter that the work form associated with a vector
+field $\mathbf A$ satisfies
+\[
+  \omega_{\mathbf A}^{1}|_{\gamma}
+  =
+  \langle\mathbf A,\mathbf t\rangle\,ds.
+\]
+Consequently,
+\[
+  \boxed{
+  \omega_{\mathbf A}^{1}|_{\gamma}
+  =
+  \mathbf A\cdot d\mathbf s.
+  }
+\]
+
+Similarly, the flux form associated with a vector field $\mathbf B$ satisfies
+\[
+  \omega_{\mathbf B}^{2}|_S
+  =
+  \langle\mathbf B,\mathbf n\rangle\,d\sigma,
+\]
+and therefore
+\[
+  \boxed{
+  \omega_{\mathbf B}^{2}|_S
+  =
+  \mathbf B\cdot d\boldsymbol{\sigma}.
+  }
+\]
+
+\begin{observation}[The vector notation for work and flux]
+\label{obs:vector-notation-work-flux}
+The two fundamental geometric integrals now have the compact forms
+\[
+  \int_{\gamma}\mathbf A\cdot d\mathbf s
+\]
+for work or circulation and
+\[
+  \int_S\mathbf B\cdot d\boldsymbol{\sigma}
+\]
+for flux.
+
+The notation incorporates the orientation directly into
+$d\mathbf s$ and $d\boldsymbol{\sigma}$.
+\end{observation}
+
+
+% ============================================================
+\subsubsection{The Newton--Leibniz Formula}
+\label{subsubsec:newton-leibniz-vector-form}
+
+Let
+\[
+  f\in C^1(D),
+  \qquad
+  \gamma:[a,b]\to D
+\]
+be a smooth oriented path.
+
+Applying the general Stokes formula to the $0$-form $f$ gives
+\[
+  \int_{\partial\gamma}f
+  =
+  \int_{\gamma}df.
+\]
+Since the oriented boundary of the path consists of its terminal point with
+positive sign and its initial point with negative sign,
+\[
+  \int_{\partial\gamma}f
+  =
+  f\bigl(\gamma(b)\bigr)
+  -
+  f\bigl(\gamma(a)\bigr).
+\]
+
+On the other hand,
+\[
+  df
+  =
+  \omega_{\nabla f}^{1}.
+\]
+Hence
+
+\begin{theorem}[Newton--Leibniz formula in vector form]
+\label{thm:newton-leibniz-vector-form}
+Let $f\in C^1(D)$ and let $\gamma:[a,b]\to D$ be a smooth path.  Then
+\[
+  \boxed{
+  f\bigl(\gamma(b)\bigr)
+  -
+  f\bigl(\gamma(a)\bigr)
+  =
+  \int_{\gamma}\nabla f\cdot d\mathbf s.
+  }
+\]
+\end{theorem}
+
+Thus the increment of a scalar field along a path equals the work performed by
+its gradient along that path.
+
+In particular, the integral
+\[
+  \int_{\gamma}\nabla f\cdot d\mathbf s
+\]
+depends only on the endpoints of $\gamma$.
+
+\begin{remark}[Motion along a level surface]
+\label{rem:gradient-level-surface-work}
+Suppose that the path $\gamma$ lies in a level surface
+\[
+  f=c.
+\]
+Then
+\[
+  f\bigl(\gamma(b)\bigr)-f\bigl(\gamma(a)\bigr)=0,
+\]
+and therefore
+\[
+  \int_{\gamma}\nabla f\cdot d\mathbf s=0.
+\]
+This agrees with the geometric fact that $\nabla f$ is normal to the level
+surface, whereas $d\mathbf s$ is tangent to it.
+\end{remark}
+
+
+% ============================================================
+\subsubsection{Stokes' Formula}
+\label{subsubsec:stokes-vector-form}
+
+Let $S$ be a compact oriented piecewise smooth surface with oriented boundary
+$\partial S$.  If $\mathbf A$ is a smooth vector field, then
+\[
+  d\omega_{\mathbf A}^{1}
+  =
+  \omega_{\nabla\times\mathbf A}^{2}.
+\]
+The general Stokes formula therefore gives
+\[
+  \int_{\partial S}\omega_{\mathbf A}^{1}
+  =
+  \int_S\omega_{\nabla\times\mathbf A}^{2}.
+\]
+
+Using the vector notation for work and flux, we obtain the classical formula.
+
+\begin{theorem}[Stokes' formula]
+\label{thm:stokes-vector-form}
+Let $S$ be an oriented compact piecewise smooth surface and let its boundary
+$\partial S$ carry the induced orientation.  If $\mathbf A$ is a smooth vector
+field on a neighborhood of $S$, then
+\[
+  \boxed{
+  \oint_{\partial S}
+  \mathbf A\cdot d\mathbf s
+  =
+  \int_S
+  (\nabla\times\mathbf A)\cdot d\boldsymbol{\sigma}.
+  }
+\]
+\end{theorem}
+
+The left-hand side is the circulation of $\mathbf A$ around the boundary of
+$S$, whereas the right-hand side is the flux of its curl through $S$.
+
+Thus
+\[
+  \boxed{
+  \text{circulation on }\partial S
+  =
+  \text{flux of curl through }S.
+  }
+\]
+
+
+% ============================================================
+\subsubsection{The Gauss--Ostrogradskii Formula}
+\label{subsubsec:gauss-ostrogradskii-vector-form}
+
+Let $V\subseteq\mathbb R^3$ be a compact region with piecewise smooth boundary
+$\partial V$, oriented by the outward unit normal.  Since
+\[
+  d\omega_{\mathbf B}^{2}
+  =
+  \omega_{\nabla\cdot\mathbf B}^{3},
+\]
+the general Stokes formula gives
+\[
+  \int_{\partial V}\omega_{\mathbf B}^{2}
+  =
+  \int_V
+  \omega_{\nabla\cdot\mathbf B}^{3}.
+\]
+
+Hence:
+
+\begin{theorem}[Gauss--Ostrogradskii formula]
+\label{thm:gauss-ostrogradskii-vector-form}
+Let $V\subseteq\mathbb R^3$ be a compact region with piecewise smooth boundary
+$\partial V$, oriented outward.  If $\mathbf B$ is a smooth vector field on a
+neighborhood of $V$, then
+\[
+  \boxed{
+  \int_{\partial V}
+  \mathbf B\cdot d\boldsymbol{\sigma}
+  =
+  \int_V
+  \nabla\cdot\mathbf B\,dV.
+  }
+\]
+\end{theorem}
+
+Thus
+\[
+  \boxed{
+  \text{outward flux through }\partial V
+  =
+  \text{integral of divergence over }V.
+  }
+\]
+
+
+% ============================================================
+\subsubsection{One Principle Behind the Three Formulas}
+\label{subsubsec:three-integral-formulas-one-principle}
+
+The three classical formulas can now be written side by side:
+\[
+  \boxed{
+  f\bigl(\gamma(b)\bigr)
+  -
+  f\bigl(\gamma(a)\bigr)
+  =
+  \int_{\gamma}\nabla f\cdot d\mathbf s,
+  }
+\]
+\[
+  \boxed{
+  \oint_{\partial S}
+  \mathbf A\cdot d\mathbf s
+  =
+  \int_S
+  (\nabla\times\mathbf A)\cdot d\boldsymbol{\sigma},
+  }
+\]
+and
+\[
+  \boxed{
+  \int_{\partial V}
+  \mathbf B\cdot d\boldsymbol{\sigma}
+  =
+  \int_V
+  (\nabla\cdot\mathbf B)\,dV.
+  }
+\]
+
+Their apparent differences come only from the correspondence
+\[
+  \begin{array}{ccccc}
+  \Omega^0
+  &\xrightarrow{d}&
+  \Omega^1
+  &\xrightarrow{d}&
+  \Omega^2
+  \xrightarrow{d}
+  \Omega^3.
+  \end{array}
+\]
+
+\begin{observation}[The boundary--derivative principle]
+\label{obs:boundary-derivative-principle-vector}
+Newton--Leibniz, Stokes, and Gauss--Ostrogradskii are three-dimensional
+manifestations of the single formula
+\[
+  \boxed{
+  \int_M d\omega
+  =
+  \int_{\partial M}\omega.
+  }
+\]
+The dimension of $M$ and the degree of $\omega$ change; the underlying principle
+does not.
+
+This is the global counterpart of the differential chain
+\[
+  \operatorname{grad},
+  \qquad
+  \operatorname{curl},
+  \qquad
+  \operatorname{div}
+\]
+developed in the preceding section.
+\end{observation}
+
+
+% ============================================================
+\subsection{Physical Interpretation of Divergence, Curl, and Gradient}
+\label{subsec:physical-interpretation-div-curl-grad}
+
+The coordinate formulas for
+\[
+  \nabla f,
+  \qquad
+  \nabla\times\mathbf A,
+  \qquad
+  \nabla\cdot\mathbf B
+\]
+describe how the operators are computed.  The integral formulas explain what
+they measure.
+
+The essential principle is localization: an integral quantity associated with a
+small region is divided by the size of that region and the region is shrunk to a
+point.
+
+
+% ============================================================
+\subsubsection{Divergence as Source Density}
+\label{subsubsec:divergence-source-density}
+
+Let $\mathbf B$ be a smooth vector field near $x\in D$, and let $V_\varepsilon(x)$
+be a family of regular neighborhoods shrinking to $x$.  Denote their volume by
+$|V_\varepsilon(x)|$.
+
+The divergence theorem gives
+\[
+  \int_{\partial V_\varepsilon(x)}
+  \mathbf B\cdot d\boldsymbol{\sigma}
+  =
+  \int_{V_\varepsilon(x)}
+  \nabla\cdot\mathbf B\,dV.
+\]
+
+Since $\nabla\cdot\mathbf B$ is continuous, its average over the shrinking
+region tends to its value at $x$.  Hence:
+
+\begin{proposition}[Local flux characterization of divergence]
+\label{prop:local-flux-divergence}
+For a $C^1$ vector field $\mathbf B$,
+\[
+  \boxed{
+  \nabla\cdot\mathbf B(x)
+  =
+  \lim_{\varepsilon\to0}
+  \frac{1}{|V_\varepsilon(x)|}
+  \int_{\partial V_\varepsilon(x)}
+  \mathbf B\cdot d\boldsymbol{\sigma},
+  }
+\]
+provided the regular neighborhoods $V_\varepsilon(x)$ shrink to $x$.
+\end{proposition}
+
+The numerator is the total outward flux through the boundary.  Dividing by
+volume therefore measures the net outward flux per unit volume.
+
+\begin{observation}[Divergence as source strength]
+\label{obs:divergence-source-strength}
+If $\mathbf B$ is interpreted as the velocity field of a flowing medium, then
+\[
+  \boxed{
+  \nabla\cdot\mathbf B(x)
+  }
+\]
+measures the local density of sources or sinks.
+
+More precisely:
+\[
+  \nabla\cdot\mathbf B(x)>0
+\]
+indicates local net production or outflow,
+\[
+  \nabla\cdot\mathbf B(x)<0
+\]
+indicates local net absorption or inflow, and
+\[
+  \nabla\cdot\mathbf B(x)=0
+\]
+means that, to first order, there is no net source at $x$.
+\end{observation}
+
+If
+\[
+  \nabla\cdot\mathbf B=0
+\]
+throughout a region $V$, then
+\[
+  \int_{\partial V}
+  \mathbf B\cdot d\boldsymbol{\sigma}
+  =
+  0.
+\]
+Thus the total amount flowing outward equals the total amount flowing inward.
+
+
+% ============================================================
+\subsubsection{A Point Source and the Coulomb Field}
+\label{subsubsec:coulomb-field-point-source}
+
+Consider the electric field generated by a point charge $q$ at the origin:
+\[
+  \mathbf E(x)
+  =
+  \frac{q}{4\pi\varepsilon_0}
+  \frac{x}{|x|^3},
+  \qquad
+  x\neq0.
+\]
+Writing
+\[
+  r=|x|,
+  \qquad
+  \mathbf e_r=\frac{x}{|x|},
+\]
+we have
+\[
+  \mathbf E
+  =
+  \frac{q}{4\pi\varepsilon_0r^2}\mathbf e_r.
+\]
+
+From the spherical-coordinate formula for divergence,
+\[
+  \nabla\cdot\mathbf E
+  =
+  \frac{1}{r^2}
+  \frac{\partial}{\partial r}
+  \left(
+    r^2
+    \frac{q}{4\pi\varepsilon_0r^2}
+  \right)
+  =
+  0
+\]
+for every
+\[
+  x\neq0.
+\]
+
+Thus the field has no ordinary source away from the origin.
+
+Now let
+\[
+  S_R=\{x\in\mathbb R^3:|x|=R\}.
+\]
+Since the outward unit normal is $\mathbf e_r$,
+\begin{align*}
+  \int_{S_R}
+  \mathbf E\cdot d\boldsymbol{\sigma}
+  &=
+  \frac{q}{4\pi\varepsilon_0R^2}
+  \int_{S_R}d\sigma
+  \\
+  &=
+  \frac{q}{4\pi\varepsilon_0R^2}
+  \cdot4\pi R^2
+  \\
+  &=
+  \boxed{
+  \frac{q}{\varepsilon_0}
+  }.
+\end{align*}
+
+The flux therefore does not vanish when a surface encloses the origin, even
+though
+\[
+  \nabla\cdot\mathbf E=0
+\]
+at every point where the classical field is defined.
+
+\begin{remark}[The singular source]
+\label{rem:coulomb-singular-source}
+There is no contradiction with the divergence theorem: the vector field
+$\mathbf E$ is not defined at the origin, so the hypotheses of the classical
+theorem fail for a region containing $0$.
+
+The computation nevertheless indicates the correct generalized interpretation.
+Formally, one writes
+\[
+  \boxed{
+  \nabla\cdot\mathbf E
+  =
+  \frac{q}{\varepsilon_0}\delta_0,
+  }
+\]
+where $\delta_0$ denotes the Dirac point mass at the origin.
+
+This identity should presently be understood only as shorthand for the integral
+property
+\[
+  \int_V
+  \frac{q}{\varepsilon_0}\delta_0\,dV
+  =
+  \begin{cases}
+    \dfrac{q}{\varepsilon_0},
+      &0\in V,\\[2mm]
+    0,
+      &0\notin V.
+  \end{cases}
+\]
+A rigorous theory of such generalized functions belongs to a later stage of
+analysis.
+\end{remark}
+
+
+% ============================================================
+\subsubsection{Curl as Local Rotation}
+\label{subsubsec:curl-local-rotation}
+
+The physical meaning of curl is most transparent in a velocity field.
+
+Consider a rigid rotation with angular velocity vector
+$\boldsymbol{\Omega}$.  As obtained in the preceding section, its velocity
+field is
+\[
+  \mathbf v(x)
+  =
+  \boldsymbol{\Omega}\times x,
+\]
+and
+\[
+  \boxed{
+  \nabla\times\mathbf v
+  =
+  2\boldsymbol{\Omega}.
+  }
+\]
+
+Thus curl points along the axis of rotation, its orientation determines the sense
+of rotation, and its magnitude measures the local angular velocity up to the
+conventional factor $2$.
+
+The same interpretation can be obtained directly from Stokes' formula.
+
+Let $S_\varepsilon(x)$ be a small oriented disk centered at $x$, with unit
+normal $\mathbf n$.  Then
+\[
+  \oint_{\partial S_\varepsilon(x)}
+  \mathbf A\cdot d\mathbf s
+  =
+  \int_{S_\varepsilon(x)}
+  (\nabla\times\mathbf A)\cdot\mathbf n\,d\sigma.
+\]
+After division by the area of the disk and passage to the limit,
+
+\begin{proposition}[Local circulation characterization of curl]
+\label{prop:local-circulation-curl}
+For a smooth vector field $\mathbf A$,
+\[
+  \boxed{
+  (\nabla\times\mathbf A)(x)\cdot\mathbf n
+  =
+  \lim_{\varepsilon\to0}
+  \frac{
+    \displaystyle
+    \oint_{\partial S_\varepsilon(x)}
+    \mathbf A\cdot d\mathbf s
+  }{
+    |S_\varepsilon(x)|
+  }.
+  }
+\]
+\end{proposition}
+
+Hence the component of curl in a direction $\mathbf n$ is the limiting
+circulation per unit area in a plane perpendicular to $\mathbf n$.
+
+\begin{observation}[Curl as rotational density]
+\label{obs:curl-rotational-density}
+For a velocity field,
+\[
+  \boxed{
+  \nabla\times\mathbf A
+  }
+\]
+measures the local rotational part of the motion.
+
+In particular,
+\[
+  \nabla\times\mathbf A=0
+\]
+means that the field is locally irrotational.
+
+For rigid rotation the relation
+\[
+  \nabla\times\mathbf v=2\boldsymbol{\Omega}
+\]
+shows explicitly that one half of the vorticity vector is the angular velocity
+vector.
+\end{observation}
+
+
+% ============================================================
+\subsubsection{The Gradient}
+\label{subsubsec:physical-gradient}
+
+The geometric interpretation of the gradient was already developed in
+multivariable differential calculus.  We recall only the essential facts.
+
+For every vector $\xi$,
+\[
+  D_\xi f
+  =
+  df(\xi)
+  =
+  \nabla f\cdot\xi.
+\]
+Hence, when $|\xi|=1$,
+\[
+  D_\xi f
+  \leq
+  |\nabla f|,
+\]
+with equality when $\xi$ points in the direction of $\nabla f$.
+
+Therefore:
+
+\begin{proposition}[Geometric meaning of the gradient]
+\label{prop:geometric-meaning-gradient}
+At a point where $\nabla f\neq0$:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\nabla f$ is orthogonal to the level surface of $f$;
+
+  \item $\nabla f$ points in the direction of maximal increase of $f$;
+
+  \item
+  \[
+    |\nabla f|
+  \]
+  is the maximal directional rate of increase per unit length.
+\end{enumerate}
+\end{proposition}
+
+Thus the three principal operators have distinct but parallel local meanings:
+\[
+  \boxed{
+  \begin{array}{ccl}
+    \nabla f
+    &:&
+    \text{density of directional change},
+    \\[1mm]
+    \nabla\times\mathbf A
+    &:&
+    \text{density of local circulation or rotation},
+    \\[1mm]
+    \nabla\cdot\mathbf B
+    &:&
+    \text{density of sources or sinks}.
+  \end{array}}
+\]
+
+
+% ============================================================
+\subsection{Further Integral Formulas}
+\label{subsec:further-integral-formulas-vector-analysis}
+
+The classical Gauss and Stokes formulas can be combined with the algebraic
+operations of vector analysis to produce several useful vector-valued integral
+identities.
+
+
+% ============================================================
+\subsubsection{Vector Forms of the Divergence Theorem}
+\label{subsubsec:vector-forms-divergence-theorem}
+
+The divergence theorem itself reads
+\[
+  \boxed{
+  \int_V
+  \nabla\cdot\mathbf B\,dV
+  =
+  \int_{\partial V}
+  d\boldsymbol{\sigma}\cdot\mathbf B.
+  }
+\]
+
+Two related vector identities are particularly useful.
+
+\begin{theorem}[Curl and gradient theorems]
+\label{thm:curl-gradient-volume-theorems}
+Let $V\subseteq\mathbb R^3$ be a compact region with piecewise smooth boundary,
+oriented outward.
+
+For a smooth vector field $\mathbf A$,
+\[
+  \boxed{
+  \int_V
+  \nabla\times\mathbf A\,dV
+  =
+  \int_{\partial V}
+  d\boldsymbol{\sigma}\times\mathbf A.
+  }
+\]
+
+For a smooth scalar field $f$,
+\[
+  \boxed{
+  \int_V
+  \nabla f\,dV
+  =
+  \int_{\partial V}
+  f\,d\boldsymbol{\sigma}.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+We derive both formulas from the divergence theorem.
+
+Fix an arbitrary constant vector $\mathbf c$.  Since
+\[
+  \nabla\cdot(\mathbf A\times\mathbf c)
+  =
+  \mathbf c\cdot(\nabla\times\mathbf A),
+\]
+the divergence theorem gives
+\begin{align*}
+  \mathbf c\cdot
+  \int_V
+  \nabla\times\mathbf A\,dV
+  &=
+  \int_V
+  \nabla\cdot(\mathbf A\times\mathbf c)\,dV
+  \\
+  &=
+  \int_{\partial V}
+  (\mathbf A\times\mathbf c)\cdot
+  d\boldsymbol{\sigma}.
+\end{align*}
+Using the scalar triple-product identity,
+\[
+  (\mathbf A\times\mathbf c)\cdot
+  d\boldsymbol{\sigma}
+  =
+  \mathbf c\cdot
+  (d\boldsymbol{\sigma}\times\mathbf A),
+\]
+so
+\[
+  \mathbf c\cdot
+  \int_V
+  \nabla\times\mathbf A\,dV
+  =
+  \mathbf c\cdot
+  \int_{\partial V}
+  d\boldsymbol{\sigma}\times\mathbf A.
+\]
+Since $\mathbf c$ is arbitrary,
+\[
+  \int_V
+  \nabla\times\mathbf A\,dV
+  =
+  \int_{\partial V}
+  d\boldsymbol{\sigma}\times\mathbf A.
+\]
+
+For the gradient identity, again choose a constant vector $\mathbf c$.  Since
+\[
+  \nabla\cdot(f\mathbf c)
+  =
+  \mathbf c\cdot\nabla f,
+\]
+we obtain
+\begin{align*}
+  \mathbf c\cdot
+  \int_V\nabla f\,dV
+  &=
+  \int_V
+  \nabla\cdot(f\mathbf c)\,dV
+  \\
+  &=
+  \int_{\partial V}
+  f\mathbf c\cdot d\boldsymbol{\sigma}
+  \\
+  &=
+  \mathbf c\cdot
+  \int_{\partial V}
+  f\,d\boldsymbol{\sigma}.
+\end{align*}
+Again the arbitrariness of $\mathbf c$ proves the result.
+\end{proof}
+
+These formulas provide another unified local interpretation.  For shrinking
+regions $V_\varepsilon(x)$,
+\[
+  \boxed{
+  \nabla\cdot\mathbf B(x)
+  =
+  \lim_{\varepsilon\to0}
+  \frac{
+    \displaystyle
+    \int_{\partial V_\varepsilon(x)}
+    d\boldsymbol{\sigma}\cdot\mathbf B
+  }{
+    |V_\varepsilon(x)|
+  },
+  }
+\]
+\[
+  \boxed{
+  \nabla\times\mathbf A(x)
+  =
+  \lim_{\varepsilon\to0}
+  \frac{
+    \displaystyle
+    \int_{\partial V_\varepsilon(x)}
+    d\boldsymbol{\sigma}\times\mathbf A
+  }{
+    |V_\varepsilon(x)|
+  },
+  }
+\]
+and
+\[
+  \boxed{
+  \nabla f(x)
+  =
+  \lim_{\varepsilon\to0}
+  \frac{
+    \displaystyle
+    \int_{\partial V_\varepsilon(x)}
+    f\,d\boldsymbol{\sigma}
+  }{
+    |V_\varepsilon(x)|
+  }.
+  }
+\]
+
+\begin{remark}[Coordinate invariance]
+\label{rem:integral-characterization-coordinate-invariance}
+The expressions on the right are geometric quantities and do not depend on a
+choice of Cartesian coordinates.  These integral characterizations therefore give
+another explanation of why
+\[
+  \nabla f,
+  \qquad
+  \nabla\times\mathbf A,
+  \qquad
+  \nabla\cdot\mathbf B
+\]
+are geometric fields rather than artifacts of their coordinate formulas.
+\end{remark}
+
+
+% ============================================================
+\subsubsection{Vector Forms of Stokes' Formula}
+\label{subsubsec:vector-forms-stokes-theorem}
+
+There is an analogous family of formulas associated with Stokes' theorem.
+
+Let $S$ be a compact oriented piecewise smooth surface, and orient
+$\partial S$ consistently with $S$.  Then
+\[
+  \boxed{
+  \int_S
+  d\boldsymbol{\sigma}\cdot
+  (\nabla\times\mathbf A)
+  =
+  \oint_{\partial S}
+  d\mathbf s\cdot\mathbf A.
+  }
+\]
+
+The classical vector notation also gives the companion identities
+\[
+  \boxed{
+  \int_S
+  (d\boldsymbol{\sigma}\times\nabla)\times\mathbf B
+  =
+  \oint_{\partial S}
+  d\mathbf s\times\mathbf B,
+  }
+\]
+and
+\[
+  \boxed{
+  \int_S
+  d\boldsymbol{\sigma}\times\nabla f
+  =
+  \oint_{\partial S}
+  f\,d\mathbf s.
+  }
+\]
+
+\begin{remark}[Meaning of the symbolic operator notation]
+\label{rem:stokes-symbolic-operator-notation}
+The expression
+\[
+  (d\boldsymbol{\sigma}\times\nabla)\times\mathbf B
+\]
+is symbolic vector-calculus notation: $\nabla$ acts on the field to its right.
+It should not be interpreted as an ordinary algebraic vector independent of
+$\mathbf B$.
+
+The first formula is Stokes' theorem itself.  The remaining two are vector
+consequences obtained by combining Stokes' theorem with the ordinary algebra of
+dot and cross products.
+\end{remark}
+
+
+% ============================================================
+\subsection{Green's Identities}
+\label{subsec:greens-identities-vector-analysis}
+
+The most important consequences of the preceding formulas for later analysis
+are the identities traditionally associated with Green.
+
+Let $\mathbf n$ denote the outward unit normal to $\partial V$.  The derivative
+of $f$ in the normal direction is written
+\[
+  \boxed{
+  \frac{\partial f}{\partial n}
+  :=
+  D_{\mathbf n}f
+  =
+  \nabla f\cdot\mathbf n.
+  }
+\]
+Consequently,
+\[
+  \nabla f\cdot d\boldsymbol{\sigma}
+  =
+  \frac{\partial f}{\partial n}\,d\sigma.
+\]
+
+\begin{theorem}[Green's first identity]
+\label{thm:greens-first-identity}
+Let $V\subseteq\mathbb R^3$ be a compact region with piecewise smooth boundary,
+and let $f,g\in C^2$ on a neighborhood of $V$.  Then
+\[
+  \boxed{
+  \int_V
+  \nabla f\cdot\nabla g\,dV
+  +
+  \int_V
+  g\,\Delta f\,dV
+  =
+  \int_{\partial V}
+  g\frac{\partial f}{\partial n}\,d\sigma.
+  }
+\]
+Equivalently,
+\[
+  \boxed{
+  \int_V
+  \nabla f\cdot\nabla g\,dV
+  +
+  \int_V
+  g\,\Delta f\,dV
+  =
+  \int_{\partial V}
+  (g\nabla f)\cdot d\boldsymbol{\sigma}.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Apply the divergence theorem to the vector field
+\[
+  g\nabla f.
+\]
+The product rule gives
+\[
+  \nabla\cdot(g\nabla f)
+  =
+  \nabla g\cdot\nabla f
+  +
+  g\,\nabla\cdot\nabla f.
+\]
+Since
+\[
+  \nabla\cdot\nabla f
+  =
+  \Delta f,
+\]
+we obtain
+\[
+  \nabla\cdot(g\nabla f)
+  =
+  \nabla f\cdot\nabla g
+  +
+  g\Delta f.
+\]
+Therefore
+\begin{align*}
+  \int_V
+  \left(
+    \nabla f\cdot\nabla g
+    +
+    g\Delta f
+  \right)dV
+  &=
+  \int_{\partial V}
+  (g\nabla f)\cdot d\boldsymbol{\sigma}
+  \\
+  &=
+  \int_{\partial V}
+  g\frac{\partial f}{\partial n}\,d\sigma.
+\end{align*}
+\end{proof}
+
+
+\begin{theorem}[Green's second identity]
+\label{thm:greens-second-identity}
+Under the same assumptions,
+\[
+  \boxed{
+  \int_V
+  \left(
+    g\Delta f-f\Delta g
+  \right)dV
+  =
+  \int_{\partial V}
+  \left(
+    g\frac{\partial f}{\partial n}
+    -
+    f\frac{\partial g}{\partial n}
+  \right)d\sigma.
+  }
+\]
+Equivalently,
+\[
+  \boxed{
+  \int_V
+  \left(
+    g\Delta f-f\Delta g
+  \right)dV
+  =
+  \int_{\partial V}
+  (g\nabla f-f\nabla g)
+  \cdot d\boldsymbol{\sigma}.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Apply the divergence theorem to
+\[
+  g\nabla f-f\nabla g.
+\]
+Using the product rule,
+\begin{align*}
+  \nabla\cdot
+  (g\nabla f-f\nabla g)
+  &=
+  \nabla g\cdot\nabla f
+  +
+  g\Delta f
+  \\
+  &\quad-
+  \nabla f\cdot\nabla g
+  -
+  f\Delta g
+  \\
+  &=
+  g\Delta f-f\Delta g.
+\end{align*}
+Hence
+\begin{align*}
+  \int_V
+  (g\Delta f-f\Delta g)\,dV
+  &=
+  \int_{\partial V}
+  (g\nabla f-f\nabla g)
+  \cdot d\boldsymbol{\sigma}
+  \\
+  &=
+  \int_{\partial V}
+  \left(
+    g\frac{\partial f}{\partial n}
+    -
+    f\frac{\partial g}{\partial n}
+  \right)d\sigma.
+\end{align*}
+\end{proof}
+
+\begin{observation}[Green's second identity from the first]
+\label{obs:second-green-from-first}
+Applying Green's first identity once to $(f,g)$ and once to $(g,f)$ and
+subtracting eliminates the symmetric term
+\[
+  \nabla f\cdot\nabla g.
+\]
+The result is precisely Green's second identity.
+
+Thus the second formula is the antisymmetric companion of the first.
+\end{observation}
+
+
+% ============================================================
+\subsubsection{Important Special Cases}
+\label{subsubsec:green-identities-special-cases}
+
+Setting
+\[
+  g=f
+\]
+in Green's first identity yields the energy identity
+
+\begin{corollary}[Energy form of Green's first identity]
+\label{cor:green-energy-identity}
+For $f\in C^2$,
+\[
+  \boxed{
+  \int_V
+  |\nabla f|^2\,dV
+  +
+  \int_V
+  f\Delta f\,dV
+  =
+  \int_{\partial V}
+  f\frac{\partial f}{\partial n}\,d\sigma.
+  }
+\]
+\end{corollary}
+
+Equivalently,
+\[
+  \boxed{
+  \int_V
+  |\nabla f|^2\,dV
+  =
+  \int_{\partial V}
+  f\frac{\partial f}{\partial n}\,d\sigma
+  -
+  \int_V
+  f\Delta f\,dV.
+  }
+\]
+
+This identity already has the form of a multidimensional integration-by-parts
+formula.
+
+Setting
+\[
+  g\equiv1
+\]
+in Green's second identity gives:
+
+\begin{corollary}[Integral of the Laplacian]
+\label{cor:integral-laplacian-normal-derivative}
+For $f\in C^2$,
+\[
+  \boxed{
+  \int_V
+  \Delta f\,dV
+  =
+  \int_{\partial V}
+  \frac{\partial f}{\partial n}\,d\sigma.
+  }
+\]
+Equivalently,
+\[
+  \int_V
+  \Delta f\,dV
+  =
+  \int_{\partial V}
+  \nabla f\cdot d\boldsymbol{\sigma}.
+\]
+\end{corollary}
+
+This is simply the divergence theorem applied to
+\[
+  \nabla f.
+\]
+
+\begin{remark}[Green's identities as integration by parts]
+\label{rem:green-identities-integration-by-parts}
+In one dimension,
+\[
+  \int_a^b
+  g f''\,dx
+  =
+  \left[g f'\right]_a^b
+  -
+  \int_a^b
+  g'f'\,dx.
+\]
+Green's first identity is the multidimensional analogue:
+\[
+  \boxed{
+  \int_V
+  g\Delta f\,dV
+  =
+  \int_{\partial V}
+  g\frac{\partial f}{\partial n}\,d\sigma
+  -
+  \int_V
+  \nabla g\cdot\nabla f\,dV.
+  }
+\]
+
+This interpretation will become fundamental in the study of partial
+differential equations, where derivatives are frequently transferred from one
+factor to another through precisely this identity.
+\end{remark}
+
+
+% ============================================================
+\subsubsection{A First Consequence for Harmonic Functions}
+\label{subsubsec:first-consequence-harmonic-functions}
+
+Suppose that
+\[
+  \Delta f=0
+\]
+in $V$.  Green's first identity reduces to
+\[
+  \boxed{
+  \int_V
+  \nabla f\cdot\nabla g\,dV
+  =
+  \int_{\partial V}
+  g\frac{\partial f}{\partial n}\,d\sigma.
+  }
+\]
+
+In particular, with $g=f$,
+\[
+  \boxed{
+  \int_V
+  |\nabla f|^2\,dV
+  =
+  \int_{\partial V}
+  f\frac{\partial f}{\partial n}\,d\sigma.
+  }
+\]
+
+\begin{example}[A simple uniqueness mechanism]
+\label{ex:green-simple-uniqueness-mechanism}
+Suppose
+\[
+  \Delta f=0
+\]
+in $V$ and
+\[
+  f=0
+\]
+on $\partial V$.  Then the energy identity gives
+\[
+  \int_V|\nabla f|^2\,dV=0.
+\]
+Since $|\nabla f|^2\geq0$ and is continuous,
+\[
+  \nabla f=0
+\]
+throughout $V$.  Hence $f$ is constant on each connected component of $V$.
+The boundary condition forces this constant to be zero, so
+\[
+  \boxed{f\equiv0.}
+\]
+
+This elementary argument already illustrates why Green's identities are so
+effective in uniqueness questions for elliptic equations.
+\end{example}
+
+
+% ============================================================
+\subsection{Selected Problems and Exercises}
+\label{subsec:field-integral-formulas-selected-exercises}
+
+Several of the computational consequences in the original exercise set have
+already been incorporated into the main text.  We retain two problems that
+illustrate the structural and physical content of the integral formulas.
+
+
+\begin{exercise}[Recovering the vector integral identities]
+\label{ex:recover-vector-integral-identities}
+Let $V\subseteq\mathbb R^3$ be a compact domain with smooth boundary.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Starting only from the divergence theorem, prove
+  \[
+    \int_V
+    \nabla\times\mathbf A\,dV
+    =
+    \int_{\partial V}
+    d\boldsymbol{\sigma}\times\mathbf A.
+  \]
+
+  \item Starting only from the divergence theorem, prove
+  \[
+    \int_V
+    \nabla f\,dV
+    =
+    \int_{\partial V}
+    f\,d\boldsymbol{\sigma}.
+  \]
+
+  \item Explain why the resulting formulas show directly that curl and gradient
+  are independent of the Cartesian coordinates used to compute them.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let $\mathbf c$ be an arbitrary constant vector.
+
+Using
+\[
+  \nabla\cdot(\mathbf A\times\mathbf c)
+  =
+  \mathbf c\cdot(\nabla\times\mathbf A),
+\]
+the divergence theorem yields
+\begin{align*}
+  \mathbf c\cdot
+  \int_V
+  \nabla\times\mathbf A\,dV
+  &=
+  \int_V
+  \nabla\cdot(\mathbf A\times\mathbf c)\,dV
+  \\
+  &=
+  \int_{\partial V}
+  (\mathbf A\times\mathbf c)
+  \cdot d\boldsymbol{\sigma}
+  \\
+  &=
+  \mathbf c\cdot
+  \int_{\partial V}
+  d\boldsymbol{\sigma}\times\mathbf A.
+\end{align*}
+Since $\mathbf c$ is arbitrary,
+\[
+  \int_V
+  \nabla\times\mathbf A\,dV
+  =
+  \int_{\partial V}
+  d\boldsymbol{\sigma}\times\mathbf A.
+\]
+
+Similarly,
+\[
+  \nabla\cdot(f\mathbf c)
+  =
+  \mathbf c\cdot\nabla f.
+\]
+Therefore
+\begin{align*}
+  \mathbf c\cdot
+  \int_V\nabla f\,dV
+  &=
+  \int_V
+  \nabla\cdot(f\mathbf c)\,dV
+  \\
+  &=
+  \int_{\partial V}
+  f\mathbf c\cdot d\boldsymbol{\sigma}
+  \\
+  &=
+  \mathbf c\cdot
+  \int_{\partial V}
+  f\,d\boldsymbol{\sigma}.
+\end{align*}
+Again,
+\[
+  \int_V\nabla f\,dV
+  =
+  \int_{\partial V}
+  f\,d\boldsymbol{\sigma}.
+\]
+
+Finally, after applying these formulas to shrinking neighborhoods of a point,
+we obtain
+\[
+  \nabla\times\mathbf A(x)
+  =
+  \lim_{\varepsilon\to0}
+  \frac{1}{|V_\varepsilon(x)|}
+  \int_{\partial V_\varepsilon(x)}
+  d\boldsymbol{\sigma}\times\mathbf A
+\]
+and
+\[
+  \nabla f(x)
+  =
+  \lim_{\varepsilon\to0}
+  \frac{1}{|V_\varepsilon(x)|}
+  \int_{\partial V_\varepsilon(x)}
+  f\,d\boldsymbol{\sigma}.
+\]
+The right-hand sides are geometric and coordinate independent, so the fields on
+the left are likewise coordinate independent.
+\end{solution}
+
+
+\begin{exercise}[Earnshaw's theorem]
+\label{ex:earnshaw-theorem}
+Consider an electrostatic field $\mathbf E$ in a charge-free region
+$D\subseteq\mathbb R^3$.  Maxwell's equation gives
+\[
+  \nabla\cdot\mathbf E=0
+  \qquad\text{in }D.
+\]
+
+Show that a test charge placed at a point $x_0\in D$ cannot have a strictly
+stable equilibrium under the electrostatic force alone.
+\end{exercise}
+
+\begin{solution}
+Suppose first that a positive test charge had a strictly stable equilibrium at
+$x_0$.  A sufficiently small displacement from $x_0$ would then have to produce
+a restoring force directed back toward $x_0$.
+
+Choose a sufficiently small ball
+\[
+  B_\varepsilon(x_0)
+  \subseteq D.
+\]
+On its boundary, the outward normal $\mathbf n$ points away from $x_0$.
+Strict stability would require the electric field to have an inward component
+at every boundary point, so
+\[
+  \mathbf E\cdot\mathbf n<0
+  \qquad
+  \text{on }\partial B_\varepsilon(x_0).
+\]
+Consequently,
+\[
+  \int_{\partial B_\varepsilon(x_0)}
+  \mathbf E\cdot d\boldsymbol{\sigma}
+  <0.
+\]
+
+But the divergence theorem and
+\[
+  \nabla\cdot\mathbf E=0
+\]
+give
+\[
+  \int_{\partial B_\varepsilon(x_0)}
+  \mathbf E\cdot d\boldsymbol{\sigma}
+  =
+  \int_{B_\varepsilon(x_0)}
+  \nabla\cdot\mathbf E\,dV
+  =
+  0,
+\]
+a contradiction.
+
+For a negative test charge the restoring electric field would have to point
+outward on the surrounding sphere, producing strictly positive flux, which gives
+the same contradiction.
+
+Hence a purely electrostatic field in a charge-free region cannot produce a
+strictly stable equilibrium for a test charge.
+\end{solution}
+
+
+\begin{observation}[Section summary]
+\label{obs:field-integral-formulas-summary}
+The differential and integral structures developed in the last two sections fit
+into the single pattern
+\[
+  \boxed{
+  \begin{array}{ccccc}
+    f
+    &\xrightarrow{\nabla}&
+    \mathbf A
+    &\xrightarrow{\nabla\times}&
+    \mathbf B
+    \xrightarrow{\nabla\cdot}
+    \rho
+    \\[2mm]
+    &&&&
+    \\[-3mm]
+    \text{change}
+    &&
+    \text{circulation}
+    &&
+    \text{flux}.
+  \end{array}}
+\]
+
+Locally,
+\[
+  \nabla f
+\]
+measures directional change,
+\[
+  \nabla\times\mathbf A
+\]
+measures rotational density, and
+\[
+  \nabla\cdot\mathbf B
+\]
+measures source density.
+
+Globally, the Newton--Leibniz, Stokes, and Gauss--Ostrogradskii formulas relate
+these differential quantities to integrals over boundaries.  The common origin
+of all three is
+\[
+  \boxed{
+  \int_M d\omega
+  =
+  \int_{\partial M}\omega.
+  }
+\]
+
+Green's identities then convert this boundary principle into the
+multidimensional integration-by-parts formulas
+\[
+  \int_V
+  \nabla f\cdot\nabla g\,dV
+  +
+  \int_V
+  g\Delta f\,dV
+  =
+  \int_{\partial V}
+  g\frac{\partial f}{\partial n}\,d\sigma
+\]
+and
+\[
+  \int_V
+  (g\Delta f-f\Delta g)\,dV
+  =
+  \int_{\partial V}
+  \left(
+    g\frac{\partial f}{\partial n}
+    -
+    f\frac{\partial g}{\partial n}
+  \right)d\sigma.
+\]
+
+These formulas form the natural bridge from classical vector analysis to
+potential theory and partial differential equations.
+\end{observation}
+
+\section{Potential Fields}
+\label{sec:potential-fields}
+
+The differential and integral formulas developed in the preceding sections
+lead naturally to one of the central questions of vector analysis:
+
+\begin{center}
+\emph{When can a vector field be represented as the gradient of a scalar
+function?}
+\end{center}
+
+This question has both a local and a global aspect.  Locally, it is governed by
+differential identities such as
+\[
+  \nabla\times\mathbf A=0.
+\]
+Globally, however, the answer may depend on the topology of the domain in which
+the field is defined.
+
+The distinction between these two levels is one of the main themes of this
+section.  It also provides the first natural appearance of the notions of
+\emph{closed} and \emph{exact} differential forms.
+
+
+% ============================================================
+\subsection{Potentials and Path Independence}
+\label{subsec:potentials-path-independence}
+
+Let
+\[
+  D\subseteq\mathbb R^n
+\]
+be a domain and let
+\[
+  \mathbf A:D\to\mathbb R^n
+\]
+be a vector field.
+
+\begin{definition}[Potential of a vector field]
+\label{def:potential-vector-field}
+A differentiable function
+\[
+  U:D\to\mathbb R
+\]
+is called a \emph{potential} of $\mathbf A$ if
+\[
+  \boxed{
+  \mathbf A=\nabla U
+  }
+\]
+throughout $D$.
+\end{definition}
+
+\begin{definition}[Potential field]
+\label{def:potential-field}
+A vector field possessing a potential is called a \emph{potential field}, or
+equivalently a \emph{conservative field}.
+\end{definition}
+
+If $U_1$ and $U_2$ are two potentials of the same field, then
+\[
+  \nabla(U_1-U_2)=0.
+\]
+Hence, on a connected domain,
+\[
+  U_1-U_2=C.
+\]
+
+\begin{proposition}[Uniqueness of a potential]
+\label{prop:potential-unique-constant}
+On a connected domain, the potential of a vector field is unique up to an
+additive constant.
+\end{proposition}
+
+
+% ============================================================
+\subsubsection{The sign convention in mechanics}
+\label{subsubsec:potential-sign-convention}
+
+In mathematical terminology we shall use
+\[
+  \mathbf A=\nabla U.
+\]
+In mechanics and electrostatics, however, the potential energy or physical
+potential is usually defined with the opposite sign:
+\[
+  \boxed{
+  \mathbf F=-\nabla U.
+  }
+\]
+
+The two conventions contain exactly the same information; only the sign of the
+scalar function changes.
+
+\begin{example}[Newtonian gravitational field]
+\label{ex:newtonian-gravitational-potential}
+Let a point mass $M$ be located at the origin.  Its gravitational field is
+\[
+  \mathbf F(x)
+  =
+  -GM\frac{x}{|x|^3},
+  \qquad
+  x\in\mathbb R^3\setminus\{0\}.
+\]
+Since
+\[
+  \nabla\frac{1}{|x|}
+  =
+  -\frac{x}{|x|^3},
+\]
+we have
+\[
+  \boxed{
+  \mathbf F
+  =
+  \nabla\left(\frac{GM}{|x|}\right).
+  }
+\]
+Thus, in the mathematical convention,
+\[
+  U(x)=\frac{GM}{|x|}
+\]
+is a potential of the gravitational field.
+\end{example}
+
+\begin{example}[Electrostatic field of a point charge]
+\label{ex:electrostatic-point-charge-potential}
+For a point charge $q$ at the origin,
+\[
+  \mathbf E(x)
+  =
+  \frac{q}{4\pi\varepsilon_0}
+  \frac{x}{|x|^3}.
+\]
+Hence
+\[
+  \mathbf E
+  =
+  \nabla
+  \left(
+    -\frac{q}{4\pi\varepsilon_0|x|}
+  \right).
+\]
+
+In the conventional physical notation one instead writes
+\[
+  \boxed{
+  \mathbf E=-\nabla\varphi,
+  }
+\]
+where
+\[
+  \boxed{
+  \varphi(x)
+  =
+  \frac{q}{4\pi\varepsilon_0|x|}.
+  }
+\]
+\end{example}
+
+
+% ============================================================
+\subsubsection{Work in a potential field}
+\label{subsubsec:work-potential-field}
+
+Suppose
+\[
+  \mathbf A=\nabla U
+\]
+and let $\gamma:[a,b]\to D$ be a piecewise smooth path.  By the
+Newton--Leibniz formula,
+\[
+  \int_\gamma
+  \mathbf A\cdot d\mathbf s
+  =
+  \int_\gamma
+  \nabla U\cdot d\mathbf s
+  =
+  U\bigl(\gamma(b)\bigr)
+  -
+  U\bigl(\gamma(a)\bigr).
+\]
+
+Thus:
+
+\begin{proposition}[Path independence of a potential field]
+\label{prop:potential-field-path-independence}
+If $\mathbf A=\nabla U$, then the line integral
+\[
+  \int_\gamma\mathbf A\cdot d\mathbf s
+\]
+depends only on the endpoints of $\gamma$.
+
+In particular, for every closed path $\gamma$,
+\[
+  \boxed{
+  \oint_\gamma
+  \mathbf A\cdot d\mathbf s
+  =
+  0.
+  }
+\]
+\end{proposition}
+
+The vanishing of circulation around closed curves will turn out not merely to
+be necessary, but to characterize potential fields completely.
+
+
+% ============================================================
+\subsection{Irrotational Fields and the Potential Criterion}
+\label{subsec:irrotational-fields-potential-criterion}
+
+Let
+\[
+  \omega_{\mathbf A}^{1}
+  =
+  A_1\,dx^1+\cdots+A_n\,dx^n
+\]
+be the work form corresponding to $\mathbf A$.
+
+If
+\[
+  \mathbf A=\nabla U,
+\]
+then
+\[
+  \omega_{\mathbf A}^{1}=dU.
+\]
+Consequently,
+\[
+  d\omega_{\mathbf A}^{1}
+  =
+  d^2U
+  =
+  0.
+\]
+
+We therefore obtain a necessary differential condition.
+
+\begin{proposition}[Necessary differential condition for a potential]
+\label{prop:necessary-condition-potential}
+Let $\mathbf A=(A_1,\ldots,A_n)$ be a $C^1$ vector field on
+$D\subseteq\mathbb R^n$.  If $\mathbf A$ is a potential field, then
+\[
+  \boxed{
+  \frac{\partial A_i}{\partial x^j}
+  =
+  \frac{\partial A_j}{\partial x^i}
+  \qquad
+  (1\leq i,j\leq n).
+  }
+\]
+Equivalently,
+\[
+  d\omega_{\mathbf A}^{1}=0.
+\]
+\end{proposition}
+
+In three dimensions this condition becomes
+
+\[
+  \boxed{
+  \nabla\times\mathbf A=0.
+  }
+\]
+
+A field satisfying this condition is called \emph{irrotational}.
+
+\begin{observation}[Why the condition is necessary]
+\label{obs:potential-implies-irrotational}
+The identity
+\[
+  \nabla\times\nabla U=0
+\]
+is not an accidental coordinate computation.  It is the vector-calculus form of
+the universal identity
+\[
+  d^2=0.
+\]
+\end{observation}
+
+
+% ============================================================
+\subsubsection{The local condition need not be sufficient}
+\label{subsubsec:curl-free-not-sufficient}
+
+The condition
+\[
+  \nabla\times\mathbf A=0
+\]
+is local: it involves only derivatives at a point.  The existence of a
+single-valued potential on the whole domain is a global question.
+
+Consider
+\[
+  D=\mathbb R^2\setminus\{0\}
+\]
+and the vector field
+\[
+  \boxed{
+  \mathbf A(x,y)
+  =
+  \left(
+    -\frac{y}{x^2+y^2},
+    \frac{x}{x^2+y^2}
+  \right).
+  }
+\]
+
+A direct calculation gives
+\[
+  \frac{\partial A_1}{\partial y}
+  =
+  \frac{y^2-x^2}{(x^2+y^2)^2}
+  =
+  \frac{\partial A_2}{\partial x}.
+\]
+Thus the differential condition for the existence of a potential is satisfied
+everywhere in $D$.
+
+Now take the positively oriented unit circle
+\[
+  \gamma(t)
+  =
+  (\cos t,\sin t),
+  \qquad
+  0\leq t\leq2\pi.
+\]
+Along $\gamma$,
+\[
+  \mathbf A(\gamma(t))
+  =
+  (-\sin t,\cos t)
+\]
+and
+\[
+  \gamma'(t)
+  =
+  (-\sin t,\cos t).
+\]
+Therefore
+\begin{align*}
+  \oint_\gamma
+  \mathbf A\cdot d\mathbf s
+  &=
+  \int_0^{2\pi}
+  \mathbf A(\gamma(t))
+  \cdot\gamma'(t)\,dt
+  \\
+  &=
+  \int_0^{2\pi}1\,dt
+  \\
+  &=
+  \boxed{2\pi}.
+\end{align*}
+
+Hence $\mathbf A$ cannot possess a potential on
+$\mathbb R^2\setminus\{0\}$.
+
+\begin{remark}[The missing point matters]
+\label{rem:punctured-plane-potential}
+Locally the field is the gradient of an angular coordinate.  Globally, however,
+the angle changes by $2\pi$ after one circuit around the origin and cannot be
+chosen as a single-valued continuous function on the punctured plane.
+
+The obstruction is therefore not differential but topological.
+\end{remark}
+
+
+% ============================================================
+\subsubsection{The integral criterion}
+\label{subsubsec:integral-criterion-potential}
+
+The preceding example suggests the correct global condition.
+
+\begin{theorem}[Integral criterion for a potential field]
+\label{thm:integral-criterion-potential}
+Let $\mathbf A$ be a continuous vector field in a domain
+$D\subseteq\mathbb R^n$.  Then the following conditions are equivalent:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\mathbf A$ is a potential field;
+
+  \item the integral
+  \[
+    \int_\gamma
+    \mathbf A\cdot d\mathbf s
+  \]
+  depends only on the endpoints of $\gamma$;
+
+  \item for every closed piecewise smooth path $\gamma\subseteq D$,
+  \[
+    \boxed{
+    \oint_\gamma
+    \mathbf A\cdot d\mathbf s
+    =
+    0.
+    }
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The implication
+\[
+  \textup{(i)}
+  \Longrightarrow
+  \textup{(ii)}
+\]
+follows immediately from the Newton--Leibniz formula:
+if
+\[
+  \mathbf A=\nabla U,
+\]
+then
+\[
+  \int_\gamma
+  \mathbf A\cdot d\mathbf s
+  =
+  U(\gamma(b))-U(\gamma(a)).
+\]
+
+The implication
+\[
+  \textup{(ii)}
+  \Longrightarrow
+  \textup{(iii)}
+\]
+follows by taking the initial and terminal points to coincide.
+
+Now assume \textup{(iii)}.  Let $\gamma_1$ and $\gamma_2$ be two paths from
+$x_0$ to $x$.  Traversing $\gamma_1$ and then $\gamma_2$ in reverse produces a
+closed path.  Hence
+\[
+  0
+  =
+  \int_{\gamma_1}\mathbf A\cdot d\mathbf s
+  -
+  \int_{\gamma_2}\mathbf A\cdot d\mathbf s.
+\]
+Thus the integral from $x_0$ to $x$ is independent of the chosen path.
+
+Fix $x_0\in D$ and define
+\[
+  \boxed{
+  U(x)
+  :=
+  \int_{x_0}^{x}
+  \mathbf A\cdot d\mathbf s.
+  }
+\]
+The preceding argument shows that $U$ is well defined.
+
+Let $\mathbf e_i$ denote the $i$th coordinate vector.  For sufficiently small
+$h$, the segment from $x$ to $x+h\mathbf e_i$ lies in $D$, and path
+independence gives
+\[
+  U(x+h\mathbf e_i)-U(x)
+  =
+  \int_0^h
+  A_i(x+t\mathbf e_i)\,dt.
+\]
+Therefore
+\[
+  \frac{
+    U(x+h\mathbf e_i)-U(x)
+  }{h}
+  =
+  \frac{1}{h}
+  \int_0^h
+  A_i(x+t\mathbf e_i)\,dt.
+\]
+By continuity of $A_i$,
+\[
+  \frac{\partial U}{\partial x^i}(x)
+  =
+  A_i(x).
+\]
+Hence
+\[
+  \nabla U=\mathbf A,
+\]
+so $\mathbf A$ is a potential field.
+\end{proof}
+
+\begin{observation}[Three equivalent viewpoints]
+\label{obs:three-viewpoints-potential}
+For a continuous vector field,
+\[
+  \boxed{
+  \begin{array}{c}
+    \mathbf A=\nabla U
+    \\[1mm]
+    \Updownarrow
+    \\[1mm]
+    \text{line integrals are path independent}
+    \\[1mm]
+    \Updownarrow
+    \\[1mm]
+    \displaystyle
+    \oint_\gamma\mathbf A\cdot d\mathbf s=0
+    \quad
+    \text{for every closed }\gamma.
+  \end{array}}
+\]
+
+The first statement is differential, the second is integral, and the third is
+global.
+\end{observation}
+
+
+% ============================================================
+\subsection{Simply Connected Domains}
+\label{subsec:simply-connected-domains-potentials}
+
+The remaining question is now clear:
+
+\begin{center}
+\emph{Under what geometric conditions does the local condition
+$d\omega_{\mathbf A}^{1}=0$ imply the global condition
+$\oint_\gamma\mathbf A\cdot d\mathbf s=0$?}
+\end{center}
+
+The answer involves deformation of closed paths.
+
+
+% ============================================================
+\subsubsection{Homotopy of closed paths}
+\label{subsubsec:homotopy-closed-paths}
+
+\begin{definition}[Homotopy of closed paths]
+\label{def:homotopy-closed-paths}
+Let
+\[
+  \gamma_0,\gamma_1:[0,1]\to D
+\]
+be closed paths.  A \emph{homotopy} from $\gamma_0$ to $\gamma_1$ in $D$ is a
+continuous mapping
+\[
+  H:[0,1]^2\to D
+\]
+such that
+\[
+  H(s,0)=\gamma_0(s),
+  \qquad
+  H(s,1)=\gamma_1(s),
+\]
+and
+\[
+  H(0,t)=H(1,t)
+\]
+for every $s,t\in[0,1]$.
+\end{definition}
+
+Thus
+\[
+  \gamma_t(s):=H(s,t)
+\]
+describes a continuous deformation of one closed path into the other without
+leaving the domain.
+
+\begin{proposition}[Homotopy invariance for a closed $1$-form]
+\label{prop:homotopy-invariance-closed-one-form}
+Let $\omega$ be a smooth $1$-form in $D$ satisfying
+\[
+  d\omega=0.
+\]
+If two closed piecewise smooth paths $\gamma_0$ and $\gamma_1$ are homotopic
+in $D$, then
+\[
+  \boxed{
+  \int_{\gamma_0}\omega
+  =
+  \int_{\gamma_1}\omega.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  H:[0,1]^2\to D
+\]
+be a smooth homotopy between the two paths.  Pull the form back to the square:
+\[
+  \eta:=H^*\omega.
+\]
+Since pullback commutes with exterior differentiation,
+\[
+  d\eta
+  =
+  H^*(d\omega)
+  =
+  0.
+\]
+Stokes' formula on the square therefore gives
+\[
+  \int_{\partial[0,1]^2}\eta
+  =
+  \int_{[0,1]^2}d\eta
+  =
+  0.
+\]
+
+The contributions from the two vertical sides cancel because
+\[
+  H(0,t)=H(1,t).
+\]
+The remaining two sides give
+\[
+  \int_{\gamma_1}\omega
+  -
+  \int_{\gamma_0}\omega
+  =
+  0.
+\]
+Hence
+\[
+  \int_{\gamma_0}\omega
+  =
+  \int_{\gamma_1}\omega.
+\]
+\end{proof}
+
+
+% ============================================================
+\subsubsection{Simply connected domains}
+\label{subsubsec:definition-simply-connected}
+
+\begin{definition}[Simply connected domain]
+\label{def:simply-connected-domain}
+A domain $D$ is called \emph{simply connected} if every closed path in $D$ is
+homotopic in $D$ to a constant path.
+\end{definition}
+
+Intuitively, a simply connected domain contains no ``hole'' that can trap a
+closed curve.
+
+Balls and convex domains are simply connected.  By contrast,
+\[
+  \mathbb R^2\setminus\{0\}
+\]
+is not simply connected: a circle surrounding the origin cannot be contracted
+to a point without crossing the missing point.
+
+We can now convert the local differential criterion into a global theorem.
+
+\begin{theorem}[Irrotational fields on simply connected domains]
+\label{thm:irrotational-simply-connected-potential}
+Let $\mathbf A$ be a $C^1$ vector field on a simply connected domain
+$D\subseteq\mathbb R^n$.  If
+\[
+  d\omega_{\mathbf A}^{1}=0,
+\]
+then $\mathbf A$ is a potential field.
+
+In particular, for $D\subseteq\mathbb R^3$,
+\[
+  \boxed{
+  \nabla\times\mathbf A=0
+  \quad\Longrightarrow\quad
+  \mathbf A=\nabla U
+  }
+\]
+whenever $D$ is simply connected.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma$ be any closed path in $D$.  Since $D$ is simply connected,
+$\gamma$ is homotopic to a constant path $\gamma_0$.
+
+By the homotopy invariance of the integral of a closed $1$-form,
+\[
+  \int_\gamma
+  \omega_{\mathbf A}^{1}
+  =
+  \int_{\gamma_0}
+  \omega_{\mathbf A}^{1}
+  =
+  0.
+\]
+Hence
+\[
+  \oint_\gamma
+  \mathbf A\cdot d\mathbf s
+  =
+  0
+\]
+for every closed path $\gamma$.
+
+The integral criterion for potential fields now gives
+\[
+  \mathbf A=\nabla U.
+\]
+\end{proof}
+
+\begin{observation}[Local versus global]
+\label{obs:local-global-potential}
+The implications may be summarized as
+\[
+  \mathbf A=\nabla U
+  \quad\Longrightarrow\quad
+  d\omega_{\mathbf A}^{1}=0,
+\]
+but the converse requires information about the domain.
+
+On a simply connected domain,
+\[
+  d\omega_{\mathbf A}^{1}=0
+  \quad\Longleftrightarrow\quad
+  \omega_{\mathbf A}^{1}=dU.
+\]
+
+On a domain with holes, a closed $1$-form may fail to be globally exact.
+The punctured-plane field is the basic example.
+\end{observation}
+
+
+% ============================================================
+\subsection{Vector Potentials, Exact Forms, and Closed Forms}
+\label{subsec:vector-potentials-exact-closed-forms}
+
+The preceding discussion concerns scalar potentials.  In three dimensions
+there is a parallel question for the curl operator.
+
+
+% ============================================================
+\subsubsection{Vector potentials}
+\label{subsubsec:vector-potentials}
+
+\begin{definition}[Vector potential]
+\label{def:vector-potential}
+Let $\mathbf B$ be a vector field in a domain
+$D\subseteq\mathbb R^3$.  A vector field $\mathbf A$ is called a
+\emph{vector potential} of $\mathbf B$ if
+\[
+  \boxed{
+  \mathbf B
+  =
+  \nabla\times\mathbf A.
+  }
+\]
+\end{definition}
+
+In terms of differential forms,
+\[
+  \mathbf B=\nabla\times\mathbf A
+\]
+is equivalent to
+\[
+  \omega_{\mathbf B}^{2}
+  =
+  d\omega_{\mathbf A}^{1}.
+\]
+
+Applying $d$ once more,
+\[
+  d\omega_{\mathbf B}^{2}
+  =
+  d^2\omega_{\mathbf A}^{1}
+  =
+  0.
+\]
+Thus
+
+\begin{proposition}[Necessary condition for a vector potential]
+\label{prop:necessary-vector-potential}
+If
+\[
+  \mathbf B=\nabla\times\mathbf A,
+\]
+then
+\[
+  \boxed{
+  \nabla\cdot\mathbf B=0.
+  }
+\]
+\end{proposition}
+
+A field satisfying
+\[
+  \nabla\cdot\mathbf B=0
+\]
+is often called \emph{solenoidal}.
+
+The Maxwell equation
+\[
+  \nabla\cdot\mathbf B=0
+\]
+for a magnetic field is therefore precisely the differential condition suggesting
+the introduction of a magnetic vector potential.
+
+
+% ============================================================
+\subsubsection{Exact and closed differential forms}
+\label{subsubsec:exact-closed-differential-forms}
+
+The scalar and vector potential problems are instances of one general question.
+
+\begin{definition}[Exact differential form]
+\label{def:exact-differential-form}
+A differential $p$-form $\omega$, with $p\geq1$, is called \emph{exact} in
+$D$ if there exists a $(p-1)$-form $\eta$ such that
+\[
+  \boxed{
+  \omega=d\eta.
+  }
+\]
+\end{definition}
+
+\begin{definition}[Closed differential form]
+\label{def:closed-differential-form}
+A differential form $\omega$ is called \emph{closed} in $D$ if
+\[
+  \boxed{
+  d\omega=0.
+  }
+\]
+\end{definition}
+
+The fundamental identity
+\[
+  d^2=0
+\]
+immediately gives:
+
+\begin{proposition}[Exact forms are closed]
+\label{prop:exact-implies-closed}
+Every exact differential form is closed:
+\[
+  \boxed{
+  \omega=d\eta
+  \quad\Longrightarrow\quad
+  d\omega=0.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+If
+\[
+  \omega=d\eta,
+\]
+then
+\[
+  d\omega
+  =
+  d(d\eta)
+  =
+  d^2\eta
+  =
+  0.
+\]
+\end{proof}
+
+For the vector fields considered above, this correspondence becomes
+
+\[
+  \boxed{
+  \begin{array}{ccl}
+  \mathbf A=\nabla U
+  &\Longleftrightarrow&
+  \omega_{\mathbf A}^{1}=dU,
+  \\[2mm]
+  \nabla\times\mathbf A=0
+  &\Longleftrightarrow&
+  d\omega_{\mathbf A}^{1}=0,
+  \\[2mm]
+  \mathbf B=\nabla\times\mathbf A
+  &\Longleftrightarrow&
+  \omega_{\mathbf B}^{2}=d\omega_{\mathbf A}^{1},
+  \\[2mm]
+  \nabla\cdot\mathbf B=0
+  &\Longleftrightarrow&
+  d\omega_{\mathbf B}^{2}=0.
+  \end{array}}
+\]
+
+
+% ============================================================
+\subsubsection{Local exactness}
+\label{subsubsec:local-exactness-poincare}
+
+The failure of the punctured-plane example is global.  Locally, no such
+obstruction occurs.
+
+\begin{theorem}[Poincaré lemma, local form]
+\label{thm:poincare-lemma-local}
+Every smooth closed differential form is locally exact.
+
+More precisely, if
+\[
+  d\omega=0
+\]
+near a point $x_0$, then there exists a neighborhood $U$ of $x_0$ and a
+differential form $\eta$ on $U$ such that
+\[
+  \boxed{
+  \omega|_U=d\eta.
+  }
+\]
+\end{theorem}
+
+We do not pursue the general proof here.  The important distinction is the
+following:
+\[
+  \boxed{
+  \text{closed}
+  \quad\text{is a local differential condition,}
+  }
+\]
+whereas
+\[
+  \boxed{
+  \text{exact}
+  \quad\text{is a global condition.}
+  }
+\]
+
+\begin{remark}[Topology enters through the gap between closed and exact]
+\label{rem:closed-exact-topology}
+The difference between closed and exact forms records information about the
+global structure of the domain.
+
+For $1$-forms, simple connectivity removes the obstruction:
+every closed $1$-form on a simply connected domain is exact.
+
+For forms of higher degree, simple connectivity alone is no longer sufficient.
+For example,
+\[
+  \mathbb R^3\setminus\{0\}
+\]
+is simply connected, but closed $2$-forms on this domain need not all be exact.
+
+A systematic treatment of these questions leads to homology, cohomology, and
+de Rham theory.  These ideas belong naturally to the later theory of
+differential forms on manifolds and will not be developed here.
+\end{remark}
+
+
+% ============================================================
+\subsection{Selected Problems and Exercises}
+\label{subsec:potential-fields-selected-exercises}
+
+The original exercise set contains several applications of potential fields.
+We retain two examples that connect the abstract criterion with classical field
+theory.
+
+
+\begin{exercise}[Central fields]
+\label{ex:central-field-potential}
+Let
+\[
+  \mathbf A(x)
+  =
+  f(r)x,
+  \qquad
+  r=|x|,
+\]
+be a central vector field in a radial domain not containing any singularities
+of $f$.  Show that $\mathbf A$ is a potential field and find a potential.
+\end{exercise}
+
+\begin{solution}
+Seek a radial potential of the form
+\[
+  U(x)=F(r),
+  \qquad
+  r=|x|.
+\]
+Since
+\[
+  \nabla r
+  =
+  \frac{x}{r},
+\]
+we have
+\[
+  \nabla U
+  =
+  F'(r)\frac{x}{r}.
+\]
+To obtain
+\[
+  \nabla U=f(r)x,
+\]
+it suffices to choose
+\[
+  F'(r)=r f(r).
+\]
+Thus
+\[
+  F(r)
+  =
+  \int_{r_0}^{r}
+  s f(s)\,ds+C,
+\]
+and therefore
+\[
+  \boxed{
+  U(x)
+  =
+  \int_{r_0}^{|x|}
+  s f(s)\,ds+C
+  }
+\]
+is a potential of $\mathbf A$.
+\end{solution}
+
+
+\begin{exercise}[Electrostatic potential and Poisson's equation]
+\label{ex:electrostatic-potential-poisson}
+In electrostatics, Maxwell's equations reduce to
+\[
+  \nabla\cdot\mathbf E
+  =
+  \frac{\rho}{\varepsilon_0},
+  \qquad
+  \nabla\times\mathbf E
+  =
+  0.
+\]
+
+Assume the domain is simply connected.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that there exists a scalar potential $\varphi$ such that
+  \[
+    \mathbf E=-\nabla\varphi.
+  \]
+
+  \item Derive the differential equation satisfied by $\varphi$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Since
+\[
+  \nabla\times\mathbf E=0
+\]
+and the domain is simply connected, the potential criterion gives a function
+$U$ such that
+\[
+  \mathbf E=\nabla U.
+\]
+With the conventional electrostatic sign convention,
+\[
+  \varphi:=-U,
+\]
+so that
+\[
+  \boxed{
+  \mathbf E=-\nabla\varphi.
+  }
+\]
+
+Substituting this representation into Gauss' law gives
+\[
+  \frac{\rho}{\varepsilon_0}
+  =
+  \nabla\cdot\mathbf E
+  =
+  -\nabla\cdot\nabla\varphi
+  =
+  -\Delta\varphi.
+\]
+Hence the electrostatic potential satisfies Poisson's equation
+\[
+  \boxed{
+  -\Delta\varphi
+  =
+  \frac{\rho}{\varepsilon_0}.
+  }
+\]
+
+Equivalently,
+\[
+  \Delta\varphi
+  =
+  -\frac{\rho}{\varepsilon_0}.
+\]
+
+In a charge-free region,
+\[
+  \rho=0,
+\]
+and therefore
+\[
+  \boxed{
+  \Delta\varphi=0.
+  }
+\]
+Thus the electrostatic potential is harmonic away from charges.
+\end{solution}
+
+
+% ============================================================
+\begin{observation}[Section summary]
+\label{obs:potential-fields-summary}
+The theory developed in this section can be organized around the chain
+\[
+  \boxed{
+  U
+  \xrightarrow{\ d\ }
+  \omega_{\mathbf A}^{1}
+  \xrightarrow{\ d\ }
+  \omega_{\mathbf B}^{2}
+  \xrightarrow{\ d\ }
+  \rho\,dV,
+  }
+\]
+or, in the vector notation of $\mathbb R^3$,
+\[
+  \boxed{
+  U
+  \xrightarrow{\ \nabla\ }
+  \mathbf A
+  \xrightarrow{\ \nabla\times\ }
+  \mathbf B
+  \xrightarrow{\ \nabla\cdot\ }
+  \rho.
+  }
+\]
+
+Because
+\[
+  d^2=0,
+\]
+we have
+\[
+  \nabla\times\nabla U=0,
+  \qquad
+  \nabla\cdot(\nabla\times\mathbf A)=0.
+\]
+
+For a vector field $\mathbf A$, the existence of a scalar potential is
+equivalent to path independence:
+\[
+  \boxed{
+  \mathbf A=\nabla U
+  \quad\Longleftrightarrow\quad
+  \oint_\gamma
+  \mathbf A\cdot d\mathbf s=0
+  \quad
+  \text{for every closed }\gamma.
+  }
+\]
+
+The differential condition
+\[
+  \nabla\times\mathbf A=0
+\]
+is necessary but not globally sufficient on an arbitrary domain.  On a simply
+connected domain it becomes sufficient.
+
+More generally,
+\[
+  \boxed{
+  \text{exact}
+  \Longrightarrow
+  \text{closed},
+  }
+\]
+and the converse is always true locally but may fail globally.  The gap between
+these two notions is precisely where topology enters analysis.
+\end{observation}

@@ -1,0 +1,4599 @@
+\BAChapterSetup{
+  theme = abydos,
+  image = {assets/cg/abydos/chapter/M-ch5.jpg},
+  student = {Ayane},
+  quote = {$L^p$ spaces turn integrability into geometry, and estimates into structure.},
+  mission = {Develop the structure, duality, weak estimates, and interpolation theory of $L^p$ spaces, with emphasis on the inequalities and operator bounds that recur throughout modern analysis.},
+  label = {CHAPTER}
+}
+
+\chapter{\texorpdfstring{$L^p$}{Lᵖ} Spaces}
+\label{ch:lp-spaces}
+
+
+\begin{tcolorbox7}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+By measure and number and weight.
+\end{tcolorbox7}
+
+
+\BAChapterBriefing{
+  name = {Ayane},
+  school = {Abydos},
+  role = {$L^p$ Estimate Navigator},
+  focus = {Norm inequalities, completeness, duality, weak $L^p$, integral operators, and interpolation},
+  advice = {Choose exponents from the estimate you want, not from the formula you happen to see.},
+  duty = {Track the hypotheses behind every inclusion, duality statement, endpoint estimate, and interpolation argument.},
+  image = {assets/character/Ayane.png}
+}{
+  dossier = {ABYDOS DOSSIER},
+  title = {$L^p$ ANALYSIS ROUTE},
+  objective = {Build the $L^p$ scale from H\"older and Minkowski inequalities, identify its dual structure, develop distribution-function and weak-type estimates, and interpolate operator bounds between exponents.},
+  prerequisites = {Lebesgue integration, convergence theorems, product measures and Fubini--Tonelli, the Radon--Nikodym theorem, and basic complex analysis for the three-lines argument.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Establish H\"older and Minkowski inequalities, completeness, density, and the basic relations among $L^p$ spaces.}
+    \BACheckpoint{02}{Identify the dual of $L^p$ and isolate the exceptional behavior of the endpoint spaces.}
+    \BACheckpoint{03}{Develop Chebyshev, integral-operator, Minkowski-integral, and Hardy-type inequalities.}
+    \BACheckpoint{04}{Use distribution functions to introduce weak $L^p$ and the truncation machinery behind weak estimates.}
+    \BACheckpoint{05}{Derive the Riesz--Thorin and Marcinkiewicz interpolation theorems and apply them to fundamental operators.}
+  },
+  output = {A reusable $L^p$ toolkit for duality, weak estimates, interpolation, distributions, function spaces, harmonic analysis, and partial differential equations.}
+}
+\section{Basic Theory of \texorpdfstring{$L^p$}{Lᵖ} Spaces}
+\label{sec:basic-theory-lp}
+
+Throughout this chapter, $(X,\mathcal M,\mu)$ denotes a fixed measure space.
+For a measurable function $f:X\to\mathbb C$ and $0<p<\infty$, define
+\[
+\|f\|_p
+=
+\left(\int_X |f|^p\,d\mu\right)^{1/p},
+\]
+allowing the value $+\infty$, and set
+\[
+L^p(X,\mathcal M,\mu)
+=
+\left\{
+f:X\to\mathbb C:
+f\text{ is measurable and }\|f\|_p<\infty
+\right\}.
+\]
+As usual, functions equal almost everywhere are identified. We write
+$L^p(\mu)$, or simply $L^p$, when the underlying measure space is clear.
+
+If $A$ is any set and $\mu$ is counting measure on $(A,\mathcal P(A))$, then
+$L^p(A)$ is denoted by $\ell^p(A)$; in particular,
+\[
+\|x\|_{\ell^p}
+=
+\left(\sum_{\alpha\in A}|x_\alpha|^p\right)^{1/p}.
+\]
+
+For every $p>0$, $L^p$ is a vector space. Indeed,
+\[
+|f+g|^p
+\le
+\bigl(2\max\{|f|,|g|\}\bigr)^p
+\le
+2^p\bigl(|f|^p+|g|^p\bigr),
+\]
+so $f,g\in L^p$ implies $f+g\in L^p$.
+
+For $p\ge 1$, the quantity $\|\cdot\|_p$ will be a norm. The essential
+point is the triangle inequality. For $0<p<1$ this fails in general.
+If $E,F\in\mathcal M$ are disjoint sets of positive finite measure, then
+\[
+\|\chi_E+\chi_F\|_p
+=
+\bigl(\mu(E)+\mu(F)\bigr)^{1/p}
+>
+\mu(E)^{1/p}+\mu(F)^{1/p}
+=
+\|\chi_E\|_p+\|\chi_F\|_p
+\]
+after choosing $\mu(E)$ and $\mu(F)$ appropriately. Thus the normed-space
+theory begins naturally at $p=1$.
+
+
+\subsection{\texorpdfstring{$L^p$}{Lᵖ} Norms and the Fundamental Inequalities}
+
+The basic estimate underlying the theory is the following elementary
+form of Young's inequality.
+
+\begin{lemma}[Young's Inequality]
+\label{lem:young-lp}
+Let $a,b\ge 0$ and $0<\lambda<1$. Then
+\[
+a^\lambda b^{1-\lambda}
+\le
+\lambda a+(1-\lambda)b,
+\]
+with equality if and only if $a=b$.
+\end{lemma}
+
+\begin{proof}
+The case $b=0$ is immediate. If $b>0$, divide by $b$ and put $t=a/b$.
+It remains to prove
+\[
+t^\lambda\le \lambda t+(1-\lambda).
+\]
+For
+\[
+\psi(t)=t^\lambda-\lambda t-(1-\lambda),
+\]
+we have
+\[
+\psi'(t)=\lambda(t^{\lambda-1}-1),
+\]
+so $\psi$ increases on $(0,1)$ and decreases on $(1,\infty)$. Hence its
+maximum is $\psi(1)=0$, and equality occurs precisely when $t=1$.
+\end{proof}
+
+
+\begin{theorem}[H\"older's Inequality]
+\label{thm:holder}
+Let $1<p<\infty$, and let $q$ be determined by
+\[
+\frac1p+\frac1q=1.
+\]
+If $f$ and $g$ are measurable on $X$, then
+\[
+\|fg\|_1\le \|f\|_p\|g\|_q.
+\]
+In particular, if $f\in L^p$ and $g\in L^q$, then $fg\in L^1$.
+
+If $f$ and $g$ are nonzero, equality holds if and only if
+\[
+\alpha |f|^p=\beta |g|^q
+\qquad\text{a.e.}
+\]
+for some constants $\alpha,\beta>0$.
+\end{theorem}
+
+\begin{proof}
+The assertion is trivial if either norm is zero or infinite. By
+homogeneity, it suffices to assume
+\[
+\|f\|_p=\|g\|_q=1.
+\]
+Apply Lemma~\ref{lem:young-lp} pointwise with
+\[
+a=|f(x)|^p,\qquad
+b=|g(x)|^q,\qquad
+\lambda=\frac1p.
+\]
+Since $1-\lambda=1/q$,
+\[
+|f(x)g(x)|
+\le
+\frac1p|f(x)|^p+\frac1q|g(x)|^q.
+\]
+Integration gives
+\[
+\|fg\|_1
+\le
+\frac1p+\frac1q
+=
+1.
+\]
+
+In the normalized case equality holds exactly when
+$|f|^p=|g|^q$ a.e. Rescaling gives the stated equality condition.
+\end{proof}
+
+If
+\[
+1<p<\infty,
+\qquad
+q=\frac{p}{p-1},
+\]
+then $q$ is called the \emph{conjugate exponent} of $p$.
+
+
+\begin{theorem}[Minkowski's Inequality]
+\label{thm:minkowski-lp}
+Let $1\le p<\infty$. If $f,g\in L^p$, then
+\[
+\|f+g\|_p
+\le
+\|f\|_p+\|g\|_p.
+\]
+Consequently, $\|\cdot\|_p$ is a norm on $L^p$.
+\end{theorem}
+
+\begin{proof}
+The case $p=1$ is immediate. Suppose $1<p<\infty$, let $q$ be conjugate
+to $p$, and assume $\|f+g\|_p\ne0$. Since
+\[
+|f+g|^p
+\le
+|f|\,|f+g|^{p-1}
++
+|g|\,|f+g|^{p-1},
+\]
+H\"older's inequality yields
+\begin{align*}
+\|f+g\|_p^p
+&\le
+\|f\|_p
+\bigl\||f+g|^{p-1}\bigr\|_q
++
+\|g\|_p
+\bigl\||f+g|^{p-1}\bigr\|_q \\
+&=
+(\|f\|_p+\|g\|_p)\|f+g\|_p^{p-1},
+\end{align*}
+because $(p-1)q=p$. Division by $\|f+g\|_p^{p-1}$ gives the result.
+\end{proof}
+
+\begin{remark}[Exponent matching]
+\label{rem:lp-exponent-matching}
+The choice of the conjugate exponent in the preceding proof is forced by
+the target power:
+\[
+(p-1)q=p.
+\]
+This backward determination of exponents from the quantity to be
+estimated will recur throughout the chapter.
+\end{remark}
+
+
+\subsection{Completeness and Density}
+
+The next result establishes the fundamental analytic structure of
+$L^p$. We prove it directly from the Cauchy criterion.
+
+\begin{theorem}[Completeness of $L^p$]
+\label{thm:lp-complete}
+For $1\le p<\infty$, the space $L^p(X,\mathcal M,\mu)$ is a Banach space.
+\end{theorem}
+
+\begin{proof}
+Let $\{f_n\}$ be a Cauchy sequence in $L^p$. Choose a subsequence
+$\{f_{n_k}\}$ such that
+\[
+\|f_{n_{k+1}}-f_{n_k}\|_p\le 2^{-k},
+\qquad k\ge1.
+\]
+Set
+\[
+g_k=f_{n_{k+1}}-f_{n_k},
+\qquad
+G_N=\sum_{k=1}^N |g_k|.
+\]
+By Minkowski's inequality,
+\[
+\|G_N\|_p
+\le
+\sum_{k=1}^N\|g_k\|_p
+\le
+\sum_{k=1}^\infty2^{-k}
+=
+1.
+\]
+Since $G_N\uparrow G:=\sum_{k=1}^\infty|g_k|$, the monotone convergence
+theorem gives
+\[
+\int_X G^p\,d\mu
+=
+\lim_{N\to\infty}\int_XG_N^p\,d\mu
+\le1.
+\]
+Hence $G<\infty$ a.e., so
+\[
+\sum_{k=1}^\infty g_k(x)
+\]
+converges absolutely for almost every $x$. Define
+\[
+f(x)
+=
+f_{n_1}(x)+\sum_{k=1}^\infty g_k(x)
+\]
+on this full-measure set, and define $f$ arbitrarily on its complement.
+Then $f$ is measurable.
+
+For $m\ge1$, put
+\[
+H_m=\sum_{k=m}^\infty|g_k|.
+\]
+Applying Minkowski to finite partial sums and then monotone convergence,
+\[
+\|H_m\|_p
+\le
+\sum_{k=m}^\infty\|g_k\|_p
+\le
+\sum_{k=m}^\infty2^{-k}.
+\]
+Since
+\[
+|f-f_{n_m}|
+\le H_m
+\qquad\text{a.e.},
+\]
+we obtain
+\[
+\|f-f_{n_m}\|_p
+\le
+\sum_{k=m}^\infty2^{-k}
+\longrightarrow0.
+\]
+Thus the chosen subsequence converges to $f$ in $L^p$.
+
+Finally, since the original sequence is Cauchy, for every $\varepsilon>0$
+there exists $N$ such that
+\[
+\|f_n-f_m\|_p<\frac{\varepsilon}{2}
+\qquad(n,m\ge N).
+\]
+Choose $m$ with $n_m\ge N$ and
+$\|f_{n_m}-f\|_p<\varepsilon/2$. Then for every $n\ge N$,
+\[
+\|f_n-f\|_p
+\le
+\|f_n-f_{n_m}\|_p+\|f_{n_m}-f\|_p
+<
+\varepsilon.
+\]
+Hence $f_n\to f$ in $L^p$.
+\end{proof}
+
+\begin{remark}
+\label{rem:lp-completeness-mechanism}
+The proof uses only three ingredients: extraction of a rapidly Cauchy
+subsequence, Minkowski's inequality to control the series of successive
+differences, and monotone convergence to obtain an almost-everywhere
+limit with quantitative $L^p$ control.
+\end{remark}
+
+
+\begin{proposition}[Density of Simple Functions]
+\label{prop:simple-dense-lp}
+Let $1\le p<\infty$. The simple functions of the form
+\[
+s=\sum_{j=1}^N a_j\chi_{E_j},
+\qquad
+\mu(E_j)<\infty,
+\]
+are dense in $L^p$.
+\end{proposition}
+
+\begin{proof}
+Let $f\in L^p$. By simple-function approximation, there exist simple
+functions $s_n$ such that
+\[
+s_n\to f\quad\text{a.e.},
+\qquad
+|s_n|\le |f|.
+\]
+Hence
+\[
+|s_n-f|^p
+\le
+2^p|f|^p\in L^1,
+\]
+and the dominated convergence theorem gives
+\[
+\|s_n-f\|_p^p
+=
+\int_X|s_n-f|^p\,d\mu
+\longrightarrow0.
+\]
+
+After combining equal values and taking the level sets disjoint, write
+\[
+s_n=\sum_{j=1}^{N_n}a_j\chi_{E_j}
+\]
+with $a_j\ne0$. Since $s_n\in L^p$,
+\[
+\sum_{j=1}^{N_n}|a_j|^p\mu(E_j)<\infty,
+\]
+and therefore each $\mu(E_j)$ is finite.
+\end{proof}
+
+
+\subsection{\texorpdfstring{$L^\infty$}{L∞} and Comparison of \texorpdfstring{$L^p$}{Lᵖ} Spaces}
+
+The limiting exponent $p=\infty$ is described by the essential
+supremum. For a measurable function $f$, define
+\[
+\|f\|_\infty
+=
+\inf
+\left\{
+a\ge0:
+\mu(\{x:|f(x)|>a\})=0
+\right\},
+\]
+with the convention $\inf\varnothing=\infty$. Equivalently,
+\[
+\|f\|_\infty
+=
+\operatorname*{ess\,sup}_{x\in X}|f(x)|.
+\]
+The infimum is attained: if
+\[
+\mu(\{|f|>a+n^{-1}\})=0
+\qquad(n\ge1),
+\]
+then
+\[
+\{|f|>a\}
+=
+\bigcup_{n=1}^\infty\{|f|>a+n^{-1}\}
+\]
+is null.
+
+Define
+\[
+L^\infty(X,\mathcal M,\mu)
+=
+\{f:X\to\mathbb C:
+f\text{ is measurable and }\|f\|_\infty<\infty\},
+\]
+again modulo equality almost everywhere. Every element of $L^\infty$
+has a bounded measurable representative.
+
+
+\begin{theorem}[Basic Properties of $L^\infty$]
+\label{thm:linfty-basic}
+The following statements hold.
+
+\begin{enumerate}
+  \item If $f$ and $g$ are measurable, then
+  \[
+  \|fg\|_1
+  \le
+  \|f\|_1\|g\|_\infty.
+  \]
+  If $f\in L^1$ and $g\in L^\infty$, with $f\ne0$, equality holds if
+  and only if
+  \[
+  |g(x)|=\|g\|_\infty
+  \qquad\text{a.e. on }\{x:f(x)\ne0\}.
+  \]
+
+  \item $\|\cdot\|_\infty$ is a norm on $L^\infty$.
+
+  \item
+  \[
+  \|f_n-f\|_\infty\to0
+  \]
+  if and only if there exists $E\in\mathcal M$ with
+  $\mu(E^c)=0$ such that $f_n\to f$ uniformly on $E$.
+
+  \item $L^\infty$ is a Banach space.
+
+  \item The simple functions are dense in $L^\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), outside a null set,
+\[
+|g|\le\|g\|_\infty,
+\]
+and hence
+\[
+\int_X|fg|\,d\mu
+\le
+\|g\|_\infty\int_X|f|\,d\mu.
+\]
+If both norms are finite, equality is equivalent to
+\[
+\int_X
+|f|\bigl(\|g\|_\infty-|g|\bigr)\,d\mu
+=
+0,
+\]
+which gives the stated condition.
+
+For (2), homogeneity and definiteness are immediate, while
+\[
+|f+g|
+\le
+|f|+|g|
+\le
+\|f\|_\infty+\|g\|_\infty
+\]
+outside a null set, giving the triangle inequality.
+
+For (3), suppose first that $\|f_n-f\|_\infty\to0$. For every $n$,
+there is a null set $N_n$ such that
+\[
+|f_n-f|
+\le
+\|f_n-f\|_\infty
+\qquad\text{on }X\setminus N_n.
+\]
+On
+\[
+E=X\setminus\bigcup_{n=1}^\infty N_n
+\]
+the convergence is therefore uniform. The converse follows immediately
+from the definition of essential supremum.
+
+For (4), let $\{f_n\}$ be Cauchy in $L^\infty$. Removing one null set,
+we may arrange that
+\[
+|f_n(x)-f_m(x)|
+\le
+\|f_n-f_m\|_\infty
+\qquad
+\text{for all }m,n
+\]
+on a fixed full-measure set $E$. Thus $\{f_n\}$ is uniformly Cauchy on
+$E$, and hence converges uniformly there to a bounded function $f$.
+Extending $f$ measurably to $X$, part (3) gives
+\[
+\|f_n-f\|_\infty\to0.
+\]
+
+For (5), choose a bounded representative of $f\in L^\infty$.
+Partition its bounded range into finitely many sets of sufficiently
+small diameter and replace $f$ on each inverse image by one point of
+the corresponding range set. This gives simple functions $s_n$ with
+\[
+\|s_n-f\|_\infty\to0.
+\]
+\end{proof}
+
+
+The spaces $L^p$ are not generally ordered as $p$ varies. On
+$(0,\infty)$ with Lebesgue measure, let
+\[
+f_a(x)=x^{-a},\qquad a>0.
+\]
+Then
+\[
+f_a\chi_{(0,1)}\in L^p
+\quad\Longleftrightarrow\quad
+p<a^{-1},
+\]
+whereas
+\[
+f_a\chi_{(1,\infty)}\in L^p
+\quad\Longleftrightarrow\quad
+p>a^{-1}.
+\]
+Thus increasing $p$ improves integrability at infinity but makes
+singular behavior near a point more restrictive.
+
+
+\begin{proposition}
+\label{prop:lq-in-lp-plus-lr}
+Let
+\[
+0<p<q<r\le\infty.
+\]
+Then
+\[
+L^q\subset L^p+L^r.
+\]
+That is, every $f\in L^q$ can be written as
+\[
+f=g+h,
+\qquad
+g\in L^p,\quad h\in L^r.
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+E=\{x:|f(x)|>1\},
+\qquad
+g=f\chi_E,
+\qquad
+h=f\chi_{E^c}.
+\]
+On $E$,
+\[
+|g|^p\le |g|^q,
+\]
+so $g\in L^p$. If $r<\infty$, then on $E^c$,
+\[
+|h|^r\le |h|^q,
+\]
+and hence $h\in L^r$. If $r=\infty$, then $|h|\le1$ a.e.
+\end{proof}
+
+
+\begin{proposition}[Interpolation Inequality for a Single Function]
+\label{prop:lp-log-convex}
+Let
+\[
+0<p<q<r\le\infty,
+\]
+and suppose $f\in L^p\cap L^r$. Define $\lambda\in(0,1)$ by
+\[
+\frac1q
+=
+\frac{\lambda}{p}
++
+\frac{1-\lambda}{r},
+\]
+where $1/\infty=0$. Then $f\in L^q$ and
+\[
+\|f\|_q
+\le
+\|f\|_p^\lambda
+\|f\|_r^{1-\lambda}.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose first that $r<\infty$. Write
+\[
+|f|^q
+=
+|f|^{\lambda q}|f|^{(1-\lambda)q}.
+\]
+The exponents
+\[
+\frac{p}{\lambda q},
+\qquad
+\frac{r}{(1-\lambda)q}
+\]
+are conjugate, since
+\[
+\frac{\lambda q}{p}
++
+\frac{(1-\lambda)q}{r}
+=
+1.
+\]
+H\"older's inequality therefore gives
+\[
+\int_X|f|^q\,d\mu
+\le
+\left(\int_X|f|^p\,d\mu\right)^{\lambda q/p}
+\left(\int_X|f|^r\,d\mu\right)^{(1-\lambda)q/r}.
+\]
+Taking $q$th roots yields the result.
+
+If $r=\infty$, then $\lambda=p/q$ and
+\[
+\int_X|f|^q\,d\mu
+\le
+\|f\|_\infty^{q-p}\int_X|f|^p\,d\mu,
+\]
+which gives the same estimate.
+\end{proof}
+
+
+\begin{proposition}
+\label{prop:ellp-inclusion}
+Let $A$ be any set and
+\[
+0<p<q\le\infty.
+\]
+Then
+\[
+\ell^p(A)\subset\ell^q(A)
+\]
+and
+\[
+\|f\|_q\le\|f\|_p.
+\]
+\end{proposition}
+
+\begin{proof}
+For each $\alpha\in A$,
+\[
+|f(\alpha)|^p
+\le
+\sum_{\beta\in A}|f(\beta)|^p,
+\]
+so
+\[
+\|f\|_\infty\le\|f\|_p.
+\]
+If $q<\infty$, Proposition~\ref{prop:lp-log-convex}, applied with
+$r=\infty$, gives
+\[
+\|f\|_q
+\le
+\|f\|_p^{p/q}
+\|f\|_\infty^{1-p/q}
+\le
+\|f\|_p.
+\]
+\end{proof}
+
+
+\begin{proposition}
+\label{prop:finite-measure-lp-inclusion}
+Suppose $\mu(X)<\infty$ and
+\[
+0<p<q\le\infty.
+\]
+Then
+\[
+L^q(\mu)\subset L^p(\mu),
+\]
+and
+\[
+\|f\|_p
+\le
+\mu(X)^{\,1/p-1/q}\|f\|_q.
+\]
+\end{proposition}
+
+\begin{proof}
+If $q=\infty$, then
+\[
+\|f\|_p^p
+=
+\int_X|f|^p\,d\mu
+\le
+\|f\|_\infty^p\mu(X).
+\]
+If $q<\infty$, apply H\"older's inequality to $|f|^p\cdot1$ with
+conjugate exponents
+\[
+\frac qp,
+\qquad
+\frac q{q-p}.
+\]
+Then
+\[
+\|f\|_p^p
+\le
+\|f\|_q^p\mu(X)^{1-p/q},
+\]
+and the stated estimate follows.
+\end{proof}
+
+
+\begin{remark}[$L^p$ inclusions depend on the measure space]
+\label{rem:lp-inclusion-measure}
+There is no general inclusion between $L^p$ and $L^q$ for $p\ne q$.
+Two important special cases point in opposite directions:
+\[
+p<q
+\quad\Longrightarrow\quad
+\ell^p\subset\ell^q,
+\]
+whereas on a finite measure space,
+\[
+p<q
+\quad\Longrightarrow\quad
+L^q\subset L^p.
+\]
+The difference reflects whether loss of integrability comes primarily
+from concentration on small sets or from spreading over sets of large
+measure.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+% Exercises
+% ----------------------------------------------------------------
+
+\begin{exercise}[Equality in Minkowski's Inequality]
+\label{ex:minkowski-equality}
+Determine when equality holds in Minkowski's inequality
+\[
+\|f+g\|_p=\|f\|_p+\|g\|_p.
+\]
+Treat separately the cases
+\[
+p=1,\qquad 1<p<\infty,\qquad p=\infty.
+\]
+\end{exercise}
+
+\begin{proofidea}
+For $p=1$, trace equality back to the pointwise inequality
+\[
+|f+g|\le|f|+|g|.
+\]
+For $1<p<\infty$, inspect the equality condition in the H\"older
+inequality used in the proof of Minkowski; strict convexity should force
+the two nonzero functions to lie on the same ray. For $p=\infty$, exact
+attainment of the essential supremum need not occur, so formulate the
+condition in terms of sets on which $f$ and $g$ simultaneously approach
+their essential suprema with compatible phases.
+\end{proofidea}
+
+
+\begin{exercise}[Recovery of the $L^\infty$ Norm]
+\label{ex:lp-to-linfty-limit}
+Suppose $f\in L^p\cap L^\infty$ for some $p<\infty$. Prove that
+$f\in L^q$ for every $q>p$ and
+\[
+\lim_{q\to\infty}\|f\|_q=\|f\|_\infty.
+\]
+\end{exercise}
+
+\begin{proofidea}
+For the upper bound, use
+\[
+\|f\|_q^q
+\le
+\|f\|_\infty^{q-p}\|f\|_p^p.
+\]
+For the reverse inequality, fix
+\[
+0<a<\|f\|_\infty.
+\]
+By the definition of essential supremum,
+\[
+E_a=\{x:|f(x)|>a\}
+\]
+has positive measure. Since $f\in L^p$, this set has finite measure, and
+\[
+\|f\|_q\ge a\,\mu(E_a)^{1/q}.
+\]
+Let $q\to\infty$ and then $a\uparrow\|f\|_\infty$.
+\end{proofidea}
+
+
+\begin{exercise}[$L^p$ Convergence and Convergence in Measure]
+\label{ex:lp-convergence-in-measure}
+Let $1\le p<\infty$.
+
+\begin{enumerate}
+  \item If
+  \[
+  \|f_n-f\|_p\to0,
+  \]
+  prove that $f_n\to f$ in measure and that some subsequence converges
+  to $f$ almost everywhere.
+
+  \item Conversely, suppose $f_n\to f$ in measure and that there exists
+  $g\in L^p$ such that
+  \[
+  |f_n|\le g
+  \qquad\text{a.e. for all }n.
+  \]
+  Prove that
+  \[
+  \|f_n-f\|_p\to0.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}
+For the first part, for every $\varepsilon>0$ estimate
+\[
+\varepsilon^p
+\mu\bigl(\{|f_n-f|>\varepsilon\}\bigr)
+\le
+\|f_n-f\|_p^p.
+\]
+To obtain almost-everywhere convergence, choose a sufficiently rapidly
+convergent subsequence and make the measures of the corresponding
+exceptional sets summable.
+
+For the converse, every subsequence of a sequence converging in measure
+has a further subsequence converging almost everywhere. Apply dominated
+convergence to such a further subsequence, using
+\[
+|f_n-f|^p\le 2^p g^p
+\]
+after first observing that $|f|\le g$ a.e. If the whole sequence failed
+to converge in $L^p$, a subsequence bounded away from zero in $L^p$
+distance would contradict this argument.
+\end{proofidea}
+
+\section{The Dual of \texorpdfstring{$L^p$}{Lᵖ}}
+\label{sec:dual-lp}
+
+We shall need only a minimal amount of functional-analytic terminology.
+If $E$ is a normed vector space, its \emph{dual space} $E^*$ is the
+space of bounded linear functionals $\phi:E\to\mathbb C$, equipped with
+the norm
+\[
+\|\phi\|
+=
+\sup_{\|x\|_E\le1}|\phi(x)|.
+\]
+The canonical map
+\[
+J:E\longrightarrow E^{**},
+\qquad
+Jx(\phi)=\phi(x),
+\]
+is always linear and isometric. The space $E$ is called
+\emph{reflexive} if $J$ is surjective.
+
+Throughout this section, $p$ and $q$ denote conjugate exponents:
+\[
+1\le p,q\le\infty,
+\qquad
+\frac1p+\frac1q=1,
+\]
+with the convention $1/\infty=0$.
+
+For $z\in\mathbb C$, set
+\[
+\operatorname{sgn}z
+=
+\begin{cases}
+z/|z|, & z\ne0,\\
+0, & z=0.
+\end{cases}
+\]
+
+
+\subsection{The Canonical Pairing}
+
+H\"older's inequality shows that every $g\in L^q$ defines a bounded
+linear functional on $L^p$ by
+\[
+\phi_g(f)
+=
+\int_X f g\,d\mu.
+\]
+Indeed,
+\[
+|\phi_g(f)|
+\le
+\|f\|_p\|g\|_q,
+\]
+and hence
+\[
+\|\phi_g\|\le\|g\|_q.
+\]
+The first result shows that, under the natural hypotheses, no norm is
+lost.
+
+\begin{proposition}
+\label{prop:dual-pairing-isometry}
+Let $p$ and $q$ be conjugate exponents.
+
+If $1\le q<\infty$ and $g\in L^q$, then
+\[
+\|\phi_g\|
+=
+\|g\|_q.
+\]
+Equivalently,
+\[
+\|g\|_q
+=
+\sup
+\left\{
+\left|\int_X fg\,d\mu\right|:
+\|f\|_p=1
+\right\}.
+\]
+
+If $\mu$ is semifinite, the same conclusion holds for $q=\infty$.
+\end{proposition}
+
+\begin{proof}
+H\"older's inequality already gives
+\[
+\|\phi_g\|\le\|g\|_q.
+\]
+Assume first that $1<q<\infty$ and $g\ne0$. Define
+\[
+f
+=
+\frac{|g|^{q-1}\operatorname{sgn}\overline g}
+{\|g\|_q^{q-1}}.
+\]
+Since
+\[
+(q-1)p=q,
+\]
+we have
+\[
+\|f\|_p^p
+=
+\frac{\int_X|g|^q\,d\mu}
+{\|g\|_q^q}
+=
+1,
+\]
+while
+\[
+\int_X fg\,d\mu
+=
+\frac{\int_X|g|^q\,d\mu}
+{\|g\|_q^{q-1}}
+=
+\|g\|_q.
+\]
+Thus $\|\phi_g\|\ge\|g\|_q$.
+
+If $q=1$, then $p=\infty$. Taking
+\[
+f=\operatorname{sgn}\overline g
+\]
+gives $\|f\|_\infty\le1$ and
+\[
+\int_Xfg\,d\mu
+=
+\int_X|g|\,d\mu
+=
+\|g\|_1.
+\]
+
+Finally, suppose $q=\infty$ and $\mu$ is semifinite. Given
+$\varepsilon>0$, let
+\[
+A_\varepsilon
+=
+\left\{
+x:
+|g(x)|>\|g\|_\infty-\varepsilon
+\right\}.
+\]
+By the definition of the essential supremum,
+$\mu(A_\varepsilon)>0$. Semifiniteness yields
+$B\subset A_\varepsilon$ with
+\[
+0<\mu(B)<\infty.
+\]
+Set
+\[
+f
+=
+\mu(B)^{-1}\chi_B\operatorname{sgn}\overline g.
+\]
+Then $\|f\|_1=1$ and
+\[
+\left|\int_Xfg\,d\mu\right|
+=
+\frac1{\mu(B)}
+\int_B|g|\,d\mu
+>
+\|g\|_\infty-\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$ completes the proof.
+\end{proof}
+
+
+The converse problem is subtler. We first prove a quantitative result
+that will be used in the representation theorem.
+
+Let $\Sigma$ denote the vector space of simple functions that vanish
+outside a measurable set of finite measure.
+
+\begin{theorem}
+\label{thm:dual-test-functions}
+Let $p$ and $q$ be conjugate exponents. Suppose $g$ is measurable and
+that
+\[
+fg\in L^1
+\qquad
+\text{for every }f\in\Sigma.
+\]
+Define
+\[
+M_q(g)
+=
+\sup
+\left\{
+\left|\int_Xfg\,d\mu\right|:
+f\in\Sigma,\ \|f\|_p=1
+\right\}.
+\]
+Assume
+\[
+M_q(g)<\infty.
+\]
+Suppose in addition that either
+\[
+S_g=\{x:g(x)\ne0\}
+\]
+is $\sigma$-finite or $\mu$ is semifinite. Then
+\[
+g\in L^q
+\]
+and
+\[
+M_q(g)=\|g\|_q.
+\]
+\end{theorem}
+
+\begin{proof}
+We first record a useful extension of the defining estimate.
+Suppose $f$ is bounded, measurable, supported on a set $E$ with
+$\mu(E)<\infty$, and $\|f\|_p=1$. Choose simple functions $f_n$ such that
+\[
+f_n\to f\quad\text{a.e.},
+\qquad
+|f_n|\le|f|.
+\]
+Since
+\[
+\chi_E g\in L^1
+\]
+by the hypothesis on $\Sigma$, dominated convergence gives
+\[
+\left|\int_Xfg\,d\mu\right|
+\le
+M_q(g).
+\]
+We shall use this observation without further comment.
+
+Suppose first that $q<\infty$. Under either hypothesis of the theorem,
+we may choose an increasing sequence $\{E_n\}$ of sets of finite
+measure such that
+\[
+S_g=\bigcup_{n=1}^\infty E_n.
+\]
+Choose simple functions $\psi_n$ satisfying
+\[
+0\le\psi_n\le|g|,
+\qquad
+\psi_n\uparrow|g|,
+\]
+and put
+\[
+g_n
+=
+\psi_n\chi_{E_n}.
+\]
+Then
+\[
+|g_n|\le|g|,
+\qquad
+g_n\to g
+\quad\text{a.e.}
+\]
+
+Whenever $g_n\ne0$, define
+\[
+f_n
+=
+\frac{|g_n|^{q-1}\operatorname{sgn}\overline g}
+{\|g_n\|_q^{q-1}}.
+\]
+Then $f_n$ is bounded, supported on $E_n$, and
+\[
+\|f_n\|_p=1.
+\]
+Moreover,
+\[
+\int_X f_ng_n\,d\mu
+=
+\|g_n\|_q.
+\]
+Since $|g_n|\le|g|$ and $f_n$ has finite-measure support,
+\[
+\left|\int_Xf_ng\,d\mu\right|
+\le
+M_q(g).
+\]
+By Fatou's lemma,
+\[
+\|g\|_q
+\le
+\liminf_{n\to\infty}\|g_n\|_q
+=
+\liminf_{n\to\infty}
+\int_Xf_ng_n\,d\mu
+\le
+M_q(g).
+\]
+The reverse inequality follows from H\"older's inequality, and hence
+\[
+M_q(g)=\|g\|_q.
+\]
+
+Now suppose $q=\infty$. Given $\varepsilon>0$, set
+\[
+A
+=
+\{x:|g(x)|>M_\infty(g)+\varepsilon\}.
+\]
+If $\mu(A)>0$, the hypotheses imply that there exists
+$B\subset A$ with
+\[
+0<\mu(B)<\infty.
+\]
+Taking
+\[
+f
+=
+\mu(B)^{-1}\chi_B\operatorname{sgn}\overline g,
+\]
+we obtain $\|f\|_1=1$ and
+\[
+\left|\int_Xfg\,d\mu\right|
+>
+M_\infty(g)+\varepsilon,
+\]
+a contradiction. Therefore
+\[
+\|g\|_\infty\le M_\infty(g),
+\]
+while the opposite inequality follows from the $L^1$--$L^\infty$
+H\"older estimate.
+\end{proof}
+
+
+\subsection{Representation of Bounded Linear Functionals}
+
+The preceding theorem converts boundedness of the integration pairing
+into $L^q$ integrability. The remaining task is therefore to show that
+every bounded functional on $L^p$ arises from a measure absolutely
+continuous with respect to $\mu$.
+
+\begin{theorem}[Duality of $L^p$]
+\label{thm:lp-duality}
+Let $p$ and $q$ be conjugate exponents.
+
+If
+\[
+1<p<\infty,
+\]
+then for every $\phi\in(L^p)^*$ there exists a unique
+$g\in L^q$ such that
+\[
+\phi(f)
+=
+\int_Xfg\,d\mu
+\qquad
+\text{for every }f\in L^p.
+\]
+Moreover,
+\[
+\|\phi\|=\|g\|_q.
+\]
+Consequently,
+\[
+L^q
+\cong
+(L^p)^*
+\]
+isometrically.
+
+The same conclusion holds for $p=1$ provided that $\mu$ is
+$\sigma$-finite.
+\end{theorem}
+
+\begin{proof}
+We divide the proof according to the structure of the measure space.
+
+\medskip
+\noindent
+\textbf{Step 1. Finite measure spaces.}
+Suppose first that
+\[
+\mu(X)<\infty.
+\]
+For $E\in\mathcal M$, define
+\[
+\nu(E)
+=
+\phi(\chi_E).
+\]
+We claim that $\nu$ is a complex measure.
+
+Let $\{E_j\}$ be pairwise disjoint and set
+\[
+E=\bigcup_{j=1}^\infty E_j.
+\]
+Since $p<\infty$,
+\[
+\left\|
+\chi_E-\sum_{j=1}^n\chi_{E_j}
+\right\|_p^p
+=
+\mu\left(\bigcup_{j=n+1}^\infty E_j\right)
+\longrightarrow0.
+\]
+By continuity of $\phi$,
+\[
+\nu(E)
+=
+\lim_{n\to\infty}
+\sum_{j=1}^n\nu(E_j),
+\]
+so $\nu$ is countably additive.
+
+If $\mu(E)=0$, then $\chi_E=0$ as an element of $L^p$, and hence
+\[
+\nu(E)=0.
+\]
+Thus
+\[
+\nu\ll\mu.
+\]
+By the Radon--Nikodym theorem, there exists $g\in L^1(\mu)$ such that
+\[
+\nu(E)
+=
+\int_Eg\,d\mu
+\qquad
+(E\in\mathcal M).
+\]
+Therefore
+\[
+\phi(f)=\int_Xfg\,d\mu
+\]
+for every simple function $f$.
+
+Moreover,
+\[
+\left|\int_Xfg\,d\mu\right|
+=
+|\phi(f)|
+\le
+\|\phi\|\|f\|_p
+\]
+for every simple $f$. Theorem~\ref{thm:dual-test-functions} therefore
+gives
+\[
+g\in L^q,
+\qquad
+\|g\|_q\le\|\phi\|.
+\]
+Since simple functions are dense in $L^p$, the identity
+\[
+\phi(f)=\int_Xfg\,d\mu
+\]
+extends to every $f\in L^p$.
+
+By Proposition~\ref{prop:dual-pairing-isometry},
+\[
+\|\phi\|=\|g\|_q.
+\]
+
+\medskip
+\noindent
+\textbf{Step 2. $\sigma$-finite measure spaces.}
+Suppose now that $\mu$ is $\sigma$-finite. Choose measurable sets
+\[
+E_1\subset E_2\subset\cdots,
+\qquad
+X=\bigcup_{n=1}^\infty E_n,
+\qquad
+\mu(E_n)<\infty.
+\]
+Identify $L^p(E_n)$ with the closed subspace of $L^p(X)$ consisting of
+functions vanishing outside $E_n$.
+
+By Step~1, for each $n$ there exists
+\[
+g_n\in L^q(E_n)
+\]
+such that
+\[
+\phi(f)
+=
+\int_{E_n}fg_n\,d\mu
+\qquad
+(f\in L^p(E_n)),
+\]
+and
+\[
+\|g_n\|_{L^q(E_n)}
+\le
+\|\phi\|.
+\]
+Uniqueness on $E_n$ implies
+\[
+g_m=g_n
+\qquad\text{a.e. on }E_n
+\quad(m>n).
+\]
+Hence there is a measurable function $g$ on $X$ such that
+\[
+g=g_n
+\qquad\text{a.e. on }E_n.
+\]
+
+If $q<\infty$, monotone convergence gives
+\[
+\|g\|_q^q
+=
+\lim_{n\to\infty}
+\int_{E_n}|g|^q\,d\mu
+\le
+\|\phi\|^q.
+\]
+If $q=\infty$, the same conclusion follows from
+\[
+\|g_n\|_\infty\le\|\phi\|.
+\]
+Thus $g\in L^q$.
+
+For $f\in L^p$,
+\[
+f\chi_{E_n}\longrightarrow f
+\qquad\text{in }L^p.
+\]
+Therefore
+\[
+\phi(f)
+=
+\lim_{n\to\infty}\phi(f\chi_{E_n})
+=
+\lim_{n\to\infty}\int_{E_n}fg\,d\mu
+=
+\int_Xfg\,d\mu.
+\]
+
+\medskip
+\noindent
+\textbf{Step 3. Arbitrary measure spaces when $1<p<\infty$.}
+Now assume only
+\[
+1<p<\infty,
+\]
+so that $q<\infty$.
+
+For every $\sigma$-finite measurable set $E\subset X$, Step~2 yields
+a function
+\[
+g_E\in L^q(E)
+\]
+such that
+\[
+\phi(f)
+=
+\int_Efg_E\,d\mu
+\]
+for every $f\in L^p$ supported in $E$, with
+\[
+\|g_E\|_{L^q(E)}
+\le
+\|\phi\|.
+\]
+If $E\subset F$ and both sets are $\sigma$-finite, uniqueness gives
+\[
+g_F=g_E
+\qquad\text{a.e. on }E.
+\]
+
+Let
+\[
+M
+=
+\sup_E\|g_E\|_{L^q(E)},
+\]
+where the supremum ranges over all $\sigma$-finite measurable
+$E\subset X$. Choose $\sigma$-finite sets $E_n$ such that
+\[
+\|g_{E_n}\|_q\longrightarrow M,
+\]
+and put
+\[
+F=\bigcup_{n=1}^\infty E_n.
+\]
+Then $F$ is $\sigma$-finite and
+\[
+\|g_F\|_q=M.
+\]
+
+If $A\supset F$ is $\sigma$-finite, then
+\[
+\int_F|g_F|^q\,d\mu
++
+\int_{A\setminus F}|g_A|^q\,d\mu
+=
+\int_A|g_A|^q\,d\mu
+\le
+M^q.
+\]
+Since the first term equals $M^q$, it follows that
+\[
+g_A=0
+\qquad\text{a.e. on }A\setminus F.
+\]
+
+Now let $f\in L^p$. Its essential support is $\sigma$-finite, since
+\[
+\{x:f(x)\ne0\}
+=
+\bigcup_{n=1}^\infty
+\left\{
+x:|f(x)|>\frac1n
+\right\},
+\]
+and each set on the right has finite measure:
+\[
+\mu\left(\left\{|f|>\frac1n\right\}\right)
+\le
+n^p\|f\|_p^p.
+\]
+Hence, if $A$ is the union of this support with $F$, then $A$ is
+$\sigma$-finite and
+\[
+\phi(f)
+=
+\int_Afg_A\,d\mu
+=
+\int_Xfg_F\,d\mu.
+\]
+Thus $g=g_F$ represents $\phi$ on all of $L^p$.
+
+Finally,
+Proposition~\ref{prop:dual-pairing-isometry} gives
+\[
+\|\phi\|=\|g\|_q.
+\]
+Uniqueness follows from the same proposition.
+\end{proof}
+
+
+\begin{corollary}
+\label{cor:lp-reflexive}
+If
+\[
+1<p<\infty,
+\]
+then $L^p$ is reflexive.
+\end{corollary}
+
+\begin{proof}
+Let $q$ be conjugate to $p$. By
+Theorem~\ref{thm:lp-duality},
+\[
+(L^p)^*\cong L^q.
+\]
+Since $1<q<\infty$, applying the theorem once more gives
+\[
+(L^p)^{**}
+\cong
+(L^q)^*
+\cong
+L^p.
+\]
+
+More explicitly, if $\Phi\in(L^p)^{**}$, then under the identification
+$(L^p)^*=L^q$ there exists $h\in L^p$ such that
+\[
+\Phi(\phi_g)
+=
+\int_Xgh\,d\mu
+\qquad
+(g\in L^q).
+\]
+But
+\[
+J(h)(\phi_g)
+=
+\phi_g(h)
+=
+\int_Xhg\,d\mu,
+\]
+so $\Phi=J(h)$. Hence the canonical map
+\[
+J:L^p\to(L^p)^{**}
+\]
+is surjective.
+\end{proof}
+
+
+\begin{remark}[The endpoint spaces]
+\label{rem:lp-duality-endpoints}
+The range
+\[
+1<p<\infty
+\]
+is structurally distinguished.
+
+For $p=1$, the identification
+\[
+(L^1)^*\cong L^\infty
+\]
+holds under the $\sigma$-finiteness hypothesis above, but pathologies
+may occur for general measure spaces. In particular, if $\mu$ is not
+semifinite, a nonzero $g\in L^\infty$ may define the zero functional on
+$L^1$.
+
+For $p=\infty$, Proposition~\ref{prop:dual-pairing-isometry} always
+gives an isometric embedding
+\[
+L^1\hookrightarrow(L^\infty)^*,
+\]
+but this map is generally not surjective. Folland proves this by
+extending point evaluation on $C([0,1])$ to $L^\infty([0,1])$ via the
+Hahn--Banach theorem. Since the general Hahn--Banach theory is deferred
+to the Functional Analysis part of these notes, that construction is
+recorded here only as an endpoint warning.
+\end{remark}
+
+
+\begin{remark}[Measure-theoretic content of the proof]
+\label{rem:lp-duality-measure}
+The representation theorem rests on two mechanisms already developed
+in measure theory:
+\[
+\phi
+\longmapsto
+\nu(E)=\phi(\chi_E)
+\longmapsto
+\frac{d\nu}{d\mu}=g.
+\]
+The passage from $g\in L^1_{\mathrm{loc}}$ to the sharp conclusion
+$g\in L^q$ is supplied by
+Theorem~\ref{thm:dual-test-functions}. Thus $L^p$ duality is, at this
+stage, fundamentally a Radon--Nikodym theorem plus the geometry encoded
+by H\"older's inequality.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+% Exercises
+% ----------------------------------------------------------------
+
+\begin{exercise}[A Support Condition in Theorem~\ref{thm:dual-test-functions}]
+\label{ex:dual-support-sigmafinite}
+Suppose $\mu$ is semifinite, $q<\infty$, and
+\[
+M_q(g)<\infty
+\]
+in the notation of Theorem~\ref{thm:dual-test-functions}. Prove that
+for every $\varepsilon>0$,
+\[
+\{x:|g(x)|>\varepsilon\}
+\]
+has finite measure. Conclude that
+\[
+S_g=\{x:g(x)\ne0\}
+\]
+is $\sigma$-finite.
+\end{exercise}
+
+\begin{proofidea}
+Assume that
+\[
+A_\varepsilon=\{|g|>\varepsilon\}
+\]
+has infinite measure. Semifiniteness allows one to find finite-measure
+subsets of $A_\varepsilon$ with arbitrarily large measure. Test the
+pairing against a normalized multiple of
+\[
+\chi_B\operatorname{sgn}\overline g.
+\]
+The resulting lower bound grows like a positive power of $\mu(B)$ and
+contradicts the finiteness of $M_q(g)$. Finally use
+\[
+S_g
+=
+\bigcup_{n=1}^\infty
+\left\{
+|g|>\frac1n
+\right\}.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Recovering Radon--Nikodym from $L^2$ Duality]
+\label{ex:rn-from-l2-duality}
+Let $\mu$ and $\nu$ be positive finite measures on
+$(X,\mathcal M)$, and set
+\[
+\lambda=\mu+\nu.
+\]
+
+\begin{enumerate}
+  \item Show that
+  \[
+  f\longmapsto\int_X f\,d\nu
+  \]
+  is a bounded linear functional on $L^2(\lambda)$.
+
+  \item Use the self-duality of $L^2(\lambda)$ to obtain
+  $g\in L^2(\lambda)$ such that
+  \[
+  \int_Xf\,d\nu
+  =
+  \int_Xfg\,d\lambda.
+  \]
+
+  \item Show that
+  \[
+  0\le g\le1
+  \qquad\lambda\text{-a.e.}
+  \]
+  and use the sets
+  \[
+  A=\{g<1\},
+  \qquad
+  B=\{g=1\}
+  \]
+  to recover the Lebesgue decomposition of $\nu$ with respect to
+  $\mu$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}
+For the first part, use
+\[
+\nu\le\lambda
+\]
+and Cauchy--Schwarz. Once the representing function $g$ has been
+obtained, test the identity with characteristic functions of the sets
+where $g<0$ or $g>1$ to force
+\[
+0\le g\le1.
+\]
+On $A=\{g<1\}$, compare
+\[
+d\nu=g\,d\lambda
+\qquad\text{and}\qquad
+d\mu=(1-g)\,d\lambda.
+\]
+This expresses the absolutely continuous part through
+$g/(1-g)$; on $B=\{g=1\}$ one has $\mu(B)=0$, producing the singular
+part.
+\end{proofidea}
+
+
+\begin{exercise}[Boundedness and Almost-Everywhere Convergence]
+\label{ex:bounded-ae-implies-weak}
+Let
+\[
+1<p<\infty,
+\]
+and let $q$ be conjugate to $p$. Suppose
+\[
+\sup_n\|f_n\|_p<\infty
+\]
+and
+\[
+f_n\to f
+\qquad\text{a.e.}
+\]
+Show that $f\in L^p$ and that
+\[
+\int_X f_ng\,d\mu
+\longrightarrow
+\int_Xfg\,d\mu
+\qquad
+\text{for every }g\in L^q.
+\]
+Thus $f_n$ converges weakly to $f$ in $L^p$.
+\end{exercise}
+
+\begin{proofidea}
+Fatou's lemma first gives
+\[
+\|f\|_p
+\le
+\liminf_{n\to\infty}\|f_n\|_p.
+\]
+For a fixed $g\in L^q$, approximate the integral in three stages.
+Choose a finite-measure set on which the $L^q$ tail of $g$ is small,
+then truncate $g$ so that it is bounded there. On this finite-measure
+bounded part, use Egorov's theorem to make $f_n\to f$ uniformly outside
+a set of arbitrarily small measure. H\"older's inequality and the
+uniform $L^p$ bound control all discarded pieces. This proves
+convergence of the pairings without requiring strong $L^p$
+convergence.
+\end{proofidea}
+
+\section{Some Useful Inequalities}
+\label{sec:useful-lp-inequalities}
+
+Estimates are the principal mechanism through which $L^p$ spaces enter
+analysis. H\"older's and Minkowski's inequalities provide the basic
+algebra; we now develop several consequences that convert integral
+information into quantitative bounds for level sets and integral
+operators.
+
+\begin{proposition}[Chebyshev's Inequality]
+\label{prop:chebyshev-lp}
+Let $0<p<\infty$ and $f\in L^p$. Then for every $\alpha>0$,
+\[
+\mu\bigl(\{x:|f(x)|>\alpha\}\bigr)
+\le
+\left(\frac{\|f\|_p}{\alpha}\right)^p.
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+E_\alpha=\{x:|f(x)|>\alpha\}.
+\]
+Then
+\[
+\|f\|_p^p
+=
+\int_X|f|^p\,d\mu
+\ge
+\int_{E_\alpha}|f|^p\,d\mu
+\ge
+\alpha^p\mu(E_\alpha),
+\]
+which gives the result.
+\end{proof}
+
+Chebyshev's inequality converts an integral estimate into control of
+the size of an exceptional set. This elementary observation will become
+the starting point for distribution functions and weak $L^p$ spaces in
+the next section.
+
+
+\subsection{Integral Operators and Minkowski's Integral Inequality}
+
+We first consider a general kernel operator
+\[
+Tf(x)
+=
+\int_Y K(x,y)f(y)\,d\nu(y).
+\]
+
+\begin{theorem}[Integral-Operator Estimate]
+\label{thm:schur-l1-kernel}
+Let $(X,\mathcal M,\mu)$ and $(Y,\mathcal N,\nu)$ be $\sigma$-finite
+measure spaces, and let
+\[
+K:X\times Y\to\mathbb C
+\]
+be $(\mathcal M\otimes\mathcal N)$-measurable. Suppose there exists
+$C>0$ such that
+\[
+\int_X|K(x,y)|\,d\mu(x)
+\le C
+\qquad\text{for a.e. }y\in Y,
+\]
+and
+\[
+\int_Y|K(x,y)|\,d\nu(y)
+\le C
+\qquad\text{for a.e. }x\in X.
+\]
+Then for every $1\le p\le\infty$ and $f\in L^p(\nu)$, the integral
+\[
+Tf(x)
+=
+\int_YK(x,y)f(y)\,d\nu(y)
+\]
+converges absolutely for a.e. $x$, defines a function $Tf\in L^p(\mu)$,
+and
+\[
+\|Tf\|_{L^p(\mu)}
+\le
+C\|f\|_{L^p(\nu)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $1<p<\infty$, and let $q$ be the conjugate exponent
+of $p$. For a.e. $x$, H\"older's inequality gives
+\begin{align*}
+\int_Y|K(x,y)f(y)|\,d\nu(y)
+&=
+\int_Y
+|K(x,y)|^{1/q}
+\Bigl(|K(x,y)|^{1/p}|f(y)|\Bigr)\,d\nu(y)
+\\
+&\le
+\left(\int_Y|K(x,y)|\,d\nu(y)\right)^{1/q}
+\\
+&\qquad\times
+\left(\int_Y|K(x,y)||f(y)|^p\,d\nu(y)\right)^{1/p}
+\\
+&\le
+C^{1/q}
+\left(\int_Y|K(x,y)||f(y)|^p\,d\nu(y)\right)^{1/p}.
+\end{align*}
+Hence, by Tonelli's theorem,
+\begin{align*}
+\int_X
+\left[
+\int_Y|K(x,y)f(y)|\,d\nu(y)
+\right]^p
+d\mu(x)
+&\le
+C^{p/q}
+\int_X\int_Y
+|K(x,y)||f(y)|^p
+\,d\nu(y)\,d\mu(x)
+\\
+&=
+C^{p/q}
+\int_Y
+|f(y)|^p
+\left(
+\int_X|K(x,y)|\,d\mu(x)
+\right)
+d\nu(y)
+\\
+&\le
+C^{p/q+1}\|f\|_p^p
+=
+C^p\|f\|_p^p.
+\end{align*}
+The finiteness of the left-hand side implies that
+$K(x,\cdot)f\in L^1(\nu)$ for a.e. $x$, and therefore $Tf$ is
+well-defined a.e. Moreover,
+\[
+|Tf(x)|
+\le
+\int_Y|K(x,y)f(y)|\,d\nu(y),
+\]
+so
+\[
+\|Tf\|_p\le C\|f\|_p.
+\]
+
+For $p=1$, Tonelli's theorem directly yields
+\begin{align*}
+\|Tf\|_1
+&\le
+\int_X\int_Y|K(x,y)||f(y)|\,d\nu(y)\,d\mu(x)
+\\
+&=
+\int_Y|f(y)|
+\left(\int_X|K(x,y)|\,d\mu(x)\right)
+d\nu(y)
+\\
+&\le
+C\|f\|_1.
+\end{align*}
+In particular, the double integral is finite, so absolute convergence
+holds for a.e. $x$.
+
+Finally, if $p=\infty$, then for a.e. $x$,
+\[
+\int_Y|K(x,y)f(y)|\,d\nu(y)
+\le
+\|f\|_\infty
+\int_Y|K(x,y)|\,d\nu(y)
+\le
+C\|f\|_\infty.
+\]
+Thus $Tf$ is defined a.e. and
+\[
+\|Tf\|_\infty\le C\|f\|_\infty.
+\]
+\end{proof}
+
+\begin{remark}[How the exponents are chosen]
+\label{rem:schur-exponent-engineering}
+For $1<p<\infty$, the decisive factorization is
+\[
+|Kf|
+=
+|K|^{1/q}\bigl(|K|^{1/p}|f|\bigr).
+\]
+The powers of $|K|$ are chosen so that H\"older produces one
+$L^1$-bound on the $y$-sections of $K$, while Tonelli converts the
+remaining factor into the corresponding $L^1$-bound on the
+$x$-sections. The estimate is therefore dictated by the target
+$L^p$ norm rather than by an accidental algebraic manipulation.
+\end{remark}
+
+
+Minkowski's inequality for finite sums has an integral analogue.
+
+\begin{theorem}[Minkowski's Inequality for Integrals]
+\label{thm:minkowski-integral}
+Let $(X,\mathcal M,\mu)$ and $(Y,\mathcal N,\nu)$ be $\sigma$-finite
+measure spaces, and let
+\[
+f:X\times Y\to\mathbb C
+\]
+be $(\mathcal M\otimes\mathcal N)$-measurable.
+
+\begin{enumerate}
+  \item If $f\ge0$ and $1\le p<\infty$, then
+  \[
+  \left[
+  \int_X
+  \left(
+  \int_Yf(x,y)\,d\nu(y)
+  \right)^p
+  d\mu(x)
+  \right]^{1/p}
+  \le
+  \int_Y
+  \left[
+  \int_Xf(x,y)^p\,d\mu(x)
+  \right]^{1/p}
+  d\nu(y).
+  \]
+
+  \item Suppose $1\le p\le\infty$, that
+  \[
+  f(\cdot,y)\in L^p(\mu)
+  \qquad\text{for a.e. }y,
+  \]
+  and that
+  \[
+  y\longmapsto\|f(\cdot,y)\|_{L^p(\mu)}
+  \]
+  belongs to $L^1(\nu)$. Then
+  \[
+  f(x,\cdot)\in L^1(\nu)
+  \qquad\text{for a.e. }x,
+  \]
+  the function
+  \[
+  x\longmapsto\int_Yf(x,y)\,d\nu(y)
+  \]
+  belongs to $L^p(\mu)$, and
+  \[
+  \left\|
+  \int_Y f(\cdot,y)\,d\nu(y)
+  \right\|_{L^p(\mu)}
+  \le
+  \int_Y
+  \|f(\cdot,y)\|_{L^p(\mu)}
+  \,d\nu(y).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\Needspace{5\baselineskip}
+\begin{proof}
+For $p=1$, part (1) is Tonelli's theorem. Assume $1<p<\infty$ and let
+$q$ be conjugate to $p$. If $g\in L^q(\mu)$, then Tonelli's theorem and
+H\"older's inequality give
+\begin{align*}
+\int_X
+\left(
+\int_Yf(x,y)\,d\nu(y)
+\right)
+|g(x)|\,d\mu(x)
+&=
+\int_Y
+\int_Xf(x,y)|g(x)|\,d\mu(x)\,d\nu(y)
+\\
+&\le
+\|g\|_q
+\int_Y
+\left(
+\int_Xf(x,y)^p\,d\mu(x)
+\right)^{1/p}
+d\nu(y).
+\end{align*}
+The characterization of the $L^p$ norm from
+Theorem~\ref{thm:dual-test-functions} yields part (1).
+
+If $p<\infty$, part (2) follows by applying part (1) to $|f|$ and then
+using Fubini's theorem. For $p=\infty$, if
+\[
+G(y)=\|f(\cdot,y)\|_\infty,
+\]
+then outside a fixed null set,
+\[
+|f(x,y)|\le G(y)
+\]
+for a.e. $y$, and therefore
+\[
+\left|
+\int_Yf(x,y)\,d\nu(y)
+\right|
+\le
+\int_YG(y)\,d\nu(y).
+\]
+This proves the endpoint case.
+\end{proof}
+
+
+\subsection{Homogeneous Kernels and Hardy's Inequality}
+
+The preceding inequality becomes particularly effective when a kernel
+is compatible with dilation.
+
+\begin{theorem}[Homogeneous Kernel Estimate]
+\label{thm:homogeneous-kernel}
+Let $K$ be a Lebesgue measurable function on
+$(0,\infty)\times(0,\infty)$ satisfying
+\[
+K(\lambda x,\lambda y)
+=
+\lambda^{-1}K(x,y)
+\qquad
+(\lambda>0),
+\]
+and suppose that for some $p\in[1,\infty]$,
+\[
+C
+=
+\int_0^\infty
+|K(x,1)|x^{-1/p}\,dx
+<
+\infty.
+\]
+Let $q$ be the conjugate exponent of $p$. For
+$f\in L^p(0,\infty)$ and $g\in L^q(0,\infty)$ define
+\[
+Tf(y)
+=
+\int_0^\infty K(x,y)f(x)\,dx,
+\]
+and
+\[
+Sg(x)
+=
+\int_0^\infty K(x,y)g(y)\,dy.
+\]
+Then $Tf$ and $Sg$ are defined a.e., and
+\[
+\|Tf\|_p
+\le
+C\|f\|_p,
+\qquad
+\|Sg\|_q
+\le
+C\|g\|_q.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $x=zy$. By homogeneity,
+\[
+K(zy,y)=y^{-1}K(z,1),
+\]
+and hence
+\[
+\int_0^\infty |K(x,y)f(x)|\,dx
+=
+\int_0^\infty
+|K(z,1)f(zy)|\,dz.
+\]
+For $z>0$, define
+\[
+f_z(y)=f(zy).
+\]
+Then
+\[
+\|f_z\|_p
+=
+z^{-1/p}\|f\|_p,
+\]
+with the usual interpretation when $p=\infty$. By
+Theorem~\ref{thm:minkowski-integral},
+\begin{align*}
+\|Tf\|_p
+&\le
+\int_0^\infty
+|K(z,1)|\,\|f_z\|_p\,dz
+\\
+&=
+\|f\|_p
+\int_0^\infty
+|K(z,1)|z^{-1/p}\,dz
+\\
+&=
+C\|f\|_p.
+\end{align*}
+
+For the second estimate, homogeneity gives
+\[
+K(1,y)
+=
+y^{-1}K(y^{-1},1).
+\]
+With $u=y^{-1}$,
+\begin{align*}
+\int_0^\infty
+|K(1,y)|y^{-1/q}\,dy
+&=
+\int_0^\infty
+|K(y^{-1},1)|y^{-1-1/q}\,dy
+\\
+&=
+\int_0^\infty
+|K(u,1)|u^{-1/p}\,du
+\\
+&=
+C.
+\end{align*}
+The same argument, with the roles of $p$ and $q$ interchanged, gives
+\[
+\|Sg\|_q\le C\|g\|_q.
+\]
+\end{proof}
+
+\begin{remark}[Scaling as the source of the estimate]
+\label{rem:homogeneous-kernel-scaling}
+The essential identity is
+\[
+\|f(z\,\cdot)\|_p=z^{-1/p}\|f\|_p.
+\]
+Homogeneity reduces a two-variable kernel to the single profile
+$K(z,1)$, while the dilation law of the $L^p$ norm produces exactly the
+weight $z^{-1/p}$. This scaling calculation will reappear repeatedly
+in harmonic analysis and PDE.
+\end{remark}
+
+
+\begin{corollary}[Hardy's Inequalities]
+\label{cor:hardy-basic}
+Define
+\[
+Tf(y)
+=
+\frac1y\int_0^y f(x)\,dx,
+\qquad
+Sg(x)
+=
+\int_x^\infty\frac{g(y)}{y}\,dy.
+\]
+Then
+\[
+1<p\le\infty
+\quad\Longrightarrow\quad
+\|Tf\|_p
+\le
+\frac{p}{p-1}\|f\|_p,
+\]
+and
+\[
+1\le q<\infty
+\quad\Longrightarrow\quad
+\|Sg\|_q
+\le
+q\|g\|_q.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:homogeneous-kernel} to
+\[
+K(x,y)
+=
+y^{-1}\chi_{\{x<y\}}.
+\]
+Then
+\[
+K(x,1)=\chi_{(0,1)}(x),
+\]
+so if $q$ is conjugate to $p$,
+\[
+C
+=
+\int_0^1x^{-1/p}\,dx
+=
+\frac{p}{p-1}
+=
+q.
+\]
+The two estimates follow directly.
+\end{proof}
+
+
+The ordinary H\"older inequality also admits the following frequently
+used multilinear form.
+
+\begin{corollary}[Generalized H\"older Inequality]
+\label{cor:generalized-holder}
+Let
+\[
+1\le p_1,\ldots,p_n\le\infty,
+\qquad
+1\le r\le\infty,
+\]
+and suppose
+\[
+\sum_{j=1}^n\frac1{p_j}
+=
+\frac1r.
+\]
+If
+\[
+f_j\in L^{p_j},
+\qquad
+j=1,\ldots,n,
+\]
+then
+\[
+\prod_{j=1}^n f_j\in L^r
+\]
+and
+\[
+\left\|
+\prod_{j=1}^n f_j
+\right\|_r
+\le
+\prod_{j=1}^n\|f_j\|_{p_j}.
+\]
+\end{corollary}
+
+\begin{proof}
+For $n=2$, raise the product to the $r$th power and apply H\"older with
+exponents
+\[
+\frac{p_1}{r},
+\qquad
+\frac{p_2}{r}.
+\]
+The general case follows by induction, with the cases involving
+$p_j=\infty$ obtained by taking the corresponding factor outside the
+integral.
+\end{proof}
+
+
+% ----------------------------------------------------------------
+% Exercises
+% ----------------------------------------------------------------
+
+\begin{exercise}[Hilbert's Inequality]
+\label{ex:hilbert-integral-inequality}
+Let
+\[
+Tf(x)
+=
+\int_0^\infty\frac{f(y)}{x+y}\,dy.
+\]
+Show that for $1<p<\infty$,
+\[
+\|Tf\|_p
+\le
+C_p\|f\|_p,
+\]
+where
+\[
+C_p
+=
+\int_0^\infty
+\frac{x^{-1/p}}{1+x}\,dx.
+\]
+Optionally, evaluate $C_p$ explicitly.
+\end{exercise}
+
+\begin{proofidea}
+Use Theorem~\ref{thm:homogeneous-kernel} with
+\[
+K(x,y)=\frac1{x+y}.
+\]
+First verify the degree $-1$ homogeneity and identify the profile
+$K(x,1)$. The desired constant then appears directly from the weighted
+integrability condition. For the explicit value, recognize the
+remaining integral as a classical beta integral (or evaluate it by a
+contour argument).
+\end{proofidea}
+
+
+\begin{exercise}[Weighted Hardy Inequalities]
+\label{ex:weighted-hardy}
+Let $1\le p<\infty$, $r>0$, and let $h$ be a nonnegative measurable
+function on $(0,\infty)$. Prove
+\[
+\int_0^\infty
+x^{-r-1}
+\left[
+\int_0^x h(y)\,dy
+\right]^p
+dx
+\le
+\left(\frac{p}{r}\right)^p
+\int_0^\infty
+x^{p-r-1}h(x)^p\,dx,
+\]
+and
+\[
+\int_0^\infty
+x^{r-1}
+\left[
+\int_x^\infty h(y)\,dy
+\right]^p
+dx
+\le
+\left(\frac{p}{r}\right)^p
+\int_0^\infty
+x^{p+r-1}h(x)^p\,dx.
+\]
+\end{exercise}
+
+\begin{proofidea}
+Rewrite the weighted primitives as homogeneous integral operators.
+Introduce a power weight into the unknown,
+\[
+f(x)=x^\gamma h(x),
+\]
+and use a kernel of the form
+\[
+K(x,y)
+=
+x^{\beta-1}y^{-\beta}
+\chi_{\{x<y\}}
+\]
+or its transpose. Choose the exponents so that the $L^p$ norm of the
+transformed function becomes exactly the weighted integral on the
+right-hand side. Theorem~\ref{thm:homogeneous-kernel} then reduces the
+problem to a one-dimensional power integral; matching its exponent
+produces the constant $p/r$.
+\end{proofidea}
+
+
+\begin{exercise}[$L^2$ Kernels]
+\label{ex:l2-kernel-hilbert-schmidt}
+Let $(X,\mathcal M,\mu)$ and $(Y,\mathcal N,\nu)$ be $\sigma$-finite
+measure spaces and suppose
+\[
+K\in L^2(\mu\times\nu).
+\]
+For $f\in L^2(\nu)$ define
+\[
+Tf(x)
+=
+\int_YK(x,y)f(y)\,d\nu(y).
+\]
+Show that the integral converges absolutely for a.e. $x$, that
+$Tf\in L^2(\mu)$, and that
+\[
+\|Tf\|_{L^2(\mu)}
+\le
+\|K\|_{L^2(\mu\times\nu)}
+\|f\|_{L^2(\nu)}.
+\]
+\end{exercise}
+
+\begin{proofidea}
+By Fubini--Tonelli,
+\[
+K(x,\cdot)\in L^2(\nu)
+\]
+for a.e. $x$. Apply Cauchy--Schwarz in the $y$ variable to $Tf(x)$,
+square the resulting estimate, and integrate over $x$. A final
+Fubini--Tonelli step turns the coefficient into
+\[
+\int_X\int_Y|K(x,y)|^2\,d\nu(y)\,d\mu(x).
+\]
+\end{proofidea}
+
+\section{Distribution Functions and Weak \texorpdfstring{$L^p$}{Lᵖ}}
+\label{sec:distribution-weak-lp}
+
+Let $f$ be a measurable function on $(X,\mathcal M,\mu)$. Its
+\emph{distribution function} is the function
+\[
+\lambda_f:(0,\infty)\longrightarrow[0,\infty]
+\]
+defined by
+\[
+\lambda_f(\alpha)
+=
+\mu\bigl(\{x\in X:|f(x)|>\alpha\}\bigr).
+\]
+Thus $\lambda_f(\alpha)$ records the measure of the level set on which
+$|f|$ exceeds the threshold $\alpha$.
+
+\begin{example}[A Distribution Function in Pictures]
+\label{ex:distribution-function-picture}
+
+Consider
+\[
+f(x)=x^{-1/2},
+\qquad x\in(0,\infty),
+\]
+with respect to Lebesgue measure. For every $\alpha>0$,
+\[
+\{x:f(x)>\alpha\}
+=
+\{x:x^{-1/2}>\alpha\}
+=
+(0,\alpha^{-2}),
+\]
+and therefore
+\[
+\lambda_f(\alpha)
+=
+m\bigl(\{x:f(x)>\alpha\}\bigr)
+=
+\alpha^{-2}.
+\]
+
+Thus the value of $\lambda_f(\alpha)$ is obtained geometrically by
+drawing the horizontal level $y=\alpha$ and measuring the set of
+points on the $x$-axis above which the graph of $f$ lies above that
+level.
+
+For example, when
+\[
+\alpha_0=\frac12,
+\]
+we have
+\[
+E_{\alpha_0}
+=
+\left\{x:f(x)>\frac12\right\}
+=
+(0,4),
+\qquad
+\lambda_f\left(\frac12\right)=4.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+
+% ============================================================
+% Left panel: f(x)=x^{-1/2}
+% ============================================================
+
+\begin{scope}[xshift=0cm]
+
+  % Axes
+  \draw[->] (-0.15,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,-0.15) -- (0,5.8) node[above] {$f(x)$};
+
+  % Function
+  \draw[thick,domain=0.12:5.1,samples=150,smooth]
+    plot (\x,{1.55/sqrt(\x)});
+
+  % alpha = 1/2 level
+  \draw[dashed]
+    (0,0.775) -- (5.05,0.775)
+    node[right] {$\alpha_0=\frac12$};
+
+  % Intersection x=4
+  \draw[dashed]
+    (4,0) -- (4,0.775);
+
+  % Superlevel interval
+  \draw[line width=2pt]
+    (0.05,0) -- (4,0);
+
+  % Endpoint markers
+  \fill (4,0) circle (1.5pt);
+  \node[below] at (4,0) {$4$};
+
+  % Annotation
+  \draw[<->]
+    (0.08,-0.68) -- (3.95,-0.68)
+    node[midway,fill=white,inner sep=2pt]
+    {$m(E_{\alpha_0})=4$};
+
+  \node at (2.65,2.75)
+    {$f(x)=x^{-1/2}$};
+
+  \node at (2.05,0.30)
+    {$E_{\alpha_0}$};
+
+\end{scope}
+
+
+% ============================================================
+% Right panel: lambda_f(alpha)=alpha^{-2}
+% ============================================================
+
+\begin{scope}[xshift=8cm]
+
+  % Axes
+  \draw[->] (-0.15,0) -- (3.5,0)
+    node[right] {$\alpha$};
+  \draw[->] (0,-0.15) -- (0,5.8)
+    node[above] {$\lambda_f(\alpha)$};
+
+  % Distribution function
+  \draw[thick,domain=0.43:3.25,samples=150,smooth]
+    plot (\x,{1/(\x*\x)});
+
+  % alpha_0 = 1/2
+  \draw[dashed]
+    (0.5,0) -- (0.5,4);
+
+  \draw[dashed]
+    (0,4) -- (0.5,4);
+
+  \fill (0.5,4) circle (2pt);
+
+  % Labels
+  \node[below] at (0.5,0)
+    {$\frac12$};
+
+  \node[left] at (0,4)
+    {$4$};
+
+  \node[above right] at (0.5,4)
+    {$\left(\frac12,4\right)$};
+
+  \node at (2.15,2.25)
+    {$\lambda_f(\alpha)=\alpha^{-2}$};
+
+\end{scope}
+
+\end{tikzpicture}
+\end{center}
+
+The two pictures encode the same information. The first views
+$\alpha$ as a horizontal threshold applied to $f$; the second records,
+as a function of $\alpha$, the measure of the corresponding
+superlevel set.
+
+Moreover,
+\[
+\alpha^2\lambda_f(\alpha)=1
+\qquad
+(\alpha>0),
+\]
+so
+\[
+[f]_2=1.
+\]
+Hence
+\[
+f\in L^{2,\mathrm{weak}}(0,\infty).
+\]
+On the other hand,
+\[
+\int_0^\infty |f(x)|^2\,dx
+=
+\int_0^\infty\frac{dx}{x}
+=
+\infty,
+\]
+and therefore
+\[
+f\notin L^2(0,\infty).
+\]
+\end{example}
+
+\subsection{Distribution Functions and the Layer-Cake Formula}
+
+We begin with the elementary structural properties of $\lambda_f$.
+
+\begin{proposition}
+\label{prop:distribution-function-basic}
+Let $f,g$ be measurable functions on $X$.
+
+\begin{enumerate}
+  \item The function $\lambda_f$ is decreasing and right continuous.
+
+  \item If
+  \[
+  |f|\le |g|
+  \qquad\text{a.e.},
+  \]
+  then
+  \[
+  \lambda_f(\alpha)\le\lambda_g(\alpha)
+  \qquad(\alpha>0).
+  \]
+
+  \item If
+  \[
+  |f_n|\uparrow|f|
+  \qquad\text{a.e.},
+  \]
+  then
+  \[
+  \lambda_{f_n}(\alpha)\uparrow\lambda_f(\alpha)
+  \qquad(\alpha>0).
+  \]
+
+  \item If $f=g+h$, then
+  \[
+  \lambda_f(\alpha)
+  \le
+  \lambda_g\left(\frac{\alpha}{2}\right)
+  +
+  \lambda_h\left(\frac{\alpha}{2}\right)
+  \qquad(\alpha>0).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\alpha<\beta$,
+\[
+\{|f|>\beta\}\subset\{|f|>\alpha\},
+\]
+so $\lambda_f$ is decreasing.
+
+For right continuity, if $\alpha_n\downarrow\alpha$, then
+\[
+\{|f|>\alpha\}
+=
+\bigcup_{n=1}^\infty\{|f|>\alpha_n\}.
+\]
+Continuity from below of $\mu$ therefore gives
+\[
+\lambda_f(\alpha_n)\longrightarrow\lambda_f(\alpha).
+\]
+
+Part (2) follows from the inclusion
+\[
+\{|f|>\alpha\}\subset\{|g|>\alpha\}
+\]
+up to a null set.
+
+For (3), the sets
+\[
+\{|f_n|>\alpha\}
+\]
+increase to $\{|f|>\alpha\}$, and continuity from below again applies.
+
+Finally, if
+\[
+|g(x)|\le\frac{\alpha}{2},
+\qquad
+|h(x)|\le\frac{\alpha}{2},
+\]
+then $|f(x)|\le\alpha$. Hence
+\[
+\{|f|>\alpha\}
+\subset
+\left\{|g|>\frac{\alpha}{2}\right\}
+\cup
+\left\{|h|>\frac{\alpha}{2}\right\},
+\]
+which proves (4).
+\end{proof}
+
+
+Suppose now that
+\[
+\lambda_f(\alpha)<\infty
+\qquad
+\text{for every }\alpha>0.
+\]
+Since $\lambda_f$ is decreasing and right continuous, it determines a
+negative Lebesgue--Stieltjes measure on $(0,\infty)$. This allows
+integrals involving $|f|$ to be expressed entirely in terms of its
+level sets.
+
+\begin{proposition}[Distribution-Function Formula]
+\label{prop:distribution-stieltjes}
+Suppose
+\[
+\lambda_f(\alpha)<\infty
+\qquad
+(\alpha>0),
+\]
+and let
+\[
+\phi:(0,\infty)\to[0,\infty]
+\]
+be Borel measurable. Then
+\[
+\int_X \phi(|f|)\,d\mu
+=
+-\int_0^\infty\phi(\alpha)\,d\lambda_f(\alpha).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\nu$ be the negative measure on $(0,\infty)$ determined by
+$\lambda_f$, so that
+\[
+\nu((a,b])
+=
+\lambda_f(b)-\lambda_f(a)
+\qquad
+(0<a<b).
+\]
+But
+\begin{align*}
+\lambda_f(b)-\lambda_f(a)
+&=
+-\mu\bigl(\{x:a<|f(x)|\le b\}\bigr)
+\\
+&=
+-\mu\bigl(|f|^{-1}((a,b])\bigr).
+\end{align*}
+By uniqueness of measures,
+\[
+\nu(E)
+=
+-\mu\bigl(|f|^{-1}(E)\bigr)
+\]
+for every Borel set $E\subset(0,\infty)$.
+
+The desired identity therefore holds first for characteristic
+functions of Borel sets, hence for nonnegative simple functions.
+The general case follows by monotone convergence.
+\end{proof}
+
+
+Taking
+\[
+\phi(\alpha)=\alpha^p
+\]
+suggests the fundamental identity
+\[
+\int_X|f|^p\,d\mu
+=
+p\int_0^\infty
+\alpha^{p-1}\lambda_f(\alpha)\,d\alpha.
+\]
+Since the formal integration-by-parts argument requires endpoint
+information that is not known a priori, we prove the formula directly.
+
+\begin{proposition}[Layer-Cake Formula]
+\label{prop:layer-cake-lp}
+Let $0<p<\infty$. Then
+\[
+\boxed{
+\int_X|f|^p\,d\mu
+=
+p\int_0^\infty
+\alpha^{p-1}\lambda_f(\alpha)\,d\alpha
+}
+\]
+with both sides allowed to be infinite.
+\end{proposition}
+
+\begin{proof}
+If
+\[
+\lambda_f(\alpha)=\infty
+\]
+for some $\alpha>0$, then
+\[
+\int_X|f|^p\,d\mu
+\ge
+\alpha^p\lambda_f(\alpha)
+=
+\infty,
+\]
+and the right-hand side is also infinite.
+
+Assume therefore that $\lambda_f(\alpha)<\infty$ for every $\alpha>0$.
+If $f$ is simple, then $\lambda_f$ is a step function and the formula
+follows directly, equivalently by integration by parts in
+Proposition~\ref{prop:distribution-stieltjes}.
+
+For a general measurable $f$, choose nonnegative simple functions
+$\{s_n\}$ such that
+\[
+s_n\uparrow|f|.
+\]
+By Proposition~\ref{prop:distribution-function-basic},
+\[
+\lambda_{s_n}(\alpha)
+\uparrow
+\lambda_f(\alpha)
+\qquad(\alpha>0).
+\]
+Hence, by monotone convergence,
+\begin{align*}
+\int_X|f|^p\,d\mu
+&=
+\lim_{n\to\infty}\int_Xs_n^p\,d\mu
+\\
+&=
+\lim_{n\to\infty}
+p\int_0^\infty
+\alpha^{p-1}\lambda_{s_n}(\alpha)\,d\alpha
+\\
+&=
+p\int_0^\infty
+\alpha^{p-1}\lambda_f(\alpha)\,d\alpha.
+\end{align*}
+\end{proof}
+
+\begin{remark}
+\label{rem:layer-cake-principle}
+The identity
+\[
+\|f\|_p^p
+=
+p\int_0^\infty
+\alpha^{p-1}\lambda_f(\alpha)\,d\alpha
+\]
+shows that $L^p$ integrability can be read entirely from the decay of
+the level sets of $f$. Chebyshev's inequality gives the converse
+one-sided estimate
+\[
+\lambda_f(\alpha)
+\le
+\alpha^{-p}\|f\|_p^p.
+\]
+The borderline decay $\lambda_f(\alpha)\sim\alpha^{-p}$ is therefore
+precisely where strong $L^p$ integrability begins to fail.
+\end{remark}
+
+
+\subsection{Weak \texorpdfstring{$L^p$}{Lᵖ} and Truncation}
+
+For $0<p<\infty$, define
+\[
+[f]_p
+=
+\left(
+\sup_{\alpha>0}
+\alpha^p\lambda_f(\alpha)
+\right)^{1/p}
+=
+\sup_{\alpha>0}
+\alpha\,\lambda_f(\alpha)^{1/p}.
+\]
+The \emph{weak $L^p$ space} is
+\[
+L^{p,\mathrm{weak}}
+=
+\{f:\ [f]_p<\infty\}.
+\]
+Thus
+\[
+f\in L^{p,\mathrm{weak}}
+\quad\Longleftrightarrow\quad
+\lambda_f(\alpha)
+\le
+\frac{[f]_p^p}{\alpha^p}
+\qquad(\alpha>0).
+\]
+
+The quantity $[\cdot]_p$ is homogeneous but is not, in general, a
+norm. Nevertheless weak $L^p$ is a topological vector space; its full
+topological structure will not be needed here.
+
+Chebyshev's inequality immediately gives
+\[
+L^p\subset L^{p,\mathrm{weak}}
+\]
+and
+\[
+[f]_p\le\|f\|_p.
+\]
+
+The inclusion is strict. On $(0,\infty)$ with Lebesgue measure, let
+\[
+f(x)=x^{-1/p}.
+\]
+Then
+\[
+\{|f|>\alpha\}
+=
+(0,\alpha^{-p}),
+\]
+and therefore
+\[
+\lambda_f(\alpha)=\alpha^{-p}.
+\]
+Hence
+\[
+[f]_p=1,
+\]
+so
+\[
+f\in L^{p,\mathrm{weak}},
+\]
+while
+\[
+\int_0^\infty|f(x)|^p\,dx
+=
+\int_0^\infty\frac{dx}{x}
+=
+\infty.
+\]
+
+\begin{remark}[Notation and scope]
+\label{rem:weak-lp-lorentz}
+Weak $L^p$ is commonly denoted by
+\[
+L^{p,\infty}.
+\]
+It is the first endpoint scale beyond the ordinary $L^p$ spaces and
+will be sufficient for the interpolation theory developed in the next
+section. The general Lorentz spaces $L^{p,q}$ are not developed here.
+\end{remark}
+
+
+A basic tool in weak-type estimates is to split a function at a fixed
+height. This separates a bounded part from the excess above that
+height.
+
+\begin{proposition}[Truncation at Height $A$]
+\label{prop:weak-lp-truncation}
+Let $f$ be measurable and let $A>0$. Define
+\[
+E(A)
+=
+\{x:|f(x)|>A\},
+\]
+and set
+\[
+h_A
+=
+f\chi_{X\setminus E(A)}
++
+A(\operatorname{sgn}f)\chi_{E(A)},
+\]
+and
+\[
+g_A
+=
+f-h_A
+=
+(\operatorname{sgn}f)(|f|-A)\chi_{E(A)}.
+\]
+Then, for every $\alpha>0$,
+\[
+\lambda_{g_A}(\alpha)
+=
+\lambda_f(\alpha+A),
+\]
+while
+\[
+\lambda_{h_A}(\alpha)
+=
+\begin{cases}
+\lambda_f(\alpha), & 0<\alpha<A,\\[2mm]
+0, & \alpha\ge A.
+\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+|g_A|
+=
+(|f|-A)\chi_{\{|f|>A\}},
+\]
+we have
+\begin{align*}
+\{|g_A|>\alpha\}
+&=
+\{|f|-A>\alpha\}
+\\
+&=
+\{|f|>\alpha+A\}.
+\end{align*}
+Therefore
+\[
+\lambda_{g_A}(\alpha)
+=
+\lambda_f(\alpha+A).
+\]
+
+On the other hand,
+\[
+|h_A|
+=
+\min\{|f|,A\}.
+\]
+If $0<\alpha<A$, then
+\[
+\{|h_A|>\alpha\}
+=
+\{|f|>\alpha\},
+\]
+and hence
+\[
+\lambda_{h_A}(\alpha)=\lambda_f(\alpha).
+\]
+If $\alpha\ge A$, then
+\[
+|h_A|\le A
+\qquad\text{everywhere},
+\]
+so
+\[
+\lambda_{h_A}(\alpha)=0.
+\]
+\end{proof}
+
+The decomposition
+\[
+f=g_A+h_A
+\]
+should be viewed as
+\[
+\boxed{
+\text{large excess above }A
+\quad+\quad
+\text{part truncated at height }A.
+}
+\]
+Its importance will become apparent in the proof of the Marcinkiewicz
+interpolation theorem, where $A$ is chosen as a function of the output
+level $\alpha$.
+
+
+% ----------------------------------------------------------------
+% Exercises
+% ----------------------------------------------------------------
+
+\begin{exercise}[Changing the Integrability Exponent]
+\label{ex:weak-lp-change-exponent}
+Let $0<p<\infty$.
+
+\begin{enumerate}
+  \item Suppose
+  \[
+  f\in L^{p,\mathrm{weak}}
+  \qquad\text{and}\qquad
+  \mu(\{x:f(x)\ne0\})<\infty.
+  \]
+  Show that
+  \[
+  f\in L^q
+  \qquad
+  \text{for every }0<q<p.
+  \]
+
+  \item Suppose
+  \[
+  f\in L^{p,\mathrm{weak}}\cap L^\infty.
+  \]
+  Show that
+  \[
+  f\in L^q
+  \qquad
+  \text{for every }q>p.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}
+Use the layer-cake formula
+\[
+\|f\|_q^q
+=
+q\int_0^\infty
+\alpha^{q-1}\lambda_f(\alpha)\,d\alpha.
+\]
+For the first part, estimate
+\[
+\lambda_f(\alpha)
+\le
+\min\left\{
+\mu(\{f\ne0\}),
+[f]_p^p\alpha^{-p}
+\right\}
+\]
+and split the integral at a convenient level.
+
+For the second part,
+\[
+\lambda_f(\alpha)=0
+\qquad
+(\alpha>\|f\|_\infty),
+\]
+so only the behavior near $\alpha=0$ remains. Insert the weak-$L^p$
+bound and check precisely which exponent makes the resulting power
+integrable.
+\end{proofidea}
+
+
+\begin{exercise}[A Dyadic Criterion for $L^p$]
+\label{ex:dyadic-distribution-lp}
+Let $0<p<\infty$. Show that
+\[
+f\in L^p
+\]
+if and only if
+\[
+\sum_{k=-\infty}^{\infty}
+2^{kp}\lambda_f(2^k)
+<
+\infty.
+\]
+\end{exercise}
+
+\begin{proofidea}
+Start from
+\[
+\|f\|_p^p
+=
+p\int_0^\infty
+\alpha^{p-1}\lambda_f(\alpha)\,d\alpha
+\]
+and divide the integral into dyadic intervals
+\[
+[2^k,2^{k+1}].
+\]
+Since $\lambda_f$ is decreasing,
+\[
+\lambda_f(2^{k+1})
+\le
+\lambda_f(\alpha)
+\le
+\lambda_f(2^k)
+\]
+on such an interval. The integral over each dyadic annulus is therefore
+comparable, up to constants depending only on $p$, with
+\[
+2^{kp}\lambda_f(2^k).
+\]
+Summing over $k$ gives both implications.
+\end{proofidea}
+
+
+\begin{exercise}[Endpoint Decay of Distribution Functions]
+\label{ex:lp-distribution-endpoints}
+Suppose
+\[
+0<p<\infty
+\qquad\text{and}\qquad
+f\in L^p.
+\]
+Prove that
+\[
+\lim_{\alpha\to0^+}
+\alpha^p\lambda_f(\alpha)
+=
+0
+\]
+and
+\[
+\lim_{\alpha\to\infty}
+\alpha^p\lambda_f(\alpha)
+=
+0.
+\]
+\end{exercise}
+
+\begin{proofidea}
+First prove the result for simple functions of finite $L^p$ norm, where
+both limits can be read directly from the finitely many values of the
+function.
+
+For a general $f\in L^p$, approximate $f$ in $L^p$ by such a simple
+function $s$. Use
+\[
+\{|f|>\alpha\}
+\subset
+\left\{|f-s|>\frac{\alpha}{2}\right\}
+\cup
+\left\{|s|>\frac{\alpha}{2}\right\}
+\]
+and apply Chebyshev's inequality to $f-s$. Let the approximation error
+tend to zero after taking the relevant $\limsup$.
+\end{proofidea}
+
+\section{Interpolation of \texorpdfstring{$L^p$}{Lᵖ} Spaces}
+\label{sec:lp-interpolation}
+
+Suppose
+\[
+1\le p<q<r\le\infty.
+\]
+We have already seen that
+\[
+L^p\cap L^r\subset L^q\subset L^p+L^r.
+\]
+It is therefore natural to ask whether boundedness of an operator at
+two endpoint exponents implies boundedness at intermediate exponents.
+The two fundamental results are the Riesz--Thorin and Marcinkiewicz
+interpolation theorems. Their conclusions are similar, but their
+mechanisms are quite different: the former uses complex analysis and
+strong endpoint bounds, while the latter uses distribution functions,
+truncation, and weak-type estimates.
+
+
+\subsection{The Riesz--Thorin Interpolation Theorem}
+
+We begin with the complex-analytic ingredient.
+
+\begin{lemma}[Three Lines Lemma]
+\label{lem:three-lines}
+Let $\phi$ be a bounded continuous function on the strip
+\[
+0\le\operatorname{Re}z\le1
+\]
+that is holomorphic in its interior. Suppose
+\[
+|\phi(z)|\le M_0
+\qquad
+\text{when }\operatorname{Re}z=0,
+\]
+and
+\[
+|\phi(z)|\le M_1
+\qquad
+\text{when }\operatorname{Re}z=1.
+\]
+Then for $0<t<1$,
+\[
+|\phi(t)|
+\le
+M_0^{1-t}M_1^t.
+\]
+\end{lemma}
+
+\begin{proof}
+For $\varepsilon>0$, define
+\[
+\phi_\varepsilon(z)
+=
+\phi(z)
+M_0^{z-1}M_1^{-z}
+e^{\varepsilon z(z-1)}.
+\]
+On the two boundary lines,
+\[
+|\phi_\varepsilon(z)|\le1,
+\]
+and
+\[
+|\phi_\varepsilon(z)|\longrightarrow0
+\qquad
+\text{as }|\operatorname{Im}z|\to\infty.
+\]
+Hence, for sufficiently large $A$, the maximum modulus principle
+applied to the rectangle
+\[
+0\le\operatorname{Re}z\le1,
+\qquad
+-A\le\operatorname{Im}z\le A
+\]
+gives
+\[
+|\phi_\varepsilon(z)|\le1
+\]
+throughout the strip. Taking $z=t$ and letting
+$\varepsilon\downarrow0$ yields
+\[
+|\phi(t)|
+\le
+M_0^{1-t}M_1^t.
+\]
+\end{proof}
+
+
+\begin{theorem}[Riesz--Thorin Interpolation Theorem]
+\label{thm:riesz-thorin}
+Let $(X,\mathcal M,\mu)$ and $(Y,\mathcal N,\nu)$ be measure spaces,
+and let
+\[
+p_0,p_1,q_0,q_1\in[1,\infty].
+\]
+If
+\[
+q_0=q_1=\infty,
+\]
+assume in addition that $\nu$ is semifinite.
+
+For $0<t<1$, define $p_t$ and $q_t$ by
+\[
+\frac1{p_t}
+=
+\frac{1-t}{p_0}
++
+\frac{t}{p_1},
+\qquad
+\frac1{q_t}
+=
+\frac{1-t}{q_0}
++
+\frac{t}{q_1}.
+\]
+
+Suppose
+\[
+T:
+L^{p_0}(\mu)+L^{p_1}(\mu)
+\longrightarrow
+L^{q_0}(\nu)+L^{q_1}(\nu)
+\]
+is linear and satisfies
+\[
+\|Tf\|_{q_0}
+\le
+M_0\|f\|_{p_0}
+\qquad
+(f\in L^{p_0}),
+\]
+and
+\[
+\|Tf\|_{q_1}
+\le
+M_1\|f\|_{p_1}
+\qquad
+(f\in L^{p_1}).
+\]
+Then
+\[
+T:L^{p_t}(\mu)\longrightarrow L^{q_t}(\nu)
+\]
+is bounded and
+\[
+\boxed{
+\|Tf\|_{q_t}
+\le
+M_0^{1-t}M_1^t\|f\|_{p_t}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+If $p_0=p_1=p$, then Proposition~\ref{prop:lp-log-convex} gives
+\[
+\|Tf\|_{q_t}
+\le
+\|Tf\|_{q_0}^{1-t}
+\|Tf\|_{q_1}^{t}
+\le
+M_0^{1-t}M_1^t\|f\|_p.
+\]
+Hence we may assume
+\[
+p_0\ne p_1.
+\]
+In particular,
+\[
+p_t<\infty
+\qquad
+(0<t<1).
+\]
+
+Let $\Sigma_X$ and $\Sigma_Y$ denote the simple functions on $X$ and
+$Y$, respectively, that vanish outside sets of finite measure.
+
+\medskip
+\noindent
+\textbf{Step 1. Reduction to simple functions.}
+It suffices first to establish
+\[
+\|Tf\|_{q_t}
+\le
+M_0^{1-t}M_1^t\|f\|_{p_t}
+\]
+for $f\in\Sigma_X$. By the dual characterization of the $L^{q_t}$
+norm,
+\[
+\|Tf\|_{q_t}
+=
+\sup
+\left\{
+\left|
+\int_Y(Tf)g\,d\nu
+\right|:
+g\in\Sigma_Y,\ \|g\|_{q_t'}=1
+\right\},
+\]
+where $q_t'$ is conjugate to $q_t$. The hypotheses required for this
+characterization are satisfied: unless $q_0=q_1=\infty$, the support
+of $Tf\in L^{q_0}+L^{q_1}$ is $\sigma$-finite; in the exceptional case
+$\nu$ is semifinite by assumption.
+
+By homogeneity, assume
+\[
+\|f\|_{p_t}=1.
+\]
+We must therefore prove
+\[
+\left|
+\int_Y(Tf)g\,d\nu
+\right|
+\le
+M_0^{1-t}M_1^t
+\]
+whenever
+\[
+g\in\Sigma_Y,
+\qquad
+\|g\|_{q_t'}=1.
+\]
+
+\medskip
+\noindent
+\textbf{Step 2. Analytic families.}
+Write
+\[
+f=\sum_{j=1}^m c_j\chi_{E_j},
+\qquad
+g=\sum_{k=1}^n d_k\chi_{F_k},
+\]
+where the $E_j$'s and $F_k$'s are disjoint and all coefficients are
+nonzero. Write
+\[
+c_j=|c_j|e^{i\theta_j},
+\qquad
+d_k=|d_k|e^{i\psi_k}.
+\]
+Set
+\[
+\alpha(z)
+=
+(1-z)p_0^{-1}+zp_1^{-1},
+\qquad
+\beta(z)
+=
+(1-z)q_0^{-1}+zq_1^{-1}.
+\]
+Then
+\[
+\alpha(t)=p_t^{-1},
+\qquad
+\beta(t)=q_t^{-1}.
+\]
+
+Define
+\[
+f_z
+=
+\sum_{j=1}^m
+|c_j|^{\,\alpha(z)/\alpha(t)}
+e^{i\theta_j}\chi_{E_j}.
+\]
+If $\beta(t)<1$, define
+\[
+g_z
+=
+\sum_{k=1}^n
+|d_k|^{\,(1-\beta(z))/(1-\beta(t))}
+e^{i\psi_k}\chi_{F_k}.
+\]
+If $\beta(t)=1$, necessarily $q_0=q_1=1$, and we simply set
+\[
+g_z=g.
+\]
+In either case,
+\[
+f_t=f,
+\qquad
+g_t=g.
+\]
+
+Now define
+\[
+\phi(z)
+=
+\int_Y(Tf_z)g_z\,d\nu.
+\]
+Since $f_z$ and $g_z$ involve only finitely many coefficients,
+$\phi$ is an entire function of $z$ and is bounded on the closed strip
+$0\le\operatorname{Re}z\le1$.
+
+\medskip
+\noindent
+\textbf{Step 3. Endpoint estimates.}
+For $s\in\mathbb R$,
+\[
+\alpha(is)
+=
+p_0^{-1}
++
+is(p_1^{-1}-p_0^{-1}),
+\]
+and
+\[
+1-\beta(is)
+=
+(1-q_0^{-1})
+-
+is(q_1^{-1}-q_0^{-1}).
+\]
+Hence
+\[
+|f_{is}|
+=
+|f|^{p_t/p_0},
+\qquad
+|g_{is}|
+=
+|g|^{q_t'/q_0'},
+\]
+with the usual interpretation at infinite exponents. Consequently,
+\[
+\|f_{is}\|_{p_0}=1,
+\qquad
+\|g_{is}\|_{q_0'}=1.
+\]
+Therefore H\"older's inequality and the endpoint bound for $T$ give
+\[
+|\phi(is)|
+\le
+\|Tf_{is}\|_{q_0}
+\|g_{is}\|_{q_0'}
+\le
+M_0.
+\]
+The same calculation on the line $\operatorname{Re}z=1$ gives
+\[
+|\phi(1+is)|
+\le
+M_1.
+\]
+The Three Lines Lemma therefore yields
+\[
+\left|
+\int_Y(Tf)g\,d\nu
+\right|
+=
+|\phi(t)|
+\le
+M_0^{1-t}M_1^t.
+\]
+Taking the supremum over $g$ proves
+\[
+\|Tf\|_{q_t}
+\le
+M_0^{1-t}M_1^t\|f\|_{p_t}
+\qquad
+(f\in\Sigma_X).
+\]
+
+\medskip
+\noindent
+\textbf{Step 4. Extension to $L^{p_t}$.}
+Since $\Sigma_X$ is dense in $L^{p_t}$, the preceding estimate defines
+a unique bounded extension
+\[
+\widetilde T:
+L^{p_t}(\mu)\to L^{q_t}(\nu).
+\]
+It remains to verify that this extension agrees with the original
+operator $T$.
+
+Let $f\in L^{p_t}$ and choose $f_n\in\Sigma_X$ such that
+\[
+|f_n|\le|f|,
+\qquad
+f_n\to f
+\quad\text{a.e.}
+\]
+Assume, after interchanging the endpoint labels if necessary, that
+\[
+p_0<p_1.
+\]
+Set
+\[
+E=\{|f|>1\},
+\qquad
+g=f\chi_E,
+\qquad
+h=f-g,
+\]
+and similarly
+\[
+g_n=f_n\chi_E,
+\qquad
+h_n=f_n-g_n.
+\]
+Then
+\[
+g\in L^{p_0},
+\qquad
+h\in L^{p_1},
+\]
+and dominated convergence gives
+\[
+\|f_n-f\|_{p_t}\to0,
+\qquad
+\|g_n-g\|_{p_0}\to0,
+\qquad
+\|h_n-h\|_{p_1}\to0.
+\]
+Hence
+\[
+Tg_n\to Tg
+\quad\text{in }L^{q_0},
+\qquad
+Th_n\to Th
+\quad\text{in }L^{q_1}.
+\]
+Passing to a common subsequence,
+\[
+Tg_n\to Tg,
+\qquad
+Th_n\to Th
+\quad\text{a.e.}
+\]
+Thus
+\[
+Tf_n=Tg_n+Th_n\to Tg+Th=Tf
+\quad\text{a.e.}
+\]
+Fatou's lemma now gives
+\[
+\|Tf\|_{q_t}
+\le
+\liminf_{n\to\infty}\|Tf_n\|_{q_t}
+\le
+M_0^{1-t}M_1^t
+\lim_{n\to\infty}\|f_n\|_{p_t},
+\]
+and therefore
+\[
+\|Tf\|_{q_t}
+\le
+M_0^{1-t}M_1^t\|f\|_{p_t}.
+\]
+\end{proof}
+
+
+\begin{remark}[Log-convexity of operator norms]
+\label{rem:riesz-thorin-logconvex}
+Let
+\[
+M(t)
+=
+\|T\|_{L^{p_t}\to L^{q_t}}.
+\]
+The theorem gives
+\[
+M(t)\le M(0)^{1-t}M(1)^t.
+\]
+More generally, applying the theorem between any two intermediate
+parameters shows
+\[
+M(t)
+\le
+M(s)^{1-\tau}M(u)^\tau
+\]
+whenever
+\[
+t=(1-\tau)s+\tau u.
+\]
+Thus
+\[
+t\longmapsto\log M(t)
+\]
+is convex wherever the operator norm is finite.
+\end{remark}
+
+
+\subsection{The Marcinkiewicz Interpolation Theorem}
+
+We now replace linearity and strong endpoint estimates by weaker
+hypotheses.
+
+Let $\mathcal D$ be a vector space of measurable functions on $X$.
+
+\begin{definition}
+A map
+\[
+T:\mathcal D\to\{\text{measurable functions on }Y\}
+\]
+is called \emph{sublinear} if
+\[
+|T(f+g)|
+\le
+|Tf|+|Tg|
+\]
+and
+\[
+|T(cf)|=c|Tf|
+\qquad(c>0).
+\]
+\end{definition}
+
+\begin{definition}
+Let $1\le p,q\le\infty$.
+
+\begin{enumerate}
+  \item A sublinear operator $T$ is of \emph{strong type $(p,q)$} if
+  $L^p(\mu)\subset\mathcal D$ and
+  \[
+  \|Tf\|_q
+  \le
+  C\|f\|_p
+  \qquad
+  (f\in L^p)
+  \]
+  for some $C>0$.
+
+  \item If $1\le q<\infty$, $T$ is of
+  \emph{weak type $(p,q)$} if
+  \[
+  [Tf]_q
+  \le
+  C\|f\|_p
+  \qquad
+  (f\in L^p).
+  \]
+  Equivalently,
+  \[
+  \lambda_{Tf}(\alpha)
+  \le
+  \left(
+  \frac{C\|f\|_p}{\alpha}
+  \right)^q
+  \qquad(\alpha>0).
+  \]
+
+  \item Weak type $(p,\infty)$ means strong type $(p,\infty)$.
+\end{enumerate}
+\end{definition}
+
+
+\begin{theorem}[Marcinkiewicz Interpolation Theorem]
+\label{thm:marcinkiewicz}
+Let $(X,\mathcal M,\mu)$ and $(Y,\mathcal N,\nu)$ be measure spaces.
+Suppose
+\[
+p_0,p_1,q_0,q_1\in[1,\infty]
+\]
+satisfy
+\[
+p_0\le q_0,
+\qquad
+p_1\le q_1,
+\qquad
+q_0\ne q_1.
+\]
+For $0<t<1$, define
+\[
+\frac1p
+=
+\frac{1-t}{p_0}
++
+\frac{t}{p_1},
+\qquad
+\frac1q
+=
+\frac{1-t}{q_0}
++
+\frac{t}{q_1}.
+\]
+
+Suppose
+\[
+T:L^{p_0}(\mu)+L^{p_1}(\mu)
+\longrightarrow
+\{\text{measurable functions on }Y\}
+\]
+is sublinear and is of weak types $(p_0,q_0)$ and $(p_1,q_1)$:
+\[
+[Tf]_{q_j}
+\le
+C_j\|f\|_{p_j},
+\qquad
+j=0,1.
+\]
+Then $T$ is of strong type $(p,q)$:
+\[
+\boxed{
+\|Tf\|_q
+\le
+B_p\|f\|_p.
+}
+\]
+Here $B_p$ depends only on
+\[
+p_j,\ q_j,\ C_j,
+\]
+and on $p$. Moreover,
+\[
+B_p\,|p-p_j|
+\]
+remains bounded as $p\to p_j$ when $p_j<\infty$, while $B_p$ remains
+bounded as $p\to p_j=\infty$.
+\end{theorem}
+
+\begin{proof}
+We first dispose of the case $p_0=p_1=p$. Suppose, for definiteness,
+that
+\[
+q_0<q<q_1<\infty.
+\]
+The weak estimates imply
+\[
+\lambda_{Tf}(\alpha)
+\le
+\min\left\{
+\left(\frac{C_0\|f\|_p}{\alpha}\right)^{q_0},
+\left(\frac{C_1\|f\|_p}{\alpha}\right)^{q_1}
+\right\}.
+\]
+Split the layer-cake integral
+\[
+\|Tf\|_q^q
+=
+q\int_0^\infty
+\alpha^{q-1}\lambda_{Tf}(\alpha)\,d\alpha
+\]
+at the level where the two bounds are equal. The first estimate is
+integrable near $0$ because $q>q_0$, and the second is integrable at
+$\infty$ because $q<q_1$. This yields
+\[
+\|Tf\|_q\le B\|f\|_p.
+\]
+The cases $q_1<q<q_0$ and those involving $q_j=\infty$ are identical,
+with the corresponding term absent beyond the $L^\infty$ bound.
+
+We henceforth assume
+\[
+p_0<p_1.
+\]
+
+\medskip
+\noindent
+\textbf{Step 1. Truncate the input.}
+First suppose
+\[
+q_0,q_1<\infty.
+\]
+For $f\in L^p$ and $A>0$, let
+\[
+f=g_A+h_A
+\]
+be the decomposition from
+Proposition~\ref{prop:weak-lp-truncation}, where
+\[
+g_A
+=
+(\operatorname{sgn}f)(|f|-A)\chi_{\{|f|>A\}}
+\]
+and
+\[
+h_A=f-g_A,
+\qquad
+|h_A|\le A.
+\]
+By the layer-cake formula and the distribution identities for this
+decomposition,
+\begin{align}
+\|g_A\|_{p_0}^{p_0}
+&=
+p_0\int_A^\infty
+(\beta-A)^{p_0-1}\lambda_f(\beta)\,d\beta
+\nonumber\\
+&\le
+p_0\int_A^\infty
+\beta^{p_0-1}\lambda_f(\beta)\,d\beta,
+\label{eq:marc-g}
+\end{align}
+while
+\begin{equation}
+\|h_A\|_{p_1}^{p_1}
+=
+p_1\int_0^A
+\beta^{p_1-1}\lambda_f(\beta)\,d\beta.
+\label{eq:marc-h}
+\end{equation}
+
+\medskip
+\noindent
+\textbf{Step 2. Estimate the distribution function of $Tf$.}
+By the layer-cake formula,
+\[
+\|Tf\|_q^q
+=
+2^q q
+\int_0^\infty
+\alpha^{q-1}\lambda_{Tf}(2\alpha)\,d\alpha.
+\]
+Since $T$ is sublinear,
+\[
+\lambda_{Tf}(2\alpha)
+\le
+\lambda_{Tg_A}(\alpha)
++
+\lambda_{Th_A}(\alpha).
+\]
+The weak endpoint estimates therefore give
+\[
+\lambda_{Tf}(2\alpha)
+\le
+\left(
+\frac{C_0\|g_A\|_{p_0}}{\alpha}
+\right)^{q_0}
++
+\left(
+\frac{C_1\|h_A\|_{p_1}}{\alpha}
+\right)^{q_1}.
+\]
+
+The truncation level $A$ may depend on $\alpha$. From the interpolation
+relations one obtains the common quantity
+\[
+\sigma
+=
+\frac{p_0(q_0-q)}{q_0(p_0-p)}
+=
+\frac{p_1(q_1-q)}{q_1(p_1-p)}.
+\]
+Choose
+\[
+A=\alpha^\sigma.
+\]
+
+Substitution of \eqref{eq:marc-g} and \eqref{eq:marc-h} yields
+\begin{align}
+\|Tf\|_q^q
+&\le
+2^q q C_0^{q_0}p_0^{q_0/p_0}
+\int_0^\infty
+\alpha^{q-q_0-1}
+\left[
+\int_{\alpha^\sigma}^\infty
+\beta^{p_0-1}\lambda_f(\beta)\,d\beta
+\right]^{q_0/p_0}
+d\alpha
+\nonumber\\
+&\quad+
+2^q q C_1^{q_1}p_1^{q_1/p_1}
+\int_0^\infty
+\alpha^{q-q_1-1}
+\left[
+\int_0^{\alpha^\sigma}
+\beta^{p_1-1}\lambda_f(\beta)\,d\beta
+\right]^{q_1/p_1}
+d\alpha.
+\label{eq:marc-main}
+\end{align}
+
+\medskip
+\noindent
+\textbf{Step 3. Apply Minkowski's integral inequality.}
+Let $\chi_0$ and $\chi_1$ denote the characteristic functions of
+\[
+\{(\alpha,\beta):\beta>\alpha^\sigma\}
+\]
+and
+\[
+\{(\alpha,\beta):\beta<\alpha^\sigma\},
+\]
+respectively, and set
+\[
+\Phi_j(\alpha,\beta)
+=
+\chi_j(\alpha,\beta)
+\alpha^{(q-q_j)p_j/q_j}
+\beta^{p_j-1}
+\lambda_f(\beta).
+\]
+Since
+\[
+\frac{q_j}{p_j}\ge1,
+\]
+Minkowski's integral inequality gives
+\[
+\int_0^\infty
+\left[
+\int_0^\infty
+\Phi_j(\alpha,\beta)\,d\beta
+\right]^{q_j/p_j}
+d\alpha
+\le
+\left[
+\int_0^\infty
+\left(
+\int_0^\infty
+\Phi_j(\alpha,\beta)^{q_j/p_j}\,d\alpha
+\right)^{p_j/q_j}
+d\beta
+\right]^{q_j/p_j}.
+\]
+
+Put
+\[
+\tau=\sigma^{-1}.
+\]
+A direct evaluation of the inner power integrals, using the defining
+relation for $\sigma$, gives
+\[
+\int_0^\infty
+\left(
+\int_0^\infty
+\Phi_j(\alpha,\beta)^{q_j/p_j}\,d\alpha
+\right)^{p_j/q_j}
+d\beta
+=
+|q-q_j|^{-p_j/q_j}
+p^{-1}\|f\|_p^p.
+\]
+Substituting this into \eqref{eq:marc-main} yields
+\[
+\|Tf\|_q
+\le
+B_p\|f\|_p,
+\]
+where, in the present finite-endpoint case, one may take
+\[
+B_p
+=
+2q^{1/q}
+\left[
+\sum_{j=0}^1
+C_j^{q_j}
+\left(\frac{p_j}{p}\right)^{q_j/p_j}
+|q-q_j|^{-1}
+\right]^{1/q}.
+\]
+This also gives the asserted endpoint behavior of $B_p$.
+
+\medskip
+\noindent
+\textbf{Step 4. Infinite endpoint cases.}
+It remains to modify the truncation when $q_0=\infty$ or
+$q_1=\infty$.
+
+If
+\[
+p_1=q_1=\infty,
+\]
+then $p_0\le q_0<\infty$. Choose
+\[
+A=\frac{\alpha}{C_1}.
+\]
+Since
+\[
+\|Th_A\|_\infty
+\le
+C_1\|h_A\|_\infty
+\le
+\alpha,
+\]
+we have
+\[
+\lambda_{Th_A}(\alpha)=0.
+\]
+Thus only the $g_A$ contribution remains in
+\eqref{eq:marc-main}, and the preceding argument gives the desired
+strong $(p,q)$ estimate.
+
+Suppose next that
+\[
+p_0<p_1<\infty,
+\qquad
+q_0<q_1=\infty.
+\]
+Choose
+\[
+\sigma=\frac{p_1}{p_1-p},
+\qquad
+d
+=
+C_1
+\left(
+\frac{p_1}{p}\|f\|_p^p
+\right)^{1/p_1},
+\qquad
+A=\left(\frac{\alpha}{d}\right)^\sigma.
+\]
+Using \eqref{eq:marc-h},
+\begin{align*}
+\|Th_A\|_\infty^{p_1}
+&\le
+C_1^{p_1}\|h_A\|_{p_1}^{p_1}
+\\
+&\le
+C_1^{p_1}p_1
+A^{p_1-p}
+\int_0^A
+\beta^{p-1}\lambda_f(\beta)\,d\beta
+\\
+&\le
+C_1^{p_1}\frac{p_1}{p}
+A^{p_1-p}\|f\|_p^p
+=
+\alpha^{p_1}.
+\end{align*}
+Hence again
+\[
+\lambda_{Th_A}(\alpha)=0,
+\]
+and the remaining term is controlled exactly as above.
+
+The case
+\[
+p_0<p_1<\infty,
+\qquad
+q_1<q_0=\infty
+\]
+is symmetric: choose the truncation level so that
+\[
+\lambda_{Tg_A}(\alpha)=0
+\]
+and estimate the $h_A$ contribution. This completes the proof.
+\end{proof}
+
+
+\begin{remark}[Two interpolation mechanisms]
+\label{rem:two-interpolation-theorems}
+Neither interpolation theorem contains the other.
+
+Riesz--Thorin requires a linear operator and strong endpoint bounds,
+but imposes essentially no restrictions such as $p_j\le q_j$ and gives
+the sharp geometric interpolation
+\[
+M_0^{1-t}M_1^t
+\]
+of the endpoint norms.
+
+Marcinkiewicz allows sublinear operators and requires only weak
+endpoint estimates, at the price of restrictions on the exponent
+geometry and a less precise operator constant. This weaker hypothesis
+is exactly what makes it effective for maximal and singular-type
+operators.
+\end{remark}
+
+
+\subsection{Applications}
+
+The first application returns to the Hardy--Littlewood maximal
+operator
+\[
+Hf(x)
+=
+\sup_{r>0}
+\frac{1}{m(B(x,r))}
+\int_{B(x,r)}|f(y)|\,dy.
+\]
+It is sublinear and satisfies
+\[
+\|Hf\|_\infty\le\|f\|_\infty.
+\]
+The weak $(1,1)$ estimate established in the differentiation chapter
+therefore interpolates with the strong $(\infty,\infty)$ bound.
+
+\begin{corollary}[Hardy--Littlewood Maximal Operator]
+\label{cor:maximal-lp}
+There exists a constant $C>0$ such that for
+\[
+1<p<\infty
+\]
+and $f\in L^p(\mathbb R^n)$,
+\[
+\boxed{
+\|Hf\|_p
+\le
+C\frac{p}{p-1}\|f\|_p.
+}
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:marcinkiewicz} to the weak type $(1,1)$ and
+strong type $(\infty,\infty)$ estimates for $H$. The endpoint behavior
+of the interpolation constant gives the factor
+\[
+\frac{p}{p-1}
+\]
+up to a dimension-dependent constant.
+\end{proof}
+
+
+Our second application extends the integral-operator estimate of
+Theorem~\ref{thm:schur-l1-kernel}.
+
+\begin{theorem}[Integral Operators with Weak $L^q$ Kernels]
+\label{thm:weak-kernel-interpolation}
+Let $(X,\mathcal M,\mu)$ and $(Y,\mathcal N,\nu)$ be $\sigma$-finite
+measure spaces, and let
+\[
+1<q<\infty.
+\]
+Suppose
+\[
+K:X\times Y\to\mathbb C
+\]
+is measurable and that for some $C>0$,
+\[
+[K(x,\cdot)]_q\le C
+\qquad
+\text{for a.e. }x\in X,
+\]
+and
+\[
+[K(\cdot,y)]_q\le C
+\qquad
+\text{for a.e. }y\in Y.
+\]
+For $f\in L^p(\nu)$, define
+\[
+Tf(x)
+=
+\int_YK(x,y)f(y)\,d\nu(y).
+\]
+
+Then the integral converges absolutely for a.e. $x$ and:
+
+\begin{enumerate}
+  \item $T$ is of weak type $(1,q)$:
+  \[
+  [Tf]_q
+  \le
+  B_1C\|f\|_1;
+  \]
+
+  \item if
+  \[
+  1<p<r<\infty,
+  \qquad
+  \frac1r
+  =
+  \frac1p+\frac1q-1>0,
+  \]
+  then $T$ is of strong type $(p,r)$:
+  \[
+  \|Tf\|_r
+  \le
+  B_pC\|f\|_p.
+  \]
+\end{enumerate}
+
+The constants $B_p$ are independent of $K$.
+\end{theorem}
+
+\begin{proof}
+Let $p'$ and $q'$ be conjugate to $p$ and $q$. Then
+\[
+\frac1r
+=
+\frac1p+\frac1q-1
+=
+\frac1p-\frac1{q'}
+=
+\frac1q-\frac1{p'}.
+\]
+Hence
+\[
+p<q',
+\qquad
+q<p'.
+\]
+
+By homogeneity, it suffices first to assume
+\[
+C=1,
+\qquad
+\|f\|_p=1.
+\]
+Fix $A>0$ and set
+\[
+E
+=
+\{(x,y):|K(x,y)|>A\}.
+\]
+Define
+\[
+K_1
+=
+(\operatorname{sgn}K)(|K|-A)\chi_E,
+\qquad
+K_2
+=
+K-K_1,
+\]
+and let $T_1,T_2$ be the corresponding integral operators.
+
+For a.e. $x$, the weak-$L^q$ bound and
+Propositions~\ref{prop:layer-cake-lp} and
+\ref{prop:weak-lp-truncation} give
+\begin{align*}
+\int_Y|K_1(x,y)|\,d\nu(y)
+&=
+\int_A^\infty
+\lambda_{K(x,\cdot)}(\alpha)\,d\alpha
+\\
+&\le
+\int_A^\infty\alpha^{-q}\,d\alpha
+=
+\frac{A^{1-q}}{q-1}.
+\end{align*}
+The same bound holds for integration in $x$. Hence
+Theorem~\ref{thm:schur-l1-kernel} gives
+\[
+\|T_1f\|_p
+\le
+\frac{A^{1-q}}{q-1}.
+\]
+
+For the truncated kernel $K_2$,
+\begin{align*}
+\int_Y|K_2(x,y)|^{p'}\,d\nu(y)
+&=
+p'\int_0^A
+\alpha^{p'-1}
+\lambda_{K(x,\cdot)}(\alpha)\,d\alpha
+\\
+&\le
+p'\int_0^A
+\alpha^{p'-q-1}\,d\alpha
+\\
+&=
+\frac{p'}{p'-q}A^{p'-q}.
+\end{align*}
+Thus H\"older's inequality gives, for every $x$,
+\[
+|T_2f(x)|
+\le
+\left(
+\frac{p'}{p'-q}
+\right)^{1/p'}
+A^{(p'-q)/p'}.
+\]
+Since
+\[
+\frac{p'}{p'-q}=\frac rq,
+\qquad
+\frac{p'-q}{p'}=\frac qr,
+\]
+we obtain
+\[
+\|T_2f\|_\infty
+\le
+\left(\frac rq\right)^{1/p'}
+A^{q/r}.
+\]
+
+Given $\alpha>0$, choose
+\[
+A
+=
+\left(\frac{\alpha}{2}\right)^{r/q}
+\left(\frac qr\right)^{r/(qp')}.
+\]
+Then
+\[
+\|T_2f\|_\infty
+\le
+\frac{\alpha}{2},
+\]
+so
+\[
+\lambda_{T_2f}\left(\frac{\alpha}{2}\right)=0.
+\]
+By subadditivity of distribution functions,
+\[
+\lambda_{Tf}(\alpha)
+\le
+\lambda_{T_1f}\left(\frac{\alpha}{2}\right).
+\]
+Chebyshev's inequality and the estimate for $T_1$ therefore yield
+\[
+\lambda_{Tf}(\alpha)
+\le
+\left(
+\frac{2\|T_1f\|_p}{\alpha}
+\right)^p
+\le
+C_p\alpha^{-r},
+\]
+where the exponent simplifies because
+\[
+\frac{(1-q)pr}{q}-p=-r.
+\]
+Restoring the normalization gives
+\[
+\lambda_{Tf}(\alpha)
+\le
+C_p
+\left(
+\frac{C\|f\|_p}{\alpha}
+\right)^r.
+\]
+Thus $T$ is of weak type $(p,r)$ for every
+\[
+1\le p<q',
+\qquad
+\frac1r=\frac1p+\frac1q-1.
+\]
+In particular, at $p=1$ we obtain weak type $(1,q)$.
+
+Finally, fix
+\[
+1<p<q'.
+\]
+Choose
+\[
+p<\widetilde p<q'
+\]
+and define $\widetilde r$ by
+\[
+\frac1{\widetilde r}
+=
+\frac1{\widetilde p}+\frac1q-1.
+\]
+The operator is weak type $(1,q)$ and weak type
+$(\widetilde p,\widetilde r)$. The Marcinkiewicz interpolation theorem
+therefore gives the desired strong type $(p,r)$ estimate.
+\end{proof}
+
+
+% ----------------------------------------------------------------
+% Exercises
+% ----------------------------------------------------------------
+
+\begin{exercise}[Interpolation from a Symmetry Relation]
+\label{ex:dual-interpolation-operator}
+Let $1<p\le\infty$ and let $q$ be conjugate to $p$. Suppose $T$ is a
+bounded operator on $L^p$ and
+\[
+\int_X(Tf)g\,d\mu
+=
+\int_Xf(Tg)\,d\mu
+\]
+for all
+\[
+f,g\in L^p\cap L^q.
+\]
+Show that $T$ extends uniquely to a bounded operator on $L^r$ for every
+$r$ between $p$ and $q$.
+\end{exercise}
+
+\begin{proofidea}
+Use the displayed symmetry to transfer the known $L^p$ estimate to the
+conjugate exponent $q$. More precisely, test $Tg$ against functions in
+$L^p\cap L^q$ and use $L^p$--$L^q$ duality to obtain the endpoint
+$L^q$ bound. Once both endpoint estimates are available, apply the
+Riesz--Thorin theorem. Density supplies uniqueness of the extensions
+away from the $L^\infty$ endpoint.
+\end{proofidea}
+
+
+\begin{exercise}[The Maximal Function of an Interval]
+\label{ex:maximal-characteristic-interval}
+Let $H$ be the Hardy--Littlewood maximal operator on $\mathbb R$.
+Compute
+\[
+H\chi_{(0,1)}
+\]
+explicitly. Show that
+\[
+H\chi_{(0,1)}\in L^p(\mathbb R)
+\qquad
+\text{for every }p>1,
+\]
+that
+\[
+H\chi_{(0,1)}\in L^{1,\mathrm{weak}}(\mathbb R)
+\setminus L^1(\mathbb R),
+\]
+and that
+\[
+\|H\chi_{(0,1)}\|_p
+\]
+grows on the order of
+\[
+(p-1)^{-1}
+\qquad
+\text{as }p\downarrow1.
+\]
+\end{exercise}
+
+\begin{proofidea}
+Inside $(0,1)$ the maximal function equals $1$. Outside the interval,
+determine which centered interval gives the largest proportion of
+intersection with $(0,1)$; this yields an explicit rational decay in
+the distance from $(0,1)$. The tail behaves like $|x|^{-1}$, which
+immediately distinguishes weak $L^1$ from strong $L^1$. Integrating
+the resulting power tail gives the $L^p$ estimate and its
+$p\downarrow1$ asymptotics.
+\end{proofidea}
+
+\section{Notes and References}
+\label{sec:lp-notes-references}
+
+The theory developed in this chapter is one of the basic languages of
+modern analysis. Its importance lies less in the individual formulas
+than in the recurring mechanisms they provide: H\"older's inequality
+matches integrability exponents, Minkowski's inequality supplies the
+norm geometry of $L^p$, duality converts estimates into linear
+functionals, distribution functions replace pointwise control by
+level-set control, and interpolation transfers operator bounds between
+different exponent regimes.
+
+For
+\[
+1<p<\infty,
+\]
+the spaces $L^p$ occupy a particularly stable range: they are Banach
+spaces, their duals are identified with $L^q$, and they are reflexive.
+The endpoint spaces $L^1$ and $L^\infty$ behave differently. This
+distinction becomes increasingly important in later analysis, where
+many operators are bounded on
+\[
+L^p,\qquad 1<p<\infty,
+\]
+but fail to be strongly bounded at one or both endpoints. Weak-type
+estimates and interpolation provide a systematic way of recovering
+useful information in such borderline situations.
+
+The material of this chapter feeds directly into several later
+subjects. In distribution theory, locally integrable functions define
+distributions through
+\[
+\varphi\longmapsto\int f\varphi,
+\]
+and H\"older's inequality repeatedly controls this pairing. Sobolev and
+other function spaces are built by imposing $L^p$ conditions on
+functions and their derivatives. In harmonic analysis, distribution
+functions, weak $L^p$ estimates, maximal operators, and interpolation
+become standard tools for studying singular and oscillatory operators.
+In partial differential equations, the same $L^p$ estimates underlie
+energy inequalities, weak formulations, regularity arguments, and
+compactness methods.
+
+In later analysis, the problem is often not to compute a function,
+but to place it in the right $L^p$ space and estimate the norm that
+survives the argument.
+
+Historically, the completeness of $L^2$ and its relation with
+orthogonal expansions were among the earliest major developments of
+Lebesgue integration, associated with Fischer and F.~Riesz. The
+inequalities of H\"older and Minkowski became fundamental tools for
+the general $L^p$ scale, while Schur-type estimates and the
+Riesz--Thorin and Marcinkiewicz interpolation theorems opened the way
+to systematic operator estimates. Weak $L^p$ spaces subsequently
+became indispensable in endpoint analysis.
+
+For further reading, Folland's \emph{Real Analysis} remains the main
+reference for the present chapter. Hardy, Littlewood, and P\'olya's
+\emph{Inequalities} is a classical source for the broader theory of
+inequalities, while Lieb and Loss's \emph{Analysis} develops many
+deeper aspects of $L^p$ estimates and their applications. For the
+functional-analytic interpretation of $L^p$ spaces, including weak
+convergence, reflexivity, convolution, and compactness, we shall later
+return to the subject from the viewpoint of Brezis's
+\emph{Functional Analysis, Sobolev Spaces and Partial Differential
+Equations}. The harmonic-analytic consequences of maximal estimates,
+weak type, and interpolation are deliberately postponed to the later
+Harmonic Analysis notes.

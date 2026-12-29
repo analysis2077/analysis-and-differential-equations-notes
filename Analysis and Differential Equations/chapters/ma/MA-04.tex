@@ -1,0 +1,2037 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch4.jpg},
+  student = {Rio},
+  quote = {Continuity turns local control into global structure.},
+  mission = {Develop continuity from its pointwise definition to the fundamental local and global properties of continuous functions.},
+  label = {CHAPTER}
+}
+
+\chapter{Continuous Functions}
+\label{ch:continuous-functions}
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+By their fruits ye shall know them.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Nagisa},
+  school = {Millennium},
+  role = {Continuity Structure Navigator},
+  focus = {Continuity at a point, discontinuities, local stability, intermediate values, extrema, uniform continuity, and inverse functions},
+  advice = {Distinguish carefully between pointwise and uniform control: the order of the quantifiers determines the strength of continuity.},
+  duty = {Connect continuity with limits and oscillation, then trace how local continuity combines with the structure of an interval to produce global conclusions.},
+  image = {assets/character/Rio.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {CONTINUITY ROUTE},
+  objective = {Define continuity rigorously, classify discontinuities, and establish the principal local and global properties of continuous real-valued functions.},
+  prerequisites = {Limits of functions, neighborhoods and relative neighborhoods, oscillation, one-sided limits, completeness of the real numbers, and the nested interval and finite covering principles.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Define continuity at a point through neighborhoods, \(\varepsilon\)--\(\delta\) estimates, limits, and oscillation.}
+    \BACheckpoint{02}{Classify removable, first-kind, and second-kind discontinuities through representative examples.}
+    \BACheckpoint{03}{Establish the local stability of continuous functions under bounds, signs, arithmetic operations, and composition.}
+    \BACheckpoint{04}{Derive the intermediate-value and extreme-value principles for continuous functions on closed intervals.}
+    \BACheckpoint{05}{Develop uniform continuity and the continuity theory of monotone functions and their inverses.}
+  },
+  output = {A rigorous theory of continuous functions that converts local limiting behavior into global information and prepares the way for differential calculus.}
+}
+
+\section{Basic Definitions and Examples}
+\label{sec:continuity-basic}
+
+
+\subsection{Continuity of a Function at a Point}
+\label{subsec:continuity-at-a-point}
+
+The intuitive meaning of continuity is simple: if the argument $x$ is close to
+$a$, then the value $f(x)$ should be close to the value $f(a)$ actually assumed
+by the function at $a$.  As with limits, however, the mathematical content lies
+in making the words ``close to'' precise.
+
+We begin with the neighborhood formulation.
+
+\begin{definition}[Continuity at a point]
+\label{def:continuity-point}
+Let $E\subseteq\mathbb{R}$, let $f:E\to\mathbb{R}$, and let $a\in E$.
+The function $f$ is \emph{continuous at $a$} if for every neighborhood
+$V(f(a))$ of $f(a)$ there exists a neighborhood $U_E(a)$ of $a$ relative to
+$E$ such that
+\[
+  f\bigl(U_E(a)\bigr)\subseteq V(f(a)).
+\]
+Equivalently,
+\[
+  \forall V(f(a))\;
+  \exists U_E(a)\;
+  \bigl(
+    f(U_E(a))\subseteq V(f(a))
+  \bigr).
+\]
+\end{definition}
+
+Recall that
+\[
+  U_E(a)=E\cap U(a),
+\]
+so continuity is always understood relative to the actual domain of the
+function.
+
+Since every neighborhood of a real number contains a sufficiently small
+symmetric neighborhood, \cref{def:continuity-point} has the familiar
+$\varepsilon$--$\delta$ form.
+
+\begin{proposition}[Equivalent forms of continuity]
+\label{prop:continuity-equivalent-forms}
+For $f:E\to\mathbb{R}$ and $a\in E$, the following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ is continuous at $a$;
+
+  \item for every $\varepsilon>0$ there exists a neighborhood $U_E(a)$ such
+  that
+  \[
+    |f(x)-f(a)|<\varepsilon
+    \qquad
+    \text{for every }x\in U_E(a);
+  \]
+
+  \item
+  \[
+    \forall\varepsilon>0\;
+    \exists\delta>0\;
+    \forall x\in E,
+    \qquad
+    |x-a|<\delta
+    \Longrightarrow
+    |f(x)-f(a)|<\varepsilon.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The equivalence of the last two statements follows from
+\[
+  U_E^\delta(a)
+  :=
+  E\cap(a-\delta,a+\delta).
+\]
+To pass from the neighborhood formulation to the
+$\varepsilon$--$\delta$ formulation, take
+\[
+  V_\varepsilon(f(a))
+  =
+  (f(a)-\varepsilon,f(a)+\varepsilon).
+\]
+Conversely, given an arbitrary neighborhood $V(f(a))$, choose
+$\varepsilon>0$ so small that
+\[
+  V_\varepsilon(f(a))\subseteq V(f(a)).
+\]
+The $\varepsilon$--$\delta$ condition then yields a relative neighborhood
+$U_E^\delta(a)$ whose image lies in $V(f(a))$.
+\end{proof}
+
+\begin{observation}[Structure versus estimates]
+\label{obs:continuity-neighborhood-epsilon}
+The neighborhood formulation expresses the structure of continuity, whereas
+the $\varepsilon$--$\delta$ formulation is usually the convenient form for
+numerical estimates.  Both describe the same phenomenon.
+\end{observation}
+
+
+\subsubsection*{Isolated points and limit points}
+
+There is one degenerate case that should be separated immediately from the
+substantive part of the theory.
+
+\begin{proposition}[Continuity at isolated points]
+\label{prop:isolated-point-continuity}
+If $a$ is an isolated point of $E$, then every function
+$f:E\to\mathbb{R}$ is continuous at $a$.
+\end{proposition}
+
+\begin{proof}
+Since $a$ is isolated, some neighborhood $U(a)$ satisfies
+\[
+  E\cap U(a)=\{a\}.
+\]
+Hence
+\[
+  f(U_E(a))=\{f(a)\},
+\]
+which is contained in every neighborhood of $f(a)$.
+\end{proof}
+
+\begin{observation}[Continuity at an isolated point]
+At an isolated point there are no nearby domain points whose images have to be
+controlled.  Continuity there is therefore automatic.
+\end{observation}
+
+The essential situation occurs when $a$ is a limit point of $E$.
+
+\begin{theorem}[Continuity and limits]
+\label{thm:continuity-limit-characterization}
+Let $f:E\to\mathbb{R}$ and suppose that $a\in E$ is a limit point of $E$.
+Then
+\[
+  f\text{ is continuous at }a
+  \quad\Longleftrightarrow\quad
+  \lim_{\substack{x\to a\\x\in E}}f(x)=f(a).
+\]
+\end{theorem}
+
+\begin{proof}
+Assume first that $f$ is continuous at $a$.  Given a neighborhood $V(f(a))$,
+there exists a relative neighborhood $U_E(a)$ such that
+\[
+  f(U_E(a))\subseteq V(f(a)).
+\]
+Since the deleted neighborhood
+\[
+  \mathring U_E(a):=U_E(a)\setminus\{a\}
+\]
+is contained in $U_E(a)$, we also have
+\[
+  f(\mathring U_E(a))\subseteq V(f(a)).
+\]
+This is precisely the definition of
+\[
+  \lim_{\substack{x\to a\\x\in E}}f(x)=f(a).
+\]
+
+Conversely, suppose that the latter limit equals $f(a)$.  Given
+$V(f(a))$, choose a deleted relative neighborhood $\mathring U_E(a)$ such
+that
+\[
+  f(\mathring U_E(a))\subseteq V(f(a)).
+\]
+Since $f(a)\in V(f(a))$, adjoining the point $a$ gives
+\[
+  f(U_E(a))\subseteq V(f(a)),
+\]
+and hence $f$ is continuous at $a$.
+\end{proof}
+
+The theorem allows the continuity relation to be written suggestively as
+\[
+  \lim_{\substack{x\to a\\x\in E}}f(x)
+  =
+  f\left(
+    \lim_{\substack{x\to a\\x\in E}}x
+  \right).
+\]
+
+\begin{observation}[Continuity commutes with passage to the limit]
+\label{obs:continuity-commutes-limit}
+A continuous operation may be performed either before or after passage to a
+limit.  In particular, whenever $x_n\in E$ and $x_n\to a\in E$,
+\[
+  f(x_n)\to f(a).
+\]
+This compatibility with limiting processes is one of the central roles of
+continuity throughout analysis.
+\end{observation}
+
+
+\subsubsection*{Continuity as a limit over a base}
+
+Let $\mathcal{B}_a$ denote the base consisting of all relative neighborhoods
+$U_E(a)$ of $a$.  Unlike the deleted-neighborhood base used in the ordinary
+limit $x\to a$, every member of $\mathcal{B}_a$ contains the point $a$ itself.
+
+\begin{proposition}[Neighborhood-base characterization]
+\label{prop:continuity-base}
+For $f:E\to\mathbb{R}$ and $a\in E$,
+\[
+  f\text{ is continuous at }a
+  \quad\Longleftrightarrow\quad
+  \lim_{\mathcal{B}_a}f=f(a).
+\]
+Moreover,
+\[
+  f\text{ is continuous at }a
+  \quad\Longleftrightarrow\quad
+  \exists\lim_{\mathcal{B}_a}f.
+\]
+\end{proposition}
+
+\begin{proof}
+The first equivalence is simply
+\cref{def:continuity-point} written in the language of limits over a base.
+
+For the second statement, observe that if
+\[
+  \lim_{\mathcal{B}_a}f=A
+\]
+exists, then every neighborhood in the base contains $a$.  Hence every
+neighborhood of $A$ occurring in the limit condition must eventually contain
+$f(a)$, and therefore necessarily
+\[
+  A=f(a).
+\]
+\end{proof}
+
+
+\subsubsection*{Oscillation at a point}
+
+Recall that the oscillation of $f$ on a set $X$ is
+\[
+  \omega(f;X)
+  :=
+  \sup_{x,y\in X}|f(x)-f(y)|.
+\]
+
+\begin{definition}[Oscillation at a point]
+\label{def:oscillation-at-point}
+Let $f:E\to\mathbb{R}$ and $a\in E$.  The \emph{oscillation of $f$ at $a$}
+is
+\[
+  \omega(f;a)
+  :=
+  \lim_{\delta\downarrow0}
+  \omega\bigl(f;U_E^\delta(a)\bigr),
+\]
+where
+\[
+  U_E^\delta(a)=E\cap(a-\delta,a+\delta).
+\]
+If the oscillation is infinite in every neighborhood of $a$, we set
+\[
+  \omega(f;a)=+\infty.
+\]
+\end{definition}
+
+Since
+\[
+  0<\delta_1<\delta_2
+  \quad\Longrightarrow\quad
+  U_E^{\delta_1}(a)\subseteq U_E^{\delta_2}(a),
+\]
+we have
+\[
+  \omega\bigl(f;U_E^{\delta_1}(a)\bigr)
+  \leq
+  \omega\bigl(f;U_E^{\delta_2}(a)\bigr).
+\]
+Thus the limit in \cref{def:oscillation-at-point} is the infimum of the
+local oscillations.
+
+\begin{theorem}[Oscillation criterion for continuity]
+\label{thm:continuity-oscillation}
+A function $f:E\to\mathbb{R}$ is continuous at $a\in E$ if and only if
+\[
+  \omega(f;a)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f$ is continuous at $a$.  Given $\varepsilon>0$, choose
+$\delta>0$ such that
+\[
+  |f(x)-f(a)|<\frac{\varepsilon}{2}
+  \qquad
+  (x\in U_E^\delta(a)).
+\]
+Then for $x,y\in U_E^\delta(a)$,
+\[
+  |f(x)-f(y)|
+  \leq
+  |f(x)-f(a)|+|f(y)-f(a)|
+  <\varepsilon.
+\]
+Hence
+\[
+  \omega\bigl(f;U_E^\delta(a)\bigr)\leq\varepsilon,
+\]
+and therefore $\omega(f;a)=0$.
+
+Conversely, suppose $\omega(f;a)=0$.  Given $\varepsilon>0$, choose
+$\delta>0$ so that
+\[
+  \omega\bigl(f;U_E^\delta(a)\bigr)<\varepsilon.
+\]
+Since $a\in U_E^\delta(a)$, every $x\in U_E^\delta(a)$ satisfies
+\[
+  |f(x)-f(a)|
+  \leq
+  \omega\bigl(f;U_E^\delta(a)\bigr)
+  <\varepsilon.
+\]
+Thus $f$ is continuous at $a$.
+\end{proof}
+
+
+\begin{definition}[Continuity on a set]
+\label{def:continuous-on-set}
+A function $f:E\to\mathbb{R}$ is \emph{continuous on $E$} if it is continuous
+at every point of $E$.
+
+The collection of all real-valued continuous functions on $E$ is denoted by
+\[
+  C(E;\mathbb{R}),
+\]
+or simply by
+\[
+  C(E).
+\]
+\end{definition}
+
+\begin{proposition}[Restriction preserves continuity]
+\label{prop:restriction-continuity}
+If $f\in C(A)$ and $B\subseteq A$, then
+\[
+  f|_B\in C(B).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $b\in B$.  Given $\varepsilon>0$, continuity of $f$ at $b$ gives
+$\delta>0$ such that
+\[
+  x\in A,\quad |x-b|<\delta
+  \quad\Longrightarrow\quad
+  |f(x)-f(b)|<\varepsilon.
+\]
+The same implication is therefore true for the smaller set $B\subseteq A$.
+Hence $f|_B$ is continuous at every $b\in B$.
+\end{proof}
+
+
+\subsubsection*{Basic examples}
+
+\begin{example}[Constant and identity functions]
+Every constant function
+\[
+  f(x)=c
+\]
+is continuous on its domain, since
+\[
+  |f(x)-f(a)|=0.
+\]
+
+The identity function $f(x)=x$ is continuous on $\mathbb{R}$ because
+\[
+  |f(x)-f(a)|=|x-a|,
+\]
+so one may simply choose $\delta=\varepsilon$.
+\end{example}
+
+\begin{example}[The trigonometric functions]
+The functions $\sin x$ and $\cos x$ are continuous on $\mathbb{R}$.
+Indeed,
+\[
+\begin{aligned}
+  |\sin x-\sin x_0|
+  &=
+  2\left|
+    \cos\frac{x+x_0}{2}
+    \sin\frac{x-x_0}{2}
+  \right|                                    \\
+  &\leq
+  2\left|\sin\frac{x-x_0}{2}\right|
+  \leq |x-x_0|,
+\end{aligned}
+\]
+where we used $|\sin t|\leq |t|$.  Hence $\delta=\varepsilon$ suffices.
+
+Similarly,
+\[
+\begin{aligned}
+  |\cos x-\cos x_0|
+  &=
+  2\left|
+    \sin\frac{x+x_0}{2}
+    \sin\frac{x-x_0}{2}
+  \right|                                    \\
+  &\leq |x-x_0|,
+\end{aligned}
+\]
+and $\cos x$ is continuous as well.
+\end{example}
+
+\begin{example}[Exponential and logarithmic functions]
+The limit formulas established in the preceding chapter give
+\[
+  \lim_{x\to x_0}a^x=a^{x_0},
+\]
+and hence $x\mapsto a^x$ is continuous on $\mathbb{R}$.
+
+Likewise,
+\[
+  \lim_{\substack{x\to x_0\\x>0}}\log_a x
+  =
+  \log_a x_0,
+\]
+so $\log_a x$ is continuous on $(0,\infty)$.
+
+For $a>1$, the estimate
+\[
+  |\log_a x-\log_a x_0|<\varepsilon
+\]
+is equivalent to
+\[
+  x_0a^{-\varepsilon}<x<x_0a^\varepsilon.
+\]
+Thus the admissible neighborhood depends not only on $\varepsilon$ but also
+on the point $x_0$.
+\end{example}
+
+\begin{example}[Sequences as continuous functions]
+Every sequence may be regarded as a function
+\[
+  f:\mathbb{N}\to\mathbb{R}.
+\]
+Since every point of $\mathbb{N}$ is isolated, every such function is continuous
+on $\mathbb{N}$.
+\end{example}
+
+
+
+\subsection{Points of Discontinuity}
+\label{subsec:points-of-discontinuity}
+
+We now describe precisely how continuity may fail.
+
+\begin{definition}[Point of discontinuity]
+\label{def:point-discontinuity}
+Let $f:E\to\mathbb{R}$ and $a\in E$.  If $f$ is not continuous at $a$, then
+$a$ is called a \emph{point of discontinuity} of $f$.
+
+Equivalently,
+\[
+  \exists\varepsilon_0>0\;
+  \forall\delta>0\;
+  \exists x\in E
+\]
+such that
+\[
+  |x-a|<\delta
+  \qquad\text{and}\qquad
+  |f(x)-f(a)|\geq\varepsilon_0.
+\]
+\end{definition}
+
+\begin{observation}[Negating continuity]
+The failure of continuity is not the statement that one particular choice of
+$\delta$ fails.  It means that there is a fixed accuracy $\varepsilon_0>0$
+which cannot be achieved no matter how small the neighborhood of $a$ is
+chosen.
+\end{observation}
+
+
+\begin{example}[The sign function]
+Define
+\[
+  \operatorname{sgn}x
+  =
+  \begin{cases}
+    -1, & x<0,\\
+     0, & x=0,\\
+     1, & x>0.
+  \end{cases}
+\]
+The function is continuous at every $a\neq0$.  At the origin,
+\[
+  \lim_{x\to0^-}\operatorname{sgn}x=-1,
+  \qquad
+  \lim_{x\to0^+}\operatorname{sgn}x=1,
+\]
+while
+\[
+  \operatorname{sgn}0=0.
+\]
+Thus $0$ is a point of discontinuity.  In fact, the oscillation of the
+function on every neighborhood of $0$ equals $2$.
+\end{example}
+
+
+\begin{example}[A discontinuity caused by one value]
+Consider
+\[
+  f(x)=|\operatorname{sgn}x|.
+\]
+Then
+\[
+  \lim_{x\to0}f(x)=1,
+  \qquad
+  f(0)=0.
+\]
+Thus the limit exists, but it does not agree with the assigned value of the
+function.  Replacing $f(0)$ by $1$ restores continuity.
+\end{example}
+
+This motivates the following definition.
+
+\begin{definition}[Removable discontinuity]
+\label{def:removable-discontinuity}
+A point of discontinuity $a\in E$ of $f:E\to\mathbb{R}$ is called
+\emph{removable} if there exists a function $\widetilde f:E\to\mathbb{R}$,
+continuous at $a$, such that
+\[
+  \widetilde f(x)=f(x)
+  \qquad
+  (x\in E\setminus\{a\}).
+\]
+
+Equivalently, when $a$ is a limit point of $E$, the finite limit
+\[
+  A=
+  \lim_{\substack{x\to a\\x\in E}}f(x)
+\]
+exists but $A\neq f(a)$.  The discontinuity is removed by defining
+\[
+  \widetilde f(x)
+  =
+  \begin{cases}
+    f(x), & x\neq a,\\
+    A,    & x=a.
+  \end{cases}
+\]
+\end{definition}
+
+
+\begin{example}[Persistent oscillation]
+Consider
+\[
+  f(x)
+  =
+  \begin{cases}
+    \sin(1/x), & x\neq0,\\
+    0,         & x=0.
+  \end{cases}
+\]
+The limit
+\[
+  \lim_{x\to0}\sin\frac1x
+\]
+does not exist: arbitrarily close to $0$ the function assumes values near both
+$1$ and $-1$.  Hence changing the single value $f(0)$ cannot make the function
+continuous at the origin.
+\end{example}
+
+
+\begin{definition}[Discontinuity of the first kind]
+\label{def:first-kind-discontinuity}
+Let $a\in E$ be a point of discontinuity of $f:E\to\mathbb{R}$.
+If the relevant one-sided limits
+\[
+  f(a-)
+  :=
+  \lim_{\substack{x\to a^-\\x\in E}}f(x),
+  \qquad
+  f(a+)
+  :=
+  \lim_{\substack{x\to a^+\\x\in E}}f(x)
+\]
+exist and are finite, then $a$ is called a
+\emph{discontinuity of the first kind}.
+
+At least one of these limiting values must fail to coincide with the behavior
+required for continuity at $a$.
+\end{definition}
+
+If, near $a$, the domain lies only on one side of $a$, only the corresponding
+one-sided limit is relevant.
+
+\begin{definition}[Discontinuity of the second kind]
+\label{def:second-kind-discontinuity}
+A point of discontinuity which is not of the first kind is called a
+\emph{discontinuity of the second kind}.  Thus at least one relevant one-sided
+limit fails to exist as a finite real number.
+\end{definition}
+
+The sign function has a discontinuity of the first kind at $0$, while
+$\sin(1/x)$ has a discontinuity of the second kind there.  A removable
+discontinuity is the special case in which the two-sided limit exists but the
+value assigned at the point is incorrect.
+
+
+\subsubsection*{Two classical examples}
+
+\begin{example}[Dirichlet function]
+\label{ex:dirichlet-function}
+Define
+\[
+  D(x)
+  =
+  \begin{cases}
+    1, & x\in\mathbb{Q},\\
+    0, & x\in\mathbb{R}\setminus\mathbb{Q}.
+  \end{cases}
+\]
+Every interval contains both rational and irrational numbers.  Therefore every
+neighborhood of every $a\in\mathbb{R}$ contains points at which $D$ takes the
+values $0$ and $1$.  Consequently
+\[
+  \omega(D;a)=1
+  \qquad
+  \text{for every }a\in\mathbb{R},
+\]
+and hence $D$ is discontinuous everywhere.
+
+Neither one-sided limit can exist at any point, so all discontinuities are of
+the second kind.
+\end{example}
+
+
+\begin{example}[Riemann function]
+\label{ex:riemann-function}
+Consider the function
+\[
+  R(x)
+  =
+  \begin{cases}
+    \dfrac1n,
+      & x=\dfrac mn\in\mathbb{Q}\setminus\{0\},
+        \quad \gcd(|m|,n)=1,\quad n\in\mathbb{N},\\[1.1ex]
+    0,
+      & x\in\mathbb{R}\setminus\mathbb{Q}
+        \text{ or }x=0.
+  \end{cases}
+\]
+Fix $a\in\mathbb{R}$ and a bounded neighborhood $U(a)$.  For every
+$N\in\mathbb{N}$ there are only finitely many reduced rational numbers
+\[
+  \frac mn\in U(a)
+  \qquad\text{with}\qquad
+  n<N.
+\]
+Indeed, $U(a)$ is bounded, and for each of the finitely many denominators
+$n<N$ only finitely many integers $m$ can occur.
+
+Consequently, after shrinking the neighborhood of $a$, we may exclude all
+such rational numbers except possibly $a$ itself.  Hence, for
+$x\neq a$ in a sufficiently small neighborhood,
+\[
+  |R(x)|\leq\frac1N.
+\]
+Since $N$ can be chosen arbitrarily large,
+\[
+  \lim_{x\to a}R(x)=0.
+\]
+
+It follows that $R$ is continuous at every irrational point and at $0$.
+If
+\[
+  a=\frac mn\in\mathbb{Q}\setminus\{0\}
+\]
+is written in lowest terms, then
+\[
+  R(a)=\frac1n>0,
+  \qquad
+  \lim_{x\to a}R(x)=0.
+\]
+Thus every nonzero rational point is a removable discontinuity of $R$.
+\end{example}
+
+\begin{remark}[Normalization at the origin]
+The displayed formula in the source writes the rational branch as $1/n$ for a
+reduced fraction $m/n$, while the subsequent continuity statement and the
+exercise treat $0$ as a point of continuity.  We have therefore written
+$R(0)=0$ explicitly, which is the normalization consistent with that stated
+continuity classification.
+\end{remark}
+
+
+\subsection*{Selected Problems and Exercises}
+
+\begin{exercise}[Continuity on pieces need not imply continuity on the union]
+\label{ex:continuity-union-counterexample}
+Construct sets $E_1,E_2\subseteq\mathbb{R}$ and a function
+\[
+  f:E_1\cup E_2\to\mathbb{R}
+\]
+such that
+\[
+  f|_{E_1}\in C(E_1),
+  \qquad
+  f|_{E_2}\in C(E_2),
+\]
+but
+\[
+  f\notin C(E_1\cup E_2).
+\]
+\end{exercise}
+
+\begin{solution}
+Take
+\[
+  E_1=\{0\},
+  \qquad
+  E_2=\left\{\frac1n:n\in\mathbb{N}\right\},
+\]
+and define
+\[
+  f(0)=0,
+  \qquad
+  f\left(\frac1n\right)=1.
+\]
+
+The restriction $f|_{E_1}$ is continuous because $E_1$ consists of a single
+isolated point.  Every point of $E_2$ is also isolated in $E_2$, and therefore
+$f|_{E_2}$ is continuous.
+
+However,
+\[
+  \frac1n\to0
+\]
+in $E_1\cup E_2$, whereas
+\[
+  f\left(\frac1n\right)=1\not\to0=f(0).
+\]
+By \cref{thm:continuity-limit-characterization}, $f$ is not continuous at
+$0$ on $E_1\cup E_2$.
+\end{solution}
+
+
+\begin{exercise}[Removable discontinuities of the Riemann function]
+\label{ex:riemann-function-removable}
+Let $R$ be the function in \cref{ex:riemann-function}.  Show that both
+$R:\mathbb{R}\to\mathbb{R}$ and its restriction
+\[
+  R|_{\mathbb{Q}}:\mathbb{Q}\to\mathbb{R}
+\]
+are discontinuous at every nonzero rational point and that all these
+discontinuities are removable.
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  a=\frac pq\in\mathbb{Q}\setminus\{0\},
+  \qquad
+  \gcd(|p|,q)=1.
+\]
+Then
+\[
+  R(a)=\frac1q>0.
+\]
+
+Fix $\varepsilon>0$ and choose $N\in\mathbb{N}$ so large that
+\[
+  \frac1N<\varepsilon.
+\]
+In a bounded neighborhood of $a$ there are only finitely many reduced
+rationals whose denominators are smaller than $N$.  Hence we may choose
+$\delta>0$ so that $a$ is the only such rational number in
+$(a-\delta,a+\delta)$.
+
+Therefore, whenever
+\[
+  0<|x-a|<\delta,
+\]
+we have either $x\notin\mathbb{Q}$ and $R(x)=0$, or
+$x=m/n\in\mathbb{Q}$ with $n\geq N$, in which case
+\[
+  |R(x)|
+  =
+  \frac1n
+  \leq\frac1N
+  <\varepsilon.
+\]
+Thus
+\[
+  \lim_{x\to a}R(x)=0.
+\]
+
+Exactly the same estimate remains valid after restricting $x$ to
+$\mathbb{Q}$, so
+\[
+  \lim_{\substack{x\to a\\x\in\mathbb{Q}}}R(x)=0.
+\]
+Since $R(a)=1/q\neq0$, both functions are discontinuous at $a$, but replacing
+the value at $a$ by $0$ removes the discontinuity.  Hence every nonzero
+rational point is a removable discontinuity in both cases.
+\end{solution}
+
+\section{Properties of Continuous Functions}
+\label{sec:properties-continuous-functions}
+
+
+\subsection{Local Properties}
+\label{subsec:local-properties-continuity}
+
+A property of a function is called \emph{local} if it is determined by the
+behavior of the function in an arbitrarily small neighborhood of the point
+under consideration.  Continuity at a point is itself a local property.
+
+The principal local properties of continuous functions follow almost
+immediately from the corresponding properties of limits.
+
+\begin{theorem}[Local properties of continuous functions]
+\label{thm:local-properties-continuous-functions}
+Let $f:E\to\mathbb{R}$ be continuous at $a\in E$.  Then the following
+statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The function $f$ is bounded in some neighborhood of $a$ relative to
+  $E$.
+
+  \item If $f(a)\neq0$, then in some neighborhood of $a$ all values of $f$
+  have the same sign as $f(a)$.
+
+  \item If $g:E\to\mathbb{R}$ is also continuous at $a$, then
+  \[
+    f+g,
+    \qquad
+    fg
+  \]
+  are continuous at $a$.  If in addition $g(a)\neq0$, then
+  \[
+    \frac{f}{g}
+  \]
+  is defined in some neighborhood of $a$ and is continuous there at $a$.
+
+  \item Let $f:E\to Y\subseteq\mathbb{R}$ be continuous at $a$, let
+  $b=f(a)$, and let $g:Y\to\mathbb{R}$ be continuous at $b$.  Then
+  \[
+    g\circ f
+  \]
+  is continuous at $a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:continuity-limit-characterization}, continuity at $a$ is
+equivalent to
+\[
+  \lim_{\substack{x\to a\\x\in E}}f(x)=f(a).
+\]
+Thus the first assertion follows from local boundedness of a function having
+a finite limit.
+
+For the second assertion one may argue directly.  If $f(a)\neq0$, take
+\[
+  \varepsilon=\frac{|f(a)|}{2}.
+\]
+For all $x$ sufficiently close to $a$,
+\[
+  |f(x)-f(a)|<\frac{|f(a)|}{2}.
+\]
+Hence $f(x)$ cannot vanish or change sign.
+
+The continuity of $f+g$ and $fg$, and of $f/g$ when $g(a)\neq0$, follows
+from the corresponding arithmetic laws for limits.  In the quotient case,
+the second assertion ensures that $g(x)\neq0$ in a sufficiently small
+neighborhood of $a$.
+
+Finally,
+\[
+  \lim_{x\to a}(g\circ f)(x)
+  =
+  g\left(\lim_{x\to a}f(x)\right)
+  =
+  g(f(a))
+  =
+  (g\circ f)(a),
+\]
+where the first equality follows from continuity of $g$ at $f(a)$.
+\end{proof}
+
+\begin{observation}[Local preservation of strict inequalities]
+\label{obs:local-strict-inequality}
+If $f$ and $g$ are continuous at $a$ and
+\[
+  f(a)<g(a),
+\]
+then
+\[
+  f(x)<g(x)
+\]
+throughout some neighborhood of $a$.
+
+Indeed, apply \cref{thm:local-properties-continuous-functions} to the
+continuous function $g-f$, whose value at $a$ is positive.
+\end{observation}
+
+
+\begin{example}[Polynomials]
+The identity function $x\mapsto x$ and all constant functions are continuous.
+Repeated application of
+\cref{thm:local-properties-continuous-functions} therefore shows that every
+polynomial
+\[
+  P(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n
+\]
+is continuous on $\mathbb{R}$.
+\end{example}
+
+\begin{example}[Rational functions]
+If
+\[
+  R(x)=\frac{P(x)}{Q(x)},
+\]
+where $P$ and $Q$ are polynomials, then $R$ is continuous at every point of
+its domain,
+\[
+  \{x\in\mathbb{R}:Q(x)\neq0\}.
+\]
+\end{example}
+
+\begin{example}[Finite compositions]
+A finite composition of continuous functions is continuous wherever the
+composition is defined.  For example,
+\[
+  x\longmapsto
+  e^{\sin^2(\ln|\cos x|)}
+\]
+is continuous at every point
+\[
+  x\neq\frac{\pi}{2}+k\pi,
+  \qquad
+  k\in\mathbb{Z}.
+\]
+\end{example}
+
+
+
+\subsection{Global Properties of Continuous Functions}
+\label{subsec:global-properties-continuity}
+
+Local properties describe what happens near a single point.  We now turn to
+properties involving the whole domain.  Here the structure of the domain
+becomes essential.
+
+
+\subsubsection*{The intermediate-value theorem}
+
+\begin{theorem}[Bolzano--Cauchy intermediate-value theorem]
+\label{thm:bolzano-cauchy}
+Let
+\[
+  f\in C[a,b].
+\]
+If
+\[
+  f(a)f(b)<0,
+\]
+then there exists $c\in(a,b)$ such that
+\[
+  f(c)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Bisect the interval $[a,b]$.  If the midpoint is a zero of $f$, there is
+nothing to prove.  Otherwise, one of the two halves has endpoint values of
+opposite signs.  Denote that closed subinterval by $I_1$.
+
+Repeat the construction.  Either a zero is obtained after finitely many
+steps, or we obtain nested closed intervals
+\[
+  I_1\supseteq I_2\supseteq\cdots
+\]
+such that
+\[
+  |I_n|=\frac{b-a}{2^n}\to0,
+\]
+and $f$ has opposite signs at the two endpoints of every $I_n$.
+
+By the nested interval principle, there is a unique point
+\[
+  c\in\bigcap_{n=1}^{\infty}I_n.
+\]
+Choose endpoints $x_n,y_n$ of $I_n$ so that
+\[
+  f(x_n)\leq0,
+  \qquad
+  f(y_n)\geq0.
+\]
+Since $|I_n|\to0$,
+\[
+  x_n\to c,
+  \qquad
+  y_n\to c.
+\]
+Continuity of $f$ yields
+\[
+  f(x_n)\to f(c),
+  \qquad
+  f(y_n)\to f(c).
+\]
+Passing to the limit in the inequalities gives
+\[
+  f(c)\leq0,
+  \qquad
+  f(c)\geq0.
+\]
+Hence
+\[
+  f(c)=0.
+\]
+\end{proof}
+
+\begin{observation}[Bisection as an algorithm]
+\label{obs:bisection}
+The proof does more than establish existence.  It provides a constructive
+procedure for localizing a zero: at each step retain the half-interval whose
+endpoint values have opposite signs.
+\end{observation}
+
+The theorem is usually used in the following equivalent form.
+
+\begin{corollary}[Intermediate values]
+\label{cor:intermediate-values}
+Let $f$ be continuous on an interval containing $a$ and $b$.  If $C$ lies
+between $f(a)$ and $f(b)$, then there exists a point $c$ between $a$ and $b$
+such that
+\[
+  f(c)=C.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:bolzano-cauchy} to
+\[
+  g(x)=f(x)-C.
+\]
+\end{proof}
+
+\begin{observation}[The role of the domain]
+\label{obs:ivt-connectedness}
+Continuity alone does not force the intermediate-value property on an
+arbitrary domain.  For example, a function may be constant equal to $-1$ on
+$[0,1]$ and constant equal to $1$ on $[2,3]$.  It is continuous on
+\[
+  [0,1]\cup[2,3],
+\]
+but never assumes the value $0$.
+
+Thus the interval structure of the domain is essential.  Its abstract
+counterpart is the notion of connectedness.
+\end{observation}
+
+Two useful consequences will be used repeatedly.
+
+\begin{corollary}[Intersection of two continuous graphs]
+\label{cor:continuous-graphs-intersect}
+Let $f,g\in C[a,b]$.  If
+\[
+  f(a)<g(a),
+  \qquad
+  f(b)>g(b),
+\]
+then there exists $c\in(a,b)$ such that
+\[
+  f(c)=g(c).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:bolzano-cauchy} to $f-g$.
+\end{proof}
+
+\begin{corollary}[Fixed point on a closed interval]
+\label{cor:interval-fixed-point}
+Every continuous mapping
+\[
+  f:[0,1]\to[0,1]
+\]
+has a fixed point.  That is, there exists $c\in[0,1]$ such that
+\[
+  f(c)=c.
+\]
+\end{corollary}
+
+\begin{proof}
+Set
+\[
+  g(x)=f(x)-x.
+\]
+Since $0\leq f(0)\leq1$ and $0\leq f(1)\leq1$,
+\[
+  g(0)\geq0,
+  \qquad
+  g(1)\leq0.
+\]
+If either value is zero, the corresponding endpoint is a fixed point.
+Otherwise \cref{thm:bolzano-cauchy} gives $c\in(0,1)$ with $g(c)=0$.
+\end{proof}
+
+
+
+\subsubsection*{The Weierstrass theorem}
+
+\begin{theorem}[Weierstrass maximum-value theorem]
+\label{thm:weierstrass-extreme-value}
+If
+\[
+  f\in C[a,b],
+\]
+then $f$ is bounded on $[a,b]$.  Moreover, there exist points
+$x_m,x_M\in[a,b]$ such that
+\[
+  f(x_m)=\min_{x\in[a,b]}f(x),
+  \qquad
+  f(x_M)=\max_{x\in[a,b]}f(x).
+\]
+\end{theorem}
+
+\begin{proof}
+By the local boundedness established in
+\cref{thm:local-properties-continuous-functions}, for every $x\in[a,b]$
+there exists an open neighborhood $U(x)$ on which $f$ is bounded relative
+to $[a,b]$.
+
+The family
+\[
+  \{U(x):x\in[a,b]\}
+\]
+is an open covering of $[a,b]$.  By the finite covering principle, finitely
+many members
+\[
+  U(x_1),\ldots,U(x_N)
+\]
+already cover $[a,b]$.  Since $f$ is bounded on each of the corresponding
+relative neighborhoods, it is bounded on their finite union and therefore on
+all of $[a,b]$.
+
+Let
+\[
+  M=\sup_{x\in[a,b]}f(x).
+\]
+Suppose that $f(x)<M$ for every $x\in[a,b]$.  Then
+\[
+  h(x)=\frac{1}{M-f(x)}
+\]
+is continuous on $[a,b]$ and therefore, by the first part of the theorem,
+bounded.
+
+On the other hand, by the definition of the supremum, for every $n$ there
+exists $x_n\in[a,b]$ such that
+\[
+  M-\frac1n<f(x_n)\leq M.
+\]
+Hence
+\[
+  h(x_n)=\frac1{M-f(x_n)}>n,
+\]
+contradicting boundedness.  Therefore $M$ is attained.
+
+The proof for the minimum is analogous, using
+\[
+  m=\inf_{x\in[a,b]}f(x).
+\]
+\end{proof}
+
+\begin{observation}[From local to global]
+\label{obs:local-global-compactness}
+The boundedness part of the theorem has the characteristic form
+\[
+  \text{local boundedness}
+  +
+  \text{finite subcover}
+  \Longrightarrow
+  \text{global boundedness}.
+\]
+The property of the closed interval responsible for the finite subcover will
+later be abstracted as compactness.
+\end{observation}
+
+The closedness of the interval cannot simply be omitted.  For example,
+\[
+  f(x)=x
+\]
+has neither a maximum nor a minimum on $(0,1)$, while
+\[
+  f(x)=\frac1x
+\]
+is continuous but unbounded there.
+
+Combining the intermediate-value and extreme-value theorems gives a useful
+description of the whole range.
+
+\begin{corollary}[Continuous image of a closed interval]
+\label{cor:continuous-image-interval}
+If $f\in C[a,b]$, then
+\[
+  f([a,b])=[m,M],
+\]
+where
+\[
+  m=\min_{x\in[a,b]}f(x),
+  \qquad
+  M=\max_{x\in[a,b]}f(x).
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:weierstrass-extreme-value}, the values $m$ and $M$ are attained.
+By \cref{cor:intermediate-values}, every number between them is also attained.
+\end{proof}
+
+
+
+\subsubsection*{Uniform continuity}
+
+Pointwise continuity permits the size of the neighborhood to depend on the
+point.  Uniform continuity requires one neighborhood size to work throughout
+the entire domain.
+
+\begin{definition}[Uniform continuity]
+\label{def:uniform-continuity}
+A function $f:E\to\mathbb{R}$ is \emph{uniformly continuous on $E$} if
+\[
+  \forall\varepsilon>0\;
+  \exists\delta>0\;
+  \forall x,y\in E,
+\]
+\[
+  |x-y|<\delta
+  \quad\Longrightarrow\quad
+  |f(x)-f(y)|<\varepsilon.
+\]
+\end{definition}
+
+Uniform continuity clearly implies continuity at every point.  The converse
+is false in general.
+
+The distinction becomes especially transparent when the quantifiers are
+written explicitly:
+\[
+\begin{aligned}
+  f\in C(E)
+  \quad\Longleftrightarrow\quad
+  &
+  \forall a\in E\;
+  \forall\varepsilon>0\;
+  \exists\delta>0\;
+  \forall x\in E,
+  \\
+  &
+  |x-a|<\delta
+  \Longrightarrow
+  |f(x)-f(a)|<\varepsilon,
+\end{aligned}
+\]
+whereas uniform continuity requires
+\[
+\begin{aligned}
+  &
+  \forall\varepsilon>0\;
+  \exists\delta>0\;
+  \forall x,y\in E,
+  \\
+  &
+  |x-y|<\delta
+  \Longrightarrow
+  |f(x)-f(y)|<\varepsilon.
+\end{aligned}
+\]
+
+\begin{observation}[Order of the quantifiers]
+\label{obs:uniform-continuity-quantifiers}
+For ordinary continuity, $\delta$ may depend on both the accuracy
+$\varepsilon$ and the point $a$.  For uniform continuity, $\delta$ may depend
+on $\varepsilon$ only.
+\end{observation}
+
+The negation of uniform continuity is equally important:
+\[
+  \exists\varepsilon_0>0\;
+  \forall\delta>0\;
+  \exists x,y\in E
+\]
+such that
+\[
+  |x-y|<\delta,
+  \qquad
+  |f(x)-f(y)|\geq\varepsilon_0.
+\]
+
+\begin{example}[Continuous but not uniformly continuous functions]
+The function
+\[
+  f(x)=\sin\frac1x
+\]
+is continuous on $(0,1)$, but arbitrarily close to $0$ it assumes values $1$
+and $-1$ at points arbitrarily close to one another.  Hence it is not
+uniformly continuous.
+
+Similarly,
+\[
+  f(x)=x^2
+\]
+is continuous on $\mathbb{R}$ but not uniformly continuous.  Indeed, take
+\[
+  x_n=\sqrt{n+1},
+  \qquad
+  y_n=\sqrt n.
+\]
+Then
+\[
+  |x_n-y_n|
+  =
+  \frac1{\sqrt{n+1}+\sqrt n}
+  \longrightarrow0,
+\]
+whereas
+\[
+  |f(x_n)-f(y_n)|=1.
+\]
+
+Boundedness does not repair the situation: the continuous bounded function
+\[
+  f(x)=\sin(x^2)
+\]
+is also not uniformly continuous on $\mathbb{R}$.
+\end{example}
+
+
+\begin{theorem}[Cantor--Heine theorem]
+\label{thm:cantor-heine}
+Every function continuous on a closed interval is uniformly continuous there.
+Thus
+\[
+  f\in C[a,b]
+  \quad\Longrightarrow\quad
+  f\text{ is uniformly continuous on }[a,b].
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\varepsilon>0$.  For each $x\in[a,b]$, continuity and
+\cref{thm:continuity-oscillation} allow us to choose $\delta(x)>0$ such that
+\[
+  \omega
+  \bigl(
+    f;
+    [a,b]\cap(x-\delta(x),x+\delta(x))
+  \bigr)
+  <\varepsilon.
+\]
+Consider the smaller neighborhoods
+\[
+  V(x)
+  =
+  \left(
+    x-\frac{\delta(x)}2,
+    x+\frac{\delta(x)}2
+  \right).
+\]
+They cover $[a,b]$.  By the finite covering principle, finitely many,
+say
+\[
+  V(x_1),\ldots,V(x_N),
+\]
+already cover $[a,b]$.
+
+Set
+\[
+  \delta
+  =
+  \min_{1\leq i\leq N}
+  \frac{\delta(x_i)}2.
+\]
+Take $x',x''\in[a,b]$ with
+\[
+  |x'-x''|<\delta.
+\]
+Choose $i$ such that $x'\in V(x_i)$.  Then
+\[
+  |x'-x_i|<\frac{\delta(x_i)}2,
+\]
+and therefore
+\[
+\begin{aligned}
+  |x''-x_i|
+  &\leq
+  |x''-x'|+|x'-x_i|
+  \\
+  &<
+  \delta+\frac{\delta(x_i)}2
+  \leq
+  \delta(x_i).
+\end{aligned}
+\]
+Thus both $x'$ and $x''$ lie in the larger neighborhood of $x_i$, where the
+oscillation of $f$ is smaller than $\varepsilon$.  Hence
+\[
+  |f(x')-f(x'')|<\varepsilon.
+\]
+The number $\delta$ depends only on $\varepsilon$, so $f$ is uniformly
+continuous.
+\end{proof}
+
+
+\subsubsection*{Modulus of continuity}
+
+The preceding notion can be encoded by a single function.
+
+\begin{definition}[Modulus of continuity]
+\label{def:modulus-continuity}
+For $f:E\to\mathbb{R}$ define, for $\delta>0$,
+\[
+  \omega_f(\delta)
+  :=
+  \sup_{\substack{x,y\in E\\|x-y|<\delta}}
+  |f(x)-f(y)|.
+\]
+This function is called the \emph{modulus of continuity} of $f$ on $E$.
+\end{definition}
+
+\begin{proposition}[Basic properties of the modulus of continuity]
+\label{prop:modulus-continuity-properties}
+The modulus of continuity is nonnegative and nondecreasing.  Moreover,
+\[
+  f\text{ is uniformly continuous on }E
+  \quad\Longleftrightarrow\quad
+  \lim_{\delta\downarrow0}\omega_f(\delta)=0.
+\]
+If $E$ is an interval, then
+\[
+  \omega_f(\delta_1+\delta_2)
+  \leq
+  \omega_f(\delta_1)+\omega_f(\delta_2).
+\]
+\end{proposition}
+
+\begin{proof}
+Nonnegativity and monotonicity follow directly from the definition.
+
+The equivalence with uniform continuity is simply
+\cref{def:uniform-continuity} written in terms of the supremum over all pairs
+whose distance is smaller than $\delta$.
+
+For the last assertion, let $x,y\in E$ satisfy
+\[
+  |x-y|<\delta_1+\delta_2.
+\]
+Since $E$ is an interval, one may choose $z$ between $x$ and $y$ so that
+\[
+  |x-z|<\delta_1,
+  \qquad
+  |z-y|<\delta_2.
+\]
+Then
+\[
+\begin{aligned}
+  |f(x)-f(y)|
+  &\leq
+  |f(x)-f(z)|+|f(z)-f(y)|
+  \\
+  &\leq
+  \omega_f(\delta_1)+\omega_f(\delta_2).
+\end{aligned}
+\]
+Taking the supremum yields the desired inequality.
+\end{proof}
+
+For example, on $\mathbb{R}$ the identity function has
+\[
+  \omega_f(\delta)=\delta,
+\]
+whereas the rapid oscillation of $\sin(x^2)$ gives
+\[
+  \omega_f(\delta)=2
+  \qquad
+  (\delta>0).
+\]
+
+
+
+\subsubsection*{Monotone functions and inverse functions}
+
+We now determine when a real-valued continuous function possesses a
+continuous inverse.
+
+\begin{proposition}[Continuous injective functions on an interval]
+\label{prop:continuous-injective-monotone}
+A continuous function
+\[
+  f:[a,b]\to\mathbb{R}
+\]
+is injective if and only if it is strictly monotone on $[a,b]$.
+\end{proposition}
+
+\begin{proof}
+Every strictly monotone function is clearly injective.
+
+Conversely, suppose that $f$ is continuous and injective but not strictly
+monotone.  Then there exist
+\[
+  x_1<x_2<x_3
+\]
+such that $f(x_2)$ does not lie between $f(x_1)$ and $f(x_3)$.
+
+For definiteness, suppose $f(x_1)$ lies between $f(x_2)$ and $f(x_3)$.
+By the intermediate-value theorem applied on $[x_2,x_3]$, there exists
+$x_1'\in(x_2,x_3)$ such that
+\[
+  f(x_1')=f(x_1).
+\]
+Since $x_1'\neq x_1$, this contradicts injectivity.  The other case is
+analogous.
+\end{proof}
+
+
+\begin{proposition}[Inverse of a strictly monotone function]
+\label{prop:inverse-monotone}
+Let $X\subseteq\mathbb{R}$ and let
+\[
+  f:X\to\mathbb{R}
+\]
+be strictly monotone.  Then $f$ has an inverse
+\[
+  f^{-1}:f(X)\to X,
+\]
+and $f^{-1}$ has the same type of monotonicity as $f$.
+\end{proposition}
+
+\begin{proof}
+Strict monotonicity implies injectivity, while the mapping
+\[
+  f:X\to f(X)
+\]
+is surjective by definition.  Hence it is bijective.
+
+If, for example, $f$ is strictly increasing, then
+\[
+  x_1<x_2
+  \quad\Longleftrightarrow\quad
+  f(x_1)<f(x_2).
+\]
+Writing $y_i=f(x_i)$ gives
+\[
+  y_1<y_2
+  \quad\Longleftrightarrow\quad
+  f^{-1}(y_1)<f^{-1}(y_2),
+\]
+so $f^{-1}$ is strictly increasing.  The decreasing case is analogous.
+\end{proof}
+
+
+Before proving continuity of the inverse, we record an important fact about
+monotone functions themselves.
+
+\begin{proposition}[Discontinuities of monotone functions]
+\label{prop:monotone-first-kind}
+Every discontinuity of a monotone function
+\[
+  f:E\to\mathbb{R}
+\]
+is of the first kind.
+\end{proposition}
+
+\begin{proof}
+Assume for definiteness that $f$ is nondecreasing and let $a\in E$ be a
+limit point from the left.  On
+\[
+  E_a^-=\{x\in E:x<a\},
+\]
+we have
+\[
+  f(x)\leq f(a).
+\]
+Thus $f|_{E_a^-}$ is nondecreasing and bounded above, so
+\[
+  \lim_{\substack{x\to a^-\\x\in E}}f(x)
+\]
+exists.
+
+Similarly, if $a$ is a limit point from the right, then
+\[
+  \lim_{\substack{x\to a^+\\x\in E}}f(x)
+\]
+exists.  The nonincreasing case follows by applying the argument to $-f$.
+\end{proof}
+
+For a nondecreasing function,
+\[
+  f(a-)\leq f(a)\leq f(a+).
+\]
+At a discontinuity at least one of these inequalities is strict.  The
+corresponding open interval,
+\[
+  (f(a-),f(a))
+  \qquad\text{or}\qquad
+  (f(a),f(a+)),
+\]
+contains no value of the function.
+
+\begin{corollary}[Countability of monotone discontinuities]
+\label{cor:countable-monotone-discontinuities}
+A monotone real-valued function has at most countably many points of
+discontinuity.
+\end{corollary}
+
+\begin{proof}
+Associate with each discontinuity one nonempty open interval omitted by the
+range as described above.  For distinct discontinuities these intervals are
+pairwise disjoint.
+
+Every nonempty open interval contains a rational number.  Choose one rational
+number from each such interval.  Since the intervals are disjoint, different
+discontinuities receive different rational numbers.  Hence the set of
+discontinuities injects into $\mathbb{Q}$ and is therefore at most countable.
+\end{proof}
+
+
+\begin{proposition}[Continuity criterion for a monotone function]
+\label{prop:monotone-continuity-range}
+Let
+\[
+  f:[a,b]\to\mathbb{R}
+\]
+be monotone.  Then $f$ is continuous on $[a,b]$ if and only if its range is
+the closed interval whose endpoints are $f(a)$ and $f(b)$.
+\end{proposition}
+
+\begin{proof}
+If $f$ is continuous, monotonicity shows that every value lies between
+$f(a)$ and $f(b)$, while the intermediate-value theorem shows that every
+intermediate value is attained.
+
+Conversely, suppose that $f$ has a discontinuity at $c$.  By
+\cref{prop:monotone-first-kind}, this discontinuity produces a nonempty open
+interval between the appropriate one-sided limit and $f(c)$ which contains no
+value of $f$.  That interval lies between the endpoint values $f(a)$ and
+$f(b)$.  Hence the range cannot be the whole closed interval between those
+endpoint values.
+\end{proof}
+
+
+\begin{theorem}[Inverse function theorem for an interval]
+\label{thm:inverse-continuous-interval}
+Let
+\[
+  f:X\to\mathbb{R}
+\]
+be strictly monotone.  Then the inverse
+\[
+  f^{-1}:f(X)\to X
+\]
+exists and has the same type of monotonicity as $f$.
+
+If, in addition,
+\[
+  X=[a,b]
+\]
+and $f$ is continuous on $X$, then
+\[
+  f(X)
+\]
+is the closed interval with endpoints $f(a)$ and $f(b)$, and
+\[
+  f^{-1}:f(X)\to[a,b]
+\]
+is continuous.
+\end{theorem}
+
+\begin{proof}
+The first assertion is \cref{prop:inverse-monotone}.
+
+Suppose now that $X=[a,b]$ and $f$ is continuous.  By
+\cref{prop:monotone-continuity-range}, its range $Y=f(X)$ is the closed
+interval with endpoints $f(a)$ and $f(b)$.
+
+The inverse $f^{-1}$ is monotone on $Y$, and
+\[
+  f^{-1}(Y)=[a,b]
+\]
+is itself the closed interval between the endpoint values of $f^{-1}$.
+Applying \cref{prop:monotone-continuity-range} to $f^{-1}$ proves that
+$f^{-1}$ is continuous.
+\end{proof}
+
+
+\begin{example}[Inverse trigonometric functions]
+The restriction
+\[
+  \sin:
+  \left[-\frac{\pi}{2},\frac{\pi}{2}\right]
+  \longrightarrow[-1,1]
+\]
+is continuous and strictly increasing.  Therefore its inverse
+\[
+  \arcsin:
+  [-1,1]
+  \longrightarrow
+  \left[-\frac{\pi}{2},\frac{\pi}{2}\right]
+\]
+is continuous and strictly increasing.
+
+Likewise,
+\[
+  \cos:[0,\pi]\to[-1,1]
+\]
+is continuous and strictly decreasing, and hence
+\[
+  \arccos:[-1,1]\to[0,\pi]
+\]
+is continuous and strictly decreasing.
+
+The function
+\[
+  \tan:
+  \left(-\frac{\pi}{2},\frac{\pi}{2}\right)
+  \longrightarrow\mathbb{R}
+\]
+is continuous and strictly increasing from $-\infty$ to $+\infty$.
+Its inverse
+\[
+  \arctan:\mathbb{R}
+  \longrightarrow
+  \left(-\frac{\pi}{2},\frac{\pi}{2}\right)
+\]
+is therefore increasing and continuous.  The analogous statement holds for
+the inverse of $\cot x$ on $(0,\pi)$.
+\end{example}
+
+\begin{remark}[Graphs of inverse functions]
+If $y=f(x)$ and $x=f^{-1}(y)$ are mutually inverse, then
+\[
+  (x,f(x))
+  \quad\longleftrightarrow\quad
+  (f(x),x).
+\]
+Thus their graphs are symmetric with respect to the line
+\[
+  y=x.
+\]
+\end{remark}
+
+
+
+\subsection*{Selected Problems and Exercises}
+
+
+\begin{exercise}[Running extrema]
+\label{ex:running-extrema}
+Let $f\in C[a,b]$ and define
+\[
+  m(x)=\min_{a\leq t\leq x}f(t),
+  \qquad
+  M(x)=\max_{a\leq t\leq x}f(t).
+\]
+Show that
+\[
+  m,M\in C[a,b].
+\]
+\end{exercise}
+
+\begin{solution}
+The extrema exist by \cref{thm:weierstrass-extreme-value}.  By
+\cref{thm:cantor-heine}, $f$ is uniformly continuous on $[a,b]$.
+
+Fix $\varepsilon>0$.  Choose $\delta>0$ such that
+\[
+  |s-t|<\delta
+  \quad\Longrightarrow\quad
+  |f(s)-f(t)|<\varepsilon.
+\]
+
+Suppose $x<y$ and $y-x<\delta$.  Since
+\[
+  [a,x]\subseteq[a,y],
+\]
+we have
+\[
+  M(x)\leq M(y).
+\]
+If the maximum defining $M(y)$ is already attained in $[a,x]$, then
+$M(y)=M(x)$.  Otherwise it is attained at some $t\in[x,y]$.  Since
+$|t-x|<\delta$,
+\[
+  f(t)<f(x)+\varepsilon\leq M(x)+\varepsilon.
+\]
+Thus
+\[
+  0\leq M(y)-M(x)<\varepsilon.
+\]
+Interchanging $x$ and $y$ gives
+\[
+  |M(y)-M(x)|<\varepsilon
+\]
+whenever $|x-y|<\delta$.  Hence $M$ is continuous.
+
+The proof for $m$ is identical, with maxima replaced by minima.
+\end{solution}
+
+
+
+\begin{exercise}[Monotonicity and inverse mappings]
+\label{ex:monotone-discontinuities-inverse}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Construct a monotone function having a countably infinite set of
+  discontinuities.
+
+  \item Construct mutually inverse mappings
+  \[
+    f:X\to Y,
+    \qquad
+    f^{-1}:Y\to X,
+  \]
+  such that $f$ is continuous at some $x_0\in X$, while $f^{-1}$ is not
+  continuous at $f(x_0)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For part \textup{(a)}, the greatest-integer function
+\[
+  f(x)=\lfloor x\rfloor
+\]
+is nondecreasing on $\mathbb{R}$ and is discontinuous precisely at the
+integers.  Hence its set of discontinuities is the countably infinite set
+$\mathbb{Z}$.
+
+For part \textup{(b)}, take
+\[
+  X=\{0\}\cup\mathbb{N},
+  \qquad
+  Y=\{0\}\cup
+  \left\{\frac1n:n\in\mathbb{N}\right\},
+\]
+and define
+\[
+  f(0)=0,
+  \qquad
+  f(n)=\frac1n.
+\]
+This is a bijection.
+
+The point $0$ is isolated in $X$, so $f$ is automatically continuous at
+$0$.  On the other hand,
+\[
+  \frac1n\to0
+\]
+in $Y$, whereas
+\[
+  f^{-1}\left(\frac1n\right)=n
+\]
+does not converge to
+\[
+  f^{-1}(0)=0.
+\]
+Hence $f^{-1}$ is not continuous at $0$.
+\end{solution}
+
+
+
+\begin{exercise}[Horizontal chords]
+\label{ex:horizontal-chords}
+Let
+\[
+  f\in C[0,1],
+  \qquad
+  f(0)=f(1).
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that for every $n\in\mathbb{N}$ there exists
+  $x\in[0,1-\frac1n]$ such that
+  \[
+    f\left(x+\frac1n\right)=f(x).
+  \]
+
+  \item Show that if $0<\ell<1$ is not of the form $1/n$, then there exists
+  a continuous function $f:[0,1]\to\mathbb{R}$ with $f(0)=f(1)$ whose graph
+  has no horizontal chord of length $\ell$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For part \textup{(a)}, define
+\[
+  g(x)
+  =
+  f\left(x+\frac1n\right)-f(x),
+  \qquad
+  0\leq x\leq1-\frac1n.
+\]
+The function $g$ is continuous.
+
+Suppose that $g$ never vanishes.  Since its domain is an interval, $g$ must
+have a constant sign.
+
+If $g(x)>0$ everywhere, then
+\[
+  f\left(\frac{k+1}{n}\right)
+  >
+  f\left(\frac{k}{n}\right),
+  \qquad
+  k=0,\ldots,n-1.
+\]
+Consequently
+\[
+  f(1)>f(0),
+\]
+contrary to the hypothesis.  The case $g(x)<0$ similarly gives
+$f(1)<f(0)$.  Therefore $g(c)=0$ for some $c$, and
+\[
+  f\left(c+\frac1n\right)=f(c).
+\]
+
+For part \textup{(b)}, write
+\[
+  1=n\ell+r,
+  \qquad
+  n=\left\lfloor\frac1\ell\right\rfloor,
+  \qquad
+  0<r<\ell.
+\]
+The strict inequality $r>0$ follows from the assumption
+$\ell\neq1/n$.
+
+Choose a continuous piecewise-linear function
+\[
+  h:[0,\ell]\to\mathbb{R}
+\]
+whose graph joins the three points
+\[
+  (0,0),
+  \qquad
+  (r,-n),
+  \qquad
+  (\ell,1).
+\]
+Thus
+\[
+  h(0)=0,
+  \qquad
+  h(r)=-n,
+  \qquad
+  h(\ell)=1.
+\]
+
+For $x\in[0,1]$, write
+\[
+  x=k\ell+t,
+  \qquad
+  0\leq t<\ell,
+\]
+and define
+\[
+  f(x)=k+h(t).
+\]
+At the joining points,
+\[
+  (k-1)+h(\ell)
+  =
+  k
+  =
+  k+h(0),
+\]
+so $f$ is continuous.
+
+Moreover,
+\[
+  1=n\ell+r
+\]
+gives
+\[
+  f(1)=n+h(r)=0=f(0).
+\]
+Finally, whenever $0\leq x\leq1-\ell$,
+\[
+  f(x+\ell)=f(x)+1.
+\]
+Hence
+\[
+  f(x+\ell)\neq f(x)
+\]
+for every admissible $x$.  Thus the graph contains no horizontal chord of
+length $\ell$.
+\end{solution}

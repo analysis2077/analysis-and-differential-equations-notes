@@ -1,0 +1,9265 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch9.jpg},
+  student = {Momoi},
+  quote = {Continuity depends less on distance than on the structure of nearness.},
+  mission = {Unify continuity through metric and topological structures, leading to compactness, completeness, and fixed-point methods.},
+  label = {CHAPTER}
+}
+
+\chapter[Continuous Mappings (General Theory)]{Continuous Mappings \mbox{(General Theory)}}
+\label{ch:continuous-mappings-general-theory}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+By wisdom is an house builded; and by understanding it is established.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Momoi},
+  school = {Millennium},
+  role = {Topological Structure Navigator},
+  focus = {Metric spaces, topological spaces, compactness, connectedness, completeness, continuous mappings, and contraction principles},
+  advice = {Separate the structure from its coordinates: distance may define nearness, but continuity ultimately belongs to the topology it induces.},
+  duty = {Recast the fundamental ideas of continuity in an abstract setting and develop the compactness, completeness, and fixed-point principles required throughout later analysis.},
+  image = {assets/character/Momoi.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {CONTINUOUS STRUCTURES},
+  objective = {Develop a unified theory of continuity on metric and topological spaces and prepare the structural language used in modern analysis.},
+  prerequisites = {Limits and continuity in Euclidean spaces, open and closed sets, compactness in $\mathbb{R}^n$, sequences, and elementary set theory.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Introduce metric spaces, their open and closed sets, subspaces, products, and basic examples.}
+    \BACheckpoint{02}{Pass from metrics to topological spaces, bases, separation, density, and product topologies.}
+    \BACheckpoint{03}{Develop compactness and its metric characterizations through finite nets and convergent subsequences.}
+    \BACheckpoint{04}{Study connectedness, connected subsets of $\mathbb{R}$, and path-connected structures.}
+    \BACheckpoint{05}{Develop complete metric spaces, completions, and the principles underlying complete function spaces.}
+    \BACheckpoint{06}{Formulate limits and continuity for mappings of topological spaces and derive their global consequences.}
+    \BACheckpoint{07}{Establish the contraction mapping principle and apply it to iteration, differential equations, and root-finding.}
+  },
+  output = {A unified structural theory of continuity connecting topology, compactness, completeness, and fixed-point methods.}
+}
+
+\section{Metric Spaces}
+\label{sec:metric-spaces}
+
+The notions of distance, neighborhood, convergence, and continuity have so far
+been developed mainly in $\mathbb{R}$ and $\mathbb{R}^m$.  The essential point,
+however, is that most of these arguments depend not on coordinates themselves,
+but only on a rule that tells us when two points are close.
+
+This observation leads to the abstract notion of a metric space.  The abstraction
+is modest, but it is one of the basic structural steps of modern analysis: the
+``points'' of the space may be numbers, vectors, functions, sequences, or more
+complicated mathematical objects.
+
+
+\subsection{Definition and Examples}
+\label{subsec:metric-definition-examples}
+
+\begin{definition}[Metric space]
+\label{def:metric-space}
+Let $X$ be a set.  A function
+\[
+  d:X\times X\to\mathbb{R}
+\]
+is called a \emph{metric} or \emph{distance} on $X$ if, for all
+$x,y,z\in X$,
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    d(x,y)=0
+    \quad\Longleftrightarrow\quad
+    x=y;
+  \]
+
+  \item
+  \[
+    d(x,y)=d(y,x);
+  \]
+
+  \item
+  \[
+    d(x,z)\leq d(x,y)+d(y,z).
+  \]
+\end{enumerate}
+The pair $(X,d)$ is called a \emph{metric space}.
+\end{definition}
+
+The elements of $X$ will be called \emph{points}, regardless of their actual
+nature.
+
+\begin{observation}[Nonnegativity follows from the axioms]
+\label{obs:metric-nonnegative}
+Nonnegativity need not be imposed separately in
+\cref{def:metric-space}.  Indeed,
+\[
+  0=d(x,x)
+  \leq d(x,y)+d(y,x)
+  =2d(x,y),
+\]
+and hence
+\[
+  d(x,y)\geq0.
+\]
+Many modern definitions simply take the codomain of a metric to be
+$[0,\infty)$; the formulation above follows Zorich and makes the
+nonnegativity a consequence.
+\end{observation}
+
+
+\begin{example}[The real line and the discrete metric]
+\label{ex:usual-discrete-metrics}
+The usual metric on $\mathbb{R}$ is
+\[
+  d(x,y)=|x-y|.
+\]
+
+The same underlying set can carry quite different metrics.  On an arbitrary set
+$X$, define
+\[
+  d_{\mathrm{disc}}(x,y)
+  :=
+  \begin{cases}
+    0,&x=y,\\
+    1,&x\neq y.
+  \end{cases}
+\]
+This is the \emph{discrete metric}.
+
+Thus a metric is additional structure placed on a set; it is not determined by
+the set itself.
+\end{example}
+
+
+A useful way of manufacturing further metrics is to modify an already known
+distance.  For example, on $\mathbb{R}$ both
+\[
+  d_1(x,y)=\sqrt{|x-y|}
+\]
+and
+\[
+  d_2(x,y)=\frac{|x-y|}{1+|x-y|}
+\]
+are metrics.  The second has the striking property that
+\[
+  d_2(x,y)<1
+  \qquad
+  \text{for all }x,y\in\mathbb{R}.
+\]
+
+More generally, the same bounded transformation can be applied to any metric.
+
+\begin{example}[A bounded remetrization]
+\label{ex:bounded-remetrization}
+If $(X,d)$ is a metric space, then
+\[
+  d_b(x,y)
+  :=
+  \frac{d(x,y)}{1+d(x,y)}
+\]
+is again a metric and satisfies
+\[
+  0\leq d_b(x,y)<1.
+\]
+A complete verification is given in
+\cref{ex:bounded-remetrization-selected}.
+\end{example}
+
+
+\begin{example}[$\ell^p$-type metrics on $\mathbb{R}^n$]
+\label{ex:lp-metrics-finite-dimensional}
+For $1\leq p<\infty$, define
+\[
+  d_p(x,y)
+  :=
+  \left(
+    \sum_{j=1}^{n}|x_j-y_j|^p
+  \right)^{1/p},
+  \qquad
+  x,y\in\mathbb{R}^n.
+\]
+The triangle inequality is precisely Minkowski's inequality, so $d_p$ is a
+metric.
+
+The limiting case is
+\[
+  d_\infty(x,y)
+  :=
+  \max_{1\leq j\leq n}|x_j-y_j|.
+\]
+
+The usual Euclidean distance is the special case
+\[
+  d_2(x,y)
+  =
+  \left(
+    \sum_{j=1}^{n}|x_j-y_j|^2
+  \right)^{1/2}.
+\]
+\end{example}
+
+The different metrics measure different kinds of deviation.  This is already
+useful in finite-dimensional applications.
+
+\begin{example}[Binary words and Hamming distance]
+\label{ex:hamming-distance}
+Consider the set
+\[
+  X=\{0,1\}^n.
+\]
+For $x,y\in X$,
+\[
+  d_1(x,y)
+  =
+  \sum_{j=1}^{n}|x_j-y_j|
+\]
+is exactly the number of coordinates in which the two binary words differ.
+
+Geometrically, the elements of $X$ are the vertices of the unit cube
+$[0,1]^n$, and $d_1(x,y)$ is the length of the shortest edge-path joining the
+two vertices when every edge has length $1$.  This is the familiar
+\emph{Hamming distance} from coding theory.
+\end{example}
+
+
+The abstraction becomes substantially more useful when the points of the space
+are functions rather than vectors.
+
+\begin{example}[The uniform metric on $C[a,b]$]
+\label{ex:uniform-metric-continuous-functions}
+Let $C[a,b]$ denote the space of real-valued continuous functions on $[a,b]$.
+Define
+\[
+  d_\infty(f,g)
+  :=
+  \max_{x\in[a,b]}|f(x)-g(x)|.
+\]
+The maximum exists because $|f-g|$ is continuous on the compact interval
+$[a,b]$.
+
+For every $x\in[a,b]$,
+\[
+  |f(x)-h(x)|
+  \leq
+  |f(x)-g(x)|+|g(x)-h(x)|,
+\]
+hence
+\[
+  d_\infty(f,h)
+  \leq
+  d_\infty(f,g)+d_\infty(g,h).
+\]
+Thus $d_\infty$ is a metric.
+
+The quantity
+\[
+  d_\infty(f,g)
+\]
+measures the largest possible error made when $g$ is used to approximate $f$;
+it is therefore often called the \emph{uniform} or \emph{Chebyshev metric}.
+\end{example}
+
+
+\begin{example}[Integral metrics on $C[a,b]$]
+\label{ex:integral-metrics-continuous-functions}
+For $1\leq p<\infty$, define
+\[
+  d_p(f,g)
+  :=
+  \left(
+    \int_a^b |f(x)-g(x)|^p\,dx
+  \right)^{1/p}.
+\]
+Minkowski's integral inequality gives
+\[
+  d_p(f,h)
+  \leq
+  d_p(f,g)+d_p(g,h),
+\]
+so $d_p$ is a metric on $C[a,b]$.
+
+Important special cases are
+\[
+  d_1(f,g)
+  =
+  \int_a^b |f-g|,
+\]
+the integral metric, and
+\[
+  d_2(f,g)
+  =
+  \left(
+    \int_a^b |f-g|^2
+  \right)^{1/2},
+\]
+the mean-square metric.
+
+Following Zorich, the space $C[a,b]$ equipped with $d_p$ may be denoted by
+$C_p[a,b]$, while the uniform metric corresponds formally to $p=\infty$.
+\end{example}
+
+
+There is an important subtlety here.  If the same integral expression is used
+on all Riemann-integrable functions, it need not distinguish different
+functions pointwise.
+
+\begin{observation}[Metrics on equivalence classes of functions]
+\label{obs:metric-equivalence-classes}
+Let $R[a,b]$ denote the Riemann-integrable functions on $[a,b]$.  It may happen
+that
+\[
+  f\neq g
+\]
+but
+\[
+  \int_a^b |f-g|^p\,dx=0,
+\]
+because $f$ and $g$ differ only on a set of measure zero.
+
+Thus the integral expression is not a genuine metric on the functions
+themselves.  If instead one identifies
+\[
+  f\sim g
+  \quad\Longleftrightarrow\quad
+  f=g
+  \text{ except on a set of measure zero},
+\]
+then the same formula defines a metric on the corresponding equivalence
+classes.
+
+This simple phenomenon anticipates an important principle of later analysis:
+function spaces defined by integral quantities naturally consist of
+equivalence classes rather than pointwise functions.
+\end{observation}
+
+
+\begin{example}[A metric controlling derivatives]
+\label{ex:Ck-metric}
+For $f,g\in C^k[a,b]$, put
+\[
+  M_j(f,g)
+  :=
+  \max_{x\in[a,b]}
+  |f^{(j)}(x)-g^{(j)}(x)|,
+  \qquad
+  j=0,\ldots,k,
+\]
+and define
+\[
+  d_{C^k}(f,g)
+  :=
+  \max_{0\leq j\leq k}M_j(f,g).
+\]
+Then $d_{C^k}$ is a metric.
+
+Thus two functions are close in this metric only when their values and all
+derivatives through order $k$ are uniformly close.
+
+For instance, if $f(t)$ describes the position of a moving particle, the
+$C^2$-metric simultaneously compares position, velocity, and acceleration.
+\end{example}
+
+
+\begin{observation}[The metric is chosen by the problem]
+\label{obs:metric-chosen-by-problem}
+There is usually no distinguished metric attached to a set.
+
+On $C[a,b]$, the quantities
+\[
+  d_\infty(f,g),
+  \qquad
+  d_1(f,g),
+  \qquad
+  d_2(f,g)
+\]
+describe different notions of approximation.  On $\mathbb{R}^n$, the metrics
+$d_1,d_2,d_\infty$ measure different geometric features.
+
+The correct metric is therefore determined by the information that the problem
+regards as significant.  The purpose of the abstract theory is to isolate those
+facts that are valid independently of this choice.
+\end{observation}
+
+
+
+\subsection{Open and Closed Subsets of a Metric Space}
+\label{subsec:open-closed-metric-space}
+
+We now transfer to arbitrary metric spaces the notions already encountered in
+Euclidean space.
+
+\begin{definition}[Open and closed balls]
+\label{def:metric-balls}
+Let $(X,d)$ be a metric space, let $a\in X$, and let $r>0$.  The set
+\[
+  B(a,r)
+  :=
+  \{x\in X\mid d(a,x)<r\}
+\]
+is the \emph{open ball} with center $a$ and radius $r$.
+
+The set
+\[
+  \overline{B}(a,r)
+  :=
+  \{x\in X\mid d(a,x)\leq r\}
+\]
+is the corresponding \emph{closed ball}.
+\end{definition}
+
+The term ``ball'' is convenient terminology, but in an abstract metric space it
+need not resemble an ordinary round ball.
+
+For example, in the uniform metric on $C[a,b]$,
+\[
+  B(0,1)
+  =
+  \left\{
+    f\in C[a,b]
+    \,\middle|\,
+    |f(x)|<1
+    \text{ for every }x\in[a,b]
+  \right\}.
+\]
+
+
+\begin{definition}[Open and closed sets]
+\label{def:open-closed-metric}
+Let $(X,d)$ be a metric space.
+
+A set $G\subseteq X$ is \emph{open} if for every $x\in G$ there exists
+$r>0$ such that
+\[
+  B(x,r)\subseteq G.
+\]
+
+A set $F\subseteq X$ is \emph{closed} if its complement
+\[
+  X\setminus F
+\]
+is open.
+\end{definition}
+
+
+\begin{proposition}[Balls and their exteriors]
+\label{prop:metric-balls-open-closed}
+For every $a\in X$ and $r>0$,
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $B(a,r)$ is open;
+  \item $\overline{B}(a,r)$ is closed;
+  \item
+  \[
+    \{x\in X\mid d(a,x)>r\}
+  \]
+  is open.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $x\in B(a,r)$.  Since
+\[
+  d(a,x)<r,
+\]
+put
+\[
+  \rho:=r-d(a,x)>0.
+\]
+If $y\in B(x,\rho)$, then
+\[
+  d(a,y)
+  \leq d(a,x)+d(x,y)
+  <d(a,x)+\rho=r,
+\]
+so
+\[
+  B(x,\rho)\subseteq B(a,r).
+\]
+Hence $B(a,r)$ is open.
+
+Now let
+\[
+  x\notin\overline{B}(a,r).
+\]
+Then $d(a,x)>r$.  Setting
+\[
+  \rho:=d(a,x)-r>0,
+\]
+we obtain, whenever $d(x,y)<\rho$,
+\[
+  d(a,y)
+  \geq d(a,x)-d(x,y)
+  >r.
+\]
+Thus the complement of $\overline{B}(a,r)$ is open, and the last assertion
+follows from the same argument.
+\end{proof}
+
+
+\begin{proposition}[Algebra of open and closed sets]
+\label{prop:metric-open-closed-algebra}
+Let $(X,d)$ be a metric space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The union of an arbitrary family of open sets is open.
+  \item The intersection of finitely many open sets is open.
+  \item The intersection of an arbitrary family of closed sets is closed.
+  \item The union of finitely many closed sets is closed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  G=\bigcup_{\alpha\in A}G_\alpha
+\]
+and suppose every $G_\alpha$ is open.  If $x\in G$, then
+$x\in G_{\alpha_0}$ for some $\alpha_0$, and hence some ball about $x$ is
+contained in $G_{\alpha_0}$ and therefore in $G$.
+
+Now let
+\[
+  G=\bigcap_{j=1}^{m}G_j
+\]
+and let $x\in G$.  For each $j$, choose $r_j>0$ such that
+\[
+  B(x,r_j)\subseteq G_j.
+\]
+With
+\[
+  r:=\min_{1\leq j\leq m}r_j,
+\]
+we have
+\[
+  B(x,r)\subseteq G.
+\]
+Thus $G$ is open.
+
+The assertions for closed sets follow from De Morgan's laws by passing to
+complements.
+\end{proof}
+
+
+The finiteness in the last assertion cannot be discarded.
+
+\begin{example}[An infinite union of closed sets need not be closed]
+\label{ex:infinite-union-closed}
+In $\mathbb{R}$,
+\[
+  F_n:=\left\{\frac1n\right\}
+\]
+is closed for every $n$, but
+\[
+  \bigcup_{n=1}^{\infty}F_n
+  =
+  \left\{
+    1,\frac12,\frac13,\ldots
+  \right\}
+\]
+is not closed, since $0$ is a limit point of the union but does not belong to it.
+\end{example}
+
+
+\begin{definition}[Neighborhood and distinguished points of a set]
+\label{def:metric-neighborhood-boundary}
+An open set $U\subseteq X$ containing $x\in X$ is called a
+\emph{neighborhood} of $x$.
+
+Let $E\subseteq X$.  A point $x\in X$ is called
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item an \emph{interior point} of $E$ if some neighborhood of $x$ is
+  contained in $E$;
+
+  \item an \emph{exterior point} of $E$ if some neighborhood of $x$ is
+  contained in $X\setminus E$;
+
+  \item a \emph{boundary point} of $E$ if every neighborhood of $x$ meets both
+  $E$ and $X\setminus E$.
+\end{enumerate}
+
+The sets of interior and boundary points are denoted respectively by
+\[
+  E^\circ
+  \qquad\text{and}\qquad
+  \partial E.
+\]
+\end{definition}
+
+
+\begin{example}[Discrete balls and spheres]
+\label{ex:discrete-balls}
+Let $X$ carry the discrete metric and let $a\in X$.  Then
+\[
+  B\left(a,\frac12\right)
+  =
+  B(a,1)
+  =
+  \{a\},
+\]
+whereas
+\[
+  \overline{B}(a,1)=X
+  \qquad\text{and}\qquad
+  B\left(a,\frac32\right)=X.
+\]
+The metric sphere of radius $1$ is
+\[
+  S(a,1)
+  :=
+  \{x\in X\mid d(a,x)=1\}
+  =
+  X\setminus\{a\}.
+\]
+
+Moreover every subset of a discrete metric space is open, since
+\[
+  B\left(x,\frac12\right)=\{x\}.
+\]
+Consequently every subset is also closed and has empty boundary.
+
+Thus, in an arbitrary metric space, the metric sphere
+\[
+  \{x:d(a,x)=r\}
+\]
+need not coincide with the topological boundary of the ball $B(a,r)$.
+\end{example}
+
+
+\begin{definition}[Accumulation point and closure]
+\label{def:metric-accumulation-closure}
+Let $E\subseteq X$.  A point $a\in X$ is an \emph{accumulation point} or
+\emph{limit point} of $E$ if every neighborhood $U$ of $a$ satisfies
+\[
+  U\cap(E\setminus\{a\})\neq\varnothing.
+\]
+
+In a metric space this is equivalent to saying that every neighborhood of $a$
+contains infinitely many points of $E$.
+
+The \emph{closure} of $E$ is
+\[
+  \overline{E}
+  :=
+  E\cup E',
+\]
+where $E'$ denotes the set of all accumulation points of $E$.
+\end{definition}
+
+
+\begin{proposition}[Closed-set criterion]
+\label{prop:closed-iff-contains-limit-points-ch9}
+For $F\subseteq X$, the following are equivalent:
+\[
+  F\text{ is closed},
+  \qquad
+  F\text{ contains all its accumulation points},
+  \qquad
+  F=\overline{F}.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose first that $F$ is closed.  If $a\notin F$, then
+$X\setminus F$ is an open neighborhood of $a$ containing no point of $F$.
+Hence $a$ cannot be an accumulation point of $F$.
+
+Conversely, suppose that $F$ contains all its accumulation points.  Let
+$a\notin F$.  Then $a$ is not an accumulation point, so there exists
+$r>0$ such that
+\[
+  B(a,r)\cap F=\varnothing.
+\]
+Therefore
+\[
+  B(a,r)\subseteq X\setminus F,
+\]
+and $X\setminus F$ is open.  Hence $F$ is closed.
+
+The equivalence with $F=\overline F$ follows immediately from the definition
+of closure.
+\end{proof}
+
+
+\begin{proposition}[Boundary and closure]
+\label{prop:metric-boundary-closed}
+For every $E\subseteq X$,
+\[
+  \partial E
+  =
+  \overline{E}\cap\overline{X\setminus E}.
+\]
+In particular, $\partial E$ is closed.
+\end{proposition}
+
+\begin{proof}
+A point $x$ lies in $\overline E$ precisely when every neighborhood of $x$
+meets $E$, and it lies in $\overline{X\setminus E}$ precisely when every
+neighborhood meets $X\setminus E$.  Both conditions hold exactly when $x$ is a
+boundary point.
+
+Both closures are closed by
+\cref{prop:closed-iff-contains-limit-points-ch9}; therefore their intersection is
+closed.
+\end{proof}
+
+
+\begin{remark}[Boundary points need not be accumulation points]
+\label{rem:boundary-versus-accumulation}
+For
+\[
+  E=\{0\}\subset\mathbb{R},
+\]
+the point $0$ is a boundary point of $E$, but it is not an accumulation point
+of $E$.
+
+Moreover, the definition of a boundary point requires nearby points of $E$ and
+of its complement, not nearby \emph{interior} and \emph{exterior} points.
+Indeed,
+\[
+  \partial\mathbb{Q}=\mathbb{R},
+\]
+whereas both $\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ have empty
+interior.
+\end{remark}
+
+
+
+\subsection{Subspaces of a Metric Space}
+\label{subsec:metric-subspaces}
+
+A metric on a space automatically restricts to any of its subsets.
+
+\begin{definition}[Metric subspace]
+\label{def:metric-subspace}
+Let $(X,d)$ be a metric space and let $Y\subseteq X$.  The restriction
+\[
+  d_Y:=d|_{Y\times Y}
+\]
+is a metric on $Y$.
+
+The metric space $(Y,d_Y)$ is called the \emph{metric subspace} of $(X,d)$
+induced on $Y$.
+\end{definition}
+
+
+If $a\in Y$, then the ball of radius $r$ computed inside the subspace is
+\[
+  B_Y(a,r)
+  =
+  \{y\in Y\mid d_Y(a,y)<r\}
+  =
+  Y\cap B_X(a,r).
+\]
+This simple identity determines the relation between the open sets of $Y$ and
+those of the ambient space.
+
+\begin{proposition}[Open and closed sets in a subspace]
+\label{prop:metric-subspace-open-closed}
+Let $Y$ be a metric subspace of $X$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item A set $G_Y\subseteq Y$ is open in $Y$ if and only if there exists an
+  open set $G_X\subseteq X$ such that
+  \[
+    G_Y=Y\cap G_X.
+  \]
+
+  \item A set $F_Y\subseteq Y$ is closed in $Y$ if and only if there exists a
+  closed set $F_X\subseteq X$ such that
+  \[
+    F_Y=Y\cap F_X.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose $G_Y$ is open in $Y$.  For every $y\in G_Y$, choose $r_y>0$ such that
+\[
+  B_Y(y,r_y)\subseteq G_Y.
+\]
+Set
+\[
+  G_X
+  :=
+  \bigcup_{y\in G_Y}B_X(y,r_y).
+\]
+Then $G_X$ is open in $X$, and
+\[
+  Y\cap G_X
+  =
+  \bigcup_{y\in G_Y}
+  \bigl(Y\cap B_X(y,r_y)\bigr)
+  =
+  \bigcup_{y\in G_Y}B_Y(y,r_y)
+  =
+  G_Y.
+\]
+
+Conversely, if $G_X$ is open in $X$, then for every
+$y\in Y\cap G_X$ some ball $B_X(y,r)$ lies in $G_X$, and hence
+\[
+  B_Y(y,r)
+  =
+  Y\cap B_X(y,r)
+  \subseteq Y\cap G_X.
+\]
+Thus $Y\cap G_X$ is open in $Y$.
+
+The assertion for closed sets follows by taking complements in $Y$ and $X$.
+\end{proof}
+
+
+\begin{observation}[Openness and closedness are relative]
+\label{obs:relative-open-closed}
+Whether a subset is open or closed depends on the ambient space.
+
+For example, let
+\[
+  Y
+  =
+  \{(x,0)\in\mathbb{R}^2\mid -1<x<1\}.
+\]
+As a metric space in its own right, $Y$ is both open and closed in itself.
+However, regarded as a subset of $\mathbb{R}^2$, it is neither open nor closed.
+
+Thus statements such as ``$E$ is open'' or ``$E$ is closed'' should always be
+understood relative to a specified ambient space.
+\end{observation}
+
+
+The metric itself also matters.  For instance, $C[a,b]$ equipped with an
+integral metric $d_p$ sits naturally as a metric subspace of the corresponding
+space of equivalence classes of Riemann-integrable functions.  If the metric on
+$C[a,b]$ is replaced by the uniform metric $d_\infty$, it is no longer the same
+metric-subspace structure.
+
+
+
+\subsection{The Direct Product of Metric Spaces}
+\label{subsec:product-metric-spaces}
+
+Let $(X_1,d_1)$ and $(X_2,d_2)$ be metric spaces.  Their Cartesian product
+\[
+  X_1\times X_2
+\]
+can be metrized in several natural ways.
+
+For
+\[
+  x=(x_1,x_2),
+  \qquad
+  y=(y_1,y_2),
+\]
+define
+\begin{align}
+  d_2^\times(x,y)
+  &:=
+  \sqrt{
+    d_1(x_1,y_1)^2+d_2(x_2,y_2)^2
+  },
+  \label{eq:product-metric-euclidean}\\
+  d_1^\times(x,y)
+  &:=
+  d_1(x_1,y_1)+d_2(x_2,y_2),
+  \label{eq:product-metric-sum}\\
+  d_\infty^\times(x,y)
+  &:=
+  \max\{
+    d_1(x_1,y_1),
+    d_2(x_2,y_2)
+  \}.
+  \label{eq:product-metric-max}
+\end{align}
+
+\begin{proposition}[Standard metrics on a product]
+\label{prop:standard-product-metrics}
+Each of
+\[
+  d_2^\times,
+  \qquad
+  d_1^\times,
+  \qquad
+  d_\infty^\times
+\]
+is a metric on $X_1\times X_2$.
+\end{proposition}
+
+\begin{proof}
+Positivity and symmetry follow immediately from the corresponding properties
+of $d_1$ and $d_2$.
+
+For the sum metric,
+\begin{align*}
+  d_1^\times(x,z)
+  &=
+  d_1(x_1,z_1)+d_2(x_2,z_2)\\
+  &\leq
+  d_1(x_1,y_1)+d_1(y_1,z_1)
+  +d_2(x_2,y_2)+d_2(y_2,z_2)\\
+  &=
+  d_1^\times(x,y)+d_1^\times(y,z).
+\end{align*}
+
+For the maximum metric, the componentwise triangle inequalities give
+\begin{align*}
+  d_\infty^\times(x,z)
+  &\leq
+  \max\{
+    d_1(x_1,y_1)+d_1(y_1,z_1),
+    d_2(x_2,y_2)+d_2(y_2,z_2)
+  \}\\
+  &\leq
+  d_\infty^\times(x,y)
+  +
+  d_\infty^\times(y,z).
+\end{align*}
+
+Finally, the triangle inequality for $d_2^\times$ is the ordinary Minkowski
+inequality in $\mathbb{R}^2$ applied to the two component distances.
+\end{proof}
+
+
+\begin{definition}[Direct product of metric spaces]
+\label{def:direct-product-metric}
+The space $X_1\times X_2$ equipped with any of the standard product metrics
+above is called a \emph{direct product} of the metric spaces
+$(X_1,d_1)$ and $(X_2,d_2)$.
+\end{definition}
+
+
+\begin{example}[Euclidean spaces as products]
+\label{ex:euclidean-spaces-products}
+The ordinary Euclidean plane is
+\[
+  \mathbb{R}^2
+  =
+  \mathbb{R}\times\mathbb{R},
+\]
+with
+\[
+  d((x_1,x_2),(y_1,y_2))
+  =
+  \sqrt{
+    |x_1-y_1|^2+|x_2-y_2|^2
+  }.
+\]
+Similarly,
+\[
+  \mathbb{R}^{m+n}
+  \cong
+  \mathbb{R}^m\times\mathbb{R}^n.
+\]
+
+The three product metrics above are generally different as numerical distance
+functions.  In the next section we shall see that different metrics may
+nevertheless determine the same underlying notion of openness.
+\end{example}
+
+
+
+\subsection*{Supplement: Distance Between Sets}
+
+A metric immediately gives a notion of the distance from a point to a set.
+
+\begin{definition}[Distance from a point to a set]
+\label{def:point-set-distance}
+Let $A\subseteq X$ be nonempty.  For $x\in X$, define
+\[
+  d(x,A)
+  :=
+  \inf_{a\in A}d(x,a).
+\]
+For two nonempty subsets $A,B\subseteq X$, one may similarly define
+\[
+  d(A,B)
+  :=
+  \inf_{\substack{a\in A\\b\in B}}d(a,b)
+  =
+  \inf_{a\in A}d(a,B).
+\]
+\end{definition}
+
+This quantity does not itself define a satisfactory metric between subsets.
+
+\begin{example}[Disjoint sets at distance zero]
+\label{ex:disjoint-sets-zero-distance}
+In $\mathbb{R}$ with its usual metric, let
+\[
+  A=\{1,2,3,\ldots\},
+  \qquad
+  B=
+  \left\{
+    n+\frac1n
+    \,\middle|\,
+    n\in\mathbb{N},\ n\geq2
+  \right\}.
+\]
+Both $A$ and $B$ are closed and
+\[
+  A\cap B=\varnothing,
+\]
+but
+\[
+  d(A,B)
+  \leq
+  \left|
+    n-\left(n+\frac1n\right)
+  \right|
+  =
+  \frac1n
+\]
+for every $n\geq2$.  Therefore
+\[
+  d(A,B)=0.
+\]
+Thus zero distance between sets does not imply equality or even intersection.
+\end{example}
+
+
+Hausdorff's idea is to measure how far \emph{every} point of each set lies from
+the other set.
+
+\begin{definition}[Hausdorff distance]
+\label{def:hausdorff-distance}
+Let $A,B$ be nonempty closed bounded subsets of a metric space $(X,d)$.  Their
+\emph{Hausdorff distance} is
+\[
+  d_H(A,B)
+  :=
+  \max
+  \left\{
+    \sup_{a\in A}d(a,B),
+    \sup_{b\in B}d(b,A)
+  \right\}.
+\]
+\end{definition}
+
+The quantity
+\[
+  \sup_{a\in A}d(a,B)
+\]
+is sometimes called the directed distance or \emph{excess} of $A$ over $B$.
+The Hausdorff distance symmetrizes the two directed distances.
+
+\begin{remark}[Closed versus closed bounded sets]
+\label{rem:hausdorff-unbounded}
+Zorich formulates the corresponding problem for closed subsets of a metric
+space.  For arbitrary unbounded closed sets, however, the displayed expression
+may equal $+\infty$.
+
+Accordingly, on the family of nonempty closed bounded subsets it is an ordinary
+finite-valued metric.  On arbitrary nonempty closed subsets one may instead
+regard the same expression as an \emph{extended metric}, allowed to take the
+value $+\infty$.
+\end{remark}
+
+
+
+\subsection*{Selected Problems}
+
+The following two problems retain the main theoretical content of the original
+exercise set that is not already absorbed into the discussion above.
+
+\begin{exercise}[Bounded remetrization]
+\label{ex:bounded-remetrization-selected}
+Let $(X,d)$ be a metric space.  Prove that
+\[
+  d_b(x,y)
+  :=
+  \frac{d(x,y)}{1+d(x,y)}
+\]
+is a metric on $X$ and that
+\[
+  d_b(x,y)<1
+\]
+for all $x,y\in X$.
+\end{exercise}
+
+\begin{solution}
+Define
+\[
+  \phi(t):=\frac{t}{1+t},
+  \qquad
+  t\geq0.
+\]
+The function $\phi$ is strictly increasing,
+\[
+  \phi(0)=0,
+\]
+and
+\[
+  0\leq\phi(t)<1.
+\]
+Thus
+\[
+  d_b(x,y)=0
+  \quad\Longleftrightarrow\quad
+  d(x,y)=0
+  \quad\Longleftrightarrow\quad
+  x=y,
+\]
+and symmetry follows directly from the symmetry of $d$.
+
+It remains to establish the triangle inequality.  For $s,t\geq0$,
+\begin{align*}
+  \phi(s+t)
+  &=
+  \frac{s+t}{1+s+t}\\
+  &=
+  \frac{s}{1+s+t}
+  +
+  \frac{t}{1+s+t}\\
+  &\leq
+  \frac{s}{1+s}
+  +
+  \frac{t}{1+t}\\
+  &=
+  \phi(s)+\phi(t).
+\end{align*}
+Using the triangle inequality for $d$ and the monotonicity of $\phi$,
+\begin{align*}
+  d_b(x,z)
+  &=
+  \phi(d(x,z))\\
+  &\leq
+  \phi\bigl(d(x,y)+d(y,z)\bigr)\\
+  &\leq
+  \phi(d(x,y))+\phi(d(y,z))\\
+  &=
+  d_b(x,y)+d_b(y,z).
+\end{align*}
+Hence $d_b$ is a metric.
+
+Finally,
+\[
+  0\leq
+  \frac{d(x,y)}{1+d(x,y)}
+  <1.
+\]
+
+The fact that $d$ and $d_b$ determine the same topology will be established in
+the next section.
+\end{solution}
+
+
+\begin{exercise}[Hausdorff metric]
+\label{ex:hausdorff-metric-selected}
+Let $\mathcal{CB}(X)$ denote the family of all nonempty closed bounded subsets
+of a metric space $(X,d)$.  For $A,B\in\mathcal{CB}(X)$ define
+\[
+  d_H(A,B)
+  :=
+  \max
+  \left\{
+    \sup_{a\in A}d(a,B),
+    \sup_{b\in B}d(b,A)
+  \right\}.
+\]
+Prove that $d_H$ is a metric on $\mathcal{CB}(X)$.
+\end{exercise}
+
+\begin{solution}
+Since $A$ and $B$ are nonempty and bounded, the two suprema in the definition
+are finite.  Clearly
+\[
+  d_H(A,B)\geq0
+\]
+and
+\[
+  d_H(A,B)=d_H(B,A).
+\]
+
+Suppose
+\[
+  d_H(A,B)=0.
+\]
+Then for every $a\in A$,
+\[
+  d(a,B)=0.
+\]
+Hence $a\in\overline B$.  Since $B$ is closed,
+\[
+  \overline B=B,
+\]
+and therefore $A\subseteq B$.  Reversing the roles of $A$ and $B$ gives
+$B\subseteq A$, so
+\[
+  A=B.
+\]
+The converse is immediate.
+
+It remains to prove the triangle inequality.  Introduce the directed excess
+\[
+  e(A,B)
+  :=
+  \sup_{a\in A}d(a,B).
+\]
+Let $A,B,C\in\mathcal{CB}(X)$ and fix $a\in A$.  For every $\varepsilon>0$,
+choose $b\in B$ such that
+\[
+  d(a,b)
+  <
+  d(a,B)+\varepsilon.
+\]
+Then
+\begin{align*}
+  d(a,C)
+  &\leq d(a,b)+d(b,C)\\
+  &<
+  d(a,B)+\varepsilon+e(B,C).
+\end{align*}
+Letting $\varepsilon\downarrow0$ yields
+\[
+  d(a,C)
+  \leq
+  d(a,B)+e(B,C).
+\]
+Taking the supremum over $a\in A$ gives
+\[
+  e(A,C)
+  \leq
+  e(A,B)+e(B,C).
+\]
+Similarly,
+\[
+  e(C,A)
+  \leq
+  e(C,B)+e(B,A).
+\]
+Consequently,
+\begin{align*}
+  d_H(A,C)
+  &=
+  \max\{e(A,C),e(C,A)\}\\
+  &\leq
+  \max\{
+    e(A,B)+e(B,C),
+    e(C,B)+e(B,A)
+  \}\\
+  &\leq
+  \max\{e(A,B),e(B,A)\}
+  +
+  \max\{e(B,C),e(C,B)\}\\
+  &=
+  d_H(A,B)+d_H(B,C).
+\end{align*}
+Thus $d_H$ satisfies all metric axioms.
+\end{solution}
+
+\section{Topological Spaces}
+\label{sec:ma:topological-spaces}
+
+For questions concerning limits and continuity, the precise numerical value of
+a distance is often less important than the information it provides about
+\emph{nearness}.  Indeed, both limits and continuity can be formulated entirely
+in terms of neighborhoods.
+
+This suggests retaining the system of open sets while forgetting the particular
+metric from which it arose.  The resulting structure is a topology.
+
+
+\subsection{Basic Definitions}
+\label{subsec:topological-basic-definitions}
+
+\begin{definition}[Topological space]
+\label{def:ma:topological-space}
+Let $X$ be a set.  A family
+\[
+  \tau\subseteq\mathcal{P}(X)
+\]
+is called a \emph{topology} on $X$ if
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    \varnothing\in\tau,
+    \qquad
+    X\in\tau;
+  \]
+
+  \item for every family $\{G_\alpha\}_{\alpha\in A}\subseteq\tau$,
+  \[
+    \bigcup_{\alpha\in A}G_\alpha\in\tau;
+  \]
+
+  \item for every finite family
+  $G_1,\ldots,G_m\in\tau$,
+  \[
+    \bigcap_{j=1}^{m}G_j\in\tau.
+  \]
+\end{enumerate}
+
+The pair $(X,\tau)$ is called a \emph{topological space}, and the members of
+$\tau$ are called the \emph{open sets} of the space.
+\end{definition}
+
+
+\begin{definition}[Closed set]
+\label{def:topological-closed-set}
+A subset $F\subseteq X$ is called \emph{closed} in $(X,\tau)$ if
+\[
+  X\setminus F\in\tau.
+\]
+\end{definition}
+
+
+The axioms in \cref{def:ma:topological-space} are precisely the properties of open
+sets established in a metric space.  Hence every metric gives rise naturally to
+a topology.
+
+\begin{definition}[Topology induced by a metric]
+\label{def:metric-induced-topology}
+Let $(X,d)$ be a metric space.  The family
+\[
+  \tau_d
+  :=
+  \left\{
+    G\subseteq X
+    \,\middle|\,
+    \forall x\in G\
+    \exists r>0\
+    B_d(x,r)\subseteq G
+  \right\}
+\]
+is called the \emph{topology induced by the metric $d$}.
+\end{definition}
+
+
+Thus we have the passage
+\[
+  \boxed{
+  \text{metric}
+  \quad\Longrightarrow\quad
+  \text{topology}
+  }.
+\]
+The converse need not hold.
+
+\begin{definition}[Metrizable topological space]
+\label{def:metrizable-space}
+A topological space $(X,\tau)$ is called \emph{metrizable} if there exists a
+metric $d$ on $X$ such that
+\[
+  \tau=\tau_d.
+\]
+\end{definition}
+
+The problem of determining when a topology arises from a metric leads to the
+metrization theorems of general topology.  We shall not pursue those theorems
+here; most topological spaces used actively in this course will arise from
+metrics.
+
+
+\begin{observation}[A topology remembers less than a metric]
+\label{obs:topology-less-than-metric}
+Different metrics may induce exactly the same topology.  Thus the numerical
+distance between two points contains more information than is required for the
+notions of openness, convergence, and continuity.
+
+Passing from a metric to its topology amounts to forgetting the precise
+measurement of distance while retaining the structure of nearness.
+\end{observation}
+
+
+\begin{example}[Two metrics inducing the standard topology of $\mathbb{R}^n$]
+\label{ex:equivalent-metrics-Rn}
+On $\mathbb{R}^n$, let
+\[
+  d_\infty(x,y)
+  :=
+  \max_{1\leq j\leq n}|x_j-y_j|
+\]
+and let
+\[
+  d_2(x,y)
+  :=
+  \left(
+    \sum_{j=1}^{n}|x_j-y_j|^2
+  \right)^{1/2}.
+\]
+For all $x,y\in\mathbb{R}^n$,
+\[
+  d_\infty(x,y)
+  \leq
+  d_2(x,y)
+  \leq
+  \sqrt{n}\,d_\infty(x,y).
+\]
+
+Consequently,
+\[
+  B_{d_2}(a,r)
+  \subseteq
+  B_{d_\infty}(a,r)
+\]
+and
+\[
+  B_{d_\infty}
+  \left(
+    a,\frac{r}{\sqrt n}
+  \right)
+  \subseteq
+  B_{d_2}(a,r).
+\]
+Hence every neighborhood defined by either metric contains a neighborhood
+defined by the other metric, and therefore
+\[
+  \tau_{d_2}=\tau_{d_\infty}.
+\]
+\end{example}
+
+
+The bounded metric introduced in the preceding section gives another useful
+example.
+
+\begin{proposition}[Bounded remetrization preserves the topology]
+\label{prop:bounded-remetrization-same-topology}
+Let $(X,d)$ be a metric space and define
+\[
+  d_b(x,y)
+  :=
+  \frac{d(x,y)}{1+d(x,y)}.
+\]
+Then
+\[
+  \tau_d=\tau_{d_b}.
+\]
+\end{proposition}
+
+\begin{proof}
+The function
+\[
+  \phi(t):=\frac{t}{1+t}
+\]
+is strictly increasing on $[0,\infty)$.
+
+Given $r>0$, we have
+\[
+  d(x,a)<r
+  \quad\Longrightarrow\quad
+  d_b(x,a)<\frac{r}{1+r},
+\]
+and hence
+\[
+  B_d(a,r)
+  \subseteq
+  B_{d_b}
+  \left(
+    a,\frac{r}{1+r}
+  \right).
+\]
+
+Conversely, if $0<\rho<1$, then
+\[
+  \frac{d(x,a)}{1+d(x,a)}<\rho
+  \quad\Longleftrightarrow\quad
+  d(x,a)<\frac{\rho}{1-\rho}.
+\]
+Thus
+\[
+  B_{d_b}(a,\rho)
+  =
+  B_d
+  \left(
+    a,\frac{\rho}{1-\rho}
+  \right).
+\]
+
+Therefore every neighborhood with respect to one metric contains a
+neighborhood with respect to the other.  The two metrics induce the same open
+sets.
+\end{proof}
+
+
+\subsubsection*{Bases of a Topology}
+
+Listing all open sets explicitly is usually inefficient.  Instead, it is enough
+to specify a smaller family from which all open sets can be reconstructed.
+
+\begin{definition}[Base for a topology]
+\label{def:topological-base}
+Let $(X,\tau)$ be a topological space.  A family
+\[
+  \mathcal{B}\subseteq\tau
+\]
+is called a \emph{base} or \emph{open base} for the topology if every
+$G\in\tau$ can be written as a union of members of $\mathcal{B}$.
+
+Equivalently, for every open set $G$ and every $x\in G$, there exists
+$B\in\mathcal{B}$ such that
+\[
+  x\in B\subseteq G.
+\]
+\end{definition}
+
+
+\begin{example}[Balls form a base]
+\label{ex:metric-balls-topological-base}
+If $(X,d)$ is a metric space, then
+\[
+  \mathcal{B}
+  :=
+  \{B(a,r)\mid a\in X,\ r>0\}
+\]
+is a base for $\tau_d$.
+
+It is enough even to use only rational radii:
+\[
+  \mathcal{B}_{\mathbb Q}
+  :=
+  \{B(a,r)\mid a\in X,\ r\in\mathbb{Q}_{>0}\}.
+\]
+Indeed, whenever
+\[
+  x\in G
+\]
+with $G$ open, there exists $\varepsilon>0$ such that
+\[
+  B(x,\varepsilon)\subseteq G,
+\]
+and one can choose a rational number
+\[
+  0<r<\varepsilon.
+\]
+\end{example}
+
+
+\begin{observation}[Two different meanings of ``base'']
+\label{obs:two-meanings-of-base}
+The word \emph{base} is being used here in a different sense from the
+\emph{base of a limiting process} introduced earlier.
+
+A topological base generates open sets by taking unions.  A base of a limiting
+process organizes a directed family of sets along which a limit is taken.
+Although both notions encode local information economically, they serve
+different purposes and should not be identified.
+\end{observation}
+
+
+\begin{definition}[Weight]
+\label{def:topological-weight}
+The \emph{weight} of a topological space $(X,\tau)$ is the least cardinality of
+a base for its topology.  We denote it by
+\[
+  w(X).
+\]
+\end{definition}
+
+
+\begin{example}[A countable base for $\mathbb{R}^n$]
+\label{ex:countable-base-Rn}
+Consider all Euclidean balls
+\[
+  B(q,r),
+\]
+where
+\[
+  q\in\mathbb{Q}^n,
+  \qquad
+  r\in\mathbb{Q}_{>0}.
+\]
+This family is countable.
+
+We claim that it is a base for the standard topology of $\mathbb{R}^n$.
+Indeed, if $G$ is open and $x\in G$, choose $\varepsilon>0$ such that
+\[
+  B(x,\varepsilon)\subseteq G.
+\]
+By the density of $\mathbb{Q}^n$, choose $q\in\mathbb{Q}^n$ sufficiently close
+to $x$, and then choose a positive rational radius $r$ such that
+\[
+  x\in B(q,r)\subseteq B(x,\varepsilon).
+\]
+Thus
+\[
+  x\in B(q,r)\subseteq G.
+\]
+
+Hence the standard topology on $\mathbb{R}^n$ has a countable base.
+\end{example}
+
+
+\subsubsection*{Neighborhoods}
+
+\begin{definition}[Neighborhood]
+\label{def:topological-neighborhood}
+Let $(X,\tau)$ be a topological space.  A \emph{neighborhood} of a point
+$x\in X$ is an open set $U\in\tau$ such that
+\[
+  x\in U.
+\]
+\end{definition}
+
+Thus a topology may be described either by specifying its open sets or,
+equivalently, by specifying the neighborhoods of every point.
+
+In a metric space this is exactly what was done through the balls
+\[
+  B(x,r).
+\]
+
+
+The notions of interior, exterior, boundary, accumulation point, and closure
+depend only on neighborhoods and therefore carry over from metric spaces to
+topological spaces without essential change.
+
+In particular,
+\[
+  x\in\overline E
+\quad\Longleftrightarrow\quad
+  U\cap E\neq\varnothing
+  \quad
+  \text{for every neighborhood }U\text{ of }x.
+\]
+
+With the deleted-neighborhood definition of accumulation point used in this
+text,
+\[
+  x\in E'
+\quad\Longleftrightarrow\quad
+  U\cap(E\setminus\{x\})\neq\varnothing
+\]
+for every neighborhood $U$ of $x$.
+
+
+\begin{proposition}[Closed-set formulation of the topology axioms]
+\label{prop:closed-set-topology-axioms}
+Let $\mathcal{F}$ be the family of all closed subsets of a topological space
+$X$.  Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    \varnothing,X\in\mathcal{F};
+  \]
+
+  \item the intersection of an arbitrary family of closed sets is closed;
+
+  \item the union of finitely many closed sets is closed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+These statements are the dual forms of the axioms for open sets and follow
+immediately from De Morgan's laws.
+\end{proof}
+
+
+\begin{corollary}[Elementary closure identities]
+\label{cor:topological-closure-identities}
+For every $E\subseteq X$,
+\[
+  E\subseteq\overline E,
+  \qquad
+  \overline{\overline E}=\overline E.
+\]
+Moreover,
+\[
+  \partial E
+  =
+  \overline E\cap\overline{X\setminus E},
+\]
+and therefore $\partial E$ is closed.
+\end{corollary}
+
+
+
+\subsubsection*{Hausdorff Spaces}
+
+A general topology can be so coarse that distinct points cannot be separated by
+disjoint neighborhoods.  This leads to an important additional axiom.
+
+\begin{definition}[Hausdorff space]
+\label{def:hausdorff-space}
+A topological space $(X,\tau)$ is called \emph{Hausdorff} if, whenever
+$x,y\in X$ and $x\neq y$, there exist open neighborhoods
+\[
+  U\ni x,
+  \qquad
+  V\ni y
+\]
+such that
+\[
+  U\cap V=\varnothing.
+\]
+\end{definition}
+
+
+\begin{proposition}[Metric spaces are Hausdorff]
+\label{prop:metric-spaces-hausdorff}
+Every metric space is Hausdorff.
+\end{proposition}
+
+\begin{proof}
+Let $x\neq y$ and set
+\[
+  r:=\frac13 d(x,y)>0.
+\]
+Suppose that
+\[
+  z\in B(x,r)\cap B(y,r).
+\]
+Then the triangle inequality gives
+\[
+  d(x,y)
+  \leq
+  d(x,z)+d(z,y)
+  <
+  2r
+  =
+  \frac23d(x,y),
+\]
+a contradiction.
+
+Hence
+\[
+  B(x,r)\cap B(y,r)=\varnothing.
+\]
+\end{proof}
+
+
+\begin{example}[The indiscrete topology]
+\label{ex:indiscrete-topology}
+Let $X$ contain at least two points and define
+\[
+  \tau=\{\varnothing,X\}.
+\]
+Then $(X,\tau)$ is a topological space, called the \emph{indiscrete} or
+\emph{trivial topological space}.
+
+Every point has only one neighborhood, namely $X$.  Consequently no two
+distinct points admit disjoint neighborhoods, and the space is not Hausdorff.
+\end{example}
+
+
+The Hausdorff condition is not merely decorative.  It guarantees that distinct
+points can be recognized by the topology and is satisfied by every metric space.
+Following Zorich, unless explicitly stated otherwise, the topological spaces
+used in the subsequent development will be Hausdorff.
+
+
+\begin{definition}[$T_1$ space]
+\label{def:T1-space}
+A topological space $X$ is called a \emph{$T_1$ space} if every singleton
+\[
+  \{x\},
+  \qquad
+  x\in X,
+\]
+is closed.
+\end{definition}
+
+
+\begin{proposition}[Hausdorff implies $T_1$]
+\label{prop:hausdorff-implies-T1}
+Every Hausdorff space is a $T_1$ space.
+\end{proposition}
+
+\begin{proof}
+Fix $x\in X$.  For every $y\neq x$, the Hausdorff property gives an open
+neighborhood $V_y$ of $y$ that does not contain $x$.  Hence
+\[
+  X\setminus\{x\}
+  =
+  \bigcup_{y\neq x}V_y
+\]
+is open.  Therefore $\{x\}$ is closed.
+\end{proof}
+
+
+\begin{remark}[Separation axioms]
+\label{rem:separation-axioms}
+The $T_1$ and Hausdorff conditions are two members of a hierarchy of
+\emph{separation axioms}.  Hausdorff spaces are also called $T_2$ spaces.
+
+Thus
+\[
+  T_2\Longrightarrow T_1,
+\]
+while the converse is false in general.
+
+No systematic study of separation axioms will be needed here.
+\end{remark}
+
+
+
+\subsubsection*{Dense Sets and Separability}
+
+\begin{definition}[Dense subset]
+\label{def:dense-subset-topological}
+A subset $D\subseteq X$ is called \emph{dense} in a topological space $X$ if
+every nonempty open set intersects $D$.
+
+Equivalently,
+\[
+  \overline D=X.
+\]
+\end{definition}
+
+
+\begin{example}[Rational points]
+\label{ex:rational-dense}
+In the standard topology,
+\[
+  \overline{\mathbb Q}=\mathbb R,
+\]
+so $\mathbb Q$ is dense in $\mathbb R$.
+
+Similarly,
+\[
+  \mathbb Q^n
+\]
+is dense in $\mathbb R^n$.
+\end{example}
+
+
+The relation between a base and a dense set is immediate but useful.
+
+\begin{proposition}[Weight controls density]
+\label{prop:weight-controls-density}
+Every topological space $X$ contains a dense subset $D$ such that
+\[
+  |D|\leq w(X).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal B$ be a base of minimal cardinality.  For every nonempty
+$B\in\mathcal B$, choose one point
+\[
+  x_B\in B,
+\]
+and put
+\[
+  D:=\{x_B\mid B\in\mathcal B,\ B\neq\varnothing\}.
+\]
+Clearly,
+\[
+  |D|\leq|\mathcal B|=w(X).
+\]
+
+If $G$ is any nonempty open set, then some nonempty basis element satisfies
+\[
+  B\subseteq G.
+\]
+Hence
+\[
+  x_B\in D\cap G,
+\]
+so every nonempty open set meets $D$.  Thus $D$ is dense.
+\end{proof}
+
+
+\begin{definition}[Separable metric space]
+\label{def:separable-metric-space}
+A metric space $(X,d)$ is called \emph{separable} if it contains a countable
+dense subset.
+\end{definition}
+
+
+\begin{example}[Euclidean spaces are separable]
+\label{ex:euclidean-separable}
+Since $\mathbb Q^n$ is countable and dense in $\mathbb R^n$, every Euclidean
+space $\mathbb R^n$ is separable.
+\end{example}
+
+
+\begin{example}[$C[0,1]$ with the uniform metric is separable]
+\label{ex:C01-separable}
+Consider $C[0,1]$ with
+\[
+  d_\infty(f,g)
+  =
+  \max_{x\in[0,1]}|f(x)-g(x)|.
+\]
+Let $\mathcal P_{\mathbb Q}$ be the family of all polygonal functions whose
+vertices have rational coordinates.
+
+Each such function is determined by finitely many rational numbers, so
+$\mathcal P_{\mathbb Q}$ is countable.
+
+Now let $f\in C[0,1]$ and let $\varepsilon>0$.  By uniform continuity, choose a
+sufficiently fine partition of $[0,1]$ so that $f$ varies by less than a small
+fraction of $\varepsilon$ on each subinterval.  Approximating the partition
+points and the corresponding function values by rational numbers and joining
+the resulting nodes by line segments produces
+\[
+  p\in\mathcal P_{\mathbb Q}
+\]
+such that
+\[
+  d_\infty(f,p)<\varepsilon.
+\]
+Hence $\mathcal P_{\mathbb Q}$ is countable and dense, and $C[0,1]$ is
+separable.
+\end{example}
+
+
+The existence of a countable base is stronger than separability for a general
+topological space, but for metric spaces these notions are closely related.
+The examples above are the ones that will be used most frequently in this
+course.
+
+
+\begin{example}[A nonseparable metric space of bounded functions]
+\label{ex:bounded-functions-nonseparable}
+Let $\mathcal B([0,1])$ denote the set of all bounded real-valued functions on
+$[0,1]$, equipped with the uniform metric
+\[
+  d_\infty(f,g)
+  :=
+  \sup_{x\in[0,1]}|f(x)-g(x)|.
+\]
+Then $\mathcal B([0,1])$ is not separable.
+
+Indeed, choose distinct points
+\[
+  x_1,x_2,\ldots\in[0,1].
+\]
+For every binary sequence
+\[
+  \alpha=(\alpha_1,\alpha_2,\ldots)
+  \in\{0,1\}^{\mathbb N},
+\]
+define
+\[
+  f_\alpha(x_n):=\alpha_n,
+  \qquad
+  f_\alpha(x):=0
+  \quad
+  \text{if }
+  x\notin\{x_n:n\in\mathbb N\}.
+\]
+If $\alpha\neq\beta$, then
+\[
+  d_\infty(f_\alpha,f_\beta)=1.
+\]
+Thus the space contains an uncountable family whose distinct members are
+pairwise at distance $1$.
+
+If a countable dense subset existed, the disjoint balls
+\[
+  B\left(f_\alpha,\frac13\right)
+\]
+would each have to contain a distinct point of that countable dense subset,
+which is impossible.  Therefore the space is nonseparable.
+\end{example}
+
+
+
+\subsubsection*{Stronger and Weaker Topologies}
+
+The same set can carry several different topologies, just as it can carry
+several different metrics.
+
+\begin{definition}[Finer and coarser topologies]
+\label{def:finer-coarser-topology}
+Let $\tau_1$ and $\tau_2$ be topologies on the same set $X$.
+
+If
+\[
+  \tau_1\subseteq\tau_2,
+\]
+then $\tau_2$ is called \emph{stronger} or \emph{finer} than $\tau_1$, and
+$\tau_1$ is called \emph{weaker} or \emph{coarser} than $\tau_2$.
+
+If neither topology contains the other, they are said to be
+\emph{incomparable}.
+\end{definition}
+
+
+\begin{observation}[What a finer topology means]
+\label{obs:finer-topology-neighborhoods}
+A finer topology has more open sets and therefore, in general, more
+neighborhoods with which points can be distinguished.
+
+Thus
+\[
+  \text{finer topology}
+  \quad\Longleftrightarrow\quad
+  \text{stronger notion of local separation}.
+\]
+
+Later, when convergence is considered, one should remember that having more
+neighborhoods makes convergence a more restrictive requirement.
+\end{observation}
+
+
+
+\subsection{Subspaces of a Topological Space}
+\label{subsec:topological-subspaces}
+
+The construction of metric subspaces has a direct topological analogue.
+
+\begin{definition}[Subspace topology]
+\label{def:subspace-topology}
+Let $(X,\tau_X)$ be a topological space and let $Y\subseteq X$.  Define
+\[
+  \tau_Y
+  :=
+  \{Y\cap G\mid G\in\tau_X\}.
+\]
+Then $\tau_Y$ is called the \emph{subspace topology}, \emph{relative topology},
+or \emph{induced topology} on $Y$.
+
+The topological space $(Y,\tau_Y)$ is called a \emph{subspace} of $X$.
+\end{definition}
+
+
+\begin{proposition}[The induced family is a topology]
+\label{prop:induced-topology-is-topology}
+The family $\tau_Y$ in \cref{def:subspace-topology} satisfies the axioms of a
+topological space.
+\end{proposition}
+
+\begin{proof}
+First,
+\[
+  \varnothing
+  =
+  Y\cap\varnothing
+  \in\tau_Y,
+  \qquad
+  Y
+  =
+  Y\cap X
+  \in\tau_Y.
+\]
+
+If
+\[
+  G_\alpha=Y\cap U_\alpha,
+  \qquad
+  U_\alpha\in\tau_X,
+\]
+then
+\[
+  \bigcup_{\alpha}G_\alpha
+  =
+  Y\cap
+  \left(
+    \bigcup_{\alpha}U_\alpha
+  \right)
+  \in\tau_Y.
+\]
+
+Similarly, for finitely many sets,
+\[
+  \bigcap_{j=1}^{m}G_j
+  =
+  Y\cap
+  \left(
+    \bigcap_{j=1}^{m}U_j
+  \right)
+  \in\tau_Y.
+\]
+Hence $\tau_Y$ is a topology.
+\end{proof}
+
+
+\begin{observation}[Agreement with metric subspaces]
+\label{obs:metric-topological-subspace-agree}
+Suppose $(X,d)$ is a metric space and $Y\subseteq X$ is equipped with the
+restricted metric
+\[
+  d_Y=d|_{Y\times Y}.
+\]
+Then the topology induced by $d_Y$ is exactly the subspace topology inherited
+from $\tau_d$.
+
+Indeed,
+\[
+  B_Y(y,r)
+  =
+  Y\cap B_X(y,r).
+\]
+Thus the metric and topological constructions of a subspace agree.
+\end{observation}
+
+
+\begin{example}[Relative openness]
+\label{ex:relative-openness-topology}
+The interval
+\[
+  [0,1)
+\]
+is not open in $\mathbb R$, but it is open in the subspace
+\[
+  [0,2]\subseteq\mathbb R,
+\]
+because
+\[
+  [0,1)
+  =
+  [0,2]\cap(-1,1).
+\]
+
+Similarly,
+\[
+  (0,1]
+\]
+is open in $[0,1]$ although it is not open in $\mathbb R$.
+
+Thus openness and closedness remain relative notions in the topological
+setting.
+\end{example}
+
+
+\begin{proposition}[Closed sets in a subspace]
+\label{prop:closed-sets-topological-subspace}
+A subset $F\subseteq Y$ is closed in the subspace $Y$ if and only if there
+exists a closed set $C\subseteq X$ such that
+\[
+  F=Y\cap C.
+\]
+\end{proposition}
+
+\begin{proof}
+If $F$ is closed in $Y$, then
+\[
+  Y\setminus F
+  =
+  Y\cap G
+\]
+for some open $G\subseteq X$.  Hence
+\[
+  F
+  =
+  Y\setminus(Y\cap G)
+  =
+  Y\cap(X\setminus G),
+\]
+where $X\setminus G$ is closed.
+
+The converse follows by reversing the argument.
+\end{proof}
+
+
+
+\subsection{The Direct Product of Topological Spaces}
+\label{subsec:product-topological-spaces}
+
+Let $(X_1,\tau_1)$ and $(X_2,\tau_2)$ be topological spaces.  The natural
+topology on the Cartesian product is generated by products of open sets.
+
+\begin{definition}[Product topology]
+\label{def:ma:product-topology}
+The \emph{product topology} on
+\[
+  X_1\times X_2
+\]
+is the topology having as a base all sets of the form
+\[
+  G_1\times G_2,
+  \qquad
+  G_1\in\tau_1,
+  \quad
+  G_2\in\tau_2.
+\]
+
+The resulting topological space is denoted
+\[
+  X_1\times X_2.
+\]
+\end{definition}
+
+
+Thus an arbitrary open set in the product need not itself be a rectangle; it
+is a union of open rectangles.
+
+\begin{example}[$\mathbb{R}^2$ as a topological product]
+\label{ex:R2-product-topology}
+Give both copies of $\mathbb R$ their usual topology.  Then the standard
+topology of
+\[
+  \mathbb R^2
+\]
+is exactly the product topology on
+\[
+  \mathbb R\times\mathbb R.
+\]
+
+Indeed, rectangles
+\[
+  (a,b)\times(c,d)
+\]
+form a base for the Euclidean topology.  Equivalently, every Euclidean open
+set is a union of sufficiently small open rectangles.
+\end{example}
+
+
+\begin{observation}[Metric and topological products]
+\label{obs:metric-topological-products}
+In the preceding section we introduced several metrics on a product:
+\[
+  \sqrt{d_1^2+d_2^2},
+  \qquad
+  d_1+d_2,
+  \qquad
+  \max\{d_1,d_2\}.
+\]
+Although these metrics are numerically different, they generate the same
+product topology.
+
+This is another instance of the principle that topology retains the local
+structure of nearness while forgetting the precise numerical form of the
+distance.
+\end{observation}
+
+
+
+\subsection*{Selected Problems}
+
+Several exercises from Zorich have already been absorbed into the text:
+bounded remetrization, stronger and weaker topologies, the $T_1$ separation
+condition, the relation between density and weight, and the nonseparability of
+the space of bounded functions.  We retain two problems that reveal particularly
+important distinctions in the abstract theory.
+
+
+\begin{exercise}[Uniform and integral topologies on $C[0,1]$]
+\label{ex:uniform-integral-topology-comparison}
+On $C[0,1]$ consider the metrics
+\[
+  d_\infty(f,g)
+  :=
+  \max_{x\in[0,1]}|f(x)-g(x)|
+\]
+and, for $1\leq p<\infty$,
+\[
+  d_p(f,g)
+  :=
+  \left(
+    \int_0^1|f(x)-g(x)|^p\,dx
+  \right)^{1/p}.
+\]
+Compare the topologies induced by these two metrics.
+\end{exercise}
+
+\begin{solution}
+For every $f,g\in C[0,1]$,
+\[
+  |f(x)-g(x)|
+  \leq
+  d_\infty(f,g)
+\]
+for all $x\in[0,1]$.  Therefore
+\[
+  d_p(f,g)^p
+  =
+  \int_0^1|f-g|^p
+  \leq
+  d_\infty(f,g)^p,
+\]
+and hence
+\[
+  d_p(f,g)\leq d_\infty(f,g).
+\]
+
+Consequently,
+\[
+  B_{d_\infty}(f,\varepsilon)
+  \subseteq
+  B_{d_p}(f,\varepsilon).
+\]
+Thus convergence in the uniform metric implies convergence in the integral
+metric, and the topology induced by $d_\infty$ is finer than the topology
+induced by $d_p$.
+
+The inclusion is strict.  Define
+\[
+  f_n(x)
+  :=
+  \begin{cases}
+    1-nx,
+      &0\leq x\leq \dfrac1n,\\[1ex]
+    0,
+      &\dfrac1n\leq x\leq1.
+  \end{cases}
+\]
+Then
+\[
+  d_\infty(f_n,0)=1
+\]
+for every $n$, whereas
+\begin{align*}
+  d_p(f_n,0)^p
+  &=
+  \int_0^{1/n}(1-nx)^p\,dx\\
+  &=
+  \frac{1}{n(p+1)}.
+\end{align*}
+Hence
+\[
+  d_p(f_n,0)
+  =
+  \left(
+    \frac{1}{n(p+1)}
+  \right)^{1/p}
+  \longrightarrow0.
+\]
+
+Thus
+\[
+  f_n\to0
+\]
+in the $d_p$-topology but not in the uniform topology.  Therefore
+\[
+  \boxed{
+  \tau_{d_p}
+  \subsetneq
+  \tau_{d_\infty}
+  }.
+\]
+\end{solution}
+
+
+\begin{exercise}[A non-Hausdorff space of germs]
+\label{ex:germ-space-nonhausdorff}
+Let $C(\mathbb R,\mathbb R)$ be the set of continuous real-valued functions on
+$\mathbb R$.
+
+Two functions $f$ and $g$ are said to determine the same \emph{germ at $a$} if
+there exists a neighborhood $U$ of $a$ such that
+\[
+  f|_U=g|_U.
+\]
+Write $f_a$ for the germ of $f$ at $a$.
+
+For a continuous function $f$ on an open neighborhood $U$ of $a$, define
+\[
+  \mathcal U(f,U)
+  :=
+  \{f_x\mid x\in U\}.
+\]
+Take all such sets as a base for a topology on the set $\mathcal G$ of germs.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that $\mathcal G$ is not Hausdorff.
+  \item Deduce that $\mathcal G$ is not metrizable.
+  \item Determine its weight.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For part~(a), let
+\[
+  f(x):=0
+\]
+for all $x$, and define
+\[
+  g(x)
+  :=
+  \begin{cases}
+    0,&x\leq0,\\
+    x,&x>0.
+  \end{cases}
+\]
+Both functions are continuous.
+
+At $0$ the germs are distinct:
+\[
+  f_0\neq g_0,
+\]
+because every neighborhood of $0$ contains positive points at which
+$f$ and $g$ differ.
+
+Now take arbitrary basic neighborhoods
+\[
+  \mathcal U(f,U)
+  \ni f_0,
+  \qquad
+  \mathcal U(g,V)
+  \ni g_0.
+\]
+Since $U\cap V$ is a neighborhood of $0$, it contains some point
+\[
+  x<0.
+\]
+On a sufficiently small neighborhood of such an $x$,
+\[
+  f=g=0.
+\]
+Hence
+\[
+  f_x=g_x,
+\]
+and therefore
+\[
+  \mathcal U(f,U)
+  \cap
+  \mathcal U(g,V)
+  \neq\varnothing.
+\]
+Thus the distinct points $f_0$ and $g_0$ cannot be separated by disjoint
+neighborhoods.  The germ space is not Hausdorff.
+
+For part~(b), every metric space is Hausdorff by
+\cref{prop:metric-spaces-hausdorff}.  Hence a non-Hausdorff topological space
+cannot be metrizable.
+
+For part~(c), first observe that
+\[
+  |C(\mathbb R,\mathbb R)|
+  =
+  |\mathbb R|.
+\]
+Indeed, a continuous function is determined by its values on the countable
+dense set $\mathbb Q$, while there are already $|\mathbb R|$ constant
+functions.
+
+Using representatives from $C(\mathbb R,\mathbb R)$ together with intervals
+having rational endpoints gives a base of cardinality at most
+\[
+  |\mathbb R|.
+\]
+Hence
+\[
+  w(\mathcal G)\leq|\mathbb R|.
+\]
+
+On the other hand, fix a point $a\in\mathbb R$.  There are
+$|\mathbb R|$ distinct germs at $a$, for example the germs of the functions
+\[
+  x\longmapsto c(x-a),
+  \qquad
+  c\in\mathbb R.
+\]
+Every basic neighborhood contains exactly one germ lying over the fixed base
+point $a$.  Therefore any base for $\mathcal G$ must contain at least one basis
+element for each of these germs.  Hence
+\[
+  w(\mathcal G)\geq|\mathbb R|.
+\]
+
+Consequently,
+\[
+  \boxed{
+  w(\mathcal G)=|\mathbb R|
+  }.
+\]
+\end{solution}
+
+\section{Compact Sets}
+\label{sec:compact-sets}
+
+Compactness is one of the central mechanisms by which infinite problems become
+finite.  Its definition says that whenever a set is covered by arbitrarily many
+open pieces, finitely many of them already suffice.
+
+In Euclidean analysis this principle appeared earlier in the finite-covering
+lemma, the Bolzano--Weierstrass theorem, and the Heine--Borel theorem.  We now
+separate the underlying topological idea from the special geometry of
+$\mathbb{R}^n$.
+
+
+\subsection{Definition and General Properties of Compact Sets}
+\label{subsec:compact-general-properties}
+
+\begin{definition}[Compact set]
+\label{def:compact-set}
+Let $(X,\tau)$ be a topological space.  A subset $K\subseteq X$ is called
+\emph{compact} if every open covering
+\[
+  K\subseteq\bigcup_{\alpha\in A}G_\alpha,
+  \qquad
+  G_\alpha\in\tau,
+\]
+contains a finite subcover: there exist
+\[
+  \alpha_1,\ldots,\alpha_m\in A
+\]
+such that
+\[
+  K\subseteq
+  G_{\alpha_1}\cup\cdots\cup G_{\alpha_m}.
+\]
+\end{definition}
+
+
+\begin{example}[Compact subsets of Euclidean space]
+\label{ex:euclidean-compact-sets}
+The closed interval
+\[
+  [a,b]\subseteq\mathbb{R}
+\]
+is compact by the finite-covering theorem established earlier.
+
+More generally, every closed rectangle
+\[
+  Q
+  =
+  [a_1,b_1]\times\cdots\times[a_n,b_n]
+  \subseteq\mathbb{R}^n
+\]
+is compact.
+
+We also recall the Heine--Borel theorem:
+\[
+  \boxed{
+  K\subseteq\mathbb{R}^n
+  \text{ is compact}
+  \quad\Longleftrightarrow\quad
+  K\text{ is closed and bounded}.
+  }
+\]
+The equivalence with closedness and boundedness is special to
+finite-dimensional Euclidean spaces and must not be regarded as the definition
+of compactness.
+\end{example}
+
+
+Unlike openness and closedness, compactness does not depend on which ambient
+space is used, provided the induced topology on the set itself is unchanged.
+
+\begin{proposition}[Compactness is intrinsic]
+\label{prop:compactness-intrinsic}
+Let $K\subseteq X$.  Then $K$ is compact as a subset of the topological space
+$X$ if and only if $K$, equipped with the induced topology, is a compact
+topological space in its own right.
+\end{proposition}
+
+\begin{proof}
+Assume first that $K$ is compact as a subset of $X$, and let
+\[
+  K=\bigcup_{\alpha\in A}V_\alpha
+\]
+be a covering of $K$ by sets open in the subspace topology.
+
+For every $\alpha$ there exists an open set $G_\alpha\subseteq X$ such that
+\[
+  V_\alpha=K\cap G_\alpha.
+\]
+Hence
+\[
+  K\subseteq\bigcup_{\alpha\in A}G_\alpha.
+\]
+By compactness in $X$, finitely many of these sets cover $K$, and therefore the
+corresponding finitely many $V_\alpha$ also cover $K$.
+
+Conversely, suppose $K$ is compact in its induced topology and let
+\[
+  K\subseteq\bigcup_{\alpha\in A}G_\alpha
+\]
+be an open covering by sets open in $X$.  Then
+\[
+  K\cap G_\alpha
+\]
+are open in $K$ and cover $K$.  A finite subfamily covers $K$, so the
+corresponding finite family of the original $G_\alpha$ also covers $K$.
+\end{proof}
+
+
+\begin{observation}[Compactness versus relative openness and closedness]
+\label{obs:compactness-absolute}
+If two ambient spaces induce the same topology on a set $K$, then $K$ is
+compact in one precisely when it is compact in the other.
+
+Thus
+\[
+  \boxed{
+  \text{open and closed are relative properties, whereas compactness is intrinsic.}
+  }
+\]
+\end{observation}
+
+
+\begin{example}[Closed and bounded need not imply compact]
+\label{ex:open-interval-not-compact-as-space}
+Let
+\[
+  X=(0,1)
+\]
+with the metric induced from $\mathbb{R}$.  As a subset of itself, $X$ is
+closed, and it is bounded.  Nevertheless it is not compact.
+
+For example,
+\[
+  G_n
+  :=
+  \left(\frac1n,1\right),
+  \qquad
+  n\geq2,
+\]
+forms an open covering
+\[
+  (0,1)=\bigcup_{n=2}^{\infty}G_n,
+\]
+but no finite subfamily covers $(0,1)$.
+
+Thus the Euclidean criterion
+\[
+  \text{closed}+\text{bounded}
+  \Longrightarrow
+  \text{compact}
+\]
+cannot simply be transferred to arbitrary metric spaces.
+\end{example}
+
+
+
+\subsubsection*{Fundamental Properties}
+
+We now establish the three structural properties used repeatedly throughout
+analysis.
+
+\begin{lemma}[Compact subsets of Hausdorff spaces are closed]
+\label{lem:compact-hausdorff-closed}
+Let $X$ be Hausdorff and let $K\subseteq X$ be compact.  Then $K$ is closed in
+$X$.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  x_0\in X\setminus K.
+\]
+For every $x\in K$, the Hausdorff property gives open neighborhoods
+\[
+  U_x\ni x,
+  \qquad
+  V_x\ni x_0
+\]
+such that
+\[
+  U_x\cap V_x=\varnothing.
+\]
+
+The family
+\[
+  \{U_x:x\in K\}
+\]
+is an open covering of $K$.  By compactness, choose
+\[
+  x_1,\ldots,x_m\in K
+\]
+such that
+\[
+  K\subseteq U_{x_1}\cup\cdots\cup U_{x_m}.
+\]
+
+Set
+\[
+  V:=V_{x_1}\cap\cdots\cap V_{x_m}.
+\]
+Then $V$ is an open neighborhood of $x_0$, and
+\[
+  V\cap K=\varnothing.
+\]
+Hence every point of $X\setminus K$ has a neighborhood contained in
+$X\setminus K$.  Therefore $X\setminus K$ is open and $K$ is closed.
+\end{proof}
+
+
+\begin{observation}[Why Hausdorffness appears]
+\label{obs:hausdorff-needed-compact-closed}
+The Hausdorff condition is essential in
+\cref{lem:compact-hausdorff-closed}.  In a general topological space compact
+sets need not be closed.
+
+Throughout the present chapter we work under Zorich's standing convention that
+the topological spaces under consideration are Hausdorff unless explicitly
+stated otherwise.
+\end{observation}
+
+
+\begin{lemma}[Nested compact sets]
+\label{lem:nested-compact-sets}
+Let
+\[
+  K_1\supseteq K_2\supseteq\cdots\supseteq K_n\supseteq\cdots
+\]
+be a nested sequence of nonempty compact subsets of a Hausdorff space.  Then
+\[
+  \bigcap_{n=1}^{\infty}K_n\neq\varnothing.
+\]
+\end{lemma}
+
+\begin{proof}
+Each $K_n$ is closed by
+\cref{lem:compact-hausdorff-closed}.  Suppose, to the contrary, that
+\[
+  \bigcap_{n=1}^{\infty}K_n=\varnothing.
+\]
+Then the sets
+\[
+  G_n:=K_1\setminus K_n
+\]
+are open in the compact space $K_1$, and
+\[
+  K_1=\bigcup_{n=1}^{\infty}G_n.
+\]
+
+Since
+\[
+  K_1\supseteq K_2\supseteq\cdots,
+\]
+the complements satisfy
+\[
+  G_1\subseteq G_2\subseteq\cdots.
+\]
+Compactness of $K_1$ gives a finite subcover, and because the family is
+increasing, some single $G_m$ must already equal $K_1$.  Hence
+\[
+  K_m=K_1\setminus G_m=\varnothing,
+\]
+contrary to the hypothesis.
+\end{proof}
+
+
+\begin{lemma}[Closed subsets of compact sets]
+\label{lem:closed-subset-compact}
+Let $K$ be compact and let $F\subseteq K$ be closed in $K$.  Then $F$ is
+compact.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  F\subseteq\bigcup_{\alpha\in A}G_\alpha
+\]
+be an open covering of $F$ by sets open in $K$.  Since $F$ is closed,
+\[
+  K\setminus F
+\]
+is open in $K$.  Therefore
+\[
+  K
+  \subseteq
+  (K\setminus F)\cup
+  \bigcup_{\alpha\in A}G_\alpha
+\]
+is an open covering of $K$.
+
+Compactness gives a finite subcover.  Since $K\setminus F$ contains no point of
+$F$, the finitely many selected $G_\alpha$ already cover $F$.
+\end{proof}
+
+
+\begin{corollary}[Finite unions of compact sets]
+\label{cor:finite-union-compact}
+A finite union of compact subsets of a topological space is compact.
+\end{corollary}
+
+\begin{proof}
+If
+\[
+  K=K_1\cup\cdots\cup K_m
+\]
+and $\mathcal U$ is an open covering of $K$, then $\mathcal U$ covers each
+$K_j$.  Choose a finite subcover for each $K_j$ and take the union of these
+finitely many finite families.
+\end{proof}
+
+
+
+\subsection{Metric Compact Sets}
+\label{subsec:metric-compact-sets}
+
+The open-cover definition of compactness is topological.  In metric spaces it
+admits two additional descriptions that are especially useful in analysis:
+approximation by finitely many points and extraction of convergent
+subsequences.
+
+
+\subsubsection*{Finite $\varepsilon$-Grids}
+
+\begin{definition}[$\varepsilon$-grid]
+\label{def:epsilon-grid}
+Let $(X,d)$ be a metric space and let $\varepsilon>0$.  A set
+\[
+  E\subseteq X
+\]
+is called an \emph{$\varepsilon$-grid} for $X$ if for every $x\in X$ there
+exists $e\in E$ such that
+\[
+  d(x,e)<\varepsilon.
+\]
+
+In modern terminology, an $\varepsilon$-grid is also called an
+\emph{$\varepsilon$-net}.
+\end{definition}
+
+
+Equivalently,
+\[
+  X
+  \subseteq
+  \bigcup_{e\in E}B(e,\varepsilon).
+\]
+
+\begin{lemma}[Compact metric spaces have finite $\varepsilon$-grids]
+\label{lem:compact-finite-epsilon-grid}
+If $(K,d)$ is compact, then for every $\varepsilon>0$ there exists a finite
+$\varepsilon$-grid for $K$.
+\end{lemma}
+
+\begin{proof}
+The family
+\[
+  \{B(x,\varepsilon):x\in K\}
+\]
+is an open covering of $K$.  Compactness gives points
+\[
+  x_1,\ldots,x_m\in K
+\]
+such that
+\[
+  K
+  \subseteq
+  B(x_1,\varepsilon)\cup\cdots\cup B(x_m,\varepsilon).
+\]
+Thus
+\[
+  \{x_1,\ldots,x_m\}
+\]
+is a finite $\varepsilon$-grid.
+\end{proof}
+
+
+
+\subsubsection*{Sequential Compactness}
+
+In many arguments one does not begin with an open covering.  Instead, one has a
+sequence and wishes to extract a convergent subsequence.  In metric spaces these
+two forms of compactness are equivalent.
+
+\begin{definition}[Sequential compactness]
+\label{def:sequential-compactness}
+A metric space $K$ is called \emph{sequentially compact} if every sequence
+\[
+  (x_n)\subseteq K
+\]
+has a subsequence
+\[
+  (x_{n_k})
+\]
+that converges to a point of $K$.
+\end{definition}
+
+
+We first isolate the two ingredients used in the converse direction.
+
+\begin{lemma}[Sequential compactness gives finite grids]
+\label{lem:sequential-compact-finite-grid}
+If every sequence in a metric space $K$ has a convergent subsequence, then for
+every $\varepsilon>0$ the space $K$ has a finite $\varepsilon$-grid.
+\end{lemma}
+
+\begin{proof}
+Suppose that no finite $\varepsilon_0$-grid exists for some
+$\varepsilon_0>0$.
+
+Choose $x_1\in K$.  Since $\{x_1\}$ is not an $\varepsilon_0$-grid, choose
+$x_2\in K$ such that
+\[
+  d(x_2,x_1)\geq\varepsilon_0.
+\]
+Inductively, after choosing
+\[
+  x_1,\ldots,x_n,
+\]
+the finite set $\{x_1,\ldots,x_n\}$ is not an $\varepsilon_0$-grid, so there
+exists $x_{n+1}$ satisfying
+\[
+  d(x_{n+1},x_j)\geq\varepsilon_0,
+  \qquad
+  j=1,\ldots,n.
+\]
+
+Thus
+\[
+  d(x_m,x_n)\geq\varepsilon_0
+  \qquad
+  (m\neq n).
+\]
+No subsequence can converge, contradicting the hypothesis.
+\end{proof}
+
+
+\begin{lemma}[Nested closed sets in a sequentially compact metric space]
+\label{lem:nested-closed-sequential-compact}
+Suppose every sequence in $K$ has a subsequence converging to a point of $K$.
+If
+\[
+  F_1\supseteq F_2\supseteq\cdots
+\]
+is a nested sequence of nonempty closed subsets of $K$, then
+\[
+  \bigcap_{n=1}^{\infty}F_n\neq\varnothing.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose
+\[
+  x_n\in F_n.
+\]
+By hypothesis, some subsequence
+\[
+  x_{n_k}\to a\in K.
+\]
+
+Fix $m$.  For all sufficiently large $k$,
+\[
+  n_k\geq m,
+\]
+and hence, by nestedness,
+\[
+  x_{n_k}\in F_{n_k}\subseteq F_m.
+\]
+Since $F_m$ is closed,
+\[
+  a\in F_m.
+\]
+As $m$ was arbitrary,
+\[
+  a\in\bigcap_{m=1}^{\infty}F_m.
+\]
+\end{proof}
+
+
+\begin{theorem}[Compactness criterion in metric spaces]
+\label{thm:metric-compact-sequential}
+For a metric space $(K,d)$, the following are equivalent:
+\[
+  \boxed{
+  K\text{ is compact}
+  \quad\Longleftrightarrow\quad
+  K\text{ is sequentially compact}.
+  }
+\]
+Equivalently, $K$ is compact if and only if every sequence in $K$ has a
+subsequence converging to a point of $K$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Compactness implies sequential compactness.}
+Let
+\[
+  (x_n)\subseteq K.
+\]
+If the sequence assumes only finitely many values, one of them occurs
+infinitely often, giving a constant convergent subsequence.  We may therefore
+assume that infinitely many distinct values occur.
+
+By \cref{lem:compact-finite-epsilon-grid}, $K$ admits a finite $1$-grid.
+At least one of the corresponding closed balls of radius $1$ contains
+infinitely many terms of the sequence.  Intersecting that ball with $K$, choose
+a nonempty compact set $K_1$ containing infinitely many terms.
+
+Now cover $K_1$ by finitely many balls of radius $1/2$.  One of them contains
+infinitely many of the remaining terms.  Intersecting its closed ball with
+$K_1$, obtain a compact set
+\[
+  K_2\subseteq K_1
+\]
+containing infinitely many terms.
+
+Proceeding inductively, we obtain
+\[
+  K_1\supseteq K_2\supseteq\cdots
+\]
+such that every $K_m$ is nonempty and compact, contains infinitely many terms
+of the original sequence, and is contained in a closed ball of radius $1/m$.
+
+By \cref{lem:nested-compact-sets},
+\[
+  \bigcap_{m=1}^{\infty}K_m\neq\varnothing.
+\]
+Choose
+\[
+  a\in\bigcap_{m=1}^{\infty}K_m.
+\]
+
+Select successively indices
+\[
+  n_1<n_2<\cdots
+\]
+with
+\[
+  x_{n_m}\in K_m.
+\]
+Since both $a$ and $x_{n_m}$ belong to a ball of radius $1/m$,
+\[
+  d(x_{n_m},a)\leq\frac{2}{m}.
+\]
+Therefore
+\[
+  x_{n_m}\to a.
+\]
+
+
+\medskip
+\noindent
+\textbf{Sequential compactness implies compactness.}
+Suppose every sequence in $K$ has a convergent subsequence, but assume that an
+open covering
+\[
+  \mathcal G=\{G_\alpha\}_{\alpha\in A}
+\]
+of $K$ has no finite subcover.
+
+By \cref{lem:sequential-compact-finite-grid}, $K$ has a finite $1$-grid.
+Among the finitely many corresponding closed balls there must be one whose
+intersection with $K$ cannot be covered by finitely many members of
+$\mathcal G$; otherwise their finite subcovers together would give a finite
+subcover of $K$.  Denote this closed subset by $F_1$.
+
+The set $F_1$ is sequentially compact: any sequence in $F_1$ has a convergent
+subsequence in $K$, and closedness forces its limit to remain in $F_1$.
+Applying the same argument inside $F_1$ with radius $1/2$, obtain
+\[
+  F_2\subseteq F_1
+\]
+that cannot be finitely covered by $\mathcal G$ and is contained in a closed
+ball of radius $1/2$.
+
+Continuing, we construct
+\[
+  F_1\supseteq F_2\supseteq\cdots
+\]
+where each $F_m$ is nonempty and closed, cannot be finitely covered by
+$\mathcal G$, and is contained in a closed ball of radius $1/m$.
+
+By \cref{lem:nested-closed-sequential-compact},
+\[
+  \bigcap_{m=1}^{\infty}F_m\neq\varnothing.
+\]
+Choose
+\[
+  a\in\bigcap_{m=1}^{\infty}F_m.
+\]
+Since $\mathcal G$ covers $K$, there exists $G_{\alpha_0}\in\mathcal G$ with
+\[
+  a\in G_{\alpha_0}.
+\]
+Because $G_{\alpha_0}$ is open, choose $r>0$ such that
+\[
+  B(a,r)\cap K\subseteq G_{\alpha_0}.
+\]
+
+For sufficiently large $m$,
+\[
+  \frac{2}{m}<r.
+\]
+Since $F_m$ and $a$ lie in the same closed ball of radius $1/m$,
+\[
+  F_m\subseteq B(a,r)\subseteq G_{\alpha_0}.
+\]
+Thus $F_m$ is covered by the single member $G_{\alpha_0}$, contradicting its
+construction.
+
+Hence every open covering of $K$ has a finite subcover, and $K$ is compact.
+\end{proof}
+
+
+\begin{observation}[Two faces of compactness]
+\label{obs:two-faces-compactness}
+The preceding theorem connects two proof mechanisms that repeatedly occur in
+analysis:
+\[
+  \boxed{
+  \begin{array}{c}
+    \text{open covering}\\
+    \Downarrow\\
+    \text{finite subcover}
+  \end{array}
+  }
+  \qquad\Longleftrightarrow\qquad
+  \boxed{
+  \begin{array}{c}
+    \text{arbitrary sequence}\\
+    \Downarrow\\
+    \text{convergent subsequence}
+  \end{array}
+  }.
+\]
+
+The first formulation is topological; the second depends essentially on the
+metric structure.  In general topological spaces the two notions need not be
+equivalent.
+\end{observation}
+
+
+
+\subsubsection*{Total Boundedness}
+
+The finite-grid property deserves a name of its own.
+
+\begin{definition}[Totally bounded set]
+\label{def:totally-bounded}
+A subset $E$ of a metric space $(X,d)$ is called \emph{totally bounded} if for
+every $\varepsilon>0$ there exists a finite $\varepsilon$-grid for $E$.
+\end{definition}
+
+
+Thus
+\[
+  \text{compact}
+  \Longrightarrow
+  \text{totally bounded}
+\]
+by \cref{lem:compact-finite-epsilon-grid}.
+
+\begin{proposition}[The centers of a finite grid may be chosen inside the set]
+\label{prop:epsilon-net-centers}
+For a subset $E\subseteq X$, total boundedness is unchanged whether the centers
+of the finite $\varepsilon$-grids are required to belong to $E$ or are allowed
+to lie anywhere in $X$.
+\end{proposition}
+
+\begin{proof}
+One direction is immediate.
+
+Conversely, suppose
+\[
+  E\subseteq
+  \bigcup_{j=1}^{m}B_X(x_j,\varepsilon/2),
+  \qquad
+  x_j\in X.
+\]
+Discard every ball that does not meet $E$.  For each remaining ball choose
+\[
+  e_j\in E\cap B_X(x_j,\varepsilon/2).
+\]
+If
+\[
+  x\in E\cap B_X(x_j,\varepsilon/2),
+\]
+then
+\[
+  d(x,e_j)
+  \leq
+  d(x,x_j)+d(x_j,e_j)
+  <\varepsilon.
+\]
+Hence the finitely many points $e_j\in E$ form an $\varepsilon$-grid for $E$.
+\end{proof}
+
+
+\begin{proposition}[Total boundedness is stronger than boundedness]
+\label{prop:totally-bounded-implies-bounded}
+Every totally bounded metric space is bounded.
+\end{proposition}
+
+\begin{proof}
+Choose a finite $1$-grid
+\[
+  \{x_1,\ldots,x_m\}.
+\]
+For every $x\in X$, some $x_j$ satisfies
+\[
+  d(x,x_j)<1.
+\]
+Therefore
+\[
+  d(x,x_1)
+  \leq
+  d(x,x_j)+d(x_j,x_1)
+  <
+  1+\max_{1\leq j\leq m}d(x_j,x_1).
+\]
+Thus all points lie in a fixed ball about $x_1$.
+\end{proof}
+
+
+The converse is false.
+
+\begin{example}[A bounded space that is not totally bounded]
+\label{ex:bounded-not-totally-bounded}
+Let $X$ be an infinite set equipped with the discrete metric
+\[
+  d(x,y)
+  =
+  \begin{cases}
+    0,&x=y,\\
+    1,&x\neq y.
+  \end{cases}
+\]
+Then
+\[
+  \operatorname{diam}X=1,
+\]
+so $X$ is bounded.
+
+However, if
+\[
+  0<\varepsilon<1,
+\]
+then
+\[
+  B(x,\varepsilon)=\{x\}.
+\]
+Consequently, a finite $\varepsilon$-grid would contain only finitely many
+points and could not cover the infinite set $X$.
+
+Thus $X$ is bounded but not totally bounded.  It is also not compact, since
+the open covering
+\[
+  X=\bigcup_{x\in X}\{x\}
+\]
+has no finite subcover.
+\end{example}
+
+
+The following characterization, placed by Zorich among the exercises, is one
+of the forms of compactness used constantly in later analysis.
+
+\begin{theorem}[Compactness, completeness, and total boundedness]
+\label{thm:compact-complete-totally-bounded}
+Let $(X,d)$ be a complete metric space, meaning that every Cauchy sequence in
+$X$ converges.  A subset $E\subseteq X$ is compact if and only if
+\[
+  E\text{ is closed in }X
+  \qquad\text{and}\qquad
+  E\text{ is totally bounded}.
+\]
+
+The notion of completeness will be developed systematically in
+\cref{sec:complete-metric-spaces}.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $E$ is compact.  Since metric spaces are Hausdorff,
+\cref{lem:compact-hausdorff-closed} gives that $E$ is closed.  Moreover,
+\cref{lem:compact-finite-epsilon-grid} shows that $E$ is totally bounded.
+
+Conversely, assume that $E$ is closed and totally bounded, and let
+\[
+  (x_n)\subseteq E.
+\]
+
+A finite $1$-grid for $E$ yields finitely many balls of radius $1$, one of
+which contains infinitely many terms of the sequence.  Retain those terms.
+A finite $1/2$-grid then yields a further infinite subsequence lying in one ball
+of radius $1/2$.  Continue with radii
+\[
+  1,\frac12,\frac13,\ldots.
+\]
+
+Choosing one term diagonally from each stage produces a subsequence
+\[
+  (x_{n_k})
+\]
+such that for every sufficiently large $p,q$,
+\[
+  d(x_{n_p},x_{n_q})
+  \leq
+  \frac{2}{k}
+\]
+once $p,q\geq k$.  Hence $(x_{n_k})$ is a Cauchy sequence.
+
+Completeness of $X$ gives
+\[
+  x_{n_k}\to x\in X.
+\]
+Since $E$ is closed,
+\[
+  x\in E.
+\]
+Thus every sequence in $E$ has a subsequence converging to a point of $E$.
+By \cref{thm:metric-compact-sequential}, $E$ is compact.
+\end{proof}
+
+
+\begin{observation}[The correct replacement for ``closed and bounded'']
+\label{obs:correct-general-compactness-criterion}
+In $\mathbb{R}^n$, boundedness automatically implies total boundedness.
+Consequently the preceding theorem reduces to the familiar Heine--Borel
+criterion:
+\[
+  K\subseteq\mathbb{R}^n
+  \text{ compact}
+  \quad\Longleftrightarrow\quad
+  K\text{ closed and bounded}.
+\]
+
+In a general metric space the correct structure is instead
+\[
+  \boxed{
+  \text{compact}
+  =
+  \text{complete}
+  +
+  \text{totally bounded}.
+  }
+\]
+Ordinary boundedness alone is too weak.
+\end{observation}
+
+
+
+\subsubsection*{Relative and Local Compactness}
+
+Two further notions from Zorich's exercises are useful enough to record
+explicitly.
+
+\begin{definition}[Relatively compact set]
+\label{def:relatively-compact}
+A subset $E$ of a topological space $X$ is called \emph{relatively compact} if
+its closure
+\[
+  \overline E
+\]
+is compact.
+\end{definition}
+
+
+\begin{example}[Relative compactness in $\mathbb{R}^n$]
+\label{ex:relatively-compact-Rn}
+Every bounded subset of $\mathbb{R}^n$ is relatively compact.
+
+Indeed, if $E$ is bounded, then $\overline E$ is closed and bounded.  By the
+Heine--Borel theorem,
+\[
+  \overline E
+\]
+is compact.
+
+Thus, in finite-dimensional Euclidean space,
+\[
+  \boxed{
+  E\text{ relatively compact}
+  \quad\Longleftrightarrow\quad
+  E\text{ bounded}.
+  }
+\]
+For example, every open ball
+\[
+  B(a,r)
+\]
+is relatively compact although it is not itself compact.
+\end{example}
+
+
+\begin{definition}[Locally compact space]
+\label{def:ma:locally-compact}
+A topological space $X$ is called \emph{locally compact} if every point
+$x\in X$ has a relatively compact neighborhood.
+\end{definition}
+
+
+\begin{example}[Euclidean spaces are locally compact]
+\label{ex:euclidean-locally-compact}
+Every $\mathbb{R}^n$ is locally compact.  For any
+\[
+  x\in\mathbb{R}^n,
+\]
+the open ball
+\[
+  B(x,1)
+\]
+is a neighborhood of $x$, and its closure
+\[
+  \overline{B}(x,1)
+\]
+is compact.
+
+For $n\geq1$, the space $\mathbb{R}^n$ itself is not compact.  Thus local
+compactness is strictly weaker than compactness.
+\end{example}
+
+
+\begin{observation}[Three levels of finiteness]
+\label{obs:three-levels-compactness}
+It is useful to distinguish the following increasingly local conditions:
+\[
+  \text{compactness},
+  \qquad
+  \text{relative compactness of a subset},
+  \qquad
+  \text{local compactness of a space}.
+\]
+
+Compactness controls the whole space at once.  Relative compactness controls a
+set after adjoining its limit points.  Local compactness asks only for compact
+control in a neighborhood of each individual point.
+\end{observation}
+
+
+
+\subsection*{Selected Problem}
+
+The remaining problem gives a first example of enlarging a noncompact space in
+a canonical way.  It is a useful bridge between compactness and later topology.
+
+\begin{exercise}[One-point compactification]
+\label{ex:one-point-compactification}
+Let $X$ be a locally compact, noncompact Hausdorff space.  Show that one can
+adjoin a single point $\infty$ and construct a compact topological space
+\[
+  X^\ast:=X\cup\{\infty\}
+\]
+such that the topology induced on $X$ is its original topology.
+
+Show moreover that $X^\ast$ is Hausdorff.
+\end{exercise}
+
+\begin{solution}
+Define a family of subsets of
+\[
+  X^\ast=X\cup\{\infty\}
+\]
+as follows.
+
+A set $U\subseteq X^\ast$ is declared open if either
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    \infty\notin U
+  \]
+  and $U$ is open in $X$; or
+
+  \item
+  \[
+    \infty\in U
+  \]
+  and
+  \[
+    X^\ast\setminus U
+  \]
+  is a compact subset of $X$.
+\end{enumerate}
+
+We first verify that this defines a topology.
+
+Clearly
+\[
+  \varnothing
+  \qquad\text{and}\qquad
+  X^\ast
+\]
+are open.  Finite intersections of neighborhoods of $\infty$ are again
+neighborhoods of $\infty$, because
+\[
+  X^\ast\setminus(U_1\cap U_2)
+  =
+  (X^\ast\setminus U_1)\cup(X^\ast\setminus U_2),
+\]
+and a finite union of compact sets is compact.
+
+For arbitrary unions, suppose at least one member $U_0$ contains $\infty$.
+Then
+\[
+  X^\ast\setminus\bigcup_{\alpha}U_\alpha
+\]
+is a closed subset of the compact set
+\[
+  X^\ast\setminus U_0.
+\]
+Since $X$ is Hausdorff, compact subsets of $X$ are closed, and therefore this
+complement is compact.  Hence the union is open.  The remaining topology axioms
+are immediate from those of $X$.
+
+The induced topology on $X$ is the original one.  Every original open subset
+of $X$ is open in $X^\ast$.  Conversely, if $U$ is a neighborhood of $\infty$,
+then
+\[
+  U\cap X
+  =
+  X\setminus K
+\]
+for some compact $K\subseteq X$.  Since $X$ is Hausdorff, $K$ is closed, so
+$X\setminus K$ is open in $X$.
+
+
+\medskip
+\noindent
+We now prove compactness.  Let
+\[
+  \{U_\alpha\}_{\alpha\in A}
+\]
+be an open covering of $X^\ast$.  Choose $U_{\alpha_0}$ containing $\infty$.
+Then
+\[
+  K:=X^\ast\setminus U_{\alpha_0}
+\]
+is compact in $X$.
+
+The remaining members of the covering cover $K$, so finitely many of them cover
+$K$.  Together with $U_{\alpha_0}$ they form a finite covering of $X^\ast$.
+Thus $X^\ast$ is compact.
+
+
+\medskip
+\noindent
+Finally, we verify the Hausdorff property.  Two distinct points of $X$ can be
+separated because $X$ is Hausdorff.
+
+Let
+\[
+  x\in X.
+\]
+By local compactness there exists an open neighborhood $V$ of $x$ such that
+\[
+  \overline V
+\]
+is compact.  Then
+\[
+  W
+  :=
+  \{\infty\}\cup
+  \bigl(X\setminus\overline V\bigr)
+\]
+is an open neighborhood of $\infty$ in $X^\ast$, while $V$ is an open
+neighborhood of $x$, and
+\[
+  V\cap W=\varnothing.
+\]
+Hence $x$ and $\infty$ can be separated.
+
+Therefore $X^\ast$ is compact and Hausdorff and contains $X$ as a topological
+subspace.  It is called the \emph{one-point compactification} or
+\emph{Alexandroff compactification} of $X$.
+\end{solution}
+
+
+\begin{example}[The one-point compactification of the line]
+\label{ex:one-point-compactification-line}
+The one-point compactification
+\[
+  \mathbb{R}\cup\{\infty\}
+\]
+is homeomorphic to a circle.
+
+Intuitively, the two directions
+\[
+  x\to+\infty
+  \qquad\text{and}\qquad
+  x\to-\infty
+\]
+are joined at the single added point $\infty$.
+
+This example illustrates the role of compactification: a noncompact space can
+sometimes be embedded into a compact space by adding only its ``missing
+points at infinity.''
+\end{example}
+
+\section{Connected Topological Spaces}
+\label{sec:connected-topological-spaces}
+
+Compactness expresses a form of topological finiteness.  We now turn to a
+different global property: whether a space can be separated into two
+noninteracting pieces.
+
+The underlying idea is simple.  A connected space is one that cannot be
+decomposed into two disjoint nonempty open parts.  On the real line this
+abstract condition recovers exactly the familiar notion of an interval.
+
+
+\subsection{Connectedness}
+\label{subsec:connectedness}
+
+\begin{definition}[Clopen set]
+\label{def:clopen-set}
+Let $(X,\tau)$ be a topological space.  A subset $A\subseteq X$ is called
+\emph{clopen} if it is simultaneously open and closed in $X$.
+\end{definition}
+
+The sets
+\[
+  \varnothing
+  \qquad\text{and}\qquad
+  X
+\]
+are always clopen.  Connectedness asserts that there are no others.
+
+\begin{definition}[Connected space]
+\label{def:connected-space}
+A topological space $(X,\tau)$ is called \emph{connected} if its only clopen
+subsets are
+\[
+  \varnothing
+  \qquad\text{and}\qquad
+  X.
+\]
+\end{definition}
+
+
+The definition has several equivalent forms that are often more convenient in
+proofs.
+
+\begin{proposition}[Equivalent forms of connectedness]
+\label{prop:connected-equivalent-separation}
+For a topological space $X$, the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is connected;
+
+  \item there do not exist two nonempty disjoint open sets $U,V\subseteq X$
+  such that
+  \[
+    X=U\cup V;
+  \]
+
+  \item there do not exist two nonempty disjoint closed sets $F_1,F_2\subseteq X$
+  such that
+  \[
+    X=F_1\cup F_2.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose $A\subseteq X$ is nonempty, proper, and clopen.  Then
+\[
+  X=A\cup(X\setminus A),
+\]
+and both sets on the right are nonempty, disjoint, and open.  Thus failure of
+connectedness gives a decomposition of the type in~\textup{(ii)}.
+
+Conversely, if
+\[
+  X=U\cup V,
+  \qquad
+  U\cap V=\varnothing,
+\]
+with $U,V$ nonempty and open, then
+\[
+  X\setminus U=V
+\]
+is open.  Hence $U$ is also closed, so $U$ is a nontrivial clopen subset.
+
+The equivalence with~\textup{(iii)} follows by taking complements.
+\end{proof}
+
+
+\begin{definition}[Connected subset]
+\label{def:connected-subset}
+Let $E$ be a subset of a topological space $X$.  The set $E$ is called
+\emph{connected} if it is connected as a topological space with the topology
+induced from $X$.
+\end{definition}
+
+
+\begin{observation}[Connectedness is intrinsic]
+\label{obs:connectedness-intrinsic}
+Like compactness, connectedness depends only on the topology induced on the set
+itself.
+
+Thus if two ambient spaces induce the same topology on a set $E$, then $E$ is
+connected in one ambient space if and only if it is connected in the other.
+\end{observation}
+
+
+For subsets it is often convenient to express a separation using open sets of
+the ambient space.
+
+\begin{proposition}[Separation of a subspace]
+\label{prop:subspace-connected-separation}
+Let $E\subseteq X$.  Then $E$ is disconnected if and only if there exist open
+sets $U,V\subseteq X$ such that
+\[
+  E\cap U\neq\varnothing,
+  \qquad
+  E\cap V\neq\varnothing,
+\]
+\[
+  E\subseteq U\cup V,
+\]
+and
+\[
+  E\cap U\cap V=\varnothing.
+\]
+\end{proposition}
+
+\begin{proof}
+If $E$ is disconnected, write
+\[
+  E=A\cup B,
+\]
+where $A$ and $B$ are nonempty disjoint sets open in the subspace topology.
+Then
+\[
+  A=E\cap U,
+  \qquad
+  B=E\cap V
+\]
+for suitable open sets $U,V\subseteq X$.  Since $A\cap B=\varnothing$,
+\[
+  E\cap U\cap V=\varnothing.
+\]
+
+Conversely, if such $U$ and $V$ exist, then
+\[
+  E=(E\cap U)\cup(E\cap V)
+\]
+is a decomposition of $E$ into two disjoint nonempty sets open in the subspace
+topology.  Hence $E$ is disconnected.
+\end{proof}
+
+
+\begin{remark}[Ambient disjointness]
+\label{rem:ambient-disjointness-connected}
+The essential condition in
+\cref{prop:subspace-connected-separation} is that the two sets be disjoint
+\emph{on $E$}.  In the metric setting considered earlier, disjoint relatively
+open subsets may be represented by disjoint open subsets of the ambient metric
+space.
+
+For arbitrary topological ambient spaces, the formulation
+\[
+  E\cap U\cap V=\varnothing
+\]
+is the natural general statement.
+\end{remark}
+
+
+\begin{example}[A disconnected subset of the real line]
+\label{ex:R-with-zero-removed-disconnected}
+Let
+\[
+  E=\mathbb{R}\setminus\{0\}.
+\]
+Then
+\[
+  E_-
+  :=
+  (-\infty,0),
+  \qquad
+  E_+
+  :=
+  (0,\infty)
+\]
+are nonempty, disjoint, and open in $E$, and
+\[
+  E=E_-\cup E_+.
+\]
+Thus $E$ is disconnected.
+\end{example}
+
+
+
+\subsection{Connected Subsets of the Real Line}
+\label{subsec:connected-subsets-real-line}
+
+On $\mathbb{R}$, connectedness has a complete order-theoretic
+characterization.
+
+\begin{theorem}[Connected subsets of $\mathbb{R}$]
+\label{thm:connected-subsets-R}
+Let $E\subseteq\mathbb{R}$ be nonempty.  Then $E$ is connected if and only if
+\[
+  x,z\in E,
+  \qquad
+  x<y<z
+  \quad\Longrightarrow\quad
+  y\in E.
+\]
+Consequently, the nonempty connected subsets of $\mathbb{R}$ are precisely the
+intervals, including bounded or unbounded, open, closed, and half-open
+intervals.
+\end{theorem}
+
+\begin{proof}
+\textbf{Necessity.}
+Suppose $E$ is connected and let
+\[
+  a,b\in E,
+  \qquad
+  a<c<b.
+\]
+Assume, contrary to the desired conclusion, that
+\[
+  c\notin E.
+\]
+Set
+\[
+  A:=E\cap(-\infty,c),
+  \qquad
+  B:=E\cap(c,\infty).
+\]
+Then
+\[
+  a\in A,
+  \qquad
+  b\in B,
+\]
+so both sets are nonempty.  They are disjoint and open in the subspace $E$, and
+because $c\notin E$,
+\[
+  E=A\cup B.
+\]
+This contradicts the connectedness of $E$.  Hence every point between two
+points of $E$ also belongs to $E$.
+
+
+\medskip
+\noindent
+\textbf{Sufficiency.}
+Assume now that whenever $a,b\in E$ with $a<b$,
+\[
+  [a,b]\subseteq E.
+\]
+Suppose, to the contrary, that $E$ is disconnected.  Then
+\[
+  E=A\cup B,
+\]
+where $A$ and $B$ are nonempty disjoint clopen subsets of $E$.
+
+Choose
+\[
+  a\in A,
+  \qquad
+  b\in B.
+\]
+After interchanging the names if necessary, assume
+\[
+  a<b.
+\]
+By hypothesis,
+\[
+  [a,b]\subseteq E.
+\]
+
+Define
+\[
+  c_1
+  :=
+  \sup\bigl(A\cap[a,b]\bigr).
+\]
+Since $A$ is closed in $E$, and
+\[
+  [a,b]\subseteq E,
+\]
+the supremum belongs to $A$:
+\[
+  c_1\in A.
+\]
+
+Now define
+\[
+  c_2
+  :=
+  \inf\bigl(B\cap[c_1,b]\bigr).
+\]
+Again, since $B$ is closed in $E$,
+\[
+  c_2\in B.
+\]
+Thus
+\[
+  a\leq c_1<c_2\leq b.
+\]
+
+By the definitions of $c_1$ and $c_2$, no point of
+\[
+  (c_1,c_2)
+\]
+can belong to either $A$ or $B$.  Hence no such point belongs to $E$.
+
+But
+\[
+  c_1,c_2\in E
+\]
+and the assumed interval property gives
+\[
+  [c_1,c_2]\subseteq E,
+\]
+a contradiction.
+
+Therefore $E$ is connected.
+\end{proof}
+
+
+\begin{observation}[Order fills the gaps]
+\label{obs:connected-R-no-gaps}
+For subsets of the real line, connectedness says exactly that there are no
+gaps:
+\[
+  x,z\in E
+  \quad\Longrightarrow\quad
+  [x,z]\subseteq E
+  \qquad
+  (x<z).
+\]
+
+This characterization is special to the ordered structure of $\mathbb{R}$.
+In higher dimensions, connected sets may have extremely complicated geometry.
+\end{observation}
+
+
+
+\subsection{Basic Constructions with Connected Sets}
+\label{subsec:connected-basic-constructions}
+
+Several useful structural facts occur in Zorich's exercises.  They are used
+often enough to belong naturally to the main theory.
+
+\begin{theorem}[Union of connected sets with a common point]
+\label{thm:union-connected-common-point}
+Let $\{E_\alpha\}_{\alpha\in A}$ be a family of connected subsets of a
+topological space $X$.  If
+\[
+  \bigcap_{\alpha\in A}E_\alpha\neq\varnothing,
+\]
+then
+\[
+  E:=\bigcup_{\alpha\in A}E_\alpha
+\]
+is connected.
+\end{theorem}
+
+\begin{proof}
+Choose
+\[
+  p\in\bigcap_{\alpha\in A}E_\alpha.
+\]
+Suppose that
+\[
+  E=U\cup V
+\]
+is a separation of $E$ into disjoint nonempty relatively open sets.
+
+The point $p$ belongs to exactly one of them; assume
+\[
+  p\in U.
+\]
+For every $\alpha$, the connected set $E_\alpha$ meets $U$.  If it also met
+$V$, then
+\[
+  E_\alpha
+  =
+  (E_\alpha\cap U)
+  \cup
+  (E_\alpha\cap V)
+\]
+would be a separation of $E_\alpha$.  Therefore
+\[
+  E_\alpha\subseteq U
+\]
+for every $\alpha$.
+
+Hence
+\[
+  E\subseteq U,
+\]
+contradicting the assumption that $V$ is nonempty.  Thus $E$ is connected.
+\end{proof}
+
+
+The common-point condition cannot simply be discarded, and intersections
+behave differently from unions.
+
+\begin{example}[An intersection of connected sets may be disconnected]
+\label{ex:intersection-connected-disconnected}
+In $\mathbb{R}^2$, consider the two circles
+\[
+  C_1
+  :=
+  \{(x,y):x^2+y^2=1\},
+\]
+and
+\[
+  C_2
+  :=
+  \{(x,y):(x-1)^2+y^2=1\}.
+\]
+Each circle is connected, but
+\[
+  C_1\cap C_2
+\]
+consists of two distinct points.  A two-point subspace of $\mathbb{R}^2$ is
+disconnected.
+
+Thus an intersection of connected subsets need not be connected.
+\end{example}
+
+
+\begin{theorem}[Closure preserves connectedness]
+\label{thm:closure-connected}
+If $E$ is connected, then its closure
+\[
+  \overline E
+\]
+is connected.
+\end{theorem}
+
+\begin{proof}
+Suppose that
+\[
+  \overline E=U\cup V
+\]
+is a separation into disjoint nonempty relatively open sets.
+
+Since $E$ is connected,
+\[
+  E\subseteq U
+  \qquad\text{or}\qquad
+  E\subseteq V.
+\]
+Assume
+\[
+  E\subseteq U.
+\]
+
+Choose
+\[
+  x\in V.
+\]
+Since $V$ is open in $\overline E$, it is a neighborhood of $x$ in the
+subspace $\overline E$.  But
+\[
+  x\in\overline E
+\]
+means that every such neighborhood meets $E$.  Hence
+\[
+  V\cap E\neq\varnothing,
+\]
+contradicting $E\subseteq U$ and $U\cap V=\varnothing$.
+
+Therefore $\overline E$ is connected.
+\end{proof}
+
+
+\begin{corollary}[A useful connectedness principle]
+\label{cor:connected-union-closures}
+If connected sets $E_\alpha$ have closures with a common point, then
+\[
+  \bigcup_{\alpha}\overline{E_\alpha}
+\]
+is connected.
+\end{corollary}
+
+\begin{proof}
+Each $\overline{E_\alpha}$ is connected by
+\cref{thm:closure-connected}, and the conclusion follows from
+\cref{thm:union-connected-common-point}.
+\end{proof}
+
+
+
+\subsection{Path Connectedness}
+\label{subsec:path-connectedness}
+
+Earlier, for subsets of $\mathbb{R}^n$, we used paths to express the intuitive
+idea that one point can be continuously moved to another without leaving the
+set.  This property is stronger than topological connectedness.
+
+\begin{definition}[Path and path connectedness]
+\label{def:path-connected}
+Let $E\subseteq\mathbb{R}^n$.  A \emph{path} in $E$ from $x$ to $y$ is a
+continuous mapping
+\[
+  \gamma:[0,1]\to E
+\]
+such that
+\[
+  \gamma(0)=x,
+  \qquad
+  \gamma(1)=y.
+\]
+
+The set $E$ is called \emph{path connected} or \emph{arcwise connected} if
+every pair of points of $E$ can be joined by a path contained in $E$.
+\end{definition}
+
+
+The same definition will later be used for arbitrary topological spaces once
+continuity of mappings between such spaces has been formulated in full
+generality.
+
+\begin{theorem}[Path connectedness implies connectedness]
+\label{thm:path-connected-implies-connected}
+Every path-connected subset of $\mathbb{R}^n$ is connected.
+\end{theorem}
+
+\begin{proof}
+Suppose $E$ is path connected but disconnected.  Then
+\[
+  E=U\cup V,
+\]
+where $U$ and $V$ are nonempty, disjoint, and open in $E$.
+
+Choose
+\[
+  x\in U,
+  \qquad
+  y\in V.
+\]
+By path connectedness there exists
+\[
+  \gamma:[0,1]\to E
+\]
+with
+\[
+  \gamma(0)=x,
+  \qquad
+  \gamma(1)=y.
+\]
+
+The sets
+\[
+  \gamma^{-1}(U)
+  \qquad\text{and}\qquad
+  \gamma^{-1}(V)
+\]
+are disjoint nonempty open subsets of $[0,1]$ whose union is $[0,1]$.
+This would disconnect the interval $[0,1]$, contradicting
+\cref{thm:connected-subsets-R}.
+
+Hence $E$ is connected.
+\end{proof}
+
+
+The converse is false in dimensions greater than one; an important example
+will appear below.
+
+\begin{corollary}[Convex sets are path connected]
+\label{cor:convex-path-connected}
+Every convex subset $C\subseteq\mathbb{R}^n$ is path connected.
+\end{corollary}
+
+\begin{proof}
+Let $x,y\in C$.  By convexity,
+\[
+  (1-t)x+ty\in C
+  \qquad
+  (0\leq t\leq1).
+\]
+Thus
+\[
+  \gamma(t):=(1-t)x+ty
+\]
+is a path in $C$ joining $x$ to $y$.
+\end{proof}
+
+
+In particular, balls and convex domains in Euclidean space are path connected.
+
+A remarkable partial converse holds for open subsets of $\mathbb{R}^n$.
+
+\begin{theorem}[Connected open subsets of $\mathbb{R}^n$ are path connected]
+\label{thm:connected-open-path-connected}
+Let
+\[
+  G\subseteq\mathbb{R}^n
+\]
+be open and connected.  Then $G$ is path connected.  In fact, any two points
+of $G$ can be joined by a polygonal path contained in $G$.
+\end{theorem}
+
+\begin{proof}
+Fix
+\[
+  a\in G
+\]
+and define
+\[
+  A
+  :=
+  \left\{
+    x\in G
+    \,\middle|\,
+    \text{$a$ can be joined to $x$ by a polygonal path in $G$}
+  \right\}.
+\]
+Clearly
+\[
+  a\in A,
+\]
+so $A\neq\varnothing$.
+
+We show that $A$ is open in $G$.  Let $x\in A$.  Since $G$ is open, there
+exists $r>0$ such that
+\[
+  B(x,r)\subseteq G.
+\]
+For every $y\in B(x,r)$, the line segment $[x,y]$ lies in $B(x,r)$ because the
+ball is convex.  Appending this segment to a polygonal path from $a$ to $x$
+gives a polygonal path from $a$ to $y$.  Hence
+\[
+  B(x,r)\subseteq A.
+\]
+
+Now let
+\[
+  x\in G\setminus A.
+\]
+Again choose $r>0$ such that
+\[
+  B(x,r)\subseteq G.
+\]
+If this ball met $A$, say at $y$, then the segment $[y,x]$ would lie in the
+ball, and a polygonal path from $a$ to $y$ could be extended to one from $a$ to
+$x$.  This would imply $x\in A$, a contradiction.
+
+Therefore
+\[
+  B(x,r)\subseteq G\setminus A.
+\]
+Thus both $A$ and $G\setminus A$ are open in $G$.
+
+Since $G$ is connected and $A$ is nonempty,
+\[
+  A=G.
+\]
+Hence every point of $G$ can be joined to $a$ by a polygonal path, and therefore
+any two points of $G$ can be joined by concatenating such paths.
+\end{proof}
+
+
+\begin{observation}[Connected versus path connected]
+\label{obs:connected-versus-path}
+For subsets of $\mathbb{R}$ there is essentially no distinction:
+every interval is path connected.
+
+In higher dimensions,
+\[
+  \boxed{
+  \text{path connected}
+  \Longrightarrow
+  \text{connected},
+  }
+\]
+but the converse can fail.
+
+However, openness removes this distinction in Euclidean space:
+\[
+  G\subseteq\mathbb{R}^n
+  \text{ open}
+  \quad\Longrightarrow\quad
+  \bigl(
+    G\text{ connected}
+    \Longleftrightarrow
+    G\text{ path connected}
+  \bigr).
+\]
+\end{observation}
+
+
+
+\subsection{Local Connectedness}
+\label{subsec:local-connectedness}
+
+Connectedness is a global property.  One may also ask whether the space looks
+connected at arbitrarily small scales around each point.
+
+\begin{definition}[Locally connected space]
+\label{def:locally-connected}
+A topological space $X$ is called \emph{locally connected} if for every
+$x\in X$ and every neighborhood $U$ of $x$, there exists a connected
+neighborhood $V$ of $x$ such that
+\[
+  V\subseteq U.
+\]
+
+Equivalently, every point has a neighborhood base consisting of connected open
+sets.
+\end{definition}
+
+
+\begin{example}[Locally connected but disconnected]
+\label{ex:locally-connected-not-connected}
+The space
+\[
+  \mathbb{R}\setminus\{0\}
+\]
+is not connected, but it is locally connected.
+
+Indeed, every point has a sufficiently small open interval around it that does
+not meet $0$, and such an interval is connected.
+\end{example}
+
+
+\begin{proposition}[Open subsets of $\mathbb{R}^n$ are locally connected]
+\label{prop:open-Rn-locally-connected}
+Every open subset
+\[
+  G\subseteq\mathbb{R}^n
+\]
+is locally connected.
+\end{proposition}
+
+\begin{proof}
+Let $x\in G$ and let $U$ be a neighborhood of $x$ in $G$.  Since $U$ is open
+in the subspace topology and $G$ itself is open in $\mathbb{R}^n$, there exists
+$r>0$ such that
+\[
+  B(x,r)\subseteq U.
+\]
+The ball $B(x,r)$ is convex and therefore path connected, hence connected.
+Thus connected neighborhoods form a local base at every point.
+\end{proof}
+
+
+Local connectedness is independent of global connectedness, and even a
+connected subset of the plane may fail to be locally connected.  The following
+classical example, placed by Zorich among the exercises, simultaneously shows
+that connectedness need not imply either path connectedness or local
+connectedness.
+
+
+
+\subsection*{Selected Problems}
+
+\begin{exercise}[The topologist's sine curve]
+\label{ex:topologists-sine-curve}
+Let
+\[
+  \Gamma
+  :=
+  \left\{
+    \left(x,\sin\frac1x\right)
+    \,\middle|\,
+    x\neq0
+  \right\}
+\]
+and let
+\[
+  I
+  :=
+  \{(0,y)\in\mathbb{R}^2\mid |y|\leq1\}.
+\]
+Define
+\[
+  E:=\Gamma\cup I
+\]
+with the topology induced from $\mathbb{R}^2$.
+
+Show that
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $E$ is connected;
+  \item $E$ is not path connected;
+  \item $E$ is not locally connected.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Write
+\[
+  \Gamma_+
+  :=
+  \left\{
+    \left(x,\sin\frac1x\right)
+    \,\middle|\,
+    x>0
+  \right\},
+\]
+and
+\[
+  \Gamma_-
+  :=
+  \left\{
+    \left(x,\sin\frac1x\right)
+    \,\middle|\,
+    x<0
+  \right\}.
+\]
+
+\medskip
+\noindent
+\textbf{(a) Connectedness.}
+Each of $\Gamma_+$ and $\Gamma_-$ is path connected.  Indeed, two points on
+the same branch correspond to two values $x_1,x_2$ of the same sign, and the
+continuous parametrization
+\[
+  t
+  \longmapsto
+  \left(
+    (1-t)x_1+tx_2,
+    \sin\frac{1}{(1-t)x_1+tx_2}
+  \right)
+\]
+joins them without crossing $x=0$.
+
+Hence $\Gamma_+$ and $\Gamma_-$ are connected.
+
+We claim that
+\[
+  \overline{\Gamma_+}
+  =
+  \Gamma_+\cup I.
+\]
+Indeed, if $y\in[-1,1]$, choose $\theta\in\mathbb{R}$ such that
+\[
+  \sin\theta=y.
+\]
+For sufficiently large $n$,
+\[
+  x_n
+  :=
+  \frac{1}{\theta+2\pi n}>0,
+\]
+and
+\[
+  \left(
+    x_n,\sin\frac1{x_n}
+  \right)
+  =
+  (x_n,y)
+  \longrightarrow
+  (0,y).
+\]
+Thus
+\[
+  I\subseteq\overline{\Gamma_+}.
+\]
+The reverse inclusion at $x=0$ follows from
+\[
+  -1\leq\sin\frac1x\leq1.
+\]
+Hence the claimed equality holds.  Similarly,
+\[
+  \overline{\Gamma_-}
+  =
+  \Gamma_-\cup I.
+\]
+
+By \cref{thm:closure-connected}, both closures are connected, and they have the
+common subset $I$.  Therefore
+\[
+  E
+  =
+  \overline{\Gamma_+}
+  \cup
+  \overline{\Gamma_-}
+\]
+is connected by
+\cref{thm:union-connected-common-point}.
+
+
+\medskip
+\noindent
+\textbf{(b) Failure of path connectedness.}
+Consider
+\[
+  p=(0,0)\in I
+\]
+and any point
+\[
+  q\in\Gamma_+.
+\]
+Suppose there were a path
+\[
+  \gamma:[0,1]\to E
+\]
+with
+\[
+  \gamma(0)=p,
+  \qquad
+  \gamma(1)=q.
+\]
+Write
+\[
+  \gamma(t)=(x(t),y(t)).
+\]
+
+The set
+\[
+  Z:=\{t\in[0,1]\mid x(t)=0\}
+\]
+is closed and nonempty.  Since $x(1)>0$, it does not contain $1$.  Let
+\[
+  t_0:=\max Z<1.
+\]
+For $t>t_0$, one has $x(t)\neq0$.  Since $x(1)>0$ and a continuous function
+cannot change sign without vanishing,
+\[
+  x(t)>0
+  \qquad
+  (t_0<t\leq1).
+\]
+Moreover,
+\[
+  x(t)\to0
+  \qquad
+  \text{as }t\downarrow t_0.
+\]
+
+Choose a sequence
+\[
+  t_j\downarrow t_0.
+\]
+Since
+\[
+  x([t_0,t_j])
+\]
+is an interval containing $0$ and $x(t_j)>0$, it contains every number between
+them.
+
+For each $j$, choose $k_j$ sufficiently large that
+\[
+  u_j
+  :=
+  \frac{1}{\frac{\pi}{2}+2\pi k_j}
+  <
+  x(t_j)
+\]
+and
+\[
+  v_j
+  :=
+  \frac{1}{\frac{3\pi}{2}+2\pi k_j}
+  <
+  x(t_j).
+\]
+There therefore exist
+\[
+  s_j,r_j\in[t_0,t_j]
+\]
+such that
+\[
+  x(s_j)=u_j,
+  \qquad
+  x(r_j)=v_j.
+\]
+Since $s_j,r_j\to t_0$,
+continuity of $y$ at $t_0$ would require
+\[
+  y(s_j)\to y(t_0),
+  \qquad
+  y(r_j)\to y(t_0).
+\]
+But
+\[
+  y(s_j)
+  =
+  \sin\left(\frac{\pi}{2}+2\pi k_j\right)
+  =1,
+\]
+whereas
+\[
+  y(r_j)
+  =
+  \sin\left(\frac{3\pi}{2}+2\pi k_j\right)
+  =-1.
+\]
+This is impossible.
+
+Thus no path joins $p$ to $q$, and $E$ is not path connected.
+
+
+\medskip
+\noindent
+\textbf{(c) Failure of local connectedness.}
+Again take
+\[
+  p=(0,0).
+\]
+Consider the relative neighborhood
+\[
+  U
+  :=
+  E\cap
+  \left\{
+    (x,y)\in\mathbb{R}^2
+    \,\middle|\,
+    |x|<1,\ |y|<\frac12
+  \right\}.
+\]
+
+Suppose there were a connected neighborhood $V$ of $p$ satisfying
+\[
+  V\subseteq U.
+\]
+Since $V$ is a neighborhood of $p$ in the metric subspace $E$, there exists
+$\delta>0$ such that
+\[
+  E\cap B(p,\delta)\subseteq V.
+\]
+
+Choose $m$ sufficiently large that
+\[
+  x_0:=\frac{1}{m\pi}<\delta.
+\]
+Then
+\[
+  q:=(x_0,0)
+  =
+  \left(
+    \frac1{m\pi},
+    \sin(m\pi)
+  \right)
+  \in V.
+\]
+
+Consider the first-coordinate projection of $V$,
+\[
+  P
+  :=
+  \{x\in\mathbb{R}\mid (x,y)\in V
+  \text{ for some }y\}.
+\]
+Since $V$ is connected, $P$ is a connected subset of $\mathbb{R}$; otherwise
+a separation of $P$ by two open subsets of $\mathbb{R}$ would pull back under
+the first-coordinate projection to a separation of $V$.
+
+Since
+\[
+  0,x_0\in P,
+\]
+\cref{thm:connected-subsets-R} gives
+\[
+  [0,x_0]\subseteq P.
+\]
+
+Choose $k$ sufficiently large that
+\[
+  x_\ast
+  :=
+  \frac{1}{\frac{\pi}{2}+2\pi k}
+  \in(0,x_0).
+\]
+The only point of $E$ with first coordinate $x_\ast$ is
+\[
+  \left(x_\ast,1\right).
+\]
+But this point does not belong to $U$, since
+\[
+  1>\frac12.
+\]
+Hence it cannot belong to $V$, contradicting
+\[
+  x_\ast\in P.
+\]
+
+Therefore the neighborhood $U$ contains no connected neighborhood of $p$.
+Thus $E$ is not locally connected.
+\end{solution}
+
+
+\begin{exercise}[Connectedness of $GL(n,\mathbb{R})$]
+\label{ex:GLn-connectedness}
+Regard
+\[
+  GL(n,\mathbb{R})
+\]
+as the open subset
+\[
+  \{A\in\mathbb{R}^{n^2}\mid \det A\neq0\}
+\]
+of the Euclidean space of real $n\times n$ matrices.
+
+Determine whether $GL(n,\mathbb{R})$ is connected.
+\end{exercise}
+
+\begin{solution}
+Consider
+\[
+  G_+
+  :=
+  \{A\in GL(n,\mathbb{R})\mid \det A>0\},
+\]
+and
+\[
+  G_-
+  :=
+  \{A\in GL(n,\mathbb{R})\mid \det A<0\}.
+\]
+Since the determinant is a polynomial in the matrix entries, it is continuous.
+Therefore
+\[
+  G_+
+  =
+  \det^{-1}\bigl((0,\infty)\bigr),
+\]
+and
+\[
+  G_-
+  =
+  \det^{-1}\bigl((-\infty,0)\bigr)
+\]
+are open in $GL(n,\mathbb{R})$.
+
+They are disjoint and
+\[
+  GL(n,\mathbb{R})=G_+\cup G_-.
+\]
+Both are nonempty, since
+\[
+  I_n\in G_+,
+\]
+while
+\[
+  \operatorname{diag}(-1,1,\ldots,1)\in G_-.
+\]
+
+Hence $GL(n,\mathbb{R})$ is disconnected:
+\[
+  \boxed{
+    GL(n,\mathbb{R})
+    \text{ is not connected}.
+  }
+\]
+\end{solution}
+
+\section{Complete Metric Spaces}
+\label{sec:complete-metric-spaces}
+
+Compactness controls sequences by guaranteeing convergent subsequences.
+Completeness addresses a different question: when a sequence is internally
+forced to converge by the metric itself, does its limit actually belong to the
+space?
+
+This distinction becomes essential in function spaces.  A sequence of functions
+may become arbitrarily close to itself without converging to an admissible
+function.  Complete metric spaces are precisely those in which this defect does
+not occur.
+
+
+\subsection{Basic Definitions and Examples}
+\label{subsec:complete-basic-definitions}
+
+\begin{definition}[Cauchy sequence]
+\label{def:cauchy-sequence-metric}
+Let $(X,d)$ be a metric space.  A sequence
+\[
+  (x_n)_{n\in\mathbb N}
+\]
+is called a \emph{Cauchy sequence} if for every $\varepsilon>0$ there exists
+$N\in\mathbb N$ such that
+\[
+  m,n\geq N
+  \quad\Longrightarrow\quad
+  d(x_m,x_n)<\varepsilon.
+\]
+\end{definition}
+
+
+\begin{definition}[Convergence in a metric space]
+\label{def:metric-sequence-convergence}
+A sequence $(x_n)$ in $(X,d)$ converges to $a\in X$ if
+\[
+  d(x_n,a)\longrightarrow0.
+\]
+In this case we write
+\[
+  x_n\to a.
+\]
+\end{definition}
+
+
+\begin{proposition}[Every convergent sequence is Cauchy]
+\label{prop:convergent-implies-cauchy}
+Every convergent sequence in a metric space is a Cauchy sequence.
+\end{proposition}
+
+\begin{proof}
+Suppose
+\[
+  x_n\to a.
+\]
+Given $\varepsilon>0$, choose $N$ such that
+\[
+  d(x_n,a)<\frac{\varepsilon}{2}
+  \qquad
+  (n\geq N).
+\]
+Then for $m,n\geq N$,
+\[
+  d(x_m,x_n)
+  \leq
+  d(x_m,a)+d(a,x_n)
+  <
+  \varepsilon.
+\]
+\end{proof}
+
+
+The converse is not valid in an arbitrary metric space.  Completeness is exactly
+the condition under which it becomes valid.
+
+\begin{definition}[Complete metric space]
+\label{def:complete-metric-space}
+A metric space $(X,d)$ is called \emph{complete} if every Cauchy sequence in
+$X$ converges to a point of $X$.
+\end{definition}
+
+
+\begin{observation}[The Cauchy criterion as a property of the space]
+\label{obs:cauchy-criterion-completeness}
+Since every convergent sequence is Cauchy,
+\cref{def:complete-metric-space} may be read as saying that the Cauchy
+criterion is sufficient for convergence inside the space:
+\[
+  \boxed{
+  X\text{ complete}
+  \quad\Longleftrightarrow\quad
+  \text{Cauchy in }X
+  \Longrightarrow
+  \text{convergent in }X.
+  }
+\]
+
+Thus completeness is not merely a property of individual sequences; it is a
+statement that the space contains all limits that its metric predicts.
+\end{observation}
+
+
+\begin{example}[The real line]
+\label{ex:R-complete}
+The real line $\mathbb R$ with its usual metric
+\[
+  d(x,y)=|x-y|
+\]
+is complete.  This is precisely the Cauchy convergence criterion for numerical
+sequences established earlier.
+\end{example}
+
+
+\begin{example}[Removing a limit point destroys completeness]
+\label{ex:R-minus-zero-incomplete}
+The subspace
+\[
+  \mathbb R\setminus\{0\}
+\]
+with the metric induced from $\mathbb R$ is not complete.
+
+Indeed,
+\[
+  x_n:=\frac1n
+\]
+is a Cauchy sequence in $\mathbb R\setminus\{0\}$, but its only possible limit
+in $\mathbb R$ is $0$, which does not belong to the subspace.
+\end{example}
+
+
+This example illustrates an important distinction: completeness, unlike
+compactness, is not determined by the topology alone.  It depends on the metric.
+
+\begin{proposition}[Closed subspaces of complete spaces]
+\label{prop:closed-subspace-complete}
+Let $(X,d)$ be complete and let $F\subseteq X$ be closed.  Then $F$, equipped
+with the induced metric, is complete.
+\end{proposition}
+
+\begin{proof}
+Let $(x_n)$ be a Cauchy sequence in $F$.  It is also Cauchy in $X$, so
+completeness of $X$ gives
+\[
+  x_n\to x
+\]
+for some $x\in X$.
+
+Since $F$ is closed and every $x_n$ belongs to $F$,
+\[
+  x\in F.
+\]
+Thus every Cauchy sequence in $F$ converges in $F$.
+\end{proof}
+
+
+\begin{proposition}[Complete subspaces are closed]
+\label{prop:complete-subspace-closed}
+Let $Y$ be a complete metric subspace of a metric space $X$.  Then $Y$ is
+closed in $X$.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  x\in\overline Y.
+\]
+For each $n\in\mathbb N$, choose
+\[
+  y_n\in Y
+\]
+such that
+\[
+  d(x,y_n)<\frac1n.
+\]
+Then
+\[
+  y_n\to x
+\]
+in $X$, so $(y_n)$ is Cauchy.
+
+Since $Y$ is complete, there exists $y\in Y$ such that
+\[
+  y_n\to y.
+\]
+Limits in metric spaces are unique, hence
+\[
+  x=y\in Y.
+\]
+Thus
+\[
+  \overline Y=Y.
+\]
+\end{proof}
+
+
+\begin{corollary}[Closed balls in complete spaces]
+\label{cor:closed-balls-complete}
+If $(X,d)$ is complete, then every closed ball
+\[
+  \overline B(a,r)
+\]
+is complete with the induced metric.
+\end{corollary}
+
+\begin{proof}
+Closed balls are closed subsets of $X$, so the conclusion follows from
+\cref{prop:closed-subspace-complete}.
+\end{proof}
+
+
+\begin{example}[Finite-dimensional Euclidean spaces]
+\label{ex:Rn-complete}
+The Euclidean space $\mathbb R^n$, equipped with any of its standard metrics
+$d_p$, $1\leq p\leq\infty$, is complete.
+
+For example, suppose
+\[
+  x^{(k)}
+  =
+  \bigl(x_1^{(k)},\ldots,x_n^{(k)}\bigr)
+\]
+is Cauchy in the Euclidean metric.  Then for each coordinate $j$,
+\[
+  \left|x_j^{(k)}-x_j^{(\ell)}\right|
+  \leq
+  d_2\bigl(x^{(k)},x^{(\ell)}\bigr),
+\]
+so each coordinate sequence is Cauchy in $\mathbb R$.  Hence
+\[
+  x_j^{(k)}\to x_j
+\]
+for some $x_j\in\mathbb R$.
+
+Setting
+\[
+  x=(x_1,\ldots,x_n),
+\]
+we obtain
+\[
+  x^{(k)}\to x.
+\]
+The equivalence of the standard finite-dimensional metrics gives the same
+conclusion for every $d_p$.
+\end{example}
+
+
+
+\subsubsection*{Completeness of the Uniform Function Space}
+
+One of the most important examples is the space of continuous functions
+equipped with the uniform metric.
+
+\begin{theorem}[Completeness of $C[a,b]$ in the uniform metric]
+\label{thm:C-ab-uniform-complete}
+Let
+\[
+  C[a,b]
+\]
+be the space of continuous real-valued functions on $[a,b]$ with
+\[
+  d_\infty(f,g)
+  :=
+  \max_{x\in[a,b]}|f(x)-g(x)|.
+\]
+Then
+\[
+  \bigl(C[a,b],d_\infty\bigr)
+\]
+is complete.
+\end{theorem}
+
+\begin{proof}
+Let $(f_n)$ be a Cauchy sequence in the uniform metric.  Thus, for every
+$\varepsilon>0$, there exists $N$ such that
+\[
+  m,n\geq N
+  \quad\Longrightarrow\quad
+  |f_m(x)-f_n(x)|<\varepsilon
+\]
+for every $x\in[a,b]$.
+
+Fix $x\in[a,b]$.  Then the numerical sequence
+\[
+  (f_n(x))
+\]
+is Cauchy in $\mathbb R$, and hence converges.  Define
+\[
+  f(x)
+  :=
+  \lim_{n\to\infty}f_n(x).
+\]
+
+Now fix $\varepsilon>0$ and choose $N$ so that
+\[
+  m,n\geq N
+  \quad\Longrightarrow\quad
+  |f_m(x)-f_n(x)|<\varepsilon
+\]
+for every $x\in[a,b]$.
+Keeping $n\geq N$ fixed and letting $m\to\infty$ gives
+\[
+  |f(x)-f_n(x)|
+  \leq\varepsilon
+  \qquad
+  \text{for every }x\in[a,b].
+\]
+Hence
+\[
+  d_\infty(f_n,f)\leq\varepsilon
+  \qquad
+  (n\geq N).
+\]
+Thus
+\[
+  f_n\to f
+\]
+uniformly.
+
+It remains only to verify that $f$ is continuous.  Fix $x_0\in[a,b]$ and let
+$\varepsilon>0$.  Choose $n$ so large that
+\[
+  d_\infty(f_n,f)<\frac{\varepsilon}{3}.
+\]
+Since $f_n$ is continuous at $x_0$, there exists $\delta>0$ such that
+\[
+  |x-x_0|<\delta
+  \quad\Longrightarrow\quad
+  |f_n(x)-f_n(x_0)|<\frac{\varepsilon}{3}.
+\]
+Therefore
+\begin{align*}
+  |f(x)-f(x_0)|
+  &\leq
+  |f(x)-f_n(x)|
+  +
+  |f_n(x)-f_n(x_0)|
+  +
+  |f_n(x_0)-f(x_0)|\\
+  &<
+  \varepsilon.
+\end{align*}
+Hence $f$ is continuous at $x_0$.  Since $x_0$ was arbitrary,
+\[
+  f\in C[a,b].
+\]
+Therefore $C[a,b]$ is complete.
+\end{proof}
+
+
+\begin{observation}[Uniform convergence preserves continuity]
+\label{obs:uniform-limit-continuous}
+The proof contains a theorem of independent importance:
+\[
+  \boxed{
+  \text{a uniform limit of continuous functions is continuous}.
+  }
+\]
+
+Completeness of $C[a,b]$ is precisely the statement that the uniform metric is
+strong enough to preserve the defining property of the space under Cauchy
+limits.
+\end{observation}
+
+
+
+\subsubsection*{The Metric Determines Completeness}
+
+The same set of continuous functions becomes incomplete if its metric is
+changed.
+
+\begin{example}[The integral metric on $C[-1,1]$ is incomplete]
+\label{ex:C-integral-incomplete}
+Equip $C[-1,1]$ with
+\[
+  d_1(f,g)
+  :=
+  \int_{-1}^{1}|f(x)-g(x)|\,dx.
+\]
+Define
+\[
+  f_n(x)
+  :=
+  \begin{cases}
+    -1,
+      &-1\leq x\leq-\dfrac1n,\\[1ex]
+    nx,
+      &-\dfrac1n<x<\dfrac1n,\\[1ex]
+    1,
+      &\dfrac1n\leq x\leq1.
+  \end{cases}
+\]
+Each $f_n$ is continuous.
+
+For large $m,n$, the functions $f_m$ and $f_n$ differ only substantially in a
+small neighborhood of the origin.  More precisely,
+\[
+  |f_m-f_n|\leq2
+\]
+and, if $m\geq n$, they agree outside
+\[
+  \left[-\frac1n,\frac1n\right].
+\]
+Thus
+\[
+  d_1(f_m,f_n)
+  \leq
+  \frac{4}{n}
+  \longrightarrow0,
+\]
+so $(f_n)$ is Cauchy.
+
+Pointwise away from $0$, however,
+\[
+  f_n(x)\longrightarrow
+  \begin{cases}
+    -1,&x<0,\\
+    1,&x>0.
+  \end{cases}
+\]
+If a continuous function $f$ were a $d_1$-limit of $(f_n)$, then $f$ would
+have to agree almost everywhere with this step function.  Continuity would then
+force
+\[
+  f(x)=-1
+  \quad(x<0),
+  \qquad
+  f(x)=1
+  \quad(x>0),
+\]
+which is impossible at $x=0$.
+
+Hence
+\[
+  \bigl(C[-1,1],d_1\bigr)
+\]
+is not complete.
+\end{example}
+
+
+\begin{observation}[Completeness is not topological]
+\label{obs:completeness-not-topological}
+The set $C[a,b]$ is complete in the uniform metric but incomplete in the
+integral metric.
+
+Thus completeness is a genuinely \emph{metric} property.  Two metrics may be
+defined on the same underlying set and lead to very different completeness
+behavior.
+\end{observation}
+
+
+Zorich gives an even stronger example: enlarging the space from continuous
+functions to all Riemann-integrable functions still does not repair the defect
+of the integral metric.
+
+\begin{example}[Riemann-integrable functions remain incomplete]
+\label{ex:riemann-integrable-incomplete}
+Consider Riemann-integrable functions on $[0,1]$, identified when they differ
+only on a set of measure zero, and equip the resulting space with
+\[
+  d_1(f,g)
+  :=
+  \int_0^1|f-g|.
+\]
+
+Choose
+\[
+  0<\Delta<\frac13.
+\]
+Construct a Cantor-type set $K\subseteq[0,1]$ by removing a middle interval of
+length $\Delta$, then from the two remaining intervals middle intervals of total
+length
+\[
+  \frac{2\Delta}{3},
+\]
+then total length
+\[
+  \frac{4\Delta}{3^2},
+\]
+and so on.
+
+The total length removed is
+\[
+  \Delta
+  \sum_{n=0}^{\infty}
+  \left(\frac23\right)^n
+  =
+  3\Delta<1.
+\]
+Hence the remaining compact set $K$ has positive measure.
+
+Let $f_n$ equal $1$ except on the intervals removed during the first $n$ stages,
+where it equals $0$.  Each $f_n$ is Riemann integrable, and $(f_n)$ is Cauchy
+in the integral metric.
+
+Its natural limiting object is the characteristic function
+\[
+  \chi_K.
+\]
+Since $K$ has empty interior and positive measure, $\chi_K$ is discontinuous at
+every point of $K$.  By the Lebesgue criterion for Riemann integrability,
+$\chi_K$ is not Riemann integrable.
+
+Consequently the space of Riemann-integrable functions is not complete in the
+integral metric.
+\end{example}
+
+
+\begin{remark}[Where the missing limits live]
+\label{rem:riemann-completion-lebesgue}
+The defect in the preceding example is repaired by enlarging the space of
+Riemann-integrable functions.  Zorich points out that its completion in the
+natural integral metric leads to the space of Lebesgue-integrable functions.
+
+This is one of the first indications that completion is not merely an abstract
+construction: new analytic objects often arise because a familiar class of
+objects fails to contain its own Cauchy limits.
+\end{remark}
+
+
+
+\subsection{The Completion of a Metric Space}
+\label{subsec:completion-metric-space}
+
+The preceding examples suggest a natural question.
+
+Suppose a metric space $X$ is incomplete.  Can one enlarge it by adjoining
+precisely the missing limits, just as the rational numbers are enlarged to the
+real numbers?
+
+The model example is
+\[
+  \mathbb Q\subseteq\mathbb R.
+\]
+
+\begin{example}[From $\mathbb Q$ to $\mathbb R$]
+\label{ex:Q-completion-R}
+Equip $\mathbb Q$ with the metric inherited from $\mathbb R$.  A sequence of
+rational approximations to $\sqrt2$ is Cauchy in $\mathbb Q$ but has no limit
+there.
+
+The space $\mathbb R$ contains the missing limit and is complete.  Moreover,
+\[
+  \overline{\mathbb Q}=\mathbb R.
+\]
+Thus $\mathbb R$ is naturally regarded as the completion of $\mathbb Q$.
+\end{example}
+
+
+It is not enough merely to embed $X$ into some complete space.  For example,
+$\mathbb Q$ also embeds into $\mathbb R^2$, but $\mathbb R^2$ contains far more
+points than are required to fill the missing limits of $\mathbb Q$.
+
+This motivates density.
+
+\begin{definition}[Completion]
+\label{def:metric-completion}
+Let $(X,d_X)$ be a metric space.  A complete metric space $(Y,d_Y)$ is called
+a \emph{completion} of $X$ if $Y$ contains a dense subspace isometric to $X$.
+
+Equivalently, there exists an isometric embedding
+\[
+  \iota:X\to Y
+\]
+such that
+\[
+  \overline{\iota(X)}=Y.
+\]
+\end{definition}
+
+
+Before proving that every metric space has a completion, we must clarify the
+sense in which the completion is unique.
+
+\begin{definition}[Isometry]
+\label{def:isometry-metric-spaces}
+Let $(X_1,d_1)$ and $(X_2,d_2)$ be metric spaces.  A bijection
+\[
+  F:X_1\to X_2
+\]
+is called an \emph{isometry} if
+\[
+  d_2(F(x),F(y))
+  =
+  d_1(x,y)
+\]
+for all $x,y\in X_1$.
+
+Two metric spaces are \emph{isometric} if there exists an isometry between
+them.
+\end{definition}
+
+
+\begin{observation}[Metric spaces up to isometry]
+\label{obs:metric-spaces-up-to-isometry}
+Isometry is the natural equivalence relation in metric geometry.  It preserves
+all distances and therefore all properties expressible purely in terms of the
+metric.
+
+For example, two congruent figures in the Euclidean plane are isometric even
+though they occupy different positions.
+\end{observation}
+
+
+The following elementary estimate is the key to both uniqueness and existence
+of completions.
+
+\begin{lemma}[Continuity estimate for the distance]
+\label{lem:distance-four-point}
+For any four points $a,b,u,v$ in a metric space,
+\[
+  \boxed{
+  |d(a,b)-d(u,v)|
+  \leq
+  d(a,u)+d(b,v).
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+The triangle inequality gives
+\[
+  d(a,b)
+  \leq
+  d(a,u)+d(u,v)+d(v,b),
+\]
+so
+\[
+  d(a,b)-d(u,v)
+  \leq
+  d(a,u)+d(b,v).
+\]
+Interchanging $(a,b)$ and $(u,v)$ gives
+\[
+  d(u,v)-d(a,b)
+  \leq
+  d(a,u)+d(b,v).
+\]
+Combining the two inequalities yields the result.
+\end{proof}
+
+
+\begin{corollary}[Distance passes to limits]
+\label{cor:distance-passes-limits}
+If
+\[
+  x_n\to x,
+  \qquad
+  y_n\to y,
+\]
+then
+\[
+  d(x_n,y_n)\to d(x,y).
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:distance-four-point},
+\[
+  |d(x_n,y_n)-d(x,y)|
+  \leq
+  d(x_n,x)+d(y_n,y)
+  \longrightarrow0.
+\]
+\end{proof}
+
+
+
+\subsubsection*{Uniqueness of the Completion}
+
+\begin{theorem}[Uniqueness of completion]
+\label{thm:completion-unique}
+Any two completions of the same metric space are isometric.
+
+More precisely, suppose $X$ is identified isometrically with dense subspaces of
+complete metric spaces $Y_1$ and $Y_2$.  Then there exists an isometry
+\[
+  F:Y_1\to Y_2
+\]
+whose restriction to $X$ is the identity.
+\end{theorem}
+
+\begin{proof}
+For
+\[
+  x\in X,
+\]
+set
+\[
+  F(x):=x.
+\]
+
+Now let
+\[
+  y\in Y_1.
+\]
+Since $X$ is dense in $Y_1$, choose a sequence
+\[
+  x_n\in X
+\]
+such that
+\[
+  x_n\to y
+\]
+in $Y_1$.
+
+Then $(x_n)$ is Cauchy in $Y_1$.  Because the two metrics agree on the common
+copy of $X$, it is also Cauchy in $Y_2$.  Completeness of $Y_2$ therefore gives
+a limit
+\[
+  z\in Y_2.
+\]
+Define
+\[
+  F(y):=z.
+\]
+
+We first show that this does not depend on the approximating sequence.  Suppose
+also
+\[
+  x_n'\to y
+\]
+in $Y_1$.  Then
+\[
+  d_1(x_n,x_n')
+  \leq
+  d_1(x_n,y)+d_1(y,x_n')
+  \longrightarrow0.
+\]
+Since the metrics agree on $X$,
+\[
+  d_2(x_n,x_n')\to0.
+\]
+Thus the two sequences have the same limit in $Y_2$.
+
+Now let
+\[
+  y,y'\in Y_1
+\]
+and choose
+\[
+  x_n\to y,
+  \qquad
+  x_n'\to y'
+\]
+with $x_n,x_n'\in X$.  By
+\cref{cor:distance-passes-limits},
+\[
+  d_1(y,y')
+  =
+  \lim_{n\to\infty}d_1(x_n,x_n'),
+\]
+while
+\[
+  d_2(F(y),F(y'))
+  =
+  \lim_{n\to\infty}d_2(x_n,x_n').
+\]
+The distances on $X$ are equal, hence
+\[
+  d_2(F(y),F(y'))
+  =
+  d_1(y,y').
+\]
+Thus $F$ preserves distances and is injective.
+
+Finally, every $z\in Y_2$ is the limit of a sequence from the dense subspace
+$X$.  The same sequence converges in $Y_1$ to some point whose image under $F$
+is $z$.  Hence $F$ is surjective.
+
+Therefore $F$ is an isometry.
+\end{proof}
+
+
+\begin{observation}[What ``the completion'' means]
+\label{obs:the-completion-unique-isometry}
+A completion is not literally unique as a set: one may rename all its points.
+What is unique is its metric structure.
+
+Thus the phrase
+\[
+  \text{``the completion of }X\text{''}
+\]
+means uniqueness \emph{up to isometry}.
+\end{observation}
+
+
+
+\subsubsection*{Existence of the Completion}
+
+We now construct a completion of an arbitrary metric space directly from its
+Cauchy sequences.
+
+\begin{definition}[Equivalent Cauchy sequences]
+\label{def:equivalent-cauchy-sequences}
+Let $(X,d)$ be a metric space.  Two Cauchy sequences $(x_n)$ and $(y_n)$ in
+$X$ are called \emph{equivalent} if
+\[
+  d(x_n,y_n)\longrightarrow0.
+\]
+We write
+\[
+  (x_n)\sim(y_n).
+\]
+\end{definition}
+
+
+\begin{proposition}[Equivalence of Cauchy sequences]
+\label{prop:cauchy-equivalence-relation-ch9}
+The relation $\sim$ in
+\cref{def:equivalent-cauchy-sequences}
+is an equivalence relation.
+\end{proposition}
+
+\begin{proof}
+Reflexivity and symmetry are immediate.
+
+If
+\[
+  (x_n)\sim(y_n)
+  \qquad\text{and}\qquad
+  (y_n)\sim(z_n),
+\]
+then
+\[
+  d(x_n,z_n)
+  \leq
+  d(x_n,y_n)+d(y_n,z_n)
+  \longrightarrow0.
+\]
+Thus
+\[
+  (x_n)\sim(z_n),
+\]
+and the relation is transitive.
+\end{proof}
+
+
+Let
+\[
+  \widehat X
+\]
+denote the set of equivalence classes of Cauchy sequences in $X$.  We write
+\[
+  [(x_n)]
+\]
+for the equivalence class of $(x_n)$.
+
+The intended distance between two new points is the limiting distance between
+their representatives.
+
+\begin{lemma}[Distance between Cauchy sequences has a limit]
+\label{lem:distance-cauchy-sequences-limit}
+If $(x_n)$ and $(y_n)$ are Cauchy sequences in $X$, then the numerical sequence
+\[
+  d(x_n,y_n)
+\]
+converges in $\mathbb R$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:distance-four-point},
+\[
+  |d(x_n,y_n)-d(x_m,y_m)|
+  \leq
+  d(x_n,x_m)+d(y_n,y_m).
+\]
+The right-hand side tends to zero as $m,n\to\infty$.  Thus
+\[
+  \bigl(d(x_n,y_n)\bigr)
+\]
+is a Cauchy sequence in $\mathbb R$ and therefore converges.
+\end{proof}
+
+
+\begin{definition}[Metric on the completion]
+\label{def:completion-metric-cauchy}
+For
+\[
+  \xi=[(x_n)],
+  \qquad
+  \eta=[(y_n)]
+\]
+in $\widehat X$, define
+\[
+  \widehat d(\xi,\eta)
+  :=
+  \lim_{n\to\infty}d(x_n,y_n).
+\]
+\end{definition}
+
+
+\begin{proposition}[The completion metric is well defined]
+\label{prop:completion-metric-well-defined}
+The quantity in
+\cref{def:completion-metric-cauchy}
+is independent of the chosen representatives and defines a metric on
+$\widehat X$.
+\end{proposition}
+
+\begin{proof}
+Suppose
+\[
+  (x_n)\sim(x_n'),
+  \qquad
+  (y_n)\sim(y_n').
+\]
+By \cref{lem:distance-four-point},
+\[
+  |d(x_n,y_n)-d(x_n',y_n')|
+  \leq
+  d(x_n,x_n')+d(y_n,y_n')
+  \longrightarrow0.
+\]
+Hence the limit is independent of representatives.
+
+Nonnegativity and symmetry follow immediately from the corresponding
+properties of $d$.
+
+If
+\[
+  \widehat d([(x_n)],[(y_n)])=0,
+\]
+then
+\[
+  d(x_n,y_n)\to0,
+\]
+so
+\[
+  (x_n)\sim(y_n),
+\]
+and the two equivalence classes are equal.
+
+Finally,
+\[
+  d(x_n,z_n)
+  \leq
+  d(x_n,y_n)+d(y_n,z_n).
+\]
+Passing to the limit gives
+\[
+  \widehat d(\xi,\zeta)
+  \leq
+  \widehat d(\xi,\eta)
+  +
+  \widehat d(\eta,\zeta).
+\]
+Thus $\widehat d$ is a metric.
+\end{proof}
+
+
+Each point of $X$ naturally determines a constant Cauchy sequence.
+
+\begin{definition}[Canonical embedding into the completion]
+\label{def:canonical-completion-embedding}
+Define
+\[
+  \iota:X\to\widehat X
+\]
+by
+\[
+  \iota(x)
+  :=
+  [(x,x,x,\ldots)].
+\]
+\end{definition}
+
+
+\begin{proposition}[The canonical embedding is isometric]
+\label{prop:canonical-embedding-isometric}
+For all $x,y\in X$,
+\[
+  \widehat d(\iota(x),\iota(y))
+  =
+  d(x,y).
+\]
+Hence $\iota$ is an isometric embedding.
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+  \widehat d(\iota(x),\iota(y))
+  =
+  \lim_{n\to\infty}d(x,y)
+  =
+  d(x,y).
+\]
+\end{proof}
+
+
+\begin{proposition}[The canonical image is dense]
+\label{prop:canonical-image-dense}
+The set
+\[
+  \iota(X)
+\]
+is dense in $\widehat X$.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  \xi=[(x_n)]\in\widehat X.
+\]
+Consider the sequence
+\[
+  \iota(x_n)\in\iota(X).
+\]
+We claim that
+\[
+  \iota(x_n)\to\xi.
+\]
+
+Indeed,
+\[
+  \widehat d(\iota(x_n),\xi)
+  =
+  \lim_{m\to\infty}d(x_n,x_m).
+\]
+Since $(x_n)$ is Cauchy, the right-hand side tends to $0$ as $n\to\infty$.
+Thus
+\[
+  \iota(x_n)\to\xi.
+\]
+\end{proof}
+
+
+\begin{theorem}[Existence of completion]
+\label{thm:every-metric-space-completion}
+Every metric space has a completion.
+\end{theorem}
+
+\begin{proof}
+We have already constructed the metric space
+\[
+  (\widehat X,\widehat d)
+\]
+and shown that $X$ embeds isometrically as a dense subspace.  It remains only
+to prove that $\widehat X$ is complete.
+
+Let
+\[
+  (\xi_n)
+\]
+be a Cauchy sequence in $\widehat X$.  By density of $\iota(X)$, choose
+\[
+  x_n\in X
+\]
+such that
+\[
+  \widehat d(\xi_n,\iota(x_n))
+  <
+  \frac1n.
+\]
+Then $(\iota(x_n))$ is Cauchy in $\widehat X$.  Since $\iota$ is an isometry,
+$(x_n)$ is Cauchy in $X$.
+
+Let
+\[
+  \xi:=[(x_n)]
+  \in\widehat X.
+\]
+By \cref{prop:canonical-image-dense},
+\[
+  \iota(x_n)\to\xi.
+\]
+Therefore
+\[
+  \widehat d(\xi_n,\xi)
+  \leq
+  \widehat d(\xi_n,\iota(x_n))
+  +
+  \widehat d(\iota(x_n),\xi)
+  \longrightarrow0.
+\]
+Thus
+\[
+  \xi_n\to\xi.
+\]
+Hence $\widehat X$ is complete.
+\end{proof}
+
+
+Combining existence and uniqueness gives the final structural statement.
+
+\begin{corollary}[Existence and uniqueness of completion]
+\label{cor:completion-existence-uniqueness}
+Every metric space $(X,d)$ possesses a complete metric space
+$\widehat X$ containing an isometric dense copy of $X$, and this completion is
+unique up to an isometry fixing the embedded copy of $X$.
+\end{corollary}
+
+
+\begin{observation}[Completion adds precisely the missing Cauchy limits]
+\label{obs:completion-adds-missing-limits}
+The construction may be summarized as
+\[
+  X
+  \longrightarrow
+  \{\text{Cauchy sequences in }X\}
+  \longrightarrow
+  \frac{\{\text{Cauchy sequences}\}}{\text{distance }0}.
+\]
+
+A point of the completion is therefore represented by a Cauchy approximation
+inside the original space.  Two approximations represent the same new point
+precisely when their mutual distance tends to zero.
+\end{observation}
+
+
+\begin{remark}[Cantor's construction of the real numbers]
+\label{rem:cantor-real-completion}
+Taking
+\[
+  X=\mathbb Q
+\]
+in the preceding construction gives, up to isometry, the real line
+\[
+  \mathbb R.
+\]
+Thus the Cauchy-sequence construction of the real numbers is not a separate
+trick; it is the prototype of the general completion of a metric space.
+\end{remark}
+
+
+
+\subsection{The Baire Category Principle}
+\label{subsec:baire-category-principle}
+
+The first exercise in Zorich gives another characterization of completeness.
+The second contains a substantially deeper result: a complete metric space
+cannot be assembled from countably many sets that are topologically negligible
+everywhere.
+
+This principle is fundamental in later functional analysis.
+
+
+\subsubsection*{Nested Closed Balls}
+
+\begin{theorem}[Nested-ball criterion for completeness]
+\label{thm:nested-ball-completeness}
+A metric space $(X,d)$ is complete if and only if every nested sequence of
+nonempty closed balls
+\[
+  \overline B(x_1,r_1)
+  \supseteq
+  \overline B(x_2,r_2)
+  \supseteq
+  \cdots
+\]
+whose radii satisfy
+\[
+  r_n\to0
+\]
+has an intersection consisting of exactly one point.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $X$ is complete.  Since
+\[
+  x_m\in\overline B(x_n,r_n)
+  \qquad
+  (m\geq n),
+\]
+we have
+\[
+  d(x_m,x_n)\leq r_n.
+\]
+Because $r_n\to0$, the sequence $(x_n)$ is Cauchy.  Completeness gives
+\[
+  x_n\to x
+\]
+for some $x\in X$.
+
+For each fixed $n$, all $x_m$ with $m\geq n$ lie in the closed set
+\[
+  \overline B(x_n,r_n).
+\]
+Hence
+\[
+  x\in\overline B(x_n,r_n).
+\]
+Thus $x$ belongs to every ball.
+
+If $x$ and $y$ both belong to every ball, then
+\[
+  d(x,y)
+  \leq
+  d(x,x_n)+d(x_n,y)
+  \leq
+  2r_n.
+\]
+Letting $n\to\infty$ gives
+\[
+  d(x,y)=0,
+\]
+so
+\[
+  x=y.
+\]
+
+Conversely, suppose every such nested sequence has a unique common point, and
+let $(x_n)$ be Cauchy.
+
+Choose indices
+\[
+  n_1<n_2<\cdots
+\]
+so that
+\[
+  m,n\geq n_k
+  \quad\Longrightarrow\quad
+  d(x_m,x_n)<2^{-k}.
+\]
+Set
+\[
+  F_k
+  :=
+  \overline B(x_{n_k},2^{1-k}).
+\]
+By choosing the indices inductively sufficiently far out, we may arrange
+\[
+  F_{k+1}\subseteq F_k.
+\]
+The radii tend to zero, so by hypothesis
+\[
+  \bigcap_{k=1}^{\infty}F_k=\{x\}
+\]
+for some $x\in X$.
+
+The Cauchy property now gives
+\[
+  x_n\to x.
+\]
+Hence $X$ is complete.
+\end{proof}
+
+
+\begin{remark}[Why the radii must tend to zero]
+\label{rem:nested-balls-radii-zero}
+The condition
+\[
+  r_n\to0
+\]
+cannot be omitted.
+
+For example, in the complete space $\mathbb R$ consider
+\[
+  F_n=[n,\infty).
+\]
+These are nested nonempty closed sets with empty intersection.  Although they
+are not finite-radius balls in the usual metric, analogous examples can be
+produced in complete metric spaces by choosing a suitable equivalent metric.
+
+The shrinking-radius hypothesis is what forces the centers to form a Cauchy
+sequence and guarantees uniqueness of the common point.
+\end{remark}
+
+
+
+\subsubsection*{Nowhere Dense Sets and Category}
+
+\begin{definition}[Nowhere dense set]
+\label{def:nowhere-dense}
+A subset $E$ of a metric space $X$ is called \emph{nowhere dense} if
+\[
+  \operatorname{int}\overline E=\varnothing.
+\]
+
+Equivalently, every nonempty open ball contains a smaller nonempty open ball
+that contains no point of $E$.
+\end{definition}
+
+
+\begin{definition}[First and second category]
+\label{def:first-second-category}
+A subset $E\subseteq X$ is said to be of \emph{first category} or
+\emph{meagre} in $X$ if it can be written as a countable union of nowhere dense
+sets:
+\[
+  E=\bigcup_{n=1}^{\infty}E_n.
+\]
+
+A set that is not of first category is said to be of \emph{second category}.
+\end{definition}
+
+
+\begin{theorem}[Baire category theorem]
+\label{thm:ma:baire-category}
+A nonempty complete metric space is of second category in itself.
+
+Equivalently, a nonempty complete metric space cannot be represented as a
+countable union of nowhere dense subsets.
+\end{theorem}
+
+\begin{proof}
+Suppose, to the contrary, that
+\[
+  X=\bigcup_{n=1}^{\infty}E_n,
+\]
+where every $E_n$ is nowhere dense.
+
+Choose any nonempty closed ball
+\[
+  \overline B_1
+  =
+  \overline B(x_1,r_1)
+\]
+with
+\[
+  r_1<1.
+\]
+
+Since $E_1$ is nowhere dense, the interior of $\overline B_1$ contains a
+nonempty open ball whose closure avoids $E_1$.  Choose a closed ball
+\[
+  \overline B_2
+  =
+  \overline B(x_2,r_2)
+\]
+such that
+\[
+  \overline B_2
+  \subseteq
+  \overline B_1,
+  \qquad
+  \overline B_2\cap E_1=\varnothing,
+  \qquad
+  r_2<\frac12.
+\]
+
+Inductively, having constructed $\overline B_n$, use nowhere denseness of
+$E_n$ to choose
+\[
+  \overline B_{n+1}
+  \subseteq
+  \overline B_n
+\]
+such that
+\[
+  \overline B_{n+1}\cap E_n=\varnothing
+\]
+and
+\[
+  r_{n+1}<\frac1{n+1}.
+\]
+
+Thus
+\[
+  \overline B_1
+  \supseteq
+  \overline B_2
+  \supseteq
+  \cdots
+\]
+is a nested sequence of closed balls with radii tending to zero.
+
+By
+\cref{thm:nested-ball-completeness},
+there exists
+\[
+  x\in
+  \bigcap_{n=1}^{\infty}\overline B_n.
+\]
+
+For every $n$,
+\[
+  x\in\overline B_{n+1}
+  \qquad\text{and}\qquad
+  \overline B_{n+1}\cap E_n=\varnothing.
+\]
+Hence
+\[
+  x\notin E_n
+\]
+for every $n$.  This contradicts
+\[
+  X=\bigcup_{n=1}^{\infty}E_n.
+\]
+
+Therefore $X$ is of second category.
+\end{proof}
+
+
+\begin{observation}[A qualitative form of completeness]
+\label{obs:baire-qualitative-completeness}
+The Baire theorem says that completeness prevents a space from being
+topologically ``thin everywhere.''
+
+A complete metric space may certainly contain many nowhere dense sets, but
+countably many of them can never exhaust the whole space:
+\[
+  \boxed{
+  X\text{ complete}
+  \quad\Longrightarrow\quad
+  X\neq\bigcup_{n=1}^{\infty}E_n
+  \quad
+  \text{if every }E_n\text{ is nowhere dense}.
+  }
+\]
+
+This principle becomes one of the main engines of functional analysis.
+\end{observation}
+
+
+
+\subsubsection*{An Application of Baire's Theorem}
+
+Zorich places the following striking consequence immediately after the
+category theorem.
+
+\begin{theorem}[Eventual vanishing of derivatives]
+\label{thm:eventual-derivatives-polynomial}
+Let
+\[
+  f\in C^\infty[a,b].
+\]
+Suppose that for every $x\in[a,b]$ there exists an integer $N_x$ such that
+\[
+  f^{(m)}(x)=0
+  \qquad
+  \text{for all }m>N_x.
+\]
+Then $f$ is a polynomial on $[a,b]$.
+\end{theorem}
+
+\begin{proof}
+For $n\in\mathbb N$, define
+\[
+  F_n
+  :=
+  \left\{
+    x\in[a,b]
+    \,\middle|\,
+    f^{(m)}(x)=0
+    \text{ for every }m\geq n
+  \right\}.
+\]
+Since every derivative $f^{(m)}$ is continuous,
+\[
+  F_n
+  =
+  \bigcap_{m=n}^{\infty}
+  \{x\in[a,b]\mid f^{(m)}(x)=0\}
+\]
+is closed.
+
+By hypothesis,
+\[
+  [a,b]
+  =
+  \bigcup_{n=1}^{\infty}F_n.
+\]
+The interval $[a,b]$ is a complete metric space.  By the Baire category theorem,
+at least one of the sets $F_N$ has nonempty interior.
+
+Hence there exists a nonempty open interval
+\[
+  I\subseteq[a,b]
+\]
+such that
+\[
+  f^{(m)}(x)=0
+  \qquad
+  (x\in I,\ m\geq N).
+\]
+In particular,
+\[
+  f^{(N)}=0
+\]
+on $I$, so $f$ agrees on $I$ with a polynomial of degree at most $N-1$.
+
+We now propagate this conclusion.  Let
+\[
+  J
+\]
+be the maximal interval containing $I$ on which $f$ agrees with that polynomial.
+If an endpoint $c$ of $J$ belonged to the interior of $[a,b]$, then all
+derivatives of sufficiently high order vanish at $c$ by hypothesis.  Applying
+the same Baire argument on a sufficiently small closed interval adjacent to
+$c$ gives an interval extending $J$ on which the same finite Taylor data
+determine $f$, contradicting maximality.
+
+Hence
+\[
+  J=[a,b].
+\]
+Therefore $f$ is a polynomial.
+\end{proof}
+
+
+\begin{remark}[Role of the Baire argument]
+\label{rem:baire-polynomial-application}
+The point of the preceding theorem is not the local observation that vanishing
+high derivatives produce a polynomial.  The difficulty is that the order after
+which the derivatives vanish is allowed to depend on $x$.
+
+Baire's theorem converts the pointwise statement
+\[
+  \forall x\ \exists N_x
+\]
+into a uniform statement on some nonempty interval:
+\[
+  \exists N\ \exists I
+  \quad
+  f^{(m)}|_I=0
+  \qquad
+  (m\geq N).
+\]
+This conversion from countably many pointwise alternatives to one alternative
+holding on an open set is a characteristic use of the category method.
+\end{remark}
+
+
+
+\subsection*{Selected Problem}
+
+The Baire-category result from the original exercise set has been incorporated
+into the main text.  We retain one problem emphasizing why the hypotheses in the
+nested-ball criterion cannot be weakened casually.
+
+\begin{exercise}[Nested closed balls without shrinking radii]
+\label{ex:nested-balls-no-shrinking}
+Construct a complete metric space $(X,d)$ and a nested sequence of nonempty
+closed balls
+\[
+  \overline B_1
+  \supseteq
+  \overline B_2
+  \supseteq
+  \cdots
+\]
+such that
+\[
+  \inf_n r_n>0
+\]
+and
+\[
+  \bigcap_{n=1}^{\infty}\overline B_n=\varnothing.
+\]
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  X:=\mathbb N
+\]
+and define
+\[
+  d(m,n)
+  :=
+  \begin{cases}
+    0,&m=n,\\[1ex]
+    1+\left|\dfrac1m-\dfrac1n\right|,
+      &m\neq n.
+  \end{cases}
+\]
+Every two distinct points are at distance greater than or equal to $1$.
+Consequently every Cauchy sequence is eventually constant, so $(X,d)$ is
+complete.
+
+For $n\in\mathbb N$, let
+\[
+  F_n:=\{n,n+1,n+2,\ldots\}.
+\]
+Choose the center $n$ and radius
+\[
+  r_n:=1+\frac1n.
+\]
+If $k\geq n$, then
+\[
+  d(n,k)
+  =
+  1+\frac1n-\frac1k
+  \leq
+  1+\frac1n=r_n,
+\]
+whereas if $k<n$, then
+\[
+  d(n,k)
+  =
+  1+\frac1k-\frac1n
+\]
+can be excluded by an arbitrarily small adjustment of the radius.  Equivalently,
+one may choose radii between the largest distance to the tail and the smallest
+distance to the preceding points.
+
+Thus one obtains closed balls whose underlying sets are exactly
+\[
+  F_n,
+\]
+and
+\[
+  F_1\supseteq F_2\supseteq\cdots,
+  \qquad
+  \bigcap_{n=1}^{\infty}F_n=\varnothing,
+\]
+while the radii remain bounded away from zero.
+
+Hence completeness alone does not guarantee nonempty intersection of arbitrary
+nested closed balls; the condition
+\[
+  r_n\to0
+\]
+in
+\cref{thm:nested-ball-completeness}
+is essential.
+\end{solution}
+
+\section{Continuous Mappings of Topological Spaces}
+\label{sec:continuous-mappings-topological-spaces}
+
+The notions developed throughout this chapter now return to their original
+analytic purpose.  Limits and continuity require neither coordinates nor an
+explicit numerical formula for distance: at their most general level, they are
+statements about neighborhoods.
+
+The familiar theory of continuous functions on $\mathbb{R}$ and mappings
+between Euclidean spaces therefore extends almost verbatim to mappings between
+topological spaces.  Compactness, connectedness, and completeness then reveal
+which parts of the classical theory are genuinely topological and which still
+depend on a metric.
+
+
+\subsection{The Limit of a Mapping}
+\label{subsec:limit-of-mapping-topological}
+
+\subsubsection*{The General Definition}
+
+We continue to use the notion of a base of a limiting process introduced
+earlier.
+
+\begin{definition}[Limit of a mapping over a base]
+\label{def:mapping-limit-over-base}
+Let $X$ be a set equipped with a base $\mathcal B$, let $Y$ be a topological
+space, and let
+\[
+  f:X\to Y.
+\]
+A point $A\in Y$ is called the \emph{limit of $f$ over the base $\mathcal B$}
+if for every neighborhood $V$ of $A$ there exists
+\[
+  B\in\mathcal B
+\]
+such that
+\[
+  f(B)\subseteq V.
+\]
+
+We write
+\[
+  \lim_{\mathcal B}f=A.
+\]
+Equivalently,
+\[
+  \boxed{
+  \lim_{\mathcal B}f=A
+  \quad\Longleftrightarrow\quad
+  \forall V\ni A\
+  \exists B\in\mathcal B:
+  f(B)\subseteq V.
+  }
+\]
+\end{definition}
+
+
+This definition separates the two structures involved in a limiting process:
+
+\[
+  \boxed{
+  \begin{array}{c}
+    \mathcal B \text{ describes how }x\text{ approaches a limiting regime},\\[1mm]
+    \text{neighborhoods of }A\text{ describe how }f(x)\text{ approaches }A.
+  \end{array}
+  }
+\]
+
+No metric is required on the target space.
+
+
+\begin{example}[Limit at a point]
+\label{ex:topological-limit-at-point}
+Let $X$ and $Y$ be topological spaces and let $a\in X$.  Take as the base
+$\mathcal B$ the family of deleted neighborhoods
+\[
+  \mathring U(a)
+  :=
+  U(a)\setminus\{a\}.
+\]
+Then
+\[
+  \lim_{x\to a}f(x)=A
+\]
+means
+\[
+  \forall V(A)\
+  \exists U(a):
+  \qquad
+  f\bigl(U(a)\setminus\{a\}\bigr)\subseteq V(A).
+\]
+\end{example}
+
+
+When both spaces are metric, the usual $\varepsilon$--$\delta$ definition is
+recovered.
+
+\begin{proposition}[Metric form of the limit]
+\label{prop:metric-form-mapping-limit}
+Let $(X,d_X)$ and $(Y,d_Y)$ be metric spaces.  Then
+\[
+  \lim_{x\to a}f(x)=A
+\]
+if and only if
+\[
+  \forall\varepsilon>0\
+  \exists\delta>0\
+  \forall x\in X,
+  \qquad
+  0<d_X(x,a)<\delta
+  \Longrightarrow
+  d_Y(f(x),A)<\varepsilon.
+\]
+Equivalently,
+\[
+  \boxed{
+  \lim_{x\to a}f(x)=A
+  \quad\Longleftrightarrow\quad
+  \lim_{x\to a}d_Y(f(x),A)=0.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+The open balls
+\[
+  B_Y(A,\varepsilon)
+\]
+form a neighborhood base at $A$, while the deleted balls
+\[
+  B_X(a,\delta)\setminus\{a\}
+\]
+form the corresponding base for the limiting process $x\to a$.  Substituting
+these into \cref{def:mapping-limit-over-base} gives exactly the displayed
+condition.
+\end{proof}
+
+
+
+\subsubsection*{Basic Properties of Limits}
+
+The first familiar property survives precisely under the Hausdorff separation
+axiom.
+
+\begin{theorem}[Uniqueness of the limit]
+\label{thm:mapping-limit-unique}
+Let $Y$ be Hausdorff.  If a mapping
+\[
+  f:X\to Y
+\]
+has a limit over a base $\mathcal B$, then that limit is unique.
+\end{theorem}
+
+\begin{proof}
+Suppose
+\[
+  \lim_{\mathcal B}f=A,
+  \qquad
+  \lim_{\mathcal B}f=C,
+\]
+with
+\[
+  A\neq C.
+\]
+Since $Y$ is Hausdorff, choose disjoint neighborhoods
+\[
+  V_A\ni A,
+  \qquad
+  V_C\ni C.
+\]
+There exist
+\[
+  B_A,B_C\in\mathcal B
+\]
+such that
+\[
+  f(B_A)\subseteq V_A,
+  \qquad
+  f(B_C)\subseteq V_C.
+\]
+
+By the defining directedness property of a base of a limiting process, there
+exists
+\[
+  B\in\mathcal B
+\]
+with
+\[
+  B\subseteq B_A\cap B_C.
+\]
+Hence
+\[
+  f(B)\subseteq V_A\cap V_C=\varnothing,
+\]
+which is impossible because elements of the base are nonempty.  Therefore
+\[
+  A=C.
+\]
+\end{proof}
+
+
+\begin{remark}[Hausdorffness is essential]
+\label{rem:limit-hausdorff-essential}
+If the target space is not Hausdorff, the same mapping may converge to more
+than one point.
+
+For example, in a space with the indiscrete topology
+\[
+  \tau=\{\varnothing,Y\},
+\]
+the only neighborhood of any point is $Y$ itself.  Consequently every mapping
+has every point of $Y$ as a limit whenever the corresponding limiting process
+is defined.
+\end{remark}
+
+
+If the target is metric, convergence also forces eventual boundedness.
+
+\begin{proposition}[Ultimate boundedness]
+\label{prop:limit-ultimate-boundedness}
+Let
+\[
+  f:X\to Y
+\]
+map a set with base $\mathcal B$ into a metric space $(Y,d)$.  If
+\[
+  \lim_{\mathcal B}f=A,
+\]
+then there exists $B\in\mathcal B$ such that $f(B)$ is bounded.
+\end{proposition}
+
+\begin{proof}
+Take the neighborhood
+\[
+  B_Y(A,1).
+\]
+By the definition of the limit, some $B\in\mathcal B$ satisfies
+\[
+  f(B)\subseteq B_Y(A,1).
+\]
+Hence $f(B)$ is bounded.
+\end{proof}
+
+
+
+\subsubsection*{Composition and the Cauchy Criterion}
+
+The familiar substitution rule for limits also survives unchanged.
+
+\begin{proposition}[Limit of a composition]
+\label{prop:limit-composition-general}
+Let $X$ and $Y$ be sets equipped with bases
+\[
+  \mathcal B_X,
+  \qquad
+  \mathcal B_Y,
+\]
+and let $Z$ be a topological space.
+
+Suppose
+\[
+  f:X\to Y,
+  \qquad
+  g:Y\to Z,
+\]
+and assume that
+\[
+  \lim_{\mathcal B_Y}g=A.
+\]
+If for every
+\[
+  B_Y\in\mathcal B_Y
+\]
+there exists
+\[
+  B_X\in\mathcal B_X
+\]
+such that
+\[
+  f(B_X)\subseteq B_Y,
+\]
+then
+\[
+  \boxed{
+  \lim_{\mathcal B_X}(g\circ f)
+  =
+  \lim_{\mathcal B_Y}g
+  =
+  A.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Let $V$ be any neighborhood of $A$.  Since
+\[
+  \lim_{\mathcal B_Y}g=A,
+\]
+there exists $B_Y\in\mathcal B_Y$ such that
+\[
+  g(B_Y)\subseteq V.
+\]
+By hypothesis, choose $B_X\in\mathcal B_X$ satisfying
+\[
+  f(B_X)\subseteq B_Y.
+\]
+Then
+\[
+  (g\circ f)(B_X)
+  \subseteq
+  g(B_Y)
+  \subseteq
+  V.
+\]
+This is precisely the definition of
+\[
+  \lim_{\mathcal B_X}(g\circ f)=A.
+\]
+\end{proof}
+
+
+Completeness of the target space now enters through the Cauchy criterion.
+
+\begin{definition}[Oscillation on a set]
+\label{def:mapping-oscillation-set}
+Let
+\[
+  f:X\to Y
+\]
+be a mapping into a metric space $(Y,d_Y)$.  For a nonempty set $E\subseteq X$,
+the \emph{oscillation of $f$ on $E$} is
+\[
+  \omega(f,E)
+  :=
+  \sup_{x_1,x_2\in E}
+  d_Y\bigl(f(x_1),f(x_2)\bigr).
+\]
+Thus
+\[
+  \omega(f,E)
+  =
+  \operatorname{diam} f(E).
+\]
+\end{definition}
+
+
+\begin{theorem}[Cauchy criterion for the limit of a mapping]
+\label{thm:cauchy-criterion-mapping-limit}
+Let $X$ be a set with a base $\mathcal B$, and let
+\[
+  f:X\to Y
+\]
+map $X$ into a complete metric space $(Y,d_Y)$.  Then
+\[
+  f
+\]
+has a limit over $\mathcal B$ if and only if
+\[
+  \forall\varepsilon>0\
+  \exists B\in\mathcal B:
+  \qquad
+  \omega(f,B)<\varepsilon.
+\]
+Equivalently,
+\[
+  \boxed{
+  \exists\lim_{\mathcal B}f
+  \quad\Longleftrightarrow\quad
+  \forall\varepsilon>0\
+  \exists B\in\mathcal B\
+  \bigl(\omega(f,B)<\varepsilon\bigr).
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that
+\[
+  \lim_{\mathcal B}f=A.
+\]
+Given $\varepsilon>0$, choose $B\in\mathcal B$ such that
+\[
+  f(B)\subseteq B_Y\left(A,\frac{\varepsilon}{3}\right).
+\]
+Then for $x_1,x_2\in B$,
+\[
+  d_Y(f(x_1),f(x_2))
+  \leq
+  d_Y(f(x_1),A)+d_Y(A,f(x_2))
+  <
+  \frac{2\varepsilon}{3},
+\]
+so
+\[
+  \omega(f,B)<\varepsilon.
+\]
+
+Conversely, suppose the oscillation condition holds.  For every $n\in\mathbb N$
+choose
+\[
+  B_n\in\mathcal B
+\]
+such that
+\[
+  \omega(f,B_n)<\frac1n,
+\]
+and choose
+\[
+  x_n\in B_n.
+\]
+For $m,n\in\mathbb N$, choose
+\[
+  B\in\mathcal B,
+  \qquad
+  B\subseteq B_m\cap B_n,
+\]
+and take $x\in B$.  Then
+\begin{align*}
+  d_Y(f(x_m),f(x_n))
+  &\leq
+  d_Y(f(x_m),f(x))
+  +
+  d_Y(f(x),f(x_n))\\
+  &<
+  \frac1m+\frac1n.
+\end{align*}
+Hence
+\[
+  (f(x_n))
+\]
+is Cauchy in $Y$.  Completeness gives
+\[
+  f(x_n)\to A
+\]
+for some $A\in Y$.
+
+Fix $\varepsilon>0$ and choose $n$ sufficiently large that
+\[
+  \frac1n<\frac{\varepsilon}{2}
+  \qquad\text{and}\qquad
+  d_Y(f(x_n),A)<\frac{\varepsilon}{2}.
+\]
+For every $x\in B_n$,
+\[
+  d_Y(f(x),A)
+  \leq
+  d_Y(f(x),f(x_n))
+  +
+  d_Y(f(x_n),A)
+  <
+  \varepsilon.
+\]
+Therefore
+\[
+  f(B_n)\subseteq B_Y(A,\varepsilon),
+\]
+and hence
+\[
+  \lim_{\mathcal B}f=A.
+\]
+\end{proof}
+
+
+\begin{observation}[Where completeness is used]
+\label{obs:cauchy-mapping-completeness}
+Completeness is needed only in the implication
+\[
+  \omega(f,B)\to0
+  \quad\Longrightarrow\quad
+  \exists\lim_{\mathcal B}f.
+\]
+The reverse implication requires only the triangle inequality.
+
+Thus the Cauchy criterion detects the precise role of completeness: shrinking
+oscillation creates a Cauchy approximation, while completeness supplies the
+point to which that approximation converges.
+\end{observation}
+
+
+
+\subsection{Continuous Mappings}
+\label{subsec:continuous-mappings-general}
+
+\subsubsection*{Basic Definitions}
+
+\begin{definition}[Continuity at a point]
+\label{def:topological-continuity-point}
+Let
+\[
+  f:X\to Y
+\]
+be a mapping between topological spaces.  The mapping $f$ is
+\emph{continuous at $a\in X$} if for every neighborhood $V$ of $f(a)$ there
+exists a neighborhood $U$ of $a$ such that
+\[
+  f(U)\subseteq V.
+\]
+
+Equivalently,
+\[
+  \boxed{
+  \forall V\ni f(a)\
+  \exists U\ni a:
+  f(U)\subseteq V.
+  }
+\]
+\end{definition}
+
+
+When the spaces are metric this becomes the familiar condition.
+
+\begin{proposition}[$\varepsilon$--$\delta$ form]
+\label{prop:metric-continuity-epsilon-delta}
+Let
+\[
+  f:(X,d_X)\to(Y,d_Y).
+\]
+Then $f$ is continuous at $a$ if and only if
+\[
+  \forall\varepsilon>0\
+  \exists\delta>0\
+  \forall x\in X,
+\]
+\[
+  d_X(x,a)<\delta
+  \quad\Longrightarrow\quad
+  d_Y(f(x),f(a))<\varepsilon.
+\]
+\end{proposition}
+
+
+\begin{definition}[Continuous mapping]
+\label{def:continuous-mapping-general}
+A mapping
+\[
+  f:X\to Y
+\]
+is called \emph{continuous} if it is continuous at every point of $X$.
+
+The set of continuous mappings from $X$ to $Y$ is denoted
+\[
+  C(X,Y).
+\]
+\end{definition}
+
+
+\Needspace{6\baselineskip}
+The local definition can be converted into a global statement entirely in
+terms of open sets.
+
+\begin{theorem}[Topological criterion for continuity]
+\label{thm:preimage-continuity-criterion}
+For a mapping
+\[
+  f:X\to Y
+\]
+between topological spaces, the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ is continuous;
+
+  \item for every open set $G\subseteq Y$,
+  \[
+    f^{-1}(G)
+  \]
+  is open in $X$;
+
+  \item for every closed set $F\subseteq Y$,
+  \[
+    f^{-1}(F)
+  \]
+  is closed in $X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  f^{-1}(Y\setminus A)
+  =
+  X\setminus f^{-1}(A),
+\]
+conditions~\textup{(ii)} and~\textup{(iii)} are equivalent.
+
+Assume first that $f$ is continuous and let $G\subseteq Y$ be open.  If
+\[
+  f^{-1}(G)=\varnothing,
+\]
+there is nothing to prove.
+
+Otherwise take
+\[
+  a\in f^{-1}(G).
+\]
+Then
+\[
+  f(a)\in G,
+\]
+and $G$ is a neighborhood of $f(a)$.  Continuity gives a neighborhood $U_a$
+of $a$ satisfying
+\[
+  f(U_a)\subseteq G.
+\]
+Hence
+\[
+  U_a\subseteq f^{-1}(G).
+\]
+Thus
+\[
+  f^{-1}(G)
+  =
+  \bigcup_{a\in f^{-1}(G)}U_a
+\]
+is open.
+
+Conversely, suppose pre-images of open sets are open.  Let $a\in X$ and let
+$V$ be a neighborhood of $f(a)$.  Then
+\[
+  U:=f^{-1}(V)
+\]
+is open and contains $a$, while
+\[
+  f(U)\subseteq V.
+\]
+Therefore $f$ is continuous at $a$.  Since $a$ was arbitrary, $f$ is
+continuous.
+\end{proof}
+
+
+\begin{observation}[Continuity is controlled by pre-images]
+\label{obs:continuity-preimages}
+The criterion
+\[
+  \boxed{
+  f\text{ continuous}
+  \quad\Longleftrightarrow\quad
+  f^{-1}(\text{open})\text{ is open}
+  }
+\]
+is the fundamental topological form of continuity.
+
+The use of \emph{pre-images}, rather than images, is essential: pre-images
+preserve unions, finite intersections, and complements exactly, which is why
+they interact naturally with the axioms of a topology.
+\end{observation}
+
+
+
+\subsubsection*{Homeomorphisms}
+
+\begin{definition}[Homeomorphism]
+\label{def:homeomorphism}
+A bijection
+\[
+  f:X\to Y
+\]
+between topological spaces is called a \emph{homeomorphism} if both
+\[
+  f:X\to Y
+  \qquad\text{and}\qquad
+  f^{-1}:Y\to X
+\]
+are continuous.
+\end{definition}
+
+
+\begin{definition}[Homeomorphic spaces]
+\label{def:homeomorphic-spaces}
+Two topological spaces $X$ and $Y$ are called \emph{homeomorphic} if there
+exists a homeomorphism
+\[
+  f:X\to Y.
+\]
+\end{definition}
+
+
+\begin{proposition}[Homeomorphisms preserve open and closed sets]
+\label{prop:homeomorphism-open-closed}
+If
+\[
+  f:X\to Y
+\]
+is a homeomorphism, then
+\[
+  G\subseteq X\text{ open}
+  \quad\Longleftrightarrow\quad
+  f(G)\subseteq Y\text{ open},
+\]
+and similarly
+\[
+  F\subseteq X\text{ closed}
+  \quad\Longleftrightarrow\quad
+  f(F)\subseteq Y\text{ closed}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $G$ is open in $X$, then
+\[
+  f(G)
+  =
+  (f^{-1})^{-1}(G),
+\]
+which is open because $f^{-1}$ is continuous.
+
+Conversely, if $f(G)$ is open in $Y$, then
+\[
+  G=f^{-1}(f(G))
+\]
+is open because $f$ is continuous.
+
+The assertion for closed sets follows in the same way.
+\end{proof}
+
+
+\begin{observation}[Topological equivalence]
+\label{obs:homeomorphism-topological-equivalence}
+A homeomorphism preserves exactly the structure encoded by open sets.  From the
+topological point of view, homeomorphic spaces are therefore regarded as the
+same object.
+
+The relation between the two principal equivalences introduced in this chapter
+may be summarized as
+\[
+  \boxed{
+  \begin{array}{c}
+    \text{isometry: preserves distances},\\[1mm]
+    \text{homeomorphism: preserves topology}.
+  \end{array}
+  }
+\]
+Every isometry is a homeomorphism, but a homeomorphism need not preserve
+numerical distances.
+\end{observation}
+
+
+
+\subsubsection*{Local Properties}
+
+\begin{proposition}[Composition of continuous mappings]
+\label{prop:composition-continuous-topological}
+Let
+\[
+  f:X\to Y,
+  \qquad
+  g:Y\to Z.
+\]
+If $f$ is continuous at $a\in X$ and $g$ is continuous at
+\[
+  f(a)\in Y,
+\]
+then
+\[
+  g\circ f:X\to Z
+\]
+is continuous at $a$.
+
+In particular, the composition of continuous mappings is continuous.
+\end{proposition}
+
+\begin{proof}
+Let $W$ be a neighborhood of
+\[
+  g(f(a)).
+\]
+By continuity of $g$, there exists a neighborhood $V$ of $f(a)$ such that
+\[
+  g(V)\subseteq W.
+\]
+By continuity of $f$, there exists a neighborhood $U$ of $a$ such that
+\[
+  f(U)\subseteq V.
+\]
+Therefore
+\[
+  (g\circ f)(U)
+  \subseteq
+  g(V)
+  \subseteq
+  W.
+\]
+\end{proof}
+
+
+\begin{proposition}[Local boundedness]
+\label{prop:continuous-local-boundedness-general}
+Let
+\[
+  f:X\to Y
+\]
+map a topological space into a metric space $(Y,d_Y)$.  If $f$ is continuous
+at $a\in X$, then $f$ is bounded on some neighborhood of $a$.
+\end{proposition}
+
+\begin{proof}
+The ball
+\[
+  B_Y(f(a),1)
+\]
+is a neighborhood of $f(a)$.  Continuity gives a neighborhood $U$ of $a$ such
+that
+\[
+  f(U)\subseteq B_Y(f(a),1).
+\]
+Hence $f(U)$ is bounded.
+\end{proof}
+
+
+For mappings between metric spaces, continuity can also be expressed through
+oscillation.
+
+\begin{definition}[Oscillation at a point]
+\label{def:mapping-oscillation-point}
+Let
+\[
+  f:(X,d_X)\to(Y,d_Y).
+\]
+The \emph{oscillation of $f$ at $a\in X$} is
+\[
+  \omega(f,a)
+  :=
+  \lim_{r\downarrow0}
+  \omega\bigl(f,B(a,r)\bigr).
+\]
+Equivalently, since the quantities decrease as $r\downarrow0$,
+\[
+  \omega(f,a)
+  =
+  \inf_{r>0}\omega\bigl(f,B(a,r)\bigr).
+\]
+\end{definition}
+
+
+\begin{proposition}[Oscillation criterion for continuity]
+\label{prop:oscillation-continuity}
+A mapping
+\[
+  f:(X,d_X)\to(Y,d_Y)
+\]
+is continuous at $a\in X$ if and only if
+\[
+  \boxed{\omega(f,a)=0.}
+\]
+\end{proposition}
+
+\begin{proof}
+If $f$ is continuous at $a$, then for every $\varepsilon>0$ there exists
+$r>0$ such that
+\[
+  d_Y(f(x),f(a))<\frac{\varepsilon}{2}
+  \qquad
+  (x\in B(a,r)).
+\]
+Hence for $x_1,x_2\in B(a,r)$,
+\[
+  d_Y(f(x_1),f(x_2))<\varepsilon,
+\]
+and therefore
+\[
+  \omega(f,a)=0.
+\]
+
+Conversely, suppose
+\[
+  \omega(f,a)=0.
+\]
+Given $\varepsilon>0$, choose $r>0$ such that
+\[
+  \omega(f,B(a,r))<\varepsilon.
+\]
+Since $a\in B(a,r)$,
+\[
+  d_Y(f(x),f(a))
+  \leq
+  \omega(f,B(a,r))
+  <
+  \varepsilon
+\]
+whenever $d_X(x,a)<r$.  Hence $f$ is continuous at $a$.
+\end{proof}
+
+
+
+\subsubsection*{Global Properties: Compactness}
+
+The first global theorem shows that compactness is preserved by continuous
+mappings.
+
+\begin{theorem}[Continuous image of a compact space]
+\label{thm:continuous-image-compact}
+Let $K$ be compact and let
+\[
+  f:K\to Y
+\]
+be continuous.  Then
+\[
+  f(K)
+\]
+is compact.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  f(K)\subseteq\bigcup_{\alpha\in A}G_\alpha
+\]
+be an open covering in $Y$.
+
+By
+\cref{thm:preimage-continuity-criterion},
+each
+\[
+  f^{-1}(G_\alpha)
+\]
+is open in $K$, and
+\[
+  K
+  =
+  \bigcup_{\alpha\in A}f^{-1}(G_\alpha).
+\]
+Compactness of $K$ gives
+\[
+  K
+  =
+  f^{-1}(G_{\alpha_1})
+  \cup\cdots\cup
+  f^{-1}(G_{\alpha_m})
+\]
+for finitely many indices.  Applying $f$,
+\[
+  f(K)
+  \subseteq
+  G_{\alpha_1}\cup\cdots\cup G_{\alpha_m}.
+\]
+Thus $f(K)$ is compact.
+\end{proof}
+
+
+\begin{corollary}[General Weierstrass theorem]
+\label{cor:weierstrass-compact-space}
+Let $K$ be a nonempty compact topological space and let
+\[
+  f:K\to\mathbb R
+\]
+be continuous.  Then $f$ is bounded and attains both its maximum and minimum:
+there exist
+\[
+  x_{\min},x_{\max}\in K
+\]
+such that
+\[
+  f(x_{\min})
+  =
+  \min_{x\in K}f(x),
+\]
+and
+\[
+  f(x_{\max})
+  =
+  \max_{x\in K}f(x).
+\]
+\end{corollary}
+
+\begin{proof}
+By
+\cref{thm:continuous-image-compact},
+the set
+\[
+  f(K)\subseteq\mathbb R
+\]
+is compact.  Hence it is closed and bounded.
+
+Let
+\[
+  M:=\sup f(K).
+\]
+Since $f(K)$ is closed,
+\[
+  M\in f(K),
+\]
+so
+\[
+  M=f(x_{\max})
+\]
+for some $x_{\max}\in K$.  The minimum is obtained similarly.
+\end{proof}
+
+
+The compactness theorem also gives one of the most useful criteria for a
+continuous bijection to have continuous inverse.
+
+\begin{theorem}[Compact-to-Hausdorff homeomorphism theorem]
+\label{thm:compact-hausdorff-bijection-homeomorphism}
+Let $K$ be compact, let $Y$ be Hausdorff, and let
+\[
+  f:K\to Y
+\]
+be a continuous bijection.  Then $f$ is a homeomorphism.
+\end{theorem}
+
+\begin{proof}
+It remains only to prove that
+\[
+  f^{-1}:Y\to K
+\]
+is continuous.
+
+Let $F\subseteq K$ be closed.  Since $F$ is a closed subset of a compact space,
+it is compact.  By
+\cref{thm:continuous-image-compact},
+\[
+  f(F)
+\]
+is compact in $Y$.  Since $Y$ is Hausdorff, compact subsets of $Y$ are closed.
+
+Thus $f$ maps closed subsets of $K$ to closed subsets of $Y$.  But
+\[
+  (f^{-1})^{-1}(F)=f(F),
+\]
+so the pre-image under $f^{-1}$ of every closed subset of $K$ is closed in
+$Y$.  By the continuity criterion,
+\[
+  f^{-1}
+\]
+is continuous.
+\end{proof}
+
+
+\begin{observation}[A powerful shortcut]
+\label{obs:compact-bijection-shortcut}
+For arbitrary spaces,
+\[
+  \text{continuous bijection}
+  \not\Longrightarrow
+  \text{homeomorphism}.
+\]
+But the additional hypotheses
+\[
+  \boxed{
+  \text{compact domain}
+  +
+  \text{Hausdorff codomain}
+  }
+\]
+force continuity of the inverse automatically.
+
+This criterion is used constantly when proving that two naturally occurring
+spaces are homeomorphic.
+\end{observation}
+
+
+\begin{example}[A continuous bijection need not be a homeomorphism]
+\label{ex:continuous-bijection-not-homeomorphism}
+Let $X=\mathbb R$ carry the discrete topology and let $Y=\mathbb R$ carry its
+usual topology.  The identity map
+\[
+  \operatorname{id}:X\to Y
+\]
+is bijective and continuous, since every subset of $X$ is open.
+
+Its inverse
+\[
+  \operatorname{id}^{-1}:Y\to X
+\]
+is not continuous, since a singleton is open in $X$ but not in the usual
+topology of $Y$.
+
+Hence a continuous bijection need not be a homeomorphism.
+\end{example}
+
+
+\begin{example}[Why the Hausdorff hypothesis matters]
+\label{ex:compact-bijection-nonhausdorff}
+Let
+\[
+  X=\{0,1\}
+\]
+carry the discrete topology and let
+\[
+  Y=\{0,1\}
+\]
+carry the indiscrete topology
+\[
+  \{\varnothing,Y\}.
+\]
+The identity
+\[
+  f:X\to Y
+\]
+is a continuous bijection.  The finite space $X$ is compact, but $Y$ is not
+Hausdorff.
+
+The inverse map is not continuous, since
+\[
+  \{0\}
+\]
+is open in $X$ but not in $Y$.
+
+Thus the Hausdorff assumption in
+\cref{thm:compact-hausdorff-bijection-homeomorphism}
+cannot in general be omitted.
+\end{example}
+
+
+
+\subsubsection*{Global Properties: Uniform Continuity}
+
+Pointwise continuity allows the required neighborhood to depend on the point.
+Uniform continuity asks for one scale that works everywhere.
+
+\begin{definition}[Uniform continuity]
+\label{def:uniform-continuity-general}
+Let
+\[
+  f:(X,d_X)\to(Y,d_Y)
+\]
+be a mapping between metric spaces.  The mapping $f$ is
+\emph{uniformly continuous} if for every $\varepsilon>0$ there exists
+$\delta>0$ such that for every set $E\subseteq X$ satisfying
+\[
+  \operatorname{diam}E<\delta,
+\]
+one has
+\[
+  \omega(f,E)<\varepsilon.
+\]
+\end{definition}
+
+
+Equivalently,
+\[
+  \forall\varepsilon>0\
+  \exists\delta>0\
+  \forall x_1,x_2\in X,
+\]
+\[
+  d_X(x_1,x_2)<\delta
+  \quad\Longrightarrow\quad
+  d_Y(f(x_1),f(x_2))<\varepsilon.
+\]
+
+The crucial point is the order of quantifiers:
+\[
+  \delta=\delta(\varepsilon)
+\]
+must work simultaneously for all points of $X$.
+
+
+\begin{theorem}[Uniform continuity on compact metric spaces]
+\label{thm:compact-uniform-continuity}
+Let $K$ be a compact metric space and let
+\[
+  f:K\to Y
+\]
+be a continuous mapping into a metric space $(Y,d_Y)$.  Then $f$ is uniformly
+continuous.
+\end{theorem}
+
+\begin{proof}
+Suppose, to the contrary, that $f$ is not uniformly continuous.  Then there
+exists $\varepsilon_0>0$ such that for every $n\in\mathbb N$ one can choose
+\[
+  x_n,y_n\in K
+\]
+satisfying
+\[
+  d_K(x_n,y_n)<\frac1n,
+\]
+but
+\[
+  d_Y(f(x_n),f(y_n))
+  \geq
+  \varepsilon_0.
+\]
+
+Compactness of $K$ and the sequential compactness criterion give a subsequence
+\[
+  x_{n_k}\to a\in K.
+\]
+Since
+\[
+  d_K(x_{n_k},y_{n_k})\to0,
+\]
+the triangle inequality gives
+\[
+  y_{n_k}\to a.
+\]
+
+Continuity of $f$ at $a$ therefore implies
+\[
+  f(x_{n_k})\to f(a),
+  \qquad
+  f(y_{n_k})\to f(a).
+\]
+Hence
+\[
+  d_Y(f(x_{n_k}),f(y_{n_k}))
+  \longrightarrow0,
+\]
+contradicting
+\[
+  d_Y(f(x_{n_k}),f(y_{n_k}))
+  \geq\varepsilon_0.
+\]
+
+Thus $f$ is uniformly continuous.
+\end{proof}
+
+
+\begin{corollary}[Cantor's theorem]
+\label{cor:cantor-uniform-continuity-general}
+Every continuous mapping
+\[
+  f:[a,b]\to Y
+\]
+from a closed interval into a metric space is uniformly continuous.
+
+In particular, every continuous real-valued function on $[a,b]$ is uniformly
+continuous.
+\end{corollary}
+
+
+
+\subsubsection*{Global Properties: Connectedness}
+
+Continuous mappings preserve not only compactness but also connectedness.
+
+\begin{theorem}[Continuous image of a connected space]
+\label{thm:continuous-image-connected}
+Let $X$ be connected and let
+\[
+  f:X\to Y
+\]
+be continuous.  Then
+\[
+  f(X)
+\]
+is connected.
+\end{theorem}
+
+\begin{proof}
+Suppose $f(X)$ were disconnected.  Then
+\[
+  f(X)=U\cup V,
+\]
+where $U$ and $V$ are nonempty, disjoint, and open in the subspace $f(X)$.
+
+The sets
+\[
+  f^{-1}(U)
+  \qquad\text{and}\qquad
+  f^{-1}(V)
+\]
+are nonempty, disjoint, open subsets of $X$, and
+\[
+  X
+  =
+  f^{-1}(U)\cup f^{-1}(V).
+\]
+This contradicts connectedness of $X$.
+
+Therefore $f(X)$ is connected.
+\end{proof}
+
+
+\begin{corollary}[General intermediate-value theorem]
+\label{cor:general-intermediate-value}
+Let $X$ be connected and let
+\[
+  f:X\to\mathbb R
+\]
+be continuous.  If
+\[
+  f(a)=A,
+  \qquad
+  f(b)=B
+\]
+for some $a,b\in X$, then for every number $C$ between $A$ and $B$ there exists
+$c\in X$ such that
+\[
+  f(c)=C.
+\]
+\end{corollary}
+
+\begin{proof}
+The set
+\[
+  f(X)
+\]
+is connected by
+\cref{thm:continuous-image-connected}.  The connected subsets of $\mathbb R$
+are precisely the intervals.  Since
+\[
+  A,B\in f(X),
+\]
+every number lying between $A$ and $B$ also belongs to $f(X$).  Hence
+\[
+  C=f(c)
+\]
+for some $c\in X$.
+\end{proof}
+
+
+\begin{observation}[The classical theorems share one structure]
+\label{obs:global-continuity-unification}
+The familiar global theorems for real-valued continuous functions are now seen
+as manifestations of general structural principles:
+\[
+  \boxed{
+  \begin{array}{rcl}
+    K\text{ compact}
+      &\Longrightarrow&
+      f(K)\text{ compact},
+      \\[1mm]
+    K\text{ compact metric}
+      &\Longrightarrow&
+      f\text{ uniformly continuous},
+      \\[1mm]
+    X\text{ connected}
+      &\Longrightarrow&
+      f(X)\text{ connected}.
+  \end{array}
+  }
+\]
+
+For
+\[
+  f:[a,b]\to\mathbb R,
+\]
+these become respectively the Weierstrass theorem, Cantor's theorem, and the
+in\-ter\-me\-di\-ate-value theorem.
+
+The classical one-variable results were therefore not isolated accidents:
+they were consequences of compactness and connectedness of the interval.
+\end{observation}
+
+
+
+\subsection*{Selected Problems}
+
+The path-connectedness exercises from the original problem set have already
+been incorporated into \cref{sec:connected-topological-spaces}.  We retain
+below the problems that sharpen the distinction between continuity,
+open mappings, and homeomorphisms.
+
+
+\begin{exercise}[Continuous mappings need not be open or closed]
+\label{ex:continuous-not-open-closed}
+Show that continuity of
+\[
+  f:X\to Y
+\]
+does not imply that
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item the image of every open set is open;
+  \item the image of every closed set is closed.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For part~\textup{(a)}, consider
+\[
+  f:\mathbb R\to\mathbb R,
+  \qquad
+  f(x)=x^2.
+\]
+The set
+\[
+  (-1,1)
+\]
+is open, but
+\[
+  f((-1,1))
+  =
+  [0,1)
+\]
+is not open in $\mathbb R$.
+
+For part~\textup{(b)}, consider
+\[
+  g:\mathbb R\to\mathbb R,
+  \qquad
+  g(x)=\arctan x.
+\]
+The set $\mathbb R$ is closed in itself, but
+\[
+  g(\mathbb R)
+  =
+  \left(
+    -\frac{\pi}{2},
+    \frac{\pi}{2}
+  \right)
+\]
+is not closed in $\mathbb R$.
+
+Thus continuity controls pre-images of open and closed sets, not their images.
+\end{solution}
+
+
+\begin{exercise}[A line, an open interval, and a closed interval]
+\label{ex:line-open-closed-homeomorphism}
+Determine which of the spaces
+\[
+  \mathbb R,
+  \qquad
+  (-1,1),
+  \qquad
+  [-1,1]
+\]
+are homeomorphic.
+\end{exercise}
+
+\begin{solution}
+Define
+\[
+  \phi:(-1,1)\to\mathbb R,
+  \qquad
+  \phi(x)
+  :=
+  \frac{x}{1-|x|}.
+\]
+The map is continuous and strictly increasing, with
+\[
+  \phi(x)\to-\infty
+  \quad(x\to-1^+),
+  \qquad
+  \phi(x)\to+\infty
+  \quad(x\to1^-).
+\]
+Its inverse is
+\[
+  \phi^{-1}(y)
+  =
+  \frac{y}{1+|y|},
+\]
+which is also continuous.  Hence
+\[
+  (-1,1)\cong\mathbb R.
+\]
+
+On the other hand,
+\[
+  [-1,1]
+\]
+is compact, whereas neither $\mathbb R$ nor $(-1,1)$ is compact.
+Since homeomorphisms preserve compactness,
+\[
+  [-1,1]
+\]
+cannot be homeomorphic to either of the other two spaces.
+
+Therefore
+\[
+  \boxed{
+  \mathbb R\cong(-1,1),
+  \qquad
+  [-1,1]\not\cong\mathbb R,
+  \qquad
+  [-1,1]\not\cong(-1,1).
+  }
+\]
+\end{solution}
+
+
+\begin{remark}[Sphere and torus]
+\label{rem:sphere-torus-homeomorphism-problem}
+Zorich's original exercise also asks the reader to compare a sphere and a
+torus.  Both are compact, connected, and path connected, so the invariants
+developed so far do not distinguish them.
+
+A proof that they are not homeomorphic naturally uses stronger topological
+invariants, such as the behavior of nonseparating closed curves or, later,
+fundamental groups or homology.  We therefore leave that comparison for a
+setting in which those tools are available.
+\end{remark}
+
+\section{The Contraction Mapping Principle}
+\label{sec:contraction-mapping-principle}
+
+We conclude the chapter with a principle that is remarkably simple in form but
+extremely powerful in application.  It converts a quantitative estimate on a
+mapping into three conclusions at once:
+\[
+  \boxed{
+  \text{existence}
+  \;+\;
+  \text{uniqueness}
+  \;+\;
+  \text{constructive approximation}.
+  }
+\]
+
+The essential ingredients are precisely the structures developed earlier in
+this chapter: a metric provides quantitative control, while completeness
+guarantees that the successive approximations do not escape from the space.
+
+
+\subsection{Fixed Points and Contractions}
+\label{subsec:fixed-points-contractions}
+
+\begin{definition}[Fixed point]
+\label{def:fixed-point}
+Let
+\[
+  f:X\to X.
+\]
+A point $a\in X$ is called a \emph{fixed point} of $f$ if
+\[
+  f(a)=a.
+\]
+\end{definition}
+
+
+Many equations can be rewritten as fixed-point equations.  Instead of solving
+directly for an unknown $x$, one seeks a mapping $f$ such that the original
+problem is equivalent to
+\[
+  x=f(x).
+\]
+
+The problem then becomes one of understanding the iteration
+\[
+  x_0,
+  \qquad
+  x_1=f(x_0),
+  \qquad
+  x_2=f(x_1),
+  \qquad
+  \ldots.
+\]
+
+
+\begin{definition}[Contraction mapping]
+\label{def:contraction-mapping}
+Let $(X,d)$ be a metric space.  A mapping
+\[
+  f:X\to X
+\]
+is called a \emph{contraction} if there exists a constant
+\[
+  q\in(0,1)
+\]
+such that
+\[
+  d\bigl(f(x),f(y)\bigr)
+  \leq
+  q\,d(x,y)
+\]
+for all $x,y\in X$.
+
+The number $q$ is called a \emph{contraction constant}.
+\end{definition}
+
+
+\begin{observation}[A contraction is uniformly continuous]
+\label{obs:contraction-uniformly-continuous}
+A contraction satisfies the global Lipschitz estimate
+\[
+  d\bigl(f(x),f(y)\bigr)
+  \leq
+  q\,d(x,y).
+\]
+Hence every contraction is uniformly continuous, and therefore continuous.
+\end{observation}
+
+
+The point is not merely that distances decrease, but that they decrease by one
+fixed factor strictly smaller than $1$.
+
+\begin{theorem}[Picard--Banach fixed-point theorem]
+\label{thm:ma:picard-banach}
+Let $(X,d)$ be a complete metric space and let
+\[
+  f:X\to X
+\]
+be a contraction with contraction constant
+\[
+  0<q<1.
+\]
+Then $f$ has a unique fixed point
+\[
+  a\in X.
+\]
+
+Moreover, for every initial point $x_0\in X$, the recursively defined sequence
+\[
+  x_{n+1}:=f(x_n)
+\]
+converges to $a$, and
+\[
+  \boxed{
+  d(a,x_n)
+  \leq
+  \frac{q^n}{1-q}\,d(x_1,x_0).
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Choose an arbitrary
+\[
+  x_0\in X
+\]
+and define
+\[
+  x_{n+1}:=f(x_n).
+\]
+Since $f$ is a contraction,
+\[
+  d(x_{n+1},x_n)
+  =
+  d\bigl(f(x_n),f(x_{n-1})\bigr)
+  \leq
+  q\,d(x_n,x_{n-1}).
+\]
+Iterating,
+\[
+  d(x_{n+1},x_n)
+  \leq
+  q^n d(x_1,x_0).
+\]
+
+Let $k\geq1$.  By the triangle inequality,
+\begin{align*}
+  d(x_{n+k},x_n)
+  &\leq
+  \sum_{j=0}^{k-1}
+  d(x_{n+j+1},x_{n+j})\\
+  &\leq
+  \sum_{j=0}^{k-1}
+  q^{n+j}d(x_1,x_0)\\
+  &=
+  q^n
+  \frac{1-q^k}{1-q}
+  d(x_1,x_0)\\
+  &\leq
+  \frac{q^n}{1-q}
+  d(x_1,x_0).
+\end{align*}
+Since $q^n\to0$, the sequence $(x_n)$ is Cauchy.
+
+The space $X$ is complete, so there exists
+\[
+  a\in X
+\]
+such that
+\[
+  x_n\to a.
+\]
+Since $f$ is continuous,
+\[
+  f(a)
+  =
+  f\left(\lim_{n\to\infty}x_n\right)
+  =
+  \lim_{n\to\infty}f(x_n)
+  =
+  \lim_{n\to\infty}x_{n+1}
+  =
+  a.
+\]
+Thus $a$ is a fixed point.
+
+To prove uniqueness, suppose
+\[
+  a_1=f(a_1),
+  \qquad
+  a_2=f(a_2).
+\]
+Then
+\[
+  d(a_1,a_2)
+  =
+  d\bigl(f(a_1),f(a_2)\bigr)
+  \leq
+  q\,d(a_1,a_2).
+\]
+Since $q<1$, this is possible only if
+\[
+  d(a_1,a_2)=0.
+\]
+Hence
+\[
+  a_1=a_2.
+\]
+
+Finally, letting $k\to\infty$ in
+\[
+  d(x_{n+k},x_n)
+  \leq
+  \frac{q^n}{1-q}
+  d(x_1,x_0)
+\]
+gives
+\[
+  d(a,x_n)
+  \leq
+  \frac{q^n}{1-q}
+  d(x_1,x_0).
+\]
+\end{proof}
+
+
+\begin{observation}[The fixed-point mechanism]
+\label{obs:fixed-point-mechanism}
+The proof separates naturally into three steps:
+\[
+  \boxed{
+  \begin{array}{c}
+    \text{contraction}\\
+    \Downarrow\\
+    (x_n)\text{ is Cauchy}
+  \end{array}
+  }
+  \qquad
+  \boxed{
+  \begin{array}{c}
+    \text{completeness}\\
+    \Downarrow\\
+    x_n\to a\in X
+  \end{array}
+  }
+  \qquad
+  \boxed{
+  \begin{array}{c}
+    \text{continuity}\\
+    \Downarrow\\
+    f(a)=a.
+  \end{array}
+  }
+\]
+
+Thus completeness is the ingredient that turns an asymptotically consistent
+iteration into an actual solution.
+\end{observation}
+
+
+The estimate in
+\cref{thm:ma:picard-banach}
+also makes the theorem constructive.  Once
+\[
+  q,
+  \qquad
+  d(x_1,x_0)
+\]
+are known, one can prescribe in advance how many iterations are sufficient to
+obtain a desired accuracy.
+
+
+
+\subsection{Stability of the Fixed Point}
+\label{subsec:stability-fixed-point}
+
+Existence and uniqueness are only part of the picture.  In applications the
+mapping itself often depends on a parameter, and one must know whether its fixed
+point varies continuously when the parameter changes.
+
+\begin{proposition}[Stability of the fixed point]
+\label{prop:stability-fixed-point}
+Let $(X,d)$ be a complete metric space and let $\Omega$ be a topological
+parameter space.  Suppose that for every
+\[
+  t\in\Omega
+\]
+there is a contraction
+\[
+  f_t:X\to X.
+\]
+Assume that
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item the family is \emph{uniformly contracting}: there exists
+  \[
+    q\in(0,1)
+  \]
+  such that
+  \[
+    d\bigl(f_t(x),f_t(y)\bigr)
+    \leq
+    q\,d(x,y)
+  \]
+  for every $t\in\Omega$ and every $x,y\in X$;
+
+  \item for every fixed $x\in X$,
+  \[
+    f_t(x)\longrightarrow f_{t_0}(x)
+    \qquad
+    \text{as }t\to t_0.
+  \]
+\end{enumerate}
+
+Let
+\[
+  a(t)
+\]
+denote the unique fixed point of $f_t$.  Then
+\[
+  \boxed{
+  a(t)\longrightarrow a(t_0)
+  \qquad
+  \text{as }t\to t_0.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  x_0:=a(t_0).
+\]
+Thus
+\[
+  x_0=f_{t_0}(x_0).
+\]
+
+For a fixed $t$, begin the Picard iteration for $f_t$ at $x_0$:
+\[
+  x_1=f_t(x_0).
+\]
+The error estimate from
+\cref{thm:ma:picard-banach}
+gives
+\[
+  d(a(t),x_0)
+  \leq
+  \frac{1}{1-q}
+  d(x_1,x_0).
+\]
+Since
+\[
+  x_1=f_t(a(t_0))
+\]
+and
+\[
+  x_0=f_{t_0}(a(t_0)),
+\]
+we obtain
+\[
+  d\bigl(a(t),a(t_0)\bigr)
+  \leq
+  \frac{1}{1-q}
+  d\bigl(
+    f_t(a(t_0)),
+    f_{t_0}(a(t_0))
+  \bigr).
+\]
+By assumption~\textup{(ii)}, the right-hand side tends to $0$ as
+$t\to t_0$.  Hence
+\[
+  a(t)\to a(t_0).
+\]
+\end{proof}
+
+
+\begin{observation}[Existence, uniqueness, and stability]
+\label{obs:existence-uniqueness-stability}
+The contraction principle provides more than the existence of a solution:
+\[
+  \boxed{
+  \text{existence}
+  +
+  \text{uniqueness}
+  +
+  \text{continuous dependence}.
+  }
+\]
+This pattern will recur throughout the theory of differential equations and
+later in nonlinear analysis.
+\end{observation}
+
+
+
+\subsection{Picard's Method for Differential Equations}
+\label{subsec:picard-method-ode}
+
+The contraction principle arose historically from Picard's method for solving
+ordinary differential equations.  The key idea is to replace a differential
+equation by an integral equation and then regard the unknown function itself as
+a point of a complete metric space.
+
+\begin{theorem}[Picard's local existence and uniqueness theorem]
+\label{thm:picard-local-ode}
+Let
+\[
+  f\in C(\mathbb R^2,\mathbb R)
+\]
+and suppose there exists a constant $M>0$ such that
+\[
+  |f(u,v_1)-f(u,v_2)|
+  \leq
+  M|v_1-v_2|
+\]
+for all $u,v_1,v_2\in\mathbb R$.
+
+Then for every initial condition
+\[
+  y(x_0)=y_0
+\]
+there exists a neighborhood of $x_0$ on which the initial-value problem
+\[
+  y'=f(x,y),
+  \qquad
+  y(x_0)=y_0
+\]
+has a unique solution.
+\end{theorem}
+
+\begin{proof}
+By the Newton--Leibniz formula, the differential equation together with its
+initial condition is equivalent to the integral equation
+\[
+  y(x)
+  =
+  y_0+
+  \int_{x_0}^{x}
+  f\bigl(t,y(t)\bigr)\,dt.
+\]
+Thus define the operator
+\[
+  A:C(I,\mathbb R)\to C(I,\mathbb R)
+\]
+by
+\[
+  (Ay)(x)
+  :=
+  y_0+
+  \int_{x_0}^{x}
+  f\bigl(t,y(t)\bigr)\,dt,
+\]
+where
+\[
+  I=[x_0-h,x_0+h]
+\]
+is a closed interval to be chosen.
+
+Equip $C(I,\mathbb R)$ with the uniform metric
+\[
+  d_\infty(y_1,y_2)
+  :=
+  \max_{x\in I}|y_1(x)-y_2(x)|.
+\]
+By
+\cref{thm:C-ab-uniform-complete},
+this metric space is complete.
+
+For $x\in I$,
+\begin{align*}
+  |(Ay_1)(x)-(Ay_2)(x)|
+  &=
+  \left|
+    \int_{x_0}^{x}
+    \Bigl(
+      f(t,y_1(t))-f(t,y_2(t))
+    \Bigr)\,dt
+  \right|\\
+  &\leq
+  M
+  \left|
+    \int_{x_0}^{x}
+    |y_1(t)-y_2(t)|\,dt
+  \right|\\
+  &\leq
+  M|x-x_0|
+  d_\infty(y_1,y_2)\\
+  &\leq
+  Mh\,d_\infty(y_1,y_2).
+\end{align*}
+Therefore
+\[
+  d_\infty(Ay_1,Ay_2)
+  \leq
+  Mh\,d_\infty(y_1,y_2).
+\]
+
+Choose $h>0$ so that
+\[
+  Mh\leq\frac12.
+\]
+Then
+\[
+  d_\infty(Ay_1,Ay_2)
+  \leq
+  \frac12
+  d_\infty(y_1,y_2),
+\]
+so $A$ is a contraction on the complete metric space $C(I,\mathbb R)$.
+
+By the Picard--Banach theorem, $A$ has a unique fixed point
+\[
+  y=Ay.
+\]
+Hence
+\[
+  y(x)
+  =
+  y_0+
+  \int_{x_0}^{x}
+  f(t,y(t))\,dt.
+\]
+Differentiating gives
+\[
+  y'(x)=f(x,y(x)),
+\]
+and setting $x=x_0$ gives
+\[
+  y(x_0)=y_0.
+\]
+Thus the fixed point is precisely the unique local solution of the initial-value
+problem.
+\end{proof}
+
+
+\begin{observation}[An equation becomes an operator]
+\label{obs:ode-to-fixed-point}
+The essential transformation is
+\[
+  \boxed{
+  \begin{array}{c}
+    y'=f(x,y),\\
+    y(x_0)=y_0
+  \end{array}
+  }
+  \quad\Longleftrightarrow\quad
+  \boxed{
+    y=Ay
+  }.
+\]
+The unknown is no longer a number but a function
+\[
+  y\in C(I,\mathbb R).
+\]
+Thus the fixed-point theorem treats differential equations by regarding
+functions themselves as points of a complete metric space.
+\end{observation}
+
+
+
+\subsection{Picard Iteration and the Exponential Function}
+\label{subsec:picard-exponential}
+
+Consider the familiar initial-value problem
+\[
+  y'=y,
+  \qquad
+  y(x_0)=y_0.
+\]
+The associated operator is
+\[
+  (Ay)(x)
+  :=
+  y_0+\int_{x_0}^{x}y(t)\,dt.
+\]
+
+Starting with
+\[
+  y^{(0)}(x)\equiv0,
+\]
+define recursively
+\[
+  y^{(n+1)}:=Ay^{(n)}.
+\]
+
+Then
+\[
+  y^{(1)}(x)=y_0,
+\]
+\[
+  y^{(2)}(x)
+  =
+  y_0\bigl(1+(x-x_0)\bigr),
+\]
+and
+\[
+  y^{(3)}(x)
+  =
+  y_0
+  \left(
+    1+(x-x_0)
+    +\frac{(x-x_0)^2}{2!}
+  \right).
+\]
+
+Inductively,
+\[
+  y^{(n+1)}(x)
+  =
+  y_0
+  \sum_{k=0}^{n}
+  \frac{(x-x_0)^k}{k!}.
+\]
+
+Passing to the fixed point gives
+\[
+  \boxed{
+  y(x)
+  =
+  y_0e^{x-x_0}.
+  }
+\]
+
+Thus the exponential function appears directly as the limit of the Picard
+iteration associated with the differential equation
+\[
+  y'=y.
+\]
+
+
+\begin{observation}[Iteration generates the power series]
+\label{obs:picard-generates-exp}
+For this equation the sequence of successive approximations is
+\[
+  0,
+  \quad
+  y_0,
+  \quad
+  y_0\left(1+(x-x_0)\right),
+  \quad
+  y_0\left(
+    1+(x-x_0)+\frac{(x-x_0)^2}{2!}
+  \right),
+  \quad\ldots.
+\]
+The fixed-point procedure therefore reconstructs the power-series expansion of
+the exponential function rather than assuming it in advance.
+\end{observation}
+
+
+
+\subsection{Contractions After Iteration}
+\label{subsec:contractions-after-iteration}
+
+The original exercises contain a useful strengthening of the fixed-point
+principle.  The mapping itself need not be a contraction; it is enough that one
+of its iterates be a contraction.
+
+\begin{proposition}[A contracting iterate is sufficient]
+\label{prop:contracting-iterate}
+Let $(X,d)$ be complete and let
+\[
+  f:X\to X.
+\]
+Suppose that for some
+\[
+  m\in\mathbb N
+\]
+the iterate
+\[
+  f^m:X\to X
+\]
+is a contraction.  Then $f$ has a unique fixed point.
+\end{proposition}
+
+\begin{proof}
+Since $f^m$ is a contraction of a complete metric space, it has a unique fixed
+point
+\[
+  a\in X:
+  \qquad
+  f^m(a)=a.
+\]
+
+Now
+\[
+  f^m(f(a))
+  =
+  f(f^m(a))
+  =
+  f(a),
+\]
+so $f(a)$ is also a fixed point of $f^m$.  By uniqueness,
+\[
+  f(a)=a.
+\]
+Thus $a$ is a fixed point of $f$.
+
+If $b$ is any fixed point of $f$, then
+\[
+  f^m(b)=b,
+\]
+so $b$ is a fixed point of $f^m$.  Again by uniqueness,
+\[
+  b=a.
+\]
+Hence $f$ has exactly one fixed point.
+\end{proof}
+
+
+This result is particularly effective for the integral operator associated with
+\[
+  y'=y.
+\]
+
+\begin{proposition}[Iterates of the Picard operator]
+\label{prop:picard-operator-iterate}
+Let
+\[
+  I=[a,b]
+\]
+be a finite closed interval containing $x_0$, and define
+\[
+  (Ay)(x)
+  :=
+  y_0+
+  \int_{x_0}^{x}y(t)\,dt
+\]
+on $C(I,\mathbb R)$.
+
+Set
+\[
+  L:=\max_{x\in I}|x-x_0|.
+\]
+Then for every $n\geq1$,
+\[
+  \boxed{
+  d_\infty(A^n y,A^n z)
+  \leq
+  \frac{L^n}{n!}
+  d_\infty(y,z).
+  }
+\]
+Consequently, for sufficiently large $n$, the iterate $A^n$ is a contraction.
+\end{proposition}
+
+\begin{proof}
+The constant term $y_0$ disappears when two images are subtracted.  For one
+iteration,
+\[
+  |(Ay)(x)-(Az)(x)|
+  \leq
+  |x-x_0|\,d_\infty(y,z).
+\]
+
+After two iterations,
+\begin{align*}
+  |(A^2y)(x)-(A^2z)(x)|
+  &\leq
+  \int_{x_0}^{x}
+  |(Ay)(t)-(Az)(t)|\,dt\\
+  &\leq
+  \frac{|x-x_0|^2}{2!}
+  d_\infty(y,z).
+\end{align*}
+Continuing inductively gives
+\[
+  |(A^ny)(x)-(A^nz)(x)|
+  \leq
+  \frac{|x-x_0|^n}{n!}
+  d_\infty(y,z).
+\]
+Taking the maximum over $x\in I$ yields
+\[
+  d_\infty(A^ny,A^nz)
+  \leq
+  \frac{L^n}{n!}
+  d_\infty(y,z).
+\]
+
+Since
+\[
+  \frac{L^n}{n!}\longrightarrow0,
+\]
+there exists $n$ such that
+\[
+  \frac{L^n}{n!}<1.
+\]
+For such $n$, $A^n$ is a contraction.
+\end{proof}
+
+
+\begin{corollary}[Global solution of $y'=y$]
+\label{cor:global-exp-picard}
+The function
+\[
+  y(x)=y_0e^{x-x_0}
+\]
+obtained locally by Picard iteration is the unique solution of
+\[
+  y'=y,
+  \qquad
+  y(x_0)=y_0
+\]
+on the whole real line.
+\end{corollary}
+
+\begin{proof}
+Let $I$ be any finite closed interval containing $x_0$.  By
+\cref{prop:picard-operator-iterate}, some iterate $A^n$ is a contraction on the
+complete metric space $C(I,\mathbb R)$.
+
+By
+\cref{prop:contracting-iterate},
+the operator $A$ has a unique fixed point on $I$.  The function
+\[
+  y(x)=y_0e^{x-x_0}
+\]
+is such a fixed point.  Since $I$ was arbitrary, this solution is defined and
+unique on every finite interval containing $x_0$, hence on all of
+$\mathbb R$.
+\end{proof}
+
+
+\begin{observation}[Factorial decay can beat interval length]
+\label{obs:factorial-decay-picard}
+The first iterate satisfies only
+\[
+  d_\infty(Ay,Az)
+  \leq
+  L\,d_\infty(y,z),
+\]
+so $A$ itself need not be a contraction when $L\geq1$.
+
+Higher iterates introduce the factorial:
+\[
+  \frac{L^n}{n!}\longrightarrow0.
+\]
+Thus sufficiently many iterations become contracting on every fixed finite
+interval.  This is a first example of a recurring phenomenon in analysis:
+iteration can reveal stability that is invisible at the first step.
+\end{observation}
+
+
+
+\subsection{Why Strict Decrease of Distances Is Not Enough}
+\label{subsec:strict-contraction-not-enough}
+
+The uniform constant
+\[
+  q<1
+\]
+in the contraction principle cannot be replaced merely by the pointwise
+condition
+\[
+  d(f(x),f(y))<d(x,y)
+  \qquad
+  (x\neq y).
+\]
+
+\begin{example}[Strict distance decrease without a fixed point]
+\label{ex:strict-distance-decrease-no-fixed-point}
+Let
+\[
+  X=[1,\infty)
+\]
+with the usual metric.  The space $X$ is complete.  Define
+\[
+  f:X\to X,
+  \qquad
+  f(x):=x+\frac1x.
+\]
+Clearly,
+\[
+  f(x)>x,
+\]
+so $f$ has no fixed point.
+
+On the other hand,
+\[
+  f'(x)
+  =
+  1-\frac1{x^2},
+\]
+and for $x>1$,
+\[
+  0<f'(x)<1.
+\]
+If
+\[
+  1\leq x<y,
+\]
+the mean-value theorem gives some
+\[
+  \xi\in(x,y)
+\]
+such that
+\[
+  |f(y)-f(x)|
+  =
+  f'(\xi)|y-x|
+  <
+  |y-x|.
+\]
+Thus
+\[
+  d(f(x),f(y))<d(x,y)
+  \qquad
+  (x\neq y),
+\]
+yet no fixed point exists.
+\end{example}
+
+
+\begin{remark}[Uniform contraction is essential]
+\label{warn:uniform-contraction-essential}
+The conditions
+\[
+  d(f(x),f(y))<d(x,y)
+  \qquad
+  (x\neq y)
+\]
+and
+\[
+  d(f(x),f(y))
+  \leq
+  q\,d(x,y),
+  \qquad
+  q<1,
+\]
+are fundamentally different.
+
+In the first condition the contraction ratio may approach $1$ as the points
+move through the space.  The Picard--Banach proof requires a single geometric
+factor
+\[
+  q^n\to0
+\]
+valid throughout the iteration.
+\end{remark}
+
+
+
+\subsection{Newton's Method}
+\label{subsec:newtons-method-fixed-point}
+
+The contraction principle also clarifies numerical methods for solving
+equations.
+
+Consider
+\[
+  f(x)=0.
+\]
+At a point $x_n$, replace the graph of $f$ by its tangent line
+\[
+  y
+  =
+  f(x_n)+f'(x_n)(x-x_n).
+\]
+The point where this tangent meets the $x$-axis satisfies
+\[
+  0
+  =
+  f(x_n)+f'(x_n)(x_{n+1}-x_n),
+\]
+and hence
+\[
+  \boxed{
+  x_{n+1}
+  =
+  x_n-
+  \frac{f(x_n)}{f'(x_n)}.
+  }
+\]
+
+\begin{definition}[Newton's method]
+\label{def:newton-method}
+For a differentiable function $f$, the iterative process
+\[
+  x_{n+1}
+  :=
+  x_n-
+  \frac{f(x_n)}{f'(x_n)}
+\]
+is called \emph{Newton's method} or the \emph{method of tangents}.
+\end{definition}
+
+
+\begin{example}[Computation of roots]
+\label{ex:newton-kth-root}
+To solve
+\[
+  x^k-a=0,
+  \qquad
+  a>0,
+\]
+Newton's method gives
+\begin{align*}
+  x_{n+1}
+  &=
+  x_n-
+  \frac{x_n^k-a}{kx_n^{k-1}}\\
+  &=
+  \frac1k
+  \left(
+    (k-1)x_n+
+    \frac{a}{x_n^{k-1}}
+  \right).
+\end{align*}
+
+For $k=2$,
+\[
+  \boxed{
+  x_{n+1}
+  =
+  \frac12
+  \left(
+    x_n+\frac{a}{x_n}
+  \right),
+  }
+\]
+the classical iteration for computing $\sqrt a$.
+\end{example}
+
+
+
+\subsubsection*{The Modified Newton Method}
+
+Instead of recomputing the derivative at every step, one may keep the initial
+derivative fixed.
+
+\begin{definition}[Modified Newton method]
+\label{def:modified-newton}
+Fix $x_0$ with
+\[
+  f'(x_0)\neq0.
+\]
+The iteration
+\[
+  \boxed{
+  x_{n+1}
+  =
+  x_n-
+  [f'(x_0)]^{-1}f(x_n)
+  }
+\]
+is called the \emph{modified Newton method}.
+\end{definition}
+
+
+Introduce
+\[
+  A(x)
+  :=
+  x-[f'(x_0)]^{-1}f(x).
+\]
+Then the modified Newton iteration is simply
+\[
+  x_{n+1}=A(x_n).
+\]
+
+The equation
+\[
+  A(a)=a
+\]
+is equivalent to
+\[
+  f(a)=0.
+\]
+Thus root finding has again been transformed into a fixed-point problem.
+
+
+\begin{remark}[Correction of the contraction estimate]
+\label{rem:modified-newton-printed-correction}
+For
+\[
+  A(x)
+  =
+  x-[f'(x_0)]^{-1}f(x),
+\]
+differentiation gives
+\[
+  A'(x)
+  =
+  1-[f'(x_0)]^{-1}f'(x).
+\]
+Accordingly, the mean-value theorem yields
+\[
+  |A(x_2)-A(x_1)|
+  =
+  \left|
+    1-
+    \frac{f'(\xi)}{f'(x_0)}
+  \right|
+  |x_2-x_1|
+\]
+for some $\xi$ between $x_1$ and $x_2$.
+
+The printed formula in the source omits the term $1-$ in this estimate.  The
+form above is the one consistent with the definition of $A$ and is the form
+needed for the contraction argument.
+\end{remark}
+
+
+\begin{theorem}[Modified Newton method as a contraction]
+\label{thm:modified-newton-contraction}
+Let
+\[
+  I\subseteq\mathbb R
+\]
+be a closed interval, let $x_0\in I$, and suppose
+\[
+  A(x)
+  :=
+  x-[f'(x_0)]^{-1}f(x)
+\]
+satisfies
+\[
+  A(I)\subseteq I
+\]
+and
+\[
+  \left|
+    1-
+    \frac{f'(x)}{f'(x_0)}
+  \right|
+  \leq q<1
+  \qquad
+  \text{for every }x\in I.
+\]
+Then $A:I\to I$ is a contraction.
+
+Consequently, the modified Newton iteration
+\[
+  x_{n+1}
+  =
+  x_n-[f'(x_0)]^{-1}f(x_n)
+\]
+converges from every starting point of $I$ to the unique root
+\[
+  a\in I
+\]
+of
+\[
+  f(a)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+For $x_1,x_2\in I$, the mean-value theorem gives
+\[
+  A(x_2)-A(x_1)
+  =
+  A'(\xi)(x_2-x_1)
+\]
+for some $\xi$ between $x_1$ and $x_2$.  Hence
+\[
+  |A(x_2)-A(x_1)|
+  \leq
+  q|x_2-x_1|.
+\]
+Thus $A$ is a contraction of the complete metric space $I$ into itself.
+
+By the Picard--Banach theorem, $A$ has a unique fixed point $a\in I$ and the
+iteration
+\[
+  x_{n+1}=A(x_n)
+\]
+converges to $a$.
+
+Finally,
+\[
+  A(a)=a
+\quad\Longleftrightarrow\quad
+  [f'(x_0)]^{-1}f(a)=0
+\quad\Longleftrightarrow\quad
+  f(a)=0.
+\]
+\end{proof}
+
+
+\begin{remark}[Newton--Kantorovich viewpoint]
+\label{rem:newton-kantorovich}
+The modified Newton method replaces repeated inversion of the derivative by one
+fixed linear approximation.  In more general function spaces this idea becomes
+the starting point of the Newton--Kantorovich method, an important tool of
+nonlinear functional analysis.
+\end{remark}
+
+
+
+\subsection*{Selected Problem}
+
+The first two problems of Zorich's exercise set have been incorporated into the
+main text: strict decrease of all distances is not enough, and a contracting
+iterate already guarantees a unique fixed point.  The remaining problem concerns
+the convergence of Newton's method itself.
+
+
+\begin{exercise}[Convergence and rate of Newton's method]
+\label{ex:newton-convergence-rate}
+Let
+\[
+  f:[\alpha,\beta]\to\mathbb R
+\]
+be differentiable and convex, with
+\[
+  f'(x)>0
+  \qquad
+  (x\in[\alpha,\beta]),
+\]
+and suppose
+\[
+  f(\alpha)<0<f(\beta).
+\]
+Let
+\[
+  a\in(\alpha,\beta)
+\]
+be the unique zero of $f$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Suppose the Newton iteration is started at a point
+  \[
+    x_0\in[a,\beta].
+  \]
+  Prove that
+  \[
+    x_n\downarrow a.
+  \]
+
+  \item Obtain a geometric estimate for the convergence.
+
+  \item If, in addition,
+  \[
+    f\in C^2[\alpha,\beta],
+  \]
+  show that Newton's method has the quadratic error estimate
+  \[
+    |x_{n+1}-a|
+    \leq
+    C|x_n-a|^2
+  \]
+  for a suitable constant $C$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Since $f'>0$, the function $f$ is strictly increasing.  Therefore its zero
+$a$ is unique.
+
+\medskip
+\noindent
+\textbf{(a)}
+Let
+\[
+  x_n\geq a.
+\]
+Then
+\[
+  f(x_n)\geq0,
+\]
+and therefore
+\[
+  x_{n+1}
+  =
+  x_n-\frac{f(x_n)}{f'(x_n)}
+  \leq x_n.
+\]
+
+Convexity implies that the graph lies above every tangent line:
+\[
+  f(a)
+  \geq
+  f(x_n)+f'(x_n)(a-x_n).
+\]
+Since
+\[
+  f(a)=0,
+\]
+this gives
+\[
+  a
+  \leq
+  x_n-\frac{f(x_n)}{f'(x_n)}
+  =
+  x_{n+1}.
+\]
+Hence
+\[
+  a\leq x_{n+1}\leq x_n.
+\]
+By induction,
+\[
+  a
+  \leq
+  \cdots
+  \leq
+  x_{n+1}
+  \leq
+  x_n
+  \leq
+  \cdots
+  \leq
+  x_0.
+\]
+Thus $(x_n)$ is decreasing and bounded below, so
+\[
+  x_n\to\ell
+\]
+for some $\ell\geq a$.
+
+Because $f'$ is monotone on the compact interval under convexity, it is bounded
+above there.  From
+\[
+  f(x_n)
+  =
+  f'(x_n)(x_n-x_{n+1})
+\]
+and
+\[
+  x_n-x_{n+1}\to0
+\]
+we obtain
+\[
+  f(x_n)\to0.
+\]
+Continuity of $f$ gives
+\[
+  f(\ell)=0.
+\]
+By uniqueness of the zero,
+\[
+  \ell=a.
+\]
+Hence
+\[
+  \boxed{x_n\downarrow a.}
+\]
+
+
+\medskip
+\noindent
+\textbf{(b)}
+Since $f$ is convex,
+\[
+  f'
+\]
+is nondecreasing.  Set
+\[
+  m:=f'(a)>0,
+  \qquad
+  M:=f'(\beta).
+\]
+For
+\[
+  x_n\geq a,
+\]
+the mean-value theorem gives
+\[
+  f(x_n)-f(a)
+  =
+  f'(\xi_n)(x_n-a)
+\]
+for some
+\[
+  \xi_n\in(a,x_n).
+\]
+Hence
+\[
+  f(x_n)
+  \geq
+  m(x_n-a).
+\]
+Since
+\[
+  f'(x_n)\leq M,
+\]
+we find
+\begin{align*}
+  x_{n+1}-a
+  &=
+  x_n-a-
+  \frac{f(x_n)}{f'(x_n)}\\
+  &\leq
+  x_n-a-
+  \frac{m}{M}(x_n-a)\\
+  &=
+  \left(
+    1-\frac{m}{M}
+  \right)
+  (x_n-a).
+\end{align*}
+Thus, with
+\[
+  q:=1-\frac{m}{M}\in[0,1),
+\]
+we have
+\[
+  0\leq x_{n+1}-a
+  \leq
+  q(x_n-a).
+\]
+Therefore
+\[
+  \boxed{
+  0\leq x_n-a
+  \leq
+  q^n(x_0-a).
+  }
+\]
+
+
+\medskip
+\noindent
+\textbf{(c)}
+Assume now that
+\[
+  f\in C^2[\alpha,\beta].
+\]
+Taylor's formula applied between $x_n$ and $a$ gives
+\[
+  0
+  =
+  f(a)
+  =
+  f(x_n)
+  +
+  f'(x_n)(a-x_n)
+  +
+  \frac12f''(\xi_n)(a-x_n)^2
+\]
+for some $\xi_n$ between $a$ and $x_n$.
+
+Using
+\[
+  x_{n+1}
+  =
+  x_n-\frac{f(x_n)}{f'(x_n)},
+\]
+we obtain
+\[
+  x_{n+1}-a
+  =
+  \frac{f''(\xi_n)}
+       {2f'(x_n)}
+  (x_n-a)^2.
+\]
+Let
+\[
+  L
+  :=
+  \max_{x\in[\alpha,\beta]}|f''(x)|
+\]
+and
+\[
+  m_0
+  :=
+  \min_{x\in[\alpha,\beta]}f'(x)>0.
+\]
+Then
+\[
+  \boxed{
+  |x_{n+1}-a|
+  \leq
+  \frac{L}{2m_0}
+  |x_n-a|^2.
+  }
+\]
+
+Thus, under the additional $C^2$ regularity, Newton's method is locally
+quadratically convergent.
+\end{solution}
+
+
+\Needspace{15\baselineskip}
+\begin{remark}[Starting from the other side]
+\label{rem:newton-starting-other-side}
+The geometric configuration in Zorich's Fig.~9.3 starts on the side
+\[
+  x_0>a,
+\]
+where the tangent construction immediately produces the monotone sequence
+treated above.
+
+For a convex increasing function, starting with $x_0<a$ need not keep the first
+Newton iterate inside the original interval.  If the first iterate is defined and
+lands in the right-hand part of the interval, the monotone argument applies from
+that step onward.  The one-sided formulation above records precisely the
+geometric situation used in the convergence proof.
+\end{remark}
+
+

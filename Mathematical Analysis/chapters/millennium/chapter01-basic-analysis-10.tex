@@ -1,0 +1,8391 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch10.jpg},
+  student = {Midori},
+  quote = {Integration in several variables is built from measure, approximation, and controlled changes of coordinates.},
+  mission = {Develop rigorous multiple integration from Riemann sums to Fubini's theorem, change of variables, and improper integrals.},
+  label = {CHAPTER}
+}
+
+\chapter{Multiple Integrals}
+\label{ch:multiple-integrals}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be done decently and in order.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Midori},
+  school = {Millennium},
+  role = {Integral Structure Analyst},
+  focus = {Riemann multiple integration, null sets, Jordan measure, Fubini's theorem, change of variables, and improper multiple integrals},
+  advice = {Do not treat iterated integration or the Jacobian formula as definitions: both are theorems whose validity rests on the geometry of partitions, negligible sets, and local linearization.},
+  duty = {Construct multiple integration rigorously and justify the principal computational mechanisms of slicing domains and changing coordinates.},
+  image = {assets/character/Midori.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {MULTIPLE INTEGRATION},
+  objective = {Build a rigorous theory of integration in $\mathbb{R}^n$ and establish the structural results that justify multivariable integral computation.},
+  prerequisites = {Riemann integration in one variable, limits and continuity in $\mathbb{R}^n$, compactness, differentiability, Jacobian matrices, and the inverse function theorem.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Define the Riemann integral on $n$-dimensional intervals and establish the Lebesgue and Darboux criteria.}
+    \BACheckpoint{02}{Extend integration to admissible sets and develop Jordan measure and volume.}
+    \BACheckpoint{03}{Establish linearity, additivity, positivity, estimates, and fundamental integral inequalities.}
+    \BACheckpoint{04}{Prove Fubini's theorem and reduce multiple integrals to iterated integrals and sections.}
+    \BACheckpoint{05}{Derive and rigorously prove the change-of-variables formula through Jacobians and diffeomorphisms.}
+    \BACheckpoint{06}{Develop improper multiple integrals, convergence criteria, and change of variables on unbounded or singular domains.}
+  },
+  output = {A rigorous framework for multiple integration in which iteration, geometric volume, and coordinate transformations arise as proved consequences of the Riemann theory.}
+}
+
+\section{The Riemann Integral over an \texorpdfstring{$n$}{n}-Dimensional Interval}
+\label{sec:riemann-integral-nd-interval}
+
+The construction of the multiple Riemann integral begins with the same idea as
+in one dimension: subdivide the domain into small pieces, attach to each piece a
+sample value of the function, and pass to a limit as the pieces become uniformly
+small.  The essential difference is geometric.  Intervals are now coordinate
+parallelepipeds, and their lengths are replaced by $n$-dimensional volumes.
+
+\begin{observation}[The starting point of multiple integration]
+The multiple integral will first be defined directly by multidimensional Riemann
+sums.  An iterated integral such as
+\[
+  \int_a^b\!\left(\int_c^d f(x,y)\,dy\right)dx
+\]
+is therefore \emph{not} the definition of a double integral.  The fact that such
+iterated integrals compute a multiple integral is a theorem to be established
+later.
+\end{observation}
+
+
+\subsection{Definition of the Integral}
+\label{subsec:multiple-riemann-definition}
+
+\subsubsection*{Intervals in $\mathbb{R}^n$ and Their Volume}
+
+\begin{definition}[Coordinate interval]
+\label{def:coordinate-interval}
+Let
+\[
+  a=(a_1,\ldots,a_n),
+  \qquad
+  b=(b_1,\ldots,b_n),
+  \qquad
+  a_i\le b_i .
+\]
+The set
+\[
+  I_{a,b}
+  :=
+  \left\{
+    x=(x_1,\ldots,x_n)\in\mathbb{R}^n
+    \;\middle|\;
+    a_i\le x_i\le b_i,\quad i=1,\ldots,n
+  \right\}
+\]
+is called an \emph{$n$-dimensional interval} or a
+\emph{coordinate parallelepiped}.  Equivalently,
+\[
+  I_{a,b}
+  =
+  \prod_{i=1}^n[a_i,b_i].
+\]
+When the endpoints are understood, we write simply $I$.
+\end{definition}
+
+\begin{definition}[Volume of a coordinate interval]
+\label{def:coordinate-interval-volume}
+For
+\[
+  I=\prod_{i=1}^n[a_i,b_i]
+\]
+we define its \emph{volume} by
+\[
+  |I|
+  :=
+  \prod_{i=1}^n(b_i-a_i).
+\]
+If $a_i<b_i$ for every $i$, the interval is called
+\emph{nondegenerate}.
+\end{definition}
+
+\begin{lemma}[Elementary properties of rectangular volume]
+\label{lem:rectangular-volume-properties}
+The volume of coordinate intervals has the following properties.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $\lambda\ge0$, then
+  \[
+    |\lambda I|=\lambda^n|I|.
+  \]
+
+  \item If
+  \[
+    I=\bigcup_{j=1}^N I_j
+  \]
+  and the intervals $I_j$ have pairwise disjoint interiors, then
+  \[
+    |I|=\sum_{j=1}^N|I_j|.
+  \]
+
+  \item If
+  \[
+    I\subseteq\bigcup_{j=1}^N I_j,
+  \]
+  then
+  \[
+    |I|\le\sum_{j=1}^N|I_j|.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The homogeneity follows immediately from
+\[
+  |\lambda I|
+  =
+  \prod_{i=1}^n\lambda(b_i-a_i)
+  =
+  \lambda^n|I|.
+\]
+
+For a subdivision obtained by cutting the coordinate intervals
+$[a_i,b_i]$, finite additivity follows by repeatedly applying the
+one-dimensional identity
+\[
+  b_i-a_i
+  =
+  \sum_j |J_{ij}|
+\]
+and expanding the resulting product.  The covering inequality is the
+corresponding finite subadditivity property of rectangular volume.
+\end{proof}
+
+
+\subsubsection*{Partitions and Mesh}
+
+A partition of an $n$-dimensional interval is obtained by partitioning each of
+its coordinate intervals.
+
+For
+\[
+  I=\prod_{i=1}^n[a_i,b_i],
+\]
+choose finite partitions
+\[
+  a_i=x_{i,0}<x_{i,1}<\cdots<x_{i,N_i}=b_i,
+  \qquad i=1,\ldots,n.
+\]
+Their Cartesian products divide $I$ into finitely many smaller coordinate
+intervals whose interiors are pairwise disjoint.
+
+\begin{definition}[Partition of an interval]
+\label{def:partition-nd-interval}
+A finite family
+\[
+  P=\{I_1,\ldots,I_N\}
+\]
+obtained in this way is called a \emph{partition} of $I$.
+Thus
+\[
+  I=\bigcup_{j=1}^N I_j,
+\]
+and distinct intervals of the partition have no common interior points.
+\end{definition}
+
+\begin{definition}[Mesh of a partition]
+\label{def:mesh-nd-partition}
+The \emph{mesh} of a partition $P$ is
+\[
+  \lambda(P)
+  :=
+  \max_{1\le j\le N}\operatorname{diam}(I_j).
+\]
+\end{definition}
+
+\begin{definition}[Tagged partition]
+\label{def:tagged-partition-nd}
+If a point
+\[
+  \xi_j\in I_j
+\]
+is chosen in every interval $I_j$ of a partition $P$, then
+\[
+  (P,\xi),
+  \qquad
+  \xi=(\xi_1,\ldots,\xi_N),
+\]
+is called a \emph{tagged partition} of $I$.
+\end{definition}
+
+As in the one-dimensional theory, the limiting process relevant to integration
+is
+\[
+  \lambda(P)\longrightarrow0.
+\]
+More precisely, for $\delta>0$ let
+\[
+  B_\delta
+  :=
+  \left\{
+    (P,\xi)
+    \;\middle|\;
+    \lambda(P)<\delta
+  \right\}.
+\]
+Since partitions of arbitrarily small mesh exist, the family
+$\{B_\delta\}_{\delta>0}$ determines the corresponding base of the limiting
+process.
+
+
+\subsubsection*{Riemann Sums and the Multiple Integral}
+
+Let $f:I\to\mathbb{R}$ and let $(P,\xi)$ be a tagged partition of $I$.
+
+\begin{definition}[Riemann sum]
+\label{def:riemann-sum-multiple}
+The quantity
+\[
+  \sigma(f;P,\xi)
+  :=
+  \sum_{j=1}^N f(\xi_j)|I_j|
+\]
+is called the \emph{Riemann sum} of $f$ associated with the tagged partition
+$(P,\xi)$.
+\end{definition}
+
+\begin{definition}[Riemann integral over an $n$-dimensional interval]
+\label{def:multiple-riemann-integral}
+The function $f:I\to\mathbb{R}$ is called \emph{Riemann integrable} over $I$
+if there exists a finite number $A$ such that
+\[
+  \lim_{\lambda(P)\to0}\sigma(f;P,\xi)=A,
+\]
+independently of the choice of the tags $\xi$.
+
+In this case we write
+\[
+  A
+  =
+  \int_I f(x)\,dx
+\]
+and denote the class of Riemann-integrable functions on $I$ by
+\[
+  R(I).
+\]
+\end{definition}
+
+In coordinates one may write
+\[
+  \int_I f(x)\,dx
+  =
+  \int_I
+  f(x_1,\ldots,x_n)\,
+  dx_1\cdots dx_n.
+\]
+Depending on $n$, this is called a double, triple, or more generally a
+\emph{multiple integral}.
+
+\begin{remark}[No orientation is attached to a coordinate interval]
+\label{rem:multiple-integral-no-orientation}
+The multidimensional interval
+\[
+  I_{a,b}=\prod_{i=1}^n[a_i,b_i]
+\]
+is a set and carries no orientation in the present definition.  Thus, when
+$n=1$, the integral over the set with endpoints $a$ and $b$ agrees with the
+usual oriented integral only when $a<b$.  If $a>b$, then
+\[
+  \int_a^b f(x)\,dx
+  =
+  -\int_{[b,a]}f(x)\,dx.
+\]
+This distinction will become more significant later when oriented surfaces and
+differential forms are introduced.
+\end{remark}
+
+
+\begin{proposition}[Boundedness is necessary for Riemann integrability]
+\label{prop:multiple-riemann-integrable-bounded}
+If
+\[
+  f\in R(I),
+\]
+then $f$ is bounded on $I$.
+\end{proposition}
+
+\begin{proof}
+Assume, to the contrary, that $f$ is unbounded on $I$.
+
+Fix an arbitrary partition
+\[
+  P=\{I_1,\ldots,I_N\}.
+\]
+Since $I$ is a finite union of the intervals $I_j$, the function must be
+unbounded on at least one of them, say $I_{j_0}$.
+
+Choose two tagged partitions $(P,\xi')$ and $(P,\xi'')$ having the same tags
+on all intervals except $I_{j_0}$.  Then
+\[
+  \left|
+    \sigma(f;P,\xi')
+    -
+    \sigma(f;P,\xi'')
+  \right|
+  =
+  \left|
+    f(\xi'_{j_0})-f(\xi''_{j_0})
+  \right|
+  |I_{j_0}|.
+\]
+Because $f$ is unbounded on $I_{j_0}$, the right-hand side can be made
+arbitrarily large by changing the tags inside that interval.
+
+Hence Riemann sums corresponding to partitions of arbitrarily small mesh
+cannot satisfy the Cauchy criterion.  Therefore their limit cannot exist, which
+contradicts $f\in R(I)$.
+\end{proof}
+
+
+\subsection{The Lebesgue Criterion for Riemann Integrability}
+\label{subsec:lebesgue-criterion-riemann}
+
+The Riemann integral is defined purely through finite partitions.  Its most
+precise existence criterion, however, is naturally expressed in terms of the size
+of the set of discontinuities.  For this purpose we first introduce the notion of
+a set of measure zero.
+
+\subsubsection*{Sets of Measure Zero}
+
+\begin{definition}[Set of measure zero]
+\label{def:lebesgue-null-set-rn}
+A set $E\subseteq\mathbb{R}^n$ is said to have
+\emph{$n$-dimensional measure zero}, or to be a
+\emph{Lebesgue null set}, if for every $\varepsilon>0$ there exists an at most
+countable family of $n$-dimensional intervals $\{I_k\}$ such that
+\[
+  E\subseteq\bigcup_k I_k
+\]
+and
+\[
+  \sum_k |I_k|<\varepsilon.
+\]
+\end{definition}
+
+\begin{remark}[What is being used here]
+At this stage we are not developing the Lebesgue integral or the general
+Lebesgue measure.  We use only the notion of a set of Lebesgue measure zero.
+This small amount of measure theory is precisely what is needed to characterize
+Riemann integrability.
+\end{remark}
+
+\begin{lemma}[Elementary properties of null sets]
+\label{lem:null-set-elementary-properties}
+The following statements hold.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every point and every finite set in $\mathbb{R}^n$ has measure zero.
+
+  \item A finite or countable union of sets of measure zero has measure zero.
+
+  \item Every subset of a set of measure zero has measure zero.
+
+  \item A nondegenerate $n$-dimensional interval does not have measure zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A point can be enclosed in an $n$-dimensional cube of arbitrarily small
+volume, so every singleton is null.  Finite sets follow immediately.
+
+For the countable-union assertion, let
+\[
+  E=\bigcup_{m=1}^{\infty}E_m
+\]
+with every $E_m$ null.  Given $\varepsilon>0$, cover $E_m$ by intervals whose
+total volume is less than
+\[
+  \frac{\varepsilon}{2^m}.
+\]
+The union of all these coverings covers $E$ and has total volume less than
+\[
+  \sum_{m=1}^{\infty}\frac{\varepsilon}{2^m}
+  =
+  \varepsilon.
+\]
+
+The subset property is immediate from the definition.
+
+Finally, if a nondegenerate interval $I$ could be covered by intervals of
+arbitrarily small total volume, this would contradict the covering inequality
+in \cref{lem:rectangular-volume-properties}, since every finite rectangular
+cover of $I$ has total volume at least $|I|>0$.  The corresponding conclusion
+for countable covers is the standard multidimensional form of the same
+covering argument.
+\end{proof}
+
+
+\begin{example}[Rational points]
+\label{ex:rational-points-null-rn}
+The set
+\[
+  \mathbb{Q}^n
+  =
+  \left\{
+    (x_1,\ldots,x_n)\in\mathbb{R}^n
+    \;\middle|\;
+    x_i\in\mathbb{Q}
+  \right\}
+\]
+is countable and therefore has $n$-dimensional measure zero.
+\end{example}
+
+This example already shows that a null set may be dense.
+
+\begin{corollary}[A null set need not be nowhere dense]
+\label{cor:dense-null-set}
+There exist sets of measure zero whose closure is all of $\mathbb{R}^n$.
+\end{corollary}
+
+\begin{proof}
+The set $\mathbb{Q}^n$ is null by
+\cref{ex:rational-points-null-rn}, while
+\[
+  \overline{\mathbb{Q}^n}=\mathbb{R}^n.
+\]
+\end{proof}
+
+\begin{corollary}[Null sets have empty interior]
+\label{cor:null-set-empty-interior}
+Every set of measure zero in $\mathbb{R}^n$ has empty interior.
+\end{corollary}
+
+\begin{proof}
+If a null set $E$ had nonempty interior, it would contain a nondegenerate
+coordinate interval.  By
+\cref{lem:null-set-elementary-properties}, such an interval is not null,
+contradicting the fact that every subset of a null set is null.
+\end{proof}
+
+\begin{remark}[The converse is false]
+Having empty interior is much weaker than having measure zero.  For example,
+the boundary of a sufficiently thick closed set may have empty interior without
+being a null set.  Thus topological smallness and measure-theoretic smallness
+must not be confused.
+\end{remark}
+
+
+\begin{theorem}[Graphs of continuous functions are null]
+\label{thm:continuous-graph-null}
+Let
+\[
+  Q\subset\mathbb{R}^{n-1}
+\]
+be a compact $(n-1)$-dimensional interval and let
+\[
+  f:Q\to\mathbb{R}
+\]
+be continuous.  Then the graph
+\[
+  \Gamma_f
+  :=
+  \{(x,f(x))\in\mathbb{R}^n\mid x\in Q\}
+\]
+has $n$-dimensional measure zero.
+\end{theorem}
+
+\begin{proof}
+Since $Q$ is compact and $f$ is continuous, $f$ is uniformly continuous.
+
+Let $\varepsilon>0$.  Choose $\delta>0$ such that
+\[
+  |x-y|<\delta
+  \quad\Longrightarrow\quad
+  |f(x)-f(y)|<\varepsilon
+\]
+for all $x,y\in Q$.
+
+Take a partition
+\[
+  P=\{Q_1,\ldots,Q_N\}
+\]
+of $Q$ with
+\[
+  \lambda(P)<\delta.
+\]
+Choose $x_j\in Q_j$.  The oscillation of $f$ on each $Q_j$ is less than
+$\varepsilon$, hence the portion of the graph over $Q_j$ is contained in
+\[
+  \widetilde Q_j
+  :=
+  Q_j
+  \times
+  [f(x_j)-\varepsilon,f(x_j)+\varepsilon].
+\]
+Therefore
+\[
+  \Gamma_f
+  \subseteq
+  \bigcup_{j=1}^N\widetilde Q_j.
+\]
+Moreover,
+\[
+  |\widetilde Q_j|
+  =
+  2\varepsilon\,|Q_j|,
+\]
+and consequently
+\[
+  \sum_{j=1}^N|\widetilde Q_j|
+  =
+  2\varepsilon
+  \sum_{j=1}^N|Q_j|
+  =
+  2\varepsilon|Q|.
+\]
+Since the right-hand side can be made arbitrarily small, $\Gamma_f$ has
+$n$-dimensional measure zero.
+\end{proof}
+
+\begin{observation}[Dimension and ambient measure]
+A continuous $(n-1)$-dimensional graph inside $\mathbb{R}^n$ has zero
+$n$-dimensional volume.  This elementary fact will later allow boundaries,
+coordinate hypersurfaces, and exceptional pieces of smooth transformations to
+be ignored in volume computations.
+\end{observation}
+
+
+\begin{lemma}[Compact null sets and finite coverings]
+\label{lem:compact-null-finite-cover}
+Let $K\subset\mathbb{R}^n$ be compact.  Then $K$ has measure zero if and only
+if for every $\varepsilon>0$ it admits a \emph{finite} covering by coordinate
+intervals
+\[
+  I_1,\ldots,I_N
+\]
+such that
+\[
+  \sum_{j=1}^N|I_j|<\varepsilon.
+\]
+Moreover, the covering intervals may be chosen so that every point of $K$
+belongs to the interior of one of them.
+\end{lemma}
+
+\begin{proof}
+The finite-covering condition clearly implies that $K$ is null.
+
+Conversely, suppose $K$ is null.  Given $\varepsilon>0$, first choose a
+countable interval covering
+\[
+  K\subseteq\bigcup_{j=1}^{\infty}I_j
+\]
+with total volume smaller than $\varepsilon/2$.
+
+Dilate every $I_j$ slightly about its center so that the resulting interval
+$I_j'$ contains $I_j$ in its interior, while the total increase of volume is so
+small that
+\[
+  \sum_{j=1}^{\infty}|I_j'|<\varepsilon.
+\]
+The interiors of the intervals $I_j'$ form an open cover of the compact set
+$K$.  By compactness, a finite subcover can be extracted.  Its total volume is
+still smaller than $\varepsilon$.
+\end{proof}
+
+
+\subsubsection*{Oscillation and a Uniform Oscillation Lemma}
+
+For a bounded function $f:E\to\mathbb{R}$ define its oscillation on a set
+$A\subseteq E$ by
+\[
+  \omega(f;A)
+  :=
+  \sup_{x,y\in A}|f(x)-f(y)|.
+\]
+The oscillation at a point $x\in E$ is
+\[
+  \omega(f;x)
+  :=
+  \lim_{\delta\downarrow0}
+  \omega\bigl(f;U_\delta^E(x)\bigr),
+\]
+where
+\[
+  U_\delta^E(x)
+  :=
+  E\cap B(x,\delta).
+\]
+
+Recall that
+\[
+  f\text{ is continuous at }x
+  \quad\Longleftrightarrow\quad
+  \omega(f;x)=0.
+\]
+
+\begin{lemma}[Uniform control of oscillation on compact sets]
+\label{lem:uniform-oscillation-compact}
+Let $K$ be compact and let $f:K\to\mathbb{R}$.  Suppose
+\[
+  \omega(f;x)\le\omega_0
+  \qquad
+  \text{for every }x\in K.
+\]
+Then for every $\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  \omega\bigl(f;U_\delta^K(x)\bigr)
+  <
+  \omega_0+\varepsilon
+\]
+for every $x\in K$.
+\end{lemma}
+
+\begin{proof}
+For every $x\in K$, the definition of pointwise oscillation gives a radius
+$r_x>0$ such that
+\[
+  \omega\bigl(f;U_{2r_x}^K(x)\bigr)
+  <
+  \omega_0+\varepsilon.
+\]
+The balls
+\[
+  B(x,r_x),
+  \qquad x\in K,
+\]
+form an open cover of $K$.  By compactness, choose a finite subcover
+\[
+  B(x_1,r_{x_1}),\ldots,B(x_N,r_{x_N}).
+\]
+
+A Lebesgue number argument for this finite covering yields $\delta>0$ such
+that every subset of $K$ of diameter less than $\delta$ lies in one of the
+balls
+\[
+  B(x_j,2r_{x_j}).
+\]
+Hence for every $x\in K$,
+\[
+  U_\delta^K(x)
+  \subseteq
+  U_{2r_{x_j}}^K(x_j)
+\]
+for some $j$, and therefore
+\[
+  \omega\bigl(f;U_\delta^K(x)\bigr)
+  <
+  \omega_0+\varepsilon.
+\]
+\end{proof}
+
+\begin{remark}
+When $\omega_0=0$, the preceding lemma reduces to the familiar uniform
+continuity theorem for continuous functions on compact sets.  Its role here is
+the same: pointwise information is converted into one uniform scale
+$\delta>0$.
+\end{remark}
+
+
+\subsubsection*{Lebesgue's Criterion}
+
+We say that a property holds \emph{almost everywhere} on a set $E$ if the set
+of points where it fails has measure zero.
+
+\begin{theorem}[Lebesgue criterion for Riemann integrability]
+\label{thm:lebesgue-criterion-multiple-riemann}
+Let
+\[
+  f:I\to\mathbb{R}
+\]
+be defined on an $n$-dimensional interval $I$.  Then
+\[
+  f\in R(I)
+\]
+if and only if
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ is bounded on $I$;
+  \item $f$ is continuous almost everywhere on $I$.
+\end{enumerate}
+
+Equivalently,
+\[
+  f\in R(I)
+  \quad\Longleftrightarrow\quad
+  \bigl(
+    f\text{ is bounded on }I
+  \bigr)
+  \wedge
+  \bigl(
+    f\text{ is continuous a.e. on }I
+  \bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+We prove necessity and sufficiency separately.
+
+\medskip
+\noindent
+\textbf{Necessity.}
+Suppose $f\in R(I)$.  By
+\cref{prop:multiple-riemann-integrable-bounded}, $f$ is bounded; write
+\[
+  |f(x)|\le M
+  \qquad
+  (x\in I).
+\]
+
+Let $E$ be the set of discontinuity points of $f$.  Since
+\[
+  f\text{ is discontinuous at }x
+  \quad\Longleftrightarrow\quad
+  \omega(f;x)>0,
+\]
+we have
+\[
+  E
+  =
+  \bigcup_{m=1}^{\infty}E_m,
+  \qquad
+  E_m
+  :=
+  \left\{
+    x\in I
+    \;\middle|\;
+    \omega(f;x)\ge\frac1m
+  \right\}.
+\]
+
+Assume that $E$ is not null.  Since a countable union of null sets is null,
+there must exist $m_0$ such that $E_{m_0}$ is not null.
+
+Take an arbitrary partition
+\[
+  P=\{I_1,\ldots,I_N\}
+\]
+of $I$.  Let $\mathcal A$ consist of those intervals $I_j$ satisfying
+\[
+  I_j\cap E_{m_0}\neq\varnothing
+  \qquad\text{and}\qquad
+  \omega(f;I_j)\ge\frac{1}{2m_0}.
+\]
+Then $\mathcal A$ covers $E_{m_0}$.
+
+Indeed, if $x\in E_{m_0}$ lies in the interior of one interval of the
+partition, that interval has oscillation at least $1/m_0$.  If $x$ lies on
+several partition boundaries, then the triangle inequality implies that at
+least one of the adjacent intervals has oscillation at least $1/(2m_0)$.
+
+Since $E_{m_0}$ is not null, there exists a constant $c_0>0$, independent of
+the partition, such that
+\[
+  \sum_{I_j\in\mathcal A}|I_j|
+  \ge c_0.
+\]
+
+In each $I_j\in\mathcal A$ choose two tags
+$\xi_j'$ and $\xi_j''$ so that
+\[
+  f(\xi_j')-f(\xi_j'')
+  >
+  \frac{1}{3m_0}.
+\]
+On intervals outside $\mathcal A$ choose identical tags.  Then
+\[
+\begin{aligned}
+  \left|
+    \sigma(f;P,\xi')
+    -
+    \sigma(f;P,\xi'')
+  \right|
+  &=
+  \left|
+    \sum_{I_j\in\mathcal A}
+    \bigl(
+      f(\xi_j')-f(\xi_j'')
+    \bigr)|I_j|
+  \right|
+\\
+  &>
+  \frac{1}{3m_0}
+  \sum_{I_j\in\mathcal A}|I_j|
+\\
+  &\ge
+  \frac{c_0}{3m_0}>0.
+\end{aligned}
+\]
+Thus Riemann sums corresponding to arbitrarily fine partitions can remain a
+fixed positive distance apart.  This contradicts the Cauchy criterion for the
+existence of
+\[
+  \lim_{\lambda(P)\to0}\sigma(f;P,\xi).
+\]
+Hence $E$ must have measure zero.
+
+\medskip
+\noindent
+\textbf{Sufficiency.}
+Now suppose that $f$ is bounded and continuous almost everywhere on $I$.
+Write again
+\[
+  |f(x)|\le M.
+\]
+
+Fix $\varepsilon>0$ and define
+\[
+  E_\varepsilon
+  :=
+  \left\{
+    x\in I
+    \;\middle|\;
+    \omega(f;x)\ge\varepsilon
+  \right\}.
+\]
+Every point of $E_\varepsilon$ is a discontinuity point, so
+$E_\varepsilon$ is null.  Moreover, $E_\varepsilon$ is closed in the compact
+set $I$, hence compact.
+
+By \cref{lem:compact-null-finite-cover}, choose finitely many intervals
+$I_1,\ldots,I_N$ such that
+\[
+  E_\varepsilon
+  \subseteq
+  C_1:=\bigcup_{j=1}^N I_j,
+  \qquad
+  \sum_{j=1}^N|I_j|<\varepsilon.
+\]
+Dilate every $I_j$ about its center by factors $2$ and $3$, and denote the
+corresponding unions by $C_2$ and $C_3$.  Then
+\[
+  E_\varepsilon
+  \subseteq
+  \operatorname{int}C_2,
+\]
+and
+\[
+  \sum_j|3I_j|
+  =
+  3^n\sum_j|I_j|
+  <
+  3^n\varepsilon.
+\]
+
+Since $C_2$ lies strictly inside $C_3$ around the compact set
+$E_\varepsilon$, we may choose
+\[
+  d>0
+\]
+such that every subset of diameter less than $d$ which meets
+$\operatorname{int}C_2$ is contained in $C_3$.
+
+Set
+\[
+  K
+  :=
+  I\setminus\operatorname{int}C_2.
+\]
+Then $K$ is compact and disjoint from $E_\varepsilon$, so
+\[
+  \omega(f;x)<\varepsilon
+  \qquad
+  (x\in K).
+\]
+By \cref{lem:uniform-oscillation-compact}, there exists $\delta>0$ such that
+\[
+  |f(x)-f(y)|<2\varepsilon
+\]
+whenever $x,y\in K$ and
+\[
+  |x-y|<\delta.
+\]
+
+Let
+\[
+  \eta:=\min\{d,\delta\}.
+\]
+Take any two tagged partitions $(P',\xi')$ and $(P'',\xi'')$ of $I$ with
+\[
+  \lambda(P')<\eta,
+  \qquad
+  \lambda(P'')<\eta.
+\]
+Form their common refinement
+\[
+  P=\{I_i'\cap I_j''\}.
+\]
+
+We compare the Riemann sum for $P'$ with one for $P$.  The difference can be
+split into contributions from refined cells lying in $C_3$ and those lying in
+$K$.
+
+On cells contained in $C_3$, boundedness gives
+\[
+  |f(\xi_i')-f(\xi_{ij})|
+  \le2M,
+\]
+while the total volume of such disjoint cells is at most
+\[
+  3^n\varepsilon.
+\]
+Their total contribution is therefore at most
+\[
+  2M3^n\varepsilon.
+\]
+
+For all remaining cells, the relevant points lie in $K$ and their distance is
+less than $\delta$.  Hence
+\[
+  |f(\xi_i')-f(\xi_{ij})|
+  <2\varepsilon,
+\]
+so their total contribution is at most
+\[
+  2\varepsilon|I|.
+\]
+
+Consequently,
+\[
+  \left|
+    \sigma(f;P',\xi')
+    -
+    \sigma(f;P,\xi)
+  \right|
+  <
+  \bigl(2M3^n+2|I|\bigr)\varepsilon.
+\]
+By the same argument,
+\[
+  \left|
+    \sigma(f;P'',\xi'')
+    -
+    \sigma(f;P,\xi)
+  \right|
+  <
+  \bigl(2M3^n+2|I|\bigr)\varepsilon.
+\]
+Therefore
+\[
+  \left|
+    \sigma(f;P',\xi')
+    -
+    \sigma(f;P'',\xi'')
+  \right|
+  <
+  4\bigl(3^nM+|I|\bigr)\varepsilon.
+\]
+
+Thus the family of Riemann sums satisfies the Cauchy criterion as
+$\lambda(P)\to0$.  Hence
+\[
+  f\in R(I).
+\]
+\end{proof}
+
+
+\begin{observation}[The architecture of the sufficiency proof]
+\label{obs:lebesgue-criterion-proof-architecture}
+The proof separates the interval into two qualitatively different regions:
+\[
+  I
+  =
+  \underbrace{\text{small-volume bad region}}_{\text{oscillation uncontrolled}}
+  \cup
+  \underbrace{\text{large good region}}_{\text{oscillation uniformly small}}.
+\]
+Near the discontinuity set, boundedness of $f$ compensates for the lack of
+control on oscillation because the total volume is small.  Away from that set,
+compactness converts pointwise small oscillation into uniform small
+oscillation.
+
+This ``small exceptional set + uniform control on the complement'' principle
+is one of the recurring patterns of analysis.
+\end{observation}
+
+
+\begin{remark}[Banach-space-valued functions]
+The sufficiency argument uses only estimates, the Cauchy criterion, and
+completeness of the range.  Hence the sufficient part remains valid for
+functions whose values lie in a complete normed vector space.  The necessity
+statement in the form given above relies on the order structure of
+$\mathbb{R}$ and is not asserted in that generality here.
+\end{remark}
+
+
+\begin{example}[The multidimensional Dirichlet function]
+\label{ex:multidimensional-dirichlet}
+Let
+\[
+  I=[0,1]^n
+\]
+and define
+\[
+  D(x)
+  :=
+  \begin{cases}
+    1,
+      & x\in\mathbb{Q}^n,\\
+    0,
+      & x\notin\mathbb{Q}^n.
+  \end{cases}
+\]
+Then $D=0$ almost everywhere, because $\mathbb{Q}^n$ is null.  Nevertheless,
+$D$ is discontinuous at every point of $I$, since both
+$\mathbb{Q}^n$ and its complement are dense.  Hence, by
+\cref{thm:lebesgue-criterion-multiple-riemann},
+\[
+  D\notin R(I).
+\]
+Thus being zero almost everywhere does not by itself imply Riemann
+integrability.
+\end{example}
+
+
+\subsection{The Darboux Criterion}
+\label{subsec:darboux-criterion-multiple}
+
+For real-valued functions there is another description of integrability that
+works directly with the extremal values of the function on each interval of a
+partition.
+
+Let $f:I\to\mathbb{R}$ be bounded and
+\[
+  P=\{I_1,\ldots,I_N\}
+\]
+a partition of $I$.  Put
+\[
+  m_j:=\inf_{x\in I_j}f(x),
+  \qquad
+  M_j:=\sup_{x\in I_j}f(x).
+\]
+
+\begin{definition}[Lower and upper Darboux sums]
+\label{def:multiple-darboux-sums}
+The quantities
+\[
+  s(f;P)
+  :=
+  \sum_{j=1}^N m_j|I_j|
+\]
+and
+\[
+  S(f;P)
+  :=
+  \sum_{j=1}^N M_j|I_j|
+\]
+are called respectively the \emph{lower} and \emph{upper Darboux sums} of
+$f$ corresponding to $P$.
+\end{definition}
+
+
+\begin{lemma}[Basic properties of Darboux sums]
+\label{lem:multiple-darboux-properties}
+Let $f:I\to\mathbb{R}$ be bounded.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every tagged partition $(P,\xi)$,
+  \[
+    s(f;P)
+    =
+    \inf_{\xi}\sigma(f;P,\xi)
+    \le
+    \sigma(f;P,\xi)
+    \le
+    \sup_{\xi}\sigma(f;P,\xi)
+    =
+    S(f;P).
+  \]
+
+  \item If $P'$ is a refinement of $P$, then
+  \[
+    s(f;P)
+    \le
+    s(f;P')
+    \le
+    S(f;P')
+    \le
+    S(f;P).
+  \]
+
+  \item For arbitrary partitions $P_1,P_2$,
+  \[
+    s(f;P_1)\le S(f;P_2).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) follows directly from
+\[
+  m_j
+  \le
+  f(\xi_j)
+  \le
+  M_j.
+\]
+
+For part~(ii), subdividing an interval can only increase the infima appearing
+in the lower sum and decrease the suprema appearing in the upper sum.
+Finite additivity of rectangular volume then gives
+\[
+  s(f;P)
+  \le
+  s(f;P')
+  \le
+  S(f;P')
+  \le
+  S(f;P).
+\]
+
+For part~(iii), let $P$ be the common refinement obtained from all
+intersections of intervals in $P_1$ and $P_2$.  Then
+\[
+  s(f;P_1)
+  \le
+  s(f;P)
+  \le
+  S(f;P)
+  \le
+  S(f;P_2).
+\]
+\end{proof}
+
+
+\begin{definition}[Lower and upper Darboux integrals]
+\label{def:multiple-darboux-integrals}
+For a bounded function $f:I\to\mathbb{R}$ define
+\[
+  \underline{\int_I}f
+  :=
+  \sup_P s(f;P)
+\]
+and
+\[
+  \overline{\int_I}f
+  :=
+  \inf_P S(f;P),
+\]
+where the supremum and infimum are taken over all partitions of $I$.
+
+These are called the \emph{lower} and \emph{upper Darboux integrals},
+respectively.
+\end{definition}
+
+By \cref{lem:multiple-darboux-properties},
+\[
+  s(f;P)
+  \le
+  \underline{\int_I}f
+  \le
+  \overline{\int_I}f
+  \le
+  S(f;P)
+\]
+for every partition $P$.
+
+
+\begin{theorem}[Darboux theorem]
+\label{thm:darboux-sums-converge}
+Let $f:I\to\mathbb{R}$ be bounded.  Then
+\[
+  \lim_{\lambda(P)\to0}s(f;P)
+  =
+  \underline{\int_I}f
+\]
+and
+\[
+  \lim_{\lambda(P)\to0}S(f;P)
+  =
+  \overline{\int_I}f.
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the assertion for lower sums.  The proof for upper sums is analogous.
+
+Set
+\[
+  J:=\underline{\int_I}f
+\]
+and choose $M>0$ such that
+\[
+  |f(x)|\le M
+  \qquad
+  (x\in I).
+\]
+
+Given $\varepsilon>0$, by the definition of the supremum there exists a
+partition $P_\varepsilon$ such that
+\[
+  s(f;P_\varepsilon)>J-\varepsilon.
+\]
+Let $\Gamma_\varepsilon$ be the union of the boundaries of all intervals of
+$P_\varepsilon$.  This set is a finite union of coordinate
+$(n-1)$-dimensional rectangles and therefore has $n$-dimensional measure
+zero.
+
+Because $\Gamma_\varepsilon$ is compact and null, it can be covered by
+finitely many intervals whose total volume is arbitrarily small.  Consequently,
+there exists $\lambda_\varepsilon>0$ such that whenever
+\[
+  \lambda(P)<\lambda_\varepsilon,
+\]
+the sum of the volumes of all intervals of $P$ meeting
+$\Gamma_\varepsilon$ is less than $\varepsilon$.
+
+Let $P$ be such a partition, and let $\widetilde P$ be the common refinement
+of $P$ and $P_\varepsilon$.  Then
+\[
+  J-\varepsilon
+  <
+  s(f;P_\varepsilon)
+  \le
+  s(f;\widetilde P)
+  \le
+  J.
+\]
+
+The lower sums $s(f;P)$ and $s(f;\widetilde P)$ differ only on those
+intervals of $P$ meeting $\Gamma_\varepsilon$.  Since $|f|\le M$,
+\[
+  0
+  \le
+  s(f;\widetilde P)-s(f;P)
+  <
+  2M\varepsilon.
+\]
+Hence
+\[
+\begin{aligned}
+  J-s(f;P)
+  &=
+  \bigl(J-s(f;\widetilde P)\bigr)
+  +
+  \bigl(s(f;\widetilde P)-s(f;P)\bigr)
+\\
+  &<
+  \varepsilon+2M\varepsilon
+\\
+  &=
+  (2M+1)\varepsilon.
+\end{aligned}
+\]
+Therefore
+\[
+  \lim_{\lambda(P)\to0}s(f;P)=J.
+\]
+
+The same argument applied to upper sums gives
+\[
+  \lim_{\lambda(P)\to0}S(f;P)
+  =
+  \overline{\int_I}f.
+\]
+\end{proof}
+
+
+\begin{theorem}[Darboux criterion]
+\label{thm:darboux-criterion-multiple}
+Let $f:I\to\mathbb{R}$.  Then
+\[
+  f\in R(I)
+\]
+if and only if $f$ is bounded and
+\[
+  \underline{\int_I}f
+  =
+  \overline{\int_I}f.
+\]
+When these conditions hold,
+\[
+  \int_I f
+  =
+  \underline{\int_I}f
+  =
+  \overline{\int_I}f.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f\in R(I)$.  By
+\cref{prop:multiple-riemann-integrable-bounded}, $f$ is bounded.  For every
+tagged partition,
+\[
+  s(f;P)
+  \le
+  \sigma(f;P,\xi)
+  \le
+  S(f;P).
+\]
+Passing to the limit as $\lambda(P)\to0$ and using
+\cref{thm:darboux-sums-converge}, we obtain
+\[
+  \underline{\int_I}f
+  \le
+  \int_I f
+  \le
+  \overline{\int_I}f.
+\]
+Since the lower and upper Darboux sums squeeze the Riemann sums to the same
+limit, the two Darboux integrals must coincide with the Riemann integral.
+
+Conversely, assume that $f$ is bounded and
+\[
+  \underline{\int_I}f
+  =
+  \overline{\int_I}f
+  =:A.
+\]
+By \cref{thm:darboux-sums-converge},
+\[
+  s(f;P)\longrightarrow A,
+  \qquad
+  S(f;P)\longrightarrow A
+\]
+as $\lambda(P)\to0$.  Since
+\[
+  s(f;P)
+  \le
+  \sigma(f;P,\xi)
+  \le
+  S(f;P),
+\]
+the squeeze theorem gives
+\[
+  \sigma(f;P,\xi)\longrightarrow A
+\]
+independently of the tags.  Hence
+\[
+  f\in R(I)
+\]
+and
+\[
+  \int_I f=A.
+\]
+\end{proof}
+
+
+\begin{corollary}[Darboux $\varepsilon$-criterion]
+\label{cor:darboux-epsilon-criterion}
+A bounded function $f:I\to\mathbb{R}$ is Riemann integrable if and only if
+for every $\varepsilon>0$ there exists a partition $P$ of $I$ such that
+\[
+  S(f;P)-s(f;P)<\varepsilon.
+\]
+\end{corollary}
+
+\begin{proof}
+If $f\in R(I)$, then by
+\cref{thm:darboux-criterion-multiple},
+\[
+  \underline{\int_I}f
+  =
+  \overline{\int_I}f.
+\]
+Choose a partition $P_1$ whose lower sum is within $\varepsilon/2$ of the
+common value and a partition $P_2$ whose upper sum is within
+$\varepsilon/2$ of it.  Passing to a common refinement $P$ and using
+monotonicity under refinement gives
+\[
+  S(f;P)-s(f;P)<\varepsilon.
+\]
+
+Conversely, suppose such partitions exist for every $\varepsilon>0$.  Since
+\[
+  0
+  \le
+  \overline{\int_I}f
+  -
+  \underline{\int_I}f
+  \le
+  S(f;P)-s(f;P),
+\]
+we obtain
+\[
+  \overline{\int_I}f
+  =
+  \underline{\int_I}f.
+\]
+The Darboux criterion now yields $f\in R(I)$.
+\end{proof}
+
+
+\begin{observation}[Oscillation form of the Darboux gap]
+\label{obs:darboux-gap-oscillation}
+For
+\[
+  P=\{I_1,\ldots,I_N\},
+\]
+one has
+\[
+\begin{aligned}
+  S(f;P)-s(f;P)
+  &=
+  \sum_{j=1}^N
+  (M_j-m_j)|I_j|
+\\
+  &=
+  \sum_{j=1}^N
+  \omega(f;I_j)|I_j|.
+\end{aligned}
+\]
+Thus Riemann integrability means that the total
+\emph{volume-weighted oscillation} can be made arbitrarily small.
+
+This provides another way to read the Lebesgue criterion: large oscillation
+is permitted, but only on intervals whose total volume can be made small.
+\end{observation}
+
+
+\begin{proposition}[Changing an integrable function on a null set]
+\label{prop:integrable-zero-ae-zero-integral}
+Let $f\in R(I)$.  If
+\[
+  f(x)=0
+\]
+for almost every $x\in I$, then
+\[
+  \int_I f(x)\,dx=0.
+\]
+More generally, if $f,g\in R(I)$ and
+\[
+  f=g
+\]
+almost everywhere on $I$, then
+\[
+  \int_I f
+  =
+  \int_I g.
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  E:=\{x\in I\mid f(x)\neq0\}.
+\]
+By hypothesis, $E$ is null.  Since $f$ is bounded, choose $M$ such that
+$|f|\le M$.
+
+Given $\varepsilon>0$, cover $E$ by finitely many intervals of total volume
+less than $\varepsilon$.  Refining a partition so that these intervals are
+resolved into partition cells, all cells outside the covering contribute zero
+to the corresponding upper estimate for $|f|$, whereas the contribution from
+the covering is bounded by
+\[
+  M\varepsilon.
+\]
+Hence
+\[
+  \left|\int_I f\right|
+  \le M\varepsilon.
+\]
+Since $\varepsilon>0$ is arbitrary,
+\[
+  \int_I f=0.
+\]
+
+Applying this result to $f-g$ gives the second assertion.
+\end{proof}
+
+
+\begin{remark}[Lebesgue nullity versus finite content]
+\label{rem:null-versus-content-zero}
+The definition of a null set allows a \emph{countable} covering.  If one
+requires instead a \emph{finite} covering of arbitrarily small total volume,
+one obtains the stronger notion of \emph{content zero} or
+\emph{Jordan measure zero}.
+
+For compact sets the two notions coincide by
+\cref{lem:compact-null-finite-cover}.  For arbitrary bounded sets they need
+not coincide.  This distinction will become essential in the next section,
+where Jordan-measurable domains are introduced.
+\end{remark}
+
+
+\subsection{Problems and Further Development}
+\label{subsec:multiple-riemann-problems}
+
+The following problems isolate two points that are easy to miss when the
+Lebesgue and Darboux criteria are first encountered.
+
+\begin{exercise}[Lebesgue null sets and Jordan content]
+\label{ex:null-versus-content}
+Let
+\[
+  E=\mathbb{Q}^n\cap[0,1]^n.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Prove that $E$ has $n$-dimensional Lebesgue measure zero.
+
+  \item Prove that $\overline E=[0,1]^n$.
+
+  \item Show that $E$ does \emph{not} have content zero; that is, there exists
+  no finite covering of $E$ by intervals having arbitrarily small total
+  volume.
+
+  \item Explain why this does not contradict
+  \cref{lem:compact-null-finite-cover}.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Since $\mathbb{Q}^n$ is countable, so is $E$, and therefore $E$ is a
+Lebesgue null set.
+
+The density of $\mathbb{Q}$ in $\mathbb{R}$ implies the density of
+$\mathbb{Q}^n$ in $\mathbb{R}^n$.  Hence
+\[
+  \overline E=[0,1]^n.
+\]
+
+Suppose that $E$ had content zero.  Given $\varepsilon>0$, there would exist
+finitely many closed coordinate intervals
+\[
+  I_1,\ldots,I_N
+\]
+such that
+\[
+  E\subseteq\bigcup_{j=1}^N I_j,
+  \qquad
+  \sum_{j=1}^N|I_j|<\varepsilon.
+\]
+The finite union
+\[
+  F:=\bigcup_{j=1}^N I_j
+\]
+is closed.  Since $E\subseteq F$, it follows that
+\[
+  [0,1]^n
+  =
+  \overline E
+  \subseteq F.
+\]
+Therefore, by the covering property of rectangular volume,
+\[
+  1
+  =
+  |[0,1]^n|
+  \le
+  \sum_{j=1}^N|I_j|.
+\]
+Taking $\varepsilon<1$ gives a contradiction.  Thus $E$ does not have
+content zero.
+
+There is no contradiction with
+\cref{lem:compact-null-finite-cover}, because $E$ itself is not compact:
+it is not closed in $[0,1]^n$.  Its closure is the whole cube, which has
+positive volume.
+\end{solution}
+
+
+\begin{exercise}[A Darboux proof of the sufficient part of Lebesgue's criterion]
+\label{ex:darboux-proof-lebesgue-sufficiency}
+Let $f:I\to\mathbb{R}$ be bounded and continuous almost everywhere.
+Use the Darboux $\varepsilon$-criterion to give a second proof that
+\[
+  f\in R(I).
+\]
+\end{exercise}
+
+\begin{solution}
+Choose $M>0$ such that
+\[
+  |f(x)|\le M
+  \qquad
+  (x\in I).
+\]
+Fix $\varepsilon>0$.
+
+Choose a number $\eta>0$ so small that
+\[
+  \eta|I|<\frac{\varepsilon}{2}.
+\]
+Let
+\[
+  E_\eta
+  :=
+  \{x\in I\mid\omega(f;x)\ge\eta\}.
+\]
+Since $f$ is continuous almost everywhere, $E_\eta$ is a compact null set.
+Hence it can be covered by finitely many intervals whose total volume is
+smaller than
+\[
+  \frac{\varepsilon}{4M}.
+\]
+
+Enlarge these intervals slightly so that $E_\eta$ lies in the interior of
+their union.  On the compact complement $K$, one has
+\[
+  \omega(f;x)<\eta.
+\]
+By the uniform oscillation lemma, there exists $\delta>0$ such that every
+sufficiently small partition interval contained in $K$ has oscillation less
+than, say, $2\eta$.
+
+Choose a partition $P$ of mesh smaller than $\delta$ and fine enough that
+every interval meeting $E_\eta$ lies inside the chosen enlarged covering.
+Split the Darboux gap as
+\[
+  S(f;P)-s(f;P)
+  =
+  \sum_{I_j\text{ bad}}
+  \omega(f;I_j)|I_j|
+  +
+  \sum_{I_j\text{ good}}
+  \omega(f;I_j)|I_j|.
+\]
+
+On the bad intervals,
+\[
+  \omega(f;I_j)\le2M,
+\]
+and their total volume may be chosen smaller than
+$\varepsilon/(4M)$.  Hence their contribution is less than
+\[
+  \frac{\varepsilon}{2}.
+\]
+
+On the good intervals,
+\[
+  \omega(f;I_j)<2\eta,
+\]
+so their contribution is at most
+\[
+  2\eta|I|.
+\]
+Choosing $\eta$ initially so that
+\[
+  2\eta|I|<\frac{\varepsilon}{2}
+\]
+gives
+\[
+  S(f;P)-s(f;P)<\varepsilon.
+\]
+By \cref{cor:darboux-epsilon-criterion},
+\[
+  f\in R(I).
+\]
+\end{solution}
+
+\section{The Integral over a Set}
+\label{sec:integral-over-a-set}
+
+The Riemann integral has so far been defined only on coordinate intervals.
+Most geometric domains that arise in analysis, however, are not intervals:
+balls, simplices, and regions bounded by graphs are typical examples.
+
+The natural way to pass from an interval to a more general domain is to extend
+the integrand by zero outside that domain.  This immediately brings the geometry
+of the boundary into the theory, because the characteristic function of a set can
+fail to be continuous only there.
+
+\begin{observation}[Why the boundary matters]
+\label{obs:boundary-controls-domain-integration}
+If a function defined on a set $E$ is extended by zero outside $E$, then new
+discontinuities can arise when one crosses $\partial E$.  Thus the possibility of
+integrating over $E$ by ordinary Riemann integration is governed not by the
+complexity of the interior of $E$, but primarily by the size of its boundary.
+\end{observation}
+
+
+\subsection{Admissible Sets}
+\label{subsec:admissible-sets}
+
+\begin{definition}[Admissible set]
+\label{def:admissible-set}
+A set
+\[
+  E\subset\mathbb{R}^n
+\]
+is called \emph{admissible} if
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $E$ is bounded;
+  \item its boundary $\partial E$ has $n$-dimensional Lebesgue measure zero.
+\end{enumerate}
+\end{definition}
+
+Thus admissibility is a geometric regularity condition imposed only on the
+boundary.
+
+\begin{example}[Basic admissible sets]
+\label{ex:basic-admissible-sets}
+Coordinate intervals, balls, cubes, and simplices in $\mathbb{R}^n$ are
+admissible.
+
+More generally, suppose
+\[
+  Q\subset\mathbb{R}^{n-1}
+\]
+is an $(n-1)$-dimensional interval and
+\[
+  \varphi_1,\varphi_2:Q\to\mathbb{R}
+\]
+are continuous functions satisfying
+\[
+  \varphi_1(x)<\varphi_2(x)
+  \qquad
+  (x\in Q).
+\]
+Then the region
+\[
+  E
+  :=
+  \left\{
+    (x,y)\in\mathbb{R}^{n-1}\times\mathbb{R}
+    \;\middle|\;
+    x\in Q,\;
+    \varphi_1(x)\le y\le\varphi_2(x)
+  \right\}
+\]
+is admissible.
+\end{example}
+
+\begin{proof}
+The set is bounded because $Q$ is compact and the functions
+$\varphi_1,\varphi_2$ are bounded.
+
+Its boundary is contained in the union of the two graphs
+\[
+  y=\varphi_1(x),
+  \qquad
+  y=\varphi_2(x),
+\]
+together with the cylindrical part lying over $\partial Q$.
+
+The two graphs have $n$-dimensional measure zero by
+\cref{thm:continuous-graph-null}.  The cylindrical part is a finite union of
+sets contained in coordinate hypersurfaces and therefore also has
+$n$-dimensional measure zero.  Hence $\partial E$ is null.
+\end{proof}
+
+
+We shall repeatedly use some elementary relations between the boundaries of
+sets.
+
+\begin{lemma}[Boundary relations]
+\label{lem:boundary-relations-admissible}
+For arbitrary sets $E,E_1,E_2\subset\mathbb{R}^n$ one has
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\partial E$ is closed;
+
+  \item
+  \[
+    \partial(E_1\cup E_2)
+    \subseteq
+    \partial E_1\cup\partial E_2;
+  \]
+
+  \item
+  \[
+    \partial(E_1\cap E_2)
+    \subseteq
+    \partial E_1\cup\partial E_2;
+  \]
+
+  \item
+  \[
+    \partial(E_1\setminus E_2)
+    \subseteq
+    \partial E_1\cup\partial E_2.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The complement of $\partial E$ consists of the interior points of $E$ together
+with the interior points of $\mathbb{R}^n\setminus E$.  This set is open, hence
+$\partial E$ is closed.
+
+For the remaining assertions, consider a point outside
+\[
+  \partial E_1\cup\partial E_2.
+\]
+There exists a neighborhood on which membership in each of the sets $E_1$ and
+$E_2$ is locally constant: the neighborhood lies either entirely in $E_i$ or
+entirely outside $E_i$.  Consequently membership in
+\[
+  E_1\cup E_2,\qquad
+  E_1\cap E_2,\qquad
+  E_1\setminus E_2
+\]
+is also locally constant there.  Hence such a point cannot belong to the
+boundary of any of these three sets.
+\end{proof}
+
+
+\begin{corollary}[Finite stability of admissible sets]
+\label{cor:admissible-finite-stability}
+Finite unions and finite intersections of admissible sets are admissible.
+If $E_1$ and $E_2$ are admissible, then
+\[
+  E_1\setminus E_2
+\]
+is also admissible.
+\end{corollary}
+
+\begin{proof}
+Boundedness is preserved under these finite set operations.  By
+\cref{lem:boundary-relations-admissible}, the boundary of the resulting set
+is contained in a finite union of boundaries of the original sets.  Since a
+finite union of null sets is null, the result follows.
+\end{proof}
+
+
+\begin{remark}[Why ``finite'' is essential]
+The preceding assertion generally fails for infinite unions and intersections.
+Even if every individual set has a negligible boundary, infinitely many
+boundaries may accumulate into a set of positive measure or produce an
+unbounded union.
+\end{remark}
+
+
+\Needspace{12\baselineskip}
+\begin{remark}[The boundary is compact]
+If $E$ is admissible, then $\partial E$ is closed and bounded, hence compact.
+Therefore, by \cref{lem:compact-null-finite-cover}, for every
+$\varepsilon>0$ the boundary can be covered by finitely many coordinate
+intervals whose total volume is smaller than $\varepsilon$.
+
+This finite covering property is what will later connect admissibility with
+Jordan measure.
+\end{remark}
+
+
+\subsubsection*{Characteristic Functions}
+
+\begin{definition}[Characteristic function]
+\label{def:characteristic-function}
+For a set $E\subset\mathbb{R}^n$, its \emph{characteristic function} is
+\[
+  \chi_E(x)
+  :=
+  \begin{cases}
+    1, & x\in E,\\
+    0, & x\notin E.
+  \end{cases}
+\]
+\end{definition}
+
+\begin{proposition}[Discontinuities of a characteristic function]
+\label{prop:characteristic-discontinuities}
+The characteristic function $\chi_E$ is discontinuous precisely at the
+boundary points of $E$.
+\end{proposition}
+
+\begin{proof}
+If $x$ is an interior point of $E$, then $\chi_E\equiv1$ in some neighborhood
+of $x$.  If $x$ is exterior to $E$, then $\chi_E\equiv0$ in some neighborhood
+of $x$.  Thus $\chi_E$ is continuous away from $\partial E$.
+
+If $x\in\partial E$, every neighborhood of $x$ contains both points of $E$
+and points outside $E$.  Hence $\chi_E$ assumes both values $0$ and $1$
+arbitrarily close to $x$, so it is discontinuous there.
+\end{proof}
+
+\begin{corollary}
+\label{cor:characteristic-admissible-riemann}
+If $E$ is admissible and $I$ is any coordinate interval containing $E$, then
+\[
+  \chi_E\in R(I).
+\]
+\end{corollary}
+
+\begin{proof}
+The characteristic function is bounded, and its discontinuity set is
+$\partial E$, which has measure zero.  The claim follows from
+\cref{thm:lebesgue-criterion-multiple-riemann}.
+\end{proof}
+
+
+\subsection{The Integral over a Set}
+\label{subsec:riemann-integral-over-set}
+
+Let $f$ be a real-valued function defined on a bounded set
+$E\subset\mathbb{R}^n$.  We interpret
+\[
+  f\chi_E
+\]
+as the function on $\mathbb{R}^n$ given by
+\[
+  (f\chi_E)(x)
+  :=
+  \begin{cases}
+    f(x), & x\in E,\\
+    0,    & x\notin E.
+  \end{cases}
+\]
+Thus no value of $f$ outside $E$ needs to be specified.
+
+\begin{definition}[Riemann integral over a set]
+\label{def:riemann-integral-over-set}
+Let $E\subset\mathbb{R}^n$ be bounded and let $I$ be a coordinate interval
+containing $E$.  We define
+\[
+  \int_E f(x)\,dx
+  :=
+  \int_I f(x)\chi_E(x)\,dx,
+\]
+provided the integral on the right exists.
+
+If it exists, $f$ is called \emph{Riemann integrable over $E$}, and we write
+\[
+  f\in R(E).
+\]
+\end{definition}
+
+At first sight this definition appears to depend on the choice of the enclosing
+interval.  The following result shows that it does not.
+
+\begin{lemma}[Independence of the enclosing interval]
+\label{lem:integral-over-set-independent-container}
+Let $E$ be bounded and let $I_1$ and $I_2$ be coordinate intervals containing
+$E$.  Then
+\[
+  \int_{I_1}f\chi_E
+  \qquad\text{and}\qquad
+  \int_{I_2}f\chi_E
+\]
+either both exist or both fail to exist.  If they exist, then
+\[
+  \int_{I_1}f\chi_E
+  =
+  \int_{I_2}f\chi_E.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a coordinate interval $I$ satisfying
+\[
+  E\subseteq I\subseteq I_1\cap I_2.
+\]
+For example, one may take a sufficiently large coordinate interval containing
+$E$ and lying inside the intersection after enlarging $I_1$ and $I_2$ if
+necessary; equivalently, one may first replace $I_1$ and $I_2$ by a common
+coordinate rectangle containing both.
+
+The function
+\[
+  g:=f\chi_E
+\]
+vanishes outside $E$.  Hence every point at which $g$ can be discontinuous
+lies in the region containing $E$; enlarging the ambient interval introduces
+only regions on which $g$ is identically zero.
+
+By the Lebesgue criterion, integrability of $g$ therefore does not change when
+the enclosing interval is enlarged.
+
+When the integrals exist, choose partitions of the larger interval that extend
+a partition of a smaller interval containing $E$.  Every partition cell outside
+the smaller interval contributes zero to the Riemann sum.  Hence the Riemann
+sums on both intervals have the same nonzero terms, and passage to the limit
+gives the equality of the integrals.
+\end{proof}
+
+\begin{remark}[A useful reformulation]
+The preceding lemma says that
+\[
+  \int_E f
+\]
+is genuinely attached to the pair $(E,f)$ and not to any artificial rectangle
+introduced in its definition.  The enclosing rectangle is only a device that
+allows us to reuse the Riemann integral already constructed in
+\cref{sec:riemann-integral-nd-interval}.
+\end{remark}
+
+
+For admissible sets the Lebesgue criterion immediately yields an intrinsic
+criterion for integrability.
+
+\begin{theorem}[Lebesgue criterion on an admissible set]
+\label{thm:lebesgue-criterion-admissible-set}
+Let $E\subset\mathbb{R}^n$ be admissible and let
+\[
+  f:E\to\mathbb{R}.
+\]
+Then
+\[
+  f\in R(E)
+\]
+if and only if
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ is bounded on $E$;
+  \item $f$ is continuous almost everywhere on $E$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose a coordinate interval $I\supset E$ and consider
+\[
+  g=f\chi_E.
+\]
+
+If $x$ lies in the interior of $E$, continuity of $g$ at $x$ is exactly
+continuity of $f$ at $x$.  If $x$ lies outside $\overline E$, then $g$ is
+identically zero in a neighborhood of $x$ and is therefore continuous there.
+
+Thus, besides the discontinuity points of $f$ in $E$, the function $g$ can
+acquire additional discontinuities only on
+\[
+  \partial E.
+\]
+Since $E$ is admissible,
+\[
+  \mu_n(\partial E)=0.
+\]
+Hence $g$ is continuous almost everywhere on $I$ precisely when $f$ is
+continuous almost everywhere on $E$.
+
+The boundedness of $g$ on $I$ is equivalent to the boundedness of $f$ on $E$.
+The result now follows from the Lebesgue criterion on the interval $I$.
+\end{proof}
+
+
+\begin{corollary}[Continuous functions on admissible compact domains]
+\label{cor:continuous-admissible-integrable}
+If $E$ is admissible and compact and
+\[
+  f:E\to\mathbb{R}
+\]
+is continuous, then
+\[
+  f\in R(E).
+\]
+\end{corollary}
+
+\begin{proof}
+A continuous function on the compact set $E$ is bounded and continuous
+everywhere.  Apply
+\cref{thm:lebesgue-criterion-admissible-set}.
+\end{proof}
+
+
+\begin{observation}[The role of admissibility]
+The condition
+\[
+  \mu_n(\partial E)=0
+\]
+means that extending by zero costs only a negligible set of possible
+discontinuities:
+\[
+  \operatorname{Disc}(f\chi_E)
+  \subseteq
+  \operatorname{Disc}(f)\cup\partial E.
+\]
+This single inclusion is the analytic reason why Jordan-regular domains fit
+naturally into the Riemann theory.
+\end{observation}
+
+
+\subsection{The Measure of an Admissible Set}
+\label{subsec:jordan-measure-admissible-set}
+
+Once integration over a domain has been defined, its volume is obtained by
+integrating the constant density $1$.
+
+\begin{definition}[Jordan measure]
+\label{def:jordan-measure}
+Let $E\subset\mathbb{R}^n$ be bounded.  If the integral exists, define
+\[
+  \mu(E)
+  :=
+  \int_E1\,dx.
+\]
+The number $\mu(E)$ is called the \emph{Jordan measure}, or
+\emph{Jordan content}, of $E$.
+\end{definition}
+
+By definition,
+\[
+  \mu(E)
+  =
+  \int_I\chi_E(x)\,dx,
+  \qquad
+  I\supset E.
+\]
+
+Since the discontinuities of $\chi_E$ are exactly the points of $\partial E$,
+the Lebesgue criterion gives the following characterization.
+
+\begin{theorem}[Existence of Jordan measure]
+\label{thm:jordan-measure-existence}
+For a bounded set $E\subset\mathbb{R}^n$, the Jordan measure
+\[
+  \mu(E)=\int_E1\,dx
+\]
+exists if and only if
+\[
+  \partial E
+\]
+has $n$-dimensional Lebesgue measure zero.
+
+Thus the bounded sets for which Jordan measure is defined are precisely the
+admissible sets.
+\end{theorem}
+
+\begin{proof}
+Let $I$ be a coordinate interval containing $E$.  Since $\chi_E$ is bounded,
+the Lebesgue criterion shows that
+\[
+  \chi_E\in R(I)
+\]
+if and only if its discontinuity set has measure zero.  By
+\cref{prop:characteristic-discontinuities}, that discontinuity set is exactly
+$\partial E$.
+\end{proof}
+
+
+\subsubsection*{Geometric Meaning of Jordan Measure}
+
+Let
+\[
+  P=\{I_1,\ldots,I_N\}
+\]
+be a partition of a coordinate interval $I\supset E$.
+
+For the characteristic function $\chi_E$, the lower Darboux sum is
+\[
+  s(\chi_E;P)
+  =
+  \sum_{I_j\subseteq E}|I_j|,
+\]
+because
+\[
+  \inf_{I_j}\chi_E=1
+\]
+exactly when $I_j\subseteq E$.
+
+Similarly,
+\[
+  S(\chi_E;P)
+  =
+  \sum_{I_j\cap E\neq\varnothing}|I_j|,
+\]
+since
+\[
+  \sup_{I_j}\chi_E=1
+\]
+exactly when $I_j$ meets $E$.
+
+Thus the lower sum measures a rectangular polyhedron inscribed in $E$, while
+the upper sum measures a rectangular polyhedron surrounding $E$.
+
+\begin{theorem}[Inner and outer approximation of volume]
+\label{thm:jordan-volume-inner-outer}
+Let $E$ be admissible.  Then
+\[
+  \mu(E)
+  =
+  \lim_{\lambda(P)\to0}
+  \sum_{I_j\subseteq E}|I_j|
+\]
+and also
+\[
+  \mu(E)
+  =
+  \lim_{\lambda(P)\to0}
+  \sum_{I_j\cap E\neq\varnothing}|I_j|.
+\]
+Hence $\mu(E)$ is the common limiting volume of rectangular polyhedra
+inscribed in and circumscribed about $E$.
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  \mu(E)
+  =
+  \int_I\chi_E
+\]
+and $\chi_E$ is Riemann integrable, the Darboux theorem gives
+\[
+  s(\chi_E;P)
+  \longrightarrow
+  \mu(E),
+  \qquad
+  S(\chi_E;P)
+  \longrightarrow
+  \mu(E)
+\]
+as $\lambda(P)\to0$.  The explicit descriptions of the two sums above give
+the result.
+\end{proof}
+
+\begin{remark}[Length, area, and volume]
+For $n=1$, Jordan measure is usually called \emph{length}; for $n=2$, it is
+called \emph{area}; and for $n=3$, \emph{volume}.  The same construction,
+however, is dimension-independent.
+\end{remark}
+
+
+\subsubsection*{Jordan Null Sets}
+
+\begin{definition}[Jordan measure zero]
+\label{def:jordan-null-set}
+A bounded set $E\subset\mathbb{R}^n$ is said to have
+\emph{Jordan measure zero}, or \emph{content zero}, if for every
+$\varepsilon>0$ there exist finitely many coordinate intervals
+\[
+  I_1,\ldots,I_N
+\]
+such that
+\[
+  E\subseteq\bigcup_{j=1}^N I_j
+\]
+and
+\[
+  \sum_{j=1}^N|I_j|<\varepsilon.
+\]
+\end{definition}
+
+The difference from Lebesgue measure zero is the word \emph{finitely}.
+
+\begin{remark}[Lebesgue null versus Jordan null]
+Every Jordan-null set is Lebesgue null, but the converse need not hold.
+
+For example,
+\[
+  \mathbb{Q}^n\cap[0,1]^n
+\]
+is Lebesgue null but not Jordan null, as shown in
+\cref{ex:null-versus-content}.
+
+For compact sets, however, the two notions coincide by
+\cref{lem:compact-null-finite-cover}.
+\end{remark}
+
+
+\begin{definition}[Jordan-measurable set]
+\label{def:jordan-measurable-set}
+A bounded set $E\subset\mathbb{R}^n$ is called
+\emph{Jordan measurable} if its boundary $\partial E$ has Jordan measure
+zero.
+\end{definition}
+
+At first sight this definition appears stronger than admissibility, because
+Jordan nullity is stronger than Lebesgue nullity.  For boundaries of bounded
+sets, however, there is no difference.
+
+\begin{theorem}[Admissible sets and Jordan-measurable sets]
+\label{thm:admissible-iff-jordan-measurable}
+For a bounded set $E\subset\mathbb{R}^n$, the following are equivalent:
+\[
+  E\text{ is admissible}
+  \quad\Longleftrightarrow\quad
+  E\text{ is Jordan measurable}.
+\]
+\end{theorem}
+
+\begin{proof}
+If $E$ is admissible, then $\partial E$ is a bounded closed set, hence compact,
+and it has Lebesgue measure zero.  By
+\cref{lem:compact-null-finite-cover}, the compact set $\partial E$ has Jordan
+measure zero.
+
+Conversely, every Jordan-null set is Lebesgue null.  Hence if $\partial E$ has
+Jordan measure zero, it also has Lebesgue measure zero, so $E$ is admissible.
+\end{proof}
+
+\begin{observation}[Why the two languages coexist]
+The term \emph{admissible} emphasizes the analytic criterion
+\[
+  \mu_n(\partial E)=0
+\]
+needed for the Lebesgue criterion, whereas \emph{Jordan measurable}
+emphasizes the geometric approximation of the domain by finitely many
+rectangles.
+
+For bounded domains they describe exactly the same class of sets.
+\end{observation}
+
+
+\begin{proposition}[Jordan-measurable sets with empty interior]
+\label{prop:jordan-empty-interior-zero-measure}
+Let $E\subset\mathbb{R}^n$ be Jordan measurable.  If
+\[
+  \operatorname{int}E=\varnothing,
+\]
+then
+\[
+  \mu(E)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $E$ has empty interior, every point of $E$ is a boundary point or a
+limit of boundary points; more directly,
+\[
+  E\subseteq\partial E
+\]
+when $E$ is closed, while in general
+\[
+  E\subseteq\overline E
+  =
+  \partial E
+\]
+because $\operatorname{int}E=\varnothing$.
+
+Since $E$ is Jordan measurable,
+\[
+  \partial E
+\]
+has Jordan measure zero.  Every subset of a Jordan-null set is Jordan null, so
+$E$ has measure zero.
+\end{proof}
+
+
+\begin{proposition}[A null projection forces a null set]
+\label{prop:null-projection-null-set}
+Let $E\subset\mathbb{R}^n$ be bounded, and let
+\[
+  \pi:\mathbb{R}^n\to\mathbb{R}^{n-1}
+\]
+be the projection
+\[
+  \pi(x_1,\ldots,x_n)
+  =
+  (x_1,\ldots,x_{n-1}).
+\]
+If $\pi(E)$ has $(n-1)$-dimensional measure zero, then $E$ has
+$n$-dimensional measure zero.
+\end{proposition}
+
+\begin{proof}
+Since $E$ is bounded, there exists an interval
+\[
+  [a,b]\subset\mathbb{R}
+\]
+such that
+\[
+  E
+  \subseteq
+  \pi(E)\times[a,b].
+\]
+Let
+\[
+  L:=b-a.
+\]
+
+Given $\varepsilon>0$, cover $\pi(E)$ by $(n-1)$-dimensional intervals
+$Q_j$ satisfying
+\[
+  \sum_j|Q_j|
+  <
+  \frac{\varepsilon}{L+1}.
+\]
+Then
+\[
+  E
+  \subseteq
+  \bigcup_j
+  \bigl(Q_j\times[a,b]\bigr),
+\]
+and
+\[
+  \sum_j
+  \left|Q_j\times[a,b]\right|
+  =
+  L\sum_j|Q_j|
+  <
+  \varepsilon.
+\]
+Hence $E$ has $n$-dimensional measure zero.
+\end{proof}
+
+
+\subsection{Problems and Further Development}
+\label{subsec:integral-over-set-problems}
+
+The following problems emphasize that the definition
+\[
+  \int_E f
+  :=
+  \int_I f\chi_E
+\]
+is meaningful even beyond the class of admissible sets, although admissibility
+is exactly what makes the theory uniform for arbitrary reasonable integrands.
+
+\begin{exercise}[Integration over a non-Jordan-measurable set]
+\label{ex:integral-non-jordan-domain}
+Let
+\[
+  E=\mathbb{Q}\cap[0,1].
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that $E$ is not Jordan measurable.
+
+  \item Consider the function
+  \[
+    f:E\to\mathbb{R},
+    \qquad
+    f(x)\equiv0.
+  \]
+  Does
+  \[
+    \int_E f(x)\,dx
+  \]
+  exist?
+
+  \item Consider instead
+  \[
+    g:E\to\mathbb{R},
+    \qquad
+    g(x)\equiv1.
+  \]
+  Does
+  \[
+    \int_E g(x)\,dx
+  \]
+  exist?
+
+  \item Explain why the existence of an integral over $E$ therefore depends
+  not only on the set $E$, but also on the integrand.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Since
+\[
+  \overline E=[0,1]
+\]
+and $E$ has empty interior,
+\[
+  \partial E=[0,1].
+\]
+Its boundary has positive Jordan measure, so $E$ is not Jordan measurable.
+
+For $f\equiv0$ on $E$, the extension
+\[
+  f\chi_E
+\]
+is identically zero on $[0,1]$.  Hence
+\[
+  \int_E f(x)\,dx=0.
+\]
+
+For $g\equiv1$ on $E$,
+\[
+  g\chi_E=\chi_E.
+\]
+This is precisely the Dirichlet function
+\[
+  \chi_{\mathbb Q\cap[0,1]},
+\]
+which is discontinuous at every point of $[0,1]$.  By the Lebesgue criterion
+it is not Riemann integrable.  Therefore
+\[
+  \int_E g(x)\,dx
+\]
+does not exist.
+
+Thus a non-Jordan-measurable domain does not prevent every possible function
+from being integrable over it.  Rather, it prevents the domain itself from
+supporting the uniform theory enjoyed by admissible sets.
+\end{solution}
+
+
+\begin{exercise}[Characterizing integrability on an arbitrary bounded set]
+\label{ex:arbitrary-bounded-domain-integrability}
+Let $E\subset\mathbb{R}^n$ be bounded, not necessarily Jordan measurable, and
+let
+\[
+  f:E\to\mathbb{R}.
+\]
+Give a necessary and sufficient condition for
+\[
+  \int_E f(x)\,dx
+\]
+to exist in the sense of
+\cref{def:riemann-integral-over-set}.
+\end{exercise}
+
+\begin{solution}
+Choose any coordinate interval $I\supset E$ and define
+\[
+  g:=f\chi_E.
+\]
+By definition,
+\[
+  \int_E f
+\]
+exists if and only if
+\[
+  g\in R(I).
+\]
+By the Lebesgue criterion this is equivalent to
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $g$ being bounded on $I$;
+  \item the set of discontinuities of $g$ having measure zero.
+\end{enumerate}
+
+Since $g$ vanishes outside $E$, boundedness of $g$ is equivalent to boundedness
+of $f$ on $E$.  Therefore the exact criterion is
+\[
+  \boxed{
+  \int_E f\text{ exists}
+  \iff
+  f\text{ is bounded and }f\chi_E
+  \text{ is continuous a.e.}
+  }.
+\]
+
+When $E$ is admissible, the additional discontinuities introduced by
+$\chi_E$ lie on the null set $\partial E$, and this reduces precisely to
+\cref{thm:lebesgue-criterion-admissible-set}.
+\end{solution}
+
+\section{General Properties of the Integral}
+\label{sec:general-properties-multiple-integral}
+
+Having defined the integral over admissible sets, we now collect the structural
+properties that make the integral useful.  Most of them extend familiar
+one-dimensional facts, but their proofs must now take account of null sets and
+of the geometry of the domain.
+
+The central principles are linearity in the integrand, finite additivity in the
+domain, positivity, and estimates.  These facts will also provide the basic
+tools needed in the proof of Fubini's theorem.
+
+\subsection{The Integral as a Linear Functional}
+\label{subsec:multiple-integral-linear-functional}
+
+For the first result the set of integration need only be bounded; admissibility
+is not required.
+
+\begin{proposition}[Linearity of the integral]
+\label{prop:multiple-integral-linearity}
+Let $E\subset\mathbb{R}^n$ be bounded.  Then $R(E)$ is a real vector space.
+More precisely, if
+\[
+  f,g\in R(E),
+  \qquad
+  \alpha,\beta\in\mathbb{R},
+\]
+then
+\[
+  \alpha f+\beta g\in R(E),
+\]
+and
+\[
+  \int_E
+  \bigl(\alpha f(x)+\beta g(x)\bigr)\,dx
+  =
+  \alpha\int_E f(x)\,dx
+  +
+  \beta\int_E g(x)\,dx.
+\]
+Thus
+\[
+  \mathcal I_E:R(E)\to\mathbb{R},
+  \qquad
+  \mathcal I_E(f):=\int_E f(x)\,dx,
+\]
+is a linear functional.
+\end{proposition}
+
+\begin{proof}
+Choose a coordinate interval $I$ containing $E$.  By the definition of
+integration over a set,
+\[
+  f\chi_E,\;g\chi_E\in R(I).
+\]
+Moreover,
+\[
+  (\alpha f+\beta g)\chi_E
+  =
+  \alpha f\chi_E+\beta g\chi_E.
+\]
+The right-hand side is Riemann integrable on $I$, because the Riemann integral
+over an interval is linear.  Hence
+\[
+  \alpha f+\beta g\in R(E).
+\]
+
+Passing to the integral gives
+\[
+\begin{aligned}
+  \int_E(\alpha f+\beta g)\,dx
+  &=
+  \int_I
+  \bigl(\alpha f\chi_E+\beta g\chi_E\bigr)\,dx
+\\
+  &=
+  \alpha\int_I f\chi_E\,dx
+  +
+  \beta\int_I g\chi_E\,dx
+\\
+  &=
+  \alpha\int_E f\,dx
+  +
+  \beta\int_E g\,dx.
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{lemma}[Products and continuous transformations]
+\label{lem:products-riemann-integrable-set}
+Let $E\subset\mathbb{R}^n$ be bounded.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $f,g\in R(E)$, then
+  \[
+    fg\in R(E).
+  \]
+
+  \item If $f\in R(E)$ and
+  \[
+    \Phi:\mathbb{R}\to\mathbb{R}
+  \]
+  is continuous on an interval containing $f(E)\cup\{0\}$ with
+  $\Phi(0)=0$, then
+  \[
+    \Phi\circ f\in R(E).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take a coordinate interval $I\supset E$.  The extensions
+\[
+  F:=f\chi_E,
+  \qquad
+  G:=g\chi_E
+\]
+are Riemann integrable on $I$, hence bounded and continuous almost everywhere.
+Their product $FG$ is also bounded and continuous wherever both $F$ and $G$
+are continuous.  Its discontinuity set is therefore contained in the union of
+two null sets.  By the Lebesgue criterion,
+\[
+  FG\in R(I).
+\]
+Since
+\[
+  FG=(fg)\chi_E,
+\]
+part~(i) follows.
+
+The same argument applies to $\Phi\circ F$.  The condition $\Phi(0)=0$
+ensures
+\[
+  \Phi(F)
+  =
+  (\Phi\circ f)\chi_E,
+\]
+which proves part~(ii).
+\end{proof}
+
+
+\begin{proposition}[Equality almost everywhere]
+\label{prop:integral-equality-ae}
+Let $E\subset\mathbb{R}^n$ be bounded and let
+\[
+  f,g\in R(E).
+\]
+If
+\[
+  f=g
+  \qquad
+  \text{almost everywhere on }E,
+\]
+then
+\[
+  \int_E f(x)\,dx
+  =
+  \int_E g(x)\,dx.
+\]
+In particular,
+\[
+  f=0\text{ a.e. on }E
+  \quad\Longrightarrow\quad
+  \int_E f(x)\,dx=0.
+\]
+\end{proposition}
+
+\begin{proof}
+The function
+\[
+  h:=f-g
+\]
+belongs to $R(E)$ and vanishes almost everywhere.  Its extension
+$h\chi_E$ therefore vanishes almost everywhere on any coordinate interval
+containing $E$.  By the corresponding result for integration over an interval,
+\[
+  \int_Eh(x)\,dx=0.
+\]
+Linearity gives the required equality.
+\end{proof}
+
+
+\begin{remark}[Functions modulo null sets]
+\label{rem:riemann-quotient-ae}
+Define
+\[
+  f\sim g
+  \quad\Longleftrightarrow\quad
+  f=g\text{ almost everywhere on }E.
+\]
+The quotient
+\[
+  \widetilde{R}(E)
+  :=
+  R(E)/{\sim}
+\]
+is again a vector space, and
+\[
+  [f]\longmapsto\int_E f(x)\,dx
+\]
+is well defined on this quotient.
+
+Thus, from the point of view of integration, changing an integrable function
+on a null set does not change the function's integral data.
+\end{remark}
+
+
+\subsection{Additivity of the Integral}
+\label{subsec:additivity-multiple-integral}
+
+From now on, unless explicitly stated otherwise, the sets of integration will
+be assumed admissible.
+
+Linearity concerns decomposition of the \emph{integrand}.  We now study the
+corresponding decomposition of the \emph{domain}.
+
+\begin{proposition}[Integrability under finite decomposition]
+\label{prop:integrability-union-intersection}
+Let $E_1,E_2\subset\mathbb{R}^n$ be admissible, and let $f$ be defined on
+$E_1\cup E_2$.  Then
+\[
+  f\in R(E_1\cup E_2)
+\]
+if and only if
+\[
+  f|_{E_1}\in R(E_1)
+  \qquad\text{and}\qquad
+  f|_{E_2}\in R(E_2).
+\]
+Whenever these equivalent conditions hold,
+\[
+  f|_{E_1\cap E_2}\in R(E_1\cap E_2).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a coordinate interval
+\[
+  I\supset E_1\cup E_2.
+\]
+Because $E_1$ and $E_2$ are admissible,
+\[
+  \chi_{E_1},\chi_{E_2}\in R(I).
+\]
+
+Suppose first that
+\[
+  f\in R(E_1\cup E_2).
+\]
+Then
+\[
+  F:=f\chi_{E_1\cup E_2}\in R(I).
+\]
+Since products of integrable functions are integrable,
+\[
+  F\chi_{E_i}=f\chi_{E_i}\in R(I),
+  \qquad i=1,2,
+\]
+and therefore
+\[
+  f\in R(E_1),
+  \qquad
+  f\in R(E_2).
+\]
+
+Conversely, suppose
+\[
+  f\in R(E_1)
+  \qquad\text{and}\qquad
+  f\in R(E_2).
+\]
+Then
+\[
+  f\chi_{E_1},\;
+  f\chi_{E_2}\in R(I).
+\]
+Furthermore,
+\[
+  f\chi_{E_1\cap E_2}
+  =
+  (f\chi_{E_1})\chi_{E_2}
+\]
+is integrable.  Since
+\[
+  \chi_{E_1\cup E_2}
+  =
+  \chi_{E_1}
+  +
+  \chi_{E_2}
+  -
+  \chi_{E_1\cap E_2},
+\]
+we have
+\[
+  f\chi_{E_1\cup E_2}
+  =
+  f\chi_{E_1}
+  +
+  f\chi_{E_2}
+  -
+  f\chi_{E_1\cap E_2},
+\]
+which is integrable on $I$.
+\end{proof}
+
+
+\begin{theorem}[Additivity with respect to the domain]
+\label{thm:multiple-integral-domain-additivity}
+Let $E_1,E_2$ be admissible and suppose
+\[
+  \mu(E_1\cap E_2)=0.
+\]
+If $f$ is integrable on $E_1\cup E_2$, then
+\[
+  \int_{E_1\cup E_2}f(x)\,dx
+  =
+  \int_{E_1}f(x)\,dx
+  +
+  \int_{E_2}f(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose a coordinate interval
+\[
+  I\supset E_1\cup E_2.
+\]
+Using
+\[
+  \chi_{E_1\cup E_2}
+  =
+  \chi_{E_1}
+  +
+  \chi_{E_2}
+  -
+  \chi_{E_1\cap E_2},
+\]
+we obtain
+\[
+\begin{aligned}
+  \int_{E_1\cup E_2}f
+  &=
+  \int_I f\chi_{E_1\cup E_2}
+\\
+  &=
+  \int_I f\chi_{E_1}
+  +
+  \int_I f\chi_{E_2}
+  -
+  \int_I f\chi_{E_1\cap E_2}
+\\
+  &=
+  \int_{E_1}f
+  +
+  \int_{E_2}f
+  -
+  \int_{E_1\cap E_2}f.
+\end{aligned}
+\]
+By
+\cref{prop:integrability-union-intersection}, the last integral exists.
+Since
+\[
+  \mu(E_1\cap E_2)=0,
+\]
+the integrand vanishes outside a null set after extension by zero, and therefore
+\[
+  \int_{E_1\cap E_2}f=0.
+\]
+The desired formula follows.
+\end{proof}
+
+
+\begin{corollary}[Finite additivity]
+\label{cor:multiple-integral-finite-additivity}
+Let $E_1,\ldots,E_N$ be admissible sets such that
+\[
+  \mu(E_i\cap E_j)=0
+  \qquad
+  (i\neq j).
+\]
+If $f$ is integrable on
+\[
+  E=\bigcup_{j=1}^N E_j,
+\]
+then
+\[
+  \int_Ef(x)\,dx
+  =
+  \sum_{j=1}^N\int_{E_j}f(x)\,dx.
+\]
+In particular,
+\[
+  \mu(E)
+  =
+  \sum_{j=1}^N\mu(E_j).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply
+\cref{thm:multiple-integral-domain-additivity}
+repeatedly.  The measure formula follows by taking $f\equiv1$.
+\end{proof}
+
+
+\begin{observation}[Two distinct forms of additivity]
+The integral possesses two independent linear structures:
+\[
+  \int_E(\alpha f+\beta g)
+  =
+  \alpha\int_Ef+\beta\int_Eg,
+\]
+and, for essentially disjoint domains,
+\[
+  \int_{E_1\cup E_2}f
+  =
+  \int_{E_1}f+\int_{E_2}f.
+\]
+The first decomposes a function; the second decomposes space.  The second
+property will be particularly important when a domain is localized into small
+pieces in the proof of the change-of-variables formula.
+\end{observation}
+
+
+\subsection{Estimates for the Integral}
+\label{subsec:estimates-multiple-integral}
+
+\subsubsection*{The Absolute-Value Estimate}
+
+\begin{proposition}[Absolute-value estimate]
+\label{prop:absolute-value-integral-estimate}
+If
+\[
+  f\in R(E),
+\]
+then
+\[
+  |f|\in R(E)
+\]
+and
+\[
+  \left|
+    \int_E f(x)\,dx
+  \right|
+  \le
+  \int_E|f(x)|\,dx.
+\]
+\end{proposition}
+
+\begin{proof}
+The integrability of $|f|$ follows from
+\cref{lem:products-riemann-integrable-set}, since
+\[
+  t\longmapsto|t|
+\]
+is continuous and vanishes at $0$.
+
+For every Riemann sum,
+\[
+  \left|
+    \sum_jf(\xi_j)|I_j|
+  \right|
+  \le
+  \sum_j|f(\xi_j)||I_j|.
+\]
+Passing to the limit gives the stated inequality.
+\end{proof}
+
+
+\begin{remark}[Norm-valued functions]
+The preceding argument depends only on the triangle inequality and passage to
+the limit.  Accordingly, for a Riemann-integrable function with values in a
+complete normed vector space, the analogous estimate is
+\[
+  \left\|
+    \int_E f(x)\,dx
+  \right\|
+  \le
+  \int_E\|f(x)\|\,dx,
+\]
+whenever the scalar integral on the right is defined.
+\end{remark}
+
+
+\subsubsection*{Positivity and Monotonicity}
+
+\begin{proposition}[Positivity]
+\label{prop:multiple-integral-positivity}
+If
+\[
+  f\in R(E)
+  \qquad\text{and}\qquad
+  f(x)\ge0
+  \quad(x\in E),
+\]
+then
+\[
+  \int_Ef(x)\,dx\ge0.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a coordinate interval $I\supset E$.  Then
+\[
+  f\chi_E\ge0.
+\]
+Every Riemann sum of this function is nonnegative, and its limit is therefore
+nonnegative:
+\[
+  \int_Ef
+  =
+  \int_I f\chi_E
+  \ge0.
+\]
+\end{proof}
+
+
+\begin{corollary}[Monotonicity]
+\label{cor:multiple-integral-monotonicity}
+If
+\[
+  f,g\in R(E)
+\]
+and
+\[
+  f(x)\le g(x)
+  \qquad
+  (x\in E),
+\]
+then
+\[
+  \int_Ef(x)\,dx
+  \le
+  \int_Eg(x)\,dx.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \cref{prop:multiple-integral-positivity} to
+\[
+  g-f\ge0.
+\]
+\end{proof}
+
+
+\begin{corollary}[Bounds by the measure of the domain]
+\label{cor:multiple-integral-bounds-measure}
+Suppose
+\[
+  f\in R(E)
+\]
+and
+\[
+  m\le f(x)\le M
+  \qquad
+  (x\in E).
+\]
+Then
+\[
+  m\,\mu(E)
+  \le
+  \int_Ef(x)\,dx
+  \le
+  M\,\mu(E).
+\]
+\end{corollary}
+
+\begin{proof}
+Integrate
+\[
+  m\le f\le M
+\]
+and use
+\[
+  \int_E1\,dx=\mu(E).
+\]
+\end{proof}
+
+
+\begin{corollary}[Average value lies between the bounds]
+\label{cor:multiple-integral-average-bounds}
+Let
+\[
+  m:=\inf_{x\in E}f(x),
+  \qquad
+  M:=\sup_{x\in E}f(x).
+\]
+If $f\in R(E)$ and $\mu(E)>0$, then there exists
+\[
+  \theta\in[m,M]
+\]
+such that
+\[
+  \int_Ef(x)\,dx
+  =
+  \theta\,\mu(E).
+\]
+Equivalently,
+\[
+  \theta
+  =
+  \frac{1}{\mu(E)}
+  \int_Ef(x)\,dx.
+\]
+\end{corollary}
+
+\begin{proof}
+By
+\cref{cor:multiple-integral-bounds-measure},
+\[
+  m
+  \le
+  \frac1{\mu(E)}
+  \int_Ef(x)\,dx
+  \le
+  M.
+\]
+\end{proof}
+
+
+\subsubsection*{A Nonnegative Function with Zero Integral}
+
+The following fact is simple but crucial.  It will be used immediately in the
+proof of Fubini's theorem.
+
+\begin{lemma}[Zero integral of a nonnegative function]
+\label{lem:nonnegative-zero-integral-ae}
+Let $E$ be admissible and let
+\[
+  f\in R(E),
+  \qquad
+  f\ge0.
+\]
+If
+\[
+  \int_Ef(x)\,dx=0,
+\]
+then
+\[
+  f(x)=0
+\]
+almost everywhere on $E$.
+\end{lemma}
+
+\begin{proof}
+We first consider an interval $I$.
+
+By the Lebesgue criterion, an integrable function is continuous almost
+everywhere.  We show that at every point of continuity $a\in I$ one must have
+\[
+  f(a)=0.
+\]
+
+Suppose instead that
+\[
+  f(a)>0.
+\]
+By continuity, there exist a neighborhood $U_I(a)\subset I$ and a constant
+$c>0$ such that
+\[
+  f(x)\ge c
+  \qquad
+  (x\in U_I(a)).
+\]
+Using additivity and positivity,
+\[
+\begin{aligned}
+  \int_I f(x)\,dx
+  &=
+  \int_{U_I(a)}f(x)\,dx
+  +
+  \int_{I\setminus U_I(a)}f(x)\,dx
+\\
+  &\ge
+  \int_{U_I(a)}f(x)\,dx
+\\
+  &\ge
+  c\,\mu\bigl(U_I(a)\bigr)
+  >0,
+\end{aligned}
+\]
+contrary to the hypothesis.
+
+Hence $f=0$ at every continuity point.  Since the discontinuity set is null,
+$f=0$ almost everywhere on $I$.
+
+For a general admissible set $E$, choose $I\supset E$ and apply the interval
+case to
+\[
+  f\chi_E.
+\]
+Since
+\[
+  \int_I f\chi_E
+  =
+  \int_Ef
+  =
+  0,
+\]
+we obtain
+\[
+  f\chi_E=0
+  \quad\text{a.e. on }I,
+\]
+and therefore
+\[
+  f=0
+  \quad\text{a.e. on }E.
+\]
+\end{proof}
+
+
+Combining this lemma with
+\cref{prop:integral-equality-ae}, we obtain the useful equivalence
+\[
+  f\in R(E),\quad f\ge0
+  \qquad\Longrightarrow\qquad
+  \left(
+    \int_Ef=0
+    \iff
+    f=0\text{ a.e.}
+  \right).
+\]
+
+
+\begin{corollary}[Mean-value theorem for the integral]
+\label{cor:mean-value-multiple-integral}
+Let $E$ be a nonempty connected admissible set and let
+\[
+  f\in R(E)
+\]
+be continuous on $E$.  Then there exists a point
+\[
+  \xi\in E
+\]
+such that
+\[
+  \int_Ef(x)\,dx
+  =
+  f(\xi)\mu(E).
+\]
+\end{corollary}
+
+\begin{proof}
+If
+\[
+  \mu(E)=0,
+\]
+the equality holds for every $\xi\in E$.
+
+Assume therefore that $\mu(E)>0$ and set
+\[
+  A
+  :=
+  \frac1{\mu(E)}
+  \int_Ef(x)\,dx.
+\]
+By
+\cref{cor:multiple-integral-average-bounds},
+\[
+  \inf_Ef\le A\le\sup_Ef.
+\]
+
+If $A$ lies strictly between these two bounds, there exist
+$x_1,x_2\in E$ such that
+\[
+  f(x_1)<A<f(x_2).
+\]
+Since $E$ is connected and $f$ is continuous, $f(E)$ is an interval.
+Therefore
+\[
+  A\in f(E),
+\]
+so $A=f(\xi)$ for some $\xi\in E$.
+
+If
+\[
+  A=\inf_Ef=:m,
+\]
+then
+\[
+  f-m\ge0
+\]
+and
+\[
+  \int_E(f-m)\,dx=0.
+\]
+By
+\cref{lem:nonnegative-zero-integral-ae},
+\[
+  f=m
+  \quad\text{a.e. on }E.
+\]
+Since $\mu(E)>0$, there exists at least one $\xi\in E$ for which
+$f(\xi)=m=A$.  The case
+\[
+  A=\sup_Ef
+\]
+is identical.
+\end{proof}
+
+
+\begin{corollary}[Weighted estimate]
+\label{cor:weighted-integral-estimate}
+Suppose
+\[
+  f,g\in R(E),
+  \qquad
+  g\ge0,
+\]
+and
+\[
+  m\le f(x)\le M
+  \qquad
+  (x\in E).
+\]
+Then
+\[
+  m\int_Eg(x)\,dx
+  \le
+  \int_Ef(x)g(x)\,dx
+  \le
+  M\int_Eg(x)\,dx.
+\]
+\end{corollary}
+
+\begin{proof}
+Multiply
+\[
+  m\le f\le M
+\]
+by the nonnegative function $g$:
+\[
+  mg\le fg\le Mg.
+\]
+The result follows from monotonicity and linearity.
+\end{proof}
+
+
+\begin{remark}[$L^1$ structure already appearing]
+\label{rem:riemann-l1-norm}
+On the quotient space
+\[
+  \widetilde{R}(E)=R(E)/{\sim},
+\]
+where equality is understood almost everywhere, define
+\[
+  \|[f]\|_1
+  :=
+  \int_E|f(x)|\,dx.
+\]
+Then this is a norm.
+
+Indeed, homogeneity and the triangle inequality follow immediately from the
+corresponding pointwise properties and
+\cref{prop:absolute-value-integral-estimate}; positive definiteness follows
+from
+\cref{lem:nonnegative-zero-integral-ae}.
+
+This is the elementary Riemann-theoretic precursor of the $L^1$ spaces that
+appear later in analysis.
+\end{remark}
+
+
+\subsection{Integral Inequalities}
+\label{subsec:multiple-integral-inequalities}
+
+Several of the exercises in this section extend the preceding estimates into
+the fundamental inequalities underlying the $L^p$ theory.  Since these
+inequalities will recur throughout analysis, we record the principal results
+here.
+
+\subsubsection*{Hölder's Inequality}
+
+\begin{theorem}[Hölder's inequality]
+\label{thm:holder-multiple-integral}
+Let
+\[
+  f,g\in R(E),
+\]
+and let
+\[
+  1<p<\infty,
+  \qquad
+  1<q<\infty,
+  \qquad
+  \frac1p+\frac1q=1.
+\]
+Then
+\[
+  \left|
+    \int_Ef(x)g(x)\,dx
+  \right|
+  \le
+  \left(
+    \int_E|f(x)|^p\,dx
+  \right)^{1/p}
+  \left(
+    \int_E|g(x)|^q\,dx
+  \right)^{1/q}.
+\]
+\end{theorem}
+
+\begin{proof}
+By the Lebesgue criterion,
+\[
+  |f|^p,\quad |g|^q,\quad fg
+\]
+are Riemann integrable.
+
+Choose a coordinate interval $I\supset E$ and set
+\[
+  F:=f\chi_E,
+  \qquad
+  G:=g\chi_E.
+\]
+For a tagged partition
+\[
+  P=\{I_1,\ldots,I_N\},
+\]
+the finite-dimensional Hölder inequality applied to
+\[
+  a_j:=|F(\xi_j)|\,|I_j|^{1/p},
+  \qquad
+  b_j:=|G(\xi_j)|\,|I_j|^{1/q}
+\]
+gives
+\[
+\begin{aligned}
+  \sum_{j=1}^N
+  |F(\xi_j)G(\xi_j)|\,|I_j|
+  &\le
+  \left(
+    \sum_{j=1}^N
+    |F(\xi_j)|^p|I_j|
+  \right)^{1/p}
+\\
+  &\qquad\times
+  \left(
+    \sum_{j=1}^N
+    |G(\xi_j)|^q|I_j|
+  \right)^{1/q}.
+\end{aligned}
+\]
+Passing to the limit as
+\[
+  \lambda(P)\to0
+\]
+yields
+\[
+  \int_E|fg|
+  \le
+  \left(
+    \int_E|f|^p
+  \right)^{1/p}
+  \left(
+    \int_E|g|^q
+  \right)^{1/q}.
+\]
+Finally,
+\[
+  \left|\int_Efg\right|
+  \le
+  \int_E|fg|
+\]
+gives the stated inequality.
+\end{proof}
+
+
+\begin{remark}[Endpoint case]
+The finite-exponent form above concerns
+\[
+  1<p,q<\infty.
+\]
+At the endpoint $p=1$, the conjugate exponent is $q=\infty$, and the
+corresponding estimate becomes
+\[
+  \left|\int_Efg\right|
+  \le
+  \left(\int_E|f|\right)
+  \sup_E|g|.
+\]
+A systematic treatment of the $L^\infty$ norm will be postponed.
+\end{remark}
+
+
+\subsubsection*{Minkowski's Inequality}
+
+For $p\ge1$ write
+\[
+  \|f\|_{p}
+  :=
+  \left(
+    \int_E|f(x)|^p\,dx
+  \right)^{1/p}.
+\]
+
+\begin{theorem}[Minkowski's inequality]
+\label{thm:minkowski-multiple-integral}
+If
+\[
+  f,g\in R(E)
+\]
+and
+\[
+  p\ge1,
+\]
+then
+\[
+  \|f+g\|_p
+  \le
+  \|f\|_p+\|g\|_p.
+\]
+Equivalently,
+\[
+  \left(
+    \int_E|f+g|^p\,dx
+  \right)^{1/p}
+  \le
+  \left(
+    \int_E|f|^p\,dx
+  \right)^{1/p}
+  +
+  \left(
+    \int_E|g|^p\,dx
+  \right)^{1/p}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $p=1$, the result follows directly from
+\[
+  |f+g|\le|f|+|g|.
+\]
+
+Assume $p>1$ and let
+\[
+  q:=\frac{p}{p-1}.
+\]
+If
+\[
+  \|f+g\|_p=0,
+\]
+there is nothing to prove.
+
+Otherwise,
+\[
+\begin{aligned}
+  \int_E|f+g|^p
+  &=
+  \int_E
+  |f+g|\,|f+g|^{p-1}
+\\
+  &\le
+  \int_E
+  |f|\,|f+g|^{p-1}
+  +
+  \int_E
+  |g|\,|f+g|^{p-1}.
+\end{aligned}
+\]
+Applying Hölder's inequality to the two terms gives
+\[
+\begin{aligned}
+  \int_E|f+g|^p
+  &\le
+  \bigl(\|f\|_p+\|g\|_p\bigr)
+  \left(
+    \int_E
+    |f+g|^{(p-1)q}
+  \right)^{1/q}.
+\end{aligned}
+\]
+Since
+\[
+  (p-1)q=p,
+\]
+we obtain
+\[
+  \|f+g\|_p^p
+  \le
+  \bigl(\|f\|_p+\|g\|_p\bigr)
+  \|f+g\|_p^{p-1}.
+\]
+Division by the final factor gives
+\[
+  \|f+g\|_p
+  \le
+  \|f\|_p+\|g\|_p.
+\]
+\end{proof}
+
+
+\begin{remark}[Equality]
+For $1<p<\infty$, equality in Hölder's inequality for
+\[
+  \int_E|fg|
+\]
+holds precisely when
+\[
+  |f|^p
+  =
+  c\,|g|^q
+\]
+almost everywhere for some $c\ge0$, apart from the trivial zero cases.
+
+For
+\[
+  \left|\int_Efg\right|,
+\]
+one must additionally exclude cancellation of signs.
+
+Equality in Minkowski's inequality for $1<p<\infty$ occurs precisely when,
+up to a null set, $f$ and $g$ are nonnegative scalar multiples of one another:
+there exists $\lambda\ge0$ such that
+\[
+  f=\lambda g
+  \qquad\text{a.e.},
+\]
+or equivalently, with the roles reversed when appropriate.
+\end{remark}
+
+
+\begin{corollary}[Normalized $L^p$ means]
+\label{cor:normalized-lp-monotonicity}
+Assume
+\[
+  \mu(E)>0
+\]
+and define, for $p>0$,
+\[
+  M_p(f)
+  :=
+  \left(
+    \frac1{\mu(E)}
+    \int_E|f(x)|^p\,dx
+  \right)^{1/p}.
+\]
+If
+\[
+  0<p<q<\infty,
+\]
+then
+\[
+  M_p(f)\le M_q(f).
+\]
+Moreover, for $p\ge1$,
+\[
+  \|[f]\|_{p,E}
+  :=
+  \left(
+    \frac1{\mu(E)}
+    \int_E|f(x)|^p\,dx
+  \right)^{1/p}
+\]
+defines a norm on
+\[
+  \widetilde{R}(E).
+\]
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  r:=\frac{q}{p}>1,
+  \qquad
+  r':=\frac{q}{q-p},
+\]
+so that
+\[
+  \frac1r+\frac1{r'}=1.
+\]
+Applying Hölder's inequality to
+\[
+  |f|^p\cdot1
+\]
+gives
+\[
+  \int_E|f|^p
+  \le
+  \left(
+    \int_E|f|^{pr}
+  \right)^{1/r}
+  \mu(E)^{1/r'}.
+\]
+Since
+\[
+  pr=q,
+\]
+division by $\mu(E)$ yields
+\[
+  \frac1{\mu(E)}
+  \int_E|f|^p
+  \le
+  \left(
+    \frac1{\mu(E)}
+    \int_E|f|^q
+  \right)^{p/q}.
+\]
+Taking the $p$th root gives
+\[
+  M_p(f)\le M_q(f).
+\]
+
+For $p\ge1$, homogeneity is immediate and the triangle inequality is
+Minkowski's inequality.  If
+\[
+  \|[f]\|_{p,E}=0,
+\]
+then
+\[
+  \int_E|f|^p=0.
+\]
+By
+\cref{lem:nonnegative-zero-integral-ae},
+\[
+  f=0
+  \quad\text{a.e.},
+\]
+so $[f]=[0]$.
+\end{proof}
+
+
+\begin{observation}[From Riemann integration toward $L^p$ spaces]
+The inequalities
+\[
+  \left|\int_Efg\right|
+  \le
+  \|f\|_p\|g\|_q
+\]
+and
+\[
+  \|f+g\|_p
+  \le
+  \|f\|_p+\|g\|_p
+\]
+show that the basic geometry of $L^p$ spaces is already visible inside the
+Riemann theory.
+
+What is missing is not the inequalities themselves, but a sufficiently large
+and complete class of functions.  That enlargement belongs to Lebesgue
+integration.
+\end{observation}
+
+
+\subsection{Selected Problems and Further Development}
+\label{subsec:general-integral-properties-problems}
+
+\begin{exercise}[Jensen's inequality for integral averages]
+\label{ex:jensen-integral-average}
+Let $E$ be Jordan measurable with
+\[
+  \mu(E)>0.
+\]
+Let
+\[
+  \varphi\in R(E),
+\]
+and suppose that its range is contained in an open interval $J$.
+Let
+\[
+  F:J\to\mathbb{R}
+\]
+be convex, and assume
+\[
+  F\circ\varphi\in R(E).
+\]
+Prove that
+\[
+  F\left(
+    \frac1{\mu(E)}
+    \int_E\varphi(x)\,dx
+  \right)
+  \le
+  \frac1{\mu(E)}
+  \int_EF(\varphi(x))\,dx.
+\]
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  a
+  :=
+  \frac1{\mu(E)}
+  \int_E\varphi(x)\,dx.
+\]
+Since $a$ lies between the infimum and supremum of $\varphi$, it belongs to
+the interval containing the convex hull of $\varphi(E)$.
+
+For a convex function on an open interval, there exists a supporting affine
+function at $a$: one can choose a number $m$ such that
+\[
+  F(t)
+  \ge
+  F(a)+m(t-a)
+  \qquad
+  (t\in J).
+\]
+Applying this to
+\[
+  t=\varphi(x)
+\]
+gives
+\[
+  F(\varphi(x))
+  \ge
+  F(a)+m(\varphi(x)-a).
+\]
+Integrating over $E$,
+\[
+\begin{aligned}
+  \int_EF(\varphi(x))\,dx
+  &\ge
+  F(a)\mu(E)
+  +
+  m
+  \left(
+    \int_E\varphi(x)\,dx-a\mu(E)
+  \right)
+\\
+  &=
+  F(a)\mu(E).
+\end{aligned}
+\]
+Division by $\mu(E)>0$ yields
+\[
+  F(a)
+  \le
+  \frac1{\mu(E)}
+  \int_EF(\varphi(x))\,dx.
+\]
+\end{solution}
+
+
+\begin{exercise}[Recovery of a function from local averages]
+\label{ex:local-integral-average}
+Let $E\subset\mathbb{R}^n$ be Jordan measurable and let
+\[
+  f\in R(E).
+\]
+For $a\in E$ define
+\[
+  U_\delta^E(a)
+  :=
+  E\cap B(a,\delta).
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Suppose $a$ is an interior point of $E$ and $f$ is continuous at $a$.
+  Prove that
+  \[
+    \lim_{\delta\downarrow0}
+    \frac{1}{\mu(U_\delta^E(a))}
+    \int_{U_\delta^E(a)}
+    f(x)\,dx
+    =
+    f(a).
+  \]
+
+  \item Show that the interior-point assumption may be replaced by the condition
+  \[
+    \mu(U_\delta^E(a))>0
+    \qquad
+    \text{for every }\delta>0.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Fix $\varepsilon>0$.  Since $f$ is continuous at $a$, there exists
+$\delta_0>0$ such that
+\[
+  |f(x)-f(a)|<\varepsilon
+\]
+whenever
+\[
+  x\in E,
+  \qquad
+  |x-a|<\delta_0.
+\]
+
+For
+\[
+  0<\delta<\delta_0
+\]
+with
+\[
+  \mu(U_\delta^E(a))>0,
+\]
+we have
+\[
+\begin{aligned}
+  &
+  \left|
+    \frac1{\mu(U_\delta^E(a))}
+    \int_{U_\delta^E(a)}f(x)\,dx
+    -
+    f(a)
+  \right|
+\\
+  &\qquad=
+  \left|
+    \frac1{\mu(U_\delta^E(a))}
+    \int_{U_\delta^E(a)}
+    \bigl(f(x)-f(a)\bigr)\,dx
+  \right|
+\\
+  &\qquad\le
+  \frac1{\mu(U_\delta^E(a))}
+  \int_{U_\delta^E(a)}
+  |f(x)-f(a)|\,dx
+\\
+  &\qquad\le
+  \varepsilon.
+\end{aligned}
+\]
+Hence
+\[
+  \frac1{\mu(U_\delta^E(a))}
+  \int_{U_\delta^E(a)}f(x)\,dx
+  \longrightarrow
+  f(a).
+\]
+
+If $a$ is an interior point, then for all sufficiently small $\delta$ the set
+$U_\delta^E(a)$ contains a nondegenerate ball, and therefore has positive
+measure.  This proves part~(a).
+
+The proof itself used only the positivity of
+\[
+  \mu(U_\delta^E(a)),
+\]
+so the same argument proves part~(b).
+\end{solution}
+
+\section{Reduction of a Multiple Integral to an Iterated Integral}
+\label{sec:fubini-iterated-integrals}
+
+The multiple integral was defined directly as the limit of multidimensional
+Riemann sums.  We now justify the familiar computational procedure of integrating
+successively with respect to groups of variables.
+
+This reduction is not part of the definition of the multiple integral.  It is a
+theorem, and its proof must account for an important difficulty: even when a
+function is Riemann integrable on a product interval, some of its lower-dimensional
+sections may fail to be Riemann integrable.
+
+\begin{observation}[Multiple and iterated integrals]
+\label{obs:multiple-versus-iterated}
+There are two conceptually different objects:
+\[
+  \int_{X\times Y}f(x,y)\,dx\,dy
+\]
+is defined directly by partitions of the $(m+n)$-dimensional interval
+$X\times Y$, whereas
+\[
+  \int_X
+  \left(
+    \int_Yf(x,y)\,dy
+  \right)dx
+\]
+is obtained by two successive integrations.
+
+The equality of these expressions is therefore a theorem rather than a
+notational convention.
+\end{observation}
+
+
+\subsection{Fubini's Theorem}
+\label{subsec:fubini-theorem-riemann}
+
+Let
+\[
+  X\subset\mathbb{R}^m,
+  \qquad
+  Y\subset\mathbb{R}^n
+\]
+be coordinate intervals, so that
+\[
+  X\times Y\subset\mathbb{R}^{m+n}
+\]
+is again a coordinate interval.
+
+For a bounded function
+\[
+  f:X\times Y\to\mathbb{R}
+\]
+and fixed $x\in X$, define the lower and upper Darboux integrals of the
+section
+\[
+  y\longmapsto f(x,y)
+\]
+by
+\[
+  \underline{J}(x)
+  :=
+  \underline{\int_Y}f(x,y)\,dy,
+  \qquad
+  \overline{J}(x)
+  :=
+  \overline{\int_Y}f(x,y)\,dy.
+\]
+Thus
+\[
+  \underline{J}(x)\le\overline{J}(x),
+\]
+and equality holds precisely when the section
+\[
+  f(x,\cdot)
+\]
+is Riemann integrable over $Y$.
+
+Similarly, for fixed $y\in Y$, set
+\[
+  \underline{K}(y)
+  :=
+  \underline{\int_X}f(x,y)\,dx,
+  \qquad
+  \overline{K}(y)
+  :=
+  \overline{\int_X}f(x,y)\,dx.
+\]
+
+
+\begin{theorem}[Fubini's theorem]
+\label{thm:fubini-riemann}
+Let
+\[
+  f\in R(X\times Y).
+\]
+For every $x\in X$, choose a number $F(x)$ satisfying
+\[
+  \underline{J}(x)
+  \le
+  F(x)
+  \le
+  \overline{J}(x),
+\]
+and for every $y\in Y$ choose $G(y)$ satisfying
+\[
+  \underline{K}(y)
+  \le
+  G(y)
+  \le
+  \overline{K}(y).
+\]
+Then
+\[
+  F\in R(X),
+  \qquad
+  G\in R(Y),
+\]
+and
+\[
+  \boxed{
+  \int_{X\times Y}f(x,y)\,dx\,dy
+  =
+  \int_XF(x)\,dx
+  =
+  \int_YG(y)\,dy.
+  }
+\]
+
+In particular, wherever the inner integrals exist,
+\[
+  F(x)=\int_Yf(x,y)\,dy,
+  \qquad
+  G(y)=\int_Xf(x,y)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  P_X=\{X_1,\ldots,X_r\},
+  \qquad
+  P_Y=\{Y_1,\ldots,Y_s\}
+\]
+be partitions of $X$ and $Y$.  They induce the product partition
+\[
+  P
+  =
+  \{X_i\times Y_j\}_{i,j}
+\]
+of $X\times Y$.
+
+Since
+\[
+  |X_i\times Y_j|
+  =
+  |X_i|\,|Y_j|,
+\]
+the lower Darboux sum of $f$ is
+\[
+  s(f;P)
+  =
+  \sum_{i,j}
+  \inf_{\substack{x\in X_i\\y\in Y_j}}
+  f(x,y)
+  |X_i|\,|Y_j|.
+\]
+
+For each fixed $i$,
+\[
+\begin{aligned}
+  &
+  \sum_j
+  \inf_{\substack{x\in X_i\\y\in Y_j}}
+  f(x,y)|Y_j|
+\\
+  &\qquad\le
+  \inf_{x\in X_i}
+  \left(
+    \sum_j
+    \inf_{y\in Y_j}
+    f(x,y)|Y_j|
+  \right)
+\\
+  &\qquad\le
+  \inf_{x\in X_i}\underline{J}(x)
+  \le
+  \inf_{x\in X_i}F(x).
+\end{aligned}
+\]
+Consequently,
+\[
+  s(f;P)
+  \le
+  s(F;P_X).
+\]
+
+Similarly,
+\[
+  F(x)\le\overline{J}(x),
+\]
+and for every fixed $x$,
+\[
+  \overline{J}(x)
+  \le
+  \sum_j
+  \sup_{y\in Y_j}f(x,y)|Y_j|.
+\]
+Hence
+\[
+\begin{aligned}
+  S(F;P_X)
+  &=
+  \sum_i
+  \sup_{x\in X_i}F(x)|X_i|
+\\
+  &\le
+  \sum_i
+  \sup_{x\in X_i}
+  \overline{J}(x)|X_i|
+\\
+  &\le
+  \sum_i
+  \sup_{x\in X_i}
+  \left(
+    \sum_j
+    \sup_{y\in Y_j}f(x,y)|Y_j|
+  \right)|X_i|
+\\
+  &\le
+  \sum_{i,j}
+  \sup_{\substack{x\in X_i\\y\in Y_j}}
+  f(x,y)|X_i|\,|Y_j|
+\\
+  &=
+  S(f;P).
+\end{aligned}
+\]
+
+Thus we have obtained the fundamental chain
+\[
+  s(f;P)
+  \le
+  s(F;P_X)
+  \le
+  S(F;P_X)
+  \le
+  S(f;P).
+\]
+
+Since
+\[
+  f\in R(X\times Y),
+\]
+the Darboux criterion implies
+\[
+  S(f;P)-s(f;P)\longrightarrow0
+\]
+as the mesh of the product partition tends to zero.
+
+Given sufficiently fine $P_X$, choose $P_Y$ sufficiently fine that the induced
+product partition $P$ also has arbitrarily small mesh.  Then
+\[
+  0
+  \le
+  S(F;P_X)-s(F;P_X)
+  \le
+  S(f;P)-s(f;P).
+\]
+Hence
+\[
+  S(F;P_X)-s(F;P_X)\longrightarrow0
+\]
+as
+\[
+  \lambda(P_X)\to0.
+\]
+By the Darboux criterion,
+\[
+  F\in R(X).
+\]
+
+Moreover, letting the meshes tend to zero in
+\[
+  s(f;P)
+  \le
+  s(F;P_X)
+  \le
+  S(F;P_X)
+  \le
+  S(f;P),
+\]
+we obtain
+\[
+  \int_XF(x)\,dx
+  =
+  \int_{X\times Y}f(x,y)\,dx\,dy.
+\]
+
+The proof for $G$ is identical after interchanging $X$ and $Y$.
+\end{proof}
+
+
+\begin{observation}[The prelimit form of Fubini's theorem]
+\label{obs:prelimit-fubini}
+The mechanism behind the theorem is already visible at the level of a Riemann
+sum.  If
+\[
+  \xi_{ij}=(x_i,y_j),
+\]
+then
+\[
+\begin{aligned}
+  \sum_{i,j}
+  f(x_i,y_j)|X_i||Y_j|
+  &=
+  \sum_i
+  |X_i|
+  \left(
+    \sum_jf(x_i,y_j)|Y_j|
+  \right)
+\\
+  &=
+  \sum_j
+  |Y_j|
+  \left(
+    \sum_if(x_i,y_j)|X_i|
+  \right).
+\end{aligned}
+\]
+Fubini's theorem is the rigorous limiting version of this elementary
+rearrangement.
+
+The subtle point is not the algebra of finite sums, but the existence and
+integrability of the intermediate functions obtained after the first limiting
+process.
+\end{observation}
+
+
+\begin{remark}[Exceptional sections]
+\label{rem:fubini-exceptional-sections}
+The hypothesis
+\[
+  f\in R(X\times Y)
+\]
+does \emph{not} imply that
+\[
+  y\longmapsto f(x,y)
+\]
+is Riemann integrable for every $x\in X$.
+
+At an exceptional point the theorem requires the value of $F(x)$ to be chosen
+inside the interval
+\[
+  \underline{J}(x)
+  \le
+  F(x)
+  \le
+  \overline{J}(x).
+\]
+These exceptional values cannot simply be assigned arbitrarily without further
+argument; an unsuitable assignment may destroy the Riemann integrability of
+the resulting outer function.
+\end{remark}
+
+
+\begin{corollary}[Almost every section is integrable]
+\label{cor:fubini-sections-ae}
+If
+\[
+  f\in R(X\times Y),
+\]
+then
+
+\[
+  f(x,\cdot)\in R(Y)
+\]
+for almost every $x\in X$, and
+\[
+  f(\cdot,y)\in R(X)
+\]
+for almost every $y\in Y$.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:fubini-riemann} twice, first with
+\[
+  F(x)=\underline{J}(x)
+\]
+and then with
+\[
+  F(x)=\overline{J}(x).
+\]
+Both functions are Riemann integrable on $X$, and
+\[
+  \int_X\underline{J}(x)\,dx
+  =
+  \int_{X\times Y}f
+  =
+  \int_X\overline{J}(x)\,dx.
+\]
+Therefore
+\[
+  D(x)
+  :=
+  \overline{J}(x)-\underline{J}(x)
+\]
+is a nonnegative Riemann-integrable function satisfying
+\[
+  \int_XD(x)\,dx=0.
+\]
+By
+\cref{lem:nonnegative-zero-integral-ae},
+\[
+  D(x)=0
+\]
+almost everywhere on $X$.
+
+Thus
+\[
+  \underline{J}(x)
+  =
+  \overline{J}(x)
+\]
+for almost every $x$, and the Darboux criterion gives
+\[
+  f(x,\cdot)\in R(Y)
+\]
+there.
+
+The statement concerning the $y$-sections follows symmetrically.
+\end{proof}
+
+
+\begin{remark}[Continuous functions have no exceptional sections]
+If $f$ is continuous on the compact product interval $X\times Y$, then every
+section
+\[
+  f(x,\cdot)
+  \qquad\text{and}\qquad
+  f(\cdot,y)
+\]
+is continuous and therefore Riemann integrable.  In this important special
+case Fubini's formula has its familiar uncomplicated form.
+\end{remark}
+
+
+\subsection{Some Corollaries}
+\label{subsec:fubini-corollaries}
+
+\subsubsection*{Repeated Integration on an $n$-Dimensional Interval}
+
+Repeated application of Fubini's theorem reduces an $n$-dimensional integral
+to one-dimensional integrations.
+
+\begin{corollary}[Repeated integration]
+\label{cor:repeated-integration-rectangle}
+Let
+\[
+  I
+  =
+  \prod_{j=1}^n[a_j,b_j]
+  \subset\mathbb{R}^n
+\]
+and let
+\[
+  f\in R(I).
+\]
+Then
+\[
+\begin{aligned}
+  \int_I f(x)\,dx
+  &=
+  \int_{a_n}^{b_n}
+  \cdots
+  \int_{a_2}^{b_2}
+  \int_{a_1}^{b_1}
+  f(x_1,\ldots,x_n)
+  \,dx_1\,dx_2\cdots dx_n,
+\end{aligned}
+\]
+with the inner integrals understood in the sense of
+\cref{thm:fubini-riemann} at exceptional parameter values.
+
+Any permutation of the order of integration gives the same multiple integral.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:fubini-riemann} successively to the decompositions
+\[
+  \mathbb{R}^n
+  =
+  \mathbb{R}^{n-1}\times\mathbb{R},
+\]
+then
+\[
+  \mathbb{R}^{n-1}
+  =
+  \mathbb{R}^{n-2}\times\mathbb{R},
+\]
+and so forth.
+\end{proof}
+
+
+\begin{observation}[What changing the order of integration really means]
+Changing the order of integration is justified here because all the iterated
+expressions arise from one already existing multiple Riemann integral.
+
+Thus the logical implication is
+\[
+  \boxed{
+  \text{multiple Riemann integrability}
+  \Longrightarrow
+  \text{valid iterated integration}.
+  }
+\]
+The converse is false in general.
+\end{observation}
+
+
+\subsubsection*{Domains Bounded Between Graphs}
+
+Fubini's theorem also gives the familiar formulas for nonrectangular domains.
+
+Let
+\[
+  D\subset\mathbb{R}^{n-1}
+\]
+be bounded, and suppose
+\[
+  \varphi_1,\varphi_2:D\to\mathbb{R},
+  \qquad
+  \varphi_1(x)\le\varphi_2(x).
+\]
+Define
+\[
+  E
+  :=
+  \left\{
+    (x,y)\in\mathbb{R}^{n-1}\times\mathbb{R}
+    \;\middle|\;
+    x\in D,\;
+    \varphi_1(x)\le y\le\varphi_2(x)
+  \right\}.
+\]
+
+\begin{theorem}[Integration over a vertically simple domain]
+\label{thm:fubini-simple-domain}
+If
+\[
+  f\in R(E),
+\]
+then
+\[
+  \boxed{
+  \int_Ef(x,y)\,dx\,dy
+  =
+  \int_D
+  \left(
+    \int_{\varphi_1(x)}^{\varphi_2(x)}
+    f(x,y)\,dy
+  \right)dx.
+  }
+\]
+As in Fubini's theorem, the inner integral may fail to exist on a null set of
+values of $x$; at such points it is understood through a choice between the
+corresponding lower and upper Darboux integrals.
+\end{theorem}
+
+\begin{proof}
+For fixed $x$, define
+\[
+  E_x
+  :=
+  \begin{cases}
+    [\varphi_1(x),\varphi_2(x)],
+      & x\in D,\\
+    \varnothing,
+      & x\notin D.
+  \end{cases}
+\]
+Then
+\[
+  \chi_E(x,y)
+  =
+  \chi_D(x)\chi_{E_x}(y).
+\]
+
+Choose a product interval
+\[
+  I_x\times I_y
+  \supset E.
+\]
+By the definition of integration over a set,
+\[
+\begin{aligned}
+  \int_Ef(x,y)\,dx\,dy
+  &=
+  \int_{I_x\times I_y}
+  f(x,y)\chi_E(x,y)\,dx\,dy.
+\end{aligned}
+\]
+Applying Fubini's theorem,
+\[
+\begin{aligned}
+  \int_Ef
+  &=
+  \int_{I_x}
+  \left(
+    \int_{I_y}
+    f(x,y)\chi_E(x,y)\,dy
+  \right)dx
+\\
+  &=
+  \int_{I_x}
+  \chi_D(x)
+  \left(
+    \int_{I_y}
+    f(x,y)\chi_{E_x}(y)\,dy
+  \right)dx
+\\
+  &=
+  \int_{I_x}
+  \chi_D(x)
+  \left(
+    \int_{\varphi_1(x)}^{\varphi_2(x)}
+    f(x,y)\,dy
+  \right)dx
+\\
+  &=
+  \int_D
+  \left(
+    \int_{\varphi_1(x)}^{\varphi_2(x)}
+    f(x,y)\,dy
+  \right)dx.
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{proposition}[Jordan measurability of simple domains]
+\label{prop:simple-domain-jordan-measurable}
+Suppose in addition that $D$ is Jordan measurable and that
+\[
+  \varphi_1,\varphi_2:D\to\mathbb{R}
+\]
+are continuous and bounded.  Then the set $E$ above is Jordan measurable.
+\end{proposition}
+
+\begin{proof}
+The boundary of $E$ is contained in the union of the two graphs
+\[
+  \Gamma_{\varphi_1},
+  \qquad
+  \Gamma_{\varphi_2},
+\]
+and the lateral set lying above $\partial D$.
+
+The portions of the graphs lying above $\operatorname{int}D$ have
+$n$-dimensional measure zero: the open set $\operatorname{int}D$ can be
+written as a countable union of compact coordinate rectangles, and on each
+such rectangle the graph is null by
+\cref{thm:continuous-graph-null}.
+
+The remaining graph points lie above $\partial D$.  Since $D$ is Jordan
+measurable,
+\[
+  \partial D
+\]
+has $(n-1)$-dimensional measure zero.  Because the functions are bounded, all
+these remaining boundary pieces lie in a bounded cylinder whose projection
+onto $\mathbb{R}^{n-1}$ is contained in $\partial D$.  By
+\cref{prop:null-projection-null-set}, they have $n$-dimensional measure zero.
+
+The same argument applies to the lateral part.  Hence
+\[
+  \partial E
+\]
+is a finite union of null sets and is therefore null.  Thus $E$ is Jordan
+measurable.
+\end{proof}
+
+
+\begin{corollary}[Volume between two graphs]
+\label{cor:volume-between-graphs}
+Under the hypotheses of
+\cref{prop:simple-domain-jordan-measurable},
+\[
+  \boxed{
+  \mu(E)
+  =
+  \int_D
+  \bigl(
+    \varphi_2(x)-\varphi_1(x)
+  \bigr)\,dx.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:fubini-simple-domain} to the constant function
+\[
+  f\equiv1.
+\]
+Then
+\[
+\begin{aligned}
+  \mu(E)
+  &=
+  \int_E1\,dx\,dy
+\\
+  &=
+  \int_D
+  \left(
+    \int_{\varphi_1(x)}^{\varphi_2(x)}1\,dy
+  \right)dx
+\\
+  &=
+  \int_D
+  \bigl(
+    \varphi_2(x)-\varphi_1(x)
+  \bigr)\,dx.
+\end{aligned}
+\]
+\end{proof}
+
+
+\subsubsection*{Sections and Cavalieri's Principle}
+
+The preceding formula is a special case of a more general principle.
+
+Let
+\[
+  E\subset I_x\times I_y
+\]
+be Jordan measurable, where
+\[
+  I_x\subset\mathbb{R}^{n-1},
+  \qquad
+  I_y=[a,b]\subset\mathbb{R}.
+\]
+For $y\in I_y$, define the section
+\[
+  E_y
+  :=
+  \left\{
+    x\in I_x
+    \;\middle|\;
+    (x,y)\in E
+  \right\}.
+\]
+
+\begin{theorem}[Volume by sections]
+\label{thm:volume-by-sections}
+For almost every $y\in I_y$, the section $E_y$ is Jordan measurable, and
+\[
+  \boxed{
+  \mu(E)
+  =
+  \int_{I_y}\mu(E_y)\,dy.
+  }
+\]
+
+At exceptional values of $y$ for which $E_y$ is not Jordan measurable,
+$\mu(E_y)$ may be replaced by any value between the lower and upper Darboux
+integrals of $\chi_{E_y}$.
+\end{theorem}
+
+\begin{proof}
+Apply Fubini's theorem to
+\[
+  \chi_E.
+\]
+For fixed $y$,
+\[
+  \chi_E(x,y)
+  =
+  \chi_{E_y}(x).
+\]
+Hence
+\[
+\begin{aligned}
+  \mu(E)
+  &=
+  \int_{I_x\times I_y}\chi_E(x,y)\,dx\,dy
+\\
+  &=
+  \int_{I_y}
+  \left(
+    \int_{I_x}\chi_{E_y}(x)\,dx
+  \right)dy.
+\end{aligned}
+\]
+By
+\cref{cor:fubini-sections-ae}, the inner integral exists for almost every
+$y$.  By
+\cref{thm:jordan-measure-existence}, this is equivalent to the Jordan
+measurability of $E_y$, and in that case
+\[
+  \int_{I_x}\chi_{E_y}(x)\,dx
+  =
+  \mu(E_y).
+\]
+\end{proof}
+
+
+\begin{corollary}[Cavalieri's principle]
+\label{cor:cavalieri-principle}
+Let $A,B\subset\mathbb{R}^3$ be Jordan-measurable solids.  For
+$c\in\mathbb{R}$ let
+\[
+  A_c
+  :=
+  \{(x,y)\mid(x,y,c)\in A\},
+\]
+and similarly define $B_c$.
+
+If every section $A_c$ and $B_c$ is measurable and
+\[
+  \mu_2(A_c)=\mu_2(B_c)
+  \qquad
+  \text{for every }c,
+\]
+then
+\[
+  \mu_3(A)=\mu_3(B).
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:volume-by-sections},
+\[
+  \mu_3(A)
+  =
+  \int_{\mathbb{R}}\mu_2(A_c)\,dc
+\]
+and
+\[
+  \mu_3(B)
+  =
+  \int_{\mathbb{R}}\mu_2(B_c)\,dc.
+\]
+The hypothesis makes the two integrands equal.
+\end{proof}
+
+\begin{remark}
+The same principle holds in every dimension: equality of the
+$(n-1)$-dimensional measures of corresponding parallel sections implies
+equality of the $n$-dimensional measures of the bodies.
+\end{remark}
+
+
+\subsubsection*{The Volume of the $n$-Dimensional Ball}
+
+The section formula gives an instructive example in which Fubini's theorem
+produces genuine geometric information rather than merely simplifying a
+calculation.
+
+Let
+\[
+  B_n(r)
+  :=
+  \{x\in\mathbb{R}^n\mid |x|\le r\},
+\]
+and write
+\[
+  V_n(r):=\mu(B_n(r)).
+\]
+
+A section perpendicular to the last coordinate axis at
+\[
+  x_n=t
+\]
+is an $(n-1)$-dimensional ball of radius
+\[
+  \sqrt{r^2-t^2}.
+\]
+Hence
+\[
+  V_n(r)
+  =
+  \int_{-r}^{r}
+  V_{n-1}
+  \left(
+    \sqrt{r^2-t^2}
+  \right)dt.
+\]
+
+\begin{proposition}[Recursion for the volume of a ball]
+\label{prop:n-ball-volume-recursion}
+There exist constants $c_n>0$ such that
+\[
+  V_n(r)=c_nr^n.
+\]
+They satisfy
+\[
+  c_n
+  =
+  \frac{2\pi}{n}\,c_{n-2},
+  \qquad
+  n\ge3,
+\]
+with
+\[
+  c_1=2,
+  \qquad
+  c_2=\pi.
+\]
+Consequently,
+\[
+  \boxed{
+  V_{2k}(r)
+  =
+  \frac{(2\pi)^k}{(2k)!!}\,r^{2k}
+  }
+\]
+and
+\[
+  \boxed{
+  V_{2k+1}(r)
+  =
+  \frac{2(2\pi)^k}{(2k+1)!!}\,r^{2k+1}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose inductively that
+\[
+  V_{n-1}(\rho)
+  =
+  c_{n-1}\rho^{n-1}.
+\]
+Then
+\[
+\begin{aligned}
+  V_n(r)
+  &=
+  c_{n-1}
+  \int_{-r}^{r}
+  (r^2-t^2)^{(n-1)/2}\,dt.
+\end{aligned}
+\]
+Set
+\[
+  t=r\sin\theta.
+\]
+Then
+\[
+  dt=r\cos\theta\,d\theta
+\]
+and
+\[
+  r^2-t^2=r^2\cos^2\theta.
+\]
+Therefore
+\[
+\begin{aligned}
+  V_n(r)
+  &=
+  c_{n-1}r^n
+  \int_{-\pi/2}^{\pi/2}
+  \cos^n\theta\,d\theta
+\\
+  &=
+  2c_{n-1}r^n
+  \int_0^{\pi/2}
+  \cos^n\theta\,d\theta.
+\end{aligned}
+\]
+Thus
+\[
+  V_n(r)=c_nr^n,
+\]
+where
+\[
+  c_n=2c_{n-1}I_n,
+  \qquad
+  I_n
+  :=
+  \int_0^{\pi/2}\cos^n\theta\,d\theta.
+\]
+
+Integration by parts gives the familiar reduction formula
+\[
+  I_n
+  =
+  \frac{n-1}{n}I_{n-2},
+\]
+with
+\[
+  I_0=\frac{\pi}{2},
+  \qquad
+  I_1=1.
+\]
+Observe that
+\[
+\begin{aligned}
+  nI_nI_{n-1}
+  &=
+  (n-1)I_{n-2}I_{n-1}.
+\end{aligned}
+\]
+Hence the quantity
+\[
+  nI_nI_{n-1}
+\]
+is independent of $n$.  At $n=1$ it equals
+\[
+  I_1I_0=\frac{\pi}{2},
+\]
+so
+\[
+  I_nI_{n-1}
+  =
+  \frac{\pi}{2n}.
+\]
+Consequently,
+\[
+\begin{aligned}
+  c_n
+  &=
+  2c_{n-1}I_n
+\\
+  &=
+  4c_{n-2}I_{n-1}I_n
+\\
+  &=
+  \frac{2\pi}{n}c_{n-2}.
+\end{aligned}
+\]
+
+Starting with
+\[
+  c_1=2,
+  \qquad
+  c_2=\pi,
+\]
+iteration gives
+\[
+  c_{2k}
+  =
+  \frac{(2\pi)^k}{(2k)!!}
+\]
+and
+\[
+  c_{2k+1}
+  =
+  \frac{2(2\pi)^k}{(2k+1)!!}.
+\]
+\end{proof}
+
+\begin{remark}
+Since
+\[
+  (2k)!!=2^kk!,
+\]
+the even-dimensional formula can also be written as
+\[
+  V_{2k}(r)
+  =
+  \frac{\pi^k}{k!}r^{2k}.
+\]
+The uniform Gamma-function formula for arbitrary dimension will arise naturally
+later, after the Gamma function has been developed.
+\end{remark}
+
+
+\subsection{An Application: Equality of Mixed Partial Derivatives}
+\label{subsec:fubini-mixed-partials}
+
+The equality of mixed partial derivatives was previously obtained from
+differential calculus.  Fubini's theorem gives a second proof that reveals an
+integral reason for the symmetry.
+
+\begin{theorem}[Equality of continuous mixed partial derivatives]
+\label{thm:mixed-partials-via-fubini}
+Let
+\[
+  U\subset\mathbb{R}^2
+\]
+be open, and suppose that the mixed partial derivatives
+\[
+  \frac{\partial^2f}{\partial x\,\partial y},
+  \qquad
+  \frac{\partial^2f}{\partial y\,\partial x}
+\]
+exist and are continuous on $U$.  Then
+\[
+  \frac{\partial^2f}{\partial x\,\partial y}
+  =
+  \frac{\partial^2f}{\partial y\,\partial x}
+\]
+throughout $U$.
+\end{theorem}
+
+\begin{proof}
+Take any closed rectangle
+\[
+  Q=[a,b]\times[c,d]
+  \subset U.
+\]
+By Fubini's theorem and the one-dimensional Newton--Leibniz formula,
+\[
+\begin{aligned}
+  \int_Q
+  \frac{\partial^2f}{\partial x\,\partial y}
+  \,dx\,dy
+  &=
+  \int_c^d
+  \left(
+    \int_a^b
+    \frac{\partial}{\partial x}
+    \left(
+      \frac{\partial f}{\partial y}
+    \right)
+    dx
+  \right)dy
+\\
+  &=
+  \int_c^d
+  \left(
+    \frac{\partial f}{\partial y}(b,y)
+    -
+    \frac{\partial f}{\partial y}(a,y)
+  \right)dy
+\\
+  &=
+  f(b,d)-f(b,c)-f(a,d)+f(a,c).
+\end{aligned}
+\]
+Similarly,
+\[
+\begin{aligned}
+  \int_Q
+  \frac{\partial^2f}{\partial y\,\partial x}
+  \,dx\,dy
+  &=
+  \int_a^b
+  \left(
+    \int_c^d
+    \frac{\partial}{\partial y}
+    \left(
+      \frac{\partial f}{\partial x}
+    \right)
+    dy
+  \right)dx
+\\
+  &=
+  f(b,d)-f(b,c)-f(a,d)+f(a,c).
+\end{aligned}
+\]
+Therefore
+\[
+  \int_Q h(x,y)\,dx\,dy=0,
+\]
+where
+\[
+  h
+  :=
+  \frac{\partial^2f}{\partial x\,\partial y}
+  -
+  \frac{\partial^2f}{\partial y\,\partial x}.
+\]
+
+This holds for every rectangle $Q\subset U$.
+
+Suppose that
+\[
+  h(x_0,y_0)>0
+\]
+at some point.  By continuity, there exist a rectangle
+\[
+  Q_0\subset U
+\]
+containing $(x_0,y_0)$ and a constant $c>0$ such that
+\[
+  h(x,y)\ge c
+  \qquad
+  ((x,y)\in Q_0).
+\]
+By positivity of the integral,
+\[
+  \int_{Q_0}h(x,y)\,dx\,dy
+  \ge
+  c\,\mu(Q_0)
+  >0,
+\]
+contradicting the preceding equality.
+
+The possibility
+\[
+  h(x_0,y_0)<0
+\]
+is excluded by applying the same argument to $-h$.  Thus
+\[
+  h\equiv0.
+\]
+\end{proof}
+
+\begin{observation}[An integral proof of local equality]
+The preceding argument uses a useful general principle:
+\[
+  \left(
+    \int_Qh=0
+    \text{ for every sufficiently small rectangle }Q
+  \right)
+  +
+  h\in C
+  \quad\Longrightarrow\quad
+  h=0.
+\]
+Continuity converts a nonzero point value into a whole region of one sign,
+while positivity of the integral detects that region.
+\end{observation}
+
+
+\subsection{Selected Problems and Further Development}
+\label{subsec:fubini-selected-problems}
+
+\begin{exercise}[Iterated integrals do not imply multiple integrability]
+\label{ex:iterated-not-imply-multiple}
+Construct a bounded function
+\[
+  f:[0,1]^2\to\mathbb{R}
+\]
+such that
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item for every fixed $x$, the function $y\mapsto f(x,y)$ is Riemann
+  integrable;
+
+  \item for every fixed $y$, the function $x\mapsto f(x,y)$ is Riemann
+  integrable;
+
+  \item both iterated integrals exist and are equal;
+
+  \item nevertheless,
+  \[
+    f\notin R([0,1]^2).
+  \]
+\end{enumerate}
+
+In particular, show that even measurable sections in every horizontal and
+vertical direction do not force the whole set to be Jordan measurable.
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  \mathcal{B}
+  =
+  \{U_1,U_2,\ldots\}
+\]
+be a countable basis of relatively open rectangles in $[0,1]^2$; for example,
+take rectangles with rational endpoints.
+
+We construct inductively points
+\[
+  p_k=(x_k,y_k)\in U_k
+\]
+so that all the numbers $x_k$ are distinct and all the numbers $y_k$ are
+distinct.
+
+Suppose
+\[
+  p_1,\ldots,p_{k-1}
+\]
+have already been chosen.  Inside the nonempty open rectangle $U_k$, exclude
+the finitely many vertical lines
+\[
+  x=x_1,\ldots,x=x_{k-1}
+\]
+and the finitely many horizontal lines
+\[
+  y=y_1,\ldots,y=y_{k-1}.
+\]
+Their union cannot fill $U_k$, so a point $p_k$ can be chosen outside them.
+
+Set
+\[
+  A:=\{p_1,p_2,\ldots\}.
+\]
+Since $A$ meets every basis element $U_k$,
+\[
+  \overline A=[0,1]^2.
+\]
+By construction, every vertical line and every horizontal line meets $A$ in
+at most one point.
+
+Define
+\[
+  f:=\chi_A.
+\]
+
+For fixed $x$, the section
+\[
+  y\longmapsto f(x,y)
+\]
+is either identically zero or differs from zero at exactly one point.
+Therefore it is Riemann integrable and
+\[
+  \int_0^1f(x,y)\,dy=0.
+\]
+Hence
+\[
+  \int_0^1
+  \left(
+    \int_0^1f(x,y)\,dy
+  \right)dx
+  =0.
+\]
+The same argument in the other direction gives
+\[
+  \int_0^1
+  \left(
+    \int_0^1f(x,y)\,dx
+  \right)dy
+  =0.
+\]
+
+Nevertheless, $A$ is dense in the square.  Its complement is also dense,
+because every nonempty open rectangle contains uncountably many points whereas
+$A$ is countable.  Thus every neighborhood contains points at which $f=1$ and
+points at which $f=0$.
+
+Hence $f$ is discontinuous at every point of $[0,1]^2$.  By the Lebesgue
+criterion,
+\[
+  f\notin R([0,1]^2).
+\]
+
+Equivalently, the set $A$ is not Jordan measurable: it has empty interior and
+dense closure, so
+\[
+  \partial A=[0,1]^2.
+\]
+Yet every horizontal and vertical section of $A$ is either empty or a
+singleton and is therefore Jordan measurable.
+\end{solution}
+
+
+\begin{exercise}[A multidimensional accumulation function]
+\label{ex:multidimensional-accumulation-function}
+Let
+\[
+  I_{a,b}
+  =
+  \prod_{j=1}^n[a_j,b_j]
+\]
+and let
+\[
+  f\in C(I_{a,b}).
+\]
+For
+\[
+  x=(x_1,\ldots,x_n)\in I_{a,b},
+\]
+define
+\[
+  F(x)
+  :=
+  \int_{I_{a,x}}f(t)\,dt,
+\]
+where
+\[
+  I_{a,x}
+  :=
+  \prod_{j=1}^n[a_j,x_j].
+\]
+
+Find
+\[
+  \frac{\partial F}{\partial x_i}(x),
+  \qquad
+  i=1,\ldots,n.
+\]
+\end{exercise}
+
+\begin{solution}
+Fix an index $i$.  By repeated application of Fubini's theorem,
+\[
+  F(x)
+  =
+  \int_{a_i}^{x_i}H_i(s)\,ds,
+\]
+where
+\[
+\begin{aligned}
+  H_i(s)
+  &:=
+  \int_{a_1}^{x_1}\cdots
+  \int_{a_{i-1}}^{x_{i-1}}
+  \int_{a_{i+1}}^{x_{i+1}}\cdots
+  \int_{a_n}^{x_n}
+\\
+  &\qquad
+  f(t_1,\ldots,t_{i-1},s,t_{i+1},\ldots,t_n)
+  \prod_{j\ne i}dt_j.
+\end{aligned}
+\]
+Since $f$ is continuous on the compact interval $I_{a,b}$, the function
+$H_i$ is continuous.
+
+The one-dimensional fundamental theorem of calculus therefore gives
+\[
+  \frac{\partial F}{\partial x_i}(x)
+  =
+  H_i(x_i).
+\]
+Hence
+\[
+\boxed{
+\begin{aligned}
+  \frac{\partial F}{\partial x_i}(x)
+  &=
+  \int_{a_1}^{x_1}\cdots
+  \int_{a_{i-1}}^{x_{i-1}}
+  \int_{a_{i+1}}^{x_{i+1}}\cdots
+  \int_{a_n}^{x_n}
+\\
+  &\qquad
+  f(t_1,\ldots,t_{i-1},x_i,t_{i+1},\ldots,t_n)
+  \prod_{j\ne i}dt_j.
+\end{aligned}
+}
+\]
+Geometrically, differentiating with respect to $x_i$ replaces the
+$n$-dimensional accumulated volume by the integral over the moving
+$(n-1)$-dimensional face
+\[
+  t_i=x_i.
+\]
+\end{solution}
+
+\section{Change of Variable in a Multiple Integral}
+\label{sec:change-variable-multiple-integral}
+
+The change-of-variable formula is one of the principal structural results of
+multivariable integration.  In elementary calculus it is often introduced as a
+computational rule: after replacing the variables one multiplies by the absolute
+value of a Jacobian determinant.  Here we shall instead derive this rule from the
+Riemann integral.
+
+The essential point is geometric.  A differentiable mapping is locally
+approximated by its differential, and a linear mapping changes
+$n$-dimensional volume by the absolute value of its determinant.  The proof
+below turns this local observation into a global integral formula.
+
+
+\subsection{Statement of the Problem and Heuristic Derivation of the Change-of-Variable Formula}
+\label{subsec:change-variable-heuristic}
+
+Let
+\[
+  D_t\subset\mathbb{R}^n,
+  \qquad
+  D_x\subset\mathbb{R}^n,
+\]
+and let
+\[
+  \varphi:D_t\to D_x,
+  \qquad
+  t\longmapsto x=\varphi(t)
+\]
+be a mapping onto $D_x$.
+
+Given a function
+\[
+  f\in R(D_x),
+\]
+we seek a function $\psi$ on $D_t$ such that
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}\psi(t)\,dt.
+\]
+
+Suppose first that $D_t$ is an interval and that $\varphi$ is a
+diffeomorphism.  Let
+\[
+  P=\{I_1,\ldots,I_N\}
+\]
+be a sufficiently fine partition of $D_t$.  The sets
+\[
+  \varphi(I_1),\ldots,\varphi(I_N)
+\]
+form a corresponding decomposition of $D_x$.
+
+If the relevant sets are Jordan measurable and their pairwise intersections
+have measure zero, finite additivity gives
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \sum_{i=1}^N
+  \int_{\varphi(I_i)}f(x)\,dx.
+\]
+
+For a continuous integrand, the mean-value theorem suggests
+\[
+  \int_{\varphi(I_i)}f(x)\,dx
+  \approx
+  f(\varphi(\tau_i))\,\mu(\varphi(I_i)),
+  \qquad
+  \tau_i\in I_i.
+\]
+
+If $\varphi$ were linear, then
+\[
+  \mu(\varphi(I_i))
+  =
+  |\det D\varphi|\,\mu(I_i).
+\]
+For a smooth mapping, however,
+\[
+  \varphi(t+h)
+  =
+  \varphi(t)+D\varphi(t)h+o(|h|),
+\]
+so on a sufficiently small interval $I_i$ the mapping behaves approximately
+like the linear transformation $D\varphi(\tau_i)$.  We are therefore led to
+\[
+  \mu(\varphi(I_i))
+  \approx
+  |\det D\varphi(\tau_i)|\,|I_i|.
+\]
+Consequently,
+\[
+\begin{aligned}
+  \int_{D_x}f(x)\,dx
+  &\approx
+  \sum_{i=1}^N
+  f(\varphi(\tau_i))
+  |\det D\varphi(\tau_i)|\,|I_i|.
+\end{aligned}
+\]
+The right-hand side is a Riemann sum for
+\[
+  (f\circ\varphi)(t)\,|\det D\varphi(t)|.
+\]
+
+This gives the expected formula
+\begin{equation}
+  \boxed{
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+  }
+  \label{eq:change-variable-heuristic}
+\end{equation}
+
+The preceding argument explains the formula, but it is not yet a proof.  Among
+other things, we must justify the measurability of the images of small sets,
+control negligible boundary pieces, and replace the local linear approximation
+by an exact argument.
+
+
+\begin{definition}[Support of a function]
+\label{def:support-function}
+Let
+\[
+  f:D\to\mathbb{R},
+  \qquad
+  D\subset\mathbb{R}^n
+\]
+be defined on an open set.  The \emph{support} of $f$ in $D$ is
+\[
+  \operatorname{supp}f
+  :=
+  \overline{
+    \{x\in D\mid f(x)\neq0\}
+  }^{\,D},
+\]
+the closure being taken relative to $D$.
+\end{definition}
+
+If
+\[
+  \operatorname{supp}f=K
+  \qquad\text{and}\qquad
+  K\Subset D,
+\]
+then $f$ vanishes in a neighborhood of $\partial D$.  Thus all effective
+integration takes place strictly inside the domain.
+
+We can now state the theorem whose proof occupies the next several
+subsections.
+
+\begin{theorem}[Change of variables for a diffeomorphism]
+\label{thm:change-variables-compact-support}
+Let
+\[
+  \varphi:D_t\to D_x
+\]
+be a diffeomorphism between bounded open subsets of $\mathbb{R}^n$.  Suppose
+\[
+  f\in R(D_x)
+\]
+and
+\[
+  \operatorname{supp}f\Subset D_x.
+\]
+Then
+\[
+  (f\circ\varphi)|\det D\varphi|
+  \in R(D_t),
+\]
+and
+\begin{equation}
+  \boxed{
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+  }
+  \label{eq:change-variables-main}
+\end{equation}
+\end{theorem}
+
+The proof will be assembled in stages rather than obtained by estimating the
+original Riemann sums directly.
+
+
+\subsection{Measurable Sets and Smooth Mappings}
+\label{subsec:measurable-sets-smooth-mappings}
+
+The first difficulty is geometric: a change of variables replaces ordinary
+coordinate intervals by curved sets.  We therefore need to know that
+diffeomorphisms preserve the negligible sets that control Riemann
+integrability.
+
+\begin{lemma}[Null and Jordan-measurable sets under diffeomorphisms]
+\label{lem:diffeomorphism-preserves-null-jordan}
+Let
+\[
+  \varphi:D_t\to D_x
+\]
+be a diffeomorphism between open subsets of $\mathbb{R}^n$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $E_t\subset D_t$ has Lebesgue measure zero, then
+  \[
+    \varphi(E_t)
+  \]
+  has Lebesgue measure zero.
+
+  \item If
+  \[
+    \overline{E_t}\Subset D_t
+  \]
+  and $E_t$ has Jordan measure zero, then
+  \[
+    \overline{\varphi(E_t)}\Subset D_x
+  \]
+  and $\varphi(E_t)$ has Jordan measure zero.
+
+  \item If $E_t$ is Jordan measurable and
+  \[
+    \overline{E_t}\Subset D_t,
+  \]
+  then
+  \[
+    E_x:=\varphi(E_t)
+  \]
+  is Jordan measurable and
+  \[
+    \overline{E_x}\Subset D_x.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first prove part~\textup{(i)}.
+
+Every open subset of $\mathbb{R}^n$ can be covered by countably many closed
+cubes whose closures are contained in that open set.  Since a countable union
+of null sets is null, it is enough to prove the assertion for
+\[
+  E_t\subset Q\Subset D_t,
+\]
+where $Q$ is a closed cube.
+
+Because
+\[
+  D\varphi\in C(Q)
+\]
+and $Q$ is compact, there exists $M>0$ such that
+\[
+  \|D\varphi(t)\|\le M
+  \qquad
+  (t\in Q).
+\]
+Since $Q$ is convex, the finite-increment estimate gives
+\[
+  |\varphi(t)-\varphi(s)|
+  \le
+  M|t-s|
+  \qquad
+  (s,t\in Q).
+\]
+Thus $\varphi|_Q$ is Lipschitz.
+
+Fix $\varepsilon>0$.  In the definition of a null set we may use cubes instead
+of arbitrary coordinate intervals: subdividing rectangular covers into cubes
+changes the total volume by at most a dimension-dependent constant, which is
+irrelevant because the prescribed total volume can be made arbitrarily small.
+
+Choose cubes $Q_j\subset Q$ such that
+\[
+  E_t\subset\bigcup_{j=1}^{\infty}Q_j,
+  \qquad
+  \sum_j|Q_j|<\varepsilon.
+\]
+If $Q_j$ has side length $\ell_j$ and center $t_j$, then every
+$t\in Q_j$ satisfies
+\[
+  |t-t_j|
+  \le
+  \sqrt n\,\ell_j.
+\]
+Hence
+\[
+  |\varphi(t)-\varphi(t_j)|
+  \le
+  M\sqrt n\,\ell_j.
+\]
+Therefore $\varphi(Q_j)$ is contained in a cube $\widetilde Q_j$ whose side
+length may be chosen as
+\[
+  2M\sqrt n\,\ell_j.
+\]
+Consequently,
+\[
+  |\widetilde Q_j|
+  \le
+  (2M\sqrt n)^n|Q_j|.
+\]
+Since
+\[
+  \varphi(E_t)
+  \subset
+  \bigcup_j\widetilde Q_j,
+\]
+we obtain
+\[
+  \sum_j|\widetilde Q_j|
+  \le
+  (2M\sqrt n)^n\varepsilon.
+\]
+Because $\varepsilon>0$ was arbitrary,
+\[
+  \varphi(E_t)
+\]
+has measure zero.
+
+For part~\textup{(ii)}, assume that
+\[
+  \overline{E_t}\Subset D_t
+\]
+and that $E_t$ has Jordan measure zero.  Then
+\[
+  \overline{E_t}
+\]
+is compact and Lebesgue null.  By part~\textup{(i)},
+\[
+  \varphi(\overline{E_t})
+\]
+is Lebesgue null.  Since $\varphi$ is a homeomorphism,
+\[
+  \varphi(\overline{E_t})
+  =
+  \overline{\varphi(E_t)}.
+\]
+It is also compact and contained in $D_x$.  By
+\cref{lem:compact-null-finite-cover}, compact Lebesgue-null sets have Jordan
+measure zero.  This proves part~\textup{(ii)}.
+
+Finally suppose $E_t$ is Jordan measurable and
+\[
+  \overline{E_t}\Subset D_t.
+\]
+Since $\varphi$ is a homeomorphism,
+\[
+  \partial E_x
+  =
+  \varphi(\partial E_t),
+  \qquad
+  E_x=\varphi(E_t).
+\]
+The boundary $\partial E_t$ has Jordan measure zero.  Part~\textup{(ii)}
+therefore gives
+\[
+  \mu(\partial E_x)=0.
+\]
+Hence $E_x$ is Jordan measurable by
+\cref{thm:admissible-iff-jordan-measurable}.
+\end{proof}
+
+
+\begin{corollary}[Integrability of the transformed integrand]
+\label{cor:transformed-integrand-riemann}
+Under the hypotheses of
+\cref{thm:change-variables-compact-support},
+\[
+  (f\circ\varphi)|\det D\varphi|
+  \in R(D_t).
+\]
+\end{corollary}
+
+\begin{proof}
+Set
+\[
+  h(t)
+  :=
+  f(\varphi(t))|\det D\varphi(t)|.
+\]
+Since $\varphi$ is a diffeomorphism,
+\[
+  \det D\varphi(t)\neq0
+  \qquad
+  (t\in D_t),
+\]
+and therefore
+\[
+  \operatorname{supp}h
+  =
+  \varphi^{-1}(\operatorname{supp}f).
+\]
+The inverse mapping $\varphi^{-1}$ is continuous, so this is a compact subset
+of $D_t$.
+
+Let $N_x$ denote the set of discontinuities of $f$ in $D_x$.  Since
+\[
+  f\in R(D_x),
+\]
+the Lebesgue criterion gives
+\[
+  \mu(N_x)=0.
+\]
+The factor
+\[
+  |\det D\varphi|
+\]
+is continuous, and hence every discontinuity of $h$ inside $D_t$ belongs to
+\[
+  \varphi^{-1}(N_x).
+\]
+Applying part~\textup{(i)} of
+\cref{lem:diffeomorphism-preserves-null-jordan}
+to the inverse diffeomorphism
+\[
+  \varphi^{-1}:D_x\to D_t,
+\]
+we obtain
+\[
+  \mu(\varphi^{-1}(N_x))=0.
+\]
+
+Moreover, since $\operatorname{supp}h\Subset D_t$, extending $h$ by zero
+outside $D_t$ creates no additional discontinuity along $\partial D_t$.
+The extended function is bounded and continuous almost everywhere.  The
+Lebesgue criterion therefore yields the required Riemann integrability.
+\end{proof}
+
+
+\begin{observation}[Why null sets enter the proof]
+\label{obs:change-variable-null-sets}
+The Jacobian determinant alone does not settle the change-of-variable theorem.
+Before the integral can be transformed, one must know that the change of
+coordinates does not turn the negligible discontinuity set of a Riemann
+integrable function into a set of positive measure.
+
+Thus the preservation of null sets is not auxiliary decoration: it is what
+allows Riemann integrability itself to survive the change of coordinates.
+\end{observation}
+
+
+\subsection{The One-Dimensional Case}
+\label{subsec:change-variable-one-dimensional}
+
+We now establish the theorem in dimension one in a form adapted to the
+multidimensional argument.
+
+\begin{lemma}[One-dimensional change of variable]
+\label{lem:change-variable-one-dimensional}
+Let
+\[
+  \varphi:I_t\to I_x
+\]
+be a diffeomorphism between closed intervals of $\mathbb{R}$, and let
+\[
+  f\in R(I_x).
+\]
+Then
+\[
+  (f\circ\varphi)|\varphi'|
+  \in R(I_t)
+\]
+and
+\begin{equation}
+  \boxed{
+  \int_{I_x}f(x)\,dx
+  =
+  \int_{I_t}
+  f(\varphi(t))|\varphi'(t)|\,dt.
+  }
+  \label{eq:change-variable-one-dimensional}
+\end{equation}
+
+Consequently,
+\cref{thm:change-variables-compact-support}
+holds when $n=1$.
+\end{lemma}
+
+\begin{proof}
+The integrability of
+\[
+  (f\circ\varphi)|\varphi'|
+\]
+follows from the Lebesgue criterion exactly as in
+\cref{cor:transformed-integrand-riemann}.
+
+Let
+\[
+  P_t:
+  \qquad
+  a=t_0<t_1<\cdots<t_N=b
+\]
+be a partition of $I_t$.  Since a one-dimensional diffeomorphism is strictly
+monotone, the points
+\[
+  x_i:=\varphi(t_i)
+\]
+give a partition $P_x$ of $I_x$, possibly in the reverse order.
+
+Uniform continuity of $\varphi$ and $\varphi^{-1}$ on the corresponding
+compact intervals gives
+\[
+  \lambda(P_t)\to0
+  \quad\Longleftrightarrow\quad
+  \lambda(P_x)\to0.
+\]
+
+For every $i$, the mean-value theorem gives a point
+\[
+  \tau_i\in(t_{i-1},t_i)
+\]
+such that
+\[
+  |\varphi(t_i)-\varphi(t_{i-1})|
+  =
+  |\varphi'(\tau_i)|\,|t_i-t_{i-1}|.
+\]
+Set
+\[
+  \xi_i:=\varphi(\tau_i).
+\]
+Then the corresponding Riemann sums satisfy the exact equality
+\[
+\begin{aligned}
+  \sum_i
+  f(\xi_i)|x_i-x_{i-1}|
+  &=
+  \sum_i
+  f(\varphi(\tau_i))
+  |\varphi'(\tau_i)|
+  |t_i-t_{i-1}|.
+\end{aligned}
+\]
+
+Both integrals involved exist, so the distinguished points may be chosen in
+this convenient way.  Passing to the limit gives
+\[
+  \int_{I_x}f(x)\,dx
+  =
+  \int_{I_t}
+  f(\varphi(t))|\varphi'(t)|\,dt.
+\]
+
+For bounded open one-dimensional domains and a function of compact support,
+cover the support by finitely many closed intervals contained in the domain,
+apply the formula on each interval, and use finite additivity.  This yields the
+one-dimensional case of
+\cref{thm:change-variables-compact-support}.
+\end{proof}
+
+
+\begin{remark}[Oriented and unoriented one-dimensional integrals]
+\label{rem:oriented-vs-set-substitution}
+The familiar one-dimensional substitution formula is usually written as
+\[
+  \int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx
+  =
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt.
+\]
+There is no absolute value here because the ordinary integral
+\[
+  \int_a^b
+\]
+is oriented: interchanging $a$ and $b$ changes its sign.
+
+By contrast, an integral over the geometric interval $I$ uses its nonnegative
+length.  Hence the geometric change-of-variable formula contains
+\[
+  |\varphi'|.
+\]
+For a diffeomorphism the two formulas express the same fact.
+\end{remark}
+
+
+The next observation is technically important because the sections appearing in
+Fubini's theorem need not be Riemann integrable for every parameter value.
+
+\begin{proposition}[One-dimensional change of variable for Darboux integrals]
+\label{prop:darboux-change-variable-one-dimensional}
+Let
+\[
+  \varphi:I_t\to I_x
+\]
+be a diffeomorphism of closed intervals and let
+\[
+  f:I_x\to\mathbb{R}
+\]
+be bounded.  Then
+\[
+  \overline{\int_{I_x}}f(x)\,dx
+  =
+  \overline{\int_{I_t}}
+  f(\varphi(t))|\varphi'(t)|\,dt
+\]
+and
+\[
+  \underline{\int_{I_x}}f(x)\,dx
+  =
+  \underline{\int_{I_t}}
+  f(\varphi(t))|\varphi'(t)|\,dt.
+\]
+\end{proposition}
+
+\begin{proof}
+We first suppose
+\[
+  0\le f\le M.
+\]
+Take corresponding partitions $P_t$ and $P_x$.  For the interval
+\[
+  \Delta t_i=[t_{i-1},t_i]
+\]
+write
+\[
+  \Delta x_i=\varphi(\Delta t_i).
+\]
+By the mean-value estimate,
+\[
+  |\Delta x_i|
+  \le
+  \sup_{\Delta t_i}|\varphi'|\,|\Delta t_i|.
+\]
+Therefore
+\[
+\begin{aligned}
+  S(f;P_x)
+  &\le
+  \sum_i
+  \sup_{\Delta t_i}(f\circ\varphi)
+  \sup_{\Delta t_i}|\varphi'|
+  |\Delta t_i|.
+\end{aligned}
+\]
+
+Let
+\[
+  \omega_i
+  :=
+  \operatorname{osc}_{\Delta t_i}|\varphi'|.
+\]
+For nonnegative functions,
+\[
+\begin{aligned}
+  &
+  \sup_{\Delta t_i}(f\circ\varphi)
+  \sup_{\Delta t_i}|\varphi'|
+\\
+  &\qquad\le
+  \sup_{\Delta t_i}
+  \bigl((f\circ\varphi)|\varphi'|\bigr)
+  +
+  M\omega_i.
+\end{aligned}
+\]
+Hence
+\[
+\begin{aligned}
+  S(f;P_x)
+  &\le
+  S\bigl((f\circ\varphi)|\varphi'|;P_t\bigr)
+  +
+  M\max_i\omega_i\,|I_t|.
+\end{aligned}
+\]
+Because $\varphi'$ is uniformly continuous,
+\[
+  \max_i\omega_i\longrightarrow0
+  \qquad
+  \text{as }\lambda(P_t)\to0.
+\]
+Passing to upper Darboux integrals gives
+\[
+  \overline{\int_{I_x}}f
+  \le
+  \overline{\int_{I_t}}
+  (f\circ\varphi)|\varphi'|.
+\]
+
+Apply the same argument to the inverse diffeomorphism
+\[
+  \varphi^{-1}:I_x\to I_t.
+\]
+Since
+\[
+  |(\varphi^{-1})'(x)|
+  =
+  \frac{1}{|\varphi'(\varphi^{-1}(x))|},
+\]
+the reverse inequality follows.  Thus equality holds for nonnegative bounded
+$f$.
+
+For a general bounded $f$, choose a constant $C$ such that
+\[
+  f+C\ge0.
+\]
+Adding a Riemann-integrable function to a bounded function shifts its upper
+Darboux integral by the ordinary integral of that function.  Applying the
+already proved formula to $f+C$ and using
+\[
+  \int_{I_t}|\varphi'(t)|\,dt
+  =
+  |I_x|
+\]
+gives the upper-integral identity for $f$.
+
+Finally,
+\[
+  \underline{\int}f
+  =
+  -\overline{\int}(-f),
+\]
+which yields the lower-integral identity.
+\end{proof}
+
+\begin{remark}
+By the same finite localization used in
+\cref{lem:change-variable-one-dimensional}, the preceding proposition remains
+valid for bounded functions on bounded open subsets of $\mathbb{R}$ when the
+integrals are interpreted as upper or lower Darboux integrals and the effective
+support is compactly contained in the domain.
+\end{remark}
+
+
+\subsection{The Case of an Elementary Diffeomorphism in $\mathbb{R}^n$}
+\label{subsec:elementary-diffeomorphism-change-variable}
+
+\begin{definition}[Elementary diffeomorphism]
+\label{def:elementary-diffeomorphism-ch10}
+A diffeomorphism
+\[
+  \varphi:D_t\to D_x
+\]
+is called \emph{elementary} if, after possibly relabeling the coordinates, it
+has the form
+\[
+\begin{aligned}
+  x_1&=t_1,\\
+  &\ \vdots\\
+  x_{k-1}&=t_{k-1},\\
+  x_k&=\varphi_k(t_1,\ldots,t_n),\\
+  x_{k+1}&=t_{k+1},\\
+  &\ \vdots\\
+  x_n&=t_n.
+\end{aligned}
+\]
+Thus exactly one coordinate is changed.
+\end{definition}
+
+
+\begin{lemma}[Change of variables for an elementary diffeomorphism]
+\label{lem:change-variable-elementary}
+The formula
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))|\det D\varphi(t)|\,dt
+\]
+holds under the hypotheses of
+\cref{thm:change-variables-compact-support}
+whenever $\varphi$ is elementary.
+\end{lemma}
+
+\begin{proof}
+After relabeling coordinates, suppose that only the last coordinate changes:
+\[
+  \varphi(\widetilde t,t_n)
+  =
+  \bigl(
+    \widetilde t,
+    \varphi_n(\widetilde t,t_n)
+  \bigr),
+\]
+where
+\[
+  \widetilde t=(t_1,\ldots,t_{n-1}).
+\]
+Write similarly
+\[
+  x=(\widetilde x,x_n).
+\]
+
+For fixed $\widetilde x$ and $\widetilde t$, define the one-dimensional
+sections
+\[
+  D_{x_n}(\widetilde x)
+  :=
+  \left\{
+    x_n\in\mathbb{R}
+    \;\middle|\;
+    (\widetilde x,x_n)\in D_x
+  \right\},
+\]
+and
+\[
+  D_{t_n}(\widetilde t)
+  :=
+  \left\{
+    t_n\in\mathbb{R}
+    \;\middle|\;
+    (\widetilde t,t_n)\in D_t
+  \right\}.
+\]
+
+Choose containing intervals
+\[
+  I_x=I_{\widetilde x}\times I_{x_n},
+  \qquad
+  I_t=I_{\widetilde t}\times I_{t_n}.
+\]
+Because the first $n-1$ coordinates are unchanged,
+\[
+  I_{\widetilde x}=I_{\widetilde t}
+\]
+may be chosen.
+
+For each fixed $\widetilde t$, the mapping
+\[
+  t_n
+  \longmapsto
+  \varphi_n(\widetilde t,t_n)
+\]
+maps the section $D_{t_n}(\widetilde t)$ diffeomorphically onto
+$D_{x_n}(\widetilde t)$.  Moreover, the Jacobian matrix has triangular form,
+and therefore
+\[
+  \det D\varphi(\widetilde t,t_n)
+  =
+  \frac{\partial\varphi_n}{\partial t_n}
+  (\widetilde t,t_n).
+\]
+
+Extend $f$ by zero outside $D_x$.  By the definition of the integral over a set
+and Fubini's theorem,
+\[
+\begin{aligned}
+  \int_{D_x}f(x)\,dx
+  &=
+  \int_{I_{\widetilde x}}
+  \overline{\int_{I_{x_n}}}
+  f(\widetilde x,x_n)
+  \chi_{D_x}(\widetilde x,x_n)
+  \,dx_n\,d\widetilde x.
+\end{aligned}
+\]
+We use the upper integral only to avoid making any unnecessary assumption that
+every section is Riemann integrable.
+
+For each fixed $\widetilde t$, the one-dimensional Darboux
+change-of-variable formula
+\cref{prop:darboux-change-variable-one-dimensional}
+gives
+\[
+\begin{aligned}
+  &
+  \overline{\int_{I_{x_n}}}
+  f(\widetilde t,x_n)
+  \chi_{D_x}(\widetilde t,x_n)\,dx_n
+\\
+  &\qquad=
+  \overline{\int_{I_{t_n}}}
+  f\bigl(
+    \widetilde t,
+    \varphi_n(\widetilde t,t_n)
+  \bigr)
+  \left|
+    \frac{\partial\varphi_n}{\partial t_n}
+    (\widetilde t,t_n)
+  \right|
+  \chi_{D_t}(\widetilde t,t_n)\,dt_n.
+\end{aligned}
+\]
+Since
+\[
+  \widetilde x=\widetilde t
+\]
+and
+\[
+  \left|
+    \frac{\partial\varphi_n}{\partial t_n}
+  \right|
+  =
+  |\det D\varphi|,
+\]
+we obtain
+\[
+\begin{aligned}
+  \int_{D_x}f(x)\,dx
+  &=
+  \int_{I_{\widetilde t}}
+  \overline{\int_{I_{t_n}}}
+  (f\circ\varphi)(\widetilde t,t_n)
+  |\det D\varphi(\widetilde t,t_n)|
+\\
+  &\hspace{5.2cm}
+  {}\cdot
+  \chi_{D_t}(\widetilde t,t_n)
+  \,dt_n\,d\widetilde t.
+\end{aligned}
+\]
+A second application of Fubini's theorem yields
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  (f\circ\varphi)(t)
+  |\det D\varphi(t)|\,dt.
+\]
+\end{proof}
+
+
+\begin{observation}[Why elementary mappings are the correct local model]
+\label{obs:elementary-diffeomorphism-role}
+The preceding proof has reduced an $n$-dimensional coordinate change to the
+one-dimensional substitution theorem by changing only one coordinate at a
+time.
+
+This is the reason for introducing elementary diffeomorphisms.  They are not a
+special class chosen for computational convenience; they provide the bridge
+\[
+  \text{one-dimensional substitution}
+  \longrightarrow
+  \text{multidimensional substitution}.
+\]
+The remaining task is to show that an arbitrary diffeomorphism can be handled
+locally by composing such mappings.
+\end{observation}
+
+
+\subsection{Composite Mappings and the Change-of-Variable Formula}
+\label{subsec:composite-change-variable}
+
+\begin{lemma}[Stability under composition]
+\label{lem:change-variable-composition}
+Suppose
+\[
+  D_\tau
+  \xrightarrow{\ \psi\ }
+  D_t
+  \xrightarrow{\ \varphi\ }
+  D_x
+\]
+are diffeomorphisms for which the change-of-variable formula is valid.  Then it
+is also valid for
+\[
+  \varphi\circ\psi:D_\tau\to D_x.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  t=\psi(\tau).
+\]
+Applying the formula first to $\varphi$ and then to $\psi$ gives
+\[
+\begin{aligned}
+  \int_{D_x}f(x)\,dx
+  &=
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt
+\\
+  &=
+  \int_{D_\tau}
+  f(\varphi(\psi(\tau)))
+  |\det D\varphi(\psi(\tau))|
+  |\det D\psi(\tau)|
+  \,d\tau.
+\end{aligned}
+\]
+By the chain rule,
+\[
+  D(\varphi\circ\psi)(\tau)
+  =
+  D\varphi(\psi(\tau))D\psi(\tau),
+\]
+and therefore
+\[
+  |\det D(\varphi\circ\psi)(\tau)|
+  =
+  |\det D\varphi(\psi(\tau))|
+  |\det D\psi(\tau)|.
+\]
+Thus
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_\tau}
+  f((\varphi\circ\psi)(\tau))
+  |\det D(\varphi\circ\psi)(\tau)|
+  \,d\tau.
+\]
+\end{proof}
+
+
+\subsection{Additivity and Completion of the Proof}
+\label{subsec:completion-change-variable-proof}
+
+We now complete the proof of
+\cref{thm:change-variables-compact-support}.
+
+The differential-calculus theory established earlier implies the following
+local structural fact:
+
+\[
+  \boxed{
+  \text{every diffeomorphism is locally a finite composition of
+  elementary diffeomorphisms.}
+  }
+\]
+
+Together with
+\cref{lem:change-variable-elementary,lem:change-variable-composition},
+this gives the desired formula locally.  Compactness and finite additivity will
+turn these local formulas into the global result.
+
+
+\begin{observation}[Architecture of the proof]
+\label{obs:change-variable-proof-architecture}
+The proof proceeds through the chain
+\[
+\begin{aligned}
+  &\text{one-dimensional substitution}
+\\
+  &\quad\Longrightarrow
+  \text{elementary diffeomorphisms}
+\\
+  &\quad\Longrightarrow
+  \text{finite compositions}
+\\
+  &\quad\Longrightarrow
+  \text{local formula for arbitrary diffeomorphisms}
+\\
+  &\quad\Longrightarrow
+  \text{finite localization of the compact support}
+\\
+  &\quad\Longrightarrow
+  \text{global change-of-variable formula}.
+\end{aligned}
+\]
+The determinant enters through the one-coordinate transformations; the global
+argument itself is primarily an argument about compactness, measurability, and
+additivity.
+\end{observation}
+
+
+\begin{proof}[Proof of \cref{thm:change-variables-compact-support}]
+Set
+\[
+  h(t)
+  :=
+  f(\varphi(t))|\det D\varphi(t)|
+\]
+and
+\[
+  K_t:=\operatorname{supp}h.
+\]
+By
+\cref{cor:transformed-integrand-riemann},
+\[
+  K_t\Subset D_t
+\]
+is compact.
+
+For each
+\[
+  t\in K_t,
+\]
+choose a ball
+\[
+  U(t)=B(t,\delta(t))
+  \Subset D_t
+\]
+on which $\varphi$ admits a finite decomposition into elementary
+diffeomorphisms.
+
+The smaller balls
+\[
+  B\left(t,\frac{\delta(t)}{2}\right),
+  \qquad
+  t\in K_t,
+\]
+cover $K_t$.  Compactness gives a finite subcover
+\[
+  B\left(t_j,\frac{\delta_j}{2}\right),
+  \qquad
+  j=1,\ldots,N,
+\]
+where
+\[
+  \delta_j:=\delta(t_j).
+\]
+Set
+\[
+  \delta
+  :=
+  \frac12\min_{1\le j\le N}\delta_j.
+\]
+Then every set $A$ satisfying
+\[
+  A\cap K_t\neq\varnothing,
+  \qquad
+  \operatorname{diam}A<\delta,
+\]
+has its closure contained in at least one of the larger neighborhoods
+\[
+  U(t_j)=B(t_j,\delta_j).
+\]
+
+Indeed, choose
+\[
+  p\in A\cap K_t.
+\]
+For some $j$,
+\[
+  |p-t_j|<\frac{\delta_j}{2}.
+\]
+If $q\in A$, then
+\[
+  |q-t_j|
+  \le
+  |q-p|+|p-t_j|
+  <
+  \delta+\frac{\delta_j}{2}
+  \le
+  \delta_j.
+\]
+
+Since $K_t$ is compactly contained in $D_t$,
+\[
+  d
+  :=
+  \operatorname{dist}
+  \bigl(
+    K_t,\mathbb{R}^n\setminus D_t
+  \bigr)
+  >0.
+\]
+Choose a coordinate interval $I\supset D_t$ and a partition $P$ of $I$ such
+that
+\[
+  \lambda(P)<\min\{\delta,d\}.
+\]
+
+Let
+\[
+  I_1,\ldots,I_m
+\]
+be precisely those intervals of the partition that meet $K_t$.  Then every
+$I_i$ is contained in $D_t$, and each $I_i$ lies in one of the neighborhoods
+$U(t_j)$ on which $\varphi$ is a finite composition of elementary
+diffeomorphisms.
+
+Because
+\[
+  \operatorname{supp}h\subseteq\bigcup_{i=1}^m I_i,
+\]
+finite additivity gives
+\begin{equation}
+  \int_{D_t}h(t)\,dt
+  =
+  \sum_{i=1}^m
+  \int_{I_i}h(t)\,dt.
+  \label{eq:change-variable-localization-source}
+\end{equation}
+
+Now define
+\[
+  E_i:=\varphi(I_i).
+\]
+Since
+\[
+  I_i\Subset D_t
+\]
+is Jordan measurable,
+\cref{lem:diffeomorphism-preserves-null-jordan}
+implies that each $E_i$ is Jordan measurable.
+
+If $i\neq j$, then
+\[
+  E_i\cap E_j
+  =
+  \varphi(I_i\cap I_j)
+\]
+because $\varphi$ is injective.  The intersection $I_i\cap I_j$ is contained
+in the boundaries of coordinate intervals and therefore has measure zero.
+Thus
+\[
+  \mu(E_i\cap E_j)=0.
+\]
+
+Moreover,
+\[
+  \operatorname{supp}f
+  =
+  \varphi(K_t)
+  \subseteq
+  \bigcup_{i=1}^mE_i.
+\]
+Hence $f$ vanishes outside the finite union of the $E_i$, and finite additivity
+gives
+\begin{equation}
+  \int_{D_x}f(x)\,dx
+  =
+  \sum_{i=1}^m
+  \int_{E_i}f(x)\,dx.
+  \label{eq:change-variable-image-localization}
+\end{equation}
+
+It remains to compare corresponding terms.
+
+Fix $i$.  Choose $U(t_j)$ containing $I_i$.  On this neighborhood,
+$\varphi$ is a finite composition of elementary diffeomorphisms.  Consider the
+function
+\[
+  g_i(x):=
+  f(x)\chi_{E_i}(x)
+\]
+on $\varphi(U(t_j))$.
+
+Its support is contained in the compact set
+\[
+  E_i=\varphi(I_i)
+  \Subset\varphi(U(t_j)).
+\]
+By
+\cref{lem:change-variable-elementary,lem:change-variable-composition},
+the local change-of-variable formula applies to $g_i$.  Since
+\[
+  \chi_{E_i}(\varphi(t))
+  =
+  \chi_{I_i}(t),
+\]
+we obtain
+\begin{equation}
+\begin{aligned}
+  \int_{E_i}f(x)\,dx
+  &=
+  \int_{I_i}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt
+\\
+  &=
+  \int_{I_i}h(t)\,dt.
+\end{aligned}
+  \label{eq:change-variable-local-piece}
+\end{equation}
+
+Summing
+\cref{eq:change-variable-local-piece}
+over $i$ and comparing
+\cref{eq:change-variable-localization-source,eq:change-variable-image-localization}
+gives
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\]
+This proves the theorem.
+\end{proof}
+
+
+\subsection{Corollaries and Generalizations}
+\label{subsec:change-variable-corollaries-generalizations}
+
+\subsubsection*{Change of Variables on Jordan-Measurable Subsets}
+
+The compact-support version immediately yields a formula for subsets lying
+strictly inside the domains.
+
+\begin{proposition}[Change of variables on measurable subsets]
+\label{prop:change-variable-measurable-subsets}
+Let
+\[
+  \varphi:D_t\to D_x
+\]
+be a diffeomorphism between bounded open subsets of $\mathbb{R}^n$.  Let
+$E_t$ be Jordan measurable and suppose
+\[
+  \overline{E_t}\Subset D_t.
+\]
+Set
+\[
+  E_x:=\varphi(E_t).
+\]
+Then $E_x$ is Jordan measurable.  If
+\[
+  f\in R(E_x),
+\]
+then
+\[
+  (f\circ\varphi)|\det D\varphi|
+  \in R(E_t)
+\]
+and
+\begin{equation}
+  \boxed{
+  \int_{E_x}f(x)\,dx
+  =
+  \int_{E_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+  }
+  \label{eq:change-variable-measurable-subsets}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By
+\cref{lem:diffeomorphism-preserves-null-jordan},
+the set $E_x$ is Jordan measurable.
+
+Extend $f$ to $D_x$ by zero:
+\[
+  F:=f\chi_{E_x}.
+\]
+Because
+\[
+  \overline{E_x}\Subset D_x,
+\]
+the function $F$ has compact support in $D_x$.  Applying
+\cref{thm:change-variables-compact-support},
+\[
+\begin{aligned}
+  \int_{E_x}f(x)\,dx
+  &=
+  \int_{D_x}F(x)\,dx
+\\
+  &=
+  \int_{D_t}
+  F(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\end{aligned}
+\]
+Since $\varphi$ is bijective,
+\[
+  \chi_{E_x}(\varphi(t))
+  =
+  \chi_{E_t}(t).
+\]
+Thus
+\[
+\begin{aligned}
+  F(\varphi(t))
+  &=
+  f(\varphi(t))
+  \chi_{E_t}(t),
+\end{aligned}
+\]
+which gives
+\[
+  \int_{E_x}f(x)\,dx
+  =
+  \int_{E_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\]
+\end{proof}
+
+
+Taking $f\equiv1$ reveals the geometric meaning of the Jacobian.
+
+\begin{corollary}[Volume distortion by a diffeomorphism]
+\label{cor:jacobian-volume-distortion}
+Under the hypotheses of
+\cref{prop:change-variable-measurable-subsets},
+\[
+  \boxed{
+  \mu(\varphi(E_t))
+  =
+  \int_{E_t}
+  |\det D\varphi(t)|\,dt.
+  }
+\]
+Consequently, if
+\[
+  m
+  :=
+  \inf_{t\in E_t}|\det D\varphi(t)|,
+  \qquad
+  M
+  :=
+  \sup_{t\in E_t}|\det D\varphi(t)|,
+\]
+then
+\[
+  m\,\mu(E_t)
+  \le
+  \mu(\varphi(E_t))
+  \le
+  M\,\mu(E_t).
+\]
+If $\mu(E_t)>0$ and $E_t$ is connected, then there exists
+$\tau\in E_t$ such that
+\[
+  \mu(\varphi(E_t))
+  =
+  |\det D\varphi(\tau)|\,\mu(E_t).
+\]
+\end{corollary}
+
+\begin{proof}
+The first identity is
+\cref{eq:change-variable-measurable-subsets}
+with $f\equiv1$.  The inequalities follow from
+\[
+  m
+  \le
+  |\det D\varphi(t)|
+  \le
+  M.
+\]
+For connected $E_t$, apply the mean-value theorem for integrals to the
+continuous function
+\[
+  |\det D\varphi|.
+\]
+\end{proof}
+
+
+\begin{observation}[The Jacobian as a local volume factor]
+\label{obs:jacobian-local-volume-factor}
+The heuristic statement
+\[
+  \mu(\varphi(E))
+  \approx
+  |\det D\varphi(t_0)|\,\mu(E)
+\]
+for a very small set $E$ near $t_0$ is now a theorem-level consequence of the
+change-of-variable formula.  Thus the Jacobian determinant is not an
+artificial correction factor attached to integration; it is the infinitesimal
+volume-distortion factor of the mapping.
+\end{observation}
+
+
+\subsubsection*{Invariance under Cartesian Coordinates}
+
+\begin{proposition}[Coordinate invariance of the integral]
+\label{prop:integral-coordinate-invariance}
+The value of the integral of a function over a subset of Euclidean space is
+independent of the Cartesian coordinate system used to compute it.
+\end{proposition}
+
+\begin{proof}
+A change from one Cartesian coordinate system to another has the affine form
+\[
+  x=Qt+a,
+\]
+where $Q$ is orthogonal:
+\[
+  Q^{\mathsf T}Q=I.
+\]
+Hence
+\[
+  |\det Q|=1.
+\]
+The change-of-variable formula therefore gives
+\[
+  \int_{E_x}f_x(x)\,dx
+  =
+  \int_{E_t}f_t(t)\,dt,
+\]
+where
+\[
+  f_t=f_x\circ\varphi.
+\]
+Both sides consequently represent the same integral of the same geometric
+function over the same geometric set.
+\end{proof}
+
+
+\begin{corollary}[Rigid-motion invariance of Jordan measure]
+\label{cor:jordan-measure-rigid-invariant}
+Jordan measure is invariant under translations, rotations, reflections, and,
+more generally, all rigid Euclidean motions.
+\end{corollary}
+
+\begin{proof}
+Apply
+\cref{prop:integral-coordinate-invariance}
+to the constant function $1$.
+\end{proof}
+
+
+\subsubsection*{Negligible Singular Sets}
+
+Coordinate systems used in practice are frequently not genuine
+diffeomorphisms on the whole closed domain.  Injectivity may fail on a boundary,
+the Jacobian may vanish at isolated points or lower-dimensional subsets, or a
+coordinate representation may identify different boundary points.
+
+If all such failures are confined to null sets, they do not affect the
+integral.
+
+\begin{theorem}[Change of variables with negligible singularities]
+\label{thm:change-variable-negligible-singularities}
+Let
+\[
+  \varphi:D_t\to D_x
+\]
+map a Jordan-measurable set $D_t\subset\mathbb{R}^n$ onto a
+Jordan-measurable set $D_x\subset\mathbb{R}^n$.
+
+Suppose there exist null sets
+\[
+  S_t\subset D_t,
+  \qquad
+  S_x\subset D_x
+\]
+such that
+\[
+  U_t:=D_t\setminus S_t,
+  \qquad
+  U_x:=D_x\setminus S_x
+\]
+are open and
+\[
+  \varphi:U_t\to U_x
+\]
+is a diffeomorphism.  Assume also that
+\[
+  |\det D\varphi|
+\]
+is bounded on $U_t$.
+
+Then for every
+\[
+  f\in R(D_x),
+\]
+the function
+\[
+  (f\circ\varphi)|\det D\varphi|
+\]
+belongs to $R(U_t)$ and
+\begin{equation}
+  \boxed{
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{U_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+  }
+  \label{eq:change-variable-negligible-open}
+\end{equation}
+
+If, in addition,
+\[
+  |\det D\varphi|
+\]
+is defined and bounded on all of $D_t$, then the transformed function is
+Riemann integrable on $D_t$ and
+\begin{equation}
+  \boxed{
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+  }
+  \label{eq:change-variable-negligible-full}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We divide the proof into several steps.
+
+\medskip
+\noindent
+\textbf{1. The regular parts are Jordan measurable.}
+
+Since
+\[
+  U_x=D_x\setminus S_x
+\]
+is open, no point of $U_x$ can belong to $\partial S_x$.  Therefore
+\[
+  \partial S_x
+  \subset
+  S_x\cup\partial D_x.
+\]
+Hence
+\[
+  \overline{S_x}
+  =
+  S_x\cup\partial S_x
+  \subset
+  S_x\cup\partial D_x.
+\]
+Both sets on the right are null, so
+\[
+  \overline{S_x}
+\]
+is null.
+
+Because $D_x$ is bounded,
+\[
+  \partial D_x\cup\overline{S_x}
+\]
+is compact and null.  Furthermore,
+\[
+  \partial U_x
+  =
+  \partial(D_x\setminus S_x)
+  \subset
+  \partial D_x\cup\partial S_x.
+\]
+Thus
+\[
+  \mu(\partial U_x)=0,
+\]
+and $U_x$ is Jordan measurable.
+
+The same argument shows that $U_t$ is Jordan measurable.
+
+\medskip
+\noindent
+\textbf{2. The transformed integrand is integrable on $U_t$.}
+
+Set
+\[
+  h(t)
+  :=
+  f(\varphi(t))|\det D\varphi(t)|.
+\]
+Since $f$ and the Jacobian factor are bounded, $h$ is bounded on $U_t$.
+
+Let $N_x$ be the set of discontinuities of $f$ in $U_x$.  Since
+\[
+  f\in R(D_x),
+\]
+we have
+\[
+  \mu(N_x)=0.
+\]
+Inside $U_t$, every discontinuity of $h$ belongs to
+\[
+  \varphi^{-1}(N_x).
+\]
+By
+\cref{lem:diffeomorphism-preserves-null-jordan}
+applied to $\varphi^{-1}$,
+\[
+  \mu(\varphi^{-1}(N_x))=0.
+\]
+The Lebesgue criterion therefore gives
+\[
+  h\in R(U_t).
+\]
+
+\medskip
+\noindent
+\textbf{3. Approximate the $x$-domain from inside.}
+
+Let
+\[
+  M:=\sup_{x\in D_x}|f(x)|.
+\]
+Fix $\varepsilon>0$.
+
+The compact null set
+\[
+  \partial D_x\cup\overline{S_x}
+\]
+has a finite interval covering
+\[
+  Q_1,\ldots,Q_N
+\]
+such that every point of that set is interior to at least one $Q_j$ and
+\[
+  \sum_{j=1}^N|Q_j|<\varepsilon.
+\]
+Set
+\[
+  W_x:=\bigcup_{j=1}^NQ_j,
+  \qquad
+  V_x:=D_x\setminus W_x.
+\]
+Then
+\[
+  \overline{V_x}\Subset U_x.
+\]
+
+If $E_x$ is any Jordan-measurable set satisfying
+\[
+  V_x\subseteq E_x\subseteq D_x,
+\]
+then
+\[
+  D_x\setminus E_x
+  \subseteq W_x,
+\]
+and hence
+\[
+\begin{aligned}
+  \left|
+    \int_{D_x}f(x)\,dx
+    -
+    \int_{E_x}f(x)\,dx
+  \right|
+  &\le
+  M\,\mu(D_x\setminus E_x)
+\\
+  &<
+  M\varepsilon.
+\end{aligned}
+\]
+Thus the integral over $D_x$ can be approximated uniformly by integrals over
+measurable sets containing the compact core $\overline{V_x}$.
+
+\medskip
+\noindent
+\textbf{4. Approximate the $t$-domain compatibly.}
+
+The set
+\[
+  V_t:=\varphi^{-1}(\overline{V_x})
+\]
+is compact and satisfies
+\[
+  V_t\Subset U_t.
+\]
+
+Since
+\[
+  h\in R(U_t),
+\]
+the same boundary-covering argument gives a compact Jordan-measurable set
+\[
+  K_t\Subset U_t
+\]
+such that
+\[
+  \left|
+    \int_{U_t}h(t)\,dt
+    -
+    \int_{E_t}h(t)\,dt
+  \right|
+  <\varepsilon
+\]
+whenever
+\[
+  K_t\subseteq E_t\subseteq U_t
+\]
+and $E_t$ is Jordan measurable.
+
+The compact set
+\[
+  V_t\cup K_t
+\]
+is contained in the open set $U_t$.  Cover it by finitely many sufficiently
+small closed coordinate cubes contained in $U_t$, and let $E_t$ be their
+union.  Then $E_t$ is Jordan measurable,
+\[
+  V_t\cup K_t\subseteq E_t,
+  \qquad
+  \overline{E_t}\Subset U_t.
+\]
+Set
+\[
+  E_x:=\varphi(E_t).
+\]
+By
+\cref{lem:diffeomorphism-preserves-null-jordan},
+$E_x$ is Jordan measurable and
+\[
+  \overline{E_x}\Subset U_x.
+\]
+Moreover,
+\[
+  \overline{V_x}\subseteq E_x.
+\]
+
+Therefore
+\cref{prop:change-variable-measurable-subsets}
+applied to
+\[
+  \varphi:U_t\to U_x
+\]
+gives
+\[
+  \int_{E_x}f(x)\,dx
+  =
+  \int_{E_t}h(t)\,dt.
+\]
+
+Consequently,
+\[
+\begin{aligned}
+  &
+  \left|
+    \int_{D_x}f(x)\,dx
+    -
+    \int_{U_t}h(t)\,dt
+  \right|
+\\
+  &\qquad\le
+  \left|
+    \int_{D_x}f
+    -
+    \int_{E_x}f
+  \right|
+  +
+  \left|
+    \int_{E_t}h
+    -
+    \int_{U_t}h
+  \right|
+\\
+  &\qquad<
+  (M+1)\varepsilon.
+\end{aligned}
+\]
+Since $\varepsilon>0$ is arbitrary,
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{U_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\]
+This proves
+\cref{eq:change-variable-negligible-open}.
+
+\medskip
+\noindent
+\textbf{5. Restoring the singular set.}
+
+Suppose finally that
+\[
+  |\det D\varphi|
+\]
+is defined and bounded on all of $D_t$.  Then the function
+\[
+  h(t)
+  =
+  f(\varphi(t))|\det D\varphi(t)|
+\]
+is bounded on $D_t$.
+
+Its discontinuity set consists of the null set of discontinuities already
+present in $U_t$, together with at most a subset of
+\[
+  S_t\cup\partial D_t.
+\]
+Hence $h$ is continuous almost everywhere on $D_t$.  By the Lebesgue
+criterion,
+\[
+  h\in R(D_t).
+\]
+
+The set $\overline{S_t}$ is Jordan null by the first part of the proof.
+Therefore changing an integrable function on $S_t$, or adding the integral over
+$S_t$, does not change its integral.  Thus
+\[
+  \int_{U_t}h(t)\,dt
+  =
+  \int_{D_t}h(t)\,dt,
+\]
+which proves
+\cref{eq:change-variable-negligible-full}.
+\end{proof}
+
+
+\begin{remark}[Why the singular-set theorem matters]
+\label{rem:change-variable-singular-sets}
+The theorem permits three kinds of failure on a negligible set:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item the mapping may fail to be one-to-one;
+  \item the Jacobian may vanish;
+  \item the mapping may fail to be a diffeomorphism.
+\end{enumerate}
+
+Thus many coordinate systems used in practice need only be diffeomorphic
+\emph{almost everywhere}.  This is precisely what is needed for polar and
+spherical coordinates.
+\end{remark}
+
+
+\subsubsection*{Polar Coordinates}
+
+We retain one representative coordinate system, not as a computational
+exercise, but as an illustration of
+\cref{thm:change-variable-negligible-singularities}.
+
+\begin{example}[Polar coordinates]
+\label{ex:polar-change-variables}
+Let
+\[
+  I
+  :=
+  [0,R]\times[0,2\pi]
+\]
+and
+\[
+  K
+  :=
+  \{(x,y)\in\mathbb{R}^2\mid x^2+y^2\le R^2\}.
+\]
+Define
+\[
+  \Phi:I\to K
+\]
+by
+\[
+  x=r\cos\theta,
+  \qquad
+  y=r\sin\theta.
+\]
+
+The mapping is not a diffeomorphism on all of $I$:
+
+\[
+  r=0
+\]
+is collapsed to the origin, and
+\[
+  (r,0),
+  \qquad
+  (r,2\pi)
+\]
+have the same image.
+
+Let
+\[
+  S_t:=\partial I
+\]
+and let
+\[
+  L:=\{(x,0)\mid0\le x\le R\},
+  \qquad
+  S_x:=\partial K\cup L.
+\]
+Both $S_t$ and $S_x$ have measure zero.  Moreover,
+\[
+  \Phi:
+  (0,R)\times(0,2\pi)
+  \longrightarrow
+  \operatorname{int}K\setminus L
+\]
+is a diffeomorphism.
+
+Its derivative matrix is
+\[
+  D\Phi(r,\theta)
+  =
+  \begin{pmatrix}
+    \cos\theta & -r\sin\theta\\
+    \sin\theta &  r\cos\theta
+  \end{pmatrix},
+\]
+so
+\[
+  \det D\Phi(r,\theta)=r.
+\]
+The Jacobian is defined and bounded on all of $I$.  Hence
+\cref{thm:change-variable-negligible-singularities}
+gives, for every
+\[
+  f\in R(K),
+\]
+the formula
+\[
+  \boxed{
+  \iint_Kf(x,y)\,dx\,dy
+  =
+  \int_0^{2\pi}
+  \int_0^R
+  f(r\cos\theta,r\sin\theta)\,
+  r\,dr\,d\theta.
+  }
+\]
+\end{example}
+
+\begin{remark}[Spherical coordinates]
+The same argument applies to spherical coordinates.  The coordinate
+singularities at the origin, the polar axis, and the angular seam occur on
+sets of measure zero.  In three dimensions the volume element becomes
+\[
+  dx\,dy\,dz
+  =
+  \rho^2\sin\vartheta
+  \,d\rho\,d\vartheta\,d\varphi.
+\]
+The essential point is not the computation of this determinant but the fact
+that
+\cref{thm:change-variable-negligible-singularities}
+makes the resulting coordinate formula legitimate despite the singular
+coordinate sets.
+\end{remark}
+
+
+\subsection{Selected Problems and Further Development}
+\label{subsec:change-variable-selected-problems}
+
+Most routine coordinate computations are omitted here.  We retain two problems
+that strengthen the proof-theoretic side of the section.
+
+
+\begin{exercise}[Smooth images of lower-dimensional domains]
+\label{ex:smooth-lower-dimensional-image-null}
+Let
+\[
+  D\subset\mathbb{R}^m
+\]
+be open and let
+\[
+  \varphi\in C^1(D,\mathbb{R}^n),
+  \qquad
+  m<n.
+\]
+Prove that
+\[
+  \varphi(D)
+\]
+has $n$-dimensional measure zero.
+\end{exercise}
+
+\begin{solution}
+Write $D$ as a countable union of closed $m$-dimensional cubes
+\[
+  Q_1,Q_2,\ldots,
+  \qquad
+  Q_k\Subset D.
+\]
+It suffices to prove that every
+\[
+  \varphi(Q_k)
+\]
+has $n$-dimensional measure zero.
+
+Fix one such cube $Q$.  Since
+\[
+  D\varphi
+\]
+is continuous on $Q$, there exists $M>0$ such that
+\[
+  \|D\varphi(x)\|\le M
+  \qquad
+  (x\in Q).
+\]
+Hence
+\[
+  |\varphi(x)-\varphi(y)|
+  \le
+  M|x-y|
+  \qquad
+  (x,y\in Q).
+\]
+
+Partition $Q$ into $m$-dimensional cubes of side length $h$.  The number
+$N(h)$ of such cubes satisfies
+\[
+  N(h)\le Ch^{-m}
+\]
+for some constant $C$ independent of $h$.
+
+The image of each small cube has diameter at most
+\[
+  M\sqrt m\,h.
+\]
+It can therefore be covered by an $n$-dimensional cube whose volume is at most
+\[
+  C_1h^n,
+\]
+where $C_1$ is independent of $h$.
+
+Thus $\varphi(Q)$ has a covering whose total $n$-dimensional volume is at most
+\[
+  N(h)C_1h^n
+  \le
+  CC_1h^{n-m}.
+\]
+Since
+\[
+  n-m>0,
+\]
+this quantity tends to zero as
+\[
+  h\to0.
+\]
+Hence
+\[
+  \mu_n(\varphi(Q))=0.
+\]
+
+Finally,
+\[
+  \varphi(D)
+  =
+  \bigcup_{k=1}^{\infty}\varphi(Q_k)
+\]
+is a countable union of null sets and is therefore null.
+\end{solution}
+
+
+\begin{exercise}[Elementary diffeomorphisms without Darboux sections]
+\label{ex:elementary-without-darboux}
+Give a second proof of
+\cref{lem:change-variable-elementary}
+without using
+\cref{prop:darboux-change-variable-one-dimensional}.
+
+Use instead:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item the ordinary one-dimensional change-of-variable theorem
+  \cref{lem:change-variable-one-dimensional};
+
+  \item the fact from Fubini's theorem that the relevant one-dimensional
+  sections are Riemann integrable for almost every value of the remaining
+  variables;
+
+  \item the fact that two Riemann-integrable functions that agree almost
+  everywhere have the same integral.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Assume again that the elementary diffeomorphism changes only the last
+coordinate:
+\[
+  \varphi(\widetilde t,t_n)
+  =
+  \bigl(
+    \widetilde t,
+    \varphi_n(\widetilde t,t_n)
+  \bigr).
+\]
+Set
+\[
+  F(x)
+  :=
+  f(x)\chi_{D_x}(x)
+\]
+and
+\[
+  H(t)
+  :=
+  f(\varphi(t))
+  |\det D\varphi(t)|
+  \chi_{D_t}(t).
+\]
+The function $F$ is Riemann integrable by hypothesis, while $H$ is Riemann
+integrable by
+\cref{cor:transformed-integrand-riemann}.
+
+By
+\cref{cor:fubini-sections-ae},
+for almost every $\widetilde t$ both one-dimensional sections
+\[
+  x_n\longmapsto F(\widetilde t,x_n)
+\]
+and
+\[
+  t_n\longmapsto H(\widetilde t,t_n)
+\]
+are Riemann integrable.
+
+Fix such a value of $\widetilde t$.  The map
+\[
+  t_n
+  \longmapsto
+  \varphi_n(\widetilde t,t_n)
+\]
+is a one-dimensional diffeomorphism between the corresponding sections of
+$D_t$ and $D_x$.  Because the global integrand has compact support, the
+one-dimensional sections have compact support inside these open sections.
+Thus
+\cref{lem:change-variable-one-dimensional}
+gives
+\[
+\begin{aligned}
+  \int
+  F(\widetilde t,x_n)\,dx_n
+  &=
+  \int
+  H(\widetilde t,t_n)\,dt_n.
+\end{aligned}
+\]
+
+Hence the two outer functions obtained after the first integration agree for
+almost every $\widetilde t$.  Both are Riemann integrable by Fubini's theorem.
+By
+\cref{prop:integral-equality-ae},
+their integrals are equal.  Therefore
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\]
+This gives the elementary change-of-variable formula without invoking upper
+and lower Darboux sections.
+\end{solution}
+
+\section{Improper Multiple Integrals}
+\label{sec:improper-multiple-integrals}
+
+The Riemann integral developed so far applies to bounded integrands over bounded
+Jordan-measurable sets.  We now extend the integral to situations in which the
+domain is unbounded or the integrand becomes unbounded near part of the domain.
+
+The basic idea is the same as in one dimension: remove the singular part,
+integrate over ordinary measurable sets, and then pass to a limit.  In several
+variables, however, there are many different ways of approaching the whole
+domain.  The limiting value must therefore be independent of the chosen
+exhaustion.
+
+
+\subsection{Basic Definitions}
+\label{subsec:improper-multiple-basic-definitions}
+
+\begin{definition}[Exhaustion]
+\label{def:exhaustion}
+Let
+\[
+  E\subset\mathbb{R}^n.
+\]
+A sequence of measurable sets
+\[
+  E_1\subset E_2\subset\cdots\subset E
+\]
+is called an \emph{exhaustion} of $E$ if
+\[
+  \bigcup_{m=1}^{\infty}E_m=E.
+\]
+\end{definition}
+
+
+\begin{lemma}[Exhaustion of a measurable set]
+\label{lem:exhaustion-proper-integral}
+Let $\{E_m\}$ be an exhaustion of a Jordan-measurable set $E$.  Then
+\[
+  \mu(E_m)\longrightarrow\mu(E).
+\]
+Moreover, if
+\[
+  f\in R(E),
+\]
+then
+\[
+  f|_{E_m}\in R(E_m)
+\]
+and
+\[
+  \lim_{m\to\infty}
+  \int_{E_m}f(x)\,dx
+  =
+  \int_Ef(x)\,dx.
+\]
+\end{lemma}
+
+\begin{proof}
+Since
+\[
+  E_m\subseteq E_{m+1}\subseteq E,
+\]
+the sequence $\mu(E_m)$ is increasing and bounded above by $\mu(E)$.
+
+The exhaustion property implies that the missing sets
+\[
+  E\setminus E_m
+\]
+shrink to the empty set.  By the finite approximation property of Jordan
+measure,
+\[
+  \mu(E\setminus E_m)\longrightarrow0,
+\]
+and therefore
+\[
+  \mu(E_m)\longrightarrow\mu(E).
+\]
+
+If $f\in R(E)$, then $f|_{E_m}\in R(E_m)$.  Choosing $M>0$ with
+\[
+  |f(x)|\le M
+  \qquad(x\in E),
+\]
+we have
+\[
+\begin{aligned}
+  \left|
+    \int_Ef(x)\,dx
+    -
+    \int_{E_m}f(x)\,dx
+  \right|
+  &=
+  \left|
+    \int_{E\setminus E_m}f(x)\,dx
+  \right|
+\\
+  &\le
+  M\mu(E\setminus E_m)
+  \longrightarrow0.
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{definition}[Improper multiple integral]
+\label{def:improper-multiple-integral}
+Let
+\[
+  f:E\to\mathbb{R}
+\]
+be integrable on the members of an exhaustion
+\[
+  E_1\subset E_2\subset\cdots\subset E.
+\]
+If the limit
+\[
+  \lim_{m\to\infty}\int_{E_m}f(x)\,dx
+\]
+exists and has the same value for every admissible exhaustion on which the
+integrals are defined, then this common value is called the
+\emph{improper integral} of $f$ over $E$ and is denoted by
+\[
+  \int_Ef(x)\,dx.
+\]
+
+If no such exhaustion-independent limit exists, the improper integral is said
+to \emph{diverge}.
+\end{definition}
+
+
+\begin{remark}[Two sources of impropriety]
+The definition covers both principal situations:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item the domain $E$ is unbounded;
+  \item the function $f$ is unbounded near a subset of $E$ or its boundary.
+\end{enumerate}
+
+Frequently both phenomena occur simultaneously.
+\end{remark}
+
+
+\begin{proposition}[Nonnegative functions]
+\label{prop:nonnegative-one-exhaustion}
+Suppose
+\[
+  f:E\to[0,\infty).
+\]
+If
+\[
+  \lim_{m\to\infty}\int_{E_m}f(x)\,dx
+\]
+exists and is finite for \emph{one} exhaustion $\{E_m\}$, then the improper
+integral
+\[
+  \int_Ef(x)\,dx
+\]
+converges and has that value.
+\end{proposition}
+
+\begin{proof}
+Let $\{F_k\}$ be another exhaustion of $E$.  For fixed $k$, the sets
+\[
+  F_k\cap E_m
+\]
+exhaust $F_k$.  Hence
+\[
+  \int_{F_k}f
+  =
+  \lim_{m\to\infty}
+  \int_{F_k\cap E_m}f
+  \le
+  \lim_{m\to\infty}
+  \int_{E_m}f
+  =:A.
+\]
+Since $f\ge0$, the sequence
+\[
+  \int_{F_k}f
+\]
+is increasing and therefore has a limit
+\[
+  B\le A.
+\]
+Interchanging the two exhaustions gives
+\[
+  A\le B.
+\]
+Thus
+\[
+  A=B.
+\]
+\end{proof}
+
+
+\begin{observation}[The practical rule for nonnegative integrands]
+\label{obs:nonnegative-improper-practical}
+For
+\[
+  f\ge0,
+\]
+there is no need to compare all possible exhaustions.  Choose the exhaustion
+adapted to the geometry of the problem and compute
+\[
+  \lim_{m\to\infty}\int_{E_m}f.
+\]
+If this limit is finite, the improper integral converges.
+
+This is the basic computational principle used in most applications.
+\end{observation}
+
+
+\begin{example}[The Gaussian integral]
+\label{ex:gaussian-improper-multiple}
+Consider
+\[
+  \iint_{\mathbb{R}^2}
+  e^{-(x^2+y^2)}\,dx\,dy.
+\]
+Since the integrand is nonnegative, we may use the exhaustion
+\[
+  B_m
+  :=
+  \{(x,y)\in\mathbb{R}^2\mid x^2+y^2<m^2\}.
+\]
+Polar coordinates give
+\[
+\begin{aligned}
+  \iint_{B_m}
+  e^{-(x^2+y^2)}\,dx\,dy
+  &=
+  \int_0^{2\pi}
+  \int_0^m
+  e^{-r^2}r\,dr\,d\theta
+\\
+  &=
+  \pi(1-e^{-m^2}).
+\end{aligned}
+\]
+Therefore
+\[
+  \iint_{\mathbb{R}^2}
+  e^{-(x^2+y^2)}\,dx\,dy
+  =
+  \pi.
+\]
+
+Now exhaust $\mathbb{R}^2$ by the squares
+\[
+  Q_m=[-m,m]^2.
+\]
+By Fubini's theorem,
+\[
+\begin{aligned}
+  \iint_{Q_m}
+  e^{-(x^2+y^2)}\,dx\,dy
+  &=
+  \left(
+    \int_{-m}^m e^{-t^2}\,dt
+  \right)^2.
+\end{aligned}
+\]
+The exhaustion-independent value is $\pi$, hence
+\[
+  \boxed{
+  \int_{-\infty}^{\infty}e^{-t^2}\,dt
+  =
+  \sqrt{\pi}.
+  }
+\]
+\end{example}
+
+
+\subsection{The Comparison Test}
+\label{subsec:comparison-improper-multiple}
+
+\begin{theorem}[Comparison test]
+\label{thm:comparison-improper-multiple}
+Let $f$ and $g$ be functions on $E$ which are integrable over the same
+measurable subsets, and suppose
+\[
+  |f(x)|\le g(x)
+  \qquad(x\in E).
+\]
+If
+\[
+  \int_Eg(x)\,dx
+\]
+converges, then
+\[
+  \int_E|f(x)|\,dx
+\]
+and
+\[
+  \int_Ef(x)\,dx
+\]
+also converge.
+\end{theorem}
+
+\begin{proof}
+Let $\{E_m\}$ be an exhaustion on which the functions are integrable.  Since
+\[
+  0\le |f|\le g,
+\]
+for $k\ge1$,
+\[
+\begin{aligned}
+  0
+  &\le
+  \int_{E_{m+k}}|f|
+  -
+  \int_{E_m}|f|
+\\
+  &=
+  \int_{E_{m+k}\setminus E_m}|f|
+\\
+  &\le
+  \int_{E_{m+k}\setminus E_m}g
+\\
+  &=
+  \int_{E_{m+k}}g-\int_{E_m}g.
+\end{aligned}
+\]
+The sequence
+\[
+  \int_{E_m}g
+\]
+converges, so the Cauchy criterion shows that
+\[
+  \int_{E_m}|f|
+\]
+also converges.  By
+\cref{prop:nonnegative-one-exhaustion},
+\[
+  \int_E|f|
+\]
+converges.
+
+Now write
+\[
+  f=f^+-f^-,
+\]
+where
+\[
+  f^+
+  :=
+  \frac{|f|+f}{2},
+  \qquad
+  f^-
+  :=
+  \frac{|f|-f}{2}.
+\]
+Since
+\[
+  0\le f^\pm\le|f|,
+\]
+both improper integrals converge, and therefore so does
+\[
+  \int_Ef
+  =
+  \int_Ef^+
+  -
+  \int_Ef^-.
+\]
+\end{proof}
+
+
+\subsubsection*{Standard Power Tests}
+
+The comparison theorem becomes effective once a small collection of standard
+singular functions is known.
+
+\begin{proposition}[Point singularities]
+\label{prop:point-singularity-power-test}
+Let
+\[
+  B(0,1)\subset\mathbb{R}^n.
+\]
+Then
+\[
+  \int_{0<|x|<1}\frac{dx}{|x|^\alpha}
+\]
+converges if and only if
+\[
+  \boxed{\alpha<n.}
+\]
+
+On the other hand,
+\[
+  \int_{|x|>1}\frac{dx}{|x|^\alpha}
+\]
+converges if and only if
+\[
+  \boxed{\alpha>n.}
+\]
+\end{proposition}
+
+\begin{proof}
+Using polar coordinates,
+\[
+  dx=r^{n-1}\,dr\,d\omega.
+\]
+Thus, up to a positive constant depending only on $n$,
+\[
+  \int_{0<|x|<1}\frac{dx}{|x|^\alpha}
+  \sim
+  \int_0^1r^{n-1-\alpha}\,dr.
+\]
+The latter converges precisely when
+\[
+  n-1-\alpha>-1,
+\]
+that is,
+\[
+  \alpha<n.
+\]
+
+Similarly,
+\[
+  \int_{|x|>1}\frac{dx}{|x|^\alpha}
+  \sim
+  \int_1^\infty r^{n-1-\alpha}\,dr,
+\]
+which converges precisely when
+\[
+  n-1-\alpha<-1,
+\]
+or
+\[
+  \alpha>n.
+\]
+\end{proof}
+
+
+\begin{proposition}[Singularity along a lower-dimensional set]
+\label{prop:submanifold-singularity-threshold}
+Suppose that near a smooth $k$-dimensional piece $S\subset\mathbb{R}^n$ a
+function has the behavior
+\[
+  |f(x)|
+  \le
+  \frac{C}{d(x,S)^\alpha}.
+\]
+Then the corresponding local comparison integral converges whenever
+\[
+  \boxed{
+  \alpha<n-k.
+  }
+\]
+The quantity
+\[
+  n-k
+\]
+is the codimension of the singular set.
+\end{proposition}
+
+\begin{proof}
+Locally separate the $k$ tangential variables from the
+$n-k$ normal variables.  The tangential region contributes only a bounded
+factor, while the singular part is comparable to
+\[
+  \int_{|u|<\delta}
+  \frac{du}{|u|^\alpha},
+  \qquad
+  u\in\mathbb{R}^{n-k}.
+\]
+By
+\cref{prop:point-singularity-power-test}, this converges exactly in the
+subcritical range
+\[
+  \alpha<n-k.
+\]
+\end{proof}
+
+
+\begin{observation}[Codimension rule]
+\label{obs:codimension-integrability-rule}
+For power singularities, it is the number of directions transverse to the
+singular set that determines the convergence threshold:
+\[
+  \boxed{
+  d(x,S)^{-\alpha}
+  \text{ is locally integrable near a $k$-dimensional }S
+  \quad\Longleftrightarrow\quad
+  \alpha<n-k
+  }
+\]
+in the standard smooth model.
+
+Thus:
+
+\[
+\begin{array}{c|c}
+\text{singular set in }\mathbb{R}^n
+&
+\text{threshold}
+\\ \hline
+\text{point}
+&
+\alpha<n
+\\
+\text{curve}
+&
+\alpha<n-1
+\\
+\text{hypersurface}
+&
+\alpha<1
+\end{array}
+\]
+\end{observation}
+
+
+\begin{remark}[A convenient comparison principle]
+In applications one usually does not compute the singular integral exactly.
+
+Near a singular point $a$, if
+\[
+  |f(x)|
+  \le
+  \frac{C}{|x-a|^\alpha}
+\]
+with
+\[
+  \alpha<n,
+\]
+then $f$ is locally improperly integrable.
+
+At infinity, if
+\[
+  |f(x)|
+  \le
+  \frac{C}{|x|^\alpha}
+\]
+for sufficiently large $|x|$, with
+\[
+  \alpha>n,
+\]
+then the tail integral converges.
+\end{remark}
+
+
+\subsubsection*{Independence of the Exhaustion}
+
+There is an important distinction between
+\cref{def:improper-multiple-integral} and the familiar one-sided definition of
+an improper integral on the real line.
+
+\begin{remark}[Why conditional convergence disappears]
+\label{rem:improper-exhaustion-absolute}
+The value in
+\cref{def:improper-multiple-integral} must be independent of \emph{every}
+exhaustion.  This is analogous to requiring the sum of an infinite series to be
+independent of every rearrangement.
+
+Consequently, convergence in the present sense is an unconditional notion:
+for real-valued functions it is equivalent to convergence of
+\[
+  \int_E|f(x)|\,dx.
+\]
+
+Thus a conditionally convergent one-dimensional improper integral need not
+converge when interpreted by the present exhaustion-independent definition.
+\end{remark}
+
+
+\begin{remark}[Special exhaustions used in practice]
+Although the definition quantifies over arbitrary exhaustions, computations
+normally use geometrically natural ones.
+
+If $f$ is singular near
+\[
+  S\subset\partial D,
+\]
+one removes an $\varepsilon$-neighborhood:
+\[
+  D_\varepsilon
+  :=
+  \{x\in D\mid d(x,S)>\varepsilon\},
+  \qquad
+  \varepsilon\downarrow0.
+\]
+
+If $D$ is unbounded, one usually takes
+\[
+  D_R
+  :=
+  D\cap B(0,R),
+  \qquad
+  R\to\infty.
+\]
+
+When both kinds of singularities occur, both truncations are made.
+\end{remark}
+
+
+\subsection{Change of Variable in an Improper Integral}
+\label{subsec:change-variable-improper-integral}
+
+The proper change-of-variable theorem extends naturally to improper integrals.
+
+\begin{theorem}[Change of variables in an improper integral]
+\label{thm:change-variable-improper}
+Let
+\[
+  \varphi:D_t\to D_x
+\]
+be a diffeomorphism between open subsets of $\mathbb{R}^n$.  Suppose
+\[
+  f:D_x\to\mathbb{R}
+\]
+is integrable over every measurable compact subset of $D_x$.
+
+If
+\[
+  \int_{D_x}f(x)\,dx
+\]
+converges improperly, then
+\[
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt
+\]
+also converges and
+\[
+  \boxed{
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Choose an exhaustion of $D_t$ by measurable compact sets
+\[
+  K_1\subset K_2\subset\cdots,
+  \qquad
+  \bigcup_{m=1}^{\infty}K_m=D_t.
+\]
+Set
+\[
+  L_m:=\varphi(K_m).
+\]
+Since $\varphi$ is a diffeomorphism, $\{L_m\}$ is an exhaustion of $D_x$ by
+measurable compact sets.
+
+The proper change-of-variable theorem gives
+\[
+  \int_{L_m}f(x)\,dx
+  =
+  \int_{K_m}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\]
+Passing to the limit yields
+\[
+  \int_{D_x}f(x)\,dx
+  =
+  \int_{D_t}
+  f(\varphi(t))
+  |\det D\varphi(t)|\,dt.
+\]
+\end{proof}
+
+
+\begin{remark}[Negligible singular sets]
+The preceding theorem has the same extension as the proper
+change-of-variable theorem.  If the mapping becomes a diffeomorphism only after
+removing null sets from the two domains, the same formula remains valid under
+the corresponding hypotheses.
+
+This is the form normally used with polar, cylindrical, and spherical
+coordinates.
+\end{remark}
+
+
+\begin{example}[A boundary singularity]
+\label{ex:improper-unit-disk-boundary}
+Consider
+\[
+  I_\alpha
+  :=
+  \iint_{x^2+y^2<1}
+  \frac{dx\,dy}
+       {(1-x^2-y^2)^\alpha}.
+\]
+For $\alpha>0$ the integrand is unbounded near the unit circle.
+
+Using polar coordinates,
+\[
+\begin{aligned}
+  I_\alpha
+  &=
+  \int_0^{2\pi}
+  \int_0^1
+  \frac{r}{(1-r^2)^\alpha}
+  \,dr\,d\theta.
+\end{aligned}
+\]
+With
+\[
+  u=1-r^2,
+  \qquad
+  du=-2r\,dr,
+\]
+we obtain
+\[
+  I_\alpha
+  =
+  \pi\int_0^1u^{-\alpha}\,du.
+\]
+Hence
+\[
+  \boxed{
+  I_\alpha
+  \text{ converges}
+  \quad\Longleftrightarrow\quad
+  \alpha<1.
+  }
+\]
+For $\alpha<1$,
+\[
+  \boxed{
+  I_\alpha=\frac{\pi}{1-\alpha}.
+  }
+\]
+\end{example}
+
+
+\begin{observation}[A practical convergence checklist]
+\label{obs:improper-multiple-checklist}
+For a concrete improper multiple integral, the following procedure is usually
+sufficient.
+
+\begin{enumerate}[label=\textup{\arabic*.}]
+  \item Locate every singular set and determine whether the domain is unbounded.
+
+  \item Choose an exhaustion adapted to those singularities.
+
+  \item If the integrand is nonnegative, compute the limit along that exhaustion.
+
+  \item Otherwise first estimate $|f|$ and use the comparison test whenever
+  possible.
+
+  \item Near a $k$-dimensional singular set, compare with
+  \[
+    d(x,S)^{-\alpha}
+  \]
+  and use the threshold
+  \[
+    \alpha<n-k.
+  \]
+
+  \item At infinity, compare radial decay with
+  \[
+    |x|^{-\alpha},
+    \qquad
+    \alpha>n.
+  \]
+
+  \item Use a change of variables when it converts the geometry of the
+  singularity into a one-dimensional power integral.
+\end{enumerate}
+\end{observation}

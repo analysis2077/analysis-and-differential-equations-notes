@@ -1,0 +1,7015 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch11.jpg},
+  student = {Yuze},
+  quote = {Coordinates describe a surface locally; differential forms record what survives the choice of coordinates.},
+  mission = {Build the geometric language of smooth surfaces and the algebraic language of differential forms required for integration on curves and surfaces.},
+  label = {CHAPTER}
+}
+
+\chapter{Surfaces and Differential Forms in \texorpdfstring{$\mathbb{R}^n$}{Rⁿ}}
+\label{ch:surfaces-differential-forms}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+For we walk by faith, not by sight.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Yuzu},
+  school = {Millennium},
+  role = {Geometric Structure Analyst},
+  focus = {Smooth surfaces, local parametrizations, atlases, orientation, boundaries, induced orientation, surface area, alternating forms, exterior products, exterior differentiation, and pullbacks},
+  advice = {Keep the local coordinates visible, but separate the geometry from the parametrization: a surface is the object, while a chart is only one language used to describe it.},
+  duty = {Develop the geometric and differential-form language needed to pass from multiple integration in Euclidean domains to integration over oriented curves and surfaces.},
+  image = {assets/character/Yuzu.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {GEOMETRIC LANGUAGE},
+  objective = {Establish a precise but computationally usable framework for smooth surfaces, their orientations and boundaries, surface area, and elementary differential forms.},
+  prerequisites = {Euclidean topology, smooth mappings, the differential and Jacobian matrix, the implicit function theorem, tangent spaces, determinants, and change of variables in multiple integrals.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Introduce $k$-dimensional surfaces in $\mathbb{R}^n$ through local charts and atlases, characterize smooth parametrizations by maximal rank, and connect parametric and implicit descriptions of surfaces.}
+    \BACheckpoint{02}{Develop orientation through compatible coordinate systems and tangent frames, and relate the orientation of hypersurfaces to continuous choices of normal vectors.}
+    \BACheckpoint{03}{Define surfaces with boundary and establish the orientation induced on the boundary, including the conventions required for piecewise-smooth surfaces.}
+    \BACheckpoint{04}{Derive the area element of a parametrized surface from the Gram matrix and obtain the invariant formula for the $k$-dimensional area of a smooth surface.}
+    \BACheckpoint{05}{Introduce differential forms, wedge products, coordinate expressions, exterior differentiation, pullbacks, and forms on surfaces as the algebraic language for the line and surface integrals developed next.}
+  },
+  output = {A unified geometric and algebraic language for parametrized surfaces and differential forms, ready for the theory of line integrals, surface integrals, and the generalized Stokes formula.}
+}
+
+
+\section{Surfaces in \texorpdfstring{$\mathbb{R}^n$}{Rⁿ}}
+\label{sec:surfaces-in-rn}
+
+The geometric objects that occur in multivariable integration are rarely open
+subsets of the ambient Euclidean space.  A curve in $\mathbb{R}^3$, for example,
+has only one intrinsic degree of freedom, while an ordinary surface has two.
+The purpose of the present section is to make this idea precise.
+
+The guiding principle is simple:
+
+\[
+  \text{a $k$-dimensional surface looks locally like $\mathbb{R}^k$.}
+\]
+
+The word \emph{locally} is essential.  A sphere, a torus, and many other surfaces
+cannot be represented globally by one system of Euclidean coordinates, although
+every sufficiently small piece admits such a representation.
+
+
+\subsection{Local Models, Charts, and Atlases}
+
+Let
+\[
+  I^k:=(-1,1)^k\subset\mathbb{R}^k.
+\]
+Since $I^k$ is diffeomorphic to $\mathbb{R}^k$, either of them may be used as the
+standard local model.
+
+\begin{definition}[$k$-dimensional surface]
+\label{def:k-dimensional-surface}
+Let $1\leq k\leq n$.  A subset $S\subset\mathbb{R}^n$ is called a
+\emph{$k$-dimensional surface} in $\mathbb{R}^n$ if, for every $x\in S$, there
+exists a neighborhood $U$ of $x$ in the relative topology of $S$ and a
+homeomorphism
+\[
+  \varphi:I^k\longrightarrow U.
+\]
+Equivalently, every point of $S$ has a neighborhood in $S$ homeomorphic to an
+open subset of $\mathbb{R}^k$.
+\end{definition}
+
+Thus the dimension refers to the number of parameters needed to describe the
+surface locally, not to the dimension of the ambient space.
+
+\begin{definition}[Chart and local coordinates]
+\label{def:surface-chart}
+A homeomorphism
+\[
+  \varphi:I^k\longrightarrow U\subset S
+\]
+as in \cref{def:k-dimensional-surface} is called a \emph{local chart} of $S$.
+The variables
+\[
+  t=(t^1,\ldots,t^k)\in I^k
+\]
+are called \emph{local coordinates} or \emph{parameters}, and
+\[
+  x=\varphi(t)
+\]
+is called a \emph{local parametrization} of the surface.
+\end{definition}
+
+The point $x\in U$ is therefore assigned the coordinate tuple
+\[
+  t=\varphi^{-1}(x).
+\]
+The geometry lies in $S$ itself; the parameter $t$ is merely a local language
+used to describe it.
+
+\begin{observation}[A chart is not the surface]
+A surface may possess many different parametrizations.  Changing the chart
+changes the coordinates of its points, but not the geometric subset
+$S\subset\mathbb{R}^n$.
+
+This distinction will become increasingly important when orientation, surface
+area, and differential forms are introduced.
+\end{observation}
+
+\begin{definition}[Atlas]
+\label{def:surface-atlas}
+An \emph{atlas} of a $k$-dimensional surface $S$ is a family of local charts
+\[
+  \mathcal{A}(S)
+  =
+  \left\{
+    \varphi_\alpha:I_\alpha^k\longrightarrow U_\alpha
+  \right\}_{\alpha\in A}
+\]
+such that
+\[
+  S=\bigcup_{\alpha\in A}U_\alpha.
+\]
+\end{definition}
+
+A surface that can be covered by a single chart is sometimes called
+\emph{elementary}.  Graphs provide the most familiar examples.
+
+\begin{example}[Graphs]
+\label{ex:surface-graph}
+Let $D\subset\mathbb{R}^k$ be open and let
+\[
+  f:D\longrightarrow\mathbb{R}^{n-k}
+\]
+be continuous.  Its graph
+\[
+  \Gamma_f
+  =
+  \{(t,f(t))\in\mathbb{R}^k\times\mathbb{R}^{n-k}:t\in D\}
+\]
+is locally a $k$-dimensional surface, with the natural parametrization
+\[
+  \varphi(t)=(t,f(t)).
+\]
+If $D$ itself is used as one parameter domain, this gives a global
+parametrization of the graph.
+\end{example}
+
+By contrast, a sphere cannot be covered by one canonical Euclidean chart.
+The obstruction is already topological: a sphere is compact, whereas
+$\mathbb{R}^k$ and $I^k$ are not.
+
+
+\subsection{Smooth Surfaces and Regular Parametrizations}
+
+For analysis, mere topological parametrizations are too weak.  We need
+parametrizations compatible with differential calculus.
+
+\begin{definition}[Regular parametrization]
+\label{def:regular-parametrization}
+Let $D\subset\mathbb{R}^k$ be open.  A mapping
+\[
+  \varphi:D\longrightarrow\mathbb{R}^n
+\]
+of class $C^m$, $m\geq1$, is called \emph{regular} if
+\[
+  \operatorname{rank}D\varphi(t)=k
+  \qquad
+  \text{for every }t\in D.
+\]
+Equivalently, the $k$ vectors
+\[
+  \frac{\partial\varphi}{\partial t^1}(t),
+  \ldots,
+  \frac{\partial\varphi}{\partial t^k}(t)
+\]
+are linearly independent.
+\end{definition}
+
+The rank condition means that none of the intrinsic parameter directions is
+collapsed by the parametrization.
+
+The following proposition explains why this condition is precisely the one
+needed to recover the local geometric definition of a smooth surface.
+
+\begin{proposition}[Local extension of a regular parametrization]
+\label{prop:regular-parametrization-extension}
+Let
+\[
+  \varphi:D\subset\mathbb{R}^k\longrightarrow\mathbb{R}^n
+\]
+be of class $C^m$, $m\geq1$, and suppose that
+\[
+  \operatorname{rank}D\varphi(t_0)=k.
+\]
+Then, after possibly permuting the ambient coordinates, there exist
+neighborhoods
+\[
+  V\subset\mathbb{R}^k,
+  \qquad
+  W\subset\mathbb{R}^{n-k}
+\]
+of $t_0$ and $0$, respectively, and a $C^m$-diffeomorphism
+\[
+  \Phi:V\times W\longrightarrow\Phi(V\times W)\subset\mathbb{R}^n
+\]
+such that
+\[
+  \Phi(t,0)=\varphi(t)
+  \qquad
+  (t\in V).
+\]
+Thus a regular parametrization is locally the restriction of a
+full-dimensional diffeomorphism.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  \varphi
+  =
+  \bigl(
+    \varphi^1,\ldots,\varphi^n
+  \bigr).
+\]
+Since $D\varphi(t_0)$ has rank $k$, some $k\times k$ minor is nonzero.
+After relabeling the coordinates of $\mathbb{R}^n$, we may assume
+\[
+  \det
+  \left(
+    \frac{\partial\varphi^i}{\partial t^j}(t_0)
+  \right)_{1\leq i,j\leq k}
+  \neq0.
+\]
+
+For
+\[
+  s=(s^1,\ldots,s^{n-k}),
+\]
+define
+\[
+  \Phi(t,s)
+  :=
+  \bigl(
+    \varphi^1(t),\ldots,\varphi^k(t),
+    \varphi^{k+1}(t)+s^1,\ldots,
+    \varphi^n(t)+s^{n-k}
+  \bigr).
+\]
+Clearly,
+\[
+  \Phi(t,0)=\varphi(t).
+\]
+
+At $(t_0,0)$ the derivative has block form
+\[
+  D\Phi(t_0,0)
+  =
+  \begin{pmatrix}
+    A & 0\\
+    B & I_{n-k}
+  \end{pmatrix},
+\]
+where
+\[
+  A=
+  \left(
+    \frac{\partial\varphi^i}{\partial t^j}(t_0)
+  \right)_{1\leq i,j\leq k}.
+\]
+Hence
+\[
+  \det D\Phi(t_0,0)=\det A\neq0.
+\]
+The inverse function theorem therefore implies that $\Phi$ is a local
+$C^m$-diffeomorphism near $(t_0,0)$.
+\end{proof}
+
+Geometrically, $\Phi^{-1}$ straightens the surface near $\varphi(t_0)$:
+the surface corresponds locally to
+\[
+  \mathbb{R}^k\times\{0\}
+  \subset
+  \mathbb{R}^k\times\mathbb{R}^{n-k}.
+\]
+
+\begin{definition}[Smooth surface]
+\label{def:smooth-surface}
+A $k$-dimensional surface $S\subset\mathbb{R}^n$ is called a
+\emph{$C^m$-smooth surface}, $m\geq1$, if it possesses an atlas whose charts
+\[
+  \varphi_\alpha:I_\alpha^k\longrightarrow U_\alpha\subset S
+\]
+are of class $C^m$ and satisfy
+\[
+  \operatorname{rank}D\varphi_\alpha(t)=k
+\]
+throughout their parameter domains.
+\end{definition}
+
+This is equivalent to the local straightening description encountered earlier:
+near every point of a smooth surface, a smooth change of coordinates in the
+ambient space transforms the surface into a coordinate $k$-plane.
+
+\begin{remark}[Tangent space from a parametrization]
+If
+\[
+  x=\varphi(t)\in S
+\]
+and $\varphi$ is a regular local parametrization, then the tangent space is
+\[
+  T_xS
+  =
+  \operatorname{Im}D\varphi(t)
+  =
+  \operatorname{span}
+  \left\{
+    \frac{\partial\varphi}{\partial t^1}(t),
+    \ldots,
+    \frac{\partial\varphi}{\partial t^k}(t)
+  \right\}.
+\]
+Thus the rank condition is also precisely what guarantees that these coordinate
+tangent vectors form a basis of the tangent space.
+\end{remark}
+
+\begin{observation}[The rank condition is essential]
+Consider
+\[
+  \gamma:\mathbb{R}\longrightarrow\mathbb{R}^2,
+  \qquad
+  \gamma(t)=(t^2,t^3).
+\]
+The mapping is analytic, but
+\[
+  \gamma'(0)=(0,0).
+\]
+Its image is the cusp
+\[
+  y^2=x^3,
+  \qquad
+  x\geq0.
+\]
+The image is topologically a curve, but it is not a smooth embedded
+one-dimensional surface at the origin.  Hence a smooth parametrized path and a
+smooth curve as a geometric surface are not the same notion.
+\end{observation}
+
+
+\subsection{Surfaces Defined Implicitly}
+
+The most useful method for recognizing smooth surfaces comes directly from the
+implicit function theorem.
+
+\begin{theorem}[Regular level-set criterion]
+\label{thm:regular-level-set-surface-ch11}
+Let
+\[
+  F=(F^1,\ldots,F^{n-k})
+  :
+  \mathbb{R}^n\longrightarrow\mathbb{R}^{n-k}
+\]
+be of class $C^m$, $m\geq1$, and let
+\[
+  S
+  :=
+  F^{-1}(0).
+\]
+Assume that
+\[
+  \operatorname{rank}DF(x)=n-k
+  \qquad
+  \text{for every }x\in S.
+\]
+Then either $S=\varnothing$, or $S$ is a $k$-dimensional $C^m$-smooth surface
+in $\mathbb{R}^n$.
+\end{theorem}
+
+\begin{proof}
+Fix $x_0\in S$.  Since
+\[
+  \operatorname{rank}DF(x_0)=n-k,
+\]
+after relabeling the coordinates we may write
+\[
+  x=(u,v)
+  \in
+  \mathbb{R}^k\times\mathbb{R}^{n-k}
+\]
+so that
+\[
+  \det D_vF(x_0)\neq0.
+\]
+The implicit function theorem then provides a neighborhood of $x_0$ in which
+the equations
+\[
+  F(u,v)=0
+\]
+are equivalent to
+\[
+  v=g(u)
+\]
+for some $C^m$ mapping
+\[
+  g:\mathbb{R}^k\longrightarrow\mathbb{R}^{n-k}.
+\]
+Hence the portion of $S$ near $x_0$ admits the parametrization
+\[
+  \varphi(u)
+  =
+  \bigl(u,g(u)\bigr).
+\]
+Its derivative has block form
+\[
+  D\varphi(u)
+  =
+  \begin{pmatrix}
+    I_k\\
+    Dg(u)
+  \end{pmatrix},
+\]
+and therefore
+\[
+  \operatorname{rank}D\varphi(u)=k.
+\]
+Thus every point of $S$ has a regular $C^m$ local chart.
+\end{proof}
+
+For a hypersurface there is only one defining equation.
+
+\begin{corollary}[Regular hypersurfaces]
+\label{cor:regular-hypersurface}
+Let
+\[
+  F:\mathbb{R}^n\longrightarrow\mathbb{R}
+\]
+be of class $C^m$.  If
+\[
+  \nabla F(x)\neq0
+  \qquad
+  \text{for every }x\in F^{-1}(0),
+\]
+then
+\[
+  F^{-1}(0)
+\]
+is an $(n-1)$-dimensional $C^m$-smooth surface.
+\end{corollary}
+
+This criterion is generally much faster than constructing an atlas by hand.
+
+
+\subsection{Standard Examples}
+
+\begin{example}[Spheres]
+\label{ex:sphere-surface}
+For $r>0$, consider
+\[
+  S_r^{n-1}
+  :=
+  \left\{
+    x\in\mathbb{R}^n:
+    x_1^2+\cdots+x_n^2=r^2
+  \right\}.
+\]
+Set
+\[
+  F(x)=|x|^2-r^2.
+\]
+Then
+\[
+  \nabla F(x)=2x.
+\]
+On $S_r^{n-1}$ one has $|x|=r>0$, so
+\[
+  \nabla F(x)\neq0.
+\]
+By \cref{cor:regular-hypersurface}, $S_r^{n-1}$ is a smooth
+$(n-1)$-dimensional surface.
+
+For the ordinary sphere in $\mathbb{R}^3$ one may use spherical coordinates
+\[
+  \sigma(\theta,\varphi)
+  =
+  \bigl(
+    r\sin\theta\cos\varphi,\,
+    r\sin\theta\sin\varphi,\,
+    r\cos\theta
+  \bigr),
+\]
+where
+\[
+  0<\theta<\pi.
+\]
+The coordinate vectors are
+\[
+  \sigma_\theta
+  =
+  \bigl(
+    r\cos\theta\cos\varphi,\,
+    r\cos\theta\sin\varphi,\,
+    -r\sin\theta
+  \bigr)
+\]
+and
+\[
+  \sigma_\varphi
+  =
+  \bigl(
+    -r\sin\theta\sin\varphi,\,
+    r\sin\theta\cos\varphi,\,
+    0
+  \bigr).
+\]
+For $0<\theta<\pi$ they are linearly independent.
+
+At the poles, however,
+\[
+  \sin\theta=0,
+\]
+so $\sigma_\varphi=0$.  The failure belongs to the coordinates, not to the
+sphere: spherical coordinates simply cease to be a regular chart at the poles.
+\end{example}
+
+The sphere is an important reminder that no single parametrization should be
+expected to work everywhere.
+
+\begin{example}[A stereographic atlas of the sphere]
+\label{ex:stereographic-atlas}
+Write the unit sphere as
+\[
+  S^n
+  =
+  \left\{
+    (x_0,x')\in\mathbb{R}\times\mathbb{R}^n:
+    x_0^2+|x'|^2=1
+  \right\},
+\]
+and let
+\[
+  N=(1,0),
+  \qquad
+  S=(-1,0)
+\]
+be the north and south poles.
+
+The stereographic projections from $N$ and $S$ are
+\[
+  \psi_N(x_0,x')
+  =
+  \frac{x'}{1-x_0},
+  \qquad
+  \psi_S(x_0,x')
+  =
+  \frac{x'}{1+x_0}.
+\]
+Their inverses are
+\[
+  \varphi_N(t)
+  =
+  \left(
+    \frac{|t|^2-1}{1+|t|^2},
+    \frac{2t}{1+|t|^2}
+  \right)
+\]
+and
+\[
+  \varphi_S(t)
+  =
+  \left(
+    \frac{1-|t|^2}{1+|t|^2},
+    \frac{2t}{1+|t|^2}
+  \right).
+\]
+Hence
+\[
+  \varphi_N:
+  \mathbb{R}^n\longrightarrow S^n\setminus\{N\},
+  \qquad
+  \varphi_S:
+  \mathbb{R}^n\longrightarrow S^n\setminus\{S\}
+\]
+form an atlas of $S^n$.
+
+On the overlap,
+\[
+  t\neq0,
+\]
+the transition map is
+\[
+  \psi_S\circ\varphi_N(t)
+  =
+  \frac{t}{|t|^2}.
+\]
+It is smooth and invertible on $\mathbb{R}^n\setminus\{0\}$.
+
+Since $S^n$ is compact while every canonical parameter domain is
+homeomorphic to $\mathbb{R}^n$ and hence noncompact, no single chart can cover
+the entire sphere.
+\end{example}
+
+This example converts one of the standard exercises into a useful piece of the
+main theory: an atlas is not merely an abstract covering, but an explicit system
+of mutually overlapping coordinate descriptions.
+
+\begin{example}[Cylinders]
+\label{ex:generalized-cylinder}
+Let $1\leq k<n$ and $r>0$.  The set
+\[
+  C
+  =
+  \left\{
+    x\in\mathbb{R}^n:
+    x_1^2+\cdots+x_k^2=r^2
+  \right\}
+\]
+is a smooth $(n-1)$-dimensional surface because
+\[
+  \nabla
+  \left(
+    x_1^2+\cdots+x_k^2-r^2
+  \right)
+  =
+  2(x_1,\ldots,x_k,0,\ldots,0)
+\]
+never vanishes on $C$.
+
+Geometrically,
+\[
+  C
+  \cong
+  S_r^{k-1}\times\mathbb{R}^{n-k}.
+\]
+Local coordinates may therefore be obtained by combining local coordinates on
+the sphere $S_r^{k-1}$ with the ordinary Cartesian coordinates
+$x_{k+1},\ldots,x_n$.
+\end{example}
+
+\begin{example}[Surface of revolution and the torus]
+\label{ex:torus-parametrization}
+A plane curve that does not meet the axis of revolution generates a smooth
+surface when rotated about that axis.
+
+The standard torus of revolution is obtained by rotating a circle of radius
+$a$ whose center lies at distance $b>a$ from the axis.  A parametrization is
+\[
+  \tau(\varphi,\psi)
+  =
+  \bigl(
+    (b+a\cos\psi)\cos\varphi,\,
+    (b+a\cos\psi)\sin\varphi,\,
+    a\sin\psi
+  \bigr).
+\]
+Its coordinate tangent vectors are
+\[
+  \tau_\varphi
+  =
+  \bigl(
+    -(b+a\cos\psi)\sin\varphi,\,
+    (b+a\cos\psi)\cos\varphi,\,
+    0
+  \bigr)
+\]
+and
+\[
+  \tau_\psi
+  =
+  \bigl(
+    -a\sin\psi\cos\varphi,\,
+    -a\sin\psi\sin\varphi,\,
+    a\cos\psi
+  \bigr).
+\]
+They satisfy
+\[
+  \tau_\varphi\cdot\tau_\psi=0,
+\]
+while
+\[
+  |\tau_\varphi|
+  =
+  b+a\cos\psi
+  \geq b-a>0,
+  \qquad
+  |\tau_\psi|=a>0.
+\]
+Thus the parametrization has rank $2$ everywhere.
+
+Because both angular variables are periodic, the map on all of $\mathbb{R}^2$
+is not one-to-one.  Restricting $(\varphi,\psi)$ to suitable open rectangles
+gives local charts.
+
+Topologically,
+\[
+  T^2\cong S^1\times S^1.
+\]
+Equivalently, a torus may be obtained from a rectangle by identifying opposite
+sides in pairs.
+\end{example}
+
+The last description is especially useful because it separates local geometry
+from global topology.  Every small piece looks like a planar patch, while the
+global identifications distinguish the torus from the plane or the sphere.
+
+\begin{remark}[Local simplicity and global complexity]
+More complicated global surfaces may also be obtained by gluing simple
+parameter regions.  A twisted identification leads to the Möbius band, while
+a related construction leads to the Klein bottle, which admits an embedding in
+$\mathbb{R}^4$ but not in $\mathbb{R}^3$ without self-intersection.
+
+These examples indicate why local Euclidean coordinates do not determine the
+global geometry of a surface.  In the present course we shall use only the amount
+of this theory needed for integration, orientation, and differential forms.
+\end{remark}
+
+\begin{remark}[Why smoothness is imposed]
+A purely topological surface may be embedded in Euclidean space in extremely
+irregular ways.  Such phenomena are important in topology but irrelevant to the
+local differential constructions needed in analysis.
+
+For this reason, from now on the word \emph{surface} will normally mean a
+sufficiently smooth surface equipped locally with regular parametrizations.
+\end{remark}
+
+
+\Needspace{16\baselineskip}
+\subsection*{Selected Problems}
+
+\begin{exercise}[A family of quadratic surfaces]
+\label{ex:quadratic-surface-family}
+For
+\[
+  E_\alpha
+  :=
+  \left\{
+    (x,y,z)\in\mathbb{R}^3:
+    x^2+y^2-z^2=\alpha
+  \right\},
+  \qquad
+  \alpha\in\mathbb{R},
+\]
+determine:
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item for which values of $\alpha$ the set $E_\alpha$ is a smooth surface;
+  \item its dimension when it is smooth;
+  \item the number of connected components.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  F(x,y,z)=x^2+y^2-z^2.
+\]
+Then
+\[
+  \nabla F(x,y,z)
+  =
+  (2x,2y,-2z).
+\]
+The only critical point of $F$ is the origin.
+
+If $\alpha\neq0$, the origin does not belong to $E_\alpha$, so
+\[
+  \nabla F\neq0
+  \qquad\text{on }E_\alpha.
+\]
+Hence $E_\alpha$ is a smooth two-dimensional surface.
+
+If $\alpha>0$, then
+\[
+  x^2+y^2=\alpha+z^2>0.
+\]
+For every $z\in\mathbb{R}$ the cross-section is a circle, and these circles vary
+continuously with $z$.  Thus $E_\alpha$ is the one-sheeted hyperboloid and is
+connected.
+
+If $\alpha<0$, write $c=-\alpha>0$.  Then
+\[
+  z^2=x^2+y^2+c,
+\]
+so
+\[
+  z
+  =
+  \pm\sqrt{x^2+y^2+c}.
+\]
+Consequently $E_\alpha$ consists of two disjoint connected graphs and therefore
+has two connected components.
+
+Finally, when $\alpha=0$,
+\[
+  E_0
+  =
+  \{x^2+y^2=z^2\}
+\]
+is the double cone.  Away from the origin it is a smooth surface, but at the
+origin the gradient vanishes.  Moreover, deleting the vertex from a sufficiently
+small neighborhood separates the cone into two components, unlike a punctured
+disk in $\mathbb{R}^2$.  Hence $E_0$ is not a surface at the origin.
+\end{solution}
+
+
+\begin{problem}[The image of a smooth retraction]
+\label{prob:smooth-retraction-image}
+Let
+\[
+  f:\mathbb{R}^n\longrightarrow\mathbb{R}^n
+\]
+be a smooth mapping satisfying
+\[
+  f\circ f=f.
+\]
+Show that
+\[
+  S:=f(\mathbb{R}^n)
+\]
+is a smooth surface.  Determine what controls its dimension.
+\end{problem}
+
+\begin{solution}
+Since $f\circ f=f$, every point of the image is fixed by $f$.  Hence
+\[
+  S
+  =
+  \{x\in\mathbb{R}^n:f(x)=x\}.
+\]
+
+Fix $y\in S$.  Differentiating
+\[
+  f(f(x))=f(x)
+\]
+at $x=y$ and using $f(y)=y$, we obtain
+\[
+  Df(y)^2=Df(y).
+\]
+Thus $Df(y)$ is a projection.  Its eigenvalues are therefore only $0$ and $1$,
+and
+\[
+  \operatorname{rank}Df(y)
+  =
+  \operatorname{tr}Df(y).
+\]
+Since $Df$ depends continuously on $y$, the function
+\[
+  y\longmapsto\operatorname{tr}Df(y)
+\]
+is continuous on $S$.  It is also integer-valued, so it is locally constant.
+Fix
+\[
+  k:=\operatorname{rank}Df(y).
+\]
+
+Choose a $k\times k$ minor of $Df(y)$ with nonzero determinant.  By continuity,
+the same minor remains nonzero in some neighborhood $U$ of $y$, and therefore
+\[
+  \operatorname{rank}Df(x)\geq k
+  \qquad
+  (x\in U).
+\]
+Shrink $U$ so that $f(U)$ lies in a neighborhood of $y$ in $S$ where
+$\operatorname{rank}Df=k$.
+
+Differentiating $f\circ f=f$ at an arbitrary $x\in U$ gives
+\[
+  Df(f(x))\,Df(x)=Df(x).
+\]
+Hence
+\[
+  \operatorname{Im}Df(x)
+  \subseteq
+  \operatorname{Im}Df(f(x)),
+\]
+and therefore
+\[
+  \operatorname{rank}Df(x)
+  \leq
+  \operatorname{rank}Df(f(x))
+  =
+  k.
+\]
+Combining the two inequalities yields
+\[
+  \operatorname{rank}Df(x)=k
+\]
+throughout $U$.
+
+The constant-rank theorem now shows that the image of $f$ near $y$ is a smooth
+$k$-dimensional surface.  Since $y\in S$ was arbitrary, $S$ is a smooth surface.
+
+Thus the dimension on each connected component of $S$ is determined by
+\[
+  \boxed{
+    \dim S
+    =
+    \operatorname{rank}Df(y),
+    \qquad y\in S,
+  }
+\]
+and this rank is constant on every connected component.
+\end{solution}
+
+\section{Orientation of a Surface}
+\label{sec:orientation-of-surface}
+
+A parametrization does more than assign coordinates to points of a surface.
+The order of its coordinate directions also determines an ordered basis of every
+tangent space.  Reversing this order may therefore reverse a geometric structure
+that will later affect the sign of line and surface integrals.
+
+The purpose of orientation is to distinguish these two possible choices
+consistently over an entire surface.
+
+
+\subsection{Orientation in Euclidean Space}
+
+We begin with the familiar linear situation.
+
+Let
+\[
+  \mathcal{E}
+  =
+  (e_1,\ldots,e_n),
+  \qquad
+  \widetilde{\mathcal{E}}
+  =
+  (\widetilde e_1,\ldots,\widetilde e_n)
+\]
+be two frames of $\mathbb{R}^n$.  Writing
+\[
+  \widetilde e_j
+  =
+  \sum_{i=1}^n a^i{}_j e_i,
+\]
+we obtain an invertible transition matrix
+\[
+  A=(a^i{}_j).
+\]
+
+\begin{definition}[Consistent frames]
+\label{def:consistent-frames}
+Two frames
+\[
+  \mathcal{E},
+  \widetilde{\mathcal{E}}
+\]
+of $\mathbb{R}^n$ are said to have the \emph{same orientation}, or to be
+\emph{consistent}, if
+\[
+  \det A>0.
+\]
+They have opposite orientations if
+\[
+  \det A<0.
+\]
+\end{definition}
+
+This relation divides all frames of $\mathbb{R}^n$ into exactly two equivalence
+classes.
+
+\begin{definition}[Orientation of Euclidean space]
+\label{def:orientation-euclidean-space}
+An \emph{orientation} of $\mathbb{R}^n$ is a choice of one of the two
+orientation classes of frames.
+
+A Euclidean space together with such a choice is called an
+\emph{oriented Euclidean space}.
+\end{definition}
+
+Thus it is enough to choose one frame and declare it positive.  Throughout the
+usual Cartesian space we take
+\[
+  (e_1,\ldots,e_n)
+\]
+to define the standard orientation.
+
+The same idea can be expressed in terms of coordinates.  A frame determines a
+linear coordinate system, and the transition matrices for frames and coordinates
+are transposes of one another.  Since transposition does not change the
+determinant, two coordinate systems have the same orientation precisely when the
+Jacobian of their mutual transition is positive.
+
+\begin{observation}[Orientation records an order]
+A frame contains more information than an unordered basis.  Interchanging two
+vectors reverses the sign of the determinant and therefore reverses orientation.
+
+In particular,
+\[
+  (e_1,e_2)
+  \quad\text{and}\quad
+  (e_2,e_1)
+\]
+define opposite orientations of $\mathbb{R}^2$.
+\end{observation}
+
+
+\subsection{Curvilinear Coordinates and Tangent Frames}
+
+The same principle applies to smooth coordinate systems.
+
+Let
+\[
+  \varphi:D\subset\mathbb{R}^n
+  \longrightarrow
+  G\subset\mathbb{R}^n
+\]
+be a diffeomorphism.  The parameters
+\[
+  t=(t^1,\ldots,t^n)
+\]
+may be regarded as curvilinear coordinates on $G$ through
+\[
+  x=\varphi(t).
+\]
+
+At $t\in D$, the standard coordinate frame
+\[
+  e_1,\ldots,e_n
+\]
+is transformed by the differential $D\varphi(t)$ into
+\[
+  \xi_i(x)
+  :=
+  D\varphi(t)e_i
+  =
+  \frac{\partial\varphi}{\partial t^i}(t),
+  \qquad
+  x=\varphi(t).
+\]
+
+Hence the coordinate system determines a continuous field of frames
+\[
+  \bigl(
+    \xi_1(x),\ldots,\xi_n(x)
+  \bigr)
+\]
+on $G$.
+
+Now suppose that
+\[
+  \varphi_1:D_1\to G,
+  \qquad
+  \varphi_2:D_2\to G
+\]
+are two curvilinear coordinate systems.  Their transition map is
+\[
+  \varphi_2^{-1}\circ\varphi_1:D_1\to D_2.
+\]
+Since this is a diffeomorphism,
+\[
+  \det D(\varphi_2^{-1}\circ\varphi_1)\neq0.
+\]
+If $G$ is connected, the Jacobian is continuous and therefore cannot change
+sign without vanishing.  Consequently its sign is constant.
+
+Thus curvilinear coordinate systems on a connected domain again split into two
+orientation classes.
+
+\begin{observation}[Coordinates and frames describe the same orientation]
+For a connected smooth domain, the following two descriptions are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item choosing an orientation class of curvilinear coordinate systems;
+  \item choosing an orientation class of continuous fields of frames.
+\end{enumerate}
+
+A coordinate system
+\[
+  x=\varphi(t)
+\]
+generates the frame
+\[
+  \left(
+    \frac{\partial\varphi}{\partial t^1},
+    \ldots,
+    \frac{\partial\varphi}{\partial t^n}
+  \right),
+\]
+and the sign of a coordinate transition is exactly the sign of the corresponding
+change of frame.
+\end{observation}
+
+For a connected domain, fixing an orienting frame at a single point determines
+which of the two orientation classes is to be regarded as positive.  If a domain
+has several connected components, the choice must be made independently on each
+component.
+
+
+\subsection{Compatible Charts and Orientable Surfaces}
+
+We now transfer the preceding construction to a smooth surface.
+
+Let
+\[
+  S\subset\mathbb{R}^n
+\]
+be a smooth $k$-dimensional surface, and let
+\[
+  \varphi_i:D_i\to U_i\subset S,
+  \qquad
+  \varphi_j:D_j\to U_j\subset S
+\]
+be two charts with
+\[
+  U_i\cap U_j\neq\varnothing.
+\]
+On the overlap the transition map is
+\[
+  \varphi_{ji}
+  :=
+  \varphi_j^{-1}\circ\varphi_i:
+  \varphi_i^{-1}(U_i\cap U_j)
+  \longrightarrow
+  \varphi_j^{-1}(U_i\cap U_j).
+\]
+
+Before using its Jacobian, we record that the transition map is itself smooth.
+
+\begin{proposition}[Smoothness of transition maps]
+\label{prop:smooth-transition-maps}
+Let $S\subset\mathbb{R}^n$ be a $C^m$-smooth surface and let
+$\varphi_i,\varphi_j$ be two overlapping $C^m$ charts.  Then
+\[
+  \varphi_j^{-1}\circ\varphi_i
+\]
+is a $C^m$-diffeomorphism between the corresponding parameter domains.
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:regular-parametrization-extension}, every regular chart is locally
+the restriction of a $C^m$-dif\-feo\-mor\-phism of open subsets of
+$\mathbb{R}^n$.
+
+Thus, near a point of $U_i\cap U_j$, write
+\[
+  \varphi_i=F_i|_{\mathbb{R}^k\times\{0\}},
+  \qquad
+  \varphi_j=F_j|_{\mathbb{R}^k\times\{0\}},
+\]
+where $F_i$ and $F_j$ are local $C^m$-diffeomorphisms in the ambient space.
+Then locally
+\[
+  \varphi_j^{-1}\circ\varphi_i
+\]
+is the restriction of
+\[
+  F_j^{-1}\circ F_i
+\]
+to the coordinate $k$-plane.  Hence the transition map is $C^m$.
+Its inverse is
+\[
+  \varphi_i^{-1}\circ\varphi_j,
+\]
+which is smooth by the same argument.
+\end{proof}
+
+We can therefore use the sign of the transition Jacobian to compare two surface
+charts.
+
+\begin{definition}[Consistent charts]
+\label{def:consistent-surface-charts}
+Two local charts
+\[
+  \varphi_i:D_i\to U_i,
+  \qquad
+  \varphi_j:D_j\to U_j
+\]
+of a smooth $k$-dimensional surface are called \emph{consistent} if either
+\[
+  U_i\cap U_j=\varnothing,
+\]
+or, on every component of their overlap,
+\[
+  \det D(\varphi_j^{-1}\circ\varphi_i)>0.
+\]
+\end{definition}
+
+\begin{definition}[Orienting atlas]
+\label{def:orienting-atlas}
+An atlas of a smooth surface is called an \emph{orienting atlas} if all of its
+charts are pairwise consistent.
+\end{definition}
+
+\begin{definition}[Orientable surface]
+\label{def:orientable-surface}
+A smooth surface is called \emph{orientable} if it possesses an orienting atlas.
+Otherwise it is called \emph{nonorientable}.
+\end{definition}
+
+Thus orientability is a global compatibility condition.  Every individual chart
+has two possible orientations, but it may or may not be possible to choose them
+consistently over the whole surface.
+
+To distinguish different choices on an orientable surface, we compare orienting
+atlases.
+
+\begin{definition}[Orientation of a surface]
+\label{def:orientation-surface}
+Two orienting atlases are called \emph{equivalent} if their union is again an
+orienting atlas.
+
+An equivalence class of orienting atlases is called an \emph{orientation} of
+the surface.
+\end{definition}
+
+\begin{definition}[Oriented surface]
+\label{def:oriented-surface}
+An \emph{oriented surface} is an orientable surface together with a fixed
+orientation.
+\end{definition}
+
+For connected surfaces the possibilities are especially simple.
+
+\begin{proposition}[Two opposite orientations]
+\label{prop:two-opposite-orientations}
+A connected orientable surface has exactly two orientations.
+\end{proposition}
+
+These are called \emph{opposite orientations}.
+
+\begin{remark}[Why only two?]
+Once the orientation is fixed in one chart of a connected surface, consistency
+determines the orientation of every overlapping chart.  Continuing through a
+chain of overlaps propagates the choice over the whole surface.
+
+At every transition the relevant Jacobian is continuous and nonzero, so its sign
+cannot change continuously from positive to negative.  Reversing one parameter
+in every chart,
+\[
+  (t^1,t^2,\ldots,t^k)
+  \longmapsto
+  (-t^1,t^2,\ldots,t^k),
+\]
+produces the opposite orientation.
+
+The complete general proof belongs naturally to the theory of manifolds; the
+present geometric interpretation is all that will be required below.
+\end{remark}
+
+
+\subsection{Orientation and Tangent Frames}
+
+A regular chart
+\[
+  \varphi:D\subset\mathbb{R}^k\to S
+\]
+determines at
+\[
+  x=\varphi(t)
+\]
+the ordered tangent frame
+\[
+  \left(
+    \frac{\partial\varphi}{\partial t^1}(t),
+    \ldots,
+    \frac{\partial\varphi}{\partial t^k}(t)
+  \right).
+\]
+
+If two charts are consistent, their tangent frames have the same orientation in
+the tangent space $T_xS$.
+
+Indeed, if
+\[
+  s=\psi(t)
+  =
+  \varphi_j^{-1}\circ\varphi_i(t),
+\]
+then the chain rule gives
+\[
+  \frac{\partial\varphi_i}{\partial t^\alpha}
+  =
+  \sum_{\beta=1}^k
+  \frac{\partial\varphi_j}{\partial s^\beta}
+  \frac{\partial s^\beta}{\partial t^\alpha}.
+\]
+Thus the matrix changing one tangent frame into the other is precisely
+\[
+  D\psi(t),
+\]
+whose determinant is positive for consistent charts.
+
+\begin{observation}[The practical meaning of orientation]
+On a connected orientable surface, an orientation may be specified by choosing
+an oriented tangent frame at one point.
+
+A chart agrees with this orientation if its coordinate tangent vectors
+\[
+  \left(
+    \frac{\partial\varphi}{\partial t^1},
+    \ldots,
+    \frac{\partial\varphi}{\partial t^k}
+  \right)
+\]
+belong to the chosen orientation class.
+\end{observation}
+
+
+\subsection{Hypersurfaces and Normal Fields}
+
+For hypersurfaces the notion of orientation becomes especially geometric.
+
+Let
+\[
+  S\subset\mathbb{R}^n
+\]
+be a smooth $(n-1)$-dimensional surface, and suppose that the ambient space
+$\mathbb{R}^n$ carries its standard orientation.
+
+At every $x\in S$, let
+\[
+  \nu(x)\in T_xS^\perp
+\]
+be a nonzero normal vector.
+
+We adopt the following convention: an ordered tangent frame
+\[
+  (\xi_1,\ldots,\xi_{n-1})
+\]
+is positively oriented with respect to $\nu$ if the ambient frame
+\[
+  \bigl(
+    \nu,\xi_1,\ldots,\xi_{n-1}
+  \bigr)
+\]
+has the standard orientation of $\mathbb{R}^n$.
+
+\begin{theorem}[Normal-field criterion]
+\label{thm:normal-field-orientability}
+A smooth hypersurface
+\[
+  S\subset\mathbb{R}^n
+\]
+is orientable if and only if it admits a continuous nonvanishing normal vector
+field.
+
+Equivalently, $S$ is orientable if and only if it admits a continuous unit
+normal field.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $S$ is oriented.  On an oriented chart
+\[
+  \varphi:D\to U\subset S,
+\]
+the vectors
+\[
+  \varphi_{t^1},
+  \ldots,
+  \varphi_{t^{n-1}}
+\]
+form an oriented basis of $T_xS$.
+
+There are exactly two unit normals at each point.  Choose the unique one
+$\nu(x)$ such that
+\[
+  \bigl(
+    \nu(x),
+    \varphi_{t^1}(t),
+    \ldots,
+    \varphi_{t^{n-1}}(t)
+  \bigr)
+\]
+has the standard orientation of $\mathbb{R}^n$.
+
+On the overlap of two consistent charts, the tangent frames differ by a matrix
+with positive determinant, so they select the same normal.  Hence the local
+normal fields agree on overlaps and define a global continuous unit normal
+field.
+
+Conversely, suppose a continuous unit normal field $\nu$ is given.  Declare a
+local chart
+\[
+  \varphi:D\to U
+\]
+to be positively oriented whenever
+\[
+  \bigl(
+    \nu,
+    \varphi_{t^1},
+    \ldots,
+    \varphi_{t^{n-1}}
+  \bigr)
+\]
+has the standard ambient orientation.
+
+If two such charts overlap, their tangent frames must differ by a matrix of
+positive determinant; otherwise the two ambient frames would have opposite
+orientations while using the same normal $\nu$.  Thus the positive charts form
+an orienting atlas.
+\end{proof}
+
+A connected hypersurface admitting such a normal field is also called
+\emph{two-sided}.  Hence, for smooth hypersurfaces,
+\[
+  \boxed{
+  \text{orientable}
+  \quad\Longleftrightarrow\quad
+  \text{two-sided}.
+  }
+\]
+
+This criterion is usually the most efficient way to determine orientability in
+elementary examples.
+
+\begin{corollary}[Regular level hypersurfaces are orientable]
+\label{cor:regular-level-hypersurface-orientable}
+Let
+\[
+  F:\mathbb{R}^n\to\mathbb{R}
+\]
+be smooth and suppose
+\[
+  S=\{x\in\mathbb{R}^n:F(x)=0\}
+\]
+satisfies
+\[
+  \nabla F(x)\neq0
+  \qquad
+  (x\in S).
+\]
+Then $S$ is orientable.
+\end{corollary}
+
+\begin{proof}
+The gradient is normal to the level surface, and
+\[
+  \nu(x)
+  :=
+  \frac{\nabla F(x)}{|\nabla F(x)|}
+\]
+defines a continuous unit normal field on $S$.  The result follows from
+\cref{thm:normal-field-orientability}.
+\end{proof}
+
+The choice
+\[
+  \nu
+  =
+  \frac{\nabla F}{|\nabla F|}
+\]
+defines one orientation; replacing $\nu$ by $-\nu$ gives the opposite one.
+
+\begin{corollary}[Surfaces given by systems of equations]
+\label{cor:regular-system-orientable}
+Let
+\[
+  S
+  =
+  \left\{
+    x\in\mathbb{R}^n:
+    F^1(x)=\cdots=F^{n-k}(x)=0
+  \right\},
+\]
+where
+\[
+  \operatorname{rank}DF(x)=n-k
+  \qquad
+  (x\in S).
+\]
+Then the ordered normal frame
+\[
+  \bigl(
+    \nabla F^1(x),\ldots,\nabla F^{n-k}(x)
+  \bigr)
+\]
+induces an orientation on $S$.
+
+More precisely, a tangent frame
+\[
+  (\xi_1,\ldots,\xi_k)
+\]
+is declared positive when
+\[
+  \bigl(
+    \nabla F^1,\ldots,\nabla F^{n-k},
+    \xi_1,\ldots,\xi_k
+  \bigr)
+\]
+has the standard orientation of $\mathbb{R}^n$.
+\end{corollary}
+
+\begin{remark}[Order matters for several defining equations]
+In \cref{cor:regular-system-orientable}, the equations are ordered.
+Interchanging two functions $F^i$ and $F^j$ reverses the orientation of the
+normal frame and therefore reverses the induced orientation of $S$.
+\end{remark}
+
+
+\subsection{Standard Examples}
+
+\begin{example}[The sphere]
+\label{ex:sphere-orientation}
+The sphere
+\[
+  S_r^{n-1}
+  =
+  \{x\in\mathbb{R}^n:|x|=r\}
+\]
+admits the global unit normal fields
+\[
+  \nu_{\mathrm{out}}(x)
+  =
+  \frac{x}{r},
+  \qquad
+  \nu_{\mathrm{in}}(x)
+  =
+  -\frac{x}{r}.
+\]
+Hence the sphere is orientable.
+
+The first field gives the \emph{outward orientation}; the second gives the
+opposite, inward orientation.
+\end{example}
+
+
+\begin{example}[The stereographic atlas and orientation]
+\label{ex:stereographic-atlas-orientation}
+Consider the two stereographic charts introduced in
+\cref{ex:stereographic-atlas}.  Their transition map is
+\[
+  T(t)
+  =
+  \frac{t}{|t|^2},
+  \qquad
+  t\neq0.
+\]
+Its derivative is
+\[
+  DT(t)
+  =
+  \frac{1}{|t|^2}
+  \left(
+    I-2\frac{tt^{\mathsf T}}{|t|^2}
+  \right).
+\]
+The radial direction $t$ is an eigenvector with eigenvalue
+\[
+  -\frac{1}{|t|^2},
+\]
+while every direction orthogonal to $t$ has eigenvalue
+\[
+  \frac{1}{|t|^2}.
+\]
+Therefore
+\[
+  \det DT(t)
+  =
+  -\frac{1}{|t|^{2n}}
+  <0.
+\]
+Thus the two stereographic charts as written in
+\cref{ex:stereographic-atlas} do \emph{not} form an orienting atlas.
+
+This does not mean that the sphere is nonorientable.  Reversing one coordinate
+in one of the charts changes the sign of the transition Jacobian and produces an
+orienting atlas.
+\end{example}
+
+This example illustrates an important distinction:
+
+\[
+  \boxed{
+    \text{an atlas need not be an orienting atlas.}
+  }
+\]
+
+
+\begin{example}[The torus]
+\label{ex:torus-orientation}
+For the parametrization
+\[
+  \tau(\varphi,\psi)
+  =
+  \bigl(
+    (b+a\cos\psi)\cos\varphi,\,
+    (b+a\cos\psi)\sin\varphi,\,
+    a\sin\psi
+  \bigr),
+  \qquad
+  b>a>0,
+\]
+introduced in \cref{ex:torus-parametrization}, one computes
+\[
+  \tau_\varphi\times\tau_\psi
+  =
+  a(b+a\cos\psi)
+  \bigl(
+    \cos\psi\cos\varphi,\,
+    \cos\psi\sin\varphi,\,
+    \sin\psi
+  \bigr).
+\]
+Since
+\[
+  a(b+a\cos\psi)>0,
+\]
+the vector field
+\[
+  \nu(\varphi,\psi)
+  =
+  \bigl(
+    \cos\psi\cos\varphi,\,
+    \cos\psi\sin\varphi,\,
+    \sin\psi
+  \bigr)
+\]
+is a continuous unit normal field.
+
+Hence the torus is orientable.  It gives the outward orientation corresponding
+to the ordered tangent frame
+\[
+  (\tau_\varphi,\tau_\psi).
+\]
+\end{example}
+
+
+\begin{example}[The Möbius band]
+\label{ex:mobius-nonorientable}
+The Möbius band is the standard example of a nonorientable surface.
+
+A convenient parametrization before the edge identification is
+\[
+  M(u,v)
+  =
+  \left(
+    \left(1+\frac{v}{2}\cos\frac{u}{2}\right)\cos u,\,
+    \left(1+\frac{v}{2}\cos\frac{u}{2}\right)\sin u,\,
+    \frac{v}{2}\sin\frac{u}{2}
+  \right),
+\]
+with
+\[
+  0\leq u\leq2\pi,
+  \qquad
+  -1<v<1,
+\]
+and with the identification
+\[
+  (0,v)\sim(2\pi,-v).
+\]
+
+Along the center line $v=0$,
+\[
+  M_u(u,0)
+  =
+  (-\sin u,\cos u,0),
+\]
+whereas
+\[
+  M_v(u,0)
+  =
+  \frac12
+  \left(
+    \cos\frac{u}{2}\cos u,\,
+    \cos\frac{u}{2}\sin u,\,
+    \sin\frac{u}{2}
+  \right).
+\]
+At $u=0$,
+\[
+  M_u(0,0)\times M_v(0,0)
+  =
+  \left(0,0,-\frac12\right),
+\]
+while after one complete circuit,
+\[
+  M_u(2\pi,0)\times M_v(2\pi,0)
+  =
+  \left(0,0,\frac12\right).
+\]
+
+But
+\[
+  M(0,0)=M(2\pi,0).
+\]
+Thus a normal vector transported continuously around the center line returns
+with the opposite sign.  No continuous single-valued nonzero normal field can
+exist on the Möbius band.
+
+By \cref{thm:normal-field-orientability}, the Möbius band is nonorientable.
+\end{example}
+
+The same phenomenon explains why the Möbius band is often called a
+\emph{one-sided surface}.  The Klein bottle is likewise nonorientable.
+
+
+\subsection{Practical Orientation Conventions}
+
+The formal definition through atlases is indispensable, but computations usually
+proceed more directly.
+
+Suppose
+\[
+  S\subset\mathbb{R}^n
+\]
+is an oriented hypersurface whose orientation has been prescribed by a normal
+field $\nu$.  Let
+\[
+  \varphi(t^1,\ldots,t^{n-1})
+\]
+be a local parametrization.
+
+Form the ordered frame
+\[
+  \left(
+    \nu,
+    \frac{\partial\varphi}{\partial t^1},
+    \ldots,
+    \frac{\partial\varphi}{\partial t^{n-1}}
+  \right).
+\]
+
+If this frame has the standard orientation of $\mathbb{R}^n$, then the chart
+has the required orientation.  Otherwise it has the opposite orientation.
+
+\begin{observation}[Correcting the orientation of a chart]
+If a chart has the wrong orientation, interchange any two parameters.  For
+example,
+\[
+  \widetilde\varphi(t^1,t^2,\ldots,t^{n-1})
+  :=
+  \varphi(t^2,t^1,\ldots,t^{n-1}).
+\]
+The parameter interchange has determinant $-1$, so the new chart has the
+opposite orientation.
+\end{observation}
+
+In $\mathbb{R}^3$ this criterion takes the particularly familiar form
+\[
+  \boxed{
+  \varphi_u\times\varphi_v
+  \text{ points in the prescribed normal direction.}
+  }
+\]
+
+Indeed,
+\[
+  \det
+  \bigl(
+    \nu,\varphi_u,\varphi_v
+  \bigr)
+  =
+  \nu\cdot(\varphi_u\times\varphi_v).
+\]
+
+
+\subsubsection*{Orientation of curves}
+
+For a one-dimensional surface, orientation is simply a choice of direction
+along the curve.
+
+If
+\[
+  \gamma:I\to\mathbb{R}^n
+\]
+is regular, then the parametrization determines the tangent vector
+\[
+  \gamma'(t).
+\]
+Replacing $t$ by a decreasing parameter reverses the orientation.
+
+Thus for curves one usually speaks of the \emph{direction of traversal} rather
+than the orientation of the one-dimensional surface.
+
+
+\subsubsection*{Positive traversal in the plane}
+
+Let $D\subset\mathbb{R}^2$ be a region bounded by a smooth closed curve
+$\Gamma$, and give the plane its standard orientation.
+
+At a point of $\Gamma$, let
+\[
+  \nu_{\mathrm{out}}
+\]
+be the exterior unit normal and let
+\[
+  v
+\]
+be the tangent vector in the direction of traversal.
+
+The positive direction around $\Gamma$ is defined by the condition that
+\[
+  (\nu_{\mathrm{out}},v)
+\]
+have the standard orientation of $\mathbb{R}^2$.
+
+For the usual orientation of the plane this is exactly the
+\emph{counterclockwise} direction.
+
+\begin{observation}[The region stays on the left]
+When a positively oriented boundary curve in the plane is traversed,
+the bounded region remains locally on the left-hand side of the direction of
+motion.
+
+Thus the three descriptions
+\[
+  \text{positive orientation},
+  \qquad
+  \text{counterclockwise traversal},
+  \qquad
+  \text{interior on the left}
+\]
+are equivalent for the standard orientation of $\mathbb{R}^2$.
+\end{observation}
+
+This convention will reappear naturally in Green's theorem and, in higher
+dimensions, in the orientation induced on the boundary of an oriented surface.
+
+
+\subsection*{Selected Problems}
+
+\begin{exercise}[Orientability is preserved by diffeomorphisms]
+\label{ex:diffeomorphism-preserves-orientability}
+Let
+\[
+  F:D\longrightarrow D'
+\]
+be a diffeomorphism between open subsets of $\mathbb{R}^n$, and let
+\[
+  S\subset D
+\]
+be a smooth orientable surface.  Prove that
+\[
+  F(S)\subset D'
+\]
+is orientable.
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  \mathcal{A}
+  =
+  \{\varphi_\alpha:U_\alpha\to S_\alpha\}
+\]
+be an orienting atlas of $S$.
+
+For every $\alpha$, define
+\[
+  \widetilde\varphi_\alpha
+  :=
+  F\circ\varphi_\alpha.
+\]
+Since $F$ is a diffeomorphism, these mappings are regular smooth charts of
+$F(S)$ and their images cover $F(S)$.
+
+On the overlap of two charts,
+\[
+  \widetilde\varphi_\beta^{-1}
+  \circ
+  \widetilde\varphi_\alpha
+  =
+  \varphi_\beta^{-1}
+  \circ
+  F^{-1}
+  \circ
+  F
+  \circ
+  \varphi_\alpha
+  =
+  \varphi_\beta^{-1}\circ\varphi_\alpha.
+\]
+Hence the transition maps of the new atlas are exactly the transition maps of
+the original orienting atlas.  Their Jacobians are positive.
+
+Therefore
+\[
+  \{\widetilde\varphi_\alpha\}
+\]
+is an orienting atlas of $F(S)$, and $F(S)$ is orientable.
+\end{solution}
+
+
+\begin{exercise}[Orientation of an ellipsoid]
+\label{ex:ellipsoid-orientation}
+Consider the ellipsoid
+\[
+  S
+  =
+  \left\{
+    (x,y,z)\in\mathbb{R}^3:
+    \frac{x^2}{a^2}
+    +
+    \frac{y^2}{b^2}
+    +
+    \frac{z^2}{c^2}
+    =1
+  \right\},
+  \qquad
+  a,b,c>0.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that $S$ is orientable.
+  \item Write explicitly the outward unit normal field.
+  \item Let
+  \[
+    \varphi(\theta,\phi)
+    =
+    \bigl(
+      a\sin\theta\cos\phi,\,
+      b\sin\theta\sin\phi,\,
+      c\cos\theta
+    \bigr),
+  \]
+  where
+  \[
+    0<\theta<\pi.
+  \]
+  Determine whether the ordered parameters $(\theta,\phi)$ induce the outward or
+  inward orientation.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Define
+\[
+  F(x,y,z)
+  :=
+  \frac{x^2}{a^2}
+  +
+  \frac{y^2}{b^2}
+  +
+  \frac{z^2}{c^2}
+  -1.
+\]
+Then
+\[
+  \nabla F
+  =
+  2
+  \left(
+    \frac{x}{a^2},
+    \frac{y}{b^2},
+    \frac{z}{c^2}
+  \right).
+\]
+The gradient vanishes only at the origin, which does not belong to $S$.
+Hence $S$ is a regular level hypersurface and is orientable.
+
+The outward unit normal is therefore
+\[
+  \nu_{\mathrm{out}}
+  =
+  \frac{
+    \left(
+      x/a^2,\,
+      y/b^2,\,
+      z/c^2
+    \right)
+  }{
+    \sqrt{
+      x^2/a^4
+      +
+      y^2/b^4
+      +
+      z^2/c^4
+    }
+  }.
+\]
+
+For the parametrization,
+\[
+  \varphi_\theta
+  =
+  \bigl(
+    a\cos\theta\cos\phi,\,
+    b\cos\theta\sin\phi,\,
+    -c\sin\theta
+  \bigr)
+\]
+and
+\[
+  \varphi_\phi
+  =
+  \bigl(
+    -a\sin\theta\sin\phi,\,
+    b\sin\theta\cos\phi,\,
+    0
+  \bigr).
+\]
+Their cross product is
+\[
+  \varphi_\theta\times\varphi_\phi
+  =
+  \bigl(
+    bc\sin^2\theta\cos\phi,\,
+    ac\sin^2\theta\sin\phi,\,
+    ab\sin\theta\cos\theta
+  \bigr).
+\]
+Factoring out the positive quantity
+\[
+  abc\sin\theta>0,
+\]
+we obtain
+\[
+  \varphi_\theta\times\varphi_\phi
+  =
+  abc\sin\theta
+  \left(
+    \frac{\sin\theta\cos\phi}{a},
+    \frac{\sin\theta\sin\phi}{b},
+    \frac{\cos\theta}{c}
+  \right).
+\]
+Since
+\[
+  (x,y,z)
+  =
+  \bigl(
+    a\sin\theta\cos\phi,\,
+    b\sin\theta\sin\phi,\,
+    c\cos\theta
+  \bigr),
+\]
+the vector in parentheses equals
+\[
+  \left(
+    \frac{x}{a^2},
+    \frac{y}{b^2},
+    \frac{z}{c^2}
+  \right),
+\]
+which points outward.
+
+Therefore
+\[
+  \varphi_\theta\times\varphi_\phi
+\]
+points in the outward normal direction, and the ordered parameters
+\[
+  (\theta,\phi)
+\]
+induce the outward orientation.
+\end{solution}
+
+\section{The Boundary of a Surface and Its Orientation}
+\label{sec:boundary-surface-orientation}
+
+The surfaces encountered in integration are not always without boundary.
+A disk has a circle as its boundary, a cylindrical strip has two boundary
+components, and a compact arc has two endpoints.  To describe such objects
+uniformly, the Euclidean space $\mathbb{R}^k$ must be supplemented by a second
+local model: a half-space.
+
+The central point of the present section is not merely to define the boundary.
+Once a surface has been oriented, its boundary inherits a preferred orientation.
+This convention will later determine the signs in Green's theorem, Stokes'
+formula, and their higher-dimensional analogues.
+
+
+\subsection{Surfaces with Boundary}
+
+Let
+\[
+  H^k
+  :=
+  \left\{
+    t=(t^1,\ldots,t^k)\in\mathbb{R}^k:
+    t^1\leq0
+  \right\}.
+\]
+Its boundary hyperplane is
+\[
+  \partial H^k
+  :=
+  \left\{
+    t\in\mathbb{R}^k:
+    t^1=0
+  \right\}
+  \cong
+  \mathbb{R}^{k-1},
+\]
+while
+\[
+  \mathring H^k
+  =
+  \{t^1<0\}
+\]
+is its interior.
+
+The half-space $H^k$ is the standard local model near a boundary point.
+
+\begin{definition}[Surface with boundary]
+\label{def:surface-with-boundary}
+A subset $S\subset\mathbb{R}^n$ is called a
+\emph{$k$-dimensional surface with boundary} if every point $x\in S$ has a
+neighborhood in $S$ homeomorphic either to an open subset of $\mathbb{R}^k$
+or to a neighborhood in $H^k$.
+\end{definition}
+
+Thus there are two possible local pictures:
+\[
+  \text{interior point}
+  \quad\longleftrightarrow\quad
+  \mathbb{R}^k,
+\]
+and
+\[
+  \text{boundary point}
+  \quad\longleftrightarrow\quad
+  H^k.
+\]
+
+\begin{definition}[Boundary point of a surface]
+\label{def:boundary-point-surface}
+Let
+\[
+  \varphi:V\subset H^k\longrightarrow U\subset S
+\]
+be a local chart.  A point $x=\varphi(t)\in U$ is called a
+\emph{boundary point} of $S$ if
+\[
+  t\in\partial H^k.
+\]
+The set of all boundary points is called the \emph{boundary of the surface} and
+is denoted
+\[
+  \partial S.
+\]
+\end{definition}
+
+The remaining points
+\[
+  S\setminus\partial S
+\]
+are called the \emph{interior points of the surface}.
+
+The definition is independent of the particular chart: a homeomorphism between
+two half-space neighborhoods maps boundary points to boundary points and
+interior points to interior points.
+
+\begin{remark}[Boundary is an intrinsic notion]
+\label{rem:surface-boundary-intrinsic}
+The assertion that a point belongs to $\partial S$ concerns the local geometry
+of $S$ itself.  It does not refer to the position of $S$ inside the ambient
+space $\mathbb{R}^n$.
+
+This distinction between the \emph{boundary of a surface} and the
+\emph{topological boundary of a subset of $\mathbb{R}^n$} is essential.
+\end{remark}
+
+
+\subsubsection*{Smooth surfaces with boundary}
+
+The smooth version is obtained by requiring the local charts to be regular.
+
+\begin{definition}[Smooth surface with boundary]
+\label{def:smooth-surface-with-boundary}
+A $k$-dimensional surface with boundary $S\subset\mathbb{R}^n$ is called
+\emph{$C^m$-smooth}, $m\geq1$, if it possesses an atlas whose charts are of
+class $C^m$ and have rank $k$ throughout their domains.
+
+At points of $\partial H^k$, derivatives in the normal parameter direction are
+understood as one-sided derivatives from $H^k$.
+\end{definition}
+
+As in the boundaryless case, the canonical local domains may be replaced by
+half-balls or by cubes with one face attached.  These choices lead to the same
+local concept.
+
+
+\begin{proposition}[The boundary is a surface]
+\label{prop:boundary-is-surface}
+Let $S\subset\mathbb{R}^n$ be a $k$-dimensional $C^m$-smooth surface with
+boundary.  Then
+\[
+  \partial S
+\]
+is a $(k-1)$-dimensional $C^m$-smooth surface without boundary.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  \varphi:V\subset H^k\longrightarrow U\subset S
+\]
+be a boundary chart.  Restrict $\varphi$ to
+\[
+  V\cap\partial H^k.
+\]
+Since
+\[
+  \partial H^k\cong\mathbb{R}^{k-1},
+\]
+the restriction
+\[
+  \varphi|_{\partial H^k}:
+  V\cap\partial H^k
+  \longrightarrow
+  U\cap\partial S
+\]
+provides local coordinates on $\partial S$.
+
+To verify regularity, write the coordinate tangent vectors of $\varphi$ as
+\[
+  \varphi_{t^1},
+  \ldots,
+  \varphi_{t^k}.
+\]
+They are linearly independent because $\varphi$ has rank $k$.  In particular,
+\[
+  \varphi_{t^2},
+  \ldots,
+  \varphi_{t^k}
+\]
+are linearly independent and are tangent to $\partial S$.  Hence the restricted
+chart has rank $k-1$.
+
+The restrictions of all boundary charts therefore form a $C^m$ atlas of
+$\partial S$.
+\end{proof}
+
+In particular,
+\[
+  \dim\partial S=\dim S-1.
+\]
+
+For $k=1$, the boundary is zero-dimensional.  We regard a single point as a
+zero-dimensional surface.
+
+
+\subsection{Basic Examples}
+
+\begin{example}[The closed ball]
+\label{ex:closed-ball-boundary}
+The closed ball
+\[
+  \overline B^n
+  :=
+  \{x\in\mathbb{R}^n:|x|\leq1\}
+\]
+is an $n$-dimensional smooth surface with boundary, and
+\[
+  \partial\overline B^n
+  =
+  S^{n-1}
+  =
+  \{x\in\mathbb{R}^n:|x|=1\}.
+\]
+
+Thus the familiar relation between a disk and a circle is the
+two-dimensional case of
+\[
+  \partial B^n=S^{n-1}.
+\]
+\end{example}
+
+
+\begin{example}[An annulus]
+\label{ex:annulus-boundary}
+The closed annulus
+\[
+  A
+  =
+  \left\{
+    (x,y)\in\mathbb{R}^2:
+    1\leq x^2+y^2\leq4
+  \right\}
+\]
+is a two-dimensional surface with boundary
+\[
+  \partial A
+  =
+  \{x^2+y^2=1\}
+  \cup
+  \{x^2+y^2=4\}.
+\]
+Hence a connected surface may have a disconnected boundary.
+\end{example}
+
+
+\begin{example}[Cylinder]
+\label{ex:cylinder-with-boundary}
+The finite cylinder
+\[
+  C
+  =
+  \left\{
+    (x,y,z)\in\mathbb{R}^3:
+    x^2+y^2=1,\quad
+    a\leq z\leq b
+  \right\}
+\]
+is a two-dimensional surface with boundary
+\[
+  \partial C
+  =
+  \{x^2+y^2=1,\ z=a\}
+  \cup
+  \{x^2+y^2=1,\ z=b\}.
+\]
+Its boundary therefore consists of two circles.
+\end{example}
+
+
+\begin{example}[The Möbius band]
+\label{ex:mobius-boundary}
+The Möbius band obtained by identifying the two short sides of a rectangle with
+a half-twist is a two-dimensional surface with boundary.
+
+Its boundary is a single closed curve, homeomorphic to $S^1$.
+
+Thus the Möbius band provides an important example in which
+\[
+  S\ \text{is nonorientable},
+  \qquad
+  \partial S\ \text{is orientable}.
+\]
+\end{example}
+
+
+\begin{remark}[The cube and smoothness]
+\label{rem:cube-piecewise-smooth}
+A closed cube is homeomorphic to a closed ball and is therefore a surface with
+boundary in the topological sense.  In its standard embedding in
+$\mathbb{R}^n$, however, its faces meet along edges and corners, so the boundary
+is not smooth there.
+
+For integration it is better regarded as a \emph{piecewise-smooth} surface,
+a notion introduced below.
+\end{remark}
+
+
+\subsection{Surface Boundary Versus Ambient Boundary}
+
+The notation $\partial S$ must not be confused with the topological boundary of
+the subset $S\subset\mathbb{R}^n$.
+
+Consider
+\[
+  S_1
+  =
+  \left\{
+    (x,y)\in\mathbb{R}^2:
+    1<x^2+y^2<2
+  \right\}.
+\]
+This is an open subset of $\mathbb{R}^2$, so as a two-dimensional surface it
+has no boundary:
+\[
+  \partial S_1=\varnothing.
+\]
+Nevertheless its topological boundary in $\mathbb{R}^2$ consists of the two
+circles
+\[
+  x^2+y^2=1,
+  \qquad
+  x^2+y^2=2.
+\]
+
+Similarly,
+\[
+  S_2
+  =
+  \mathbb{R}^2\setminus\{0\}
+\]
+is a two-dimensional surface without boundary, although its closure in
+$\mathbb{R}^2$ contains the missing origin.
+
+By contrast, for
+\[
+  S_3
+  =
+  \left\{
+    (x,y):
+    1\leq x^2+y^2<2
+  \right\},
+\]
+the intrinsic surface boundary is only
+\[
+  \partial S_3
+  =
+  \{x^2+y^2=1\}.
+\]
+The outer circle $x^2+y^2=2$ does not belong to the surface at all and hence
+cannot be part of its surface boundary.
+
+\begin{observation}[Two different notions of boundary]
+\label{obs:two-boundary-notions}
+For a surface $S\subset\mathbb{R}^n$,
+\[
+  \boxed{
+  \text{surface boundary}
+  \neq
+  \text{ambient topological boundary}
+  }
+\]
+in general.
+
+The surface boundary is defined by the local half-space model and consists only
+of points belonging to $S$.
+\end{observation}
+
+
+\subsection{The Orientation Induced on the Boundary}
+
+We now assume that $S$ is oriented.
+
+Begin with the standard model
+\[
+  H^k
+  =
+  \{t^1\leq0\}
+  \subset\mathbb{R}^k.
+\]
+Give $\mathbb{R}^k$ its standard orientation
+\[
+  (e_1,\ldots,e_k).
+\]
+At the boundary
+\[
+  \partial H^k=\{t^1=0\},
+\]
+the vector $e_1$ points outward from $H^k$.  We orient $\partial H^k$ by the
+frame
+\[
+  (e_2,\ldots,e_k).
+\]
+
+Thus
+\[
+  (e_1,e_2,\ldots,e_k)
+\]
+is the positively oriented frame of the ambient half-space.
+
+This is the model for the general convention.
+
+
+\begin{definition}[Induced boundary orientation]
+\label{def:induced-boundary-orientation}
+Let $S$ be an oriented smooth $k$-dimensional surface with boundary.
+
+At a point
+\[
+  x\in\partial S,
+\]
+let
+\[
+  \nu_{\mathrm{out}}\in T_xS
+\]
+be a vector tangent to $S$, normal to $T_x(\partial S)$, and pointing outward
+from $S$.
+
+An ordered frame
+\[
+  (\xi_1,\ldots,\xi_{k-1})
+\]
+of $T_x(\partial S)$ is declared \emph{positively oriented} if
+\[
+  \bigl(
+    \nu_{\mathrm{out}},
+    \xi_1,\ldots,\xi_{k-1}
+  \bigr)
+\]
+is a positively oriented frame of $T_xS$.
+
+The resulting orientation on $\partial S$ is called the
+\emph{orientation induced by $S$}.
+\end{definition}
+
+This convention is often summarized as
+
+\[
+  \boxed{\text{outward normal first}.}
+\]
+
+
+\begin{proposition}[The boundary of an orientable surface is orientable]
+\label{prop:boundary-orientable}
+If $S$ is a smooth orientable surface with boundary, then $\partial S$ is
+orientable.  Every orientation of $S$ determines a unique induced orientation
+of $\partial S$.
+\end{proposition}
+
+\begin{proof}
+Take an orienting atlas of $S$ consisting of ordinary interior charts and
+boundary charts
+\[
+  \varphi_i:V_i\subset H^k\longrightarrow U_i\subset S.
+\]
+Restrict every boundary chart to
+\[
+  \partial H^k.
+\]
+By \cref{prop:boundary-is-surface}, these restrictions form an atlas of
+$\partial S$.
+
+It remains to prove that the restricted charts are mutually consistent.
+
+Let
+\[
+  \widetilde t=\psi(t)
+\]
+be an orientation-preserving transition map between two overlapping
+half-space charts.  Thus
+\[
+  \det D\psi(t)>0.
+\]
+At a boundary point
+\[
+  t=(0,t^2,\ldots,t^k),
+\]
+boundary points must map to boundary points, so
+\[
+  \psi^1(0,t^2,\ldots,t^k)=0.
+\]
+Consequently,
+\[
+  \frac{\partial\psi^1}{\partial t^j}=0,
+  \qquad
+  j=2,\ldots,k.
+\]
+Hence the Jacobian matrix has the form
+\[
+  D\psi
+  =
+  \begin{pmatrix}
+    \dfrac{\partial\psi^1}{\partial t^1}
+      & 0\\[6pt]
+    * & D(\psi|_{\partial H^k})
+  \end{pmatrix},
+\]
+and therefore
+\[
+  \det D\psi
+  =
+  \frac{\partial\psi^1}{\partial t^1}
+  \det D(\psi|_{\partial H^k}).
+\]
+
+Since $\psi$ maps the interior $t^1<0$ of $H^k$ to the interior
+$\widetilde t^1<0$, one has
+\[
+  \frac{\partial\psi^1}{\partial t^1}>0
+\]
+at the boundary.  Because
+\[
+  \det D\psi>0,
+\]
+it follows that
+\[
+  \det D(\psi|_{\partial H^k})>0.
+\]
+
+Thus the restricted boundary charts are pairwise consistent and define an
+orientation of $\partial S$.
+\end{proof}
+
+
+\subsection{The Zero-Dimensional Convention}
+
+When $k=1$, the boundary of a one-dimensional surface consists of isolated
+points.  The preceding frame convention must then be interpreted separately.
+
+\begin{definition}[Orientation of a point]
+\label{def:orientation-point}
+A zero-dimensional surface consisting of one point is oriented by assigning to
+the point one of the signs
+\[
+  +\qquad\text{or}\qquad -.
+\]
+\end{definition}
+
+For an interval oriented in the increasing direction,
+\[
+  [a,b],
+\]
+the induced orientation of its boundary is
+
+\[
+  \boxed{
+  \partial[a,b]=-a+b.
+  }
+\]
+
+Thus the terminal point receives the sign $+$ and the initial point receives
+the sign $-$.
+
+\begin{observation}[The first form of the boundary rule]
+The formula
+\[
+  \partial[a,b]=-a+b
+\]
+is the zero-dimensional ancestor of all later boundary orientation formulas.
+
+It is also the geometric content behind the one-dimensional
+Newton--Leibniz formula
+\[
+  \int_a^b f'(x)\,dx=f(b)-f(a).
+\]
+The general Stokes formula will preserve exactly this pattern.
+\end{observation}
+
+
+\subsection{Practical Boundary-Orientation Rules}
+
+The abstract chart definition is needed for consistency, but in computations
+the outward-normal-first rule is usually simpler.
+
+Suppose
+\[
+  S\subset\mathbb{R}^n
+\]
+is an oriented $k$-dimensional surface and
+\[
+  x\in\partial S.
+\]
+Choose an outward-pointing vector
+\[
+  \nu_{\mathrm{out}}\in T_xS
+\]
+orthogonal to $T_x(\partial S)$.
+
+Then
+\[
+  (\xi_1,\ldots,\xi_{k-1})
+\]
+has the induced positive orientation precisely when
+\[
+  (\nu_{\mathrm{out}},\xi_1,\ldots,\xi_{k-1})
+\]
+is positive in $T_xS$.
+
+
+\begin{example}[The oriented disk]
+\label{ex:disk-induced-orientation}
+Let
+\[
+  D
+  =
+  \{(x,y)\in\mathbb{R}^2:x^2+y^2\leq1\}
+\]
+carry the standard orientation of the plane.
+
+At the point
+\[
+  (\cos\theta,\sin\theta)\in\partial D,
+\]
+the outward normal in $TD$ is
+\[
+  \nu_{\mathrm{out}}
+  =
+  (\cos\theta,\sin\theta).
+\]
+The tangent vector
+\[
+  \tau
+  =
+  (-\sin\theta,\cos\theta)
+\]
+satisfies
+\[
+  \det
+  \begin{pmatrix}
+    \cos\theta & -\sin\theta\\
+    \sin\theta & \cos\theta
+  \end{pmatrix}
+  =1>0.
+\]
+Hence $\tau$ gives the induced positive orientation.
+
+Therefore the boundary of the standard oriented disk is traversed
+counterclockwise.
+\end{example}
+
+
+\begin{example}[The annulus]
+\label{ex:annulus-induced-orientation}
+Give the annulus
+\[
+  A
+  =
+  \{(x,y):1\leq x^2+y^2\leq4\}
+\]
+the standard orientation of the plane.
+
+On the outer boundary
+\[
+  x^2+y^2=4,
+\]
+the outward normal points radially away from the origin.  The induced boundary
+orientation is therefore counterclockwise.
+
+On the inner boundary
+\[
+  x^2+y^2=1,
+\]
+the outward normal relative to the annulus points \emph{toward} the origin.
+Consequently the induced orientation is clockwise.
+
+Thus
+\[
+  \boxed{
+  \text{outer boundary: counterclockwise},
+  \qquad
+  \text{inner boundary: clockwise}.
+  }
+\]
+\end{example}
+
+This familiar convention is not an additional rule: it follows directly from
+outward-normal-first.
+
+
+\subsection{Opposite Orientations on a Common Interface}
+
+There is a simple but fundamental consequence of the boundary convention.
+
+Suppose an oriented $k$-dimensional surface is divided into two pieces
+\[
+  S=S_1\cup S_2
+\]
+along a common smooth $(k-1)$-dimensional interface
+\[
+  \Gamma=S_1\cap S_2.
+\]
+
+The outward normal to $\Gamma$ relative to $S_1$ points in the opposite
+direction from the outward normal relative to $S_2$.  Hence the orientations
+induced on $\Gamma$ by $S_1$ and $S_2$ are opposite.
+
+\begin{proposition}[Cancellation along an internal boundary]
+\label{prop:internal-boundary-cancellation}
+If two consistently oriented smooth pieces $S_1$ and $S_2$ meet along a common
+smooth boundary piece $\Gamma$, then the orientations induced on $\Gamma$ from
+the two sides are opposite.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  \nu_1
+\]
+be the outward normal to $\Gamma$ in $S_1$.  Then the outward normal relative
+to $S_2$ is
+\[
+  \nu_2=-\nu_1.
+\]
+If
+\[
+  (\xi_1,\ldots,\xi_{k-1})
+\]
+is positively oriented on $\Gamma$ relative to $S_1$, then
+\[
+  (\nu_1,\xi_1,\ldots,\xi_{k-1})
+\]
+is positive in $S_1$.
+
+Replacing $\nu_1$ by $-\nu_1$ reverses the orientation of the full frame.
+Hence the same tangent frame is negative relative to $S_2$, and the orientation
+induced from $S_2$ is the opposite one.
+\end{proof}
+
+\begin{observation}[Why internal boundaries disappear]
+\label{obs:internal-boundaries-disappear}
+When an oriented surface is decomposed into pieces, every internal interface
+appears twice with opposite orientations.
+
+This is the geometric mechanism behind the cancellation of internal boundary
+integrals in Green's theorem and Stokes' formula.
+\end{observation}
+
+
+\subsection{Piecewise-Smooth Surfaces}
+
+Smoothness everywhere is unnecessarily restrictive for integration.  Important
+objects such as polygons, polyhedra, and cones possess edges or vertices, but are
+smooth away from lower-dimensional singular sets.
+
+This motivates the following inductive convention.
+
+\begin{definition}[Piecewise-smooth surface]
+\label{def:piecewise-smooth-surface}
+A point is regarded as a zero-dimensional smooth surface.
+
+A one-dimensional surface is called \emph{piecewise smooth} if, after removing
+a finite or countable set of points, it decomposes into smooth curves.
+
+Inductively, a $k$-dimensional surface $S\subset\mathbb{R}^n$ is called
+\emph{piecewise smooth} if, after removing a finite or countable union of
+piecewise-smooth surfaces of dimension at most $k-1$, the remainder decomposes
+into smooth $k$-dimensional surfaces, with or without boundary.
+\end{definition}
+
+Typical examples are:
+
+\[
+\begin{array}{c|c}
+\text{object} & \text{piecewise-smooth structure}\\
+\hline
+\text{polygonal boundary} & \text{smooth edges joined at vertices}\\
+\text{cube surface} & \text{smooth faces joined along edges}\\
+\text{cone surface} & \text{smooth away from its vertex}
+\end{array}
+\]
+
+The relevant notion of orientation must require compatibility between adjacent
+smooth pieces.
+
+\begin{definition}[Consistent orientations of smooth pieces]
+\label{def:consistent-piece-orientations}
+Let $S_1$ and $S_2$ be two oriented smooth $k$-dimensional pieces that meet
+along a smooth $(k-1)$-dimensional portion
+\[
+  \Gamma\subset\partial S_1\cap\partial S_2.
+\]
+Their orientations are called \emph{consistent} if the orientations induced on
+$\Gamma$ from $S_1$ and $S_2$ are opposite.
+
+If their intersection has dimension less than $k-1$, no compatibility condition
+is imposed.
+\end{definition}
+
+
+\begin{definition}[Orientable piecewise-smooth surface]
+\label{def:orientable-piecewise-smooth-surface}
+A piecewise-smooth $k$-dimensional surface is called \emph{orientable} if its
+smooth $k$-di\-men\-sion\-al pieces can be oriented so that every pair of adjacent
+pieces has consistent orientations in the sense of
+\cref{def:consistent-piece-orientations}.
+\end{definition}
+
+
+\begin{example}[The boundary of a cube]
+\label{ex:cube-piecewise-orientable}
+The boundary of a three-dimensional cube is a piecewise-smooth orientable
+surface.
+
+Choose the outward normal on each face.  Along every common edge the two faces
+induce opposite directions.  Hence the orientations of all six faces are
+mutually consistent.
+
+The same principle applies to the boundary of an $n$-dimensional cube.
+\end{example}
+
+
+\begin{example}[The Möbius band revisited]
+\label{ex:mobius-piecewise-nonorientable}
+The Möbius band may be cut into smooth orientable pieces.  Nevertheless, after
+following the required compatibility around the strip, the orientation returns
+reversed.
+
+Thus the pieces cannot be oriented consistently, and the Möbius band remains
+nonorientable even when regarded as a piecewise-smooth surface.
+\end{example}
+
+
+\subsection{Orientation of the Faces of a Cube}
+
+The boundary convention can be made completely explicit for coordinate cubes.
+
+Let
+\[
+  Q^n=[-1,1]^n
+\]
+carry the standard orientation
+\[
+  (e_1,\ldots,e_n).
+\]
+Its faces are
+\[
+  F_i^\pm
+  :=
+  \{x\in Q^n:x^i=\pm1\}.
+\]
+Set
+\[
+  E_i
+  :=
+  (e_1,\ldots,e_{i-1},e_{i+1},\ldots,e_n).
+\]
+
+On $F_i^+$ the outward normal is $e_i$, while on $F_i^-$ it is $-e_i$.
+Since moving $e_i$ from the $i$th position to the first requires $i-1$
+transpositions,
+\[
+  (e_i,E_i)
+\]
+has orientation sign
+\[
+  (-1)^{i-1}
+\]
+relative to the standard frame.
+
+Hence the orientation induced on the faces is
+
+\[
+  \boxed{
+  F_i^+:
+  \quad
+  (-1)^{i-1}E_i,
+  }
+\]
+and
+\[
+  \boxed{
+  F_i^-:
+  \quad
+  (-1)^iE_i.
+  }
+\]
+
+For $n=2$ this reproduces the counterclockwise orientation of the square.
+For $n=3$ it gives the familiar compatible orientations of the six faces of a
+cube.
+
+
+\subsection*{Selected Problems}
+
+Several exercises from the original development have already been absorbed
+into the text: the distinction between intrinsic and ambient boundary, the
+orientable boundary of the Möbius band, and the orientation of the coordinate
+faces of a cube.  We retain two problems that emphasize the geometric rules
+needed later.
+
+
+\begin{exercise}[Orientation of a hemisphere and its equator]
+\label{ex:hemisphere-boundary-orientation}
+Let
+\[
+  S
+  :=
+  \left\{
+    (x,y,z)\in\mathbb{R}^3:
+    x^2+y^2+z^2=1,\quad z\geq0
+  \right\}
+\]
+be the upper hemisphere, oriented by the outward unit normal
+\[
+  \nu(x,y,z)=(x,y,z).
+\]
+
+Determine the orientation induced on
+\[
+  \partial S
+  =
+  \{(x,y,0):x^2+y^2=1\}.
+\]
+\end{exercise}
+
+\begin{solution}
+Parametrize the equator by
+\[
+  \gamma(\theta)
+  =
+  (\cos\theta,\sin\theta,0).
+\]
+Then
+\[
+  \gamma'(\theta)
+  =
+  (-\sin\theta,\cos\theta,0).
+\]
+
+At the equator, the vector tangent to the hemisphere and pointing outward from
+the hemisphere is
+\[
+  \eta=(0,0,-1),
+\]
+because leaving the hemisphere across the equator means moving toward negative
+$z$ within the tangent plane of the sphere.
+
+The induced boundary direction $\tau$ must satisfy
+\[
+  (\eta,\tau)
+\]
+having the same orientation in $T_xS$ as that determined by the outward surface
+normal $\nu$.
+
+Equivalently, in the ambient standard orientation we require
+\[
+  (\nu,\eta,\tau)
+\]
+to be positive.
+
+Taking
+\[
+  \tau=\gamma'(\theta),
+\]
+we compute
+\[
+  \eta\times\tau
+  =
+  (0,0,-1)
+  \times
+  (-\sin\theta,\cos\theta,0)
+  =
+  (\cos\theta,\sin\theta,0)
+  =
+  \nu.
+\]
+Hence
+\[
+  \nu\cdot(\eta\times\tau)=1>0.
+\]
+Therefore $\gamma'(\theta)$ gives the induced positive orientation.
+
+Viewed from the positive $z$-axis, the equator is therefore traversed
+counterclockwise.
+\end{solution}
+
+
+\begin{problem}[Boundary orientations under decomposition]
+\label{prob:boundary-decomposition}
+Let $S$ be an oriented smooth surface and suppose
+\[
+  S=S_1\cup\cdots\cup S_N,
+\]
+where the $S_i$ are oriented smooth pieces whose interiors are pairwise
+disjoint and whose orientations agree with that of $S$.
+
+Show that every smooth internal $(k-1)$-dimensional face occurs twice in
+\[
+  \partial S_1,\ldots,\partial S_N
+\]
+with opposite orientations.  Conclude formally that only the exterior boundary
+survives in the oriented sum
+\[
+  \partial S_1+\cdots+\partial S_N.
+\]
+\end{problem}
+
+\begin{solution}
+Let
+\[
+  \Gamma\subset\partial S_i\cap\partial S_j
+\]
+be an internal common face.
+
+The outward tangent-normal vector to $\Gamma$ relative to $S_i$ points from
+$S_i$ toward $S_j$, whereas the corresponding outward vector relative to
+$S_j$ points from $S_j$ toward $S_i$.  Hence
+\[
+  \nu_j=-\nu_i.
+\]
+
+By the outward-normal-first convention, replacing the first vector in the
+orienting frame by its negative reverses the induced orientation of $\Gamma$.
+Thus the copies of $\Gamma$ appearing in $\partial S_i$ and $\partial S_j$
+have opposite orientations and cancel.
+
+Repeating this for every internal face leaves only those boundary pieces that
+belong to the actual boundary $\partial S$.  Symbolically,
+\[
+  \partial S
+  =
+  \sum_{i=1}^N\partial S_i
+\]
+after cancellation of all internal interfaces.
+\end{solution}
+
+\section{The Area of a Surface in Euclidean Space}
+\label{sec:area-of-surface}
+
+The notion of length of a smooth curve was obtained by replacing a sufficiently
+small arc by its tangent segment and then summing the resulting local
+approximations.  The same principle extends to higher-dimensional surfaces.
+
+If a smooth $k$-dimensional surface is parametrized by
+\[
+  r:D\subset\mathbb{R}^k\longrightarrow S\subset\mathbb{R}^n,
+\]
+then near a point $r(t_0)$ the surface is approximated by its tangent
+$k$-plane.  A sufficiently small coordinate box in the parameter domain is
+therefore transformed, to first order, into a parallelepiped spanned by the
+coordinate tangent vectors
+\[
+  \frac{\partial r}{\partial t^1},
+  \ldots,
+  \frac{\partial r}{\partial t^k}.
+\]
+
+The problem of surface area is thus reduced locally to the problem of finding
+the $k$-dimensional volume of a parallelepiped in Euclidean space.
+
+
+\subsection{The Gram Determinant}
+
+We begin with a purely Euclidean fact.
+
+Let
+\[
+  \xi_1,\ldots,\xi_k\in\mathbb{R}^n,
+  \qquad
+  k\leq n.
+\]
+Their pairwise inner products form the matrix
+\[
+  G
+  :=
+  \bigl(
+    \langle\xi_i,\xi_j\rangle
+  \bigr)_{i,j=1}^k,
+\]
+called the \emph{Gram matrix} of the vectors.
+
+\begin{definition}[Gram matrix]
+\label{def:gram-matrix}
+For vectors
+\[
+  \xi_1,\ldots,\xi_k
+\]
+in a Euclidean space, the matrix
+\[
+  G(\xi_1,\ldots,\xi_k)
+  :=
+  \bigl(
+    \langle\xi_i,\xi_j\rangle
+  \bigr)_{i,j=1}^k
+\]
+is called their \emph{Gram matrix}.  Its determinant
+\[
+  \det G
+\]
+is called the \emph{Gram determinant}.
+\end{definition}
+
+
+\begin{proposition}[Volume of a parallelepiped]
+\label{prop:gram-volume}
+The $k$-dimensional volume of the parallelepiped spanned by
+\[
+  \xi_1,\ldots,\xi_k\in\mathbb{R}^n
+\]
+is
+\[
+  V_k(\xi_1,\ldots,\xi_k)
+  =
+  \sqrt{
+    \det
+    \bigl(
+      \langle\xi_i,\xi_j\rangle
+    \bigr)
+  }.
+\]
+In particular,
+\[
+  \det G\geq0,
+\]
+and
+\[
+  \det G=0
+  \quad\Longleftrightarrow\quad
+  \xi_1,\ldots,\xi_k
+  \text{ are linearly dependent}.
+\]
+\end{proposition}
+
+\begin{proof}
+First suppose that $n=k$.  Let
+\[
+  J
+\]
+be the matrix whose columns are the coordinates of
+\[
+  \xi_1,\ldots,\xi_k
+\]
+in an orthonormal basis.  The oriented volume of the parallelepiped is
+\[
+  \det J,
+\]
+so its ordinary volume is
+\[
+  |\det J|.
+\]
+
+Since
+\[
+  G=J^{\mathsf T}J,
+\]
+we obtain
+\[
+  \det G
+  =
+  \det(J^{\mathsf T}J)
+  =
+  (\det J)^2.
+\]
+Therefore
+\[
+  |\det J|
+  =
+  \sqrt{\det G}.
+\]
+
+If $n>k$, the vectors span a subspace of dimension at most $k$.  Choosing an
+orthonormal basis adapted to this subspace reduces the computation to the
+preceding case.  Since the Gram matrix depends only on the inner products of
+the vectors, the same formula remains valid.
+\end{proof}
+
+
+\begin{observation}[A coordinate-free volume formula]
+\label{obs:gram-coordinate-free}
+The determinant
+\[
+  \det
+  \bigl(
+    \langle\xi_i,\xi_j\rangle
+  \bigr)
+\]
+contains only Euclidean inner products.  Hence the formula
+\[
+  V_k
+  =
+  \sqrt{\det G}
+\]
+does not depend on the Cartesian coordinates used in the ambient space.
+
+This is precisely why the Gram determinant is the natural quantity for
+measuring tangent parallelepipeds on a surface.
+\end{observation}
+
+
+For two vectors $u,v\in\mathbb{R}^3$,
+\[
+  G
+  =
+  \begin{pmatrix}
+    |u|^2 & \langle u,v\rangle\\
+    \langle u,v\rangle & |v|^2
+  \end{pmatrix},
+\]
+so
+\[
+  \det G
+  =
+  |u|^2|v|^2-\langle u,v\rangle^2
+  =
+  |u\times v|^2.
+\]
+Thus
+\[
+  \sqrt{\det G}=|u\times v|.
+\]
+
+The familiar cross-product formula for area is therefore only the
+three-dimensional version of the general Gram formula.
+
+
+\subsection{The Area Element of a Parametrized Surface}
+
+Let
+\[
+  r:D\subset\mathbb{R}^k
+  \longrightarrow
+  S\subset\mathbb{R}^n
+\]
+be a regular smooth parametrization,
+\[
+  r=r(t^1,\ldots,t^k).
+\]
+Write
+\[
+  r_i(t)
+  :=
+  \frac{\partial r}{\partial t^i}(t),
+  \qquad
+  i=1,\ldots,k.
+\]
+
+At a fixed point
+\[
+  t_0=(t_0^1,\ldots,t_0^k),
+\]
+consider a small parameter parallelepiped with side vectors
+\[
+  h_1e_1,\ldots,h_ke_k.
+\]
+Its image is a small curvilinear parallelepiped on $S$.
+
+Differentiability gives
+\[
+  r(t_0+h_ie_i)-r(t_0)
+  =
+  h_i r_i(t_0)+o(h_i).
+\]
+Thus the image is approximated, to first order, by the tangent
+parallelepiped spanned by
+\[
+  h_1r_1(t_0),
+  \ldots,
+  h_kr_k(t_0).
+\]
+
+Its $k$-dimensional volume is
+\[
+  \sqrt{
+    \det
+    \bigl(
+      \langle r_i(t_0),r_j(t_0)\rangle
+    \bigr)
+  }
+  \,
+  h_1\cdots h_k.
+\]
+
+This motivates the following notation.
+
+\begin{definition}[First fundamental coefficients]
+\label{def:surface-metric-coefficients}
+For a regular parametrization
+\[
+  r=r(t^1,\ldots,t^k),
+\]
+define
+\[
+  g_{ij}(t)
+  :=
+  \left\langle
+    \frac{\partial r}{\partial t^i}(t),
+    \frac{\partial r}{\partial t^j}(t)
+  \right\rangle.
+\]
+The matrix
+\[
+  G(t)
+  :=
+  \bigl(g_{ij}(t)\bigr)_{i,j=1}^k
+\]
+is the Gram matrix of the coordinate tangent vectors.
+\end{definition}
+
+
+For a small coordinate box,
+\[
+  \Delta t^1\cdots\Delta t^k,
+\]
+the corresponding surface area is therefore approximately
+
+\[
+  \Delta V_k
+  \approx
+  \sqrt{\det G(t_0)}
+  \,
+  \Delta t^1\cdots\Delta t^k.
+\]
+
+The factor
+\[
+  \sqrt{\det G(t)}
+\]
+measures the local distortion of $k$-dimensional volume produced by the
+parametrization.
+
+
+\begin{definition}[Area of a parametrized surface]
+\label{def:parametrized-surface-area}
+Let
+\[
+  r:D\subset\mathbb{R}^k\to S\subset\mathbb{R}^n
+\]
+be a regular smooth parametrization for which the following integral exists.
+The \emph{$k$-dimensional area} or \emph{$k$-dimensional volume} of $S$ is
+defined by
+\[
+  V_k(S)
+  :=
+  \int_D
+  \sqrt{\det G(t)}
+  \,dt^1\cdots dt^k,
+\]
+where
+\[
+  G(t)
+  =
+  \left(
+    \left\langle
+      \frac{\partial r}{\partial t^i},
+      \frac{\partial r}{\partial t^j}
+    \right\rangle
+  \right)_{i,j=1}^k.
+\]
+\end{definition}
+
+It is convenient to write informally
+\[
+  d\sigma
+  :=
+  \sqrt{\det G(t)}
+  \,dt^1\cdots dt^k.
+\]
+The precise interpretation of $d\sigma$ as a volume element will be developed
+later using differential forms.
+
+
+\begin{observation}[The differential controls area]
+\label{obs:differential-controls-area}
+The entire construction comes from the local linear approximation
+\[
+  r(t_0+h)
+  =
+  r(t_0)+Dr(t_0)h+o(|h|).
+\]
+Thus surface area is another manifestation of the same principle underlying
+differential calculus:
+
+\[
+  \boxed{
+  \text{a smooth map is measured locally by its differential.}
+  }
+\]
+\end{observation}
+
+
+\subsection{Familiar Special Cases}
+
+The general formula contains the standard formulas for length, ordinary
+volume, and surface area as special cases.
+
+
+\subsubsection*{Curves}
+
+If $k=1$, write
+\[
+  r:[a,b]\to\mathbb{R}^n.
+\]
+Then
+\[
+  G(t)
+  =
+  \bigl(
+    \langle r'(t),r'(t)\rangle
+  \bigr),
+\]
+and hence
+\[
+  \sqrt{\det G(t)}
+  =
+  |r'(t)|.
+\]
+Therefore
+\[
+  \boxed{
+  L(S)
+  =
+  \int_a^b|r'(t)|\,dt.
+  }
+\]
+
+Thus the general area formula reproduces the ordinary arc-length formula.
+
+
+\subsubsection*{Full-dimensional domains}
+
+Suppose
+\[
+  k=n,
+\]
+so that
+\[
+  r:D\subset\mathbb{R}^n\to S\subset\mathbb{R}^n
+\]
+is a diffeomorphism.  Let
+\[
+  J=Dr.
+\]
+Then
+\[
+  G=J^{\mathsf T}J,
+\]
+and therefore
+\[
+  \sqrt{\det G}
+  =
+  |\det J|.
+\]
+Consequently
+\[
+  V_n(S)
+  =
+  \int_D|\det Dr(t)|\,dt.
+\]
+By the change-of-variables formula,
+\[
+  V_n(S)
+  =
+  \int_S dx
+  =
+  V(S).
+\]
+
+Thus the new definition also reproduces ordinary Euclidean volume.
+
+
+\subsubsection*{Two-dimensional surfaces in $\mathbb{R}^3$}
+
+Let
+\[
+  r=r(u,v)
+\]
+be a regular surface in $\mathbb{R}^3$.  Introduce the classical notation
+\[
+  E
+  :=
+  \langle r_u,r_u\rangle,
+  \qquad
+  F
+  :=
+  \langle r_u,r_v\rangle,
+  \qquad
+  G
+  :=
+  \langle r_v,r_v\rangle.
+\]
+Then
+\[
+  \det
+  \begin{pmatrix}
+    E&F\\
+    F&G
+  \end{pmatrix}
+  =
+  EG-F^2,
+\]
+so
+\[
+  d\sigma
+  =
+  \sqrt{EG-F^2}\,du\,dv.
+\]
+
+Since
+\[
+  EG-F^2
+  =
+  |r_u\times r_v|^2,
+\]
+we obtain the familiar formula
+\[
+  \boxed{
+  \sigma(S)
+  =
+  \iint_D
+  |r_u\times r_v|
+  \,du\,dv.
+  }
+\]
+
+
+\subsubsection*{Graphs}
+
+Let
+\[
+  S
+  =
+  \{
+    (x,y,f(x,y)):
+    (x,y)\in D
+  \}.
+\]
+The natural parametrization is
+\[
+  r(x,y)
+  =
+  (x,y,f(x,y)).
+\]
+Hence
+\[
+  r_x=(1,0,f_x),
+  \qquad
+  r_y=(0,1,f_y).
+\]
+Therefore
+\[
+  E=1+f_x^2,
+  \qquad
+  F=f_xf_y,
+  \qquad
+  G=1+f_y^2,
+\]
+and
+\[
+  EG-F^2
+  =
+  1+f_x^2+f_y^2.
+\]
+
+Thus
+\[
+  \boxed{
+  \sigma(S)
+  =
+  \iint_D
+  \sqrt{
+    1+f_x^2+f_y^2
+  }
+  \,dx\,dy.
+  }
+\]
+
+
+\begin{corollary}[Area of an implicitly defined surface]
+\label{cor:implicit-surface-area}
+Let
+\[
+  S
+  =
+  \{(x,y,z):F(x,y,z)=0\}
+\]
+be a smooth surface and suppose that a portion $U\subset S$ projects
+one-to-one onto a domain $D$ of the $xy$-plane.  Assume
+\[
+  F_z\neq0
+\]
+on $U$.  Then
+\[
+  \boxed{
+  \sigma(U)
+  =
+  \iint_D
+  \frac{|\nabla F|}{|F_z|}
+  \,dx\,dy.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+By the implicit function theorem,
+\[
+  z=f(x,y)
+\]
+locally on $U$.  Differentiating
+\[
+  F(x,y,f(x,y))=0
+\]
+gives
+\[
+  f_x=-\frac{F_x}{F_z},
+  \qquad
+  f_y=-\frac{F_y}{F_z}.
+\]
+Hence
+\[
+  1+f_x^2+f_y^2
+  =
+  \frac{
+    F_x^2+F_y^2+F_z^2
+  }{
+    F_z^2
+  }
+  =
+  \frac{|\nabla F|^2}{|F_z|^2}.
+\]
+Applying the graph formula yields
+\[
+  \sigma(U)
+  =
+  \iint_D
+  \frac{|\nabla F|}{|F_z|}
+  \,dx\,dy.
+\]
+\end{proof}
+
+
+\subsection{Independence of Parametrization}
+
+The formula in \cref{def:parametrized-surface-area} was written using a
+particular coordinate system.  Since area is a geometric quantity, we must
+verify that changing the surface coordinates does not change its value.
+
+Suppose
+\[
+  r:D\to S
+\]
+is one parametrization and
+\[
+  \widetilde r:\widetilde D\to S
+\]
+is another, related by a diffeomorphism
+\[
+  \psi:\widetilde D\to D,
+  \qquad
+  t=\psi(\widetilde t),
+\]
+so that
+\[
+  \widetilde r
+  =
+  r\circ\psi.
+\]
+
+\begin{theorem}[Invariance of surface area under reparametrization]
+\label{thm:surface-area-reparametrization}
+With the notation above,
+\[
+  \int_D
+  \sqrt{\det G(t)}
+  \,dt
+  =
+  \int_{\widetilde D}
+  \sqrt{\det\widetilde G(\widetilde t)}
+  \,d\widetilde t.
+\]
+Hence the area of a smooth surface is independent of the regular
+parametrization used to compute it.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  J(\widetilde t)
+  :=
+  D\psi(\widetilde t).
+\]
+By the chain rule,
+\[
+  D\widetilde r
+  =
+  Dr\,J.
+\]
+Therefore the corresponding Gram matrices satisfy
+\[
+  \widetilde G
+  =
+  (D\widetilde r)^{\mathsf T}
+  D\widetilde r
+  =
+  J^{\mathsf T}
+  (Dr)^{\mathsf T}
+  Dr
+  J,
+\]
+that is,
+\[
+  \boxed{
+  \widetilde G
+  =
+  J^{\mathsf T}GJ.
+  }
+\]
+Taking determinants gives
+\[
+  \det\widetilde G
+  =
+  (\det J)^2\det G.
+\]
+Consequently
+\[
+  \sqrt{\det\widetilde G}
+  =
+  \sqrt{\det G}\,|\det J|.
+\]
+
+The change-of-variables formula now yields
+\[
+  \begin{aligned}
+  \int_D
+  \sqrt{\det G(t)}
+  \,dt
+  &=
+  \int_{\widetilde D}
+  \sqrt{
+    \det G(\psi(\widetilde t))
+  }
+  |\det J(\widetilde t)|
+  \,d\widetilde t
+  \\
+  &=
+  \int_{\widetilde D}
+  \sqrt{
+    \det\widetilde G(\widetilde t)
+  }
+  \,d\widetilde t.
+  \end{aligned}
+\]
+\end{proof}
+
+
+\begin{observation}[Why orientation does not enter]
+\label{obs:surface-area-no-orientation}
+A change of orientation changes the sign of
+\[
+  \det J,
+\]
+but the area formula contains
+\[
+  |\det J|.
+\]
+Thus surface area is independent of orientation.
+
+This contrasts with the integrals of differential forms developed later,
+where orientation will affect the sign.
+\end{observation}
+
+
+\subsection{Additivity and Piecewise-Smooth Surfaces}
+
+Suppose a parametrized surface $S$ is decomposed into finitely many pieces
+\[
+  S=S_1\cup\cdots\cup S_m
+\]
+whose interiors do not overlap.  The parameter domain is correspondingly
+partitioned into domains
+\[
+  D=D_1\cup\cdots\cup D_m.
+\]
+By additivity of the multiple integral,
+\[
+  V_k(S)
+  =
+  \sum_{\alpha=1}^m
+  V_k(S_\alpha).
+\]
+
+This property allows the definition to be extended to surfaces that cannot be
+covered by one chart.
+
+
+\begin{definition}[Area of a piecewise-smooth surface]
+\label{def:piecewise-smooth-surface-area}
+Let $S$ be a $k$-dimensional piecewise-smooth surface.  Suppose that, after
+removing lower-dimensional pieces, it decomposes into smooth parametrized
+pieces
+\[
+  S_1,S_2,\ldots.
+\]
+We define
+\[
+  V_k(S)
+  :=
+  \sum_\alpha V_k(S_\alpha),
+\]
+provided the sum is well defined.
+\end{definition}
+
+
+\begin{proposition}[Independence of the decomposition]
+\label{prop:area-independent-decomposition}
+The quantity in
+\cref{def:piecewise-smooth-surface-area}
+is independent of the chosen decomposition into smooth parametrized pieces.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  \{S_\alpha\}
+  \qquad\text{and}\qquad
+  \{\widetilde S_\beta\}
+\]
+be two such decompositions.
+
+Their intersections
+\[
+  S_\alpha\cap\widetilde S_\beta
+\]
+form a common refinement, apart from lower-dimensional boundary pieces.
+By additivity of the integral,
+\[
+  V_k(S_\alpha)
+  =
+  \sum_\beta
+  V_k(S_\alpha\cap\widetilde S_\beta),
+\]
+and similarly
+\[
+  V_k(\widetilde S_\beta)
+  =
+  \sum_\alpha
+  V_k(S_\alpha\cap\widetilde S_\beta).
+\]
+Summing gives the same total area for both decompositions.
+\end{proof}
+
+
+\begin{remark}[Improper surface area]
+If a parameter domain is not compact or has singular boundary behavior, one may
+exhaust it by an increasing family
+\[
+  D_1\subset D_2\subset\cdots\subset D
+\]
+of regular domains and interpret
+\[
+  V_k(S)
+  =
+  \lim_{j\to\infty}
+  \int_{D_j}
+  \sqrt{\det G}\,dt
+\]
+as an improper integral, whenever the limit exists.
+\end{remark}
+
+
+\subsection{Sets of Surface Measure Zero}
+
+Lower-dimensional coordinate seams frequently prevent a compact surface from
+being represented by a single global chart.  Such sets have no effect on area.
+
+\begin{definition}[Set of surface measure zero]
+\label{def:surface-measure-zero}
+Let $E$ be a subset of a $k$-dimensional piecewise-smooth surface $S$.
+We say that $E$ has \emph{$k$-dimensional surface measure zero} if, for every
+$\varepsilon>0$, there exists a finite or countable family of surface pieces
+\[
+  S_1,S_2,\ldots\subset S
+\]
+such that
+\[
+  E\subseteq\bigcup_\alpha S_\alpha
+\]
+and
+\[
+  \sum_\alpha V_k(S_\alpha)<\varepsilon.
+\]
+\end{definition}
+
+
+Under a regular local chart
+\[
+  r:D\to S,
+\]
+sets of $k$-dimensional measure zero in $D\subset\mathbb{R}^k$ correspond to
+sets of surface measure zero in $S$.
+
+In particular, sufficiently regular subsets of dimension at most $k-1$ have
+$k$-dimensional surface measure zero.
+
+
+\begin{corollary}[Removing a null set does not change area]
+\label{cor:remove-surface-null-set}
+If
+\[
+  E\subset S
+\]
+has $k$-dimensional surface measure zero, then
+\[
+  V_k(S\setminus E)=V_k(S).
+\]
+\end{corollary}
+
+
+\begin{observation}[The coordinate-seam principle]
+\label{obs:coordinate-seam-principle}
+A compact surface may fail to admit one global chart only because certain
+lower-dimensional coordinate seams must be removed.
+
+If those seams have surface measure zero, we may compute
+\[
+  V_k(S)
+  =
+  V_k(S\setminus E)
+\]
+using one convenient parametrization of $S\setminus E$.
+
+This simple device will be used repeatedly in surface integration.
+\end{observation}
+
+
+\begin{example}[Circumference from one chart]
+\label{ex:circle-area-one-chart}
+Let
+\[
+  S
+  =
+  \{(x,y):x^2+y^2=R^2\}.
+\]
+Remove the point
+\[
+  E=\{(R,0)\}.
+\]
+The remaining curve is parametrized by
+\[
+  r(t)
+  =
+  (R\cos t,R\sin t),
+  \qquad
+  0<t<2\pi.
+\]
+Since a single point has one-dimensional measure zero on the curve,
+\[
+  V_1(S)
+  =
+  V_1(S\setminus E).
+\]
+Moreover,
+\[
+  |r'(t)|=R,
+\]
+and hence
+\[
+  V_1(S)
+  =
+  \int_0^{2\pi}R\,dt
+  =
+  2\pi R.
+\]
+\end{example}
+
+
+\subsection{Standard Surface-Area Computations}
+
+\begin{example}[Sphere]
+\label{ex:sphere-area}
+Let
+\[
+  S_R^2
+  =
+  \{(x,y,z)\in\mathbb{R}^3:x^2+y^2+z^2=R^2\}.
+\]
+Away from one meridian and the two poles, use
+\[
+  r(\theta,\varphi)
+  =
+  \bigl(
+    R\sin\theta\cos\varphi,\,
+    R\sin\theta\sin\varphi,\,
+    R\cos\theta
+  \bigr),
+\]
+where
+\[
+  0<\theta<\pi,
+  \qquad
+  0<\varphi<2\pi.
+\]
+The deleted set has surface measure zero.
+
+We compute
+\[
+  |r_\theta|=R,
+  \qquad
+  |r_\varphi|=R\sin\theta,
+  \qquad
+  \langle r_\theta,r_\varphi\rangle=0.
+\]
+Hence
+\[
+  \sqrt{\det G}
+  =
+  R^2\sin\theta.
+\]
+Therefore
+\[
+  \begin{aligned}
+  \sigma(S_R^2)
+  &=
+  \int_0^{2\pi}
+  \int_0^\pi
+  R^2\sin\theta
+  \,d\theta\,d\varphi
+  \\
+  &=
+  4\pi R^2.
+  \end{aligned}
+\]
+\end{example}
+
+
+\begin{example}[Spherical rectangle]
+\label{ex:spherical-rectangle}
+On the sphere of radius $R$, consider the region
+\[
+  \theta_1\leq\theta\leq\theta_2,
+  \qquad
+  \varphi_1\leq\varphi\leq\varphi_2.
+\]
+Using
+\[
+  d\sigma
+  =
+  R^2\sin\theta\,d\theta\,d\varphi,
+\]
+its area is
+\[
+  \boxed{
+  \sigma
+  =
+  R^2
+  (\varphi_2-\varphi_1)
+  (\cos\theta_1-\cos\theta_2).
+  }
+\]
+\end{example}
+
+
+\begin{proposition}[Area of a surface of revolution]
+\label{prop:surface-revolution-area}
+Let
+\[
+  s\longmapsto
+  \bigl(r(s),z(s)\bigr),
+  \qquad
+  s_1\leq s\leq s_2,
+\]
+be a smooth plane curve parametrized by arc length, with
+\[
+  r(s)\geq0.
+\]
+Rotate it about the $z$-axis.  Then the resulting surface has area
+\[
+  \boxed{
+  \sigma
+  =
+  2\pi
+  \int_{s_1}^{s_2}
+  r(s)\,ds.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+A parametrization is
+\[
+  R(s,\varphi)
+  =
+  \bigl(
+    r(s)\cos\varphi,\,
+    r(s)\sin\varphi,\,
+    z(s)
+  \bigr).
+\]
+Since $s$ is arc length,
+\[
+  r'(s)^2+z'(s)^2=1.
+\]
+Furthermore,
+\[
+  |R_s|=1,
+  \qquad
+  |R_\varphi|=r(s),
+  \qquad
+  \langle R_s,R_\varphi\rangle=0.
+\]
+Hence
+\[
+  \sqrt{\det G}=r(s),
+\]
+and therefore
+\[
+  \sigma
+  =
+  \int_{s_1}^{s_2}
+  \int_0^{2\pi}
+  r(s)
+  \,d\varphi\,ds
+  =
+  2\pi
+  \int_{s_1}^{s_2}r(s)\,ds.
+\]
+\end{proof}
+
+
+\begin{corollary}[Graph revolved about the $x$-axis]
+\label{cor:graph-revolution-x-axis}
+Let
+\[
+  y=f(x)\geq0,
+  \qquad
+  a\leq x\leq b.
+\]
+Rotating its graph about the $x$-axis gives
+\[
+  \boxed{
+  \sigma
+  =
+  2\pi
+  \int_a^b
+  f(x)
+  \sqrt{1+f'(x)^2}
+  \,dx.
+  }
+\]
+\end{corollary}
+
+
+\begin{example}[Area of a torus]
+\label{ex:torus-area}
+Consider the torus
+\[
+  r(\varphi,\psi)
+  =
+  \bigl(
+    (b+a\cos\psi)\cos\varphi,\,
+    (b+a\cos\psi)\sin\varphi,\,
+    a\sin\psi
+  \bigr),
+  \qquad
+  b>a>0.
+\]
+Delete one meridian and one parallel.  The remaining surface is parametrized
+one-to-one by
+\[
+  0<\varphi<2\pi,
+  \qquad
+  0<\psi<2\pi,
+\]
+and the deleted curves have surface measure zero.
+
+As computed earlier,
+\[
+  r_\varphi\perp r_\psi,
+\]
+with
+\[
+  |r_\varphi|
+  =
+  b+a\cos\psi,
+  \qquad
+  |r_\psi|
+  =
+  a.
+\]
+Hence
+\[
+  \sqrt{\det G}
+  =
+  a(b+a\cos\psi).
+\]
+Therefore
+\[
+  \begin{aligned}
+  \sigma(T^2)
+  &=
+  \int_0^{2\pi}
+  \int_0^{2\pi}
+  a(b+a\cos\psi)
+  \,d\psi\,d\varphi
+  \\
+  &=
+  4\pi^2ab.
+  \end{aligned}
+\]
+
+Thus
+\[
+  \boxed{
+  \sigma(T^2)
+  =
+  (2\pi a)(2\pi b).
+  }
+\]
+The formula may be read geometrically as
+\[
+  \text{meridian length}
+  \times
+  \text{distance traveled by its center}.
+\]
+\end{example}
+
+
+\subsection{Why Polyhedral Approximation Requires Care}
+
+For curves, length can be defined as the limit of lengths of sufficiently fine
+inscribed polygonal lines.  It is tempting to imitate this construction for
+surfaces by approximating them with inscribed polyhedra.
+
+In dimension two this procedure is not valid without additional geometric
+control.
+
+The classical example is due to Schwarz.
+
+
+\begin{remark}[The Schwarz lantern]
+\label{rem:schwarz-lantern}
+Consider the lateral surface of a circular cylinder of radius $R$ and height
+$H$.  Divide the height into $m$ equal parts and each horizontal circle into
+$n$ equal arcs.  Alternate successive layers by half an angular step and join
+the resulting vertices by triangles.
+
+The resulting inscribed polyhedral surface becomes arbitrarily fine as
+\[
+  m,n\to\infty.
+\]
+Nevertheless its area need not converge to
+\[
+  2\pi RH.
+\]
+
+Thus
+
+\[
+  \boxed{
+  \text{small faces alone do not guarantee convergence of surface area.}
+  }
+\]
+
+The reason is that a triangulation may oscillate increasingly rapidly in
+directions almost normal to the surface.  Surface area is sensitive to these
+angular distortions even when every face has very small diameter.
+\end{remark}
+
+
+\subsection*{Selected Problems}
+
+Most routine formulas in the original exercise set have already been absorbed
+into the main text: the graph formula, the implicit-surface formula, spherical
+coordinates, surfaces of revolution, and the torus.  We retain two problems
+that illuminate the structure of the theory rather than merely adding another
+integral computation.
+
+
+\begin{exercise}[A tubular surface]
+\label{ex:tubular-surface-area}
+Let $\gamma$ be a smooth simple closed plane curve of length $L$, and suppose
+a circle of radius $a>0$ is transported with its center along $\gamma$, always
+remaining in the plane normal to the curve.  Assume $a$ is sufficiently small
+that the resulting tube has no self-intersections.
+
+Show that the area of its boundary surface is
+\[
+  \boxed{
+  \sigma=2\pi aL.
+  }
+\]
+Use this result to recover the area
+\[
+  4\pi^2ab
+\]
+of a torus whose minor and major radii are $a$ and $b$, respectively.
+\end{exercise}
+
+\begin{solution}
+Parametrize the center curve by arc length:
+\[
+  \gamma=\gamma(s),
+  \qquad
+  0\leq s\leq L.
+\]
+Let
+\[
+  T(s)=\gamma'(s)
+\]
+be its unit tangent and let $N(s)$ be the unit normal in the plane of the
+curve.  Let $e_3$ be the fixed unit vector perpendicular to that plane.
+
+A parametrization of the tube is
+\[
+  X(s,\theta)
+  =
+  \gamma(s)
+  +
+  a\cos\theta\,N(s)
+  +
+  a\sin\theta\,e_3.
+\]
+For a plane curve,
+\[
+  N'(s)=-\kappa(s)T(s),
+\]
+so
+\[
+  X_s
+  =
+  \bigl(
+    1-a\kappa(s)\cos\theta
+  \bigr)T(s),
+\]
+whereas
+\[
+  X_\theta
+  =
+  -a\sin\theta\,N(s)
+  +
+  a\cos\theta\,e_3.
+\]
+The two vectors are orthogonal and
+\[
+  |X_\theta|=a.
+\]
+For a sufficiently thin tube,
+\[
+  1-a\kappa(s)\cos\theta>0,
+\]
+hence
+\[
+  |X_s\times X_\theta|
+  =
+  a
+  \bigl(
+    1-a\kappa(s)\cos\theta
+  \bigr).
+\]
+Therefore
+\[
+  \begin{aligned}
+  \sigma
+  &=
+  \int_0^L
+  \int_0^{2\pi}
+  a
+  \bigl(
+    1-a\kappa(s)\cos\theta
+  \bigr)
+  \,d\theta\,ds
+  \\
+  &=
+  \int_0^L2\pi a\,ds
+  \\
+  &=
+  2\pi aL.
+  \end{aligned}
+\]
+
+For a torus, the center curve is a circle of radius $b$, so
+\[
+  L=2\pi b.
+\]
+Thus
+\[
+  \sigma
+  =
+  2\pi a(2\pi b)
+  =
+  4\pi^2ab.
+\]
+\end{solution}
+
+
+\begin{problem}[The Schwarz lantern]
+\label{prob:schwarz-lantern}
+Consider a cylinder of radius $R$ and height $H$.  Divide its height into
+$m$ equal parts and each horizontal circle into $n$ equal arcs.  On successive
+levels rotate the division points through an angle $\pi/n$, and triangulate the
+lateral surface by joining neighboring vertices.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that the polyhedral surface consists of $2mn$ congruent
+  triangles.
+
+  \item Show that its total area is
+  \[
+    A_{m,n}
+    =
+    2nR\sin\frac{\pi}{n}
+    \sqrt{
+      H^2
+      +
+      m^2R^2
+      \left(
+        1-\cos\frac{\pi}{n}
+      \right)^2
+    }.
+  \]
+
+  \item Prove that if
+  \[
+    \frac{m}{n^2}\to0,
+  \]
+  then
+  \[
+    A_{m,n}\to2\pi RH.
+  \]
+
+  \item Show that if
+  \[
+    \frac{m}{n^2}\to+\infty,
+  \]
+  then
+  \[
+    A_{m,n}\to+\infty,
+  \]
+  even though the diameters of all triangles tend to zero.
+
+  \item Explain why this example prevents one from defining surface area merely
+  as the limit of areas of arbitrary inscribed polyhedral approximations whose
+  mesh tends to zero.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+A triangle has base equal to the chord
+\[
+  2R\sin\frac{\pi}{n}.
+\]
+Because the vertices of the next horizontal level are shifted by half an arc,
+the horizontal distance from the midpoint of this chord to the corresponding
+upper vertex is
+\[
+  R
+  \left(
+    1-\cos\frac{\pi}{n}
+  \right).
+\]
+The vertical separation of adjacent levels is
+\[
+  \frac{H}{m}.
+\]
+Hence the altitude of each triangle relative to its base is
+\[
+  \sqrt{
+    \frac{H^2}{m^2}
+    +
+    R^2
+    \left(
+      1-\cos\frac{\pi}{n}
+    \right)^2
+  }.
+\]
+Its area is therefore
+\[
+  R\sin\frac{\pi}{n}
+  \sqrt{
+    \frac{H^2}{m^2}
+    +
+    R^2
+    \left(
+      1-\cos\frac{\pi}{n}
+    \right)^2
+  }.
+\]
+
+There are $2n$ triangles in each of the $m$ horizontal strips, so
+\[
+  A_{m,n}
+  =
+  2mnR\sin\frac{\pi}{n}
+  \sqrt{
+    \frac{H^2}{m^2}
+    +
+    R^2
+    \left(
+      1-\cos\frac{\pi}{n}
+    \right)^2
+  },
+\]
+which simplifies to the stated formula.
+
+As $n\to\infty$,
+\[
+  \sin\frac{\pi}{n}
+  \sim
+  \frac{\pi}{n},
+\]
+and
+\[
+  1-\cos\frac{\pi}{n}
+  \sim
+  \frac{\pi^2}{2n^2}.
+\]
+Thus
+\[
+  A_{m,n}
+  \sim
+  2\pi R
+  \sqrt{
+    H^2
+    +
+    \frac{\pi^4R^2}{4}
+    \left(
+      \frac{m}{n^2}
+    \right)^2
+  }.
+\]
+
+If
+\[
+  \frac{m}{n^2}\to0,
+\]
+then
+\[
+  A_{m,n}\to2\pi RH,
+\]
+the actual lateral area of the cylinder.
+
+If instead
+\[
+  \frac{m}{n^2}\to+\infty,
+\]
+the expression under the square root tends to infinity, and hence
+\[
+  A_{m,n}\to+\infty.
+\]
+
+Therefore control of the mesh size alone does not control the surface area.
+A successful polyhedral approximation must also control the directions of the
+approximating faces relative to the tangent planes of the limiting surface.
+\end{solution}
+
+\section{Elementary Facts About Differential Forms}
+\label{sec:differential-forms}
+
+The preceding sections introduced the geometric objects on which integration
+will eventually take place: smooth surfaces, their orientations, their
+boundaries, and their area elements.  We now introduce the algebraic language
+that will make integration over such objects natural and invariant under changes
+of coordinates.
+
+The central idea is simple.  Ordinary differentials such as
+\[
+  df
+\]
+are linear functions of tangent vectors.  Differential forms generalize this
+idea by allowing several tangent vectors at once, but with an essential
+additional requirement: the dependence on these vectors is alternating.
+
+This alternating structure is precisely what produces determinants, Jacobians,
+oriented areas, oriented volumes, work, flux, and eventually the general
+Stokes formula.
+
+In this section we emphasize the computational and structural properties of
+differential forms.  A more abstract construction of the exterior algebra is
+not needed for the present development.
+
+
+\subsection{Differential Forms: Definition and Examples}
+\label{subsec:differential-forms-definition}
+
+
+\subsubsection*{Alternating multilinear forms}
+
+Let $X$ be a real vector space.
+
+\begin{definition}[Alternating multilinear form]
+\label{def:alternating-multilinear-form}
+A $k$-linear mapping
+\[
+  L:X^k\to\mathbb{R}
+\]
+is called an \emph{alternating} or \emph{skew-symmetric $k$-form} if
+interchanging any two arguments changes its sign:
+\[
+  L(\xi_1,\ldots,\xi_i,\ldots,\xi_j,\ldots,\xi_k)
+  =
+  -
+  L(\xi_1,\ldots,\xi_j,\ldots,\xi_i,\ldots,\xi_k).
+\]
+The integer $k$ is called the \emph{degree} of the form.
+\end{definition}
+
+
+\begin{proposition}[Vanishing on dependent directions]
+\label{prop:alternating-form-dependent}
+Let $L$ be an alternating $k$-form.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If two arguments coincide, then
+  \[
+    L(\xi_1,\ldots,\xi_i,\ldots,\xi_i,\ldots,\xi_k)=0.
+  \]
+
+  \item More generally, if
+  \[
+    \xi_1,\ldots,\xi_k
+  \]
+  are linearly dependent, then
+  \[
+    L(\xi_1,\ldots,\xi_k)=0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If two arguments coincide, interchanging them leaves the ordered list unchanged
+but changes the value of the form by a factor $-1$.  Hence
+\[
+  L=-L,
+\]
+so the value must be zero.
+
+For the second assertion, suppose for example that
+\[
+  \xi_k
+  =
+  a_1\xi_1+\cdots+a_{k-1}\xi_{k-1}.
+\]
+By multilinearity,
+\[
+  L(\xi_1,\ldots,\xi_k)
+  =
+  \sum_{j=1}^{k-1}
+  a_j
+  L(\xi_1,\ldots,\xi_{k-1},\xi_j).
+\]
+Every term on the right contains a repeated argument and therefore vanishes.
+\end{proof}
+
+
+\begin{example}[Oriented volume]
+\label{ex:oriented-volume-form}
+For
+\[
+  \xi_1,\ldots,\xi_k\in\mathbb{R}^k,
+\]
+the determinant
+\[
+  L(\xi_1,\ldots,\xi_k)
+  :=
+  \det
+  \begin{pmatrix}
+    \xi_1^1 & \cdots & \xi_1^k\\
+    \vdots & \ddots & \vdots\\
+    \xi_k^1 & \cdots & \xi_k^k
+  \end{pmatrix}
+\]
+is an alternating $k$-linear form.
+
+Its value is the oriented volume of the parallelepiped spanned by the vectors.
+The absolute value gives ordinary Euclidean volume.
+\end{example}
+
+
+The cross product in $\mathbb{R}^3$ is another familiar alternating bilinear
+construction, although it is vector-valued rather than real-valued.  Differential
+forms will concern real-valued alternating forms.
+
+
+\subsubsection*{The exterior product}
+
+The fundamental multiplication operation on alternating forms is the
+\emph{exterior product}, denoted by
+\[
+  \wedge.
+\]
+
+If $\alpha$ is a $p$-form and $\beta$ a $q$-form, then
+\[
+  \alpha\wedge\beta
+\]
+is a $(p+q)$-form.
+
+For the present purposes, the exterior product is characterized by the following
+rules.
+
+\begin{proposition}[Algebraic rules for the exterior product]
+\label{prop:wedge-product-rules}
+Let $\alpha,\beta,\gamma$ be alternating forms of appropriate degrees.  Then
+\[
+  (\alpha\wedge\beta)\wedge\gamma
+  =
+  \alpha\wedge(\beta\wedge\gamma),
+\]
+\[
+  (\alpha+\beta)\wedge\gamma
+  =
+  \alpha\wedge\gamma+\beta\wedge\gamma,
+\]
+and, if
+\[
+  \deg\alpha=p,
+  \qquad
+  \deg\beta=q,
+\]
+then
+\[
+  \boxed{
+  \alpha\wedge\beta
+  =
+  (-1)^{pq}\beta\wedge\alpha.
+  }
+\]
+\end{proposition}
+
+
+For $1$-forms $\alpha$ and $\beta$ this becomes
+\[
+  \alpha\wedge\beta
+  =
+  -\beta\wedge\alpha.
+\]
+In particular,
+\[
+  \boxed{
+  \alpha\wedge\alpha=0.
+  }
+\]
+
+
+\begin{observation}[Degree bookkeeping]
+\label{obs:wedge-degree-bookkeeping}
+Exterior multiplication adds degrees:
+\[
+  \deg(\alpha\wedge\beta)
+  =
+  \deg\alpha+\deg\beta.
+\]
+Thus
+\[
+  1\text{-form}\wedge1\text{-form}
+  =
+  2\text{-form},
+\]
+while
+\[
+  1\text{-form}\wedge2\text{-form}
+  =
+  3\text{-form}.
+\]
+
+This simple rule will prevent many formal errors in computations.
+\end{observation}
+
+
+For exterior products of $1$-forms there is an especially useful determinant
+formula.
+
+\begin{proposition}[Determinant formula for exterior products]
+\label{prop:wedge-determinant}
+Let
+\[
+  L_1,\ldots,L_k
+\]
+be linear $1$-forms on a vector space $X$.  Then
+\[
+  (L_1\wedge\cdots\wedge L_k)
+  (\xi_1,\ldots,\xi_k)
+  =
+  \det
+  \bigl(
+    L_j(\xi_i)
+  \bigr)_{i,j=1}^k.
+\]
+\end{proposition}
+
+
+This formula makes the geometric meaning of the exterior product transparent:
+it measures the oriented $k$-dimensional content detected by the forms
+$L_1,\ldots,L_k$.
+
+
+\subsubsection*{Coordinate differentials}
+
+Let
+\[
+  x=(x^1,\ldots,x^n)
+\]
+be Cartesian coordinates on $\mathbb{R}^n$.  The coordinate projection
+\[
+  x^i:\mathbb{R}^n\to\mathbb{R}
+\]
+has differential
+\[
+  dx^i.
+\]
+For
+\[
+  \xi=(\xi^1,\ldots,\xi^n)\in T_x\mathbb{R}^n,
+\]
+we have
+\[
+  \boxed{
+  dx^i(\xi)=\xi^i.
+  }
+\]
+
+Consequently,
+\[
+  \begin{aligned}
+  &(dx^{i_1}\wedge\cdots\wedge dx^{i_k})
+  (\xi_1,\ldots,\xi_k)
+  \\
+  &\qquad=
+  \det
+  \begin{pmatrix}
+    \xi_1^{i_1} & \cdots & \xi_1^{i_k}\\
+    \vdots & \ddots & \vdots\\
+    \xi_k^{i_1} & \cdots & \xi_k^{i_k}
+  \end{pmatrix}.
+  \end{aligned}
+\]
+
+In particular,
+\[
+  dx^i\wedge dx^i=0,
+\]
+and
+\[
+  dx^i\wedge dx^j
+  =
+  -dx^j\wedge dx^i.
+\]
+
+
+\begin{example}[Differentials of several functions]
+\label{ex:wedge-differentials-functions}
+Let
+\[
+  f^1,\ldots,f^k:D\subset\mathbb{R}^n\to\mathbb{R}
+\]
+be differentiable.  Then
+\[
+  df^1\wedge\cdots\wedge df^k
+\]
+is a $k$-form, and
+\[
+  \begin{aligned}
+  &(df^1\wedge\cdots\wedge df^k)
+  (\xi_1,\ldots,\xi_k)
+  \\
+  &\qquad=
+  \det
+  \begin{pmatrix}
+    df^1(\xi_1)&\cdots&df^k(\xi_1)\\
+    \vdots&\ddots&\vdots\\
+    df^1(\xi_k)&\cdots&df^k(\xi_k)
+  \end{pmatrix}.
+  \end{aligned}
+\]
+\end{example}
+
+
+We are now ready to pass from a single alternating form at one point to a field
+of such forms.
+
+
+\begin{definition}[Differential $p$-form]
+\label{def:differential-p-form}
+Let
+\[
+  D\subset\mathbb{R}^n
+\]
+be a domain.  A \emph{differential $p$-form} $\omega$ on $D$ assigns to every
+point $x\in D$ an alternating $p$-linear form
+\[
+  \omega_x:
+  (T_xD)^p
+  \to
+  \mathbb{R}.
+\]
+The integer $p$ is called the degree of $\omega$.
+\end{definition}
+
+
+Thus a differential form is not merely one alternating form: it is a field of
+alternating forms, one on each tangent space.
+
+The modern notation
+\[
+  \omega_x\in\Lambda^p(T_xD)^*
+\]
+is often used for this statement.
+
+
+\begin{example}[The differential of a function]
+\label{ex:function-differential-form}
+If
+\[
+  f\in C^1(D),
+\]
+then
+\[
+  df_x:T_xD\to\mathbb{R}
+\]
+is a $1$-form:
+\[
+  df_x(\xi)
+  =
+  D_\xi f(x).
+\]
+In Cartesian coordinates,
+\[
+  \boxed{
+  df
+  =
+  \sum_{i=1}^n
+  \frac{\partial f}{\partial x^i}
+  dx^i.
+  }
+\]
+\end{example}
+
+
+\subsubsection*{Work forms}
+
+Let
+\[
+  F:D\to\mathbb{R}^n
+\]
+be a vector field in Euclidean space.
+
+\begin{definition}[Work form]
+\label{def:work-form}
+The $1$-form associated with $F$ is defined by
+\[
+  \omega_F^1(x)(\xi)
+  :=
+  \langle F(x),\xi\rangle.
+\]
+It is called the \emph{work form} of the field $F$.
+\end{definition}
+
+
+If
+\[
+  F=(F^1,\ldots,F^n)
+\]
+in Cartesian coordinates, then
+\[
+  \boxed{
+  \omega_F^1
+  =
+  \sum_{i=1}^n
+  F^i\,dx^i.
+  }
+\]
+
+Indeed,
+\[
+  \omega_F^1(\xi)
+  =
+  \sum_{i=1}^nF^i\xi^i
+  =
+  \sum_{i=1}^nF^i dx^i(\xi).
+\]
+
+If
+\[
+  F=\nabla f,
+\]
+then
+\[
+  \omega_F^1=df.
+\]
+Thus gradients are naturally connected with exact $1$-forms.
+
+
+\subsubsection*{Flux forms}
+
+An oriented Euclidean structure also converts a vector field into an
+$(n-1)$-form.
+
+\begin{definition}[Flux form]
+\label{def:flux-form}
+Let
+\[
+  V:D\to\mathbb{R}^n
+\]
+be a vector field.  Its \emph{flux form} is the $(n-1)$-form
+\[
+  \omega_V^{n-1}(x)
+  (\xi_1,\ldots,\xi_{n-1})
+\]
+equal to the oriented $n$-dimensional volume of the parallelepiped spanned by
+\[
+  V(x),\xi_1,\ldots,\xi_{n-1}.
+\]
+\end{definition}
+
+
+In Cartesian coordinates,
+\[
+  \boxed{
+  \omega_V^{n-1}
+  =
+  \sum_{i=1}^n
+  (-1)^{i+1}
+  V^i
+  \,
+  dx^1\wedge\cdots
+  \wedge\widehat{dx^i}
+  \wedge\cdots\wedge dx^n,
+  }
+\]
+where the hat indicates that the corresponding differential is omitted.
+
+For $n=3$,
+\[
+  V=(P,Q,R)
+\]
+gives
+\[
+  \boxed{
+  \omega_V^2
+  =
+  P\,dy\wedge dz
+  +
+  Q\,dz\wedge dx
+  +
+  R\,dx\wedge dy.
+  }
+\]
+
+
+\begin{observation}[Work and flux are geometric forms]
+\label{obs:work-flux-geometric}
+The work form evaluates a vector field on an infinitesimal displacement:
+\[
+  \omega_F^1(\xi)=\langle F,\xi\rangle.
+\]
+The flux form evaluates a vector field on an infinitesimal oriented
+$(n-1)$-dimensional surface element.
+
+These two objects will become the natural integrands of line and surface
+integrals.
+\end{observation}
+
+
+
+\subsection{Coordinate Expression of a Differential Form}
+\label{subsec:coordinate-expression-differential-form}
+
+We now derive the standard coordinate representation of an arbitrary
+differential form.
+
+Let
+\[
+  e_1,\ldots,e_n
+\]
+be a basis of $\mathbb{R}^n$, and let
+\[
+  \pi^1,\ldots,\pi^n
+\]
+be the corresponding coordinate $1$-forms:
+\[
+  \pi^i(e_j)=\delta^i_j.
+\]
+
+For an alternating $k$-form $L$, the values
+\[
+  L(e_{i_1},\ldots,e_{i_k})
+\]
+with
+\[
+  1\leq i_1<\cdots<i_k\leq n
+\]
+determine the form completely.
+
+
+\begin{theorem}[Coordinate representation of an alternating form]
+\label{thm:coordinate-alternating-form}
+Every alternating $k$-form $L$ on $\mathbb{R}^n$ has a unique representation
+\[
+  \boxed{
+  L
+  =
+  \sum_{1\leq i_1<\cdots<i_k\leq n}
+  a_{i_1\cdots i_k}
+  \,
+  \pi^{i_1}\wedge\cdots\wedge\pi^{i_k},
+  }
+\]
+where
+\[
+  a_{i_1\cdots i_k}
+  =
+  L(e_{i_1},\ldots,e_{i_k}).
+\]
+\end{theorem}
+
+\begin{proof}
+For vectors
+\[
+  \xi_j
+  =
+  \sum_{i=1}^n\xi_j^i e_i,
+\]
+multilinearity gives
+\[
+  L(\xi_1,\ldots,\xi_k)
+  =
+  \sum
+  L(e_{i_1},\ldots,e_{i_k})
+  \xi_1^{i_1}\cdots\xi_k^{i_k}.
+\]
+Alternation allows all terms to be grouped according to strictly increasing
+index sets
+\[
+  i_1<\cdots<i_k.
+\]
+For each such set, the alternating sum is exactly the determinant
+\[
+  (\pi^{i_1}\wedge\cdots\wedge\pi^{i_k})
+  (\xi_1,\ldots,\xi_k).
+\]
+This gives the required representation.
+
+Uniqueness follows by evaluating the expression on
+\[
+  e_{i_1},\ldots,e_{i_k}.
+\]
+\end{proof}
+
+
+Applying this pointwise gives the coordinate representation of differential
+forms.
+
+\begin{theorem}[Coordinate expression of a differential $p$-form]
+\label{thm:coordinate-differential-p-form}
+Let
+\[
+  \omega
+\]
+be a differential $p$-form on
+\[
+  D\subset\mathbb{R}^n.
+\]
+Then in coordinates
+\[
+  x^1,\ldots,x^n
+\]
+it has the unique form
+\[
+  \boxed{
+  \omega
+  =
+  \sum_{1\leq i_1<\cdots<i_p\leq n}
+  a_{i_1\cdots i_p}(x)
+  \,
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+  }
+\]
+\end{theorem}
+
+
+The coefficient functions are
+\[
+  a_{i_1\cdots i_p}(x)
+  =
+  \omega_x
+  \left(
+    \frac{\partial}{\partial x^{i_1}},
+    \ldots,
+    \frac{\partial}{\partial x^{i_p}}
+  \right).
+\]
+
+
+\begin{corollary}[Dimension of the space of $p$-forms]
+\label{cor:dimension-p-forms}
+At a fixed point of an $n$-dimensional space, the vector space of alternating
+$p$-forms has dimension
+\[
+  \boxed{
+  \binom{n}{p}.
+  }
+\]
+In particular, if
+\[
+  p>n,
+\]
+every $p$-form is identically zero.
+\end{corollary}
+
+
+\begin{example}[Forms in $\mathbb{R}^3$]
+\label{ex:forms-r3-coordinate}
+Every $1$-form in $\mathbb{R}^3$ has the form
+\[
+  \omega^1
+  =
+  P\,dx+Q\,dy+R\,dz.
+\]
+
+Every $2$-form has the form
+\[
+  \omega^2
+  =
+  P\,dy\wedge dz
+  +
+  Q\,dz\wedge dx
+  +
+  R\,dx\wedge dy.
+\]
+
+Every $3$-form has the form
+\[
+  \omega^3
+  =
+  \rho\,dx\wedge dy\wedge dz.
+\]
+
+There are no nonzero forms of degree greater than $3$.
+\end{example}
+
+
+\begin{observation}[The $\mathbb{R}^3$ dictionary]
+\label{obs:r3-vector-form-dictionary}
+Once an orientation and Euclidean inner product are fixed in $\mathbb{R}^3$,
+we have the correspondences
+\[
+  f
+  \longleftrightarrow
+  \text{$0$-form},
+\]
+\[
+  F
+  \longleftrightarrow
+  F^1dx+F^2dy+F^3dz,
+\]
+and
+\[
+  V
+  \longleftrightarrow
+  V^1dy\wedge dz
+  +
+  V^2dz\wedge dx
+  +
+  V^3dx\wedge dy.
+\]
+
+The familiar language of scalar and vector fields is therefore encoded by
+forms of successive degrees.
+\end{observation}
+
+
+
+\subsection{The Exterior Differential}
+\label{subsec:exterior-differential}
+
+Everything considered so far has been algebraic at each individual point.
+We now introduce the operation that connects neighboring points and therefore
+belongs genuinely to analysis.
+
+
+\begin{definition}[$0$-form]
+\label{def:zero-form}
+A differential $0$-form on a domain
+\[
+  D\subset\mathbb{R}^n
+\]
+is simply a real-valued function
+\[
+  f:D\to\mathbb{R}.
+\]
+\end{definition}
+
+
+For a differentiable $0$-form,
+\[
+  df
+\]
+is its ordinary differential.
+
+Now let
+\[
+  \omega
+  =
+  \sum_I
+  a_I(x)\,dx^I,
+\]
+where
+\[
+  dx^I
+  =
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+\]
+
+\begin{definition}[Exterior derivative]
+\label{def:exterior-derivative}
+Suppose the coefficient functions $a_I$ are differentiable.  The
+\emph{exterior derivative} of $\omega$ is the $(p+1)$-form
+\[
+  \boxed{
+  d\omega
+  :=
+  \sum_I
+  da_I\wedge dx^I.
+  }
+\]
+Equivalently,
+\[
+  d\omega
+  =
+  \sum_I\sum_{j=1}^n
+  \frac{\partial a_I}{\partial x^j}
+  dx^j\wedge dx^I.
+\]
+\end{definition}
+
+
+Thus
+\[
+  \boxed{
+  d:
+  \Omega^p(D)
+  \longrightarrow
+  \Omega^{p+1}(D),
+  }
+\]
+where $\Omega^p(D)$ denotes the space of smooth differential $p$-forms on $D$.
+
+
+\begin{observation}[Exterior differentiation raises degree]
+\label{obs:d-raises-degree}
+The operator $d$ always raises degree by one:
+\[
+  0
+  \xrightarrow{d}
+  1
+  \xrightarrow{d}
+  2
+  \xrightarrow{d}
+  \cdots
+  \xrightarrow{d}
+  n.
+\]
+Since every $(n+1)$-form on an $n$-dimensional domain is zero,
+\[
+  d\omega=0
+\]
+automatically for every $n$-form.
+\end{observation}
+
+
+\subsubsection*{From functions to $1$-forms}
+
+For
+\[
+  f=f(x,y,z),
+\]
+we recover the familiar formula
+\[
+  \boxed{
+  df
+  =
+  f_x\,dx
+  +
+  f_y\,dy
+  +
+  f_z\,dz.
+  }
+\]
+
+
+\subsubsection*{From $1$-forms to $2$-forms}
+
+Let
+\[
+  \omega
+  =
+  P(x,y)\,dx
+  +
+  Q(x,y)\,dy.
+\]
+Then
+\[
+  \begin{aligned}
+  d\omega
+  &=
+  dP\wedge dx
+  +
+  dQ\wedge dy
+  \\
+  &=
+  (P_x\,dx+P_y\,dy)\wedge dx
+  +
+  (Q_x\,dx+Q_y\,dy)\wedge dy.
+  \end{aligned}
+\]
+Using
+\[
+  dx\wedge dx=dy\wedge dy=0
+\]
+and
+\[
+  dy\wedge dx=-dx\wedge dy,
+\]
+we obtain
+\[
+  \boxed{
+  d\omega
+  =
+  (Q_x-P_y)
+  \,dx\wedge dy.
+  }
+\]
+
+
+For a $1$-form in $\mathbb{R}^3$,
+\[
+  \omega
+  =
+  P\,dx+Q\,dy+R\,dz,
+\]
+one obtains
+\[
+  \boxed{
+  \begin{aligned}
+  d\omega
+  ={}&
+  (R_y-Q_z)\,dy\wedge dz
+  \\
+  &+
+  (P_z-R_x)\,dz\wedge dx
+  \\
+  &+
+  (Q_x-P_y)\,dx\wedge dy.
+  \end{aligned}
+  }
+\]
+
+
+\subsubsection*{From $2$-forms to $3$-forms}
+
+Let
+\[
+  \omega
+  =
+  P\,dy\wedge dz
+  +
+  Q\,dz\wedge dx
+  +
+  R\,dx\wedge dy.
+\]
+Then
+\[
+  \boxed{
+  d\omega
+  =
+  (P_x+Q_y+R_z)
+  \,
+  dx\wedge dy\wedge dz.
+  }
+\]
+
+
+\begin{observation}[Gradient, curl, and divergence]
+\label{obs:grad-curl-div-forms}
+In oriented Euclidean $\mathbb{R}^3$, exterior differentiation contains the
+three classical first-order differential operators in one single operation:
+\[
+  f
+  \xrightarrow{d}
+  df
+  \longleftrightarrow
+  \nabla f,
+\]
+\[
+  F
+  \longleftrightarrow
+  \omega_F^1
+  \xrightarrow{d}
+  d\omega_F^1
+  \longleftrightarrow
+  \nabla\times F,
+\]
+and
+\[
+  V
+  \longleftrightarrow
+  \omega_V^2
+  \xrightarrow{d}
+  d\omega_V^2
+  \longleftrightarrow
+  \nabla\cdot V.
+\]
+
+Thus
+\[
+  \boxed{
+  \nabla f,\qquad
+  \nabla\times F,\qquad
+  \nabla\cdot V
+  }
+\]
+are three concrete manifestations, in different degrees, of the same exterior
+derivative $d$.
+\end{observation}
+
+
+This point of view will become especially useful when the classical integral
+formulas are unified by Stokes' theorem.
+
+
+\subsubsection*{The basic calculus of $d$}
+
+The following properties occur in the original exercise set but are sufficiently
+fundamental that we record them here as part of the main theory.
+
+
+\begin{theorem}[Basic identities for the exterior derivative]
+\label{thm:exterior-derivative-identities}
+Let $\alpha$ and $\beta$ be smooth differential forms.  Then:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $d$ is linear:
+  \[
+    d(\alpha+\beta)
+    =
+    d\alpha+d\beta;
+  \]
+
+  \item if $\deg\alpha=p$, then
+  \[
+    \boxed{
+    d(\alpha\wedge\beta)
+    =
+    d\alpha\wedge\beta
+    +
+    (-1)^p
+    \alpha\wedge d\beta;
+    }
+  \]
+
+  \item exterior differentiation twice gives zero:
+  \[
+    \boxed{
+    d^2\alpha
+    :=
+    d(d\alpha)
+    =
+    0.
+    }
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Linearity follows immediately from the coordinate definition.
+
+For the product rule, write locally
+\[
+  \alpha
+  =
+  a\,dx^{i_1}\wedge\cdots\wedge dx^{i_p},
+  \qquad
+  \beta
+  =
+  b\,dx^{j_1}\wedge\cdots\wedge dx^{j_q}.
+\]
+Then
+\[
+  \alpha\wedge\beta
+  =
+  ab\,
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}
+  \wedge
+  dx^{j_1}\wedge\cdots\wedge dx^{j_q}.
+\]
+Hence
+\[
+  d(\alpha\wedge\beta)
+  =
+  d(ab)\wedge dx^I\wedge dx^J.
+\]
+Since
+\[
+  d(ab)=b\,da+a\,db,
+\]
+the first term is
+\[
+  d\alpha\wedge\beta.
+\]
+For the second term, $db$ must be moved past the $p$ differentials in
+$dx^I$, producing the factor
+\[
+  (-1)^p.
+\]
+This proves the graded product rule.
+
+Finally, for a function $f\in C^2$,
+\[
+  df
+  =
+  \sum_i f_{x^i}\,dx^i,
+\]
+so
+\[
+  d(df)
+  =
+  \sum_{i,j}
+  f_{x^j x^i}
+  \,
+  dx^j\wedge dx^i.
+\]
+The coefficients satisfy
+\[
+  f_{x^j x^i}=f_{x^i x^j},
+\]
+whereas
+\[
+  dx^j\wedge dx^i
+  =
+  -dx^i\wedge dx^j.
+\]
+The terms therefore cancel in pairs, giving
+\[
+  d^2f=0.
+\]
+
+For a general form
+\[
+  \alpha
+  =
+  \sum_Ia_I\,dx^I,
+\]
+we obtain
+\[
+  d^2\alpha
+  =
+  \sum_I
+  d^2a_I\wedge dx^I
+  =
+  0.
+\]
+\end{proof}
+
+
+\begin{corollary}[Classical vector identities]
+\label{cor:classical-vector-identities-from-d2}
+In $\mathbb{R}^3$,
+\[
+  \boxed{
+  \nabla\times(\nabla f)=0
+  }
+\]
+and
+\[
+  \boxed{
+  \nabla\cdot(\nabla\times F)=0.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Both identities are coordinate manifestations of
+\[
+  d^2=0.
+\]
+\end{proof}
+
+
+\begin{observation}[One operator instead of three identities]
+\label{obs:d-square-unifies}
+The identities
+\[
+  \nabla\times\nabla f=0,
+  \qquad
+  \nabla\cdot(\nabla\times F)=0
+\]
+often appear in elementary vector calculus as unrelated computational facts.
+
+In the language of differential forms they are simply two consecutive instances
+of
+\[
+  \boxed{d^2=0.}
+\]
+This is one of the first places where the economy of the formalism becomes
+visible.
+\end{observation}
+
+
+
+\subsection{Transformation of Vectors and Forms Under Mappings}
+\label{subsec:pullback-differential-forms}
+
+Differential forms are intended to describe geometric quantities independently
+of a particular coordinate system.  We therefore need to understand how they
+transform under smooth mappings.
+
+Let
+\[
+  \varphi:
+  U\subset\mathbb{R}^m
+  \longrightarrow
+  V\subset\mathbb{R}^n
+\]
+be smooth.
+
+
+\subsubsection*{Functions move backward}
+
+If
+\[
+  f:V\to\mathbb{R},
+\]
+then composition with $\varphi$ produces a function on $U$:
+\[
+  f\circ\varphi:U\to\mathbb{R}.
+\]
+
+\begin{definition}[Pullback of a function]
+\label{def:pullback-zero-form}
+The \emph{pullback} of the $0$-form $f$ by $\varphi$ is
+\[
+  \boxed{
+  \varphi^*f
+  :=
+  f\circ\varphi.
+  }
+\]
+Thus
+\[
+  (\varphi^*f)(t)
+  =
+  f(\varphi(t)).
+\]
+\end{definition}
+
+
+Notice the reversal of direction:
+\[
+  U
+  \xrightarrow{\varphi}
+  V,
+\]
+whereas
+\[
+  \Omega^0(V)
+  \xrightarrow{\varphi^*}
+  \Omega^0(U).
+\]
+
+
+\begin{observation}[Contravariance]
+\label{obs:pullback-contravariance}
+Points move forward under
+\[
+  \varphi:U\to V,
+\]
+but functions and differential forms move backward:
+\[
+  \varphi^*:
+  \Omega^p(V)\to\Omega^p(U).
+\]
+
+This reversal is not an arbitrary convention.  A form on $V$ can evaluate only
+vectors tangent to $V$, so tangent vectors from $U$ must first be pushed forward
+by $D\varphi$.
+\end{observation}
+
+
+\subsubsection*{Pullback of a differential form}
+
+At
+\[
+  t\in U,
+\]
+the differential
+\[
+  D\varphi_t:
+  T_tU\to T_{\varphi(t)}V
+\]
+maps tangent vectors forward.
+
+\begin{definition}[Pullback of a differential form]
+\label{def:pullback-form}
+Let
+\[
+  \omega\in\Omega^p(V).
+\]
+The pullback
+\[
+  \varphi^*\omega\in\Omega^p(U)
+\]
+is defined by
+\[
+  \boxed{
+  (\varphi^*\omega)_t
+  (\tau_1,\ldots,\tau_p)
+  :=
+  \omega_{\varphi(t)}
+  \bigl(
+    D\varphi_t\tau_1,
+    \ldots,
+    D\varphi_t\tau_p
+  \bigr).
+  }
+\]
+\end{definition}
+
+
+Thus the computation follows the scheme
+\[
+  \tau_j
+  \xrightarrow{D\varphi_t}
+  D\varphi_t\tau_j
+  \xrightarrow{\omega_{\varphi(t)}}
+  \mathbb{R}.
+\]
+
+
+\subsubsection*{Coordinate rule}
+
+Suppose
+\[
+  x^i=\varphi^i(t^1,\ldots,t^m),
+  \qquad
+  i=1,\ldots,n.
+\]
+Then
+\[
+  \boxed{
+  \varphi^*(dx^i)
+  =
+  d(\varphi^i)
+  =
+  \sum_{j=1}^m
+  \frac{\partial\varphi^i}{\partial t^j}
+  dt^j.
+  }
+\]
+
+This gives the practical rule for all forms:
+
+\begin{remark}[The substitution algorithm]
+\label{rem:pullback-substitution-algorithm}
+To compute $\varphi^*\omega$:
+
+\begin{enumerate}
+  \item substitute
+  \[
+    x=\varphi(t)
+  \]
+  into every coefficient of $\omega$;
+
+  \item replace each coordinate differential by
+  \[
+    dx^i
+    =
+    \sum_j
+    \frac{\partial\varphi^i}{\partial t^j}
+    dt^j;
+  \]
+
+  \item expand the exterior products;
+
+  \item use
+  \[
+    dt^i\wedge dt^i=0,
+    \qquad
+    dt^i\wedge dt^j=-dt^j\wedge dt^i,
+  \]
+  and collect like terms.
+\end{enumerate}
+
+Formally, this looks exactly like an ordinary change of variables, provided the
+symbols $dx^i$ are manipulated using the exterior-product rules.
+\end{remark}
+
+
+\begin{theorem}[Jacobian-minor formula for pullback]
+\label{thm:pullback-jacobian-minors}
+Let
+\[
+  \omega
+  =
+  \sum_{1\leq i_1<\cdots<i_p\leq n}
+  a_{i_1\cdots i_p}(x)
+  \,
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+\]
+Then
+\[
+  \boxed{
+  \begin{aligned}
+  \varphi^*\omega
+  =
+  \sum_{\substack{
+    1\leq i_1<\cdots<i_p\leq n\\
+    1\leq j_1<\cdots<j_p\leq m
+  }}
+  &a_{i_1\cdots i_p}(\varphi(t))
+  \\
+  &\times
+  \frac{
+    \partial
+    (\varphi^{i_1},\ldots,\varphi^{i_p})
+  }{
+    \partial
+    (t^{j_1},\ldots,t^{j_p})
+  }
+  \,
+  dt^{j_1}\wedge\cdots\wedge dt^{j_p}.
+  \end{aligned}
+  }
+\]
+\end{theorem}
+
+
+The Jacobian determinant of ordinary multivariable calculus has therefore been
+replaced by all appropriate $p\times p$ Jacobian minors.
+
+
+\begin{corollary}[Pullback of a top-degree form]
+\label{cor:pullback-top-form}
+If
+\[
+  m=n=p,
+\]
+then
+\[
+  \boxed{
+  \varphi^*
+  (dx^1\wedge\cdots\wedge dx^n)
+  =
+  \det D\varphi(t)
+  \,
+  dt^1\wedge\cdots\wedge dt^n.
+  }
+\]
+Hence
+\[
+  \begin{aligned}
+  &\varphi^*
+  \left(
+    f(x)
+    dx^1\wedge\cdots\wedge dx^n
+  \right)
+  \\
+  &\qquad=
+  f(\varphi(t))
+  \det D\varphi(t)
+  \,
+  dt^1\wedge\cdots\wedge dt^n.
+  \end{aligned}
+\]
+\end{corollary}
+
+
+This is precisely the determinant appearing in the change-of-variables formula.
+The exterior notation therefore restores the formal simplicity familiar from
+one-variable substitutions.
+
+
+\begin{example}[Polar coordinates]
+\label{ex:pullback-polar-area-form}
+Let
+\[
+  \varphi(r,\theta)
+  =
+  (r\cos\theta,r\sin\theta).
+\]
+Then
+\[
+  x=r\cos\theta,
+  \qquad
+  y=r\sin\theta,
+\]
+so
+\[
+  dx
+  =
+  \cos\theta\,dr
+  -
+  r\sin\theta\,d\theta,
+\]
+\[
+  dy
+  =
+  \sin\theta\,dr
+  +
+  r\cos\theta\,d\theta.
+\]
+Therefore
+\[
+  \begin{aligned}
+  \varphi^*(dx\wedge dy)
+  &=
+  (\cos\theta\,dr-r\sin\theta\,d\theta)
+  \\
+  &\qquad\wedge
+  (\sin\theta\,dr+r\cos\theta\,d\theta)
+  \\
+  &=
+  r\,dr\wedge d\theta.
+  \end{aligned}
+\]
+Thus the Jacobian factor $r$ appears automatically from exterior
+multiplication.
+\end{example}
+
+
+\begin{observation}[Forms of excessive degree disappear]
+\label{obs:pullback-high-degree-zero}
+If
+\[
+  \deg\omega=p>m=\dim U,
+\]
+then
+\[
+  \boxed{
+  \varphi^*\omega=0.
+  }
+\]
+Indeed, every $p$-form on an $m$-dimensional vector space is zero when $p>m$.
+\end{observation}
+
+
+\subsubsection*{The calculus of pullbacks}
+
+The structural properties of pullback are fundamental enough to record
+explicitly.
+
+\begin{theorem}[Basic identities for pullbacks]
+\label{thm:pullback-identities}
+Let
+\[
+  \varphi:U\to V,
+  \qquad
+  \psi:V\to W
+\]
+be smooth.  Then:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    \varphi^*(\alpha+\beta)
+    =
+    \varphi^*\alpha+\varphi^*\beta;
+  \]
+
+  \item
+  \[
+    \boxed{
+    \varphi^*(\alpha\wedge\beta)
+    =
+    \varphi^*\alpha\wedge\varphi^*\beta;
+    }
+  \]
+
+  \item
+  \[
+    \boxed{
+    (\psi\circ\varphi)^*
+    =
+    \varphi^*\circ\psi^*;
+    }
+  \]
+
+  \item
+  \[
+    \boxed{
+    \varphi^*(d\omega)
+    =
+    d(\varphi^*\omega).
+    }
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Linearity follows directly from the definition.
+
+For the exterior product, both sides evaluate on tangent vectors by first
+applying $D\varphi$ and then applying the same alternating multilinear
+expression.  Hence they agree.
+
+For composition, the chain rule gives
+\[
+  D(\psi\circ\varphi)_t
+  =
+  D\psi_{\varphi(t)}
+  \circ
+  D\varphi_t.
+\]
+Substituting this into the definition of pullback yields
+\[
+  (\psi\circ\varphi)^*
+  =
+  \varphi^*\psi^*.
+\]
+
+Finally, it suffices by linearity to consider
+\[
+  \omega
+  =
+  a(x)
+  \,
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+\]
+Then
+\[
+  d\omega
+  =
+  da
+  \wedge
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+\]
+Using the already established compatibility with wedge products and the chain
+rule
+\[
+  \varphi^*(da)
+  =
+  d(a\circ\varphi),
+\]
+we obtain
+\[
+  \begin{aligned}
+  \varphi^*(d\omega)
+  &=
+  d(a\circ\varphi)
+  \wedge
+  \varphi^*(dx^{i_1})
+  \wedge\cdots\wedge
+  \varphi^*(dx^{i_p})
+  \\
+  &=
+  d(\varphi^*\omega).
+  \end{aligned}
+\]
+\end{proof}
+
+
+\begin{observation}[Coordinate invariance of $d$]
+\label{obs:d-coordinate-invariant}
+The identity
+\[
+  \boxed{
+  \varphi^*(d\omega)
+  =
+  d(\varphi^*\omega)
+  }
+\]
+has an important conceptual consequence.
+
+Although the exterior derivative was introduced through a coordinate formula,
+it does not depend on the chosen coordinate system.  Changing coordinates and
+then differentiating gives the same result as differentiating first and then
+changing coordinates.
+
+Thus $d$ is a geometric operation, not an artifact of coordinates.
+\end{observation}
+
+
+If $\varphi$ is a diffeomorphism, then
+\[
+  \varphi^*:
+  \Omega^p(V)\to\Omega^p(U)
+\]
+is bijective and
+\[
+  (\varphi^*)^{-1}
+  =
+  (\varphi^{-1})^*.
+\]
+Indeed,
+\[
+  (\varphi^{-1}\circ\varphi)^*
+  =
+  \varphi^*(\varphi^{-1})^*
+  =
+  \operatorname{id},
+\]
+and similarly in the opposite direction.
+
+
+
+\subsection{Forms on Surfaces}
+\label{subsec:forms-on-surfaces}
+
+We now combine the algebra of differential forms with the geometry of the
+preceding sections.
+
+Let
+\[
+  S\subset\mathbb{R}^n
+\]
+be a smooth $k$-dimensional surface.
+
+
+\begin{definition}[Differential form on a surface]
+\label{def:differential-form-on-surface}
+A differential $p$-form $\omega$ on $S$ assigns to each point $x\in S$ an
+alternating $p$-linear form
+\[
+  \omega_x:
+  (T_xS)^p
+  \to
+  \mathbb{R},
+\]
+varying smoothly with $x$ in local coordinates.
+\end{definition}
+
+
+Since
+\[
+  \dim T_xS=k,
+\]
+every $p$-form on $S$ with
+\[
+  p>k
+\]
+vanishes identically.
+
+
+\subsubsection*{Restriction from the ambient space}
+
+Suppose
+\[
+  S\subset D\subset\mathbb{R}^n
+\]
+and $\omega$ is a differential $p$-form on $D$.
+
+Since
+\[
+  T_xS\subset T_xD,
+\]
+we may simply restrict the arguments of $\omega_x$ to tangent vectors of $S$.
+
+\begin{definition}[Restriction of a form to a surface]
+\label{def:restriction-form-surface}
+The form
+\[
+  \omega|_S
+\]
+is defined by
+\[
+  (\omega|_S)_x
+  (\xi_1,\ldots,\xi_p)
+  :=
+  \omega_x
+  (\xi_1,\ldots,\xi_p),
+  \qquad
+  \xi_j\in T_xS.
+\]
+\end{definition}
+
+
+\begin{example}[A $2$-form restricted to a curve]
+\label{ex:two-form-restricted-curve}
+Let $\gamma$ be a smooth curve.  Since
+\[
+  \dim T_x\gamma=1,
+\]
+every $2$-form restricted to $\gamma$ is zero.
+
+Thus, for example,
+\[
+  (dx\wedge dy)|_\gamma=0.
+\]
+This is not because $dx\wedge dy$ is zero in the ambient plane, but because a
+one-dimensional tangent space cannot support a nonzero alternating $2$-form.
+\end{example}
+
+
+\subsubsection*{Forms in local coordinates}
+
+Let
+\[
+  \varphi:
+  U\subset\mathbb{R}^k
+  \longrightarrow
+  S
+\]
+be a local chart.  Then
+\[
+  D\varphi_t:
+  T_tU
+  \longrightarrow
+  T_{\varphi(t)}S
+\]
+is an isomorphism.
+
+Consequently, a form on $S$ can be transferred to the parameter domain by
+pullback:
+\[
+  \boxed{
+  \varphi^*\omega.
+  }
+\]
+
+This is the fundamental computational mechanism for differential forms on
+surfaces.
+
+
+\begin{observation}[Local-coordinate principle]
+\label{obs:forms-local-coordinate-principle}
+To compute with a form on a surface:
+
+\[
+  \boxed{
+  \text{surface}
+  \xleftarrow{\ \varphi\ }
+  \text{parameter domain}
+  }
+\]
+
+and then
+\[
+  \boxed{
+  \omega
+  \xmapsto{\ \varphi^*\ }
+  \varphi^*\omega.
+  }
+\]
+
+The geometry lives on the surface; the actual calculation is carried out in
+ordinary coordinates on the parameter domain.
+\end{observation}
+
+
+If $\omega$ is originally defined in the ambient domain $D$, then
+\[
+  \varphi^*\omega
+  =
+  \varphi^*(\omega|_S).
+\]
+Thus restriction and parametrization fit together naturally.
+
+
+\subsubsection*{Work along a parametrized curve}
+
+Let
+\[
+  \gamma:[a,b]\to D\subset\mathbb{R}^n
+\]
+be a smooth path and
+\[
+  \omega_F^1
+  =
+  \sum_{i=1}^nF^i\,dx^i
+\]
+the work form of a vector field $F$.
+
+Then
+\[
+  \gamma^*(dx^i)
+  =
+  d\gamma^i
+  =
+  \frac{d\gamma^i}{dt}\,dt.
+\]
+Therefore
+\[
+  \begin{aligned}
+  \gamma^*\omega_F^1
+  &=
+  \sum_{i=1}^n
+  F^i(\gamma(t))
+  \frac{d\gamma^i}{dt}
+  \,dt
+  \\
+  &=
+  \boxed{
+  \langle
+    F(\gamma(t)),
+    \gamma'(t)
+  \rangle
+  \,dt.
+  }
+  \end{aligned}
+\]
+
+This is exactly the familiar infinitesimal expression for work along a path.
+
+
+\subsubsection*{Flux through a parametrized surface}
+
+Let
+\[
+  r:
+  U\subset\mathbb{R}^2
+  \to
+  S\subset\mathbb{R}^3
+\]
+be an oriented parametrization,
+\[
+  r=r(u,v),
+\]
+and let
+\[
+  V=(P,Q,R)
+\]
+be a vector field.
+
+Its flux form is
+\[
+  \omega_V^2
+  =
+  P\,dy\wedge dz
+  +
+  Q\,dz\wedge dx
+  +
+  R\,dx\wedge dy.
+\]
+
+Using the determinant formula for pullbacks,
+\[
+  \boxed{
+  r^*\omega_V^2
+  =
+  \langle
+    V(r(u,v)),
+    r_u\times r_v
+  \rangle
+  \,
+  du\wedge dv.
+  }
+\]
+
+
+\begin{proof}
+The pullback gives
+\[
+  r^*(dy\wedge dz)
+  =
+  \frac{\partial(y,z)}{\partial(u,v)}
+  \,du\wedge dv,
+\]
+and similarly
+\[
+  r^*(dz\wedge dx)
+  =
+  \frac{\partial(z,x)}{\partial(u,v)}
+  \,du\wedge dv,
+\]
+\[
+  r^*(dx\wedge dy)
+  =
+  \frac{\partial(x,y)}{\partial(u,v)}
+  \,du\wedge dv.
+\]
+These three Jacobian minors are precisely the components of
+\[
+  r_u\times r_v.
+\]
+Hence the coefficient of $du\wedge dv$ is
+\[
+  V(r(u,v))
+  \cdot
+  (r_u\times r_v).
+\]
+\end{proof}
+
+
+\begin{observation}[Orientation is now built into the integrand]
+\label{obs:orientation-built-into-form}
+If the parameters $(u,v)$ are interchanged, then
+\[
+  du\wedge dv
+  =
+  -dv\wedge du,
+\]
+and simultaneously
+\[
+  r_u\times r_v
+  =
+  -r_v\times r_u.
+\]
+
+Thus the sign change associated with orientation is already encoded by the
+alternating structure of the differential form.
+
+This is precisely why differential forms are the natural objects to integrate
+over oriented surfaces.
+\end{observation}
+
+
+\subsubsection*{Top-degree forms and orientation}
+
+The relation between orientation and differential forms can be expressed
+intrinsically.
+
+A $k$-form $\omega$ on a $k$-dimensional surface is said to be
+\emph{nonvanishing} or \emph{nondegenerate} at $x$ if
+\[
+  \omega_x\neq0.
+\]
+Equivalently, there exists a basis
+\[
+  \xi_1,\ldots,\xi_k
+\]
+of $T_xS$ such that
+\[
+  \omega_x(\xi_1,\ldots,\xi_k)\neq0.
+\]
+
+
+\begin{proposition}[A nonvanishing top form determines an orientation]
+\label{prop:top-form-determines-orientation}
+Let $S$ be a smooth $k$-dimensional surface and let $\omega$ be a smooth
+$k$-form satisfying
+\[
+  \omega_x\neq0
+  \qquad
+  \text{for every }x\in S.
+\]
+Then $\omega$ determines an orientation of $S$ by declaring a frame
+\[
+  (\xi_1,\ldots,\xi_k)
+\]
+to be positively oriented whenever
+\[
+  \omega_x(\xi_1,\ldots,\xi_k)>0.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\omega_x$ is alternating and nonzero, its value on every basis of
+$T_xS$ is nonzero.
+
+If
+\[
+  \widetilde\xi_j
+  =
+  \sum_i
+  a^i_j\xi_i,
+\]
+then multilinearity and alternation give
+\[
+  \omega_x
+  (\widetilde\xi_1,\ldots,\widetilde\xi_k)
+  =
+  \det(a^i_j)
+  \,
+  \omega_x(\xi_1,\ldots,\xi_k).
+\]
+Hence the sign is preserved exactly by changes of basis having positive
+determinant.  Smoothness of $\omega$ guarantees local consistency of the chosen
+orientation.
+\end{proof}
+
+
+Conversely, an orientation together with the Euclidean metric produces a
+canonical positive volume form locally.  In positively oriented coordinates
+\[
+  t^1,\ldots,t^k
+\]
+with parametrization
+\[
+  r=r(t),
+\]
+let
+\[
+  g_{ij}
+  =
+  \left\langle
+    \frac{\partial r}{\partial t^i},
+    \frac{\partial r}{\partial t^j}
+  \right\rangle.
+\]
+Then
+\[
+  \boxed{
+  dV_S
+  =
+  \sqrt{\det(g_{ij})}
+  \,
+  dt^1\wedge\cdots\wedge dt^k
+  }
+\]
+is positive on positively oriented tangent frames.
+
+The transformation rule from \cref{thm:surface-area-reparametrization} together
+with the sign condition on oriented coordinate changes shows that these local
+expressions agree on overlaps.
+
+
+\begin{theorem}[Orientability and top-degree forms]
+\label{thm:orientability-top-form}
+A smooth $k$-dimensional surface $S$ is orientable if and only if there exists a
+smooth $k$-form $\omega$ on $S$ such that
+\[
+  \omega_x\neq0
+  \qquad
+  \text{for every }x\in S.
+\]
+\end{theorem}
+
+\begin{proof}
+A nowhere-vanishing $k$-form determines an orientation by
+\cref{prop:top-form-determines-orientation}.
+
+Conversely, suppose $S$ is oriented.  In every positively oriented chart define
+the local $k$-form
+\[
+  dV_S
+  =
+  \sqrt{\det(g_{ij})}
+  \,
+  dt^1\wedge\cdots\wedge dt^k.
+\]
+Under a positively oriented change of coordinates, the Jacobian determinant is
+positive.  The transformation law for the Gram determinant and the
+transformation law for the exterior product therefore give the same form on
+overlapping charts.
+
+Hence the local expressions determine a globally defined smooth $k$-form.
+Because
+\[
+  \det(g_{ij})>0
+\]
+for a regular parametrization, this form never vanishes.
+\end{proof}
+
+
+\begin{example}[Why the Möbius band has no global area form]
+\label{ex:mobius-no-global-top-form}
+A Möbius band is nonorientable.  Therefore
+\cref{thm:orientability-top-form} implies that no smooth $2$-form on the Möbius
+band can be nonzero everywhere.
+
+Locally one may write an area form, but after one circuit around the band its
+sign is reversed.  The obstruction is global, not local.
+\end{example}
+
+
+
+\subsection*{Operational Summary}
+
+The main constructions of this section can be summarized in one diagram:
+\[
+\boxed{
+\begin{array}{c}
+\text{alternating multilinear forms}
+\\[2mm]
+\Downarrow
+\\[2mm]
+\omega
+=
+\displaystyle\sum_I a_I\,dx^I
+\\[3mm]
+\Downarrow\quad d
+\\[3mm]
+d\omega
+=
+\displaystyle\sum_I da_I\wedge dx^I
+\\[3mm]
+\Downarrow\quad \varphi^*
+\\[3mm]
+\varphi^*(d\omega)
+=
+d(\varphi^*\omega)
+\\[3mm]
+\Downarrow
+\\[2mm]
+\text{forms on parametrized surfaces}.
+\end{array}
+}
+\]
+
+The essential algebraic rules are
+\[
+  \boxed{
+  \alpha\wedge\beta
+  =
+  (-1)^{pq}
+  \beta\wedge\alpha,
+  \qquad
+  p=\deg\alpha,\ q=\deg\beta,
+  }
+\]
+\[
+  \boxed{
+  d(\alpha\wedge\beta)
+  =
+  d\alpha\wedge\beta
+  +
+  (-1)^p
+  \alpha\wedge d\beta,
+  }
+\]
+\[
+  \boxed{
+  d^2=0,
+  }
+\]
+and
+\[
+  \boxed{
+  \varphi^*(\alpha\wedge\beta)
+  =
+  \varphi^*\alpha\wedge\varphi^*\beta,
+  \qquad
+  \varphi^*(d\alpha)
+  =
+  d(\varphi^*\alpha).
+  }
+\]
+
+These identities constitute the basic computational language of differential
+forms.
+
+
+\begin{observation}[The role of differential forms in integration]
+\label{obs:differential-forms-role}
+The constructions of this chapter now fit together.
+
+\begin{itemize}
+  \item A surface supplies tangent spaces.
+  \item Orientation distinguishes positive from negative tangent frames.
+  \item A differential form evaluates oriented tangent parallelepipeds.
+  \item Pullback transfers the form to ordinary coordinates.
+  \item Exterior differentiation connects forms of successive degrees.
+\end{itemize}
+
+The next step is therefore natural: integrate a $k$-form over an oriented
+$k$-dimensional surface.
+
+That construction will lead from ordinary line and surface integrals to the
+general Stokes formula.
+\end{observation}
+
+
+
+\subsection*{Selected Problems}
+
+Several exercises from the original set have been incorporated directly into
+the main text.  In particular, the identities for exterior differentiation and
+pullback, the relation $d^2=0$, the Jacobian transformation rule, and the
+orientation criterion for top-degree forms now appear as part of the theory.
+
+We retain two structural problems that summarize the algebra developed in this
+section.
+
+
+\begin{problem}[Characterization of the exterior derivative]
+\label{prob:characterization-exterior-derivative}
+Suppose that for every $p$ there is an operator
+\[
+  D:
+  \Omega^p(U)
+  \to
+  \Omega^{p+1}(U)
+\]
+satisfying the following properties:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    D(\alpha+\beta)
+    =
+    D\alpha+D\beta;
+  \]
+
+  \item if $\deg\alpha=p$, then
+  \[
+    D(\alpha\wedge\beta)
+    =
+    D\alpha\wedge\beta
+    +
+    (-1)^p
+    \alpha\wedge D\beta;
+  \]
+
+  \item
+  \[
+    D^2=0;
+  \]
+
+  \item for every smooth function $f$,
+  \[
+    Df
+    =
+    \sum_{i=1}^n
+    \frac{\partial f}{\partial x^i}
+    dx^i.
+  \]
+\end{enumerate}
+
+Show that
+\[
+  D=d.
+\]
+Thus the exterior derivative is uniquely characterized by these rules.
+\end{problem}
+
+\begin{solution}
+Let
+\[
+  \omega
+  =
+  \sum_I
+  a_I(x)
+  \,
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+\]
+By linearity it suffices to consider one term
+\[
+  a_I\,dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+\]
+
+Since
+\[
+  dx^i=D x^i,
+\]
+property~(iii) gives
+\[
+  D(dx^i)
+  =
+  D^2x^i
+  =
+  0.
+\]
+Repeated use of the graded product rule therefore gives
+\[
+  D
+  \left(
+    dx^{i_1}\wedge\cdots\wedge dx^{i_p}
+  \right)
+  =
+  0.
+\]
+
+Hence
+\[
+  \begin{aligned}
+  D
+  \left(
+    a_I
+    dx^{i_1}\wedge\cdots\wedge dx^{i_p}
+  \right)
+  &=
+  Da_I
+  \wedge
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}
+  \\
+  &=
+  da_I
+  \wedge
+  dx^{i_1}\wedge\cdots\wedge dx^{i_p}.
+  \end{aligned}
+\]
+Summing over $I$ yields
+\[
+  D\omega
+  =
+  \sum_I
+  da_I\wedge dx^I
+  =
+  d\omega.
+\]
+Thus $D=d$.
+\end{solution}
+
+
+\begin{problem}[Orientation detected by a differential form]
+\label{prob:orientation-detected-form}
+Let $S$ be a connected smooth $k$-dimensional surface.
+
+Show directly that a nowhere-vanishing $k$-form
+\[
+  \omega
+\]
+divides all local coordinate systems on $S$ into two classes according to the
+sign of
+\[
+  \omega
+  \left(
+    \frac{\partial}{\partial t^1},
+    \ldots,
+    \frac{\partial}{\partial t^k}
+  \right).
+\]
+Prove that two coordinate systems belong to the same class precisely when the
+Jacobian of their transition mapping is positive.
+
+Deduce once more that
+\[
+  \boxed{
+  S\text{ is orientable}
+  \iff
+  \text{$S$ admits a nowhere-vanishing smooth $k$-form}.
+  }
+\]
+\end{problem}
+
+\begin{solution}
+Let
+\[
+  (t^1,\ldots,t^k)
+\]
+and
+\[
+  (\widetilde t^1,\ldots,\widetilde t^k)
+\]
+be two local coordinate systems.  Their coordinate tangent frames satisfy
+\[
+  \frac{\partial}{\partial\widetilde t^j}
+  =
+  \sum_{i=1}^k
+  \frac{\partial t^i}{\partial\widetilde t^j}
+  \frac{\partial}{\partial t^i}.
+\]
+By multilinearity and alternation,
+\[
+  \begin{aligned}
+  &\omega
+  \left(
+    \frac{\partial}{\partial\widetilde t^1},
+    \ldots,
+    \frac{\partial}{\partial\widetilde t^k}
+  \right)
+  \\
+  &\qquad=
+  \det
+  \left(
+    \frac{\partial t^i}
+         {\partial\widetilde t^j}
+  \right)
+  \omega
+  \left(
+    \frac{\partial}{\partial t^1},
+    \ldots,
+    \frac{\partial}{\partial t^k}
+  \right).
+  \end{aligned}
+\]
+
+Since $\omega$ never vanishes, both values are nonzero.  They have the same sign
+if and only if
+\[
+  \det
+  \left(
+    \frac{\partial t^i}
+         {\partial\widetilde t^j}
+  \right)
+  >0.
+\]
+Thus the sign of $\omega$ divides the local coordinate systems into exactly the
+two orientation classes.
+
+Conversely, if an orientation is already given, the positively oriented
+Euclidean volume form
+\[
+  dV_S
+  =
+  \sqrt{\det(g_{ij})}
+  \,
+  dt^1\wedge\cdots\wedge dt^k
+\]
+is compatible on positively oriented chart overlaps and never vanishes.
+Therefore it defines a global top-degree form.
+
+Hence orientability is equivalent to the existence of a nowhere-vanishing
+smooth top-degree form.
+\end{solution}

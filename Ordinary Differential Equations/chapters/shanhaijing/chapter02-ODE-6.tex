@@ -1,0 +1,4982 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch6.jpg},
+  student = {Shun},
+  quote = {Boundary conditions turn differential equations into spectral structure.},
+  mission = {Develop boundary value problems, Green functions, maximum principles, Sturm--Liouville theory, oscillation methods, and eigenfunction expansions.},
+  label = {CHAPTER}
+}
+
+\chapter[Boundary Value and Eigenvalue Problems]{Boundary Value and \mbox{Eigenvalue Problems}}
+\label{ch:boundary-value-eigenvalue-problems}
+
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be done in order.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Shun},
+  school = {Shanhaijing},
+  role = {Boundary and Spectral Theory Guide},
+  focus = {boundary value problems, Green functions, maximum principles, Sturm--Liouville eigenvalues, oscillation theory, and spectral expansions},
+  advice = {Treat solvability, oscillation, and spectral decomposition as different faces of the same boundary problem.},
+  duty = {Track the boundary conditions, the role of self-adjointness, the evolution of Prüfer angles, and the operator-theoretic mechanism behind eigenfunction expansions.},
+  image = {assets/character/Shunsmall.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {BOUNDARY--SPECTRAL ROUTE},
+  objective = {Develop the analytic and spectral theory of two-point boundary value problems, passing from Green-function solvability to Sturm comparison and oscillation, and finally to eigenfunction expansions through compact self-adjoint operators.},
+  prerequisites = {Linear differential equations from Chapter~\ref{ch:linear-differential-equations}, comparison principles and differential inequalities, fundamental matrices and variation of constants, and basic Hilbert-space terminology.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Formulate linear boundary value problems in self-adjoint form, establish solvability criteria, and construct fundamental solutions, Green functions, and Green operators.}
+    \BACheckpoint{02}{Develop strong maximum and minimum principles and use Green operators, fixed-point arguments, upper and lower solutions, and sweeping methods for nonlinear boundary problems.}
+    \BACheckpoint{03}{Introduce the Sturm--Liouville eigenvalue problem and the Prüfer transformation, then derive separation, comparison, eigenvalue ordering, zero interlacing, and oscillation results.}
+    \BACheckpoint{04}{Study asymptotic zero distribution and connect radial elliptic equations with singular Sturm--Liouville problems.}
+    \BACheckpoint{05}{Apply compact self-adjoint spectral theory to the Green operator and obtain completeness and eigenfunction expansions for Sturm--Liouville systems.}
+  },
+  output = {A unified theory in which Green functions encode boundary solvability, Prüfer angles encode oscillation and eigenvalue ordering, and compact self-adjoint operators convert these structures into spectral expansions.}
+}
+
+
+% ============================================================
+% §26. Boundary Value Problems
+% ============================================================
+
+\section{Boundary Value Problems}
+\label{sec:boundary-value-problems}
+
+Initial value problems prescribe all data at one point.  A boundary value
+problem distributes the auxiliary conditions over the endpoints of an interval,
+and this seemingly small change alters the solvability theory fundamentally:
+even the simplest linear equations may admit no solution or infinitely many
+solutions.
+
+For a real second-order equation
+\[
+u''+a_1(x)u'+a_0(x)u=g(x),
+\qquad
+a\le x\le b,
+\]
+the most common separated boundary conditions are
+\[
+\begin{array}{lll}
+\text{first kind:}
+&
+u(a)=\eta_1,
+&
+u(b)=\eta_2,
+\\[1mm]
+\text{second kind:}
+&
+u'(a)=\eta_1,
+&
+u'(b)=\eta_2,
+\\[1mm]
+\text{third kind:}
+&
+\alpha_1u(a)+\alpha_2u'(a)=\eta_1,
+&
+\beta_1u(b)+\beta_2u'(b)=\eta_2.
+\end{array}
+\]
+The third type contains the first two as special cases.  Conditions coupling
+the two endpoints, such as periodic conditions
+\[
+u(a)=u(b),
+\qquad
+u'(a)=u'(b),
+\]
+also occur naturally.
+
+\begin{observation}[Boundary problems need not be well posed]
+For
+\[
+u''=0
+\]
+the Dirichlet problem is uniquely solvable for arbitrary endpoint values, whereas
+the Neumann problem
+\[
+u'(a)=\eta_1,
+\qquad
+u'(b)=\eta_2
+\]
+has no solution when $\eta_1\ne\eta_2$ and infinitely many solutions when
+$\eta_1=\eta_2$.
+Thus the existence--uniqueness mechanism for an initial value problem cannot
+simply be transferred to a boundary value problem.
+\end{observation}
+
+
+% ------------------------------------------------------------
+\subsection{Boundary Conditions, Self-Adjoint Form, and Solvability}
+\label{subsec:sturmian-bvp-solvability}
+
+We shall work first with the Sturmian operator
+\[
+Lu:=(p(x)u')'+q(x)u
+\]
+on the compact interval
+\[
+J=[a,b].
+\]
+
+\begin{assumption}[Regular Sturmian boundary problem]
+\label{ass:regular-sturmian-bvp}
+Assume
+\[
+p\in C^1(J),
+\qquad
+q,g\in C(J),
+\qquad
+p(x)>0
+\quad (x\in J),
+\]
+and let
+\[
+\alpha_1^2+\alpha_2^2>0,
+\qquad
+\beta_1^2+\beta_2^2>0.
+\]
+Define
+\[
+R_1u
+:=
+\alpha_1u(a)+\alpha_2p(a)u'(a),
+\qquad
+R_2u
+:=
+\beta_1u(b)+\beta_2p(b)u'(b).
+\]
+The inhomogeneous Sturmian boundary value problem is
+\[
+Lu=g,
+\qquad
+R_1u=\eta_1,
+\qquad
+R_2u=\eta_2,
+\]
+and the corresponding homogeneous problem is
+\[
+Lu=0,
+\qquad
+R_1u=R_2u=0.
+\]
+\end{assumption}
+
+The factors $p(a)$ and $p(b)$ are natural when the second-order equation is
+written as the first-order system
+\[
+y_1'= \frac{y_2}{p},
+\qquad
+y_2'=-qy_1+g,
+\qquad
+y_1=u,\quad y_2=pu'.
+\]
+
+Every equation
+\[
+u''+a_1u'+a_0u=g
+\]
+can locally, and on an interval globally, be placed in self-adjoint form.
+Indeed, with
+\[
+p(x)
+=
+\exp\left(\int_{x_0}^{x}a_1(t)\,dt\right)>0
+\]
+one has
+\[
+p(u''+a_1u'+a_0u)
+=
+(pu')'+pa_0u.
+\]
+
+\begin{theorem}[Lagrange identity]
+\label{thm:lagrange-identity-bvp}
+For $u,v\in C^2(J)$,
+\[
+vLu-uLv
+=
+\bigl[p(u'v-v'u)\bigr]'.
+\]
+Consequently, if
+\[
+R_1u=R_2u=R_1v=R_2v=0,
+\]
+then
+\[
+\int_a^b (vLu-uLv)\,dx=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Expanding the right-hand side gives
+\[
+\bigl[p(u'v-v'u)\bigr]'
+=
+v(pu')'-u(pv')'
+=
+vLu-uLv.
+\]
+After integration,
+\[
+\int_a^b(vLu-uLv)\,dx
+=
+\bigl[p(u'v-v'u)\bigr]_a^b.
+\]
+At $a$, either $\alpha_2=0$, in which case $u(a)=v(a)=0$, or
+$\alpha_2\ne0$, in which case the boundary relation yields
+\[
+p(a)u'(a)
+=
+-\frac{\alpha_1}{\alpha_2}u(a),
+\qquad
+p(a)v'(a)
+=
+-\frac{\alpha_1}{\alpha_2}v(a).
+\]
+Hence the boundary form vanishes at $a$.  The same argument applies at $b$.
+\end{proof}
+
+The identity is the differential analogue of
+\[
+(Ax,y)=(x,Ay)
+\]
+for a symmetric matrix.  Its spectral significance will become explicit in
+Sections~\ref{sec:sturm-liouville-eigenvalue-problem} and
+\ref{sec:compact-self-adjoint-operators}.
+
+\begin{theorem}[Solvability criterion]
+\label{thm:sturmian-solvability-criterion}
+Let $u_1,u_2$ be a fundamental system for
+\[
+Lu=0.
+\]
+The following are equivalent:
+\begin{enumerate}
+  \item the homogeneous boundary value problem has only the solution
+  $u\equiv0$;
+  \item
+  \[
+  \Delta_R
+  :=
+  \det
+  \begin{pmatrix}
+  R_1u_1&R_1u_2\\
+  R_2u_1&R_2u_2
+  \end{pmatrix}
+  \ne0;
+  \]
+  \item for every $g\in C(J)$ and every
+  $(\eta_1,\eta_2)\in\mathbb{R}^2$, the inhomogeneous boundary
+  value problem has a unique solution.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose one particular solution $u_\ast$ of $Lu=g$.  Every solution of the
+differential equation has the form
+\[
+u=u_\ast+c_1u_1+c_2u_2.
+\]
+The boundary conditions therefore reduce to
+\[
+\begin{pmatrix}
+R_1u_1&R_1u_2\\
+R_2u_1&R_2u_2
+\end{pmatrix}
+\binom{c_1}{c_2}
+=
+\binom{\eta_1-R_1u_\ast}{\eta_2-R_2u_\ast}.
+\]
+Unique solvability is exactly the nonsingularity of this matrix.
+For the homogeneous problem the right-hand side is zero, so nonsingularity is
+equivalent to the absence of nonzero homogeneous solutions.
+\end{proof}
+
+\begin{example}[Solvability and resonance]
+Consider
+\[
+u''+u=g(x),
+\qquad
+0\le x\le\pi,
+\]
+with
+\[
+R_1u=u(0)+u'(0),
+\qquad
+R_2u=u(\pi).
+\]
+For $u_1=\cos x$, $u_2=\sin x$,
+\[
+\det
+\begin{pmatrix}
+R_1u_1&R_1u_2\\
+R_2u_1&R_2u_2
+\end{pmatrix}
+=
+\det
+\begin{pmatrix}
+1&1\\
+-1&0
+\end{pmatrix}
+=1,
+\]
+so the problem is uniquely solvable for every $g$ and every pair of
+boundary values.
+
+By contrast, for
+\[
+u(0)=0,
+\qquad
+u(\pi)=0,
+\]
+the determinant vanishes and the homogeneous problem contains
+\[
+u(x)=C\sin x.
+\]
+Thus the corresponding inhomogeneous problem may fail to be solvable.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Fundamental Solutions and Green's Function}
+\label{subsec:fundamental-green-function}
+
+Let
+\[
+Q=J\times J,
+\]
+and divide $Q$ along the diagonal into
+\[
+Q_-=\{(x,\xi)\in Q:x\le\xi\},
+\qquad
+Q_+=\{(x,\xi)\in Q:\xi\le x\}.
+\]
+
+\begin{definition}[Fundamental solution]
+\label{def:fundamental-solution-sturmian}
+A function $\gamma:Q\to\mathbb{R}$ is a fundamental solution of
+\[
+Lu=0
+\]
+if:
+\begin{enumerate}
+  \item $\gamma$ is continuous on $Q$;
+  \item $\partial_x\gamma$ is continuous on each of $Q_-$ and $Q_+$ up to
+  the diagonal;
+  \item for every fixed $\xi\in J$,
+  \[
+  L_x\gamma(x,\xi)=0
+  \qquad (x\ne\xi);
+  \]
+  \item on the diagonal,
+  \[
+  \partial_x\gamma(x+,x)
+  -
+  \partial_x\gamma(x-,x)
+  =
+  \frac1{p(x)}.
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Existence of a fundamental solution]
+\label{lem:fundamental-solution-exists}
+Under Assumption~\ref{ass:regular-sturmian-bvp}, a fundamental solution
+exists.
+\end{lemma}
+
+\begin{proof}
+For fixed $\xi\in J$, let $u(\,\cdot\,;\xi)$ solve
+\[
+Lu=0,
+\qquad
+u(\xi;\xi)=0,
+\qquad
+u'(\xi;\xi)=\frac1{p(\xi)}.
+\]
+Define
+\[
+\gamma(x,\xi)
+=
+\begin{cases}
+0,&x\le\xi,\\[1mm]
+u(x;\xi),&x\ge\xi.
+\end{cases}
+\]
+Continuity follows from $u(\xi;\xi)=0$, while the prescribed derivative
+produces precisely the required jump.
+\end{proof}
+
+The fundamental solution is not unique; one may add any function of the form
+\[
+\sum_{j=1}^2 h_j(\xi)u_j(x),
+\]
+where $u_1,u_2$ solve $Lu=0$.
+
+\begin{theorem}[Integral representation]
+\label{thm:fundamental-solution-representation}
+Let $\gamma$ be a fundamental solution and $g\in C(J)$.  Then
+\[
+v(x)
+=
+\int_a^b\gamma(x,\xi)g(\xi)\,d\xi
+\]
+belongs to $C^2(J)$ and satisfies
+\[
+Lv=g.
+\]
+\end{theorem}
+
+\begin{proof}
+Split the integral at $\xi=x$:
+\[
+v(x)
+=
+\int_a^x\gamma(x,\xi)g(\xi)\,d\xi
++
+\int_x^b\gamma(x,\xi)g(\xi)\,d\xi.
+\]
+The continuity of $\gamma$ makes the moving-boundary terms cancel after one
+differentiation.  Differentiating once more gives the contribution
+\[
+\bigl[
+\gamma_x(x+,x)-\gamma_x(x-,x)
+\bigr]g(x)
+=
+\frac{g(x)}{p(x)}.
+\]
+All remaining integral terms contain $L_x\gamma=0$.  Hence
+\[
+pv''+p'v'+qv=g,
+\]
+which is $Lv=g$.
+\end{proof}
+
+\begin{definition}[Green's function]
+\label{def:green-function-sturmian}
+Assume that
+\[
+Lu=0,
+\qquad
+R_1u=R_2u=0
+\]
+has only the zero solution.
+A Green function for this homogeneous boundary problem is a fundamental
+solution $\Gamma(x,\xi)$ such that, for every fixed $\xi\in(a,b)$,
+\[
+R_1\Gamma(\,\cdot\,,\xi)
+=
+R_2\Gamma(\,\cdot\,,\xi)
+=
+0.
+\]
+\end{definition}
+
+Choose nonzero solutions $u_1,u_2$ of
+\[
+Lu=0
+\]
+satisfying respectively
+\[
+R_1u_1=0,
+\qquad
+R_2u_2=0.
+\]
+They are linearly independent; otherwise a nonzero multiple of one would
+satisfy both boundary conditions.  By the Lagrange identity,
+\[
+c
+:=
+p(x)\bigl(u_1u_2'-u_1'u_2\bigr)
+\]
+is constant and nonzero.
+
+\begin{theorem}[Construction of Green's function]
+\label{thm:green-function-construction}
+If the homogeneous Sturmian boundary problem has only the zero solution, then
+its Green function exists uniquely and is
+\[
+\Gamma(x,\xi)
+=
+\frac1c
+\begin{cases}
+u_1(x)u_2(\xi),
+&
+a\le x\le\xi\le b,
+\\[1mm]
+u_1(\xi)u_2(x),
+&
+a\le\xi\le x\le b.
+\end{cases}
+\]
+Moreover,
+\[
+\Gamma(x,\xi)=\Gamma(\xi,x),
+\]
+and the unique solution of
+\[
+Lv=g,
+\qquad
+R_1v=R_2v=0
+\]
+is
+\[
+v(x)
+=
+\int_a^b\Gamma(x,\xi)g(\xi)\,d\xi.
+\]
+\end{theorem}
+
+\begin{proof}
+Each branch solves the homogeneous equation in the $x$-variable.  The left
+branch satisfies $R_1=0$ because it contains $u_1(x)$; the right branch
+satisfies $R_2=0$ because it contains $u_2(x)$.
+
+At $x=\xi$ both branches have the same value, while
+\[
+\Gamma_x(\xi+,\xi)-\Gamma_x(\xi-,\xi)
+=
+\frac{
+u_1(\xi)u_2'(\xi)-u_1'(\xi)u_2(\xi)
+}{c}
+=
+\frac1{p(\xi)}.
+\]
+Hence $\Gamma$ is a fundamental solution satisfying both boundary conditions.
+The representation formula now follows from
+Theorem~\ref{thm:fundamental-solution-representation}.
+
+If $\widetilde\Gamma$ is another Green function, then for fixed $\xi$ the
+difference
+\[
+\Gamma(\,\cdot\,,\xi)-\widetilde\Gamma(\,\cdot\,,\xi)
+\]
+has no derivative jump and therefore extends to a solution of the homogeneous
+boundary problem; it must vanish.  Uniqueness follows.  Symmetry is immediate
+from the displayed formula.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[->] (-0.4,0) -- (5.4,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,5.4) node[above] {$\xi$};
+
+  \draw[thick] (0.5,0.5) rectangle (4.8,4.8);
+  \draw[thick] (0.5,0.5) -- (4.8,4.8);
+
+  \node[below] at (0.5,0.5) {$a$};
+  \node[below] at (4.8,0.5) {$b$};
+  \node[left] at (0.5,0.5) {$a$};
+  \node[left] at (0.5,4.8) {$b$};
+
+  \node at (1.8,3.6) {$Q_-$};
+  \node at (3.6,1.8) {$Q_+$};
+  \node[rotate=45,above] at (2.8,2.8) {$x=\xi$};
+\end{tikzpicture}
+\caption{The two branches of a Green kernel meet continuously on
+$x=\xi$, while the $x$-derivative has the prescribed jump.}
+\label{fig:green-kernel-triangles}
+\end{figure}
+
+\begin{example}[Dirichlet Green function for $u''$]
+\label{ex:dirichlet-green-u-second}
+For
+\[
+u''=g(x),
+\qquad
+0\le x\le1,
+\qquad
+u(0)=u(1)=0,
+\]
+choose
+\[
+u_1(x)=x,
+\qquad
+u_2(x)=x-1.
+\]
+Then $c=1$ and
+\[
+\Gamma(x,\xi)
+=
+\begin{cases}
+x(\xi-1),&x\le\xi,\\[1mm]
+\xi(x-1),&\xi\le x.
+\end{cases}
+\]
+In particular,
+\[
+\Gamma(x,\xi)\le0
+\qquad
+(0\le x,\xi\le1).
+\]
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Green Operators and Nonlinear Integral Equations}
+\label{subsec:green-operator-nonlinear-bvp}
+
+The Green kernel also solves problems with nonhomogeneous boundary data.
+Choose $\varphi\in C^2(J)$ satisfying
+\[
+R_1\varphi=\eta_1,
+\qquad
+R_2\varphi=\eta_2,
+\]
+and write
+\[
+u=\varphi+v.
+\]
+Then
+\[
+Lv=g-L\varphi,
+\qquad
+R_1v=R_2v=0,
+\]
+so
+\[
+u(x)
+=
+\varphi(x)
++
+\int_a^b
+\Gamma(x,\xi)
+\bigl[g(\xi)-L\varphi(\xi)\bigr]
+\,d\xi.
+\]
+
+More importantly, the same kernel converts nonlinear differential equations
+into integral equations.
+
+\begin{theorem}[Nonlinear boundary problem as an integral equation]
+\label{thm:nonlinear-bvp-integral-equation}
+Assume that the homogeneous Sturmian problem has only the zero solution and
+let
+\[
+f:J\times\mathbb{R}\to\mathbb{R}
+\]
+be continuous.
+A function $u\in C^2(J)$ solves
+\[
+Lu=f(x,u),
+\qquad
+R_1u=R_2u=0
+\]
+if and only if $u\in C(J)$ satisfies
+\[
+u(x)
+=
+\int_a^b
+\Gamma(x,\xi)
+f(\xi,u(\xi))
+\,d\xi.
+\]
+\end{theorem}
+
+\begin{proof}
+If $u$ solves the differential problem, apply the Green representation to
+\[
+g(x)=f(x,u(x)).
+\]
+Conversely, the integral representation theorem implies that every continuous
+solution of the integral equation belongs to $C^2(J)$ and satisfies both the
+differential equation and the homogeneous boundary conditions.
+\end{proof}
+
+The simplest Dirichlet kernel already reveals a spectral threshold.
+
+\begin{theorem}[Sharp contraction criterion for the Dirichlet problem]
+\label{thm:sharp-dirichlet-contraction}
+Suppose
+\[
+f\in C([0,1]\times\mathbb{R})
+\]
+and
+\[
+|f(x,y)-f(x,z)|
+\le
+L|y-z|
+\]
+for all $x,y,z$, where
+\[
+L<\pi^2.
+\]
+Then
+\[
+u''=f(x,u),
+\qquad
+u(0)=u(1)=0
+\]
+has a unique solution.
+The constant $\pi^2$ is sharp.
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma$ be the Green function from
+Example~\ref{ex:dirichlet-green-u-second} and define
+\[
+(Tu)(x)
+=
+\int_0^1\Gamma(x,\xi)f(\xi,u(\xi))\,d\xi.
+\]
+Using the ordinary supremum norm yields only the estimate
+\[
+\|Tu-Tv\|_\infty
+\le
+\frac{L}{8}\|u-v\|_\infty.
+\]
+To recover the optimal constant, use the weighted space
+\[
+B_\ast
+=
+\left\{
+u\in C[0,1]:
+|u(x)|\le C\sin\pi x
+\text{ for some }C
+\right\}
+\]
+with
+\[
+\|u\|_\ast
+=
+\sup_{0<x<1}
+\frac{|u(x)|}{\sin\pi x}.
+\]
+This is a Banach space.
+
+For $u,v\in B_\ast$,
+\[
+|f(\xi,u(\xi))-f(\xi,v(\xi))|
+\le
+L\|u-v\|_\ast\sin\pi\xi.
+\]
+Since $\Gamma\le0$,
+\[
+|Tu(x)-Tv(x)|
+\le
+L\|u-v\|_\ast
+\int_0^1
+|\Gamma(x,\xi)|\sin\pi\xi\,d\xi.
+\]
+Set
+\[
+w(x)
+=
+\int_0^1
+|\Gamma(x,\xi)|\sin\pi\xi\,d\xi.
+\]
+The Green representation gives
+\[
+w''=-\sin\pi x,
+\qquad
+w(0)=w(1)=0,
+\]
+and hence
+\[
+w(x)=\frac{\sin\pi x}{\pi^2}.
+\]
+Therefore
+\[
+\|Tu-Tv\|_\ast
+\le
+\frac{L}{\pi^2}\|u-v\|_\ast.
+\]
+Thus $T$ is a contraction for $L<\pi^2$.
+
+Sharpness follows at $L=\pi^2$.  For
+\[
+f(x,u)=-\pi^2u
+\]
+the problem has the family
+\[
+u(x)=C\sin\pi x,
+\]
+whereas replacing $f$ by
+\[
+f(x,u)=-\pi^2(u+1)
+\]
+produces an incompatible resonant problem.
+\end{proof}
+
+\begin{remark}[The first spectral threshold]
+The constant $\pi^2$ is not accidental: it is the first Dirichlet eigenvalue
+of $-d^2/dx^2$ on $[0,1]$.  Section~\ref{sec:sturm-liouville-eigenvalue-problem}
+will turn this observation into a general principle.
+\end{remark}
+
+\begin{example}[A semilinear Dirichlet problem]
+Let
+\[
+0\le g(x)\le L<\pi^2
+\]
+and consider
+\[
+u''=g(x)e^u,
+\qquad
+u(0)=u(1)=0.
+\]
+Every solution is convex, hence
+\[
+u\le0.
+\]
+On this range,
+\[
+\frac{\partial}{\partial u}\bigl(g(x)e^u\bigr)
+=
+g(x)e^u
+\le L.
+\]
+The preceding theorem therefore gives existence and uniqueness.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{General Linear Boundary Problems and Green Matrices}
+\label{subsec:general-linear-boundary-green-matrix}
+
+The scalar Sturmian theory is a special case of a boundary problem for a
+first-order linear system.  Let
+\[
+Ly:=y'-A(x)y,
+\qquad
+Ry:=Cy(a)+Dy(b),
+\]
+where
+\[
+A\in C(J,\mathbb{C}^{n\times n}),
+\qquad
+C,D\in\mathbb{C}^{n\times n}.
+\]
+We consider
+\[
+Ly=f,
+\qquad
+Ry=\eta.
+\]
+
+If $Y$ is a fundamental matrix for $Ly=0$, define
+\[
+R(Y)
+=
+CY(a)+DY(b).
+\]
+
+\begin{theorem}[General boundary solvability criterion]
+\label{thm:general-linear-bvp-criterion}
+The following are equivalent:
+\begin{enumerate}
+  \item the homogeneous problem
+  \[
+  Ly=0,
+  \qquad
+  Ry=0
+  \]
+  has only the zero solution;
+  \item
+  \[
+  \det R(Y)\ne0;
+  \]
+  \item for every $f\in C(J,\mathbb{C}^n)$ and
+  $\eta\in\mathbb{C}^n$, the boundary value problem
+  \[
+  Ly=f,
+  \qquad
+  Ry=\eta
+  \]
+  has a unique solution.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $z$ be one solution of $Lz=f$.  The general solution is
+\[
+y=z+Yc.
+\]
+Applying the boundary operator,
+\[
+Ry
+=
+Rz+R(Y)c.
+\]
+Thus the boundary condition is equivalent to
+\[
+R(Y)c=\eta-Rz.
+\]
+The conclusion is immediate from linear algebra.
+\end{proof}
+
+Let
+\[
+\mathcal{D}_R
+=
+\{y\in C^1(J,\mathbb{C}^n):Ry=0\}.
+\]
+If $\det R(Y)\ne0$, then
+\[
+L:\mathcal{D}_R\longrightarrow C(J,\mathbb{C}^n)
+\]
+is bijective.  Its inverse
+\[
+G=L^{-1}
+\]
+is called the Green operator.
+
+\begin{definition}[Green matrix]
+\label{def:green-matrix}
+A matrix-valued function $\Gamma(x,\xi)$ is a Green matrix for
+\[
+Ly=f,
+\qquad
+Ry=0
+\]
+if
+\[
+(Gf)(x)
+=
+\int_a^b
+\Gamma(x,\xi)f(\xi)\,d\xi.
+\]
+\end{definition}
+
+Let
+\[
+\chi(x,\xi)
+=
+\begin{cases}
+1,&\xi\le x,\\
+0,&\xi>x.
+\end{cases}
+\]
+
+\begin{theorem}[Green matrix formula]
+\label{thm:green-matrix-formula}
+Assume $\det R(Y)\ne0$.  Then the Green matrix is unique and
+\[
+\Gamma(x,\xi)
+=
+Y(x)
+\left[
+\chi(x,\xi)I
+-
+R(Y)^{-1}DY(b)
+\right]
+Y(\xi)^{-1}.
+\]
+It is smooth away from the diagonal and satisfies
+\[
+\Gamma(x+,x)-\Gamma(x-,x)=I,
+\]
+\[
+L_x\Gamma(x,\xi)=0
+\qquad
+(x\ne\xi),
+\]
+and
+\[
+C\Gamma(a,\xi)+D\Gamma(b,\xi)=0.
+\]
+These properties characterize $\Gamma$ uniquely.
+\end{theorem}
+
+\begin{proof}
+Variation of constants gives one solution
+\[
+z(x)
+=
+\int_a^x
+Y(x)Y(\xi)^{-1}f(\xi)\,d\xi.
+\]
+For homogeneous boundary data,
+\[
+y
+=
+z-YR(Y)^{-1}Rz.
+\]
+Since $z(a)=0$,
+\[
+Rz
+=
+Dz(b)
+=
+D
+\int_a^b
+Y(b)Y(\xi)^{-1}f(\xi)\,d\xi.
+\]
+Substitution produces the displayed kernel.
+
+The jump relation follows from the jump of $\chi(x,\xi)$, while the
+differential equation and boundary relation follow directly from the
+fundamental-matrix factors.  If two kernels satisfy these properties, their
+difference has no jump and, for each fixed $\xi$, is a solution of the
+homogeneous boundary problem.  It therefore vanishes.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Parameter-Dependent Boundary Problems}
+\label{subsec:parameter-dependent-bvp}
+
+Consider
+\[
+L_\lambda y
+=
+y'-\bigl(A(x)+\lambda B(x)\bigr)y,
+\qquad
+Ry=Cy(a)+Dy(b),
+\]
+where $A,B$ are continuous and
+\[
+\lambda\in\mathbb{C}.
+\]
+
+\begin{theorem}[Exceptional parameters]
+\label{thm:exceptional-parameters-bvp}
+Let $Y(x,\lambda)$ be a fundamental matrix obtained from initial values
+independent of $\lambda$.  Then
+\[
+\lambda\longmapsto Y(x,\lambda)
+\]
+is entire for every fixed $x$, and so is
+\[
+D(\lambda)
+:=
+\det\bigl(
+CY(a,\lambda)+DY(b,\lambda)
+\bigr).
+\]
+Consequently, exactly one of the following occurs:
+\begin{enumerate}
+  \item $D(\lambda)\equiv0$;
+  \item the exceptional set
+  \[
+  \{\lambda\in\mathbb{C}:D(\lambda)=0\}
+  \]
+  is discrete and has no finite accumulation point.
+\end{enumerate}
+Outside this exceptional set, the Green matrix exists and depends
+holomorphically on $\lambda$.
+\end{theorem}
+
+\begin{proof}
+Holomorphic dependence of solutions on a complex parameter gives the first
+assertion.  The determinant is therefore entire.  The zero set of a nonzero
+entire function is discrete.  Finally,
+\[
+R(Y(\lambda))^{-1}
+=
+\frac{\operatorname{adj}R(Y(\lambda))}
+{\det R(Y(\lambda))}
+\]
+is holomorphic wherever the determinant does not vanish, and the Green matrix
+formula gives the last assertion.
+\end{proof}
+
+\begin{example}[Dirichlet exceptional values]
+For
+\[
+u''+\lambda u=0,
+\qquad
+u(0)=u(1)=0,
+\]
+let $k=\sqrt{\lambda}$.  If $\sin k\ne0$, then
+\[
+\Gamma(x,\xi;\lambda)
+=
+\frac1{k\sin k}
+\begin{cases}
+\sin(kx)\sin(k(\xi-1)),
+&
+x\le\xi,
+\\[1mm]
+\sin(k\xi)\sin(k(x-1)),
+&
+\xi\le x.
+\end{cases}
+\]
+The exceptional parameters are
+\[
+\lambda_n=n^2\pi^2,
+\qquad
+n=1,2,\ldots,
+\]
+precisely the parameters for which the homogeneous Dirichlet problem has a
+nonzero solution.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[A mixed Green function]
+Find Green's function for
+\[
+u''=g(x),
+\qquad
+0\le x\le1,
+\qquad
+u'(0)=0,
+\qquad
+u(1)=0.
+\]
+Determine its sign on $[0,1]^2$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose a left-adapted homogeneous solution $u_1=1$ and a right-adapted
+solution $u_2=x-1$.  Insert them into
+Theorem~\ref{thm:green-function-construction}; the Wronskian constant is
+$c=1$.
+\end{proofidea}
+
+
+\begin{exercise}[Compatibility at resonance]
+Consider
+\[
+u''+\pi^2u=g(x),
+\qquad
+u(0)=u(1)=0.
+\]
+Show that a necessary condition for solvability is
+\[
+\int_0^1g(x)\sin\pi x\,dx=0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Multiply the equation by $\sin\pi x$, use the Lagrange identity, and integrate.
+All boundary terms vanish.  This is the first appearance of the orthogonality
+condition that will later become part of Sturm--Liouville spectral theory.
+\end{proofidea}
+
+
+\begin{exercise}[A nonlinear uniqueness problem]
+Let $g\in C[0,1]$ and assume
+\[
+|g(x)|<\pi^2.
+\]
+Prove that
+\[
+u''=g(x)\sin u,
+\qquad
+u(0)=u(1)=0
+\]
+has a unique solution.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use the Green fixed-point formulation and
+\[
+|\sin y-\sin z|\le|y-z|.
+\]
+The weighted norm from
+Theorem~\ref{thm:sharp-dirichlet-contraction} yields contraction constant
+$\|g\|_\infty/\pi^2<1$.
+\end{proofidea}
+
+
+\begin{exercise}[Periodic Lagrange identity]
+Assume
+\[
+p(a)=p(b)
+\]
+and let $u,v$ satisfy
+\[
+u(a)=u(b),
+\qquad
+u'(a)=u'(b),
+\]
+and the same conditions for $v$.  Show that
+\[
+\int_a^b(vLu-uLv)\,dx=0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Integrate the Lagrange identity and compare the boundary form
+$p(u'v-v'u)$ at $a$ and $b$.
+\end{proofidea}
+
+
+
+% ============================================================
+% Supplement I
+% ============================================================
+
+\pdfbookmark[1]{Supplement I: Maximum and Minimum Principles}{ode.supplement.6.1}
+\section*{Supplement I: Maximum and Minimum Principles}
+
+Maximum and minimum principles translate differential inequalities into global
+sign information.  In one dimension their proofs are elementary, but the
+mechanism is the same one that later appears in elliptic maximum principles.
+
+For an interval $I$, write
+\[
+C_p(I)
+=
+\{u:u,\;pu'\in C^1(I)\}.
+\]
+Then
+\[
+Lu=(pu')'+qu
+\]
+is defined pointwise for $u\in C_p(I)$ even when $p$ itself need not be
+differentiable.
+
+% ------------------------------------------------------------
+\subsection*{Strong Minimum Principle and Boundary Point Information}
+
+\begin{theorem}[Strong minimum principle]
+\label{thm:strong-minimum-principle}
+Let
+\[
+J=[a,b],
+\qquad
+J^\circ=(a,b),
+\]
+and suppose
+\[
+p,q\in C(J^\circ),
+\qquad
+p>0,
+\qquad
+q\le0.
+\]
+Let
+\[
+u\in C(J)\cap C_p(J^\circ)
+\]
+satisfy
+\[
+Lu=(pu')'+qu\le0
+\quad\text{in }J^\circ,
+\]
+together with
+\[
+u(a)\ge0,
+\qquad
+u(b)\ge0.
+\]
+Then either
+\[
+u\equiv0,
+\]
+or
+\[
+u(x)>0
+\qquad
+(x\in J^\circ).
+\]
+
+If the hypotheses hold up to the endpoints and $u>0$ in $J^\circ$, then
+\[
+u(a)=0
+\quad\Longrightarrow\quad
+u'(a)>0,
+\]
+and
+\[
+u(b)=0
+\quad\Longrightarrow\quad
+u'(b)<0.
+\]
+
+Finally, if $u\ge0$ is already known, the conclusion remains valid without
+the assumption $q\le0$.
+\end{theorem}
+
+\begin{proof}
+We separate the two mechanisms.
+
+\medskip
+\noindent
+\textbf{Step 1. Exclusion of negative values.}
+Assume that $u<0$ somewhere.  Then there is an interval
+\[
+I=[\alpha,\beta]\subset J
+\]
+such that
+\[
+u(\alpha)=u(\beta)=0,
+\qquad
+u<0
+\quad\text{in }(\alpha,\beta).
+\]
+Since $q\le0$ and $u<0$,
+\[
+qu\ge0,
+\]
+and therefore
+\[
+(pu')'
+=
+Lu-qu
+\le0.
+\]
+Thus $pu'$ is decreasing on $I$.  Near $\alpha$ the function must initially
+decrease, while near $\beta$ it must increase back to zero; hence $pu'$ must
+take a negative value before taking a positive one.  This contradicts
+monotonicity.  Consequently
+\[
+u\ge0.
+\]
+
+\medskip
+\noindent
+\textbf{Step 2. Exclusion of an interior zero for a nontrivial solution.}
+Suppose that
+\[
+u(\alpha)=0
+\]
+at an interior point and that $u>0$ immediately to the right.  Since $\alpha$
+is a minimum,
+\[
+u'(\alpha)=0.
+\]
+On a short interval $[\alpha,\alpha+\varepsilon]$ choose
+\[
+p\ge\delta>0,
+\qquad
+q\ge-K.
+\]
+Then
+\[
+(pu')'
+\le Ku.
+\]
+Let
+\[
+U(x)
+=
+\max_{\alpha\le t\le x}u(t).
+\]
+Integration gives
+\[
+p(x)u'(x)
+\le
+K(x-\alpha)U(x),
+\]
+and hence
+\[
+u'(x)
+\le
+\frac{K}{\delta}(x-\alpha)U(x).
+\]
+Integrating once more,
+\[
+u(x)
+\le
+C(x-\alpha)^2U(x).
+\]
+Choosing points arbitrarily close to $\alpha$ at which $u(x)=U(x)>0$
+gives
+\[
+1\le C(x-\alpha)^2,
+\]
+a contradiction.  Thus a nonzero nonnegative solution is strictly positive in
+the interior.
+
+The same argument at an endpoint shows that
+\[
+u(a)=u'(a)=0
+\]
+is impossible when $u>0$ immediately to the right; hence $u'(a)>0$.
+The right endpoint is analogous.
+
+If $u\ge0$ but $q$ is not assumed nonpositive, replace $q$ by
+\[
+q^-:=\min\{q,0\}.
+\]
+Then
+\[
+L^-u
+=
+(pu')'+q^-u
+\le
+(pu')'+qu
+=
+Lu
+\le0,
+\]
+and the preceding argument applies.
+\end{proof}
+
+\begin{remark}[One-dimensional Hopf lemma]
+The endpoint statement is the one-dimensional analogue of Hopf's boundary
+point lemma.  The alternative
+\[
+u\equiv0
+\quad\text{or}\quad
+u>0
+\]
+is the corresponding strong minimum principle for second-order elliptic
+operators.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection*{The First-Eigenvalue Alternative}
+
+The restriction $q\le0$ can be relaxed if a positive auxiliary function is
+available.
+
+\begin{theorem}[Minimum principle with an auxiliary function]
+\label{thm:minimum-principle-auxiliary}
+Let
+\[
+p,q\in C(J),
+\qquad
+p>0,
+\]
+and suppose
+\[
+u\in C_p(J),
+\qquad
+Lu\le0,
+\qquad
+u(a),u(b)\ge0.
+\]
+Assume that there exists
+\[
+h\in C_p(J)
+\]
+such that
+\[
+Lh\le0
+\quad\text{in }J^\circ,
+\qquad
+h>0
+\quad\text{in }J^\circ.
+\]
+Then exactly one of the following alternatives occurs:
+\begin{enumerate}
+  \item $u\equiv0$;
+  \item $u>0$ in $J^\circ$;
+  \item
+  \[
+  u=-\mu h
+  \]
+  for some $\mu>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $u\ge0$, Theorem~\ref{thm:strong-minimum-principle}, applied in its final
+form, gives the first two alternatives.  Assume therefore that
+\[
+\min_Ju<0.
+\]
+
+Let
+\[
+d(x)
+=
+\operatorname{dist}(x,\partial J)
+=
+\min\{x-a,b-x\}.
+\]
+Since $u$ is Lipschitz and its endpoint values are nonnegative, there exists
+$\gamma>0$ such that
+\[
+u(x)\ge-\gamma d(x).
+\]
+The boundary-point part of the strong minimum principle applied to $h$ gives
+a lower estimate
+\[
+h(x)\ge\delta d(x)
+\]
+for some $\delta>0$.  Hence $u+\lambda h\ge0$ on $J$ when $\lambda$ is
+sufficiently large.
+
+Define
+\[
+\mu
+=
+\inf\{
+\lambda>0:
+u+\lambda h\ge0\text{ on }J
+\}.
+\]
+Then $\mu>0$ and
+\[
+v:=u+\mu h\ge0.
+\]
+Moreover,
+\[
+Lv
+=
+Lu+\mu Lh
+\le0.
+\]
+By the strong minimum principle either $v\equiv0$, which yields
+\[
+u=-\mu h,
+\]
+or $v>0$ in the interior with the corresponding strict boundary behavior.
+The latter alternative would permit a small decrease of $\mu$ while keeping
+$u+\lambda h\ge0$, contradicting the definition of $\mu$.
+\end{proof}
+
+\begin{example}[The threshold case on $(0,\pi)$]
+Suppose
+\[
+u''+q(x)u\le0,
+\qquad
+q(x)\le1,
+\]
+with
+\[
+u(0),u(\pi)\ge0.
+\]
+Taking
+\[
+h(x)=\sin x
+\]
+gives
+\[
+h''+q(x)h
+=
+(q(x)-1)\sin x
+\le0.
+\]
+Hence
+\[
+u\equiv0,
+\qquad
+u>0\text{ in }(0,\pi),
+\]
+or
+\[
+u(x)=-\mu\sin x
+\]
+for some $\mu>0$.
+\end{example}
+
+\begin{remark}[Why the exceptional alternative is spectral]
+The third alternative can occur only in the equality case:
+\[
+Lu=0,
+\qquad
+Lh=0,
+\qquad
+u(a)=h(a)=u(b)=h(b)=0.
+\]
+In the terminology of the next section, this is precisely the situation in
+which the parameter under consideration reaches the first eigenvalue.
+Thus the sharp maximum principle and the first eigenvalue are two descriptions
+of the same threshold phenomenon.
+\end{remark}
+
+
+\subsection*{Exercises}
+
+\begin{exercise}[Strong maximum principle]
+Assume $p>0$, $q\le0$, and
+\[
+Lu\ge0.
+\]
+Show that if $u$ has a positive interior maximum, then $u$ is constant.
+Formulate and prove the corresponding statement for a negative interior
+minimum.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Apply the strong minimum principle to $-u$, or reproduce the monotonicity
+argument for $pu'$ on a component bounded by equal level values.
+\end{proofidea}
+
+
+\begin{exercise}[Non-self-adjoint form]
+Let
+\[
+Mu
+=
+a_2(x)u''+a_1(x)u'+q(x)u,
+\qquad
+a_2>0.
+\]
+Assuming the coefficients have the corresponding continuity properties, show
+that the strong minimum principle follows from the self-adjoint result.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Multiply the equation by a positive integrating factor $\rho$ chosen so that
+\[
+\rho a_2u''+\rho a_1u'
+=
+(pu')'
+\]
+for an appropriate $p>0$.  Then apply
+Theorem~\ref{thm:strong-minimum-principle}.
+\end{proofidea}
+
+
+
+% ============================================================
+% Supplement II
+% ============================================================
+
+\pdfbookmark[1]{Supplement II: Nonlinear Boundary Value Problems}{ode.supplement.6.2}
+\section*{Supplement II: Nonlinear Boundary Value Problems}
+
+The contraction principle gives existence and uniqueness simultaneously, but
+only under a sufficiently strong Lipschitz bound.  For nonlinear boundary
+problems one can separate these questions: compactness gives existence, order
+methods trap solutions between barriers, and sweeping arguments recover
+uniqueness in situations where contraction is unavailable.
+
+
+% ------------------------------------------------------------
+\subsection*{Schauder Existence for Nonlinear Boundary Problems}
+
+Consider first
+\[
+Lu=f(x,u,u'),
+\qquad
+R_1u=\eta_1,
+\qquad
+R_2u=\eta_2.
+\]
+
+\begin{theorem}[Scorza Dragoni existence theorem]
+\label{thm:scorza-dragoni-bvp}
+Assume the regular Sturmian hypotheses and suppose that
+\[
+f:J\times\mathbb{R}^2\to\mathbb{R}
+\]
+is continuous and bounded.  If the homogeneous linear boundary problem
+\[
+Lu=0,
+\qquad
+R_1u=R_2u=0
+\]
+has only the zero solution, then the nonlinear boundary problem has at least
+one solution.
+\end{theorem}
+
+The scalar theorem is contained in a general system result.
+
+\begin{theorem}[Schauder existence for a nonlinear system]
+\label{thm:schauder-general-nonlinear-bvp}
+Let
+\[
+y'=A(x)y+f(x,y),
+\qquad
+Ry=\eta,
+\]
+where
+\[
+A\in C(J,\mathbb{C}^{n\times n}),
+\]
+and
+\[
+f:J\times\mathbb{C}^n\to\mathbb{C}^n
+\]
+is continuous and bounded.  Let $Y$ be a fundamental matrix for
+\[
+y'=A(x)y.
+\]
+If
+\[
+\det R(Y)\ne0,
+\]
+then the nonlinear boundary problem has at least one solution.
+\end{theorem}
+
+\begin{proof}
+Choose $y_0\in C^1(J,\mathbb{C}^n)$ satisfying
+\[
+Ry_0=\eta.
+\]
+Replacing $y$ by $y_0+z$ reduces the problem to homogeneous boundary data,
+so we assume $\eta=0$.
+
+Let $\Gamma$ be the Green matrix of the associated linear boundary problem
+and define
+\[
+(Ty)(x)
+=
+\int_a^b
+\Gamma(x,\xi)f(\xi,y(\xi))\,d\xi
+\]
+on
+\[
+B=C(J,\mathbb{C}^n)
+\]
+with the supremum norm.  Fixed points of $T$ are precisely solutions of the
+boundary problem.
+
+Since $f$ and $\Gamma$ are bounded, there exists $M_0$ such that
+\[
+\|Ty\|_\infty\le M_0
+\qquad
+(y\in B).
+\]
+If $v=Ty$, then
+\[
+v'=Av+f(x,y(x)),
+\]
+and boundedness of $A$, $v$, and $f$ yields
+\[
+\|v'\|_\infty\le M_1.
+\]
+Thus $T(B)$ is uniformly bounded and equicontinuous; by Arzelà--Ascoli it is
+relatively compact.
+
+If $y_k\to y$ uniformly, then all $y_k(J)$ lie in one bounded subset of
+$\mathbb{C}^n$.  Uniform continuity of $f$ on the corresponding compact set
+gives
+\[
+f(\,\cdot\,,y_k(\,\cdot\,))
+\longrightarrow
+f(\,\cdot\,,y(\,\cdot\,))
+\]
+uniformly.  Hence
+\[
+Ty_k\to Ty
+\]
+uniformly.  Therefore $T$ is continuous and compact with bounded image.
+Schauder's fixed-point theorem gives a fixed point.
+\end{proof}
+
+\begin{remark}[Existence without uniqueness]
+The proof uses compactness rather than contraction.  No estimate of the form
+\[
+\|Tu-Tv\|\le\theta\|u-v\|,
+\qquad
+\theta<1,
+\]
+is obtained, so uniqueness must be supplied by a different mechanism.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection*{Upper and Lower Solutions}
+
+We now specialize to the first boundary value problem
+\[
+Lu=f(x,u),
+\qquad
+u(a)=\eta_1,
+\qquad
+u(b)=\eta_2.
+\]
+
+\begin{definition}[Lower and upper solutions]
+\label{def:upper-lower-bvp}
+A function $v\in C^2(J)$ is a lower solution if
+\[
+Lv\ge f(x,v)
+\]
+and
+\[
+v(a)\le\eta_1,
+\qquad
+v(b)\le\eta_2.
+\]
+A function $w\in C^2(J)$ is an upper solution if
+\[
+Lw\le f(x,w)
+\]
+and
+\[
+w(a)\ge\eta_1,
+\qquad
+w(b)\ge\eta_2.
+\]
+\end{definition}
+
+The direction of the differential inequalities is reversed relative to the
+order of the functions because the leading operator is $(pu')'$.
+
+\begin{theorem}[Existence between ordered barriers]
+\label{thm:upper-lower-bvp-existence}
+Assume
+\[
+p\in C^1(J),
+\qquad
+p>0.
+\]
+Let $v$ be a lower solution and $w$ an upper solution satisfying
+\[
+v\le w
+\quad\text{on }J.
+\]
+If $f$ is continuous on
+\[
+K
+=
+\{
+(x,z):
+a\le x\le b,\;
+v(x)\le z\le w(x)
+\},
+\]
+then the boundary value problem has a solution $u$ such that
+\[
+v\le u\le w.
+\]
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+(pu')'
+=
+g(x,u),
+\qquad
+g(x,z)=f(x,z)-q(x)z.
+\]
+Extend $g$ continuously to $J\times\mathbb{R}$ by freezing its value outside
+the interval $[v(x),w(x)]$:
+\[
+G(x,z)
+=
+\begin{cases}
+g(x,v(x)),&z<v(x),\\
+g(x,z),&v(x)\le z\le w(x),\\
+g(x,w(x)),&z>w(x).
+\end{cases}
+\]
+The function $G$ is bounded.  Since
+\[
+(pu')'=0,
+\qquad
+u(a)=u(b)=0
+\]
+has only the trivial solution, the Schauder existence theorem gives a solution
+of
+\[
+(pu')'=G(x,u)
+\]
+with the prescribed endpoint data.
+
+It remains to prove that the solution stays inside the order interval.
+Suppose, for example, that $u>w$ somewhere.  On a connected component
+$I_0$ of $\{u>w\}$ set
+\[
+\phi=w-u.
+\]
+Then
+\[
+\phi<0
+\quad\text{in }I_0,
+\qquad
+\phi=0
+\quad\text{at }\partial I_0.
+\]
+Because $G(x,u)=g(x,w)$ whenever $u>w$,
+\[
+(p\phi')'
+=
+(pw')'-(pu')'
+\le
+g(x,w)-G(x,u)
+=
+0.
+\]
+The strong minimum principle rules out such a negative component.  Hence
+\[
+u\le w.
+\]
+The proof of $v\le u$ is identical.  Therefore
+\[
+v(x)\le u(x)\le w(x),
+\]
+so $G(x,u)=g(x,u)$ and $u$ solves the original problem.
+\end{proof}
+
+\begin{example}[Linear growth below the first eigenvalue]
+Suppose
+\[
+f\in C([0,1]\times\mathbb{R})
+\]
+and
+\[
+|f(x,z)|
+\le
+A+B|z|,
+\qquad
+B<\pi^2.
+\]
+Then
+\[
+u''=f(x,u),
+\qquad
+u(0)=u(1)=0
+\]
+has at least one solution.
+
+Indeed choose $\gamma$ with
+\[
+B<\gamma^2<\pi^2
+\]
+and set
+\[
+w(x)
+=
+C\cos\bigl(\gamma(x-\tfrac12)\bigr),
+\qquad
+v=-w.
+\]
+For $C$ sufficiently large,
+\[
+w''\le f(x,w),
+\qquad
+v''\ge f(x,v),
+\]
+and
+\[
+v(0),v(1)\le0\le w(0),w(1).
+\]
+Theorem~\ref{thm:upper-lower-bvp-existence} applies.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection*{Sweeping Principles and Uniqueness}
+
+The next method compares a solution with an ordered one-parameter family of
+supersolutions.
+
+\begin{theorem}[McNabb--Serrin sweeping estimate]
+\label{thm:sweeping-estimate}
+Assume
+\[
+f:J\times\mathbb{R}\to\mathbb{R}
+\]
+is continuous and locally Lipschitz in its second variable.
+Let
+\[
+u\in C^2(J),
+\qquad
+w_\lambda\in C^2(J),
+\qquad
+\lambda\in[\alpha,\beta],
+\]
+and assume that $w_\lambda$ and $w_\lambda'$ depend continuously on
+$(x,\lambda)$ and that
+\[
+\lambda_1<\lambda_2
+\quad\Longrightarrow\quad
+w_{\lambda_1}(x)\le w_{\lambda_2}(x).
+\]
+Suppose
+\[
+Lu\ge f(x,u),
+\]
+\[
+Lw_\lambda\le f(x,w_\lambda),
+\]
+and
+\[
+u(a)\le w_\lambda(a),
+\qquad
+u(b)\le w_\lambda(b)
+\]
+for $\alpha<\lambda\le\beta$.
+Exclude the degenerate case in which equality holds identically in both the
+differential and boundary inequalities.
+
+If
+\[
+u\le w_\beta
+\quad\text{on }J,
+\]
+then
+\[
+u\le w_\alpha
+\quad\text{on }J.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+\mu
+=
+\inf\{
+\lambda\in[\alpha,\beta]:
+u\le w_\lambda\text{ on }J
+\}.
+\]
+Assume for contradiction that $\mu>\alpha$ and put
+\[
+\phi=w_\mu-u\ge0.
+\]
+Using the local Lipschitz condition, define
+\[
+c(x)
+=
+\begin{cases}
+\dfrac{
+f(x,w_\mu(x))-f(x,u(x))
+}{
+w_\mu(x)-u(x)
+},
+&
+w_\mu(x)\ne u(x),
+\\[3mm]
+0,
+&
+w_\mu(x)=u(x).
+\end{cases}
+\]
+Then $c$ is bounded and
+\[
+(p\phi')'+(q-c)\phi
+\le0.
+\]
+By the strong minimum principle and the nondegeneracy assumption,
+\[
+\phi>0
+\quad\text{in }J^\circ,
+\]
+with strict boundary derivative information whenever $\phi$ vanishes at an
+endpoint.
+
+Continuity of $w_\lambda$ and $w_\lambda'$ in $\lambda$ therefore allows
+$\lambda$ to be decreased slightly below $\mu$ while preserving
+\[
+u\le w_\lambda
+\quad\text{on }J.
+\]
+This contradicts the minimality of $\mu$.
+\end{proof}
+
+The phrase ``sweeping'' describes exactly what the proof does: start from a
+large supersolution and continuously move it downward until the smallest
+parameter is reached; the strong minimum principle prevents a first
+nontrivial contact.
+
+\begin{example}[Stationary logistic equation]
+\label{ex:stationary-logistic-bvp}
+Consider
+\[
+u''+u(b-cu)=0,
+\qquad
+0<x<1,
+\qquad
+u(0)=u(1)=0,
+\]
+where $b,c>0$.
+
+If
+\[
+0<b\le\pi^2,
+\]
+the family
+\[
+w_\lambda(x)
+=
+\lambda\sin\pi x
+\]
+provides a sweeping family excluding positive solutions.
+
+If
+\[
+b>\pi^2,
+\]
+then, for sufficiently small $\varepsilon>0$,
+\[
+v(x)=\varepsilon\sin\pi x
+\]
+is a positive lower solution, while any constant
+\[
+w\ge\frac bc
+\]
+is an upper solution.  Hence a positive solution exists.
+\end{example}
+
+The same sweeping mechanism yields a useful uniqueness theorem.
+
+\begin{theorem}[Uniqueness of a positive solution]
+\label{thm:positive-bvp-uniqueness}
+Assume that
+\[
+f:J\times[0,\infty)\to[0,\infty)
+\]
+is continuous, locally Lipschitz in $z$, and that
+\[
+z\longmapsto\frac{f(x,z)}{z}
+\]
+is strictly decreasing for $z>0$, for every fixed $x$.
+Then the boundary value problem
+\[
+u''+f(x,u)=0,
+\]
+\[
+u(a)=\eta_1\ge0,
+\qquad
+u(b)=\eta_2\ge0,
+\]
+has at most one solution satisfying
+\[
+u>0
+\quad\text{in }J^\circ.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $u,v$ be two positive solutions.  For $\lambda\ge1$ define
+\[
+w_\lambda=\lambda u.
+\]
+For sufficiently large $\beta$,
+\[
+v\le\beta u
+\quad\text{on }J.
+\]
+If an endpoint value vanishes, positivity and concavity imply the corresponding
+strict derivative inequality, so the same global domination follows.
+
+Since $f(x,z)/z$ is strictly decreasing,
+\[
+\frac{f(x,\lambda u)}{\lambda u}
+<
+\frac{f(x,u)}{u}
+\qquad
+(\lambda>1),
+\]
+hence
+\[
+f(x,\lambda u)
+<
+\lambda f(x,u).
+\]
+Because
+\[
+u''=-f(x,u),
+\]
+we obtain
+\[
+w_\lambda''
+=
+-\lambda f(x,u)
+<
+-f(x,\lambda u).
+\]
+Thus $w_\lambda$ is an upper solution for $\lambda>1$.
+The sweeping theorem applied to $\lambda\in[1,\beta]$ gives
+\[
+v\le u.
+\]
+Interchanging $u$ and $v$ yields
+\[
+u\le v.
+\]
+Therefore $u=v$.
+\end{proof}
+
+\begin{corollary}[Positive stationary logistic state]
+For the problem in
+Example~\ref{ex:stationary-logistic-bvp}, if
+\[
+b>\pi^2,
+\]
+there exists exactly one positive solution.
+\end{corollary}
+
+\begin{proof}
+Existence follows from ordered lower and upper solutions.  For
+\[
+f(z)=z(b-cz)
+\]
+on the positive range relevant to the equation,
+\[
+\frac{f(z)}{z}=b-cz
+\]
+is strictly decreasing, so
+Theorem~\ref{thm:positive-bvp-uniqueness} gives uniqueness.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection*{Carathéodory Boundary Problems}
+
+The preceding linear theory survives under substantially weaker regularity.
+The correct objects are absolutely continuous solutions.
+
+Consider again
+\[
+Lu=(pu')'+qu=g.
+\]
+
+\begin{assumption}[Carathéodory Sturmian coefficients]
+\label{ass:caratheodory-sturmian-bvp}
+Assume
+\[
+p\text{ is measurable},
+\qquad
+p(x)>0
+\quad\text{a.e. on }J,
+\]
+and
+\[
+\frac1p,\ q,\ g
+\in L^1(J).
+\]
+\end{assumption}
+
+\begin{definition}[Carathéodory solution of a Sturmian equation]
+A function $u$ is a $C$-solution of
+\[
+Lu=g
+\]
+if
+\[
+u,\ pu'\in AC(J)
+\]
+and
+\[
+(pu')'+qu=g
+\]
+holds almost everywhere.
+The endpoint quantity $p(a)u'(a)$ appearing in a boundary condition is
+understood as the endpoint value of the absolutely continuous function $pu'$.
+\end{definition}
+
+\begin{proposition}[Linear boundary theory under Carathéodory assumptions]
+\label{prop:caratheodory-linear-bvp}
+Under Assumption~\ref{ass:caratheodory-sturmian-bvp}, the linear boundary
+value theory developed above remains valid:
+\begin{enumerate}
+  \item the equation is equivalent almost everywhere to the first-order system
+  \[
+  u'=\frac{v}{p},
+  \qquad
+  v'=g-qu;
+  \]
+  \item a fundamental system exists;
+  \item the determinant criterion for unique solvability remains valid;
+  \item if the homogeneous boundary problem has only the zero solution,
+  Green's function exists and gives the same integral representation.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The coefficient matrix and forcing term of the first-order system belong to
+$L^1(J)$.  The Carathéodory initial-value theory therefore supplies a
+fundamental matrix and variation of constants.  The boundary conditions are
+finite-dimensional linear constraints on endpoint values, so the determinant
+argument is unchanged.  Green's function is then constructed from two
+boundary-adapted homogeneous solutions exactly as in the regular case.
+\end{proof}
+
+The weak regularity also supports a minimum principle.
+
+\begin{theorem}[Carathéodory minimum principle]
+\label{thm:caratheodory-minimum-principle}
+Assume
+\[
+p>0
+\quad\text{a.e.},
+\qquad
+\frac1p,q\in L^1(J),
+\qquad
+q\le0
+\quad\text{a.e.}
+\]
+Let
+\[
+u\in C(J),
+\qquad
+u,\ pu'\in AC(J),
+\]
+and suppose
+\[
+Lu\le0
+\quad\text{a.e.},
+\qquad
+u(a),u(b)\ge0.
+\]
+Then
+\[
+u\ge0
+\quad\text{on }J.
+\]
+\end{theorem}
+
+\begin{proof}
+If $u<0$ on an interval bounded by two zeros, then
+\[
+qu\ge0
+\]
+there and hence
+\[
+(pu')'
+=
+Lu-qu
+\le0
+\quad\text{a.e.}
+\]
+Thus the absolutely continuous function $pu'$ is decreasing, which is
+incompatible with a function that leaves one zero into negative values and
+returns to the other zero.  Hence no negative component exists.
+\end{proof}
+
+\begin{remark}[Regularity boundary]
+Under the Carathéodory hypotheses one must distinguish the weak assertion
+$u\ge0$ from the full strict alternative
+\[
+u\equiv0
+\quad\text{or}\quad
+u>0.
+\]
+Additional hypotheses are needed for the strongest form of the principle.
+The important point here is that the Green-function and comparison mechanisms
+survive well below classical $C^2$ regularity.
+\end{remark}
+
+
+\subsection*{Exercises}
+
+\begin{exercise}[Recovering Scorza Dragoni from the system theorem]
+Rewrite
+\[
+(pu')'+qu=f(x,u,u')
+\]
+as a first-order system for
+\[
+y_1=u,
+\qquad
+y_2=pu',
+\]
+and derive
+Theorem~\ref{thm:scorza-dragoni-bvp} from
+Theorem~\ref{thm:schauder-general-nonlinear-bvp}.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\[
+u'=\frac{y_2}{p},
+\qquad
+y_2'=-qy_1+
+f\left(x,y_1,\frac{y_2}{p}\right).
+\]
+Since $p$ is positive on the compact interval, $1/p$ is bounded.  Separate
+the linear part and apply the general Green-matrix fixed-point theorem.
+\end{proofidea}
+
+
+\begin{exercise}[Ordered barriers for a power nonlinearity]
+Let $\lambda>\pi^2$ and consider
+\[
+u''+\lambda u=u^3,
+\qquad
+u(0)=u(1)=0.
+\]
+Construct a positive lower solution and a positive upper solution and conclude
+that a positive solution exists.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\[
+v=\varepsilon\sin\pi x
+\]
+with $\varepsilon$ small for the lower barrier.  A sufficiently large positive
+constant provides the upper barrier.  Verify the inequalities using
+$\lambda-\pi^2>0$.
+\end{proofidea}
+
+
+\begin{exercise}[Why the spectral threshold is sharp]
+For
+\[
+u''+u(b-cu)=0,
+\qquad
+u(0)=u(1)=0,
+\qquad
+c>0,
+\]
+show directly, using multiplication by $\sin\pi x$ and integration, that no
+positive solution can exist when
+\[
+b\le\pi^2.
+\]
+Compare this argument with the sweeping proof.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Multiply by the positive first Dirichlet eigenfunction $\sin\pi x$ and integrate
+by parts twice.  The resulting identity contains
+\[
+(b-\pi^2)
+\int_0^1u\sin\pi x\,dx
+-
+c\int_0^1u^2\sin\pi x\,dx.
+\]
+Both terms have the wrong sign for a positive solution when $b\le\pi^2$.
+The calculation anticipates the variational and spectral viewpoint of the next
+section.
+\end{proofidea}
+% ============================================================
+% §27. The Sturm--Liouville Eigenvalue Problem
+% ============================================================
+
+\section{The Sturm--Liouville Eigenvalue Problem}
+\label{sec:sturm-liouville-eigenvalue-problem}
+
+The boundary value theory of the preceding section becomes spectral once a
+parameter is inserted into the differential equation.  We consider
+\[
+Lu+\lambda r(x)u=0,
+\qquad
+L u:=(p(x)u')'+q(x)u,
+\]
+on
+\[
+J=[a,b],
+\]
+together with the separated homogeneous boundary conditions
+\[
+R_1u
+=
+\alpha_1u(a)+\alpha_2p(a)u'(a)=0,
+\]
+\[
+R_2u
+=
+\beta_1u(b)+\beta_2p(b)u'(b)=0.
+\]
+
+\begin{assumption}[Regular Sturm--Liouville problem]
+\label{ass:regular-sturm-liouville}
+Throughout the regular theory we assume
+\[
+p\in C^1(J),
+\qquad
+q,r\in C(J),
+\]
+\[
+p(x)>0,
+\qquad
+r(x)>0
+\qquad
+(x\in J),
+\]
+and
+\[
+\alpha_1^2+\alpha_2^2>0,
+\qquad
+\beta_1^2+\beta_2^2>0.
+\]
+\end{assumption}
+
+A number $\lambda$ is called an \emph{eigenvalue} if the problem
+\[
+Lu+\lambda ru=0,
+\qquad
+R_1u=R_2u=0
+\]
+has a nonzero solution.  Such a solution is an \emph{eigenfunction}
+corresponding to $\lambda$.
+
+
+
+% ------------------------------------------------------------
+\subsection{The Sturm--Liouville Problem and Its Main Theorems}
+\label{subsec:sturm-liouville-main-theorems}
+
+The model example is
+\[
+u''+\lambda u=0,
+\qquad
+u(0)=u(\pi)=0.
+\]
+Its eigenvalues and eigenfunctions are
+\[
+\lambda_n=(n+1)^2,
+\qquad
+u_n(x)=\sin((n+1)x),
+\qquad
+n=0,1,2,\ldots.
+\]
+Already this elementary example exhibits the general pattern: an ordered
+sequence of simple eigenvalues, increasing oscillation of the corresponding
+eigenfunctions, and an orthogonal expansion theory.
+
+\begin{lemma}[Reality and orthogonality]
+\label{lem:sl-reality-orthogonality}
+Every eigenvalue of the regular Sturm--Liouville problem is real.
+If $\lambda_m\ne\lambda_n$ and $u_m,u_n$ are corresponding real
+eigenfunctions, then
+\[
+\int_a^b r(x)u_m(x)u_n(x)\,dx=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u$ be an eigenfunction corresponding to a possibly complex
+eigenvalue $\lambda$.  Multiplying
+\[
+Lu+\lambda ru=0
+\]
+by $\overline u$ and integrating gives
+\[
+\lambda
+\int_a^b r|u|^2\,dx
+=
+\int_a^b p|u'|^2\,dx
+-
+\int_a^b q|u|^2\,dx
+-
+\bigl[p u'\overline u\bigr]_a^b.
+\]
+The endpoint term is real.  Indeed, at either endpoint either $u=0$, or the
+separated boundary condition expresses $pu'$ as a real multiple of $u$.
+The right-hand side is therefore real, while
+\[
+\int_a^b r|u|^2\,dx>0.
+\]
+Hence $\lambda\in\mathbb{R}$.
+
+Now let
+\[
+Lu_m+\lambda_mru_m=0,
+\qquad
+Lu_n+\lambda_nru_n=0.
+\]
+The Lagrange identity gives
+\[
+u_mLu_n-u_nLu_m
+=
+(\lambda_m-\lambda_n)r u_mu_n.
+\]
+Integration and the homogeneous boundary conditions yield
+\[
+(\lambda_m-\lambda_n)
+\int_a^b r u_mu_n\,dx=0.
+\]
+Since $\lambda_m\ne\lambda_n$, the orthogonality relation follows.
+\end{proof}
+
+\begin{theorem}[Sturm--Liouville existence and oscillation theorem]
+\label{thm:sturm-liouville-existence}
+Under Assumption~\ref{ass:regular-sturm-liouville}, the eigenvalue problem
+has an infinite sequence of simple real eigenvalues
+\[
+\lambda_0<\lambda_1<\lambda_2<\cdots,
+\qquad
+\lambda_n\longrightarrow+\infty,
+\]
+and no other eigenvalues.
+
+If $u_n$ is an eigenfunction corresponding to $\lambda_n$, then $u_n$
+has exactly $n$ zeros in the open interval $(a,b)$.
+
+Moreover, if the zeros of $u_n$ in $(a,b)$ are
+\[
+x_1<\cdots<x_n,
+\]
+then $u_{n+1}$ has exactly one zero in each of the intervals
+\[
+(a,x_1),
+\qquad
+(x_k,x_{k+1}),
+\qquad
+(x_n,b).
+\]
+Thus the zeros of consecutive eigenfunctions interlace.
+
+Finally, there exist constants $c,C>0$ and $n_0$ such that
+\[
+c n^2
+\le
+\lambda_n
+\le
+C n^2
+\qquad
+(n\ge n_0).
+\]
+\end{theorem}
+
+The expansion part of the theory is stated now and proved in
+Section~\ref{sec:compact-self-adjoint-operators}.
+
+\begin{theorem}[Sturm--Liouville expansion theorem]
+\label{thm:sl-expansion-preview}
+Normalize the eigenfunctions by
+\[
+\int_a^b r(x)u_n(x)^2\,dx=1.
+\]
+Then
+\[
+\int_a^b r(x)u_m(x)u_n(x)\,dx
+=
+\delta_{mn}.
+\]
+If
+\[
+\phi\in C^2(J),
+\qquad
+R_1\phi=R_2\phi=0,
+\]
+then
+\[
+\phi(x)
+=
+\sum_{n=0}^{\infty}
+c_nu_n(x),
+\qquad
+c_n
+=
+\int_a^b r(x)\phi(x)u_n(x)\,dx,
+\]
+and the series converges uniformly on $J$.
+\end{theorem}
+
+
+% ------------------------------------------------------------
+\subsection{The Prüfer Transformation}
+\label{subsec:prufer-transformation}
+
+The essential tool is to replace the pair
+\[
+\bigl(pu',u\bigr)
+\]
+by polar coordinates.  Since a nontrivial solution cannot satisfy
+\[
+u(x_0)=u'(x_0)=0,
+\]
+the vector
+\[
+\bigl(p(x)u'(x),u(x)\bigr)
+\]
+never reaches the origin.
+
+\begin{definition}[Prüfer variables]
+\label{def:prufer-variables}
+For a nontrivial solution of
+\[
+(pu')'+qu=0,
+\]
+write
+\[
+p(x)u'(x)=\rho(x)\cos\varphi(x),
+\qquad
+u(x)=\rho(x)\sin\varphi(x),
+\]
+where
+\[
+\rho(x)>0.
+\]
+The function $\varphi$ is called the \emph{Prüfer angle} or
+\emph{argument function}.
+\end{definition}
+
+\begin{theorem}[Prüfer equations]
+\label{thm:prufer-equations}
+The Prüfer variables satisfy
+\[
+\boxed{
+\varphi'
+=
+\frac{1}{p}\cos^2\varphi
++
+q\sin^2\varphi
+}
+\]
+and
+\[
+\boxed{
+\frac{\rho'}{\rho}
+=
+\left(
+\frac1p-q
+\right)
+\sin\varphi\cos\varphi.
+}
+\]
+For the parameter equation
+\[
+Lu+\lambda ru=0,
+\]
+the phase equation becomes
+\[
+\boxed{
+\varphi'
+=
+\frac1p\cos^2\varphi
++
+(q+\lambda r)\sin^2\varphi.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+z=pu'.
+\]
+Then
+\[
+u'=\frac{z}{p},
+\qquad
+z'=-qu.
+\]
+Since
+\[
+u=\rho\sin\varphi,
+\qquad
+z=\rho\cos\varphi,
+\]
+we obtain
+\[
+\varphi'
+=
+\frac{zu'-uz'}{\rho^2}
+=
+\frac{\cos^2\varphi}{p}
++
+q\sin^2\varphi.
+\]
+Similarly,
+\[
+\rho\rho'
+=
+uu'+zz'
+=
+\rho^2
+\left(
+\frac1p-q
+\right)
+\sin\varphi\cos\varphi.
+\]
+Division by $\rho>0$ gives the second equation.  Replacing $q$ by
+$q+\lambda r$ yields the parameter-dependent formula.
+\end{proof}
+
+The transformation converts zeros into crossings of fixed horizontal levels:
+\[
+u(x_0)=0
+\quad\Longleftrightarrow\quad
+\varphi(x_0)=k\pi,
+\]
+whereas
+\[
+u'(x_0)=0
+\quad\Longleftrightarrow\quad
+\varphi(x_0)=k\pi+\frac{\pi}{2}.
+\]
+
+At every zero of $u$,
+\[
+\varphi'(x_0)
+=
+\frac1{p(x_0)}>0,
+\]
+so the level $k\pi$ is crossed strictly from below to above.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[->] (-0.4,0) -- (4.3,0)
+    node[right] {$pu'$};
+  \draw[->] (0,-0.4) -- (0,3.25)
+    node[above] {$u$};
+
+  \coordinate (P) at (3.15,2.05);
+
+  \draw[thick,->] (0,0) -- (P)
+    node[midway,above left] {$\rho$};
+
+  \draw[dashed] (P) -- (3.15,0);
+  \draw[dashed] (P) -- (0,2.05);
+
+  \draw[->]
+    (0.85,0)
+    arc[start angle=0,end angle=33.1,radius=0.85];
+
+  \node at (1.15,0.33) {$\varphi$};
+  \node[right] at (P) {$(pu',u)$};
+
+  \node[below] at (3.15,0) {$\rho\cos\varphi$};
+  \node[left] at (0,2.05) {$\rho\sin\varphi$};
+\end{tikzpicture}
+\caption{The Prüfer representation turns a nontrivial solution into an
+amplitude $\rho$ and an accumulated phase $\varphi$.  Zeros of $u$ correspond
+to crossings of the horizontal axis in the phase plane.}
+\label{fig:prufer-phase-plane}
+\end{figure}
+
+\begin{example}[The harmonic oscillator]
+For
+\[
+u''+\omega^2u=0,
+\qquad
+u(x)=\sin\omega x,
+\]
+we have
+\[
+u'=\omega\cos\omega x.
+\]
+The trajectory
+\[
+(u',u)
+=
+(\omega\cos\omega x,\sin\omega x)
+\]
+is an ellipse.  Its Prüfer angle is not generally equal to $\omega x$, but it
+increases by exactly $\pi$ between two consecutive zeros of $u$.
+The phase therefore records oscillation without requiring an explicit formula
+for the solution.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Separation, Comparison, and Construction of the Spectrum}
+\label{subsec:sturm-separation-spectrum}
+
+The phase equation is a scalar first-order equation, so the comparison theory of
+Walter's Section~9 can be applied directly.
+
+Let
+\[
+Lu=(pu')'+qu,
+\qquad
+L_0v=(p_0v')'+q_0v.
+\]
+
+\begin{lemma}[Comparison of Prüfer angles]
+\label{lem:prufer-comparison}
+Assume
+\[
+p_0\ge p>0,
+\qquad
+q_0\le q
+\]
+on $J$, and let $\varphi_0,\varphi$ be argument functions of nontrivial
+solutions of
+\[
+L_0v=0,
+\qquad
+Lu=0.
+\]
+If
+\[
+\varphi_0(a)\le\varphi(a),
+\]
+then
+\[
+\varphi_0(x)\le\varphi(x)
+\qquad
+(a\le x\le b).
+\]
+Strict inequality at $a$ remains strict for $x>a$.
+
+If the initial phases agree and, for example,
+\[
+q_0(x)<q(x)
+\qquad
+(a<x<b),
+\]
+then
+\[
+\varphi_0(b)<\varphi(b).
+\]
+\end{lemma}
+
+\begin{proof}
+The two phase equations have right-hand sides
+\[
+F_0(x,\theta)
+=
+\frac{\cos^2\theta}{p_0(x)}
++
+q_0(x)\sin^2\theta,
+\]
+\[
+F(x,\theta)
+=
+\frac{\cos^2\theta}{p(x)}
++
+q(x)\sin^2\theta.
+\]
+The coefficient assumptions give
+\[
+F_0(x,\theta)\le F(x,\theta).
+\]
+The scalar comparison theorem yields the first assertions.
+
+If the initial phases agree and $q_0<q$, strict separation occurs as soon as
+$\sin\varphi\ne0$.  Since a nontrivial solution cannot vanish on an interval,
+such points occur arbitrarily close to the initial point, and uniqueness then
+prevents the two phase functions from meeting again.
+\end{proof}
+
+Before comparison can be turned into information about zeros, we record their
+basic local structure.
+
+\begin{lemma}[Zeros of a nontrivial solution]
+\label{lem:zeros-simple-no-accumulation}
+Let $u\not\equiv0$ solve
+\[
+Lu=0.
+\]
+Every zero of $u$ is simple.  The zeros have no accumulation point in the
+interior of the coefficient interval.
+
+If two solutions $u,v$ vanish at the same point, then they are linearly
+dependent.
+\end{lemma}
+
+\begin{proof}
+If
+\[
+u(x_0)=u'(x_0)=0,
+\]
+uniqueness for the initial value problem gives $u\equiv0$.
+Thus every zero is simple.
+
+If distinct zeros accumulated at an interior point $x_\ast$, continuity would
+give
+\[
+u(x_\ast)=0.
+\]
+Applying Rolle's theorem between consecutive zeros would produce zeros of
+$u'$ converging to $x_\ast$, hence $u'(x_\ast)=0$, again contradicting
+nontriviality.
+
+Finally, if
+\[
+u(x_0)=v(x_0)=0,
+\]
+their initial vectors at $x_0$ are scalar multiples of one another, so
+uniqueness implies $v=cu$.
+\end{proof}
+
+\begin{theorem}[Sturm separation theorem]
+\label{thm:sturm-separation}
+The zeros of two linearly independent solutions of
+\[
+Lu=0
+\]
+separate each other: between two consecutive zeros of one solution there lies
+exactly one zero of the other.
+\end{theorem}
+
+\begin{proof}
+Let $x_1<x_2$ be consecutive zeros of $u$.  Choose argument functions so that
+\[
+\varphi_u(x_1)=0,
+\qquad
+\varphi_u(x_2)=\pi.
+\]
+If $v$ had no zero in $(x_1,x_2)$, its phase could be chosen to remain strictly
+between two consecutive multiples of $\pi$ throughout the interval.
+The phase comparison and uniqueness properties then contradict the fact that
+the two solution vectors remain linearly independent.  Hence $v$ has a zero
+between $x_1$ and $x_2$.
+
+Interchanging $u$ and $v$ shows that there can be only one such zero.
+\end{proof}
+
+\begin{theorem}[Sturm--Picone comparison theorem]
+\label{thm:sturm-picone}
+Assume
+\[
+p_0\ge p>0
+\]
+on $[\alpha,\beta]$ and
+\[
+q_0<q
+\qquad
+\text{on }(\alpha,\beta).
+\]
+Let $v\not\equiv0$ solve
+\[
+L_0v=0
+\]
+and suppose that $\alpha$ and $\beta$ are consecutive zeros of $v$.
+Then every solution of
+\[
+Lu=0
+\]
+has a zero in $(\alpha,\beta)$.
+\end{theorem}
+
+\begin{proof}
+After replacing $v$ by $-v$ if necessary, assume
+\[
+v>0
+\qquad
+\text{in }(\alpha,\beta).
+\]
+Choose its phase so that
+\[
+\varphi_0(\alpha)=0,
+\qquad
+\varphi_0(\beta)=\pi.
+\]
+
+If $u(\alpha)\ne0$, choose its phase so that
+\[
+0<\varphi(\alpha)<\pi.
+\]
+Lemma~\ref{lem:prufer-comparison} gives
+\[
+\varphi(\beta)>\pi,
+\]
+and continuity forces
+\[
+\varphi(x_0)=\pi
+\]
+for some $x_0\in(\alpha,\beta)$.  Thus $u(x_0)=0$.
+
+If $u(\alpha)=0$, choose the orientation so that
+\[
+\varphi(\alpha)=0.
+\]
+The strict part of the comparison lemma again yields
+\[
+\varphi(\beta)>\pi,
+\]
+and the same conclusion follows.
+\end{proof}
+
+\begin{remark}[Geometric content of Sturm--Picone]
+Increasing the restoring coefficient $q$, or decreasing the leading
+coefficient $p$, makes the Prüfer phase rotate faster.  Consequently the zeros
+move closer together.  The theorem is therefore a quantitative version of the
+principle
+\[
+\text{stronger oscillation}
+\quad\Longleftrightarrow\quad
+\text{faster phase rotation}.
+\]
+\end{remark}
+
+We now apply the phase equation to
+\[
+Lu+\lambda ru=0.
+\]
+Choose the unique angle
+\[
+0\le\alpha<\pi
+\]
+satisfying
+\[
+\alpha_1\sin\alpha+\alpha_2\cos\alpha=0,
+\]
+and solve
+\[
+u(a,\lambda)=\sin\alpha,
+\qquad
+p(a)u'(a,\lambda)=\cos\alpha.
+\]
+Then
+\[
+R_1u=0,
+\qquad
+\varphi(a,\lambda)=\alpha.
+\]
+
+At the right endpoint choose the unique
+\[
+0<\beta\le\pi
+\]
+such that
+\[
+\beta_1\sin\beta+\beta_2\cos\beta=0.
+\]
+The convention $\beta=\pi$ in the Dirichlet case is essential for the indexing
+of the eigenvalues.
+
+\begin{theorem}[Phase dependence on the spectral parameter]
+\label{thm:prufer-parameter-properties}
+For every $a<x\le b$,
+\[
+\lambda\longmapsto\varphi(x,\lambda)
+\]
+is strictly increasing and continuous.  Moreover,
+\[
+\varphi(b,\lambda)\longrightarrow0
+\qquad
+(\lambda\to-\infty),
+\]
+where the phase is taken in the above normalization, and
+\[
+\varphi(b,\lambda)\longrightarrow+\infty
+\qquad
+(\lambda\to+\infty).
+\]
+More precisely, there exist positive constants
+$c_1,c_2,\lambda_\ast$ such that
+\[
+c_1\sqrt{\lambda}
+\le
+\varphi(b,\lambda)
+\le
+c_2\sqrt{\lambda}
+\qquad
+(\lambda\ge\lambda_\ast).
+\]
+Finally, whenever
+\[
+\varphi(x_0,\lambda_0)=k\pi,
+\]
+one has
+\[
+\partial_x\varphi(x_0,\lambda_0)
+=
+\frac1{p(x_0)}>0.
+\]
+\end{theorem}
+
+\begin{proof}
+If $\lambda_1<\lambda_2$, then
+\[
+q+\lambda_1r<q+\lambda_2r
+\]
+because $r>0$.  Lemma~\ref{lem:prufer-comparison} therefore gives strict
+monotonicity in $\lambda$.
+
+The behavior for large negative $\lambda$ follows by comparing the phase
+equation with suitable upper solutions.  For large positive $\lambda$, compare
+with constant-coefficient equations using
+\[
+p_{\min}\le p(x)\le p_{\max},
+\qquad
+q_{\min}\le q(x)\le q_{\max},
+\qquad
+0<r_{\min}\le r(x)\le r_{\max}.
+\]
+Their frequencies are of order $\sqrt{\lambda}$, and the Prüfer comparison
+lemma gives
+\[
+c_1\sqrt{\lambda}
+\le
+\varphi(b,\lambda)
+\le
+c_2\sqrt{\lambda}.
+\]
+The last assertion follows directly from the phase equation at
+$\varphi=k\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sturm-liouville-existence}]
+The right boundary condition is equivalent to
+\[
+\varphi(b,\lambda)=\beta+n\pi
+\]
+for some integer $n$.
+By Theorem~\ref{thm:prufer-parameter-properties},
+$\varphi(b,\lambda)$ is continuous, strictly increasing from its limiting
+lower phase to $+\infty$.  Hence for every
+\[
+n=0,1,2,\ldots
+\]
+there exists exactly one number $\lambda_n$ satisfying
+\[
+\varphi(b,\lambda_n)=\beta+n\pi.
+\]
+These are all eigenvalues.
+
+The left boundary condition determines the initial vector up to a scalar
+multiple.  Hence each eigenspace is one-dimensional, so every eigenvalue is
+simple.
+
+For $u_n$ we have
+\[
+0\le
+\varphi(a,\lambda_n)
+=
+\alpha
+<
+\pi
+\]
+and
+\[
+n\pi
+<
+\varphi(b,\lambda_n)
+=
+\beta+n\pi
+\le
+(n+1)\pi.
+\]
+Since every crossing of $k\pi$ is strict, the phase assumes exactly the values
+\[
+\pi,2\pi,\ldots,n\pi
+\]
+at interior points.  Therefore $u_n$ has exactly $n$ zeros in $(a,b)$.
+
+The Sturm--Picone theorem applied to $\lambda_n<\lambda_{n+1}$ places at
+least one zero of $u_{n+1}$ between consecutive zeros of $u_n$.  Phase
+monotonicity supplies one additional zero on each extreme interval.  Since
+$u_{n+1}$ has exactly $n+1$ zeros, all these zeros are unique.
+
+Finally,
+\[
+\varphi(b,\lambda_n)=\beta+n\pi
+\]
+together with
+\[
+c_1\sqrt{\lambda}
+\le
+\varphi(b,\lambda)
+\le
+c_2\sqrt{\lambda}
+\]
+gives positive constants $c,C$ such that
+\[
+cn^2\le\lambda_n\le Cn^2
+\]
+for all sufficiently large $n$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=2.35,yscale=1.34]
+  \draw[->] (-0.12,0) -- (3.45,0) node[right] {$x$};
+
+  \draw[thick,domain=0:3.14159,samples=120]
+    plot (\x,{sin(2*\x r)});
+  \draw[thick,dashed,domain=0:3.14159,samples=120]
+    plot (\x,{0.72*sin(3*\x r)});
+
+  \draw[thick] (3.90,0.38) -- (4.33,0.38) node[right] {$u_n$};
+  \draw[thick,dashed] (3.90,-0.15) -- (4.33,-0.15) node[right] {$u_{n+1}$};
+
+  \node[below] at (0,0) {$a$};
+  \fill (1.5708,0) circle[radius=.85pt];
+  \node at (1.39,-0.24) {$x_1$};
+  \node[below] at (3.14159,0) {$b$};
+
+  \fill (1.0472,0) circle (1.2pt);
+  \fill (2.0944,0) circle (1.2pt);
+
+  \node at (1.20,0.25) {$y_1$};
+  \node at (2.26,-0.25) {$y_2$};
+\end{tikzpicture}
+\caption{The model pattern behind Sturm interlacing: the next eigenfunction
+places exactly one additional zero in each interval determined by the preceding
+one.}
+\label{fig:sturm-zero-interlacing}
+\end{figure}
+
+
+% ------------------------------------------------------------
+\subsection{Eigenvalue Comparison and Oscillation}
+\label{subsec:eigenvalue-comparison-oscillation}
+
+The same phase comparison gives monotonicity of the eigenvalues themselves.
+
+\begin{theorem}[Comparison of eigenvalues]
+\label{thm:eigenvalue-comparison}
+Consider two regular Sturm--Liouville problems with the same positive weight
+$r$ and the same separated boundary conditions:
+\[
+(pu')'+qu+\lambda ru=0,
+\]
+\[
+(p_0v')'+q_0v+\lambda rv=0.
+\]
+If
+\[
+p_0\ge p,
+\qquad
+q_0\le q
+\]
+on $J$, then
+\[
+\lambda_n^{(0)}
+\ge
+\lambda_n
+\qquad
+(n=0,1,2,\ldots).
+\]
+If the comparison is strict in the sense required for strict phase comparison,
+then
+\[
+\lambda_n^{(0)}
+>
+\lambda_n.
+\]
+\end{theorem}
+
+\begin{proof}
+For fixed $\lambda$, the Prüfer comparison lemma gives
+\[
+\varphi_0(b,\lambda)
+\le
+\varphi(b,\lambda).
+\]
+The $n$th eigenvalue is the unique parameter at which the corresponding phase
+reaches
+\[
+\beta+n\pi.
+\]
+The slower phase $\varphi_0$ therefore requires at least as large a parameter
+to reach the same level.
+\end{proof}
+
+We now leave the compact interval and consider
+\[
+Lu=(pu')'+qu=0
+\]
+on
+\[
+J=[a,\infty).
+\]
+
+\begin{definition}[Oscillation]
+A nontrivial solution is \emph{oscillatory} if it has infinitely many zeros in
+$J$.  The equation is called oscillatory if it has an oscillatory solution, and
+nonoscillatory otherwise.
+\end{definition}
+
+By the Sturm separation theorem, if one nontrivial solution oscillates, then
+every nontrivial solution oscillates.
+
+\begin{theorem}[A Prüfer oscillation criterion]
+\label{thm:prufer-oscillation-criterion}
+Assume
+\[
+p(x)>0,
+\qquad
+q(x)\ge0,
+\]
+and
+\[
+\int_a^\infty \frac{dx}{p(x)}=\infty,
+\qquad
+\int_a^\infty q(x)\,dx=\infty.
+\]
+Then
+\[
+(pu')'+qu=0
+\]
+is oscillatory.
+\end{theorem}
+
+\begin{proof}
+For a nontrivial solution,
+\[
+\varphi'
+=
+\frac1p\cos^2\varphi
++
+q\sin^2\varphi
+\ge0.
+\]
+Suppose that $\varphi$ remained bounded.  Then
+\[
+\varphi(x)\to\ell
+\]
+for some finite $\ell$.
+
+At least one of
+\[
+\sin^2\ell,
+\qquad
+\cos^2\ell
+\]
+is positive.  If $\sin^2\ell>0$, then for all sufficiently large $x$,
+\[
+\sin^2\varphi(x)\ge c>0,
+\]
+and hence
+\[
+\varphi'(x)\ge c q(x).
+\]
+The divergence of $\int q$ contradicts boundedness of $\varphi$.
+The case $\cos^2\ell>0$ is treated in the same way using
+$\int dx/p=\infty$.
+
+Thus
+\[
+\varphi(x)\to+\infty,
+\]
+so the phase crosses infinitely many levels $k\pi$, which means that the
+solution has infinitely many zeros.
+\end{proof}
+
+\begin{theorem}[Asymptotically balanced coefficients]
+\label{thm:balanced-oscillation}
+Under the preceding divergence assumptions, suppose that for some
+$\gamma>0$,
+\[
+\int_a^\infty
+\left|
+q(x)-\frac{\gamma}{p(x)}
+\right|\,dx
+<
+\infty.
+\]
+Then the equation is oscillatory and every solution is bounded.
+\end{theorem}
+
+\begin{proofidea}[Proof mechanism]
+Rescale the operator by a positive constant so that the principal part of the
+Prüfer system is normalized to
+\[
+\varphi'=1+h_1(x),
+\qquad
+\rho'=h_2(x)\rho,
+\]
+where $h_1,h_2\in L^1(a,\infty)$.  Integration gives
+\[
+\varphi(x)\to+\infty
+\]
+and keeps $\rho$ bounded.  Since
+\[
+|u|\le\rho,
+\]
+every solution is bounded.
+\end{proofidea}
+
+The amplitude itself also carries useful qualitative information.
+
+\begin{theorem}[Amplitude theorem]
+\label{thm:sturm-amplitude}
+Assume
+\[
+p,q>0
+\]
+and let $u\not\equiv0$ solve
+\[
+(pu')'+qu=0.
+\]
+Every stationary point of $u$ is a local extremum.
+
+Let
+\[
+x_k<x_{k+1}
+\]
+be consecutive stationary points.  If $pq$ is nondecreasing, then
+\[
+|u(x_{k+1})|
+\le
+|u(x_k)|.
+\]
+If $pq$ is nonincreasing, the inequality is reversed.
+If $pq$ is strictly monotone, so is the corresponding sequence of
+amplitudes.
+\end{theorem}
+
+\begin{proof}
+Consider
+\[
+E(x)
+=
+u(x)^2
++
+\frac{(p(x)u'(x))^2}{p(x)q(x)}.
+\]
+Since
+\[
+(pu')'=-qu,
+\]
+a direct differentiation gives
+\[
+E'(x)
+=
+-
+\frac{(pq)'(x)}{(pq(x))^2}
+\bigl(p(x)u'(x)\bigr)^2.
+\]
+Thus $E$ decreases when $pq$ increases and increases when $pq$ decreases.
+At a stationary point,
+\[
+u'=0,
+\]
+so
+\[
+E(x_k)=u(x_k)^2.
+\]
+The amplitude comparison follows.
+\end{proof}
+
+\begin{theorem}[Oscillation comparison]
+\label{thm:oscillation-comparison}
+Let
+\[
+L_0v=(p_0v')'+q_0v,
+\qquad
+Lu=(pu')'+qu
+\]
+on $[a,\infty)$, with
+\[
+p_0\ge p>0,
+\qquad
+q_0\le q.
+\]
+If
+\[
+L_0v=0
+\]
+is oscillatory, then
+\[
+Lu=0
+\]
+is oscillatory.
+\end{theorem}
+
+\begin{proof}
+Take consecutive zeros of an oscillating solution of $L_0v=0$.
+The Sturm--Picone theorem places a zero of every solution of $Lu=0$ between
+each such pair.  Since there are infinitely many pairs, $Lu=0$ is oscillatory.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Asymptotic Distribution of Zeros}
+\label{subsec:asymptotic-zero-distribution}
+
+For the constant-coefficient equation
+\[
+p_0v''+q_0v=0,
+\qquad
+p_0,q_0>0,
+\]
+the distance between consecutive zeros is
+\[
+d_0
+=
+\pi\sqrt{\frac{p_0}{q_0}}.
+\]
+Sturm comparison makes this formula into a local estimate for variable
+coefficients.
+
+For $c>0$ define
+\[
+p_c(x)
+=
+\min_{x\le t\le x+c}p(t),
+\qquad
+P_c(x)
+=
+\max_{x\le t\le x+c}p(t),
+\]
+and similarly
+\[
+q_c(x)
+=
+\min_{x\le t\le x+c}q(t),
+\qquad
+Q_c(x)
+=
+\max_{x\le t\le x+c}q(t).
+\]
+
+\begin{definition}[Slow variation on bounded intervals]
+A positive continuous function $f$ on $[a,\infty)$ is said to be
+\emph{slowly varying on bounded intervals} if for every $c>0$,
+\[
+\frac{
+\max_{x\le t\le x+c}f(t)
+}{
+\min_{x\le t\le x+c}f(t)
+}
+\longrightarrow1
+\qquad
+(x\to\infty).
+\]
+\end{definition}
+
+\begin{theorem}[Asymptotic spacing of zeros]
+\label{thm:zero-spacing-asymptotic}
+Assume
+\[
+p(x)>0,
+\qquad
+q(x)>0
+\]
+for all sufficiently large $x$, and assume that $p$ and $q$ are slowly varying
+on bounded intervals.  If
+\[
+\frac{p(x)}{q(x)}
+\longrightarrow
+A
+\qquad
+(x\to\infty),
+\qquad
+0\le A<\infty,
+\]
+then the equation
+\[
+(pu')'+qu=0
+\]
+is oscillatory and, for every nontrivial solution with sufficiently large zeros
+\[
+x_1<x_2<\cdots,
+\]
+one has
+\[
+\boxed{
+x_{k+1}-x_k
+\longrightarrow
+\pi\sqrt{A}.
+}
+\]
+In particular, when $A=0$ the zero spacing tends to zero.
+\end{theorem}
+
+\begin{proofidea}[Comparison mechanism]
+On a fixed interval $[x,x+c]$, compare the equation with the two
+constant-coefficient equations formed from
+\[
+P_c(x),\ q_c(x)
+\]
+and
+\[
+p_c(x),\ Q_c(x).
+\]
+Their zero spacings are respectively
+\[
+\pi\sqrt{\frac{P_c(x)}{q_c(x)}}
+\quad\text{and}\quad
+\pi\sqrt{\frac{p_c(x)}{Q_c(x)}}.
+\]
+The Sturm--Picone theorem traps the actual distance between consecutive zeros
+between these quantities.  Slow variation and
+$p/q\to A$ force both bounds to converge to $\pi\sqrt A$.
+\end{proofidea}
+
+\begin{example}[Bessel's equation]
+Consider
+\[
+x^2u''+xu'+(x^2-\nu^2)u=0,
+\qquad
+x\ge1.
+\]
+In self-adjoint form,
+\[
+(xu')'
++
+\left(
+x-\frac{\nu^2}{x}
+\right)u
+=
+0.
+\]
+Thus
+\[
+p(x)=x,
+\qquad
+q(x)=x-\frac{\nu^2}{x},
+\]
+and
+\[
+\frac{p(x)}{q(x)}
+\longrightarrow1.
+\]
+Consequently every nontrivial solution oscillates and its consecutive zeros
+satisfy
+\[
+x_{k+1}-x_k\longrightarrow\pi.
+\]
+Moreover,
+\[
+p(x)q(x)=x^2-\nu^2
+\]
+is eventually strictly increasing, so the amplitudes at consecutive extrema are
+strictly decreasing.
+\end{example}
+
+Two transformations are especially useful when bringing a general
+second-order equation into a form suitable for comparison.
+
+For
+\[
+u''+a_1(x)u'+a_0(x)u=h(x),
+\]
+the substitution
+\[
+v(x)
+=
+u(x)
+\exp\left(
+\frac12\int^x a_1(s)\,ds
+\right)
+\]
+eliminates the first derivative.
+
+For
+\[
+(pu')'+qu=h,
+\]
+the new independent variable
+\[
+t
+=
+\int^x\frac{ds}{p(s)}
+\]
+reduces the leading coefficient to one.
+These transformations are primarily structural tools: once the equation is in
+normal form, the comparison theory controls its zeros without requiring an
+explicit solution.
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[A Robin eigenvalue problem]
+Consider
+\[
+u''+\lambda u=0,
+\qquad
+0\le x\le1,
+\]
+with
+\[
+u(0)=u'(0),
+\qquad
+u(1)=0.
+\]
+Show that the positive eigenvalues are
+\[
+\lambda_n=k_n^2,
+\]
+where the positive roots $k_n$ satisfy
+\[
+k\cos k+\sin k=0.
+\]
+Determine the large-$n$ location of $k_n$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $\lambda=k^2>0$ write
+\[
+u=A\cos kx+B\sin kx.
+\]
+The left boundary condition gives $A=kB$, and the right one gives the displayed
+transcendental equation.  Locate one root near each pole of $\tan k$ and use
+\[
+\tan k=-k
+\]
+to obtain the asymptotic position.  Treat $\lambda\le0$ separately to exclude
+additional eigenvalues.
+\end{proofidea}
+
+
+\begin{exercise}[Strict Sturm comparison]
+Let
+\[
+p_0\ge p>0,
+\qquad
+q_0<q
+\]
+on $(\alpha,\beta)$.
+Assume that $v$ solves
+\[
+(p_0v')'+q_0v=0,
+\qquad
+v(\alpha)=v(\beta)=0,
+\]
+and has no zero inside $(\alpha,\beta)$.
+Prove directly from the Prüfer equations that every solution of
+\[
+(pu')'+qu=0
+\]
+has an interior zero.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Normalize the phase of $v$ by
+\[
+\varphi_0(\alpha)=0,
+\qquad
+\varphi_0(\beta)=\pi.
+\]
+Apply strict phase comparison.  Any phase starting in $[0,\pi)$ must exceed
+$\pi$ before or at $\beta$, and therefore cross a multiple of $\pi$ inside the
+interval.
+\end{proofidea}
+
+
+\begin{exercise}[The Euler threshold]
+Let
+\[
+u''+q(x)u=0,
+\qquad
+x\ge a>0.
+\]
+Show that
+\[
+\liminf_{x\to\infty}x^2q(x)>\frac14
+\]
+implies oscillation, whereas
+\[
+\limsup_{x\to\infty}x^2q(x)<\frac14
+\]
+implies nonoscillation.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use the comparison equations
+\[
+v''+\frac{\gamma}{x^2}v=0.
+\]
+After the substitution $x=e^t$, the threshold
+\[
+\gamma=\frac14
+\]
+separates real characteristic exponents from a complex-conjugate pair.
+Apply Sturm comparison with constants slightly above or below the limiting
+coefficient.
+\end{proofidea}
+
+
+\begin{exercise}[Zeros and amplitudes of Bessel solutions]
+For
+\[
+x^2u''+xu'+(x^2-\nu^2)u=0
+\]
+prove directly from
+Theorems~\ref{thm:sturm-amplitude} and
+\ref{thm:zero-spacing-asymptotic} that every nontrivial real solution has
+eventually decreasing extremal amplitudes and
+\[
+x_{k+1}-x_k\to\pi.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\[
+p=x,
+\qquad
+q=x-\frac{\nu^2}{x},
+\qquad
+pq=x^2-\nu^2,
+\]
+and observe that $p/q\to1$ while both coefficients vary only by a relative
+$o(1)$ amount on every fixed-length interval.
+\end{proofidea}
+
+% ============================================================
+% §28. Compact Self-Adjoint Operators in Hilbert Space
+% ============================================================
+
+\section{Compact Self-Adjoint Operators in Hilbert Space}
+\label{sec:compact-self-adjoint-operators}
+
+The Sturm--Liouville existence theorem was obtained in the preceding section
+by a one-dimensional oscillation method.  We now approach the same spectrum
+from a different direction.
+
+The Green operator transforms a differential boundary value problem into a
+compact self-adjoint operator problem.  Once this translation has been made,
+orthogonality and completeness become consequences of Hilbert-space spectral
+theory.
+
+The functional-analytic background will be used as an interface rather than
+redeveloped from the beginning.
+
+
+% ------------------------------------------------------------
+\subsection{Hilbert-Space and Fourier-Series Interface}
+\label{subsec:hilbert-fourier-interface}
+
+Let $H$ be a real or complex Hilbert space with inner product
+\[
+(\,\cdot\,,\,\cdot\,)
+\]
+and norm
+\[
+\|u\|=(u,u)^{1/2}.
+\]
+For an orthonormal system $(u_n)$, the Fourier coefficients of $f\in H$ are
+\[
+c_n=(f,u_n).
+\]
+Bessel's inequality states that
+\[
+\sum_n |c_n|^2
+\le
+\|f\|^2.
+\]
+
+The system is complete precisely when
+\[
+f\perp u_n
+\quad
+\text{for every }n
+\]
+implies
+\[
+f=0.
+\]
+In that case
+\[
+f
+=
+\sum_n(f,u_n)u_n
+\]
+with convergence in the Hilbert-space norm.
+
+For the Sturm--Liouville problem the natural space is
+\[
+H_r
+=
+L^2(J,r(x)\,dx),
+\]
+with
+\[
+(f,g)_r
+=
+\int_a^b r(x)f(x)\overline{g(x)}\,dx,
+\]
+\[
+\|f\|_r^2
+=
+\int_a^b r(x)|f(x)|^2\,dx.
+\]
+Since $r$ is continuous and strictly positive on the compact interval,
+there exist constants $m,M>0$ such that
+\[
+m\le r(x)\le M.
+\]
+Hence
+\[
+m^{1/2}\|f\|_{L^2}
+\le
+\|f\|_r
+\le
+M^{1/2}\|f\|_{L^2},
+\]
+so the weighted and ordinary $L^2$ topologies are equivalent.
+
+A linear operator
+\[
+T:H\to H
+\]
+is \emph{self-adjoint} if
+\[
+(Tf,g)=(f,Tg),
+\]
+and \emph{compact} if every bounded sequence $(f_n)$ contains a subsequence
+for which $(Tf_n)$ converges in $H$.
+
+
+% ------------------------------------------------------------
+\subsection{Compact Self-Adjoint Spectral Theory}
+\label{subsec:compact-self-adjoint-spectral}
+
+We record only the portion of the compact spectral theorem needed below.
+
+\begin{lemma}[An extremal eigenvalue]
+\label{lem:compact-extremal-eigenvalue}
+Let $T:H\to H$ be a nonzero compact self-adjoint operator.  Then $T$ has a
+real eigenvalue $\mu_0$ satisfying
+\[
+|\mu_0|=\|T\|.
+\]
+A normalized corresponding eigenvector $u_0$ satisfies
+\[
+Tu_0=\mu_0u_0,
+\qquad
+\|u_0\|=1.
+\]
+\end{lemma}
+
+\begin{proof}
+For self-adjoint $T$,
+\[
+\|T\|
+=
+\sup_{\|u\|=1}|(Tu,u)|.
+\]
+Choose $\|u_k\|=1$ such that, after passing to a subsequence if necessary,
+\[
+(Tu_k,u_k)\longrightarrow\mu_0,
+\qquad
+|\mu_0|=\|T\|.
+\]
+Then
+\[
+\|Tu_k-\mu_0u_k\|^2
+=
+\|Tu_k\|^2
+-
+2\mu_0(Tu_k,u_k)
++
+\mu_0^2
+\longrightarrow0.
+\]
+
+Compactness gives a subsequence, still denoted $(u_k)$, such that
+\[
+Tu_k\longrightarrow v.
+\]
+Since $\mu_0\ne0$,
+\[
+u_k
+=
+\frac1{\mu_0}
+\bigl(
+Tu_k-(Tu_k-\mu_0u_k)
+\bigr)
+\longrightarrow
+u_0:=\frac{v}{\mu_0}.
+\]
+Thus
+\[
+\|u_0\|=1
+\]
+and continuity of $T$ gives
+\[
+Tu_0=\mu_0u_0.
+\]
+\end{proof}
+
+\begin{theorem}[Spectral theorem for compact self-adjoint operators]
+\label{thm:compact-self-adjoint-spectral}
+Let
+\[
+T:H\to H
+\]
+be compact and self-adjoint.
+
+Then every nonzero eigenvalue is real and has finite multiplicity.  The set of
+nonzero eigenvalues is finite or countable, and its only possible accumulation
+point is $0$.
+
+There exists an orthonormal family $(u_n)$ of eigenvectors,
+\[
+Tu_n=\mu_nu_n,
+\]
+such that
+\[
+|\mu_0|
+\ge
+|\mu_1|
+\ge
+|\mu_2|
+\ge\cdots,
+\]
+and, in the infinite case,
+\[
+\mu_n\longrightarrow0.
+\]
+
+Moreover,
+\[
+H
+=
+\overline{\operatorname{span}\{u_n\}}
+\oplus
+\ker T.
+\]
+In particular, if
+\[
+\ker T=\{0\},
+\]
+then $(u_n)$ is an orthonormal basis of $H$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:compact-extremal-eigenvalue} to $T$ and obtain
+$u_0$.  The orthogonal complement
+\[
+H_1
+=
+\{f\in H:(f,u_0)=0\}
+\]
+is invariant under $T$, because
+\[
+(Tf,u_0)
+=
+(f,Tu_0)
+=
+\mu_0(f,u_0)
+=
+0.
+\]
+The restriction of $T$ to $H_1$ is again compact and self-adjoint.
+Repeating the argument gives mutually orthogonal eigenvectors
+\[
+u_0,u_1,u_2,\ldots.
+\]
+
+If infinitely many eigenvalues satisfied
+\[
+|\mu_n|\ge\varepsilon>0,
+\]
+then
+\[
+Tu_n=\mu_nu_n
+\]
+would have no convergent subsequence, contradicting compactness.  Thus
+\[
+\mu_n\to0.
+\]
+The same argument shows that each nonzero eigenspace is finite-dimensional.
+
+Let
+\[
+M
+=
+\left(
+\overline{\operatorname{span}\{u_n\}}
+\right)^\perp.
+\]
+The space $M$ is invariant under $T$.  If the restriction
+\[
+T|_M
+\]
+were nonzero, Lemma~\ref{lem:compact-extremal-eigenvalue} would produce an
+additional eigenvector orthogonal to every $u_n$, contradicting the construction.
+Hence
+\[
+T|_M=0,
+\]
+so
+\[
+M\subset\ker T.
+\]
+The reverse inclusion after separating the zero eigenspace is immediate,
+giving
+\[
+H
+=
+\overline{\operatorname{span}\{u_n\}}
+\oplus
+\ker T.
+\]
+\end{proof}
+
+\begin{remark}[Why compactness changes the picture]
+A general self-adjoint operator may have continuous spectrum.  Compactness
+forces every nonzero spectral value to arise from an actual finite-dimensional
+eigenspace, with possible accumulation only at zero.  This is exactly the
+structure produced by a Green operator on a compact interval.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{The Green Operator and the Sturm--Liouville Problem}
+\label{subsec:green-operator-sl-spectrum}
+
+Return to
+\[
+Lu+\lambda ru=0,
+\qquad
+R_1u=R_2u=0,
+\]
+under Assumption~\ref{ass:regular-sturm-liouville}.
+
+If $0$ happens to be an eigenvalue, choose a real number $\lambda_\ast$ which
+is not an eigenvalue and replace
+\[
+q
+\quad\text{by}\quad
+q+\lambda_\ast r.
+\]
+The eigenfunctions remain unchanged and the spectral parameters are merely
+translated.  Thus, without loss of generality, we assume in this subsection that
+\[
+0
+\quad\text{is not an eigenvalue}.
+\]
+
+Let
+\[
+\Gamma(x,\xi)
+\]
+be the Green function of
+\[
+Lv=g,
+\qquad
+R_1v=R_2v=0.
+\]
+It exists by Section~\ref{sec:boundary-value-problems} and satisfies
+\[
+\Gamma(x,\xi)=\Gamma(\xi,x).
+\]
+
+Define
+\[
+T:H_r\to H_r
+\]
+by
+\[
+\boxed{
+(Tf)(x)
+=
+-
+\int_a^b
+\Gamma(x,\xi)r(\xi)f(\xi)\,d\xi.
+}
+\]
+
+\begin{theorem}[Green-operator realization]
+\label{thm:green-operator-realization}
+The operator $T$ is linear, compact, self-adjoint, and injective on $H_r$.
+
+Moreover,
+\[
+Lu+\lambda ru=0,
+\qquad
+R_1u=R_2u=0,
+\]
+with $u\ne0$, is equivalent to
+\[
+Tu=\mu u,
+\qquad
+\mu=\frac1\lambda.
+\]
+Thus the nonzero Sturm--Liouville eigenvalues and the eigenvalues of $T$
+are related by
+\[
+\boxed{
+\mu_n=\frac1{\lambda_n}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Linearity is immediate.
+
+\medskip
+\noindent
+\textbf{Compactness.}
+For $f\in H_r$, the Cauchy--Schwarz inequality gives
+\[
+|Tf(x)|
+\le
+\|f\|_r
+\left(
+\int_a^b
+r(\xi)|\Gamma(x,\xi)|^2\,d\xi
+\right)^{1/2}.
+\]
+Since $\Gamma$ is continuous on the compact square $J^2$,
+\[
+\sup_{x\in J}
+\int_a^b
+r(\xi)|\Gamma(x,\xi)|^2\,d\xi
+<
+\infty.
+\]
+Hence bounded subsets of $H_r$ are mapped to uniformly bounded subsets of
+$C(J)$.
+
+Likewise,
+\[
+|Tf(x)-Tf(y)|
+\le
+\|f\|_r
+\left(
+\int_a^b
+r(\xi)
+|\Gamma(x,\xi)-\Gamma(y,\xi)|^2\,d\xi
+\right)^{1/2}.
+\]
+Uniform continuity of $\Gamma$ on $J^2$ shows that the image of a bounded
+set is equicontinuous.  Arzelà--Ascoli therefore gives a uniformly convergent
+subsequence, hence also a convergent subsequence in $H_r$.  Thus $T$ is compact.
+
+\medskip
+\noindent
+\textbf{Self-adjointness.}
+Using Fubini's theorem and symmetry of the Green kernel,
+\[
+\begin{aligned}
+(Tf,g)_r
+&=
+-
+\int_a^b
+\int_a^b
+r(x)r(\xi)
+\Gamma(x,\xi)
+f(\xi)\overline{g(x)}
+\,d\xi\,dx
+\\
+&=
+(f,Tg)_r.
+\end{aligned}
+\]
+Hence $T$ is self-adjoint.
+
+\medskip
+\noindent
+\textbf{Injectivity.}
+If
+\[
+Tf=0,
+\]
+then the Green representation gives, in the differential or weak sense,
+\[
+L(Tf)+rf=0.
+\]
+Therefore
+\[
+rf=0
+\quad\text{a.e.}
+\]
+Since $r>0$,
+\[
+f=0
+\quad\text{a.e.}
+\]
+Thus
+\[
+\ker T=\{0\}.
+\]
+
+\medskip
+\noindent
+\textbf{Eigenvalue correspondence.}
+If
+\[
+Lu+\lambda ru=0,
+\]
+then
+\[
+Lu=-\lambda ru.
+\]
+The Green representation gives
+\[
+u(x)
+=
+-\lambda
+\int_a^b
+\Gamma(x,\xi)r(\xi)u(\xi)\,d\xi
+=
+\lambda Tu(x).
+\]
+Hence
+\[
+Tu=\frac1\lambda u.
+\]
+
+Conversely, if
+\[
+Tu=\mu u,
+\qquad
+\mu\ne0,
+\]
+then the regularity property of the Green operator implies
+\[
+u\in C^2(J),
+\]
+and applying $L$ yields
+\[
+\mu Lu=-ru.
+\]
+Thus
+\[
+Lu+\frac1\mu ru=0,
+\]
+with the homogeneous boundary conditions inherited from the Green operator.
+\end{proof}
+
+\begin{corollary}[Spectral consequences]
+The normalized Sturm--Liouville eigenfunctions $(u_n)$ form an orthonormal
+basis of
+\[
+H_r=L^2(J,r\,dx).
+\]
+In particular,
+\[
+f
+=
+\sum_{n=0}^{\infty}
+(f,u_n)_r\,u_n
+\]
+for every $f\in H_r$, with convergence in $\|\cdot\|_r$.
+\end{corollary}
+
+\begin{proof}
+Apply
+Theorem~\ref{thm:compact-self-adjoint-spectral}
+to the compact self-adjoint Green operator $T$.
+Theorem~\ref{thm:green-operator-realization} gives
+\[
+\ker T=\{0\},
+\]
+so no orthogonal residual subspace remains.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Eigenfunction Expansions}
+\label{subsec:sturm-liouville-expansions}
+
+We can now complete the expansion theorem stated in the preceding section.
+
+\begin{theorem}[$L^2$ eigenfunction expansion]
+\label{thm:sl-l2-expansion}
+For every
+\[
+f\in H_r,
+\]
+\[
+f
+=
+\sum_{n=0}^{\infty}
+c_nu_n,
+\qquad
+c_n
+=
+\int_a^b
+r(x)f(x)u_n(x)\,dx,
+\]
+with convergence in the weighted norm:
+\[
+\left\|
+f-\sum_{n=0}^N c_nu_n
+\right\|_r
+\longrightarrow0.
+\]
+Because the weighted and ordinary $L^2$ norms are equivalent,
+the same series also converges in $L^2(J)$.
+\end{theorem}
+
+This is the natural Hilbert-space form of the Sturm--Liouville expansion.
+For functions satisfying the differential boundary conditions one obtains the
+stronger uniform convergence asserted in
+Theorem~\ref{thm:sl-expansion-preview}.
+
+\begin{theorem}[Uniform expansion for functions in the operator domain]
+\label{thm:sl-uniform-expansion}
+Let
+\[
+\phi\in C^2(J),
+\qquad
+R_1\phi=R_2\phi=0.
+\]
+Then
+\[
+\phi(x)
+=
+\sum_{n=0}^{\infty}
+c_nu_n(x),
+\qquad
+c_n=(\phi,u_n)_r,
+\]
+and the convergence is uniform on $J$.
+\end{theorem}
+
+\begin{proof}
+Assume, as above, that $0$ is not an eigenvalue.
+Set
+\[
+f
+=
+-\frac{L\phi}{r}.
+\]
+Then
+\[
+f\in C(J)\subset H_r
+\]
+and the Green representation gives
+\[
+\phi=Tf.
+\]
+
+Let
+\[
+d_n=(f,u_n)_r,
+\qquad
+Tu_n=\mu_nu_n.
+\]
+Self-adjointness gives
+\[
+c_n
+=
+(\phi,u_n)_r
+=
+(Tf,u_n)_r
+=
+(f,Tu_n)_r
+=
+\mu_nd_n.
+\]
+Hence
+\[
+\phi
+=
+\sum_{n=0}^\infty
+\mu_nd_nu_n
+\]
+in $H_r$.
+
+To upgrade the convergence, fix $x\in J$ and define
+\[
+k_x(\xi)
+=
+-\Gamma(x,\xi).
+\]
+The identity
+\[
+Tu_n(x)
+=
+\int_a^b
+k_x(\xi)r(\xi)u_n(\xi)\,d\xi
+\]
+shows that
+\[
+(k_x,u_n)_r
+=
+\mu_nu_n(x).
+\]
+Therefore, for $N\ge M$,
+\[
+\begin{aligned}
+\left|
+\sum_{n=M}^N
+\mu_nd_nu_n(x)
+\right|
+&\le
+\left(
+\sum_{n=M}^N|d_n|^2
+\right)^{1/2}
+\left(
+\sum_{n=M}^N
+|\mu_nu_n(x)|^2
+\right)^{1/2}.
+\end{aligned}
+\]
+By Bessel's inequality,
+\[
+\sum_{n=M}^N
+|\mu_nu_n(x)|^2
+\le
+\|k_x\|_r^2.
+\]
+Since $\Gamma$ is continuous on $J^2$,
+\[
+\sup_{x\in J}\|k_x\|_r<\infty.
+\]
+On the other hand,
+\[
+\sum_{n=0}^{\infty}|d_n|^2
+\le
+\|f\|_r^2,
+\]
+so
+\[
+\sum_{n=M}^{\infty}|d_n|^2
+\longrightarrow0.
+\]
+The tails are therefore uniformly small in $x$, proving uniform convergence.
+\end{proof}
+
+\begin{remark}[Two distinct notions of convergence]
+For arbitrary
+\[
+f\in L^2_r,
+\]
+the natural conclusion is norm convergence.  Uniform convergence requires
+additional regularity and compatibility with the boundary operator.
+Keeping these statements separate avoids importing pointwise conclusions from
+Hilbert-space convergence alone.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Singular Endpoints and the PDE Interface}
+\label{subsec:singular-sl-pde-interface}
+
+The compact-operator argument is not restricted to regular endpoints.
+Consider
+\[
+J=[0,b]
+\]
+and assume
+\[
+p,r\in C(J),
+\qquad
+p(x),r(x)>0
+\quad
+(0<x\le b),
+\]
+while
+\[
+p(0)=0
+\quad\text{or}\quad
+r(0)=0
+\]
+is allowed.
+
+Define
+\[
+R(x)
+=
+\int_0^x r(t)\,dt
+\]
+and assume
+\[
+\boxed{
+\int_0^b
+\frac{R(x)}{p(x)}\,dx
+<
+\infty.
+}
+\]
+
+Consider
+\[
+(pu')'+\lambda ru=0,
+\qquad
+(pu')(0)=0,
+\qquad
+u(b)=0.
+\]
+
+\begin{theorem}[Completeness at a singular radial endpoint]
+\label{thm:singular-endpoint-completeness}
+Under the preceding assumptions, the eigenfunctions can be normalized to form
+an orthonormal basis of
+\[
+H_r=L^2([0,b],r(x)\,dx).
+\]
+Thus every
+\[
+f\in H_r
+\]
+has an expansion
+\[
+f
+=
+\sum_{n=0}^{\infty}
+(f,u_n)_r u_n
+\]
+with convergence in $H_r$.
+\end{theorem}
+
+\begin{proof}
+Let $T$ be the Green operator determined by
+\[
+(pv')'+rf=0,
+\qquad
+(pv')(0)=0,
+\qquad
+v(b)=0.
+\]
+Integrating once gives
+\[
+p(x)v'(x)
+=
+-
+\int_0^x r(t)f(t)\,dt.
+\]
+By Cauchy--Schwarz,
+\[
+\left|
+\int_0^x r(t)f(t)\,dt
+\right|
+\le
+R(x)^{1/2}
+\|f\|_r.
+\]
+Consequently,
+\[
+|v'(x)|
+\le
+\frac{R(x)^{1/2}}{p(x)}
+\|f\|_r
+\]
+on compact subintervals away from $0$.
+
+A slightly coarser integrated estimate gives
+\[
+|v(x)|
+\le
+C\|f\|_r h(x),
+\]
+where one may choose an integrable majorant determined by
+\[
+h(x)
+=
+\int_x^b
+\frac{R(s)}{p(s)}\,ds.
+\]
+The assumed integrability of $R/p$ makes $h$ finite.
+
+Now let $(f_j)$ be bounded in $H_r$ and put
+\[
+v_j=Tf_j.
+\]
+For every $\varepsilon>0$, the preceding estimates give uniform bounds for
+$v_j$ and $v_j'$ on $[\varepsilon,b]$.  Arzelà--Ascoli produces a convergent
+subsequence there.  Applying this successively on
+\[
+[b/2,b],
+\quad
+[b/3,b],
+\quad
+[b/4,b],
+\quad\ldots
+\]
+and taking a diagonal subsequence gives pointwise convergence on $(0,b]$.
+
+The estimate by $h$ supplies an $H_r$-majorant, so dominated convergence
+upgrades the diagonal convergence to
+\[
+v_j\longrightarrow v
+\qquad
+\text{in }H_r.
+\]
+Thus $T$ is compact.  The Green identity gives self-adjointness, and the
+differential equation gives
+\[
+\ker T=\{0\}.
+\]
+The compact self-adjoint spectral theorem therefore yields completeness.
+\end{proof}
+
+The radial Laplacian corresponds exactly to this situation:
+\[
+p(x)=r(x)=x^{N-1}.
+\]
+Thus the apparently singular radial problem is still governed by the same
+compact spectral mechanism as the regular Sturm--Liouville problem.
+
+The principal PDE application is separation of variables.
+
+Consider
+\[
+r(x)\,\partial_t\Phi
+=
+\partial_x
+\bigl(
+p(x)\partial_x\Phi
+\bigr)
++
+q(x)\Phi,
+\qquad
+a<x<b,
+\quad
+t>0,
+\]
+with the same homogeneous Sturmian boundary conditions in $x$ and initial
+condition
+\[
+\Phi(0,x)=f(x).
+\]
+
+Seeking
+\[
+\Phi(t,x)=h(t)u(x)
+\]
+gives
+\[
+\frac{h'}{h}
+=
+\frac{Lu}{ru}.
+\]
+Both sides must be constant; writing the constant as $-\lambda$ yields
+\[
+h'+\lambda h=0,
+\]
+\[
+Lu+\lambda ru=0.
+\]
+Hence
+\[
+h(t)=e^{-\lambda t}.
+\]
+
+Formally, and rigorously whenever the spectral series has the required
+regularity,
+\[
+\boxed{
+\Phi(t,x)
+=
+\sum_{n=0}^{\infty}
+c_ne^{-\lambda_nt}u_n(x),
+}
+\]
+where
+\[
+c_n
+=
+\int_a^b
+r(x)f(x)u_n(x)\,dx.
+\]
+
+\begin{example}[The Dirichlet heat equation]
+For
+\[
+\Phi_t=\Phi_{xx},
+\qquad
+0<x<\pi,
+\quad
+t>0,
+\]
+with
+\[
+\Phi(t,0)=\Phi(t,\pi)=0,
+\qquad
+\Phi(0,x)=f(x),
+\]
+the eigenvalue problem is
+\[
+u''+\lambda u=0,
+\qquad
+u(0)=u(\pi)=0.
+\]
+Thus
+\[
+\lambda_n=n^2,
+\qquad
+u_n(x)=\sin nx,
+\qquad
+n=1,2,\ldots,
+\]
+and
+\[
+\Phi(t,x)
+=
+\sum_{n=1}^{\infty}
+c_ne^{-n^2t}\sin nx,
+\]
+where
+\[
+c_n
+=
+\frac{2}{\pi}
+\int_0^\pi
+f(x)\sin nx\,dx.
+\]
+
+The spectral ordering immediately gives long-time information.  If
+$c_1\ne0$, the slowest mode is
+\[
+e^{-t}\sin x.
+\]
+If
+\[
+c_1=0,
+\]
+the leading decay is at least
+\[
+e^{-4t}.
+\]
+Thus the first nonvanishing spectral coefficient determines the dominant
+asymptotic mode.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[Self-adjointness from the Lagrange identity]
+Let $T$ be the Green operator associated with a regular Sturmian boundary
+problem.  Prove
+\[
+(Tf,g)_r=(f,Tg)_r
+\]
+without using the explicit symmetry of the Green kernel.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Let
+\[
+u=Tf,
+\qquad
+v=Tg.
+\]
+Translate the defining equations for $u,v$ back to the differential operator
+$L$, multiply crosswise, and integrate.  The Lagrange identity removes the
+boundary term and produces the required weighted inner-product identity.
+\end{proofidea}
+
+
+\begin{exercise}[Completeness and the kernel]
+Let $T$ be compact and self-adjoint on a Hilbert space.  Assume that an
+orthonormal family $(u_n)$ contains eigenvectors corresponding to every
+nonzero eigenvalue.  Show that
+\[
+\overline{\operatorname{span}\{u_n\}}^\perp
+=
+\ker T.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The orthogonal complement is invariant under $T$.  If the restriction of $T$
+to this complement were nonzero, the extremal-eigenvalue lemma would produce
+another nonzero eigenvector there.  Hence the restriction vanishes.
+\end{proofidea}
+
+
+\begin{exercise}[Uniform convergence from the Green kernel]
+Assume
+\[
+\phi\in C^2(J),
+\qquad
+R_1\phi=R_2\phi=0.
+\]
+Starting from
+\[
+\phi=Tf,
+\qquad
+f=-\frac{L\phi}{r},
+\]
+derive directly the uniform Cauchy estimate for the eigenfunction expansion of
+$\phi$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+c_n=\mu_n(f,u_n)_r
+\]
+and identify
+\[
+\mu_nu_n(x)
+\]
+as the $n$th Fourier coefficient of the kernel section
+\[
+-\Gamma(x,\cdot).
+\]
+Apply Cauchy--Schwarz to the tail and Bessel's inequality to the kernel
+coefficients.  Continuity of $\Gamma$ on $J^2$ makes the resulting bound
+uniform in $x$.
+\end{proofidea}
+
+
+\begin{exercise}[Spectral decay of the heat equation]
+Let
+\[
+f(x)
+=
+\sum_{n=1}^{\infty}c_n\sin nx
+\]
+in $L^2(0,\pi)$ and suppose
+\[
+c_1=\cdots=c_{m-1}=0,
+\qquad
+c_m\ne0.
+\]
+Show that the Dirichlet heat solution satisfies
+\[
+e^{m^2t}\Phi(t,\cdot)
+\longrightarrow
+c_m\sin(mx)
+\]
+in $L^2(0,\pi)$ as $t\to\infty$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Factor
+\[
+e^{-m^2t}
+\]
+from the spectral series.  Every remaining mode has the factor
+\[
+e^{-(n^2-m^2)t},
+\qquad
+n>m,
+\]
+which tends to zero.  Use Parseval's identity or Bessel's inequality to pass
+from coefficientwise decay to $L^2$ convergence.
+\end{proofidea}

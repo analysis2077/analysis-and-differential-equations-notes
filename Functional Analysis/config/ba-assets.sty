@@ -1,0 +1,100 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-assets}[2026/12/26 Course metadata and chapter artwork]
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{pgfkeys}
+\RequirePackage{xparse}
+\RequirePackage{etoolbox}
+
+% -----------------------------------------------------------------------------
+% Global document metadata.
+% -----------------------------------------------------------------------------
+\def\BA@title{Hyakkiyako Module}
+\def\BA@subtitle{Course Notes}
+\def\BA@author{}
+\def\BA@affiliation{}
+\def\BA@date{\today}
+\def\BA@coverimage{\BA@ThemeCoverImage}
+\def\BA@coverstudent{Hyakkiyako Guide}
+\def\BA@coverquote{The archive opens when the definitions are stable.}
+
+\pgfkeys{/ba/setup/.is family, /ba/setup,
+  theme/.code={\BATheme{#1}\def\BA@coverimage{\BA@ThemeCoverImage}},
+  title/.store in=\BA@title,
+  subtitle/.store in=\BA@subtitle,
+  author/.store in=\BA@author,
+  affiliation/.store in=\BA@affiliation,
+  date/.store in=\BA@date,
+  coverimage/.store in=\BA@coverimage,
+  coverstudent/.store in=\BA@coverstudent,
+  coverquote/.store in=\BA@coverquote
+}
+
+\NewDocumentCommand{\BASetup}{m}{%
+  \pgfkeys{/ba/setup,#1}%
+  \hypersetup{pdftitle={\BA@title},pdfauthor={\BA@author}}%
+}
+
+% -----------------------------------------------------------------------------
+% Chapter metadata.
+\newcommand{\BAChapterDefaults}{%
+  \def\BA@chapterimage{\BA@ThemeChapterDefaultImage}%
+  \def\BA@chapterstudent{Hyakkiyako Guide}%
+  \def\BA@chapterquote{Every good proof starts with a clean statement.}%
+  \def\BA@chaptermission{State the main definitions, identify the estimates, and keep the notation stable.}%
+  \def\BA@chapterlabel{HYAKKIYAKO MISSION}%
+}
+\BAChapterDefaults
+
+\pgfkeys{/ba/chapter/.is family, /ba/chapter,
+  theme/.code={\BAChapterTheme{#1}\def\BA@chapterimage{\BA@ThemeChapterDefaultImage}},
+  image/.store in=\BA@chapterimage,
+  student/.store in=\BA@chapterstudent,
+  quote/.store in=\BA@chapterquote,
+  mission/.store in=\BA@chaptermission,
+  label/.store in=\BA@chapterlabel
+}
+
+\NewDocumentCommand{\BAChapterSetup}{m}{%
+  \BAChapterDefaults
+  \pgfkeys{/ba/chapter,#1}%
+}
+
+% -----------------------------------------------------------------------------
+% Image fallback helpers.
+% Priority: requested path -> current theme chapter-default path -> pure TikZ.
+% The TikZ fallback guarantees that missing assets never stop compilation.
+% -----------------------------------------------------------------------------
+\def\BA@fallbackimage{\BA@ThemeChapterDefaultImage}
+
+% Place the image at its natural aspect ratio. The spare height is shared
+% above and below the trim according to the artist-specific anchor in [0,1].
+\newsavebox{\BA@artbox}
+\newlength{\BA@overshoot}
+\newlength{\BA@wide}
+\newcommand{\BA@CropToPageTop}[3]{%
+  \sbox{\BA@artbox}{\includegraphics[width=\paperwidth]{#1}}%
+  \ifdim\ht\BA@artbox<#2\relax
+    \sbox{\BA@artbox}{\includegraphics[height=#2]{#1}}%
+  \fi
+  \setlength{\BA@overshoot}{\dimexpr\ht\BA@artbox-#2\relax}%
+  % The figure in the default panorama is to the right of center.
+  \setlength{\BA@wide}{\dimexpr\wd\BA@artbox-\paperwidth\relax}%
+  \node[anchor=north,inner sep=0pt,outer sep=0pt]
+    at ([xshift=-.28\BA@wide,yshift=#3\BA@overshoot]current page.north) {\usebox{\BA@artbox}};
+}
+\newcommand{\BA@PutTopBandImage}[3]{%
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-#2]current page.north east);
+    \begin{scope}[opacity=#3]
+      \BAIfArtworkTF{%
+        \IfFileExists{#1}{\BA@CropToPageTop{#1}{#2}{0.08}}{%
+          \IfFileExists{\BA@fallbackimage}
+            {\BA@CropToPageTop{\BA@fallbackimage}{#2}{0.08}}
+            {\BA@VectorBand}%
+        }%
+      }{\BA@VectorBand}%
+    \end{scope}
+  \end{scope}%
+}
+\endinput

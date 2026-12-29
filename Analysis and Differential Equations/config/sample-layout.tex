@@ -1,0 +1,20 @@
+\input{config/ade-layout}
+\makeatletter
+\newcommand{\ADESampleBreak}{}
+\newcommand{\ADEContents}{%
+  \begingroup
+    \let\ADESampleBreak\newpage
+    \linespread{1.13}\selectfont
+    \tableofcontents
+  \endgroup}
+\newcommand{\ADEExternal}[3]{\csdef{ade@other@#1@#2}{#3}}
+\input{config/sample-external}
+\newcommand{\BPDEChapterNumber}[2]{#1}
+\renewcommand{\ADE@bindnumbers}[1]{%
+  \def\ADE@course{#1}%
+  \NewCommandCopy\ADE@bookref\ref
+  \RenewDocumentCommand{\ref}{s m}{%
+    \ifcsdef{ade@other@\ADE@course @##2}{\csuse{ade@other@\ADE@course @##2}}{%
+      \IfBooleanTF{##1}{\ADE@bookref*{##2}}{\ADE@bookref{##2}}}}%
+}
+\makeatother

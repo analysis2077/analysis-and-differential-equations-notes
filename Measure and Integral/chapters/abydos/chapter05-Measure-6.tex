@@ -1,0 +1,4057 @@
+\BAChapterSetup{
+  theme = abydos,
+  image = {assets/cg/abydos/chapter/M-ch4.jpg},
+  student = {Serika},
+  quote = {Continuous test functions reveal the measure hidden behind them.},
+  mission = {Develop Radon measures on locally compact Hausdorff spaces, prove the Riesz representation theorems, establish regularity and approximation results, and complete the theory with duality and Radon products.},
+  label = {CHAPTER}
+}
+
+\chapter{Radon Measures}
+\label{ch:radon-measures}
+
+
+\begin{tcolorbox7}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+He hath measured the waters in the hollow of his hand.
+\end{tcolorbox7}
+
+
+\BAChapterBriefing{
+  name = {Serika},
+  school = {Abydos},
+  role = {Radon Measure Archivist},
+  focus = {Positive linear functionals, regularity, approximation, Riesz representation, the dual of $C_0(X)$, and Radon products},
+  advice = {Let compact sets control from within, open sets from without, and continuous functions detect the measure.},
+  duty = {Track local compactness, regularity, $\sigma$-finiteness, and the distinction between Borel and product $\sigma$-algebras throughout every representation and product argument.},
+  image = {assets/character/Serika.png}
+}{
+  dossier = {ABYDOS DOSSIER},
+  title = {RADON MEASURE ROUTE},
+  objective = {Connect topology and measure theory through regular Borel measures, recover measures from positive linear functionals on $C_c(X)$, identify $C_0(X)^*$ with complex Radon measures, and extend the theory to product spaces.},
+  prerequisites = {Borel measures and Lebesgue integration, signed and complex measures, the Radon--Nikodym theorem, locally compact Hausdorff spaces, Urysohn's lemma, Stone--Weierstrass approximation, and the basic theory of $L^p$ spaces.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Construct Radon measures from positive linear functionals on $C_c(X)$ and prove the first Riesz representation theorem.}
+    \BACheckpoint{02}{Develop regularity, compact--open approximation, density of $C_c(X)$ in $L^p$, Lusin's theorem, and semicontinuous approximation.}
+    \BACheckpoint{03}{Identify complex Radon measures with the dual of $C_0(X)$ and introduce vague convergence through the Riesz representation theorem.}
+    \BACheckpoint{04}{Construct Radon products, compare them with ordinary product measures, and establish the corresponding Fubini--Tonelli theory.}
+    \BACheckpoint{05}{Close the measure-theoretic part with selected structural remarks and problems, emphasizing the passage from measures to continuous linear functionals.}
+  },
+  output = {A topological measure-theoretic framework in which Radon measures are characterized by continuous test functions, providing the natural bridge from measure and integration to functional analysis and distribution theory.}
+}
+
+% ============================================================
+% Chapter 6, Section 6.1
+% Primary: Folland, Real Analysis, Ch. 7, Sec. 7.1
+% Treatment: Full
+% ============================================================
+
+\section{Positive Linear Functionals on \texorpdfstring{$C_c(X)$}{C\string_c(X)}}
+\label{sec:positive-linear-functionals-cc}
+
+\BALocalMission[SECTION MISSION]{
+Recover Radon measures from positive linear functionals on $C_c(X)$.
+The central task is to construct the measure from its values on open
+sets, prove regularity, and identify the original functional with
+integration.
+}
+
+Throughout this chapter, $X$ denotes a locally compact Hausdorff space,
+and $\mathcal{B}_X$ denotes its Borel $\sigma$-algebra.  We write
+$C_c(X)$ for the space of complex-valued continuous functions on $X$
+with compact support.
+
+The point of departure is a change of viewpoint.  Rather than beginning
+with a set function, we ask when a linear rule on continuous
+compactly supported functions is represented by integration against a
+measure.
+
+\begin{definition}[Positive linear functional]
+\label{def:positive-functional-cc}
+A linear functional
+\[
+I:C_c(X)\longrightarrow \mathbb{C}
+\]
+is called \emph{positive} if
+\[
+I(f)\ge 0
+\]
+whenever $f\in C_c(X)$ is real-valued and $f\ge 0$.
+\end{definition}
+
+Positivity already forces a strong local boundedness property.
+
+\begin{proposition}[Local boundedness of positive functionals]
+\label{prop:positive-functional-local-bound}
+Let $I$ be a positive linear functional on $C_c(X)$.  For every compact
+set $K\subset X$, there exists a constant $C_K>0$ such that
+\[
+|I(f)|
+\le
+C_K\|f\|_\infty
+\]
+for every $f\in C_c(X)$ satisfying
+\[
+\operatorname{supp}(f)\subset K.
+\]
+\end{proposition}
+
+\begin{proof}
+By Urysohn's lemma for locally compact Hausdorff spaces, choose
+$\phi\in C_c(X,[0,1])$ such that
+\[
+\phi=1
+\qquad\text{on }K.
+\]
+Suppose first that $f$ is real-valued and
+$\operatorname{supp}(f)\subset K$.  Then
+\[
+\|f\|_\infty\phi-f\ge0,
+\qquad
+\|f\|_\infty\phi+f\ge0.
+\]
+Positivity therefore gives
+\[
+-\|f\|_\infty I(\phi)
+\le I(f)
+\le \|f\|_\infty I(\phi),
+\]
+and hence
+\[
+|I(f)|
+\le I(\phi)\|f\|_\infty.
+\]
+
+For complex-valued $f$, choose $\lambda\in\mathbb C$ with
+$|\lambda|=1$ such that
+\[
+\lambda I(f)=|I(f)|.
+\]
+Since $I$ is real-valued on real-valued functions,
+\[
+|I(f)|
+=
+I\bigl(\operatorname{Re}(\lambda f)\bigr),
+\]
+and the preceding estimate applies to
+$\operatorname{Re}(\lambda f)$.  Thus one may take
+\[
+C_K=I(\phi).
+\]
+\end{proof}
+
+\begin{remark}[Local versus global boundedness]
+\label{rem:positive-functional-local-boundedness}
+The constant in \cref{prop:positive-functional-local-bound} depends on
+the compact support $K$.  When $X$ is noncompact, positivity alone does
+not assert boundedness of $I$ on all of $C_c(X)$ with respect to the
+uniform norm.  The natural control is local in the support.
+\end{remark}
+
+Conversely, suppose that $\mu$ is a Borel measure on $X$ satisfying
+\[
+\mu(K)<\infty
+\qquad
+\text{for every compact }K\subset X.
+\]
+Then every $f\in C_c(X)$ belongs to $L^1(\mu)$, since
+\[
+\int_X |f|\,d\mu
+\le
+\|f\|_\infty\mu(\operatorname{supp}f)
+<
+\infty.
+\]
+Consequently,
+\[
+I_\mu(f)
+=
+\int_X f\,d\mu
+\]
+defines a positive linear functional on $C_c(X)$.  The main question is
+whether every positive functional arises in this way.
+
+To formulate the answer, we first recall the regularity conditions that
+connect a Borel measure with the topology of $X$.
+
+\begin{definition}[Outer and inner regularity]
+\label{def:outer-inner-regularity}
+Let $\mu$ be a Borel measure on $X$, and let $E\in\mathcal{B}_X$.
+
+The measure $\mu$ is \emph{outer regular on $E$} if
+\[
+\mu(E)
+=
+\inf
+\bigl\{
+\mu(U):
+E\subset U,\;
+U\subset X\text{ open}
+\bigr\}.
+\]
+
+It is \emph{inner regular on $E$} if
+\[
+\mu(E)
+=
+\sup
+\bigl\{
+\mu(K):
+K\subset E,\;
+K\subset X\text{ compact}
+\bigr\}.
+\]
+\end{definition}
+
+\begin{definition}[Regular and Radon measures]
+\label{def:regular-radon-measure}
+A Borel measure $\mu$ on $X$ is called \emph{regular} if it is both
+outer regular and inner regular on every Borel set.
+
+A Borel measure $\mu$ on $X$ is called a \emph{Radon measure} if
+
+\begin{enumerate}
+\item $\mu(K)<\infty$ for every compact $K\subset X$;
+\item $\mu$ is outer regular on every Borel set;
+\item $\mu$ is inner regular on every open set.
+\end{enumerate}
+\end{definition}
+
+The distinction between regular and Radon measures is relevant on
+general non-$\sigma$-compact spaces.  In the next section we shall see
+that Radon measures enjoy stronger inner regularity under mild
+$\sigma$-finiteness assumptions.
+
+We shall repeatedly use the following notation.
+
+\begin{definition}[The notation $f\prec U$]
+\label{def:prec-open-set}
+Let $U\subset X$ be open and $f\in C_c(X)$.  We write
+\[
+f\prec U
+\]
+if
+\[
+0\le f\le1
+\qquad\text{and}\qquad
+\operatorname{supp}(f)\subset U.
+\]
+\end{definition}
+
+Notice that $f\prec U$ is slightly stronger than merely requiring
+$0\le f\le\chi_U$: the support of $f$ must lie inside $U$.
+
+The fundamental result is the positive form of the Riesz
+representation theorem.
+
+\begin{theorem}[Riesz representation theorem for positive functionals]
+\label{thm:riesz-positive-cc}
+Let $X$ be a locally compact Hausdorff space and let
+\[
+I:C_c(X)\longrightarrow\mathbb C
+\]
+be a positive linear functional.  Then there exists a unique Radon
+measure $\mu$ on $X$ such that
+\[
+I(f)
+=
+\int_X f\,d\mu
+\qquad
+\text{for every }f\in C_c(X).
+\]
+
+Moreover, for every open set $U\subset X$,
+\begin{equation}
+\label{eq:riesz-open-characterization}
+\mu(U)
+=
+\sup
+\bigl\{
+I(f):
+f\in C_c(X),\;
+f\prec U
+\bigr\},
+\end{equation}
+and for every compact set $K\subset X$,
+\begin{equation}
+\label{eq:riesz-compact-characterization}
+\mu(K)
+=
+\inf
+\bigl\{
+I(f):
+f\in C_c(X),\;
+f\ge\chi_K
+\bigr\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first prove uniqueness and then construct the measure.
+
+\medskip
+\noindent
+\textbf{Uniqueness.}
+Suppose that $\mu$ is a Radon measure satisfying
+\[
+I(f)=\int_X f\,d\mu
+\qquad
+(f\in C_c(X)).
+\]
+If $U$ is open and $f\prec U$, then
+\[
+I(f)
+=
+\int_X f\,d\mu
+\le
+\mu(U).
+\]
+Hence
+\[
+\sup_{f\prec U}I(f)
+\le
+\mu(U).
+\]
+
+Conversely, if $K\subset U$ is compact, Urysohn's lemma gives
+$f\in C_c(X,[0,1])$ such that
+\[
+f=1\text{ on }K,
+\qquad
+f\prec U.
+\]
+Therefore
+\[
+\mu(K)
+\le
+\int_X f\,d\mu
+=
+I(f).
+\]
+Taking the supremum over compact $K\subset U$ and using inner
+regularity on $U$ yields
+\[
+\mu(U)
+\le
+\sup_{f\prec U}I(f).
+\]
+Thus \cref{eq:riesz-open-characterization} holds.
+
+Hence $I$ determines $\mu$ on every open set.  Since a Radon measure is
+outer regular on every Borel set, its values on open sets determine its
+values on all of $\mathcal{B}_X$.  The representing measure is therefore
+unique.
+
+\medskip
+\noindent
+\textbf{Step 1. Construction of an outer measure.}
+For an open set $U\subset X$, define
+\begin{equation}
+\label{eq:riesz-mu-open-definition}
+\mu(U)
+=
+\sup
+\bigl\{
+I(f):
+f\in C_c(X),\;
+f\prec U
+\bigr\}.
+\end{equation}
+At this stage $\mu$ is defined only on open sets.  For arbitrary
+$E\subset X$, set
+\begin{equation}
+\label{eq:riesz-outer-measure-definition}
+\mu^*(E)
+=
+\inf
+\bigl\{
+\mu(U):
+E\subset U,\;
+U\text{ open}
+\bigr\}.
+\end{equation}
+Monotonicity of $\mu$ on open sets is immediate, and consequently
+\[
+\mu^*(U)=\mu(U)
+\]
+whenever $U$ is open.
+
+We claim that $\mu^*$ is an outer measure.  It remains only to establish
+countable subadditivity.
+
+Let
+\[
+U=\bigcup_{j=1}^{\infty}U_j
+\]
+with each $U_j$ open.  We show that
+\begin{equation}
+\label{eq:riesz-open-subadditivity}
+\mu(U)
+\le
+\sum_{j=1}^{\infty}\mu(U_j).
+\end{equation}
+Fix $f\prec U$ and set
+\[
+K=\operatorname{supp}(f).
+\]
+The compact set $K$ is covered by finitely many of the $U_j$; after
+reindexing, assume
+\[
+K\subset U_1\cup\cdots\cup U_n.
+\]
+By the finite partition-of-unity result for locally compact Hausdorff
+spaces, there exist
+\[
+g_1,\ldots,g_n\in C_c(X,[0,1])
+\]
+such that
+\[
+g_j\prec U_j
+\]
+and
+\[
+\sum_{j=1}^n g_j=1
+\qquad
+\text{on }K.
+\]
+Thus
+\[
+f
+=
+\sum_{j=1}^n fg_j,
+\qquad
+fg_j\prec U_j.
+\]
+Hence
+\[
+I(f)
+=
+\sum_{j=1}^n I(fg_j)
+\le
+\sum_{j=1}^n\mu(U_j)
+\le
+\sum_{j=1}^\infty\mu(U_j).
+\]
+Taking the supremum over all $f\prec U$ proves
+\cref{eq:riesz-open-subadditivity}.
+
+It follows that, for every $E\subset X$,
+\[
+\mu^*(E)
+=
+\inf
+\left\{
+\sum_{j=1}^{\infty}\mu(U_j):
+E\subset\bigcup_{j=1}^{\infty}U_j,\;
+U_j\text{ open}
+\right\}.
+\]
+The standard covering construction of outer measures now shows that
+$\mu^*$ is an outer measure.
+
+\medskip
+\noindent
+\textbf{Step 2. Open sets are $\mu^*$-measurable.}
+Let $U\subset X$ be open.  By the Carath\'eodory criterion, it suffices
+to prove that
+\begin{equation}
+\label{eq:riesz-caratheodory-open}
+\mu^*(E)
+\ge
+\mu^*(E\cap U)+\mu^*(E\setminus U)
+\end{equation}
+for every $E\subset X$ with $\mu^*(E)<\infty$.
+
+Suppose first that $E$ is open.  Fix $\varepsilon>0$.  Since
+$E\cap U$ is open, choose $f\in C_c(X)$ such that
+\[
+f\prec E\cap U
+\]
+and
+\[
+I(f)
+>
+\mu(E\cap U)-\varepsilon.
+\]
+The set
+\[
+E\setminus\operatorname{supp}(f)
+\]
+is open, so we may choose $g\in C_c(X)$ such that
+\[
+g\prec E\setminus\operatorname{supp}(f)
+\]
+and
+\[
+I(g)
+>
+\mu\bigl(E\setminus\operatorname{supp}(f)\bigr)-\varepsilon.
+\]
+Since the supports of $f$ and $g$ are separated in this way,
+\[
+f+g\prec E.
+\]
+Therefore
+\begin{align*}
+\mu(E)
+&\ge
+I(f)+I(g)\\
+&>
+\mu(E\cap U)
++
+\mu\bigl(E\setminus\operatorname{supp}(f)\bigr)
+-
+2\varepsilon\\
+&\ge
+\mu^*(E\cap U)
++
+\mu^*(E\setminus U)
+-
+2\varepsilon,
+\end{align*}
+because
+\[
+E\setminus U
+\subset
+E\setminus\operatorname{supp}(f).
+\]
+Letting $\varepsilon\downarrow0$ proves
+\cref{eq:riesz-caratheodory-open} when $E$ is open.
+
+For general $E$ with $\mu^*(E)<\infty$, choose an open set $V\supset E$
+such that
+\[
+\mu(V)
+<
+\mu^*(E)+\varepsilon.
+\]
+Applying the preceding argument to the open set $V$ gives
+\begin{align*}
+\mu^*(E)+\varepsilon
+&>
+\mu(V)\\
+&\ge
+\mu^*(V\cap U)+\mu^*(V\setminus U)\\
+&\ge
+\mu^*(E\cap U)+\mu^*(E\setminus U).
+\end{align*}
+Letting $\varepsilon\downarrow0$ proves the claim.
+
+Thus every open set is $\mu^*$-measurable.  Hence every Borel set is
+$\mu^*$-measurable, and
+\[
+\mu
+=
+\mu^*|_{\mathcal B_X}
+\]
+is a Borel measure.  By construction it is outer regular, and
+\cref{eq:riesz-open-characterization} holds.
+
+\medskip
+\noindent
+\textbf{Step 3. Compact sets and inner regularity.}
+Let $K\subset X$ be compact.  We first prove
+\cref{eq:riesz-compact-characterization}.
+
+Suppose that $f\in C_c(X)$ satisfies
+\[
+f\ge\chi_K.
+\]
+In particular $f\ge0$.  For $0<\varepsilon<1$, let
+\[
+U_\varepsilon
+=
+\{x\in X:f(x)>1-\varepsilon\}.
+\]
+Then $U_\varepsilon$ is open and contains $K$.  If
+$g\prec U_\varepsilon$, then
+\[
+(1-\varepsilon)^{-1}f-g\ge0,
+\]
+and therefore
+\[
+I(g)
+\le
+(1-\varepsilon)^{-1}I(f).
+\]
+Taking the supremum over $g\prec U_\varepsilon$ gives
+\[
+\mu(U_\varepsilon)
+\le
+(1-\varepsilon)^{-1}I(f).
+\]
+Since $K\subset U_\varepsilon$,
+\[
+\mu(K)
+\le
+(1-\varepsilon)^{-1}I(f).
+\]
+Letting $\varepsilon\downarrow0$ yields
+\[
+\mu(K)\le I(f).
+\]
+Thus
+\[
+\mu(K)
+\le
+\inf_{f\ge\chi_K}I(f).
+\]
+
+For the reverse inequality, let $U$ be any open set containing $K$.
+By Urysohn's lemma there exists $f\in C_c(X,[0,1])$ such that
+\[
+f=1\text{ on }K,
+\qquad
+f\prec U.
+\]
+Hence
+\[
+f\ge\chi_K
+\]
+and
+\[
+I(f)\le\mu(U).
+\]
+Taking the infimum first over admissible $f$ and then over open
+$U\supset K$, outer regularity gives
+\[
+\inf_{f\ge\chi_K}I(f)
+\le
+\mu(K).
+\]
+This proves \cref{eq:riesz-compact-characterization}.
+
+In particular, $\mu(K)<\infty$ for every compact $K$.
+
+It remains to establish inner regularity on open sets.  Let $U$ be open
+and choose
+\[
+\alpha<\mu(U).
+\]
+By \cref{eq:riesz-open-characterization}, there exists $f\prec U$ such
+that
+\[
+I(f)>\alpha.
+\]
+Set
+\[
+K=\operatorname{supp}(f).
+\]
+Then $K\subset U$ is compact.  If $g\in C_c(X)$ satisfies
+$g\ge\chi_K$, then
+\[
+g-f\ge0,
+\]
+and therefore
+\[
+I(g)\ge I(f)>\alpha.
+\]
+By \cref{eq:riesz-compact-characterization},
+\[
+\mu(K)
+=
+\inf_{g\ge\chi_K}I(g)
+\ge
+I(f)
+>
+\alpha.
+\]
+Since $\alpha<\mu(U)$ was arbitrary,
+\[
+\mu(U)
+=
+\sup
+\bigl\{
+\mu(K):
+K\subset U,\;
+K\text{ compact}
+\bigr\}.
+\]
+Thus $\mu$ is a Radon measure.
+
+\medskip
+\noindent
+\textbf{Step 4. Identification of the functional.}
+It remains to prove
+\[
+I(f)=\int_X f\,d\mu
+\qquad
+(f\in C_c(X)).
+\]
+Since $C_c(X)$ is the complex linear span of
+$C_c(X,[0,1])$, it suffices to consider
+\[
+f\in C_c(X,[0,1]).
+\]
+
+Fix $N\in\mathbb N$.  Set
+\[
+K_0=\operatorname{supp}(f)
+\]
+and, for $1\le j\le N$,
+\[
+K_j
+=
+\left\{
+x\in X:
+f(x)\ge\frac{j}{N}
+\right\}.
+\]
+Each $K_j$ is compact.  Define
+\[
+f_j
+=
+\min
+\left\{
+\max
+\left(
+f-\frac{j-1}{N},
+0
+\right),
+\frac1N
+\right\},
+\qquad
+1\le j\le N.
+\]
+Then
+\[
+f=\sum_{j=1}^N f_j,
+\]
+and
+\begin{equation}
+\label{eq:riesz-layer-bounds}
+\frac1N\chi_{K_j}
+\le
+f_j
+\le
+\frac1N\chi_{K_{j-1}}.
+\end{equation}
+Consequently,
+\[
+\frac1N\mu(K_j)
+\le
+\int_X f_j\,d\mu
+\le
+\frac1N\mu(K_{j-1}).
+\]
+
+The same bounds hold for $I(f_j)$.  Indeed,
+\[
+Nf_j\ge\chi_{K_j},
+\]
+so \cref{eq:riesz-compact-characterization} gives
+\[
+\frac1N\mu(K_j)
+\le
+I(f_j).
+\]
+On the other hand, if $U$ is any open set containing $K_{j-1}$, then
+\[
+Nf_j\prec U,
+\]
+and hence
+\[
+I(f_j)
+\le
+\frac1N\mu(U).
+\]
+Taking the infimum over all such $U$ and using outer regularity,
+\[
+I(f_j)
+\le
+\frac1N\mu(K_{j-1}).
+\]
+Thus
+\[
+\frac1N\mu(K_j)
+\le
+I(f_j)
+\le
+\frac1N\mu(K_{j-1}).
+\]
+
+Summing over $j$ yields
+\[
+\frac1N\sum_{j=1}^{N}\mu(K_j)
+\le
+\int_X f\,d\mu
+\le
+\frac1N\sum_{j=0}^{N-1}\mu(K_j)
+\]
+and
+\[
+\frac1N\sum_{j=1}^{N}\mu(K_j)
+\le
+I(f)
+\le
+\frac1N\sum_{j=0}^{N-1}\mu(K_j).
+\]
+Hence
+\[
+\left|
+I(f)-\int_X f\,d\mu
+\right|
+\le
+\frac{\mu(K_0)-\mu(K_N)}{N}
+\le
+\frac{\mu(\operatorname{supp}f)}{N}.
+\]
+Since $\mu(\operatorname{supp}f)<\infty$ and $N$ is arbitrary,
+\[
+I(f)=\int_X f\,d\mu.
+\]
+By linearity the identity holds for every $f\in C_c(X)$.
+\end{proof}
+
+\begin{remark}[Structure of the representation argument]
+\label{rem:riesz-positive-proof-structure}
+The proof has four ingredients:
+\[
+\text{values on open sets}
+\longrightarrow
+\text{outer measure}
+\longrightarrow
+\text{Borel regularity}
+\longrightarrow
+\text{integration}.
+\]
+The topological input is concentrated in Urysohn's lemma and the
+finite partition of unity on compact sets.  Carath\'eodory's criterion
+converts the open-set construction into a measure, while the final
+level-set decomposition identifies the original functional with the
+integral.
+\end{remark}
+
+The construction in
+\cref{thm:riesz-positive-cc} actually produces slightly more than the
+Borel measure appearing in the statement.  The outer measure $\mu^*$
+is defined on every subset of $X$, and its restriction to the
+$\sigma$-algebra of $\mu^*$-measurable sets extends the Radon measure
+$\mu$.  Moreover, outer regularity gives
+\[
+\mu^*(E)
+=
+\inf
+\bigl\{
+\mu(B):
+E\subset B,\;
+B\in\mathcal B_X
+\bigr\}.
+\]
+Thus $\mu^*$ is precisely the outer measure induced by the Borel
+measure $\mu$.  When $\mu$ is $\sigma$-finite, the
+$\mu^*$-measurable sets form the completion of $\mathcal B_X$ with
+respect to $\mu$; without $\sigma$-finiteness the resulting saturated
+extension may be larger.
+
+There is also a smaller measurable structure naturally associated with
+continuous functions.
+
+\begin{definition}[Baire sets]
+\label{def:baire-sigma-algebra}
+The \emph{Baire $\sigma$-algebra} of $X$, denoted by
+$\mathcal B_X^0$, is the smallest $\sigma$-algebra on $X$ with respect
+to which every function in $C_c(X)$ is measurable.  Its elements are
+called \emph{Baire sets}.
+\end{definition}
+
+Since every continuous function is Borel measurable,
+\[
+\mathcal B_X^0
+\subset
+\mathcal B_X.
+\]
+Under additional countability hypotheses the two $\sigma$-algebras
+coincide, whereas in general the inclusion may be strict.
+
+
+\begin{exercise}[Radon measures supported on a closed subspace]
+\label{ex:radon-closed-subspace}
+Let $Y$ be a closed subset of the locally compact Hausdorff space $X$,
+and let $\mu$ be a Radon measure on $Y$ with its relative topology.
+Define
+\[
+I(f)
+=
+\int_Y f|_Y\,d\mu,
+\qquad
+f\in C_c(X).
+\]
+
+\begin{enumerate}
+\item Show that $I$ is a positive linear functional on $C_c(X)$.
+\item Let $\nu$ be the Radon measure on $X$ supplied by
+\cref{thm:riesz-positive-cc}.  Prove that
+\[
+\nu(E)=\mu(E\cap Y)
+\qquad
+(E\in\mathcal B_X).
+\]
+\end{enumerate}
+
+\textit{Solution idea.}
+First observe that
+\[
+\operatorname{supp}(f|_Y)
+\subset
+Y\cap\operatorname{supp}(f),
+\]
+which is compact in $Y$.  To identify $\nu$, compute its value on an
+open set $U\subset X$ using
+\cref{eq:riesz-open-characterization} and compare with the inner
+regularity of $\mu$ on $U\cap Y$.  Uniqueness in the Riesz
+representation theorem then gives the result.
+\end{exercise}
+
+
+\begin{exercise}[Support of a Radon measure]
+\label{ex:radon-measure-support}
+Let $\mu$ be a Radon measure on $X$, and let
+\[
+N
+=
+\bigcup
+\bigl\{
+U\subset X:
+U\text{ open and }\mu(U)=0
+\bigr\}.
+\]
+
+\begin{enumerate}
+\item Prove that $N$ is open and
+\[
+\mu(N)=0.
+\]
+The closed set
+\[
+\operatorname{supp}\mu
+=
+X\setminus N
+\]
+is called the \emph{support of $\mu$}.
+
+\item Show that $x\in\operatorname{supp}\mu$ if and only if
+\[
+\int_X f\,d\mu>0
+\]
+for every $f\in C_c(X,[0,1])$ satisfying $f(x)>0$.
+\end{enumerate}
+
+\textit{Solution idea.}
+For part (1), every compact $K\subset N$ is covered by finitely many
+open $\mu$-null sets, hence $\mu(K)=0$; inner regularity of the open set
+$N$ then gives $\mu(N)=0$.
+
+For part (2), if $x\notin\operatorname{supp}\mu$, choose a null
+neighborhood of $x$ and apply Urysohn's lemma.  Conversely, if
+$x\in\operatorname{supp}\mu$ and $f(x)>0$, continuity gives an open
+neighborhood $V$ of $x$ on which $f$ is bounded below by a positive
+constant.  By the definition of the support,
+\[
+\mu(V)>0,
+\]
+which forces $\int f\,d\mu>0$.
+\end{exercise}
+
+% ============================================================
+% Chapter 6, Section 6.2
+% Primary: Folland, Real Analysis, Ch. 7, Sec. 7.2
+% Treatment: Full
+% ============================================================
+
+\section{Regularity and Approximation Theorems}
+\label{sec:radon-regularity-approximation}
+
+\BALocalMission[SECTION MISSION]{
+Strengthen the regularity properties of Radon measures and convert
+topological regularity into approximation theorems for measurable
+sets and functions.
+}
+
+The definition of a Radon measure requires inner regularity only on
+open sets.  We first show that this is enough to obtain inner
+regularity on every $\sigma$-finite Borel set.
+
+\begin{proposition}[Inner regularity on $\sigma$-finite sets]
+\label{prop:radon-inner-regular-sigma-finite}
+Every Radon measure is inner regular on each of its $\sigma$-finite
+Borel sets.
+\end{proposition}
+
+\begin{proof}
+Let $\mu$ be a Radon measure and first suppose that
+\[
+\mu(E)<\infty.
+\]
+Fix $\varepsilon>0$.  By outer regularity, choose an open set
+$U\supset E$ such that
+\[
+\mu(U)<\mu(E)+\varepsilon.
+\]
+Since $U$ is open, inner regularity gives a compact set $F\subset U$
+such that
+\[
+\mu(F)>\mu(U)-\varepsilon.
+\]
+Moreover,
+\[
+\mu(U\setminus E)<\varepsilon.
+\]
+By outer regularity again, choose an open set
+\[
+V\supset U\setminus E
+\]
+such that
+\[
+\mu(V)<\varepsilon.
+\]
+Set
+\[
+K=F\setminus V.
+\]
+Then $K$ is compact and $K\subset E$.  Since $F\cap V\subset V$,
+\[
+\begin{aligned}
+\mu(K)
+&=
+\mu(F)-\mu(F\cap V) \\
+&>
+\mu(U)-\varepsilon-\mu(V) \\
+&\ge
+\mu(E)-2\varepsilon.
+\end{aligned}
+\]
+Thus $\mu$ is inner regular on every set of finite measure.
+
+Now suppose that $E$ is $\sigma$-finite and $\mu(E)=\infty$.  Write
+\[
+E=\bigcup_{j=1}^\infty E_j,
+\qquad
+E_j\uparrow E,
+\qquad
+\mu(E_j)<\infty.
+\]
+Then
+\[
+\mu(E_j)\longrightarrow\infty.
+\]
+Given $N>0$, choose $j$ such that $\mu(E_j)>N$.  By the finite-measure
+case there exists a compact set $K\subset E_j\subset E$ with
+\[
+\mu(K)>N.
+\]
+Hence
+\[
+\mu(E)
+=
+\sup\{
+\mu(K):K\subset E,\ K\text{ compact}
+\},
+\]
+as required.
+\end{proof}
+
+\begin{corollary}[Regularity of Radon measures]
+\label{cor:radon-regularity}
+Every $\sigma$-finite Radon measure is regular.  In particular, if
+$X$ is $\sigma$-compact, then every Radon measure on $X$ is regular.
+\end{corollary}
+
+\begin{proof}
+A $\sigma$-finite Radon measure is inner regular on every Borel set by
+\cref{prop:radon-inner-regular-sigma-finite}, while outer regularity is
+part of the definition of a Radon measure.
+
+If
+\[
+X=\bigcup_{j=1}^\infty K_j
+\]
+with each $K_j$ compact, then
+\[
+\mu(K_j)<\infty,
+\]
+so $\mu$ is $\sigma$-finite.
+\end{proof}
+
+Regularity immediately gives approximation of measurable sets
+simultaneously from outside by open sets and from inside by closed
+sets.
+
+\begin{proposition}[Compact--open and $F_\sigma$--$G_\delta$
+approximation]
+\label{prop:radon-set-approximation}
+Let $\mu$ be a $\sigma$-finite Radon measure on $X$, and let
+$E\in\mathcal B_X$.
+
+\begin{enumerate}
+\item For every $\varepsilon>0$, there exist an open set $U$ and a
+closed set $F$ such that
+\[
+F\subset E\subset U
+\]
+and
+\[
+\mu(U\setminus F)<\varepsilon.
+\]
+
+\item There exist an $F_\sigma$ set $A$ and a $G_\delta$ set $B$ such
+that
+\[
+A\subset E\subset B
+\]
+and
+\[
+\mu(B\setminus A)=0.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+E=\bigcup_{j=1}^\infty E_j,
+\]
+where the $E_j$ are pairwise disjoint Borel sets of finite measure.
+For each $j$, choose an open set $U_j\supset E_j$ such that
+\[
+\mu(U_j\setminus E_j)
+<
+\varepsilon 2^{-j-1}.
+\]
+Then
+\[
+U=\bigcup_{j=1}^\infty U_j
+\]
+is open, $E\subset U$, and
+\[
+\mu(U\setminus E)
+\le
+\sum_{j=1}^\infty
+\mu(U_j\setminus E_j)
+<
+\frac{\varepsilon}{2}.
+\]
+
+Applying the same argument to $E^c$, choose an open set
+$V\supset E^c$ such that
+\[
+\mu(V\setminus E^c)
+<
+\frac{\varepsilon}{2}.
+\]
+Let
+\[
+F=V^c.
+\]
+Then $F$ is closed and $F\subset E$.  Moreover,
+\[
+\begin{aligned}
+\mu(U\setminus F)
+&=
+\mu(U\setminus E)+\mu(E\setminus F)\\
+&=
+\mu(U\setminus E)+\mu(V\setminus E^c)
+<
+\varepsilon.
+\end{aligned}
+\]
+This proves the first assertion.
+
+For each $n\in\mathbb N$, apply the first part with
+$\varepsilon=1/n$ to obtain
+\[
+F_n\subset E\subset U_n,
+\qquad
+\mu(U_n\setminus F_n)<\frac1n,
+\]
+where $F_n$ is closed and $U_n$ is open.  Set
+\[
+A=\bigcup_{n=1}^\infty F_n,
+\qquad
+B=\bigcap_{n=1}^\infty U_n.
+\]
+Then $A$ is $F_\sigma$, $B$ is $G_\delta$, and
+\[
+A\subset E\subset B.
+\]
+For every $n$,
+\[
+B\setminus A
+\subset
+U_n\setminus F_n,
+\]
+hence
+\[
+\mu(B\setminus A)
+\le
+\frac1n.
+\]
+Therefore
+\[
+\mu(B\setminus A)=0.
+\]
+\end{proof}
+
+The next result gives a useful converse to the definition of a Radon
+measure.
+
+\begin{theorem}[Compact finiteness implies regularity]
+\label{thm:compact-finite-borel-radon}
+Let $X$ be a locally compact Hausdorff space such that every open
+subset of $X$ is $\sigma$-compact.  Then every Borel measure $\mu$ on
+$X$ satisfying
+\[
+\mu(K)<\infty
+\qquad
+\text{for every compact }K\subset X
+\]
+is regular, and hence is a Radon measure.
+
+In particular, the conclusion holds whenever $X$ is second countable.
+\end{theorem}
+
+\begin{proof}
+Since $\mu$ is finite on compact sets,
+\[
+C_c(X)\subset L^1(\mu),
+\]
+and
+\[
+I(f)=\int_X f\,d\mu
+\]
+defines a positive linear functional on $C_c(X)$.  By the Riesz
+representation theorem
+\cref{thm:riesz-positive-cc}, there is a Radon measure $\nu$ such that
+\[
+\int_X f\,d\mu
+=
+\int_X f\,d\nu
+\qquad
+(f\in C_c(X)).
+\]
+
+We first show that $\mu$ and $\nu$ agree on open sets.  Let $U$ be
+open.  By hypothesis,
+\[
+U=\bigcup_{j=1}^\infty K_j
+\]
+for compact sets $K_j$.  Replacing $K_j$ by
+$K_1\cup\cdots\cup K_j$, we may assume
+\[
+K_j\uparrow U.
+\]
+
+Choose $f_1\in C_c(X,[0,1])$ such that
+\[
+f_1\prec U,
+\qquad
+f_1=1\text{ on }K_1.
+\]
+Proceeding inductively, choose $f_n\in C_c(X,[0,1])$ such that
+\[
+f_n\prec U
+\]
+and
+\[
+f_n=1
+\quad\text{on}\quad
+K_1\cup\cdots\cup K_n
+\cup
+\operatorname{supp}(f_1)
+\cup\cdots\cup
+\operatorname{supp}(f_{n-1}).
+\]
+Then
+\[
+0\le f_n\le f_{n+1}\le1
+\]
+and
+\[
+f_n(x)\longrightarrow\chi_U(x)
+\qquad
+(x\in X).
+\]
+By the monotone convergence theorem,
+\[
+\mu(U)
+=
+\lim_{n\to\infty}\int_X f_n\,d\mu
+=
+\lim_{n\to\infty}\int_X f_n\,d\nu
+=
+\nu(U).
+\]
+
+Now let $E\in\mathcal B_X$ and $\varepsilon>0$.  Since $\nu$ is
+$\sigma$-finite---indeed $X$ itself is $\sigma$-compact---it is
+regular by \cref{cor:radon-regularity}.  Hence there exist an open set
+$V$ and a closed set $F$ such that
+\[
+F\subset E\subset V
+\]
+and
+\[
+\nu(V\setminus F)<\varepsilon.
+\]
+The set $V\setminus F$ is open, so
+\[
+\mu(V\setminus F)
+=
+\nu(V\setminus F)
+<
+\varepsilon.
+\]
+Since $E\subset V$,
+\[
+\mu(V\setminus E)<\varepsilon,
+\]
+which proves outer regularity of $\mu$.
+
+Finally, $F$ is $\sigma$-compact because $X$ is $\sigma$-compact.
+Thus there are compact sets $L_j\subset F$ with
+\[
+L_j\uparrow F.
+\]
+By continuity from below,
+\[
+\mu(L_j)\uparrow\mu(F).
+\]
+Together with
+\[
+\mu(E\setminus F)<\varepsilon,
+\]
+this shows that compact subsets of $E$ approximate $\mu(E)$ from
+below.  Hence $\mu$ is inner regular on every Borel set.
+
+Therefore $\mu$ is regular, and in particular Radon.
+\end{proof}
+
+We now turn from approximation of sets to approximation of measurable
+functions.
+
+\begin{proposition}[Density of $C_c(X)$ in $L^p$]
+\label{prop:cc-dense-lp-radon}
+Let $\mu$ be a Radon measure on $X$.  Then
+\[
+C_c(X)
+\]
+is dense in $L^p(\mu)$ for every
+\[
+1\le p<\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+Simple functions of finite-measure support are dense in
+$L^p(\mu)$, so it suffices to approximate $\chi_E$ when
+\[
+E\in\mathcal B_X,
+\qquad
+\mu(E)<\infty.
+\]
+
+Fix $\varepsilon>0$.  By inner and outer regularity, choose a compact
+set $K$ and an open set $U$ such that
+\[
+K\subset E\subset U
+\]
+and
+\[
+\mu(U\setminus K)<\varepsilon^p.
+\]
+By Urysohn's lemma, there exists $f\in C_c(X,[0,1])$ such that
+\[
+\chi_K\le f\le\chi_U.
+\]
+Hence
+\[
+|\chi_E-f|
+\le
+\chi_{U\setminus K},
+\]
+and therefore
+\[
+\|\chi_E-f\|_p^p
+\le
+\mu(U\setminus K)
+<
+\varepsilon^p.
+\]
+Thus
+\[
+\|\chi_E-f\|_p<\varepsilon.
+\]
+\end{proof}
+
+The corresponding almost-everywhere approximation theorem is Lusin's
+theorem.
+
+\begin{theorem}[Lusin's theorem]
+\label{thm:lusin-radon}
+Let $\mu$ be a Radon measure on $X$, and let
+\[
+f:X\longrightarrow\mathbb C
+\]
+be measurable and vanish outside a set of finite measure.  Then for
+every $\varepsilon>0$ there exists
+\[
+\phi\in C_c(X)
+\]
+such that
+\[
+\mu\bigl(\{x\in X:\phi(x)\ne f(x)\}\bigr)
+<
+\varepsilon.
+\]
+
+If $f$ is bounded, $\phi$ may be chosen so that
+\[
+\|\phi\|_\infty
+\le
+\|f\|_\infty.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+E=\{x\in X:f(x)\ne0\},
+\qquad
+\mu(E)<\infty.
+\]
+
+Suppose first that $f$ is bounded.  Then $f\in L^1(\mu)$.
+By \cref{prop:cc-dense-lp-radon}, there exists a sequence
+$\{g_n\}\subset C_c(X)$ such that
+\[
+g_n\longrightarrow f
+\qquad\text{in }L^1(\mu).
+\]
+Passing to a subsequence, still denoted by $g_n$, we may assume
+\[
+g_n(x)\longrightarrow f(x)
+\qquad\text{for a.e. }x.
+\]
+By Egoroff's theorem, there is a measurable set $A\subset E$ such that
+\[
+\mu(E\setminus A)<\frac{\varepsilon}{3}
+\]
+and $g_n\to f$ uniformly on $A$.
+
+Since $A$ has finite measure,
+\cref{prop:radon-inner-regular-sigma-finite} gives a compact set
+$B\subset A$ such that
+\[
+\mu(A\setminus B)<\frac{\varepsilon}{3}.
+\]
+By outer regularity, choose an open set $U\supset E$ satisfying
+\[
+\mu(U\setminus E)<\frac{\varepsilon}{3}.
+\]
+
+The convergence $g_n\to f$ is uniform on $B$, so
+\[
+f|_B
+\]
+is continuous.  By the compact-support extension theorem for locally
+compact Hausdorff spaces, there exists
+\[
+h\in C_c(X)
+\]
+such that
+\[
+h=f\text{ on }B,
+\qquad
+\operatorname{supp}(h)\subset U.
+\]
+Since $f=0$ outside $E$, while $h=0$ outside $U$,
+\[
+\{x:f(x)\ne h(x)\}
+\subset
+U\setminus B.
+\]
+Consequently,
+\[
+\begin{aligned}
+\mu(\{f\ne h\})
+&\le
+\mu(U\setminus E)
++
+\mu(E\setminus A)
++
+\mu(A\setminus B)\\
+&<
+\varepsilon.
+\end{aligned}
+\]
+
+To obtain the norm bound, define
+\[
+M=\|f\|_\infty
+\]
+and let $\beta:\mathbb C\to\mathbb C$ be the radial truncation
+\[
+\beta(z)
+=
+\begin{cases}
+z, & |z|\le M,\\[4pt]
+M\dfrac{z}{|z|}, & |z|>M.
+\end{cases}
+\]
+Set
+\[
+\phi=\beta\circ h.
+\]
+Then $\phi\in C_c(X)$,
+\[
+\|\phi\|_\infty\le M,
+\]
+and wherever $h=f$ we also have $\phi=f$.  Thus the bounded case is
+proved.
+
+For general $f$, define
+\[
+A_n=\{x\in X:0<|f(x)|<n\}.
+\]
+Then
+\[
+A_n\uparrow E,
+\]
+and since $\mu(E)<\infty$,
+\[
+\mu(E\setminus A_n)\longrightarrow0.
+\]
+Choose $n$ such that
+\[
+\mu(E\setminus A_n)<\frac{\varepsilon}{2}.
+\]
+The function
+\[
+f\chi_{A_n}
+\]
+is bounded and vanishes outside a set of finite measure.  By the
+bounded case, there exists $\phi\in C_c(X)$ such that
+\[
+\mu\bigl(
+\{x:\phi(x)\ne f(x)\chi_{A_n}(x)\}
+\bigr)
+<
+\frac{\varepsilon}{2}.
+\]
+Hence
+\[
+\mu(\{x:\phi(x)\ne f(x)\})
+<
+\varepsilon.
+\]
+\end{proof}
+
+\begin{remark}[What Lusin's theorem says]
+\label{rem:lusin-interpretation}
+Lusin's theorem does not assert that a measurable function is
+continuous after changing it on a null set.  Rather, for each
+$\varepsilon>0$ one can choose a continuous compactly supported
+function that differs from it only on a set of measure less than
+$\varepsilon$.  The exceptional set may depend on $\varepsilon$.
+\end{remark}
+
+We shall now formulate regularity at the level of functions.  The
+natural objects are lower and upper semicontinuous functions.
+
+\begin{definition}[Semicontinuous functions]
+\label{def:semicontinuous-functions}
+Let $X$ be a topological space.
+
+A function
+\[
+f:X\longrightarrow(-\infty,\infty]
+\]
+is called \emph{lower semicontinuous}, abbreviated \emph{LSC}, if
+\[
+\{x\in X:f(x)>a\}
+\]
+is open for every $a\in\mathbb R$.
+
+A function
+\[
+f:X\longrightarrow[-\infty,\infty)
+\]
+is called \emph{upper semicontinuous}, abbreviated \emph{USC}, if
+\[
+\{x\in X:f(x)<a\}
+\]
+is open for every $a\in\mathbb R$.
+\end{definition}
+
+\begin{proposition}[Elementary properties of LSC functions]
+\label{prop:lsc-properties}
+Let $X$ be a topological space.
+
+\begin{enumerate}
+\item If $U\subset X$ is open, then $\chi_U$ is LSC.
+
+\item If $f$ is LSC and $c\ge0$, then $cf$ is LSC.
+
+\item If $\mathcal G$ is a family of LSC functions, then
+\[
+f(x)=\sup_{g\in\mathcal G}g(x)
+\]
+is LSC.
+
+\item If $f_1$ and $f_2$ are LSC, then $f_1+f_2$ is LSC.
+
+\item If $X$ is locally compact Hausdorff and $f$ is nonnegative and
+LSC, then
+\begin{equation}
+\label{eq:lsc-sup-cc}
+f(x)
+=
+\sup
+\bigl\{
+g(x):
+g\in C_c(X),\;
+0\le g\le f
+\bigr\}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first two assertions are immediate.  For the third,
+\[
+\{x:f(x)>a\}
+=
+\bigcup_{g\in\mathcal G}
+\{x:g(x)>a\},
+\]
+which is open.
+
+For the fourth, suppose
+\[
+f_1(x_0)+f_2(x_0)>a.
+\]
+Choose $\varepsilon>0$ such that
+\[
+f_1(x_0)>a-f_2(x_0)+\varepsilon.
+\]
+Then
+\[
+\{x:(f_1+f_2)(x)>a\}
+\]
+contains
+\[
+\{x:f_1(x)>a-f_2(x_0)+\varepsilon\}
+\cap
+\{x:f_2(x)>f_2(x_0)-\varepsilon\},
+\]
+an open neighborhood of $x_0$.
+
+Finally, let $X$ be LCH and let $f\ge0$ be LSC.  Fix $x\in X$ with
+$f(x)>0$ and choose
+\[
+0<a<f(x).
+\]
+Then
+\[
+U=\{y:f(y)>a\}
+\]
+is an open neighborhood of $x$.  By Urysohn's lemma there exists
+$g\in C_c(X)$ such that
+\[
+g(x)=a,
+\qquad
+0\le g\le a\chi_U\le f.
+\]
+Hence the supremum in \cref{eq:lsc-sup-cc} is at least $a$ for every
+$a<f(x)$, and therefore equals $f(x)$.  The case $f(x)=0$ is
+immediate.
+\end{proof}
+
+There is an analogous collection of statements for USC functions,
+obtained by reversing the relevant inequalities.
+
+The following result is a monotone-convergence principle in which a
+nonnegative LSC function is approximated from below by a directed
+family rather than by a sequence.
+
+\begin{proposition}[Directed monotone convergence for LSC functions]
+\label{prop:lsc-directed-integral}
+Let $\mathcal G$ be a family of nonnegative LSC functions on the LCH
+space $X$, directed by $\le$: for every $g_1,g_2\in\mathcal G$ there
+exists $g\in\mathcal G$ such that
+\[
+g_1\le g,
+\qquad
+g_2\le g.
+\]
+Define
+\[
+f=\sup_{g\in\mathcal G}g.
+\]
+If $\mu$ is a Radon measure on $X$, then
+\[
+\int_X f\,d\mu
+=
+\sup_{g\in\mathcal G}
+\int_X g\,d\mu.
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:lsc-properties}, $f$ is LSC and hence Borel measurable.
+Clearly,
+\[
+\int_X f\,d\mu
+\ge
+\sup_{g\in\mathcal G}\int_X g\,d\mu.
+\]
+It remains to prove the reverse inequality.
+
+For $n\in\mathbb N$, define
+\[
+U_{n,j}
+=
+\{x:f(x)>j2^{-n}\},
+\qquad
+1\le j\le 2^{2n},
+\]
+and
+\[
+\phi_n
+=
+2^{-n}
+\sum_{j=1}^{2^{2n}}\chi_{U_{n,j}}.
+\]
+These are the standard simple approximations from below to $f$, and
+\[
+\phi_n\uparrow f.
+\]
+Hence, by the monotone convergence theorem,
+\[
+\int_X\phi_n\,d\mu
+\longrightarrow
+\int_X f\,d\mu.
+\]
+
+Fix
+\[
+a<\int_X f\,d\mu.
+\]
+For some $n$,
+\[
+2^{-n}
+\sum_{j=1}^{2^{2n}}
+\mu(U_{n,j})
+=
+\int_X\phi_n\,d\mu
+>
+a.
+\]
+Each $U_{n,j}$ is open, so inner regularity allows us to choose compact
+sets
+\[
+K_j\subset U_{n,j}
+\]
+such that
+\[
+2^{-n}
+\sum_{j=1}^{2^{2n}}\mu(K_j)>a.
+\]
+Set
+\[
+\psi
+=
+2^{-n}
+\sum_{j=1}^{2^{2n}}\chi_{K_j}.
+\]
+
+If
+\[
+x\in\bigcup_j K_j,
+\]
+then
+\[
+\psi(x)<f(x),
+\]
+so by the definition of $f$ there exists
+$g_x\in\mathcal G$ such that
+\[
+g_x(x)>\psi(x).
+\]
+Since $g_x$ is LSC and $-\psi$ is LSC, the set
+\[
+V_x
+=
+\{y:\psi(y)<g_x(y)\}
+\]
+is open.  The sets $V_x$ cover the compact set
+$\bigcup_j K_j$, so a finite subcover
+\[
+V_{x_1},\ldots,V_{x_m}
+\]
+suffices.
+
+Because $\mathcal G$ is directed, there exists $g\in\mathcal G$ such
+that
+\[
+g_{x_k}\le g,
+\qquad
+1\le k\le m.
+\]
+Therefore
+\[
+\psi\le g
+\]
+on $X$, and hence
+\[
+\int_X g\,d\mu
+\ge
+\int_X\psi\,d\mu
+=
+2^{-n}
+\sum_{j=1}^{2^{2n}}\mu(K_j)
+>
+a.
+\]
+Since $a<\int f\,d\mu$ was arbitrary,
+\[
+\sup_{g\in\mathcal G}\int_X g\,d\mu
+\ge
+\int_X f\,d\mu.
+\]
+\end{proof}
+
+\begin{corollary}[Integral approximation from below]
+\label{cor:lsc-cc-integral-approximation}
+Let $\mu$ be a Radon measure on $X$, and let $f$ be nonnegative and
+LSC.  Then
+\begin{equation}
+\label{eq:lsc-integral-sup-cc}
+\int_X f\,d\mu
+=
+\sup
+\left\{
+\int_X g\,d\mu:
+g\in C_c(X),\;
+0\le g\le f
+\right\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:lsc-properties},
+\[
+f
+=
+\sup
+\{g:g\in C_c(X),\ 0\le g\le f\}.
+\]
+The family on the right is directed, since
+\[
+\max\{g_1,g_2\}\in C_c(X)
+\]
+whenever $g_1,g_2\in C_c(X)$.  The conclusion follows from
+\cref{prop:lsc-directed-integral}.
+\end{proof}
+
+The preceding results allow arbitrary nonnegative Borel functions to
+be approximated in integral by semicontinuous majorants and, under a
+$\sigma$-finiteness assumption, by semicontinuous minorants.
+
+\begin{proposition}[Semicontinuous approximation of the integral]
+\label{prop:semicontinuous-integral-approximation}
+Let $\mu$ be a Radon measure on $X$, and let
+\[
+f:X\longrightarrow[0,\infty]
+\]
+be Borel measurable.  Then
+\begin{equation}
+\label{eq:lsc-majorant-integral}
+\int_X f\,d\mu
+=
+\inf
+\left\{
+\int_X g\,d\mu:
+g\ge f,\;
+g\text{ is LSC}
+\right\}.
+\end{equation}
+
+If
+\[
+\{x:f(x)>0\}
+\]
+is $\sigma$-finite, then
+\begin{equation}
+\label{eq:usc-minorant-integral}
+\int_X f\,d\mu
+=
+\sup
+\left\{
+\int_X g\,d\mu:
+0\le g\le f,\;
+g\text{ is USC}
+\right\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\{\phi_n\}$ be nonnegative simple functions such that
+\[
+\phi_n\uparrow f.
+\]
+Then
+\[
+f
+=
+\phi_1+
+\sum_{n=2}^\infty
+(\phi_n-\phi_{n-1}).
+\]
+After collecting the level sets of these simple functions, we may
+write
+\[
+f
+=
+\sum_{j=1}^\infty a_j\chi_{E_j},
+\qquad
+a_j>0,
+\]
+where the sum is pointwise and the $E_j$ are Borel sets.
+
+Fix $\varepsilon>0$.  By outer regularity, for each $j$ choose an open
+set $U_j\supset E_j$ such that
+\[
+\mu(U_j)
+\le
+\mu(E_j)+\frac{\varepsilon}{2^j a_j}.
+\]
+Define
+\[
+g
+=
+\sum_{j=1}^\infty a_j\chi_{U_j}.
+\]
+Since each $\chi_{U_j}$ is LSC and $g$ is the supremum of its finite
+partial sums, $g$ is LSC.  Moreover,
+\[
+g\ge f,
+\]
+and
+\[
+\begin{aligned}
+\int_X g\,d\mu
+&=
+\sum_{j=1}^\infty a_j\mu(U_j)\\
+&\le
+\sum_{j=1}^\infty a_j\mu(E_j)
++
+\varepsilon\\
+&=
+\int_X f\,d\mu+\varepsilon.
+\end{aligned}
+\]
+This proves \cref{eq:lsc-majorant-integral}.
+
+Now suppose that $\{f>0\}$ is $\sigma$-finite.  Let
+\[
+a<\int_X f\,d\mu.
+\]
+Using the same representation
+\[
+f=\sum_{j=1}^\infty a_j\chi_{E_j},
+\]
+choose $N$ such that
+\[
+\sum_{j=1}^N a_j\mu(E_j)>a.
+\]
+Each $E_j$ is $\sigma$-finite, so
+\cref{prop:radon-inner-regular-sigma-finite} yields compact sets
+\[
+K_j\subset E_j,
+\qquad
+1\le j\le N,
+\]
+such that
+\[
+\sum_{j=1}^N a_j\mu(K_j)>a.
+\]
+Set
+\[
+g
+=
+\sum_{j=1}^N a_j\chi_{K_j}.
+\]
+Since characteristic functions of compact sets are USC, $g$ is USC.
+Furthermore,
+\[
+0\le g\le f
+\]
+and
+\[
+\int_X g\,d\mu
+=
+\sum_{j=1}^N a_j\mu(K_j)
+>
+a.
+\]
+Letting $a\uparrow\int f\,d\mu$ proves
+\cref{eq:usc-minorant-integral}.
+\end{proof}
+
+\begin{remark}[Regularity at the level of functions]
+\label{rem:regularity-semicontinuous}
+The set-theoretic regularity
+\[
+K\subset E\subset U
+\]
+reappears analytically as approximation from below by USC functions
+and from above by LSC functions.  In particular,
+\cref{cor:lsc-cc-integral-approximation} shows that nonnegative LSC
+functions are detected from below by compactly supported continuous
+functions, a fact that will be used repeatedly in the product theory
+of Radon measures.
+\end{remark}
+
+
+\begin{exercise}[Weighted Radon measures]
+\label{ex:weighted-radon-measure}
+Let $\mu$ be a Radon measure on $X$, and suppose
+\[
+\phi\in L^1(\mu),
+\qquad
+\phi\ge0.
+\]
+Define
+\[
+\nu(E)
+=
+\int_E\phi\,d\mu,
+\qquad
+E\in\mathcal B_X.
+\]
+Show that $\nu$ is a Radon measure.
+
+\textit{Solution idea.}
+The measure $\nu$ is finite and absolutely continuous with respect to
+$\mu$.  Approximate $\phi$ in $L^1(\mu)$ by compactly supported
+continuous functions, or apply the compact--open regularity of $\mu$
+to the finite measure $\phi\,d\mu$.  For example, if $E\subset U$ and
+$\mu$-regularity makes $U\setminus K$ small in a region where the
+$L^1$ mass of $\phi$ is concentrated, then
+\[
+\nu(U\setminus K)
+=
+\int_{U\setminus K}\phi\,d\mu
+\]
+is small.  This yields inner and outer regularity for $\nu$.
+\end{exercise}
+
+
+\begin{exercise}[Semicontinuous approximation in $L^1$]
+\label{ex:lsc-usc-l1-approximation}
+Let $\mu$ be a Radon measure on $X$, and let
+\[
+f\in L^1(\mu)
+\]
+be real-valued.  Prove that for every $\varepsilon>0$ there exist an
+LSC function $g$ and a USC function $h$ such that
+\[
+h\le f\le g
+\]
+and
+\[
+\int_X(g-h)\,d\mu<\varepsilon.
+\]
+
+\textit{Solution idea.}
+Apply
+\cref{prop:semicontinuous-integral-approximation} separately to
+$f^+$ and $f^-$.  Choose LSC majorants of the positive and negative
+parts with arbitrarily small excess integral, and use the fact that
+the negative of an LSC function is USC.  Combining the two
+approximations gives
+\[
+h\le f\le g
+\]
+with the required $L^1$ gap.
+\end{exercise}
+
+% ============================================================
+% Chapter 6, Section 6.3
+% Primary: Folland, Real Analysis, Ch. 7, Sec. 7.3
+% Treatment: Expanded at the conceptual level
+% Editorial note:
+%   Proposition 7.19(b) in the supplied printing requires an
+%   additional mass-preservation/tightness hypothesis for the
+%   distribution-function conclusion.
+% ============================================================
+
+\section{The Dual of \texorpdfstring{$C_0(X)$}{C₀(X)}}
+\label{sec:dual-c0-radon}
+
+\BALocalMission[SECTION MISSION]{
+Extend the positive Riesz representation theorem to arbitrary bounded
+linear functionals on $C_0(X)$, identify the dual space with finite
+complex Radon measures, and introduce vague convergence through this
+duality.
+}
+
+Recall that $C_0(X)$ is the uniform closure of $C_c(X)$.
+If $\mu$ is a positive Radon measure, then
+\[
+\mu(X)
+=
+\sup
+\left\{
+\int_X f\,d\mu:
+f\in C_c(X),\ 0\le f\le1
+\right\}.
+\]
+Indeed, this is \cref{eq:riesz-open-characterization} with $U=X$.
+Consequently, integration against $\mu$ defines a bounded positive
+linear functional on $C_0(X)$ precisely when
+\[
+\mu(X)<\infty,
+\]
+and in that case
+\[
+\|I_\mu\|
+=
+\mu(X),
+\qquad
+I_\mu(f)=\int_X f\,d\mu.
+\]
+
+Thus positive bounded linear functionals on $C_0(X)$ are already
+identified with finite positive Radon measures.  To describe the whole
+dual space, we first establish the functional analogue of the Jordan
+decomposition.
+
+\begin{lemma}[Jordan decomposition of a real functional]
+\label{lem:functional-jordan-decomposition}
+Let
+\[
+I\in C_0(X,\mathbb R)^*.
+\]
+Then there exist positive bounded linear functionals
+\[
+I^+,I^-\in C_0(X,\mathbb R)^*
+\]
+such that
+\[
+I=I^+-I^-.
+\]
+\end{lemma}
+
+\begin{proof}
+For $f\in C_0(X,\mathbb R)$ with $f\ge0$, define
+\[
+I^+(f)
+=
+\sup
+\left\{
+I(g):
+g\in C_0(X,\mathbb R),\ 0\le g\le f
+\right\}.
+\]
+Since
+\[
+|I(g)|
+\le
+\|I\|\|g\|_\infty
+\le
+\|I\|\|f\|_\infty,
+\]
+we have
+\[
+0\le I^+(f)\le\|I\|\|f\|_\infty.
+\]
+
+Clearly
+\[
+I^+(cf)=cI^+(f),
+\qquad c\ge0.
+\]
+We claim that $I^+$ is additive on the positive cone.
+
+If
+\[
+0\le g_1\le f_1,
+\qquad
+0\le g_2\le f_2,
+\]
+then
+\[
+0\le g_1+g_2\le f_1+f_2,
+\]
+and hence
+\[
+I^+(f_1+f_2)
+\ge
+I(g_1)+I(g_2).
+\]
+Taking suprema gives
+\[
+I^+(f_1+f_2)
+\ge
+I^+(f_1)+I^+(f_2).
+\]
+
+Conversely, if
+\[
+0\le g\le f_1+f_2,
+\]
+set
+\[
+g_1=\min\{g,f_1\},
+\qquad
+g_2=g-g_1.
+\]
+Then
+\[
+0\le g_j\le f_j,
+\qquad
+g=g_1+g_2,
+\]
+so
+\[
+I(g)
+\le
+I^+(f_1)+I^+(f_2).
+\]
+Taking the supremum over $g$ yields
+\[
+I^+(f_1+f_2)
+\le
+I^+(f_1)+I^+(f_2).
+\]
+Therefore
+\[
+I^+(f_1+f_2)
+=
+I^+(f_1)+I^+(f_2).
+\]
+
+For arbitrary real-valued $f\in C_0(X)$, write
+\[
+f=f^+-f^-,
+\]
+and extend $I^+$ by
+\[
+I^+(f)
+=
+I^+(f^+)-I^+(f^-).
+\]
+The additivity just proved shows that this definition is independent
+of the chosen decomposition into positive functions and defines a
+linear functional.  Moreover,
+\[
+|I^+(f)|
+\le
+\|I\|\|f\|_\infty,
+\]
+so
+\[
+I^+\in C_0(X,\mathbb R)^*.
+\]
+
+Finally, define
+\[
+I^-=I^+-I.
+\]
+For $f\ge0$, the choice $g=f$ in the definition of $I^+(f)$ gives
+\[
+I^+(f)\ge I(f),
+\]
+and hence
+\[
+I^-(f)\ge0.
+\]
+Thus $I^-$ is positive and
+\[
+I=I^+-I^-.
+\]
+\end{proof}
+
+Now let
+\[
+I\in C_0(X)^*
+\]
+be complex linear.  Its restriction to $C_0(X,\mathbb R)$ can be
+written
+\[
+I(f)=J_1(f)+iJ_2(f),
+\]
+where $J_1$ and $J_2$ are bounded real linear functionals.
+Applying \cref{lem:functional-jordan-decomposition} to each gives
+\[
+J_1=J_1^+-J_1^-,
+\qquad
+J_2=J_2^+-J_2^-.
+\]
+By the positive Riesz representation theorem, there are finite positive
+Radon measures
+\[
+\mu_1,\mu_2,\mu_3,\mu_4
+\]
+such that
+\[
+I(f)
+=
+\int_X f\,d
+\bigl(
+\mu_1-\mu_2+i(\mu_3-\mu_4)
+\bigr).
+\]
+This motivates the following terminology.
+
+\begin{definition}[Signed and complex Radon measures]
+\label{def:signed-complex-radon}
+A signed Borel measure $\mu$ on $X$ is called a
+\emph{signed Radon measure} if its positive and negative variations
+\[
+\mu^+,\mu^-
+\]
+are Radon measures.
+
+A complex Borel measure $\mu$ on $X$ is called a
+\emph{complex Radon measure} if its real and imaginary parts are
+signed Radon measures.
+\end{definition}
+
+We denote by
+\[
+M(X)
+\]
+the vector space of complex Radon measures on $X$, and define
+\[
+\|\mu\|
+=
+|\mu|(X),
+\]
+where $|\mu|$ is the total variation of $\mu$.
+
+If $X$ is second countable, every complex Borel measure on $X$ is
+Radon.  Indeed, its variation is finite on compact sets, and
+\cref{thm:compact-finite-borel-radon} applies to its positive
+components.
+
+\begin{proposition}[Radon property and total variation]
+\label{prop:complex-radon-total-variation}
+Let $\mu$ be a complex Borel measure on $X$.  Then
+\[
+\mu\text{ is Radon}
+\quad\Longleftrightarrow\quad
+|\mu|\text{ is Radon}.
+\]
+Moreover, $M(X)$ is a vector space and
+\[
+\|\mu\|=|\mu|(X)
+\]
+is a norm on $M(X)$.
+\end{proposition}
+
+\begin{proof}
+For a finite positive Borel measure $\nu$, the regularity results of
+the preceding section show that $\nu$ is Radon if and only if for
+every Borel set $E$ and every $\varepsilon>0$ there exist a compact
+set $K$ and an open set $U$ such that
+\[
+K\subset E\subset U
+\]
+and
+\[
+\nu(U\setminus K)<\varepsilon.
+\]
+
+Suppose first that $|\mu|$ is Radon.  Write
+\[
+\mu
+=
+\mu_1-\mu_2+i(\mu_3-\mu_4),
+\]
+where the $\mu_j$ are the positive and negative variations of the
+real and imaginary parts.  Since
+\[
+\mu_j\le|\mu|,
+\]
+the compact--open criterion above shows that every $\mu_j$ is Radon.
+Hence $\mu$ is a complex Radon measure.
+
+Conversely, suppose that the $\mu_j$ are Radon.  Given $E$ and
+$\varepsilon>0$, choose compact $K_j$ and open $U_j$ such that
+\[
+K_j\subset E\subset U_j
+\]
+and
+\[
+\mu_j(U_j\setminus K_j)<\frac{\varepsilon}{4}.
+\]
+Set
+\[
+K=\bigcup_{j=1}^4K_j,
+\qquad
+U=\bigcap_{j=1}^4U_j.
+\]
+Then
+\[
+K\subset E\subset U
+\]
+and, since
+\[
+|\mu|
+\le
+\mu_1+\mu_2+\mu_3+\mu_4,
+\]
+we obtain
+\[
+|\mu|(U\setminus K)
+\le
+\sum_{j=1}^4
+\mu_j(U\setminus K)
+<
+\varepsilon.
+\]
+Thus $|\mu|$ is Radon.
+
+The same criterion, together with
+\[
+|\mu+\nu|
+\le
+|\mu|+|\nu|,
+\qquad
+|c\mu|=|c|\,|\mu|,
+\]
+shows that $M(X)$ is closed under addition and scalar multiplication.
+The norm properties of
+\[
+\|\mu\|=|\mu|(X)
+\]
+follow from the corresponding properties of total variation.
+\end{proof}
+
+We can now state the full representation theorem.
+
+\begin{theorem}[Riesz representation theorem for $C_0(X)$]
+\label{thm:riesz-c0-dual}
+Let $X$ be a locally compact Hausdorff space.  For
+\[
+\mu\in M(X)
+\]
+define
+\[
+I_\mu(f)
+=
+\int_X f\,d\mu,
+\qquad
+f\in C_0(X).
+\]
+Then the map
+\[
+\mu\longmapsto I_\mu
+\]
+is an isometric isomorphism
+\[
+\boxed{
+M(X)\cong C_0(X)^*
+}.
+\]
+In particular,
+\[
+\|I_\mu\|
+=
+\|\mu\|
+=
+|\mu|(X).
+\]
+\end{theorem}
+
+\begin{proof}
+The preceding discussion shows that every
+\[
+I\in C_0(X)^*
+\]
+is represented by some $\mu\in M(X)$, so the map is surjective.
+
+Conversely, for $\mu\in M(X)$ and $f\in C_0(X)$,
+\[
+\left|
+\int_X f\,d\mu
+\right|
+\le
+\int_X|f|\,d|\mu|
+\le
+\|f\|_\infty|\mu|(X).
+\]
+Hence
+\[
+I_\mu\in C_0(X)^*
+\]
+and
+\[
+\|I_\mu\|
+\le
+\|\mu\|.
+\]
+
+It remains to prove the reverse inequality.  By the polar
+decomposition of a complex measure, write
+\[
+d\mu=h\,d|\mu|,
+\qquad
+|h|=1
+\quad |\mu|\text{-a.e.}
+\]
+Since $|\mu|(X)<\infty$, Lusin's theorem implies that for every
+$\varepsilon>0$ there exists
+\[
+f\in C_c(X)
+\]
+such that
+\[
+\|f\|_\infty\le1
+\]
+and
+\[
+f=\overline h
+\]
+outside a Borel set $E$ satisfying
+\[
+|\mu|(E)<\frac{\varepsilon}{2}.
+\]
+Therefore
+\[
+\begin{aligned}
+\|\mu\|
+&=
+\int_X|h|^2\,d|\mu|
+=
+\int_X\overline h\,d\mu\\
+&\le
+\left|
+\int_X f\,d\mu
+\right|
++
+\int_X|f-\overline h|\,d|\mu|\\
+&\le
+\left|
+\int_X f\,d\mu
+\right|
++
+2|\mu|(E)\\
+&<
+\|I_\mu\|+\varepsilon.
+\end{aligned}
+\]
+Since $\varepsilon>0$ is arbitrary,
+\[
+\|\mu\|\le\|I_\mu\|.
+\]
+Thus
+\[
+\|I_\mu\|=\|\mu\|,
+\]
+and the representation is isometric.
+\end{proof}
+
+\begin{corollary}[Compact case]
+\label{cor:riesz-compact-c-dual}
+If $X$ is compact Hausdorff, then
+\[
+C(X)^*
+\cong
+M(X)
+\]
+isometrically.
+\end{corollary}
+
+\begin{proof}
+If $X$ is compact, then
+\[
+C_0(X)=C(X).
+\]
+Apply \cref{thm:riesz-c0-dual}.
+\end{proof}
+
+\begin{remark}[The measure--functional correspondence]
+\label{rem:measure-functional-correspondence}
+The identification
+\[
+\mu
+\longleftrightarrow
+\left(
+f\longmapsto\int_X f\,d\mu
+\right)
+\]
+is stronger than a representation formula: the total variation of the
+measure is exactly the operator norm of the corresponding functional.
+This is the point at which Radon measures become naturally compatible
+with Banach-space duality.
+\end{remark}
+
+Let $\mu$ now be a fixed positive Radon measure on $X$.  If
+\[
+f\in L^1(\mu),
+\]
+define the complex measure
+\[
+\nu_f(E)
+=
+\int_E f\,d\mu.
+\]
+Then $\nu_f$ is Radon and
+\[
+d\nu_f=f\,d\mu.
+\]
+Moreover,
+\[
+\|\nu_f\|
+=
+|\nu_f|(X)
+=
+\int_X|f|\,d\mu
+=
+\|f\|_1.
+\]
+Thus
+\[
+L^1(\mu)\longrightarrow M(X),
+\qquad
+f\longmapsto f\,d\mu
+\]
+is an isometric embedding.
+
+Its range consists precisely of those
+\[
+\nu\in M(X)
+\]
+such that
+\[
+\nu\ll\mu;
+\]
+this is the Radon--Nikodym theorem in the present Radon-measure
+setting.
+
+The dual identification also supplies a natural topology on $M(X)$.
+
+\begin{definition}[Vague topology and vague convergence]
+\label{def:vague-topology}
+Under the identification
+\[
+M(X)=C_0(X)^*,
+\]
+the \emph{vague topology} on $M(X)$ is the weak-* topology induced by
+$C_0(X)$.
+
+Thus a net $\{\mu_\alpha\}\subset M(X)$ converges
+\emph{vaguely} to $\mu\in M(X)$ if
+\[
+\int_X f\,d\mu_\alpha
+\longrightarrow
+\int_X f\,d\mu
+\]
+for every
+\[
+f\in C_0(X).
+\]
+We write
+\[
+\mu_\alpha\xrightarrow{v}\mu.
+\]
+\end{definition}
+
+The adjective ``vague'' is particularly convenient for measures,
+although in some literature this topology is called the weak topology
+of measures.  Here it is preferable to retain the dual-space
+interpretation and distinguish it from weak convergence in a Banach
+space.
+
+We conclude with a one-dimensional criterion relating vague
+convergence to cumulative distribution functions.  For
+\[
+\mu,\mu_n\in M(\mathbb R),
+\]
+set
+\[
+F(x)=\mu((-\infty,x]),
+\qquad
+F_n(x)=\mu_n((-\infty,x]).
+\]
+
+\begin{proposition}[Distribution functions and vague convergence]
+\label{prop:vague-distribution-functions}
+Let
+\[
+\mu,\mu_1,\mu_2,\ldots\in M(\mathbb R).
+\]
+
+\begin{enumerate}
+\item Suppose that
+\[
+\sup_n\|\mu_n\|<\infty
+\]
+and
+\[
+F_n(x)\longrightarrow F(x)
+\]
+at every point $x$ at which $F$ is continuous.  Then
+\[
+\mu_n\xrightarrow{v}\mu.
+\]
+
+\item If
+\[
+\mu_n\xrightarrow{v}\mu,
+\]
+then
+\[
+\sup_n\|\mu_n\|<\infty.
+\]
+If, in addition, $\mu_n$ and $\mu$ are positive and
+\[
+\mu_n(\mathbb R)\longrightarrow\mu(\mathbb R),
+\]
+then
+\[
+F_n(x)\longrightarrow F(x)
+\]
+at every continuity point $x$ of $F$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first assertion, $F$ has at most countably many
+discontinuities, and hence
+\[
+F_n(x)\longrightarrow F(x)
+\]
+for Lebesgue-a.e. $x$.  Moreover,
+\[
+|F_n(x)|
+\le
+\|\mu_n\|,
+\]
+so the functions $F_n$ are uniformly bounded.
+
+Let
+\[
+f\in C_c^1(\mathbb R).
+\]
+Integration by parts gives
+\[
+\int_{\mathbb R}f\,d\mu_n
+=
+-\int_{\mathbb R}f'(x)F_n(x)\,dx.
+\]
+By dominated convergence,
+\[
+-\int_{\mathbb R}f'(x)F_n(x)\,dx
+\longrightarrow
+-\int_{\mathbb R}f'(x)F(x)\,dx
+=
+\int_{\mathbb R}f\,d\mu.
+\]
+Thus convergence holds for every
+\[
+f\in C_c^1(\mathbb R).
+\]
+
+Since $C_c^1(\mathbb R)$ is uniformly dense in $C_0(\mathbb R)$, let
+$f\in C_0(\mathbb R)$ and choose $g\in C_c^1(\mathbb R)$ with
+\[
+\|f-g\|_\infty<\delta.
+\]
+Writing
+\[
+M=\sup_n\|\mu_n\|<\infty,
+\]
+we obtain
+\[
+\begin{aligned}
+\left|
+\int f\,d\mu_n-\int f\,d\mu
+\right|
+&\le
+\left|
+\int g\,d\mu_n-\int g\,d\mu
+\right|\\
+&\quad+
+\left|
+\int(f-g)\,d\mu_n
+\right|
++
+\left|
+\int(f-g)\,d\mu
+\right|\\
+&\le
+\left|
+\int g\,d\mu_n-\int g\,d\mu
+\right|
++
+(M+\|\mu\|)\delta.
+\end{aligned}
+\]
+First let $n\to\infty$ and then $\delta\downarrow0$.  Hence
+\[
+\mu_n\xrightarrow{v}\mu.
+\]
+
+For the second assertion, vague convergence means that the bounded
+linear functionals
+\[
+I_{\mu_n}\in C_0(\mathbb R)^*
+\]
+satisfy
+\[
+I_{\mu_n}(f)\longrightarrow I_\mu(f)
+\qquad
+\text{for every }f\in C_0(\mathbb R).
+\]
+Thus $\{I_{\mu_n}\}$ is pointwise bounded.  The Uniform Boundedness
+Principle gives
+\[
+\sup_n\|I_{\mu_n}\|<\infty,
+\]
+and by \cref{thm:riesz-c0-dual},
+\[
+\sup_n\|\mu_n\|<\infty.
+\]
+
+Now assume that the measures are positive and that
+\[
+\mu_n(\mathbb R)\longrightarrow\mu(\mathbb R).
+\]
+Let $a$ be a continuity point of $F$.
+
+Fix $\varepsilon>0$.  Choose
+\[
+b<a
+\]
+sufficiently close to $a$ so that
+\[
+F(b)>F(a)-\varepsilon.
+\]
+For sufficiently large $N$, choose
+\[
+\phi\in C_c(\mathbb R,[0,1])
+\]
+such that
+\[
+\phi=1
+\quad\text{on }[-N,b],
+\qquad
+\operatorname{supp}\phi\subset(-N-1,a).
+\]
+Then
+\[
+\int\phi\,d\mu_n
+\le
+F_n(a),
+\]
+and vague convergence gives
+\[
+\liminf_{n\to\infty}F_n(a)
+\ge
+\int\phi\,d\mu.
+\]
+Letting first $N\to\infty$ and then $b\uparrow a$ yields
+\[
+\liminf_{n\to\infty}F_n(a)
+\ge
+F(a).
+\]
+
+For the reverse inequality, choose
+\[
+c>a
+\]
+so close to $a$ that
+\[
+F(c)<F(a)+\varepsilon.
+\]
+Equivalently,
+\[
+\mu((c,\infty))
+>
+\mu(\mathbb R)-F(a)-\varepsilon.
+\]
+Approximating the open ray $(c,\infty)$ from below by functions in
+$C_c(\mathbb R,[0,1])$ and using vague convergence gives
+\[
+\liminf_{n\to\infty}
+\mu_n((a,\infty))
+\ge
+\mu((c,\infty)).
+\]
+Therefore, using convergence of the total masses,
+\[
+\begin{aligned}
+\limsup_{n\to\infty}F_n(a)
+&=
+\limsup_{n\to\infty}
+\bigl[
+\mu_n(\mathbb R)-\mu_n((a,\infty))
+\bigr]\\
+&\le
+\mu(\mathbb R)-\mu((c,\infty))\\
+&=
+F(c)
+<
+F(a)+\varepsilon.
+\end{aligned}
+\]
+Since $\varepsilon>0$ is arbitrary,
+\[
+\limsup_{n\to\infty}F_n(a)\le F(a).
+\]
+Combining the two estimates gives
+\[
+F_n(a)\longrightarrow F(a).
+\]
+\end{proof}
+
+\begin{remark}[Mass escaping to infinity]
+\label{rem:vague-mass-escape}
+The mass condition in the second part cannot simply be omitted.
+For example,
+\[
+\mu_n=\delta_{-n}
+\]
+satisfies
+\[
+\mu_n\xrightarrow{v}0
+\]
+because
+\[
+f(-n)\longrightarrow0
+\qquad
+(f\in C_0(\mathbb R)),
+\]
+but
+\[
+F_n(0)=1
+\]
+for every $n$.  Vague convergence controls what continuous functions
+vanishing at infinity can detect; it does not by itself prevent mass
+from escaping to infinity.
+\end{remark}
+
+
+\begin{exercise}[Jordan decomposition under Riesz representation]
+\label{ex:functional-measure-jordan}
+Let
+\[
+I\in C_0(X,\mathbb R)^*
+\]
+and let $I^+,I^-$ be the positive functionals constructed in
+\cref{lem:functional-jordan-decomposition}.  Let $\mu$ be the signed
+Radon measure representing $I$.
+
+Show that the Radon measures representing $I^+$ and $I^-$ are exactly
+the positive and negative variations
+\[
+\mu^+,\mu^-
+\]
+of $\mu$.
+
+\textit{Solution idea.}
+Use
+\[
+I=I^+-I^-
+\]
+and uniqueness in the positive Riesz representation theorem.  The key
+point is to show that the representing positive measures are mutually
+singular; once this is established, uniqueness of the Jordan
+decomposition gives the result.
+\end{exercise}
+
+
+\begin{exercise}[Pathologies of vague convergence]
+\label{ex:vague-convergence-pathologies}
+Construct sequences $\{\mu_n\}\subset M(\mathbb R)$ with the following
+properties.
+
+\begin{enumerate}
+\item
+\[
+\mu_n\xrightarrow{v}0,
+\qquad
+\|\mu_n\|\not\longrightarrow0.
+\]
+
+\item
+\[
+\mu_n\xrightarrow{v}0,
+\]
+but for some bounded measurable compactly supported function $f$,
+\[
+\int_{\mathbb R}f\,d\mu_n
+\not\longrightarrow0.
+\]
+
+\item Each $\mu_n$ is positive,
+\[
+\mu_n\xrightarrow{v}0,
+\]
+but for some $x\in\mathbb R$,
+\[
+F_n(x)\not\longrightarrow0.
+\]
+\end{enumerate}
+
+\textit{Solution idea.}
+For (1), let a point mass escape to $+\infty$.  For (2), use the
+difference of two point masses approaching the same point from
+opposite sides and test against a bounded discontinuous function.
+For (3), let a positive point mass escape to $-\infty$.
+\end{exercise}
+
+
+\begin{exercise}[From vague convergence to bounded continuous tests]
+\label{ex:vague-plus-norm-bc}
+Suppose
+\[
+\mu_n,\mu\in M(X),
+\qquad
+\mu_n\xrightarrow{v}\mu,
+\]
+and
+\[
+\|\mu_n\|\longrightarrow\|\mu\|.
+\]
+Investigate under the hypotheses of the Riesz representation theorem
+when one may strengthen the convergence to
+\[
+\int_X f\,d\mu_n
+\longrightarrow
+\int_X f\,d\mu
+\qquad
+\text{for }f\in BC(X).
+\]
+
+\textit{Solution idea.}
+The missing issue is control at infinity.  Approximate a bounded
+continuous function by multiplying it with compactly supported cutoff
+functions.  Vague convergence handles the compact part, while the
+convergence of the variation norms is used to control the remaining
+mass.
+\end{exercise}
+
+% ============================================================
+% Chapter 6, Section 6.4
+% Primary: Folland, Real Analysis, Ch. 7, Sec. 7.4
+% Treatment: Full but economical
+% ============================================================
+
+\section{Products of Radon Measures}
+\label{sec:products-radon-measures}
+
+\BALocalMission[SECTION MISSION]{
+Extend the product-measure theory to the topological setting of Radon
+measures, distinguish the Borel and product $\sigma$-algebras, and
+establish the corresponding Fubini--Tonelli theory.
+}
+
+Throughout this section, $X$ and $Y$ are locally compact Hausdorff
+spaces, and
+\[
+\pi_X:X\times Y\to X,
+\qquad
+\pi_Y:X\times Y\to Y
+\]
+denote the coordinate projections.
+
+The first issue is already topological: the Borel $\sigma$-algebra of
+the product topology need not coincide with the product of the two
+Borel $\sigma$-algebras.
+
+\begin{theorem}[Borel $\sigma$-algebras on product spaces]
+\label{thm:borel-product-radon}
+Let $X$ and $Y$ be locally compact Hausdorff spaces.
+
+\begin{enumerate}
+\item
+\[
+\mathcal B_X\otimes\mathcal B_Y
+\subset
+\mathcal B_{X\times Y}.
+\]
+
+\item If $X$ and $Y$ are second countable, then
+\[
+\mathcal B_X\otimes\mathcal B_Y
+=
+\mathcal B_{X\times Y}.
+\]
+
+\item If $X$ and $Y$ are second countable and $\mu,\nu$ are Radon
+measures on $X$ and $Y$, respectively, then the ordinary product
+measure
+\[
+\mu\times\nu
+\]
+is a Radon measure on $X\times Y$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+U\times V
+\]
+is open in $X\times Y$ whenever $U\subset X$ and $V\subset Y$ are
+open, the generators of
+\[
+\mathcal B_X\otimes\mathcal B_Y
+\]
+belong to $\mathcal B_{X\times Y}$, proving the first assertion.
+
+If $X$ and $Y$ have countable bases $\mathcal E$ and $\mathcal F$,
+then
+\[
+\{U\times V:U\in\mathcal E,\ V\in\mathcal F\}
+\]
+is a countable basis for $X\times Y$.  Every open subset of
+$X\times Y$ is therefore a countable union of measurable rectangles,
+so
+\[
+\mathcal B_{X\times Y}
+\subset
+\mathcal B_X\otimes\mathcal B_Y.
+\]
+
+Finally, under second countability, $\mu\times\nu$ is a Borel measure
+by the second assertion.  By
+\cref{thm:compact-finite-borel-radon}, it suffices to prove finiteness
+on compact sets.  If $K\subset X\times Y$ is compact, then
+$\pi_X(K)$ and $\pi_Y(K)$ are compact and
+\[
+K\subset\pi_X(K)\times\pi_Y(K).
+\]
+Hence
+\[
+(\mu\times\nu)(K)
+\le
+\mu(\pi_X(K))\,\nu(\pi_Y(K))
+<
+\infty.
+\]
+\end{proof}
+
+Without second countability, the inclusion in
+\cref{thm:borel-product-radon} may be strict.  We therefore construct
+the natural Radon measure on $X\times Y$ directly from continuous
+compactly supported functions.
+
+For $g:X\to\mathbb C$ and $h:Y\to\mathbb C$, write
+\[
+(g\otimes h)(x,y)
+=
+g(x)h(y).
+\]
+
+\begin{proposition}[Tensor products are dense in $C_c(X\times Y)$]
+\label{prop:tensor-dense-cc-product}
+Let $\mathcal P$ be the vector space spanned by
+\[
+g\otimes h,
+\qquad
+g\in C_c(X),\quad h\in C_c(Y).
+\]
+Then $\mathcal P$ is uniformly dense in $C_c(X\times Y)$.
+
+More precisely, let
+\[
+f\in C_c(X\times Y),
+\qquad
+\varepsilon>0,
+\]
+and let $U\subset X$ and $V\subset Y$ be precompact open sets such that
+\[
+\pi_X(\operatorname{supp}f)\subset U,
+\qquad
+\pi_Y(\operatorname{supp}f)\subset V.
+\]
+Then there exists $F\in\mathcal P$ satisfying
+\[
+\|F-f\|_\infty<\varepsilon
+\]
+and
+\[
+\operatorname{supp}F\subset U\times V.
+\]
+\end{proposition}
+
+\begin{proof}
+The space
+\[
+\overline U\times\overline V
+\]
+is compact Hausdorff.  By the Stone--Weierstrass theorem, the linear
+span of
+\[
+g\otimes h,
+\qquad
+g\in C(\overline U),\quad h\in C(\overline V),
+\]
+is uniformly dense in
+\[
+C(\overline U\times\overline V).
+\]
+Choose such a finite sum $G$ satisfying
+\[
+\|G-f\|_{C(\overline U\times\overline V)}
+<
+\varepsilon.
+\]
+
+By Urysohn's lemma, choose
+\[
+\phi\in C_c(U,[0,1]),
+\qquad
+\psi\in C_c(V,[0,1])
+\]
+such that
+\[
+\phi=1
+\quad\text{on }\pi_X(\operatorname{supp}f),
+\qquad
+\psi=1
+\quad\text{on }\pi_Y(\operatorname{supp}f).
+\]
+Multiplying the factors occurring in $G$ by $\phi$ and $\psi$ and
+extending them by zero gives
+\[
+F=(\phi\otimes\psi)G\in\mathcal P.
+\]
+Then
+\[
+\operatorname{supp}F\subset U\times V,
+\]
+and since $\phi\otimes\psi=1$ on $\operatorname{supp}f$ while
+$|G|<\varepsilon$ wherever $f=0$ in
+$\overline U\times\overline V$,
+\[
+\|F-f\|_\infty<\varepsilon.
+\]
+\end{proof}
+
+\begin{proposition}[Integration of compactly supported continuous functions]
+\label{prop:cc-product-fubini}
+Every
+\[
+f\in C_c(X\times Y)
+\]
+is
+\[
+\mathcal B_X\otimes\mathcal B_Y
+\text{-measurable}.
+\]
+If $\mu$ and $\nu$ are Radon measures on $X$ and $Y$, then
+\[
+C_c(X\times Y)
+\subset
+L^1(\mu\times\nu),
+\]
+and
+\begin{equation}
+\label{eq:cc-product-fubini}
+\int_{X\times Y} f\,d(\mu\times\nu)
+=
+\int_X\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+=
+\int_Y\left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $g\in C_c(X)$ and $h\in C_c(Y)$, then
+\[
+g\otimes h
+=
+(g\circ\pi_X)(h\circ\pi_Y),
+\]
+and both factors are
+$\mathcal B_X\otimes\mathcal B_Y$-measurable.  By
+\cref{prop:tensor-dense-cc-product}, every
+$f\in C_c(X\times Y)$ is a pointwise limit of measurable functions,
+and is therefore measurable.
+
+If
+\[
+K=\operatorname{supp}f,
+\]
+then
+\[
+K\subset\pi_X(K)\times\pi_Y(K),
+\]
+where both projections are compact.  Thus
+\[
+(\mu\times\nu)(K)
+\le
+\mu(\pi_X(K))\nu(\pi_Y(K))
+<
+\infty,
+\]
+so $f\in L^1(\mu\times\nu)$.
+
+For the integral identities, restrict $\mu$ and $\nu$ to the compact
+sets $\pi_X(K)$ and $\pi_Y(K)$.  These restricted measures are finite,
+so the ordinary Fubini theorem applies and yields
+\cref{eq:cc-product-fubini}.
+\end{proof}
+
+Consequently,
+\[
+I(f)
+=
+\int_{X\times Y}f\,d(\mu\times\nu),
+\qquad
+f\in C_c(X\times Y),
+\]
+is a positive linear functional.  By the Riesz representation theorem
+there is a unique Radon measure on $X\times Y$ representing $I$.
+
+\begin{definition}[Radon product]
+\label{def:radon-product}
+Let $\mu$ and $\nu$ be Radon measures on $X$ and $Y$.  The Radon
+measure determined by
+\[
+\int_{X\times Y} f\,d(\mu\mathbin{\widehat{\times}}\nu)
+=
+\int_{X\times Y} f\,d(\mu\times\nu),
+\qquad
+f\in C_c(X\times Y),
+\]
+is called the \emph{Radon product} of $\mu$ and $\nu$, and is denoted
+by
+\[
+\mu\mathbin{\widehat{\times}}\nu.
+\]
+\end{definition}
+
+In general,
+\[
+\mu\mathbin{\widehat{\times}}\nu
+\]
+need not agree with the ordinary product measure on the whole Borel
+$\sigma$-algebra of $X\times Y$.  The $\sigma$-finite case will be
+settled below.
+
+For
+\[
+E\subset X\times Y
+\]
+and $(x,y)\in X\times Y$, recall the sections
+\[
+E_x
+=
+\{y\in Y:(x,y)\in E\},
+\qquad
+E^y
+=
+\{x\in X:(x,y)\in E\}.
+\]
+Similarly, for a function $f$ on $X\times Y$,
+\[
+f_x(y)=f(x,y),
+\qquad
+f^y(x)=f(x,y).
+\]
+
+\begin{lemma}[Borel measurability of sections]
+\label{lem:borel-sections-radon}
+The following assertions hold.
+
+\begin{enumerate}
+\item If
+\[
+E\in\mathcal B_{X\times Y},
+\]
+then
+\[
+E_x\in\mathcal B_Y
+\quad\text{for every }x\in X,
+\qquad
+E^y\in\mathcal B_X
+\quad\text{for every }y\in Y.
+\]
+
+\item If
+\[
+f:X\times Y\to\mathbb C
+\]
+is $\mathcal B_{X\times Y}$-measurable, then $f_x$ is Borel measurable
+on $Y$ for every $x$, and $f^y$ is Borel measurable on $X$ for every
+$y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The collection of sets $E\subset X\times Y$ for which all horizontal
+and vertical sections are Borel is a $\sigma$-algebra.  It contains
+every open set, since sections of an open subset of $X\times Y$ are
+open.  Hence it contains $\mathcal B_{X\times Y}$, proving the first
+assertion.
+
+For the second,
+\[
+(f_x)^{-1}(A)
+=
+(f^{-1}(A))_x,
+\qquad
+(f^y)^{-1}(A)
+=
+(f^{-1}(A))^y
+\]
+for every Borel set $A\subset\mathbb C$.
+\end{proof}
+
+\begin{lemma}[Continuity of partial integrals]
+\label{lem:partial-integrals-continuous}
+Let
+\[
+f\in C_c(X\times Y),
+\]
+and let $\mu,\nu$ be Radon measures on $X$ and $Y$.  Then
+\[
+x\longmapsto\int_Y f_x\,d\nu
+\]
+is continuous on $X$, and
+\[
+y\longmapsto\int_X f^y\,d\mu
+\]
+is continuous on $Y$.
+\end{lemma}
+
+\begin{proof}
+We prove the first assertion.  Fix $x_0\in X$ and $\varepsilon>0$.
+Continuity of $f$ and compactness of
+\[
+\pi_Y(\operatorname{supp}f)
+\]
+give a neighborhood $U$ of $x_0$ such that
+\[
+\|f_x-f_{x_0}\|_\infty<\varepsilon
+\qquad
+(x\in U).
+\]
+Indeed, this follows by choosing local product neighborhoods and then
+a finite subcover of $\pi_Y(\operatorname{supp}f)$.
+
+Therefore, for $x\in U$,
+\[
+\left|
+\int_Y f_x\,d\nu
+-
+\int_Y f_{x_0}\,d\nu
+\right|
+\le
+\varepsilon\,
+\nu\bigl(\pi_Y(\operatorname{supp}f)\bigr),
+\]
+which proves continuity.  The second assertion is symmetric.
+\end{proof}
+
+We can now compute the Radon product on open sets without any
+$\sigma$-finiteness assumption.
+
+\begin{proposition}[Radon products on open sets]
+\label{prop:radon-product-open-sets}
+Let $\mu$ and $\nu$ be Radon measures on $X$ and $Y$, and let
+$U\subset X\times Y$ be open.  Then
+\[
+x\longmapsto\nu(U_x),
+\qquad
+y\longmapsto\mu(U^y)
+\]
+are Borel measurable; in fact, they are lower semicontinuous.
+Moreover,
+\begin{equation}
+\label{eq:radon-product-open-sections}
+(\mu\mathbin{\widehat{\times}}\nu)(U)
+=
+\int_X\nu(U_x)\,d\mu(x)
+=
+\int_Y\mu(U^y)\,d\nu(y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+\mathcal F
+=
+\left\{
+f\in C_c(X\times Y):
+0\le f\le\chi_U
+\right\}.
+\]
+Since $\chi_U$ is nonnegative and lower semicontinuous,
+\[
+\chi_U
+=
+\sup_{f\in\mathcal F}f.
+\]
+Thus
+\[
+\chi_{U_x}
+=
+\sup_{f\in\mathcal F}f_x,
+\qquad
+\chi_{U^y}
+=
+\sup_{f\in\mathcal F}f^y.
+\]
+
+By the directed monotone convergence result for lower semicontinuous
+functions,
+\[
+(\mu\mathbin{\widehat{\times}}\nu)(U)
+=
+\sup_{f\in\mathcal F}
+\int f\,d(\mu\mathbin{\widehat{\times}}\nu),
+\]
+while
+\[
+\nu(U_x)
+=
+\sup_{f\in\mathcal F}\int_Yf_x\,d\nu,
+\qquad
+\mu(U^y)
+=
+\sup_{f\in\mathcal F}\int_Xf^y\,d\mu.
+\]
+By \cref{lem:partial-integrals-continuous}, the functions inside these
+suprema are continuous.  Hence
+\[
+x\mapsto\nu(U_x),
+\qquad
+y\mapsto\mu(U^y)
+\]
+are LSC and therefore Borel measurable.
+
+Using
+\cref{prop:cc-product-fubini} and directed monotone convergence once
+more,
+\begin{align*}
+(\mu\mathbin{\widehat{\times}}\nu)(U)
+&=
+\sup_{f\in\mathcal F}
+\int_X\left(\int_Yf_x\,d\nu\right)d\mu(x)\\
+&=
+\int_X
+\sup_{f\in\mathcal F}
+\left(\int_Yf_x\,d\nu\right)d\mu(x)\\
+&=
+\int_X\nu(U_x)\,d\mu(x).
+\end{align*}
+The other identity is identical.
+\end{proof}
+
+The $\sigma$-finite case restores the full section formulas for all
+Borel sets.
+
+\begin{theorem}[Sections and the Radon product]
+\label{thm:radon-product-sections}
+Suppose that $\mu$ and $\nu$ are $\sigma$-finite Radon measures on
+$X$ and $Y$.  If
+\[
+E\in\mathcal B_{X\times Y},
+\]
+then
+\[
+x\longmapsto\nu(E_x),
+\qquad
+y\longmapsto\mu(E^y)
+\]
+are Borel measurable, and
+\begin{equation}
+\label{eq:radon-product-borel-sections}
+(\mu\mathbin{\widehat{\times}}\nu)(E)
+=
+\int_X\nu(E_x)\,d\mu(x)
+=
+\int_Y\mu(E^y)\,d\nu(y).
+\end{equation}
+Moreover,
+\[
+(\mu\mathbin{\widehat{\times}}\nu)
+\big|_{\mathcal B_X\otimes\mathcal B_Y}
+=
+\mu\times\nu.
+\]
+\end{theorem}
+
+\begin{proof}
+We first localize to a set of finite measure.
+
+Choose open sets $U\subset X$ and $V\subset Y$ such that
+\[
+\mu(U)<\infty,
+\qquad
+\nu(V)<\infty,
+\]
+and set
+\[
+W=U\times V.
+\]
+Let $\mathcal M$ be the collection of all
+$E\in\mathcal B_{X\times Y}$ for which $E\cap W$ satisfies all the
+conclusions of the theorem.
+
+By \cref{prop:radon-product-open-sets}, $\mathcal M$ contains every
+open set.  Since all measures involved are finite on $W$, subtraction
+shows that
+\[
+E,F\in\mathcal M,\quad F\subset E
+\quad\Longrightarrow\quad
+E\setminus F\in\mathcal M.
+\]
+Thus $\mathcal M$ is closed under complements and finite disjoint
+unions.  Monotone convergence also shows that it is closed under
+countable increasing unions and hence under countable decreasing
+intersections.
+
+Let
+\[
+\mathcal E
+=
+\{A\setminus B:A,B\text{ open in }X\times Y\},
+\]
+and let $\mathcal A$ be the collection of finite disjoint unions of
+sets in $\mathcal E$.  The identities
+\[
+(A_1\setminus B_1)\cap(A_2\setminus B_2)
+=
+(A_1\cap A_2)\setminus(B_1\cup B_2)
+\]
+and
+\[
+(A\setminus B)^c
+=
+[(X\times Y)\setminus A]\cup(A\cap B)
+\]
+show that $\mathcal A$ is an algebra.  Since the open sets belong to
+the $\sigma$-algebra generated by $\mathcal A$,
+\[
+\sigma(\mathcal A)
+=
+\mathcal B_{X\times Y}.
+\]
+The monotone class theorem therefore gives
+\[
+\mathcal M
+=
+\mathcal B_{X\times Y}.
+\]
+
+Now use $\sigma$-finiteness and outer regularity to choose increasing
+sequences of open sets
+\[
+U_n\uparrow X,
+\qquad
+V_n\uparrow Y
+\]
+such that
+\[
+\mu(U_n)<\infty,
+\qquad
+\nu(V_n)<\infty.
+\]
+For every $E\in\mathcal B_{X\times Y}$, the preceding argument applies
+to
+\[
+E\cap(U_n\times V_n).
+\]
+Letting $n\to\infty$ and applying monotone convergence proves
+\cref{eq:radon-product-borel-sections}.
+
+Finally, if
+\[
+E\in\mathcal B_X\otimes\mathcal B_Y,
+\]
+the ordinary Tonelli theorem gives
+\[
+(\mu\times\nu)(E)
+=
+\int_X\nu(E_x)\,d\mu(x).
+\]
+By \cref{eq:radon-product-borel-sections}, this equals
+\[
+(\mu\mathbin{\widehat{\times}}\nu)(E),
+\]
+which proves the final assertion.
+\end{proof}
+
+\begin{theorem}[Fubini--Tonelli theorem for Radon products]
+\label{thm:fubini-tonelli-radon-product}
+Let $\mu$ and $\nu$ be $\sigma$-finite Radon measures on $X$ and $Y$,
+and let
+\[
+f:X\times Y\to\mathbb C
+\]
+be Borel measurable.
+
+If $f\ge0$, then $f_x$ and $f^y$ are Borel measurable for every
+$x\in X$ and $y\in Y$, the functions
+\[
+x\longmapsto\int_Yf_x\,d\nu,
+\qquad
+y\longmapsto\int_Xf^y\,d\mu
+\]
+are Borel measurable, and
+\[
+\int_{X\times Y}f\,d(\mu\mathbin{\widehat{\times}}\nu)
+=
+\int_X\left(\int_Yf_x\,d\nu\right)d\mu
+=
+\int_Y\left(\int_Xf^y\,d\mu\right)d\nu.
+\]
+
+If
+\[
+f\in L^1(\mu\mathbin{\widehat{\times}}\nu),
+\]
+then
+\[
+f_x\in L^1(\nu)
+\quad\text{for }\mu\text{-a.e. }x,
+\]
+and
+\[
+f^y\in L^1(\mu)
+\quad\text{for }\nu\text{-a.e. }y.
+\]
+The two iterated-integral functions belong respectively to
+$L^1(\mu)$ and $L^1(\nu)$, and the same equality holds.
+\end{theorem}
+
+\begin{proof}
+Measurability of the sections follows from
+\cref{lem:borel-sections-radon}.  Apply
+\cref{thm:radon-product-sections} first to characteristic functions,
+then to nonnegative simple functions, and finally to increasing
+simple-function approximations.  This gives the Tonelli statement.
+
+Applying the result to $|f|$ yields the integrability of almost every
+section and permits the usual decomposition into positive and
+negative parts.  The remainder is the standard Fubini argument.
+\end{proof}
+
+\begin{remark}[Why the Radon product is needed]
+\label{rem:why-radon-product}
+The measure
+\[
+\mu\times\nu
+\]
+is initially tied to
+$\mathcal B_X\otimes\mathcal B_Y$, whereas
+\[
+\mu\mathbin{\widehat{\times}}\nu
+\]
+is constructed directly as a Radon measure on
+$\mathcal B_{X\times Y}$.  Under $\sigma$-finiteness the two agree on
+the product $\sigma$-algebra; without such hypotheses the distinction
+can be genuine.
+\end{remark}
+
+The finite-product construction extends without difficulty to any
+finite number of factors.  For infinitely many factors, compactness
+provides a natural and particularly strong version.
+
+Let
+\[
+\{X_\alpha\}_{\alpha\in A}
+\]
+be compact Hausdorff spaces and let $\mu_\alpha$ be a Radon probability
+measure on $X_\alpha$.  Set
+\[
+X=\prod_{\alpha\in A}X_\alpha.
+\]
+By Tychonoff's theorem, $X$ is compact Hausdorff.
+
+For distinct
+\[
+\alpha_1,\ldots,\alpha_n\in A,
+\]
+write
+\[
+\pi_{(\alpha_1,\ldots,\alpha_n)}
+:
+X\longrightarrow
+\prod_{j=1}^nX_{\alpha_j}
+\]
+for the natural projection.
+
+\begin{theorem}[Infinite products of Radon probability measures]
+\label{thm:infinite-radon-product}
+Suppose that for each $\alpha\in A$, $\mu_\alpha$ is a Radon measure
+on the compact Hausdorff space $X_\alpha$ and
+\[
+\mu_\alpha(X_\alpha)=1.
+\]
+Then there exists a unique Radon probability measure $\mu$ on
+\[
+X=\prod_{\alpha\in A}X_\alpha
+\]
+such that for every finite set of indices
+$\alpha_1,\ldots,\alpha_n\in A$ and every Borel set
+\[
+E\subset\prod_{j=1}^nX_{\alpha_j},
+\]
+one has
+\begin{equation}
+\label{eq:finite-dimensional-marginals}
+\mu\left(
+\pi_{(\alpha_1,\ldots,\alpha_n)}^{-1}(E)
+\right)
+=
+\left(
+\mu_{\alpha_1}
+\mathbin{\widehat{\times}}
+\cdots
+\mathbin{\widehat{\times}}
+\mu_{\alpha_n}
+\right)(E).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $C_F(X)$ denote the set of continuous functions on $X$ depending
+on only finitely many coordinates.  Thus
+\[
+f\in C_F(X)
+\]
+has the form
+\[
+f
+=
+g\circ\pi_{(\alpha_1,\ldots,\alpha_n)}
+\]
+for some
+\[
+g\in
+C\left(
+\prod_{j=1}^nX_{\alpha_j}
+\right).
+\]
+Define
+\[
+I(f)
+=
+\int
+g\,
+d\left(
+\mu_{\alpha_1}
+\mathbin{\widehat{\times}}
+\cdots
+\mathbin{\widehat{\times}}
+\mu_{\alpha_n}
+\right).
+\]
+Adding extra coordinates does not change this value, since every
+$\mu_\alpha$ has total mass $1$.  Hence $I$ is well defined.
+Furthermore, $I$ is positive,
+\[
+|I(f)|\le\|f\|_\infty,
+\]
+and
+\[
+I(1)=1.
+\]
+
+The space $C_F(X)$ is an algebra, contains the constants, is closed
+under complex conjugation, and separates points of $X$.  By the
+Stone--Weierstrass theorem,
+\[
+\overline{C_F(X)}^{\|\cdot\|_\infty}
+=
+C(X).
+\]
+Thus $I$ extends uniquely to a positive linear functional of norm one
+on $C(X)$.  The Riesz representation theorem yields a unique Radon
+probability measure $\mu$ such that
+\[
+I(f)=\int_Xf\,d\mu
+\qquad
+(f\in C_F(X)).
+\]
+
+Fix $\alpha_1,\ldots,\alpha_n$ and let
+\[
+\mu_{(\alpha_1,\ldots,\alpha_n)}
+=
+\mu\circ
+\pi_{(\alpha_1,\ldots,\alpha_n)}^{-1}.
+\]
+For every continuous $g$ on the finite product,
+\[
+\int g\,d\mu_{(\alpha_1,\ldots,\alpha_n)}
+=
+\int g\,
+d\left(
+\mu_{\alpha_1}
+\mathbin{\widehat{\times}}
+\cdots
+\mathbin{\widehat{\times}}
+\mu_{\alpha_n}
+\right).
+\]
+It remains only to verify that
+$\mu_{(\alpha_1,\ldots,\alpha_n)}$ is Radon.
+
+Let $E$ be Borel in the finite product and write
+\[
+\pi=\pi_{(\alpha_1,\ldots,\alpha_n)}.
+\]
+Given $\varepsilon>0$, regularity of $\mu$ gives a compact set
+\[
+K\subset\pi^{-1}(E)
+\]
+such that
+\[
+\mu(K)>
+\mu(\pi^{-1}(E))-\varepsilon.
+\]
+Then
+\[
+K'=\pi(K)
+\]
+is compact and $K'\subset E$, while
+\[
+\mu_{(\alpha_1,\ldots,\alpha_n)}(K')
+=
+\mu(\pi^{-1}(K'))
+\ge
+\mu(K).
+\]
+Thus the pushforward measure is inner regular.  Applying the same
+argument to complements gives outer regularity.  Hence it is Radon.
+
+Uniqueness in the Riesz representation theorem now implies
+\[
+\mu_{(\alpha_1,\ldots,\alpha_n)}
+=
+\mu_{\alpha_1}
+\mathbin{\widehat{\times}}
+\cdots
+\mathbin{\widehat{\times}}
+\mu_{\alpha_n},
+\]
+which is precisely
+\cref{eq:finite-dimensional-marginals}.
+\end{proof}
+
+
+\begin{exercise}[When the two Borel structures differ]
+\label{ex:product-borel-diagonal}
+Let $X$ be a set of cardinality strictly larger than that of
+$\mathbb R$, equipped with the discrete topology, and let
+\[
+D=\{(x,x):x\in X\}.
+\]
+
+\begin{enumerate}
+\item Show that $D$ is closed in $X\times X$ and hence
+\[
+D\in\mathcal B_{X\times X}.
+\]
+
+\item Prove that
+\[
+D\notin\mathcal B_X\otimes\mathcal B_X.
+\]
+\end{enumerate}
+
+\textit{Solution idea.}
+If $D$ belonged to the product $\sigma$-algebra, it would lie in a
+sub-$\sigma$-algebra generated by only countably many measurable
+rectangles.  Hence there would be a countably generated
+$\sigma$-algebra $\mathcal N\subset\mathcal B_X$ such that
+\[
+D\in\mathcal N\otimes\mathcal N.
+\]
+But then every singleton section
+\[
+D_x=\{x\}
+\]
+would belong to $\mathcal N$.  A countably generated $\sigma$-algebra
+has cardinality at most that of $\mathbb R$, contradicting the
+cardinality of $X$.
+\end{exercise}
+
+
+\begin{exercise}[A non-$\sigma$-finite extension]
+\label{ex:lsc-fubini-radon-product}
+Let $\mu$ and $\nu$ be arbitrary Radon measures on $X$ and $Y$, with
+no $\sigma$-finiteness assumption, and let
+\[
+f:X\times Y\to[0,\infty]
+\]
+be lower semicontinuous.
+
+Show that
+\[
+x\longmapsto\int_Y f_x\,d\nu,
+\qquad
+y\longmapsto\int_X f^y\,d\mu
+\]
+are Borel measurable and that
+\[
+\int f\,d(\mu\mathbin{\widehat{\times}}\nu)
+=
+\int_X\left(\int_Yf_x\,d\nu\right)d\mu
+=
+\int_Y\left(\int_Xf^y\,d\mu\right)d\nu.
+\]
+
+\textit{Solution idea.}
+Use the representation of a nonnegative LSC function as the directed
+supremum of functions in $C_c(X\times Y)$ lying below it.  Apply
+\cref{lem:partial-integrals-continuous} to these approximants and then
+the directed monotone-convergence principle from
+\cref{prop:lsc-directed-integral}.
+\end{exercise}
+
+
+% ============================================================
+% Chapter 6, Section 6.5
+% Primary: Folland, Real Analysis, Ch. 7, Sec. 7.5
+% Treatment: Highly compressed closing note
+% ============================================================
+
+\section{Notes and References}
+\label{sec:radon-notes}
+
+The representation theorem developed in this chapter grew from the
+classical work of Riesz on intervals, through Radon's extension to
+Euclidean spaces and later formulations on compact and locally compact
+Hausdorff spaces.  Terminology is not completely uniform: what is
+called a \emph{Radon measure} here is sometimes called a regular Borel
+measure, while some authors formulate the theory on the smaller Baire
+$\sigma$-algebra.
+
+There are also alternative routes to the same representation theory.
+The semicontinuous approximation formulas of
+\cref{sec:radon-regularity-approximation} lead naturally to the
+Daniell construction: a positive functional on $C_c(X)$ is first
+extended to nonnegative lower semicontinuous functions and then to
+arbitrary nonnegative functions.  The present approach instead passes
+through outer measures and Carath\'eodory measurability.
+
+For product spaces, the Radon-product formulation is stronger than a
+purely measure-theoretic infinite-product construction.  In
+\cref{thm:infinite-radon-product}, the resulting measure is defined on
+the full Borel $\sigma$-algebra of
+\[
+\prod_{\alpha\in A}X_\alpha;
+\]
+when $A$ is uncountable, this Borel $\sigma$-algebra may be strictly
+larger than
+\[
+\bigotimes_{\alpha\in A}\mathcal B_{X_\alpha}.
+\]

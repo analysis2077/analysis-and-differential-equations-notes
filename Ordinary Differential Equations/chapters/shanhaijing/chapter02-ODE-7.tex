@@ -1,0 +1,3587 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch7.jpg},
+  student = {Saya},
+  quote = {Stability reveals what remains when time becomes large.},
+  mission = {Develop the theory of stability and asymptotic behavior through linear estimates, nonlinear perturbations, linearization, Lyapunov functions, invariant sets, and asymptotic stability criteria.},
+  label = {CHAPTER}
+}
+
+\chapter{Stability and Asymptotic Behavior}
+\label{ch:stability-asymptotic-behavior}
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Stand fast.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Saya},
+  school = {Shanhaijing},
+  role = {Stability Theory Guide},
+  focus = {stability, spectral estimates, nonlinear perturbations, linearization, Lyapunov functions, invariant sets, and asymptotic behavior},
+  advice = {Distinguish finite-time dependence from long-time stability, and separate what linearization can decide from what requires a direct Lyapunov argument.},
+  duty = {Track the spectral hypotheses behind linear stability, the smallness conditions in nonlinear perturbations, and the invariant-set mechanisms governing asymptotic behavior.},
+  image = {assets/character/Saya.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {STABILITY AND ASYMPTOTIC ROUTE},
+  objective = {Complete the qualitative theory of ordinary differential equations by passing from finite-time dependence to long-time behavior, first through spectral and linearization methods and then through Lyapunov functions and invariant-set arguments.},
+  prerequisites = {Continuous dependence and parameter dependence from Chapter~\ref{ch:first-order-systems-higher-order-equations}, the linear-system theory developed in Chapters~\ref{ch:linear-differential-equations} and~\ref{ch:complex-linear-systems}, and the qualitative viewpoint established throughout the preceding chapters.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Define stability, asymptotic stability, and instability on infinite time intervals, and relate them to finite-time solution maps and linear systems.}
+    \BACheckpoint{02}{Establish exponential estimates for linear systems and transfer spectral stability or instability to nonlinear perturbations through Gronwall-type arguments.}
+    \BACheckpoint{03}{Develop linearization for autonomous systems, identify hyperbolic equilibria, and state the Grobman--Hartman theorem while isolating the nonhyperbolic boundary of the method.}
+    \BACheckpoint{04}{Introduce Lyapunov functions and the direct method, including stability, asymptotic stability, exponential stability, and instability criteria.}
+    \BACheckpoint{05}{Develop limit sets, invariant sets, and LaSalle-type arguments, and apply them to dissipative oscillations, gradient systems, mechanical systems, and Hamiltonian examples.}
+  },
+  output = {A unified long-time theory in which spectral information, linearization, monotone Lyapunov quantities, and invariant sets determine the stability and asymptotic behavior of differential equations.}
+}
+
+\section{Stability}
+\label{sec:stability}
+
+
+
+The dependence results developed earlier concern solutions on bounded time
+intervals.  On an infinite interval a new phenomenon appears: arbitrarily close
+initial values may either remain close forever or separate exponentially.
+
+For example, two solutions of
+\[
+y'=y
+\]
+whose initial values differ by $\varepsilon$ satisfy
+\[
+z(t)-y(t)=\varepsilon e^t,
+\]
+whereas for
+\[
+y'=-y
+\]
+the corresponding difference is
+\[
+z(t)-y(t)=\varepsilon e^{-t}.
+\]
+Thus finite-time continuous dependence alone does not determine long-time
+behavior.  Stability theory asks whether small perturbations of a solution
+remain small for all future times, and whether they eventually disappear.
+
+
+
+\subsection{Stability on Infinite Intervals and the Poincaré Map}
+\label{subsec:stability-poincare-map}
+
+Consider
+\begin{equation}
+  y'=f(t,y),
+  \label{eq:stability-general-system}
+\end{equation}
+where $t\in\mathbb R$ and $y$ takes values in $\mathbb K^n$,
+$\mathbb K=\mathbb R$ or $\mathbb C$.  Let $x(t)$ be a solution of
+\eqref{eq:stability-general-system} on $[0,\infty)$, and suppose that $f$ is
+defined and continuous in a neighborhood of its graph.
+
+\begin{definition}[Stability and asymptotic stability]
+\label{def:lyapunov-stability}
+The solution $x(t)$ is \emph{stable in the sense of Lyapunov} if for every
+$\varepsilon>0$ there exists $\delta>0$ such that every solution $y(t)$ with
+\[
+  |y(0)-x(0)|<\delta
+\]
+exists for all $t\ge 0$ and satisfies
+\[
+  |y(t)-x(t)|<\varepsilon,
+  \qquad t\ge0.
+\]
+
+The solution $x(t)$ is \emph{asymptotically stable} if it is stable and there
+exists $\beta>0$ such that
+\[
+  |y(0)-x(0)|<\beta
+  \quad\Longrightarrow\quad
+  \lim_{t\to\infty}|y(t)-x(t)|=0.
+\]
+
+A solution that is not stable is called \emph{unstable}.
+\end{definition}
+
+The same definitions may be formulated relative to any initial time
+$a\in\mathbb R$, replacing $0$ by $a$ and $[0,\infty)$ by $[a,\infty)$.
+Under local uniqueness this change of initial time does not alter the stability
+type.
+
+The choice of norm is immaterial in finite dimensions, since all norms on
+$\mathbb K^n$ are equivalent.  As usual, stability toward $t\to-\infty$ can
+be reduced to the forward-time formulation by reversing time.
+
+
+
+For $a<b$, denote by
+\[
+  y(t;a,\eta)
+\]
+the solution of \eqref{eq:stability-general-system} satisfying
+\[
+  y(a;a,\eta)=\eta.
+\]
+Whenever this solution exists throughout $[a,b]$, define
+\begin{equation}
+  P(\eta)=y(b;a,\eta).
+  \label{eq:poincare-map}
+\end{equation}
+Walter calls $P$ the \emph{Poincaré map} associated with the interval
+$[a,b]$.
+
+\begin{theorem}[Poincaré map]
+\label{thm:poincare-map-homeomorphism}
+Let $D\subset [a,b]\times\mathbb R^n$ be relatively open, and let
+\[
+  f:D\to\mathbb R^n
+\]
+be continuous and locally Lipschitz continuous with respect to $y$.  Let
+$\mathcal M$ be the nonempty family of solutions of
+\eqref{eq:stability-general-system} defined on all of $[a,b]$, and set
+\[
+  M_a=\{y(a):y\in\mathcal M\},
+  \qquad
+  M_b=\{y(b):y\in\mathcal M\}.
+\]
+Then $M_a$ and $M_b$ are open, and
+\[
+  P:M_a\longrightarrow M_b,
+  \qquad
+  P(\eta)=y(b;a,\eta),
+\]
+is a homeomorphism.
+\end{theorem}
+
+\begin{proof}
+Fix $z\in\mathcal M$ and put $J=[a,b]$.  Since the graph of $z$ is compact
+and lies in the relatively open set $D$, there exists $\rho>0$ such that
+\[
+  S_\rho
+  :=
+  \{(t,y):t\in J,\ |y-z(t)|\le\rho\}
+  \subset D.
+\]
+As in the continuous-dependence argument, extend $f$ from this tube to a
+function $f^\ast$ on $J\times\mathbb R^n$ while preserving its values on
+$S_\rho$.  One convenient choice is
+\[
+  f^\ast(t,y)
+  =
+  f\!\left(
+    t,\,
+    z(t)+(y-z(t))h(|y-z(t)|)
+  \right),
+\]
+where
+\[
+  h(s)=
+  \begin{cases}
+    1, & 0\le s\le\rho,\\[2mm]
+    \rho/s, & s>\rho.
+  \end{cases}
+\]
+After shrinking the tube if necessary, $f^\ast$ is Lipschitz continuous with
+respect to $y$ on $J\times\mathbb R^n$.
+
+Continuous dependence on the initial value now yields a neighborhood
+$U$ of $z(a)$ such that, for $\eta\in U$,
+\[
+  |y^\ast(t;a,\eta)-z(t)|<\rho,
+  \qquad t\in J.
+\]
+Hence these nearby solutions never leave $S_\rho$, so in fact they solve the
+original equation.  Consequently
+\[
+  U\subset M_a,
+\]
+and
+\[
+  \eta\longmapsto y(b;a,\eta)
+\]
+is continuous near $z(a)$.  Since $z$ was arbitrary, $M_a$ is open and $P$
+is continuous.
+
+Uniqueness makes $P$ injective.  Reversing the argument from $b$ to $a$
+shows that $M_b$ is open and that the inverse map
+\[
+  P^{-1}(\xi)=y(a;b,\xi)
+\]
+is continuous.  Thus $P$ is a homeomorphism.
+\end{proof}
+
+\begin{corollary}[Independence of the initial time]
+\label{cor:stability-initial-time}
+Assume that $f$ is locally Lipschitz continuous with respect to $y$, and let
+$x(t)$ be a solution on $[0,\infty)$.  For every $b>0$, the solution $x$ is
+stable relative to $t=0$ if and only if it is stable relative to $t=b$.
+
+The same assertion holds for asymptotic stability and instability.
+\end{corollary}
+
+\begin{proof}
+Suppose first that $x$ is stable relative to $t=b$.  Given
+$\varepsilon>0$, choose a neighborhood $U$ of $x(b)$ such that
+\[
+  y(b)\in U
+  \quad\Longrightarrow\quad
+  |y(t)-x(t)|<\varepsilon,
+  \qquad t\ge b.
+\]
+Apply Theorem~\ref{thm:poincare-map-homeomorphism} on $[0,b]$.  The inverse
+image
+\[
+  P^{-1}(U\cap M_b)
+\]
+is a neighborhood of $x(0)$.  By finite-time continuous dependence it may
+be made smaller so that
+\[
+  |y(t)-x(t)|<\varepsilon,
+  \qquad 0\le t\le b.
+\]
+Since its image under $P$ lies in $U$, the same estimate holds for
+$t\ge b$.  Hence $x$ is stable relative to $0$.
+
+The converse follows directly from finite-time continuous dependence on
+$[0,b]$.  The arguments for asymptotic stability and instability are identical.
+\end{proof}
+
+\begin{remark}
+The map in \eqref{eq:poincare-map} is a finite-time solution map.  In later
+dynamical-systems terminology, ``Poincaré map'' often refers instead to a
+return map on a transversal section near a periodic orbit.  Only the former
+notion is used here.
+\end{remark}
+
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+
+  % Stable
+  \begin{scope}[xshift=-3.6cm]
+    \draw[thick] (0,0) circle (2);
+    \draw[dashed] (0,0) circle (0.75);
+    \fill (0,0) circle (1.5pt);
+    \node[font=\small] at (-0.21,0.28) {$0$};
+
+    \draw[->,thick]
+      plot[smooth] coordinates
+      {(0.45,0.15) (0.85,0.50) (1.15,0.20)
+       (1.35,-0.35) (0.95,-0.95) (0.25,-1.15)};
+
+    \node at (0,2.35) {stable};
+    \node[right] at (1.57,1.42) {$\varepsilon$};
+    \node at (0,-1.02) {$\delta$};
+  \end{scope}
+
+  % Asymptotically stable
+  \begin{scope}[xshift=3.6cm]
+    \draw[thick] (0,0) circle (2);
+    \draw[dashed] (0,0) circle (0.75);
+    \fill (0,0) circle (1.5pt);
+    \node[font=\small] at (-0.21,0.28) {$0$};
+
+    \draw[->,thick]
+      plot[smooth] coordinates
+      {(1.55,0.55) (1.05,1.10) (0.30,1.20)
+       (-0.45,0.85) (-0.70,0.25) (-0.42,-0.25)
+       (0.05,-0.38) (0.28,-0.10) (0.12,0.08)};
+
+    \node at (0,2.35) {asymptotically stable};
+    \node[right] at (1.57,1.42) {$\varepsilon$};
+    \node at (0,-1.02) {$\delta$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{Stability controls all future deviations; asymptotic stability adds
+convergence to the reference equilibrium.}
+\label{fig:stability-asymptotic-stability}
+\end{figure}
+
+
+
+\subsection{Linear Stability and Exponential Estimates}
+\label{subsec:linear-stability-exponential-estimates}
+
+Consider the real or complex linear system
+\begin{equation}
+  y'=A(t)y+b(t),
+  \label{eq:linear-stability-system}
+\end{equation}
+where $A$ and $b$ are continuous on $[0,\infty)$.  Every solution therefore
+exists on the whole half-line.
+
+Let $X(t)$ be the principal fundamental matrix for the homogeneous system,
+normalized by
+\[
+  X(0)=I.
+\]
+For a homogeneous solution,
+\[
+  y(t)=X(t)y(0).
+\]
+Consequently the present definition of stability agrees with the boundedness
+criterion obtained earlier for linear systems.
+
+\begin{proposition}[Reduction to the homogeneous system]
+\label{prop:linear-stability-homogeneous-reduction}
+If the zero solution of
+\[
+  y'=A(t)y
+\]
+is stable, then every solution of \eqref{eq:linear-stability-system} is stable.
+The corresponding assertions hold for asymptotic stability and instability.
+\end{proposition}
+
+\begin{proof}
+If $x$ and $y$ are two solutions of \eqref{eq:linear-stability-system}, then
+their difference
+\[
+  z=y-x
+\]
+satisfies
+\[
+  z'=A(t)z.
+\]
+Thus every stability question for the affine system reduces exactly to the
+zero solution of its homogeneous part.
+\end{proof}
+
+
+
+For a constant matrix $A$, consider
+\begin{equation}
+  y'=Ay.
+  \label{eq:constant-linear-stability}
+\end{equation}
+
+\begin{theorem}[Stability criterion for constant linear systems]
+\label{thm:constant-linear-stability}
+Let
+\[
+  \gamma
+  =
+  \max\{\operatorname{Re}\lambda:\lambda\in\sigma(A)\}.
+\]
+Then the zero solution of \eqref{eq:constant-linear-stability} satisfies:
+
+\begin{enumerate}
+  \item if $\gamma<0$, it is asymptotically stable;
+  \item if $\gamma>0$, it is unstable;
+  \item if $\gamma=0$, it is not asymptotically stable, and it is stable
+  precisely when every eigenvalue with zero real part is semisimple, equivalently
+  when all Jordan blocks belonging to such eigenvalues have size one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The representation of the solutions of a constant system in Jordan form gives
+linear combinations of functions
+\[
+  e^{\lambda t}p(t),
+\]
+where $p$ is a vector-valued polynomial whose degree is determined by the
+corresponding Jordan block.
+
+If $\gamma<0$, every such term tends exponentially to zero.  If
+$\gamma>0$, an eigenvector corresponding to an eigenvalue with positive real
+part generates an exponentially growing solution.
+
+When $\gamma=0$, an eigenvalue on the imaginary axis produces a bounded
+mode exactly when its Jordan blocks have size one.  A nontrivial Jordan block
+introduces a polynomial factor in $t$ and hence an unbounded solution.  Even
+when all such blocks are trivial, a nonzero purely oscillatory mode prevents
+convergence to the origin, so asymptotic stability fails.
+\end{proof}
+
+
+
+The next estimate will be used repeatedly in the nonlinear theory.
+
+\begin{theorem}[Exponential estimate for the matrix exponential]
+\label{thm:matrix-exponential-upper-estimate}
+Suppose that
+\[
+  \operatorname{Re}\lambda<\alpha
+  \qquad
+  \text{for every }\lambda\in\sigma(A).
+\]
+Then there exists $C>0$ such that
+\begin{equation}
+  \|e^{tA}\|
+  \le
+  Ce^{\alpha t},
+  \qquad t\ge0.
+  \label{eq:matrix-exponential-upper}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A fundamental system for \eqref{eq:constant-linear-stability} may be chosen
+with columns of the form
+\[
+  y(t)=e^{\lambda t}p(t),
+\]
+where $p$ is a polynomial.  Since
+\[
+  \operatorname{Re}\lambda<\alpha,
+\]
+every polynomial factor is absorbed by the exponential gap:
+\[
+  |p(t)|e^{\operatorname{Re}\lambda t}
+  \le
+  C_\lambda e^{\alpha t},
+  \qquad t\ge0.
+\]
+Thus the same estimate holds for a fundamental matrix $Y(t)$.  Since
+$e^{tA}=Y(t)C_0$ for some constant invertible matrix $C_0$, the estimate
+\eqref{eq:matrix-exponential-upper} follows.
+\end{proof}
+
+
+
+A norm induced by an inner product will be called a \emph{Hilbert norm}.
+The preceding estimate can be sharpened by choosing a norm adapted to $A$.
+
+\begin{corollary}[Adapted Hilbert norm]
+\label{cor:adapted-hilbert-norm}
+Assume
+\[
+  -\beta
+  <
+  \operatorname{Re}\lambda
+  <
+  \alpha
+  \qquad
+  \text{for every }\lambda\in\sigma(A),
+\]
+where $\alpha,\beta>0$.  Then there exists a Hilbert norm
+$\|\cdot\|_\ast$ on $\mathbb C^n$ such that
+\begin{equation}
+  e^{-\beta t}\|c\|_\ast
+  \le
+  \|e^{tA}c\|_\ast
+  \le
+  e^{\alpha t}\|c\|_\ast,
+  \qquad
+  t\ge0.
+  \label{eq:adapted-hilbert-estimate}
+\end{equation}
+Consequently,
+\[
+  e^{-\beta t}
+  \le
+  \|e^{tA}\|_\ast
+  \le
+  e^{\alpha t},
+  \qquad t\ge0.
+\]
+The same conclusion holds for real matrices on $\mathbb R^n$.
+\end{corollary}
+
+\begin{proof}
+We first treat the symmetric situation
+\[
+  |\operatorname{Re}\lambda|<\delta.
+\]
+Choose $\varepsilon>0$ so that
+\[
+  |\operatorname{Re}\lambda|
+  <
+  \delta-\varepsilon
+\]
+for every eigenvalue.  Theorem~\ref{thm:matrix-exponential-upper-estimate},
+applied to both $A$ and $-A$, implies convergence of
+\[
+  (c,d)_\ast
+  :=
+  \int_{-\infty}^{\infty}
+  e^{-2\delta|t|}
+  (e^{tA}c,e^{tA}d)\,dt,
+\]
+where $(\cdot,\cdot)$ is the Euclidean inner product.  This defines an inner
+product equivalent to the original one.
+
+For $s\ge0$,
+\[
+\begin{aligned}
+  \|e^{sA}c\|_\ast^2
+  &=
+  \int_{-\infty}^{\infty}
+  e^{-2\delta|t|}
+  |e^{(t+s)A}c|^2\,dt\\
+  &=
+  \int_{-\infty}^{\infty}
+  e^{-2\delta|u-s|}
+  |e^{uA}c|^2\,du.
+\end{aligned}
+\]
+Since
+\[
+  |u|-s
+  \le
+  |u-s|
+  \le
+  |u|+s,
+\]
+we obtain
+\[
+  e^{-2\delta s}\|c\|_\ast^2
+  \le
+  \|e^{sA}c\|_\ast^2
+  \le
+  e^{2\delta s}\|c\|_\ast^2.
+\]
+
+For the general case put
+\[
+  \gamma=\frac{\alpha-\beta}{2},
+  \qquad
+  \delta=\frac{\alpha+\beta}{2},
+  \qquad
+  A_0=A-\gamma I.
+\]
+Then
+\[
+  |\operatorname{Re}\sigma(A_0)|<\delta,
+\]
+and
+\[
+  e^{tA}=e^{\gamma t}e^{tA_0}.
+\]
+The symmetric estimate for $A_0$ becomes exactly
+\eqref{eq:adapted-hilbert-estimate}.
+\end{proof}
+
+
+
+\subsection{Nonlinear Perturbations of Linear Systems}
+\label{subsec:nonlinear-perturbations-linear-systems}
+
+The central problem is now to determine which stability properties of a linear
+system survive under a nonlinear perturbation
+\begin{equation}
+  y'=Ay+g(t,y).
+  \label{eq:linear-principal-part}
+\end{equation}
+The assumption that $A$ is the \emph{linear principal part} is expressed by
+\begin{equation}
+  \lim_{|z|\to0}
+  \frac{|g(t,z)|}{|z|}
+  =0
+  \quad
+  \text{uniformly for }t\ge0.
+  \label{eq:nonlinear-smallness}
+\end{equation}
+In particular,
+\[
+  g(t,0)=0.
+\]
+
+We first record the integral estimate used in the proof.
+
+\begin{lemma}[Gronwall]
+\label{lem:gronwall-stability}
+Let $\phi:[0,a]\to[0,\infty)$ be continuous and suppose
+\[
+  \phi(t)
+  \le
+  A+\beta\int_0^t\phi(s)\,ds,
+  \qquad
+  A\ge0,\quad \beta>0.
+\]
+Then
+\[
+  \phi(t)\le Ae^{\beta t},
+  \qquad 0\le t\le a.
+\]
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+  \psi(t)
+  =
+  A+\beta\int_0^t\phi(s)\,ds.
+\]
+Then $\phi\le\psi$ and
+\[
+  \psi'(t)
+  =
+  \beta\phi(t)
+  \le
+  \beta\psi(t).
+\]
+Hence
+\[
+  \frac{d}{dt}\bigl(e^{-\beta t}\psi(t)\bigr)\le0.
+\]
+Since $\psi(0)=A$,
+\[
+  \phi(t)\le\psi(t)\le Ae^{\beta t}.
+\]
+\end{proof}
+
+
+
+\begin{theorem}[Stability under a nonlinear perturbation]
+\label{thm:nonlinear-linearized-stability}
+Assume that $g$ is continuous for
+\[
+  t\ge0,
+  \qquad
+  |z|\le a,
+\]
+and satisfies \eqref{eq:nonlinear-smallness}.  Let $A$ be a constant matrix
+such that
+\[
+  \operatorname{Re}\lambda<0
+  \qquad
+  \text{for every }\lambda\in\sigma(A).
+\]
+Then the zero solution of \eqref{eq:linear-principal-part} is asymptotically
+stable.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:matrix-exponential-upper-estimate}, there exist
+$C>0$ and $\beta>0$ such that
+\begin{equation}
+  \|e^{tA}\|
+  \le
+  Ce^{-\beta t},
+  \qquad t\ge0.
+  \label{eq:stable-semigroup-decay}
+\end{equation}
+
+\medskip
+\noindent
+\textbf{Step 1. Control the nonlinear remainder.}
+By \eqref{eq:nonlinear-smallness}, choose $\delta\in(0,a)$ such that
+\begin{equation}
+  |g(t,z)|
+  \le
+  \frac{\beta}{2C}|z|,
+  \qquad
+  |z|\le\delta,\quad t\ge0.
+  \label{eq:small-nonlinear-remainder}
+\end{equation}
+
+\medskip
+\noindent
+\textbf{Step 2. Derive the decay estimate.}
+Let $y(0)=y_0$.  Variation of constants gives
+\[
+  y(t)
+  =
+  e^{tA}y_0
+  +
+  \int_0^t
+  e^{(t-s)A}g(s,y(s))\,ds.
+\]
+As long as $|y(s)|\le\delta$,
+\[
+  |y(t)|
+  \le
+  C|y_0|e^{-\beta t}
+  +
+  \frac{\beta}{2}
+  \int_0^t
+  e^{-\beta(t-s)}|y(s)|\,ds.
+\]
+Multiplying by $e^{\beta t}$ and applying
+Lemma~\ref{lem:gronwall-stability},
+\[
+  e^{\beta t}|y(t)|
+  \le
+  C|y_0|e^{\beta t/2},
+\]
+and hence
+\begin{equation}
+  |y(t)|
+  \le
+  C|y_0|e^{-\beta t/2}.
+  \label{eq:nonlinear-exponential-decay}
+\end{equation}
+
+\medskip
+\noindent
+\textbf{Step 3. Close the no-exit argument.}
+Choose $\varepsilon>0$ so small that
+\[
+  C\varepsilon<\frac{\delta}{2}.
+\]
+If $|y_0|<\varepsilon$, then
+\eqref{eq:nonlinear-exponential-decay}, as long as it is valid, gives
+\[
+  |y(t)|<\frac{\delta}{2}.
+\]
+Therefore the solution cannot reach the boundary $|y|=\delta$ at a first
+positive time.  The estimate consequently holds for all $t\ge0$, and the
+solution can be continued throughout the half-line.  Moreover,
+\[
+  |y(t)|
+  \le
+  C|y_0|e^{-\beta t/2}
+  \longrightarrow0.
+\]
+Thus the zero solution is asymptotically stable.
+\end{proof}
+
+
+
+The opposite spectral configuration also survives sufficiently small nonlinear
+perturbations.
+
+\begin{theorem}[Instability under a nonlinear perturbation]
+\label{thm:nonlinear-linearized-instability}
+Assume the hypotheses on $g$ in
+Theorem~\ref{thm:nonlinear-linearized-stability}.  If $A$ has at least one
+eigenvalue satisfying
+\[
+  \operatorname{Re}\lambda>0,
+\]
+then the zero solution of \eqref{eq:linear-principal-part} is unstable.
+\end{theorem}
+
+\begin{proof}
+The proof isolates the expanding coordinates and shows that a sufficiently
+small nonlinear term cannot suppress their growth.
+
+\medskip
+\noindent
+\textbf{Step 1. Normalize the Jordan form.}
+Choose $C$ so that
+\[
+  B=C^{-1}AC
+\]
+is in Jordan normal form.  Introduce a diagonal scaling $H$ whose successive
+entries inside each Jordan block are
+\[
+  1,\eta,\eta^2,\ldots,
+  \qquad 0<\eta<1.
+\]
+Then
+\[
+  D=H^{-1}BH
+\]
+has the same diagonal entries $\lambda_i$ as $B$, whereas every nonzero
+superdiagonal entry is $\eta$.
+
+Setting
+\[
+  y=CHz
+\]
+transforms \eqref{eq:linear-principal-part} into
+\begin{equation}
+  z'=Dz+F(t,z),
+  \label{eq:scaled-jordan-perturbation}
+\end{equation}
+where
+\[
+  F(t,z)
+  =
+  H^{-1}C^{-1}g(t,CHz).
+\]
+The uniform relation \eqref{eq:nonlinear-smallness} is preserved:
+\[
+  F(t,z)=o(|z|)
+  \quad
+  \text{uniformly in }t.
+\]
+
+\medskip
+\noindent
+\textbf{Step 2. Separate expanding and nonexpanding coordinates.}
+Let $J_+$ contain the indices corresponding to eigenvalues with positive real
+part and let $J_0$ contain the remaining indices.  Define
+\[
+  \Phi(t)
+  =
+  \sum_{j\in J_+}|z_j(t)|^2,
+  \qquad
+  \Psi(t)
+  =
+  \sum_{k\in J_0}|z_k(t)|^2.
+\]
+Since $J_+\neq\varnothing$, choose $\eta>0$ so small that
+\[
+  6\eta
+  <
+  \min_{j\in J_+}\operatorname{Re}\lambda_j.
+\]
+By the smallness of $F$, choose $\delta>0$ such that
+\[
+  |F(t,z)|<\eta|z|,
+  \qquad
+  |z|\le\delta.
+\]
+
+For solutions satisfying
+\begin{equation}
+  0<|z(0)|<\delta,
+  \qquad
+  \Psi(0)<\Phi(0),
+  \label{eq:unstable-cone-initial-data}
+\end{equation}
+differentiate $\Phi$ and $\Psi$ along
+\eqref{eq:scaled-jordan-perturbation}.  As long as
+\[
+  |z(t)|\le\delta,
+  \qquad
+  \Psi(t)\le\Phi(t),
+\]
+the Jordan off-diagonal terms are bounded by the Cauchy--Schwarz inequality
+and the perturbation by
+\[
+  |F(t,z)|<\eta|z|.
+\]
+The choice of $\eta$ then yields
+\begin{equation}
+  \frac12\Phi'(t)>3\eta\Phi(t),
+  \qquad
+  \frac12\Psi'(t)<2\eta\Phi(t).
+  \label{eq:unstable-cone-estimates}
+\end{equation}
+Consequently,
+\[
+  \frac12(\Phi-\Psi)'
+  >
+  \eta\Phi
+  >0
+\]
+whenever $\Phi-\Psi>0$.
+
+\medskip
+\noindent
+\textbf{Step 3. Escape from every sufficiently small neighborhood.}
+Condition \eqref{eq:unstable-cone-initial-data} is therefore preserved as long
+as $|z|\le\delta$.  In particular,
+\[
+  \Phi'(t)>6\eta\Phi(t),
+\]
+so
+\[
+  \Phi(t)\ge \Phi(0)e^{6\eta t}.
+\]
+Hence the trajectory must reach $|z|=\delta$ in finite time.
+
+Initial values satisfying
+\eqref{eq:unstable-cone-initial-data} can be chosen arbitrarily close to the
+origin by taking only an expanding coordinate nonzero.  Thus arbitrarily small
+initial perturbations leave a fixed neighborhood of the origin.  Since the
+transformation $y=CHz$ is invertible, the zero solution of the original system
+is unstable.
+\end{proof}
+
+\begin{remark}
+The two preceding theorems leave precisely the spectral boundary
+\[
+  \sigma(A)\cap i\mathbb R\neq\varnothing
+\]
+undecided.  On this boundary higher-order nonlinear terms may change the
+stability type completely; this is the essential limitation of elementary
+linearization.
+\end{remark}
+
+
+
+\subsection{Autonomous Systems, Linearization, and Hyperbolicity}
+\label{subsec:autonomous-linearization-hyperbolicity}
+
+Consider an autonomous system
+\begin{equation}
+  y'=f(y),
+  \label{eq:autonomous-stability-system}
+\end{equation}
+where $f\in C^1(D)$ and $D\subset\mathbb R^n$ is a neighborhood of the
+origin.  Suppose
+\[
+  f(0)=0.
+\]
+The origin is then an equilibrium point.
+
+Let
+\[
+  A=Df(0).
+\]
+Writing
+\begin{equation}
+  y'=Ay+g(y),
+  \qquad
+  g(y)=f(y)-Df(0)y,
+  \label{eq:autonomous-linearization-decomposition}
+\end{equation}
+differentiability gives
+\[
+  \lim_{y\to0}\frac{|g(y)|}{|y|}=0.
+\]
+Thus Theorems~\ref{thm:nonlinear-linearized-stability} and
+\ref{thm:nonlinear-linearized-instability} apply immediately.
+
+\begin{corollary}[Principle of linearized stability]
+\label{cor:linearized-stability}
+Let $f\in C^1(D)$ with $f(0)=0$.
+
+\begin{enumerate}
+  \item If
+  \[
+    \operatorname{Re}\lambda<0
+    \qquad
+    \text{for every }\lambda\in\sigma(Df(0)),
+  \]
+  then the equilibrium $0$ is asymptotically stable.
+
+  \item If $Df(0)$ has an eigenvalue with
+  \[
+    \operatorname{Re}\lambda>0,
+  \]
+  then the equilibrium $0$ is unstable.
+\end{enumerate}
+\end{corollary}
+
+
+
+\begin{definition}[Hyperbolic equilibrium]
+\label{def:hyperbolic-equilibrium}
+An equilibrium $a$ of $y'=f(y)$ is called \emph{hyperbolic} if
+\[
+  f(a)=0
+\]
+and
+\[
+  \operatorname{Re}\lambda\neq0
+  \qquad
+  \text{for every }\lambda\in\sigma(Df(a)).
+\]
+\end{definition}
+
+At hyperbolic equilibria the relation between a nonlinear system and its
+linearization extends beyond stability type to the local geometry of
+trajectories.
+
+\begin{theorem}[Grobman--Hartman linearization theorem]
+\label{thm:grobman-hartman}
+Let $D$ be a neighborhood of the origin and let
+\[
+  f\in C^1(D),
+  \qquad
+  f(0)=0.
+\]
+If $0$ is a hyperbolic equilibrium, then there exist neighborhoods $U$ and
+$V$ of the origin and a homeomorphism
+\[
+  h:U\longrightarrow V
+\]
+which maps the trajectories of the linearized system
+\[
+  y'=Df(0)y,
+\]
+as long as they remain in $U$, onto trajectories of the nonlinear system
+\[
+  y'=f(y),
+\]
+preserving their direction of motion.
+\end{theorem}
+
+Walter states this theorem without proof.  Its proof is substantially deeper
+than the stability estimates above and is not needed for the development of the
+Lyapunov method.
+
+The statement extends immediately to a critical point $a\neq0$: after the
+translation
+\[
+  z=y-a,
+\]
+the transformed vector field
+\[
+  F(z)=f(a+z)
+\]
+has
+\[
+  F(0)=0,
+  \qquad
+  DF(0)=Df(a).
+\]
+
+
+
+\begin{example}[The mathematical pendulum]
+\label{ex:pendulum-linearization}
+Consider
+\[
+  u''+\sin u=0.
+\]
+Writing
+\[
+  u'=v,
+  \qquad
+  v'=-\sin u,
+\]
+the equilibria include $(0,0)$ and $(\pi,0)$.
+
+At $(0,0)$,
+\[
+  Df(0,0)
+  =
+  \begin{pmatrix}
+    0&1\\
+    -1&0
+  \end{pmatrix},
+\]
+whose eigenvalues are $\pm i$.  Thus the equilibrium is not hyperbolic.
+The linearized equation is
+\[
+  u''+u=0,
+\]
+whose phase curves are circles.
+
+The absence of a hyperbolicity conclusion is essential.  The equation
+\[
+  u''+u^2u'+\sin u=0
+\]
+has the same linearization at the origin, but its equilibrium is asymptotically
+stable, whereas the harmonic oscillator has a center.
+
+At $(\pi,0)$,
+\[
+  Df(\pi,0)
+  =
+  \begin{pmatrix}
+    0&1\\
+    1&0
+  \end{pmatrix},
+\]
+with eigenvalues $\pm1$.  This equilibrium is hyperbolic and has saddle
+structure; Theorem~\ref{thm:grobman-hartman} therefore transfers the local
+saddle geometry to the nonlinear pendulum.
+\end{example}
+
+
+
+\begin{example}[A nonhyperbolic scalar equilibrium]
+\label{ex:cubic-linearization-boundary}
+Consider
+\begin{equation}
+  y'=\alpha y+\beta y^3,
+  \qquad
+  \alpha,\beta\in\mathbb R.
+  \label{eq:cubic-linearization-example}
+\end{equation}
+The linearized equation at $0$ is
+\[
+  y'=\alpha y.
+\]
+For $\alpha\neq0$, the linearized stability principle determines the nonlinear
+behavior:
+\[
+\begin{array}{c|c|c}
+ & \text{linearized equation} & \text{nonlinear equation}\\
+\hline
+\alpha<0
+  & \text{asymptotically stable}
+  & \text{asymptotically stable}\\
+\alpha>0
+  & \text{unstable}
+  & \text{unstable}
+\end{array}
+\]
+When $\alpha=0$, however, the linearization is $y'=0$, while
+\[
+\begin{array}{c|c}
+\beta<0 & \text{asymptotically stable}\\
+\beta=0 & \text{stable}\\
+\beta>0 & \text{unstable}.
+\end{array}
+\]
+Thus eigenvalues on the imaginary axis---here the eigenvalue $0$---mark the
+boundary beyond which the nonlinear terms cannot be discarded.
+\end{example}
+
+\begin{remark}
+Grobman--Hartman gives a local \emph{topological} equivalence of trajectory
+structure.  It does not assert that the conjugating map is differentiable, nor
+does it resolve nonhyperbolic equilibria.
+\end{remark}
+
+
+
+\subsection{Generalized Gronwall Estimates and Integrable Perturbations}
+\label{subsec:generalized-gronwall-perturbations}
+
+The constant coefficient estimates above admit a useful extension when the
+nonlinear part is controlled by a time-dependent integrable coefficient.
+
+\begin{lemma}[Generalized Gronwall lemma]
+\label{lem:generalized-gronwall-stability}
+Let $\phi:[0,a]\to\mathbb R$ be continuous and suppose
+\begin{equation}
+  \phi(t)
+  \le
+  A+\int_0^t h(s)\phi(s)\,ds,
+  \label{eq:generalized-gronwall-assumption}
+\end{equation}
+where $A\in\mathbb R$ and $h\ge0$ is continuous; local integrability of $h$
+is sufficient.  Then
+\begin{equation}
+  \phi(t)
+  \le
+  A e^{H(t)},
+  \qquad
+  H(t)=\int_0^t h(s)\,ds.
+  \label{eq:generalized-gronwall-conclusion}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+  \psi(t)
+  =
+  A+\int_0^t h(s)\phi(s)\,ds.
+\]
+Then $\phi\le\psi$ and
+\[
+  \psi'(t)
+  =
+  h(t)\phi(t)
+  \le
+  h(t)\psi(t).
+\]
+Hence
+\[
+  \frac{d}{dt}
+  \left(
+    e^{-H(t)}\psi(t)
+  \right)
+  \le0,
+\]
+which gives
+\[
+  \phi(t)\le\psi(t)\le Ae^{H(t)}.
+\]
+\end{proof}
+
+
+
+Walter formulates the following consequences as an exercise.  Since they
+provide the natural perturbation interface for the stability theory, we record
+them explicitly.
+
+\begin{proposition}[Time-dependent perturbation estimate]
+\label{prop:integrable-perturbation-estimate}
+Consider
+\begin{equation}
+  y'=Ay+g(t,y),
+  \label{eq:time-dependent-linear-perturbation}
+\end{equation}
+where $A$ is constant and
+\[
+  \operatorname{Re}\lambda<\alpha
+  \qquad
+  \text{for every }\lambda\in\sigma(A).
+\]
+Assume
+\[
+  |g(t,y)|
+  \le
+  h(t)|y|,
+\]
+where $h\ge0$ is locally integrable on $[0,\infty)$.  Then there exists
+$K>0$, depending only on $A$ and $\alpha$, such that every solution satisfies
+\begin{equation}
+  |y(t)|
+  \le
+  K|y(0)|
+  \exp\!\left(
+    \alpha t
+    +
+    K\int_0^t h(s)\,ds
+  \right).
+  \label{eq:integrable-perturbation-estimate}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:matrix-exponential-upper-estimate},
+\[
+  \|e^{tA}\|
+  \le
+  Ke^{\alpha t}.
+\]
+Variation of constants gives
+\[
+  y(t)
+  =
+  e^{tA}y(0)
+  +
+  \int_0^t
+  e^{(t-s)A}g(s,y(s))\,ds,
+\]
+and therefore
+\[
+  |y(t)|
+  \le
+  Ke^{\alpha t}|y(0)|
+  +
+  K\int_0^t
+  e^{\alpha(t-s)}h(s)|y(s)|\,ds.
+\]
+With
+\[
+  \phi(t)=e^{-\alpha t}|y(t)|,
+\]
+this becomes
+\[
+  \phi(t)
+  \le
+  K|y(0)|
+  +
+  K\int_0^t h(s)\phi(s)\,ds.
+\]
+Lemma~\ref{lem:generalized-gronwall-stability} yields
+\[
+  \phi(t)
+  \le
+  K|y(0)|
+  \exp\!\left(
+    K\int_0^t h(s)\,ds
+  \right),
+\]
+which is \eqref{eq:integrable-perturbation-estimate}.
+\end{proof}
+
+
+
+\begin{corollary}[Integrable nonlinear perturbations]
+\label{cor:integrable-nonlinear-perturbation}
+Suppose
+\[
+  \int_0^\infty h(t)\,dt<\infty
+\]
+and every eigenvalue of $A$ has negative real part.  Under the hypotheses of
+Proposition~\ref{prop:integrable-perturbation-estimate}, every solution of
+\eqref{eq:time-dependent-linear-perturbation} tends to zero as
+$t\to\infty$.  In particular, the zero solution is asymptotically stable.
+\end{corollary}
+
+\begin{proof}
+Choose $\alpha<0$ with
+\[
+  \operatorname{Re}\lambda<\alpha
+  \qquad
+  \text{for all }\lambda\in\sigma(A).
+\]
+Since
+\[
+  H_\infty
+  :=
+  \int_0^\infty h(s)\,ds
+  <\infty,
+\]
+\eqref{eq:integrable-perturbation-estimate} gives
+\[
+  |y(t)|
+  \le
+  K e^{K H_\infty}|y(0)|e^{\alpha t}
+  \longrightarrow0.
+\]
+The same estimate gives Lyapunov stability.
+\end{proof}
+
+
+
+\begin{corollary}[Integrable perturbations of a constant linear system]
+\label{cor:integrable-matrix-perturbation}
+Consider
+\begin{equation}
+  y'=(A+B(t))y,
+  \label{eq:integrable-matrix-perturbation}
+\end{equation}
+where $B$ is continuous on $[0,\infty)$ and
+\[
+  \int_0^\infty\|B(t)\|\,dt<\infty.
+\]
+If every eigenvalue of $A$ has negative real part, then the zero solution of
+\eqref{eq:integrable-matrix-perturbation} is asymptotically stable.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:integrable-nonlinear-perturbation} with
+\[
+  g(t,y)=B(t)y,
+  \qquad
+  h(t)=\|B(t)\|.
+\]
+\end{proof}
+
+
+
+\subsection{Exercises}
+\label{subsec:stability-exercises}
+
+\begin{exercise}[The spectral boundary]
+\label{ex:stability-jordan-boundary}
+Let
+\[
+  A=
+  \begin{pmatrix}
+    0&1\\
+    0&0
+  \end{pmatrix}.
+\]
+Show directly that the zero solution of
+\[
+  y'=Ay
+\]
+is unstable, although every eigenvalue of $A$ has real part zero.  Compare this
+with the system obtained by replacing $A$ by the zero matrix.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Compute
+\[
+  e^{tA}
+  =
+  I+tA
+  =
+  \begin{pmatrix}
+    1&t\\
+    0&1
+  \end{pmatrix}.
+\]
+The second component is constant while the first acquires a term linear in
+$t$.  Hence arbitrarily small data with nonzero second component eventually
+leave any fixed neighborhood.  For $A=0$, every solution is constant, so the
+origin is stable but not asymptotically stable.  This isolates the role of a
+nontrivial Jordan block on the imaginary axis.
+\end{proofidea}
+
+
+
+\begin{exercise}[A nonhyperbolic cubic equation]
+\label{ex:stability-cubic-nonhyperbolic}
+For
+\[
+  y'=\beta y^3,
+\]
+prove directly that the equilibrium $y=0$ is asymptotically stable when
+$\beta<0$, stable when $\beta=0$, and unstable when $\beta>0$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $\beta\neq0$, separation gives
+\[
+  \frac{1}{y(t)^2}
+  =
+  \frac{1}{y_0^2}-2\beta t.
+\]
+If $\beta<0$, the denominator increases and $y(t)\to0$.  If $\beta>0$,
+every nonzero sufficiently small initial value reaches arbitrarily large size
+and in fact has a finite positive maximal time.  The case $\beta=0$ is
+immediate.
+\end{proofidea}
+
+
+
+\begin{exercise}[Walter's three-dimensional instability test]
+\label{ex:walter-three-dimensional-instability}
+Let
+\[
+\begin{aligned}
+  x'
+  &=
+  -x-y+z+r_1(x,y,z)x,\\
+  y'
+  &=
+  x-2y+2z+r_2(x,y,z)y,\\
+  z'
+  &=
+  x+2y+z+r_3(x,y,z)z,
+\end{aligned}
+\]
+where each $r_i$ is continuous near the origin and
+\[
+  r_i(0,0,0)=0,
+  \qquad i=1,2,3.
+\]
+Show that the zero solution is unstable.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write the system as
+\[
+  Y'=AY+g(Y),
+\]
+where
+\[
+  A=
+  \begin{pmatrix}
+    -1&-1&1\\
+    1&-2&2\\
+    1&2&1
+  \end{pmatrix},
+\]
+and
+\[
+  g(Y)
+  =
+  \begin{pmatrix}
+    r_1(Y)x\\
+    r_2(Y)y\\
+    r_3(Y)z
+  \end{pmatrix}.
+\]
+Continuity and $r_i(0)=0$ imply
+\[
+  g(Y)=o(|Y|).
+\]
+It therefore remains only to show that $A$ has an eigenvalue with positive
+real part.  Compute its characteristic polynomial, locate such an eigenvalue,
+and apply Theorem~\ref{thm:nonlinear-linearized-instability}.
+\end{proofidea}
+
+\section{The Method of Lyapunov}
+\label{sec:method-of-lyapunov}
+
+
+
+Lyapunov's direct method replaces the explicit study of trajectories by the
+search for a scalar quantity that is monotone along them.  The method is
+particularly effective when the differential equation itself is difficult to
+solve, but a suitable energy, quadratic form, or potential is available.
+
+Throughout this section we consider the real autonomous system
+\begin{equation}
+  y'=f(y),
+  \label{eq:lyapunov-autonomous-system}
+\end{equation}
+where $f$ is continuous in an open set $D\subset\mathbb R^n$,
+\[
+  0\in D,
+  \qquad
+  f(0)=0.
+\]
+Thus $y(t)\equiv0$ is an equilibrium state.  When $f$ is locally Lipschitz
+continuous, the solution satisfying $y(0)=\eta$ will be denoted by
+\[
+  y(t;\eta).
+\]
+The theory for an equilibrium $a$ with $f(a)=0$ follows by translating
+$a$ to the origin.
+
+
+
+\subsection{Lyapunov Functions and the Direct Method}
+\label{subsec:lyapunov-direct-method}
+
+We first sharpen the stability language introduced in
+Section~\ref{sec:stability}.
+
+\begin{definition}[Exponential stability]
+\label{def:exponential-stability-walter}
+The equilibrium $0$ of \eqref{eq:lyapunov-autonomous-system} is called
+\emph{exponentially stable} if there exist constants
+\[
+  \beta>0,
+  \qquad
+  \gamma>0,
+  \qquad
+  c>0
+\]
+such that every solution with
+\[
+  |y(0)|<\beta
+\]
+exists on $[0,\infty)$ and satisfies
+\begin{equation}
+  |y(t)|
+  <
+  ce^{-\gamma t},
+  \qquad t>0.
+  \label{eq:walter-exponential-stability}
+\end{equation}
+\end{definition}
+
+\begin{proposition}
+\label{prop:exponential-implies-asymptotic}
+If $f$ is locally Lipschitz continuous, then exponential stability implies
+asymptotic stability.
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon>0$.  Choose $a\ge0$ so large that
+\[
+  ce^{-a\gamma}<\varepsilon.
+\]
+Thus every solution with $|\eta|<\beta$ satisfies
+\[
+  |y(t;\eta)|<\varepsilon,
+  \qquad t\ge a.
+\]
+By continuous dependence on the initial value on the compact interval
+$[0,a]$, there exists $\delta\in(0,\beta)$ such that
+\[
+  |\eta|<\delta
+  \quad\Longrightarrow\quad
+  |y(t;\eta)|<\varepsilon,
+  \qquad 0\le t\le a.
+\]
+Hence the same estimate holds for all $t\ge0$, and
+\eqref{eq:walter-exponential-stability} also gives
+\[
+  y(t;\eta)\longrightarrow0
+  \qquad (t\to\infty).
+\]
+\end{proof}
+
+
+
+For a real-valued function $V\in C^1(D)$ define
+\begin{equation}
+  \dot V(x)
+  :=
+  \langle\nabla V(x),f(x)\rangle
+  =
+  \sum_{j=1}^n
+  f_j(x)V_{x_j}(x).
+  \label{eq:lyapunov-derivative}
+\end{equation}
+Equivalently,
+\[
+  \dot V(x)
+  =
+  \lim_{h\to0}
+  \frac{V(x+hf(x))-V(x)}{h}.
+\]
+If $y(t)$ is a solution of \eqref{eq:lyapunov-autonomous-system}, then the
+chain rule gives the fundamental identity
+\begin{equation}
+  \frac{d}{dt}V(y(t))
+  =
+  \dot V(y(t)).
+  \label{eq:lyapunov-along-trajectories}
+\end{equation}
+Thus the sign of $\dot V$ controls $V$ along trajectories without requiring
+an explicit representation of those trajectories.
+
+\begin{definition}[Lyapunov function]
+\label{def:lyapunov-function}
+A function $V\in C^1(D)$ is called a \emph{Lyapunov function} for
+\eqref{eq:lyapunov-autonomous-system} if
+\[
+  V(0)=0,
+  \qquad
+  V(x)>0
+  \quad (x\neq0),
+\]
+and
+\[
+  \dot V(x)\le0
+  \qquad (x\in D).
+\]
+\end{definition}
+
+
+
+\begin{theorem}[Lyapunov stability theorem]
+\label{thm:lyapunov-stability}
+Let $f\in C(D)$ with $f(0)=0$, and let $V\in C^1(D)$ satisfy
+\[
+  V(0)=0,
+  \qquad
+  V(x)>0
+  \quad (x\neq0).
+\]
+Then:
+
+\begin{enumerate}
+  \item if
+  \[
+    \dot V\le0
+    \qquad\text{in }D,
+  \]
+  the equilibrium $0$ is stable;
+
+  \item if
+  \[
+    \dot V<0
+    \qquad\text{in }D\setminus\{0\},
+  \]
+  the equilibrium $0$ is asymptotically stable;
+
+  \item if there exist $\alpha,\beta,b>0$ such that
+  \[
+    \dot V\le-\alpha V
+    \qquad\text{and}\qquad
+    V(x)\ge b|x|^\beta
+    \qquad (x\in D),
+  \]
+  then the equilibrium is exponentially stable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) Stability.}
+Choose $\varepsilon>0$ so small that
+\[
+  \overline B_\varepsilon\subset D.
+\]
+Since $V$ is positive on the compact sphere $|x|=\varepsilon$, there exists
+$\gamma>0$ such that
+\[
+  V(x)\ge\gamma
+  \qquad
+  (|x|=\varepsilon).
+\]
+By continuity at the origin, choose
+\[
+  0<\delta<\varepsilon
+\]
+such that
+\[
+  |x|<\delta
+  \quad\Longrightarrow\quad
+  V(x)<\gamma.
+\]
+
+Let $y(t)$ be a solution with $|y(0)|<\delta$.  From
+\eqref{eq:lyapunov-along-trajectories},
+\[
+  \frac{d}{dt}V(y(t))
+  =
+  \dot V(y(t))
+  \le0,
+\]
+so
+\[
+  V(y(t))
+  \le
+  V(y(0))
+  <
+  \gamma.
+\]
+The trajectory can therefore never reach the sphere $|x|=\varepsilon$.
+It remains in $\overline B_\varepsilon\Subset D$, and hence can be continued
+for all $t\ge0$.  Thus $0$ is stable.
+
+\medskip
+
+\textbf{(b) Asymptotic stability.}
+Let
+\[
+  \phi(t)=V(y(t)).
+\]
+By part (a), a sufficiently small solution remains in
+$\overline B_\varepsilon$, and $\phi$ is decreasing.  Hence
+\[
+  \lim_{t\to\infty}\phi(t)=\ell
+\]
+for some $\ell\ge0$.
+
+Suppose $\ell>0$.  Then
+\[
+  K
+  =
+  \bigl\{
+    x\in\overline B_\varepsilon:
+    \ell\le V(x)\le\gamma
+  \bigr\}
+\]
+is a compact subset of
+$\overline B_\varepsilon\setminus\{0\}$.  Since $\dot V<0$ on $K$,
+there exists $a>0$ such that
+\[
+  \dot V(x)\le-a
+  \qquad (x\in K).
+\]
+The trajectory eventually remains in $K$, so
+\[
+  \phi'(t)\le-a
+\]
+for all sufficiently large $t$, contradicting the existence of the finite
+limit $\ell$.  Therefore
+\[
+  \phi(t)\longrightarrow0.
+\]
+
+Now fix $0<\varepsilon'<\varepsilon$.  The positive function $V$ has a
+positive minimum on the compact annulus
+\[
+  \varepsilon'
+  \le
+  |x|
+  \le
+  \varepsilon.
+\]
+Once $V(y(t))$ is below this minimum, necessarily
+\[
+  |y(t)|<\varepsilon'.
+\]
+Thus
+\[
+  y(t)\longrightarrow0.
+\]
+
+\medskip
+
+\textbf{(c) Exponential stability.}
+Along a sufficiently small solution,
+\[
+  \phi'(t)
+  \le
+  -\alpha\phi(t),
+\]
+and therefore
+\[
+  \phi(t)
+  \le
+  \phi(0)e^{-\alpha t}.
+\]
+Choose $\delta>0$ so that $\overline B_\delta\subset D$ and let
+\[
+  C_0
+  =
+  \max_{|x|\le\delta}V(x).
+\]
+Then for $|y(0)|<\delta$,
+\[
+  b|y(t)|^\beta
+  \le
+  V(y(t))
+  \le
+  C_0e^{-\alpha t}.
+\]
+Hence
+\[
+  |y(t)|
+  \le
+  \left(\frac{C_0}{b}\right)^{1/\beta}
+  e^{-(\alpha/\beta)t},
+\]
+which is exponential stability.
+\end{proof}
+
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+
+  \draw[thick] (0,0) ellipse (3.3 and 2.25);
+  \draw[thick] (0,0) ellipse (2.45 and 1.60);
+  \draw[thick] (0,0) ellipse (1.55 and 0.95);
+
+  \node at (0,1.91) {$V=c_3$};
+  \node at (0,1.26) {$V=c_2$};
+  \node at (0,0.51) {$V=c_1$};
+
+  \fill (0,0) circle (1.5pt);
+  \node[font=\small] at (-0.25,-0.22) {$0$};
+
+  \draw[->,thick]
+    (2.65,0.45)
+    .. controls (2.00,0.15) and (1.45,-0.20) ..
+    (0.95,-0.28);
+
+  \draw[->,thick]
+    (-2.25,1.00)
+    .. controls (-1.80,0.62) and (-1.18,0.48) ..
+    (-0.72,0.24);
+
+  \draw[->,thick]
+    (-0.45,-1.45)
+    .. controls (-0.22,-1.02) and (0.16,-0.70) ..
+    (0.20,-0.35);
+
+  \node at (0,-2.75)
+    {$\dot V\le0$: trajectories cannot cross toward larger level sets.};
+
+\end{tikzpicture}
+\caption{Lyapunov level sets form barriers for the forward motion.}
+\label{fig:lyapunov-level-sets}
+\end{figure}
+
+
+
+Lyapunov's method also provides an instability criterion.
+
+\begin{theorem}[Lyapunov instability theorem]
+\label{thm:lyapunov-instability}
+Suppose that $V\in C^1(D)$,
+\[
+  V(0)=0,
+\]
+and that there exists a sequence
+\[
+  x_k\in D\setminus\{0\},
+  \qquad
+  x_k\to0,
+\]
+such that
+\[
+  V(x_k)>0.
+\]
+The equilibrium $0$ is unstable if either
+
+\begin{enumerate}
+  \item
+  \[
+    \dot V(x)>0
+    \qquad
+    (x\neq0),
+  \]
+  or
+
+  \item there exists $\lambda>0$ such that
+  \[
+    \dot V(x)\ge\lambda V(x)
+    \qquad
+    (x\in D).
+  \]
+\end{enumerate}
+
+In particular, if
+\[
+  V(x)>0,
+  \qquad
+  \dot V(x)>0
+  \qquad
+  (x\neq0),
+\]
+then $0$ is unstable.
+\end{theorem}
+
+\begin{proof}
+Take an initial value $\eta=x_k\neq0$ with
+\[
+  a:=V(\eta)>0,
+\]
+and put
+\[
+  \phi(t)=V(y(t;\eta)).
+\]
+
+In the first case, by continuity of $V$ at $0$ one may choose
+$\varepsilon>0$ such that
+\[
+  V(x)<a
+  \qquad
+  (|x|\le\varepsilon).
+\]
+Since $\phi'\ge0$,
+\[
+  \phi(t)\ge a,
+\]
+so the trajectory cannot enter $\overline B_\varepsilon$.
+
+Choose $r>\varepsilon$ with $\overline B_r\subset D$.  On the compact
+annulus
+\[
+  \varepsilon\le|x|\le r,
+\]
+the function $\dot V$ has a positive minimum $\mu$.  Thus, as long as the
+trajectory remains in $\overline B_r$,
+\[
+  \phi'(t)\ge\mu,
+  \qquad
+  \phi(t)\ge a+\mu t.
+\]
+Since $V$ is bounded on $\overline B_r$, the trajectory must leave
+$\overline B_r$ in finite time.
+
+In the second case,
+\[
+  \phi'(t)\ge\lambda\phi(t),
+\]
+and therefore
+\[
+  \phi(t)\ge ae^{\lambda t}.
+\]
+Again the trajectory eventually leaves any fixed compact ball contained in
+$D$.  Since the points $x_k$ can be chosen arbitrarily close to the origin,
+stability fails.
+\end{proof}
+
+
+
+\subsection{Quadratic Forms and Energy Functions}
+\label{subsec:quadratic-energy-lyapunov}
+
+There is no universal recipe for constructing a Lyapunov function.  Two of
+the most useful sources are quadratic forms and mechanical energy.
+
+Let $\langle\cdot,\cdot\rangle$ be any inner product on $\mathbb R^n$ and set
+\[
+  V(x)=\langle x,x\rangle.
+\]
+Then
+\begin{equation}
+  \dot V(x)
+  =
+  2\langle x,f(x)\rangle.
+  \label{eq:quadratic-lyapunov-derivative}
+\end{equation}
+
+
+
+\begin{example}[A skew-symmetric term does not change the energy]
+\label{ex:skew-symmetric-lyapunov}
+Consider
+\begin{equation}
+  y'
+  =
+  Ay+\psi(y)By+g(y),
+  \label{eq:skew-symmetric-perturbation}
+\end{equation}
+where
+\[
+  \psi:D\to\mathbb R,
+  \qquad
+  g:D\to\mathbb R^n,
+  \qquad
+  g(0)=0,
+\]
+are continuous and
+\[
+  B=-B^T.
+\]
+For
+\[
+  V(x)=|x|^2,
+\]
+we have
+\[
+  \dot V(x)
+  =
+  2\langle x,Ax\rangle
+  +
+  2\psi(x)\langle x,Bx\rangle
+  +
+  2\langle x,g(x)\rangle.
+\]
+Since
+\[
+  \langle x,Bx\rangle=0,
+\]
+the skew-symmetric term makes no contribution:
+\begin{equation}
+  \dot V(x)
+  =
+  2\langle x,Ax\rangle
+  +
+  2\langle x,g(x)\rangle.
+  \label{eq:skew-energy-cancellation}
+\end{equation}
+
+Hence:
+
+\begin{enumerate}
+  \item if
+  \[
+    \langle x,Ax\rangle\le0,
+    \qquad
+    \langle x,g(x)\rangle\le0,
+  \]
+  the equilibrium is stable;
+
+  \item if $g(x)=o(|x|)$ and
+  \[
+    \langle x,Ax\rangle
+    \le
+    -\alpha|x|^2
+    \qquad (\alpha>0),
+  \]
+  then the equilibrium is exponentially stable;
+
+  \item if $g(x)=o(|x|)$ and
+  \[
+    \langle x,Ax\rangle
+    \ge
+    \alpha|x|^2
+    \qquad (\alpha>0),
+  \]
+  then it is unstable.
+\end{enumerate}
+\end{example}
+
+
+
+The quadratic form need not be the Euclidean norm.
+
+\begin{proposition}[A quadratic Lyapunov function for a Hurwitz matrix]
+\label{prop:hurwitz-quadratic-lyapunov}
+Suppose
+\[
+  \operatorname{Re}\lambda<0
+  \qquad
+  \text{for every }\lambda\in\sigma(A).
+\]
+Define
+\begin{equation}
+  \langle x,y\rangle_\ast
+  :=
+  \int_0^\infty
+  \langle e^{tA}x,e^{tA}y\rangle\,dt.
+  \label{eq:lyapunov-adapted-inner-product}
+\end{equation}
+Then \eqref{eq:lyapunov-adapted-inner-product} is an inner product and, for
+\[
+  V(x)=\langle x,x\rangle_\ast,
+\]
+one has
+\begin{equation}
+  \dot V(x)
+  =
+  -|x|^2.
+  \label{eq:quadratic-lyapunov-hurwitz}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The exponential estimate from Section~\ref{sec:stability} implies convergence
+of \eqref{eq:lyapunov-adapted-inner-product}.  If
+\[
+  y(t)=e^{tA}x,
+\]
+then
+\[
+\begin{aligned}
+  \dot V(x)
+  &=
+  2\langle x,Ax\rangle_\ast\\
+  &=
+  \int_0^\infty
+  2\langle y(t),y'(t)\rangle\,dt\\
+  &=
+  \left.|y(t)|^2\right|_{0}^{\infty}\\
+  &=
+  -|x|^2.
+\end{aligned}
+\]
+\end{proof}
+
+
+
+This gives a very short proof of the autonomous linearized stability theorem.
+
+\begin{proposition}[Lyapunov proof of nonlinear linearized stability]
+\label{prop:lyapunov-lightning-linearization}
+Suppose
+\[
+  \operatorname{Re}\sigma(A)<0
+\]
+and
+\[
+  g(x)=o(|x|)
+  \qquad (x\to0).
+\]
+Then the equilibrium $0$ of
+\[
+  y'=Ay+g(y)
+\]
+is exponentially stable.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  V(x)=\|x\|_\ast^2
+\]
+be the quadratic form from
+Proposition~\ref{prop:hurwitz-quadratic-lyapunov}.  Since all norms on
+$\mathbb R^n$ are equivalent, there exists $c>0$ such that
+\[
+  \|x\|_\ast\le c|x|.
+\]
+Hence
+\[
+\begin{aligned}
+  \dot V(x)
+  &=
+  -|x|^2
+  +
+  2\langle x,g(x)\rangle_\ast\\
+  &\le
+  -|x|^2
+  +
+  2c^2|x||g(x)|.
+\end{aligned}
+\]
+Choose $r>0$ so that
+\[
+  |g(x)|
+  \le
+  \frac{1}{4c^2}|x|
+  \qquad
+  (|x|\le r).
+\]
+Then
+\[
+  \dot V(x)
+  \le
+  -\frac12|x|^2
+  \le
+  -\frac{1}{2c^2}V(x),
+\]
+and Theorem~\ref{thm:lyapunov-stability} applies.
+\end{proof}
+
+
+
+Consider next the frictionless oscillator
+\begin{equation}
+  u''+h(u)=0,
+  \label{eq:frictionless-oscillator-lyapunov}
+\end{equation}
+or
+\[
+  x'=y,
+  \qquad
+  y'=-h(x).
+\]
+Assume
+\[
+  xh(x)>0
+  \qquad
+  (x\neq0).
+\]
+The natural energy is
+\begin{equation}
+  E(x,y)
+  =
+  \frac12y^2+H(x),
+  \qquad
+  H(x)
+  =
+  \int_0^x h(s)\,ds.
+  \label{eq:oscillator-energy}
+\end{equation}
+Then
+\[
+  E(x,y)>0
+  \qquad
+  ((x,y)\neq(0,0))
+\]
+and
+\[
+  \dot E=0.
+\]
+Thus the equilibrium is stable.
+
+If linear friction is added,
+\begin{equation}
+  u''+\varepsilon u'+h(u)=0,
+  \qquad
+  \varepsilon>0,
+  \label{eq:damped-oscillator-linear}
+\end{equation}
+then the same energy satisfies
+\begin{equation}
+  \dot E
+  =
+  -\varepsilon y^2
+  \le0.
+  \label{eq:damped-energy-decay}
+\end{equation}
+The equilibrium is therefore stable.  However,
+\[
+  \dot E=0
+\]
+on the entire line $y=0$, so the strict criterion
+Theorem~\ref{thm:lyapunov-stability}(b) does not yet imply asymptotic
+stability.  This motivates the invariant-set refinement developed next.
+
+\begin{remark}
+The essential distinction is between
+\[
+  \dot V<0
+\]
+and
+\[
+  \dot V\le0.
+\]
+In the latter case, asymptotic behavior is determined not by the whole set
+$\{\dot V=0\}$, but by the trajectories that can remain in that set.
+\end{remark}
+
+
+
+\subsection{Limit Sets and Invariant Sets}
+\label{subsec:limit-sets-invariant-sets}
+
+Assume now that $f$ is locally Lipschitz continuous in $D$.  Let
+$y(t;\eta)$ be a solution with maximal interval
+\[
+  J=(t_-,t_+),
+  \qquad
+  t_-<0<t_+.
+\]
+
+\begin{definition}[Orbits and limit sets]
+\label{def:orbits-limit-sets}
+The \emph{orbit} generated by $\eta$ is
+\[
+  \gamma(\eta)
+  :=
+  \{y(t;\eta):t\in J\}.
+\]
+Its positive and negative semiorbits are
+\[
+  \gamma^+(\eta)
+  :=
+  \{y(t;\eta):0\le t<t_+\},
+\]
+and
+\[
+  \gamma^-(\eta)
+  :=
+  \{y(t;\eta):t_-<t\le0\}.
+\]
+
+If $t_+=\infty$, a point $a$ is an \emph{$\omega$-limit point} of
+$\eta$ if there exists $t_k\to\infty$ such that
+\[
+  y(t_k;\eta)\to a.
+\]
+The set of all such points is the \emph{$\omega$-limit set}
+\[
+  L^+(\eta).
+\]
+The \emph{$\alpha$-limit set} $L^-(\eta)$ is defined analogously as
+$t\to-\infty$.
+\end{definition}
+
+
+
+\begin{definition}[Invariant sets]
+\label{def:invariant-sets}
+A set $M\subset D$ is called
+
+\begin{itemize}
+  \item \emph{positively invariant} if
+  \[
+    \eta\in M
+    \quad\Longrightarrow\quad
+    \gamma^+(\eta)\subset M;
+  \]
+
+  \item \emph{negatively invariant} if
+  \[
+    \eta\in M
+    \quad\Longrightarrow\quad
+    \gamma^-(\eta)\subset M;
+  \]
+
+  \item \emph{invariant} if
+  \[
+    \eta\in M
+    \quad\Longrightarrow\quad
+    \gamma(\eta)\subset M.
+  \]
+\end{itemize}
+\end{definition}
+
+Uniqueness gives the flow identity
+\begin{equation}
+  y(s+t;\eta)
+  =
+  y\bigl(t;y(s;\eta)\bigr)
+  \label{eq:autonomous-flow-identity}
+\end{equation}
+whenever both sides are defined.  In particular, every positive semiorbit is
+positively invariant and every complete orbit is invariant.
+
+
+
+The following theorem is the compactness mechanism behind the invariance
+principle.
+
+\begin{theorem}[Compact positive orbits and limit sets]
+\label{thm:omega-limit-compact}
+Let $y(t)$ be a solution of \eqref{eq:lyapunov-autonomous-system} on a
+maximal interval containing $0$.  Suppose
+\[
+  \gamma^+(y(0))
+  \subset K
+\]
+for some compact set
+\[
+  K\Subset D.
+\]
+Then the solution exists for all $t\ge0$, and its $\omega$-limit set $L^+$
+is
+
+\begin{enumerate}
+  \item nonempty;
+  \item compact;
+  \item connected;
+  \item invariant.
+\end{enumerate}
+
+Moreover,
+\begin{equation}
+  \lim_{t\to\infty}
+  \mathrm{dist}\bigl(y(t),L^+\bigr)
+  =
+  0.
+  \label{eq:orbit-approaches-omega-limit}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1. Global continuation and nonemptiness.}
+Since the positive semiorbit remains in the compact subset $K\Subset D$,
+the continuation theorem gives
+\[
+  t_+=\infty.
+\]
+Every sequence $t_k\to\infty$ has a subsequence for which $y(t_k)$
+converges in $K$.  Hence
+\[
+  L^+\neq\varnothing.
+\]
+The set $L^+$ is closed in the compact set $K$, and is therefore compact.
+
+\medskip
+
+\textbf{Step 2. Connectedness.}
+Suppose
+\[
+  L^+=K_1\cup K_2,
+\]
+where $K_1$ and $K_2$ are nonempty disjoint compact sets.  Then
+\[
+  \mathrm{dist}(K_1,K_2)=2\rho>0.
+\]
+Since both $K_1$ and $K_2$ contain limit points of the trajectory, there are
+arbitrarily large times at which $y(t)$ lies within distance $\rho$ of one set
+and at distance at least $2\rho$ from the other.  By continuity, between such
+times there are $t_k\to\infty$ satisfying
+\[
+  \mathrm{dist}(y(t_k),K_1)
+  =
+  \rho,
+  \qquad
+  \mathrm{dist}(y(t_k),K_2)
+  \ge
+  \rho.
+\]
+Compactness of $K$ produces an accumulation point of $y(t_k)$ which belongs
+to $L^+$ but to neither $K_1$ nor $K_2$, a contradiction.
+
+\medskip
+
+\textbf{Step 3. Invariance.}
+Let $a\in L^+$, so
+\[
+  y(t_k)\to a
+  \qquad
+  (t_k\to\infty).
+\]
+Fix a time $s$ for which $y(s;a)$ is defined.  Continuous dependence on
+initial values together with \eqref{eq:autonomous-flow-identity} gives
+\[
+  y(t_k+s)
+  =
+  y\bigl(s;y(t_k)\bigr)
+  \longrightarrow
+  y(s;a).
+\]
+Hence
+\[
+  y(s;a)\in L^+.
+\]
+Thus the orbit through $a$ remains in $L^+\subset K$.  Since $K\Subset D$,
+this orbit extends for all positive and negative times, so $L^+$ is invariant.
+
+\medskip
+
+\textbf{Step 4. Attraction to the limit set.}
+If \eqref{eq:orbit-approaches-omega-limit} failed, there would exist
+$\varepsilon>0$ and $t_k\to\infty$ such that
+\[
+  \mathrm{dist}(y(t_k),L^+)\ge\varepsilon.
+\]
+A subsequence of $y(t_k)$ converges in $K$ to an $\omega$-limit point,
+contradicting this inequality.
+\end{proof}
+
+\begin{corollary}
+If the complete orbit of $\eta$ is contained in a compact subset of $D$, then
+the corresponding solution exists for all
+\[
+  t\in\mathbb R.
+\]
+\end{corollary}
+
+
+
+\subsection{Attractors and Invariance Principles}
+\label{subsec:attractors-invariance-principles}
+
+\begin{definition}[Domain of attraction and attractor]
+\label{def:domain-of-attraction}
+If $0$ is an asymptotically stable equilibrium, its \emph{domain of attraction}
+is
+\[
+  \mathcal A(0)
+  :=
+  \left\{
+    \eta\in D:
+    y(t;\eta)\to0
+    \text{ as }t\to\infty
+  \right\}.
+\]
+
+More generally, if $M\subset D$ is positively invariant, define
+\[
+  \mathcal A(M)
+  :=
+  \left\{
+    \eta\in D:
+    \mathrm{dist}(y(t;\eta),M)\to0
+    \text{ as }t\to\infty
+  \right\}.
+\]
+The set $M$ is called an \emph{attractor} if $\mathcal A(M)$ contains a
+neighborhood of $M$.  If
+\[
+  D=\mathbb R^n,
+  \qquad
+  \mathcal A(M)=\mathbb R^n,
+\]
+then $M$ is called a \emph{global attractor}.
+\end{definition}
+
+
+
+\begin{lemma}[Compact Lyapunov sublevel sets]
+\label{lem:compact-lyapunov-sublevels}
+Let $G\subset D$ be open, let $V\in C^1(G)$, and suppose
+\[
+  \dot V\le0
+  \qquad\text{in }G.
+\]
+For some $a\in V(G)$ assume that
+\[
+  G_a
+  :=
+  \{x\in G:V(x)\le a\}
+\]
+is compact.  Then:
+
+\begin{enumerate}
+  \item every solution with initial value in $G_a$ exists for all $t\ge0$;
+
+  \item $G_a$ is positively invariant;
+
+  \item for every $\eta\in G_a$,
+  \[
+    L^+(\eta)\neq\varnothing
+  \]
+  and
+  \[
+    \dot V=0
+    \qquad\text{on }L^+(\eta).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  \phi(t)
+  =
+  V(y(t;\eta)).
+\]
+As long as the solution remains in $G$,
+\[
+  \phi'(t)\le0.
+\]
+Thus
+\[
+  \phi(t)\le\phi(0)\le a,
+\]
+so the trajectory remains in $G_a$.  Since $G_a$ is a compact subset of
+$G$, continuation gives global forward existence.  This proves the first two
+claims.
+
+By Theorem~\ref{thm:omega-limit-compact},
+\[
+  L^+(\eta)
+\]
+is nonempty and contained in $G_a$.  Suppose that
+\[
+  \dot V(\xi)<0
+\]
+for some $\xi\in L^+(\eta)$.  By continuity there are $\rho,\gamma>0$ such
+that
+\[
+  \dot V\le-\gamma
+  \qquad
+  \text{on }B_\rho(\xi).
+\]
+The trajectory enters a smaller neighborhood of $\xi$ infinitely often.
+Since $f$ is bounded on $G_a$, each such visit forces the trajectory to remain
+in $B_\rho(\xi)$ for a uniform positive time interval.  Hence $V(y(t))$
+would decrease by a fixed positive amount infinitely often, contradicting its
+boundedness from below on the compact set $G_a$.  Therefore
+\[
+  \dot V=0
+  \qquad
+  \text{on }L^+(\eta).
+\]
+\end{proof}
+
+
+
+\begin{theorem}[Invariance principle]
+\label{thm:invariance-principle}
+Let $G\subset D$ be open, let
+\[
+  V\in C^1(G),
+  \qquad
+  \dot V\le0
+  \quad\text{in }G,
+\]
+and suppose that every sublevel set
+\[
+  G_a
+  =
+  \{x\in G:V(x)\le a\},
+  \qquad a\in V(G),
+\]
+is compact.
+
+Let $M$ be the largest invariant subset of
+\[
+  N
+  :=
+  \{x\in G:\dot V(x)=0\}.
+\]
+Then
+\[
+  G\subset\mathcal A(M);
+\]
+equivalently, for every $\eta\in G$,
+\begin{equation}
+  \mathrm{dist}\bigl(y(t;\eta),M\bigr)
+  \longrightarrow0
+  \qquad
+  (t\to\infty).
+  \label{eq:invariance-principle-convergence}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $\eta\in G$, choose
+\[
+  a=V(\eta).
+\]
+Then $\eta\in G_a$, and
+Lemma~\ref{lem:compact-lyapunov-sublevels} gives
+\[
+  L^+(\eta)\subset N.
+\]
+Theorem~\ref{thm:omega-limit-compact} shows that $L^+(\eta)$ is invariant;
+hence
+\[
+  L^+(\eta)\subset M.
+\]
+Therefore
+\[
+  \mathrm{dist}\bigl(y(t;\eta),M\bigr)
+  \le
+  \mathrm{dist}\bigl(y(t;\eta),L^+(\eta)\bigr)
+  \longrightarrow0.
+\]
+\end{proof}
+
+
+
+\begin{theorem}[LaSalle stability theorem]
+\label{thm:lasalle-stability}
+Assume that $f$ is locally Lipschitz continuous in $D$, $f(0)=0$, and
+$V\in C^1(D)$ is a Lyapunov function.  Let
+\[
+  N
+  =
+  \{x\in D:\dot V(x)=0\}.
+\]
+If
+\[
+  \{0\}
+\]
+is the largest invariant subset of $N$, then the equilibrium $0$ is
+asymptotically stable.
+\end{theorem}
+
+\begin{proof}
+Stability already follows from
+Theorem~\ref{thm:lyapunov-stability}.  Choose $r>0$ with
+\[
+  \overline B_r\subset D.
+\]
+Since $V$ is positive definite,
+\[
+  \gamma
+  :=
+  \min_{|x|=r}V(x)
+  >
+  0.
+\]
+The open set
+\[
+  G
+  =
+  \{x\in B_r:V(x)<\gamma\}
+\]
+contains the origin, and all its relevant sublevel sets are compact subsets of
+$B_r$.  Theorem~\ref{thm:invariance-principle}, with largest invariant set
+$M=\{0\}$, gives
+\[
+  y(t;\eta)\to0
+\]
+for every $\eta$ sufficiently close to $0$.
+\end{proof}
+
+
+
+\begin{theorem}[Cetaev--Krasovsky instability theorem]
+\label{thm:cetaev-krasovsky}
+Assume that $f$ is locally Lipschitz continuous in $D$ and $f(0)=0$.
+Let $G\subset D$ be open with
+\[
+  0\in\partial G.
+\]
+Suppose
+\[
+  V\in C^1(G)\cap C(\overline G)
+\]
+satisfies
+
+\[
+  V>0
+  \quad\text{in }G,
+  \qquad
+  V=0
+  \quad\text{on }\partial G\cap D,
+\]
+and
+\[
+  \dot V\ge0
+  \quad\text{in }G.
+\]
+If the empty set is the only invariant subset of
+\[
+  N
+  =
+  \{x\in G:\dot V(x)=0\},
+\]
+then the equilibrium $0$ is unstable.
+\end{theorem}
+
+\begin{proof}
+Choose $r>0$ with
+\[
+  \overline B_r\subset D,
+\]
+and take an arbitrary
+\[
+  \eta\in G\cap B_r.
+\]
+Set
+\[
+  a=V(\eta)>0,
+  \qquad
+  G_a
+  =
+  \left\{
+    x\in G\cap\overline B_r:
+    V(x)\ge a
+  \right\}.
+\]
+Because $V=0$ on $\partial G\cap D$, the set $G_a$ is a compact subset of
+$G$.
+
+Assume, toward a contradiction, that the trajectory through $\eta$ remains
+in $B_r$ for all $t\ge0$.  Since
+\[
+  \frac{d}{dt}V(y(t;\eta))
+  =
+  \dot V(y(t;\eta))
+  \ge0,
+\]
+the trajectory remains in $G_a$.  Hence its positive semiorbit is compact,
+and
+\[
+  L^+(\eta)
+\]
+is nonempty and invariant.
+
+The function
+\[
+  \phi(t)=V(y(t;\eta))
+\]
+is nondecreasing but bounded on $G_a$.  The argument dual to
+Lemma~\ref{lem:compact-lyapunov-sublevels} therefore gives
+\[
+  \dot V=0
+  \qquad
+  \text{on }L^+(\eta).
+\]
+Thus
+\[
+  L^+(\eta)\subset N,
+\]
+contradicting the assumption that $N$ has no nonempty invariant subset.
+Therefore every such solution must leave $B_r$.  Since
+\[
+  0\in\partial G,
+\]
+initial values in $G$ can be chosen arbitrarily close to $0$, and the
+equilibrium is unstable.
+\end{proof}
+
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+
+  \draw[thick] (0,0) ellipse (3.5 and 2.2);
+  \node at (2.94,1.86) {$G_a$};
+
+  \draw[dashed,thick]
+    (-2.65,0.35)
+    .. controls (-1.65,1.15) and (-0.75,0.70) ..
+    (0.00,0.15)
+    .. controls (0.85,-0.50) and (1.75,-0.95) ..
+    (2.70,-0.20);
+
+  \node[above] at (-1.15,0.96) {$N=\{\dot V=0\}$};
+
+  \fill (0.15,0.05) circle (1.7pt);
+  \node at (0.06,-0.44) {$M$};
+
+  \draw[->,thick]
+    (-2.75,-1.10)
+    .. controls (-1.75,-0.75) and (-0.95,-0.15) ..
+    (-0.30,0.05);
+
+  \draw[->,thick]
+    (2.40,1.10)
+    .. controls (1.55,0.80) and (0.90,0.32) ..
+    (0.40,0.12);
+
+  \node at (0,-2.65)
+    {$L^+(\eta)\subset M\subset N$, not merely $L^+(\eta)\subset N$.};
+
+\end{tikzpicture}
+\caption{LaSalle's principle selects the largest invariant subset of the
+zero-derivative set.}
+\label{fig:lasalle-invariance-principle}
+\end{figure}
+
+
+
+\subsection{Nonlinear Oscillations with Friction}
+\label{subsec:nonlinear-oscillations-friction}
+
+We apply the preceding principles to
+\begin{equation}
+  x''+r(x,x')=0.
+  \label{eq:general-nonlinear-friction}
+\end{equation}
+Writing
+\[
+  x'=y,
+  \qquad
+  y'=-r(x,y),
+\]
+assume
+\[
+  r\in C^1(D),
+  \qquad
+  (0,0)\in D,
+  \qquad
+  r(0,0)=0,
+\]
+and
+\[
+  r(x,0)\neq0
+  \qquad
+  (x\neq0).
+\]
+Thus the origin is the only equilibrium in the region under consideration.
+
+Define
+\begin{equation}
+  R(x)
+  =
+  \int_0^x r(s,0)\,ds,
+  \qquad
+  V(x,y)
+  =
+  \frac12y^2+R(x).
+  \label{eq:general-friction-lyapunov}
+\end{equation}
+Then
+\begin{align}
+  \dot V(x,y)
+  &=
+  -y\bigl[r(x,y)-r(x,0)\bigr]
+  \notag\\
+  &=
+  -y^2r_y(x,\theta y),
+  \qquad
+  0<\theta<1.
+  \label{eq:general-friction-vdot}
+\end{align}
+
+\begin{theorem}[Stability of nonlinear oscillations]
+\label{thm:nonlinear-friction-stability}
+Under the preceding assumptions:
+
+\begin{enumerate}
+  \item if
+  \[
+    xr(x,0)>0
+    \quad (x\neq0),
+    \qquad
+    r_y(x,y)\ge0,
+  \]
+  then $(0,0)$ is stable;
+
+  \item if
+  \[
+    xr(x,0)>0
+    \quad (x\neq0),
+    \qquad
+    r_y(x,y)>0
+    \quad (xy\neq0),
+  \]
+  then $(0,0)$ is asymptotically stable;
+
+  \item if
+  \[
+    r_y(x,y)<0
+    \qquad
+    (xy\neq0),
+  \]
+  then $(0,0)$ is unstable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If
+\[
+  xr(x,0)>0
+  \qquad (x\neq0),
+\]
+then
+\[
+  R(x)>0
+  \qquad (x\neq0),
+\]
+so $V$ in \eqref{eq:general-friction-lyapunov} is positive definite.
+
+In case (a), \eqref{eq:general-friction-vdot} gives
+\[
+  \dot V\le0,
+\]
+and Lyapunov stability follows.
+
+For (b),
+\[
+  \dot V<0
+  \qquad
+  \text{outside }
+  N:=\{(x,y):xy=0\}.
+\]
+No nonconstant trajectory can remain in $N$.  Indeed, at $(\xi,0)$ with
+$\xi\neq0$,
+\[
+  y'(0)
+  =
+  -r(\xi,0)
+  \neq0,
+\]
+while at $(0,\eta)$ with $\eta\neq0$,
+\[
+  x'(0)=\eta\neq0.
+\]
+Hence $\{(0,0)\}$ is the largest invariant subset of $N$, and
+Theorem~\ref{thm:lasalle-stability} proves asymptotic stability.
+
+For (c), \eqref{eq:general-friction-vdot} has the opposite sign away from
+$xy=0$.  One constructs a Cetaev region bounded by suitable branches of
+\[
+  V(x,y)=0.
+\]
+For example, if
+\[
+  r(x,0)<0
+  \qquad
+  \text{for }x>0\text{ and }x<0,
+\]
+then
+\[
+  R(x)<0
+  \quad (x>0),
+  \qquad
+  R(x)>0
+  \quad (x<0).
+\]
+Take the region consisting of all points with $x<0$, together with those
+$x\ge0$ satisfying
+\[
+  |y|>\sqrt{2|R(x)|}.
+\]
+There
+\[
+  V>0,
+\]
+while $V=0$ on the relevant boundary branches
+\[
+  y=\pm\sqrt{2|R(x)|}.
+\]
+Moreover
+\[
+  \dot V>0
+\]
+except on $xy=0$, and, as above, no nonempty trajectory remains in that
+zero-derivative set.  The Cetaev--Krasovsky theorem yields instability.
+The remaining sign configurations are handled by the analogous reflected
+regions.
+\end{proof}
+
+\begin{remark}
+The differentiability assumption on $r$ may be weakened.  Under local
+Lipschitz continuity it is sufficient to impose the corresponding monotonicity,
+or simply the required sign condition on
+\[
+  r(x,y)-r(x,0).
+\]
+\end{remark}
+
+
+
+The principal special case is the Liénard equation
+\begin{equation}
+  x''+g(x)x'+h(x)=0.
+  \label{eq:lienard-stability}
+\end{equation}
+Here
+\[
+  r(x,y)
+  =
+  g(x)y+h(x),
+\]
+so
+\[
+  R(x)
+  =
+  H(x)
+  :=
+  \int_0^x h(s)\,ds
+\]
+and
+\[
+  V(x,y)
+  =
+  \frac12y^2+H(x).
+\]
+Along solutions,
+\begin{equation}
+  \dot V(x,y)
+  =
+  -g(x)y^2.
+  \label{eq:lienard-energy-derivative}
+\end{equation}
+
+\begin{theorem}[Liénard stability criterion]
+\label{thm:lienard-stability}
+Suppose
+\[
+  xh(x)>0
+  \qquad
+  (x\neq0).
+\]
+Then the equilibrium $(0,0)$ of
+\eqref{eq:lienard-stability} is
+
+\begin{enumerate}
+  \item stable if
+  \[
+    g(x)\ge0;
+  \]
+
+  \item asymptotically stable if
+  \[
+    g(x)>0
+    \qquad (x\neq0);
+  \]
+
+  \item unstable if
+  \[
+    g(x)<0
+    \qquad (x\neq0).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This is Theorem~\ref{thm:nonlinear-friction-stability} with
+\[
+  r_y(x,y)=g(x).
+\]
+\end{proof}
+
+
+
+The van der Pol equation
+\begin{equation}
+  x''
+  =
+  \varepsilon(1-x^2)x'-x
+  \label{eq:van-der-pol-walter}
+\end{equation}
+is of Liénard type:
+\[
+  x''
+  +
+  \varepsilon(x^2-1)x'
+  +
+  x
+  =
+  0.
+\]
+Hence near the origin the zero solution is unstable for
+\[
+  \varepsilon>0,
+\]
+whereas it is asymptotically stable for
+\[
+  \varepsilon<0.
+\]
+No further theory of periodic or chaotic dynamics is needed here.
+
+
+
+\subsection{Gradient, Mechanical, and Hamiltonian Examples}
+\label{subsec:gradient-mechanical-hamiltonian}
+
+The preceding constructions admit several standard interpretations.
+
+\begin{example}[Gradient systems]
+\label{ex:gradient-system-lyapunov}
+Consider
+\[
+  y'
+  =
+  -\nabla g(y),
+  \qquad
+  g\in C^1(D).
+\]
+Then
+\[
+  \dot g(x)
+  =
+  -|\nabla g(x)|^2.
+\]
+If $a$ is a strict local minimum of $g$ and there exists a neighborhood
+$U$ of $a$ such that
+\[
+  \nabla g(x)\neq0
+  \qquad
+  (x\in U\setminus\{a\}),
+\]
+then, after replacing $g$ by $g-g(a)$, it is a strict Lyapunov function near
+$a$.  Consequently the equilibrium $a$ is asymptotically stable.
+\end{example}
+
+
+
+\begin{example}[Motion in a conservative force field]
+\label{ex:conservative-force-field}
+Let
+\[
+  x''
+  =
+  -\nabla U(x),
+  \qquad
+  U\in C^1(D_1).
+\]
+Writing
+\[
+  x'=y,
+  \qquad
+  y'=-\nabla U(x),
+\]
+the total energy
+\begin{equation}
+  E(x,y)
+  =
+  U(x)+\frac12|y|^2
+  \label{eq:conservative-total-energy}
+\end{equation}
+satisfies
+\[
+  \dot E=0.
+\]
+Thus energy is conserved.
+
+If
+\[
+  \nabla U(a)=0
+\]
+and $U$ has a strong local minimum at $a$, then
+\[
+  (x,y)=(a,0)
+\]
+is a stable equilibrium.
+\end{example}
+
+
+
+\begin{example}[Motion with friction]
+\label{ex:mechanical-friction-lyapunov}
+Let $A$ satisfy
+\[
+  \langle Ay,y\rangle
+  \ge
+  \alpha|y|^2,
+  \qquad
+  \alpha>0,
+\]
+and let
+\[
+  \psi(x,y)\ge0.
+\]
+Consider
+\begin{equation}
+  x''
+  +
+  \psi(x,x')Ax'
+  +
+  \nabla U(x)
+  =
+  0.
+  \label{eq:general-mechanical-friction}
+\end{equation}
+For
+\[
+  E(x,y)
+  =
+  U(x)+\frac12|y|^2
+\]
+one obtains
+\begin{equation}
+  \dot E(x,y)
+  =
+  -\psi(x,y)\langle Ay,y\rangle
+  \le
+  -\alpha\psi(x,y)|y|^2.
+  \label{eq:mechanical-friction-energy}
+\end{equation}
+If $\psi>0$ near the equilibrium and $U$ has a strong minimum there, the
+largest invariant subset of $\{\dot E=0\}$ consists only of the equilibrium;
+LaSalle's theorem therefore gives asymptotic stability.
+\end{example}
+
+
+
+\begin{example}[Hamiltonian systems]
+\label{ex:hamiltonian-stability}
+Let
+\[
+  H\in C^2(D),
+  \qquad
+  D\subset\mathbb R^{2n},
+\]
+and consider
+\begin{equation}
+  x'
+  =
+  H_y(x,y),
+  \qquad
+  y'
+  =
+  -H_x(x,y).
+  \label{eq:hamiltonian-system-stability}
+\end{equation}
+Then
+\[
+\begin{aligned}
+  \frac{d}{dt}H(x(t),y(t))
+  &=
+  H_x\cdot x'
+  +
+  H_y\cdot y'\\
+  &=
+  H_x\cdot H_y
+  -
+  H_y\cdot H_x\\
+  &=
+  0.
+\end{aligned}
+\]
+Thus the Hamiltonian itself is conserved.  A strong local minimum of $H$ is
+therefore a stable equilibrium of
+\eqref{eq:hamiltonian-system-stability}.
+\end{example}
+
+\begin{remark}
+Conservation and dissipation play different roles.  A conserved energy can
+confine nearby trajectories and yield stability, while genuine attraction
+requires dissipation or, more generally, an invariant-set argument that reduces
+$\{\dot V=0\}$ to the equilibrium.
+\end{remark}
+
+
+
+Walter closes the chapter with the Lorenz system
+\begin{equation}
+\begin{aligned}
+  x'
+  &=
+  \sigma(y-x),\\
+  y'
+  &=
+  rx-y-xz,\\
+  z'
+  &=
+  xy-bz,
+\end{aligned}
+\qquad
+\sigma,r,b>0,
+\label{eq:lorenz-system}
+\end{equation}
+as an outlook toward more complicated autonomous dynamics.  For the present
+notes its role remains exactly that: the elementary stability and absorbing-set
+properties belong naturally to the Lyapunov theory developed above, while the
+subsequent theory of bifurcations and chaotic attractors lies outside our scope.
+
+
+
+\subsection{Exercises}
+\label{subsec:lyapunov-exercises}
+
+\begin{exercise}[Quadratic Lyapunov functions]
+\label{ex:quadratic-lyapunov-hurwitz}
+Let $A$ be a real matrix satisfying
+\[
+  \operatorname{Re}\lambda<0
+  \qquad
+  (\lambda\in\sigma(A)).
+\]
+Verify directly that
+\[
+  P
+  :=
+  \int_0^\infty
+  e^{tA^T}e^{tA}\,dt
+\]
+is positive definite and satisfies
+\[
+  A^TP+PA=-I.
+\]
+Conclude that
+\[
+  V(x)=x^TPx
+\]
+is a strict Lyapunov function for $x'=Ax$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The exponential decay of $e^{tA}$ gives convergence and positive
+definiteness.  Differentiate
+\[
+  e^{tA^T}e^{tA}
+\]
+and integrate from $0$ to $\infty$.  Along $x'=Ax$,
+\[
+  \dot V
+  =
+  x^T(A^TP+PA)x
+  =
+  -|x|^2.
+\]
+\end{proofidea}
+
+
+
+\begin{exercise}[A global Liénard attractor]
+\label{ex:lienard-global-attractor}
+In the Liénard equation
+\[
+  x''+g(x)x'+h(x)=0,
+\]
+assume that $g$ and $h$ are locally Lipschitz continuous,
+\[
+  xh(x)>0,
+  \qquad
+  g(x)>0
+  \qquad
+  (x\neq0),
+\]
+and
+\[
+  H(x)
+  =
+  \int_0^x h(s)\,ds
+  \longrightarrow+\infty
+  \qquad
+  (x\to\pm\infty).
+\]
+Show that the origin is a global attractor.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\[
+  V(x,y)
+  =
+  \frac12y^2+H(x).
+\]
+The hypothesis $H(x)\to\infty$ makes every sublevel set of $V$ compact.
+Moreover,
+\[
+  \dot V=-g(x)y^2\le0.
+\]
+The set $\{\dot V=0\}$ is contained in the coordinate axes, and its largest
+invariant subset is $\{(0,0)\}$.  Apply the invariance principle on the whole
+plane.
+\end{proofidea}
+
+
+
+\begin{exercise}[Nonlinear friction]
+\label{ex:nonlinear-friction-extension}
+Extend the Liénard stability result to
+\[
+  x''
+  +
+  q(x')
+  +
+  h(x)
+  =
+  0,
+\]
+where $q$ is locally Lipschitz continuous,
+\[
+  q(0)=0,
+\]
+and $q$ is strongly monotone increasing.  Include the model
+\[
+  q(y)=y^2\operatorname{sgn}y.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Again use
+\[
+  V(x,y)
+  =
+  \frac12y^2+H(x).
+\]
+Then
+\[
+  \dot V
+  =
+  -yq(y).
+\]
+Strong monotonicity and $q(0)=0$ imply
+\[
+  yq(y)>0
+  \qquad
+  (y\neq0).
+\]
+The zero-derivative set is therefore $y=0$; the restoring-force hypothesis
+forces every nonzero point of this line immediately to leave it.  Apply
+LaSalle's theorem.
+\end{proofidea}
+
+
+
+\begin{exercise}[Estimating a domain of attraction]
+\label{ex:lienard-domain-attraction}
+Let
+\[
+  J=(a,b),
+  \qquad
+  a<0<b,
+\]
+and suppose
+\[
+  xh(x)>0,
+  \qquad
+  g(x)>0
+  \qquad
+  (x\in J\setminus\{0\}).
+\]
+Let
+\[
+  H(x)=\int_0^x h(s)\,ds
+\]
+and denote by $H(a)$ and $H(b)$ the corresponding endpoint limits.
+Show that
+\[
+  G
+  =
+  \left\{
+    (x,y)\in J\times\mathbb R:
+    \frac12y^2+H(x)
+    <
+    \min\{H(a),H(b)\}
+  \right\}
+\]
+is contained in the domain of attraction of $(0,0)$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The energy sublevel defining $G$ cannot reach either endpoint of $J$ and is
+positively invariant because
+\[
+  \dot V=-g(x)y^2\le0.
+\]
+Every smaller closed energy sublevel is compact.  Its $\omega$-limit set lies
+in $\{\dot V=0\}$, whose largest invariant subset is the origin.
+\end{proofidea}
+
+
+
+\begin{exercise}[The Lorenz equations]
+\label{ex:lorenz-lyapunov}
+Consider
+\[
+\begin{aligned}
+  x'
+  &=
+  \sigma(y-x),\\
+  y'
+  &=
+  rx-y-xz,\\
+  z'
+  &=
+  xy-bz,
+\end{aligned}
+\qquad
+\sigma,r,b>0.
+\]
+
+\begin{enumerate}
+  \item Show that
+  \[
+    (x(t),y(t),z(t))
+    \longmapsto
+    (-x(t),-y(t),z(t))
+  \]
+  preserves solutions.
+
+  \item Show that the positive and negative $z$-axes are invariant.
+
+  \item If
+  \[
+    0<r<1,
+  \]
+  show that the origin is asymptotically stable and is a global attractor.
+
+  \item If
+  \[
+    r>1,
+  \]
+  show that the origin is unstable.
+
+  \item Show that every solution exists for all sufficiently large positive
+  time and that there is a compact positively invariant ellipsoid which every
+  solution eventually enters and never leaves.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For the first two assertions substitute directly.
+
+For $0<r<1$, use
+\[
+  V(x,y,z)
+  =
+  x^2+\sigma y^2+\sigma z^2.
+\]
+Then
+\[
+  \dot V
+  =
+  -2\sigma
+  \left(
+    x^2+y^2+bz^2-(1+r)xy
+  \right),
+\]
+and the quadratic form in $x,y$ is positive definite precisely when
+$r<1$.  Since $V$ is coercive, combine the strict Lyapunov theorem with the
+global invariance principle.
+
+For $r>1$, linearize at the origin:
+\[
+  A
+  =
+  \begin{pmatrix}
+    -\sigma & \sigma & 0\\
+    r & -1 & 0\\
+    0 & 0 & -b
+  \end{pmatrix}.
+\]
+Besides $-b$, the remaining eigenvalues satisfy
+\[
+  \lambda^2
+  +
+  (\sigma+1)\lambda
+  +
+  \sigma(1-r)
+  =
+  0.
+\]
+For $r>1$ their product is negative, so one eigenvalue is positive; apply the
+instability theorem from Section~\ref{sec:stability}.
+
+For the absorbing set, take
+\[
+  W(x,y,z)
+  =
+  rx^2
+  +
+  \sigma y^2
+  +
+  \sigma(z-2r)^2.
+\]
+A direct calculation gives
+\[
+  \dot W
+  =
+  -2\sigma
+  \left[
+    rx^2+y^2+b(z-r)^2-br^2
+  \right].
+\]
+Hence $\dot W$ is uniformly negative outside a sufficiently large ellipsoid.
+Choose a large sublevel
+\[
+  E=\{W\le K\}
+\]
+containing the region where $\dot W$ may fail to be negative.  Every
+trajectory must enter $E$ in finite forward time, and the boundary can be
+chosen so that the vector field points inward; therefore $E$ is positively
+invariant.
+\end{proofidea}

@@ -1,0 +1,49 @@
+% Standalone volumes use the collected edition's global contents.
+% Each project keeps its own copy so it can be compiled independently.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-volume-contents}[2026/12/28 Collected edition contents]
+\RequirePackage{titletoc}
+\RequirePackage{needspace}
+\newcommand{\BAVolumeTOCSpread}{1.13}
+\titlecontents{chapter}
+  [2.7em]
+  {\needspace{3\baselineskip}\addvspace{0.28em}\sffamily\bfseries\small\color{BAGlobalTOCInk}}
+  {\contentslabel[\color{BAGlobalTOCInk}\thecontentslabel]{2.7em}}
+  {\hspace*{-2.7em}}
+  {\hfill\bfseries\contentspage}
+\titlecontents{section}
+  [6.3em]
+  {\addvspace{0pt}\sffamily\small\color{BAGlobalTOCMuted}}
+  {\contentslabel[\color{BAGlobalTOCMuted}\thecontentslabel]{2.6em}}
+  {\hspace*{-2.6em}}
+  {\color{BAGlobalTOCMuted!55}\titlerule*[0.58pc]{.}%
+   \color{BAGlobalTOCMuted}\contentspage}
+
+\renewcommand{\tableofcontents}{%
+  \clearpage
+  \begingroup
+    \linespread{1.13}\selectfont
+    \colorlet{BAThemeDark}{BAGlobalTOCInk}%
+    \colorlet{BAThemeLine}{BAYouthBlue}%
+    \hypersetup{linktoc=all,linkcolor=BAGlobalTOCInk}%
+    \pagestyle{ba-global-toc}%
+    \if@twocolumn
+      \@restonecoltrue\onecolumn
+    \else
+      \@restonecolfalse
+    \fi
+    \pdfbookmark[0]{\contentsname}{course.contents}%
+    \chapter*{\contentsname
+      \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
+    \thispagestyle{ba-global-toc-first}%
+    \contentsmargin{2.8em}% stable right-aligned page-number column
+    \linespread{\BAVolumeTOCSpread}\selectfont
+    \@starttoc{toc}%
+    \if@restonecol\twocolumn\fi
+    \clearpage
+  \endgroup
+  \hypersetup{linkcolor=BAThemeSecondary}%
+  \pagestyle{ba-main}%
+}
+
+\endinput

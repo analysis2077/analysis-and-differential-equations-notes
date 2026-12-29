@@ -1,0 +1,10 @@
+# xdvipdfmx cannot infer the Unicode map of MSBM10 when wide hats and
+# strict subset signs occur together. Keep this map local to the course.
+use Config;
+$ENV{'CMAPFONTS'} = 'config/cmap' . $Config{path_sep} . ($ENV{'CMAPFONTS'} // '');
+
+# The full edition pools seven font subsets. Extra maps keep small primes
+# and integral signs searchable while preserving the stand-alone proofs.
+if (grep { /(?:^|[\\\/])Analysis-and-Differential-Equations(?:\.tex)?$/i } @ARGV) {
+    $ENV{'CMAPFONTS'} = 'config/cmap-book' . $Config{path_sep} . $ENV{'CMAPFONTS'};
+}

@@ -1,0 +1,4818 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch3.png},
+  student = {Seiya},
+  quote = {The Cauchy integral formula turns holomorphicity into analytic rigidity.},
+  mission = {Develop the fundamental consequences of the Cauchy integral formula: higher differentiability, power-series expansion, Cauchy estimates, Liouville's theorem, stability under compact convergence, and the rigidity of zeros.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter{Applications of the Cauchy Integral}
+\label{ch:applications-cauchy-integral}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+For nothing is hidden that will not be made manifest.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Seiya},
+  school = {Trinity},
+  role = {Analytic Rigidity Navigator},
+  focus = {Higher derivatives of holomorphic functions, complex power series, Taylor expansions, Cauchy estimates, Liouville's theorem, compact convergence, and the structure of zeros},
+  advice = {Use the Cauchy integral formula as a structural tool rather than merely an evaluation formula: differentiation, estimates, convergence, and uniqueness all emerge from the same integral representation.},
+  duty = {Transform the Cauchy theory of the preceding chapter into the analytic rigidity that distinguishes holomorphic functions from general smooth functions.},
+  image = {assets/character/Seiya.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {ANALYTIC RIGIDITY},
+  objective = {Derive the principal regularity, expansion, estimation, convergence, and uniqueness consequences of the Cauchy integral formula.},
+  prerequisites = {Complex line integrals, primitives, the Cauchy integral theorem and formula, holomorphic functions, uniform convergence, and elementary real power-series theory.},
+  route = {
+    \BACheckpoint{01}{Differentiate the Cauchy integral formula to prove that holomorphic functions possess derivatives of all orders, and establish Morera's theorem as a converse criterion for holomorphicity.}
+    \BACheckpoint{02}{Develop the convergence theory of complex power series, including radii of convergence, compact uniform convergence, and termwise differentiation.}
+    \BACheckpoint{03}{Prove that every holomorphic function is locally represented by its Taylor series and identify the analytic meaning of the radius of convergence.}
+    \BACheckpoint{04}{Derive the Cauchy estimates and use them to prove Liouville's theorem, polynomial-growth rigidity, and the Fundamental Theorem of Algebra.}
+    \BACheckpoint{05}{Establish the stability of holomorphicity and of all derivatives under uniform convergence on compact subsets.}
+    \BACheckpoint{06}{Analyze the local factorization and isolated nature of zeros, culminating in the identity theorem and its principal uniqueness consequences.}
+  },
+  output = {A complete first theory of analytic rigidity in which holomorphic functions become infinitely differentiable, locally analytic, quantitatively controlled by Cauchy estimates, stable under compact limits, and uniquely determined by remarkably small amounts of data.}
+}
+
+%========================================================
+% Chapter 3, Section 3.1
+% Differentiability Properties of Holomorphic Functions
+%========================================================
+
+\section{Differentiability Properties of Holomorphic Functions}
+\label{sec:differentiability-properties-holomorphic}
+
+\BALocalMission[SECTION MISSION]{
+Exploit the Cauchy integral formula to show that holomorphic functions possess
+derivatives of every order.  Isolate the mechanism of differentiation under the
+integral sign, study Cauchy-type integrals with continuous boundary data, and
+establish Morera's theorem as a converse criterion for holomorphicity.
+}
+
+The Cauchy integral formula is considerably more than a representation formula.
+Its kernel depends holomorphically on the interior variable, and this dependence
+may be differentiated repeatedly.  As a consequence, the apparently
+first-order condition of holomorphicity immediately forces smoothness of all
+orders.
+
+This phenomenon has no analogue for arbitrary smooth real functions: finite
+regularity does not improve itself.  In complex analysis the improvement is
+automatic and is entirely encoded in the Cauchy kernel.
+
+
+\begin{theorem}[Higher Derivatives from the Cauchy Integral Formula]
+\label{thm:higher-derivatives-cauchy}
+Let \(U\subset\mathbb{C}\) be open and let \(f\) be holomorphic on \(U\).
+Then
+\[
+  f\in C^\infty(U).
+\]
+More precisely, if
+\[
+  \overline{D(P,r)}\subset U
+\]
+and \(z\in D(P,r)\), then for every integer \(k\ge0\),
+\begin{equation}
+\label{eq:cauchy-higher-derivative-formula}
+  \boxed{
+  f^{(k)}(z)
+  =
+  \frac{k!}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f(\zeta)}
+       {(\zeta-z)^{k+1}}
+  \,d\zeta.
+  }
+\end{equation}
+For \(k=0\), this is the Cauchy integral formula.
+\end{theorem}
+
+\begin{proof}
+Fix \(z\in D(P,r)\), and set
+\[
+  d=r-|z-P|>0.
+\]
+For \(\zeta\in\partial D(P,r)\),
+\[
+  |\zeta-z|\ge d.
+\]
+If \(|h|<d/2\), then
+\[
+  |\zeta-z-h|
+  \ge
+  |\zeta-z|-|h|
+  \ge
+  \frac d2.
+\]
+
+By the Cauchy integral formula,
+\[
+  f(z+h)-f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  f(\zeta)
+  \left(
+    \frac{1}{\zeta-z-h}
+    -
+    \frac{1}{\zeta-z}
+  \right)
+  d\zeta.
+\]
+Hence
+\[
+  \frac{f(z+h)-f(z)}{h}
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f(\zeta)}
+       {(\zeta-z-h)(\zeta-z)}
+  \,d\zeta.
+\]
+
+The integrand converges uniformly on \(\partial D(P,r)\) as \(h\to0\).
+Indeed,
+\[
+\begin{aligned}
+&
+\left|
+\frac{1}
+     {(\zeta-z-h)(\zeta-z)}
+-
+\frac{1}
+     {(\zeta-z)^2}
+\right|
+\\
+&\qquad
+=
+\frac{|h|}
+     {|\zeta-z-h|\,|\zeta-z|^2}
+\le
+\frac{2|h|}{d^3}.
+\end{aligned}
+\]
+Since \(f\) is continuous on the compact circle \(\partial D(P,r)\), it is
+bounded there.  We may therefore pass the limit through the integral and obtain
+\[
+  f'(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f(\zeta)}
+       {(\zeta-z)^2}
+  \,d\zeta.
+\]
+
+The same argument applies to the right-hand side.  Differentiating the kernel
+once more gives
+\[
+  f''(z)
+  =
+  \frac{2!}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f(\zeta)}
+       {(\zeta-z)^3}
+  \,d\zeta.
+\]
+Inductively,
+\[
+  \frac{d^k}{dz^k}
+  \frac{1}{\zeta-z}
+  =
+  \frac{k!}{(\zeta-z)^{k+1}},
+\]
+and the same uniform-distance estimate justifies each differentiation under the
+integral sign.  Thus \cref{eq:cauchy-higher-derivative-formula} holds for every
+\(k\ge0\).
+
+Finally, for fixed \(k\), the right-hand side of
+\cref{eq:cauchy-higher-derivative-formula} depends continuously on \(z\) on
+every smaller closed disk contained in \(D(P,r)\).  Hence all derivatives are
+continuous.  Since every point of \(U\) lies in such a disk,
+\[
+  f\in C^\infty(U).
+\]
+\end{proof}
+
+
+\begin{remark}[Differentiation Under the Integral Sign]
+\label{rem:differentiation-under-cauchy-integral}
+The decisive point in the preceding proof is not the formal differentiation
+\[
+  \frac{d}{dz}\frac{1}{\zeta-z}
+  =
+  \frac{1}{(\zeta-z)^2},
+\]
+but the uniform control of the difference quotient on the contour.
+
+The positive separation
+\[
+  \operatorname{dist}
+  \bigl(
+    z,\partial D(P,r)
+  \bigr)>0
+\]
+prevents the kernel from becoming singular and permits the limit to pass
+through the integral.  This same mechanism will recur in parameter-dependent
+integrals and in the compact-convergence arguments later in the chapter.
+\end{remark}
+
+
+The theorem also yields a particularly useful closure property of the class of
+holomorphic functions.
+
+\begin{corollary}[Derivatives of Holomorphic Functions]
+\label{cor:derivative-holomorphic}
+If \(f\) is holomorphic on an open set \(U\), then \(f'\) is holomorphic on
+\(U\).  Consequently every derivative \(f^{(k)}\) is holomorphic.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:higher-derivatives-cauchy}, \(f\in C^\infty(U)\).  Since
+\(f\) is holomorphic,
+\[
+  \frac{\partial f}{\partial\overline z}=0.
+\]
+Also
+\[
+  f'
+  =
+  \frac{\partial f}{\partial z}.
+\]
+The mixed partial derivatives commute, so
+\[
+  \frac{\partial f'}{\partial\overline z}
+  =
+  \frac{\partial}{\partial\overline z}
+  \frac{\partial f}{\partial z}
+  =
+  \frac{\partial}{\partial z}
+  \frac{\partial f}{\partial\overline z}
+  =
+  0.
+\]
+Hence \(f'\) satisfies the Cauchy--Riemann equations and is holomorphic.
+Iteration gives the assertion for every \(f^{(k)}\).
+\end{proof}
+
+
+The proof of \cref{thm:higher-derivatives-cauchy} used only continuity of the
+numerator on the contour.  Holomorphicity of the boundary data itself was not
+required.
+
+\begin{theorem}[Holomorphicity of a Cauchy-Type Integral]
+\label{thm:cauchy-type-integral-holomorphic}
+Let
+\[
+  \varphi:\partial D(P,r)\longrightarrow\mathbb{C}
+\]
+be continuous.  Define
+\begin{equation}
+\label{eq:cauchy-transform-circle}
+  F(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\varphi(\zeta)}
+       {\zeta-z}
+  \,d\zeta,
+  \qquad
+  z\in D(P,r).
+\end{equation}
+Then \(F\) is holomorphic on \(D(P,r)\), and for every \(k\ge0\),
+\begin{equation}
+\label{eq:cauchy-transform-circle-derivatives}
+  F^{(k)}(z)
+  =
+  \frac{k!}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\varphi(\zeta)}
+       {(\zeta-z)^{k+1}}
+  \,d\zeta.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(z\in D(P,r)\).  The circle is positively separated from \(z\), and
+\(\varphi\) is bounded because it is continuous on a compact set.  The uniform
+difference-quotient estimate used in the proof of
+\cref{thm:higher-derivatives-cauchy} therefore applies verbatim with
+\(\varphi\) in place of \(f\).  Thus \(F'\) exists and is given by
+\[
+  F'(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\varphi(\zeta)}
+       {(\zeta-z)^2}
+  \,d\zeta.
+\]
+Iteration gives \cref{eq:cauchy-transform-circle-derivatives}.
+\end{proof}
+
+
+\begin{remark}[Boundary Data Need Not Be Reproduced]
+\label{rem:cauchy-transform-boundary-data}
+The Cauchy-type integral in
+\cref{eq:cauchy-transform-circle} always produces a holomorphic function in
+the disk, but arbitrary continuous boundary data need not be recovered as
+boundary values of that function.
+
+For example, on \(|\zeta|=1\), let
+\[
+  \varphi(\zeta)=\overline{\zeta}.
+\]
+Since
+\[
+  \overline{\zeta}=\frac1\zeta
+  \qquad
+  (|\zeta|=1),
+\]
+the corresponding Cauchy integral is identically zero in the unit disk.
+
+By contrast, if \(\varphi\) is the boundary restriction of a function
+holomorphic on a neighborhood of \(\overline{D(P,r)}\), then the Cauchy
+integral formula gives exactly that holomorphic function in the disk.
+\end{remark}
+
+
+The regularity gain supplied by the Cauchy formula also admits a converse of a
+different kind.  Vanishing contour integrals force holomorphicity even when
+holomorphicity is not assumed in advance.
+
+\begin{theorem}[Morera's Theorem]
+\label{thm:morera}
+Let \(U\subset\mathbb{C}\) be open and connected, and let
+\[
+  f:U\longrightarrow\mathbb{C}
+\]
+be continuous.  Suppose that
+\begin{equation}
+\label{eq:morera-closed-integrals}
+  \int_\gamma f(\zeta)\,d\zeta=0
+\end{equation}
+for every closed piecewise \(C^1\) curve \(\gamma\) in \(U\).
+Then \(f\) is holomorphic on \(U\).
+\end{theorem}
+
+\begin{proof}
+Fix \(P_0\in U\).  Since an open connected subset of \(\mathbb{C}\) is
+polygonally connected, for each \(Q\in U\) choose a piecewise \(C^1\) curve
+\(\gamma_Q\) joining \(P_0\) to \(Q\).  Define
+\[
+  F(Q)
+  =
+  \int_{\gamma_Q}f(\zeta)\,d\zeta.
+\]
+
+The definition is independent of the chosen path.  Indeed, if
+\(\gamma_1,\gamma_2\) both join \(P_0\) to \(Q\), then the curve obtained by
+following \(\gamma_1\) and then \(\gamma_2\) backwards is closed, so
+\[
+  \int_{\gamma_1}f(\zeta)\,d\zeta
+  -
+  \int_{\gamma_2}f(\zeta)\,d\zeta
+  =
+  0.
+\]
+
+Fix \(Q\in U\), and choose \(\rho>0\) such that
+\[
+  D(Q,\rho)\subset U.
+\]
+For \(|h|<\rho\), path independence allows us to append the straight segment
+from \(Q\) to \(Q+h\).  Hence
+\[
+  F(Q+h)-F(Q)
+  =
+  \int_{[Q,Q+h]}f(\zeta)\,d\zeta.
+\]
+Using the parametrization
+\[
+  \zeta(t)=Q+th,
+  \qquad
+  0\le t\le1,
+\]
+we obtain
+\[
+  F(Q+h)-F(Q)
+  =
+  h\int_0^1 f(Q+th)\,dt.
+\]
+Therefore
+\[
+  \frac{F(Q+h)-F(Q)}{h}
+  =
+  \int_0^1f(Q+th)\,dt.
+\]
+By continuity of \(f\),
+\[
+  \lim_{h\to0}
+  \frac{F(Q+h)-F(Q)}{h}
+  =
+  f(Q).
+\]
+Thus \(F\) is holomorphic and
+\[
+  F'=f.
+\]
+By \cref{cor:derivative-holomorphic}, the derivative of a holomorphic function
+is holomorphic.  Hence \(f\) is holomorphic on \(U\).
+\end{proof}
+
+
+The proof isolates the exact relation among closed integrals, path independence,
+and primitives:
+\[
+  \boxed{
+  \int_\gamma f\,dz=0
+  \text{ for all closed }\gamma
+  }
+  \quad\Longleftrightarrow\quad
+  \boxed{
+  \int_\gamma f\,dz
+  \text{ depends only on the endpoints}
+  }
+\]
+and, for continuous \(f\),
+\[
+  \Longrightarrow
+  \boxed{
+  f\text{ has a holomorphic primitive}.
+  }
+\]
+
+
+A useful weakening of Morera's hypothesis is obtained by localizing the
+argument.
+
+\begin{corollary}[Triangular Form of Morera's Theorem]
+\label{cor:morera-triangles}
+Let \(U\subset\mathbb{C}\) be open, and let \(f:U\to\mathbb{C}\) be continuous.
+Suppose that
+\[
+  \int_{\partial T}f(z)\,dz=0
+\]
+for every triangle \(T\) whose closure is contained in \(U\).
+Then \(f\) is holomorphic on \(U\).
+\end{corollary}
+
+\begin{proof}
+Holomorphicity is local, so fix \(P\in U\) and choose a disk
+\[
+  D(P,r)\subset U.
+\]
+For \(z\in D(P,r)\), define
+\[
+  F(z)
+  =
+  \int_{[P,z]}f(\zeta)\,d\zeta.
+\]
+If \(z,z+h\in D(P,r)\), the triangle with vertices
+\[
+  P,\quad z,\quad z+h
+\]
+lies in the disk.  The hypothesis therefore gives
+\[
+  F(z+h)-F(z)
+  =
+  \int_{[z,z+h]}f(\zeta)\,d\zeta.
+\]
+The argument in the proof of \cref{thm:morera} yields
+\[
+  F'(z)=f(z).
+\]
+Hence \(F\) is holomorphic, so \(f=F'\) is holomorphic on \(D(P,r)\).
+Since \(P\) was arbitrary, \(f\) is holomorphic on \(U\).
+\end{proof}
+
+
+\begin{exercise}[Cauchy Transforms off a Curve]
+\label{ex:cauchy-transform-off-curve}
+Let \(\gamma:[a,b]\to\mathbb{C}\) be a piecewise \(C^1\) curve and let
+\(\varphi\) be continuous on \(\gamma([a,b])\).  Define
+\[
+  F(z)
+  =
+  \int_\gamma
+  \frac{\varphi(\zeta)}
+       {\zeta-z}
+  \,d\zeta,
+  \qquad
+  z\notin\gamma([a,b]).
+\]
+Prove that \(F\) is holomorphic on
+\[
+  \mathbb{C}\setminus\gamma([a,b])
+\]
+and that
+\[
+  F^{(k)}(z)
+  =
+  k!
+  \int_\gamma
+  \frac{\varphi(\zeta)}
+       {(\zeta-z)^{k+1}}
+  \,d\zeta.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Fix \(z_0\notin\gamma([a,b])\).  Compactness gives
+\[
+  \delta
+  =
+  \operatorname{dist}
+  \bigl(
+    z_0,\gamma([a,b])
+  \bigr)>0.
+\]
+For \(z\) in a sufficiently small disk about \(z_0\), all denominators are
+uniformly bounded away from zero.  Repeat the uniform difference-quotient
+argument of \cref{thm:cauchy-type-integral-holomorphic}; the contour need not be
+a circle.
+\end{proofidea}
+
+
+\begin{exercise}[A Parameter-Dependent Entire Function]
+\label{ex:finite-interval-laplace-entire}
+Let \(a<b\), and let \(\varphi:[a,b]\to\mathbb{C}\) be continuous.  Define
+\[
+  F(z)
+  =
+  \int_a^b e^{-zt}\varphi(t)\,dt.
+\]
+Show that \(F\) is entire and that, for every \(k\ge0\),
+\[
+  F^{(k)}(z)
+  =
+  \int_a^b
+  (-t)^k e^{-zt}\varphi(t)\,dt.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+On a compact set \(K\subset\mathbb{C}\), the functions
+\[
+  (-t)^k e^{-zt}\varphi(t)
+\]
+are uniformly bounded for \(z\in K\) and \(t\in[a,b]\).  Use the difference
+quotient for \(e^{-zt}\), with the compact interval providing uniform control,
+to justify differentiation under the integral sign.  Iteration gives the stated
+formula.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 3, Section 3.2
+% Complex Power Series
+%========================================================
+
+\section{Complex Power Series}
+\label{sec:complex-power-series-ch3}
+
+\BALocalMission[SECTION MISSION]{
+Develop the convergence theory of complex power series.  Establish the disk
+structure of convergence, determine the radius from the coefficients, obtain
+uniform convergence on compact subdisks, and justify term-by-term
+differentiation and uniqueness of power-series representations.
+}
+
+For real functions, \(C^\infty\)-regularity alone says remarkably little about
+Taylor expansion.  A smooth function may have a Taylor series which converges
+but fails to represent the function, or which converges only at its center.
+
+The complex situation will be radically different.  The previous section has
+already shown that holomorphic functions are \(C^\infty\); the purpose of the
+present section is to establish the analytic properties of complex power series.
+The converse direction---that every holomorphic function actually equals its
+local power series---will be proved in the next section.
+
+
+\begin{example}[Smooth Does Not Imply Analytic in the Real Setting]
+\label{ex:real-smooth-not-analytic}
+Define
+\[
+  g(x)
+  =
+  \begin{cases}
+    e^{-1/x^2}, & x\neq0,\\[4pt]
+    0, & x=0.
+  \end{cases}
+\]
+Then
+\[
+  g\in C^\infty(\mathbb{R}),
+\]
+and
+\[
+  g^{(k)}(0)=0
+  \qquad
+  \text{for every }k\ge0.
+\]
+Hence the Taylor series of \(g\) at \(0\) is
+\[
+  0+0x+0x^2+\cdots,
+\]
+which converges everywhere to the zero function, although
+\[
+  g(x)>0
+  \qquad
+  (x\neq0).
+\]
+
+The basic estimate behind the smoothness at \(0\) is
+\[
+  |x|^{-m}e^{-1/x^2}\longrightarrow0
+  \qquad
+  (x\to0)
+\]
+for every \(m\ge0\).
+\end{example}
+
+
+We shall use only the minimal sequence theory needed below.  Since
+\(\mathbb{C}\cong\mathbb{R}^2\), completeness passes immediately from the real
+numbers to the complex numbers.
+
+\begin{lemma}[Cauchy Criterion in \(\mathbb{C}\)]
+\label{lem:complex-cauchy-criterion-ch3}
+A sequence \((a_n)\subset\mathbb{C}\) converges if and only if it is Cauchy;
+that is, if and only if for every \(\varepsilon>0\) there exists \(N\) such
+that
+\[
+  |a_j-a_k|<\varepsilon
+  \qquad
+  (j,k\ge N).
+\]
+\end{lemma}
+
+\begin{proof}
+Convergence implies the Cauchy property by the triangle inequality.
+
+Conversely, write
+\[
+  a_n=\alpha_n+i\beta_n.
+\]
+Then
+\[
+  |\alpha_j-\alpha_k|
+  \le
+  |a_j-a_k|,
+  \qquad
+  |\beta_j-\beta_k|
+  \le
+  |a_j-a_k|.
+\]
+Thus \((\alpha_n)\) and \((\beta_n)\) are Cauchy sequences in
+\(\mathbb{R}\).  By completeness,
+\[
+  \alpha_n\to\alpha,
+  \qquad
+  \beta_n\to\beta.
+\]
+Hence
+\[
+  a_n\to\alpha+i\beta.
+\]
+\end{proof}
+
+
+\begin{definition}[Complex Power Series]
+\label{def:complex-power-series-ch3}
+Let \(P\in\mathbb{C}\).  A \emph{complex power series centered at \(P\)} is a
+formal expression
+\begin{equation}
+\label{eq:complex-power-series-ch3}
+  \sum_{k=0}^{\infty}
+  a_k(z-P)^k,
+  \qquad
+  a_k\in\mathbb{C}.
+\end{equation}
+
+Its \(N\)-th partial sum is
+\[
+  S_N(z)
+  =
+  \sum_{k=0}^{N}
+  a_k(z-P)^k.
+\]
+The series is said to converge at \(z\) if the sequence
+\[
+  S_N(z)
+\]
+converges in \(\mathbb{C}\).
+\end{definition}
+
+At a fixed point \(z\), the series is simply a series of complex numbers.
+Thus the Cauchy criterion gives
+\[
+  \sum_{k=0}^{\infty}a_k(z-P)^k
+  \text{ converges}
+\]
+if and only if, for every \(\varepsilon>0\), the tails
+\[
+  \left|
+    \sum_{k=j}^{m}
+    a_k(z-P)^k
+  \right|
+\]
+are smaller than \(\varepsilon\) for all sufficiently large \(m\ge j\).
+
+In particular, convergence requires
+\[
+  a_k(z-P)^k\longrightarrow0.
+\]
+As usual, this necessary condition is not sufficient.
+
+
+The first genuinely special feature of power series is that convergence at one
+point controls convergence at every point closer to the center.
+
+\begin{lemma}[Abel's Lemma]
+\label{lem:abel-power-series}
+Suppose that
+\[
+  \sum_{k=0}^{\infty}a_k(z-P)^k
+\]
+converges at a point \(z=z_0\neq P\).  Then it converges absolutely at every
+\(w\) satisfying
+\[
+  |w-P|<|z_0-P|.
+\]
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+  r=|z_0-P|.
+\]
+Since
+\[
+  a_k(z_0-P)^k\longrightarrow0,
+\]
+the sequence of its terms is bounded.  Hence there exists \(M>0\) such that
+\[
+  |a_k(z_0-P)^k|
+  \le M
+  \qquad
+  \text{for all }k.
+\]
+Therefore
+\[
+  |a_k|
+  \le
+  Mr^{-k}.
+\]
+
+If \(|w-P|<r\), set
+\[
+  q=\frac{|w-P|}{r}<1.
+\]
+Then
+\[
+  |a_k(w-P)^k|
+  \le
+  Mq^k.
+\]
+Since
+\[
+  \sum_{k=0}^{\infty}Mq^k
+\]
+is a convergent geometric series,
+\[
+  \sum_{k=0}^{\infty}
+  |a_k(w-P)^k|
+  <\infty.
+\]
+\end{proof}
+
+
+Abel's lemma shows that the set of convergence is radially ordered about the
+center.
+
+\begin{definition}[Radius and Disk of Convergence]
+\label{def:radius-convergence-ch3}
+For the power series
+\[
+  \sum_{k=0}^{\infty}a_k(z-P)^k,
+\]
+define
+\begin{equation}
+\label{eq:radius-convergence-supremum}
+  R
+  =
+  \sup
+  \left\{
+    |z-P|:
+    \sum_{k=0}^{\infty}
+    a_k(z-P)^k
+    \text{ converges}
+  \right\}.
+\end{equation}
+The number
+\[
+  R\in[0,+\infty]
+\]
+is called the \emph{radius of convergence}, and
+\[
+  D(P,R)
+\]
+is called the \emph{disk of convergence}.  When \(R=+\infty\), we use the
+convention
+\[
+  D(P,\infty)=\mathbb{C}.
+\]
+\end{definition}
+
+
+\begin{lemma}[Disk Structure of Convergence]
+\label{lem:disk-structure-power-series}
+Let
+\[
+  \sum_{k=0}^{\infty}a_k(z-P)^k
+\]
+have radius of convergence \(R\).  Then
+
+\[
+  |z-P|<R
+  \quad\Longrightarrow\quad
+  \text{absolute convergence},
+\]
+while
+\[
+  |z-P|>R
+  \quad\Longrightarrow\quad
+  \text{divergence}.
+\]
+No conclusion is implied when
+\[
+  |z-P|=R.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(|z-P|<R\).  By the definition of the supremum, there exists a point
+\(w\) at which the series converges and such that
+\[
+  |z-P|<|w-P|<R.
+\]
+Abel's lemma then gives absolute convergence at \(z\).
+
+If \(|z-P|>R\) and the series converged at \(z\), then the defining supremum
+would satisfy
+\[
+  R\ge|z-P|,
+\]
+a contradiction.
+\end{proof}
+
+
+\begin{remark}[The Boundary Is a Separate Problem]
+\label{rem:boundary-power-series-ch3}
+The radius of convergence determines completely what happens strictly inside
+and strictly outside the circle
+\[
+  |z-P|=R,
+\]
+but says nothing by itself about the boundary.
+
+A power series may converge at every boundary point, at some boundary points
+but not others, or at no boundary point at all.  Boundary convergence must
+therefore be analyzed separately.
+\end{remark}
+
+
+The radius can be read directly from the coefficients.
+
+\begin{lemma}[Root Test and the Cauchy--Hadamard Formula]
+\label{lem:cauchy-hadamard-ch3}
+Let
+\[
+  \sum_{k=0}^{\infty}a_k(z-P)^k
+\]
+be a power series and set
+\[
+  \alpha
+  =
+  \limsup_{k\to\infty}|a_k|^{1/k}.
+\]
+Then its radius of convergence is
+\begin{equation}
+\label{eq:cauchy-hadamard-radius}
+  \boxed{
+  R=\frac1\alpha,
+  }
+\end{equation}
+with the conventions
+\[
+  \frac10=+\infty,
+  \qquad
+  \frac1{+\infty}=0.
+\]
+\end{lemma}
+
+\begin{proof}
+First assume
+\[
+  0<\alpha<+\infty.
+\]
+
+If
+\[
+  |z-P|<\frac1\alpha,
+\]
+choose \(q\) such that
+\[
+  \alpha|z-P|<q<1.
+\]
+By the definition of \(\limsup\), for all sufficiently large \(k\),
+\[
+  |a_k|^{1/k}|z-P|<q.
+\]
+Hence
+\[
+  |a_k(z-P)^k|
+  <
+  q^k
+\]
+for all sufficiently large \(k\).  Comparison with a geometric series gives
+absolute convergence.
+
+Now suppose
+\[
+  |z-P|>\frac1\alpha.
+\]
+Choose \(q\) with
+\[
+  1<q<\alpha|z-P|.
+\]
+By the definition of \(\limsup\), infinitely many \(k\) satisfy
+\[
+  |a_k|^{1/k}|z-P|>q.
+\]
+For those \(k\),
+\[
+  |a_k(z-P)^k|
+  >
+  q^k>1.
+\]
+Thus the terms fail to tend to zero, and the series diverges.  Therefore
+\[
+  R=\frac1\alpha.
+\]
+
+If \(\alpha=0\), fix any \(z\in\mathbb{C}\).  Given \(0<q<1\), for all
+sufficiently large \(k\),
+\[
+  |a_k|^{1/k}|z-P|<q.
+\]
+Thus
+\[
+  |a_k(z-P)^k|<q^k
+\]
+eventually, so the series converges absolutely for every \(z\).  Hence
+\[
+  R=+\infty.
+\]
+
+Finally, if \(\alpha=+\infty\) and \(z\neq P\), then infinitely many \(k\)
+satisfy
+\[
+  |a_k|^{1/k}|z-P|>1.
+\]
+Consequently
+\[
+  |a_k(z-P)^k|>1
+\]
+along an infinite subsequence, so the series diverges at every \(z\neq P\).
+Thus
+\[
+  R=0.
+\]
+\end{proof}
+
+
+Pointwise convergence is not sufficient for the limiting operations that will
+be needed later.  We therefore record the appropriate uniform notions.
+
+\begin{definition}[Uniform Convergence of a Series of Functions]
+\label{def:uniform-convergence-series-ch3}
+Let \(E\) be a set and let
+\[
+  \sum_{k=0}^{\infty}f_k(z)
+\]
+be a series of functions on \(E\), with partial sums
+\[
+  S_N(z)=\sum_{k=0}^{N}f_k(z).
+\]
+The series converges \emph{uniformly} to \(S\) on \(E\) if, for every
+\(\varepsilon>0\), there exists \(N_0\) such that
+\[
+  |S_N(z)-S(z)|<\varepsilon
+\]
+for every \(z\in E\) and every \(N\ge N_0\).
+
+The essential point is that \(N_0\) is independent of \(z\in E\).
+\end{definition}
+
+
+\begin{definition}[Uniform Cauchy Criterion]
+\label{def:uniform-cauchy-series-ch3}
+The series
+\[
+  \sum_{k=0}^{\infty}f_k(z)
+\]
+is said to be \emph{uniformly Cauchy} on \(E\) if, for every
+\(\varepsilon>0\), there exists \(N_0\) such that
+\[
+  \left|
+    \sum_{k=j}^{m}f_k(z)
+  \right|
+  <\varepsilon
+\]
+for all
+\[
+  m\ge j\ge N_0
+\]
+and all \(z\in E\).
+\end{definition}
+
+Since \(\mathbb{C}\) is complete, a uniformly Cauchy series of
+complex-valued functions converges uniformly.  In particular, the Weierstrass
+\(M\)-test applies without modification.
+
+
+\begin{proposition}[Uniform Convergence on Compact Subdisks]
+\label{prop:uniform-power-series-subdisks}
+Let
+\[
+  \sum_{k=0}^{\infty}a_k(z-P)^k
+\]
+have radius of convergence \(R\).  If
+\[
+  0<\rho<R,
+\]
+then
+\[
+  \sum_{k=0}^{\infty}|a_k(z-P)^k|
+\]
+converges uniformly for
+\[
+  |z-P|\le\rho.
+\]
+Consequently the original power series converges uniformly and absolutely on
+every closed disk
+\[
+  \overline{D(P,\rho)}
+  \subset D(P,R).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose \(s\) such that
+\[
+  \rho<s<R.
+\]
+By \cref{lem:disk-structure-power-series}, the power series converges at every
+point whose distance from \(P\) is \(s\); in particular, it converges at
+\[
+  z_s=P+s.
+\]
+Hence the sequence
+\[
+  a_k s^k
+\]
+is bounded.  Thus there exists \(M>0\) such that
+\[
+  |a_k|s^k\le M.
+\]
+If \(|z-P|\le\rho\), then
+\[
+  |a_k(z-P)^k|
+  \le
+  M\left(\frac{\rho}{s}\right)^k.
+\]
+Since
+\[
+  \frac{\rho}{s}<1,
+\]
+the Weierstrass \(M\)-test gives uniform absolute convergence on
+\(\overline{D(P,\rho)}\).
+\end{proof}
+
+
+Thus the convergence structure of a complex power series may be summarized as
+\[
+  \boxed{
+  \text{pointwise convergence at one radius}
+  \Longrightarrow
+  \text{absolute convergence at smaller radii}
+  }
+\]
+and, more strongly,
+\[
+  \boxed{
+  \text{inside the convergence disk}
+  \Longrightarrow
+  \text{uniform convergence on compact subdisks}.
+  }
+\]
+
+This compact-uniform form is the one that permits differentiation and
+integration to pass through the infinite sum.
+
+
+\begin{lemma}[Term-by-Term Differentiation of Power Series]
+\label{lem:termwise-differentiation-power-series-ch3}
+Suppose that
+\begin{equation}
+\label{eq:power-series-termwise-diff-start}
+  f(z)
+  =
+  \sum_{j=0}^{\infty}a_j(z-P)^j
+\end{equation}
+has radius of convergence \(R>0\).  Then \(f\) is holomorphic on \(D(P,R)\).
+Moreover, for every integer \(k\ge1\),
+\begin{equation}
+\label{eq:power-series-kth-derivative}
+  \boxed{
+  f^{(k)}(z)
+  =
+  \sum_{j=k}^{\infty}
+  j(j-1)\cdots(j-k+1)
+  a_j(z-P)^{j-k}.
+  }
+\end{equation}
+Each differentiated series has the same radius of convergence \(R\).
+Consequently
+\[
+  f\in C^\infty(D(P,R)).
+\]
+\end{lemma}
+
+\begin{proof}
+Translation reduces the proof to the case \(P=0\).  Fix
+\[
+  z\in D(0,R).
+\]
+We first prove the formula for the first derivative.
+
+For \(h\neq0\),
+\[
+\begin{aligned}
+\frac{f(z+h)-f(z)}{h}
+&=
+\sum_{j=1}^{\infty}
+a_j
+\frac{(z+h)^j-z^j}{h}.
+\end{aligned}
+\]
+For each \(j\ge1\),
+\[
+  (z+h)^j-z^j
+  =
+  h
+  \int_0^1
+  j(z+th)^{j-1}
+  \,dt,
+\]
+so
+\[
+  \left|
+  \frac{(z+h)^j-z^j}{h}
+  \right|
+  \le
+  j(|z|+|h|)^{j-1}.
+\]
+
+Choose
+\[
+  \delta
+  =
+  \frac{R-|z|}{2}
+\]
+when \(R<\infty\); if \(R=\infty\), choose any \(\delta>0\).  In either case
+choose a number \(\rho\) satisfying
+\[
+  |z|+\delta<\rho<R
+\]
+when \(R<\infty\), and simply
+\[
+  |z|+\delta<\rho
+\]
+when \(R=\infty\).
+For \(|h|<\delta\),
+\[
+  |z|+|h|<\rho,
+\]
+hence
+\[
+  \left|
+  a_j
+  \frac{(z+h)^j-z^j}{h}
+  \right|
+  \le
+  j|a_j|\rho^{j-1}.
+\]
+
+The numerical series
+\[
+  \sum_{j=1}^{\infty}
+  j|a_j|\rho^{j-1}
+\]
+converges.  Indeed, if
+\[
+  \alpha
+  =
+  \limsup_{j\to\infty}|a_j|^{1/j}
+  =
+  \frac1R,
+\]
+then, using
+\[
+  j^{1/j}\longrightarrow1,
+\]
+the root test gives
+\[
+  \limsup_{j\to\infty}
+  \left(
+    j|a_j|\rho^{j-1}
+  \right)^{1/j}
+  =
+  \frac{\rho}{R}
+  <1
+\]
+when \(R<\infty\), while the limit superior is \(0\) if \(R=\infty\).
+
+Thus the Weierstrass \(M\)-test gives uniform convergence of the
+difference-quotient series for \(|h|<\delta\).  We may interchange the limit
+and the sum:
+\[
+\begin{aligned}
+f'(z)
+&=
+\lim_{h\to0}
+\sum_{j=1}^{\infty}
+a_j
+\frac{(z+h)^j-z^j}{h}
+\\
+&=
+\sum_{j=1}^{\infty}
+a_j
+\lim_{h\to0}
+\frac{(z+h)^j-z^j}{h}
+\\
+&=
+\sum_{j=1}^{\infty}
+ja_jz^{j-1}.
+\end{aligned}
+\]
+Hence \(f\) is holomorphic on \(D(0,R)\).
+
+The differentiated series has the same radius of convergence.  Indeed,
+multiplication of \(a_j\) by \(j\) does not change the relevant root
+limsup because
+\[
+  j^{1/j}\to1.
+\]
+Applying the same argument repeatedly yields
+\[
+  f^{(k)}(z)
+  =
+  \sum_{j=k}^{\infty}
+  j(j-1)\cdots(j-k+1)a_jz^{j-k}.
+\]
+Translating back from \(0\) to \(P\) gives
+\cref{eq:power-series-kth-derivative}.
+\end{proof}
+
+
+An immediate consequence is that the coefficients of a convergent power series
+are completely determined by its sum.
+
+\begin{proposition}[Uniqueness of a Power-Series Representation]
+\label{prop:uniqueness-power-series-ch3}
+Suppose that
+\[
+  \sum_{j=0}^{\infty}a_j(z-P)^j
+  =
+  \sum_{j=0}^{\infty}b_j(z-P)^j
+\]
+throughout a disk \(D(P,R)\) with \(R>0\).  Then
+\[
+  a_j=b_j
+  \qquad
+  \text{for every }j\ge0.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(f\) denote the common sum.  By
+\cref{lem:termwise-differentiation-power-series-ch3},
+\[
+  f^{(k)}(P)=k!a_k.
+\]
+Applying the same formula to the second representation gives
+\[
+  f^{(k)}(P)=k!b_k.
+\]
+Therefore
+\[
+  a_k=b_k
+\]
+for every \(k\ge0\).
+\end{proof}
+
+
+\begin{observation}[Power Series as Local Analytic Data]
+\label{obs:power-series-local-analytic-data}
+Inside its disk of convergence, a power series is not merely a formal
+expression: it defines a holomorphic function, may be differentiated
+indefinitely, and its coefficients are recovered from the derivatives of its
+sum:
+\begin{equation}
+\label{eq:power-series-coefficients-jet}
+  \boxed{
+  a_k
+  =
+  \frac{f^{(k)}(P)}{k!}.
+  }
+\end{equation}
+
+Thus a convergent power series determines a complete local holomorphic object.
+The next section proves the converse statement: every holomorphic function is
+locally represented by precisely such a series.
+\end{observation}
+
+
+\begin{exercise}[Three Types of Boundary Behavior]
+\label{ex:power-series-boundary-behavior-three}
+Show that each of the following power series has radius of convergence \(1\),
+and determine its behavior on \(|z|=1\):
+\[
+  \sum_{n=0}^{\infty}z^n,
+  \qquad
+  \sum_{n=1}^{\infty}\frac{z^n}{n},
+  \qquad
+  \sum_{n=1}^{\infty}\frac{z^n}{n^2}.
+\]
+Use the examples to exhibit respectively a power series which
+
+\[
+\text{converges at no boundary point,}
+\]
+\[
+\text{converges at some but not all boundary points,}
+\]
+and
+\[
+\text{converges at every boundary point.}
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The Cauchy--Hadamard formula gives radius \(1\) in all three cases.  On
+\(|z|=1\), the first series fails the necessary condition that its terms tend
+to zero.  For the second, treat \(z=1\) separately and use the Dirichlet test
+or summation by parts when \(z\neq1\).  The third converges absolutely because
+\[
+  \sum_{n=1}^{\infty}\frac{|z|^n}{n^2}
+  =
+  \sum_{n=1}^{\infty}\frac1{n^2}.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[A Lacunary Power Series]
+\label{ex:lacunary-power-series-basic}
+Consider
+\[
+  F(z)
+  =
+  \sum_{k=0}^{\infty}z^{2^k}.
+\]
+Regard this as an ordinary power series
+\[
+  F(z)=\sum_{n=0}^{\infty}a_nz^n
+\]
+by setting
+\[
+  a_n
+  =
+  \begin{cases}
+    1, & n=2^k\text{ for some }k,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+Determine the radius of convergence and show that the series diverges at every
+point of the unit circle.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since infinitely many coefficients equal \(1\),
+\[
+  \limsup_{n\to\infty}|a_n|^{1/n}=1,
+\]
+so the radius is \(1\).  If \(|z|=1\), then
+\[
+  |z^{2^k}|=1
+\]
+for every \(k\); hence the terms do not tend to zero and the series cannot
+converge.
+\end{proofidea}
+
+%========================================================
+% Chapter 3, Section 3.3
+% The Power Series Expansion for a Holomorphic Function
+%========================================================
+
+\section{The Power Series Expansion for a Holomorphic Function}
+\label{sec:power-series-expansion-holomorphic}
+
+\BALocalMission[SECTION MISSION]{
+Prove that holomorphic functions are locally represented exactly by their
+Taylor series.  Derive the expansion directly from the Cauchy integral formula,
+justify the interchange of summation and integration, and relate the radius of
+the resulting series to the geometry of the domain of holomorphicity.
+}
+
+We now reach one of the fundamental rigidity statements of one-variable
+complex analysis.  In real analysis, infinite differentiability does not imply
+local representability by a Taylor series.  For holomorphic functions the
+situation is completely different: the Cauchy integral formula forces the
+Taylor series to converge to the function itself.
+
+There is an unavoidable local aspect to the statement.  A holomorphic
+function may be defined on an arbitrary open set, whereas a power series
+centered at a point naturally converges on a disk.  Thus a single Taylor
+series need not represent the function on its entire domain.
+
+
+\begin{theorem}[Power Series Expansion of a Holomorphic Function]
+\label{thm:holomorphic-taylor-expansion}
+Let \(U\subset\mathbb{C}\) be open, let \(f\) be holomorphic on \(U\), and let
+\(P\in U\).  Suppose that
+\[
+  \overline{D(P,r)}\subset U.
+\]
+Then the Taylor series
+\begin{equation}
+\label{eq:holomorphic-taylor-series}
+  \boxed{
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(P)}{k!}(z-P)^k
+  }
+\end{equation}
+has radius of convergence at least \(r\), and
+\begin{equation}
+\label{eq:holomorphic-equals-taylor}
+  \boxed{
+  f(z)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(P)}{k!}(z-P)^k,
+  \qquad
+  z\in D(P,r).
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix
+\[
+  z\in D(P,r).
+\]
+Choose \(\rho\) such that
+\[
+  |z-P|<\rho<r.
+\]
+Then
+\[
+  \overline{D(P,\rho)}\subset U,
+\]
+and the Cauchy integral formula gives
+\begin{equation}
+\label{eq:taylor-cauchy-start}
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=\rho}
+  \frac{f(\zeta)}
+       {\zeta-z}
+  \,d\zeta.
+\end{equation}
+
+For \(|\zeta-P|=\rho\),
+\[
+  \frac{1}{\zeta-z}
+  =
+  \frac{1}{\zeta-P}
+  \frac{1}
+       {1-\dfrac{z-P}{\zeta-P}}.
+\]
+Since
+\[
+  \left|
+    \frac{z-P}{\zeta-P}
+  \right|
+  =
+  \frac{|z-P|}{\rho}
+  <1,
+\]
+the geometric series yields
+\begin{equation}
+\label{eq:cauchy-kernel-geometric-expansion}
+  \frac{1}{\zeta-z}
+  =
+  \sum_{k=0}^{\infty}
+  \frac{(z-P)^k}
+       {(\zeta-P)^{k+1}}.
+\end{equation}
+
+The convergence in \cref{eq:cauchy-kernel-geometric-expansion} is uniform
+for \(|\zeta-P|=\rho\).  Indeed, if
+\[
+  q=\frac{|z-P|}{\rho}<1,
+\]
+then
+\[
+  \left|
+    \frac{(z-P)^k}
+         {(\zeta-P)^{k+1}}
+  \right|
+  =
+  \frac{1}{\rho}q^k.
+\]
+Thus the Weierstrass \(M\)-test applies on the contour.
+
+Since \(f\) is continuous and therefore bounded on the circle, multiplication
+by \(f(\zeta)\) preserves uniform convergence.  Consequently we may substitute
+the expansion into \cref{eq:taylor-cauchy-start} and interchange summation
+with integration:
+\begin{align*}
+  f(z)
+  &=
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=\rho}
+  f(\zeta)
+  \sum_{k=0}^{\infty}
+  \frac{(z-P)^k}
+       {(\zeta-P)^{k+1}}
+  \,d\zeta
+  \\[4pt]
+  &=
+  \sum_{k=0}^{\infty}
+  (z-P)^k
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=\rho}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{k+1}}
+  \,d\zeta.
+\end{align*}
+
+By the Cauchy formula for higher derivatives,
+\[
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=\rho}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{k+1}}
+  \,d\zeta
+  =
+  \frac{f^{(k)}(P)}{k!}.
+\]
+Therefore
+\[
+  f(z)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(P)}{k!}(z-P)^k.
+\]
+
+Since \(z\) was arbitrary in \(D(P,r)\), the Taylor series converges
+throughout this disk.  Hence its radius of convergence is at least \(r\).
+\end{proof}
+
+
+\begin{observation}[Holomorphicity Is Equivalent to Local Analyticity]
+\label{obs:holomorphic-local-analytic-equivalence}
+Combining \cref{thm:holomorphic-taylor-expansion} with
+\cref{lem:termwise-differentiation-power-series-ch3}, we obtain the fundamental
+local equivalence
+\[
+  \boxed{
+  f\text{ is holomorphic}
+  \quad\Longleftrightarrow\quad
+  f\text{ is locally representable by a convergent power series}.
+  }
+\]
+
+Thus, in one complex variable, the terms \emph{holomorphic} and
+\emph{complex analytic} describe the same class of functions.
+
+Moreover, the local coefficients are forced:
+\[
+  a_k
+  =
+  \frac{f^{(k)}(P)}{k!}.
+\]
+There is no freedom once the function and the expansion center are fixed.
+\end{observation}
+
+
+The theorem also gives a geometric lower bound for the radius of a Taylor
+expansion.  Let
+\[
+  d(P,\mathbb{C}\setminus U)
+  =
+  \inf
+  \{
+    |P-w|:w\in\mathbb{C}\setminus U
+  \}.
+\]
+If \(U\neq\mathbb{C}\), then every disk
+\[
+  \overline{D(P,\rho)},
+  \qquad
+  0<\rho<d(P,\mathbb{C}\setminus U),
+\]
+lies in \(U\).  Hence the Taylor series of \(f\) at \(P\) has radius at least
+\[
+  d(P,\mathbb{C}\setminus U).
+\]
+When \(U=\mathbb{C}\), the same argument shows that the Taylor radius is
+infinite.
+
+\begin{remark}[Domain Boundary Versus Analytic Obstruction]
+\label{rem:taylor-radius-domain-obstruction}
+The distance from \(P\) to \(\mathbb{C}\setminus U\) is only a guaranteed
+lower bound when \(U\) is merely the domain on which the function has
+currently been given.
+
+The Taylor series may converge farther if \(f\) admits a holomorphic extension
+across part of \(\partial U\).  What ultimately limits a Taylor series is not
+an arbitrarily chosen domain boundary, but an obstruction to holomorphic
+continuation of the represented function.
+\end{remark}
+
+
+\begin{example}[The Expansion Center Changes the Radius]
+\label{ex:taylor-radius-center-one-over-z-plus-2i}
+Consider
+\[
+  f(z)=\frac{1}{z+2i}.
+\]
+
+About \(P=0\),
+\[
+  f(z)
+  =
+  \frac{1}{2i}
+  \frac{1}{1+z/(2i)}
+  =
+  \sum_{k=0}^{\infty}
+  \frac{(-1)^k}{(2i)^{k+1}}z^k.
+\]
+The nearest point at which \(f\) fails to be holomorphic is
+\[
+  -2i,
+\]
+whose distance from \(0\) is \(2\).  Thus the radius is exactly
+\[
+  R_0=2.
+\]
+
+Now expand about \(P=1\).  Since
+\[
+  z+2i
+  =
+  (1+2i)+(z-1),
+\]
+we obtain
+\[
+  f(z)
+  =
+  \frac{1}{1+2i}
+  \frac{1}
+       {1+\dfrac{z-1}{1+2i}}
+  =
+  \sum_{k=0}^{\infty}
+  \frac{(-1)^k}
+       {(1+2i)^{k+1}}
+  (z-1)^k.
+\]
+The distance from \(1\) to the same obstruction \(-2i\) is
+\[
+  |1+2i|=\sqrt5.
+\]
+Hence this Taylor series has radius
+\[
+  R_1=\sqrt5.
+\]
+
+Thus the represented function is the same, but changing the expansion center
+changes the geometry of the convergence disk.
+\end{example}
+
+
+For familiar elementary functions, the theorem recovers the standard
+expansions without further theory.  In particular,
+\[
+  \sin z
+  =
+  \sum_{j=0}^{\infty}
+  (-1)^j
+  \frac{z^{2j+1}}{(2j+1)!},
+  \qquad
+  \cos z
+  =
+  \sum_{j=0}^{\infty}
+  (-1)^j
+  \frac{z^{2j}}{(2j)!},
+\]
+and both series have infinite radius of convergence.
+
+The point here is not the computation of these familiar series, but the
+structural fact that they are consequences of holomorphicity rather than
+independent formal identities.
+
+
+\begin{exercise}[Taylor Expansion by Two Methods]
+\label{ex:taylor-two-methods-ch3}
+Determine the Taylor expansions and their disks of convergence for
+\[
+  f(z)=\frac{1}{1+2z}
+  \quad\text{about }P=0,
+\]
+and
+\[
+  g(z)=\frac1z
+  \quad\text{about }P=2-i.
+\]
+For each function, obtain the expansion in two ways:
+
+\begin{enumerate}
+  \item from the coefficient formula
+  \[
+    a_k=\frac{f^{(k)}(P)}{k!};
+  \]
+  \item by rewriting the function so that a geometric series may be used.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For the first function,
+\[
+  \frac{1}{1+2z}
+  =
+  \sum_{k=0}^{\infty}(-2)^kz^k,
+  \qquad
+  |z|<\frac12.
+\]
+The same coefficients follow from repeated differentiation at \(0\).
+
+For the second, write
+\[
+  z=(2-i)+(z-(2-i))
+\]
+and factor out \(2-i\).  The geometric parameter is
+\[
+  \frac{z-(2-i)}{2-i}.
+\]
+Hence the radius is
+\[
+  |2-i|=\sqrt5,
+\]
+which is exactly the distance from the center to the singularity at \(0\).
+\end{proofidea}
+
+
+\begin{exercise}[Holomorphic Functions Are Real Analytic]
+\label{ex:holomorphic-implies-real-analytic-two-variables}
+Formulate the notion of a real analytic function of two real variables.
+Then prove that if
+\[
+  f:U\subset\mathbb{C}\longrightarrow\mathbb{C}
+\]
+is holomorphic, then, under the identification
+\[
+  z=x+iy,
+\]
+the function \(f(x,y)\) is real analytic in the two real variables \(x\) and
+\(y\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Fix
+\[
+  P=x_0+iy_0.
+\]
+On a sufficiently small disk,
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  a_n(z-P)^n.
+\]
+Substitute
+\[
+  z-P
+  =
+  (x-x_0)+i(y-y_0)
+\]
+and expand each power by the binomial theorem.  Absolute convergence on a
+smaller disk justifies regrouping the resulting double series.  This gives
+locally convergent real power-series expansions for the real and imaginary
+parts of \(f\).
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 3, Section 3.4
+% The Cauchy Estimates and Liouville's Theorem
+%========================================================
+
+\section{The Cauchy Estimates and Liouville's Theorem}
+\label{sec:cauchy-estimates-liouville}
+
+\BALocalMission[SECTION MISSION]{
+Convert the Cauchy integral formula into quantitative derivative bounds and
+use those bounds to derive global rigidity theorems for entire functions.
+Establish Liouville's theorem, characterize entire functions of polynomial
+growth, and derive the Fundamental Theorem of Algebra and polynomial
+factorization.
+}
+
+The Cauchy formula does more than recover derivatives: it controls them
+quantitatively from values of the function itself.  This phenomenon is one
+of the sharpest contrasts between real and complex analysis.
+
+For example, the real functions
+\[
+  u_n(x)=\sin(nx)
+\]
+satisfy
+\[
+  |u_n(x)|\le1
+\]
+on \(\mathbb{R}\), while
+\[
+  u_n'(0)=n.
+\]
+Thus boundedness of real functions does not control their derivatives.
+For holomorphic functions, interior derivative bounds follow automatically
+once the function is bounded on a surrounding circle.
+
+
+\begin{theorem}[Cauchy Estimates]
+\label{thm:cauchy-estimates-ch3}
+Let \(U\subset\mathbb{C}\) be open, let \(f\) be holomorphic on \(U\), and
+suppose that
+\[
+  \overline{D(P,r)}\subset U.
+\]
+Set
+\[
+  M
+  =
+  \sup_{z\in\overline{D(P,r)}}|f(z)|.
+\]
+Then for every integer \(k\ge1\),
+\begin{equation}
+\label{eq:cauchy-estimates-ch3}
+  \boxed{
+  |f^{(k)}(P)|
+  \le
+  \frac{M\,k!}{r^k}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The Cauchy formula for higher derivatives gives
+\[
+  f^{(k)}(P)
+  =
+  \frac{k!}{2\pi i}
+  \int_{|\zeta-P|=r}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{k+1}}
+  \,d\zeta.
+\]
+Hence, by the \(ML\)-estimate,
+\begin{align*}
+  |f^{(k)}(P)|
+  &\le
+  \frac{k!}{2\pi}
+  (2\pi r)
+  \frac{M}{r^{k+1}}
+  \\[4pt]
+  &=
+  \frac{M\,k!}{r^k}.
+\end{align*}
+\end{proof}
+
+
+The same estimate gives another proof of the lower bound for the Taylor
+radius.  Indeed,
+\[
+  \left|
+    \frac{f^{(k)}(P)}{k!}
+  \right|
+  \le
+  \frac{M}{r^k},
+\]
+and therefore
+\[
+  \limsup_{k\to\infty}
+  \left|
+    \frac{f^{(k)}(P)}{k!}
+  \right|^{1/k}
+  \le
+  \frac1r.
+\]
+By the Cauchy--Hadamard formula, the Taylor series at \(P\) has radius at
+least \(r\).  Allowing \(r\) to approach the distance from \(P\) to the
+complement of the domain recovers the geometric conclusion of the preceding
+section.
+
+
+\begin{lemma}[Vanishing Derivative Implies Constancy]
+\label{lem:zero-derivative-constant-ch3}
+Let \(U\subset\mathbb{C}\) be open and connected, and let \(f\) be holomorphic
+on \(U\).  If
+\[
+  f'(z)=0
+  \qquad
+  \text{for every }z\in U,
+\]
+then \(f\) is constant on \(U\).
+\end{lemma}
+
+\begin{proof}
+Since \(f\) is holomorphic,
+\[
+  \frac{\partial f}{\partial\overline z}=0.
+\]
+By hypothesis,
+\[
+  \frac{\partial f}{\partial z}=f'=0.
+\]
+Using
+\[
+  \frac{\partial f}{\partial x}
+  =
+  \frac{\partial f}{\partial z}
+  +
+  \frac{\partial f}{\partial\overline z},
+\]
+and
+\[
+  \frac{\partial f}{\partial y}
+  =
+  i
+  \left(
+    \frac{\partial f}{\partial z}
+    -
+    \frac{\partial f}{\partial\overline z}
+  \right),
+\]
+we obtain
+\[
+  f_x=f_y=0.
+\]
+Thus \(f\) is locally constant.  Since \(U\) is connected, it is constant on
+all of \(U\).
+\end{proof}
+
+
+\begin{definition}[Entire Function]
+\label{def:entire-function-ch3}
+A function
+\[
+  f:\mathbb{C}\longrightarrow\mathbb{C}
+\]
+is called \emph{entire} if it is holomorphic on all of \(\mathbb{C}\).
+\end{definition}
+
+Polynomials, the exponential function, and the complex sine and cosine are
+entire.  By contrast,
+\[
+  z\longmapsto\frac1z
+\]
+is not entire because it is not defined at the origin.
+
+
+\begin{theorem}[Liouville's Theorem]
+\label{thm:liouville-ch3}
+Every bounded entire function is constant.
+\end{theorem}
+
+\begin{proof}
+Let \(f\) be entire and suppose that
+\[
+  |f(z)|\le M
+  \qquad
+  \text{for all }z\in\mathbb{C}.
+\]
+Fix \(P\in\mathbb{C}\).  Since \(f\) is entire, for every \(r>0\) the closed
+disk
+\[
+  \overline{D(P,r)}
+\]
+lies in the domain of \(f\).  Applying the Cauchy estimate with \(k=1\),
+\[
+  |f'(P)|
+  \le
+  \frac{M}{r}.
+\]
+This holds for every \(r>0\).  Letting
+\[
+  r\to\infty
+\]
+gives
+\[
+  f'(P)=0.
+\]
+Since \(P\) was arbitrary,
+\[
+  f'\equiv0
+\]
+on \(\mathbb{C}\).  By
+\cref{lem:zero-derivative-constant-ch3}, \(f\) is constant.
+\end{proof}
+
+
+\begin{remark}[Global Room Creates Rigidity]
+\label{rem:liouville-global-room}
+The mechanism of Liouville's theorem is worth isolating.  Cauchy's estimate
+has the scale
+\[
+  |f^{(k)}(P)|
+  \le
+  \frac{M\,k!}{r^k}.
+\]
+For an entire function there is no upper restriction on \(r\).  If the same
+bound \(M\) works on arbitrarily large circles, every positive-order derivative
+is forced to vanish.
+
+Thus the rigidity comes from combining a \emph{local} integral estimate with
+\emph{global} control of the function.
+\end{remark}
+
+
+Liouville's theorem is the zeroth-order case of a more general principle:
+an entire function cannot grow no faster than a polynomial unless it actually
+is a polynomial.
+
+\begin{theorem}[Polynomial Growth Forces Polynomiality]
+\label{thm:polynomial-growth-entire}
+Let \(f\) be entire.  Suppose that there exist a constant \(C>0\) and a
+positive integer \(m\) such that
+\begin{equation}
+\label{eq:polynomial-growth-bound}
+  |f(z)|
+  \le
+  C|z|^m
+  \qquad
+  (|z|>1).
+\end{equation}
+Then \(f\) is a polynomial of degree at most \(m\).
+\end{theorem}
+
+\begin{proof}
+Let \(n>m\).  For every \(R>1\),
+\[
+  \max_{|z|=R}|f(z)|
+  \le
+  CR^m.
+\]
+The Cauchy estimate at the origin gives
+\[
+  |f^{(n)}(0)|
+  \le
+  \frac{n!}{R^n}
+  \max_{|z|=R}|f(z)|
+  \le
+  Cn!R^{m-n}.
+\]
+Since
+\[
+  m-n<0,
+\]
+letting \(R\to\infty\) yields
+\[
+  f^{(n)}(0)=0.
+\]
+Thus
+\[
+  f^{(n)}(0)=0
+  \qquad
+  \text{for every }n>m.
+\]
+
+Because \(f\) is entire, its Taylor series at the origin converges on all of
+\(\mathbb{C}\).  Therefore
+\[
+  f(z)
+  =
+  \sum_{n=0}^{m}
+  \frac{f^{(n)}(0)}{n!}z^n,
+\]
+so \(f\) is a polynomial of degree at most \(m\).
+\end{proof}
+
+
+One of the classical triumphs of Liouville's theorem is that it turns a
+global analytic rigidity statement into an algebraic existence theorem.
+
+\begin{theorem}[Fundamental Theorem of Algebra]
+\label{thm:fundamental-theorem-algebra-ch3}
+Every nonconstant complex polynomial has a zero in \(\mathbb{C}\).
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  p(z)
+  =
+  a_nz^n+a_{n-1}z^{n-1}+\cdots+a_0,
+  \qquad
+  a_n\neq0,
+  \quad
+  n\ge1.
+\]
+Suppose, toward a contradiction, that
+\[
+  p(z)\neq0
+  \qquad
+  \text{for every }z\in\mathbb{C}.
+\]
+Then
+\[
+  g(z)=\frac1{p(z)}
+\]
+is entire.
+
+Since
+\[
+  p(z)
+  =
+  a_nz^n
+  \left(
+    1+
+    \frac{a_{n-1}}{a_n}\frac1z
+    +\cdots+
+    \frac{a_0}{a_n}\frac1{z^n}
+  \right),
+\]
+we have
+\[
+  |p(z)|\longrightarrow\infty
+  \qquad
+  (|z|\to\infty).
+\]
+Hence
+\[
+  g(z)\longrightarrow0
+  \qquad
+  (|z|\to\infty).
+\]
+In particular, \(g\) is bounded outside some sufficiently large disk.
+
+On the corresponding closed disk, \(g\) is continuous and therefore bounded.
+Thus \(g\) is bounded on all of \(\mathbb{C}\).
+
+Liouville's theorem implies that \(g\) is constant.  Hence \(p=1/g\) is
+constant, contradicting the assumption that \(p\) is nonconstant.  Therefore
+\(p\) has at least one zero.
+\end{proof}
+
+
+\begin{corollary}[Factorization of Complex Polynomials]
+\label{cor:complex-polynomial-linear-factorization}
+Let \(p\) be a polynomial of degree \(n\ge1\).  Then there exist
+\[
+  a_1,\ldots,a_n\in\mathbb{C}
+\]
+and a nonzero constant \(C\) such that
+\begin{equation}
+\label{eq:complex-polynomial-factorization}
+  \boxed{
+  p(z)
+  =
+  C
+  \prod_{j=1}^{n}(z-a_j).
+  }
+\end{equation}
+The numbers \(a_j\) need not be distinct; repeated values record
+multiplicity.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:fundamental-theorem-algebra-ch3}, \(p\) has a zero \(a_1\).
+Polynomial division gives
+\[
+  p(z)
+  =
+  (z-a_1)p_1(z),
+\]
+where \(p_1\) has degree \(n-1\).
+
+If \(n-1>0\), apply the Fundamental Theorem of Algebra to \(p_1\).
+Continuing inductively gives
+\[
+  p(z)
+  =
+  (z-a_1)\cdots(z-a_n)C,
+\]
+where \(C\neq0\) is constant.
+\end{proof}
+
+
+The chain established in this section may be summarized as
+\[
+  \boxed{\text{Cauchy integral formula}}
+  \Longrightarrow
+  \boxed{\text{Cauchy estimates}}
+  \Longrightarrow
+  \boxed{\text{Liouville rigidity}}
+\]
+and then
+\[
+  \boxed{\text{global growth control}}
+  \Longrightarrow
+  \boxed{\text{polynomial structure}}
+  \Longrightarrow
+  \boxed{\text{algebraic factorization}}.
+\]
+The same philosophy---local analytic estimates producing strong global
+consequences---will recur throughout the remainder of the subject.
+
+
+\begin{exercise}[Cauchy Estimate from the Distance to the Boundary]
+\label{ex:cauchy-estimate-distance-boundary}
+Let \(U\subset\mathbb{C}\) be open and let
+\[
+  f:U\longrightarrow\mathbb{C}
+\]
+be holomorphic and bounded.  Fix \(P\in U\), and let
+\[
+  d
+  =
+  \operatorname{dist}
+  \bigl(
+    P,\mathbb{C}\setminus U
+  \bigr).
+\]
+Assuming \(d<\infty\), prove that for every \(k\ge1\),
+\[
+  \boxed{
+  |f^{(k)}(P)|
+  \le
+  \frac{k!}{d^k}
+  \sup_{z\in U}|f(z)|.
+  }
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For every
+\[
+  0<r<d,
+\]
+the closed disk \(\overline{D(P,r)}\) lies in \(U\).  Apply the Cauchy
+estimate on this disk:
+\[
+  |f^{(k)}(P)|
+  \le
+  \frac{k!}{r^k}
+  \sup_U|f|.
+\]
+Then let
+\[
+  r\uparrow d.
+\]
+The case \(d=\infty\) is precisely the mechanism behind Liouville's theorem.
+\end{proofidea}
+
+
+\begin{exercise}[A Concrete Third-Derivative Estimate]
+\label{ex:cauchy-third-derivative-unit-disk}
+Let
+\[
+  f:D(0,1)\longrightarrow\mathbb{C}
+\]
+be holomorphic and suppose that
+\[
+  |f(z)|\le2
+  \qquad
+  (z\in D(0,1)).
+\]
+Derive an explicit upper bound for
+\[
+  \left|f^{(3)}\!\left(\frac13\right)\right|.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The distance from \(1/3\) to the unit circle is
+\[
+  \frac23.
+\]
+For every \(0<r<2/3\), the Cauchy estimate gives
+\[
+  \left|f^{(3)}\!\left(\frac13\right)\right|
+  \le
+  \frac{2\cdot3!}{r^3}.
+\]
+Let \(r\uparrow2/3\).  The resulting bound is
+\[
+  \left|f^{(3)}\!\left(\frac13\right)\right|
+  \le
+  \frac{81}{2}.
+\]
+\end{proofidea}
+
+%========================================================
+% Chapter 3, Section 3.5
+% Uniform Limits of Holomorphic Functions
+%========================================================
+
+\section{Uniform Limits of Holomorphic Functions}
+\label{sec:uniform-limits-holomorphic}
+
+\BALocalMission[SECTION MISSION]{
+Identify the natural convergence topology for holomorphic functions and prove
+that holomorphicity is stable under uniform convergence on compact subsets.
+Show moreover that every derivative converges in the same sense, thereby
+establishing the basic compact-convergence mechanism that will later underlie
+normal-family theory.
+}
+
+A remarkable feature of holomorphic functions is that their analytic structure
+survives limits under a very weak form of uniform convergence.  Uniform
+convergence on the whole domain is unnecessary; it is enough to have uniform
+convergence on each compact subset.
+
+This is the natural mode of convergence in complex function theory.
+
+\begin{definition}[Uniform Convergence on Compact Subsets]
+\label{def:compact-uniform-convergence}
+Let \(U\subset\mathbb{C}\) be open, and let
+\[
+  f_n,f:U\longrightarrow\mathbb{C}.
+\]
+We say that \(f_n\) converges \emph{uniformly on compact subsets of \(U\)}
+to \(f\) if, for every compact set \(K\subset U\),
+\[
+  \sup_{z\in K}|f_n(z)-f(z)|
+  \longrightarrow0.
+\]
+We shall write
+\[
+  f_n\longrightarrow f
+  \qquad
+  \text{uniformly on compact subsets of }U.
+\]
+
+This mode of convergence is also called \emph{locally uniform convergence}
+or \emph{compact convergence}.
+\end{definition}
+
+
+\begin{theorem}[Uniform Limits of Holomorphic Functions]
+\label{thm:compact-limit-holomorphic}
+Let \(U\subset\mathbb{C}\) be open, and let
+\[
+  f_n:U\longrightarrow\mathbb{C},
+  \qquad
+  n=1,2,\ldots,
+\]
+be holomorphic.  Suppose that
+\[
+  f_n\longrightarrow f
+\]
+uniformly on every compact subset of \(U\).  Then \(f\) is holomorphic on
+\(U\).
+\end{theorem}
+
+\begin{proof}
+Fix \(P\in U\).  Choose \(r>0\) so that
+\[
+  \overline{D(P,r)}\subset U.
+\]
+For every
+\[
+  z\in D(P,r),
+\]
+the Cauchy integral formula gives
+\[
+  f_n(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=r}
+  \frac{f_n(\zeta)}
+       {\zeta-z}
+  \,d\zeta.
+\]
+
+Since the circle
+\[
+  \Gamma=\{\zeta:|\zeta-P|=r\}
+\]
+is compact, the convergence
+\[
+  f_n\to f
+\]
+is uniform on \(\Gamma\).  For fixed \(z\in D(P,r)\),
+\[
+  |\zeta-z|
+  \ge
+  r-|z-P|
+  >0
+\]
+for every \(\zeta\in\Gamma\).  Hence
+\begin{align*}
+&
+\left|
+\frac{1}{2\pi i}
+\int_{\Gamma}
+\frac{f_n(\zeta)-f(\zeta)}
+     {\zeta-z}
+\,d\zeta
+\right|
+\\[4pt]
+&\qquad\le
+\frac{1}{2\pi}
+(2\pi r)
+\frac{1}{r-|z-P|}
+\sup_{\zeta\in\Gamma}
+|f_n(\zeta)-f(\zeta)|
+\\[4pt]
+&\qquad=
+\frac{r}{r-|z-P|}
+\sup_{\zeta\in\Gamma}
+|f_n(\zeta)-f(\zeta)|.
+\end{align*}
+The right-hand side tends to \(0\).  Therefore we may pass to the limit in
+the Cauchy formula and obtain
+\begin{equation}
+\label{eq:compact-limit-cauchy-representation}
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=r}
+  \frac{f(\zeta)}
+       {\zeta-z}
+  \,d\zeta.
+\end{equation}
+
+Because \(f\) is the uniform limit on the circle of the continuous functions
+\(f_n\), the boundary function
+\[
+  \zeta\longmapsto f(\zeta)
+\]
+is continuous on \(\Gamma\).  Thus
+\cref{eq:compact-limit-cauchy-representation} is a Cauchy-type integral,
+and by \cref{thm:cauchy-type-integral-holomorphic} it defines a holomorphic
+function of \(z\) throughout \(D(P,r)\).
+
+Hence \(f\) is holomorphic near \(P\).  Since \(P\in U\) was arbitrary,
+\(f\) is holomorphic on \(U\).
+\end{proof}
+
+
+The conclusion is much stronger than the analogous statement for real smooth
+functions.  In real analysis, uniform convergence of smooth functions does not
+in general preserve differentiability, nor does it imply convergence of
+derivatives.  Holomorphic functions behave differently because the Cauchy
+estimates control every derivative by nearby function values.
+
+\begin{corollary}[Compact Convergence of All Derivatives]
+\label{cor:compact-convergence-derivatives}
+Under the hypotheses of
+\cref{thm:compact-limit-holomorphic}, for every integer \(k\ge0\),
+\[
+  f_n^{(k)}
+  \longrightarrow
+  f^{(k)}
+\]
+uniformly on compact subsets of \(U\).
+\end{corollary}
+
+\begin{proof}
+The case \(k=0\) is the hypothesis.  Let \(k\ge1\), and fix a compact set
+\(K\subset U\).
+
+Since \(K\) has positive distance from the complement of \(U\), we may choose
+\(r>0\) so small that
+\[
+  K_r
+  =
+  \left\{
+    \zeta\in\mathbb{C}:
+    \operatorname{dist}(\zeta,K)\le r
+  \right\}
+  \subset U.
+\]
+The set \(K_r\) is compact.
+
+Set
+\[
+  g_n=f_n-f.
+\]
+By \cref{thm:compact-limit-holomorphic}, both \(f_n\) and \(f\) are
+holomorphic, so \(g_n\) is holomorphic.  If \(z\in K\), then
+\[
+  \overline{D(z,r)}\subset K_r.
+\]
+The Cauchy estimates yield
+\[
+  |g_n^{(k)}(z)|
+  \le
+  \frac{k!}{r^k}
+  \sup_{\zeta\in K_r}|g_n(\zeta)|.
+\]
+Taking the supremum over \(z\in K\),
+\[
+  \sup_{z\in K}
+  |f_n^{(k)}(z)-f^{(k)}(z)|
+  \le
+  \frac{k!}{r^k}
+  \sup_{\zeta\in K_r}
+  |f_n(\zeta)-f(\zeta)|.
+\]
+The right-hand side tends to \(0\) because
+\[
+  f_n\to f
+\]
+uniformly on the compact set \(K_r\).  Therefore
+\[
+  f_n^{(k)}
+  \to
+  f^{(k)}
+\]
+uniformly on \(K\).
+\end{proof}
+
+
+\begin{remark}[Why Compact Convergence Is the Natural Topology]
+\label{rem:compact-convergence-natural-topology}
+The preceding theorem and corollary show that compact convergence preserves
+the entire differential structure of holomorphic functions:
+\[
+  f_n\to f
+  \quad\Longrightarrow\quad
+  f_n^{(k)}\to f^{(k)}
+  \qquad
+  \text{locally uniformly for every }k.
+\]
+
+This is the convergence notion that will later be used in the theory of
+normal families.  There the question will no longer be whether a given
+compactly convergent sequence has a holomorphic limit, but whether a family
+of holomorphic functions possesses compactly convergent subsequences.
+\end{remark}
+
+
+The theorem also places the earlier theory of power series into a broader
+framework.  Suppose
+\[
+  \sum_{j=0}^{\infty}
+  a_j(z-P)^j
+\]
+has radius of convergence \(R>0\), and let
+\[
+  S_N(z)
+  =
+  \sum_{j=0}^{N}
+  a_j(z-P)^j.
+\]
+Each \(S_N\) is a polynomial and hence entire.  By the convergence theory of
+power series,
+\[
+  S_N\to S
+\]
+uniformly on every compact subset of \(D(P,R)\).  Therefore
+\cref{thm:compact-limit-holomorphic} immediately implies that \(S\) is
+holomorphic, while
+\cref{cor:compact-convergence-derivatives} yields
+\[
+  S_N^{(k)}
+  \longrightarrow
+  S^{(k)}
+\]
+uniformly on compact subsets.
+
+Thus term-by-term differentiation of a power series is one particular
+instance of the more general stability theory developed here.
+
+
+\begin{exercise}[Morera's Theorem and Compact Limits]
+\label{ex:morera-proof-compact-limit}
+Give another proof of
+\cref{thm:compact-limit-holomorphic}
+using Morera's theorem.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+First observe that a locally uniform limit of continuous functions is continuous,
+so \(f\) is continuous.
+
+Let \(T\) be any triangle whose closure lies in \(U\).  Since
+\[
+  f_n\to f
+\]
+uniformly on the compact curve \(\partial T\),
+\[
+  \int_{\partial T}f(z)\,dz
+  =
+  \lim_{n\to\infty}
+  \int_{\partial T}f_n(z)\,dz.
+\]
+Each integral on the right is zero because \(f_n\) is holomorphic.  Hence
+\[
+  \int_{\partial T}f(z)\,dz=0.
+\]
+Morera's theorem now implies that \(f\) is holomorphic.
+\end{proofidea}
+
+
+\begin{exercise}[A Uniformly Convergent Series of Holomorphic Functions]
+\label{ex:series-holomorphic-two-minus-j}
+Let \(U\subset\mathbb{C}\) be open, and suppose that
+\[
+  f_j:U\longrightarrow\mathbb{C}
+\]
+is holomorphic for every \(j\ge0\).  Assume that
+\[
+  |f_j(z)|
+  \le
+  2^{-j}
+  \qquad
+  \text{for every }z\in U.
+\]
+Prove that
+\[
+  \sum_{j=0}^{\infty}f_j(z)
+\]
+defines a holomorphic function on \(U\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The Weierstrass \(M\)-test gives uniform convergence of
+\[
+  \sum_{j=0}^{\infty}f_j
+\]
+on all of \(U\), hence certainly uniform convergence on compact subsets.
+Its partial sums are holomorphic, so
+\cref{thm:compact-limit-holomorphic} applies.
+
+Moreover, on each compact subset,
+\cref{cor:compact-convergence-derivatives}
+allows differentiation after taking the limit.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 3, Section 3.6
+% The Zeros of a Holomorphic Function
+%========================================================
+
+\section{The Zeros of a Holomorphic Function}
+\label{sec:zeros-holomorphic-function}
+
+\BALocalMission[SECTION MISSION]{
+Show that a nontrivial holomorphic function cannot have zeros accumulating
+inside its domain.  Extract the local factorization of a zero from the Taylor
+series, prove the identity principle and its principal corollaries, and explain
+why analytic identities known on a set with an interior accumulation point
+persist throughout a connected domain.
+}
+
+We now obtain another fundamental rigidity property of holomorphic functions.
+A continuous or smooth real function may vanish on extremely complicated
+sets.  A nontrivial holomorphic function cannot: its zeros are forced to be
+isolated inside the domain.
+
+The mechanism is already contained in the Taylor expansion.
+
+
+\begin{definition}[Accumulation Points and Discrete Sets]
+\label{def:accumulation-discrete-zero-set}
+Let \(S\subset\mathbb{C}\).
+
+A point \(a\in\mathbb{C}\) is an \emph{accumulation point} of \(S\) if there
+exists a sequence
+\[
+  z_n\in S\setminus\{a\}
+\]
+such that
+\[
+  z_n\to a.
+\]
+
+The set \(S\) is called \emph{discrete} if, for every \(a\in S\), there exists
+\(\varepsilon>0\) such that
+\[
+  D(a,\varepsilon)\cap S
+  =
+  \{a\}.
+\]
+Equivalently, every point of \(S\) is isolated within \(S\).
+\end{definition}
+
+
+\begin{proposition}[Local Factorization at a Nonflat Zero]
+\label{prop:local-factorization-nonflat-zero}
+Let \(f\) be holomorphic in a neighborhood of \(a\in\mathbb{C}\), and suppose
+that
+\[
+  f(a)=0.
+\]
+Assume that there is a least integer \(m\ge1\) such that
+\[
+  f^{(m)}(a)\neq0.
+\]
+Then, on some disk centered at \(a\),
+\begin{equation}
+\label{eq:local-zero-factorization-preliminary}
+  \boxed{
+  f(z)
+  =
+  (z-a)^m g(z),
+  }
+\end{equation}
+where \(g\) is holomorphic and
+\[
+  g(a)
+  =
+  \frac{f^{(m)}(a)}{m!}
+  \neq0.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose \(r>0\) so that \(f\) is holomorphic on \(D(a,r)\).  By the Taylor
+expansion,
+\[
+  f(z)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(a)}{k!}
+  (z-a)^k.
+\]
+By minimality of \(m\),
+\[
+  f(a)=f'(a)=\cdots=f^{(m-1)}(a)=0.
+\]
+Hence
+\begin{align*}
+  f(z)
+  &=
+  \sum_{k=m}^{\infty}
+  \frac{f^{(k)}(a)}{k!}
+  (z-a)^k
+  \\[4pt]
+  &=
+  (z-a)^m
+  \sum_{j=0}^{\infty}
+  \frac{f^{(m+j)}(a)}
+       {(m+j)!}
+  (z-a)^j.
+\end{align*}
+Define
+\[
+  g(z)
+  =
+  \sum_{j=0}^{\infty}
+  \frac{f^{(m+j)}(a)}
+       {(m+j)!}
+  (z-a)^j.
+\]
+This power series is holomorphic on the same disk, and
+\[
+  g(a)
+  =
+  \frac{f^{(m)}(a)}{m!}
+  \neq0.
+\]
+\end{proof}
+
+
+\begin{theorem}[Identity Principle for Zeros]
+\label{thm:identity-principle-zeros}
+Let \(U\subset\mathbb{C}\) be connected and open, and let
+\[
+  f:U\longrightarrow\mathbb{C}
+\]
+be holomorphic.  Suppose that the zero set
+\[
+  Z(f)
+  =
+  \{z\in U:f(z)=0\}
+\]
+has an accumulation point in \(U\).  Then
+\[
+  \boxed{
+  f\equiv0
+  \quad\text{on }U.
+  }
+\]
+
+Equivalently, if \(f\not\equiv0\), then its zero set is discrete in \(U\).
+\end{theorem}
+
+\begin{proof}
+Let \(a\in U\) be an accumulation point of \(Z(f)\).  Then there exists a
+sequence
+\[
+  z_n\in Z(f)\setminus\{a\}
+\]
+such that
+\[
+  z_n\to a.
+\]
+By continuity,
+\[
+  f(a)=0.
+\]
+
+We first claim that
+\begin{equation}
+\label{eq:all-derivatives-vanish-accumulation-zero}
+  f^{(k)}(a)=0
+  \qquad
+  \text{for every }k\ge0.
+\end{equation}
+
+Suppose otherwise.  Then there is a least integer \(m\ge1\) such that
+\[
+  f^{(m)}(a)\neq0.
+\]
+By
+\cref{prop:local-factorization-nonflat-zero},
+on some disk \(D(a,r)\),
+\[
+  f(z)
+  =
+  (z-a)^m g(z),
+\]
+where \(g\) is holomorphic and
+\[
+  g(a)\neq0.
+\]
+For all sufficiently large \(n\),
+\[
+  z_n\in D(a,r),
+  \qquad
+  z_n\neq a.
+\]
+Since \(f(z_n)=0\),
+\[
+  0
+  =
+  (z_n-a)^m g(z_n),
+\]
+and therefore
+\[
+  g(z_n)=0.
+\]
+Passing to the limit gives
+\[
+  g(a)=0,
+\]
+contradicting \(g(a)\neq0\).  Thus
+\cref{eq:all-derivatives-vanish-accumulation-zero} holds.
+
+Now define
+\[
+  E
+  =
+  \left\{
+    z\in U:
+    f^{(k)}(z)=0
+    \text{ for every }k\ge0
+  \right\}.
+\]
+The preceding argument shows that
+\[
+  a\in E,
+\]
+so \(E\neq\varnothing\).
+
+The set \(E\) is relatively closed in \(U\).  Indeed,
+\[
+  E
+  =
+  \bigcap_{k=0}^{\infty}
+  \left(f^{(k)}\right)^{-1}(\{0\}),
+\]
+and each \(f^{(k)}\) is continuous.
+
+It remains to show that \(E\) is open.  Let \(P\in E\).  Choose \(r>0\) so
+that
+\[
+  D(P,r)\subset U.
+\]
+Since every derivative of \(f\) vanishes at \(P\), the Taylor expansion gives
+\[
+  f(z)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(P)}{k!}
+  (z-P)^k
+  =
+  0
+\]
+for every \(z\in D(P,r)\).  Therefore \(f\) vanishes identically on this
+disk, and hence every derivative of \(f\) also vanishes there.  Thus
+\[
+  D(P,r)\subset E.
+\]
+So \(E\) is open.
+
+Hence \(E\) is a nonempty subset of the connected set \(U\) that is both open
+and closed.  Therefore
+\[
+  E=U.
+\]
+In particular,
+\[
+  f\equiv0
+\]
+on \(U\).
+\end{proof}
+
+
+\begin{remark}[Zeros May Accumulate at the Boundary]
+\label{rem:zero-accumulation-boundary}
+The requirement that the accumulation point lie \emph{inside} the domain is
+essential.
+
+For example,
+\[
+  f(z)
+  =
+  \sin\!\left(\frac{1}{1-z}\right)
+\]
+is holomorphic on \(D(0,1)\), and
+\[
+  f\!\left(
+    1-\frac{1}{n\pi}
+  \right)
+  =
+  0,
+  \qquad
+  n=1,2,\ldots.
+\]
+The zeros
+\[
+  z_n
+  =
+  1-\frac{1}{n\pi}
+\]
+satisfy
+\[
+  z_n\to1,
+\]
+but
+\[
+  1\in\partial D(0,1),
+\]
+not in the domain.  There is therefore no contradiction with
+\cref{thm:identity-principle-zeros}.
+\end{remark}
+
+
+Several fundamental uniqueness statements follow immediately.
+
+\begin{corollary}[Vanishing on an Open Disk]
+\label{cor:vanishing-on-disk-global}
+Let \(U\subset\mathbb{C}\) be connected and open, and let \(f\) be holomorphic
+on \(U\).  If
+\[
+  f\equiv0
+\]
+on some disk
+\[
+  D(P,r)\subset U,
+\]
+then
+\[
+  f\equiv0
+\]
+on \(U\).
+\end{corollary}
+
+\begin{proof}
+Every point of \(D(P,r)\) is an accumulation point of zeros of \(f\).
+Apply
+\cref{thm:identity-principle-zeros}.
+\end{proof}
+
+
+\begin{corollary}[Identity Theorem]
+\label{cor:identity-theorem-holomorphic}
+Let \(U\subset\mathbb{C}\) be connected and open, and let \(f,g\) be
+holomorphic on \(U\).  If the coincidence set
+\[
+  \{z\in U:f(z)=g(z)\}
+\]
+has an accumulation point in \(U\), then
+\[
+  \boxed{
+  f\equiv g
+  \quad\text{on }U.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Apply
+\cref{thm:identity-principle-zeros}
+to the holomorphic function
+\[
+  h=f-g.
+\]
+\end{proof}
+
+
+\begin{corollary}[No Zero Divisors]
+\label{cor:holomorphic-no-zero-divisors}
+Let \(U\subset\mathbb{C}\) be connected and open, and let \(f,g\) be
+holomorphic on \(U\).  If
+\[
+  f(z)g(z)=0
+  \qquad
+  \text{for every }z\in U,
+\]
+then either
+\[
+  f\equiv0
+\]
+or
+\[
+  g\equiv0
+\]
+on \(U\).
+\end{corollary}
+
+\begin{proof}
+Suppose that \(f\not\equiv0\).  Then there exists \(P\in U\) such that
+\[
+  f(P)\neq0.
+\]
+By continuity, there is \(r>0\) such that
+\[
+  f(z)\neq0
+  \qquad
+  (z\in D(P,r)).
+\]
+Since \(fg\equiv0\),
+\[
+  g(z)=0
+  \qquad
+  (z\in D(P,r)).
+\]
+By
+\cref{cor:vanishing-on-disk-global},
+\[
+  g\equiv0
+\]
+on \(U\).
+\end{proof}
+
+
+\begin{corollary}[Infinite-Order Vanishing]
+\label{cor:infinite-order-vanishing}
+Let \(U\subset\mathbb{C}\) be connected and open, and let \(f\) be holomorphic
+on \(U\).  If there exists \(P\in U\) such that
+\[
+  f^{(k)}(P)=0
+  \qquad
+  \text{for every }k\ge0,
+\]
+then
+\[
+  f\equiv0
+\]
+on \(U\).
+\end{corollary}
+
+\begin{proof}
+The Taylor expansion of \(f\) at \(P\) is identically zero on some disk about
+\(P\).  Hence
+\cref{cor:vanishing-on-disk-global}
+applies.
+\end{proof}
+
+
+We may now remove the provisional hypothesis in
+\cref{prop:local-factorization-nonflat-zero}.
+
+\begin{corollary}[Order and Local Factorization of a Zero]
+\label{cor:order-local-factorization-zero}
+Let \(U\subset\mathbb{C}\) be connected and open, and let
+\[
+  f:U\longrightarrow\mathbb{C}
+\]
+be holomorphic and not identically zero.  If
+\[
+  f(a)=0,
+\]
+then there exists a unique integer \(m\ge1\) and a holomorphic function \(g\)
+near \(a\) such that
+\begin{equation}
+\label{eq:local-factorization-zero-final}
+  \boxed{
+  f(z)
+  =
+  (z-a)^m g(z),
+  \qquad
+  g(a)\neq0.
+  }
+\end{equation}
+
+The integer \(m\) is called the \emph{order} or \emph{multiplicity} of the zero
+of \(f\) at \(a\).
+\end{corollary}
+
+\begin{proof}
+Since \(f\not\equiv0\),
+\cref{cor:infinite-order-vanishing}
+implies that not all derivatives of \(f\) vanish at \(a\).  Hence there is a
+least \(m\ge1\) such that
+\[
+  f^{(m)}(a)\neq0.
+\]
+The factorization follows from
+\cref{prop:local-factorization-nonflat-zero}.
+
+The integer \(m\) is unique because it is characterized by
+\[
+  f(a)=f'(a)=\cdots=f^{(m-1)}(a)=0,
+  \qquad
+  f^{(m)}(a)\neq0.
+\]
+\end{proof}
+
+
+\begin{corollary}[Uniqueness of Entire Extensions from the Real Axis]
+\label{cor:entire-extension-real-axis-unique}
+Let \(f,g\) be entire functions.  If
+\[
+  f(x)=g(x)
+  \qquad
+  \text{for every }x\in\mathbb{R},
+\]
+then
+\[
+  f\equiv g
+  \qquad
+  \text{on }\mathbb{C}.
+\]
+\end{corollary}
+
+\begin{proof}
+The real axis has accumulation points in \(\mathbb{C}\).  Apply
+\cref{cor:identity-theorem-holomorphic}.
+\end{proof}
+
+
+\begin{observation}[Persistence of Functional Relations]
+\label{obs:persistence-functional-relations}
+The identity theorem explains why real-variable identities survive after
+holomorphic extension.
+
+For instance, the entire function
+\[
+  H(z)
+  =
+  \sin^2 z+\cos^2 z-1
+\]
+vanishes for every real \(z\).  Hence
+\[
+  H\equiv0
+\]
+on \(\mathbb{C}\), and therefore
+\[
+  \boxed{
+  \sin^2 z+\cos^2 z=1
+  \qquad
+  (z\in\mathbb{C}).
+  }
+\]
+
+Similarly,
+\[
+  \cos 2z
+  =
+  \cos^2z-\sin^2z,
+\qquad
+  \sin 2z
+  =
+  2\sin z\cos z
+\]
+follow from their real counterparts.
+
+The same argument also shows that a holomorphic extension of a real analytic
+function, when it exists on a connected domain, is uniquely determined by its
+values on the real axis.
+\end{observation}
+
+
+The exponential addition law gives a useful two-variable illustration.
+For a fixed real number \(x\), the two entire functions
+\[
+  z\longmapsto e^{z+x}
+\]
+and
+\[
+  z\longmapsto e^z e^x
+\]
+agree for real \(z\); hence they agree for every \(z\in\mathbb{C}\).
+
+Now fix arbitrary \(z\in\mathbb{C}\).  As functions of \(w\),
+\[
+  w\longmapsto e^{z+w}
+\]
+and
+\[
+  w\longmapsto e^z e^w
+\]
+are entire, and the preceding argument shows that they agree for all real
+\(w\).  Therefore the identity theorem gives
+\[
+  \boxed{
+  e^{z+w}
+  =
+  e^z e^w,
+  \qquad
+  z,w\in\mathbb{C}.
+  }
+\]
+
+This phenomenon was historically described as the
+\emph{persistence of functional relations}.  In modern language it is simply
+a manifestation of uniqueness for holomorphic continuation.
+
+
+\begin{exercise}[Finitely Many Zeros on a Compact Disk]
+\label{ex:finitely-many-zeros-compact-disk}
+Let \(f\) be holomorphic on a neighborhood of
+\[
+  \overline{D(P,r)}
+\]
+and suppose that \(f\not\equiv0\).  Prove that \(f\) has only finitely many
+zeros in
+\[
+  \overline{D(P,r)}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If \(f\) had infinitely many zeros in the compact disk
+\(\overline{D(P,r)}\), then by compactness there would be a convergent
+subsequence of distinct zeros,
+\[
+  z_{n_j}\to z_0
+  \in
+  \overline{D(P,r)}.
+\]
+Because \(f\) is holomorphic on a neighborhood of the closed disk, the limit
+point \(z_0\) lies inside its domain of holomorphicity.  The identity principle
+would then imply
+\[
+  f\equiv0
+\]
+on the connected component containing the disk, contradicting the hypothesis.
+\end{proofidea}
+
+
+\begin{exercise}[Countability of the Zero Set]
+\label{ex:zero-set-at-most-countable}
+Let \(U\subset\mathbb{C}\) be connected and open, and let \(f\) be holomorphic
+on \(U\) with
+\[
+  f\not\equiv0.
+\]
+Prove that the zero set
+\[
+  Z(f)
+  =
+  \{z\in U:f(z)=0\}
+\]
+is at most countable.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use a compact exhaustion of \(U\).  For instance, when
+\(U\neq\mathbb{C}\), set
+\[
+  K_n
+  =
+  \left\{
+    z\in U:
+    |z|\le n,
+    \quad
+    \operatorname{dist}
+    (z,\mathbb{C}\setminus U)
+    \ge\frac1n
+  \right\}.
+\]
+Then
+\[
+  U=\bigcup_{n=1}^{\infty}K_n.
+\]
+Each \(K_n\) is compact.
+
+If \(Z(f)\cap K_n\) were infinite, compactness would produce an accumulation
+point of zeros inside \(U\), contradicting the identity principle.  Hence
+each
+\[
+  Z(f)\cap K_n
+\]
+is finite.  Therefore \(Z(f)\) is a countable union of finite sets.
+
+When \(U=\mathbb{C}\), use
+\[
+  K_n=\overline{D(0,n)}.
+\]
+\end{proofidea}
+
+
+\begin{observation}[Bridge to Isolated Singularities]
+\label{obs:bridge-zeros-to-singularities}
+The local structure obtained in this chapter is governed by ordinary Taylor
+series:
+\[
+  f(z)
+  =
+  (z-a)^m g(z),
+  \qquad
+  g(a)\neq0,
+\]
+whenever \(a\) is a zero of a nontrivial holomorphic function.
+
+The next chapter studies the complementary situation in which the center
+itself is missing from the domain.  On a punctured neighborhood,
+Taylor series are no longer sufficient and negative powers become necessary.
+This leads to Laurent expansions, isolated singularities, meromorphic
+functions, and the calculus of residues.
+\end{observation}
+
+%========================================================
+% Chapter 3
+% Exercises
+%========================================================
+
+\Needspace{19\baselineskip}
+\section{Exercises}
+\label{sec:applications-cauchy-integral-exercises}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 13
+%--------------------------------------------------------
+
+\begin{exercise}[Derivative Growth and Real Analyticity]
+\label{ex:real-analytic-derivative-growth}
+Let
+\[
+  f:(-1,1)\longrightarrow\mathbb{R}
+\]
+be a \(C^\infty\) function.  Prove that \(f\) is real analytic in some
+neighborhood of \(0\) if and only if there exist
+\[
+  \delta>0
+  \qquad\text{and}\qquad
+  M>0
+\]
+such that
+\[
+  |f^{(k)}(x)|
+  \le
+  M^k k!
+\]
+for every \(k\ge1\) and every
+\[
+  x\in(-\delta,\delta).
+\]
+\end{exercise}
+
+\begin{solution}
+Suppose first that \(f\) is real analytic near \(0\).  Then there exists
+\(R>0\) such that
+\[
+  f(x)
+  =
+  \sum_{n=0}^{\infty}a_nx^n,
+  \qquad
+  |x|<R.
+\]
+The same power series
+\[
+  F(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^n
+\]
+defines a holomorphic function on \(D(0,R)\), and
+\[
+  F(x)=f(x)
+\]
+for real \(|x|<R\).
+
+Choose
+\[
+  \delta=\frac{R}{4}
+\]
+and set
+\[
+  A
+  =
+  \sup_{|z|\le 3R/4}|F(z)|.
+\]
+If \(|x|<\delta\), then
+\[
+  \overline{D\left(x,\frac R2\right)}
+  \subset D(0,R).
+\]
+The Cauchy estimates therefore give
+\[
+  |f^{(k)}(x)|
+  =
+  |F^{(k)}(x)|
+  \le
+  A\,k!
+  \left(\frac2R\right)^k.
+\]
+Choose
+\[
+  M
+  =
+  \frac2R\max\{1,A\}.
+\]
+For \(k\ge1\),
+\[
+  A\left(\frac2R\right)^k
+  \le
+  M^k,
+\]
+and hence
+\[
+  |f^{(k)}(x)|
+  \le
+  M^k k!.
+\]
+
+Conversely, suppose that such \(\delta\) and \(M\) exist.  Taylor's theorem
+with remainder gives, for \(x\in(-\delta,\delta)\),
+\[
+  f(x)
+  =
+  \sum_{k=0}^{n}
+  \frac{f^{(k)}(0)}{k!}x^k
+  +
+  R_n(x),
+\]
+where
+\[
+  R_n(x)
+  =
+  \frac{f^{(n+1)}(\xi_x)}
+       {(n+1)!}
+  x^{n+1}
+\]
+for some \(\xi_x\) between \(0\) and \(x\).
+
+If
+\[
+  |x|<\min\left\{\delta,\frac1M\right\},
+\]
+then
+\[
+  |R_n(x)|
+  \le
+  M^{n+1}|x|^{n+1}
+  =
+  (M|x|)^{n+1}
+  \longrightarrow0.
+\]
+Therefore
+\[
+  f(x)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(0)}{k!}x^k
+\]
+in a neighborhood of \(0\), so \(f\) is real analytic there.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 21
+%--------------------------------------------------------
+
+\begin{exercise}[A Lacunary Series and Boundary Obstruction]
+\label{ex:lacunary-series-boundary-obstruction}
+Consider
+\[
+  f(z)
+  =
+  \sum_{j=0}^{\infty}
+  2^{-j}z^{2^j}.
+\]
+
+\begin{enumerate}
+  \item Prove that \(f\) is holomorphic on \(D(0,1)\) and continuous on
+  \(\overline{D(0,1)}\).
+
+  \item If \(w\) is a \(2^N\)-th root of unity for some \(N\ge0\), prove that
+  \[
+    \lim_{r\to1^-}|f'(rw)|=+\infty.
+  \]
+
+  \item Deduce that \(f\) cannot be the restriction to \(D(0,1)\) of a
+  holomorphic function defined on a connected open set strictly larger than
+  \(D(0,1)\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For \(|z|\le1\),
+\[
+  \left|
+    2^{-j}z^{2^j}
+  \right|
+  \le
+  2^{-j}.
+\]
+Since
+\[
+  \sum_{j=0}^{\infty}2^{-j}<\infty,
+\]
+the Weierstrass \(M\)-test shows that the series converges uniformly on
+\(\overline{D(0,1)}\).  Its partial sums are polynomials, so its sum is
+continuous on the closed disk.
+
+On every compact subset of \(D(0,1)\), the convergence is uniform.
+Hence \(f\) is holomorphic there.  Equivalently, term-by-term
+differentiation gives
+\[
+  f'(z)
+  =
+  \sum_{j=0}^{\infty}z^{2^j-1},
+  \qquad
+  |z|<1.
+\]
+
+Now suppose that
+\[
+  w^{2^N}=1.
+\]
+For every \(j\ge N\),
+\[
+  w^{2^j}
+  =
+  \left(w^{2^N}\right)^{2^{j-N}}
+  =
+  1.
+\]
+Thus
+\[
+\begin{aligned}
+  f'(rw)
+  &=
+  \sum_{j=0}^{N-1}
+  (rw)^{2^j-1}
+  +
+  \sum_{j=N}^{\infty}
+  (rw)^{2^j-1}
+  \\
+  &=
+  \sum_{j=0}^{N-1}
+  (rw)^{2^j-1}
+  +
+  w^{-1}
+  \sum_{j=N}^{\infty}
+  r^{2^j-1}.
+\end{aligned}
+\]
+The first sum remains bounded as \(r\to1^-\).
+
+For the second sum, let \(L>0\).  Choose an integer \(m\) so large that
+\[
+  m>L+1.
+\]
+For the finitely many indices
+\[
+  j=N,\ldots,N+m-1,
+\]
+we have
+\[
+  r^{2^j-1}\longrightarrow1
+  \qquad
+  (r\to1^-).
+\]
+Hence, for \(r\) sufficiently close to \(1\),
+\[
+  \sum_{j=N}^{N+m-1}r^{2^j-1}
+  >
+  L.
+\]
+Therefore
+\[
+  \sum_{j=N}^{\infty}r^{2^j-1}
+  \longrightarrow+\infty,
+\]
+and consequently
+\[
+  |f'(rw)|
+  \longrightarrow+\infty.
+\]
+
+It remains to exclude analytic continuation across the unit circle.
+The union of all \(2^N\)-th roots of unity is dense in
+\[
+  \partial D(0,1).
+\]
+
+Suppose that there were a connected open set
+\[
+  \Omega\supsetneq D(0,1)
+\]
+and a holomorphic function \(F\) on \(\Omega\) such that
+\[
+  F=f
+  \qquad
+  \text{on }D(0,1).
+\]
+Because \(\Omega\) is connected and contains points both inside and outside
+the unit disk, it contains some point of \(\partial D(0,1)\).  Since
+\(\Omega\) is open, it therefore contains an open arc of the unit circle.
+By density, this arc contains a \(2^N\)-th root of unity \(w\).
+
+The function \(F'\) is continuous near \(w\), and hence bounded in a
+neighborhood of \(w\).  But
+\[
+  F'(rw)=f'(rw)
+\]
+for \(r<1\), while the preceding argument shows
+\[
+  |f'(rw)|\to\infty.
+\]
+This contradiction proves that no such holomorphic extension exists.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 31
+%--------------------------------------------------------
+
+\begin{exercise}[Polynomial Derivatives]
+\label{ex:polynomial-kth-derivative}
+Fix a positive integer \(k\).  Let \(f\) be entire and suppose that
+\[
+  f^{(k)}
+\]
+is a polynomial.  Prove that \(f\) itself is a polynomial.
+\end{exercise}
+
+\begin{solution}
+Suppose
+\[
+  f^{(k)}
+\]
+has degree \(m\).  Then
+\[
+  \left(f^{(k)}\right)^{(m+1)}
+  =
+  f^{(k+m+1)}
+  \equiv0.
+\]
+Since \(f\) is entire, its Taylor expansion about \(0\) converges on all of
+\(\mathbb{C}\):
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  \frac{f^{(n)}(0)}{n!}z^n.
+\]
+But
+\[
+  f^{(n)}(0)=0
+  \qquad
+  (n\ge k+m+1).
+\]
+Therefore the Taylor expansion terminates:
+\[
+  f(z)
+  =
+  \sum_{n=0}^{k+m}
+  \frac{f^{(n)}(0)}{n!}z^n.
+\]
+Hence \(f\) is a polynomial.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 33
+%--------------------------------------------------------
+
+\begin{exercise}[\(L^2\) Control of Holomorphic Functions]
+\label{ex:l2-control-holomorphic}
+\begin{enumerate}
+  \item Let \(f\) be holomorphic on \(D(0,r)\).  Prove that
+  \[
+    \boxed{
+    |f(0)|
+    \le
+    \frac{1}{\sqrt{\pi}\,r}
+    \left(
+      \int_{D(0,r)}
+      |f(z)|^2\,dx\,dy
+    \right)^{1/2}.
+    }
+  \]
+
+  \item Let \(U\subset\mathbb{C}\) be open and let \(K\subset U\) be
+  compact.  Prove that there exists a constant
+  \[
+    C=C(U,K)>0
+  \]
+  such that every holomorphic function \(f\) on \(U\) satisfies
+  \[
+    \boxed{
+    \sup_{z\in K}|f(z)|
+    \le
+    C
+    \left(
+      \int_U|f(z)|^2\,dx\,dy
+    \right)^{1/2}.
+    }
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For \(0<s<r\), apply the Cauchy integral formula to the holomorphic function
+\(f^2\):
+\[
+  f(0)^2
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta|=s}
+  \frac{f(\zeta)^2}{\zeta}\,d\zeta.
+\]
+Parametrizing
+\[
+  \zeta=se^{i\theta},
+\]
+we obtain
+\[
+  f(0)^2
+  =
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  f(se^{i\theta})^2\,d\theta.
+\]
+Hence
+\[
+  |f(0)|^2
+  \le
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  |f(se^{i\theta})|^2\,d\theta.
+\]
+Multiply by \(2s\) and integrate from \(0\) to \(r\):
+\[
+  r^2|f(0)|^2
+  \le
+  \frac1\pi
+  \int_0^r
+  \int_0^{2\pi}
+  |f(se^{i\theta})|^2
+  s\,d\theta\,ds.
+\]
+By polar coordinates,
+\[
+  r^2|f(0)|^2
+  \le
+  \frac1\pi
+  \int_{D(0,r)}
+  |f(z)|^2\,dx\,dy.
+\]
+Taking square roots proves the first assertion.
+
+For the second assertion, since \(K\subset U\) is compact,
+\[
+  d
+  =
+  \operatorname{dist}
+  \bigl(
+    K,\mathbb{C}\setminus U
+  \bigr)>0
+\]
+when \(U\neq\mathbb{C}\).  Choose
+\[
+  \rho=\frac d2.
+\]
+Then
+\[
+  D(P,\rho)\subset U
+  \qquad
+  \text{for every }P\in K.
+\]
+Applying the first part after translation gives
+\[
+  |f(P)|
+  \le
+  \frac{1}{\sqrt{\pi}\rho}
+  \left(
+    \int_{D(P,\rho)}
+    |f(z)|^2\,dx\,dy
+  \right)^{1/2}.
+\]
+Since \(D(P,\rho)\subset U\),
+\[
+  |f(P)|
+  \le
+  \frac{1}{\sqrt{\pi}\rho}
+  \left(
+    \int_U
+    |f(z)|^2\,dx\,dy
+  \right)^{1/2}.
+\]
+Taking the supremum over \(P\in K\) yields
+\[
+  \sup_K|f|
+  \le
+  \frac{1}{\sqrt{\pi}\rho}
+  \|f\|_{L^2(U)}.
+\]
+Thus one may take
+\[
+  C(U,K)=\frac{1}{\sqrt{\pi}\rho}.
+\]
+
+If \(U=\mathbb{C}\), simply choose any fixed \(\rho>0\), for example
+\(\rho=1\), and the same argument applies.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 35
+%--------------------------------------------------------
+
+\begin{exercise}[Boas' Proof of the Fundamental Theorem of Algebra]
+\label{ex:boas-fundamental-theorem-algebra}
+Let
+\[
+  p(z)
+  =
+  \sum_{k=0}^{N}a_kz^k,
+  \qquad
+  a_N\neq0,
+  \qquad
+  N\ge1.
+\]
+Assume, toward a contradiction, that \(p\) has no zeros.
+
+Define
+\[
+  p^\#(z)
+  =
+  \sum_{k=0}^{N}\overline{a_k}z^k
+\]
+and
+\[
+  Q(z)=p(z)p^\#(z).
+\]
+Prove the Fundamental Theorem of Algebra by considering
+\[
+  \widetilde Q(z)
+  =
+  z^{2N}Q(z+z^{-1})
+\]
+and the integral
+\[
+  \int_0^{2\pi}
+  \frac{d\theta}{Q(2\cos\theta)}.
+\]
+\end{exercise}
+
+\begin{solution}
+Since
+\[
+  p^\#(z)
+  =
+  \overline{p(\overline z)},
+\]
+the polynomial \(p^\#\) has a zero if and only if \(p\) has a zero.
+Under the hypothesis that \(p\) is zero-free, both \(p\) and \(p^\#\) are
+zero-free.  Hence
+\[
+  Q(z)=p(z)p^\#(z)
+\]
+has no zeros.
+
+For real \(x\),
+\[
+  p^\#(x)
+  =
+  \overline{p(x)},
+\]
+so
+\[
+  Q(x)
+  =
+  |p(x)|^2>0.
+\]
+In particular,
+\[
+  Q(2\cos\theta)>0
+\]
+for every \(\theta\).  Thus
+\begin{equation}
+\label{eq:boas-positive-integral}
+  \int_0^{2\pi}
+  \frac{d\theta}{Q(2\cos\theta)}
+  >0.
+\end{equation}
+
+Now consider
+\[
+  \widetilde Q(z)
+  =
+  z^{2N}Q(z+z^{-1}).
+\]
+Although the expression \(Q(z+z^{-1})\) contains negative powers of \(z\),
+multiplication by \(z^{2N}\) cancels all of them.  Hence
+\(\widetilde Q\) is a polynomial.
+
+If \(z\neq0\), then
+\[
+  \widetilde Q(z)=0
+\]
+would imply
+\[
+  Q(z+z^{-1})=0,
+\]
+which is impossible.
+
+At \(z=0\), the constant term of \(\widetilde Q\) is the leading coefficient
+of \(Q\).  Since the leading coefficient of \(Q\) is
+\[
+  a_N\overline{a_N}
+  =
+  |a_N|^2,
+\]
+we have
+\[
+  \widetilde Q(0)=|a_N|^2\neq0.
+\]
+Thus \(\widetilde Q\) has no zeros anywhere in \(\mathbb{C}\).
+
+On the unit circle, write
+\[
+  z=e^{i\theta}.
+\]
+Then
+\[
+  z+z^{-1}
+  =
+  2\cos\theta
+\]
+and
+\[
+  d\theta=\frac{dz}{iz}.
+\]
+Moreover,
+\[
+  Q(2\cos\theta)
+  =
+  Q(z+z^{-1})
+  =
+  z^{-2N}\widetilde Q(z).
+\]
+Hence
+\begin{align*}
+  \int_0^{2\pi}
+  \frac{d\theta}{Q(2\cos\theta)}
+  &=
+  \frac1i
+  \int_{|z|=1}
+  \frac{z^{2N-1}}
+       {\widetilde Q(z)}
+  \,dz.
+\end{align*}
+
+But
+\[
+  z\longmapsto
+  \frac{z^{2N-1}}
+       {\widetilde Q(z)}
+\]
+is entire because \(\widetilde Q\) is a zero-free polynomial.
+Therefore the Cauchy integral theorem gives
+\[
+  \frac1i
+  \int_{|z|=1}
+  \frac{z^{2N-1}}
+       {\widetilde Q(z)}
+  \,dz
+  =
+  0.
+\]
+This contradicts
+\cref{eq:boas-positive-integral}.
+
+Hence the assumption that \(p\) has no zeros is false.  Every nonconstant
+complex polynomial has at least one zero.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 37
+%--------------------------------------------------------
+
+\begin{exercise}[Compact Limits of Polynomials of Bounded Degree]
+\label{ex:compact-limit-polynomials-bounded-degree}
+Let \((p_j)\) be a sequence of polynomials, each of degree at most \(N\).
+Suppose that
+\[
+  p_j\longrightarrow f
+\]
+uniformly on compact subsets of \(\mathbb{C}\).  Prove that \(f\) is a
+polynomial of degree at most \(N\).
+\end{exercise}
+
+\begin{solution}
+Each \(p_j\) is entire.  By the theorem on compact limits of holomorphic
+functions, \(f\) is entire.
+
+Moreover,
+\[
+  p_j^{(N+1)}\equiv0
+  \qquad
+  \text{for every }j.
+\]
+Compact convergence of holomorphic functions implies compact convergence
+of all derivatives.  Hence
+\[
+  p_j^{(N+1)}
+  \longrightarrow
+  f^{(N+1)}
+\]
+uniformly on compact subsets of \(\mathbb{C}\).  Therefore
+\[
+  f^{(N+1)}\equiv0.
+\]
+Since \(f\) is entire,
+\[
+  f(z)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{f^{(k)}(0)}{k!}z^k.
+\]
+All coefficients with \(k\ge N+1\) vanish, so
+\[
+  f(z)
+  =
+  \sum_{k=0}^{N}
+  \frac{f^{(k)}(0)}{k!}z^k.
+\]
+Thus \(f\) is a polynomial of degree at most \(N\).
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 41
+%--------------------------------------------------------
+
+\begin{exercise}[Moving Points under Compact Convergence]
+\label{ex:moving-points-compact-convergence}
+Let \(U\subset\mathbb{C}\) be open.  Suppose that \(f_n,f:U\to\mathbb{C}\)
+are continuous and
+\[
+  f_n\longrightarrow f
+\]
+uniformly on compact subsets of \(U\).  Let
+\[
+  z_n\longrightarrow z_0,
+  \qquad
+  z_n,z_0\in U.
+\]
+Prove that
+\[
+  f_n(z_n)\longrightarrow f(z_0).
+\]
+
+If, in addition, each \(f_n\) is holomorphic, prove that for every fixed
+integer \(k\ge1\),
+\[
+  f_n^{(k)}(z_n)
+  \longrightarrow
+  f^{(k)}(z_0).
+\]
+\end{exercise}
+
+\begin{solution}
+Choose \(r>0\) such that
+\[
+  \overline{D(z_0,r)}\subset U.
+\]
+Since
+\[
+  z_n\to z_0,
+\]
+we have
+\[
+  z_n\in\overline{D(z_0,r)}
+\]
+for all sufficiently large \(n\).
+
+For such \(n\),
+\begin{align*}
+  |f_n(z_n)-f(z_0)|
+  &\le
+  |f_n(z_n)-f(z_n)|
+  +
+  |f(z_n)-f(z_0)|
+  \\
+  &\le
+  \sup_{z\in\overline{D(z_0,r)}}
+  |f_n(z)-f(z)|
+  +
+  |f(z_n)-f(z_0)|.
+\end{align*}
+The first term tends to \(0\) by uniform convergence on the compact disk,
+and the second tends to \(0\) by continuity of \(f\).  Thus
+\[
+  f_n(z_n)\to f(z_0).
+\]
+
+Now suppose that the \(f_n\) are holomorphic.  The compact-limit theorem
+shows that \(f\) is holomorphic, and the derivative convergence theorem gives
+\[
+  f_n^{(k)}
+  \longrightarrow
+  f^{(k)}
+\]
+uniformly on compact subsets of \(U\).
+
+Apply the first part to the continuous functions
+\[
+  g_n=f_n^{(k)}
+  \qquad\text{and}\qquad
+  g=f^{(k)}.
+\]
+We obtain
+\[
+  f_n^{(k)}(z_n)
+  =
+  g_n(z_n)
+  \longrightarrow
+  g(z_0)
+  =
+  f^{(k)}(z_0).
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 44
+%--------------------------------------------------------
+
+\begin{exercise}[Recovering Holomorphicity from \(f^2\) and \(f^3\)]
+\label{ex:f2-f3-holomorphic-implies-f}
+Let
+\[
+  f:D(0,1)\longrightarrow\mathbb{C}
+\]
+be an arbitrary function.  Suppose that
+\[
+  f^2
+  \qquad\text{and}\qquad
+  f^3
+\]
+are holomorphic on \(D(0,1)\).  Prove that \(f\) is holomorphic.
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  h=f^2,
+  \qquad
+  k=f^3.
+\]
+Then \(h\) and \(k\) are holomorphic and satisfy
+\begin{equation}
+\label{eq:f2-f3-relation}
+  k^2=h^3.
+\end{equation}
+
+If
+\[
+  h\equiv0,
+\]
+then
+\[
+  f^2\equiv0,
+\]
+and hence
+\[
+  f\equiv0,
+\]
+which is holomorphic.
+
+Assume therefore that
+\[
+  h\not\equiv0.
+\]
+Then \(k\not\equiv0\) as well, by
+\cref{eq:f2-f3-relation}.
+
+At every point where \(h(z)\neq0\),
+\[
+  f(z)
+  =
+  \frac{f(z)^3}{f(z)^2}
+  =
+  \frac{k(z)}{h(z)}.
+\]
+Thus \(f\) is holomorphic away from the zeros of \(h\).
+
+Let \(a\) be a zero of \(h\).  Since \(h\) and \(k\) are nontrivial
+holomorphic functions, their zeros have finite orders.  Write
+\[
+  h(z)
+  =
+  (z-a)^m u(z),
+  \qquad
+  u(a)\neq0,
+\]
+and
+\[
+  k(z)
+  =
+  (z-a)^n v(z),
+  \qquad
+  v(a)\neq0.
+\]
+Substituting into
+\[
+  k^2=h^3
+\]
+gives
+\[
+  (z-a)^{2n}v(z)^2
+  =
+  (z-a)^{3m}u(z)^3.
+\]
+Comparison of the orders of vanishing yields
+\[
+  2n=3m.
+\]
+Hence there exists an integer \(q\ge1\) such that
+\[
+  m=2q,
+  \qquad
+  n=3q.
+\]
+
+For \(z\neq a\) sufficiently close to \(a\),
+\[
+\begin{aligned}
+  f(z)
+  &=
+  \frac{k(z)}{h(z)}
+  \\
+  &=
+  (z-a)^q
+  \frac{v(z)}{u(z)}.
+\end{aligned}
+\]
+Since
+\[
+  h(a)=f(a)^2=0,
+\]
+we have
+\[
+  f(a)=0.
+\]
+Therefore the same formula remains valid at \(a\) if its right-hand side is
+assigned the value \(0\).
+
+Because
+\[
+  u(a)\neq0,
+\]
+the function \(v/u\) is holomorphic near \(a\).  Hence
+\[
+  (z-a)^q\frac{v(z)}{u(z)}
+\]
+is holomorphic near \(a\).  Thus \(f\) is holomorphic across every zero of
+\(h\), and consequently on all of \(D(0,1)\).
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 45
+%--------------------------------------------------------
+
+\begin{exercise}[Limits of Successive Derivatives]
+\label{ex:successive-derivatives-limit}
+Let \(f\) be entire and suppose that
+\[
+  f^{(n)}
+  \longrightarrow
+  F
+\]
+uniformly on compact subsets of \(\mathbb{C}\) as \(n\to\infty\).
+Assume that
+\[
+  F\not\equiv0.
+\]
+Determine \(F\).
+\end{exercise}
+
+\begin{solution}
+Each \(f^{(n)}\) is entire.  By compact convergence,
+\[
+  F
+\]
+is entire.
+
+Apply the convergence theorem for derivatives to the sequence
+\[
+  g_n=f^{(n)}.
+\]
+Since
+\[
+  g_n\to F
+\]
+uniformly on compact subsets,
+\[
+  g_n'
+  \to
+  F'
+\]
+uniformly on compact subsets.  But
+\[
+  g_n'
+  =
+  f^{(n+1)}.
+\]
+The shifted sequence
+\[
+  f^{(n+1)}
+\]
+has the same compact limit as
+\[
+  f^{(n)},
+\]
+namely \(F\).  Hence
+\[
+  F'=F.
+\]
+
+Consider
+\[
+  G(z)=e^{-z}F(z).
+\]
+Then
+\[
+  G'(z)
+  =
+  e^{-z}\bigl(F'(z)-F(z)\bigr)
+  =
+  0.
+\]
+Therefore \(G\) is constant:
+\[
+  G(z)=C.
+\]
+Consequently
+\[
+  \boxed{
+  F(z)=Ce^z.
+  }
+\]
+Since \(F\not\equiv0\),
+\[
+  C\neq0.
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 46
+%--------------------------------------------------------
+
+\begin{exercise}[Pointwise Limits and Baire Category]
+\label{ex:pointwise-limit-holomorphic-dense-open}
+Let \(U\subset\mathbb{C}\) be open, and let
+\[
+  f_j:U\longrightarrow\mathbb{C}
+\]
+be holomorphic functions such that
+\[
+  f_j(z)\longrightarrow f(z)
+\]
+for every \(z\in U\).
+
+Prove that \(f\) is holomorphic on a dense open subset of \(U\).
+\end{exercise}
+
+\begin{solution}
+We show that every nonempty open subset of \(U\) contains a smaller open disk
+on which \(f\) is holomorphic.
+
+Let \(V\subset U\) be nonempty and open.  Choose a closed disk
+\[
+  K_0=\overline{D(a,R)}
+  \subset V.
+\]
+For \(m\in\mathbb{N}\), define
+\[
+  E_m
+  =
+  \left\{
+    z\in K_0:
+    |f_j(z)|\le m
+    \text{ for every }j
+  \right\}.
+\]
+Each \(E_m\) is closed in \(K_0\), because
+\[
+  E_m
+  =
+  \bigcap_{j=1}^{\infty}
+  \left\{
+    z\in K_0:
+    |f_j(z)|\le m
+  \right\}.
+\]
+
+At each fixed \(z\in K_0\), the sequence
+\[
+  (f_j(z))
+\]
+converges and is therefore bounded.  Hence
+\[
+  K_0
+  =
+  \bigcup_{m=1}^{\infty}E_m.
+\]
+
+The closed disk \(K_0\) is a complete metric space.  By the Baire category
+theorem, at least one \(E_m\) has nonempty relative interior in \(K_0\).
+After shrinking, we may therefore choose \(b\in V\) and \(\rho>0\) such that
+\[
+  \overline{D(b,2\rho)}
+  \subset E_m.
+\]
+Consequently,
+\[
+  |f_j(z)|\le m
+\]
+for every
+\[
+  z\in\overline{D(b,2\rho)}
+\]
+and every \(j\).
+
+For
+\[
+  z\in\overline{D(b,\rho)},
+\]
+the disk
+\[
+  \overline{D(z,\rho)}
+  \]
+lies in \(\overline{D(b,2\rho)}\).  Cauchy's estimate gives
+\[
+  |f_j'(z)|
+  \le
+  \frac{m}{\rho}
+  =:L
+\]
+for every \(j\).  Hence the family is uniformly Lipschitz on any smaller
+disk.  In particular, on
+\[
+  K=\overline{D(b,\rho/2)},
+\]
+\[
+  |f_j(z)-f_j(w)|
+  \le
+  L|z-w|.
+\]
+
+We now prove uniform convergence on \(K\).  Fix \(\varepsilon>0\).
+Choose \(\eta>0\) such that
+\[
+  2L\eta<\frac{2\varepsilon}{3}.
+\]
+By compactness of \(K\), choose a finite \(\eta\)-net
+\[
+  z_1,\ldots,z_s\in K.
+\]
+For each \(z_\ell\), the sequence
+\[
+  f_j(z_\ell)
+\]
+is Cauchy.  Since there are only finitely many \(z_\ell\), there exists
+\(J\) such that for \(p,q\ge J\),
+\[
+  |f_p(z_\ell)-f_q(z_\ell)|
+  <
+  \frac{\varepsilon}{3}
+\]
+for every \(\ell\).
+
+Given \(z\in K\), choose \(z_\ell\) with
+\[
+  |z-z_\ell|<\eta.
+\]
+Then
+\begin{align*}
+  |f_p(z)-f_q(z)|
+  &\le
+  |f_p(z)-f_p(z_\ell)|
+  +
+  |f_p(z_\ell)-f_q(z_\ell)|
+  \\
+  &\qquad
+  +
+  |f_q(z_\ell)-f_q(z)|
+  \\
+  &<
+  L\eta
+  +
+  \frac{\varepsilon}{3}
+  +
+  L\eta
+  \\
+  &<
+  \varepsilon.
+\end{align*}
+Thus \((f_j)\) is uniformly Cauchy on \(K\), hence converges uniformly there
+to its pointwise limit \(f\).
+
+The compact-limit theorem now implies that \(f\) is holomorphic on
+\[
+  D(b,\rho/2).
+\]
+
+Since every nonempty open subset \(V\subset U\) contains such a disk, the
+union of all open subsets of \(U\) on which \(f\) is holomorphic is open and
+dense in \(U\).
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 47
+%--------------------------------------------------------
+
+\begin{exercise}[A Banach Space of Holomorphic Functions]
+\label{ex:banach-space-continuous-holomorphic}
+Let \(U\subset\mathbb{C}\) be bounded and open.  Define
+\[
+  X
+  =
+  \left\{
+    f\in C(\overline U):
+    f\text{ is holomorphic on }U
+  \right\},
+\]
+with norm
+\[
+  \|f\|_\infty
+  =
+  \sup_{z\in\overline U}|f(z)|.
+\]
+
+\begin{enumerate}
+  \item Prove that \(X\) is a Banach space.
+
+  \item Fix \(P\in U\) and \(k\ge0\).  Prove that
+  \[
+    \Lambda_{P,k}(f)
+    =
+    f^{(k)}(P)
+  \]
+  defines a bounded linear functional on \(X\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+The space
+\[
+  C(\overline U)
+\]
+with the supremum norm is Banach because \(\overline U\) is compact.
+It is therefore enough to show that \(X\) is closed in \(C(\overline U)\).
+
+Let
+\[
+  f_n\in X
+\]
+and suppose that
+\[
+  \|f_n-f\|_\infty\longrightarrow0
+\]
+for some
+\[
+  f\in C(\overline U).
+\]
+Then, in particular,
+\[
+  f_n\to f
+\]
+uniformly on every compact subset of \(U\).  Since each \(f_n\) is
+holomorphic on \(U\), the compact-limit theorem implies that \(f\) is
+holomorphic on \(U\).  Hence
+\[
+  f\in X.
+\]
+Thus \(X\) is closed in a Banach space and is itself Banach.
+
+Now fix \(P\in U\).  Linearity of
+\[
+  \Lambda_{P,k}
+\]
+is immediate.
+
+Let
+\[
+  d
+  =
+  \operatorname{dist}
+  \bigl(
+    P,\mathbb{C}\setminus U
+  \bigr)>0,
+\]
+and choose
+\[
+  r=\frac d2.
+\]
+Then
+\[
+  \overline{D(P,r)}\subset U.
+\]
+For \(k\ge1\), Cauchy's estimate gives
+\[
+  |f^{(k)}(P)|
+  \le
+  \frac{k!}{r^k}
+  \sup_{z\in D(P,r)}|f(z)|.
+\]
+Therefore
+\[
+  |\Lambda_{P,k}(f)|
+  \le
+  k!
+  \left(\frac2d\right)^k
+  \|f\|_\infty.
+\]
+Thus \(\Lambda_{P,k}\) is bounded.
+
+For \(k=0\),
+\[
+  |\Lambda_{P,0}(f)|
+  =
+  |f(P)|
+  \le
+  \|f\|_\infty.
+\]
+Hence every derivative evaluation at an interior point is a continuous
+linear functional on \(X\).
+\end{solution}
+
+
+%--------------------------------------------------------
+% Greene--Krantz, Chapter 3, Exercise 50
+%--------------------------------------------------------
+
+\begin{exercise}[Entire Left Inverses Are Global Inverses]
+\label{ex:entire-left-inverses-global}
+Let \(f\) and \(g\) be entire functions satisfying
+\[
+  (f\circ g)(x)=x
+  \qquad
+  \text{for every }x\in\mathbb{R}.
+\]
+Prove that \(f\) and \(g\) are both one-to-one and onto
+\(\mathbb{C}\), and that
+\[
+  f\circ g
+  =
+  g\circ f
+  =
+  \operatorname{id}_{\mathbb{C}}.
+\]
+\end{exercise}
+
+\begin{solution}
+The function
+\[
+  H(z)
+  =
+  f(g(z))-z
+\]
+is entire.  By hypothesis,
+\[
+  H(x)=0
+  \qquad
+  \text{for every }x\in\mathbb{R}.
+\]
+Since the real axis has accumulation points in \(\mathbb{C}\), the identity
+theorem gives
+\[
+  H\equiv0.
+\]
+Hence
+\begin{equation}
+\label{eq:left-inverse-global}
+  f\circ g
+  =
+  \operatorname{id}_{\mathbb{C}}.
+\end{equation}
+
+It follows immediately that \(g\) is injective.  Indeed, if
+\[
+  g(z_1)=g(z_2),
+\]
+then applying \(f\) gives
+\[
+  z_1
+  =
+  f(g(z_1))
+  =
+  f(g(z_2))
+  =
+  z_2.
+\]
+Equation~\eqref{eq:left-inverse-global}
+also shows that \(f\) is surjective.
+
+Now define
+\[
+  K(z)
+  =
+  g(f(z))-z.
+\]
+This is entire.  For every \(w\in\mathbb{C}\),
+\begin{align*}
+  K(g(w))
+  &=
+  g(f(g(w)))-g(w)
+  \\
+  &=
+  g(w)-g(w)
+  \\
+  &=0.
+\end{align*}
+Thus \(K\) vanishes on the set
+\[
+  g(\mathbb{C}).
+\]
+
+This set has an accumulation point in \(\mathbb{C}\).  For example, take
+distinct numbers
+\[
+  w_n\to0.
+\]
+Since \(g\) is injective, the points \(g(w_n)\) are distinct, while continuity
+of \(g\) gives
+\[
+  g(w_n)\to g(0).
+\]
+Hence the zero set of \(K\) has an interior accumulation point.  By the
+identity theorem,
+\[
+  K\equiv0.
+\]
+Therefore
+\[
+  g\circ f
+  =
+  \operatorname{id}_{\mathbb{C}}.
+\]
+
+It follows that \(f\) is injective and \(g\) is surjective.  Consequently
+both functions are bijections and are mutual entire inverses.
+\end{solution}

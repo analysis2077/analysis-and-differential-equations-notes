@@ -1,0 +1,80 @@
+% Bind the approved course typography only for the relevant Part.
+\makeatletter
+% Keep the complete title in the PDF metadata and in running heads.
+\patchcmd{\BA@SchoolCover}{\fontsize{29}{35}\selectfont\sffamily\bfseries\BA@title}
+  {\sffamily\bfseries\fontsize{33}{38}\selectfont Analysis and\\Differential Equations}
+  {}{\PackageError{ade}{Unexpected title panel}{}}
+% Use the lower gate position on illustrated portraits, as on Serika P1.
+% The Millennium skyline has its main figure below the original upper panel.
+\let\ADE@uppergate\BA@SchoolPartOpening
+\newcommand{\ADE@shiftgate}[2]{%
+  \patchcmd{\BA@SchoolPartOpening}{yshift=-#1mm}{yshift=-#2mm}%
+    {}{\PackageError{ade}{Gate position #1 missing}{}}}
+\ADE@shiftgate{78}{154}
+\ADE@shiftgate{135}{211}
+\ADE@shiftgate{126}{202}
+\ADE@shiftgate{126}{202}
+\ADE@shiftgate{78}{154}
+\ADE@shiftgate{135}{211}
+\ADE@shiftgate{89}{165}
+\ADE@shiftgate{106}{182}
+\let\ADE@schoolgate\BA@SchoolPartOpening
+\renewcommand{\BA@SchoolPartOpening}[2]{%
+  \ifnum\value{part}=1\relax
+    \ADE@uppergate{\SK@FitLine{141mm}{#1}}{#2}%
+  \else
+    \ADE@schoolgate{\SK@FitLine{141mm}{#1}}{#2}%
+  \fi}
+% Course cards use ragged right in their narrow text columns.
+\pretocmd{\BA@ArchiveField}{\raggedright}{}{\PackageError{ade}{Profile format}{}}
+\pretocmd{\BA@MissionField}{\raggedright}{}{\PackageError{ade}{Route format}{}}
+\patchcmd{\BA@MissionDossierRow}{\BA@missionroute}{\raggedright\BA@missionroute}
+  {}{\PackageError{ade}{Route content}{}}
+\newcommand{\ADEPrefaceLevel}{\def\toclevel@chapter{-1}}
+\AddToHookNext{env/titlepage/begin}{\pdfbookmark[-1]{Cover}{ade.cover}}
+% Only the seven-part sample replaces references to chapters left out.
+\newcommand{\ADE@bindnumbers}[1]{}
+\newcommand{\ADE@route}{%
+  \tcbset{ba chapter dossier/.append style={
+    before lower={\begin{minipage}{\linewidth}},
+    after lower={\end{minipage}}}}}
+\newcommand{\ADE@epigraph}[1]{%
+  \tcbset{ba chapter dossier/.append style={
+    after upper={\par\smallskip
+      {\centering\small\itshape\color{#1}\BA@chapterquote\par}}}}}
+\newcommand{\ADEMathSetup}{%
+  \tcbset{ba chapter dossier/.append style={
+    before upper={\ifnum\value{chapter}=14\relax\linespread{.93}\selectfont\fi}}}}
+\newcommand{\ADEComplexSetup}{%
+  \let\ADE@originalsetup\BAChapterSetup
+  \renewcommand{\BAChapterSetup}[1]{%
+    \ADE@originalsetup{##1}\def\BA@chapterlabel{CHAPTER}%
+    \appto\BA@chaptermission{\par\vspace{1.4mm}%
+      {\small\slshape\color{BAThemeSecondary!48!BAThemeDark}\BA@chapterquote\par}}}%
+  \tcbset{
+    ba chapter dossier/.append style={
+      before lower={\begin{minipage}{\linewidth}\preto\BA@missionroute{\raggedright}}},
+    ba theorem base/.append style={lines before break=12},
+    ba solution box/.append style={lines before break=5,before upper={
+      \setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}%
+      \setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}%
+      \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}}}}%
+  \input{config/aca-volume}}
+\newcommand{\ADEBeginPart}[3]{%
+  \clearpage
+  \hypersetup{bookmarksdepth=1}%
+  \BAPartSetup{theme=#2}%
+  \part{#3}\label{part:#1}%
+  \begingroup
+  \ADE@bindnumbers{#1}%
+  \markboth{#3}{#3}%
+  \pdfbookmark[0]{Introduction to #3}{ade.guide.#1}%
+  \input{frontmatter/guides/#1}%
+  \clearpage
+  \ifstrequal{#1}{HA}{\ADESerikaSetup}{\ADE@route}%
+  \ifstrequal{#1}{BPDE}{\ADE@epigraph{BAThemeSecondary}}{}%
+  \ifstrequal{#1}{MI}{\ADE@epigraph{BAThemeTitle}}{}%
+  \ifstrequal{#1}{FA}{\hypersetup{bookmarksdepth=2}}{}%
+}
+\newcommand{\ADEEndPart}{\clearpage\endgroup}
+\makeatother

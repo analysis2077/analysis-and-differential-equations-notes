@@ -1,0 +1,3189 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch15.jpg},
+  student = {Ui},
+  quote = {Special functions turn analytic continuation into global analytic and arithmetic structure.},
+  mission = {Develop the Gamma and Beta functions as meromorphic functions, construct and continue the Riemann zeta function, establish its functional equation, and analyze its zeros and connection with prime numbers.},
+  label = {Advanced Complex Analysis}
+}
+
+
+\chapter{Special Functions}
+\label{ch:special-functions}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Deep calleth unto deep.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Ui},
+  school = {Trinity},
+  role = {Special Functions Archivist},
+  focus = {Gamma and Beta functions, meromorphic continuation, infinite products, the Riemann zeta function, Euler products, Hankel contours, functional equations, and zero-free regions},
+  advice = {Analytic structure over formulas: integrals yield holomorphic, continuation exposes singularities, products encode zeros, functional equations reveal symmetry.},
+  duty = {Unify the classical special functions with the analytic machinery developed throughout complex function theory and prepare the zeta-function framework needed for the prime number theorem.},
+  image = {assets/character/Ui.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {SPECIAL FUNCTIONS, ANALYTIC CONTINUATION, AND ZETA THEORY},
+  objective = {Develop the complex-analytic theory of the Gamma, Beta, and Riemann zeta functions, emphasizing meromorphic continuation, product representations, functional equations, and the analytic information carried by their zeros and poles.},
+  prerequisites = {Holomorphic parameter integrals, meromorphic functions and residues, analytic continuation, infinite products and Weierstrass factorization, contour deformation, logarithmic derivatives, and basic properties of prime factorization},
+  route = {
+    \BACheckpoint{01}{Construct the Gamma function from Euler's integral, prove holomorphy and meromorphic continuation, determine its poles and residues, derive its product representation and zero-free property, and establish logarithmic convexity and the Bohr--Mollerup characterization.}
+    \BACheckpoint{02}{Develop the Beta function as a two-parameter holomorphic integral, prove the Beta--Gamma identity, obtain its meromorphic continuation, and derive the classical reflection formula for the Gamma function.}
+    \BACheckpoint{03}{Introduce the Riemann zeta function on $\Re s>1$, prove the Euler product and zero-free property there, and relate $\zeta$ to $\Gamma$ through its Mellin-type integral representation.}
+    \BACheckpoint{04}{Use a Hankel contour to continue $\zeta$ meromorphically, determine its pole at $s=1$, prove the functional equation, locate the trivial zeros and critical strip, and establish nonvanishing on the boundary lines relevant to the next chapter.}
+    \BACheckpoint{05}{Consolidate the chapter through eight selected problems emphasizing Gamma identities, contour representations, entire-function growth, logarithmic derivatives, and the first analytic consequences of the Euler product for prime numbers.}
+  },
+  output = {A unified complex-function treatment of classical special functions in which integral representations lead to analytic continuation, infinite products encode singular and zero structure, and the Riemann zeta function becomes the analytic bridge from complex analysis to prime number theory.}
+}
+
+% ============================================================
+% Chapter 15, Section 1
+% The Gamma Function
+% ============================================================
+
+\section{The Gamma Function}
+\label{sec:gamma-function}
+
+\BALocalMission[SECTION MISSION]{
+Construct Euler's Gamma function as a holomorphic parameter integral on the
+right half-plane, continue it meromorphically to the complex plane, determine
+its poles and zeros, derive its Euler and Weierstrass product representations,
+and characterize its restriction to the positive real axis by logarithmic
+convexity.
+}
+
+For positive real arguments the Gamma function is familiar as an extension of
+the factorial.  In complex analysis, however, the central questions are
+different: on what domain does the defining integral produce a holomorphic
+function, how can that function be continued beyond the domain of convergence,
+and what global information is encoded by its poles and product
+representations?
+
+For \(t>0\) and \(z\in\mathbb C\), we use the unambiguous convention
+\[
+  t^{z-1}
+  =
+  e^{(z-1)\log t},
+\]
+where \(\log t\) is the ordinary real logarithm.
+
+
+\Needspace{18\baselineskip}
+\subsection{Euler's Integral and Meromorphic Continuation}
+
+\begin{definition}[Euler Gamma Function]
+\label{def:gamma-function}
+For
+\[
+  \Re z>0,
+\]
+the Gamma function is defined by
+\begin{equation}
+\label{eq:gamma-euler-integral}
+  \boxed{
+  \Gamma(z)
+  =
+  \int_0^\infty
+  t^{z-1}e^{-t}\,dt.
+  }
+\end{equation}
+\end{definition}
+
+The integral converges precisely for the expected endpoint reasons.  Near the
+origin,
+\[
+  |t^{z-1}e^{-t}|
+  =
+  t^{\Re z-1}e^{-t}
+  \le
+  t^{\Re z-1},
+\]
+which is integrable when \(\Re z>0\).  At infinity the exponential dominates
+every fixed power of \(t\); for sufficiently large \(t\),
+\[
+  t^{\Re z-1}e^{-t}
+  \le
+  e^{-t/2}.
+\]
+Thus \eqref{eq:gamma-euler-integral} is well defined throughout the right
+half-plane.
+
+The basic identity governing the Gamma function is obtained directly from
+integration by parts.
+
+\begin{proposition}[Functional Equation]
+\label{prop:gamma-functional-equation}
+If \(\Re z>0\), then
+\begin{equation}
+\label{eq:gamma-functional-equation}
+  \boxed{
+  \Gamma(z+1)
+  =
+  z\Gamma(z).
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(0<a<b<\infty\),
+\[
+  \int_a^b t^z e^{-t}\,dt
+  =
+  \left[-t^ze^{-t}\right]_a^b
+  +
+  z\int_a^b t^{z-1}e^{-t}\,dt.
+\]
+Since \(\Re z>0\),
+\[
+  a^ze^{-a}\to0
+  \qquad(a\to0^+),
+\]
+while exponential decay gives
+\[
+  b^ze^{-b}\to0
+  \qquad(b\to\infty).
+\]
+Passing to the limits therefore yields
+\[
+  \Gamma(z+1)
+  =
+  z\Gamma(z).
+\]
+\end{proof}
+
+\begin{corollary}[Factorial Values]
+\label{cor:gamma-factorial-values}
+For every \(n\in\mathbb N\),
+\[
+  \boxed{
+  \Gamma(n)
+  =
+  (n-1)!.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Since
+\[
+  \Gamma(1)
+  =
+  \int_0^\infty e^{-t}\,dt
+  =
+  1,
+\]
+the result follows by induction from
+\cref{eq:gamma-functional-equation}.
+\end{proof}
+
+The integral representation also gives holomorphic dependence on the complex
+parameter.
+
+\begin{proposition}[Holomorphy on the Right Half-Plane]
+\label{prop:gamma-holomorphic-right-half-plane}
+The Gamma function is holomorphic on
+\[
+  \{z\in\mathbb C:\Re z>0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(0<A<1\), define
+\[
+  \Gamma_A(z)
+  =
+  \int_A^{1/A}
+  t^{z-1}e^{-t}\,dt.
+\]
+Since the interval of integration is compact and the integrand is entire in
+\(z\), each \(\Gamma_A\) is holomorphic, with
+\[
+  \Gamma_A'(z)
+  =
+  \int_A^{1/A}
+  t^{z-1}(\log t)e^{-t}\,dt.
+\]
+
+It remains to pass to the improper integral locally uniformly.  Let
+\[
+  K\Subset\{\Re z>0\},
+\]
+and choose
+\[
+  0<\alpha\le\Re z\le\beta
+  \qquad(z\in K).
+\]
+For \(0<t<1\),
+\[
+  |t^{z-1}e^{-t}|
+  \le
+  t^{\alpha-1},
+\]
+and hence
+\[
+  \sup_{z\in K}
+  \left|
+  \int_0^A t^{z-1}e^{-t}\,dt
+  \right|
+  \le
+  \frac{A^\alpha}{\alpha}
+  \longrightarrow0.
+\]
+For sufficiently large \(t\),
+\[
+  t^{\beta-1}\le e^{t/2},
+\]
+so
+\[
+  \sup_{z\in K}
+  \left|
+  \int_{1/A}^{\infty}t^{z-1}e^{-t}\,dt
+  \right|
+  \le
+  \int_{1/A}^{\infty}e^{-t/2}\,dt
+  \longrightarrow0.
+\]
+Thus
+\[
+  \Gamma_A\longrightarrow\Gamma
+\]
+uniformly on compact subsets of the right half-plane.  The locally uniform
+limit theorem for holomorphic functions completes the proof.
+\end{proof}
+
+\begin{remark}[Morera's Theorem]
+\label{rem:gamma-morera}
+One may alternatively prove holomorphy by integrating
+\(\Gamma(z)\) around a triangle in the right half-plane, interchanging the
+\(z\)- and \(t\)-integrals, and applying Cauchy's theorem to
+\(z\mapsto t^{z-1}\).  The truncated-integral proof above is preferable here
+because the same compact-uniform estimates will recur later.
+\end{remark}
+
+The functional equation now becomes a continuation mechanism.
+
+\begin{theorem}[Meromorphic Continuation of the Gamma Function]
+\label{thm:gamma-meromorphic-continuation}
+The function \(\Gamma\) extends uniquely to a meromorphic function on
+\(\mathbb C\).  Its only poles are the simple poles
+\[
+  0,-1,-2,\ldots,
+\]
+and
+\begin{equation}
+\label{eq:gamma-residue-negative-integers}
+  \boxed{
+  \operatorname{Res}(\Gamma,-k)
+  =
+  \frac{(-1)^k}{k!},
+  \qquad
+  k=0,1,2,\ldots.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Repeated use of
+\cref{eq:gamma-functional-equation} gives, initially for \(\Re z>0\),
+\begin{equation}
+\label{eq:gamma-continuation-formula}
+  \Gamma(z)
+  =
+  \frac{\Gamma(z+k+1)}
+  {z(z+1)\cdots(z+k)}.
+\end{equation}
+The right-hand side is meromorphic on
+\[
+  \Re z>-k-1
+\]
+and agrees with the original Gamma function where both expressions are
+defined.  Since \(k\) is arbitrary, these formulas continue \(\Gamma\)
+meromorphically to the whole plane.
+
+At \(z=-k\), choose \eqref{eq:gamma-continuation-formula} with the same \(k\).
+Since
+\[
+  \Gamma(1)=1,
+\]
+we obtain
+\begin{align*}
+  \operatorname{Res}(\Gamma,-k)
+  &=
+  \lim_{z\to-k}
+  (z+k)\Gamma(z)
+  \\
+  &=
+  \frac{1}
+  {(-k)(-k+1)\cdots(-1)}
+  \\
+  &=
+  \frac{(-1)^k}{k!}.
+\end{align*}
+The residues are nonzero, so all these poles are simple.
+\end{proof}
+
+By uniqueness of meromorphic continuation, the functional equation
+\[
+  \Gamma(z+1)=z\Gamma(z)
+\]
+continues to every point at which both sides are finite.
+
+
+\subsection{Euler's Limit Formula and the Zero Set}
+
+We next convert the integral definition into a product representation.  The
+following elementary estimate is the only preliminary ingredient.
+
+\begin{lemma}
+\label{lem:gamma-log-inequality}
+If \(0<\eta<1\), then
+\begin{equation}
+\label{eq:gamma-log-inequality}
+  \log(1-\eta)
+  >
+  -\frac{\eta}{1-\eta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since
+\[
+  \log(1-\eta)
+  =
+  -\int_{1-\eta}^{1}\frac{ds}{s},
+\]
+and
+\[
+  \frac1s
+  <
+  \frac1{1-\eta}
+  \qquad
+  (1-\eta<s<1),
+\]
+we obtain
+\[
+  \log(1-\eta)
+  >
+  -\frac{\eta}{1-\eta}.
+\]
+\end{proof}
+
+\begin{proposition}[Euler Limit and Product Formulas]
+\label{prop:gamma-euler-limit-product}
+For
+\[
+  z\notin\{0,-1,-2,\ldots\},
+\]
+one has
+\begin{equation}
+\label{eq:gamma-euler-limit}
+  \boxed{
+  \Gamma(z)
+  =
+  \lim_{n\to\infty}
+  \frac{n!\,n^z}
+  {z(z+1)\cdots(z+n)}
+  }
+\end{equation}
+and
+\begin{equation}
+\label{eq:gamma-euler-product}
+  \boxed{
+  \Gamma(z)
+  =
+  \frac1z
+  \prod_{j=1}^{\infty}
+  \left(1+\frac1j\right)^z
+  \left(1+\frac zj\right)^{-1}.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first prove \eqref{eq:gamma-euler-limit} for \(z=x>0\).
+For fixed \(t>0\), consider
+\[
+  \phi_t(s)
+  =
+  \left(1-\frac ts\right)^s,
+  \qquad s>t.
+\]
+Then
+\[
+  \frac{d}{ds}\log\phi_t(s)
+  =
+  \log\left(1-\frac ts\right)
+  +
+  \frac{t}{s-t}.
+\]
+With \(\eta=t/s\), \cref{lem:gamma-log-inequality} shows that this derivative
+is positive.  Hence \(\phi_t(s)\) increases with \(s\).
+
+Define
+\[
+  f_n(t)
+  =
+  \begin{cases}
+    \displaystyle
+    \left(1-\frac tn\right)^n t^{x-1},
+      &0<t<n,\\[6pt]
+    0,&t\ge n.
+  \end{cases}
+\]
+Then
+\[
+  f_n(t)\uparrow e^{-t}t^{x-1}.
+\]
+By monotone convergence,
+\begin{align*}
+  \Gamma(x)
+  &=
+  \lim_{n\to\infty}
+  \int_0^n
+  \left(1-\frac tn\right)^n
+  t^{x-1}\,dt
+  \\
+  &=
+  \lim_{n\to\infty}
+  n^x
+  \int_0^1
+  (1-u)^n u^{x-1}\,du.
+\end{align*}
+Repeated integration by parts gives
+\[
+  \int_0^1
+  (1-u)^n u^{x-1}\,du
+  =
+  \frac{n!}
+  {x(x+1)\cdots(x+n)}.
+\]
+Therefore
+\[
+  \Gamma(x)
+  =
+  \lim_{n\to\infty}
+  \frac{n!\,n^x}
+  {x(x+1)\cdots(x+n)}.
+\]
+
+For the product, set
+\[
+  a_j(z)
+  =
+  \left(1+\frac1j\right)^z
+  \left(1+\frac zj\right)^{-1}.
+\]
+On every compact set avoiding the nonpositive integers,
+\[
+  \left(1+\frac1j\right)^z
+  =
+  1+\frac zj+O\left(\frac1{j^2}\right)
+\]
+uniformly, and consequently
+\[
+  a_j(z)
+  =
+  1+O\left(\frac1{j^2}\right).
+\]
+Thus the infinite product converges normally on compact subsets.
+
+Its \(n\)-th partial product satisfies
+\[
+  \frac1z
+  \prod_{j=1}^{n}a_j(z)
+  =
+  \frac{(n+1)^z n!}
+  {z(z+1)\cdots(z+n)}.
+\]
+Since
+\[
+  \left(\frac{n+1}{n}\right)^z\to1,
+\]
+this has the same limit as
+\eqref{eq:gamma-euler-limit}.  The identity proved on the positive real axis
+therefore extends throughout
+\[
+  \mathbb C\setminus\{0,-1,-2,\ldots\}
+\]
+by the identity theorem.
+\end{proof}
+
+\begin{corollary}[The Gamma Function Has No Zeros]
+\label{cor:gamma-zero-free}
+The meromorphic Gamma function never vanishes.
+\end{corollary}
+
+\begin{proof}
+Away from its poles,
+\eqref{eq:gamma-euler-product} is a convergent infinite product of nonzero
+factors.  Hence its value cannot be zero.
+\end{proof}
+
+
+\subsection{The Weierstrass Product and Logarithmic Convexity}
+
+The Euler limit formula may be normalized into the canonical product form
+familiar from the theory of entire functions.
+
+\begin{lemma}[Euler--Mascheroni Constant]
+\label{lem:euler-mascheroni-constant}
+The limit
+\begin{equation}
+\label{eq:euler-mascheroni-definition}
+  \gamma
+  =
+  \lim_{n\to\infty}
+  \left(
+    1+\frac12+\cdots+\frac1n-\log(n+1)
+  \right)
+\end{equation}
+exists and satisfies \(0<\gamma<1\).
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+  a_n
+  =
+  \sum_{j=1}^{n}
+  \left(
+    \frac1j-\int_j^{j+1}\frac{dt}{t}
+  \right)
+  =
+  1+\frac12+\cdots+\frac1n-\log(n+1).
+\]
+Each summand is positive, so \(a_n\) is increasing.  Moreover,
+\[
+  0<
+  \frac1j-\int_j^{j+1}\frac{dt}{t}
+  <
+  \frac1j-\frac1{j+1},
+\]
+and hence
+\[
+  0<a_n
+  <
+  \sum_{j=1}^{n}
+  \left(
+    \frac1j-\frac1{j+1}
+  \right)
+  <1.
+\]
+Thus \((a_n)\) is increasing and bounded, and therefore convergent.
+\end{proof}
+
+Numerically,
+\[
+  \gamma
+  =
+  0.57721566\ldots.
+\]
+
+\begin{theorem}[Weierstrass Product for the Reciprocal Gamma Function]
+\label{thm:gamma-weierstrass-product}
+The reciprocal of the Gamma function extends to an entire function and
+satisfies
+\begin{equation}
+\label{eq:gamma-weierstrass-product}
+  \boxed{
+  \frac1{\Gamma(z)}
+  =
+  ze^{\gamma z}
+  \prod_{j=1}^{\infty}
+  \left(1+\frac zj\right)e^{-z/j}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+From \eqref{eq:gamma-euler-limit},
+\begin{align*}
+  \frac1{\Gamma(z)}
+  &=
+  \lim_{n\to\infty}
+  \frac{z(z+1)\cdots(z+n)}
+       {n!\,n^z}
+  \\
+  &=
+  z
+  \lim_{n\to\infty}
+  \left[
+    \prod_{j=1}^{n}
+    \left(1+\frac zj\right)e^{-z/j}
+  \right]
+  \exp\left\{
+    z\left(
+      \sum_{j=1}^{n}\frac1j-\log n
+    \right)
+  \right\}.
+\end{align*}
+Since
+\[
+  \sum_{j=1}^{n}\frac1j-\log n
+  \longrightarrow
+  \gamma,
+\]
+the desired formula follows.
+
+The factors
+\[
+  \left(1+\frac zj\right)e^{-z/j}
+  =
+  1+O\left(\frac1{j^2}\right)
+\]
+uniformly on compact subsets, so the product defines an entire function.
+At \(z=0,-1,-2,\ldots\) its simple zeros precisely cancel the poles of
+\(\Gamma\).
+\end{proof}
+
+\begin{remark}[The Factorization Viewpoint]
+\label{rem:gamma-factorization-viewpoint}
+Formula \eqref{eq:gamma-weierstrass-product} places the Gamma function directly
+inside the Weierstrass theory developed earlier.  Instead of regarding
+\(\Gamma\) only as an improper integral, one may regard
+\[
+  \frac1\Gamma
+\]
+as the canonical entire function with simple zeros
+\[
+  0,-1,-2,\ldots
+\]
+and the exponential factor \(e^{\gamma z}\) as the normalization required by
+the Gamma recurrence.  This viewpoint is especially useful when comparing
+special functions with general factorization theory.
+\end{remark}
+
+The product also gives a rapidly convergent logarithmic derivative.
+
+\begin{proposition}[Logarithmic Derivative and Logarithmic Convexity]
+\label{prop:gamma-logarithmic-convexity}
+Away from the poles of \(\Gamma\),
+\begin{equation}
+\label{eq:gamma-logarithmic-derivative}
+  \boxed{
+  \frac{\Gamma'(z)}{\Gamma(z)}
+  =
+  -\gamma-\frac1z
+  +
+  \sum_{j=1}^{\infty}
+  \frac{z}{j(j+z)}.
+  }
+\end{equation}
+In particular,
+\[
+  x\longmapsto\log\Gamma(x)
+\]
+is strictly convex on \((0,\infty)\).
+\end{proposition}
+
+\begin{proof}
+Logarithmic differentiation of
+\eqref{eq:gamma-weierstrass-product} gives
+\[
+  -\frac{\Gamma'(z)}{\Gamma(z)}
+  =
+  \frac1z+\gamma
+  +
+  \sum_{j=1}^{\infty}
+  \left(
+    \frac1{j+z}-\frac1j
+  \right),
+\]
+which is equivalent to
+\eqref{eq:gamma-logarithmic-derivative}.
+
+Differentiating once more on compact subsets avoiding the poles,
+\[
+  \frac{d^2}{dz^2}\log\Gamma(z)
+  =
+  \frac1{z^2}
+  +
+  \sum_{j=1}^{\infty}
+  \frac1{(j+z)^2}.
+\]
+Hence, for \(x>0\),
+\[
+  \boxed{
+  (\log\Gamma(x))''
+  =
+  \frac1{x^2}
+  +
+  \sum_{j=1}^{\infty}
+  \frac1{(j+x)^2}
+  >0.
+  }
+\]
+Thus \(\log\Gamma\) is strictly convex on the positive real axis.
+\end{proof}
+
+
+\subsection{The Bohr--Mollerup Characterization}
+
+The recurrence relation alone does not determine a function between successive
+integers.  Logarithmic convexity supplies the missing rigidity.
+
+\begin{theorem}[Bohr--Mollerup Theorem]
+\label{thm:bohr-mollerup}
+Suppose that
+\[
+  \phi:(0,\infty)\longrightarrow(0,\infty)
+\]
+satisfies
+\begin{enumerate}
+  \item \(\log\phi\) is convex;
+  \item
+  \[
+    \phi(x+1)=x\phi(x),
+    \qquad x>0;
+  \]
+  \item
+  \[
+    \phi(1)=1.
+  \]
+\end{enumerate}
+Then
+\[
+  \boxed{
+  \phi(x)=\Gamma(x)
+  \qquad(x>0).
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+The recurrence and normalization give
+\[
+  \phi(j)=(j-1)!
+  \qquad(j=1,2,\ldots).
+\]
+
+Fix \(0<x<1\) and \(j\ge2\).  Since the slopes of secant lines of a convex
+function increase from left to right,
+\[
+  \log\phi(j)-\log\phi(j-1)
+  \le
+  \frac{\log\phi(j+x)-\log\phi(j)}{x}
+  \le
+  \log\phi(j+1)-\log\phi(j).
+\]
+Using the integer values of \(\phi\),
+\[
+  \log(j-1)
+  \le
+  \frac{
+    \log\phi(j+x)-\log((j-1)!)
+  }{x}
+  \le
+  \log j.
+\]
+Therefore
+\[
+  (j-1)^x(j-1)!
+  \le
+  \phi(j+x)
+  \le
+  j^x(j-1)!.
+\]
+
+Repeated application of the recurrence yields
+\[
+  \phi(j+x)
+  =
+  x(x+1)\cdots(x+j-1)\phi(x),
+\]
+so
+\begin{equation}
+\label{eq:bohr-mollerup-squeeze}
+  \frac{(j-1)^x(j-1)!}
+       {x(x+1)\cdots(x+j-1)}
+  \le
+  \phi(x)
+  \le
+  \frac{j^x(j-1)!}
+       {x(x+1)\cdots(x+j-1)}.
+\end{equation}
+
+By Euler's limit formula, the left-hand side tends to \(\Gamma(x)\).  The
+ratio of the right-hand side to the left-hand side is
+\[
+  \left(\frac{j}{j-1}\right)^x
+  \longrightarrow1.
+\]
+Hence the squeeze theorem gives
+\[
+  \phi(x)=\Gamma(x)
+  \qquad(0<x<1).
+\]
+The equality at \(x=1\) is part of the hypothesis, and the recurrence then
+extends the conclusion to every \(x>0\).
+\end{proof}
+
+\begin{observation}[The Gamma Function as the Natural Factorial]
+\label{obs:gamma-natural-factorial}
+The three properties
+\[
+  \Gamma(1)=1,
+  \qquad
+  \Gamma(x+1)=x\Gamma(x),
+  \qquad
+  \log\Gamma\ \text{convex on }(0,\infty)
+\]
+characterize \(\Gamma\) uniquely on the positive real axis.  Combined with
+its unique meromorphic continuation, this explains in a precise sense why the
+Gamma function is the natural complex-analytic extension of the factorial.
+\end{observation}
+
+
+
+% ============================================================
+% Chapter 15, Section 2
+% The Beta Function and Classical Gamma Identities
+% ============================================================
+
+\section{The Beta Function and Classical Gamma Identities}
+\label{sec:beta-function-gamma-identities}
+
+\BALocalMission[SECTION MISSION]{
+Develop Euler's Beta function as a holomorphic two-parameter integral, relate it
+exactly to the Gamma function, use that relation to obtain meromorphic
+continuation, and combine the Gamma product with the canonical product for the
+sine function to derive Euler's reflection formula.
+}
+
+
+\Needspace{18\baselineskip}
+\subsection{The Beta Integral and the Beta--Gamma Relation}
+
+\begin{definition}[Euler Beta Function]
+\label{def:beta-function}
+For
+\[
+  \Re z>0,
+  \qquad
+  \Re w>0,
+\]
+define
+\begin{equation}
+\label{eq:beta-integral}
+  \boxed{
+  B(z,w)
+  =
+  \int_0^1
+  t^{z-1}(1-t)^{w-1}\,dt.
+  }
+\end{equation}
+\end{definition}
+
+The two endpoint singularities are independent: near \(0\) the integrand has
+size comparable to \(t^{\Re z-1}\), while near \(1\) it has size comparable to
+\((1-t)^{\Re w-1}\).  Hence the integral converges in the stated product
+half-plane.
+
+The same compact domination shows that \(B\) is holomorphic jointly in
+\((z,w)\) there.
+
+\begin{proposition}[Symmetry of the Beta Function]
+\label{prop:beta-symmetry}
+If
+\[
+  \Re z>0,
+  \qquad
+  \Re w>0,
+\]
+then
+\begin{equation}
+\label{eq:beta-symmetry}
+  \boxed{
+  B(z,w)=B(w,z).
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The change of variables \(u=1-t\) gives
+\begin{align*}
+  B(z,w)
+  &=
+  \int_0^1
+  t^{z-1}(1-t)^{w-1}\,dt
+  \\
+  &=
+  \int_0^1
+  u^{w-1}(1-u)^{z-1}\,du
+  \\
+  &=
+  B(w,z).
+\end{align*}
+\end{proof}
+
+The fundamental relation between the two Euler integrals is the following.
+
+\begin{theorem}[Beta--Gamma Relation]
+\label{thm:beta-gamma-relation}
+If
+\[
+  \Re z>0,
+  \qquad
+  \Re w>0,
+\]
+then
+\begin{equation}
+\label{eq:beta-gamma-relation}
+  \boxed{
+  B(z,w)
+  =
+  \frac{\Gamma(z)\Gamma(w)}
+       {\Gamma(z+w)}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+  a=\Re z>0,
+  \qquad
+  b=\Re w>0.
+\]
+The absolute value of the relevant double integrand is integrable because
+\[
+  \int_0^\infty\int_0^\infty
+  e^{-t-s}t^{a-1}s^{b-1}\,ds\,dt
+  =
+  \Gamma(a)\Gamma(b)
+  <
+  \infty.
+\]
+Thus Fubini's theorem applies, and
+\begin{align*}
+  \Gamma(z)\Gamma(w)
+  &=
+  \int_0^\infty
+  \int_0^\infty
+  e^{-t-s}
+  t^{z-1}s^{w-1}
+  \,ds\,dt.
+\end{align*}
+
+Set
+\[
+  s=tr,
+  \qquad
+  ds=t\,dr.
+\]
+Then
+\begin{align*}
+  \Gamma(z)\Gamma(w)
+  &=
+  \int_0^\infty
+  \int_0^\infty
+  e^{-t(1+r)}
+  t^{z+w-1}r^{w-1}
+  \,dt\,dr
+  \\
+  &=
+  \int_0^\infty
+  r^{w-1}
+  \left[
+    \int_0^\infty
+    e^{-t(1+r)}
+    t^{z+w-1}\,dt
+  \right]dr.
+\end{align*}
+With
+\[
+  u=t(1+r),
+\]
+the inner integral becomes
+\[
+  (1+r)^{-z-w}\Gamma(z+w).
+\]
+Hence
+\begin{equation}
+\label{eq:beta-gamma-intermediate}
+  \Gamma(z)\Gamma(w)
+  =
+  \Gamma(z+w)
+  \int_0^\infty
+  \frac{r^{w-1}}
+       {(1+r)^{z+w}}
+  \,dr.
+\end{equation}
+
+Finally set
+\[
+  r=\frac{1-u}{u}.
+\]
+Then
+\[
+  dr=-\frac{du}{u^2},
+  \qquad
+  1+r=\frac1u,
+\]
+and therefore
+\begin{align*}
+  \int_0^\infty
+  \frac{r^{w-1}}
+       {(1+r)^{z+w}}
+  \,dr
+  &=
+  \int_0^1
+  u^{z-1}(1-u)^{w-1}\,du
+  \\
+  &=
+  B(z,w).
+\end{align*}
+Substitution into
+\eqref{eq:beta-gamma-intermediate} proves the formula.
+\end{proof}
+
+\begin{corollary}[Meromorphic Continuation of the Beta Function]
+\label{cor:beta-meromorphic-continuation}
+The identity
+\[
+  B(z,w)
+  =
+  \Gamma(z)\Gamma(w)\frac1{\Gamma(z+w)}
+\]
+defines a meromorphic continuation of \(B\) to \(\mathbb C^2\).  Its possible
+poles are contained in
+\[
+  \{z=0,-1,-2,\ldots\}
+  \cup
+  \{w=0,-1,-2,\ldots\}.
+\]
+\end{corollary}
+
+\begin{proof}
+The functions \(\Gamma(z)\) and \(\Gamma(w)\) are meromorphic, while
+\[
+  \frac1{\Gamma(z+w)}
+\]
+is entire in \((z,w)\).  Their product is therefore meromorphic on
+\(\mathbb C^2\) and agrees with the defining integral on the original product
+half-plane.
+\end{proof}
+
+
+\subsection{Trigonometric Form and Euler's Reflection Formula}
+
+A simple substitution places the Beta function into a form involving the
+elementary trigonometric functions.
+
+\begin{proposition}[Trigonometric Beta Integral]
+\label{prop:beta-trigonometric-integral}
+If
+\[
+  \Re z>1,
+  \qquad
+  \Re w>1,
+\]
+then
+\begin{equation}
+\label{eq:beta-trigonometric-integral}
+  \boxed{
+  B(z,w)
+  =
+  2
+  \int_0^{\pi/2}
+  (\sin\theta)^{2z-1}
+  (\cos\theta)^{2w-1}
+  \,d\theta.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In \eqref{eq:beta-integral}, set
+\[
+  t=\sin^2\theta,
+  \qquad
+  dt=2\sin\theta\cos\theta\,d\theta.
+\]
+Then
+\begin{align*}
+  t^{z-1}(1-t)^{w-1}\,dt
+  &=
+  2
+  (\sin\theta)^{2z-1}
+  (\cos\theta)^{2w-1}
+  \,d\theta,
+\end{align*}
+which gives the formula.
+\end{proof}
+
+The product representation of \(1/\Gamma\) now interacts with the canonical
+product for the sine function.  Recall from the theory of infinite products
+that
+\begin{equation}
+\label{eq:sine-canonical-product-recalled}
+  \frac{\sin\pi z}{\pi z}
+  =
+  \prod_{n=1}^{\infty}
+  \left(
+    1-\frac{z^2}{n^2}
+  \right).
+\end{equation}
+
+\begin{theorem}[Euler Reflection Formula]
+\label{thm:euler-reflection-formula}
+For every
+\[
+  z\in\mathbb C\setminus\mathbb Z,
+\]
+one has
+\begin{equation}
+\label{eq:euler-reflection-formula}
+  \boxed{
+  \Gamma(z)\Gamma(1-z)
+  =
+  \frac{\pi}{\sin\pi z}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply the Weierstrass product
+\eqref{eq:gamma-weierstrass-product} at \(z\) and \(-z\):
+\[
+  \frac1{\Gamma(z)}
+  =
+  ze^{\gamma z}
+  \prod_{n=1}^{\infty}
+  \left(1+\frac zn\right)e^{-z/n},
+\]
+and
+\[
+  \frac1{\Gamma(-z)}
+  =
+  -ze^{-\gamma z}
+  \prod_{n=1}^{\infty}
+  \left(1-\frac zn\right)e^{z/n}.
+\]
+Multiplying,
+\begin{align*}
+  \frac1{\Gamma(z)\Gamma(-z)}
+  &=
+  -z^2
+  \prod_{n=1}^{\infty}
+  \left(
+    1-\frac{z^2}{n^2}
+  \right)
+  \\
+  &=
+  -z^2
+  \frac{\sin\pi z}{\pi z}
+  \\
+  &=
+  -\frac{z\sin\pi z}{\pi}.
+\end{align*}
+The functional equation gives
+\[
+  \Gamma(1-z)
+  =
+  -z\Gamma(-z).
+\]
+Therefore
+\[
+  \frac1{\Gamma(z)\Gamma(1-z)}
+  =
+  \frac{\sin\pi z}{\pi},
+\]
+which is equivalent to
+\eqref{eq:euler-reflection-formula}.
+\end{proof}
+
+\begin{corollary}[The Half-Integer Value]
+\label{cor:gamma-one-half}
+One has
+\begin{equation}
+\label{eq:gamma-one-half}
+  \boxed{
+  \Gamma\left(\frac12\right)
+  =
+  \sqrt{\pi}.
+  }
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Putting \(z=\frac12\) in
+\cref{thm:euler-reflection-formula} gives
+\[
+  \Gamma\left(\frac12\right)^2
+  =
+  \pi.
+\]
+The defining integral is positive on the positive real axis, so
+\[
+  \Gamma\left(\frac12\right)>0,
+\]
+and the positive square root must be chosen.
+\end{proof}
+
+% ============================================================
+% Chapter 15, Section 3
+% The Riemann Zeta Function and the Euler Product
+% ============================================================
+
+\section{The Riemann Zeta Function and the Euler Product}
+\label{sec:riemann-zeta-euler-product}
+
+\BALocalMission[SECTION MISSION]{
+Construct the Riemann zeta function in its initial half-plane of convergence,
+prove Euler's product formula and the resulting zero-free property, and connect
+the Dirichlet series with the Gamma function through a Mellin-type integral
+representation.
+}
+
+
+\Needspace{18\baselineskip}
+\subsection{The Dirichlet Series and Euler's Product}
+
+\begin{definition}[Riemann Zeta Function]
+\label{def:riemann-zeta-function}
+For
+\[
+  \Re s>1,
+\]
+define
+\begin{equation}
+\label{eq:riemann-zeta-dirichlet-series}
+  \boxed{
+  \zeta(s)
+  =
+  \sum_{n=1}^{\infty}\frac1{n^s}
+  =
+  \sum_{n=1}^{\infty}e^{-s\log n}.
+  }
+\end{equation}
+\end{definition}
+
+If \(K\Subset\{\Re s>1\}\), then there exists \(\sigma>1\) such that
+\[
+  \Re s\ge\sigma
+  \qquad(s\in K).
+\]
+Hence
+\[
+  |n^{-s}|
+  =
+  n^{-\Re s}
+  \le
+  n^{-\sigma},
+\]
+and
+\[
+  \sum_{n=1}^{\infty}n^{-\sigma}<\infty.
+\]
+Thus the defining series converges absolutely and uniformly on compact subsets
+of the half-plane \(\Re s>1\).  Consequently,
+\[
+  \zeta\in\mathcal H(\{\Re s>1\}).
+\]
+
+The first structural property of \(\zeta\) is arithmetic rather than merely
+analytic.
+
+\begin{theorem}[Euler Product Formula]
+\label{thm:zeta-euler-product}
+Let \(\mathcal P\) denote the set of positive prime numbers.  For
+\[
+  \Re s>1,
+\]
+the infinite product
+\[
+  \prod_{p\in\mathcal P}
+  \left(1-\frac1{p^s}\right)
+\]
+converges, and
+\begin{equation}
+\label{eq:zeta-euler-product}
+  \boxed{
+  \zeta(s)
+  =
+  \prod_{p\in\mathcal P}
+  \left(1-\frac1{p^s}\right)^{-1}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  \sigma=\Re s>1.
+\]
+Since
+\[
+  \sum_{p\in\mathcal P}|p^{-s}|
+  \le
+  \sum_{n=2}^{\infty}n^{-\sigma}
+  <
+  \infty,
+\]
+the corresponding infinite product converges.
+
+Let
+\[
+  p_1<p_2<\cdots
+\]
+be the primes.  Multiplying the Dirichlet series successively by
+\[
+  1-p_1^{-s},
+  \quad
+  1-p_2^{-s},
+  \quad\ldots
+\]
+removes, successively, all terms whose indices are divisible by
+\(p_1,p_2,\ldots\).  Thus
+\[
+  \left[
+    \prod_{j=1}^{N}
+    (1-p_j^{-s})
+  \right]\zeta(s)
+  =
+  1+
+  \sum_{\substack{n>1\\
+  p_j\nmid n,\ 1\le j\le N}}
+  n^{-s}.
+\]
+Every integer
+\[
+  1<n<p_{N+1}
+\]
+has a prime divisor among \(p_1,\ldots,p_N\).  Therefore
+\begin{align*}
+  \left|
+  \left[
+    \prod_{j=1}^{N}
+    (1-p_j^{-s})
+  \right]\zeta(s)-1
+  \right|
+  &\le
+  \sum_{n\ge p_{N+1}}n^{-\sigma}
+  \\
+  &\longrightarrow0.
+\end{align*}
+Hence
+\[
+  \prod_{p\in\mathcal P}(1-p^{-s})\,\zeta(s)=1,
+\]
+which is equivalent to
+\eqref{eq:zeta-euler-product}.
+\end{proof}
+
+\begin{corollary}[Zero-Free Half-Plane]
+\label{cor:zeta-zero-free-right-half-plane}
+The Riemann zeta function has no zeros in
+\[
+  \boxed{
+  \Re s>1.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+The convergent Euler product
+\eqref{eq:zeta-euler-product} is a product of nonzero factors.
+\end{proof}
+
+\begin{remark}[Arithmetic Encoded Analytically]
+\label{rem:zeta-euler-product-arithmetic}
+The Dirichlet series sums over all positive integers, whereas the Euler product
+runs only over primes.  The equality between them is exactly the analytic
+expression of unique prime factorization.  This is the point at which the zeta
+function becomes an analytic encoding of multiplicative arithmetic.
+\end{remark}
+
+
+\subsection{The Mellin Representation}
+
+The Gamma function provides a second representation of \(\zeta\), one that is
+better suited to analytic continuation.
+
+\begin{proposition}[Gamma--Zeta Integral Formula]
+\label{prop:gamma-zeta-integral}
+For
+\[
+  \Re s>1,
+\]
+one has
+\begin{equation}
+\label{eq:gamma-zeta-integral}
+  \boxed{
+  \zeta(s)
+  =
+  \frac1{\Gamma(s)}
+  \int_0^\infty
+  \frac{t^{s-1}e^{-t}}
+       {1-e^{-t}}
+  \,dt.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(n\ge1\), the change of variables \(u=nt\) in the Gamma integral gives
+\[
+  \Gamma(s)
+  =
+  n^s
+  \int_0^\infty
+  t^{s-1}e^{-nt}\,dt,
+\]
+and therefore
+\[
+  n^{-s}
+  =
+  \frac1{\Gamma(s)}
+  \int_0^\infty
+  t^{s-1}e^{-nt}\,dt.
+\]
+Summing over \(n\),
+\[
+  \zeta(s)
+  =
+  \frac1{\Gamma(s)}
+  \sum_{n=1}^{\infty}
+  \int_0^\infty
+  t^{s-1}e^{-nt}\,dt.
+\]
+
+The interchange of summation and integration is legitimate.  Indeed, if
+\[
+  \sigma=\Re s>1,
+\]
+then
+\begin{align*}
+  \sum_{n=1}^{\infty}
+  \int_0^\infty
+  \left|
+  t^{s-1}e^{-nt}
+  \right|\,dt
+  &=
+  \sum_{n=1}^{\infty}
+  \int_0^\infty
+  t^{\sigma-1}e^{-nt}\,dt
+  \\
+  &=
+  \Gamma(\sigma)
+  \sum_{n=1}^{\infty}n^{-\sigma}
+  <
+  \infty.
+\end{align*}
+Hence Fubini's theorem applies.  Using
+\[
+  \sum_{n=1}^{\infty}e^{-nt}
+  =
+  \frac{e^{-t}}{1-e^{-t}},
+\]
+we obtain
+\[
+  \zeta(s)
+  =
+  \frac1{\Gamma(s)}
+  \int_0^\infty
+  \frac{t^{s-1}e^{-t}}
+       {1-e^{-t}}
+  \,dt.
+\]
+\end{proof}
+
+The restriction \(\Re s>1\) is visible directly from the integral.  As
+\(t\to0^+\),
+\[
+  1-e^{-t}\sim t,
+\]
+and hence
+\[
+  \frac{t^{s-1}e^{-t}}{1-e^{-t}}
+  \sim
+  t^{s-2}.
+\]
+Thus the singularity at the origin is integrable precisely when
+\(\Re s>1\); exponential decay controls the integral at infinity.
+
+The difficulty is therefore concentrated at \(t=0\).  In the next section we
+replace the real half-line by a contour surrounding it, allowing the branch
+jump of \((-w)^{s-1}\) to encode the factor \(\sin\pi s\) and thereby continue
+\(\zeta\) beyond its original half-plane.
+
+
+
+% ============================================================
+% Chapter 15, Section 4
+% Analytic Continuation, Functional Equation, and Zeros
+% ============================================================
+
+
+
+\section[Analytic Continuation, Functional Equation, and Zeros of the Zeta Function]{Analytic Continuation, Functional Equation,\\and Zeros of the Zeta Function}
+\label{sec:zeta-continuation-functional-equation-zeros}
+
+\BALocalMission[SECTION MISSION]{
+Continue the Riemann zeta function by a Hankel contour, identify its unique
+pole, derive the functional equation by residue calculus, locate the trivial
+zeros and critical strip, and use the Euler product and logarithmic derivative
+to prove nonvanishing on the boundary of that strip.
+}
+
+
+\subsection{The Hankel Contour and Analytic Continuation}
+
+Fix the branch
+\[
+  -\pi<\arg(-w)<\pi,
+\]
+so that
+\[
+  (-w)^{s-1}
+  =
+  \exp\bigl((s-1)\Log(-w)\bigr)
+\]
+is holomorphic in
+\[
+  \mathbb C\setminus[0,\infty).
+\]
+For fixed \(s\in\mathbb C\), set
+\begin{equation}
+\label{eq:zeta-hankel-integrand}
+  u_s(w)
+  =
+  \frac{(-w)^{s-1}e^{-w}}
+       {1-e^{-w}}.
+\end{equation}
+
+For
+\[
+  0<\varepsilon<2\pi,
+\]
+let \(C_\varepsilon\) be the Hankel contour surrounding the positive real
+axis: the upper bank runs from \(+\infty\) toward \(\varepsilon\), a small
+circle of radius \(\varepsilon\) surrounds the origin, and the lower bank
+returns toward \(+\infty\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+
+  \draw[->] (-0.8,0)--(6.3,0);
+  \draw[->] (0,-1.35)--(0,1.35);
+
+  \draw[thick,->]
+    (5.8,0.20)--(1.15,0.20);
+
+  \draw[thick]
+    (1.15,0.20)
+    arc[start angle=10,end angle=350,radius=1.17];
+
+  \draw[thick,->]
+    (1.15,-0.20)--(5.8,-0.20);
+
+  \draw[dashed] (0,0) circle (1.17);
+
+  \node[above] at (3.6,0.20) {upper bank};
+  \node[below] at (3.6,-0.20) {lower bank};
+  \node[left] at (-1.10,0.83) {$|w|=\varepsilon$};
+  \node[above right] at (5.8,0) {$[0,\infty)$};
+
+\end{tikzpicture}
+\caption{The Hankel contour \(C_\varepsilon\) around the branch cut.}
+\label{fig:zeta-hankel-contour}
+\end{figure}
+
+Define
+\begin{equation}
+\label{eq:zeta-hankel-function}
+  H_\varepsilon(s)
+  =
+  \int_{C_\varepsilon}
+  u_s(w)\,dw.
+\end{equation}
+
+If
+\[
+  0<\varepsilon_1<\varepsilon_2<2\pi,
+\]
+then
+\[
+  H_{\varepsilon_1}(s)
+  =
+  H_{\varepsilon_2}(s),
+\]
+because the region between the two contours contains none of the poles
+\[
+  \pm2\pi i,\pm4\pi i,\ldots
+\]
+of \((1-e^{-w})^{-1}\).
+
+For fixed \(\varepsilon\), the integral
+\eqref{eq:zeta-hankel-function} depends holomorphically on \(s\).  Indeed, on
+compact subsets of the \(s\)-plane the linear portions are dominated at
+infinity by an expression of the form
+\[
+  C(1+|w|)^M e^{-\Re w},
+\]
+and the circular part is compact.  Thus \(H_\varepsilon\) is entire.
+
+\begin{theorem}[Hankel Representation and Analytic Continuation]
+\label{thm:zeta-hankel-continuation}
+For
+\[
+  \Re s>1,
+\]
+one has
+\begin{equation}
+\label{eq:zeta-hankel-representation}
+  \boxed{
+  \zeta(s)
+  =
+  -\frac{H_\varepsilon(s)}
+  {2i\sin(\pi s)\Gamma(s)}.
+  }
+\end{equation}
+Consequently, \(\zeta\) extends holomorphically to
+\[
+  \mathbb C\setminus\{1\}.
+\]
+\end{theorem}
+
+\begin{proof}
+First suppose \(\Re s>1\).  Replace the two linear banks of
+\(C_\varepsilon\) by lines at distance \(\delta>0\) from the positive real
+axis and then let \(\delta\to0^+\).  On the upper bank,
+\[
+  \arg(-t)=-\pi,
+\]
+while on the lower bank,
+\[
+  \arg(-t)=\pi.
+\]
+Taking account of the opposite orientations of the two banks gives
+\begin{align*}
+  H_\varepsilon(s)
+  &=
+  \left(
+    e^{i\pi(s-1)}
+    -
+    e^{-i\pi(s-1)}
+  \right)
+  \int_\varepsilon^\infty
+  \frac{t^{s-1}e^{-t}}
+       {1-e^{-t}}
+  \,dt
+  +
+  I_\varepsilon(s)
+  \\
+  &=
+  -2i\sin(\pi s)
+  \int_\varepsilon^\infty
+  \frac{t^{s-1}e^{-t}}
+       {1-e^{-t}}
+  \,dt
+  +
+  I_\varepsilon(s),
+\end{align*}
+where \(I_\varepsilon(s)\) is the integral over the circular part.
+
+Near \(w=0\),
+\[
+  \frac{e^{-w}}{1-e^{-w}}
+  =
+  O(|w|^{-1}),
+\]
+and hence
+\[
+  |I_\varepsilon(s)|
+  \le
+  C_s\varepsilon^{\Re s-1}
+  \longrightarrow0
+  \qquad(\varepsilon\to0^+).
+\]
+Since \(H_\varepsilon\) is independent of sufficiently small
+\(\varepsilon\),
+\[
+  H_\varepsilon(s)
+  =
+  -2i\sin(\pi s)
+  \int_0^\infty
+  \frac{t^{s-1}e^{-t}}
+       {1-e^{-t}}
+  \,dt.
+\]
+By \cref{prop:gamma-zeta-integral},
+\[
+  H_\varepsilon(s)
+  =
+  -2i\sin(\pi s)\Gamma(s)\zeta(s),
+\]
+which is equivalent to
+\eqref{eq:zeta-hankel-representation}.
+
+The numerator \(H_\varepsilon\) is entire.  Moreover,
+\[
+  \sin(\pi s)\Gamma(s)
+\]
+has finite nonzero limits at the nonpositive integers because the simple
+zeros of \(\sin(\pi s)\) cancel the simple poles of \(\Gamma(s)\).
+At the positive integers \(2,3,\ldots\), the apparent singularities in
+\eqref{eq:zeta-hankel-representation} are removable because the expression
+already agrees there, in a punctured neighborhood, with the holomorphic
+Dirichlet-series definition of \(\zeta\).
+
+Thus the only possible remaining singularity is \(s=1\), and
+\eqref{eq:zeta-hankel-representation} analytically continues \(\zeta\) to
+\[
+  \mathbb C\setminus\{1\}.
+\]
+\end{proof}
+
+
+\subsection{The Pole at \(1\) and the Functional Equation}
+
+The exceptional point in the preceding theorem is a genuine singularity.
+
+\begin{proposition}[The Pole of the Zeta Function]
+\label{prop:zeta-pole-at-one}
+The Riemann zeta function has a simple pole at
+\[
+  s=1
+\]
+with residue
+\begin{equation}
+\label{eq:zeta-residue-one}
+  \boxed{
+  \operatorname{Res}(\zeta,1)=1.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At \(s=1\), the two linear portions of the Hankel contour cancel.  Since
+\[
+  u_1(w)
+  =
+  \frac{e^{-w}}{1-e^{-w}}
+  =
+  \frac1w+O(1)
+  \qquad(w\to0),
+\]
+the circular part has integral
+\[
+  H_\varepsilon(1)
+  =
+  2\pi i.
+\]
+Therefore, using
+\eqref{eq:zeta-hankel-representation},
+\begin{align*}
+  \lim_{s\to1}(s-1)\zeta(s)
+  &=
+  \lim_{s\to1}
+  -
+  \frac{(s-1)H_\varepsilon(s)}
+  {2i\sin(\pi s)\Gamma(s)}
+  \\
+  &=
+  -
+  \frac{2\pi i}{2i(-\pi)}
+  \\
+  &=
+  1.
+\end{align*}
+Hence \(s=1\) is a simple pole of residue \(1\).
+\end{proof}
+
+We now enlarge the Hankel contour.  The poles of \(u_s\) away from the origin
+occur precisely at
+\[
+  w=\pm2\pi ik,
+  \qquad
+  k=1,2,\ldots.
+\]
+
+\begin{theorem}[Riemann Functional Equation]
+\label{thm:zeta-functional-equation}
+As an identity of meromorphic functions,
+\begin{equation}
+\label{eq:zeta-functional-equation-gk}
+  \boxed{
+  \zeta(1-s)
+  =
+  2(2\pi)^{-s}
+  \Gamma(s)
+  \cos\left(\frac{\pi s}{2}\right)
+  \zeta(s).
+  }
+\end{equation}
+Equivalently,
+\begin{equation}
+\label{eq:zeta-functional-equation-standard}
+  \boxed{
+  \zeta(s)
+  =
+  2^s\pi^{s-1}
+  \sin\left(\frac{\pi s}{2}\right)
+  \Gamma(1-s)
+  \zeta(1-s).
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices first to consider
+\[
+  \Re s<0.
+\]
+Fix \(0<\varepsilon<2\pi\), and let
+\[
+  R_N=(2N+1)\pi.
+\]
+Comparing the Hankel contours \(C_\varepsilon\) and \(C_{R_N}\), the residue
+theorem gives
+\begin{equation}
+\label{eq:zeta-hankel-residue-comparison}
+  H_{R_N}(s)-H_\varepsilon(s)
+  =
+  2\pi i
+  \sum_{k=1}^{N}
+  \left[
+    \operatorname{Res}(u_s,2\pi ik)
+    +
+    \operatorname{Res}(u_s,-2\pi ik)
+  \right].
+\end{equation}
+
+Since
+\[
+  \frac{d}{dw}(1-e^{-w})=e^{-w}
+\]
+and \(e^{\mp2\pi ik}=1\),
+\[
+  \operatorname{Res}(u_s,\pm2\pi ik)
+  =
+  (-\,\pm2\pi ik)^{s-1}.
+\]
+With the chosen branch,
+\[
+  \operatorname{Res}(u_s,2\pi ik)
+  =
+  (2\pi k)^{s-1}
+  e^{-i\pi(s-1)/2},
+\]
+while
+\[
+  \operatorname{Res}(u_s,-2\pi ik)
+  =
+  (2\pi k)^{s-1}
+  e^{i\pi(s-1)/2}.
+\]
+Their sum is
+\[
+  2(2\pi k)^{s-1}
+  \cos\left(\frac{\pi(s-1)}2\right)
+  =
+  2(2\pi k)^{s-1}
+  \sin\left(\frac{\pi s}{2}\right).
+\]
+Hence
+\begin{equation}
+\label{eq:zeta-hankel-residue-sum}
+  H_{R_N}(s)-H_\varepsilon(s)
+  =
+  4\pi i
+  (2\pi)^{s-1}
+  \sin\left(\frac{\pi s}{2}\right)
+  \sum_{k=1}^{N}k^{s-1}.
+\end{equation}
+
+It remains only to dispose of the large contour.  On
+\[
+  |w|=R_N
+\]
+the circle stays a fixed relative distance from the poles
+\(2\pi ik\), and
+\[
+  \left|
+  \frac{e^{-w}}{1-e^{-w}}
+  \right|
+  \le C
+\]
+uniformly in \(N\).  Consequently
+\[
+  |H_{R_N}(s)|
+  \le
+  C_s R_N^{\Re s},
+\]
+and therefore
+\[
+  H_{R_N}(s)\longrightarrow0
+  \qquad(N\to\infty)
+\]
+because \(\Re s<0\).
+
+Passing to the limit in
+\eqref{eq:zeta-hankel-residue-sum} yields
+\begin{equation}
+\label{eq:zeta-hankel-functional-intermediate}
+  -H_\varepsilon(s)
+  =
+  4\pi i
+  (2\pi)^{s-1}
+  \sin\left(\frac{\pi s}{2}\right)
+  \zeta(1-s).
+\end{equation}
+On the other hand,
+\[
+  H_\varepsilon(s)
+  =
+  -2i\sin(\pi s)\Gamma(s)\zeta(s).
+\]
+Using
+\[
+  \sin(\pi s)
+  =
+  2
+  \sin\left(\frac{\pi s}{2}\right)
+  \cos\left(\frac{\pi s}{2}\right),
+\]
+we obtain
+\[
+  \zeta(1-s)
+  =
+  2(2\pi)^{-s}
+  \Gamma(s)
+  \cos\left(\frac{\pi s}{2}\right)
+  \zeta(s).
+\]
+Both sides are meromorphic functions of \(s\); analytic continuation therefore
+extends the identity to the whole plane.
+
+Replacing \(s\) by \(1-s\) and using Euler's reflection formula for
+\(\Gamma\) gives the equivalent form
+\eqref{eq:zeta-functional-equation-standard}.
+\end{proof}
+
+\begin{remark}[Reflection Across the Critical Line]
+\label{rem:zeta-functional-equation-reflection}
+The functional equation relates values at \(s\) and \(1-s\).  Geometrically,
+the transformation
+\[
+  s\longmapsto1-s
+\]
+is reflection across the vertical line
+\[
+  \Re s=\frac12.
+\]
+This symmetry is the analytic origin of the central role played by that line
+in the zero theory of \(\zeta\).
+\end{remark}
+
+
+\subsection{Trivial Zeros and the Critical Strip}
+
+The Euler product gives
+\[
+  \zeta(s)\neq0
+  \qquad(\Re s>1).
+\]
+The functional equation transfers this information to the opposite side of
+the plane.
+
+\begin{proposition}[Zeros Outside the Critical Strip]
+\label{prop:zeta-trivial-zeros}
+In the half-plane
+\[
+  \Re s<0,
+\]
+the only zeros of \(\zeta\) are
+\begin{equation}
+\label{eq:zeta-trivial-zeros}
+  \boxed{
+  -2,-4,-6,\ldots.
+  }
+\end{equation}
+These are called the \emph{trivial zeros}.
+\end{proposition}
+
+\begin{proof}
+Write the functional equation in the form
+\[
+  \zeta(1-z)
+  =
+  2(2\pi)^{-z}
+  \Gamma(z)
+  \cos\left(\frac{\pi z}{2}\right)
+  \zeta(z).
+\]
+For
+\[
+  \Re z>1,
+\]
+both \(\Gamma(z)\) and \(\zeta(z)\) are nonzero.  Therefore zeros on the
+left can arise only from
+\[
+  \cos\left(\frac{\pi z}{2}\right)=0,
+\]
+that is,
+\[
+  z=1,3,5,\ldots.
+\]
+
+At \(z=1\), the zero of the cosine factor cancels the simple pole of
+\(\zeta(z)\); hence \(\zeta(0)\neq0\).  For
+\[
+  z=3,5,7,\ldots,
+\]
+all other factors are finite and nonzero, so
+\[
+  \zeta(1-z)=0.
+\]
+Thus
+\[
+  1-z=-2,-4,-6,\ldots,
+\]
+which gives exactly the asserted zeros.
+\end{proof}
+
+The remaining zeros are therefore confined to the strip bounded by
+\[
+  \Re s=0
+  \qquad\text{and}\qquad
+  \Re s=1.
+\]
+The open region
+\begin{equation}
+\label{eq:zeta-critical-strip}
+  \boxed{
+  0<\Re s<1
+  }
+\end{equation}
+is called the \emph{critical strip}.
+
+\begin{remark}[The Riemann Hypothesis]
+\label{rem:riemann-hypothesis}
+The zeta function has infinitely many zeros in the interior of the critical
+strip.  The Riemann hypothesis asserts that every zero there satisfies
+\[
+  \Re s=\frac12.
+\]
+For the purposes of the present chapter and the prime number theorem, the
+result required below is much weaker: \(\zeta\) has no zeros on the boundary
+of the critical strip.
+\end{remark}
+
+
+\subsection{The Logarithmic Derivative and Boundary Nonvanishing}
+
+The Euler product now re-enters the argument through its logarithmic
+derivative.
+
+\begin{definition}[von Mangoldt Function]
+\label{def:von-mangoldt-function}
+For \(n\ge1\), define
+\[
+  \Lambda(n)
+  =
+  \begin{cases}
+    \log p,
+      & n=p^k
+        \text{ for some prime }p
+        \text{ and }k\ge1,
+        \\[4pt]
+    0,
+      & \text{otherwise}.
+  \end{cases}
+\]
+\end{definition}
+
+\begin{proposition}[Logarithmic Derivative of the Zeta Function]
+\label{prop:zeta-logarithmic-derivative}
+For
+\[
+  \Re s>1,
+\]
+one has
+\begin{equation}
+\label{eq:zeta-logarithmic-derivative}
+  \boxed{
+  -\frac{\zeta'(s)}{\zeta(s)}
+  =
+  \sum_{n=2}^{\infty}
+  \frac{\Lambda(n)}{n^s}.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Logarithmic differentiation of the Euler product gives
+\begin{align*}
+  -\frac{\zeta'(s)}{\zeta(s)}
+  &=
+  \sum_{p\in\mathcal P}
+  \frac{(\log p)p^{-s}}
+       {1-p^{-s}}
+  \\
+  &=
+  \sum_{p\in\mathcal P}
+  (\log p)
+  \sum_{k=1}^{\infty}p^{-ks}.
+\end{align*}
+The series is absolutely convergent for \(\Re s>1\), so the order of
+summation may be exchanged.  Since every prime power \(p^k\) contributes
+exactly \(\log p\), the resulting series is
+\[
+  \sum_{n=2}^{\infty}\Lambda(n)n^{-s}.
+\]
+\end{proof}
+
+The next elementary lemma converts a hypothetical zero on a real boundary
+point into information about a logarithmic derivative.
+
+\begin{lemma}[Logarithmic Derivative Near a Zero]
+\label{lem:logarithmic-derivative-near-zero}
+Let \(\phi\) be holomorphic in a neighborhood of \(a\in\mathbb R\), suppose
+that \(\phi\not\equiv0\), and assume
+\[
+  \phi(a)=0.
+\]
+Then, for real \(x>a\) sufficiently close to \(a\),
+\begin{equation}
+\label{eq:logarithmic-derivative-positive}
+  \boxed{
+  \Re\frac{\phi'(x)}{\phi(x)}>0.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the zero has order \(m\ge1\), then
+\[
+  \phi(z)
+  =
+  (z-a)^m g(z),
+  \qquad
+  g(a)\neq0.
+\]
+Hence
+\[
+  \frac{\phi'(z)}{\phi(z)}
+  =
+  \frac{m}{z-a}
+  +
+  \frac{g'(z)}{g(z)}.
+\]
+The second term remains bounded near \(a\), whereas for real \(x>a\),
+\[
+  \frac{m}{x-a}\longrightarrow+\infty.
+\]
+Thus the real part is positive for \(x>a\) sufficiently close to \(a\).
+\end{proof}
+
+\begin{theorem}[Nonvanishing on the Boundary of the Critical Strip]
+\label{thm:zeta-boundary-nonvanishing}
+The Riemann zeta function has no zeros on
+\[
+  \boxed{
+  \Re s=1
+  \qquad\text{or}\qquad
+  \Re s=0.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+By the functional equation, it is enough first to rule out zeros on
+\(\Re s=1\).
+
+Suppose, to the contrary, that
+\[
+  \zeta(1+it_0)=0
+\]
+for some \(t_0\in\mathbb R\).  Since \(s=1\) is a pole rather than a zero,
+we may assume
+\[
+  t_0\neq0.
+\]
+Define
+\begin{equation}
+\label{eq:zeta-boundary-product}
+  \Phi(s)
+  =
+  \zeta(s)^3
+  \zeta(s+it_0)^4
+  \zeta(s+2it_0).
+\end{equation}
+At \(s=1\), the factor \(\zeta(s)^3\) has a pole of order \(3\), while
+\(\zeta(s+it_0)^4\) has a zero of order at least \(4\).  Hence the apparent
+singularity is removable, and the resulting holomorphic function satisfies
+\[
+  \Phi(1)=0.
+\]
+By \cref{lem:logarithmic-derivative-near-zero},
+\begin{equation}
+\label{eq:zeta-boundary-positive}
+  \Re\frac{\Phi'(x)}{\Phi(x)}
+  >
+  0
+\end{equation}
+for real \(x>1\) sufficiently close to \(1\).
+
+On the other hand,
+\[
+  \frac{\Phi'(x)}{\Phi(x)}
+  =
+  3\frac{\zeta'(x)}{\zeta(x)}
+  +
+  4\frac{\zeta'(x+it_0)}{\zeta(x+it_0)}
+  +
+  \frac{\zeta'(x+2it_0)}{\zeta(x+2it_0)}.
+\]
+Applying
+\cref{prop:zeta-logarithmic-derivative} gives
+\begin{align*}
+  \Re\frac{\Phi'(x)}{\Phi(x)}
+  &=
+  -\sum_{n=2}^{\infty}
+  \Lambda(n)n^{-x}
+  \left[
+    3
+    +
+    4\cos(t_0\log n)
+    +
+    \cos(2t_0\log n)
+  \right].
+\end{align*}
+Using
+\[
+  \cos(2\theta)
+  =
+  2\cos^2\theta-1,
+\]
+we have
+\[
+  3+4\cos\theta+\cos2\theta
+  =
+  2(1+\cos\theta)^2.
+\]
+Therefore
+\begin{equation}
+\label{eq:zeta-boundary-negative}
+  \Re\frac{\Phi'(x)}{\Phi(x)}
+  =
+  -2
+  \sum_{n=2}^{\infty}
+  \Lambda(n)n^{-x}
+  \bigl(1+\cos(t_0\log n)\bigr)^2
+  \le0,
+\end{equation}
+contradicting
+\eqref{eq:zeta-boundary-positive}.  Hence
+\[
+  \zeta(s)\neq0
+  \qquad(\Re s=1).
+\]
+
+Now let
+\[
+  \Re s=0.
+\]
+For \(s\neq0\), the standard functional equation
+\[
+  \zeta(s)
+  =
+  2^s\pi^{s-1}
+  \sin\left(\frac{\pi s}{2}\right)
+  \Gamma(1-s)
+  \zeta(1-s)
+\]
+expresses \(\zeta(s)\) as a product of nonzero factors: here
+\[
+  \Re(1-s)=1,
+\]
+so the last factor is nonzero by what has just been proved.  The point
+\(s=0\) is nonzero by the cancellation already observed in
+\cref{prop:zeta-trivial-zeros}.  Thus \(\zeta\) has no zero on
+\(\Re s=0\) either.
+\end{proof}
+
+\begin{corollary}[Location of the Nontrivial Zeros]
+\label{cor:zeta-nontrivial-zero-location}
+Every zero of the Riemann zeta function other than
+\[
+  -2,-4,-6,\ldots
+\]
+lies in
+\[
+  \boxed{
+  0<\Re s<1.
+  }
+\]
+\end{corollary}
+% ============================================================
+% Chapter 15, Exercises
+% Greene--Krantz Exercises 3, 7, 9, 10, 13, 14, 15, 16
+% ============================================================
+
+
+\section{Exercises}
+\label{sec:special-functions-exercises}
+
+\BALocalMission[SELECTED PROBLEMS]{
+These eight problems consolidate the chapter through identities, contour
+representations, growth theory, and arithmetic applications.  The selection
+moves from classical Gamma identities and Beta integrals to the analytic
+structure of \(1/\Gamma\), Hankel contours, and finally the first direct
+consequence of the Euler product for the distribution of primes.
+}
+
+
+% ------------------------------------------------------------
+% Exercise 1 = Greene--Krantz Exercise 3
+% ------------------------------------------------------------
+
+\begin{exercise}[Legendre's Duplication Formula --- Greene--Krantz Exercise 3]
+\label{ex:ch15-legendre-duplication}
+
+Use Euler's limit formula to prove
+\begin{equation}
+\label{eq:exercise-legendre-duplication}
+  \boxed{
+  \Gamma(z)
+  \Gamma\left(z+\frac12\right)
+  =
+  2^{1-2z}\sqrt{\pi}\,
+  \Gamma(2z).
+  }
+\end{equation}
+Interpret the identity meromorphically at points where one of the Gamma
+factors has a pole.
+\end{exercise}
+
+\begin{solution}
+We first assume \(\Re z>0\).  Euler's limit formula gives
+\[
+  \Gamma(z)
+  =
+  \lim_{m\to\infty}
+  \frac{m!\,m^z}
+       {z(z+1)\cdots(z+m)}
+\]
+and
+\[
+  \Gamma\left(z+\frac12\right)
+  =
+  \lim_{m\to\infty}
+  \frac{m!\,m^{z+1/2}}
+  {\left(z+\frac12\right)
+   \left(z+\frac32\right)
+   \cdots
+   \left(z+m+\frac12\right)}.
+\]
+Since
+\[
+  \prod_{k=0}^{m}
+  (z+k)
+  \left(z+k+\frac12\right)
+  =
+  2^{-2m-2}
+  \prod_{j=0}^{2m+1}(2z+j),
+\]
+we obtain
+\begin{align*}
+  \Gamma(z)
+  \Gamma\left(z+\frac12\right)
+  &=
+  \lim_{m\to\infty}
+  \frac{
+    2^{2m+2}(m!)^2m^{2z+1/2}
+  }{
+    \prod_{j=0}^{2m+1}(2z+j)
+  }.
+\end{align*}
+On the other hand, using Euler's formula for \(\Gamma(2z)\) with
+\(2m+1\) in place of \(m\),
+\[
+  \Gamma(2z)
+  =
+  \lim_{m\to\infty}
+  \frac{
+    (2m+1)!(2m+1)^{2z}
+  }{
+    \prod_{j=0}^{2m+1}(2z+j)
+  }.
+\]
+Hence
+\begin{align}
+  \frac{
+    \Gamma(z)\Gamma(z+\frac12)
+  }{
+    \Gamma(2z)
+  }
+  &=
+  \lim_{m\to\infty}
+  \frac{
+    2^{2m+2}(m!)^2m^{1/2}
+  }{
+    (2m+1)!
+  }
+  \left(
+    \frac{m}{2m+1}
+  \right)^{2z}.
+\label{eq:duplication-limit-ratio}
+\end{align}
+
+Now Euler's limit formula at \(z=\frac12\) gives
+\[
+  \sqrt{\pi}
+  =
+  \Gamma\left(\frac12\right)
+  =
+  \lim_{m\to\infty}
+  \frac{
+    2^{2m+1}(m!)^2m^{1/2}
+  }{
+    (2m+1)!
+  }.
+\]
+Therefore the first factor in
+\eqref{eq:duplication-limit-ratio} tends to \(2\sqrt{\pi}\), while
+\[
+  \left(
+    \frac{m}{2m+1}
+  \right)^{2z}
+  \longrightarrow
+  2^{-2z}.
+\]
+Thus
+\[
+  \frac{
+    \Gamma(z)\Gamma(z+\frac12)
+  }{
+    \Gamma(2z)
+  }
+  =
+  2^{1-2z}\sqrt{\pi}.
+\]
+The identity then extends meromorphically to \(\mathbb C\) by analytic
+continuation.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 2 = Greene--Krantz Exercise 7
+% ------------------------------------------------------------
+
+\begin{exercise}[Oscillatory Gamma Integrals --- Greene--Krantz Exercise 7]
+\label{ex:ch15-oscillatory-gamma-integrals}
+
+For \(p>1\), calculate
+\[
+  \int_0^\infty \cos(t^p)\,dt
+\]
+and
+\[
+  \int_0^\infty \sin(t^p)\,dt.
+\]
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  a=\frac1p,
+  \qquad
+  0<a<1.
+\]
+The substitution
+\[
+  u=t^p
+\]
+gives
+\[
+  dt
+  =
+  \frac1p u^{1/p-1}\,du,
+\]
+and hence
+\begin{equation}
+\label{eq:oscillatory-complex-integral}
+  \int_0^\infty e^{it^p}\,dt
+  =
+  \frac1p
+  \int_0^\infty
+  e^{iu}u^{a-1}\,du.
+\end{equation}
+
+To evaluate the latter integral, integrate
+\[
+  e^{iz}z^{a-1}
+\]
+over a quarter-circle in the first quadrant, using the branch
+\[
+  0\le\arg z\le\frac{\pi}{2}.
+\]
+The circular contribution tends to zero as the radius tends to infinity,
+since \(0<a<1\).  On the positive imaginary axis, \(z=it\), and therefore
+\[
+  e^{iz}z^{a-1}\,dz
+  =
+  e^{-t}
+  e^{i\pi(a-1)/2}
+  t^{a-1}
+  i\,dt
+  =
+  e^{i\pi a/2}
+  e^{-t}t^{a-1}\,dt.
+\]
+Cauchy's theorem consequently gives
+\begin{equation}
+\label{eq:gamma-fourier-ray}
+  \int_0^\infty
+  e^{iu}u^{a-1}\,du
+  =
+  e^{i\pi a/2}\Gamma(a).
+\end{equation}
+Substitution into
+\eqref{eq:oscillatory-complex-integral} yields
+\[
+  \int_0^\infty e^{it^p}\,dt
+  =
+  \frac1p
+  \Gamma\left(\frac1p\right)
+  e^{i\pi/(2p)}.
+\]
+Using
+\[
+  \Gamma\left(1+\frac1p\right)
+  =
+  \frac1p
+  \Gamma\left(\frac1p\right),
+\]
+we conclude that
+\begin{equation}
+\label{eq:cos-tp-integral}
+  \boxed{
+  \int_0^\infty
+  \cos(t^p)\,dt
+  =
+  \Gamma\left(1+\frac1p\right)
+  \cos\left(\frac{\pi}{2p}\right)
+  }
+\end{equation}
+and
+\begin{equation}
+\label{eq:sin-tp-integral}
+  \boxed{
+  \int_0^\infty
+  \sin(t^p)\,dt
+  =
+  \Gamma\left(1+\frac1p\right)
+  \sin\left(\frac{\pi}{2p}\right).
+  }
+\end{equation}
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 3 = Greene--Krantz Exercise 9
+% ------------------------------------------------------------
+
+\begin{exercise}[The Generalized Binomial Expansion --- Greene--Krantz Exercise 9]
+\label{ex:ch15-generalized-binomial}
+
+Let
+\[
+  |z|<1,
+  \qquad
+  \alpha\in\mathbb R.
+\]
+Prove that
+\begin{equation}
+\label{eq:generalized-binomial-gamma}
+  \boxed{
+  (1+z)^\alpha
+  =
+  \sum_{k=0}^{\infty}
+  \frac{\Gamma(\alpha+1)}
+  {k!\,\Gamma(\alpha-k+1)}
+  z^k.
+  }
+\end{equation}
+At values of \(\alpha\) where the displayed Gamma quotient contains
+poles in numerator and denominator, interpret it by cancellation through
+the Gamma recurrence.
+\end{exercise}
+
+\begin{solution}
+On the unit disk,
+\[
+  \Re(1+z)>0,
+\]
+so the principal logarithm gives a holomorphic function
+\[
+  f(z)
+  =
+  (1+z)^\alpha
+  =
+  \exp\bigl(\alpha\Log(1+z)\bigr).
+\]
+Repeated differentiation gives
+\[
+  f^{(k)}(z)
+  =
+  \alpha(\alpha-1)\cdots(\alpha-k+1)
+  (1+z)^{\alpha-k}.
+\]
+Hence
+\[
+  f^{(k)}(0)
+  =
+  \alpha(\alpha-1)\cdots(\alpha-k+1).
+\]
+Taylor's theorem therefore yields
+\[
+  (1+z)^\alpha
+  =
+  \sum_{k=0}^{\infty}
+  \frac{
+    \alpha(\alpha-1)\cdots(\alpha-k+1)
+  }{k!}
+  z^k.
+\]
+By repeated use of
+\[
+  \Gamma(w+1)=w\Gamma(w),
+\]
+the coefficient satisfies
+\[
+  \alpha(\alpha-1)\cdots(\alpha-k+1)
+  =
+  \frac{\Gamma(\alpha+1)}
+       {\Gamma(\alpha-k+1)},
+\]
+whenever the quotient is directly defined.  The polynomial expression on the
+left supplies the canonical continuation through the exceptional integral
+values of \(\alpha\).  This proves
+\eqref{eq:generalized-binomial-gamma}.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 4 = Greene--Krantz Exercise 10
+% ------------------------------------------------------------
+
+\begin{exercise}[A Beta Integral on the Simplex --- Greene--Krantz Exercise 10]
+\label{ex:ch15-beta-simplex}
+
+Let \(f\) be continuous and bounded on \([0,1]\), and let
+\[
+  U
+  =
+  \left\{
+    (x,y)\in\mathbb R^2:
+    x\ge0,\;
+    y\ge0,\;
+    x+y\le1
+  \right\}.
+\]
+Prove that, for \(\alpha,\beta>0\),
+\begin{equation}
+\label{eq:beta-simplex-exercise}
+  \boxed{
+  \iint_U
+  f(x+y)x^{\alpha-1}y^{\beta-1}
+  \,dx\,dy
+  =
+  \frac{
+    \Gamma(\alpha)\Gamma(\beta)
+  }{
+    \Gamma(\alpha+\beta)
+  }
+  \int_0^1
+  f(r)r^{\alpha+\beta-1}\,dr.
+  }
+\end{equation}
+\end{exercise}
+
+\begin{solution}
+Away from the single point \((0,0)\), introduce
+\[
+  r=x+y,
+  \qquad
+  u=\frac{x}{x+y}.
+\]
+Then
+\[
+  x=ru,
+  \qquad
+  y=r(1-u),
+\]
+and the simplex \(U\) becomes
+\[
+  0\le r\le1,
+  \qquad
+  0\le u\le1.
+\]
+The Jacobian is
+\[
+  \left|
+  \frac{\partial(x,y)}{\partial(r,u)}
+  \right|
+  =
+  r.
+\]
+Therefore
+\begin{align*}
+  &\iint_U
+  f(x+y)x^{\alpha-1}y^{\beta-1}
+  \,dx\,dy
+  \\
+  &\qquad=
+  \int_0^1
+  \int_0^1
+  f(r)
+  (ru)^{\alpha-1}
+  \bigl(r(1-u)\bigr)^{\beta-1}
+  r\,du\,dr
+  \\
+  &\qquad=
+  \left[
+    \int_0^1
+    u^{\alpha-1}(1-u)^{\beta-1}\,du
+  \right]
+  \left[
+    \int_0^1
+    f(r)r^{\alpha+\beta-1}\,dr
+  \right].
+\end{align*}
+The first factor is
+\[
+  B(\alpha,\beta)
+  =
+  \frac{
+    \Gamma(\alpha)\Gamma(\beta)
+  }{
+    \Gamma(\alpha+\beta)
+  },
+\]
+and the desired identity follows.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 5 = Greene--Krantz Exercise 13
+% ------------------------------------------------------------
+
+\begin{exercise}[The Gauss Digamma Function --- Greene--Krantz Exercise 13]
+\label{ex:ch15-digamma}
+
+Define the Gauss \(\Psi\)-function by
+\[
+  \Psi(z)
+  =
+  \frac{\Gamma'(z)}{\Gamma(z)}.
+\]
+Prove that \(\Psi\) is meromorphic on \(\mathbb C\), with poles at the
+nonpositive integers, and compute their residues.
+
+Show also that
+\begin{equation}
+\label{eq:digamma-one}
+  \Psi(1)=-\gamma
+\end{equation}
+and
+\begin{equation}
+\label{eq:digamma-reflection}
+  \boxed{
+  \Psi(z)-\Psi(1-z)
+  =
+  -\pi\cot(\pi z).
+  }
+\end{equation}
+\end{exercise}
+
+\begin{solution}
+Since \(\Gamma\) is meromorphic and has no zeros,
+\[
+  \Psi
+  =
+  \frac{\Gamma'}{\Gamma}
+\]
+is meromorphic wherever \(\Gamma\) is finite, and its only possible
+singularities arise at
+\[
+  0,-1,-2,\ldots.
+\]
+
+Near \(z=-n\), the Gamma function has a simple pole, so
+\[
+  \Gamma(z)
+  =
+  \frac{c_n}{z+n}
+  h_n(z),
+\]
+where
+\[
+  c_n\neq0,
+  \qquad
+  h_n(-n)=1,
+\]
+and \(h_n\) is holomorphic and nonvanishing near \(-n\).  Hence
+\[
+  \frac{\Gamma'(z)}{\Gamma(z)}
+  =
+  -\frac1{z+n}
+  +
+  \frac{h_n'(z)}{h_n(z)}.
+\]
+Thus every pole is simple and
+\begin{equation}
+\label{eq:digamma-residues}
+  \boxed{
+  \operatorname{Res}(\Psi,-n)=-1,
+  \qquad
+  n=0,1,2,\ldots.
+  }
+\end{equation}
+
+From the logarithmic derivative formula,
+\[
+  \Psi(z)
+  =
+  -\gamma-\frac1z
+  +
+  \sum_{j=1}^{\infty}
+  \frac{z}{j(j+z)}.
+\]
+At \(z=1\),
+\[
+  \Psi(1)
+  =
+  -\gamma-1
+  +
+  \sum_{j=1}^{\infty}
+  \frac1{j(j+1)}.
+\]
+Since the last series telescopes to \(1\),
+\[
+  \Psi(1)=-\gamma.
+\]
+
+Finally, logarithmically differentiate Euler's reflection formula
+\[
+  \Gamma(z)\Gamma(1-z)
+  =
+  \frac{\pi}{\sin\pi z}.
+\]
+The left-hand side gives
+\[
+  \Psi(z)-\Psi(1-z),
+\]
+while the right-hand side gives
+\[
+  -\pi\cot\pi z.
+\]
+Therefore
+\[
+  \Psi(z)-\Psi(1-z)
+  =
+  -\pi\cot\pi z.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 6 = Greene--Krantz Exercise 14
+% ------------------------------------------------------------
+
+\begin{exercise}[Growth of the Reciprocal Gamma Function --- Greene--Krantz Exercise 14]
+\label{ex:ch15-order-reciprocal-gamma}
+
+Determine the order of the entire function
+\[
+  \frac1{\Gamma(z)}.
+\]
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  F(z)
+  =
+  \frac1{\Gamma(z)}.
+\]
+Its zeros are precisely
+\[
+  0,-1,-2,\ldots,
+\]
+all simple.  The exponent of convergence of the nonzero zeros is therefore
+\[
+  \inf
+  \left\{
+    \rho>0:
+    \sum_{n=1}^{\infty}\frac1{n^\rho}<\infty
+  \right\}
+  =
+  1.
+\]
+Hence the general zero-distribution estimate for entire functions of finite
+order implies
+\[
+  \rho(F)\ge1.
+\]
+
+For the reverse inequality, use the Weierstrass product
+\[
+  F(z)
+  =
+  ze^{\gamma z}
+  \prod_{n=1}^{\infty}
+  \left(1+\frac zn\right)e^{-z/n}.
+\]
+Let \(|z|\le r\), and split the logarithm of the product at \(n=2r\).
+For \(n>2r\),
+\[
+  \left|\frac zn\right|\le\frac12,
+\]
+and the estimate
+\[
+  |\log(1+w)-w|
+  \le
+  C|w|^2,
+  \qquad |w|\le\frac12,
+\]
+gives
+\[
+  \sum_{n>2r}
+  \left|
+    \log\left(1+\frac zn\right)-\frac zn
+  \right|
+  \le
+  Cr^2
+  \sum_{n>2r}\frac1{n^2}
+  =
+  O(r).
+\]
+For \(n\le2r\),
+\[
+  \log
+  \left|
+    \left(1+\frac zn\right)e^{-z/n}
+  \right|
+  \le
+  \log\left(1+\frac rn\right)+\frac rn.
+\]
+Summing gives
+\[
+  \log M_F(r)
+  =
+  O(r\log r).
+\]
+Consequently
+\[
+  \limsup_{r\to\infty}
+  \frac{\log\log M_F(r)}
+       {\log r}
+  \le1.
+\]
+Thus
+\[
+  \rho(F)\le1.
+\]
+Combining the two inequalities,
+\begin{equation}
+\label{eq:order-reciprocal-gamma}
+  \boxed{
+  \rho\left(\frac1\Gamma\right)=1.
+  }
+\end{equation}
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 7 = Greene--Krantz Exercise 15
+% ------------------------------------------------------------
+
+\begin{exercise}[A Hankel Representation of the Gamma Function --- Greene--Krantz Exercise 15]
+\label{ex:ch15-hankel-gamma}
+
+Let \(C_1\) denote the Hankel contour used in
+\cref{sec:zeta-continuation-functional-equation-zeros}, with
+\[
+  -\pi<\arg(-w)<\pi.
+\]
+Prove that, for \(\Re z>0\),
+\begin{equation}
+\label{eq:hankel-gamma-exercise}
+  \boxed{
+  \Gamma(z)
+  =
+  -\frac1{2i\sin\pi z}
+  \int_{C_1}
+  e^{-w}(-w)^{z-1}\,dw.
+  }
+\end{equation}
+At positive integral values of \(z\), interpret the right-hand side by
+removing the apparent singularity.
+\end{exercise}
+
+\begin{solution}
+For
+\[
+  0<\varepsilon<1,
+\]
+deform \(C_1\) to the Hankel contour \(C_\varepsilon\).  The integrand is
+holomorphic in the region between the two contours, so
+\[
+  \int_{C_1}
+  e^{-w}(-w)^{z-1}\,dw
+  =
+  \int_{C_\varepsilon}
+  e^{-w}(-w)^{z-1}\,dw.
+\]
+
+Assume first that
+\[
+  z\notin\mathbb Z,
+  \qquad
+  \Re z>0.
+\]
+On the upper bank of the positive real axis,
+\[
+  \arg(-t)=-\pi,
+\]
+whereas on the lower bank,
+\[
+  \arg(-t)=\pi.
+\]
+Taking account of the orientations, the two linear portions tend, as
+\(\varepsilon\to0^+\), to
+\begin{align*}
+  &e^{-i\pi z}\Gamma(z)
+  -
+  e^{i\pi z}\Gamma(z)
+  \\
+  &\qquad=
+  -2i\sin(\pi z)\Gamma(z).
+\end{align*}
+
+The circular portion tends to zero.  Indeed, on \(|w|=\varepsilon\),
+\[
+  |e^{-w}(-w)^{z-1}|
+  \le
+  C_z\varepsilon^{\Re z-1},
+\]
+while the circular arc has length \(O(\varepsilon)\).  Thus its integral is
+\[
+  O(\varepsilon^{\Re z})
+  \longrightarrow0.
+\]
+Therefore
+\[
+  \int_{C_1}
+  e^{-w}(-w)^{z-1}\,dw
+  =
+  -2i\sin(\pi z)\Gamma(z),
+\]
+which is precisely
+\eqref{eq:hankel-gamma-exercise}.
+
+At positive integers the numerator integral and
+\(\sin\pi z\) both vanish; the identity there follows by taking the
+corresponding removable limit.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 8 = Greene--Krantz Exercise 16
+% ------------------------------------------------------------
+
+\begin{exercise}[Euler's Divergence Theorem for Reciprocal Primes --- Greene--Krantz Exercise 16]
+\label{ex:ch15-reciprocal-primes-diverge}
+
+Let
+\[
+  p_1,p_2,\ldots
+\]
+be the positive prime integers.  Prove that
+\begin{equation}
+\label{eq:reciprocal-primes-diverge}
+  \boxed{
+  \sum_{k=1}^{\infty}\frac1{p_k}
+  =
+  \infty.
+  }
+\end{equation}
+\end{exercise}
+
+\begin{solution}
+Suppose, to the contrary, that
+\[
+  \sum_p\frac1p<\infty.
+\]
+For real \(x>1\), Euler's product gives
+\[
+  \zeta(x)
+  =
+  \prod_p
+  \left(1-p^{-x}\right)^{-1}.
+\]
+Taking logarithms,
+\[
+  \log\zeta(x)
+  =
+  \sum_p
+  -\log(1-p^{-x}).
+\]
+Since
+\[
+  0<p^{-x}\le\frac12
+\]
+and
+\[
+  -\log(1-u)\le2u,
+  \qquad
+  0\le u\le\frac12,
+\]
+we obtain
+\[
+  \log\zeta(x)
+  \le
+  2\sum_p p^{-x}
+  \le
+  2\sum_p\frac1p.
+\]
+Thus \(\zeta(x)\) would remain bounded uniformly as
+\[
+  x\downarrow1.
+\]
+
+But this is impossible.  Indeed, for every fixed \(N\),
+\[
+  \zeta(x)
+  \ge
+  \sum_{n=1}^{N}n^{-x},
+\]
+and therefore
+\[
+  \liminf_{x\downarrow1}\zeta(x)
+  \ge
+  \sum_{n=1}^{N}\frac1n.
+\]
+Since the harmonic partial sums are unbounded as \(N\to\infty\),
+\[
+  \zeta(x)\longrightarrow\infty
+  \qquad(x\downarrow1).
+\]
+Equivalently, this is consistent with the simple pole of \(\zeta\) at
+\(s=1\).
+
+The contradiction proves
+\[
+  \sum_p\frac1p=\infty.
+\]
+\end{solution}

@@ -1,0 +1,3449 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch5.png},
+  student = {Rumi},
+  quote = {Singularities reveal the hidden structure of complex evolution.},
+  mission = {Develop the local theory of complex linear systems through holomorphic fundamental matrices, isolated singularities, monodromy, Fuchsian systems, convergent power--logarithmic expansions, and second-order singular equations.},
+  label = {CHAPTER}
+}
+
+
+\chapter{Complex Linear Systems}
+\label{ch:complex-linear-systems}
+
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+What is hidden shall be brought to light.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Rumi},
+  school = {Shanhaijing},
+  role = {Singular Structure Guide},
+  focus = {holomorphic linear systems, isolated singularities, logarithmic coverings, matrix powers, Fuchsian systems, convergent series expansions, and second-order singular equations},
+  advice = {From regular holomorphic evolution, singularities reveal multivalued solutions, monodromy, logarithmic terms, and regular vs. strongly singular behavior.},
+  duty = {Track how weighted estimates bound growth, monodromy via matrix powers, weak singularities yield Fuchsian structure, and formal power\mbox{-}log expansions become analytic solutions.},
+  image = {assets/character/Rumi.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {COMPLEX SINGULARITY ROUTE},
+  objective = {Build a coherent theory of complex linear differential equations in which regular holomorphic systems provide the global foundation, isolated singularities generate monodromy and branching, Fuchsian systems retain controlled local structure, and convergent series methods recover the classical theory of singular second-order equations.},
+  prerequisites = {The linear-system theory of Chapter~\ref{ch:linear-differential-equations}, especially fundamental matrices, Wronskians, matrix exponentials, and constant-coefficient systems, together with the holomorphic initial value theory developed earlier and the basic complex-analysis notions of analytic continuation, logarithms, and isolated singularities.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Extend homogeneous linear-system theory to holomorphic coefficients on simply connected domains, establishing global holomorphic solutions, weighted growth estimates, fundamental matrices, and the complex Wronskian identity.}   
+    \BACheckpoint{02}{Analyze isolated singularities through the logarithmic covering $s=\log z$, Euler systems, matrix powers $z^A$, monodromy, the factorization $W(z)=U(z)z^B$, matrix logarithms, and quantitative growth near poles.}   
+    \BACheckpoint{03}{Develop the theory of weakly singular points and systems of Fuchsian type, including holomorphic extension of the regular factor, singularities at infinity, and the rational residue representation of Fuchsian systems.}
+    \BACheckpoint{04}{Construct local solutions by power and generalized power--logarithmic series, prove convergence through weighted sequence spaces and contraction arguments, and identify resonance as the mechanism responsible for logarithmic terms.}    
+    \BACheckpoint{05}{Transfer the system theory to second-order linear equations, derive the regular-singular criterion and indicial equation, and illustrate the structure through Bessel, hypergeometric, Legendre, and confluent hypergeometric equations without expanding into a general theory of special functions.}
+  },
+  output = {A unified local theory in which holomorphic evolution, monodromy, singularity classification, Fuchsian structure, and Frobenius-type expansions arise naturally from the fundamental-matrix framework of complex linear systems.}
+}
+
+% ============================================================
+% §21. Homogeneous Linear Systems in the Regular Case
+% ============================================================
+
+\section{Homogeneous Linear Systems in the Regular Case}
+\label{sec:complex-linear-regular-case}
+
+Throughout this chapter, matrices are complex $n\times n$ matrices and
+vectors belong to $\mathbb C^n$.  If $G\subset\mathbb C$ is open, we denote
+by $H(G)$ the complex vector space of single-valued holomorphic functions on
+$G$.  For a vector-valued function
+\[
+  w=(w_1,\ldots,w_n)^{\mathsf T}
+\]
+or a matrix-valued function $A=(a_{ij})$, the notation
+\[
+  w\in H(G),
+  \qquad
+  A\in H(G)
+\]
+means that all components are holomorphic on $G$.
+
+Compatible norms on $\mathbb C^n$ and $\mathbb C^{n\times n}$ will be
+denoted by the same symbol $|\cdot|$; in particular,
+\[
+  |AB|\le |A|\,|B|,
+  \qquad
+  |Aw|\le |A|\,|w|.
+\]
+Our basic equation is
+\begin{equation}
+  w'(z)=A(z)w(z).
+  \label{eq:complex-linear-homogeneous}
+\end{equation}
+
+
+% ------------------------------------------------------------
+\subsection{Holomorphic initial value problems}
+
+The local complex initial value theorem developed earlier applies directly
+to \eqref{eq:complex-linear-homogeneous}.  In the linear case, however,
+simple connectedness allows the local solution to be continued globally.
+
+\begin{theorem}[Global holomorphic initial value theorem]
+\label{thm:complex-linear-global-ivp}
+Let $G\subset\mathbb C$ be simply connected and let $A\in H(G)$.  For every
+$z_0\in G$ and $w_0\in\mathbb C^n$, the initial value problem
+\begin{equation}
+  w'=A(z)w,
+  \qquad
+  w(z_0)=w_0
+  \label{eq:complex-linear-ivp}
+\end{equation}
+has exactly one solution
+\[
+  w(\,\cdot\,;z_0,w_0)\in H(G).
+\]
+The solutions of \eqref{eq:complex-linear-homogeneous} form an
+$n$-dimensional complex vector space.  For fixed $z_0\in G$, the map
+\[
+  \mathbb C^n\longrightarrow
+  \{\text{solutions of \eqref{eq:complex-linear-homogeneous} in }G\},
+  \qquad
+  w_0\longmapsto w(\,\cdot\,;z_0,w_0),
+\]
+is a linear isomorphism.
+\end{theorem}
+
+\begin{proof}
+Local existence and uniqueness hold in a disk centered at $z_0$.  Given
+$z\in G$, choose a path in $G$ joining $z_0$ to $z$.  Repeated application of
+the local theorem continues the solution along this path.  On a compact
+subpath the radii of the local existence disks admit a positive lower bound,
+so only finitely many continuation steps are needed.
+
+Uniqueness makes the continuations compatible on overlaps.  Since $G$ is
+simply connected, the monodromy theorem shows that continuation along
+different paths gives the same value.  Hence the solution extends as a
+single-valued holomorphic function to all of $G$.
+
+Linearity of the equation gives linearity with respect to the initial value.
+Uniqueness implies injectivity of the map $w_0\mapsto
+w(\,\cdot\,;z_0,w_0)$, and existence gives surjectivity.
+\end{proof}
+
+The preceding proof is conceptually natural, but Walter's second proof is
+more useful for singular-point theory: it avoids analytic continuation and
+produces a quantitative growth estimate.
+
+
+% ------------------------------------------------------------
+\subsection{A weighted contraction argument}
+
+Choose a continuous real-valued function $p$ on $G$ such that
+\begin{equation}
+  |A(z)|\le p(z),
+  \qquad z\in G.
+  \label{eq:complex-linear-majorant-p}
+\end{equation}
+Fix $z_0\in G$.  If $C$ is a piecewise smooth curve in $G$ joining $z_0$
+to $z$, define
+\[
+  Q(z;C):=\int_C p\,ds,
+  \qquad
+  P(z):=\inf_C Q(z;C),
+\]
+where the infimum is taken over all such curves.
+
+The function $P$ is finite and bounded on compact subsets of $G$.  Consider
+the weighted space
+\[
+  B(G)
+  :=
+  \left\{
+    u\in H(G;\mathbb C^n):
+    \|u\|_B
+      :=
+      \sup_{z\in G}|u(z)|e^{-2P(z)}
+      <\infty
+  \right\}.
+\]
+
+\begin{lemma}[Weighted holomorphic space]
+\label{lem:complex-weighted-banach}
+The space $B(G)$ is a Banach space.
+\end{lemma}
+
+\begin{proof}
+Let $(u_\nu)$ be Cauchy in $\|\cdot\|_B$.  If $K\Subset G$, then
+$P$ is bounded on $K$, and therefore
+\[
+  \sup_{z\in K}|u_\nu(z)-u_\mu(z)|
+  \le
+  e^{2\sup_KP}\|u_\nu-u_\mu\|_B.
+\]
+Thus $(u_\nu)$ converges uniformly on every compact subset of $G$.  Its limit
+$u$ is holomorphic.  Passing to the limit in the weighted estimate shows that
+$u\in B(G)$ and $u_\nu\to u$ in $\|\cdot\|_B$.
+\end{proof}
+
+Define
+\[
+  (Tu)(z)
+  :=
+  \int_{z_0}^{z}A(\zeta)u(\zeta)\,d\zeta.
+\]
+Since $G$ is simply connected and the integrand is holomorphic, the integral
+is independent of the path.
+
+\begin{proposition}[Weighted contraction estimate]
+\label{prop:complex-weighted-contraction}
+For every $u\in B(G)$,
+\[
+  \|Tu\|_B\le \frac12\|u\|_B.
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  C:\zeta=\zeta(s),
+  \qquad
+  0\le s\le \ell,
+\]
+be a curve from $z_0$ to $z$, parametrized by arc length, and set
+\[
+  q(s)
+  :=
+  \int_0^s p(\zeta(\sigma))\,d\sigma.
+\]
+Then $q(\ell)=Q(z;C)$ and
+\[
+  P(\zeta(s))\le q(s),
+\]
+because the restriction of $C$ to $[0,s]$ is an admissible path from $z_0$
+to $\zeta(s)$.  Hence
+\[
+  |u(\zeta(s))|
+  \le
+  \|u\|_B e^{2P(\zeta(s))}
+  \le
+  \|u\|_B e^{2q(s)}.
+\]
+Using \eqref{eq:complex-linear-majorant-p},
+\begin{align*}
+  |Tu(z)|
+  &\le
+  \int_0^\ell
+    |A(\zeta(s))|\,|u(\zeta(s))|\,ds
+  \\
+  &\le
+  \|u\|_B
+  \int_0^\ell
+    p(\zeta(s))e^{2q(s)}\,ds
+  \\
+  &=
+  \frac{\|u\|_B}{2}
+  \bigl(e^{2q(\ell)}-1\bigr)
+  \\
+  &\le
+  \frac{\|u\|_B}{2}e^{2Q(z;C)}.
+\end{align*}
+Since $C$ was arbitrary,
+\[
+  |Tu(z)|
+  \le
+  \frac{\|u\|_B}{2}e^{2P(z)}.
+\]
+Multiplication by $e^{-2P(z)}$ and taking the supremum yields the claim.
+\end{proof}
+
+The initial value problem \eqref{eq:complex-linear-ivp} is equivalent to
+\[
+  w=w_0+Tw.
+\]
+Thus the affine map
+\[
+  S(u):=w_0+Tu
+\]
+is a contraction on $B(G)$ with Lipschitz constant $1/2$.  The contraction
+principle therefore yields the solution directly, without analytic
+continuation.
+
+\begin{corollary}[Global growth estimate]
+\label{cor:complex-linear-global-growth}
+Under the hypotheses of
+\cref{thm:complex-linear-global-ivp}, the solution of
+\eqref{eq:complex-linear-ivp} satisfies
+\begin{equation}
+  |w(z)|
+  \le
+  2|w_0|e^{2P(z)},
+  \qquad z\in G.
+  \label{eq:complex-linear-growth-estimate}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+From $w=w_0+Tw$ and
+\cref{prop:complex-weighted-contraction},
+\[
+  \|w\|_B
+  \le
+  |w_0|+\frac12\|w\|_B,
+\]
+and hence
+\[
+  \|w\|_B\le 2|w_0|.
+\]
+The definition of the weighted norm gives
+\eqref{eq:complex-linear-growth-estimate}.
+\end{proof}
+
+\begin{remark}[Why the weighted proof matters]
+\label{rem:complex-weighted-proof-role}
+For regular systems, the monodromy argument and the contraction argument give
+the same existence theorem.  The second proof contains strictly more
+information: the quantity $P(z)$ records how much coefficient growth is
+accumulated along paths.  This estimate will be the principal tool for
+controlling solutions near isolated singularities.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Fundamental matrices and the complex Wronskian}
+
+The algebraic theory developed for real linear systems carries over without
+change.
+
+Let $w_1,\ldots,w_n$ be solutions of
+\eqref{eq:complex-linear-homogeneous} and form the solution matrix
+\[
+  W(z)
+  :=
+  \bigl(w_1(z),\ldots,w_n(z)\bigr).
+\]
+Then
+\begin{equation}
+  W'(z)=A(z)W(z).
+  \label{eq:complex-fundamental-matrix-equation}
+\end{equation}
+
+\begin{proposition}[Fundamental matrices]
+\label{prop:complex-fundamental-matrices}
+Assume that $G$ is simply connected and $A\in H(G)$.  For a solution matrix
+$W$, the following statements are equivalent:
+\begin{enumerate}
+  \item $W$ is a fundamental matrix;
+  \item $W(z_0)$ is nonsingular for some $z_0\in G$;
+  \item $W(z)$ is nonsingular for every $z\in G$;
+  \item
+  \[
+    \phi(z):=\det W(z)
+  \]
+  is nowhere zero in $G$.
+\end{enumerate}
+Moreover,
+\begin{equation}
+  \phi'(z)
+  =
+  \operatorname{tr}(A(z))\,\phi(z).
+  \label{eq:complex-liouville}
+\end{equation}
+Every fundamental matrix is of the form
+\begin{equation}
+  \widetilde W(z)=W(z)C,
+  \qquad
+  C\in GL_n(\mathbb C).
+  \label{eq:all-complex-fundamental-matrices}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The equivalence of the four conditions follows exactly as in the real case:
+evaluation at any fixed $z_0$ identifies the solution space with
+$\mathbb C^n$, and uniqueness prevents a nontrivial linear combination of
+columns from vanishing at one point without vanishing identically.
+
+Jacobi's formula applied where $W$ is invertible gives
+\[
+  (\det W)'
+  =
+  \det W\,
+  \operatorname{tr}(W^{-1}W')
+  =
+  \det W\,
+  \operatorname{tr}(W^{-1}AW)
+  =
+  \operatorname{tr}(A)\det W.
+\]
+The identity extends throughout $G$ by holomorphy.  Finally, two fundamental
+matrices have columns that are two bases of the same solution space, hence
+differ by a constant nonsingular matrix.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[Walter's growth estimate]
+\label{ex:complex-growth-ez}
+Show that every solution of
+\[
+  w''=e^z w
+\]
+satisfies an estimate
+\[
+  |w(z)|+|w'(z)|
+  \le
+  C\exp\!\bigl(2\phi(x)|z|\bigr),
+  \qquad
+  z=x+iy,
+\]
+where
+\[
+  \phi(x)
+  =
+  1+\frac{e^x-1}{x},
+\]
+with the continuous interpretation at $x=0$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write the equation as the first-order system
+\[
+  \binom{w}{w'}'
+  =
+  \begin{pmatrix}
+    0&1\\ e^z&0
+  \end{pmatrix}
+  \binom{w}{w'}.
+\]
+Along the straight segment $\zeta=tz$,
+\[
+  |A(\zeta)|
+  \lesssim
+  1+e^{tx}.
+\]
+Hence
+\[
+  P(z)
+  \le
+  |z|\int_0^1(1+e^{tx})\,dt
+  =
+  \phi(x)|z|.
+\]
+Apply \cref{cor:complex-linear-global-growth} and use equivalence of norms
+on $\mathbb C^2$.
+\end{proofidea}
+
+
+\begin{exercise}[Normalized fundamental matrix]
+\label{ex:complex-normalized-fundamental}
+Let $A\in H(G)$ with $G$ simply connected and fix $z_0\in G$.  Show that
+there exists a unique fundamental matrix $\Phi(z,z_0)$ satisfying
+\[
+  \Phi(z_0,z_0)=I.
+\]
+Prove that every solution of $w'=Aw$ is
+\[
+  w(z)=\Phi(z,z_0)w_0
+\]
+for a unique $w_0\in\mathbb C^n$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Solve the matrix initial value problem column by column with initial data
+given by the standard basis.  Uniqueness immediately yields the
+representation formula.
+\end{proofidea}
+
+
+\begin{exercise}[Wronskian dichotomy]
+\label{ex:complex-wronskian-dichotomy}
+Let $W$ be any solution matrix of $W'=AW$ on a connected domain $G$.
+Show that either
+\[
+  \det W\equiv0
+\]
+or else $\det W$ never vanishes.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use \eqref{eq:complex-liouville}.  If $\phi(z_0)=0$, uniqueness for the scalar
+linear equation
+\[
+  \phi'=(\operatorname{tr}A)\phi
+\]
+gives $\phi\equiv0$.
+\end{proofidea}
+
+
+
+% ============================================================
+% §22. Isolated Singularities
+% ============================================================
+
+\section{Isolated Singularities}
+\label{sec:complex-isolated-singularities}
+
+We now consider
+\begin{equation}
+  w'(z)=A(z)w(z)
+  \label{eq:isolated-singular-system}
+\end{equation}
+near an isolated singularity of $A$.  After translating the independent
+variable, the singular point may be assumed to be $z=0$.  Thus
+\[
+  A\in H(K_r^0),
+  \qquad
+  K_r^0:=\{z\in\mathbb C:0<|z|<r\}.
+\]
+
+The essential new phenomenon is global rather than local: $K_r^0$ is not
+simply connected, and analytic continuation around the origin may change a
+solution.
+
+
+% ------------------------------------------------------------
+\subsection{Multivalued solutions and the logarithmic covering}
+
+We use
+\[
+  \log z
+  =
+  \log|z|+i\arg z+2k\pi i,
+  \qquad k\in\mathbb Z,
+\]
+and
+\[
+  z^c:=e^{c\log z},
+  \qquad c\in\mathbb C.
+\]
+
+\begin{example}[A scalar branch point]
+\label{ex:scalar-complex-power}
+For
+\[
+  w'=\frac{c}{z}w,
+  \qquad c\in\mathbb C,
+\]
+a nonzero solution is
+\[
+  w(z)=z^c.
+\]
+If $c\in\mathbb Z$, this solution is single-valued on
+$\mathbb C\setminus\{0\}$.  For $c=\frac12$ it is double-valued; for general
+$c$, analytic continuation around $0$ multiplies the solution by
+\[
+  e^{2\pi ic}.
+\]
+\end{example}
+
+\begin{example}[A logarithmic solution]
+\label{ex:logarithmic-triangular-system}
+Consider
+\[
+  w_1'=\frac{w_2}{z},
+  \qquad
+  w_2'=0.
+\]
+Since $w_2=c$, one obtains
+\[
+  w_1=c\log z+d.
+\]
+A fundamental matrix is
+\[
+  W(z)
+  =
+  \begin{pmatrix}
+    \log z&1\\
+    1&0
+  \end{pmatrix}.
+\]
+Thus one column is infinitely many-valued while the other is single-valued.
+\end{example}
+
+The natural device for removing the multivalued logarithm is
+\[
+  s=\log z,
+  \qquad
+  z=e^s.
+\]
+The punctured disk $K_r^0$ is thereby lifted to the half-plane
+\[
+  R_{\log r}
+  :=
+  \{s\in\mathbb C:\Re s<\log r\}.
+\]
+If
+\[
+  v(s):=w(e^s),
+\]
+then $v$ is single-valued and holomorphic in $R_{\log r}$.  Conversely,
+every holomorphic $v$ on this half-plane produces a possibly multivalued
+function
+\[
+  w(z)=v(\log z).
+\]
+
+Moreover,
+\[
+  w\ \text{is single-valued}
+  \quad\Longleftrightarrow\quad
+  v(s+2\pi i)=v(s),
+\]
+and $w$ is exactly $m$-valued precisely when the smallest imaginary period
+of $v$ is $2m\pi i$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88,>=stealth]
+
+  % ----------------------------------------------------------
+  % s-plane
+  % ----------------------------------------------------------
+  \begin{scope}[xshift=-4.7cm]
+    \draw[->] (-3.0,0)--(1.1,0) node[right] {$\Re s$};
+    \draw[->] (0,-3.0)--(0,3.1) node[above] {$\Im s$};
+
+    \draw[dashed] (-0.9,-3.0)--(-0.9,3.0);
+    \node[below left] at (-0.9,0) {$\log r$};
+
+    \foreach \y/\lab in {-2.2/{$-2\pi$},-1.1/{$-\pi$},
+                         1.1/{$\pi$},2.2/{$2\pi$}} {
+      \draw (-2.8,\y)--(-0.9,\y);
+      \node[right] at (0,\y) {\lab};
+    }
+
+    \draw[thick]
+      (-2.7,-1.1) rectangle (-0.9,1.1);
+
+    \node at (-1.85,0.45) {$R_{\log r}$};
+    \node at (-1.5,-3.35) {$s$-plane};
+  \end{scope}
+
+  % ----------------------------------------------------------
+  % z-plane
+  % ----------------------------------------------------------
+  \begin{scope}[xshift=4.1cm]
+    \draw[->] (-2.8,0)--(2.8,0) node[right] {$\Re z$};
+    \draw[->] (0,-2.8)--(0,2.8) node[above] {$\Im z$};
+
+    \draw[thick] (0,0) circle (2.0);
+    \draw[thick] (0,0) circle (0.65);
+    \draw[thick] (-2.0,0)--(-0.65,0);
+
+    \node[below right] at (2.0,0) {$r$};
+    \node at (1.00,0.94) {$K_r^0$};
+    \node at (0,-3.35) {$z$-plane};
+  \end{scope}
+
+  \draw[->,thick]
+    (-0.5,0.35)
+      .. controls (0.3,1.25) and (1.0,1.25) ..
+    (1.75,0.35)
+    node[midway,above] {$z=e^s$};
+
+\end{tikzpicture}
+\caption{The logarithmic covering.  Translation
+$s\mapsto s+2\pi i$ corresponds to one circuit around the origin in the
+$z$-plane.}
+\label{fig:logarithmic-covering}
+\end{figure}
+
+
+% ------------------------------------------------------------
+\subsection{Euler systems and matrix powers}
+
+The logarithmic covering immediately reduces the basic singular model to a
+constant-coefficient system.
+
+\begin{definition}[Euler system]
+\label{def:complex-euler-system}
+An Euler system is a system of the form
+\begin{equation}
+  w'(z)=\frac{A}{z}w(z),
+  \qquad
+  A\in\mathbb C^{n\times n}
+  \ \text{constant}.
+  \label{eq:complex-euler-system}
+\end{equation}
+\end{definition}
+
+If
+\[
+  v(s):=w(e^s),
+\]
+then
+\[
+  \frac{dv}{ds}
+  =
+  e^s w'(e^s)
+  =
+  Aw(e^s)
+  =
+  Av(s).
+\]
+Hence the constant-coefficient theory gives
+\[
+  V(s)=e^{As},
+\]
+and therefore a fundamental matrix of
+\eqref{eq:complex-euler-system} is
+\begin{equation}
+  W(z)=z^A,
+  \qquad
+  z^A:=e^{A\log z}
+  =
+  \sum_{k=0}^\infty
+  \frac{A^k(\log z)^k}{k!}.
+  \label{eq:matrix-power-zA}
+\end{equation}
+
+In general, $z^A$ is many-valued.
+
+\begin{proposition}[Structure of a matrix power]
+\label{prop:structure-matrix-power}
+Let
+\[
+  J=\lambda I+N
+\]
+be a Jordan block of size $m$, where $N^m=0$.  Then
+\begin{equation}
+  z^J
+  =
+  z^\lambda
+  \sum_{k=0}^{m-1}
+    \frac{N^k(\log z)^k}{k!}.
+  \label{eq:jordan-matrix-power}
+\end{equation}
+Thus the entries of $z^J$ are linear combinations of
+\[
+  z^\lambda,\quad
+  z^\lambda\log z,\quad
+  \ldots,\quad
+  z^\lambda(\log z)^{m-1}.
+\]
+If
+\[
+  A=C^{-1}JC,
+\]
+then
+\[
+  z^A=C^{-1}z^JC.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\lambda I$ and $N$ commute,
+\[
+  z^J
+  =
+  e^{(\lambda I+N)\log z}
+  =
+  z^\lambda e^{N\log z}.
+\]
+Nilpotency truncates the exponential series:
+\[
+  e^{N\log z}
+  =
+  \sum_{k=0}^{m-1}
+  \frac{N^k(\log z)^k}{k!}.
+\]
+Similarity invariance of the exponential gives the final assertion.
+\end{proof}
+
+Thus powers and logarithms already account for the branching exhibited in
+the elementary examples.  The next theorem shows that no essentially new
+kind of multivaluedness occurs for an arbitrary isolated singularity.
+
+
+% ------------------------------------------------------------
+\subsection{Monodromy and the factorization \(W=Uz^B\)}
+
+\begin{theorem}[Local monodromy factorization]
+\label{thm:isolated-singularity-factorization}
+Suppose
+\[
+  A\in H(K_r^0)
+\]
+is single-valued.  Then
+\eqref{eq:isolated-singular-system} possesses a fundamental matrix of the
+form
+\begin{equation}
+  W(z)=U(z)z^B,
+  \label{eq:isolated-factorization}
+\end{equation}
+where $U$ is single-valued and holomorphic in $K_r^0$, and $B$ is a constant
+matrix.
+\end{theorem}
+
+\begin{proof}
+Pass to the logarithmic variable and set
+\[
+  V(s):=W(e^s).
+\]
+Then
+\begin{equation}
+  V'(s)
+  =
+  e^sA(e^s)V(s).
+  \label{eq:lifted-isolated-system}
+\end{equation}
+The coefficient
+\[
+  e^sA(e^s)
+\]
+is holomorphic in the simply connected half-plane $R_{\log r}$ and is
+$2\pi i$-periodic.  By
+\cref{thm:complex-linear-global-ivp},
+\eqref{eq:lifted-isolated-system} has a fundamental matrix $V$ holomorphic
+throughout $R_{\log r}$.
+
+Because the coefficient is periodic, $V(s+2\pi i)$ is again a fundamental
+matrix.  Hence
+\[
+  V(s+2\pi i)=V(s)C
+\]
+for some constant $C\in GL_n(\mathbb C)$.
+
+By \cref{lem:complex-matrix-logarithm} below, choose a constant matrix $B$
+such that
+\[
+  C=e^{2\pi iB}.
+\]
+Define
+\[
+  T(s):=V(s)e^{-Bs}.
+\]
+Then
+\begin{align*}
+  T(s+2\pi i)
+  &=
+  V(s+2\pi i)e^{-B(s+2\pi i)}
+  \\
+  &=
+  V(s)e^{2\pi iB}e^{-B(s+2\pi i)}
+  \\
+  &=
+  V(s)e^{-Bs}
+  =
+  T(s).
+\end{align*}
+Thus $T$ is $2\pi i$-periodic and therefore descends through the exponential
+map to a single-valued holomorphic matrix function
+\[
+  U(z):=T(\log z)
+\]
+on $K_r^0$.  Finally,
+\[
+  W(z)
+  =
+  V(\log z)
+  =
+  T(\log z)e^{B\log z}
+  =
+  U(z)z^B.
+\]
+\end{proof}
+
+\begin{remark}[Monodromy]
+\label{rem:isolated-monodromy}
+Analytic continuation once around the origin replaces $\log z$ by
+$\log z+2\pi i$.  Hence
+\[
+  z^B\longmapsto z^Be^{2\pi iB}.
+\]
+The constant matrix
+\[
+  M=e^{2\pi iB}
+\]
+is the monodromy matrix relative to the chosen fundamental matrix.  The
+single-valued factor $U$ carries no monodromy.
+\end{remark}
+
+Every other fundamental matrix has the same structural form.  Indeed, if
+$\widetilde W=WC$ with $C$ nonsingular, then
+\[
+  \widetilde W
+  =
+  U z^B C
+  =
+  UC\,z^{C^{-1}BC}.
+\]
+
+
+% ------------------------------------------------------------
+\subsection{Matrix logarithms}
+
+The matrix logarithm required in the preceding proof is purely algebraic over
+$\mathbb C$.
+
+\begin{lemma}[Existence of a complex matrix logarithm]
+\label{lem:complex-matrix-logarithm}
+For every $C\in GL_n(\mathbb C)$ there exists
+$X\in\mathbb C^{n\times n}$ such that
+\[
+  e^X=C.
+\]
+\end{lemma}
+
+\begin{proof}
+Similarity invariance of the exponential allows us to reduce to a Jordan
+block
+\[
+  C=\lambda I+F,
+  \qquad
+  \lambda\ne0,
+\]
+where $F$ is nilpotent.  Write
+\[
+  C
+  =
+  \lambda(I+N),
+  \qquad
+  N:=\frac{F}{\lambda}.
+\]
+Choose one scalar value of $\log\lambda$.  Since $N$ is nilpotent, the formal
+logarithmic series terminates:
+\[
+  L
+  :=
+  \log(I+N)
+  =
+  \sum_{j=1}^{m-1}
+    \frac{(-1)^{j+1}}{j}N^j,
+\]
+where $N^m=0$.  The usual power-series identity
+\[
+  e^{\log(1+\zeta)}=1+\zeta
+\]
+therefore becomes a finite polynomial identity when evaluated at $N$, and
+hence
+\[
+  e^L=I+N.
+\]
+Set
+\[
+  X=(\log\lambda)I+L.
+\]
+The two summands commute, so
+\[
+  e^X
+  =
+  \lambda e^L
+  =
+  \lambda(I+N)
+  =
+  C.
+\]
+Applying this construction to every Jordan block and transforming back proves
+the result.
+\end{proof}
+
+\begin{remark}[Nonuniqueness of the logarithm]
+A matrix logarithm is never expected to be unique.  Already in the scalar
+case,
+\[
+  e^{\lambda+2k\pi i}=e^\lambda.
+\]
+This nonuniqueness is reflected later in the nonuniqueness of the exponent
+matrix $B$ in factorizations of the form $W=Uz^B$.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Growth near a pole}
+
+Let
+\[
+  K_r^-
+  :=
+  \{z:0<|z|<r,\ -\pi<\arg z<\pi\},
+\]
+the punctured disk cut along the negative real axis.  On this domain the
+principal logarithm is single-valued.
+
+\begin{theorem}[Growth near a pole]
+\label{thm:solution-growth-near-pole}
+Assume that $A\in H(K_r^0)$ has a pole of order $m\ge1$ at $z=0$.  Let
+$w$ be a single-valued holomorphic solution of
+\eqref{eq:isolated-singular-system} in $K_r^-$.  Then there exist positive
+constants $a,b$ such that, for $z\in K_{r/2}^-$,
+\begin{equation}
+  |w(z)|
+  \le
+  \begin{cases}
+    a|z|^{-b},
+      &m=1,\\[1ex]
+    a\exp\!\bigl(b|z|^{1-m}\bigr),
+      &m>1.
+  \end{cases}
+  \label{eq:solution-growth-pole}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $A$ has a pole of order $m$, there is $c>0$ such that
+\[
+  |A(z)|
+  \le
+  c|z|^{-m},
+  \qquad
+  0<|z|\le\alpha,
+  \qquad
+  \alpha:=\frac r2.
+\]
+Apply
+\cref{cor:complex-linear-global-growth}
+on the simply connected cut disk $K_r^-$ with
+\[
+  p(z)=c|z|^{-m}
+\]
+near $0$ and base point $z_0=\alpha$.
+
+For $z\in K_{r/2}^-$, join $\alpha$ to $|z|$ along the positive real axis
+and then join $|z|$ to $z$ along a circular arc.  The latter has length at
+most $\pi|z|$.  Hence
+\begin{align*}
+  P(z)
+  &\le
+  \int_{|z|}^{\alpha}ct^{-m}\,dt
+  +
+  c|z|^{-m}\pi|z|.
+\end{align*}
+If $m=1$, this yields
+\[
+  P(z)
+  \le
+  c\log\frac{\alpha}{|z|}
+  +
+  \pi c.
+\]
+If $m>1$, using $|z|\le\alpha$,
+\[
+  P(z)
+  \le
+  c|z|^{1-m}
+  \left(
+    \frac1{m-1}+\pi
+  \right),
+\]
+after enlarging the constant if necessary.
+
+Now
+\[
+  |w(z)|
+  \le
+  2|w(\alpha)|e^{2P(z)}
+\]
+by
+\cref{cor:complex-linear-global-growth}.
+Absorbing fixed factors into positive constants $a,b$ gives
+\eqref{eq:solution-growth-pole}.
+\end{proof}
+
+\begin{remark}[Weak versus stronger singular growth]
+When $m=1$, solutions have at most algebraic growth on a fixed branch.  A
+pole of order $m>1$ allows the much faster scale
+\[
+  \exp\!\bigl(C|z|^{1-m}\bigr).
+\]
+This distinction is the analytic reason why first-order poles form a
+privileged singularity class.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[Walter's Euler-type system]
+\label{ex:isolated-walter-euler}
+Determine a fundamental system for
+\[
+  w_1'=w_2,
+  \qquad
+  w_2'=\frac{\alpha}{z^2}w_1.
+\]
+For which values of $\alpha$ are all solutions rational functions?
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Eliminate $w_2$ to obtain
+\[
+  w_1''=\frac{\alpha}{z^2}w_1.
+\]
+Use the ansatz $w_1=z^\lambda$.  The indicial relation is
+\[
+  \lambda(\lambda-1)=\alpha.
+\]
+Analyze the two roots, including the repeated-root case.  All solutions are
+rational exactly when both exponents are integers.
+\end{proofidea}
+
+
+\begin{exercise}[Single-valued matrix powers]
+\label{ex:single-valued-matrix-power}
+Show that $z^A$ is single-valued on $\mathbb C\setminus\{0\}$ if and only if
+\[
+  e^{2\pi iA}=I.
+\]
+Deduce from Jordan normal form that this happens precisely when $A$ is
+diagonalizable and all eigenvalues of $A$ are integers.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+One circuit around $0$ changes $\log z$ by $2\pi i$, hence changes $z^A$ by
+the factor $e^{2\pi iA}$.  For a Jordan block
+$A=\lambda I+N$, inspect
+\[
+  e^{2\pi iA}
+  =
+  e^{2\pi i\lambda}e^{2\pi iN}.
+\]
+The nilpotent factor equals $I$ only when $N=0$.
+\end{proofidea}
+
+
+\begin{exercise}[Monodromy under a change of fundamental matrix]
+\label{ex:monodromy-conjugacy}
+Suppose
+\[
+  W(s+2\pi i)=W(s)M.
+\]
+If $\widetilde W=WC$ with $C\in GL_n(\mathbb C)$, determine the monodromy
+matrix of $\widetilde W$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Compute $\widetilde W(s+2\pi i)$ and factor out $\widetilde W(s)$.  The new
+matrix is $C^{-1}MC$, so monodromy is determined only up to similarity.
+\end{proofidea}
+
+
+
+% ============================================================
+% §23. Weakly Singular Points. Equations of Fuchsian Type
+% ============================================================
+
+\section{Weakly Singular Points. Equations of Fuchsian Type}
+\label{sec:weakly-singular-fuchsian}
+
+The growth theorem of the preceding section singles out first-order poles:
+they permit only algebraic growth on each logarithmic branch.  In this case
+the factorization
+\[
+  W=Uz^B
+\]
+can be sharpened substantially.
+
+
+% ------------------------------------------------------------
+\subsection{Weakly singular points and the Sauvage theorem}
+
+\begin{definition}[Regular, weakly singular, and strongly singular points]
+\label{def:complex-singularity-classification}
+Let $A$ be single-valued and holomorphic for
+\[
+  0<|z-z_0|<r.
+\]
+For
+\[
+  w'=A(z)w,
+\]
+the point $z_0$ is called
+\begin{enumerate}
+  \item \emph{regular} if $A$ extends holomorphically to $z_0$;
+  \item \emph{weakly singular} if $A$ has a pole of order exactly one at
+  $z_0$;
+  \item \emph{strongly singular} otherwise.
+\end{enumerate}
+\end{definition}
+
+After translating $z_0$ to $0$, weak singularity is equivalent to
+\begin{equation}
+  A(z)
+  =
+  \frac1z
+  \sum_{k=0}^\infty A_kz^k,
+  \qquad
+  A_0\ne0,
+  \label{eq:weak-singular-expansion}
+\end{equation}
+where the power series converges for $|z|<r$.  If $A_0=0$, the apparent
+singularity is removable and the point is regular.  Strong singularity occurs
+when at least one coefficient of $A$ has a pole of order at least two or an
+essential singularity.
+
+\begin{theorem}[Sauvage theorem]
+\label{thm:sauvage}
+Assume that $A$ is holomorphic for $0<|z|<r$ and that $z=0$ is weakly
+singular.  Then every fundamental matrix can be represented as
+\begin{equation}
+  W(z)=U(z)z^B,
+  \label{eq:sauvage-factorization}
+\end{equation}
+where $B$ is constant and $U$ is single-valued and holomorphic throughout
+the full disk
+\[
+  K_r:=\{z:|z|<r\},
+\]
+including $z=0$.
+\end{theorem}
+
+\begin{proof}
+By
+\cref{thm:isolated-singularity-factorization},
+every fundamental matrix has a representation
+\[
+  W(z)=U(z)z^B
+\]
+with $U$ single-valued and holomorphic on $K_r^0$.  It remains to show that,
+after modifying the exponent matrix by an integer multiple of the identity,
+the singularity of $U$ at $0$ can be removed.
+
+Work on $K_r^-$ with the principal logarithm.  For $|z|<1$,
+\[
+  |\log z|
+  \le
+  \log\frac1{|z|}+\pi.
+\]
+Using
+\[
+  |e^C|\le e^{|C|}
+\]
+for matrices,
+\[
+  |z^{-B}|
+  =
+  |e^{-B\log z}|
+  \le
+  e^{|B||\log z|}
+  \le
+  e^{\pi|B|}|z|^{-|B|}.
+\]
+By
+\cref{thm:solution-growth-near-pole}
+with $m=1$, there exist $a,b>0$ such that
+\[
+  |W(z)|\le a|z|^{-b}
+\]
+in a smaller cut disk.  Consequently,
+\[
+  |U(z)|
+  =
+  |W(z)z^{-B}|
+  \le
+  ae^{\pi|B|}
+  |z|^{-b-|B|}.
+\]
+Thus every entry of $U$ has at most a pole at $z=0$.
+
+Choose an integer $k\ge0$ not smaller than the largest pole order of the
+entries of $U$.  Then
+\[
+  \widetilde U(z):=U(z)z^k
+\]
+is holomorphic at $0$.  Since
+\[
+  z^{kI}=z^kI,
+\]
+we may rewrite
+\[
+  W(z)
+  =
+  U(z)z^B
+  =
+  \bigl(U(z)z^k\bigr)z^{B-kI}
+  =
+  \widetilde U(z)z^{B-kI}.
+\]
+This is the required representation.
+\end{proof}
+
+\begin{remark}[Nonuniqueness of the exponent matrix]
+\label{rem:sauvage-nonuniqueness}
+The representation \eqref{eq:sauvage-factorization} is not unique.  For every
+$k\in\mathbb Z$,
+\[
+  z^{kI}=z^kI,
+\]
+and therefore
+\[
+  U(z)z^B
+  =
+  \bigl(U(z)z^k\bigr)z^{B-kI}.
+\]
+Integer shifts of the exponent matrix can thus be transferred between the
+two factors.
+\end{remark}
+
+\begin{remark}[Terminology]
+Walter uses the term \emph{weakly singular point}.  Other common names are
+\emph{simple singularity}, \emph{singularity of the first kind}, and,
+especially for scalar second-order equations, \emph{regular singular point}.
+The terminology varies; the structural property expressed by
+\cref{thm:sauvage} is the invariant content.
+\end{remark}
+
+The Jordan form of $B$ shows immediately that weak singularities can still
+produce logarithms:
+\[
+  z^B
+  =
+  z^\lambda
+  \left(
+    I+N\log z+\cdots+
+    \frac{N^{m-1}}{(m-1)!}(\log z)^{m-1}
+  \right)
+\]
+on each Jordan block.  Thus weak singularity does not eliminate branching;
+it restricts it to powers and finite powers of $\log z$.  The convergence
+theory in the next section will make this structure explicit.
+
+
+% ------------------------------------------------------------
+\subsection{Singularities at infinity}
+
+Let $A$ be holomorphic for $|z|>r$.  Set
+\[
+  \zeta=\frac1z,
+  \qquad
+  v(\zeta):=w(1/\zeta).
+\]
+Then
+\begin{equation}
+  v'(\zeta)
+  =
+  -\frac1{\zeta^2}
+  A\!\left(\frac1\zeta\right)v(\zeta).
+  \label{eq:system-at-infinity-transform}
+\end{equation}
+We classify $z=\infty$ according to the type of the point $\zeta=0$ in this
+transformed system.
+
+\begin{definition}[Singularity at infinity]
+\label{def:ode:singularity-at-infinity}
+The point $z=\infty$ is called regular, weakly singular, or strongly singular
+for $w'=A(z)w$ if $\zeta=0$ has the corresponding property for
+\eqref{eq:system-at-infinity-transform}.
+\end{definition}
+
+\begin{theorem}[Regularity and weak singularity at infinity]
+\label{thm:singularity-at-infinity}
+Let $A$ be holomorphic for $|z|>r$.
+
+The point $z=\infty$ is weakly singular or regular precisely when
+\begin{equation}
+  A(z)
+  =
+  \frac{B_1}{z}
+  +
+  \frac{B_2}{z^2}
+  +
+  \frac{B_3}{z^3}
+  +\cdots,
+  \qquad |z|>r,
+  \label{eq:A-expansion-at-infinity}
+\end{equation}
+with
+\[
+  B_1\ne0
+  \quad\text{or}\quad
+  B_1=0,
+\]
+respectively.
+
+Moreover, every fundamental matrix has the form
+\[
+  W(z)=U(z)z^B
+\]
+when infinity is weakly singular, and
+\[
+  W(z)=U(z)
+\]
+when infinity is regular, where $U$ is single-valued and holomorphic for
+$|z|>r$ and holomorphic at $z=\infty$.
+\end{theorem}
+
+\begin{proof}
+Under $\zeta=1/z$, the coefficient matrix becomes
+\[
+  -\frac1{\zeta^2}
+  A\!\left(\frac1\zeta\right).
+\]
+If \eqref{eq:A-expansion-at-infinity} holds, then
+\[
+  -\frac1{\zeta^2}
+  A\!\left(\frac1\zeta\right)
+  =
+  -\frac{B_1}{\zeta}
+  -
+  B_2
+  -
+  B_3\zeta
+  -\cdots.
+\]
+Thus $\zeta=0$ is weakly singular when $B_1\ne0$ and regular when $B_1=0$.
+
+Conversely, the corresponding local expansion of the transformed coefficient
+forces precisely the expansion above.  Applying
+\cref{thm:sauvage}
+at $\zeta=0$ and using
+\[
+  \left(\frac1z\right)^B=z^{-B}
+\]
+gives the stated form of the fundamental matrix after renaming the constant
+exponent matrix.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Systems of Fuchsian type}
+
+The distinguished global class is obtained when every singularity on the
+Riemann sphere is at worst weakly singular.
+
+\begin{definition}[System of Fuchsian type]
+\label{def:fuchsian-system}
+The system
+\[
+  w'=A(z)w
+\]
+is called a differential equation of \emph{Fuchsian type} if it has only
+finitely many weakly singular points and every other point of
+\[
+  \mathbb C\cup\{\infty\}
+\]
+is regular.
+\end{definition}
+
+\begin{theorem}[Characterization of Fuchsian systems]
+\label{thm:fuchsian-system-characterization}
+Let $z_1,\ldots,z_k\in\mathbb C$ be pairwise distinct.  The equation
+\[
+  w'=A(z)w
+\]
+is of Fuchsian type with weak singularities at
+$z_1,\ldots,z_k$ and possibly also at $\infty$ if and only if
+\begin{equation}
+  A(z)
+  =
+  \sum_{j=1}^k
+  \frac{R_j}{z-z_j},
+  \qquad
+  R_j\ne0,
+  \label{eq:fuchsian-residue-form}
+\end{equation}
+where the $R_j$ are constant matrices.
+
+Furthermore,
+\[
+  \sum_{j=1}^kR_j=0
+\]
+if and only if $z=\infty$ is regular; if
+\[
+  \sum_{j=1}^kR_j\ne0,
+\]
+then $z=\infty$ is weakly singular.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the equation is of Fuchsian type.  At each finite weak
+singularity $z_j$,
+\[
+  A(z)
+  =
+  \frac{R_j}{z-z_j}
+  +
+  \text{a function holomorphic at }z_j,
+  \qquad
+  R_j\ne0.
+\]
+Therefore
+\[
+  B(z)
+  :=
+  A(z)
+  -
+  \sum_{j=1}^k\frac{R_j}{z-z_j}
+\]
+is entire.
+
+Since infinity is regular or weakly singular,
+\cref{thm:singularity-at-infinity}
+gives
+\[
+  A(z)\longrightarrow0
+  \qquad (z\to\infty).
+\]
+The same is true for each $(z-z_j)^{-1}R_j$, hence
+\[
+  B(z)\longrightarrow0
+  \qquad (z\to\infty).
+\]
+Thus $B$ is bounded and entire.  Liouville's theorem gives that $B$ is
+constant, and the limit at infinity forces
+\[
+  B\equiv0.
+\]
+This proves \eqref{eq:fuchsian-residue-form}.
+
+Conversely, a matrix of the form
+\eqref{eq:fuchsian-residue-form}
+has a simple pole at each $z_j$ and is holomorphic elsewhere in
+$\mathbb C$.  To classify infinity, expand
+\[
+  \frac1{z-z_j}
+  =
+  \frac1z
+  \frac1{1-z_j/z}
+  =
+  \frac1z+\frac{z_j}{z^2}+O(z^{-3}).
+\]
+Hence
+\[
+  A(z)
+  =
+  \frac1z\sum_{j=1}^kR_j
+  +
+  O(z^{-2}).
+\]
+By
+\cref{thm:singularity-at-infinity},
+infinity is regular precisely when the coefficient of $1/z$ vanishes, and
+otherwise it is weakly singular.
+\end{proof}
+
+\begin{remark}[At least two weak singularities]
+\label{rem:fuchsian-at-least-two}
+Except for the trivial system $A\equiv0$, a Fuchsian system has at least two
+weak singularities on the Riemann sphere.  Indeed, a single finite residue
+$R_1\ne0$ necessarily produces a weak singularity at infinity.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[Two finite residues]
+\label{ex:fuchsian-two-residues}
+Let
+\[
+  A(z)
+  =
+  \frac{R_0}{z}
+  +
+  \frac{R_1}{z-1},
+  \qquad
+  R_0,R_1\ne0.
+\]
+Classify the points $0$, $1$, and $\infty$.  Determine the condition under
+which infinity is regular.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The finite points are weakly singular by inspection.  At infinity,
+\[
+  A(z)
+  =
+  \frac{R_0+R_1}{z}
+  +
+  O(z^{-2}).
+\]
+Apply
+\cref{thm:singularity-at-infinity}.
+\end{proofidea}
+
+
+\begin{exercise}[A nontrivial Fuchsian system has two singularities]
+\label{ex:fuchsian-minimum-singularities}
+Prove directly from
+\cref{thm:fuchsian-system-characterization}
+that a nontrivial Fuchsian system cannot have exactly one weak singularity
+on $\mathbb C\cup\{\infty\}$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If the only finite weak singularity is $z_0$ with residue $R\ne0$, then
+\[
+  A(z)=\frac{R}{z-z_0},
+\]
+and the $1/z$ coefficient at infinity is $R\ne0$.  Hence infinity is weakly
+singular as well.  The case in which infinity is the only proposed singularity
+forces $A$ to be entire and vanish at infinity, hence $A\equiv0$.
+\end{proofidea}
+
+
+\begin{exercise}[Integer shifts of the exponent matrix]
+\label{ex:fuchsian-exponent-shift}
+Suppose a weakly singular system has a fundamental matrix
+\[
+  W(z)=U(z)z^B
+\]
+with $U$ holomorphic at $0$.  Show that, for every integer $k$ for which
+$z^kU(z)$ remains holomorphic at $0$,
+\[
+  W(z)
+  =
+  \bigl(z^kU(z)\bigr)z^{B-kI}.
+\]
+Explain why the eigenvalues of the exponent matrix are therefore naturally
+determined only modulo integers.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use $z^{kI}=z^kI$.  The shift changes every eigenvalue of $B$ by the same
+integer while leaving the represented fundamental matrix unchanged.
+\end{proofidea}
+
+% ============================================================
+% §24. Series Expansion of Solutions
+% ============================================================
+
+\section{Series Expansion of Solutions}
+\label{sec:complex-series-expansion}
+
+Let $z=0$ be a weakly singular point of
+\begin{equation}
+  w'(z)=A(z)w(z),
+  \label{eq:series-weak-singular-system}
+\end{equation}
+and write
+\begin{equation}
+  A(z)
+  =
+  \frac1z\sum_{k=0}^{\infty}A_kz^k,
+  \qquad
+  0<|z|<r.
+  \label{eq:series-coefficient-expansion}
+\end{equation}
+The series in \eqref{eq:series-coefficient-expansion} converges for
+$|z|<r$.
+
+The purpose of this section is twofold.  First, we develop an effective
+recursion for local solutions.  Second, and more importantly, we prove that
+the formal power and power--logarithmic expansions obtained from the recursion
+actually converge.  The convergence argument is another application of the
+contraction principle.
+
+
+% ------------------------------------------------------------
+\subsection{Formal power series and the coefficient space}
+
+We begin with an ordinary power series
+\begin{equation}
+  w(z)=\sum_{k=0}^{\infty}w_kz^k,
+  \qquad
+  w_k\in\mathbb C^n.
+  \label{eq:ordinary-series-ansatz}
+\end{equation}
+Substitution into
+\eqref{eq:series-weak-singular-system} gives
+\[
+  \sum_{k=0}^{\infty}kw_kz^k
+  =
+  \left(
+    \sum_{j=0}^{\infty}A_jz^j
+  \right)
+  \left(
+    \sum_{\ell=0}^{\infty}w_\ell z^\ell
+  \right).
+\]
+Equating coefficients yields
+\begin{equation}
+  kw_k
+  =
+  \sum_{j=0}^{k}A_{k-j}w_j,
+  \qquad
+  k=0,1,2,\ldots.
+  \label{eq:formal-power-recurrence}
+\end{equation}
+Equivalently,
+\begin{align}
+  -A_0w_0&=0,
+  \label{eq:formal-recurrence-zero}
+  \\
+  (I-A_0)w_1&=A_1w_0,
+  \label{eq:formal-recurrence-one}
+  \\
+  (kI-A_0)w_k
+  &=
+  A_kw_0+A_{k-1}w_1+\cdots+A_1w_{k-1},
+  \qquad k\ge2.
+  \label{eq:formal-recurrence-general}
+\end{align}
+
+\begin{definition}[Formal power-series solution]
+\label{def:formal-power-series-solution}
+A sequence
+\[
+  (w_0,w_1,w_2,\ldots),
+  \qquad w_k\in\mathbb C^n,
+\]
+is called a \emph{formal solution} of
+\eqref{eq:series-weak-singular-system}
+if it satisfies
+\eqref{eq:formal-power-recurrence} for every $k\ge0$.
+\end{definition}
+
+At this stage no convergence is assumed.
+
+For $\delta>0$, define
+\begin{equation}
+  H_\delta
+  :=
+  \left\{
+    u=(u_0,u_1,\ldots):
+    \|u\|_\delta
+    :=
+    \sum_{k=0}^{\infty}|u_k|\delta^k
+    <\infty
+  \right\}.
+  \label{eq:H-delta-definition}
+\end{equation}
+
+\begin{proposition}[The coefficient Banach space]
+\label{prop:H-delta-banach}
+The space $H_\delta$ is a Banach space.  Every
+$u=(u_k)\in H_\delta$ defines a vector-valued holomorphic function
+\[
+  u(z)=\sum_{k=0}^{\infty}u_kz^k
+\]
+for $|z|<\delta$, and the series converges absolutely and uniformly on
+$|z|\le\delta$ whenever the boundary series is interpreted through
+\eqref{eq:H-delta-definition}.
+\end{proposition}
+
+\begin{proof}
+If $(u^{(\nu)})$ is Cauchy in $H_\delta$, then for every fixed $k$,
+\[
+  |u_k^{(\nu)}-u_k^{(\mu)}|\delta^k
+  \le
+  \|u^{(\nu)}-u^{(\mu)}\|_\delta.
+\]
+Hence each coefficient sequence converges to some $u_k$.  Passing to the
+limit in finite partial sums and then letting the number of terms tend to
+infinity shows that
+\[
+  \sum_{k=0}^{\infty}|u_k|\delta^k<\infty
+\]
+and that $u^{(\nu)}\to u$ in $H_\delta$.  Thus $H_\delta$ is complete.
+
+The final assertion follows from the Weierstrass test.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Convergence by contraction}
+
+Fix
+\[
+  0<\delta<r.
+\]
+Since the matrix power series in
+\eqref{eq:series-coefficient-expansion} has radius at least $r$,
+\[
+  C_\delta
+  :=
+  \sum_{k=0}^{\infty}|A_k|\delta^k
+  <\infty.
+\]
+
+Define the convolution operator $\mathcal A:H_\delta\to H_\delta$ by
+\begin{equation}
+  (\mathcal Au)_k
+  :=
+  \sum_{j=0}^{k}A_{k-j}u_j.
+  \label{eq:convolution-operator}
+\end{equation}
+This is exactly the coefficient representation of multiplication by
+$zA(z)$.
+
+\begin{lemma}[Two coefficient operators]
+\label{lem:series-coefficient-operators}
+For $u\in H_\delta$,
+\begin{equation}
+  \|\mathcal Au\|_\delta
+  \le
+  C_\delta\|u\|_\delta.
+  \label{eq:convolution-bound}
+\end{equation}
+For $m\ge1$, define
+\[
+  (J_mu)_k
+  :=
+  \begin{cases}
+    0,
+      &k<m,\\[1ex]
+    \dfrac{u_k}{k},
+      &k\ge m.
+  \end{cases}
+\]
+Then
+\begin{equation}
+  \|J_m\|
+  \le
+  \frac1m.
+  \label{eq:Jm-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first estimate,
+\begin{align*}
+  \|\mathcal Au\|_\delta
+  &\le
+  \sum_{k=0}^{\infty}
+  \sum_{j=0}^{k}
+    |A_{k-j}|\,|u_j|\delta^k
+  \\
+  &=
+  \left(
+    \sum_{\ell=0}^{\infty}|A_\ell|\delta^\ell
+  \right)
+  \left(
+    \sum_{j=0}^{\infty}|u_j|\delta^j
+  \right)
+  =
+  C_\delta\|u\|_\delta.
+\end{align*}
+The estimate for $J_m$ is immediate.
+\end{proof}
+
+\begin{theorem}[Convergence of formal power-series solutions]
+\label{thm:formal-power-series-convergence}
+Every formal power-series solution of
+\eqref{eq:series-weak-singular-system}
+converges for
+\[
+  |z|<r.
+\]
+Hence every formal solution determines an actual holomorphic solution of
+\eqref{eq:series-weak-singular-system}.
+\end{theorem}
+
+\begin{proof}
+Let $(w_k)$ be a formal solution and fix $0<\delta<r$.
+
+Choose $m$ sufficiently large that
+\begin{equation}
+  m>C_\delta
+  \label{eq:m-contraction-choice}
+\end{equation}
+and that
+\begin{equation}
+  kI-A_0
+  \quad\text{is nonsingular for every }k\ge m.
+  \label{eq:large-k-nonsingular}
+\end{equation}
+The second requirement is possible because $A_0$ has only finitely many
+eigenvalues.
+
+Set
+\[
+  w^{[m]}
+  :=
+  (w_0,\ldots,w_{m-1},0,0,\ldots)\in H_\delta
+\]
+and consider
+\begin{equation}
+  T(u)
+  :=
+  w^{[m]}+J_m\mathcal Au.
+  \label{eq:series-fixed-point-map}
+\end{equation}
+By \cref{lem:series-coefficient-operators},
+\[
+  \|T(u)-T(v)\|_\delta
+  \le
+  \frac{C_\delta}{m}
+  \|u-v\|_\delta.
+\]
+Thus $T$ is a contraction.  It has a unique fixed point
+$\widetilde w\in H_\delta$.
+
+For $k<m$, the coefficients of $\widetilde w$ agree with those of the given
+formal solution.  For $k\ge m$, the fixed-point equation gives
+\[
+  k\widetilde w_k
+  =
+  (\mathcal A\widetilde w)_k,
+\]
+so $\widetilde w$ is itself a formal solution.
+
+Now use \eqref{eq:formal-recurrence-general}.  Because
+$kI-A_0$ is nonsingular for every $k\ge m$, the coefficients with index
+$k\ge m$ are uniquely determined by the preceding ones.  Hence, inductively,
+\[
+  \widetilde w_k=w_k
+  \qquad(k\ge0).
+\]
+Therefore $(w_k)\in H_\delta$.
+
+Since $\delta<r$ was arbitrary, the series
+\[
+  \sum_{k=0}^{\infty}w_kz^k
+\]
+converges throughout $|z|<r$.  Termwise differentiation and multiplication
+by the convergent coefficient series are valid on compact subdisks, so the
+resulting function satisfies the differential equation.
+\end{proof}
+
+\begin{remark}[The role of the fixed-point argument]
+\label{rem:series-contraction-role}
+The recursion determines coefficients algebraically, but algebra alone does
+not prove convergence.  The finite-dimensional singularities of
+$kI-A_0$ affect only finitely many indices; the tail is recovered as the fixed
+point of a contraction whose norm becomes small because of the factor $1/k$.
+This is the central analytic mechanism of the section.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Characteristic exponents and nonresonant solutions}
+
+The recurrence becomes particularly transparent after extracting a complex
+power.
+
+Let $\lambda\in\mathbb C$ and set
+\begin{equation}
+  w(z)=z^\lambda u(z).
+  \label{eq:power-extraction}
+\end{equation}
+Then
+\[
+  w'
+  =
+  z^\lambda
+  \left(
+    u'+\frac{\lambda}{z}u
+  \right),
+\]
+so $w$ satisfies
+\eqref{eq:series-weak-singular-system} if and only if
+\begin{equation}
+  u'
+  =
+  \frac1z
+  \left[
+    (A_0-\lambda I)
+    +
+    \sum_{k=1}^{\infty}A_kz^k
+  \right]u.
+  \label{eq:shifted-residue-system}
+\end{equation}
+Thus extracting $z^\lambda$ replaces the residue matrix $A_0$ by
+$A_0-\lambda I$.
+
+\begin{theorem}[Nonresonant Frobenius solution]
+\label{thm:nonresonant-system-frobenius}
+Let $\lambda$ be an eigenvalue of $A_0$, and assume
+\begin{equation}
+  \lambda+k\notin\sigma(A_0)
+  \qquad
+  \text{for every }k=1,2,\ldots.
+  \label{eq:system-nonresonance}
+\end{equation}
+If $w_0\ne0$ satisfies
+\[
+  A_0w_0=\lambda w_0,
+\]
+then there exists a solution
+\begin{equation}
+  w(z)
+  =
+  z^\lambda
+  \sum_{k=0}^{\infty}w_kz^k,
+  \qquad
+  w_0\ne0,
+  \label{eq:nonresonant-frobenius-solution}
+\end{equation}
+convergent for $|z|<r$.
+
+The coefficients are determined recursively by
+\begin{equation}
+  \bigl((\lambda+k)I-A_0\bigr)w_k
+  =
+  A_kw_0+A_{k-1}w_1+\cdots+A_1w_{k-1},
+  \qquad
+  k\ge1.
+  \label{eq:frobenius-vector-recurrence}
+\end{equation}
+If $\lambda$ has $p$ linearly independent eigenvectors, the corresponding
+construction gives $p$ linearly independent solutions.
+\end{theorem}
+
+\begin{proof}
+Apply the ordinary power-series construction to
+\eqref{eq:shifted-residue-system}.  The zeroth recursion is
+\[
+  (A_0-\lambda I)w_0=0,
+\]
+and \eqref{eq:system-nonresonance} makes every subsequent coefficient equation
+uniquely solvable.  Convergence follows from
+\cref{thm:formal-power-series-convergence}.
+
+For several independent eigenvectors, the leading vectors in
+\eqref{eq:nonresonant-frobenius-solution} are independent, so the resulting
+solutions are independent.
+\end{proof}
+
+The obstruction is now visible: a recursion can become singular exactly when
+\[
+  \lambda+k\in\sigma(A_0)
+\]
+for some positive integer $k$.  This is the resonance mechanism that produces
+logarithmic terms.
+
+
+% ------------------------------------------------------------
+\subsection{Generalized power--logarithmic series}
+
+To incorporate logarithms systematically, return to the logarithmic covering
+\[
+  z=e^s,
+  \qquad
+  v(s):=w(e^s).
+\]
+Equation \eqref{eq:series-weak-singular-system} becomes
+\begin{equation}
+  v'(s)
+  =
+  \left(
+    \sum_{k=0}^{\infty}A_ke^{ks}
+  \right)v(s),
+  \qquad
+  \Re s<\log r.
+  \label{eq:generalized-series-s-system}
+\end{equation}
+
+Let $\mathcal P_q$ denote the finite-dimensional space of vector polynomials
+\[
+  p(s)
+  =
+  p_0+p_1s+\cdots+p_qs^q,
+  \qquad
+  p_j\in\mathbb C^n.
+\]
+We make the generalized ansatz
+\begin{equation}
+  v(s)
+  =
+  \sum_{k=0}^{\infty}v_k(s)e^{ks},
+  \qquad
+  v_k\in\mathcal P_q.
+  \label{eq:generalized-series-ansatz}
+\end{equation}
+Then
+\[
+  v'
+  =
+  \sum_{k=0}^{\infty}
+  \bigl(v_k'+kv_k\bigr)e^{ks},
+\]
+and coefficient comparison gives
+\begin{equation}
+  v_k'+kv_k
+  =
+  \sum_{j=0}^{k}A_{k-j}v_j,
+  \qquad
+  k=0,1,2,\ldots.
+  \label{eq:generalized-series-recurrence}
+\end{equation}
+For $q=0$ this is precisely the ordinary power-series recursion.
+
+\begin{definition}[Generalized formal solution]
+A sequence $(v_k)_{k\ge0}$ with $v_k\in\mathcal P_q$ satisfying
+\eqref{eq:generalized-series-recurrence} is called a generalized formal
+solution of \eqref{eq:generalized-series-s-system}.
+\end{definition}
+
+To prove convergence, put
+\[
+  |p|_q
+  :=
+  \sum_{j=0}^{q}|p_j|
+  \qquad
+  \left(
+    p(s)=\sum_{j=0}^{q}p_js^j
+  \right)
+\]
+and define
+\[
+  H_\delta^{(q)}
+  :=
+  \left\{
+    (u_k):
+    u_k\in\mathcal P_q,\quad
+    \sum_{k=0}^{\infty}|u_k|_q\delta^k<\infty
+  \right\}.
+\]
+This is again a Banach space.
+
+For $k\ge1$, define
+\begin{equation}
+  D_kp
+  :=
+  \frac{p}{k}
+  -
+  \frac{p'}{k^2}
+  +
+  \frac{p''}{k^3}
+  -\cdots,
+  \label{eq:Dk-polynomial-operator}
+\end{equation}
+where the finite sum terminates after at most $q+1$ terms.  Direct
+differentiation gives
+\begin{equation}
+  (D_kp)'+kD_kp=p.
+  \label{eq:Dk-inverse}
+\end{equation}
+Since $\mathcal P_q$ is finite dimensional, there is a constant $C_q$ such
+that
+\begin{equation}
+  |D_kp|_q
+  \le
+  \frac{C_q}{k}|p|_q,
+  \qquad k\ge1.
+  \label{eq:Dk-bound}
+\end{equation}
+
+\begin{theorem}[Convergence of generalized series]
+\label{thm:generalized-series-convergence}
+Suppose
+\eqref{eq:series-coefficient-expansion}
+converges for $0<|z|<r$.  Every generalized formal solution
+\eqref{eq:generalized-series-ansatz} converges absolutely in
+\[
+  \Re s<\log r
+\]
+and uniformly on compact subsets of that half-plane.  The differentiated
+series also converges uniformly on compact subsets, and the resulting function
+is a holomorphic solution of
+\eqref{eq:generalized-series-s-system}.
+\end{theorem}
+
+\begin{proof}
+The convolution operator $\mathcal A$ defined by
+\[
+  (\mathcal Au)_k
+  =
+  \sum_{j=0}^{k}A_{k-j}u_j
+\]
+satisfies the same estimate
+\[
+  \|\mathcal A\|
+  \le
+  C_\delta
+  :=
+  \sum_{k=0}^{\infty}|A_k|\delta^k.
+\]
+Define
+\[
+  (J_mu)_k
+  =
+  \begin{cases}
+    0,
+      &k<m,\\
+    D_ku_k,
+      &k\ge m.
+  \end{cases}
+\]
+Then
+\[
+  \|J_m\|
+  \le
+  \frac{C_q}{m}.
+\]
+For $m>C_qC_\delta$, the map
+\[
+  u\longmapsto
+  u^{[m]}+J_m\mathcal Au
+\]
+is therefore a contraction on $H_\delta^{(q)}$.
+
+As in the proof of
+\cref{thm:formal-power-series-convergence},
+the fixed point agrees with the prescribed finite initial segment.  For large
+$k$, the polynomial equation
+\[
+  p'+(kI-A_0)p=q
+\]
+has a unique polynomial solution because $kI-A_0$ is nonsingular.
+Consequently the fixed point agrees coefficient by coefficient with the given
+formal solution.  Thus the generalized coefficients belong to
+$H_\delta^{(q)}$.
+
+Now let $M\Subset\{\Re s<\log r\}$.  Choose
+\[
+  0<\gamma<\delta<r
+\]
+such that
+\[
+  \Re s\le\log\gamma
+  \qquad(s\in M).
+\]
+Polynomial growth in $s$ is bounded on $M$, whereas
+\[
+  |e^{ks}|
+  \le
+  \gamma^k.
+\]
+The $H_\delta^{(q)}$ estimate therefore gives uniform convergence on $M$.
+The same argument applies after differentiation because the degrees of the
+$v_k$ are uniformly bounded.  Termwise substitution into
+\eqref{eq:generalized-series-s-system} is consequently justified.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Fundamental systems and logarithmic resonance}
+
+The remaining question is whether the generalized construction supplies
+enough solutions.
+
+The necessary algebra is contained in the following elementary fact.
+
+\begin{lemma}[Polynomial inhomogeneous equations]
+\label{lem:polynomial-inhomogeneous-system}
+Let $B\in\mathbb C^{n\times n}$ be constant and let $q(s)$ be a vector
+polynomial.
+
+If $B$ is nonsingular, then
+\begin{equation}
+  p'+Bp=q
+  \label{eq:polynomial-inhomogeneous}
+\end{equation}
+has exactly one polynomial solution $p$.
+
+If $B$ is singular, polynomial solutions still exist in the recursive
+construction needed below, but uniqueness may fail and the polynomial degree
+may increase.  The possible increase is determined by the Jordan blocks of
+$B$ belonging to the eigenvalue $0$.
+\end{lemma}
+
+\begin{proof}
+Transform $B$ to Jordan normal form.  For a Jordan block
+\[
+  J=\beta I+N,
+\]
+the equations can be solved successively from the last component upward.
+
+If $\beta\ne0$, the scalar equation
+\[
+  y'+\beta y=h
+\]
+has the unique polynomial solution
+\[
+  y
+  =
+  \frac{h}{\beta}
+  -
+  \frac{h'}{\beta^2}
+  +
+  \frac{h''}{\beta^3}
+  -\cdots,
+\]
+where the series terminates.  Hence no degree increase occurs.
+
+If $\beta=0$, one integrates polynomial right-hand sides successively through
+the nilpotent Jordan chain; polynomial solutions exist, but constants of
+integration appear and the degree may increase.  Transforming back proves the
+claim.
+\end{proof}
+
+Let $\lambda$ be an eigenvalue of $A_0$ and seek
+\begin{equation}
+  v(s)
+  =
+  e^{\lambda s}
+  \sum_{k=0}^{\infty}v_k(s)e^{ks},
+  \qquad
+  v_k\in\mathcal P_q.
+  \label{eq:shifted-generalized-ansatz}
+\end{equation}
+The coefficient equations are
+\begin{align}
+  v_0'+(\lambda I-A_0)v_0&=0,
+  \label{eq:fundamental-recursion-zero}
+  \\
+  v_k'
+  +
+  \bigl((\lambda+k)I-A_0\bigr)v_k
+  &=
+  A_kv_0+A_{k-1}v_1+\cdots+A_1v_{k-1},
+  \qquad k\ge1.
+  \label{eq:fundamental-recursion-k}
+\end{align}
+The first equation says precisely that
+\[
+  y(s):=e^{\lambda s}v_0(s)
+\]
+solves
+\[
+  y'=A_0y.
+\]
+
+\begin{theorem}[Construction of a fundamental system]
+\label{thm:series-fundamental-system}
+The generalized series construction produces $n$ linearly independent
+solutions of
+\eqref{eq:generalized-series-s-system}.
+After returning to $z=e^s$, every one of these solutions has the form
+\begin{equation}
+  w(z)
+  =
+  z^\lambda
+  \left\{
+    h_0(z)
+    +
+    (\log z)h_1(z)
+    +\cdots+
+    (\log z)^qh_q(z)
+  \right\},
+  \label{eq:general-power-log-form}
+\end{equation}
+where $\lambda$ is an eigenvalue of $A_0$ and the $h_j$ are holomorphic for
+$|z|<r$.
+\end{theorem}
+
+\begin{proof}
+The constant-coefficient equation
+\[
+  y'=A_0y
+\]
+has a fundamental system consisting of functions
+\[
+  y(s)=e^{\lambda s}p(s),
+\]
+where $\lambda\in\sigma(A_0)$ and $p$ is a vector polynomial determined by
+the Jordan structure of $A_0$.
+
+For each such solution choose $v_0=p$.  Equations
+\eqref{eq:fundamental-recursion-k}
+can then be solved successively using
+\cref{lem:polynomial-inhomogeneous-system}.  Only finitely many matrices
+\[
+  (\lambda+k)I-A_0
+\]
+can be singular; consequently the polynomial degrees increase only finitely
+many times.  A common finite degree bound $q$ may therefore be chosen.
+The resulting formal series converges by
+\cref{thm:generalized-series-convergence}.
+
+It remains to prove independence.  Let
+\[
+  s=ct,
+  \qquad
+  t\to+\infty,
+  \qquad
+  \Re c=-1.
+\]
+For a constructed solution corresponding to $\lambda$,
+\begin{equation}
+  v(ct)
+  =
+  e^{\lambda ct}
+  \bigl(p(ct)+o(1)\bigr).
+  \label{eq:fundamental-asymptotic-ray}
+\end{equation}
+For solutions belonging to one fixed eigenvalue $\lambda$, the leading
+polynomials $p$ are linearly independent, hence so are the corresponding
+solutions.
+
+For distinct eigenvalues $\lambda_1,\ldots,\lambda_\ell$, choose
+$c=-1+ix$ so that
+\[
+  \Re(\lambda_1c),\ldots,\Re(\lambda_\ell c)
+\]
+are pairwise distinct.  Such an $x$ exists because only finitely many
+exceptional values must be avoided.  Order these real parts and apply
+\eqref{eq:fundamental-asymptotic-ray}; after multiplication by the inverse
+of the dominant exponential, every other exponential tends to zero.
+The leading polynomial must therefore vanish.  Repeating the argument
+eliminates the eigenvalues one after another and proves independence.
+
+Finally $s=\log z$ converts powers of $s$ into powers of $\log z$ and
+$e^{\lambda s}$ into $z^\lambda$, yielding
+\eqref{eq:general-power-log-form}.
+\end{proof}
+
+For two-dimensional systems the structure becomes especially simple.
+
+\begin{corollary}[The case \(n=2\)]
+\label{cor:series-two-dimensional-case}
+Let $\lambda$ and $\mu$ be the two zeros, counted with multiplicity, of
+\[
+  \det(A_0-\rho I).
+\]
+After relabeling when necessary, there exists a fundamental system of the
+form
+\begin{align}
+  w_1(z)
+  &=
+  z^\lambda h(z),
+  \label{eq:n2-first-solution}
+  \\
+  w_2(z)
+  &=
+  z^\mu
+  \bigl(
+    h_1(z)+h_2(z)\log z
+  \bigr),
+  \label{eq:n2-second-solution}
+\end{align}
+where $h,h_1,h_2$ are holomorphic for $|z|<r$.
+
+A logarithmic term can occur only in one of the following situations:
+\begin{enumerate}
+  \item $\lambda=\mu$ and the eigenspace of $A_0$ is one-dimensional;
+  \item the two exponents differ by a positive integer.
+\end{enumerate}
+In particular, if $\lambda-\mu\notin\mathbb Z$, no logarithmic term occurs.
+If $\lambda=\mu$ and $A_0$ has two independent eigenvectors, no logarithmic
+term occurs either.
+
+Whenever a logarithmic term occurs, its coefficient is itself a solution.
+Consequently the second solution may be written
+\begin{equation}
+  w_2(z)
+  =
+  z^\mu h_1(z)
+  +
+  c\,w_1(z)\log z,
+  \qquad
+  c\in\mathbb C.
+  \label{eq:n2-log-normal-form}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The Jordan form of a $2\times2$ residue matrix permits polynomial factors in
+$s$ of degree at most one after the resonance equations are resolved.  Hence
+\cref{thm:series-fundamental-system} gives
+\eqref{eq:n2-first-solution}--\eqref{eq:n2-second-solution}.
+
+If the exponents do not differ by an integer, every shifted matrix occurring
+in the recursion is nonsingular.  If the eigenvalue is repeated but has two
+independent eigenvectors, both leading solutions may be chosen constant in
+$s$.  These are precisely the nonlogarithmic cases stated above.
+
+Finally substitute
+\[
+  w_2=z^\mu h_1+h_2\log z
+\]
+into $w'-Aw=0$.  The coefficient of $\log z$ satisfies the same homogeneous
+system, so it must be a multiple of the already constructed independent
+solution $w_1$.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[Where resonance enters]
+\label{ex:series-resonance-location}
+Let $\lambda\in\sigma(A_0)$ and consider the recursion
+\eqref{eq:frobenius-vector-recurrence}.  Show that the only indices at which
+the recursive construction can fail to determine $w_k$ uniquely are those
+for which
+\[
+  \lambda+k\in\sigma(A_0).
+\]
+Deduce that only finitely many resonant indices can occur.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The coefficient multiplying $w_k$ is
+\[
+  (\lambda+k)I-A_0.
+\]
+It is invertible exactly when $\lambda+k\notin\sigma(A_0)$.  Since $A_0$
+has finitely many eigenvalues, only finitely many positive integers $k$ can
+violate this condition.
+\end{proofidea}
+
+
+\begin{exercise}[The logarithmic coefficient]
+\label{ex:series-log-coefficient}
+Suppose
+\[
+  w_2(z)
+  =
+  z^\mu h_1(z)+g(z)\log z
+\]
+is a solution of $w'=A(z)w$, where $g$ is holomorphic on a chosen branch
+domain.  Show directly that $g$ is itself a solution of the homogeneous
+system.  Deduce \eqref{eq:n2-log-normal-form} in dimension two.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Compute $w_2'-Aw_2$ and collect separately the coefficient of $\log z$.
+It equals
+\[
+  g'-Ag.
+\]
+Since the entire expression vanishes, this coefficient must vanish.  In
+dimension two, $g$ lies in the one-dimensional solution direction already
+associated with the first exponent in the resonant case.
+\end{proofidea}
+
+
+\begin{exercise}[Semisimple repeated exponent]
+\label{ex:series-semisimple-repeated-exponent}
+Assume $n=2$, $\lambda$ is a double eigenvalue of $A_0$, and
+\[
+  \dim\ker(A_0-\lambda I)=2.
+\]
+Show that two linearly independent solutions can be constructed without
+logarithmic terms.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose two independent eigenvectors as the two initial coefficients in the
+shifted equation.  Since the residue matrix after removing $z^\lambda$ is
+zero, both leading polynomial factors in the $s$-equation are constant.
+Apply the convergent generalized-series construction to the two independent
+initial vectors.
+\end{proofidea}
+
+
+
+% ============================================================
+% §25. Second Order Linear Equations
+% ============================================================
+
+\section{Second Order Linear Equations}
+\label{sec:complex-second-order-linear}
+
+We now apply the theory of complex linear systems to
+\begin{equation}
+  u''+a(z)u'+b(z)u=0.
+  \label{eq:complex-second-order}
+\end{equation}
+The coefficients $a$ and $b$ are assumed single-valued and holomorphic away
+from their isolated singularities.
+
+The ordinary first-order reduction
+\[
+  w=
+  \binom{u}{u'}
+\]
+gives
+\[
+  w'
+  =
+  \begin{pmatrix}
+    0&1\\
+    -b&-a
+  \end{pmatrix}w.
+\]
+Near a possible singularity $z_0$, however, the more useful variables are
+\begin{equation}
+  w_1=u,
+  \qquad
+  w_2=(z-z_0)u'.
+  \label{eq:weighted-second-order-reduction}
+\end{equation}
+They give
+\begin{equation}
+  w'
+  =
+  \frac1{z-z_0}
+  \begin{pmatrix}
+    0&1\\
+    -(z-z_0)^2b(z)&1-(z-z_0)a(z)
+  \end{pmatrix}w.
+  \label{eq:second-order-weak-system}
+\end{equation}
+This reduction explains why a second-order pole in $b$ is still compatible
+with a weak singularity.
+
+
+% ------------------------------------------------------------
+\subsection{Classification of singularities}
+
+\begin{definition}[Singular points of a second-order equation]
+\label{def:second-order-singularities}
+Let $a$ and $b$ be holomorphic in
+\[
+  0<|z-z_0|<r.
+\]
+The point $z_0$ is called
+\begin{enumerate}
+  \item \emph{regular} if both $a$ and $b$ are holomorphic at $z_0$;
+  \item \emph{weakly singular} if it is not regular and
+  \[
+    (z-z_0)a(z),
+    \qquad
+    (z-z_0)^2b(z)
+  \]
+  are holomorphic at $z_0$;
+  \item \emph{strongly singular} otherwise.
+\end{enumerate}
+\end{definition}
+
+By \eqref{eq:second-order-weak-system}, this agrees exactly with the
+classification of the associated first-order system developed in
+\cref{sec:weakly-singular-fuchsian}.
+
+To classify infinity, set
+\[
+  \zeta=\frac1z,
+  \qquad
+  v(\zeta):=u(1/\zeta).
+\]
+Since
+\[
+  u'
+  =
+  -\zeta^2v',
+  \qquad
+  u''
+  =
+  \zeta^4v''+2\zeta^3v',
+\]
+equation \eqref{eq:complex-second-order} becomes
+\begin{equation}
+  v''
+  +
+  \left[
+    \frac2\zeta
+    -
+    \frac1{\zeta^2}
+    a\!\left(\frac1\zeta\right)
+  \right]v'
+  +
+  \frac1{\zeta^4}
+  b\!\left(\frac1\zeta\right)v
+  =
+  0.
+  \label{eq:second-order-at-infinity}
+\end{equation}
+
+\begin{theorem}[Classification at infinity]
+\label{thm:second-order-infinity}
+Assume $a$ and $b$ are holomorphic for $|z|>r$.  The point $\infty$ is
+regular or weakly singular for
+\eqref{eq:complex-second-order}
+if and only if
+\begin{align}
+  a(z)
+  &=
+  \frac{a_1}{z}
+  +
+  \frac{a_2}{z^2}
+  +
+  \frac{a_3}{z^3}
+  +\cdots,
+  \label{eq:a-infinity-expansion}
+  \\
+  b(z)
+  &=
+  \frac{b_2}{z^2}
+  +
+  \frac{b_3}{z^3}
+  +
+  \frac{b_4}{z^4}
+  +\cdots.
+  \label{eq:b-infinity-expansion}
+\end{align}
+Equivalently,
+\[
+  za(z)
+  \quad\text{and}\quad
+  z^2b(z)
+\]
+have finite limits as $z\to\infty$.
+
+The point $\infty$ is regular precisely when
+\begin{equation}
+  a_1=2,
+  \qquad
+  b_2=b_3=0.
+  \label{eq:second-order-infinity-regular}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Insert
+\eqref{eq:a-infinity-expansion}--\eqref{eq:b-infinity-expansion}
+into \eqref{eq:second-order-at-infinity}.  The transformed coefficients are
+\begin{align*}
+  \frac2\zeta
+  -
+  \frac1{\zeta^2}
+  a\!\left(\frac1\zeta\right)
+  &=
+  \frac{2-a_1}{\zeta}
+  -a_2-a_3\zeta-\cdots,
+  \\
+  \frac1{\zeta^4}
+  b\!\left(\frac1\zeta\right)
+  &=
+  \frac{b_2}{\zeta^2}
+  +
+  \frac{b_3}{\zeta}
+  +
+  b_4+\cdots.
+\end{align*}
+Thus $\zeta=0$ is at worst weakly singular exactly under the stated
+expansion conditions.  Both transformed coefficients are holomorphic at
+$\zeta=0$ exactly when
+\[
+  2-a_1=0,
+  \qquad
+  b_2=b_3=0.
+\]
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{The indicial equation}
+
+Assume now that $z=0$ is weakly singular.  Write
+\begin{equation}
+  a(z)
+  =
+  \frac1z
+  \sum_{k=0}^{\infty}a_kz^k,
+  \qquad
+  b(z)
+  =
+  \frac1{z^2}
+  \sum_{k=0}^{\infty}b_kz^k.
+  \label{eq:second-order-local-expansions}
+\end{equation}
+The residue matrix of
+\eqref{eq:second-order-weak-system} is
+\begin{equation}
+  A_0
+  =
+  \begin{pmatrix}
+    0&1\\
+    -b_0&1-a_0
+  \end{pmatrix}.
+  \label{eq:second-order-residue-matrix}
+\end{equation}
+Hence
+\begin{equation}
+  P(\lambda)
+  :=
+  \det(A_0-\lambda I)
+  =
+  \lambda(\lambda+a_0-1)+b_0.
+  \label{eq:second-order-indicial-polynomial}
+\end{equation}
+
+\begin{definition}[Indicial equation]
+\label{def:indicial-equation}
+The equation
+\begin{equation}
+  P(\lambda)
+  =
+  \lambda(\lambda+a_0-1)+b_0
+  =
+  0
+  \label{eq:indicial-equation}
+\end{equation}
+is called the \emph{indicial equation} of
+\eqref{eq:complex-second-order}
+at $z=0$.  Its two roots, counted with multiplicity, are called the
+\emph{indices} or \emph{characteristic exponents}.
+\end{definition}
+
+The results of \cref{sec:complex-series-expansion} immediately yield the
+classical local structure.
+
+\begin{theorem}[Local form at a weak singularity]
+\label{thm:second-order-frobenius-form}
+Let $\lambda_1,\lambda_2$ be the roots of
+\eqref{eq:indicial-equation}.  Then a fundamental system can be chosen in
+the form
+\begin{align}
+  u_1(z)
+  &=
+  z^{\lambda_1}h(z),
+  \label{eq:second-order-first-frobenius}
+  \\
+  u_2(z)
+  &=
+  z^{\lambda_2}
+  \bigl(
+    h_1(z)+h_2(z)\log z
+  \bigr),
+  \label{eq:second-order-second-frobenius}
+\end{align}
+where $h,h_1,h_2$ are holomorphic near $0$.
+
+A logarithmic term can occur only if
+\begin{equation}
+  \lambda_1-\lambda_2\in\mathbb Z.
+  \label{eq:second-order-resonance}
+\end{equation}
+In the logarithmic case its coefficient is a multiple of the first solution;
+thus, after normalization,
+\begin{equation}
+  u_2(z)
+  =
+  z^{\lambda_2}h_1(z)
+  +
+  c\,u_1(z)\log z.
+  \label{eq:second-order-log-form}
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Resonance is an obstruction, not a verdict]
+\label{rem:resonance-not-sufficient}
+An integral difference of characteristic exponents is necessary for a
+logarithm to appear, but it is not sufficient.  The coefficient recursion may
+remain compatible at the resonant index.  Bessel's equation below gives an
+important example.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Bessel's equation}
+
+Consider
+\begin{equation}
+  z^2u''
+  +
+  zu'
+  +
+  (z^2-\alpha^2)u
+  =
+  0,
+  \qquad
+  \alpha\in\mathbb C.
+  \label{eq:bessel-equation}
+\end{equation}
+Since the equation is unchanged when $\alpha$ is replaced by $-\alpha$, we
+may assume
+\[
+  \Re\alpha\ge0.
+\]
+
+The point $z=0$ is weakly singular, while $z=\infty$ is strongly singular.
+Indeed,
+\[
+  a(z)=\frac1z,
+  \qquad
+  b(z)=1-\frac{\alpha^2}{z^2},
+\]
+and $z^2b(z)$ does not have a finite limit at infinity.
+
+At $z=0$,
+\[
+  a_0=1,
+  \qquad
+  b_0=-\alpha^2,
+\]
+so the indicial polynomial is
+\begin{equation}
+  P_\alpha(\lambda)
+  =
+  \lambda^2-\alpha^2.
+  \label{eq:bessel-indicial-polynomial}
+\end{equation}
+The characteristic exponents are
+\[
+  \lambda_1=\alpha,
+  \qquad
+  \lambda_2=-\alpha.
+\]
+
+Use
+\begin{equation}
+  u(z)
+  =
+  z^\lambda
+  \sum_{k=0}^{\infty}u_kz^k.
+  \label{eq:bessel-frobenius-ansatz}
+\end{equation}
+Substitution gives
+\begin{equation}
+  P_\alpha(\lambda+k)u_k
+  +
+  u_{k-2}
+  =
+  0,
+  \qquad
+  k\ge0,
+  \label{eq:bessel-recurrence}
+\end{equation}
+where
+\[
+  u_{-1}=u_{-2}=0.
+\]
+For $u_0\ne0$, the equation with $k=0$ is precisely the indicial equation.
+
+Take first $\lambda=\alpha$ and normalize $u_0=1$.  The odd coefficients
+vanish, while
+\[
+  4m(m+\alpha)u_{2m}
+  +
+  u_{2m-2}
+  =
+  0.
+\]
+Using
+\[
+  (x)_m
+  :=
+  x(x+1)\cdots(x+m-1),
+  \qquad
+  (x)_0:=1,
+\]
+we obtain
+\begin{equation}
+  u_\alpha(z)
+  =
+  z^\alpha
+  \sum_{m=0}^{\infty}
+  \frac{(-1)^m}
+       {4^m m!(\alpha+1)_m}
+  z^{2m}.
+  \label{eq:bessel-u-alpha}
+\end{equation}
+
+For the second exponent $\lambda=-\alpha$, the same calculation gives
+formally
+\begin{equation}
+  u_{-\alpha}(z)
+  =
+  z^{-\alpha}
+  \sum_{m=0}^{\infty}
+  \frac{(-1)^m}
+       {4^m m!(1-\alpha)_m}
+  z^{2m},
+  \label{eq:bessel-u-minus-alpha}
+\end{equation}
+whenever the denominator does not vanish.
+
+The resonance alternatives are instructive.
+
+\begin{proposition}[Resonance in Bessel's equation]
+\label{prop:bessel-resonance}
+For \eqref{eq:bessel-equation}:
+\begin{enumerate}
+  \item If $2\alpha\notin\mathbb Z$, the two solutions
+  $u_\alpha$ and $u_{-\alpha}$ are obtained directly and no logarithm occurs.
+
+  \item If
+  \[
+    \alpha=n+\frac12,
+    \qquad n=0,1,2,\ldots,
+  \]
+  the recursion for the exponent $-\alpha$ becomes singular at the odd
+  index $k=2n+1$, but the compatibility condition is automatically satisfied
+  because all odd coefficients vanish.  Thus no logarithm occurs.
+
+  \item If
+  \[
+    \alpha=n\in\mathbb N,
+  \]
+  the critical index is $k=2n$, and the ordinary recursion fails in general.
+  The generalized power--logarithmic construction of
+  \cref{sec:complex-series-expansion}
+  produces the second solution.
+
+  \item For $\alpha=0$, the characteristic exponent is double.  Again a
+  logarithmic second solution is obtained from the generalized construction.
+\end{enumerate}
+\end{proposition}
+
+Thus Bessel's equation gives a clean warning against the false implication
+\[
+  \text{resonance}
+  \quad\Longrightarrow\quad
+  \text{logarithm}.
+\]
+
+The customary normalization of
+\eqref{eq:bessel-u-alpha} is
+\begin{equation}
+  J_\alpha(z)
+  :=
+  \sum_{m=0}^{\infty}
+  \frac{(-1)^m}
+       {m!\,\Gamma(m+\alpha+1)}
+  \left(\frac z2\right)^{2m+\alpha},
+  \label{eq:bessel-first-kind}
+\end{equation}
+the Bessel function of the first kind.
+
+For nonintegral $\alpha$,
+\[
+  J_\alpha,
+  \qquad
+  J_{-\alpha}
+\]
+form a fundamental system.  For $n\in\mathbb N_0$, the logarithmic
+construction gives a second solution, conventionally denoted by
+$Y_n$ (or $N_n$), a Bessel function of the second kind.  Thus one may use
+\[
+  J_n,\qquad Y_n
+\]
+as a fundamental system in the integral case.
+
+The long coefficient formula for $Y_n$ contains no new mechanism beyond the
+resonant recursion above and will not be reproduced here.
+
+
+% ------------------------------------------------------------
+\subsection{Second-order equations of Fuchsian type}
+
+As for systems, we call
+\eqref{eq:complex-second-order}
+an equation of \emph{Fuchsian type} if it has only finitely many weakly
+singular points in
+\[
+  \mathbb C\cup\{\infty\},
+\]
+all remaining points being regular.
+
+\begin{theorem}[Scalar Fuchsian characterization]
+\label{thm:scalar-fuchsian-characterization}
+Equation
+\eqref{eq:complex-second-order}
+is of Fuchsian type with finite singularities
+\[
+  z_1,\ldots,z_m
+\]
+if and only if
+\begin{align}
+  a(z)
+  &=
+  \sum_{k=1}^{m}
+  \frac{r_k}{z-z_k},
+  \label{eq:scalar-fuchsian-a}
+  \\
+  b(z)
+  &=
+  \sum_{k=1}^{m}
+  \left\{
+    \frac{s_k}{(z-z_k)^2}
+    +
+    \frac{t_k}{z-z_k}
+  \right\},
+  \label{eq:scalar-fuchsian-b}
+\end{align}
+where
+\[
+  |r_k|+|s_k|+|t_k|\ne0
+\]
+for each $k$, and
+\begin{equation}
+  \sum_{k=1}^{m}t_k=0.
+  \label{eq:scalar-fuchsian-t-condition}
+\end{equation}
+
+The point $\infty$ is regular if and only if, in addition,
+\begin{align}
+  \sum_{k=1}^{m}r_k&=2,
+  \label{eq:scalar-fuchsian-infinity-a}
+  \\
+  \sum_{k=1}^{m}(s_k+z_kt_k)&=0,
+  \label{eq:scalar-fuchsian-infinity-b2}
+  \\
+  \sum_{k=1}^{m}(2z_ks_k+z_k^2t_k)&=0.
+  \label{eq:scalar-fuchsian-infinity-b3}
+\end{align}
+Otherwise infinity is weakly singular.
+\end{theorem}
+
+\begin{proof}
+At a finite weak singularity $z_k$, the principal parts of $a$ and $b$ have
+the forms
+\[
+  \frac{r_k}{z-z_k},
+  \qquad
+  \frac{s_k}{(z-z_k)^2}
+  +
+  \frac{t_k}{z-z_k}.
+\]
+Subtracting all these principal parts from $a$ and $b$ leaves entire
+functions.
+
+Since infinity is at worst weakly singular,
+\cref{thm:second-order-infinity}
+implies
+\[
+  a(z)=O(z^{-1}),
+  \qquad
+  b(z)=O(z^{-2})
+  \qquad(z\to\infty).
+\]
+The entire remainders are therefore bounded and tend to zero; Liouville's
+theorem forces them to vanish.  This proves
+\eqref{eq:scalar-fuchsian-a}--\eqref{eq:scalar-fuchsian-b}.
+
+Expanding at infinity,
+\[
+  \frac1{z-z_k}
+  =
+  \frac1z
+  +
+  \frac{z_k}{z^2}
+  +
+  \frac{z_k^2}{z^3}
+  +
+  O(z^{-4}),
+\]
+and
+\[
+  \frac1{(z-z_k)^2}
+  =
+  \frac1{z^2}
+  +
+  \frac{2z_k}{z^3}
+  +
+  O(z^{-4}).
+\]
+Thus
+\[
+  b(z)
+  =
+  \frac{\sum t_k}{z}
+  +
+  \frac{\sum(s_k+z_kt_k)}{z^2}
+  +
+  \frac{\sum(2z_ks_k+z_k^2t_k)}{z^3}
+  +
+  O(z^{-4}).
+\]
+The absence of a $1/z$ term is exactly
+\eqref{eq:scalar-fuchsian-t-condition}.  Finally apply
+\cref{thm:second-order-infinity}: regularity at infinity requires the
+$1/z$ coefficient of $a$ to equal $2$ and the $1/z^2$ and $1/z^3$
+coefficients of $b$ to vanish.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Classical equations}
+
+The point of the following examples is not to develop a theory of special
+functions.  They illustrate how singularity classification and the indicial
+equation organize several standard equations of mathematical physics.
+
+\paragraph{The hypergeometric equation.}
+Consider
+\begin{equation}
+  z(z-1)u''
+  +
+  \bigl((\alpha+\beta+1)z-\gamma\bigr)u'
+  +
+  \alpha\beta u
+  =
+  0.
+  \label{eq:hypergeometric-equation}
+\end{equation}
+It is of Fuchsian type with weak singularities at
+\[
+  0,\qquad1,\qquad\infty,
+\]
+apart from parameter values for which one of the apparent singularities
+becomes removable.
+
+At $z=0$, the indicial equation has roots
+\[
+  0,
+  \qquad
+  1-\gamma.
+\]
+For
+\[
+  \gamma\notin\{0,-1,-2,\ldots\},
+\]
+the solution with exponent $0$ is
+\begin{equation}
+  F(z;\alpha,\beta,\gamma)
+  :=
+  \sum_{k=0}^{\infty}
+  \frac{(\alpha)_k(\beta)_k}
+       {(\gamma)_k\,k!}
+  z^k,
+  \qquad
+  |z|<1.
+  \label{eq:hypergeometric-function}
+\end{equation}
+If $\gamma\notin\mathbb Z$, a second solution is
+\begin{equation}
+  z^{1-\gamma}
+  F
+  \bigl(
+    z;
+    \alpha-\gamma+1,
+    \beta-\gamma+1,
+    2-\gamma
+  \bigr).
+  \label{eq:hypergeometric-second-solution}
+\end{equation}
+When $\gamma$ is an integer, the exponents are resonant; the exceptional
+logarithmic cases are governed by the general theory of
+\cref{sec:complex-series-expansion}.
+
+\medskip
+
+\paragraph{The Legendre equation.}
+The equation
+\begin{equation}
+  (z^2-1)u''
+  +
+  2zu'
+  -
+  \alpha(\alpha+1)u
+  =
+  0
+  \label{eq:legendre-equation}
+\end{equation}
+is Fuchsian with singularities
+\[
+  -1,\qquad1,\qquad\infty.
+\]
+The local expansion at infinity gives two generic independent solutions,
+which, after conventional normalization, are the Legendre functions of the
+first and second kind.
+
+If
+\[
+  \alpha=n\in\mathbb N_0,
+\]
+one of the series terminates.  The resulting polynomial solution is the
+Legendre polynomial $P_n$.  A convenient normalization is Rodrigues'
+formula
+\begin{equation}
+  P_n(z)
+  =
+  \frac1{2^n n!}
+  \frac{d^n}{dz^n}
+  (z^2-1)^n.
+  \label{eq:legendre-rodrigues}
+\end{equation}
+
+\medskip
+
+\paragraph{The confluent hypergeometric equation.}
+Finally,
+\begin{equation}
+  zu''
+  +
+  (\beta-z)u'
+  -
+  \alpha u
+  =
+  0
+  \label{eq:confluent-hypergeometric-equation}
+\end{equation}
+has a weak singularity at $z=0$ but a strong singularity at infinity.
+The coalescence of two regular singular points into one strong singularity is
+the origin of the term \emph{confluent}.
+
+For
+\[
+  \beta\notin\{0,-1,-2,\ldots\},
+\]
+the Kummer function
+\begin{equation}
+  K(z;\alpha,\beta)
+  :=
+  \sum_{k=0}^{\infty}
+  \frac{(\alpha)_k}
+       {(\beta)_k\,k!}
+  z^k
+  \label{eq:kummer-function}
+\end{equation}
+is a solution.  If $\beta\notin\mathbb Z$, a fundamental system is
+\begin{equation}
+  K(z;\alpha,\beta),
+  \qquad
+  z^{1-\beta}
+  K
+  \bigl(
+    z;
+    \alpha-\beta+1,
+    2-\beta
+  \bigr).
+  \label{eq:kummer-fundamental-system}
+\end{equation}
+
+\begin{tcolorbox5}
+Weak singularities generate powers and logarithms; strong singularities
+permit fundamentally faster local behavior.
+\end{tcolorbox5}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+
+\begin{exercise}[One finite Fuchsian singularity]
+\label{ex:second-order-one-fuchsian-point}
+Show that every nontrivial Fuchsian equation with at most one finite
+singularity $z_0$ has the Euler form
+\[
+  u''
+  +
+  \frac{r}{z-z_0}u'
+  +
+  \frac{s}{(z-z_0)^2}u
+  =
+  0.
+\]
+Determine a fundamental system.  Identify the parameter values for which
+
+\begin{enumerate}
+  \item a logarithmic term occurs;
+  \item infinity is regular, so that $z_0$ is the only singular point.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\cref{thm:scalar-fuchsian-characterization}
+with $m=1$.  The condition $\sum t_k=0$ forces $t_1=0$.
+After translating $z_0$ to $0$, use $u=z^\lambda$ and solve
+\[
+  \lambda(\lambda-1)+r\lambda+s=0.
+\]
+A logarithm occurs in the repeated-root case or in a resonant case where the
+second Euler solution collapses.  Apply
+\eqref{eq:scalar-fuchsian-infinity-a}--\eqref{eq:scalar-fuchsian-infinity-b3}
+to determine when infinity is regular.
+\end{proofidea}
+
+
+\begin{exercise}[Exceptional parameters of the hypergeometric equation]
+\label{ex:hypergeometric-regular-parameters}
+For
+\eqref{eq:hypergeometric-equation},
+determine the parameter values for which $z=0$ or $z=1$ is a regular point
+rather than a weakly singular point.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Divide the equation by $z(z-1)$ and inspect the principal parts of the
+coefficients $a(z)$ and $b(z)$ at $0$ and $1$.  A candidate singularity is
+removable exactly when all corresponding numerator factors cancel the pole.
+\end{proofidea}
+
+
+\begin{exercise}[A strongly singular equation]
+\label{ex:strongly-singular-total-derivative}
+Consider
+\[
+  z^2u''
+  +(3z+1)u'
+  +u
+  =
+  0.
+\]
+Classify the singularities at $0$ and $\infty$.  Use
+\[
+  z^2u''
+  +(3z+1)u'
+  +u
+  =
+  \bigl(z^2u'+(z+1)u\bigr)'
+\]
+to construct a fundamental system.
+
+Show that every solution may be written
+\[
+  u=h_1+h_2\log z,
+\]
+where $h_1$ and $h_2$ are single-valued and holomorphic in
+$\mathbb C\setminus\{0\}$ but have an essential singularity at $0$.
+
+Finally perform the change $\zeta=1/z$ and compare the resulting series
+construction with the direct integration.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+At $0$, the coefficient of $u'$ has a pole of order two, so the point is
+strongly singular.  At infinity use
+\cref{thm:second-order-infinity}.
+Integrating the displayed total derivative once reduces the problem to a
+first-order linear equation.  One homogeneous solution contains $e^{1/z}$;
+variation of constants produces the logarithmic second term.  Under
+$\zeta=1/z$, the essential factor becomes an ordinary exponential power
+series, which explains why the two approaches agree.
+\end{proofidea}
+
+
+\begin{exercise}[Legendre polynomials]
+\label{ex:legendre-polynomials}
+For $n\in\mathbb N_0$, show that the polynomial solution of
+\eqref{eq:legendre-equation}
+is, up to normalization,
+\[
+  P_n(z)
+  =
+  \frac1{2^n n!}
+  \frac{d^n}{dz^n}(z^2-1)^n.
+\]
+Compute $P_0,\ldots,P_4$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Expand $(z^2-1)^n$ by the binomial theorem and differentiate $n$ times.
+The resulting coefficient recursion agrees with the terminating Frobenius
+recursion for the Legendre equation.  Normalize by $P_n(1)=1$.
+\end{proofidea}
+
+
+\begin{exercise}[Higher-order regular singular equations]
+\label{ex:higher-order-complex-regular-singular}
+Consider
+\[
+  u^{(n)}
+  +
+  a_{n-1}(z)u^{(n-1)}
+  +\cdots+
+  a_1(z)u'
+  +
+  a_0(z)u
+  =
+  0.
+\]
+Set
+\[
+  w_1=u,
+  \qquad
+  w_2=zu',
+  \qquad
+  w_3=z^2u'',
+  \qquad
+  \ldots,
+  \qquad
+  w_n=z^{n-1}u^{(n-1)}.
+\]
+
+\begin{enumerate}
+  \item Show that $z=0$ is regular or weakly singular for the associated
+  first-order system if and only if
+  \[
+    z^{\,n-k}a_k(z)
+  \]
+  is holomorphic at $0$ for
+  $k=0,\ldots,n-1$.
+
+  \item Formulate the corresponding condition at an arbitrary finite point
+  $z_0$.
+
+  \item Using $\zeta=1/z$, formulate the analogous classification at
+  infinity.  Work out explicitly the coefficient conditions when $n=3$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate the weighted variables $w_j=z^{j-1}u^{(j-1)}$ and express the
+result as
+\[
+  w'=\frac1zB(z)w.
+\]
+The entries of $B(z)$ are holomorphic at $0$ precisely under the stated
+conditions.  Translate $z$ for a finite point and use $\zeta=1/z$ for
+infinity.
+\end{proofidea}

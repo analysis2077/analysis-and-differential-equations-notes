@@ -1,0 +1,7788 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch5.jpg},
+  student = {Himari},
+  quote = {Differentiability reveals the linear structure hidden at small scales.},
+  mission = {Develop differential calculus from local linear approximation to Taylor expansion, qualitative analysis, applications, and primitives.},
+  label = {CHAPTER}
+}
+
+\chapter{Differential Calculus}
+\label{ch:differential-calculus}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+He revealeth the deep and secret things.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Himari},
+  school = {Millennium},
+  role = {Differential Structure Analyst},
+  focus = {Differentiability, differentials, differentiation rules, mean-value theorems, Taylor approximation, function analysis, elementary functions, and primitives},
+  advice = {Treat the differential as the principal linear part of an increment; the derivative is its coefficient, not a substitute for the linear map itself.},
+  duty = {Trace how local linear approximation develops into the main computational, qualitative, and modeling tools of one-variable differential calculus.},
+  image = {assets/character/Himari.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {DIFFERENTIAL ROUTE},
+  objective = {Build a rigorous differential calculus centered on linear approximation and use it to extract local, global, and asymptotic information from functions.},
+  prerequisites = {Limits and asymptotic notation, continuity, elementary functions, compactness principles on intervals, and the basic algebra of real functions.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Define differentiability through the principal linear part of an increment and interpret the derivative through velocity and tangency.}
+    \BACheckpoint{02}{Establish the algebraic, composite, inverse, implicit, and higher-order rules of differentiation.}
+    \BACheckpoint{03}{Develop the mean-value theorems and Taylor formula as the central finite-increment tools of differential calculus.}
+    \BACheckpoint{04}{Apply derivatives to monotonicity, extrema, convexity, limits, graph analysis, and the structure of elementary functions.}
+    \BACheckpoint{05}{Connect differential calculus with natural-science models and conclude with the inverse problem of finding primitives.}
+  },
+  output = {A compact but rigorous framework in which local linearization governs differentiation, approximation, qualitative analysis, and elementary applications.}
+}
+
+\section{Differentiable Functions}
+\label{sec:differentiable-functions}
+
+\subsection{Statement of the Problem and Introductory Considerations}
+
+Differential calculus begins with a problem of motion.  Suppose that the position
+of a point mass in the plane is described by its radius vector
+\[
+  \mathbf r(t)=\bigl(x(t),y(t)\bigr).
+\]
+To formulate Newton's equation
+\[
+  m\mathbf a=\mathbf F
+\]
+in terms of the functions $x(t)$ and $y(t)$, one must first give a precise meaning
+to instantaneous velocity and acceleration.
+
+The simplest motion against which a general motion can be compared is uniform
+rectilinear motion.  If the velocity is the constant vector $\mathbf v$, then
+\[
+  \mathbf r(t)-\mathbf r(t_0)
+  =
+  \mathbf v(t-t_0).
+\]
+For a general sufficiently regular motion, the guiding idea is that over a very
+short time interval the motion should differ from an appropriate uniform motion
+only by a term of smaller order.  Thus one seeks a vector $\mathbf v(t_0)$ such
+that
+\[
+  \mathbf r(t)-\mathbf r(t_0)
+  =
+  \mathbf v(t_0)(t-t_0)+o(t-t_0),
+  \qquad t\to t_0.
+\]
+Dividing by $t-t_0$ gives
+\[
+  \mathbf v(t_0)
+  =
+  \lim_{t\to t_0}
+  \frac{\mathbf r(t)-\mathbf r(t_0)}{t-t_0}.
+\]
+In coordinates this means
+\[
+  \mathbf v(t_0)
+  =
+  \left(
+    \lim_{t\to t_0}
+    \frac{x(t)-x(t_0)}{t-t_0},
+    \lim_{t\to t_0}
+    \frac{y(t)-y(t_0)}{t-t_0}
+  \right).
+\]
+
+\begin{observation}[The linear standard]
+The essential idea is not the difference quotient by itself.  It is the existence
+of a linear model
+\[
+  \mathbf r(t_0+h)-\mathbf r(t_0)
+  =
+  \mathbf v(t_0)h+o(h).
+\]
+The limit formula merely recovers the coefficient of this linear approximation.
+This point of view will remain the organizing principle of differential calculus.
+\end{observation}
+
+If $\mathbf v(t_0)\neq\mathbf 0$, the corresponding uniform motion
+\[
+  \mathbf r=\mathbf r(t_0)+\mathbf v(t_0)s
+\]
+traces a straight line.  This line is naturally interpreted as the tangent to the
+trajectory at $\mathbf r(t_0)$.  Thus the physical problem of instantaneous
+velocity and the geometric problem of tangency lead to the same analytic notion.
+
+For example, in the Newtonian two-body problem, if the origin is placed at the
+attracting mass $M$, then
+\[
+  \ddot{\mathbf r}(t)
+  =
+  -GM\,\frac{\mathbf r(t)}{|\mathbf r(t)|^3},
+\]
+or, in coordinates,
+\[
+  \begin{cases}
+    \displaystyle
+    \ddot x(t)
+    =
+    -GM\frac{x(t)}
+    {\bigl(x^2(t)+y^2(t)\bigr)^{3/2}},
+    \\[1.1ex]
+    \displaystyle
+    \ddot y(t)
+    =
+    -GM\frac{y(t)}
+    {\bigl(x^2(t)+y^2(t)\bigr)^{3/2}}.
+  \end{cases}
+\]
+Thus the original mechanical problem becomes a system of differential equations.
+Our immediate task, however, is simpler: to understand the corresponding
+one-dimensional operation for real-valued functions.
+
+
+\subsection{Functions Differentiable at a Point}
+
+Let $E\subseteq\mathbb R$, let $x\in E$ be a limit point of $E$, and let
+$f:E\to\mathbb R$.
+
+For an admissible increment $h$, meaning $x+h\in E$, write
+\[
+  \Delta x(h):=(x+h)-x=h,
+  \qquad
+  \Delta f(x;h):=f(x+h)-f(x).
+\]
+
+\begin{definition}[Differentiability at a point]
+\label{def:differentiability-one-variable}
+The function $f$ is \emph{differentiable at $x$} if there exists a number
+$A(x)\in\mathbb R$ such that
+\[
+  f(x+h)-f(x)
+  =
+  A(x)h+o(h),
+  \qquad h\to0,\quad x+h\in E.
+\]
+Equivalently,
+\[
+  \Delta f(x;h)=A(x)h+o(h).
+\]
+\end{definition}
+
+Thus differentiability means that, as a function of the displacement $h$, the
+increment of $f$ has a principal part that is linear in $h$.
+
+\begin{definition}[Differential]
+\label{def:differential-one-variable}
+If $f$ is differentiable at $x$, the linear mapping
+\[
+  df(x):\mathbb R\to\mathbb R,
+  \qquad
+  df(x)(h):=A(x)h,
+\]
+is called the \emph{differential of $f$ at $x$}.
+\end{definition}
+
+Consequently,
+\[
+  \Delta f(x;h)-df(x)(h)=o(h).
+\]
+The differential is therefore the principal linear part of the increment.
+
+\begin{proposition}[Derivative and differential]
+\label{prop:derivative-differential}
+A function $f:E\to\mathbb R$ is differentiable at a limit point $x\in E$ if and
+only if the finite limit
+\[
+  f'(x)
+  :=
+  \lim_{\substack{h\to0\\x+h\in E}}
+  \frac{f(x+h)-f(x)}{h}
+\]
+exists.  In that case
+\[
+  df(x)(h)=f'(x)h.
+\]
+\end{proposition}
+
+\begin{proof}
+If
+\[
+  f(x+h)-f(x)=A(x)h+o(h),
+\]
+then
+\[
+  \frac{f(x+h)-f(x)}{h}
+  =
+  A(x)+\frac{o(h)}{h}
+  \longrightarrow A(x).
+\]
+Hence $f'(x)=A(x)$.
+
+Conversely, if the difference quotient tends to $f'(x)$, write
+\[
+  \frac{f(x+h)-f(x)}{h}
+  =
+  f'(x)+\alpha(h),
+  \qquad
+  \alpha(h)\to0.
+\]
+Multiplication by $h$ gives
+\[
+  f(x+h)-f(x)
+  =
+  f'(x)h+\alpha(h)h
+  =
+  f'(x)h+o(h).
+\]
+\end{proof}
+
+In particular,
+\[
+  \boxed{\;
+    \Delta f(x;h)
+    =
+    df(x)(h)+o(h)
+    =
+    f'(x)h+o(h).
+  \;}
+\]
+
+For the identity function $I(x)=x$,
+\[
+  dI(x)(h)=h.
+\]
+Writing this differential as $dx$, we obtain
+\[
+  df(x)=f'(x)\,dx.
+\]
+This identity is an equality of linear functions of the increment $h$.  It
+explains Leibniz's notation
+\[
+  f'(x)=\frac{df}{dx},
+\]
+while in mechanics derivatives with respect to time are often denoted by
+$\dot f(t)$.
+
+\begin{proposition}[Differentiability implies continuity]
+\label{prop:differentiability-implies-continuity}
+If $f$ is differentiable at $x$, then $f$ is continuous at $x$.
+\end{proposition}
+
+\begin{proof}
+From differentiability,
+\[
+  f(x+h)-f(x)=f'(x)h+o(h).
+\]
+The right-hand side tends to $0$ as $h\to0$, hence
+$f(x+h)\to f(x)$.
+\end{proof}
+
+The converse is false; a basic counterexample will appear below.
+
+
+\subsection{The Tangent Line and Linear Approximation}
+
+Suppose first that we seek a constant $c_0$ satisfying
+\[
+  f(x)=c_0+o(1),
+  \qquad x\to x_0.
+\]
+If $f$ is continuous at $x_0$, necessarily $c_0=f(x_0)$.
+
+The next approximation problem is to determine an affine function
+\[
+  \varphi(x)=c_0+c_1(x-x_0)
+\]
+such that
+\[
+  f(x)
+  =
+  c_0+c_1(x-x_0)+o(x-x_0).
+\]
+
+\begin{proposition}[Best affine approximation]
+\label{prop:best-affine-approximation}
+Let $f$ be continuous at the limit point $x_0$.  An approximation
+\[
+  f(x)
+  =
+  c_0+c_1(x-x_0)+o(x-x_0)
+\]
+exists if and only if $f$ is differentiable at $x_0$.  When it exists, it is
+unique and
+\[
+  c_0=f(x_0),
+  \qquad
+  c_1=f'(x_0).
+\]
+Hence
+\[
+  f(x)
+  =
+  f(x_0)+f'(x_0)(x-x_0)+o(x-x_0).
+\]
+\end{proposition}
+
+\begin{proof}
+Passing to the limit gives $c_0=f(x_0)$.  After subtracting this constant term
+and dividing by $x-x_0$,
+\[
+  c_1
+  =
+  \lim_{x\to x_0}
+  \frac{f(x)-f(x_0)}{x-x_0}
+  =
+  f'(x_0).
+\]
+The converse is precisely the definition of differentiability.
+\end{proof}
+
+\begin{definition}[Tangent line]
+\label{def:tangent-line}
+If $f$ is differentiable at $x_0$, the line
+\[
+  \boxed{\;
+    y-f(x_0)
+    =
+    f'(x_0)(x-x_0)
+  \;}
+\]
+is called the \emph{tangent line} to the graph of $f$ at
+$\bigl(x_0,f(x_0)\bigr)$.
+\end{definition}
+
+The tangent is therefore not characterized by the number of points that it shares
+with the graph.  Its defining property is that it gives the best affine
+approximation at the point.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \draw[->] (0,0) -- (6.2,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.5) node[above] {$y$};
+
+  \draw[thick]
+    plot[smooth] coordinates{
+      (0.7,0.55)
+      (1.3,0.80)
+      (2.0,1.25)
+      (2.8,1.78)
+      (3.7,2.55)
+      (4.8,3.65)
+      (5.6,4.15)
+    };
+
+  \draw (0.7,0.34) -- (5.5,3.70);
+  \draw[dashed] (1.0,{1.25-2.4/2.8}) -- (5.4,{3.65+0.6*2.4/2.8});
+
+  \fill (2,1.25) circle (1.8pt)
+    node[above left] {$P_0$};
+  \fill (4.8,3.65) circle (1.8pt)
+    node[above left] {$P$};
+
+  \draw[dotted] (2,0) -- (2,1.25);
+  \draw[dotted] (4.8,0) -- (4.8,0.32) (4.8,1.0) -- (4.8,3.65);
+  \draw[dotted] (0,1.25) -- (6.15,1.25);
+  \draw[dotted] (0,3.65) -- (5.15,3.65);
+  \draw[dotted] (4.8,3.21) -- (6.15,3.21);
+
+  \draw[<->] (2,-0.28) -- (4.8,-0.28)
+    node[midway,below] {$h=\Delta x$};
+
+  \draw[<->] (5.15,1.25) -- (5.15,3.65)
+    node[midway,right] {$\Delta f$};
+
+  \draw[<->] (6.15,1.25) -- (6.15,3.21)
+    node[midway,right] {$df(x_0)(h)$};
+
+  \node at (5.65,4.17) [right] {$y=f(x)$};
+  \node at (5.85,0.66)
+    {$y-f(x_0)=f'(x_0)(x-x_0)$};
+  \node (secant) at (2.2,3.04) {secant};
+  \draw[thin,->] (secant.south east) -- (3.05,2.15);
+\end{tikzpicture}
+\end{center}
+
+The figure also displays the distinction between
+\[
+  \Delta f(x_0;h)
+  \qquad\text{and}\qquad
+  df(x_0)(h).
+\]
+Their difference is $o(h)$.
+
+\begin{definition}[Contact of order $n$]
+\label{def:contact-order}
+Let $f,g:E\to\mathbb R$ be continuous at $x_0$.  They are said to have
+\emph{contact of order at least $n$} at $x_0$ if
+\[
+  f(x)-g(x)
+  =
+  o\bigl((x-x_0)^n\bigr),
+  \qquad x\to x_0.
+\]
+For $n=1$, the two functions are said to be tangent at $x_0$.
+\end{definition}
+
+Thus the affine function
+\[
+  x\longmapsto
+  f(x_0)+f'(x_0)(x-x_0)
+\]
+has first-order contact with $f$.  More generally, the search for polynomials
+\[
+  P_n(x)
+  =
+  c_0+c_1(x-x_0)+\cdots+c_n(x-x_0)^n
+\]
+having increasingly high-order contact with $f$ anticipates Taylor's formula.
+
+
+\subsection{The Role of the Coordinate System}
+
+There is another intuitive description of the tangent.  Join
+$P_0=(x_0,f(x_0))$ to a nearby point $P$ of the graph.  If the corresponding
+secant lines approach a limiting line as $P\to P_0$, that limiting line should be
+the tangent.
+
+This description is geometric, whereas \cref{def:tangent-line} was obtained from
+coordinates.  It therefore raises a natural question: does a change of coordinates
+alter the velocity vector or the tangent line obtained from differentiation?
+
+\begin{observation}[Coordinate invariance]
+A geometric object may have different coordinate representations without becoming
+a different object.  The derivative used above is introduced through coordinates,
+but the velocity vector and tangent line it describes should be independent of an
+admissible change of coordinates.  This invariance will be verified explicitly when
+the differentiation rules are available.
+\end{observation}
+
+
+\subsection{Some Examples}
+
+\begin{example}[The derivatives of sine and cosine]
+\label{ex:derivatives-sine-cosine}
+Using
+\[
+  \sin(x+h)-\sin x
+  =
+  2\sin\frac h2\cos\left(x+\frac h2\right),
+\]
+together with $\sin u/u\to1$, we obtain
+\[
+  \begin{aligned}
+  \frac{\sin(x+h)-\sin x}{h}
+  &=
+  \cos\left(x+\frac h2\right)
+  \frac{\sin(h/2)}{h/2}
+  \longrightarrow \cos x.
+  \end{aligned}
+\]
+Hence
+\[
+  \boxed{(\sin x)'=\cos x.}
+\]
+
+Similarly,
+\[
+  \cos(x+h)-\cos x
+  =
+  -2\sin\frac h2\sin\left(x+\frac h2\right),
+\]
+and therefore
+\[
+  \boxed{(\cos x)'=-\sin x.}
+\]
+\end{example}
+
+\begin{example}[Uniform circular motion]
+\label{ex:uniform-circular-motion}
+Let
+\[
+  \mathbf r(t)
+  =
+  \bigl(r\cos\omega t,r\sin\omega t\bigr).
+\]
+The same difference-quotient computation as above gives
+\[
+  \mathbf v(t)
+  =
+  \dot{\mathbf r}(t)
+  =
+  \bigl(-r\omega\sin\omega t,
+         r\omega\cos\omega t\bigr).
+\]
+Hence
+\[
+  \langle \mathbf v(t),\mathbf r(t)\rangle=0,
+\]
+so the velocity is tangent to the circle.
+
+Differentiating once more,
+\[
+  \mathbf a(t)
+  =
+  \ddot{\mathbf r}(t)
+  =
+  -\omega^2\mathbf r(t).
+\]
+Thus the acceleration is directed toward the center and
+\[
+  |\mathbf v|=r\omega,
+  \qquad
+  |\mathbf a|
+  =
+  r\omega^2
+  =
+  \frac{|\mathbf v|^2}{r}.
+\]
+\end{example}
+
+\begin{example}[The optical property of a parabolic mirror]
+\label{ex:parabolic-mirror}
+Consider
+\[
+  y=\frac{x^2}{2p},
+  \qquad p>0.
+\]
+At
+\[
+  P_0=(x_0,y_0),
+  \qquad
+  y_0=\frac{x_0^2}{2p},
+\]
+a direct difference-quotient calculation gives
+\[
+  f'(x_0)=\frac{x_0}{p}.
+\]
+Hence the tangent is
+\[
+  y-y_0=\frac{x_0}{p}(x-x_0),
+\]
+with normal vector
+\[
+  \mathbf n=
+  \left(-\frac{x_0}{p},1\right).
+\]
+
+The focus of the parabola is
+\[
+  F=\left(0,\frac p2\right).
+\]
+If
+\[
+  \mathbf e_y=(0,1),
+  \qquad
+  \mathbf e_F=
+  \left(-x_0,\frac p2-y_0\right),
+\]
+then a direct calculation gives
+\[
+  \frac{\langle\mathbf e_y,\mathbf n\rangle}
+       {|\mathbf e_y|\,|\mathbf n|}
+  =
+  \frac{\langle\mathbf e_F,\mathbf n\rangle}
+       {|\mathbf e_F|\,|\mathbf n|}.
+\]
+Thus the normal bisects the angle between the axial direction and the direction
+toward the focus.  Consequently rays parallel to the axis are reflected through
+the focus, and rays emitted from the focus are reflected parallel to the axis.
+\end{example}
+
+\begin{example}[A tangent may meet the graph infinitely many times]
+\label{ex:oscillatory-tangent}
+Define
+\[
+  f(x)=
+  \begin{cases}
+    x^2\sin(1/x), & x\neq0,\\
+    0, & x=0.
+  \end{cases}
+\]
+Then
+\[
+  f'(0)
+  =
+  \lim_{x\to0}x\sin\frac1x
+  =
+  0.
+\]
+Hence the tangent at the origin is
+\[
+  y=0.
+\]
+Nevertheless,
+\[
+  f\left(\frac1{k\pi}\right)=0
+  \qquad(k\in\mathbb Z\setminus\{0\}),
+\]
+so the tangent intersects the graph infinitely many times in every neighborhood
+of the origin.  Tangency is a statement about local approximation, not about the
+number of intersection points.
+\end{example}
+
+\begin{example}[Continuity does not imply differentiability]
+\label{ex:absolute-value-not-differentiable}
+For
+\[
+  f(x)=|x|,
+\]
+the function is continuous at $0$, but
+\[
+  \lim_{x\to0^-}\frac{|x|}{x}=-1,
+  \qquad
+  \lim_{x\to0^+}\frac{|x|}{x}=1.
+\]
+Thus $f'(0)$ does not exist.
+\end{example}
+
+\begin{example}[Exponential and logarithmic functions]
+\label{ex:exp-log-derivatives}
+Recall the asymptotic relations established earlier:
+\[
+  e^h-1=h+o(h),
+  \qquad
+  \ln(1+h)=h+o(h).
+\]
+Then
+\[
+  e^{x+h}-e^x
+  =
+  e^x(e^h-1)
+  =
+  e^x h+o(h),
+\]
+and therefore
+\[
+  \boxed{(e^x)'=e^x.}
+\]
+
+Likewise, for $x\neq0$ and sufficiently small $h$,
+\[
+  \ln|x+h|-\ln|x|
+  =
+  \ln\left(1+\frac hx\right)
+  =
+  \frac hx+o(h),
+\]
+so
+\[
+  \boxed{\frac{d}{dx}\ln|x|=\frac1x.}
+\]
+
+More generally, for $a>0$,
+\[
+  (a^x)'=a^x\ln a,
+\]
+and, for $a>0$, $a\neq1$,
+\[
+  \frac{d}{dx}\log_a|x|
+  =
+  \frac{1}{x\ln a}.
+\]
+\end{example}
+
+\begin{example}[Linear approximation in computation]
+\label{ex:differential-approximation}
+The relation
+\[
+  f(x_0+h)
+  =
+  f(x_0)+f'(x_0)h+o(h)
+\]
+provides a first-order approximation when $h$ is small.  For example,
+\[
+  \sin\left(\frac{\pi}{6}+\alpha\right)
+  =
+  \frac12+\frac{\sqrt3}{2}\alpha+o(\alpha),
+\]
+and
+\[
+  \cos\left(\frac{\pi}{4}+\alpha\right)
+  =
+  \frac{\sqrt2}{2}
+  -
+  \frac{\sqrt2}{2}\alpha
+  +o(\alpha).
+\]
+If the increment $\alpha$ is measured in degrees, it corresponds to
+$\pi\alpha/180$ radians, and therefore
+\[
+  \sin(30^\circ+\alpha^\circ)
+  =
+  \frac12+\frac{\pi\sqrt3}{360}\alpha+o(\alpha),
+\]
+\[
+  \cos(45^\circ+\alpha^\circ)
+  =
+  \frac{\sqrt2}{2}
+  -
+  \frac{\pi\sqrt2}{360}\alpha
+  +o(\alpha).
+\]
+\end{example}
+
+\begin{example}[Tangent to an ellipse]
+\label{ex:tangent-ellipse}
+Let
+\[
+  \frac{x^2}{a^2}+\frac{y^2}{b^2}=1,
+  \qquad a>b>0,
+\]
+and suppose that near $(x_0,y_0)$, with $y_0\neq0$, the ellipse is represented by
+$y=f(x)$.  From
+\[
+  \frac{x^2-x_0^2}{a^2}
+  +
+  \frac{f(x)^2-y_0^2}{b^2}
+  =0
+\]
+we obtain, after division by $x-x_0$ and passage to the limit,
+\[
+  \frac{2x_0}{a^2}
+  +
+  \frac{2y_0}{b^2}f'(x_0)=0.
+\]
+Hence
+\[
+  f'(x_0)
+  =
+  -\frac{b^2x_0}{a^2y_0},
+\]
+and the tangent equation reduces to
+\[
+  \boxed{\;
+    \frac{xx_0}{a^2}
+    +
+    \frac{yy_0}{b^2}
+    =
+    1.
+  \;}
+\]
+At the vertices $(\pm a,0)$ the same equation gives the corresponding vertical
+tangent.  The classical reflection property of an ellipse follows from this
+tangent formula: a ray emitted from one focus is reflected toward the other.
+\end{example}
+
+
+\subsection{Selected Problems}
+
+\begin{problem}[The surface of a rotating liquid]
+\label{prob:rotating-liquid}
+A vessel containing liquid rotates with constant angular velocity $\omega$ about
+a vertical axis.  In a vertical plane through the axis, let the free surface be
+described by
+\[
+  y=f(x),
+\]
+where $x$ denotes the horizontal distance from the axis of rotation.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+    f'(x)=\frac{\omega^2}{g}x,
+  \]
+  where $g$ is the acceleration due to gravity.
+
+  \item Determine the shape of the free surface.
+
+  \item Describe what changes if the axis of rotation is displaced horizontally.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+In the frame rotating with the vessel, a fluid particle on the free surface is
+subject to the effective acceleration
+\[
+  \mathbf a_{\mathrm{eff}}
+  =
+  (\omega^2x,-g).
+\]
+Since the pressure is constant along the free surface, its tangent
+\[
+  \mathbf T=(1,f'(x))
+\]
+is orthogonal to the pressure gradient, which is parallel to
+$\mathbf a_{\mathrm{eff}}$.  Hence
+\[
+  0
+  =
+  \langle\mathbf a_{\mathrm{eff}},\mathbf T\rangle
+  =
+  \omega^2x-gf'(x),
+\]
+and therefore
+\[
+  f'(x)=\frac{\omega^2}{g}x.
+\]
+
+The quadratic function
+\[
+  f(x)
+  =
+  \frac{\omega^2}{2g}x^2+C
+\]
+has precisely this derivative.  Thus every vertical section of the free surface
+through the rotation axis is a parabola; in three dimensions the free surface is
+a paraboloid of revolution.
+
+If the rotation axis is $x=a$ rather than $x=0$, then
+\[
+  f'(x)
+  =
+  \frac{\omega^2}{g}(x-a),
+\]
+and hence
+\[
+  f(x)
+  =
+  \frac{\omega^2}{2g}(x-a)^2+C.
+\]
+The geometric form is unchanged; only the horizontal location of its axis is
+shifted.
+\end{solution}
+
+
+\begin{problem}[A continuous nowhere differentiable function]
+\label{prob:van-der-waerden}
+Define on $[0,1]$
+\[
+  \varphi_0(x)
+  =
+  \begin{cases}
+    x, & 0\le x\le\frac12,\\[1mm]
+    1-x, & \frac12\le x\le1,
+  \end{cases}
+\]
+and extend $\varphi_0$ periodically to $\mathbb R$ with period $1$.  For
+$n\ge1$, set
+\[
+  \varphi_n(x)
+  =
+  \frac1{4^n}\varphi_0(4^n x),
+\]
+and define
+\[
+  f(x)
+  =
+  \sum_{n=1}^{\infty}\varphi_n(x).
+\]
+Prove that $f$ is continuous on $\mathbb R$ but differentiable at no point.
+\end{problem}
+
+\begin{solution}
+Since
+\[
+  0\le\varphi_0(x)\le\frac12,
+\]
+we have
+\[
+  |\varphi_n(x)|
+  \le
+  \frac{1}{2\cdot4^n}.
+\]
+Thus
+\[
+  \sum_{n=1}^{\infty}\varphi_n
+\]
+converges uniformly by the Weierstrass test.  Every $\varphi_n$ is continuous,
+so $f$ is continuous on $\mathbb R$.
+
+It remains to exclude differentiability.  The breakpoints of $\varphi_n$ are
+\[
+  \frac{k}{2\cdot4^n},
+  \qquad k\in\mathbb Z,
+\]
+and between consecutive breakpoints $\varphi_n$ is affine with slope either
+$+1$ or $-1$.
+
+Fix $x\in\mathbb R$.  For each $m$ choose a nested interval
+\[
+  I_m=[a_m,b_m],
+  \qquad
+  x\in I_m,
+  \qquad
+  b_m-a_m=\frac{1}{2\cdot4^m},
+\]
+whose endpoints belong to the grid
+\[
+  \frac{1}{2\cdot4^m}\mathbb Z.
+\]
+If $x$ itself is a grid point, choose the intervals consistently on one side.
+Then $a_m,b_m\to x$.
+
+For every $n\le m$, the function $\varphi_n$ is affine on $I_m$.  Denote its
+slope there by
+\[
+  \varepsilon_n\in\{-1,1\}.
+\]
+Because the intervals are nested, $\varepsilon_n$ is independent of $m$ once
+$m\ge n$.
+
+For $n>m$, the length of $I_m$ is an integral multiple of the period $4^{-n}$:
+\[
+  \frac{1}{2\cdot4^m}
+  =
+  2\cdot4^{\,n-m-1}\,4^{-n}.
+\]
+Consequently
+\[
+  \varphi_n(b_m)=\varphi_n(a_m).
+\]
+Hence the secant slope of the full function $f$ over $I_m$ is
+\[
+  \frac{f(b_m)-f(a_m)}{b_m-a_m}
+  =
+  \sum_{n=1}^{m}\varepsilon_n
+  =:S_m.
+\]
+
+If $f$ were differentiable at $x$, every such sequence of shrinking secant
+slopes would converge to $f'(x)$.  Thus $(S_m)$ would converge.  But
+\[
+  S_{m+1}-S_m
+  =
+  \varepsilon_{m+1}
+  \in\{-1,1\},
+\]
+so $(S_m)$ cannot converge.
+
+Therefore $f$ has no derivative at $x$.  Since $x$ was arbitrary, $f$ is
+continuous everywhere and differentiable nowhere.
+\end{solution}
+
+\section{The Basic Rules of Differentiation}
+\label{sec:basic-rules-differentiation}
+
+The construction of the differential of a function, or equivalently the
+computation of its derivative, is called \emph{differentiation}.  We now
+develop the rules that make this operation effective.
+
+
+\subsection{Differentiation and the Arithmetic Operations}
+
+\begin{theorem}[Arithmetic rules for differentiation]
+\label{thm:arithmetic-differentiation}
+Let $f,g:E\to\mathbb R$ be differentiable at $x\in E$.  Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f+g$ is differentiable at $x$, and
+  \[
+    (f+g)'(x)=f'(x)+g'(x);
+  \]
+
+  \item $fg$ is differentiable at $x$, and
+  \[
+    (fg)'(x)=f'(x)g(x)+f(x)g'(x);
+  \]
+
+  \item if $g(x)\neq0$, then $f/g$ is differentiable at $x$, and
+  \[
+    \left(\frac fg\right)'(x)
+    =
+    \frac{f'(x)g(x)-f(x)g'(x)}{g^2(x)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  f(x+h)=f(x)+f'(x)h+o(h),
+  \qquad
+  g(x+h)=g(x)+g'(x)h+o(h).
+\]
+Then
+\[
+  (f+g)(x+h)-(f+g)(x)
+  =
+  \bigl(f'(x)+g'(x)\bigr)h+o(h),
+\]
+which proves~(a).
+
+For the product,
+\[
+\begin{aligned}
+  f(x+h)g(x+h)-f(x)g(x)
+  &=
+  \bigl(f'(x)g(x)+f(x)g'(x)\bigr)h+o(h),
+\end{aligned}
+\]
+since all products containing at least two factors of order $O(h)$ are $o(h)$.
+
+Finally, differentiability implies continuity.  Hence if $g(x)\neq0$, then
+$g(x+h)\neq0$ for all sufficiently small $h$, and
+\[
+  \frac{1}{g(x)g(x+h)}
+  =
+  \frac{1}{g^2(x)}+o(1).
+\]
+Therefore
+\[
+\begin{aligned}
+  \frac{f(x+h)}{g(x+h)}-\frac{f(x)}{g(x)}
+  &=
+  \frac{f(x+h)g(x)-f(x)g(x+h)}
+       {g(x)g(x+h)}
+  \\
+  &=
+  \frac{f'(x)g(x)-f(x)g'(x)}
+       {g^2(x)}h+o(h).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{corollary}[Linearity]
+\label{cor:derivative-linearity}
+If $f_1,\dots,f_n$ are differentiable at $x$ and
+$c_1,\dots,c_n\in\mathbb R$, then
+\[
+  \left(\sum_{k=1}^{n}c_kf_k\right)'(x)
+  =
+  \sum_{k=1}^{n}c_kf_k'(x).
+\]
+\end{corollary}
+
+\begin{corollary}[Finite products]
+\label{cor:finite-product-rule}
+If $f_1,\dots,f_n$ are differentiable at $x$, then
+\[
+  (f_1\cdots f_n)'(x)
+  =
+  \sum_{k=1}^{n}
+  f_1(x)\cdots f_{k-1}(x)
+  f_k'(x)
+  f_{k+1}(x)\cdots f_n(x).
+\]
+\end{corollary}
+
+The same rules can be expressed directly in terms of differentials:
+\[
+  d(f+g)=df+dg,
+\]
+\[
+  d(fg)=g\,df+f\,dg,
+\]
+and, when $g\neq0$,
+\[
+  d\!\left(\frac fg\right)
+  =
+  \frac{g\,df-f\,dg}{g^2}.
+\]
+
+\begin{example}[Some immediate consequences]
+\label{ex:tan-cot-polynomial}
+Using
+\[
+  (\sin x)'=\cos x,
+  \qquad
+  (\cos x)'=-\sin x,
+\]
+we obtain
+\[
+  (\tan x)'
+  =
+  \frac{1}{\cos^2x},
+  \qquad
+  (\cot x)'
+  =
+  -\frac{1}{\sin^2x},
+\]
+on their respective domains.
+
+If
+\[
+  P(x)=c_0+c_1x+\cdots+c_nx^n,
+\]
+then
+\[
+  P'(x)
+  =
+  c_1+2c_2x+\cdots+nc_nx^{n-1}.
+\]
+\end{example}
+
+\begin{example}[Invariance of velocity under affine coordinates]
+\label{ex:velocity-affine-invariance}
+Suppose two affine coordinate systems in the plane are related by
+\[
+  \widetilde{\mathbf x}
+  =
+  A\mathbf x+\mathbf b,
+\]
+where $A$ is an invertible constant matrix.  If a motion is described by
+$\mathbf x=\mathbf x(t)$, then
+\[
+  \widetilde{\mathbf x}(t)
+  =
+  A\mathbf x(t)+\mathbf b.
+\]
+Differentiating,
+\[
+  \dot{\widetilde{\mathbf x}}(t)
+  =
+  A\dot{\mathbf x}(t).
+\]
+This is precisely the transformation law for the coordinates of a vector.
+Hence the two coordinate expressions represent the same geometric velocity
+vector.  The coordinate question raised in the preceding section is therefore
+resolved.
+\end{example}
+
+
+\subsection{Differentiation of a Composite Function}
+
+The most important structural rule of differentiation is the chain rule.
+
+\begin{theorem}[Chain rule]
+\label{thm:chain-rule-one-variable}
+Let
+\[
+  f:X\to Y\subseteq\mathbb R,
+  \qquad
+  g:Y\to\mathbb R.
+\]
+If $f$ is differentiable at $x\in X$ and $g$ is differentiable at
+$y=f(x)$, then $g\circ f$ is differentiable at $x$ and
+\[
+  d(g\circ f)(x)
+  =
+  dg(f(x))\circ df(x).
+\]
+Equivalently,
+\[
+  \boxed{\;
+  (g\circ f)'(x)
+  =
+  g'(f(x))f'(x).
+  \;}
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  t=f(x+h)-f(x).
+\]
+Differentiability of $f$ gives
+\[
+  t=f'(x)h+o(h)=O(h),
+  \qquad t\to0.
+\]
+Since $g$ is differentiable at $f(x)$,
+\[
+  g(f(x)+t)-g(f(x))
+  =
+  g'(f(x))t+o(t).
+\]
+Because $t=O(h)$, we have $o(t)=o(h)$.  Hence
+\[
+\begin{aligned}
+  (g\circ f)(x+h)-(g\circ f)(x)
+  &=
+  g'(f(x))
+  \bigl(f'(x)h+o(h)\bigr)+o(h)
+  \\
+  &=
+  g'(f(x))f'(x)h+o(h).
+\end{aligned}
+\]
+\end{proof}
+
+For a chain
+\[
+  y_1=f_1(x),\quad
+  y_2=f_2(y_1),\quad\dots,\quad
+  y_n=f_n(y_{n-1}),
+\]
+repeated application gives
+\[
+  (f_n\circ\cdots\circ f_1)'(x)
+  =
+  f_n'(y_{n-1})
+  f_{n-1}'(y_{n-2})
+  \cdots
+  f_1'(x).
+\]
+
+In Leibniz notation this becomes the suggestive formula
+\[
+  \frac{dz}{dx}
+  =
+  \frac{dz}{dy}\frac{dy}{dx}.
+\]
+This notation reflects the composition of differentials, but it should not be
+regarded as a proof obtained by formally cancelling $dy$.
+
+\begin{example}[Real powers]
+\label{ex:real-power-derivative}
+For $x>0$ and $\alpha\in\mathbb R$,
+\[
+  x^\alpha=e^{\alpha\ln x}.
+\]
+Hence the chain rule gives
+\[
+  \boxed{\;
+  (x^\alpha)'
+  =
+  \alpha x^{\alpha-1}.
+  \;}
+\]
+\end{example}
+
+\begin{example}[Logarithmic differentiation]
+\label{ex:logarithmic-derivative}
+If $f$ is differentiable and $f(x)\neq0$, then
+\[
+  \bigl(\ln|f(x)|\bigr)'
+  =
+  \frac{f'(x)}{f(x)}.
+\]
+The quantity
+\[
+  \frac{f'}{f}
+\]
+is called the \emph{logarithmic derivative} of $f$.
+
+Consequently, if $u(x)>0$ and both $u,v$ are differentiable, then
+\[
+  u(x)^{v(x)}
+  =
+  e^{v(x)\ln u(x)},
+\]
+and
+\[
+  \boxed{\;
+  \bigl(u^v\bigr)'
+  =
+  u^v
+  \left(
+    v'\ln u+v\frac{u'}{u}
+  \right).
+  \;}
+\]
+\end{example}
+
+\begin{observation}[Differentials and error propagation]
+If the argument $x$ is perturbed by a small amount $h$, then
+\[
+  f(x+h)-f(x)
+  =
+  f'(x)h+o(h).
+\]
+Thus the first-order absolute error is
+\[
+  |df(x)(h)|
+  =
+  |f'(x)h|.
+\]
+When $f(x)\neq0$, the first-order relative error is
+\[
+  \frac{|df(x)(h)|}{|f(x)|}
+  =
+  \left|\frac{f'(x)}{f(x)}\right||h|.
+\]
+Thus the logarithmic derivative measures the sensitivity of relative error.
+\end{observation}
+
+
+\subsection{Differentiation of an Inverse Function}
+
+\begin{theorem}[Derivative of an inverse function]
+\label{thm:inverse-function-derivative}
+Let
+\[
+  f:X\to Y,
+  \qquad
+  f^{-1}:Y\to X
+\]
+be mutually inverse mappings.  Suppose that $f$ is continuous at $x_0$,
+$f^{-1}$ is continuous at
+\[
+  y_0=f(x_0),
+\]
+and that $f$ is differentiable at $x_0$ with
+\[
+  f'(x_0)\neq0.
+\]
+Then $f^{-1}$ is differentiable at $y_0$ and
+\[
+  \boxed{\;
+  (f^{-1})'(y_0)
+  =
+  \frac{1}{f'(x_0)}.
+  \;}
+\]
+Equivalently,
+\[
+  df^{-1}(y_0)
+  =
+  \bigl(df(x_0)\bigr)^{-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $y=f(x)$.  Since $f$ and $f^{-1}$ are continuous at the corresponding
+points,
+\[
+  x\to x_0
+  \quad\Longleftrightarrow\quad
+  y\to y_0.
+\]
+For $x\neq x_0$,
+\[
+  \frac{f^{-1}(y)-f^{-1}(y_0)}{y-y_0}
+  =
+  \frac{x-x_0}{f(x)-f(x_0)}.
+\]
+Therefore
+\[
+  (f^{-1})'(y_0)
+  =
+  \lim_{x\to x_0}
+  \frac{1}
+  {\dfrac{f(x)-f(x_0)}{x-x_0}}
+  =
+  \frac{1}{f'(x_0)}.
+\]
+\end{proof}
+
+\begin{example}[Inverse trigonometric functions]
+\label{ex:inverse-trigonometric-derivatives}
+Applying \cref{thm:inverse-function-derivative} to the standard monotone
+branches of the trigonometric functions gives
+\[
+  (\arcsin x)'
+  =
+  \frac{1}{\sqrt{1-x^2}},
+  \qquad |x|<1,
+\]
+\[
+  (\arccos x)'
+  =
+  -\frac{1}{\sqrt{1-x^2}},
+  \qquad |x|<1,
+\]
+and
+\[
+  (\arctan x)'
+  =
+  \frac{1}{1+x^2},
+  \qquad
+  (\operatorname{arccot}x)'
+  =
+  -\frac{1}{1+x^2}.
+\]
+\end{example}
+
+\begin{example}[Hyperbolic functions]
+\label{ex:hyperbolic-functions}
+Define
+\[
+  \sinh x=\frac{e^x-e^{-x}}{2},
+  \qquad
+  \cosh x=\frac{e^x+e^{-x}}{2}.
+\]
+Then
+\[
+  \cosh^2x-\sinh^2x=1,
+\]
+and
+\[
+  (\sinh x)'=\cosh x,
+  \qquad
+  (\cosh x)'=\sinh x.
+\]
+Furthermore,
+\[
+  \tanh x=\frac{\sinh x}{\cosh x},
+  \qquad
+  \coth x=\frac{\cosh x}{\sinh x},
+\]
+so that
+\[
+  (\tanh x)'=\frac{1}{\cosh^2x},
+  \qquad
+  (\coth x)'=-\frac{1}{\sinh^2x}.
+\]
+
+The inverse of $\sinh:\mathbb R\to\mathbb R$ is
+\[
+  \operatorname{arsinh}y
+  =
+  \ln\left(y+\sqrt{1+y^2}\right),
+\]
+and
+\[
+  (\operatorname{arsinh}y)'
+  =
+  \frac{1}{\sqrt{1+y^2}}.
+\]
+On the positive branch of $\cosh$,
+\[
+  \operatorname{arcosh}y
+  =
+  \ln\left(y+\sqrt{y^2-1}\right),
+  \qquad y\ge1,
+\]
+with
+\[
+  (\operatorname{arcosh}y)'
+  =
+  \frac{1}{\sqrt{y^2-1}},
+  \qquad y>1.
+\]
+Also,
+\[
+  \operatorname{artanh}y
+  =
+  \frac12\ln\frac{1+y}{1-y},
+  \qquad |y|<1,
+\]
+and
+\[
+  (\operatorname{artanh}y)'
+  =
+  \frac{1}{1-y^2}.
+\]
+\end{example}
+
+\begin{example}[Why continuity of the inverse matters]
+\label{ex:inverse-continuity-essential}
+The continuity assumption on $f^{-1}$ in
+\cref{thm:inverse-function-derivative} cannot simply be omitted.
+
+Let
+\[
+  X=
+  \{0\}
+  \cup
+  \left\{\frac1n:n\in\mathbb N\right\}
+  \cup
+  \{n:n\ge2\},
+\]
+and define an injective function $f:X\to\mathbb R$ by
+\[
+  f(0)=0,
+  \qquad
+  f\left(\frac1n\right)=\frac1n,
+  \qquad
+  f(n)=\frac{1}{n+\frac12}.
+\]
+At $x_0=0$,
+\[
+  f'(0)
+  =
+  \lim_{\substack{x\to0\\x\in X}}
+  \frac{f(x)-f(0)}{x}
+  =
+  1.
+\]
+Thus $f$ is differentiable at $0$ with nonzero derivative.
+
+However,
+\[
+  f(n)=\frac{1}{n+\frac12}\longrightarrow0,
+\]
+while
+\[
+  f^{-1}\left(\frac{1}{n+\frac12}\right)=n
+\]
+does not tend to $0$.  Hence $f^{-1}$ is not continuous at $0$, and therefore
+cannot be differentiable there.
+\end{example}
+
+
+\subsection{A Table of Basic Derivatives}
+
+For reference, the derivatives obtained so far are collected below.
+
+\begin{center}
+\small
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+$f(x)$ & $f'(x)$ & restriction & $f(x)$ & $f'(x)$ & restriction \\ \hline
+$C$ & $0$ & --- & $\sinh x$ & $\cosh x$ & --- \\
+$x^\alpha$ & $\alpha x^{\alpha-1}$ & $x>0$, $\alpha\in\mathbb R$ & $\cosh x$ & $\sinh x$ & --- \\
+\rule[-10pt]{0pt}{25pt}$a^x$ & $a^x\ln a$ & $a>0$ & $\tanh x$ & $\dfrac{1}{\cosh^2x}$ & --- \\
+\rule[-10pt]{0pt}{25pt}$\log_a|x|$ & $\dfrac{1}{x\ln a}$ & $x\neq0$ & $\coth x$ & $-\dfrac{1}{\sinh^2x}$ & $x\neq0$ \\
+\rule[-10pt]{0pt}{25pt}$\sin x$ & $\cos x$ & --- & $\operatorname{arsinh}x$ & $\dfrac{1}{\sqrt{1+x^2}}$ & --- \\
+\rule[-10pt]{0pt}{25pt}$\cos x$ & $-\sin x$ & --- & $\operatorname{arcosh}x$ & $\dfrac{1}{\sqrt{x^2-1}}$ & $x>1$ \\
+\rule[-10pt]{0pt}{25pt}$\tan x$ & $\dfrac{1}{\cos^2x}$ & $\cos x\neq0$ & $\operatorname{artanh}x$ & $\dfrac{1}{1-x^2}$ & $|x|<1$ \\
+\rule[-10pt]{0pt}{25pt}$\cot x$ & $-\dfrac{1}{\sin^2x}$ & $\sin x\neq0$ & & & \\
+\rule[-10pt]{0pt}{25pt}$\arcsin x$ & $\dfrac{1}{\sqrt{1-x^2}}$ & $|x|<1$ & & & \\
+\rule[-10pt]{0pt}{25pt}$\arccos x$ & $-\dfrac{1}{\sqrt{1-x^2}}$ & $|x|<1$ & & & \\
+\rule[-10pt]{0pt}{25pt}$\arctan x$ & $\dfrac{1}{1+x^2}$ & --- & & & \\ \hline
+\end{tabular}
+\end{center}
+
+
+\subsection{Differentiation of a Simple Implicit Function}
+
+Suppose
+\[
+  x=x(t),
+  \qquad
+  y=y(t)
+\]
+are differentiable near $t_0$, and assume that $x=x(t)$ possesses a continuous
+inverse $t=t(x)$ near
+\[
+  x_0=x(t_0).
+\]
+If
+\[
+  x'(t_0)\neq0,
+\]
+then $y(t)$ can locally be regarded as a function of $x$:
+\[
+  y=y(t(x)).
+\]
+
+\begin{proposition}[Derivative of a parametrically defined function]
+\label{prop:parametric-first-derivative}
+Under the assumptions above,
+\[
+  \boxed{\;
+  \frac{dy}{dx}\bigg|_{x=x_0}
+  =
+  \frac{y'(t_0)}{x'(t_0)}.
+  \;}
+\]
+\end{proposition}
+
+\begin{proof}
+By the chain rule and the inverse-function theorem,
+\[
+  \frac{dy}{dx}
+  =
+  \frac{dy}{dt}\frac{dt}{dx}
+  =
+  \frac{dy/dt}{dx/dt}.
+\]
+\end{proof}
+
+\begin{example}[Transformation of velocities]
+\label{ex:velocity-transformation}
+Consider two space--time coordinate systems connected by an invertible linear
+transformation
+\[
+  \widetilde x=\alpha x+\beta t,
+  \qquad
+  \widetilde t=\gamma x+\delta t.
+\]
+If a particle follows the trajectory $x=x(t)$, then
+\[
+  \widetilde x(t)
+  =
+  \alpha x(t)+\beta t,
+  \qquad
+  \widetilde t(t)
+  =
+  \gamma x(t)+\delta t.
+\]
+Hence, writing
+\[
+  V=\frac{dx}{dt},
+  \qquad
+  \widetilde V=\frac{d\widetilde x}{d\widetilde t},
+\]
+we obtain
+\[
+  \boxed{\;
+  \widetilde V
+  =
+  \frac{\alpha V+\beta}
+       {\gamma V+\delta}.
+  \;}
+\]
+
+For the Galilean transformation
+\[
+  \widetilde x=x+vt,
+  \qquad
+  \widetilde t=t,
+\]
+this becomes the classical law
+\[
+  \widetilde V=V+v.
+\]
+
+If instead the transformation preserves the quadratic form
+\[
+  x^2-c^2t^2,
+\]
+one obtains the Lorentz transformation
+\[
+  \widetilde x
+  =
+  \frac{x+vt}
+       {\sqrt{1-v^2/c^2}},
+  \qquad
+  \widetilde t
+  =
+  \frac{t+\dfrac{v}{c^2}x}
+       {\sqrt{1-v^2/c^2}},
+\]
+and therefore
+\[
+  \boxed{\;
+  \widetilde V
+  =
+  \frac{V+v}
+       {1+\dfrac{vV}{c^2}}.
+  \;}
+\]
+For velocities small compared with $c$, this reduces to the Galilean law.
+\end{example}
+
+
+\subsection{Higher-Order Derivatives}
+
+If $f$ is differentiable on a set $E$, its derivative $f'$ is itself a function.
+Whenever this new function is differentiable, one can differentiate again.
+
+\begin{definition}[Higher-order derivatives]
+\label{def:higher-order-derivatives}
+Set
+\[
+  f^{(0)}:=f.
+\]
+Inductively, if $f^{(n-1)}$ is differentiable at $x$, define
+\[
+  f^{(n)}(x)
+  :=
+  \bigl(f^{(n-1)}\bigr)'(x).
+\]
+The notation
+\[
+  \frac{d^nf}{dx^n}
+\]
+is also used.
+
+The class of functions whose derivatives through order $n$ are continuous on $E$ is denoted by $C^n(E)$, and
+\[
+C^\infty(E) := \bigcap_{n=0}^{\infty} C^n(E).
+\]
+\end{definition}
+
+Some useful formulas are
+\[
+  \frac{d^n}{dx^n}e^x=e^x,
+\]
+\[
+  \frac{d^n}{dx^n}\sin x
+  =
+  \sin\left(x+\frac{n\pi}{2}\right),
+\]
+\[
+  \frac{d^n}{dx^n}\cos x
+  =
+  \cos\left(x+\frac{n\pi}{2}\right),
+\]
+and, for $x>0$,
+\[
+  \frac{d^n}{dx^n}x^\alpha
+  =
+  \alpha(\alpha-1)\cdots(\alpha-n+1)x^{\alpha-n}.
+\]
+For $x\neq0$,
+\[
+  \frac{d^n}{dx^n}\ln|x|
+  =
+  (-1)^{n-1}(n-1)!x^{-n}.
+\]
+
+\begin{theorem}[Leibniz formula]
+\label{thm:leibniz-higher-product}
+If $u$ and $v$ possess derivatives through order $n$, then
+\[
+  \boxed{\;
+  (uv)^{(n)}
+  =
+  \sum_{k=0}^{n}
+  \binom{n}{k}
+  u^{(n-k)}v^{(k)}.
+  \;}
+\]
+\end{theorem}
+
+\begin{proof}
+For $n=1$ this is the ordinary product rule.  Suppose the formula holds for
+$n$.  Differentiating and grouping equal products gives
+\[
+\begin{aligned}
+  (uv)^{(n+1)}
+  &=
+  \sum_{k=0}^{n}
+  \binom nk
+  u^{(n-k+1)}v^{(k)}
+  +
+  \sum_{k=0}^{n}
+  \binom nk
+  u^{(n-k)}v^{(k+1)}
+  \\
+  &=
+  \sum_{k=0}^{n+1}
+  \binom{n+1}{k}
+  u^{(n+1-k)}v^{(k)},
+\end{aligned}
+\]
+where
+\[
+  \binom nk+\binom n{k-1}
+  =
+  \binom{n+1}{k}.
+\]
+The result follows by induction.
+\end{proof}
+
+\begin{observation}[Polynomial coefficients from derivatives]
+If
+\[
+  P_n(x)
+  =
+  c_0+c_1x+\cdots+c_nx^n,
+\]
+then
+\[
+  P_n^{(k)}(0)=k!c_k.
+\]
+Consequently,
+\[
+  P_n(x)
+  =
+  \sum_{k=0}^{n}
+  \frac{P_n^{(k)}(0)}{k!}x^k.
+\]
+More generally,
+\[
+  P_n(x)
+  =
+  \sum_{k=0}^{n}
+  \frac{P_n^{(k)}(x_0)}{k!}(x-x_0)^k.
+\]
+This formula anticipates the Taylor polynomial developed in the next section.
+\end{observation}
+
+\begin{example}[A smooth function flat at the origin]
+\label{ex:smooth-flat-function}
+Define
+\[
+  f(x)
+  =
+  \begin{cases}
+    e^{-1/x^2}, & x\neq0,\\
+    0, & x=0.
+  \end{cases}
+\]
+For every $N>0$,
+\[
+  e^{-1/x^2}=o(|x|^N),
+  \qquad x\to0.
+\]
+For $x\neq0$, repeated differentiation gives
+\[
+  f^{(n)}(x)
+  =
+  P_n\!\left(\frac1x\right)e^{-1/x^2},
+\]
+where $P_n$ is a polynomial.  The rapid decay above implies
+\[
+  \lim_{x\to0}f^{(n)}(x)=0
+\]
+for every $n$.  By induction,
+\[
+  f\in C^\infty(\mathbb R),
+  \qquad
+  f^{(n)}(0)=0
+  \quad
+  \text{for all }n\ge0.
+\]
+
+Thus a nonzero smooth function may have every derivative equal to zero at one
+point.  This distinction between smoothness and analyticity will become important
+later.
+\end{example}
+
+\begin{corollary}[A compactly supported smooth function]
+\label{cor:smooth-bump-function}
+The function
+\[
+  \eta(x)
+  =
+  \begin{cases}
+    \displaystyle
+    \exp\left(
+      -\frac{1}{(1+x)^2}
+      -\frac{1}{(1-x)^2}
+    \right),
+    & |x|<1,
+    \\[2ex]
+    0,
+    & |x|\ge1,
+  \end{cases}
+\]
+belongs to $C^\infty(\mathbb R)$.
+\end{corollary}
+
+\begin{proposition}[A useful characterization of differentiability]
+\label{prop:differentiability-factorization}
+A function $f$ is differentiable at $x_0$ if and only if there exists a function
+$\varphi$, continuous at $x_0$, such that
+\[
+  f(x)-f(x_0)
+  =
+  \varphi(x)(x-x_0).
+\]
+In that case
+\[
+  \varphi(x_0)=f'(x_0).
+\]
+\end{proposition}
+
+\begin{proof}
+If $f$ is differentiable at $x_0$, define
+\[
+  \varphi(x)
+  =
+  \begin{cases}
+    \displaystyle
+    \frac{f(x)-f(x_0)}{x-x_0},
+    & x\neq x_0,
+    \\[2ex]
+    f'(x_0),
+    & x=x_0.
+  \end{cases}
+\]
+The definition of the derivative says precisely that $\varphi$ is continuous at
+$x_0$.
+
+Conversely, if such a continuous $\varphi$ exists, then
+\[
+  \frac{f(x)-f(x_0)}{x-x_0}
+  =
+  \varphi(x)
+  \longrightarrow
+  \varphi(x_0),
+\]
+so $f'(x_0)$ exists.
+\end{proof}
+
+\begin{corollary}[Parity and differentiation]
+\label{cor:parity-derivative}
+Let $f$ be differentiable on a symmetric domain.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $f$ is even, then $f'$ is odd.
+  \item If $f$ is odd, then $f'$ is even.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Differentiate respectively
+\[
+  f(-x)=f(x),
+  \qquad
+  f(-x)=-f(x),
+\]
+and apply the chain rule.
+\end{proof}
+
+\begin{example}[Second derivative of a parametrically defined function]
+\label{ex:parametric-second-derivative}
+Let
+\[
+  x=x(t),
+  \qquad
+  y=y(t)
+\]
+be twice differentiable and suppose $x'(t)\neq0$.  Since
+\[
+  \frac{dy}{dx}
+  =
+  \frac{y'}{x'},
+\]
+another differentiation with respect to $x$ gives
+\[
+\begin{aligned}
+  \frac{d^2y}{dx^2}
+  &=
+  \frac{1}{x'}
+  \frac{d}{dt}
+  \left(\frac{y'}{x'}\right)
+  \\
+  &=
+  \boxed{\;
+  \frac{x'y''-x''y'}{(x')^3}.
+  \;}
+\end{aligned}
+\]
+\end{example}
+
+For a motion $x=x(t)$,
+\[
+  \dot x(t)=\frac{dx}{dt}
+\]
+is velocity and
+\[
+  \ddot x(t)=\frac{d^2x}{dt^2}
+\]
+is acceleration.  In particular, every affine motion
+\[
+  x(t)=\alpha t+\beta
+\]
+has zero acceleration.  The converse will follow from the mean-value theorem in
+the next section.
+
+
+\subsection{Selected Problem}
+
+\begin{problem}[Conservation of energy in the two-body problem]
+\label{prob:two-body-energy}
+Two particles of masses $m_1$ and $m_2$ move under their mutual Newtonian
+gravitation only.  Let
+\[
+  \mathbf r_1(t),\mathbf r_2(t)
+\]
+be their positions,
+\[
+  \mathbf v_i=\dot{\mathbf r}_i,
+\]
+and
+\[
+  r=|\mathbf r_1-\mathbf r_2|.
+\]
+Show that
+\[
+  E
+  =
+  \frac12m_1|\mathbf v_1|^2
+  +
+  \frac12m_2|\mathbf v_2|^2
+  -
+  \frac{Gm_1m_2}{r}
+\]
+is constant in time.  Interpret the two parts of $E$, and extend the formula to
+$n$ mutually gravitating particles.
+\end{problem}
+
+\begin{solution}
+Set
+\[
+  \mathbf R
+  :=
+  \mathbf r_1-\mathbf r_2,
+  \qquad
+  r=|\mathbf R|.
+\]
+Newton's law gives
+\[
+  m_1\dot{\mathbf v}_1
+  =
+  -Gm_1m_2\frac{\mathbf R}{r^3},
+\]
+\[
+  m_2\dot{\mathbf v}_2
+  =
+  Gm_1m_2\frac{\mathbf R}{r^3}.
+\]
+
+Let
+\[
+  K
+  :=
+  \frac12m_1|\mathbf v_1|^2
+  +
+  \frac12m_2|\mathbf v_2|^2.
+\]
+Then
+\[
+\begin{aligned}
+  \frac{dK}{dt}
+  &=
+  m_1\dot{\mathbf v}_1\cdot\mathbf v_1
+  +
+  m_2\dot{\mathbf v}_2\cdot\mathbf v_2
+  \\
+  &=
+  -Gm_1m_2
+  \frac{\mathbf R\cdot(\mathbf v_1-\mathbf v_2)}
+       {r^3}
+  \\
+  &=
+  -Gm_1m_2
+  \frac{\mathbf R\cdot\dot{\mathbf R}}
+       {r^3}.
+\end{aligned}
+\]
+
+On the other hand,
+\[
+  U
+  :=
+  -\frac{Gm_1m_2}{r},
+\]
+and since
+\[
+  \frac{dr}{dt}
+  =
+  \frac{\mathbf R\cdot\dot{\mathbf R}}{r},
+\]
+we obtain
+\[
+  \frac{dU}{dt}
+  =
+  Gm_1m_2
+  \frac{\mathbf R\cdot\dot{\mathbf R}}
+       {r^3}.
+\]
+Hence
+\[
+  \frac{d}{dt}(K+U)=0,
+\]
+so
+\[
+  E=K+U
+\]
+is constant.
+
+The quantity $K$ is the total kinetic energy and $U$ is the gravitational
+potential energy.
+
+For $n$ particles,
+\[
+  \boxed{\;
+  E
+  =
+  \sum_{i=1}^{n}
+  \frac12m_i|\mathbf v_i|^2
+  -
+  \sum_{1\le i<j\le n}
+  \frac{Gm_im_j}
+       {|\mathbf r_i-\mathbf r_j|}
+  \;}
+\]
+is conserved.  Indeed, differentiating the pairwise potential energies produces
+exactly the negatives of the corresponding pairwise contributions to the
+derivative of the kinetic energy.
+\end{solution}
+
+\section{The Basic Theorems of Differential Calculus}
+\label{sec:basic-theorems-differential-calculus}
+
+The rules of differentiation describe the local behavior of differentiable
+functions.  We now develop the fundamental results that connect derivatives with
+increments over finite intervals.  These theorems form the bridge from local
+differential information to the global study of functions.
+
+
+\subsection{Fermat's Lemma and Rolle's Theorem}
+
+\begin{definition}[Local extrema]
+\label{def:local-extrema}
+Let $f:E\to\mathbb R$ and $x_0\in E$.
+
+The point $x_0$ is called a \emph{local maximum} of $f$ if there exists a
+relative neighborhood $U_E(x_0)$ such that
+\[
+  f(x)\le f(x_0)
+  \qquad
+  \text{for all }x\in U_E(x_0).
+\]
+It is called a \emph{local minimum} if
+\[
+  f(x)\ge f(x_0)
+  \qquad
+  \text{for all }x\in U_E(x_0).
+\]
+A maximum or minimum is called \emph{strict} if the corresponding inequality is
+strict for $x\neq x_0$ sufficiently close to $x_0$.
+
+Local maxima and minima are collectively called \emph{local extrema}.
+\end{definition}
+
+An extremum $x_0\in E$ is called \emph{interior} if points of $E$ occur
+arbitrarily close to $x_0$ on both sides.  This condition is essential: an endpoint
+of an interval may be an extremum even when the derivative there is nonzero.
+
+\begin{lemma}[Fermat]
+\label{lem:fermat}
+Let $f:E\to\mathbb R$ be differentiable at an interior local extremum
+$x_0\in E$.  Then
+\[
+  \boxed{f'(x_0)=0.}
+\]
+\end{lemma}
+
+\begin{proof}
+By differentiability,
+\[
+  f(x_0+h)-f(x_0)
+  =
+  \bigl(f'(x_0)+\alpha(h)\bigr)h,
+  \qquad
+  \alpha(h)\to0.
+\]
+At a local maximum the left-hand side is nonpositive for all sufficiently small
+admissible $h$; at a local minimum it is nonnegative.
+
+If $f'(x_0)\neq0$, then for sufficiently small $h$ the factor
+$f'(x_0)+\alpha(h)$ has the fixed sign of $f'(x_0)$.  Since $x_0$ is an interior
+point, admissible increments $h$ occur with both signs, so the right-hand side
+changes sign.  This contradicts the extremum property.
+\end{proof}
+
+\begin{observation}
+Fermat's lemma gives only a \emph{necessary} condition for an interior extremum.
+The converse is false: for
+\[
+  f(x)=x^3
+\]
+we have $f'(0)=0$, although $0$ is not an extremum.
+
+Geometrically, Fermat's lemma says that the tangent at a differentiable interior
+extremum is horizontal.
+\end{observation}
+
+Combining Fermat's lemma with the extreme-value theorem for continuous functions
+on closed intervals gives the first mean-value principle.
+
+\begin{theorem}[Rolle's theorem]
+\label{thm:rolle}
+Let
+\[
+  f:[a,b]\to\mathbb R
+\]
+be continuous on $[a,b]$ and differentiable on $(a,b)$.  If
+\[
+  f(a)=f(b),
+\]
+then there exists $\xi\in(a,b)$ such that
+\[
+  \boxed{f'(\xi)=0.}
+\]
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\begin{proof}
+By continuity, $f$ attains both its maximum and minimum on $[a,b]$.
+
+If these two values coincide, $f$ is constant and the result is immediate.
+Otherwise at least one of the maximum or minimum points lies in $(a,b)$, since
+$f(a)=f(b)$.  Fermat's lemma applied at that interior extremum gives
+$f'(\xi)=0$.
+\end{proof}
+
+\begin{corollary}[Roots of a polynomial and its derivative]
+\label{cor:roots-polynomial-derivative}
+Let $P$ be a real polynomial.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Between any two distinct real roots of $P$ there is a real root of $P'$.
+  \item If $x_0$ is a root of $P$ of multiplicity $m\ge2$, then it is a root of
+  $P'$ of multiplicity $m-1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(a) is Rolle's theorem.
+
+For~(b), write
+\[
+  P(x)=(x-x_0)^mQ(x),
+  \qquad
+  Q(x_0)\neq0.
+\]
+Then
+\[
+  P'(x)
+  =
+  (x-x_0)^{m-1}
+  \bigl(mQ(x)+(x-x_0)Q'(x)\bigr),
+\]
+and the factor in parentheses is nonzero at $x_0$.
+\end{proof}
+
+
+\subsection{The Theorems of Lagrange and Cauchy on Finite Increments}
+
+\begin{theorem}[Lagrange's finite-increment theorem]
+\label{thm:lagrange-mvt}
+Let $f:[a,b]\to\mathbb R$ be continuous on $[a,b]$ and differentiable on
+$(a,b)$.  Then there exists $\xi\in(a,b)$ such that
+\[
+  \boxed{\;
+  f(b)-f(a)=f'(\xi)(b-a).
+  \;}
+\]
+Equivalently,
+\[
+  \frac{f(b)-f(a)}{b-a}=f'(\xi).
+\]
+\end{theorem}
+
+\begin{proof}
+Consider
+\[
+  F(x)
+  =
+  f(x)
+  -
+  \frac{f(b)-f(a)}{b-a}(x-a).
+\]
+Then
+\[
+  F(a)=F(b)=f(a).
+\]
+By Rolle's theorem there exists $\xi\in(a,b)$ such that
+\[
+  0=F'(\xi)
+  =
+  f'(\xi)
+  -
+  \frac{f(b)-f(a)}{b-a}.
+\]
+\end{proof}
+
+Geometrically, some tangent to the graph is parallel to the chord joining
+\[
+  (a,f(a))
+  \qquad\text{and}\qquad
+  (b,f(b)).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[->] (0,0) -- (6.4,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.4) node[above] {$y$};
+
+  \draw[thick]
+    plot[smooth] coordinates{
+      (0.8,0.85)
+      (1.5,1.25)
+      (2.3,2.0)
+      (3.1,2.55)
+      (4.0,2.85)
+      (5.4,3.55)
+    };
+
+  \coordinate (A) at (1.0,0.96);
+  \coordinate (B) at (5.2,3.43);
+  \fill (A) circle (1.7pt) node[below right] {$(a,f(a))$};
+  \fill (B) circle (1.7pt) node[above left] {$(b,f(b))$};
+
+  \draw[dashed] (A) -- (B);
+
+  \coordinate (C) at (3.35,2.67);
+  \fill (C) circle (1.7pt) node[above left=1pt] {$(\xi,f(\xi))$};
+
+  \draw (1.9,1.80) -- (4.75,3.48);
+  \node at (4.85,2.4) {$f'(\xi)$};
+\end{tikzpicture}
+\end{center}
+
+The importance of this theorem is that it relates the \emph{finite increment}
+$f(b)-f(a)$ to derivative values inside the interval.
+
+\begin{corollary}[Monotonicity from the derivative]
+\label{cor:mvt-monotonicity}
+Let $f$ be differentiable on an interval $I$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $f'(x)\ge0$ on $I$, then $f$ is nondecreasing.
+  \item If $f'(x)>0$ on $I$, then $f$ is strictly increasing.
+  \item If $f'(x)\le0$ on $I$, then $f$ is nonincreasing.
+  \item If $f'(x)<0$ on $I$, then $f$ is strictly decreasing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $x_1<x_2$, Lagrange's theorem gives
+\[
+  f(x_2)-f(x_1)
+  =
+  f'(\xi)(x_2-x_1)
+\]
+for some $\xi\in(x_1,x_2)$.  The assertions follow from the sign of $f'(\xi)$.
+\end{proof}
+
+\begin{corollary}[Criterion for constancy]
+\label{cor:zero-derivative-constant}
+If $f$ is differentiable on an interval $I$, then
+\[
+  f'(x)\equiv0
+  \quad\Longleftrightarrow\quad
+  f\equiv C.
+\]
+Consequently, if
+\[
+  F_1'=F_2'
+\]
+on an interval, then
+\[
+  F_1-F_2=C.
+\]
+\end{corollary}
+
+This apparently simple consequence will later become fundamental in integral
+calculus.
+
+\begin{theorem}[Cauchy's finite-increment theorem]
+\label{thm:cauchy-mvt}
+Let $x=x(t)$ and $y=y(t)$ be continuous on $[\alpha,\beta]$ and differentiable
+on $(\alpha,\beta)$.  Then there exists $\tau\in(\alpha,\beta)$ such that
+\[
+  x'(\tau)
+  \bigl(y(\beta)-y(\alpha)\bigr)
+  =
+  y'(\tau)
+  \bigl(x(\beta)-x(\alpha)\bigr).
+\]
+If, moreover,
+\[
+  x'(t)\neq0
+  \qquad
+  (\alpha<t<\beta),
+\]
+then
+\[
+  \boxed{\;
+  \frac{y(\beta)-y(\alpha)}
+       {x(\beta)-x(\alpha)}
+  =
+  \frac{y'(\tau)}{x'(\tau)}.
+  \;}
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Rolle's theorem to
+\[
+  F(t)
+  =
+  x(t)\bigl(y(\beta)-y(\alpha)\bigr)
+  -
+  y(t)\bigl(x(\beta)-x(\alpha)\bigr).
+\]
+Since $F(\alpha)=F(\beta)$, there exists $\tau\in(\alpha,\beta)$ for which
+$F'(\tau)=0$, giving the required relation.
+\end{proof}
+
+Lagrange's theorem is obtained by choosing
+\[
+  x(t)=t,
+  \qquad
+  y(t)=f(t).
+\]
+
+
+\subsection{The Intermediate-Value Property of Derivatives}
+
+Continuity of $f'$ was not assumed in the preceding theorems.  Remarkably,
+although a derivative need not be continuous, it cannot have jump discontinuities.
+
+\begin{theorem}[Darboux's theorem]
+\label{thm:darboux-derivatives}
+Let $f$ be differentiable on an open interval $I$.  If
+\[
+  a<b,
+  \qquad
+  [a,b]\subset I,
+\]
+then $f'$ assumes every value between $f'(a)$ and $f'(b)$.
+
+In particular, every derivative has the intermediate-value property.
+\end{theorem}
+
+\begin{proof}
+Suppose, for definiteness,
+\[
+  f'(a)<\lambda<f'(b).
+\]
+Define
+\[
+  g(x)=f(x)-\lambda x.
+\]
+Then
+\[
+  g'(a)<0,
+  \qquad
+  g'(b)>0.
+\]
+The first inequality implies that for sufficiently small $h>0$,
+\[
+  g(a+h)<g(a),
+\]
+so $a$ cannot be a minimum of $g$ on $[a,b]$.  Similarly, $g'(b)>0$ implies
+that for sufficiently small $h<0$,
+\[
+  g(b+h)<g(b),
+\]
+so $b$ cannot be a minimum.
+
+Since $g$ is continuous on $[a,b]$, it attains a minimum there, necessarily at
+some $\xi\in(a,b)$.  Fermat's lemma yields
+\[
+  0=g'(\xi)=f'(\xi)-\lambda,
+\]
+hence
+\[
+  f'(\xi)=\lambda.
+\]
+\end{proof}
+
+\begin{observation}
+Thus a derivative may be discontinuous, but if it is discontinuous at a point,
+the discontinuity cannot be a jump.  The intermediate-value property survives even
+without continuity.
+\end{observation}
+
+
+\subsection{Taylor's Formula}
+
+The preceding results suggest that agreement of more derivatives at a point should
+produce increasingly accurate local approximation.
+
+Let $f$ possess derivatives through order $n$ at $x_0$.
+
+\begin{definition}[Taylor polynomial]
+\label{def:taylor-polynomial}
+The polynomial
+\[
+  T_n(f;x_0)(x)
+  :=
+  \sum_{k=0}^{n}
+  \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+\]
+is called the \emph{Taylor polynomial of order $n$ of $f$ at $x_0$}.
+\end{definition}
+
+Thus
+\[
+  T_n^{(k)}(f;x_0)(x_0)
+  =
+  f^{(k)}(x_0),
+  \qquad
+  0\le k\le n.
+\]
+
+Write
+\[
+  f(x)
+  =
+  T_n(f;x_0)(x)+r_n(x_0;x),
+\]
+where
+\[
+  r_n(x_0;x)
+  :=
+  f(x)-T_n(f;x_0)(x)
+\]
+is the remainder.
+
+\begin{theorem}[Taylor's formula with a general remainder]
+\label{thm:taylor-general-remainder}
+Suppose that $f,f',\dots,f^{(n)}$ are continuous on the closed interval with
+endpoints $x_0$ and $x$, and that $f^{(n+1)}$ exists at its interior points.
+
+Let $\varphi$ be continuous on the same interval and differentiable in its
+interior, with
+\[
+  \varphi'(t)\neq0.
+\]
+Then there exists a point $\xi$ between $x_0$ and $x$ such that
+\[
+  r_n(x_0;x)
+  =
+  \frac{\varphi(x)-\varphi(x_0)}
+       {\varphi'(\xi)n!}
+  f^{(n+1)}(\xi)(x-\xi)^n.
+\]
+\end{theorem}
+
+\begin{proof}
+For $t$ between $x_0$ and $x$, define
+\[
+  F(t)
+  :=
+  f(x)
+  -
+  \sum_{k=0}^{n}
+  \frac{f^{(k)}(t)}{k!}(x-t)^k.
+\]
+The intermediate terms cancel after differentiation, leaving
+\[
+  F'(t)
+  =
+  -\frac{f^{(n+1)}(t)}{n!}(x-t)^n.
+\]
+Moreover,
+\[
+  F(x)=0,
+  \qquad
+  F(x_0)=r_n(x_0;x).
+\]
+Applying Cauchy's finite-increment theorem to $F$ and $\varphi$ gives the stated
+formula.
+\end{proof}
+
+Two choices of $\varphi$ give the standard forms of the remainder.
+
+\begin{corollary}[Cauchy form of the remainder]
+\label{cor:taylor-cauchy-remainder}
+Under the assumptions of
+\cref{thm:taylor-general-remainder}, there exists $\xi$ between $x_0$ and $x$
+such that
+\[
+  \boxed{\;
+  r_n(x_0;x)
+  =
+  \frac{f^{(n+1)}(\xi)}{n!}
+  (x-\xi)^n(x-x_0).
+  \;}
+\]
+\end{corollary}
+
+\begin{corollary}[Lagrange form of the remainder]
+\label{cor:taylor-lagrange-remainder}
+Under the same assumptions,
+\[
+  \boxed{\;
+  r_n(x_0;x)
+  =
+  \frac{f^{(n+1)}(\xi)}{(n+1)!}
+  (x-x_0)^{n+1}
+  \;}
+\]
+for some $\xi$ between $x_0$ and $x$.
+\end{corollary}
+
+Thus
+\[
+  \boxed{
+  f(x)
+  =
+  \sum_{k=0}^{n}
+  \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +
+  \frac{f^{(n+1)}(\xi)}{(n+1)!}
+  (x-x_0)^{n+1}
+  }.
+\]
+
+For $x_0=0$, Taylor's formula is traditionally called the
+\emph{Maclaurin formula}.
+
+\begin{observation}
+For $n=0$, Taylor's formula with the Lagrange remainder becomes precisely
+Lagrange's mean-value theorem.
+\end{observation}
+
+
+\subsection{Taylor Expansions of the Elementary Functions}
+
+The Lagrange and Cauchy remainders allow us not merely to write formal
+polynomials, but to determine when the corresponding infinite expansions actually
+represent the function.
+
+\begin{example}[The exponential function]
+\label{ex:taylor-exp}
+For $f(x)=e^x$ at $x_0=0$,
+\[
+  e^x
+  =
+  1+x+\frac{x^2}{2!}
+  +\cdots+
+  \frac{x^n}{n!}
+  +
+  r_n(x),
+\]
+where
+\[
+  r_n(x)
+  =
+  \frac{e^\xi}{(n+1)!}x^{n+1}.
+\]
+Hence
+\[
+  |r_n(x)|
+  \le
+  e^{|x|}
+  \frac{|x|^{n+1}}{(n+1)!}
+  \longrightarrow0.
+\]
+Therefore
+\[
+  \boxed{\;
+  e^x
+  =
+  \sum_{n=0}^{\infty}
+  \frac{x^n}{n!},
+  \qquad x\in\mathbb R.
+  \;}
+\]
+\end{example}
+
+Similarly,
+\[
+  \boxed{\;
+  \sin x
+  =
+  x-\frac{x^3}{3!}
+  +\frac{x^5}{5!}-\cdots,
+  \;}
+\]
+and
+\[
+  \boxed{\;
+  \cos x
+  =
+  1-\frac{x^2}{2!}
+  +\frac{x^4}{4!}-\cdots,
+  \;}
+\]
+for every $x\in\mathbb R$.
+
+For $|x|<1$,
+\[
+  \boxed{\;
+  \ln(1+x)
+  =
+  x-\frac{x^2}{2}
+  +\frac{x^3}{3}
+  -\frac{x^4}{4}
+  +\cdots,
+  \;}
+\]
+and, for $\alpha\in\mathbb R$,
+\[
+  \boxed{\;
+  (1+x)^\alpha
+  =
+  \sum_{k=0}^{\infty}
+  \binom{\alpha}{k}x^k,
+  \qquad |x|<1,
+  \;}
+\]
+where
+\[
+  \binom{\alpha}{k}
+  :=
+  \frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}.
+\]
+
+For $\alpha=n\in\mathbb N$, this series terminates and becomes Newton's binomial
+formula.
+
+\begin{definition}[Taylor series]
+\label{def:taylor-series}
+If $f$ has derivatives of every order at $x_0$, the formal series
+\[
+  \sum_{n=0}^{\infty}
+  \frac{f^{(n)}(x_0)}{n!}(x-x_0)^n
+\]
+is called the \emph{Taylor series of $f$ at $x_0$}.
+\end{definition}
+
+One must distinguish carefully between the Taylor series and the function that
+generates it.
+
+\begin{example}[Smooth does not imply analytic]
+\label{ex:smooth-not-analytic}
+Recall
+\[
+  f(x)
+  =
+  \begin{cases}
+    e^{-1/x^2}, & x\neq0,\\
+    0, & x=0.
+  \end{cases}
+\]
+We have already seen that
+\[
+  f^{(n)}(0)=0
+  \qquad
+  \text{for every }n\ge0.
+\]
+Hence its Taylor series at $0$ is identically zero:
+\[
+  \sum_{n=0}^{\infty}
+  \frac{f^{(n)}(0)}{n!}x^n
+  \equiv0.
+\]
+Nevertheless,
+\[
+  f(x)>0
+  \qquad(x\neq0).
+\]
+Thus an infinitely differentiable function need not coincide with its Taylor
+series.
+\end{example}
+
+
+\subsection{The Local Taylor Formula}
+
+For local asymptotic analysis one can use substantially weaker hypotheses.
+
+\begin{proposition}[Uniqueness of an asymptotic polynomial]
+\label{prop:unique-asymptotic-polynomial}
+Suppose
+\[
+  f(x)
+  =
+  c_0+c_1(x-x_0)+\cdots+c_n(x-x_0)^n
+  +
+  o\bigl((x-x_0)^n\bigr).
+\]
+Then the coefficients $c_0,\dots,c_n$ are uniquely determined.
+\end{proposition}
+
+\begin{proof}
+They can be recovered successively:
+\[
+  c_0=\lim_{x\to x_0}f(x),
+\]
+\[
+  c_1
+  =
+  \lim_{x\to x_0}
+  \frac{f(x)-c_0}{x-x_0},
+\]
+and in general
+\[
+  c_k
+  =
+  \lim_{x\to x_0}
+  \frac{
+    f(x)-\displaystyle\sum_{j=0}^{k-1}c_j(x-x_0)^j
+  }
+  {(x-x_0)^k}.
+\]
+\end{proof}
+
+The following elementary lemma is the basis of the local Taylor formula.
+
+\begin{lemma}[Vanishing derivatives and higher-order smallness]
+\label{lem:vanishing-derivatives-smallness}
+Suppose $\varphi$ has derivatives through order $n$ at $x_0$ and
+\[
+  \varphi(x_0)
+  =
+  \varphi'(x_0)
+  =
+  \cdots
+  =
+  \varphi^{(n)}(x_0)
+  =
+  0.
+\]
+Then
+\[
+  \varphi(x)
+  =
+  o\bigl((x-x_0)^n\bigr)
+  \qquad
+  (x\to x_0).
+\]
+\end{lemma}
+
+\begin{proof}
+For $n=1$ this is the definition of differentiability.
+
+Assume the result for order $n-1$.  Applied to $\varphi'$, it gives
+\[
+  \varphi'(x)
+  =
+  o\bigl((x-x_0)^{n-1}\bigr).
+\]
+By Lagrange's theorem,
+\[
+  \varphi(x)-\varphi(x_0)
+  =
+  \varphi'(\xi)(x-x_0)
+\]
+for some $\xi$ between $x_0$ and $x$.  Since
+\[
+  |\xi-x_0|\le |x-x_0|,
+\]
+we obtain
+\[
+  \varphi(x)
+  =
+  o\bigl((x-x_0)^n\bigr).
+\]
+\end{proof}
+
+\begin{theorem}[Local Taylor formula]
+\label{thm:local-taylor}
+Suppose $f$ has derivatives
+\[
+  f'(x_0),\dots,f^{(n)}(x_0)
+\]
+at $x_0$.  Then
+\[
+  \boxed{
+  f(x)
+  =
+  \sum_{k=0}^{n}
+  \frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +
+  o\bigl((x-x_0)^n\bigr)
+  }
+\]
+as $x\to x_0$.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  \varphi(x)
+  :=
+  f(x)-T_n(f;x_0)(x).
+\]
+By construction,
+\[
+  \varphi^{(k)}(x_0)=0,
+  \qquad
+  k=0,\dots,n.
+\]
+The result follows from
+\cref{lem:vanishing-derivatives-smallness}.
+\end{proof}
+
+The remainder
+\[
+  o\bigl((x-x_0)^n\bigr)
+\]
+is called the \emph{Peano form} of the Taylor remainder.
+
+\begin{observation}[Two roles of Taylor's formula]
+The two principal forms of the remainder serve different purposes.
+
+The Lagrange form
+\[
+  r_n
+  =
+  \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}
+\]
+gives quantitative error bounds and is suited to numerical approximation.
+
+The Peano form
+\[
+  r_n
+  =
+  o\bigl((x-x_0)^n\bigr)
+\]
+describes local asymptotic behavior and is particularly convenient for limits and
+comparison of infinitesimals.
+\end{observation}
+
+
+\subsection{Standard Local Expansions}
+
+As $x\to0$, the preceding results give the basic asymptotic formulas
+\[
+  e^x
+  =
+  1+x+\frac{x^2}{2!}
+  +\cdots+
+  \frac{x^n}{n!}
+  +O(x^{n+1}),
+\]
+\[
+  \sin x
+  =
+  x-\frac{x^3}{3!}
+  +\frac{x^5}{5!}
+  -\cdots+
+  (-1)^n\frac{x^{2n+1}}{(2n+1)!}
+  +O(x^{2n+3}),
+\]
+\[
+  \cos x
+  =
+  1-\frac{x^2}{2!}
+  +\frac{x^4}{4!}
+  -\cdots+
+  (-1)^n\frac{x^{2n}}{(2n)!}
+  +O(x^{2n+2}),
+\]
+\[
+  \ln(1+x)
+  =
+  x-\frac{x^2}{2}
+  +\frac{x^3}{3}
+  -\cdots+
+  (-1)^{n-1}\frac{x^n}{n}
+  +O(x^{n+1}),
+\]
+and
+\[
+\begin{aligned}
+  (1+x)^\alpha
+  &=
+  1+\alpha x
+  +\frac{\alpha(\alpha-1)}{2!}x^2
+  +\cdots
+  \\
+  &\qquad
+  +
+  \frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}
+       {n!}x^n
+  +O(x^{n+1}).
+\end{aligned}
+\]
+
+\begin{example}[A local expansion without repeated differentiation]
+\label{ex:tan-local-expansion}
+Since
+\[
+  \sin x
+  =
+  x-\frac{x^3}{6}+O(x^5),
+  \qquad
+  \cos x
+  =
+  1-\frac{x^2}{2}+O(x^4),
+\]
+we obtain
+\[
+  \tan x
+  =
+  \frac{\sin x}{\cos x}
+  =
+  x+\frac{x^3}{3}+O(x^5).
+\]
+Thus
+\[
+  \boxed{\;
+  \tan x
+  =
+  x+\frac{x^3}{3}+o(x^3).
+  \;}
+\]
+\end{example}
+
+\begin{example}[Composition of asymptotic expansions]
+\label{ex:ln-cos-expansion}
+Using
+\[
+  \cos x
+  =
+  1-\frac{x^2}{2}
+  +\frac{x^4}{24}
+  +O(x^6)
+\]
+and
+\[
+  \ln(1+u)
+  =
+  u-\frac{u^2}{2}+O(u^3),
+\]
+we obtain
+\[
+  \ln(\cos x)
+  =
+  -\frac{x^2}{2}
+  -\frac{x^4}{12}
+  +O(x^6).
+\]
+This illustrates an important practical principle: once basic expansions are
+known, complicated Taylor expansions are often obtained more efficiently by
+algebraic operations and composition than by repeated differentiation.
+\end{example}
+
+
+\subsection{Selected Problem}
+
+\begin{problem}[Lagrange interpolation and its remainder]
+\label{prob:lagrange-interpolation}
+Let
+\[
+  x_1,\dots,x_n
+\]
+be distinct points of an interval $I$, and suppose that
+$f$ is $n$ times differentiable on $I$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that there exists a unique polynomial $L$ of degree at most $n-1$
+  such that
+  \[
+    L(x_i)=f(x_i),
+    \qquad i=1,\dots,n.
+  \]
+
+  \item Prove that for every $x\in I$ there exists a point $\xi$ in the smallest
+  interval containing $x,x_1,\dots,x_n$ such that
+  \[
+    \boxed{\;
+    f(x)-L(x)
+    =
+    \frac{f^{(n)}(\xi)}{n!}
+    \prod_{i=1}^{n}(x-x_i).
+    \;}
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For each $i$, define the Lagrange basis polynomial
+\[
+  \ell_i(x)
+  :=
+  \prod_{\substack{1\le j\le n\\j\neq i}}
+  \frac{x-x_j}{x_i-x_j}.
+\]
+Then
+\[
+  \ell_i(x_j)=\delta_{ij},
+\]
+so
+\[
+  \boxed{\;
+  L(x)
+  =
+  \sum_{i=1}^{n}f(x_i)\ell_i(x)
+  \;}
+\]
+has degree at most $n-1$ and satisfies
+\[
+  L(x_i)=f(x_i).
+\]
+
+If two such polynomials existed, their difference would have $n$ distinct roots
+while having degree at most $n-1$, hence would vanish identically.  Therefore
+$L$ is unique.
+
+Now fix $x$ distinct from all the interpolation nodes and write
+\[
+  \omega(t)
+  :=
+  \prod_{i=1}^{n}(t-x_i),
+\]
+\[
+  K
+  :=
+  \frac{f(x)-L(x)}{\omega(x)}.
+\]
+Consider
+\[
+  \Phi(t)
+  :=
+  f(t)-L(t)-K\omega(t).
+\]
+The function $\Phi$ vanishes at the $n+1$ points
+\[
+  x_1,\dots,x_n,x.
+\]
+Repeated application of Rolle's theorem therefore yields a point $\xi$ between
+the extreme points of this collection such that
+\[
+  \Phi^{(n)}(\xi)=0.
+\]
+Since
+\[
+  L^{(n)}\equiv0,
+  \qquad
+  \omega^{(n)}\equiv n!,
+\]
+we obtain
+\[
+  0
+  =
+  f^{(n)}(\xi)-Kn!,
+\]
+and hence
+\[
+  K=\frac{f^{(n)}(\xi)}{n!}.
+\]
+Substituting the definition of $K$ gives
+\[
+  f(x)-L(x)
+  =
+  \frac{f^{(n)}(\xi)}{n!}
+  \prod_{i=1}^{n}(x-x_i).
+\]
+
+If $x$ is one of the interpolation nodes, both sides vanish and the formula is
+trivial.
+\end{solution}
+
+\begin{observation}[From Lagrange to Hermite and Taylor]
+The interpolation formula reveals a larger structure.
+
+If distinct interpolation nodes are prescribed, one obtains Lagrange
+interpolation.  If values of several derivatives are prescribed at the same nodes,
+one obtains Hermite interpolation.  In the extreme case where all interpolation
+conditions are concentrated at a single node $x_0$, the Hermite polynomial becomes
+the Taylor polynomial.
+
+Thus Taylor's formula may be viewed as interpolation at one point with maximal
+multiplicity.
+\end{observation}
+
+
+\section{The Study of Functions Using Differential Calculus}
+\label{sec:study-functions-differential-calculus}
+
+The derivative contains much more information than the instantaneous rate of
+change of a function.  Combined with the mean-value theorem and Taylor's
+formula, it provides systematic criteria for monotonicity, extrema, convexity,
+asymptotic behavior, and the qualitative shape of graphs.
+
+
+\subsection{Conditions for Monotonicity}
+
+The connection between the sign of the derivative and monotonicity is one of the
+first global consequences of Lagrange's theorem.
+
+\begin{proposition}[Derivative and monotonicity]
+\label{prop:derivative-monotonicity}
+Let $f:I\to\mathbb R$ be differentiable on an open interval $I$.  Then
+\[
+  f'(x)>0 \text{ on }I
+  \quad\Longrightarrow\quad
+  f\text{ is strictly increasing on }I,
+\]
+\[
+  f'(x)\ge0 \text{ on }I
+  \quad\Longrightarrow\quad
+  f\text{ is nondecreasing on }I,
+\]
+and analogously
+\[
+  f'(x)<0
+  \Longrightarrow
+  f\text{ strictly decreasing},
+\]
+\[
+  f'(x)\le0
+  \Longrightarrow
+  f\text{ nonincreasing}.
+\]
+
+Conversely, if $f$ is differentiable and nondecreasing, then
+\[
+  f'(x)\ge0,
+\]
+and if $f$ is nonincreasing, then
+\[
+  f'(x)\le0.
+\]
+In particular,
+\[
+  \boxed{
+  f'(x)\equiv0
+  \quad\Longleftrightarrow\quad
+  f\equiv C
+  }
+\]
+on every interval.
+\end{proposition}
+
+\begin{proof}
+For $x_1<x_2$, Lagrange's theorem gives
+\[
+  f(x_2)-f(x_1)
+  =
+  f'(\xi)(x_2-x_1)
+\]
+for some $\xi\in(x_1,x_2)$.  The first group of statements follows immediately.
+
+Conversely, if $f$ is nondecreasing, then for every sufficiently small $h\neq0$,
+\[
+  \frac{f(x+h)-f(x)}{h}\ge0,
+\]
+both for $h>0$ and $h<0$.  Passing to the limit yields $f'(x)\ge0$.
+\end{proof}
+
+\begin{observation}
+Strict monotonicity does not imply strict positivity of the derivative.  For
+example,
+\[
+  f(x)=x^3
+\]
+is strictly increasing on $\mathbb R$, but
+\[
+  f'(0)=0.
+\]
+\end{observation}
+
+\begin{example}
+For
+\[
+  f(x)=x^3-3x+2
+\]
+we have
+\[
+  f'(x)=3(x^2-1).
+\]
+Hence $f$ is increasing on
+\[
+  (-\infty,-1),
+  \qquad
+  (1,\infty),
+\]
+and decreasing on
+\[
+  (-1,1).
+\]
+\end{example}
+
+
+\subsection{Conditions for Interior Extrema}
+
+Fermat's lemma gives a necessary condition for an interior extremum.
+
+\begin{proposition}[Necessary condition for an interior extremum]
+\label{prop:necessary-extremum}
+Let $f$ be defined in a neighborhood of $x_0$.  If $x_0$ is a local extremum,
+then at least one of the following occurs:
+\[
+  f'(x_0)=0,
+\]
+or $f$ is not differentiable at $x_0$.
+\end{proposition}
+
+Neither possibility is sufficient by itself.  The function $x^3$ satisfies
+$f'(0)=0$ without having an extremum, while a corner may be nondifferentiable
+without being an extremum.
+
+For a function continuous on a closed interval $[a,b]$, an absolute extremum
+must therefore be sought among
+
+\[
+  \boxed{
+  \text{endpoints}
+  \quad\text{and}\quad
+  \text{interior critical points}.
+  }
+\]
+
+\begin{proposition}[First-derivative test]
+\label{prop:first-derivative-test}
+Let $f$ be continuous at $x_0$ and differentiable in a deleted neighborhood of
+$x_0$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If
+  \[
+    f'(x)<0 \quad (x<x_0),
+    \qquad
+    f'(x)>0 \quad (x>x_0),
+  \]
+  then $x_0$ is a strict local minimum.
+
+  \item If
+  \[
+    f'(x)>0 \quad (x<x_0),
+    \qquad
+    f'(x)<0 \quad (x>x_0),
+  \]
+  then $x_0$ is a strict local maximum.
+
+  \item If $f'$ has the same strict sign on both sides of $x_0$, then $x_0$ is
+  not a local extremum.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This follows directly from the monotonicity criterion on the two one-sided
+neighborhoods together with continuity at $x_0$.
+\end{proof}
+
+The converse need not hold.  For example,
+\[
+  f(x)
+  =
+  \begin{cases}
+    2x^2+x^2\sin(1/x),&x\neq0,\\
+    0,&x=0,
+  \end{cases}
+\]
+satisfies
+\[
+  x^2\le f(x)\le3x^2,
+\]
+so $0$ is a strict local minimum, although $f'$ changes sign infinitely often
+in every deleted neighborhood of the origin.
+
+Higher derivatives give a more efficient criterion when the lower derivatives
+vanish.
+
+\begin{theorem}[Higher-order derivative test]
+\label{thm:higher-derivative-extremum}
+Suppose that $f$ has derivatives through order $n$ at $x_0$ and
+\[
+  f'(x_0)=\cdots=f^{(n-1)}(x_0)=0,
+  \qquad
+  f^{(n)}(x_0)\neq0.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item if $n$ is odd, $x_0$ is not an extremum;
+  \item if $n$ is even and $f^{(n)}(x_0)>0$, then $x_0$ is a strict local
+  minimum;
+  \item if $n$ is even and $f^{(n)}(x_0)<0$, then $x_0$ is a strict local
+  maximum.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By the local Taylor formula,
+\[
+  f(x)-f(x_0)
+  =
+  \left(
+    \frac{f^{(n)}(x_0)}{n!}+o(1)
+  \right)
+  (x-x_0)^n.
+\]
+For $x$ sufficiently close to $x_0$, the first factor has the sign of
+$f^{(n)}(x_0)$.  The conclusion therefore depends only on whether
+$(x-x_0)^n$ changes sign.
+\end{proof}
+
+\begin{example}[Fermat's principle and Snell's law]
+\label{ex:snell-law}
+Suppose two homogeneous media are separated by a straight interface.  Let the
+speed of light be $c_1$ in the first medium and $c_2$ in the second.
+
+If a ray travels from $A_1$ to $A_2$ through a point of the interface whose
+horizontal coordinate is $x$, the travel time has the form
+\[
+  T(x)
+  =
+  \frac{1}{c_1}\sqrt{h_1^2+x^2}
+  +
+  \frac{1}{c_2}\sqrt{h_2^2+(a-x)^2}.
+\]
+Fermat's principle states that the physical path minimizes $T$.  Hence
+\[
+  T'(x)=0,
+\]
+so
+\[
+  \frac{x}
+       {c_1\sqrt{h_1^2+x^2}}
+  =
+  \frac{a-x}
+       {c_2\sqrt{h_2^2+(a-x)^2}}.
+\]
+Writing the two ratios geometrically as sines gives
+\[
+  \boxed{
+  \frac{\sin\alpha_1}{c_1}
+  =
+  \frac{\sin\alpha_2}{c_2}
+  }
+\]
+or
+\[
+  \frac{\sin\alpha_1}{\sin\alpha_2}
+  =
+  \frac{c_1}{c_2},
+\]
+which is Snell's law.
+\end{example}
+
+A particularly useful family of inequalities follows by studying the extremum of
+\[
+  f(x)=x^\alpha-\alpha x+\alpha-1.
+\]
+
+For $x>0$,
+\[
+  x^\alpha-\alpha x+\alpha-1
+  \begin{cases}
+    \le0,&0<\alpha<1,\\
+    \ge0,&\alpha<0\text{ or }\alpha>1.
+  \end{cases}
+\]
+
+\begin{corollary}[Young's inequality]
+\label{cor:young-inequality}
+Let $a,b>0$ and let
+\[
+  p>1,
+  \qquad
+  \frac1p+\frac1q=1.
+\]
+Then
+\[
+  \boxed{
+  a^{1/p}b^{1/q}
+  \le
+  \frac ap+\frac bq.
+  }
+\]
+Equality holds if and only if $a=b$.
+\end{corollary}
+
+From Young's inequality one obtains the classical finite-dimensional Hölder and
+Min\-kow\-ski inequalities.
+
+\begin{corollary}[Hölder's inequality]
+\label{cor:holder-finite}
+If $x_i,y_i\ge0$ and
+\[
+  p>1,
+  \qquad
+  \frac1p+\frac1q=1,
+\]
+then
+\[
+  \boxed{
+  \sum_{i=1}^{n}x_i y_i
+  \le
+  \left(\sum_{i=1}^{n}x_i^p\right)^{1/p}
+  \left(\sum_{i=1}^{n}y_i^q\right)^{1/q}.
+  }
+\]
+\end{corollary}
+
+\begin{corollary}[Minkowski's inequality]
+\label{cor:minkowski-finite}
+For $p>1$ and $x_i,y_i\ge0$,
+\[
+  \boxed{
+  \left(
+    \sum_{i=1}^{n}(x_i+y_i)^p
+  \right)^{1/p}
+  \le
+  \left(
+    \sum_{i=1}^{n}x_i^p
+  \right)^{1/p}
+  +
+  \left(
+    \sum_{i=1}^{n}y_i^p
+  \right)^{1/p}.
+  }
+\]
+\end{corollary}
+
+For $p=2$, this is the triangle inequality for the Euclidean norm.
+
+
+\subsection{Conditions for Convexity}
+
+\begin{definition}[Convex function]
+\label{def:ma:convex-function}
+A function $f:I\to\mathbb R$ defined on an interval $I$ is called
+\emph{convex} if
+\[
+  f\bigl(\lambda x_1+(1-\lambda)x_2\bigr)
+  \le
+  \lambda f(x_1)+(1-\lambda)f(x_2)
+\]
+for every $x_1,x_2\in I$ and every $\lambda\in[0,1]$.
+
+If the inequality is strict whenever
+\[
+  x_1\neq x_2,
+  \qquad
+  0<\lambda<1,
+\]
+then $f$ is called \emph{strictly convex}.
+
+A function is \emph{concave} if $-f$ is convex.
+\end{definition}
+
+Geometrically, a function is convex precisely when every chord of its graph lies
+above the graph.
+
+For
+\[
+  x_1<x<x_2,
+\]
+the definition is equivalent to
+\[
+  \boxed{
+  \frac{f(x)-f(x_1)}{x-x_1}
+  \le
+  \frac{f(x_2)-f(x)}{x_2-x}.
+  }
+\]
+
+Thus the slopes of successive chords increase from left to right.
+
+\begin{theorem}[Derivative criterion for convexity]
+\label{thm:convexity-first-derivative}
+Let $f$ be differentiable on an open interval $I$.  Then
+\[
+  \boxed{
+  f\text{ is convex on }I
+  \quad\Longleftrightarrow\quad
+  f'\text{ is nondecreasing on }I.
+  }
+\]
+If $f'$ is strictly increasing, then $f$ is strictly convex.
+\end{theorem}
+
+\begin{proof}
+Assume $f$ is convex.  For $x_1<x_2$, the chord-slope inequalities give
+\[
+  f'(x_1)
+  \le
+  \frac{f(x_2)-f(x_1)}{x_2-x_1}
+  \le
+  f'(x_2).
+\]
+Hence $f'$ is nondecreasing.
+
+Conversely, if $f'$ is nondecreasing and $x_1<x<x_2$, Lagrange's theorem gives
+\[
+  \frac{f(x)-f(x_1)}{x-x_1}
+  =
+  f'(\xi_1),
+\]
+\[
+  \frac{f(x_2)-f(x)}{x_2-x}
+  =
+  f'(\xi_2),
+\]
+with
+\[
+  x_1<\xi_1<x<\xi_2<x_2.
+\]
+Thus the first quotient does not exceed the second, which is exactly convexity.
+\end{proof}
+
+\begin{corollary}[Second-derivative criterion]
+\label{cor:convexity-second-derivative}
+If $f$ is twice differentiable on an interval $I$, then
+\[
+  f\text{ is convex}
+  \quad\Longleftrightarrow\quad
+  f''(x)\ge0
+  \quad\text{on }I.
+\]
+The stronger condition
+\[
+  f''(x)>0
+\]
+is sufficient for strict convexity.
+\end{corollary}
+
+For example,
+\[
+  (x^\alpha)''
+  =
+  \alpha(\alpha-1)x^{\alpha-2},
+  \qquad x>0,
+\]
+so $x^\alpha$ is strictly convex for
+\[
+  \alpha<0
+  \quad\text{or}\quad
+  \alpha>1,
+\]
+and strictly concave for
+\[
+  0<\alpha<1.
+\]
+
+Similarly,
+\[
+  (a^x)''
+  =
+  a^x(\ln a)^2>0,
+\]
+so every nonconstant exponential function is strictly convex.
+
+There is another useful geometric characterization.
+
+\begin{theorem}[Supporting tangent criterion]
+\label{thm:supporting-tangent}
+Let $f$ be differentiable on an interval $I$.  Then $f$ is convex if and only if
+\[
+  \boxed{
+  f(x)
+  \ge
+  f(x_0)+f'(x_0)(x-x_0)
+  }
+\]
+for every $x,x_0\in I$.
+
+Thus the graph of a differentiable convex function lies above every tangent line.
+\end{theorem}
+
+\begin{proof}
+If $f$ is convex, then $f'$ is nondecreasing.  Lagrange's theorem gives
+\[
+  f(x)-f(x_0)
+  =
+  f'(\xi)(x-x_0),
+\]
+and the monotonicity of $f'$ yields the required inequality.
+
+Conversely, applying the tangent inequality at suitable points gives the
+monotonicity of secant slopes, hence convexity.
+\end{proof}
+
+\begin{example}
+Since $e^x$ is strictly convex, its tangent at $x=0$ lies below the graph:
+\[
+  \boxed{
+  e^x\ge1+x.
+  }
+\]
+Equality holds only for $x=0$.
+
+Since $\ln x$ is concave,
+\[
+  \boxed{
+  \ln x\le x-1,
+  \qquad x>0,
+  }
+\]
+with equality only at $x=1$.
+\end{example}
+
+\begin{definition}[Inflection point]
+\label{def:inflection-point}
+A point $(x_0,f(x_0))$ is called an \emph{inflection point} of the graph of
+$f$ if the direction of convexity changes when $x$ passes through $x_0$.
+\end{definition}
+
+If $f''$ exists in a neighborhood of $x_0$ and changes sign at $x_0$, then
+$(x_0,f(x_0))$ is an inflection point.  The condition
+\[
+  f''(x_0)=0
+\]
+alone is only necessary in the regular situation and is not sufficient.
+
+For example, the points
+\[
+  x=k\pi,
+  \qquad k\in\mathbb Z,
+\]
+are inflection points of $\sin x$.
+
+\begin{theorem}[Jensen's inequality]
+\label{thm:jensen-finite}
+Let $f:I\to\mathbb R$ be convex, let
+\[
+  x_1,\dots,x_n\in I,
+\]
+and let
+\[
+  \alpha_i\ge0,
+  \qquad
+  \sum_{i=1}^{n}\alpha_i=1.
+\]
+Then
+\[
+  \boxed{
+  f\left(
+    \sum_{i=1}^{n}\alpha_i x_i
+  \right)
+  \le
+  \sum_{i=1}^{n}\alpha_i f(x_i).
+  }
+\]
+If $f$ is strictly convex and all $\alpha_i>0$, equality holds if and only if
+\[
+  x_1=\cdots=x_n.
+\]
+\end{theorem}
+
+\begin{proof}
+For $n=2$ the result is the definition of convexity.  The general case follows
+by induction, grouping the last $n-1$ terms into a single convex combination.
+\end{proof}
+
+Applying Jensen's inequality to the concave function $\ln x$ gives
+\[
+  \prod_{i=1}^{n}x_i^{\alpha_i}
+  \le
+  \sum_{i=1}^{n}\alpha_i x_i.
+\]
+For equal weights,
+\[
+  \boxed{
+  \sqrt[n]{x_1\cdots x_n}
+  \le
+  \frac{x_1+\cdots+x_n}{n}.
+  }
+\]
+
+\begin{proposition}[Continuous midpoint convexity]
+\label{prop:midpoint-convexity}
+Let $f:I\to\mathbb R$ be continuous.  If
+\[
+  f\left(\frac{x+y}{2}\right)
+  \le
+  \frac{f(x)+f(y)}{2}
+\]
+for all $x,y\in I$, then $f$ is convex.
+\end{proposition}
+
+\begin{proof}
+Repeated midpoint subdivision gives
+\[
+  f\bigl(\lambda x+(1-\lambda)y\bigr)
+  \le
+  \lambda f(x)+(1-\lambda)f(y)
+\]
+for every dyadic rational
+\[
+  \lambda=\frac{k}{2^m}.
+\]
+Every $\lambda\in[0,1]$ is a limit of dyadic rationals, and continuity of $f$
+allows passage to the limit.
+\end{proof}
+
+Convex functions possess useful regularity even without differentiability.
+
+\begin{proposition}[One-sided derivatives of convex functions]
+\label{prop:convex-one-sided-derivatives}
+Let $f:(a,b)\to\mathbb R$ be convex.  Then for every $x\in(a,b)$ the finite
+one-sided derivatives
+\[
+  f'_-(x)
+  :=
+  \lim_{h\to0^-}
+  \frac{f(x+h)-f(x)}{h},
+\]
+\[
+  f'_+(x)
+  :=
+  \lim_{h\to0^+}
+  \frac{f(x+h)-f(x)}{h}
+\]
+exist and satisfy
+\[
+  f'_-(x)\le f'_+(x).
+\]
+Moreover, if $x_1<x_2$, then
+\[
+  f'_+(x_1)\le f'_-(x_2).
+\]
+Consequently, the set of points where
+\[
+  f'_-(x)<f'_+(x)
+\]
+is at most countable.
+\end{proposition}
+
+\begin{proof}
+The secant-slope characterization of convexity shows that the corresponding
+difference quotients are monotone as their endpoints approach $x$, which gives the
+existence and ordering of the one-sided limits.
+
+For every nondifferentiability point $x$, choose a rational number
+\[
+  q_x\in\bigl(f'_-(x),f'_+(x)\bigr).
+\]
+The intervals
+\[
+  \bigl(f'_-(x),f'_+(x)\bigr)
+\]
+corresponding to distinct points are disjoint by the preceding ordering.  Hence
+$x\mapsto q_x$ is injective into $\mathbb Q$, so there are at most countably many
+such points.
+\end{proof}
+
+
+\subsection{L'Hôpital's Rule}
+
+We now return briefly to limits.  Cauchy's mean-value theorem leads to a powerful
+criterion for indeterminate ratios.
+
+\begin{theorem}[L'Hôpital's rule]
+\label{thm:lhopital}
+Let $f$ and $g$ be differentiable on an interval $(a,b)$, where the endpoint
+$a$ may be finite or $-\infty$.  Suppose
+\[
+  g'(x)\neq0
+\]
+and
+\[
+  \frac{f'(x)}{g'(x)}
+  \longrightarrow A
+  \qquad
+  (x\to a^+),
+\]
+where $A$ may be finite or infinite.
+
+Then
+\[
+  \frac{f(x)}{g(x)}
+  \longrightarrow A
+\]
+provided either
+\[
+  f(x)\to0,
+  \qquad
+  g(x)\to0,
+\]
+or
+\[
+  |g(x)|\to\infty.
+\]
+
+An analogous statement holds at the right endpoint.
+\end{theorem}
+
+\begin{proof}
+For $x,y\in(a,b)$, Cauchy's theorem gives a point $\xi$ between $x$ and $y$
+such that
+\[
+  \frac{f(x)-f(y)}
+       {g(x)-g(y)}
+  =
+  \frac{f'(\xi)}{g'(\xi)}.
+\]
+Hence
+\[
+  \frac{f(x)}{g(x)}
+  =
+  \frac{f(y)}{g(x)}
+  +
+  \frac{f'(\xi)}{g'(\xi)}
+  \left(
+    1-\frac{g(y)}{g(x)}
+  \right).
+\]
+Under either hypothesis one may choose $y$ sufficiently close to the endpoint so
+that the first term and the ratio $g(y)/g(x)$ are negligible.  Since
+$\xi\to a^+$, the remaining factor tends to $A$.
+\end{proof}
+
+\begin{remark}
+The rule is not the formal identity
+\[
+  \lim\frac fg
+  =
+  \lim\frac{f'}{g'}.
+\]
+The hypotheses are essential.
+
+For example,
+\[
+  \frac{\cos x}{\sin x}\to+\infty
+  \qquad(x\to0^+),
+\]
+while
+\[
+  \frac{-\sin x}{\cos x}\to0.
+\]
+Neither a $0/0$ nor an $\infty/\infty$ form is present.
+\end{remark}
+
+\begin{example}
+For every $\alpha>0$,
+\[
+  \lim_{x\to\infty}
+  \frac{\ln x}{x^\alpha}
+  =
+  \lim_{x\to\infty}
+  \frac{1/x}{\alpha x^{\alpha-1}}
+  =
+  \lim_{x\to\infty}
+  \frac{1}{\alpha x^\alpha}
+  =
+  0.
+\]
+Thus logarithmic growth is slower than every positive power.
+\end{example}
+
+Similarly, for $a>1$ and every $\alpha\in\mathbb R$,
+\[
+  \frac{x^\alpha}{a^x}\longrightarrow0,
+  \qquad x\to+\infty.
+\]
+
+
+\subsection{Constructing the Graph of a Function}
+
+A graph is primarily a qualitative representation.  Differential calculus makes it
+possible to determine its essential features systematically.
+
+\begin{definition}[Asymptote]
+\label{def:oblique-asymptote}
+A line
+\[
+  y=c_1x+c_0
+\]
+is an \emph{asymptote} of the graph of $f$ as $x\to+\infty$ if
+\[
+  f(x)-(c_1x+c_0)\to0.
+\]
+Equivalently, when the limits exist,
+\[
+  c_1
+  =
+  \lim_{x\to+\infty}\frac{f(x)}{x},
+\]
+\[
+  c_0
+  =
+  \lim_{x\to+\infty}
+  \bigl(f(x)-c_1x\bigr).
+\]
+The definition at $-\infty$ is analogous.
+
+If
+\[
+  |f(x)|\to\infty
+  \qquad
+  (x\to a^\pm),
+\]
+then $x=a$ is called a \emph{vertical asymptote}.
+\end{definition}
+
+The following order of analysis is usually efficient.
+
+\begin{observation}[A graph-analysis scheme]
+For a function given analytically, inspect successively:
+\begin{enumerate}[label=\textup{\arabic*.}]
+  \item its domain;
+  \item symmetry, periodicity, and simple transformations;
+  \item limits at the boundary of the domain and asymptotes;
+  \item zeros and other characteristic points;
+  \item the sign of $f'$ and hence monotonicity and extrema;
+  \item the sign of $f''$ and hence convexity and inflection points.
+\end{enumerate}
+\end{observation}
+
+\begin{example}[A complete qualitative analysis]
+\label{ex:graph-absolute-exp}
+Consider
+\[
+  f(x)=|x+2|e^{-1/x},
+  \qquad
+  x\neq0.
+\]
+
+Its domain is
+\[
+  \mathbb R\setminus\{0\},
+\]
+and
+\[
+  f(x)\ge0,
+  \qquad
+  f(-2)=0.
+\]
+
+At the singular point,
+\[
+  f(x)\to+\infty
+  \qquad(x\to0^-),
+\]
+whereas
+\[
+  f(x)\to0
+  \qquad(x\to0^+).
+\]
+
+For $x<-2$,
+\[
+  f(x)=-(x+2)e^{-1/x},
+\]
+while for $x>-2$, $x\neq0$,
+\[
+  f(x)=(x+2)e^{-1/x}.
+\]
+Differentiation gives
+\[
+  f'(x)
+  =
+  \begin{cases}
+    \displaystyle
+    -\frac{x^2+x+2}{x^2}e^{-1/x},
+    &x<-2,
+    \\[2ex]
+    \displaystyle
+    \frac{x^2+x+2}{x^2}e^{-1/x},
+    &x>-2,\ x\neq0.
+  \end{cases}
+\]
+Since
+\[
+  x^2+x+2>0,
+\]
+the function is decreasing on
+\[
+  (-\infty,-2),
+\]
+and increasing on
+\[
+  (-2,0),
+  \qquad
+  (0,\infty).
+\]
+Thus $x=-2$ is a strict local minimum, although the derivative does not exist
+there.
+
+Moreover,
+\[
+  f'_-( -2)=-4e^{1/2},
+  \qquad
+  f'_+( -2)=4e^{1/2},
+\]
+so the graph has a corner at $(-2,0)$.
+
+Using
+\[
+  e^{-1/x}
+  =
+  1-\frac1x+o(x^{-1}),
+  \qquad |x|\to\infty,
+\]
+we obtain
+\[
+  f(x)
+  =
+  -x-1+o(1)
+  \qquad(x\to-\infty),
+\]
+and
+\[
+  f(x)
+  =
+  x+1+o(1)
+  \qquad(x\to+\infty).
+\]
+Hence the oblique asymptotes are
+\[
+  y=-x-1
+  \qquad(x\to-\infty)
+\]
+and
+\[
+  y=x+1
+  \qquad(x\to+\infty).
+\]
+
+Finally,
+\[
+  f''(x)
+  =
+  \begin{cases}
+    \displaystyle
+    -\frac{2+3x}{x^4}e^{-1/x},
+    &x<-2,
+    \\[2ex]
+    \displaystyle
+    \frac{2-3x}{x^4}e^{-1/x},
+    &x>-2,\ x\neq0.
+  \end{cases}
+\]
+Thus $f''$ changes sign at
+\[
+  x=\frac23,
+\]
+and
+\[
+  \left(
+    \frac23,
+    f\!\left(\frac23\right)
+  \right)
+\]
+is an inflection point.
+\end{example}
+
+
+\subsection{Selected Problems}
+
+\begin{problem}[Generalized means]
+\label{prob:generalized-means}
+Let
+\[
+  x_1,\dots,x_n>0,
+  \qquad
+  \alpha_i>0,
+  \qquad
+  \sum_{i=1}^{n}\alpha_i=1.
+\]
+For $t\neq0$, define the weighted mean of order $t$ by
+\[
+  M_t(x,\alpha)
+  :=
+  \left(
+    \sum_{i=1}^{n}
+    \alpha_i x_i^t
+  \right)^{1/t}.
+\]
+
+Show that
+\[
+  \lim_{t\to0}M_t(x,\alpha)
+  =
+  \prod_{i=1}^{n}x_i^{\alpha_i},
+\]
+\[
+  \lim_{t\to+\infty}M_t(x,\alpha)
+  =
+  \max_i x_i,
+\]
+\[
+  \lim_{t\to-\infty}M_t(x,\alpha)
+  =
+  \min_i x_i,
+\]
+and that $M_t$ is nondecreasing as a function of $t$.
+\end{problem}
+
+\begin{solution}
+Set
+\[
+  F(t)
+  :=
+  \ln M_t
+  =
+  \frac1t
+  \ln\left(
+    \sum_{i=1}^{n}\alpha_i x_i^t
+  \right).
+\]
+
+As $t\to0$,
+\[
+  x_i^t
+  =
+  e^{t\ln x_i}
+  =
+  1+t\ln x_i+o(t),
+\]
+so
+\[
+  \sum_{i=1}^{n}\alpha_i x_i^t
+  =
+  1+t
+  \sum_{i=1}^{n}\alpha_i\ln x_i
+  +o(t).
+\]
+Therefore
+\[
+  F(t)
+  \longrightarrow
+  \sum_{i=1}^{n}\alpha_i\ln x_i,
+\]
+and hence
+\[
+  \lim_{t\to0}M_t
+  =
+  \prod_{i=1}^{n}x_i^{\alpha_i}.
+\]
+
+Let
+\[
+  M=\max_i x_i.
+\]
+Then
+\[
+  \sum_i\alpha_i x_i^t
+  \le M^t,
+\]
+while for an index $j$ with $x_j=M$,
+\[
+  \sum_i\alpha_i x_i^t
+  \ge\alpha_jM^t.
+\]
+Taking the $t$th root and letting $t\to+\infty$ gives
+\[
+  M_t\to M.
+\]
+The limit as $t\to-\infty$ follows by applying this argument to $x_i^{-1}$.
+
+Finally, let $s<t$.  Put
+\[
+  p=\frac ts>1
+\]
+when $s>0$.  Jensen's inequality for the convex function $u\mapsto u^p$ gives
+\[
+  \left(
+    \sum_i\alpha_i x_i^s
+  \right)^p
+  \le
+  \sum_i\alpha_i x_i^{sp}
+  =
+  \sum_i\alpha_i x_i^t.
+\]
+Taking the $t$th root yields
+\[
+  M_s\le M_t.
+\]
+The remaining sign configurations follow by the same argument, together with
+the limit at $t=0$.  Hence the family of power means is nondecreasing in its order.
+\end{solution}
+
+
+\begin{problem}[Legendre transform]
+\label{prob:legendre-transform}
+Let $f:I\to\mathbb R$ be convex.  Define
+\[
+  f^*(t)
+  :=
+  \sup_{x\in I}
+  \bigl(tx-f(x)\bigr).
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that $f^*$ is convex on its effective domain.
+  \item Prove the Young--Fenchel inequality
+  \[
+    tx\le f(x)+f^*(t).
+  \]
+  \item Suppose $f$ is differentiable and strictly convex.  Show that, whenever
+  \[
+    t=f'(x_t),
+  \]
+  the supremum is attained at $x_t$ and
+  \[
+    f^*(t)=tx_t-f(x_t).
+  \]
+  \item Compute the transform of
+  \[
+    f(x)=\frac{x^p}{p},
+    \qquad x\ge0,
+    \qquad p>1.
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For every fixed $x$, the function
+\[
+  t\longmapsto tx-f(x)
+\]
+is affine.  A supremum of affine functions is convex, so $f^*$ is convex.
+
+By definition,
+\[
+  f^*(t)
+  \ge
+  tx-f(x),
+\]
+hence
+\[
+  \boxed{
+  tx\le f(x)+f^*(t).
+  }
+\]
+
+If $f$ is differentiable and strictly convex, consider
+\[
+  \Phi_t(x)=tx-f(x).
+\]
+Then
+\[
+  \Phi_t'(x)=t-f'(x).
+\]
+Thus a critical point satisfies
+\[
+  t=f'(x_t).
+\]
+Since $f$ is strictly convex, $-f$ is strictly concave, and therefore $x_t$ is the
+unique maximizer.  Hence
+\[
+  f^*(t)=tx_t-f(x_t).
+\]
+
+Finally let
+\[
+  f(x)=\frac{x^p}{p}.
+\]
+Then
+\[
+  f'(x)=x^{p-1},
+\]
+so
+\[
+  x_t=t^{1/(p-1)}.
+\]
+Writing
+\[
+  \frac1p+\frac1q=1,
+\]
+we have
+\[
+  q=\frac{p}{p-1},
+  \qquad
+  x_t=t^{q-1}.
+\]
+Therefore
+\[
+\begin{aligned}
+  f^*(t)
+  &=
+  t\,t^{q-1}
+  -
+  \frac1p
+  \bigl(t^{q-1}\bigr)^p
+  \\
+  &=
+  t^q-\frac1p t^q
+  \\
+  &=
+  \frac{t^q}{q}.
+\end{aligned}
+\]
+Thus
+\[
+  \boxed{
+  f^*(t)=\frac{t^q}{q}.
+  }
+\]
+The Young--Fenchel inequality becomes
+\[
+  \boxed{
+  xt
+  \le
+  \frac{x^p}{p}
+  +
+  \frac{t^q}{q},
+  }
+\]
+which is precisely Young's inequality.
+\end{solution}
+
+\begin{observation}[What differential calculus now provides]
+The derivative has become a qualitative tool rather than merely a computational
+one:
+\[
+  \operatorname{sign}f'
+  \longrightarrow
+  \text{monotonicity and extrema},
+\]
+\[
+  \operatorname{sign}f''
+  \longrightarrow
+  \text{convexity and inflection},
+\]
+while the mean-value theorem and Taylor expansion control finite increments and
+asymptotic behavior.  These ingredients together provide a systematic method for
+studying the global shape of a real-valued function.
+\end{observation}
+
+\section{Complex Numbers and the Connections Among the Elementary Functions}
+\label{sec:complex-numbers-elementary-functions}
+
+The passage from the real numbers to the complex numbers is not merely an
+algebraic enlargement.  It reveals a remarkable unity among the exponential,
+trigonometric, and hyperbolic functions and provides the natural setting for
+power series and algebraic equations.
+
+
+\subsection{Complex Numbers}
+
+The equation
+\[
+  x^2=-1
+\]
+has no solution in $\mathbb R$.  We therefore adjoin an element $i$ satisfying
+\[
+  i^2=-1
+\]
+and consider expressions
+\[
+  z=x+iy,
+  \qquad x,y\in\mathbb R.
+\]
+
+\begin{definition}[The field of complex numbers]
+\label{def:complex-numbers}
+The set
+\[
+  \mathbb C
+  :=
+  \{x+iy:x,y\in\mathbb R\}
+\]
+is equipped with the operations
+\[
+  (x_1+iy_1)+(x_2+iy_2)
+  =
+  (x_1+x_2)+i(y_1+y_2),
+\]
+and
+\[
+  (x_1+iy_1)(x_2+iy_2)
+  =
+  (x_1x_2-y_1y_2)
+  +
+  i(x_1y_2+x_2y_1).
+\]
+The quantities
+\[
+  \Re z=x,
+  \qquad
+  \Im z=y
+\]
+are called the real and imaginary parts of $z$.
+\end{definition}
+
+The real numbers are identified with the elements $x+i0$, so
+\[
+  \mathbb R\subset\mathbb C.
+\]
+
+\begin{definition}[Conjugate and modulus]
+\label{def:complex-conjugate-modulus}
+For
+\[
+  z=x+iy,
+\]
+define its conjugate and modulus by
+\[
+  \overline z=x-iy,
+  \qquad
+  |z|=\sqrt{x^2+y^2}.
+\]
+\end{definition}
+
+Then
+\[
+  z\overline z=|z|^2,
+\]
+and, if $z\neq0$,
+\[
+  \boxed{
+  z^{-1}
+  =
+  \frac{\overline z}{|z|^2}.
+  }
+\]
+Thus $\mathbb C$ is a field.
+
+The identification
+\[
+  x+iy
+  \longleftrightarrow
+  (x,y)\in\mathbb R^2
+\]
+turns $\mathbb C$ into the complex plane.  The distance between $z_1$ and $z_2$
+is
+\[
+  |z_1-z_2|.
+\]
+
+In particular,
+\[
+  |z+w|\le |z|+|w|,
+\]
+which is simply the triangle inequality in the plane.
+
+Every $z\neq0$ can also be written in polar form.
+
+\begin{definition}[Polar form and argument]
+\label{def:complex-polar-form}
+If $z\neq0$, then
+\[
+  z
+  =
+  r(\cos\varphi+i\sin\varphi),
+  \qquad
+  r=|z|>0.
+\]
+Every such $\varphi$ is called an \emph{argument} of $z$.
+
+The set of all arguments is
+\[
+  \operatorname{Arg}z
+  =
+  \{\varphi+2\pi k:k\in\mathbb Z\}.
+\]
+Choosing one value from a fixed interval of length $2\pi$ gives a branch of the
+argument, usually denoted $\arg z$.
+\end{definition}
+
+The polar representation makes multiplication transparent.
+
+\begin{proposition}[Multiplication in polar form]
+\label{prop:complex-polar-multiplication}
+If
+\[
+  z_j
+  =
+  r_j(\cos\varphi_j+i\sin\varphi_j),
+  \qquad j=1,2,
+\]
+then
+\[
+  z_1z_2
+  =
+  r_1r_2
+  \bigl(
+    \cos(\varphi_1+\varphi_2)
+    +
+    i\sin(\varphi_1+\varphi_2)
+  \bigr).
+\]
+Hence
+\[
+  |z_1z_2|=|z_1||z_2|
+\]
+and, in the multivalued sense,
+\[
+  \operatorname{Arg}(z_1z_2)
+  =
+  \operatorname{Arg}z_1+\operatorname{Arg}z_2.
+\]
+\end{proposition}
+
+Geometrically, multiplication by a fixed number
+\[
+  a=|a|(\cos\theta+i\sin\theta)
+\]
+is the composition of a dilation by $|a|$ and a rotation through $\theta$.
+
+Repeated multiplication gives de Moivre's formula.
+
+\begin{corollary}[De Moivre's formula]
+\label{cor:de-moivre}
+For $n\in\mathbb N$,
+\[
+  \boxed{
+  \bigl(
+    r(\cos\varphi+i\sin\varphi)
+  \bigr)^n
+  =
+  r^n
+  \bigl(
+    \cos n\varphi+i\sin n\varphi
+  \bigr).
+  }
+\]
+\end{corollary}
+
+Consequently, if
+\[
+  a
+  =
+  \rho(\cos\psi+i\sin\psi),
+  \qquad
+  \rho>0,
+\]
+then the equation
+\[
+  z^n=a
+\]
+has the $n$ distinct solutions
+\[
+  \boxed{
+  z_k
+  =
+  \rho^{1/n}
+  \left[
+    \cos\left(
+      \frac{\psi+2\pi k}{n}
+    \right)
+    +
+    i\sin\left(
+      \frac{\psi+2\pi k}{n}
+    \right)
+  \right],
+  }
+\]
+where
+\[
+  k=0,\dots,n-1.
+\]
+
+In particular, the $n$th roots of unity are
+\[
+  \zeta_k
+  =
+  \cos\frac{2\pi k}{n}
+  +
+  i\sin\frac{2\pi k}{n},
+\]
+and form the vertices of a regular $n$-gon on the unit circle.
+
+
+\subsection{Convergence in \texorpdfstring{$\mathbb C$}{C} and Complex Series}
+
+\begin{definition}[Convergence in $\mathbb C$]
+A sequence $(z_n)$ converges to $z$ if
+\[
+  |z_n-z|\longrightarrow0.
+\]
+\end{definition}
+
+If
+\[
+  z_n=x_n+iy_n,
+  \qquad
+  z=x+iy,
+\]
+then
+\[
+  z_n\to z
+  \quad\Longleftrightarrow\quad
+  x_n\to x
+  \text{ and }
+  y_n\to y.
+\]
+
+Indeed,
+\[
+  \max\{|x_n-x|,|y_n-y|\}
+  \le
+  |z_n-z|
+  \le
+  |x_n-x|+|y_n-y|.
+\]
+
+\begin{theorem}[Cauchy criterion in $\mathbb C$]
+\label{thm:cauchy-complex}
+A sequence of complex numbers converges if and only if it is a Cauchy sequence.
+\end{theorem}
+
+This follows immediately from the corresponding theorem for its real and
+imaginary parts.
+
+A complex series
+\[
+  \sum_{n=1}^{\infty}z_n
+\]
+is said to converge if its sequence of partial sums converges.
+
+It is \emph{absolutely convergent} if
+\[
+  \sum_{n=1}^{\infty}|z_n|
+\]
+converges.
+
+\begin{proposition}[Absolute convergence]
+\label{prop:absolute-complex-series}
+Every absolutely convergent complex series converges.
+\end{proposition}
+
+\begin{proof}
+For $n\ge m$,
+\[
+  |z_m+\cdots+z_n|
+  \le
+  |z_m|+\cdots+|z_n|.
+\]
+The result follows from the Cauchy criterion.
+\end{proof}
+
+We shall be especially interested in power series
+\[
+  \sum_{n=0}^{\infty}
+  c_n(z-z_0)^n.
+\]
+
+\begin{theorem}[Cauchy--Hadamard]
+\label{thm:cauchy-hadamard-complex}
+A power series
+\[
+  \sum_{n=0}^{\infty}c_n(z-z_0)^n
+\]
+has a radius of convergence $R\in[0,\infty]$ such that it converges absolutely
+for
+\[
+  |z-z_0|<R
+\]
+and diverges for
+\[
+  |z-z_0|>R.
+\]
+
+When the relevant limit exists,
+\[
+  \boxed{
+  R
+  =
+  \left(
+    \lim_{n\to\infty}|c_n|^{1/n}
+  \right)^{-1}.
+  }
+\]
+No general conclusion is possible on the boundary $|z-z_0|=R$.
+\end{theorem}
+
+\begin{corollary}[Abel's first theorem]
+\label{cor:abel-first}
+If a power series centered at $z_0$ converges at some point $z_*$, then it
+converges absolutely at every $z$ satisfying
+\[
+  |z-z_0|<|z_*-z_0|.
+\]
+\end{corollary}
+
+For example,
+\[
+  1+z+z^2+\cdots
+\]
+converges precisely for $|z|<1$ and
+\[
+  \boxed{
+  \sum_{n=0}^{\infty}z^n
+  =
+  \frac{1}{1-z}.
+  }
+\]
+
+Absolute convergence also makes rearrangement and multiplication legitimate.
+
+\begin{proposition}[Rearrangement and multiplication]
+\label{prop:absolute-series-algebra}
+An absolutely convergent complex series has the same sum after any rearrangement.
+
+Moreover, if
+\[
+  \sum_{n=0}^{\infty}a_n=A,
+  \qquad
+  \sum_{n=0}^{\infty}b_n=B
+\]
+converge absolutely, then the series consisting of all products $a_nb_m$ is
+absolutely convergent, and its sum is
+\[
+  AB.
+\]
+In particular, the Cauchy product satisfies
+\[
+  AB
+  =
+  \sum_{k=0}^{\infty}
+  \sum_{n=0}^{k}
+  a_n b_{k-n}.
+\]
+\end{proposition}
+
+This fact will give the characteristic multiplication law for the exponential
+function.
+
+
+\subsection{Euler's Formula and the Elementary Functions}
+
+The real Taylor series for the exponential, sine, and cosine converge absolutely
+for every complex argument.  We therefore take them as definitions on
+$\mathbb C$:
+
+\[
+  e^z
+  :=
+  \sum_{n=0}^{\infty}\frac{z^n}{n!},
+\]
+\[
+  \cos z
+  :=
+  \sum_{n=0}^{\infty}
+  (-1)^n\frac{z^{2n}}{(2n)!},
+\]
+and
+\[
+  \sin z
+  :=
+  \sum_{n=0}^{\infty}
+  (-1)^n\frac{z^{2n+1}}{(2n+1)!}.
+\]
+
+Using the product theorem for absolutely convergent series,
+\[
+\begin{aligned}
+  e^ze^w
+  &=
+  \sum_{n,m\ge0}
+  \frac{z^nw^m}{n!m!}
+  \\
+  &=
+  \sum_{k=0}^{\infty}
+  \frac1{k!}
+  \sum_{n=0}^{k}
+  \binom{k}{n}z^nw^{k-n}
+  \\
+  &=
+  \sum_{k=0}^{\infty}
+  \frac{(z+w)^k}{k!}.
+\end{aligned}
+\]
+
+Hence
+
+\begin{theorem}[Exponential addition law]
+\label{thm:complex-exp-addition}
+For all $z,w\in\mathbb C$,
+\[
+  \boxed{
+  e^{z+w}=e^ze^w.
+  }
+\]
+\end{theorem}
+
+Substituting $z=iy$ into the exponential series gives one of the central formulas
+of elementary analysis.
+
+\begin{theorem}[Euler's formula]
+\label{thm:euler-formula}
+For every $z\in\mathbb C$,
+\[
+  \boxed{
+  e^{iz}
+  =
+  \cos z+i\sin z.
+  }
+\]
+\end{theorem}
+
+Indeed, separating even and odd powers gives
+\[
+\begin{aligned}
+  e^{iz}
+  &=
+  1+iz-\frac{z^2}{2!}
+  -i\frac{z^3}{3!}
+  +\frac{z^4}{4!}
+  +\cdots
+  \\
+  &=
+  \cos z+i\sin z.
+\end{aligned}
+\]
+
+Replacing $z$ by $-z$ yields
+\[
+  e^{-iz}
+  =
+  \cos z-i\sin z,
+\]
+and therefore
+\[
+  \boxed{
+  \cos z
+  =
+  \frac{e^{iz}+e^{-iz}}{2},
+  \qquad
+  \sin z
+  =
+  \frac{e^{iz}-e^{-iz}}{2i}.
+  }
+\]
+
+Similarly,
+\[
+  \boxed{
+  \cosh z
+  =
+  \frac{e^z+e^{-z}}{2},
+  \qquad
+  \sinh z
+  =
+  \frac{e^z-e^{-z}}{2}.
+  }
+\]
+
+Thus the circular and hyperbolic functions are different manifestations of the
+same complex exponential.
+
+\begin{corollary}[Addition formulas]
+\label{cor:complex-trig-addition}
+For $z,w\in\mathbb C$,
+\[
+  \cos(z+w)
+  =
+  \cos z\cos w-\sin z\sin w,
+\]
+and
+\[
+  \sin(z+w)
+  =
+  \sin z\cos w+\cos z\sin w.
+\]
+\end{corollary}
+
+For real $x$, Euler's formula also gives
+\[
+  e^{i\pi}+1=0,
+\]
+and
+\[
+  e^{i(x+2\pi)}
+  =
+  e^{ix}.
+\]
+Consequently
+\[
+  e^{z+2\pi i}=e^z.
+\]
+
+The polar form of a nonzero complex number can now be written simply as
+\[
+  \boxed{
+  z=re^{i\varphi}.
+  }
+\]
+De Moivre's formula becomes
+\[
+  z^n=r^ne^{in\varphi}.
+\]
+
+
+\subsection{Power Series and Analyticity}
+
+A complex-valued function of a complex variable is a mapping
+\[
+  f:E\subseteq\mathbb C\to\mathbb C.
+\]
+Its derivative is defined by the same formal expression as in the real case, but
+the increment may now approach zero from every direction in the complex plane.
+
+\begin{definition}[Complex derivative]
+\label{def:complex-derivative}
+A function $f:E\to\mathbb C$ is differentiable at $z_0$ if the limit
+\[
+  f'(z_0)
+  :=
+  \lim_{z\to z_0}
+  \frac{f(z)-f(z_0)}{z-z_0}
+\]
+exists.
+
+Equivalently,
+\[
+  f(z)-f(z_0)
+  =
+  f'(z_0)(z-z_0)
+  +
+  o(z-z_0).
+\]
+\end{definition}
+
+Since $\mathbb C$ has the same algebraic rules as $\mathbb R$, the familiar
+differentiation formulas remain valid:
+\[
+  (f+g)'=f'+g',
+\]
+\[
+  (fg)'=f'g+fg',
+\]
+and
+\[
+  (g\circ f)'
+  =
+  (g'\circ f)f'.
+\]
+
+In particular,
+\[
+  (z^n)'=nz^{n-1}.
+\]
+
+\begin{theorem}[Differentiation of a power series]
+\label{thm:complex-power-series-differentiation}
+Suppose
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  c_n(z-z_0)^n
+\]
+has radius of convergence $R>0$.  Then $f$ is infinitely differentiable in
+\[
+  |z-z_0|<R,
+\]
+and the series may be differentiated term by term:
+\[
+  \boxed{
+  f^{(k)}(z)
+  =
+  \sum_{n=k}^{\infty}
+  \frac{n!}{(n-k)!}
+  c_n(z-z_0)^{n-k}.
+  }
+\]
+In particular,
+\[
+  \boxed{
+  c_n
+  =
+  \frac{f^{(n)}(z_0)}{n!}.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+It is enough to prove the result for the first derivative.  The derived series
+\[
+  \sum_{n=1}^{\infty}
+  nc_n(z-z_0)^{n-1}
+\]
+has the same radius of convergence as the original one.
+
+Fix
+\[
+  0<r<R.
+\]
+On the closed disk $|z-z_0|\le r$, both the original series and the derived
+series have uniformly small tails.  For $\zeta\neq z$,
+\[
+  \frac{\zeta^n-z^n}{\zeta-z}
+  =
+  \zeta^{n-1}
+  +
+  \zeta^{n-2}z
+  +\cdots+
+  z^{n-1}.
+\]
+Hence
+\[
+  \left|
+  \frac{\zeta^n-z^n}{\zeta-z}
+  \right|
+  \le nr^{n-1}
+\]
+whenever $|\zeta|,|z|\le r$ after translating the center to $0$.
+
+The tail of the difference quotient is therefore controlled by the convergent
+series
+\[
+  \sum_{n=1}^{\infty}n|c_n|r^{n-1}.
+\]
+Passing to the limit in the finite part yields
+\[
+  f'(z)
+  =
+  \sum_{n=1}^{\infty}
+  nc_n(z-z_0)^{n-1}.
+\]
+Iteration gives the general formula.
+\end{proof}
+
+\begin{definition}[Analytic function]
+\label{def:analytic-complex}
+A function $f$ is \emph{analytic at $z_0$} if in some neighborhood of $z_0$ it
+admits a representation
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  c_n(z-z_0)^n.
+\]
+\end{definition}
+
+Thus an analytic function is automatically infinitely differentiable, and its
+power-series representation is necessarily its Taylor series:
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  \frac{f^{(n)}(z_0)}{n!}(z-z_0)^n.
+\]
+
+\begin{observation}[A fundamental difference from real analysis]
+For real functions,
+\[
+  C^\infty
+  \not\Longrightarrow
+  \text{analytic}.
+\]
+The function $e^{-1/x^2}$ encountered earlier is the standard example.
+
+For complex functions something much stronger is true: if a function possesses a
+complex derivative throughout a neighborhood, then it is analytic there.  The
+proof belongs to the theory of functions of a complex variable and will not be
+developed here.
+\end{observation}
+
+The elementary maps already illustrate the geometry of complex functions.  For
+example,
+\[
+  z=re^{i\varphi}
+  \quad\Longrightarrow\quad
+  z^n=r^ne^{in\varphi}.
+\]
+Thus $z\mapsto z^n$ multiplies arguments by $n$ and raises moduli to the
+$n$th power.  Away from the origin, a typical value has $n$ distinct preimages;
+the origin is a zero of multiplicity $n$.
+
+
+\subsection{Algebraic Closedness of \texorpdfstring{$\mathbb C$}{C}}
+
+We now prove that adjoining the single element $i$ is already enough to solve
+every polynomial equation over the resulting field.
+
+\begin{theorem}[Fundamental theorem of algebra]
+\label{thm:fundamental-theorem-algebra}
+Every nonconstant polynomial
+\[
+  P(z)
+  =
+  c_0+c_1z+\cdots+c_nz^n,
+  \qquad n\ge1,
+\]
+with complex coefficients has at least one root in $\mathbb C$.
+\end{theorem}
+
+\begin{proof}
+Dividing by the leading coefficient, we may assume that $P$ is monic:
+\[
+  P(z)=z^n+c_{n-1}z^{n-1}+\cdots+c_0.
+\]
+Then
+\[
+  |P(z)|\longrightarrow\infty
+  \qquad
+  (|z|\to\infty).
+\]
+Let
+\[
+  \mu
+  :=
+  \inf_{z\in\mathbb C}|P(z)|.
+\]
+For sufficiently large $R$, every point for which $|P(z)|$ is close to $\mu$
+lies in the closed disk $|z|\le R$.  By compactness and continuity, there exists
+$z_0$ such that
+\[
+  |P(z_0)|=\mu.
+\]
+
+Assume for contradiction that
+\[
+  \mu>0.
+\]
+Then $P(z_0)\neq0$.  Define
+\[
+  Q(z)
+  :=
+  \frac{P(z_0+z)}{P(z_0)}.
+\]
+Thus
+\[
+  Q(0)=1,
+  \qquad
+  |Q(z)|\ge1
+\]
+for all $z$.
+
+Let the first nonconstant term of $Q$ be of order $k$:
+\[
+  Q(z)
+  =
+  1+q_kz^k+q_{k+1}z^{k+1}
+  +\cdots+q_nz^n,
+  \qquad
+  q_k\neq0.
+\]
+Write
+\[
+  q_k=\rho e^{i\psi}.
+\]
+Choose
+\[
+  \varphi=\frac{\pi-\psi}{k}.
+\]
+Then
+\[
+  q_ke^{ik\varphi}
+  =
+  -\rho.
+\]
+For
+\[
+  z=re^{i\varphi},
+\]
+we therefore have
+\[
+  Q(z)
+  =
+  1-\rho r^k+O(r^{k+1}).
+\]
+For sufficiently small $r>0$,
+\[
+  |Q(z)|<1,
+\]
+contradicting the minimality of $|P(z_0)|$.
+
+Hence $\mu=0$, and therefore
+\[
+  P(z_0)=0.
+\]
+\end{proof}
+
+\begin{corollary}[Factorization over $\mathbb C$]
+\label{cor:complex-polynomial-factorization}
+Every polynomial of degree $n\ge1$ admits a factorization
+\[
+  \boxed{
+  P(z)
+  =
+  c_n
+  \prod_{j=1}^{n}(z-z_j),
+  }
+\]
+where roots are repeated according to multiplicity.
+\end{corollary}
+
+\begin{corollary}[Real factorization]
+\label{cor:real-polynomial-factorization}
+Every polynomial with real coefficients factors over $\mathbb R$ into linear and
+irreducible quadratic factors.
+\end{corollary}
+
+\begin{proof}
+If $P$ has real coefficients and
+\[
+  P(z_0)=0,
+\]
+then
+\[
+  P(\overline{z_0})
+  =
+  \overline{P(z_0)}
+  =
+  0.
+\]
+Thus every nonreal root occurs together with its conjugate, and
+\[
+  (x-z_0)(x-\overline{z_0})
+  =
+  x^2
+  -
+  2(\Re z_0)x
+  +
+  |z_0|^2
+\]
+has real coefficients.
+\end{proof}
+
+If
+\[
+  P(z)
+  =
+  c
+  \prod_{j=1}^{p}
+  (z-z_j)^{m_j},
+\]
+then differentiation gives
+
+\begin{corollary}[Multiplicity and differentiation]
+\label{cor:root-multiplicity-derivative}
+A root of multiplicity $m\ge2$ of $P$ is a root of multiplicity $m-1$ of $P'$.
+\end{corollary}
+
+This factorization theorem also gives the algebraic basis of partial fractions,
+which will be used later in the study of primitives.
+
+\begin{theorem}[Partial-fraction decomposition]
+\label{thm:partial-fractions}
+Let
+\[
+  \frac{P(x)}{Q(x)}
+\]
+be a proper rational function with real coefficients.  Suppose
+\[
+\begin{aligned}
+  Q(x)
+  &=
+  \prod_{j=1}^{r}
+  (x-a_j)^{m_j}
+  \\
+  &\quad\cdot
+  \prod_{k=1}^{s}
+  \bigl(
+    x^2+b_kx+c_k
+  \bigr)^{n_k},
+\end{aligned}
+\]
+where the quadratic factors are irreducible over $\mathbb R$.
+
+Then there exist unique real constants $A_{j\ell},B_{k\ell},C_{k\ell}$ such that
+\[
+\begin{aligned}
+  \frac{P(x)}{Q(x)}
+  &=
+  \sum_{j=1}^{r}
+  \sum_{\ell=1}^{m_j}
+  \frac{A_{j\ell}}{(x-a_j)^\ell}
+  \\
+  &\quad+
+  \sum_{k=1}^{s}
+  \sum_{\ell=1}^{n_k}
+  \frac{B_{k\ell}x+C_{k\ell}}
+       {(x^2+b_kx+c_k)^\ell}.
+\end{aligned}
+\]
+\end{theorem}
+
+The coefficients can always be found by the method of undetermined
+coefficients.  The significance of the theorem is that every real rational
+function can ultimately be reduced to a finite collection of these elementary
+fractions.
+
+
+\subsection{Selected Problems}
+
+\begin{problem}[Complex logarithms and powers]
+\label{prob:complex-logarithm-powers}
+Let $z\neq0$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Solve
+  \[
+    e^w=z
+  \]
+  for $w\in\mathbb C$.
+
+  \item Determine all values of
+  \[
+    \operatorname{Ln}1,
+    \qquad
+    \operatorname{Ln}i.
+  \]
+
+  \item Define the multivalued complex power by
+  \[
+    z^\alpha
+    :=
+    e^{\alpha\operatorname{Ln}z}.
+  \]
+  Find all values of
+  \[
+    i^i.
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Write
+\[
+  z=re^{i\theta},
+  \qquad
+  r=|z|>0.
+\]
+If
+\[
+  w=u+iv,
+\]
+then
+\[
+  e^w=e^u e^{iv}.
+\]
+Thus
+\[
+  e^u=r,
+  \qquad
+  v=\theta+2\pi k,
+  \qquad
+  k\in\mathbb Z.
+\]
+Hence
+\[
+  \boxed{
+  \operatorname{Ln}z
+  =
+  \left\{
+    \ln|z|
+    +
+    i(\theta+2\pi k):
+    k\in\mathbb Z
+  \right\}.
+  }
+\]
+The complex logarithm is therefore naturally multivalued.
+
+For $z=1$,
+\[
+  \boxed{
+  \operatorname{Ln}1
+  =
+  \{2\pi ik:k\in\mathbb Z\}.
+  }
+\]
+
+For $z=i$,
+\[
+  \boxed{
+  \operatorname{Ln}i
+  =
+  \left\{
+    i\left(
+      \frac{\pi}{2}+2\pi k
+    \right):
+    k\in\mathbb Z
+  \right\}.
+  }
+\]
+
+Finally,
+\[
+\begin{aligned}
+  i^i
+  &=
+  \exp\bigl(i\,\operatorname{Ln}i\bigr)
+  \\
+  &=
+  \exp\left[
+    -\left(
+      \frac{\pi}{2}+2\pi k
+    \right)
+  \right].
+\end{aligned}
+\]
+Thus
+\[
+  \boxed{
+  i^i
+  =
+  \left\{
+    e^{-\pi/2-2\pi k}:
+    k\in\mathbb Z
+  \right\}.
+  }
+\]
+Remarkably, every value is a positive real number.
+\end{solution}
+
+
+\begin{problem}[Radius of convergence and complex singularities]
+\label{prob:radius-complex-singularities}
+Let $\lambda\in\mathbb R$ and consider
+\[
+  f(z)
+  =
+  \frac{1}{1+\lambda^2z^2}.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Determine the points at which $f$ is not defined.
+  \item Expand $f$ into a power series at $z=0$.
+  \item Determine the radius of convergence.
+  \item Explain why the complex-variable viewpoint reveals information that is
+  invisible from the real line alone.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Assume first that $\lambda\neq0$.  The denominator vanishes when
+\[
+  1+\lambda^2z^2=0,
+\]
+that is,
+\[
+  z=\pm\frac{i}{\lambda}.
+\]
+
+For
+\[
+  |\lambda^2z^2|<1,
+\]
+the geometric-series formula gives
+\[
+\begin{aligned}
+  \frac{1}{1+\lambda^2z^2}
+  &=
+  \frac{1}{1-(-\lambda^2z^2)}
+  \\
+  &=
+  \sum_{n=0}^{\infty}
+  (-1)^n\lambda^{2n}z^{2n}.
+\end{aligned}
+\]
+Hence
+\[
+  \boxed{
+  \frac{1}{1+\lambda^2z^2}
+  =
+  1-\lambda^2z^2+\lambda^4z^4-\cdots
+  }
+\]
+for
+\[
+  |z|<\frac1{|\lambda|}.
+\]
+Therefore the radius of convergence is
+\[
+  \boxed{
+  R=\frac1{|\lambda|}.
+  }
+\]
+
+This is exactly the distance from the center $z=0$ to the nearest singularities
+\[
+  \pm\frac{i}{\lambda}.
+\]
+
+On the real line the function
+\[
+  \frac{1}{1+\lambda^2x^2}
+\]
+has no singularities at all, yet its Taylor series at the origin has only the finite
+radius
+\[
+  \frac1{|\lambda|}.
+\]
+The obstruction becomes visible only after passing to the complex plane.
+
+If $\lambda=0$, then $f\equiv1$ and the radius of convergence is infinite.
+\end{solution}
+
+\begin{observation}[What the complex extension reveals]
+Passing from $\mathbb R$ to $\mathbb C$ unifies several apparently unrelated
+phenomena:
+\[
+  z=re^{i\varphi}
+\]
+turns multiplication into dilation and rotation,
+\[
+  e^{iz}=\cos z+i\sin z
+\]
+places the exponential and trigonometric functions in one structure, and power
+series connect local analytic behavior with the location of complex singularities.
+
+At the algebraic level, the same extension is already complete:
+every nonconstant polynomial over $\mathbb C$ factors entirely into linear
+factors.
+\end{observation}
+
+\section{Some Applications of Differential Calculus in Natural Science}
+\label{sec:applications-differential-calculus-natural-science}
+
+The problems considered in this section arise from very different parts of
+natural science, yet they repeatedly lead to the same elementary differential
+equations.  Our purpose is not to develop a general theory of differential
+equations, but to see how differential calculus converts local physical laws into
+explicit quantitative models.
+
+A recurring equation will be
+\[
+  y'(t)=ay(t)+b,
+\]
+whose solutions are governed by the exponential function.
+
+
+\subsection{Motion of a Body of Variable Mass}
+
+Consider a rocket moving along a straight line far from external gravitational
+fields.  Let
+\[
+  M(t)
+\]
+be its total mass at time $t$,
+\[
+  V(t)
+\]
+its velocity, and let $\omega>0$ be the speed at which the combustion products
+are expelled relative to the rocket.
+
+During a short interval from $t$ to $t+h$, the mass changes by
+\[
+  \Delta M=M(t+h)-M(t)<0.
+\]
+The expelled mass is therefore $-\Delta M$.
+
+Since the velocity of the expelled material differs from $V(t)-\omega$ only by
+a quantity tending to zero with $h$, conservation of momentum gives
+\[
+\begin{aligned}
+  M(t)V(t)
+  &=
+  M(t+h)V(t+h)
+  \\
+  &\quad+
+  \bigl(V(t)-\omega+o(1)\bigr)
+  \bigl(M(t)-M(t+h)\bigr).
+\end{aligned}
+\]
+
+After cancellation and division by $h$, passage to the limit yields
+
+\begin{proposition}[Equation of motion for a variable-mass body]
+\label{prop:variable-mass-equation}
+Under the assumptions above,
+\[
+  \boxed{
+  M(t)V'(t)=-\omega M'(t).
+  }
+\]
+\end{proposition}
+
+Since $M(t)>0$,
+\[
+  V'(t)
+  =
+  -\omega\frac{M'(t)}{M(t)}
+  =
+  \bigl(-\omega\ln M(t)\bigr)'.
+\]
+Hence
+\[
+  V(t)+\omega\ln M(t)=C.
+\]
+
+If
+\[
+  V(0)=V_0,
+\]
+then
+
+\begin{theorem}[Rocket equation]
+\label{thm:rocket-equation}
+The velocity of the rocket satisfies
+\[
+  \boxed{
+  V(t)
+  =
+  V_0
+  +
+  \omega
+  \ln\frac{M(0)}{M(t)}.
+  }
+\]
+\end{theorem}
+
+If $m_R$ is the dry mass of the rocket and $m_F$ its initial fuel mass, then after
+all fuel has been expelled,
+\[
+  M(0)=m_R+m_F,
+  \qquad
+  M=m_R,
+\]
+so
+\[
+  \boxed{
+  V
+  =
+  V_0
+  +
+  \omega
+  \ln\left(
+    1+\frac{m_F}{m_R}
+  \right).
+  }
+\]
+
+\begin{observation}
+The dependence on the mass ratio is only logarithmic.  Increasing the exhaust
+velocity $\omega$ is therefore substantially more effective than simply increasing
+the fuel-to-rocket mass ratio.
+\end{observation}
+
+
+\subsection{The Barometric Formula}
+
+Let $p(h)$ denote atmospheric pressure at elevation $h$ and $\rho(h)$ the
+corresponding density.
+
+Consider a thin horizontal layer of thickness $\Delta h$.  Its weight per unit
+horizontal area is approximately
+\[
+  g\rho(\xi)\Delta h,
+\]
+where $\xi$ lies between $h$ and $h+\Delta h$.  Hence
+\[
+  p(h+\Delta h)-p(h)
+  =
+  -g\rho(\xi)\Delta h.
+\]
+Passing to the limit gives
+
+\[
+  \boxed{
+  p'(h)=-g\rho(h).
+  }
+\]
+
+To eliminate $\rho$, use the ideal-gas relation
+\[
+  pV=RT.
+\]
+If $M$ denotes the molar mass of the gas, then
+\[
+  \rho=\frac{M}{V},
+\]
+and therefore
+\[
+  p
+  =
+  \rho\frac{RT}{M}.
+\]
+Set
+\[
+  \lambda(T):=\frac{RT}{M}.
+\]
+Then
+\[
+  p=\lambda(T)\rho.
+\]
+
+If the temperature is approximately constant, $\lambda$ is constant and
+\[
+  p'(h)
+  =
+  -\frac{g}{\lambda}p(h).
+\]
+
+\begin{theorem}[Barometric formula]
+\label{thm:barometric-formula}
+If the atmosphere is modeled as an ideal gas of constant temperature and
+\[
+  p(0)=p_0,
+\]
+then
+\[
+  \boxed{
+  p(h)
+  =
+  p_0
+  \exp\left(
+    -\frac{g}{\lambda}h
+  \right).
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  \frac{p'(h)}{p(h)}
+  =
+  -\frac{g}{\lambda},
+\]
+we have
+\[
+  (\ln p(h))'
+  =
+  -\frac{g}{\lambda}.
+\]
+Thus
+\[
+  \ln p(h)
+  =
+  -\frac{g}{\lambda}h+C.
+\]
+The condition $p(0)=p_0$ gives $e^C=p_0$.
+\end{proof}
+
+\begin{observation}
+The barometric formula is a mathematical model, not an exact law of the real
+atmosphere.  In particular, temperature is not constant with altitude.  The
+differential equation remains useful, but a more realistic temperature law changes
+its solution.
+\end{observation}
+
+
+\subsection{Radioactive Decay, Chain Reactions, and Reactors}
+
+Suppose $N(t)$ is the number of radioactive nuclei that have not yet decayed.
+The statistical law of radioactive decay states that over a short interval $h$,
+\[
+  N(t+h)-N(t)
+  \approx
+  -\lambda N(t)h,
+\]
+where $\lambda>0$ is characteristic of the substance.
+
+Passing to the limit yields
+\[
+  \boxed{
+  N'(t)=-\lambda N(t).
+  }
+\]
+
+Hence
+
+\begin{proposition}[Exponential law of radioactive decay]
+\label{prop:radioactive-decay}
+If
+\[
+  N(0)=N_0,
+\]
+then
+\[
+  \boxed{
+  N(t)=N_0e^{-\lambda t}.
+  }
+\]
+\end{proposition}
+
+The \emph{half-life} $T$ is determined by
+\[
+  N(T)=\frac12N_0.
+\]
+Thus
+\[
+  e^{-\lambda T}=\frac12,
+\]
+and therefore
+\[
+  \boxed{
+  T=\frac{\ln2}{\lambda}.
+  }
+\]
+
+The same principle describes a simple model of a chain reaction.
+
+Suppose a radioactive substance occupies a sphere of radius $r$.  Neutrons are
+generated at a rate proportional to $N(t)$, but some are lost through the boundary.
+The volume of a thin boundary layer is proportional to $r^2h$, whereas the volume
+of the sphere is proportional to $r^3$.  Thus the relative loss rate is proportional
+to $1/r$.
+
+This leads to
+\[
+  N'(t)
+  =
+  \left(
+    \alpha-\frac{\beta}{r}
+  \right)N(t),
+\]
+and hence
+\[
+  \boxed{
+  N(t)
+  =
+  N_0
+  \exp\left[
+    \left(
+      \alpha-\frac{\beta}{r}
+    \right)t
+  \right].
+  }
+\]
+
+The sign of
+\[
+  \alpha-\frac{\beta}{r}
+\]
+determines the qualitative behavior.
+
+\begin{observation}[Critical size]
+The value
+\[
+  r_c=\frac{\beta}{\alpha}
+\]
+is the critical radius of this simplified model:
+\[
+\begin{cases}
+  r>r_c
+  &\Longrightarrow
+  \text{exponential growth},
+  \\[1mm]
+  r=r_c
+  &\Longrightarrow
+  N(t)\text{ remains constant},
+  \\[1mm]
+  r<r_c
+  &\Longrightarrow
+  \text{exponential decay}.
+\end{cases}
+\]
+\end{observation}
+
+If an external source supplies $n$ neutrons per unit time, the model becomes
+\[
+  N'(t)=aN(t)+n,
+  \qquad
+  a:=\alpha-\frac{\beta}{r}.
+\]
+For $a\neq0$,
+\[
+  \boxed{
+  N(t)
+  =
+  \left(
+    N_0+\frac{n}{a}
+  \right)e^{at}
+  -
+  \frac{n}{a}.
+  }
+\]
+For $a=0$,
+\[
+  N(t)=N_0+nt.
+\]
+
+Thus several physically distinct processes have already reduced to essentially
+the same elementary differential equation.
+
+
+\subsection{Falling Bodies in the Atmosphere}
+
+Ignoring air resistance, Newton's law gives
+\[
+  v'(t)=g
+\]
+for a body falling near the surface of the Earth.
+
+A more realistic first approximation assumes that the resistance force is
+proportional to the velocity:
+\[
+  F_{\mathrm{res}}=-\alpha v.
+\]
+Newton's second law gives
+\[
+  mv'(t)=mg-\alpha v(t).
+\]
+Set
+\[
+  \beta=\frac{\alpha}{m}.
+\]
+Then
+\[
+  v'(t)=-\beta v(t)+g.
+\]
+
+The equilibrium velocity is
+\[
+  v_\infty=\frac{g}{\beta}=\frac{mg}{\alpha}.
+\]
+Indeed, letting
+\[
+  u(t)=v(t)-\frac{g}{\beta},
+\]
+we obtain
+\[
+  u'(t)=-\beta u(t).
+\]
+
+\begin{proposition}[Falling body with linear drag]
+\label{prop:falling-linear-drag}
+If
+\[
+  v(0)=v_0,
+\]
+then
+\[
+  \boxed{
+  v(t)
+  =
+  \frac{mg}{\alpha}
+  +
+  \left(
+    v_0-\frac{mg}{\alpha}
+  \right)
+  e^{-(\alpha/m)t}.
+  }
+\]
+Consequently,
+\[
+  \boxed{
+  \lim_{t\to\infty}v(t)
+  =
+  \frac{mg}{\alpha}.
+  }
+\]
+\end{proposition}
+
+The quantity
+\[
+  \frac{mg}{\alpha}
+\]
+is the terminal velocity predicted by the linear-resistance model.
+
+When $\alpha\to0$, the formula reduces to
+\[
+  v(t)\to v_0+gt,
+\]
+as expected in the absence of resistance.
+
+\begin{observation}[On mathematical modeling]
+The linear law
+\[
+  F_{\mathrm{res}}\propto v
+\]
+is valid only in certain regimes.  At higher speeds, a quadratic law
+\[
+  F_{\mathrm{res}}\propto v^2
+\]
+may be more appropriate.
+
+Differential calculus solves the model once its assumptions have been specified;
+the adequacy of those assumptions is determined by the underlying science and
+experiment.
+\end{observation}
+
+
+\subsection{The Number \texorpdfstring{$e$}{e} and the Exponential Function Revisited}
+
+The preceding examples repeatedly lead to
+\[
+  f'(x)=\alpha f(x).
+\]
+The exponential function is therefore not merely a convenient definition from
+earlier chapters: it arises naturally as the function whose rate of change is
+proportional to its present value.
+
+For $\alpha=1$, consider
+\[
+  f'(x)=f(x),
+  \qquad
+  f(0)=1.
+\]
+
+\begin{proposition}[Characterization of the exponential]
+\label{prop:exp-differential-equation}
+The unique solution of
+\[
+  f'=f,
+  \qquad
+  f(0)=1,
+\]
+is
+\[
+  f(x)=e^x.
+\]
+More generally,
+\[
+  f'=\alpha f,
+  \qquad
+  f(0)=f_0,
+\]
+has the solution
+\[
+  \boxed{
+  f(x)=f_0e^{\alpha x}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+The displayed functions satisfy the equations directly.
+
+For uniqueness, if $f'=\alpha f$, then
+\[
+  \bigl(e^{-\alpha x}f(x)\bigr)'
+  =
+  e^{-\alpha x}
+  \bigl(f'(x)-\alpha f(x)\bigr)
+  =
+  0.
+\]
+Hence
+\[
+  e^{-\alpha x}f(x)=C,
+\]
+and the initial condition determines $C$.
+\end{proof}
+
+There is another route to the exponential which begins directly from the
+differential equation.
+
+Divide the interval from $0$ to $x$ into $n$ equal pieces
+\[
+  h=\frac{x}{n},
+  \qquad
+  x_k=kh.
+\]
+The differential approximation gives
+\[
+  f(x_{k+1})
+  \approx
+  f(x_k)+f'(x_k)h.
+\]
+Since $f'=f$,
+\[
+  f(x_{k+1})
+  \approx
+  f(x_k)(1+h).
+\]
+Iterating,
+\[
+  f(x)
+  \approx
+  \left(
+    1+\frac{x}{n}
+  \right)^n.
+\]
+
+This leads to
+
+\[
+  \boxed{
+  e^x
+  =
+  \lim_{n\to\infty}
+  \left(
+    1+\frac{x}{n}
+  \right)^n.
+  }
+\]
+
+The corresponding piecewise-linear approximation to the solution is known as
+\emph{Euler's polygonal method}.
+
+\begin{observation}[Euler's polygonal method]
+For a general differential equation
+\[
+  y'=F(x,y),
+\]
+the idea is to replace the unknown curve locally by its tangent:
+\[
+  y_{k+1}
+  \approx
+  y_k+F(x_k,y_k)h.
+\]
+Even at this elementary stage, the differential
+\[
+  dy\approx y'\,dx
+\]
+has become a numerical evolution rule.
+\end{observation}
+
+A third route uses power series.  Suppose formally
+\[
+  f(x)
+  =
+  \sum_{n=0}^{\infty}c_nx^n.
+\]
+Since $f'=f$ and $f(0)=1$,
+\[
+  c_0=1,
+\]
+and comparison of coefficients gives
+\[
+  (n+1)c_{n+1}=c_n.
+\]
+Hence
+\[
+  c_n=\frac1{n!},
+\]
+so
+\[
+  \boxed{
+  e^x
+  =
+  \sum_{n=0}^{\infty}
+  \frac{x^n}{n!}.
+  }
+\]
+
+Thus the three descriptions
+\[
+  f'=f,\qquad f(0)=1,
+\]
+\[
+  e^x
+  =
+  \lim_{n\to\infty}
+  \left(1+\frac{x}{n}\right)^n,
+\]
+and
+\[
+  e^x
+  =
+  \sum_{n=0}^{\infty}\frac{x^n}{n!}
+\]
+describe the same function.
+
+
+\subsection{Oscillations}
+
+Let a point mass $m$ move along the $x$-axis under the restoring force
+\[
+  F=-kx,
+  \qquad k>0.
+\]
+Newton's law gives
+\[
+  m\ddot x=-kx,
+\]
+or
+\[
+  \boxed{
+  \ddot x+\frac{k}{m}x=0.
+  }
+\]
+
+Set
+\[
+  \omega:=\sqrt{\frac{k}{m}}.
+\]
+We look for a solution of the form
+\[
+  x(t)=e^{\lambda t}.
+\]
+Substitution gives the characteristic equation
+\[
+  \lambda^2+\omega^2=0,
+\]
+whose roots are
+\[
+  \lambda=\pm i\omega.
+\]
+Euler's formula then gives two real solutions
+\[
+  \cos\omega t,
+  \qquad
+  \sin\omega t.
+\]
+
+Thus
+\[
+  x(t)
+  =
+  c_1\cos\omega t
+  +
+  c_2\sin\omega t.
+\]
+
+If
+\[
+  x(0)=x_0,
+  \qquad
+  \dot x(0)=v_0,
+\]
+then
+\[
+  c_1=x_0,
+  \qquad
+  c_2=\frac{v_0}{\omega},
+\]
+and therefore
+
+\begin{theorem}[Simple harmonic oscillation]
+\label{thm:simple-harmonic-oscillator}
+The solution of
+\[
+  m\ddot x+kx=0,
+  \qquad
+  x(0)=x_0,
+  \qquad
+  \dot x(0)=v_0,
+\]
+is
+\[
+  \boxed{
+  x(t)
+  =
+  x_0\cos\omega t
+  +
+  \frac{v_0}{\omega}\sin\omega t,
+  \qquad
+  \omega=\sqrt{\frac{k}{m}}.
+  }
+\]
+\end{theorem}
+
+Equivalently,
+\[
+  x(t)=A\sin(\omega t+\varphi),
+\]
+where
+\[
+  A
+  =
+  \sqrt{
+    x_0^2+\frac{v_0^2}{\omega^2}
+  }.
+\]
+The period is
+\[
+  \boxed{
+  T=\frac{2\pi}{\omega}
+  =
+  2\pi\sqrt{\frac{m}{k}}.
+  }
+\]
+
+\begin{proposition}[Energy of the harmonic oscillator]
+\label{prop:harmonic-oscillator-energy}
+For every solution of
+\[
+  m\ddot x+kx=0,
+\]
+the quantity
+\[
+  \boxed{
+  E(t)
+  =
+  \frac{m}{2}\dot x(t)^2
+  +
+  \frac{k}{2}x(t)^2
+  }
+\]
+is constant.
+\end{proposition}
+
+\begin{proof}
+Differentiating,
+\[
+\begin{aligned}
+  E'(t)
+  &=
+  m\dot x\ddot x+kx\dot x
+  \\
+  &=
+  \dot x\bigl(m\ddot x+kx\bigr)
+  =0.
+\end{aligned}
+\]
+\end{proof}
+
+Here
+\[
+  \frac{m}{2}\dot x^2
+\]
+is kinetic energy and
+\[
+  \frac{k}{2}x^2
+\]
+is elastic potential energy.
+
+The same exponential method also explains unstable and damped motion.
+
+If the sign of the restoring force is reversed, so that
+\[
+  \ddot x-\gamma^2x=0,
+\]
+the characteristic roots are real:
+\[
+  \lambda=\pm\gamma.
+\]
+Thus
+\[
+  x(t)=c_1e^{-\gamma t}+c_2e^{\gamma t},
+\]
+and the equilibrium $x=0$ is unstable.
+
+Now include linear friction:
+\[
+  m\ddot x+\alpha\dot x+kx=0,
+  \qquad
+  \alpha>0.
+\]
+The characteristic equation is
+\[
+  \lambda^2
+  +
+  \frac{\alpha}{m}\lambda
+  +
+  \frac{k}{m}
+  =
+  0,
+\]
+with roots
+\[
+  \lambda_{1,2}
+  =
+  -\frac{\alpha}{2m}
+  \pm
+  \frac{\sqrt{\alpha^2-4mk}}{2m}.
+\]
+
+In the oscillatory case
+\[
+  \alpha^2<4mk,
+\]
+write
+\[
+  \omega
+  =
+  \frac{\sqrt{4mk-\alpha^2}}{2m}.
+\]
+Then
+\[
+  \boxed{
+  x(t)
+  =
+  e^{-\alpha t/(2m)}
+  \bigl(
+    c_1\cos\omega t
+    +
+    c_2\sin\omega t
+  \bigr).
+  }
+\]
+Equivalently,
+\[
+  x(t)
+  =
+  A e^{-\alpha t/(2m)}
+  \sin(\omega t+\varphi).
+\]
+
+Thus the oscillations retain their periodic factor while their amplitude decreases
+exponentially.
+
+\begin{proposition}[Energy dissipation under friction]
+\label{prop:damped-oscillator-energy}
+If
+\[
+  m\ddot x+\alpha\dot x+kx=0,
+  \qquad
+  \alpha>0,
+\]
+then
+\[
+  E(t)
+  =
+  \frac{m}{2}\dot x^2
+  +
+  \frac{k}{2}x^2
+\]
+satisfies
+\[
+  \boxed{
+  E'(t)=-\alpha\dot x(t)^2\le0.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+We compute
+\[
+\begin{aligned}
+  E'
+  &=
+  m\dot x\ddot x+kx\dot x
+  \\
+  &=
+  \dot x
+  \bigl(
+    m\ddot x+kx
+  \bigr)
+  \\
+  &=
+  -\alpha\dot x^2.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{observation}
+The identity
+\[
+  E'(t)=-\alpha\dot x^2
+\]
+is the simplest prototype of an \emph{energy method}: construct a nonnegative
+quantity describing the state of a system, differentiate it, and use the sign of its
+derivative to extract qualitative information.
+\end{observation}
+
+
+\subsection{Selected Problems}
+
+\begin{problem}[Efficiency of rocket propulsion]
+\label{prob:rocket-efficiency}
+Assume that the chemical energy per unit mass of fuel is $Q$ and that the exhaust
+velocity satisfies
+\[
+  \frac{\omega^2}{2}=\eta Q,
+\]
+where $0<\eta\le1$ is the efficiency of converting chemical energy into kinetic
+energy of the exhaust.
+
+A rocket starts from rest, has dry mass $m_R$, and burns fuel of mass $m_F$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Express its final velocity in terms of
+  \[
+    \mu:=\frac{m_F}{m_R}.
+  \]
+
+  \item If the efficiency of the rocket itself is defined by
+  \[
+    \mathcal E
+    :=
+    \frac{\frac12m_RV^2}{m_FQ},
+  \]
+  show that
+  \[
+    \mathcal E
+    =
+    \eta
+    \frac{\ln^2(1+\mu)}{\mu}.
+  \]
+
+  \item Derive the equation satisfied by a mass ratio $\mu$ for which
+  $\mathcal E$ is maximal.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+The rocket equation gives
+\[
+  V
+  =
+  \omega
+  \ln\left(
+    1+\frac{m_F}{m_R}
+  \right),
+\]
+so
+\[
+  \boxed{
+  V=\omega\ln(1+\mu).
+  }
+\]
+
+Using
+\[
+  \omega^2=2\eta Q,
+\]
+we obtain
+\[
+\begin{aligned}
+  \mathcal E
+  &=
+  \frac{
+    \frac12m_R\omega^2
+    \ln^2(1+\mu)
+  }{
+    m_FQ
+  }
+  \\
+  &=
+  \frac{
+    m_R\eta Q\ln^2(1+\mu)
+  }{
+    m_FQ
+  }
+  \\
+  &=
+  \boxed{
+  \eta
+  \frac{\ln^2(1+\mu)}{\mu}.
+  }
+\end{aligned}
+\]
+
+Thus it remains to maximize
+\[
+  F(\mu)
+  =
+  \frac{\ln^2(1+\mu)}{\mu},
+  \qquad
+  \mu>0.
+\]
+Differentiation gives
+\[
+  F'(\mu)
+  =
+  \frac{
+    \displaystyle
+    \frac{2\mu\ln(1+\mu)}{1+\mu}
+    -
+    \ln^2(1+\mu)
+  }{\mu^2}.
+\]
+For a nontrivial critical point,
+\[
+  \ln(1+\mu)\neq0,
+\]
+so
+\[
+  \boxed{
+  \ln(1+\mu)
+  =
+  \frac{2\mu}{1+\mu}.
+  }
+\]
+This equation determines the optimal fuel-to-dry-mass ratio.
+\end{solution}
+
+
+\begin{problem}[The plane harmonic oscillator]
+\label{prob:plane-harmonic-oscillator}
+Let a point mass move in the plane according to
+\[
+  m\ddot{\mathbf r}(t)
+  =
+  -k\mathbf r(t),
+  \qquad
+  k>0.
+\]
+Set
+\[
+  \omega=\sqrt{\frac{k}{m}}.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+    \mathbf r(t)
+    =
+    \mathbf a\cos\omega t
+    +
+    \mathbf b\sin\omega t
+  \]
+  for constant vectors $\mathbf a,\mathbf b$ determined by the initial data.
+
+  \item Show that the trajectory lies in the plane spanned by
+  $\mathbf r(0)$ and $\dot{\mathbf r}(0)$ and is, in general, an ellipse
+  centered at the origin.
+
+  \item Prove conservation of the energy
+  \[
+    E
+    =
+    \frac m2|\dot{\mathbf r}|^2
+    +
+    \frac k2|\mathbf r|^2.
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Each Cartesian component satisfies
+\[
+  \ddot x+\omega^2x=0,
+\]
+and therefore
+\[
+  \boxed{
+  \mathbf r(t)
+  =
+  \mathbf a\cos\omega t
+  +
+  \mathbf b\sin\omega t.
+  }
+\]
+From
+\[
+  \mathbf r(0)=\mathbf a,
+\]
+and
+\[
+  \dot{\mathbf r}(0)=\omega\mathbf b,
+\]
+we obtain
+\[
+  \mathbf a=\mathbf r(0),
+  \qquad
+  \mathbf b=\frac1\omega\dot{\mathbf r}(0).
+\]
+
+Thus every value of $\mathbf r(t)$ belongs to
+\[
+  \operatorname{span}
+  \{
+    \mathbf r(0),
+    \dot{\mathbf r}(0)
+  \}.
+\]
+If the two initial vectors are collinear, the motion is along a line.  Otherwise
+they span a plane.
+
+After choosing suitable axes in that plane, the trajectory takes the form
+\[
+  x=A\cos\omega t,
+  \qquad
+  y=B\sin\omega t,
+\]
+and hence
+\[
+  \boxed{
+  \frac{x^2}{A^2}
+  +
+  \frac{y^2}{B^2}
+  =
+  1.
+  }
+\]
+Thus the generic orbit is an ellipse centered at the force center.
+
+Finally,
+\[
+\begin{aligned}
+  \frac{dE}{dt}
+  &=
+  m\dot{\mathbf r}\cdot\ddot{\mathbf r}
+  +
+  k\mathbf r\cdot\dot{\mathbf r}
+  \\
+  &=
+  \dot{\mathbf r}\cdot
+  \bigl(
+    m\ddot{\mathbf r}
+    +
+    k\mathbf r
+  \bigr)
+  \\
+  &=0.
+\end{aligned}
+\]
+Hence
+\[
+  \boxed{
+  E=
+  \frac m2|\dot{\mathbf r}|^2
+  +
+  \frac k2|\mathbf r|^2
+  =\text{constant}.
+  }
+\]
+\end{solution}
+
+\begin{observation}[A common mathematical structure]
+The examples of this section have very different physical interpretations, but
+their mathematical cores are remarkably economical:
+\[
+  y'=ay
+\]
+produces exponential growth or decay,
+\[
+  y'=ay+b
+\]
+produces relaxation toward an equilibrium, and
+\[
+  y''+\omega^2y=0
+\]
+produces oscillation.
+
+Thus the elementary exponential and trigonometric functions arise naturally as
+the basic response functions of simple dynamical laws.
+\end{observation}
+
+\section{Primitives}
+\label{sec:primitives}
+
+Differentiation passes from a function to its local rate of change.  The inverse
+problem asks whether one can recover a function from its derivative.  Even in one
+variable this problem is substantially less algorithmic than differentiation and
+leads naturally toward integral calculus.
+
+\subsection{The Primitive and the Indefinite Integral}
+
+\begin{definition}[Primitive]
+\label{def:primitive}
+Let $f:I\to\mathbb R$ be defined on an interval $I$.  A differentiable function
+$F:I\to\mathbb R$ is called a \emph{primitive} of $f$ on $I$ if
+\[
+  F'(x)=f(x)
+  \qquad
+  (x\in I).
+\]
+Equivalently,
+\[
+  dF(x)=f(x)\,dx.
+\]
+\end{definition}
+
+For example,
+\[
+  F(x)=\arctan x
+\]
+is a primitive of
+\[
+  f(x)=\frac{1}{1+x^2}
+\]
+on the entire real line.
+
+The mean-value theorem immediately determines the complete family of primitives.
+
+\begin{proposition}[Uniqueness up to a constant]
+\label{prop:primitives-differ-constant}
+If $F_1$ and $F_2$ are primitives of the same function $f$ on an interval $I$,
+then
+\[
+  \boxed{
+  F_1(x)-F_2(x)=C
+  }
+\]
+for some constant $C$.
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  (F_1-F_2)'=0
+\]
+on the interval $I$, the criterion for constancy obtained from Lagrange's theorem
+gives
+\[
+  F_1-F_2\equiv C.
+\]
+\end{proof}
+
+The connectedness of the domain is essential.  If the common domain has several
+interval components, the constant may be different on different components.
+
+\begin{definition}[Indefinite integral]
+\label{def:indefinite-integral}
+The notation
+\[
+  \int f(x)\,dx
+\]
+denotes the family of all primitives of $f$ on a specified interval.
+
+If $F$ is one primitive, then
+\[
+  \boxed{
+  \int f(x)\,dx=F(x)+C.
+  }
+\]
+The function $f$ is called the \emph{integrand}, and $f(x)\,dx$ the corresponding
+differential form.
+\end{definition}
+
+Thus differentiation and indefinite integration are inverse operations up to an
+additive constant:
+\[
+  d\left(\int f(x)\,dx\right)
+  =
+  f(x)\,dx,
+\]
+and
+\[
+  \int dF(x)
+  =
+  F(x)+C.
+\]
+
+\begin{observation}[The meaning of the constant]
+Suppose the velocity $v(t)$ of a particle moving on a line is known.  Its
+position $x(t)$ satisfies
+\[
+  x'(t)=v(t),
+\]
+so $x$ is a primitive of $v$.
+
+Velocity alone determines displacement but not absolute position.  The additional
+condition
+\[
+  x(0)=x_0
+\]
+determines the constant and therefore the motion uniquely.
+\end{observation}
+
+The existence problem will be settled later in integral calculus: every continuous
+function on an interval possesses a primitive.
+
+
+\subsection{General Methods for Finding Primitives}
+
+The basic rules follow directly by reversing the rules of differentiation.
+
+\begin{proposition}[Linearity]
+\label{prop:indefinite-integral-linearity}
+For constants $\alpha,\beta$,
+\[
+  \boxed{
+  \int
+  \bigl(
+    \alpha f(x)+\beta g(x)
+  \bigr)\,dx
+  =
+  \alpha\int f(x)\,dx
+  +
+  \beta\int g(x)\,dx.
+  }
+\]
+\end{proposition}
+
+The arbitrary constant is understood to be absorbed into the final answer.
+
+\begin{theorem}[Integration by parts]
+\label{thm:integration-by-parts}
+If $u$ and $v$ are differentiable, then
+\[
+  \boxed{
+  \int u\,dv
+  =
+  uv-\int v\,du.
+  }
+\]
+Equivalently,
+\[
+  \int u(x)v'(x)\,dx
+  =
+  u(x)v(x)
+  -
+  \int u'(x)v(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+This is the product rule
+\[
+  (uv)'=u'v+uv'
+\]
+rewritten in terms of primitives.
+\end{proof}
+
+\begin{theorem}[Change of variable]
+\label{thm:indefinite-substitution}
+Suppose
+\[
+  F'(x)=f(x)
+\]
+and $\varphi$ is continuously differentiable.  Then
+\[
+  \boxed{
+  \int
+  f(\varphi(t))\varphi'(t)\,dt
+  =
+  F(\varphi(t))+C.
+  }
+\]
+Symbolically,
+\[
+  x=\varphi(t),
+  \qquad
+  dx=\varphi'(t)\,dt.
+\]
+\end{theorem}
+
+\begin{proof}
+This is the chain rule:
+\[
+  \frac{d}{dt}F(\varphi(t))
+  =
+  f(\varphi(t))\varphi'(t).
+\]
+\end{proof}
+
+For reference, some elementary primitives are
+\[
+  \int x^\alpha\,dx
+  =
+  \frac{x^{\alpha+1}}{\alpha+1}+C,
+  \qquad
+  \alpha\neq-1,
+\]
+\[
+  \int\frac{dx}{x}
+  =
+  \ln|x|+C,
+\]
+\[
+  \int e^x\,dx=e^x+C,
+\]
+\[
+  \int\sin x\,dx=-\cos x+C,
+  \qquad
+  \int\cos x\,dx=\sin x+C,
+\]
+\[
+  \int\frac{dx}{1+x^2}
+  =
+  \arctan x+C,
+\]
+and
+\[
+  \int\frac{dx}{\sqrt{1-x^2}}
+  =
+  \arcsin x+C.
+\]
+
+Each formula is understood on an interval where the integrand is defined.
+
+\begin{example}[Integration by parts]
+\label{ex:int-log}
+Taking
+\[
+  u=\ln x,
+  \qquad
+  dv=dx,
+\]
+we obtain
+\[
+\begin{aligned}
+  \int\ln x\,dx
+  &=
+  x\ln x-\int x\frac{dx}{x}
+  \\
+  &=
+  \boxed{
+  x\ln x-x+C.
+  }
+\end{aligned}
+\]
+\end{example}
+
+\begin{example}[A simple substitution]
+\label{ex:int-substitution}
+For
+\[
+  \int\frac{t\,dt}{1+t^2},
+\]
+set
+\[
+  u=1+t^2,
+  \qquad
+  du=2t\,dt.
+\]
+Then
+\[
+  \boxed{
+  \int\frac{t\,dt}{1+t^2}
+  =
+  \frac12\ln(1+t^2)+C.
+  }
+\]
+\end{example}
+
+\begin{example}[Exponential times trigonometric function]
+\label{ex:int-exp-cos}
+Repeated integration by parts gives
+\[
+  \boxed{
+  \int e^{ax}\cos bx\,dx
+  =
+  \frac{e^{ax}}
+       {a^2+b^2}
+  \bigl(
+    a\cos bx+b\sin bx
+  \bigr)
+  +C.
+  }
+\]
+Similarly,
+\[
+  \boxed{
+  \int e^{ax}\sin bx\,dx
+  =
+  \frac{e^{ax}}
+       {a^2+b^2}
+  \bigl(
+    a\sin bx-b\cos bx
+  \bigr)
+  +C.
+  }
+\]
+
+These formulas can also be obtained immediately from
+\[
+  \int e^{(a+ib)x}\,dx
+  =
+  \frac{e^{(a+ib)x}}{a+ib}+C
+\]
+by taking real and imaginary parts.
+\end{example}
+
+The difficulty of indefinite integration is fundamentally different from that of
+differentiation.
+
+\begin{observation}[Elementary functions need not have elementary primitives]
+A derivative of an elementary function is again elementary, but an elementary
+function need not possess a primitive expressible through elementary functions.
+
+Important examples lead to special functions such as
+\[
+  \operatorname{Si}(x),
+  \qquad
+  \operatorname{Ci}(x),
+  \qquad
+  \operatorname{li}(x),
+\]
+whose derivatives are respectively
+\[
+  \frac{\sin x}{x},
+  \qquad
+  \frac{\cos x}{x},
+  \qquad
+  \frac{1}{\ln x}.
+\]
+
+Thus the problem of finding a primitive must not be confused with the more
+restrictive problem of expressing that primitive by elementary functions.
+\end{observation}
+
+
+\subsection{Primitives of Rational Functions}
+
+Let
+\[
+  R(x)=\frac{P(x)}{Q(x)}
+\]
+be a rational function.
+
+If
+\[
+  \deg P\ge\deg Q,
+\]
+polynomial division first gives
+\[
+  R(x)
+  =
+  p(x)+\frac{r(x)}{Q(x)},
+  \qquad
+  \deg r<\deg Q.
+\]
+
+By the real factorization theorem from the preceding section, the denominator can
+be written as a product of powers of real linear factors and irreducible quadratic
+factors.  The proper fraction therefore admits a partial-fraction decomposition of
+the form
+\[
+\begin{aligned}
+  \frac{r(x)}{Q(x)}
+  &=
+  \sum_{j}
+  \sum_{k=1}^{m_j}
+  \frac{A_{jk}}{(x-a_j)^k}
+  \\
+  &\quad+
+  \sum_{\ell}
+  \sum_{k=1}^{n_\ell}
+  \frac{B_{\ell k}x+C_{\ell k}}
+       {(x^2+p_\ell x+q_\ell)^k}.
+\end{aligned}
+\]
+
+The linear factors are elementary:
+\[
+  \int\frac{dx}{x-a}
+  =
+  \ln|x-a|+C,
+\]
+and, for $k>1$,
+\[
+  \int\frac{dx}{(x-a)^k}
+  =
+  -\frac{1}{k-1}
+  \frac{1}{(x-a)^{k-1}}
+  +C.
+\]
+
+For a quadratic factor, complete the square:
+\[
+  x^2+px+q
+  =
+  \left(
+    x+\frac p2
+  \right)^2+a^2,
+  \qquad
+  a^2=q-\frac{p^2}{4}>0.
+\]
+
+The numerator can then be split into a multiple of the derivative of the
+denominator and a constant.  The remaining basic integrals are
+\[
+  I_k
+  :=
+  \int\frac{du}{(u^2+a^2)^k}.
+\]
+
+Integration by parts yields the reduction formula
+\[
+  \boxed{
+  I_{k+1}
+  =
+  \frac{u}
+       {2ka^2(u^2+a^2)^k}
+  +
+  \frac{2k-1}{2ka^2}I_k.
+  }
+\]
+The initial case is
+\[
+  I_1
+  =
+  \frac1a
+  \arctan\frac ua+C.
+\]
+
+We therefore obtain the principal result.
+
+\begin{theorem}[Primitives of rational functions]
+\label{thm:rational-functions-elementary-primitives}
+Every rational function has a primitive expressible as a finite combination of
+\[
+  \boxed{
+  \text{rational functions},
+  \qquad
+  \ln|x-a|,
+  \qquad
+  \arctan x.
+  }
+\]
+\end{theorem}
+
+\begin{example}[Partial fractions]
+\label{ex:rational-partial-fraction-integration}
+Consider
+\[
+  \int
+  \frac{2x^2+5x+5}
+       {(x^2-1)(x+2)}
+  \,dx.
+\]
+Since
+\[
+  (x^2-1)(x+2)
+  =
+  (x-1)(x+1)(x+2),
+\]
+we write
+\[
+  \frac{2x^2+5x+5}
+       {(x-1)(x+1)(x+2)}
+  =
+  \frac{2}{x-1}
+  -
+  \frac{1}{x+1}
+  +
+  \frac{1}{x+2}.
+\]
+Hence
+\[
+\begin{aligned}
+  \int
+  \frac{2x^2+5x+5}
+       {(x^2-1)(x+2)}
+  \,dx
+  &=
+  2\ln|x-1|
+  -
+  \ln|x+1|
+  +
+  \ln|x+2|
+  +C.
+\end{aligned}
+\]
+\end{example}
+
+
+\subsection{Primitives of the Form \texorpdfstring{$R(\cos x,\sin x)$}{R(cos x,sin x)}}
+
+Let $R(u,v)$ be a rational function.  The integral
+\[
+  \int R(\cos x,\sin x)\,dx
+\]
+can always be reduced to integration of a rational function.
+
+\begin{theorem}[Weierstrass substitution]
+\label{thm:weierstrass-substitution}
+Set
+\[
+  t=\tan\frac{x}{2}.
+\]
+Then
+\[
+  \boxed{
+  \cos x
+  =
+  \frac{1-t^2}{1+t^2},
+  \qquad
+  \sin x
+  =
+  \frac{2t}{1+t^2},
+  \qquad
+  dx
+  =
+  \frac{2\,dt}{1+t^2}.
+  }
+\]
+Consequently,
+\[
+\begin{aligned}
+  \int R(\cos x,\sin x)\,dx
+  =
+  \int
+  R\left(
+    \frac{1-t^2}{1+t^2},
+    \frac{2t}{1+t^2}
+  \right)
+  \frac{2\,dt}{1+t^2},
+\end{aligned}
+\]
+which is a rational integral in $t$.
+\end{theorem}
+
+This substitution is universal but not always economical.
+
+\begin{observation}[Useful simpler substitutions]
+Before using
+\[
+  t=\tan\frac{x}{2},
+\]
+one should inspect the symmetry of the integrand.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Expressions rational in
+  \[
+    \sin^2x,\cos^2x,\tan x
+  \]
+  are often simplified by
+  \[
+    t=\tan x.
+  \]
+
+  \item If a factor $\sin x\,dx$ is present and the remaining expression is
+  rational in $\cos x$ and $\sin^2x$, use
+  \[
+    t=\cos x.
+  \]
+
+  \item If a factor $\cos x\,dx$ is present and the remaining expression is
+  rational in $\sin x$ and $\cos^2x$, use
+  \[
+    t=\sin x.
+  \]
+\end{enumerate}
+\end{observation}
+
+\begin{example}
+\label{ex:int-trig-rational}
+Consider
+\[
+  \int
+  \frac{\cos^3x}{\sin^7x}\,dx.
+\]
+Since
+\[
+  \cos^3x
+  =
+  (1-\sin^2x)\cos x,
+\]
+set
+\[
+  t=\sin x.
+\]
+Then
+\[
+\begin{aligned}
+  \int
+  \frac{\cos^3x}{\sin^7x}\,dx
+  &=
+  \int
+  \frac{1-t^2}{t^7}\,dt
+  \\
+  &=
+  \int
+  \left(
+    t^{-7}-t^{-5}
+  \right)\,dt
+  \\
+  &=
+  -\frac{1}{6t^6}
+  +
+  \frac{1}{4t^4}
+  +C.
+\end{aligned}
+\]
+Thus
+\[
+  \boxed{
+  \int
+  \frac{\cos^3x}{\sin^7x}\,dx
+  =
+  \frac{1}{4\sin^4x}
+  -
+  \frac{1}{6\sin^6x}
+  +C.
+  }
+\]
+\end{example}
+
+
+\subsection{Primitives of Algebraic Functions}
+
+Consider an integral
+\[
+  \int R(x,y(x))\,dx,
+\]
+where $R$ is rational and $y$ is an algebraic function.
+
+The guiding principle is rationalization.
+
+\begin{observation}[Rational parametrization]
+If a substitution
+\[
+  x=x(t)
+\]
+can be found such that both
+\[
+  x(t)
+  \qquad\text{and}\qquad
+  y(x(t))
+\]
+are rational functions of $t$, then
+\[
+  dx=x'(t)\,dt
+\]
+is rational as well, and the original integral becomes a rational integral in $t$.
+\end{observation}
+
+A simple example is
+\[
+  y
+  =
+  \sqrt[n]{
+    \frac{ax+b}{cx+d}
+  }.
+\]
+Setting
+\[
+  t^n
+  =
+  \frac{ax+b}{cx+d}
+\]
+gives
+\[
+  y=t,
+\]
+while solving for $x$ gives a rational function of $t$.
+
+The most important quadratic radical is
+\[
+  \sqrt{ax^2+bx+c}.
+\]
+Completing the square and making a linear substitution reduces the problem to one
+of
+\[
+  \sqrt{1+t^2},
+  \qquad
+  \sqrt{t^2-1},
+  \qquad
+  \sqrt{1-t^2}.
+\]
+
+\begin{proposition}[Euler substitutions]
+\label{prop:euler-substitutions}
+Integrals of the form
+\[
+  \int
+  R\left(
+    x,\sqrt{ax^2+bx+c}
+  \right)\,dx
+\]
+can be rationalized by suitable substitutions of Euler type.
+
+For example, in the model case
+\[
+  \sqrt{1+t^2},
+\]
+set
+\[
+  \sqrt{1+t^2}=tu+1.
+\]
+Then
+\[
+  t
+  =
+  \frac{2u}{1-u^2},
+\]
+and
+\[
+  \sqrt{1+t^2}
+  =
+  \frac{1+u^2}{1-u^2}.
+\]
+Thus both quantities become rational functions of $u$.
+\end{proposition}
+
+The same radicals may also be treated by the substitutions
+\[
+  t=\sinh\varphi,
+  \qquad
+  t=\cosh\varphi,
+  \qquad
+  t=\sin\varphi,
+\]
+respectively.
+
+Geometrically, Euler substitutions arise from rational parametrizations of the
+conic
+\[
+  y^2=ax^2+bx+c.
+\]
+A line of variable slope through a known point of the conic meets it in one further
+point whose coordinates are rational functions of the slope.
+
+
+\subsection{Elliptic Integrals}
+
+The success of rationalization for quadratic radicals does not continue
+indefinitely.
+
+Consider
+\[
+  \int
+  R\left(
+    x,\sqrt{P(x)}
+  \right)\,dx,
+\]
+where $P$ is a polynomial.
+
+When
+\[
+  \deg P=3
+  \quad\text{or}\quad
+  \deg P=4,
+\]
+one is led in general to \emph{elliptic integrals}.  For higher degrees one
+encounters hyperelliptic integrals.
+
+Unlike the quadratic case, such primitives cannot in general be represented by
+elementary functions.
+
+Up to elementary terms and elementary substitutions, elliptic integrals reduce
+to three standard forms.
+
+\begin{definition}[Elliptic integrals in Legendre form]
+\label{def:elliptic-integrals-legendre}
+Let
+\[
+  0<k<1.
+\]
+
+The \emph{elliptic integral of the first kind} is
+\[
+  \boxed{
+  F(k,\varphi)
+  :=
+  \int
+  \frac{d\varphi}
+       {\sqrt{1-k^2\sin^2\varphi}}.
+  }
+\]
+
+The \emph{elliptic integral of the second kind} is
+\[
+  \boxed{
+  E(k,\varphi)
+  :=
+  \int
+  \sqrt{1-k^2\sin^2\varphi}\,d\varphi.
+  }
+\]
+
+An elliptic integral of the \emph{third kind} has the form
+\[
+  \boxed{
+  \int
+  \frac{d\varphi}
+       {(1+h\sin^2\varphi)
+        \sqrt{1-k^2\sin^2\varphi}}.
+  }
+\]
+\end{definition}
+
+The first two are conventionally normalized by
+\[
+  F(k,0)=0,
+  \qquad
+  E(k,0)=0.
+\]
+
+\begin{observation}[Beyond elementary functions]
+Elliptic integrals are not pathological exceptions.  They arise naturally in
+problems involving arc length, mechanics, and algebraic curves.
+
+Their inverses lead to elliptic functions, just as the inverse of
+\[
+  \int\frac{dx}{\sqrt{1-x^2}}
+\]
+leads to the sine function.  Thus failure of elementary integrability signals the
+appearance of a new and natural class of functions rather than a failure of
+analysis.
+\end{observation}
+
+
+\subsection{Selected Problems}
+
+\begin{problem}[Ostrogradskii reduction]
+\label{prob:ostrogradskii-reduction}
+Let
+\[
+  \frac{P(x)}{Q(x)}
+\]
+be a proper rational fraction.  Let $q(x)$ have the same roots as $Q(x)$ but
+each with multiplicity one, and set
+\[
+  Q_1(x)=\frac{Q(x)}{q(x)}.
+\]
+
+Show that the primitive can be written in the form
+\[
+  \boxed{
+  \int\frac{P(x)}{Q(x)}\,dx
+  =
+  \frac{P_1(x)}{Q_1(x)}
+  +
+  \int\frac{p(x)}{q(x)}\,dx,
+  }
+\]
+where both fractions on the right are proper.
+
+Thus the rational part of the primitive can be separated before the remaining
+logarithmic and arctangent terms are calculated.
+\end{problem}
+
+\begin{solution}
+Factor formally
+\[
+  Q(x)
+  =
+  \prod_{j=1}^{r}
+  q_j(x)^{m_j},
+\]
+where the $q_j$ are distinct irreducible real factors.  Then
+\[
+  q(x)=\prod_{j=1}^{r}q_j(x),
+\]
+and
+\[
+  Q_1(x)
+  =
+  \prod_{j=1}^{r}
+  q_j(x)^{m_j-1}.
+\]
+
+The partial-fraction decomposition of $P/Q$ contains, for each $q_j$, terms
+\[
+  \frac{A_{j,m_j}}{q_j^{m_j}}
+  +\cdots+
+  \frac{A_{j,2}}{q_j^2}
+  +
+  \frac{A_{j,1}}{q_j},
+\]
+with the appropriate polynomial numerators in the quadratic case.
+
+All terms with denominator powers at least two have primitives whose rational
+parts contain denominator powers one lower.  For example,
+\[
+  \int\frac{dx}{(x-a)^m}
+  =
+  -\frac{1}{m-1}
+  \frac{1}{(x-a)^{m-1}},
+  \qquad m\ge2,
+\]
+and the reduction formula for
+\[
+  \int\frac{dx}{(x^2+a^2)^m}
+\]
+has the same effect.
+
+Collecting all these rational contributions produces a fraction
+\[
+  \frac{P_1(x)}{Q_1(x)}.
+\]
+The terms that remain have only simple irreducible factors in their denominators,
+and therefore combine into
+\[
+  \frac{p(x)}{q(x)}.
+\]
+Hence
+\[
+  \int\frac{P}{Q}\,dx
+  =
+  \frac{P_1}{Q_1}
+  +
+  \int\frac{p}{q}\,dx.
+\]
+
+Equivalently, after differentiation,
+\[
+  \frac{P}{Q}
+  =
+  \left(
+    \frac{P_1}{Q_1}
+  \right)'
+  +
+  \frac{p}{q}.
+\]
+
+The important point is that $q$ can be found algebraically:
+\[
+  q
+  \sim
+  \frac{Q}{\gcd(Q,Q')}.
+\]
+Thus no explicit computation of the roots of $Q$ is required in order to separate
+the rational part.
+\end{solution}
+
+
+\begin{problem}[Binomial differentials]
+\label{prob:binomial-differentials}
+Consider
+\[
+  \int
+  x^m
+  (a+bx^n)^p
+  \,dx,
+\]
+where $m,n,p\in\mathbb Q$ and $n\neq0$.
+
+Show that an algebraic substitution reduces this integral to one of the form
+\[
+  \int
+  t^q(a+bt)^p\,dt
+\]
+with $q\in\mathbb Q$.
+
+Show further that this integral can be reduced to a rational integral whenever at
+least one of the three numbers
+\[
+  p,
+  \qquad
+  q,
+  \qquad
+  p+q
+\]
+is an integer.
+\end{problem}
+
+\begin{solution}
+Set
+\[
+  t=x^n.
+\]
+Then
+\[
+  x=t^{1/n},
+\]
+and
+\[
+  dx
+  =
+  \frac1n
+  t^{1/n-1}\,dt.
+\]
+Therefore
+\[
+\begin{aligned}
+  x^m(a+bx^n)^p\,dx
+  &=
+  \frac1n
+  t^{m/n}
+  (a+bt)^p
+  t^{1/n-1}\,dt
+  \\
+  &=
+  \frac1n
+  t^q(a+bt)^p\,dt,
+\end{aligned}
+\]
+where
+\[
+  q
+  =
+  \frac{m+1}{n}-1
+  \in\mathbb Q.
+\]
+
+If $p\in\mathbb Z$, choose a common denominator $N$ for the rational exponent
+$q$ and put
+\[
+  t=u^N.
+\]
+Then the integrand becomes rational in $u$.
+
+If $q\in\mathbb Z$, choose $N$ so that $Np\in\mathbb Z$ and put
+\[
+  a+bt=u^N.
+\]
+Again $t$ and $dt$ are rational in $u$, and the transformed integrand is rational.
+
+Finally, if $p+q\in\mathbb Z$, use a substitution based on
+\[
+  \frac{a+bt}{t},
+\]
+again choosing a power that clears the rational exponents.  This reduces the
+integral to a rational one.
+
+These are precisely the three elementary cases appearing in Chebyshev's theorem
+on binomial differentials.  The converse assertion---that no other cases yield an
+elementary primitive---is substantially deeper and is not proved here.
+\end{solution}
+
+\begin{observation}[End of the differential-calculus route]
+Differentiation is algorithmically stable under the elementary operations, while
+indefinite integration is not.  The progression
+{\small
+\[
+  \text{rational functions}
+  \longrightarrow
+  \text{rationalizing substitutions}
+  \longrightarrow
+  \text{special functions}
+  \longrightarrow
+  \text{elliptic integrals}
+\]
+}
+already shows why the inverse problem to differentiation is considerably richer.
+
+The next stage of analysis will replace the search for primitives by a direct theory
+of integration, in which an integral is constructed independently and only
+afterwards related back to differentiation.
+\end{observation}

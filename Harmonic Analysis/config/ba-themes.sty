@@ -1,0 +1,111 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-themes}[2026/12/27 Serika palette and local assets]
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+\definecolor{SKNavy}{HTML}{26263F}
+\definecolor{SKHair}{HTML}{454565}
+\definecolor{SKInk}{HTML}{242439}
+\definecolor{SKMute}{HTML}{5F607A}
+\definecolor{SKPink}{HTML}{FF518C}
+\definecolor{SKRose}{HTML}{BC235B}
+\definecolor{SKTint}{HTML}{FFF1F6}
+\definecolor{SKTie}{HTML}{31D5DD}
+\definecolor{SKTeal}{HTML}{006F79}
+\definecolor{SKMint}{HTML}{EBFAFB}
+\definecolor{SKLine}{HTML}{D7D7E6}
+\definecolor{SKPaper}{HTML}{F5F5FC}
+
+\newcommand{\SerikaBand}[1]{assets/cg/serika/chapter/serika-chapter-#1.png}
+\csdef{BA@ApplyTheme@serika}{%
+  \def\BA@ThemeLogoPath{assets/school-logos/abydos/abydos-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{\BA@ThemeLogoPath}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{SKNavy}%
+  \colorlet{BAThemeTOCText}{SKTeal}%
+  \colorlet{BAThemeTOCAccent}{SKRose}%
+  \colorlet{BAThemeTOCLine}{SKTie!70!SKTeal}%
+  \def\BA@ThemeId{serika}%
+  \def\BA@ThemeName{Serika}%
+  \def\BA@ThemeDisplayName{Kuromi Serika}%
+  \def\BA@ThemeChapterDefaultImage{\SerikaBand{01}}%
+  \def\BA@ThemeCoverImage{assets/cg/serika/cover.jpg}%
+  \def\BA@ThemeGridImage{\BA@ThemeChapterDefaultImage}%
+  \colorlet{BAThemePrimary}{SKTie}%
+  \colorlet{BAThemeSecondary}{SKTeal}%
+  \colorlet{BAThemeAccent}{SKTie}%
+  \colorlet{BAThemeSoft}{SKMint}%
+  \colorlet{BAThemeSoftAlt}{SKTint}%
+  \colorlet{BAThemeDark}{SKNavy}%
+  \colorlet{BAThemeTitle}{SKRose}%
+  \colorlet{BAThemeLine}{SKLine}%
+  \colorlet{BAThemeBoxBack}{SKPaper!68!white}%
+  \colorlet{BAThemeInk}{SKInk}%
+  \colorlet{BAThemeMuted}{SKMute}%
+}
+
+\def\BARegisteredThemes{serika}
+\NewDocumentCommand{\BATheme}{m}{%
+  \ifstrequal{#1}{serika}{}{\PackageWarning{ba-course}{This standalone project uses Serika}}%
+  \csuse{BA@ApplyTheme@serika}%
+  \colorlet{BASignature}{SKPink}%
+  \colorlet{BAComplement}{SKTie}%
+  \colorlet{BASoftRule}{SKLine}%
+}
+\NewDocumentCommand{\BAChapterTheme}{m}{\BATheme{#1}}
+\NewDocumentCommand{\BAThemeReset}{}{\BATheme{serika}}
+\newcommand{\BA@DrawVectorThemeLogo}[1]{%
+  \begin{tikzpicture}[x=1pt,y=1pt,baseline=-3pt]
+    \draw[#1,line width=1.05pt] (8,8) circle [radius=6.4];
+    \draw[#1,line width=0.42pt,opacity=0.62] (8,8) circle [radius=9.1];
+    \fill[#1,opacity=0.85] (8,8) circle [radius=1.25];
+    \draw[#1,line width=0.55pt,opacity=0.72] (3.3,2.4) -- (12.7,13.6);
+    \draw[#1,line width=0.55pt,opacity=0.72] (12.9,2.8) -- (3.1,13.2);
+    \node[anchor=west,font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=#1]
+      at (20,10.0) {\BA@ThemeName};
+    \node[anchor=west,font=\sffamily\fontsize{3.8}{3.8}\selectfont,text=#1]
+      at (20.5,5.0) {MATHEMATICAL ARCHIVE};
+    \draw[#1,line width=0.35pt,opacity=0.72] (20,3.2) -- (75,3.2);
+  \end{tikzpicture}%
+}
+
+\NewDocumentCommand{\BAThemeLogo}{O{32mm}}{%
+  \IfFileExists{\BA@ThemeLogoPath}{%
+    \includegraphics[width=#1]{\BA@ThemeLogoPath}%
+  }{%
+    \resizebox{#1}{!}{\BA@DrawVectorThemeLogo{BAThemeDark}}%
+  }%
+}
+
+\NewDocumentCommand{\BAThemeLogoLight}{O{36mm}}{%
+  \IfFileExists{\BA@ThemeLogoLightPath}{%
+    \includegraphics[width=#1]{\BA@ThemeLogoLightPath}%
+  }{%
+    \resizebox{#1}{!}{\BA@DrawVectorThemeLogo{BAWhite}}%
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Shared archive-corner decoration: three fading primary-colour dots at the
+% frame's north-east corner.  The three shapes keep the historical metrics of
+% the card families that use them: theorem boxes, archive UI cards, and the
+% dossier/preface/part-intro/reading-guide family.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@ArchiveDotsTheorem}{%
+  \fill[BAThemePrimary!55!white] ([xshift=-3.8mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+  \fill[BAThemePrimary!35!white] ([xshift=-6.2mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+  \fill[BAThemePrimary!20!white] ([xshift=-8.6mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+}
+\newcommand{\BA@ArchiveDotsCard}{%
+  \fill[BAThemePrimary!60!white] ([xshift=-3.6mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+  \fill[BAThemePrimary!38!white] ([xshift=-5.9mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+  \fill[BAThemePrimary!22!white] ([xshift=-8.2mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+}
+\newcommand{\BA@ArchiveDotsDossier}{%
+  \fill[BAThemePrimary!60!white] ([xshift=-3.8mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+  \fill[BAThemePrimary!38!white] ([xshift=-6.2mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+  \fill[BAThemePrimary!22!white] ([xshift=-8.6mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+}
+
+\BATheme{serika}
+
+\endinput

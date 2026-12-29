@@ -1,0 +1,3269 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch7.jpg},
+  student = {Maki},
+  quote = {Distance turns many coordinates into a single notion of nearness.},
+  mission = {Build the Euclidean framework for limits and continuity of mappings between finite-dimensional spaces.},
+  label = {CHAPTER}
+}
+
+\chapter[Functions of Several Variables: Their Limits and Continuity]{Functions of Several Variables: \mbox{Their Limits and Continuity}}
+\label{ch:multivariable-limits-continuity}
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Be still, and know that I am God.
+\end{tcolorbox2}
+
+\BAChapterBriefing{
+  name = {Maki},
+  school = {Millennium},
+  role = {Euclidean Structure Analyst},
+  focus = {Euclidean distance, open and closed sets, compactness, multivariable limits, continuity, uniform continuity, and path connectedness},
+  advice = {Replace order by distance: in several variables, nearness is controlled by neighborhoods rather than by approaching from the left or right.},
+  duty = {Extend the language of limits and continuity from the real line to mappings between Euclidean spaces, while keeping the geometry of the domain visible.},
+  image = {assets/character/Maki.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {EUCLIDEAN ROUTE},
+  objective = {Establish the geometric and analytic framework required for the differential calculus of functions of several variables.},
+  prerequisites = {Sequences and limits, continuity of real functions, the Cauchy criterion, compactness on intervals, and elementary inequalities.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Introduce $\mathbb{R}^m$ as a Euclidean metric space and develop balls, neighborhoods, open and closed sets, boundaries, and closures.}
+    \BACheckpoint{02}{Develop compactness in $\mathbb{R}^m$ and establish the Heine--Borel characterization by closedness and boundedness.}
+    \BACheckpoint{03}{Extend limits to mappings $f:E\subseteq\mathbb{R}^m\to\mathbb{R}^n$, including coordinatewise convergence, Cauchy criteria, and limits at infinity.}
+    \BACheckpoint{04}{Develop continuity, uniform continuity, path connectedness, and the principal local and global properties of continuous mappings.}
+  },
+  output = {A Euclidean theory of nearness, compactness, limits, and continuity ready for multivariable differential calculus.}
+}
+
+\section{The Space \texorpdfstring{$\mathbb{R}^m$}{Rᵐ} and the Most Important Classes of Its Subsets}
+\label{sec:euclidean-space-subsets}
+
+The passage from functions of one variable to functions of several variables
+requires, first of all, a precise description of their domains.  On the real
+line, nearness is measured by the absolute value $|x-y|$.  In several
+variables the corresponding role is played by the Euclidean distance.
+
+The purpose of this section is therefore to establish the geometric language
+needed for subsequent analysis in $\mathbb{R}^m$: distance, neighborhoods,
+open and closed sets, boundary and closure, and finally compactness.
+
+
+\subsection{The Set $\mathbb{R}^m$ and the Distance in It}
+\label{subsec:euclidean-space-distance}
+
+For a positive integer $m$, we write
+\[
+  \mathbb{R}^m
+  :=
+  \left\{
+    (x_1,\ldots,x_m)
+    \mid
+    x_i\in\mathbb{R},\ i=1,\ldots,m
+  \right\}.
+\]
+An element
+\[
+  x=(x_1,\ldots,x_m)\in\mathbb{R}^m
+\]
+will be called a \emph{point} of $\mathbb{R}^m$, and $x_i$ is its
+$i$th coordinate.
+
+The geometric interpretation familiar from $\mathbb{R}$, $\mathbb{R}^2$,
+and $\mathbb{R}^3$ extends naturally to arbitrary finite dimension once a
+notion of distance has been specified.
+
+\begin{definition}[Euclidean distance]
+\label{def:euclidean-distance}
+For
+\[
+  x=(x_1,\ldots,x_m),
+  \qquad
+  y=(y_1,\ldots,y_m)
+  \in\mathbb{R}^m,
+\]
+the \emph{Euclidean distance} between $x$ and $y$ is
+\[
+  d(x,y)
+  :=
+  \left(
+    \sum_{i=1}^m (x_i-y_i)^2
+  \right)^{1/2}.
+\]
+\end{definition}
+
+The Euclidean distance satisfies the familiar geometric properties.
+
+\begin{proposition}[Basic properties of the Euclidean distance]
+\label{prop:euclidean-distance-properties}
+For all $x,y,z\in\mathbb{R}^m$,
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+  \[
+    d(x,y)\geq0;
+  \]
+
+  \item
+  \[
+    d(x,y)=0
+    \quad\Longleftrightarrow\quad
+    x=y;
+  \]
+
+  \item
+  \[
+    d(x,y)=d(y,x);
+  \]
+
+  \item
+  \[
+    d(x,z)\leq d(x,y)+d(y,z).
+  \]
+\end{enumerate}
+The last inequality is the \emph{triangle inequality}.
+\end{proposition}
+
+\begin{proof}
+The first three properties follow immediately from the definition.
+
+For the triangle inequality, write
+\[
+  x-z=(x-y)+(y-z)
+\]
+coordinatewise.  Minkowski's inequality gives
+\[
+  \left(
+    \sum_{i=1}^m (x_i-z_i)^2
+  \right)^{1/2}
+  \leq
+  \left(
+    \sum_{i=1}^m (x_i-y_i)^2
+  \right)^{1/2}
+  +
+  \left(
+    \sum_{i=1}^m (y_i-z_i)^2
+  \right)^{1/2},
+\]
+which is precisely
+\[
+  d(x,z)\leq d(x,y)+d(y,z).
+\]
+\end{proof}
+
+The preceding properties are not peculiar to Euclidean space.
+
+\begin{definition}[Metric and metric space]
+\label{def:metric-space-euclidean-intro}
+Let $X$ be a set.  A function
+\[
+  d:X\times X\to\mathbb{R}
+\]
+is called a \emph{metric} on $X$ if, for all $x,y,z\in X$,
+\[
+  d(x,y)\geq0,
+  \qquad
+  d(x,y)=0\Longleftrightarrow x=y,
+\]
+\[
+  d(x,y)=d(y,x),
+  \qquad
+  d(x,z)\leq d(x,y)+d(y,z).
+\]
+A set equipped with a metric is called a \emph{metric space}.
+\end{definition}
+
+Thus $\mathbb{R}^m$, equipped with the Euclidean distance of
+\cref{def:euclidean-distance}, is a metric space.
+
+\begin{remark}[Why we stay in Euclidean space]
+The language of metric spaces will later be developed in greater generality.
+For the present chapter, however, the only space required is
+$\mathbb{R}^m$ with its Euclidean metric.  The abstract terminology is useful
+mainly because it identifies the properties of distance on which the arguments
+actually depend.
+\end{remark}
+
+The following estimate is the fundamental link between Euclidean distance
+and the individual coordinates.
+
+\begin{proposition}[Coordinate control of Euclidean distance]
+\label{prop:coordinate-control-distance}
+For $x,y\in\mathbb{R}^m$ and every $i\in\{1,\ldots,m\}$,
+\[
+  |x_i-y_i|
+  \leq
+  d(x,y)
+  \leq
+  \sqrt{m}\,
+  \max_{1\leq j\leq m}|x_j-y_j|.
+\]
+\end{proposition}
+
+\begin{proof}
+For the first inequality,
+\[
+  |x_i-y_i|^2
+  \leq
+  \sum_{j=1}^m |x_j-y_j|^2,
+\]
+and taking square roots gives
+\[
+  |x_i-y_i|\leq d(x,y).
+\]
+
+For the second,
+\[
+  |x_j-y_j|
+  \leq
+  \max_{1\leq k\leq m}|x_k-y_k|
+\]
+for every $j$, so
+\[
+  \sum_{j=1}^m |x_j-y_j|^2
+  \leq
+  m
+  \left(
+    \max_{1\leq k\leq m}|x_k-y_k|
+  \right)^2.
+\]
+Taking square roots yields the result.
+\end{proof}
+
+\begin{observation}[Coordinatewise and Euclidean nearness]
+\label{obs:coordinate-euclidean-nearness}
+The inequalities in
+\cref{prop:coordinate-control-distance} show that two points of
+$\mathbb{R}^m$ are close in Euclidean distance exactly when all corresponding
+coordinates are close.
+
+This simple fact will later imply that convergence in $\mathbb{R}^m$ is
+equivalent to convergence of every coordinate.
+\end{observation}
+
+For $m=1$,
+\[
+  d(x,y)=|x-y|,
+\]
+so the Euclidean metric reduces to the ordinary distance on the real line.
+
+
+\subsection{Open and Closed Sets in $\mathbb{R}^m$}
+\label{subsec:open-closed-euclidean}
+
+The language of limits is local: one needs to describe what it means for
+points to lie sufficiently close to a fixed point.  Euclidean balls provide
+the basic local sets.
+
+\begin{definition}[Open ball]
+\label{def:open-ball}
+Let $a\in\mathbb{R}^m$ and let $r>0$.  The set
+\[
+  B(a,r)
+  :=
+  \left\{
+    x\in\mathbb{R}^m
+    \mid
+    d(x,a)<r
+  \right\}
+\]
+is called the \emph{open ball} with center $a$ and radius $r$.
+
+It is also called the $r$-neighborhood of $a$.
+\end{definition}
+
+\begin{definition}[Open set]
+\label{def:open-set-euclidean}
+A set $G\subseteq\mathbb{R}^m$ is \emph{open} if for every $x\in G$
+there exists $r>0$ such that
+\[
+  B(x,r)\subseteq G.
+\]
+\end{definition}
+
+Both extreme cases are immediate:
+\[
+  \varnothing
+  \qquad\text{and}\qquad
+  \mathbb{R}^m
+\]
+are open subsets of $\mathbb{R}^m$.
+
+The basic examples of open sets are the balls themselves.
+
+\begin{example}[Every open ball is open]
+\label{ex:open-ball-is-open}
+Let $x\in B(a,r)$.  Then
+\[
+  d(a,x)<r.
+\]
+Choose
+\[
+  0<\delta<r-d(a,x).
+\]
+If $\xi\in B(x,\delta)$, the triangle inequality gives
+\[
+  d(a,\xi)
+  \leq
+  d(a,x)+d(x,\xi)
+  <
+  d(a,x)+\delta
+  <
+  r.
+\]
+Hence
+\[
+  B(x,\delta)\subseteq B(a,r),
+\]
+and therefore $B(a,r)$ is open.
+\end{example}
+
+The same argument describes the exterior of a closed ball.
+
+\begin{example}[The exterior of a ball]
+\label{ex:exterior-ball-open}
+For fixed $a\in\mathbb{R}^m$ and $r\geq0$, the set
+\[
+  \{x\in\mathbb{R}^m\mid d(x,a)>r\}
+\]
+is open.
+
+Indeed, if $d(x,a)>r$, choose
+\[
+  0<\delta<d(x,a)-r.
+\]
+For $\xi\in B(x,\delta)$, the triangle inequality implies
+\[
+  d(x,a)
+  \leq
+  d(x,\xi)+d(\xi,a),
+\]
+and hence
+\[
+  d(\xi,a)
+  \geq
+  d(x,a)-d(x,\xi)
+  >
+  d(x,a)-\delta
+  >
+  r.
+\]
+\end{example}
+
+\begin{definition}[Closed set]
+\label{def:closed-set-euclidean}
+A set $F\subseteq\mathbb{R}^m$ is \emph{closed} if its complement
+\[
+  \mathbb{R}^m\setminus F
+\]
+is open.
+\end{definition}
+
+\begin{definition}[Closed ball and sphere]
+\label{def:closed-ball-sphere}
+For $a\in\mathbb{R}^m$ and $r\geq0$, define
+\[
+  \overline{B}(a,r)
+  :=
+  \{x\in\mathbb{R}^m\mid d(x,a)\leq r\},
+\]
+and
+\[
+  S(a,r)
+  :=
+  \{x\in\mathbb{R}^m\mid d(x,a)=r\}.
+\]
+The first set is the \emph{closed ball} of radius $r$ centered at $a$,
+and the second is the corresponding \emph{sphere}.
+\end{definition}
+
+By \cref{ex:exterior-ball-open}, the complement of
+$\overline B(a,r)$ is open.  Thus every closed ball is closed.
+
+The elementary algebra of open and closed sets is exactly the one suggested
+by their names.
+
+\begin{proposition}[Operations on open and closed sets]
+\label{prop:open-closed-operations}
+Let $\{G_\alpha\}_{\alpha\in A}$ be a family of open subsets of
+$\mathbb{R}^m$, and let $\{F_\alpha\}_{\alpha\in A}$ be a family of closed
+subsets.  Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+  \[
+    \bigcup_{\alpha\in A}G_\alpha
+  \]
+  is open;
+
+  \item for every finite family $G_1,\ldots,G_n$,
+  \[
+    \bigcap_{i=1}^nG_i
+  \]
+  is open;
+
+  \item
+  \[
+    \bigcap_{\alpha\in A}F_\alpha
+  \]
+  is closed;
+
+  \item for every finite family $F_1,\ldots,F_n$,
+  \[
+    \bigcup_{i=1}^nF_i
+  \]
+  is closed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(a), let
+\[
+  x\in\bigcup_{\alpha\in A}G_\alpha.
+\]
+Then $x\in G_{\alpha_0}$ for some $\alpha_0\in A$.  Since
+$G_{\alpha_0}$ is open, there exists $r>0$ such that
+\[
+  B(x,r)\subseteq G_{\alpha_0}
+  \subseteq
+  \bigcup_{\alpha\in A}G_\alpha.
+\]
+Hence the union is open.
+
+For part~(b), suppose
+\[
+  x\in\bigcap_{i=1}^nG_i.
+\]
+For each $i$ choose $r_i>0$ such that
+\[
+  B(x,r_i)\subseteq G_i.
+\]
+Set
+\[
+  r:=\min\{r_1,\ldots,r_n\}>0.
+\]
+Then
+\[
+  B(x,r)\subseteq\bigcap_{i=1}^nG_i,
+\]
+so the finite intersection is open.
+
+Parts~(c) and~(d) follow from the corresponding statements for open sets
+and De Morgan's laws:
+\[
+  \mathbb{R}^m
+  \setminus
+  \left(
+    \bigcap_{\alpha\in A}F_\alpha
+  \right)
+  =
+  \bigcup_{\alpha\in A}
+  \left(
+    \mathbb{R}^m\setminus F_\alpha
+  \right),
+\]
+and
+\[
+  \mathbb{R}^m
+  \setminus
+  \left(
+    \bigcup_{i=1}^nF_i
+  \right)
+  =
+  \bigcap_{i=1}^n
+  \left(
+    \mathbb{R}^m\setminus F_i
+  \right).
+\]
+\end{proof}
+
+\begin{corollary}[Spheres are closed]
+\label{cor:sphere-closed}
+For every $a\in\mathbb{R}^m$ and $r\geq0$, the sphere $S(a,r)$ is closed.
+\end{corollary}
+
+\begin{proof}
+Its complement is
+\[
+  \mathbb{R}^m\setminus S(a,r)
+  =
+  B(a,r)
+  \cup
+  \{x\in\mathbb{R}^m\mid d(x,a)>r\},
+\]
+which is open by
+\cref{ex:open-ball-is-open,ex:exterior-ball-open,prop:open-closed-operations}.
+\end{proof}
+
+
+\subsubsection*{Neighborhoods, interior, exterior, and boundary}
+
+\begin{definition}[Neighborhood]
+\label{def:neighborhood-euclidean}
+An open set $U\subseteq\mathbb{R}^m$ containing a point $a$ is called a
+\emph{neighborhood} of $a$.
+\end{definition}
+
+In particular, every ball $B(a,r)$ with $r>0$ is a neighborhood of $a$.
+
+\begin{definition}[Interior, exterior, and boundary points]
+\label{def:interior-exterior-boundary}
+Let $E\subseteq\mathbb{R}^m$ and $x\in\mathbb{R}^m$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $x$ is an \emph{interior point} of $E$ if some neighborhood of $x$
+  is contained in $E$.
+
+  \item $x$ is an \emph{exterior point} of $E$ if some neighborhood of $x$
+  is contained in $\mathbb{R}^m\setminus E$.
+
+  \item $x$ is a \emph{boundary point} of $E$ if it is neither an interior
+  nor an exterior point.
+\end{enumerate}
+
+The sets of interior and boundary points will be denoted by
+\[
+  \operatorname{int}E
+  \qquad\text{and}\qquad
+  \partial E,
+\]
+respectively.
+\end{definition}
+
+The definition immediately gives the most useful characterization of a
+boundary point.
+
+\begin{proposition}[Neighborhood characterization of the boundary]
+\label{prop:boundary-neighborhood-characterization}
+For $x\in\mathbb{R}^m$,
+\[
+  x\in\partial E
+\]
+if and only if every neighborhood of $x$ contains both a point of $E$ and a
+point of $\mathbb{R}^m\setminus E$.
+\end{proposition}
+
+\begin{proof}
+If some neighborhood of $x$ contains only points of $E$, then $x$ is an
+interior point.  If some neighborhood contains only points outside $E$, then
+$x$ is an exterior point.
+
+Thus $x$ is neither interior nor exterior exactly when every neighborhood
+meets both $E$ and its complement.
+\end{proof}
+
+\begin{example}[The boundary of a ball]
+\label{ex:boundary-ball}
+For $r>0$,
+\[
+  \partial B(a,r)
+  =
+  \partial\overline{B}(a,r)
+  =
+  S(a,r).
+\]
+Indeed, every neighborhood of a point on the sphere contains points whose
+distance from $a$ is both smaller and larger than $r$.
+
+Similarly, every point of $S(a,r)$ is a boundary point of the sphere itself,
+while
+\[
+  \operatorname{int}S(a,r)=\varnothing.
+\]
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    \fill[BAThemePrimary!10] (0,0) circle (1.8);
+    \draw[BAThemePrimary,thick] (0,0) circle (1.8);
+
+    \fill[BAThemePrimary] (0,0) circle (2pt);
+    \node[below right] at (0,0) {$a$};
+
+    \fill[BAThemePrimary] (0.75,0.55) circle (2pt);
+    \node[above left] at (0.75,0.55) {interior};
+
+    \fill[BAThemeSecondary] (1.8,0) circle (2pt);
+    \node[right] at (1.8,0) {boundary};
+
+    \fill (2.8,1.0) circle (2pt);
+    \node[right] at (2.8,1.0) {exterior};
+
+    \draw[dashed] (0,0) -- (1.8,0)
+      node[midway,below] {$r$};
+  \end{tikzpicture}
+  \caption{Interior, boundary, and exterior points of a Euclidean ball.}
+  \label{fig:ball-interior-boundary-exterior}
+\end{figure}
+
+
+\subsubsection*{Limit points and closure}
+
+\begin{definition}[Limit point of a set]
+\label{def:limit-point-set}
+Let $E\subseteq\mathbb{R}^m$.  A point $a\in\mathbb{R}^m$ is called a
+\emph{limit point} of $E$ if every neighborhood $U(a)$ of $a$ satisfies
+\[
+  E\cap U(a)
+\]
+being an infinite set.
+\end{definition}
+
+The preceding formulation is the one used by Zorich.  In Euclidean space it
+has the familiar equivalent form involving deleted neighborhoods.
+
+\begin{observation}[Deleted-neighborhood criterion]
+\label{obs:deleted-neighborhood-limit-point}
+A point $a$ is a limit point of $E$ if and only if
+\[
+  \bigl(B(a,r)\setminus\{a\}\bigr)\cap E\neq\varnothing
+  \qquad
+  \text{for every }r>0.
+\]
+Thus a limit point need not itself belong to $E$.
+\end{observation}
+
+\begin{proof}
+If every neighborhood contains infinitely many points of $E$, it certainly
+contains a point of $E$ different from $a$.
+
+Conversely, suppose every deleted ball about $a$ meets $E$.  If some
+neighborhood of $a$ contained only finitely many points
+\[
+  x_1,\ldots,x_N
+\]
+of $E$ distinct from $a$, choose a smaller ball about $a$ whose radius is
+less than all positive distances $d(a,x_j)$.  That deleted ball would contain
+no point of $E$, a contradiction.
+\end{proof}
+
+\begin{definition}[Closure]
+\label{def:closure-euclidean}
+The \emph{closure} of a set $E\subseteq\mathbb{R}^m$, denoted
+$\overline E$, is the union of $E$ with all its limit points.
+\end{definition}
+
+For example,
+\[
+  \overline{B(a,r)}
+  =
+  B(a,r)\cup S(a,r),
+\]
+which agrees with the closed ball notation introduced earlier.
+
+A convenient characterization of closure follows directly from the
+definitions.
+
+\begin{proposition}[Neighborhood characterization of closure]
+\label{prop:closure-neighborhood-characterization}
+For $E\subseteq\mathbb{R}^m$ and $x\in\mathbb{R}^m$,
+\[
+  x\in\overline E
+\]
+if and only if every neighborhood of $x$ intersects $E$.
+\end{proposition}
+
+\begin{proof}
+If $x\in E$, every neighborhood of $x$ meets $E$ at least at $x$.
+If $x\notin E$ but $x\in\overline E$, then $x$ is a limit point of $E$, so
+every neighborhood meets $E$.
+
+Conversely, suppose every neighborhood of $x$ meets $E$.  If $x\in E$,
+then $x\in\overline E$ by definition.  If $x\notin E$, every neighborhood
+contains a point of $E$ different from $x$, so
+\cref{obs:deleted-neighborhood-limit-point} shows that $x$ is a limit point.
+Hence again $x\in\overline E$.
+\end{proof}
+
+The connection between closure and closedness is fundamental.
+
+\begin{proposition}[Closed sets and their limit points]
+\label{prop:closed-iff-contains-limit-points}
+For $F\subseteq\mathbb{R}^m$, the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $F$ is closed;
+  \item $F$ contains all of its limit points;
+  \item
+  \[
+    \overline F=F.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose first that $F$ is closed.  If $x\notin F$, then
+\[
+  \mathbb{R}^m\setminus F
+\]
+is an open neighborhood of $x$ containing no point of $F$.  Hence $x$ cannot
+be a limit point of $F$.  Thus every limit point of $F$ belongs to $F$, and
+therefore
+\[
+  \overline F=F.
+\]
+
+Conversely, suppose that $F$ contains all its limit points.  Let
+$x\notin F$.  Then $x$ is not a limit point of $F$, so some neighborhood
+$U(x)$ contains only finitely many points
+\[
+  x_1,\ldots,x_N
+\]
+of $F$.
+
+Since $x\neq x_j$, for each $j$ choose a neighborhood $U_j(x)$ of $x$
+such that
+\[
+  x_j\notin U_j(x).
+\]
+Then
+\[
+  V(x)
+  :=
+  U(x)\cap\bigcap_{j=1}^N U_j(x)
+\]
+is an open neighborhood of $x$ containing no point of $F$.  Hence
+\[
+  V(x)\subseteq\mathbb{R}^m\setminus F.
+\]
+Thus $\mathbb{R}^m\setminus F$ is open, and $F$ is closed.
+\end{proof}
+
+Several useful consequences from the original exercise set can now be absorbed
+into the theory.
+
+\begin{corollary}[Closure and boundary are closed]
+\label{cor:closure-boundary-closed}
+For every $E\subseteq\mathbb{R}^m$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\overline E$ is closed;
+
+  \item
+  \[
+    \partial E
+    =
+    \overline E
+    \cap
+    \overline{\mathbb{R}^m\setminus E},
+  \]
+  and therefore $\partial E$ is closed.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For part~(a), suppose $x\notin\overline E$.  By
+\cref{prop:closure-neighborhood-characterization}, there exists $r>0$ such
+that
+\[
+  B(x,r)\cap E=\varnothing.
+\]
+If $y\in B(x,r/2)$, then
+\[
+  B(y,r/2)\subseteq B(x,r),
+\]
+so $B(y,r/2)$ also misses $E$.  Hence
+\[
+  y\notin\overline E.
+\]
+Therefore
+\[
+  B(x,r/2)\subseteq\mathbb{R}^m\setminus\overline E,
+\]
+and the complement of $\overline E$ is open.
+
+For part~(b), a point belongs to $\partial E$ precisely when every
+neighborhood meets both $E$ and its complement.  By
+\cref{prop:closure-neighborhood-characterization}, this is equivalent to
+\[
+  x\in\overline E
+  \quad\text{and}\quad
+  x\in\overline{\mathbb{R}^m\setminus E}.
+\]
+Thus
+\[
+  \partial E
+  =
+  \overline E
+  \cap
+  \overline{\mathbb{R}^m\setminus E}.
+\]
+Both closures are closed, so their intersection is closed.
+\end{proof}
+
+\begin{corollary}[Removing a closed set from an open set]
+\label{cor:open-minus-closed}
+If $G\subseteq\mathbb{R}^m$ is open and
+$F\subseteq\mathbb{R}^m$ is closed, then
+\[
+  G\setminus F
+\]
+is open.
+\end{corollary}
+
+\begin{proof}
+Since $F$ is closed,
+\[
+  \mathbb{R}^m\setminus F
+\]
+is open.  Hence
+\[
+  G\setminus F
+  =
+  G\cap(\mathbb{R}^m\setminus F)
+\]
+is the intersection of two open sets.
+\end{proof}
+
+
+\subsection{Compact Sets in $\mathbb{R}^m$}
+\label{subsec:compact-euclidean}
+
+The one-dimensional finite covering theorem suggests the correct
+higher-dimensional notion.  Compactness is defined directly in terms of open
+coverings; closedness and boundedness will emerge later as its Euclidean
+characterization.
+
+\begin{definition}[Open cover and compact set]
+\label{def:compact-set-euclidean}
+Let $K\subseteq\mathbb{R}^m$.  A family of open sets
+$\{G_\alpha\}_{\alpha\in A}$ is an \emph{open cover} of $K$ if
+\[
+  K\subseteq\bigcup_{\alpha\in A}G_\alpha.
+\]
+
+The set $K$ is called \emph{compact} if every open cover of $K$ contains a
+finite subcover.
+\end{definition}
+
+When $m=1$, every closed interval $[a,b]$ is compact by the finite covering
+lemma established earlier.
+
+The multidimensional analogue of a closed interval is a rectangular block.
+
+\begin{definition}[$m$-dimensional interval]
+\label{def:m-dimensional-interval}
+An \emph{$m$-dimensional interval}, or \emph{block}, is a set of the form
+\[
+  I
+  :=
+  [a_1,b_1]\times\cdots\times[a_m,b_m]
+\]
+with $a_i\leq b_i$ for $i=1,\ldots,m$.
+
+Equivalently,
+\[
+  I
+  =
+  \left\{
+    x=(x_1,\ldots,x_m)\in\mathbb{R}^m
+    \mid
+    a_i\leq x_i\leq b_i,\
+    i=1,\ldots,m
+  \right\}.
+\]
+\end{definition}
+
+The finite covering property extends from intervals on the line to such
+blocks.
+
+\begin{theorem}[Compactness of Euclidean blocks]
+\label{thm:compactness-block}
+Every $m$-dimensional closed block
+\[
+  I=[a_1,b_1]\times\cdots\times[a_m,b_m]
+\]
+is compact.
+\end{theorem}
+
+\begin{proof}
+Suppose, to the contrary, that an open cover $\mathcal G$ of $I$ has no
+finite subcover.
+
+Bisect every coordinate interval $[a_i,b_i]$.  This divides $I$ into
+$2^m$ smaller closed blocks.  At least one of these blocks cannot have a
+finite subcover from $\mathcal G$; otherwise the union of finitely many
+finite subcovers would cover $I$.
+
+Choose such a block and call it $I_2$.  Repeating the same construction gives
+a nested sequence
+\[
+  I=I_1\supseteq I_2\supseteq I_3\supseteq\cdots,
+\]
+where no $I_n$ admits a finite subcover from $\mathcal G$.
+
+Write
+\[
+  I_n
+  =
+  [a_1^{(n)},b_1^{(n)}]
+  \times\cdots\times
+  [a_m^{(n)},b_m^{(n)}].
+\]
+For each fixed coordinate $i$, the intervals
+\[
+  [a_i^{(1)},b_i^{(1)}]
+  \supseteq
+  [a_i^{(2)},b_i^{(2)}]
+  \supseteq\cdots
+\]
+are nested and their lengths tend to zero.  By the nested interval theorem
+there exists a unique number $\xi_i$ belonging to every one of them.
+
+Hence the point
+\[
+  \xi=(\xi_1,\ldots,\xi_m)
+\]
+belongs to every $I_n$.
+
+Since $\mathcal G$ covers $I$, there exists $G\in\mathcal G$ such that
+\[
+  \xi\in G.
+\]
+Because $G$ is open, there exists $\delta>0$ with
+\[
+  B(\xi,\delta)\subseteq G.
+\]
+
+Let
+\[
+  L:=\max_{1\leq i\leq m}(b_i-a_i).
+\]
+After $n-1$ bisections, every side of $I_n$ has length at most
+\[
+  \frac{L}{2^{n-1}}.
+\]
+Since $\xi\in I_n$, every $x\in I_n$ satisfies
+\[
+  |x_i-\xi_i|
+  \leq
+  \frac{L}{2^{n-1}}
+  \qquad
+  (i=1,\ldots,m).
+\]
+By \cref{prop:coordinate-control-distance},
+\[
+  d(x,\xi)
+  \leq
+  \sqrt m\,\frac{L}{2^{n-1}}.
+\]
+For sufficiently large $n$ this quantity is smaller than $\delta$.
+Therefore
+\[
+  I_n\subseteq B(\xi,\delta)\subseteq G.
+\]
+
+But then $I_n$ is covered by the single member $G$ of $\mathcal G$, contrary
+to its construction.  Hence every open cover of $I$ possesses a finite
+subcover.
+\end{proof}
+
+Compactness immediately imposes strong geometric restrictions.
+
+\begin{proposition}[Compact sets are closed]
+\label{prop:compact-implies-closed}
+Every compact set $K\subseteq\mathbb{R}^m$ is closed.
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:closed-iff-contains-limit-points}, it is enough to prove that
+every limit point of $K$ belongs to $K$.
+
+Suppose that $a\notin K$.  For each $x\in K$, let
+\[
+  r_x:=\frac13 d(a,x)>0.
+\]
+Then the two balls
+\[
+  B(x,r_x)
+  \qquad\text{and}\qquad
+  B(a,r_x)
+\]
+are disjoint.  Indeed, if a point $z$ belonged to both, then
+\[
+  d(a,x)
+  \leq d(a,z)+d(z,x)
+  <
+  2r_x
+  =
+  \frac23d(a,x),
+\]
+which is impossible.
+
+The family
+\[
+  \{B(x,r_x)\}_{x\in K}
+\]
+is an open cover of $K$.  By compactness, finitely many of these balls cover
+$K$:
+\[
+  K
+  \subseteq
+  \bigcup_{j=1}^N B(x_j,r_{x_j}).
+\]
+Set
+\[
+  U(a)
+  :=
+  \bigcap_{j=1}^N B(a,r_{x_j}).
+\]
+This is a neighborhood of $a$, and it is disjoint from every
+$B(x_j,r_{x_j})$.  Consequently,
+\[
+  U(a)\cap K=\varnothing.
+\]
+Thus $a$ is not a limit point of $K$.
+
+We have shown that every limit point of $K$ lies in $K$, so $K$ is closed.
+\end{proof}
+
+\begin{proposition}[Closed subsets of compact sets]
+\label{prop:closed-subset-compact}
+Let $K\subseteq\mathbb{R}^m$ be compact, and let $F\subseteq K$ be closed in
+$\mathbb{R}^m$.  Then $F$ is compact.
+\end{proposition}
+
+\begin{proof}
+Let $\{G_\alpha\}_{\alpha\in A}$ be an open cover of $F$.
+Since $F$ is closed,
+\[
+  \mathbb{R}^m\setminus F
+\]
+is open.  Hence
+\[
+  \{G_\alpha\}_{\alpha\in A}
+  \cup
+  \{\mathbb{R}^m\setminus F\}
+\]
+is an open cover of $K$.
+
+Compactness of $K$ provides a finite subcover.  Removing
+$\mathbb{R}^m\setminus F$ if it occurs leaves finitely many sets from the
+original family $\{G_\alpha\}$ that still cover $F$.  Thus $F$ is compact.
+\end{proof}
+
+To characterize compact subsets of Euclidean space, we next introduce
+boundedness.
+
+\begin{definition}[Diameter]
+\label{def:diameter-set}
+For a nonempty set $E\subseteq\mathbb{R}^m$, its \emph{diameter} is
+\[
+  \operatorname{diam}(E)
+  :=
+  \sup_{x,y\in E}d(x,y).
+\]
+\end{definition}
+
+\begin{definition}[Bounded set]
+\label{def:bounded-set-euclidean}
+A set $E\subseteq\mathbb{R}^m$ is \emph{bounded} if its diameter is finite.
+\end{definition}
+
+\begin{proposition}[Compact sets are bounded]
+\label{prop:compact-implies-bounded}
+Every compact set $K\subseteq\mathbb{R}^m$ is bounded.
+\end{proposition}
+
+\begin{proof}
+The empty set is trivially bounded, so suppose $K\neq\varnothing$ and fix
+$a\in\mathbb{R}^m$.
+
+The family
+\[
+  \{B(a,n)\}_{n\in\mathbb N}
+\]
+covers $\mathbb{R}^m$, and therefore covers $K$.  Compactness yields finitely
+many balls
+\[
+  B(a,n_1),\ldots,B(a,n_N)
+\]
+that cover $K$.
+
+If
+\[
+  M:=\max\{n_1,\ldots,n_N\},
+\]
+then
+\[
+  K\subseteq B(a,M).
+\]
+Hence for $x,y\in K$,
+\[
+  d(x,y)
+  \leq
+  d(x,a)+d(a,y)
+  <
+  2M.
+\]
+Thus
+\[
+  \operatorname{diam}(K)\leq2M<\infty.
+\]
+\end{proof}
+
+We can now obtain the fundamental Euclidean characterization of compactness.
+
+\begin{theorem}[Heine--Borel theorem in $\mathbb{R}^m$]
+\label{thm:heine-borel-euclidean}
+A set $K\subseteq\mathbb{R}^m$ is compact if and only if it is closed and
+bounded.
+\end{theorem}
+
+\begin{proof}
+If $K$ is compact, then it is closed by
+\cref{prop:compact-implies-closed} and bounded by
+\cref{prop:compact-implies-bounded}.
+
+Conversely, suppose $K$ is closed and bounded.  If $K=\varnothing$, there is
+nothing to prove.  Choose $a\in K$.  Since $K$ is bounded, there exists
+$R>0$ such that
+\[
+  d(x,a)\leq R
+  \qquad
+  \text{for every }x\in K.
+\]
+By \cref{prop:coordinate-control-distance},
+\[
+  |x_i-a_i|
+  \leq R
+  \qquad
+  (i=1,\ldots,m).
+\]
+Therefore
+\[
+  K
+  \subseteq
+  [a_1-R,a_1+R]
+  \times\cdots\times
+  [a_m-R,a_m+R].
+\]
+The block on the right is compact by
+\cref{thm:compactness-block}.  Since $K$ is a closed subset of this compact
+block, \cref{prop:closed-subset-compact} shows that $K$ is compact.
+\end{proof}
+
+\begin{observation}[A specifically finite-dimensional fact]
+\label{obs:heine-borel-finite-dimensional}
+The equivalence
+\[
+  \text{compact}
+  \quad\Longleftrightarrow\quad
+  \text{closed and bounded}
+\]
+is a fundamental feature of finite-dimensional Euclidean space.  The
+definition of compactness itself is the open-cover property; closedness and
+boundedness are its characterization in $\mathbb{R}^m$, not its definition.
+\end{observation}
+
+
+\subsubsection*{Two useful consequences from the exercise set}
+
+The exercises attached to this section contain several facts that fit naturally
+into the main theory.
+
+For nonempty subsets $E_1,E_2\subseteq\mathbb{R}^m$, define their distance by
+\[
+  d(E_1,E_2)
+  :=
+  \inf_{\substack{x\in E_1\\y\in E_2}}d(x,y).
+\]
+
+It is tempting to believe that two disjoint closed sets must have positive
+distance.  This is false without an additional compactness hypothesis.
+
+\begin{example}[Disjoint closed sets at distance zero]
+\label{ex:closed-sets-zero-distance}
+In $\mathbb{R}$ consider
+\[
+  E_1:=\{n\mid n\in\mathbb N,\ n\geq2\},
+\]
+and
+\[
+  E_2
+  :=
+  \left\{
+    n+\frac1n
+    \,\middle|\,
+    n\in\mathbb N,\ n\geq2
+  \right\}.
+\]
+Both sets have no finite limit points, and hence are closed by
+\cref{prop:closed-iff-contains-limit-points}.  They are disjoint, but
+\[
+  d(E_1,E_2)
+  \leq
+  \left|
+    n-\left(n+\frac1n\right)
+  \right|
+  =
+  \frac1n.
+\]
+Letting $n\to\infty$ gives
+\[
+  d(E_1,E_2)=0.
+\]
+Thus
+\[
+  E_1\cap E_2=\varnothing
+\]
+does not imply
+\[
+  d(E_1,E_2)>0
+\]
+even when both sets are closed.
+\end{example}
+
+\begin{remark}[Where compactness changes the picture]
+Later, once continuous functions on compact sets have been developed, one
+will see that if one of two disjoint closed sets is compact, then the distance
+between them is strictly positive.  The failure in
+\cref{ex:closed-sets-zero-distance} occurs because both sets escape to
+infinity.
+\end{remark}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:euclidean-space-selected-exercises}
+
+Several exercises from the original section have already been incorporated
+into the main text: the closedness of $\overline E$ and $\partial E$, the
+openness of $G\setminus F$, and the possibility that two disjoint closed sets
+have distance zero.  We retain the following compactness problem because it
+expresses an important multidimensional analogue of the nested interval
+principle.
+
+\begin{exercise}[Nested compact sets]
+\label{ex:nested-compact-sets}
+Let
+\[
+  K_1\supseteq K_2\supseteq\cdots\supseteq K_n\supseteq\cdots
+\]
+be a decreasing sequence of nonempty compact subsets of $\mathbb{R}^m$.
+Prove that
+\[
+  \bigcap_{n=1}^{\infty}K_n\neq\varnothing.
+\]
+\end{exercise}
+
+\begin{solution}
+By \cref{prop:compact-implies-closed}, each $K_n$ is closed.  Suppose, to the
+contrary, that
+\[
+  \bigcap_{n=1}^{\infty}K_n=\varnothing.
+\]
+Then the open sets
+\[
+  G_n:=\mathbb{R}^m\setminus K_n
+\]
+cover $K_1$.  Indeed, if $x\in K_1$, the assumption that the total
+intersection is empty implies that $x\notin K_n$ for at least one $n$.
+
+Since $K_1$ is compact, finitely many of these sets cover $K_1$:
+\[
+  K_1
+  \subseteq
+  G_{n_1}\cup\cdots\cup G_{n_r}.
+\]
+Let
+\[
+  N:=\max\{n_1,\ldots,n_r\}.
+\]
+Because the sequence $(K_n)$ is decreasing,
+\[
+  K_N\subseteq K_{n_j}
+  \qquad
+  (j=1,\ldots,r),
+\]
+and therefore
+\[
+  G_{n_j}\subseteq G_N.
+\]
+Hence
+\[
+  K_1\subseteq G_N
+  =
+  \mathbb{R}^m\setminus K_N.
+\]
+But $K_N\subseteq K_1$ and $K_N\neq\varnothing$, a contradiction.
+
+Therefore
+\[
+  \bigcap_{n=1}^{\infty}K_n\neq\varnothing.
+\]
+\end{solution}
+
+\section{Limits and Continuity of Functions of Several Variables}
+\label{sec:multivariable-limits-continuity}
+
+We now pass from the geometry of subsets of $\mathbb{R}^m$ to mappings
+between Euclidean spaces.  Most of the theory developed earlier for
+real-valued functions remains valid, but several genuinely
+multidimensional phenomena appear: convergence must be understood
+simultaneously in all coordinates, and approaching a point along a few
+selected curves is generally not sufficient to determine a limit.
+
+Throughout this section, distances in the domain and codomain are always
+measured by their respective Euclidean metrics.
+
+
+\subsection{The Limit of a Function}
+\label{subsec:limit-mapping-several-variables}
+
+In Chapter~\ref{ch:limits} the operation of passage to the limit was formulated for a
+real-valued function over an arbitrary base.  Nothing in that definition
+essentially depends on the range being one-dimensional.
+
+\begin{definition}[Limit of a mapping over a base]
+\label{def:limit-mapping-over-base}
+Let $X$ be a set, let $\mathcal{B}$ be a base in $X$, and let
+\[
+  f:X\to\mathbb{R}^n.
+\]
+A point $A\in\mathbb{R}^n$ is called the \emph{limit of $f$ over the base
+$\mathcal{B}$} if for every neighborhood $V(A)$ there exists
+$B\in\mathcal{B}$ such that
+\[
+  f(B)\subseteq V(A).
+\]
+We write
+\[
+  \lim_{\mathcal{B}} f(x)=A.
+\]
+Equivalently,
+\[
+  \left(
+    \lim_{\mathcal{B}}f(x)=A
+  \right)
+  :=
+  \left(
+    \forall V(A)\;
+    \exists B\in\mathcal{B}:
+    f(B)\subseteq V(A)
+  \right).
+\]
+\end{definition}
+
+Since balls form neighborhoods in $\mathbb{R}^n$, the same definition can
+be written metrically.
+
+\begin{proposition}[$\varepsilon$-form of the limit]
+\label{prop:epsilon-form-base-limit}
+For $f:X\to\mathbb{R}^n$,
+\[
+  \lim_{\mathcal{B}}f(x)=A
+\]
+if and only if
+\[
+  \forall\varepsilon>0\;
+  \exists B\in\mathcal{B}\;
+  \forall x\in B:
+  d(f(x),A)<\varepsilon.
+\]
+Equivalently,
+\[
+  \lim_{\mathcal{B}}f(x)=A
+  \quad\Longleftrightarrow\quad
+  \lim_{\mathcal{B}}d(f(x),A)=0.
+\]
+\end{proposition}
+
+The notions of boundedness used earlier extend without change.
+
+\begin{definition}[Bounded and ultimately bounded mappings]
+\label{def:bounded-ultimately-bounded-mapping}
+A mapping
+\[
+  f:X\to\mathbb{R}^n
+\]
+is \emph{bounded} if its image $f(X)$ is a bounded subset of
+$\mathbb{R}^n$.
+
+If $\mathcal{B}$ is a base in $X$, the mapping $f$ is
+\emph{ultimately bounded over $\mathcal{B}$} if there exists
+$B\in\mathcal{B}$ such that the restriction $f|_B$ is bounded.
+\end{definition}
+
+Exactly as in the real-valued case, limits over a fixed base are unique and
+finite limits force eventual boundedness.
+
+\begin{proposition}[Uniqueness and eventual boundedness]
+\label{prop:vector-limit-unique-bounded}
+Let $f:X\to\mathbb{R}^n$ and let $\mathcal{B}$ be a base in $X$.
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f$ has at most one limit over $\mathcal{B}$;
+  \item if $\lim_{\mathcal{B}}f(x)$ exists in $\mathbb{R}^n$, then $f$ is
+  ultimately bounded over $\mathcal{B}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proofs repeat the corresponding arguments for real-valued functions,
+with absolute values replaced by Euclidean distances.
+
+For uniqueness, suppose
+\[
+  \lim_{\mathcal{B}}f(x)=A,
+  \qquad
+  \lim_{\mathcal{B}}f(x)=C,
+\]
+with $A\neq C$.  Put
+\[
+  \varepsilon:=\frac13d(A,C)>0.
+\]
+Eventually,
+\[
+  d(f(x),A)<\varepsilon,
+  \qquad
+  d(f(x),C)<\varepsilon.
+\]
+Hence
+\[
+  d(A,C)
+  \leq d(A,f(x))+d(f(x),C)
+  <2\varepsilon
+  =\frac23d(A,C),
+\]
+a contradiction.
+
+If $f(x)\to A$, then eventually
+\[
+  d(f(x),A)<1,
+\]
+so the corresponding image is contained in $B(A,1)$ and is therefore
+bounded.
+\end{proof}
+
+
+\subsubsection*{Coordinatewise convergence}
+
+A mapping into $\mathbb{R}^n$ may be regarded as a collection of
+$n$ real-valued coordinate functions.  Write
+\[
+  f(x)
+  =
+  \bigl(
+    f_1(x),\ldots,f_n(x)
+  \bigr),
+\]
+and let
+\[
+  A=(A_1,\ldots,A_n).
+\]
+
+For every $y=(y_1,\ldots,y_n)\in\mathbb{R}^n$,
+\[
+  |y_i-A_i|
+  \leq
+  d(y,A)
+  \leq
+  \sqrt n\,
+  \max_{1\leq i\leq n}|y_i-A_i|.
+\]
+
+Consequently we obtain the fundamental coordinate criterion.
+
+\begin{theorem}[Coordinatewise convergence]
+\label{thm:coordinatewise-convergence}
+Let
+\[
+  f=(f_1,\ldots,f_n):X\to\mathbb{R}^n.
+\]
+Then
+\[
+  \lim_{\mathcal{B}}f(x)
+  =
+  (A_1,\ldots,A_n)
+\]
+if and only if
+\[
+  \lim_{\mathcal{B}}f_i(x)=A_i
+  \qquad
+  (i=1,\ldots,n).
+\]
+\end{theorem}
+
+\begin{proof}
+If $f(x)\to A$, then
+\[
+  |f_i(x)-A_i|
+  \leq
+  d(f(x),A),
+\]
+so every coordinate tends to the corresponding coordinate of $A$.
+
+Conversely, suppose
+\[
+  f_i(x)\to A_i
+  \qquad
+  (i=1,\ldots,n).
+\]
+Given $\varepsilon>0$, eventually
+\[
+  |f_i(x)-A_i|
+  <
+  \frac{\varepsilon}{\sqrt n}
+  \qquad
+  (i=1,\ldots,n).
+\]
+Therefore
+\[
+  d(f(x),A)
+  \leq
+  \sqrt n\,
+  \max_i|f_i(x)-A_i|
+  <
+  \varepsilon.
+\]
+Hence $f(x)\to A$.
+\end{proof}
+
+\begin{observation}[Finite-dimensional convergence]
+\label{obs:finite-dimensional-coordinate-convergence}
+Convergence in $\mathbb{R}^n$ is therefore exactly simultaneous convergence
+of finitely many real coordinates.  The Euclidean metric packages these
+$n$ scalar limiting processes into a single geometric statement.
+\end{observation}
+
+
+\subsubsection*{Cauchy sequences and completeness of $\mathbb{R}^n$}
+
+Taking $X=\mathbb{N}$ and the base $k\to\infty$, a mapping
+\[
+  f:\mathbb{N}\to\mathbb{R}^n
+\]
+is simply a sequence of points in $\mathbb{R}^n$.
+
+\begin{definition}[Cauchy sequence in $\mathbb{R}^n$]
+\label{def:cauchy-sequence-euclidean}
+A sequence $(y_k)$ in $\mathbb{R}^n$ is called a \emph{Cauchy sequence} if
+for every $\varepsilon>0$ there exists $N\in\mathbb{N}$ such that
+\[
+  d(y_k,y_\ell)<\varepsilon
+\]
+whenever $k,\ell>N$.
+\end{definition}
+
+Writing
+\[
+  y_k
+  =
+  \bigl(
+    y_k^{(1)},\ldots,y_k^{(n)}
+  \bigr),
+\]
+the same coordinate estimate gives the following.
+
+\begin{proposition}[Coordinate criterion for Cauchy sequences]
+\label{prop:coordinate-cauchy}
+A sequence $(y_k)$ in $\mathbb{R}^n$ is Cauchy if and only if each
+coordinate sequence
+\[
+  \bigl(y_k^{(i)}\bigr)_{k\in\mathbb N}
+\]
+is Cauchy in $\mathbb{R}$.
+\end{proposition}
+
+Since every real Cauchy sequence converges, this immediately yields the
+multidimensional Cauchy criterion.
+
+\begin{theorem}[Cauchy criterion in $\mathbb{R}^n$]
+\label{thm:cauchy-criterion-euclidean}
+A sequence in $\mathbb{R}^n$ converges if and only if it is a Cauchy
+sequence.
+\end{theorem}
+
+\begin{proof}
+Every convergent sequence is Cauchy in any metric space.
+
+Conversely, suppose $(y_k)$ is Cauchy in $\mathbb{R}^n$.  By
+\cref{prop:coordinate-cauchy}, each coordinate sequence
+$\bigl(y_k^{(i)}\bigr)$ is Cauchy in $\mathbb{R}$ and hence converges to some
+$A_i\in\mathbb{R}$.  By \cref{thm:coordinatewise-convergence},
+\[
+  y_k\to(A_1,\ldots,A_n).
+\]
+\end{proof}
+
+\begin{definition}[Complete metric space]
+\label{def:complete-metric-space-preview}
+A metric space is called \emph{complete} if every Cauchy sequence in it
+converges to a point of the space.
+\end{definition}
+
+Thus we have proved:
+
+\begin{corollary}[Completeness of Euclidean space]
+\label{cor:euclidean-complete}
+For every $n\in\mathbb{N}$, the Euclidean space $\mathbb{R}^n$ is complete.
+\end{corollary}
+
+
+\subsubsection*{Oscillation and the Cauchy criterion for mappings}
+
+\begin{definition}[Oscillation on a set]
+\label{def:oscillation-vector-map}
+Let
+\[
+  f:X\to\mathbb{R}^n
+\]
+and $E\subseteq X$.  The \emph{oscillation of $f$ on $E$} is
+\[
+  \omega(f;E)
+  :=
+  \operatorname{diam}(f(E)).
+\]
+Equivalently,
+\[
+  \omega(f;E)
+  =
+  \sup_{x_1,x_2\in E}
+  d\bigl(f(x_1),f(x_2)\bigr).
+\]
+\end{definition}
+
+The completeness of $\mathbb{R}^n$ gives the same Cauchy criterion for
+limits that was established earlier for real-valued functions.
+
+\begin{theorem}[Cauchy criterion for a mapping]
+\label{thm:cauchy-criterion-vector-map}
+Let $X$ be a set, let $\mathcal{B}$ be a base in $X$, and let
+\[
+  f:X\to\mathbb{R}^n.
+\]
+Then the finite limit
+\[
+  \lim_{\mathcal{B}}f(x)
+\]
+exists if and only if
+\[
+  \forall\varepsilon>0\;
+  \exists B\in\mathcal{B}:
+  \omega(f;B)<\varepsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+This is the same Cauchy criterion proved earlier for real-valued functions,
+with
+\[
+  |f(x_1)-f(x_2)|
+\]
+replaced by
+\[
+  d\bigl(f(x_1),f(x_2)\bigr).
+\]
+Equivalently, one may apply the scalar Cauchy criterion to each coordinate
+and then use \cref{thm:coordinatewise-convergence}.
+\end{proof}
+
+
+\subsubsection*{Limit of a composition}
+
+The theorem on passage to the limit through a composition also survives
+unchanged.
+
+\begin{theorem}[Limit of a composite mapping]
+\label{thm:limit-composite-mapping}
+Let $Y$ be a set equipped with a base $\mathcal{B}_Y$, and suppose
+\[
+  g:Y\to\mathbb{R}^n
+\]
+has a limit over $\mathcal{B}_Y$.
+
+Let $X$ be a set with a base $\mathcal{B}_X$, and let
+\[
+  f:X\to Y
+\]
+have the property that for every $B_Y\in\mathcal{B}_Y$ there exists
+$B_X\in\mathcal{B}_X$ such that
+\[
+  f(B_X)\subseteq B_Y.
+\]
+Then
+\[
+  g\circ f:X\to\mathbb{R}^n
+\]
+has a limit over $\mathcal{B}_X$, and
+\[
+  \lim_{\mathcal{B}_X}(g\circ f)(x)
+  =
+  \lim_{\mathcal{B}_Y}g(y).
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \lim_{\mathcal{B}_Y}g(y)=A.
+\]
+Given a neighborhood $V(A)$, choose $B_Y\in\mathcal{B}_Y$ such that
+\[
+  g(B_Y)\subseteq V(A).
+\]
+By hypothesis there exists $B_X\in\mathcal{B}_X$ with
+\[
+  f(B_X)\subseteq B_Y.
+\]
+Therefore
+\[
+  (g\circ f)(B_X)
+  \subseteq
+  g(B_Y)
+  \subseteq
+  V(A),
+\]
+which proves the assertion.
+\end{proof}
+
+
+\subsubsection*{Limits for mappings defined on subsets of $\mathbb{R}^m$}
+
+We now specialize to the case most important for multivariable analysis:
+\[
+  f:E\subseteq\mathbb{R}^m\to\mathbb{R}^n.
+\]
+
+If $a\in\mathbb{R}^m$, we shall write
+\[
+  \mathring U(a)
+  :=
+  U(a)\setminus\{a\}
+\]
+for a deleted neighborhood of $a$.  Relative to a set
+$E\subseteq\mathbb{R}^m$, define
+\[
+  U_E(a):=E\cap U(a),
+\]
+and
+\[
+  \mathring U_E(a)
+  :=
+  E\cap\mathring U(a).
+\]
+
+\begin{definition}[Limit at a point in $\mathbb{R}^m$]
+\label{def:multivariable-limit-point}
+Let $a$ be a limit point of $E\subseteq\mathbb{R}^m$.  For
+\[
+  f:E\to\mathbb{R}^n
+\]
+we write
+\[
+  \lim_{\substack{x\to a\\x\in E}}f(x)=A
+\]
+if
+\[
+  \forall\varepsilon>0\;
+  \exists\delta>0\;
+  \forall x\in E:
+  \quad
+  0<d(x,a)<\delta
+  \Longrightarrow
+  d(f(x),A)<\varepsilon.
+\]
+\end{definition}
+
+When the set $E$ is clear from the context, we simply write
+\[
+  \lim_{x\to a}f(x)=A.
+\]
+
+\begin{remark}[Two metrics are present]
+In
+\[
+  d(x,a)<\delta
+  \quad\Longrightarrow\quad
+  d(f(x),A)<\varepsilon,
+\]
+the first distance is measured in $\mathbb{R}^m$, while the second is
+measured in $\mathbb{R}^n$.  The same symbol $d$ is harmless because the
+ambient spaces determine which Euclidean metric is meant.
+\end{remark}
+
+
+\begin{definition}[Limit at infinity]
+\label{def:multivariable-limit-infinity}
+Let
+\[
+  f:E\subseteq\mathbb{R}^m\to\mathbb{R}^n,
+\]
+where $E$ is unbounded.  We write
+\[
+  \lim_{\substack{x\to\infty\\x\in E}}f(x)=A
+\]
+if for every $\varepsilon>0$ there exists $R>0$ such that
+\[
+  x\in E,
+  \qquad
+  d(x,0)>R
+  \quad\Longrightarrow\quad
+  d(f(x),A)<\varepsilon.
+\]
+\end{definition}
+
+The choice of the origin is irrelevant: replacing the ball $B(0,R)$ by
+balls centered at any fixed point gives the same notion of tending to
+infinity.
+
+Similarly, for a mapping $f:X\to\mathbb{R}^n$ we write
+\[
+  f(x)\to\infty
+\]
+over a base if eventually $f(x)$ lies outside every fixed bounded ball of
+$\mathbb{R}^n$.
+
+
+\begin{example}[Coordinate projections]
+\label{ex:coordinate-projections-limits}
+For $i\in\{1,\ldots,m\}$ define
+\[
+  \pi_i:\mathbb{R}^m\to\mathbb{R},
+  \qquad
+  \pi_i(x_1,\ldots,x_m)=x_i.
+\]
+If
+\[
+  a=(a_1,\ldots,a_m),
+\]
+then
+\[
+  \lim_{x\to a}\pi_i(x)=a_i.
+\]
+
+If $m>1$, however, $\pi_i(x)$ has neither a finite limit nor a limit equal
+to infinity as $x\to\infty$: one may escape to infinity while keeping the
+$i$th coordinate fixed.
+
+By contrast,
+\[
+  q(x)
+  :=
+  \sum_{i=1}^m x_i^2
+\]
+satisfies
+\[
+  q(x)\to+\infty
+  \qquad
+  \text{as }x\to\infty.
+\]
+\end{example}
+
+
+\subsubsection*{Joint limits and iterated limits}
+
+A decisive difference from one-variable analysis is that there are many
+ways to approach a point in $\mathbb{R}^m$.  A genuine multivariable limit
+must give the same result along all such approaches.
+
+\begin{example}[Equal iterated limits do not imply a joint limit]
+\label{ex:iterated-equal-joint-fails}
+Define
+\[
+  f(x,y)
+  :=
+  \begin{cases}
+    \displaystyle
+    \frac{xy}{x^2+y^2},
+    & (x,y)\neq(0,0),\\[1.2ex]
+    0,
+    & (x,y)=(0,0).
+  \end{cases}
+\]
+Along the coordinate axes,
+\[
+  f(x,0)=f(0,y)=0.
+\]
+Hence
+\[
+  \lim_{y\to0}
+  \left(
+    \lim_{x\to0}f(x,y)
+  \right)
+  =
+  0,
+\]
+and
+\[
+  \lim_{x\to0}
+  \left(
+    \lim_{y\to0}f(x,y)
+  \right)
+  =
+  0.
+\]
+
+However, along the diagonal $y=x$,
+\[
+  f(x,x)=\frac12
+  \qquad
+  (x\neq0).
+\]
+Thus
+\[
+  \lim_{(x,y)\to(0,0)}f(x,y)
+\]
+does not exist.
+\end{example}
+
+\begin{observation}[Iterated limits test only special approaches]
+\label{obs:iterated-limits-insufficient}
+An iterated limit first constrains one coordinate and only afterwards the
+other.  It therefore probes only a very restricted family of approaches to
+the point.  Equality of all available iterated limits is necessary in many
+situations, but is not sufficient for the existence of the joint limit.
+\end{observation}
+
+
+\begin{example}[Different iterated limits]
+\label{ex:different-iterated-limits}
+Let
+\[
+  f(x,y)
+  :=
+  \begin{cases}
+    \displaystyle
+    \frac{x^2-y^2}{x^2+y^2},
+    & (x,y)\neq(0,0),\\[1.2ex]
+    0,
+    & (x,y)=(0,0).
+  \end{cases}
+\]
+For fixed $x\neq0$,
+\[
+  \lim_{y\to0}f(x,y)=1,
+\]
+and therefore
+\[
+  \lim_{x\to0}
+  \left(
+    \lim_{y\to0}f(x,y)
+  \right)
+  =1.
+\]
+On the other hand, for fixed $y\neq0$,
+\[
+  \lim_{x\to0}f(x,y)=-1,
+\]
+so
+\[
+  \lim_{y\to0}
+  \left(
+    \lim_{x\to0}f(x,y)
+  \right)
+  =-1.
+\]
+The joint limit therefore cannot exist.
+\end{example}
+
+
+\begin{example}[A joint limit may exist while an iterated limit fails]
+\label{ex:joint-exists-iterated-fails}
+Define
+\[
+  f(x,y)
+  :=
+  \begin{cases}
+    \displaystyle
+    x+y\sin\frac1x,
+    & x\neq0,\\[1ex]
+    0,
+    & x=0.
+  \end{cases}
+\]
+Since
+\[
+  |f(x,y)|
+  \leq
+  |x|+|y|,
+\]
+we obtain
+\[
+  \lim_{(x,y)\to(0,0)}f(x,y)=0.
+\]
+
+Also,
+\[
+  \lim_{x\to0}
+  \left(
+    \lim_{y\to0}f(x,y)
+  \right)
+  =0.
+\]
+
+For every fixed $y\neq0$, however,
+\[
+  x+y\sin\frac1x
+\]
+has no limit as $x\to0$.  Hence the reverse iterated limit
+\[
+  \lim_{y\to0}
+  \left(
+    \lim_{x\to0}f(x,y)
+  \right)
+\]
+is not defined.
+\end{example}
+
+
+\begin{example}[Checking every straight line is still not enough]
+\label{ex:all-rays-not-enough}
+Consider
+\[
+  f(x,y)
+  :=
+  \begin{cases}
+    \displaystyle
+    \frac{x^2y}{x^4+y^2},
+    & (x,y)\neq(0,0),\\[1.2ex]
+    0,
+    & (x,y)=(0,0).
+  \end{cases}
+\]
+
+Approach the origin along an arbitrary ray
+\[
+  x=\alpha t,
+  \qquad
+  y=\beta t.
+\]
+If $\beta\neq0$, then
+\[
+  f(\alpha t,\beta t)
+  =
+  \frac{\alpha^2\beta t}
+       {\alpha^4t^2+\beta^2}
+  \longrightarrow0.
+\]
+If $\beta=0$, the function is identically zero along the ray.
+
+Thus the limit along every straight line through the origin is zero.
+
+Nevertheless, along the parabola
+\[
+  y=x^2
+\]
+we have
+\[
+  f(x,x^2)
+  =
+  \frac{x^4}{2x^4}
+  =
+  \frac12
+  \qquad
+  (x\neq0).
+\]
+Hence
+\[
+  \lim_{(x,y)\to(0,0)}f(x,y)
+\]
+does not exist.
+\end{example}
+
+\begin{observation}[A basic multivariable warning]
+\label{obs:line-tests-not-sufficient}
+To disprove a multivariable limit, it is enough to find two approaches that
+give different values.  To prove a limit, however, checking coordinate axes
+or even every straight line is generally insufficient.  A proof must control
+all points sufficiently near the limiting point.
+\end{observation}
+
+
+
+\subsection{Continuity of a Function of Several Variables}
+\label{subsec:continuity-several-variables}
+
+Let
+\[
+  E\subseteq\mathbb{R}^m,
+  \qquad
+  f:E\to\mathbb{R}^n.
+\]
+
+\begin{definition}[Continuity at a point]
+\label{def:continuity-multivariable}
+The mapping $f$ is \emph{continuous at $a\in E$} if for every neighborhood
+$V(f(a))$ of $f(a)$ there exists a neighborhood $U_E(a)$ of $a$ in $E$
+such that
+\[
+  f(U_E(a))\subseteq V(f(a)).
+\]
+\end{definition}
+
+Equivalently, in metric form,
+\[
+  \forall\varepsilon>0\;
+  \exists\delta>0\;
+  \forall x\in E:
+  \quad
+  d(x,a)<\delta
+  \Longrightarrow
+  d\bigl(f(x),f(a)\bigr)<\varepsilon.
+\]
+
+If $a$ is a limit point of $E$, this becomes the familiar limit criterion.
+
+\begin{proposition}[Continuity and limits]
+\label{prop:continuity-limit-multivariable}
+If $a\in E$ is a limit point of $E$, then
+\[
+  f\text{ is continuous at }a
+  \quad\Longleftrightarrow\quad
+  \lim_{\substack{x\to a\\x\in E}}f(x)=f(a).
+\]
+\end{proposition}
+
+
+\subsubsection*{Coordinate criterion for continuity}
+
+Let
+\[
+  f
+  =
+  (f_1,\ldots,f_n):
+  E\to\mathbb{R}^n.
+\]
+
+\begin{theorem}[Coordinatewise criterion for continuity]
+\label{thm:coordinatewise-continuity}
+The mapping $f$ is continuous at $a\in E$ if and only if each coordinate
+function
+\[
+  f_i:E\to\mathbb{R},
+  \qquad
+  i=1,\ldots,n,
+\]
+is continuous at $a$.
+\end{theorem}
+
+\begin{proof}
+This follows immediately from
+\cref{thm:coordinatewise-convergence} and
+\cref{prop:continuity-limit-multivariable}.  At isolated points continuity is
+automatic, so no additional argument is needed.
+\end{proof}
+
+
+\subsubsection*{Paths as continuous mappings}
+
+A path in $\mathbb{R}^n$ may now be described simply as a continuous
+mapping
+\[
+  \Gamma:I\to\mathbb{R}^n
+\]
+from an interval $I\subseteq\mathbb{R}$.
+
+Writing
+\[
+  \Gamma(t)
+  =
+  \bigl(
+    \gamma_1(t),\ldots,\gamma_n(t)
+  \bigr),
+\]
+\cref{thm:coordinatewise-continuity} shows that $\Gamma$ is continuous
+exactly when each coordinate function $\gamma_i$ is continuous.
+
+
+\subsubsection*{Oscillation at a point}
+
+For $a\in E$ and $r>0$, write
+\[
+  B_E(a,r)
+  :=
+  E\cap B(a,r).
+\]
+
+\begin{definition}[Oscillation at a point]
+\label{def:oscillation-point-vector}
+The \emph{oscillation of $f$ at $a$} is
+\[
+  \omega(f;a)
+  :=
+  \lim_{r\to0+}
+  \omega\bigl(f;B_E(a,r)\bigr).
+\]
+\end{definition}
+
+Since
+\[
+  B_E(a,r_1)\subseteq B_E(a,r_2)
+  \qquad
+  \text{whenever }r_1<r_2,
+\]
+the quantity
+\[
+  \omega\bigl(f;B_E(a,r)\bigr)
+\]
+decreases as $r\downarrow0$, so the above limit is well defined in
+$[0,+\infty]$.
+
+\begin{theorem}[Continuity and oscillation]
+\label{thm:continuity-oscillation-vector}
+A mapping
+\[
+  f:E\to\mathbb{R}^n
+\]
+is continuous at $a\in E$ if and only if
+\[
+  \omega(f;a)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $f$ is continuous at $a$.  Given $\varepsilon>0$, choose
+$\delta>0$ such that
+\[
+  d(x,a)<\delta
+  \quad\Longrightarrow\quad
+  d(f(x),f(a))<\frac{\varepsilon}{2}.
+\]
+For $x,y\in B_E(a,\delta)$,
+\[
+  d(f(x),f(y))
+  \leq
+  d(f(x),f(a))
+  +
+  d(f(a),f(y))
+  <
+  \varepsilon.
+\]
+Thus
+\[
+  \omega(f;B_E(a,\delta))\leq\varepsilon,
+\]
+and hence $\omega(f;a)=0$.
+
+Conversely, suppose $\omega(f;a)=0$.  Given $\varepsilon>0$, choose
+$\delta>0$ so that
+\[
+  \omega(f;B_E(a,\delta))<\varepsilon.
+\]
+Since $a\in B_E(a,\delta)$, every $x\in B_E(a,\delta)$ satisfies
+\[
+  d(f(x),f(a))
+  \leq
+  \omega(f;B_E(a,\delta))
+  <
+  \varepsilon.
+\]
+Therefore $f$ is continuous at $a$.
+\end{proof}
+
+
+\subsubsection*{Local properties of continuous mappings}
+
+The local properties established earlier for continuous real functions
+extend almost verbatim.
+
+\begin{theorem}[Local properties of continuous mappings]
+\label{thm:local-properties-continuous-mappings}
+Let $E\subseteq\mathbb{R}^m$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item A mapping
+  \[
+    f:E\to\mathbb{R}^n
+  \]
+  is continuous at $a\in E$ if and only if
+  \[
+    \omega(f;a)=0.
+  \]
+
+  \item If $f:E\to\mathbb{R}^n$ is continuous at $a$, then $f$ is bounded
+  in some neighborhood $U_E(a)$.
+
+  \item Suppose
+  \[
+    f:X\to Y\subseteq\mathbb{R}^n,
+    \qquad
+    g:Y\to\mathbb{R}^k.
+  \]
+  If $f$ is continuous at $x_0$ and $g$ is continuous at
+  \[
+    y_0=f(x_0),
+  \]
+  then
+  \[
+    g\circ f
+  \]
+  is continuous at $x_0$.
+
+  \item If $f:E\to\mathbb{R}$ is continuous at $a$ and
+  \[
+    f(a)>0,
+  \]
+  then $f(x)>0$ throughout some neighborhood of $a$.  The analogous
+  statement holds when $f(a)<0$.
+
+  \item If $f,g:E\to\mathbb{R}$ are continuous at $a$, then for all
+  $\alpha,\beta\in\mathbb{R}$,
+  \[
+    \alpha f+\beta g
+  \]
+  and
+  \[
+    fg
+  \]
+  are continuous at $a$.  If, in addition, $g(a)\neq0$, then
+  \[
+    \frac{f}{g}
+  \]
+  is continuous in a sufficiently small neighborhood of $a$ and in
+  particular at $a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) is \cref{thm:continuity-oscillation-vector}.  The remaining
+statements follow by exactly the same arguments as in the one-variable case,
+with absolute values replaced by Euclidean distances where necessary.
+Part~(c) may also be viewed as a direct application of
+\cref{thm:limit-composite-mapping}.
+\end{proof}
+
+\begin{definition}[Continuity on a set]
+\label{def:continuous-on-set-vector}
+A mapping
+\[
+  f:E\to\mathbb{R}^n
+\]
+is \emph{continuous on $E$} if it is continuous at every point of $E$.
+
+The class of such mappings is denoted
+\[
+  C(E,\mathbb{R}^n).
+\]
+For real-valued functions we write simply
+\[
+  C(E)
+\]
+when no ambiguity can arise.
+\end{definition}
+
+
+\begin{example}[Coordinate projections are continuous]
+\label{ex:projection-continuous}
+Each projection
+\[
+  \pi_i:\mathbb{R}^m\to\mathbb{R},
+  \qquad
+  \pi_i(x_1,\ldots,x_m)=x_i,
+\]
+is continuous on $\mathbb{R}^m$, since
+\[
+  |\pi_i(x)-\pi_i(a)|
+  =
+  |x_i-a_i|
+  \leq
+  d(x,a).
+\]
+\end{example}
+
+This simple example, together with composition and the algebraic rules,
+produces most elementary multivariable continuous functions.
+
+\begin{example}[Functions built from continuous components]
+\label{ex:elementary-multivariable-continuous}
+If $h:\mathbb{R}\to\mathbb{R}$ is continuous, then
+\[
+  H(x_1,\ldots,x_m)
+  :=
+  h(x_i)
+  =
+  (h\circ\pi_i)(x)
+\]
+is continuous on $\mathbb{R}^m$.
+
+Consequently functions obtained from the coordinate projections by finite
+combinations of addition, multiplication, quotient where defined, and
+composition with elementary continuous functions are continuous.
+
+For example,
+\[
+  F(x,y)=\sin x+e^{xy}
+\]
+is continuous on $\mathbb{R}^2$.
+\end{example}
+
+
+\begin{example}[Separate continuity does not imply joint continuity]
+\label{ex:separate-not-joint-continuity}
+Return to
+\[
+  f(x,y)
+  =
+  \begin{cases}
+    \displaystyle
+    \frac{xy}{x^2+y^2},
+    &(x,y)\neq(0,0),\\[1ex]
+    0,
+    &(x,y)=(0,0).
+  \end{cases}
+\]
+For every fixed $y$, the function
+\[
+  x\longmapsto f(x,y)
+\]
+is continuous, and for every fixed $x$, the function
+\[
+  y\longmapsto f(x,y)
+\]
+is continuous.
+
+Nevertheless,
+\cref{ex:iterated-equal-joint-fails} shows that $f$ is not continuous at
+$(0,0)$.
+\end{example}
+
+\begin{observation}[Separate versus joint continuity]
+\label{obs:separate-joint-continuity}
+Continuity in each variable separately is strictly weaker than continuity of
+the mapping
+\[
+  f:\mathbb{R}^m\to\mathbb{R}^n.
+\]
+Joint continuity controls simultaneous variation of all coordinates.
+\end{observation}
+
+Restrictions preserve continuity.
+
+\begin{proposition}[Restriction of a continuous mapping]
+\label{prop:restriction-continuous}
+If
+\[
+  f:E\to\mathbb{R}^n
+\]
+is continuous and $\widetilde E\subseteq E$, then
+\[
+  f|_{\widetilde E}:\widetilde E\to\mathbb{R}^n
+\]
+is continuous.
+\end{proposition}
+
+\begin{proof}
+The $\varepsilon$--$\delta$ condition for the restriction is weaker than the
+same condition on the whole set $E$, since only points
+$x\in\widetilde E$ need to be considered.
+\end{proof}
+
+
+
+\subsubsection*{Uniform continuity}
+
+\begin{definition}[Uniform continuity]
+\label{def:uniform-continuity-euclidean}
+A mapping
+\[
+  f:E\subseteq\mathbb{R}^m\to\mathbb{R}^n
+\]
+is \emph{uniformly continuous on $E$} if for every $\varepsilon>0$ there
+exists $\delta>0$ such that for all $x,y\in E$,
+\[
+  d(x,y)<\delta
+  \quad\Longrightarrow\quad
+  d(f(x),f(y))<\varepsilon.
+\]
+\end{definition}
+
+The essential difference from ordinary continuity lies in the order of the
+quantifiers.  For pointwise continuity, the allowable $\delta$ may depend on
+the point.  In uniform continuity, one single $\delta$ must work
+simultaneously throughout the entire set $E$.
+
+
+\subsubsection*{Path connectedness and domains}
+
+\begin{definition}[Path connected set]
+\label{def:path-connected-euclidean}
+A set $E\subseteq\mathbb{R}^m$ is \emph{path connected} if for every
+$x_0,x_1\in E$ there exists a continuous mapping
+\[
+  \Gamma:[0,1]\to E
+\]
+such that
+\[
+  \Gamma(0)=x_0,
+  \qquad
+  \Gamma(1)=x_1.
+\]
+\end{definition}
+
+\begin{remark}[Zorich's terminology]
+In this chapter Zorich temporarily uses the shorter word
+``connected'' for pathwise connected sets, since no other notion of
+connectedness is needed here.  We retain the more precise term
+\emph{path connected}; the general topological notion of connectedness will
+be separated from it later.
+\end{remark}
+
+\begin{definition}[Domain]
+\label{def:domain-euclidean}
+In the present chapter, a \emph{domain} in $\mathbb{R}^m$ means an open,
+path-connected subset of $\mathbb{R}^m$.
+\end{definition}
+
+
+\begin{example}[Open balls are domains]
+\label{ex:open-ball-domain}
+Let
+\[
+  B(a,r)\subseteq\mathbb{R}^m,
+  \qquad
+  r>0.
+\]
+We already know that $B(a,r)$ is open.
+
+Take $x_0,x_1\in B(a,r)$ and define
+\[
+  \Gamma(t)
+  :=
+  (1-t)x_0+tx_1,
+  \qquad
+  0\leq t\leq1.
+\]
+Then
+\[
+  \Gamma(0)=x_0,
+  \qquad
+  \Gamma(1)=x_1.
+\]
+Moreover,
+\[
+  \Gamma(t)-a
+  =
+  (1-t)(x_0-a)+t(x_1-a).
+\]
+By the triangle inequality,
+\[
+  d(\Gamma(t),a)
+  \leq
+  (1-t)d(x_0,a)+td(x_1,a)
+  <
+  (1-t)r+tr
+  =
+  r.
+\]
+Hence
+\[
+  \Gamma([0,1])\subseteq B(a,r),
+\]
+so the ball is path connected and therefore a domain.
+\end{example}
+
+\begin{observation}[Convex sets are path connected]
+\label{obs:convex-path-connected}
+The preceding proof uses only the fact that every line segment joining two
+points of the set remains inside the set.  Consequently every convex subset
+of $\mathbb{R}^m$ is path connected.
+\end{observation}
+
+
+\begin{example}[A circle is path connected but not a domain]
+\label{ex:circle-path-connected}
+The circle
+\[
+  S(0,r)
+  =
+  \{(x_1,x_2)\in\mathbb{R}^2:
+    x_1^2+x_2^2=r^2\}
+\]
+is path connected.  Indeed, using
+\[
+  x_1=r\cos t,
+  \qquad
+  x_2=r\sin t,
+\]
+one may connect any two points by an arc of the circle.
+
+However, $S(0,r)$ is not open in $\mathbb{R}^2$, and therefore is not a
+domain.
+\end{example}
+
+
+
+\subsubsection*{Global properties of continuous mappings}
+
+The global theorems for continuous functions on intervals extend to
+Euclidean spaces once compactness and path connectedness replace their
+one-dimensional counterparts.
+
+\begin{theorem}[Global properties of continuous mappings]
+\label{thm:global-properties-continuous-mappings}
+The following statements hold.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $K\subseteq\mathbb{R}^m$ is compact and
+  \[
+    f:K\to\mathbb{R}^n
+  \]
+  is continuous, then $f$ is uniformly continuous on $K$.
+
+  \item If $K\subseteq\mathbb{R}^m$ is compact and
+  \[
+    f:K\to\mathbb{R}^n
+  \]
+  is continuous, then $f$ is bounded on $K$.
+
+  \item If $K\subseteq\mathbb{R}^m$ is compact and
+  \[
+    f:K\to\mathbb{R}
+  \]
+  is continuous, then $f$ attains both its maximum and its minimum on $K$.
+
+  \item If $E\subseteq\mathbb{R}^m$ is path connected and
+  \[
+    f:E\to\mathbb{R}
+  \]
+  is continuous, then $f$ has the intermediate value property.  More
+  precisely, if
+  \[
+    f(a)=A,
+    \qquad
+    f(b)=B,
+  \]
+  and $C$ lies between $A$ and $B$, then there exists $c\in E$ such that
+  \[
+    f(c)=C.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proofs of parts~(a)--(c) are the same as those established earlier for
+continuous functions of one variable.  Their arguments use only distance,
+neighborhoods, and compactness; one replaces expressions such as
+\[
+  |x_1-x_2|
+\]
+and
+\[
+  |f(x_1)-f(x_2)|
+\]
+by the corresponding Euclidean distances.
+
+We prove part~(d), since its multidimensional content is especially clear.
+
+Because $E$ is path connected, there exists a continuous path
+\[
+  \Gamma:[\alpha,\beta]\to E
+\]
+such that
+\[
+  \Gamma(\alpha)=a,
+  \qquad
+  \Gamma(\beta)=b.
+\]
+The composite function
+\[
+  f\circ\Gamma:[\alpha,\beta]\to\mathbb{R}
+\]
+is continuous.  Moreover,
+\[
+  (f\circ\Gamma)(\alpha)=A,
+  \qquad
+  (f\circ\Gamma)(\beta)=B.
+\]
+By the one-dimensional intermediate value theorem, there exists
+$\gamma\in[\alpha,\beta]$ such that
+\[
+  (f\circ\Gamma)(\gamma)=C.
+\]
+Setting
+\[
+  c:=\Gamma(\gamma)
+\]
+gives $c\in E$ and
+\[
+  f(c)=C.
+\]
+\end{proof}
+
+
+\begin{example}[A sphere is compact]
+\label{ex:sphere-compact-continuity}
+For $r>0$,
+\[
+  S(0,r)
+  =
+  \left\{
+    x\in\mathbb{R}^m:
+    \sum_{i=1}^m x_i^2=r^2
+  \right\}
+\]
+is compact.
+
+Indeed, the function
+\[
+  q(x)
+  :=
+  \sum_{i=1}^m x_i^2
+\]
+is continuous, and
+\[
+  S(0,r)
+  =
+  q^{-1}(\{r^2\})
+\]
+is closed.  Moreover,
+\[
+  |x_i|\leq r
+\]
+on the sphere, so it is bounded.  The Heine--Borel theorem therefore gives
+compactness.
+\end{example}
+
+
+\begin{example}[One cannot pass from inside a sphere to outside without
+crossing it]
+\label{ex:sphere-separates-inside-outside}
+Let
+\[
+  x_0=0,
+\]
+and choose $x_1\in\mathbb{R}^m$ with
+\[
+  d(x_1,0)>r.
+\]
+Suppose
+\[
+  \Gamma:[0,1]\to\mathbb{R}^m
+\]
+is a path satisfying
+\[
+  \Gamma(0)=x_0,
+  \qquad
+  \Gamma(1)=x_1.
+\]
+Consider
+\[
+  q(x)=\sum_{i=1}^m x_i^2.
+\]
+Then
+\[
+  q(\Gamma(0))=0<r^2,
+\]
+while
+\[
+  q(\Gamma(1))>r^2.
+\]
+By continuity of $q\circ\Gamma$ and the intermediate value theorem, there
+exists $t_0\in(0,1)$ such that
+\[
+  q(\Gamma(t_0))=r^2.
+\]
+Thus
+\[
+  \Gamma(t_0)\in S(0,r).
+\]
+
+Consequently
+\[
+  \mathbb{R}^m\setminus S(0,r)
+\]
+is not path connected.
+\end{example}
+
+
+
+\subsubsection*{Continuity and inverse images of open sets}
+
+One of the exercises in Zorich gives a characterization of continuity that
+will later become the natural topological definition.
+
+\begin{theorem}[Open-set characterization of continuity]
+\label{thm:continuity-preimage-open}
+A mapping
+\[
+  f:\mathbb{R}^m\to\mathbb{R}^n
+\]
+is continuous if and only if for every open set
+\[
+  G\subseteq\mathbb{R}^n,
+\]
+the pre-image
+\[
+  f^{-1}(G)
+\]
+is open in $\mathbb{R}^m$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f$ is continuous and let $G\subseteq\mathbb{R}^n$ be
+open.  If
+\[
+  x\in f^{-1}(G),
+\]
+then $f(x)\in G$.  Since $G$ is open, there exists $\varepsilon>0$ such that
+\[
+  B(f(x),\varepsilon)\subseteq G.
+\]
+Continuity of $f$ at $x$ gives $\delta>0$ with
+\[
+  d(y,x)<\delta
+  \quad\Longrightarrow\quad
+  d(f(y),f(x))<\varepsilon.
+\]
+Hence
+\[
+  B(x,\delta)\subseteq f^{-1}(G),
+\]
+so $f^{-1}(G)$ is open.
+
+Conversely, suppose the pre-image of every open set is open.  Fix
+$x\in\mathbb{R}^m$ and $\varepsilon>0$.  The ball
+\[
+  B(f(x),\varepsilon)
+\]
+is open, hence
+\[
+  f^{-1}(B(f(x),\varepsilon))
+\]
+is an open neighborhood of $x$.  Therefore it contains some ball
+$B(x,\delta)$, and
+\[
+  d(y,x)<\delta
+  \quad\Longrightarrow\quad
+  d(f(y),f(x))<\varepsilon.
+\]
+Thus $f$ is continuous at $x$.
+\end{proof}
+
+Taking complements gives immediately:
+
+\begin{corollary}[Closed-set characterization]
+\label{cor:continuity-preimage-closed}
+If
+\[
+  f:\mathbb{R}^m\to\mathbb{R}^n
+\]
+is continuous and $F\subseteq\mathbb{R}^n$ is closed, then
+\[
+  f^{-1}(F)
+\]
+is closed.
+\end{corollary}
+
+
+For a real-valued continuous function, this yields several frequently used
+level-set properties.
+
+\begin{corollary}[Sublevel and level sets]
+\label{cor:continuous-sublevel-sets}
+Let
+\[
+  f\in C(\mathbb{R}^m),
+  \qquad
+  c\in\mathbb{R}.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+  \[
+    \{x:f(x)<c\}
+  \]
+  is open;
+
+  \item
+  \[
+    \{x:f(x)\leq c\}
+  \]
+  is closed;
+
+  \item
+  \[
+    \{x:f(x)=c\}
+  \]
+  is closed.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+These sets are respectively
+\[
+  f^{-1}((-\infty,c)),
+\]
+\[
+  f^{-1}((-\infty,c]),
+\]
+and
+\[
+  f^{-1}(\{c\}).
+\]
+The first target set is open, while the latter two are closed.
+\end{proof}
+
+
+\begin{corollary}[Compact sublevel sets for coercive functions]
+\label{cor:coercive-sublevels-compact}
+Let
+\[
+  f\in C(\mathbb{R}^m)
+\]
+and suppose
+\[
+  f(x)\to+\infty
+  \qquad
+  \text{as }x\to\infty.
+\]
+Then for every $c\in\mathbb{R}$ the sets
+\[
+  \{x:f(x)\leq c\}
+\]
+and
+\[
+  \{x:f(x)=c\}
+\]
+are compact.
+\end{corollary}
+
+\begin{proof}
+Both sets are closed by
+\cref{cor:continuous-sublevel-sets}.
+
+Since $f(x)\to+\infty$ as $x\to\infty$, there exists $R>0$ such that
+\[
+  d(x,0)>R
+  \quad\Longrightarrow\quad
+  f(x)>c.
+\]
+Hence
+\[
+  \{x:f(x)\leq c\}\subseteq\overline B(0,R),
+\]
+so the sublevel set is bounded.  Its level set is a subset of it and is
+therefore bounded as well.
+
+Both sets are closed and bounded, hence compact by the Heine--Borel theorem.
+\end{proof}
+
+
+
+\subsubsection*{Continuous images and path connectedness}
+
+The remaining geometric exercises fit naturally into the theory of
+path-connected sets.
+
+\begin{theorem}[Continuous image of a path-connected set]
+\label{thm:continuous-image-path-connected}
+Let
+\[
+  E\subseteq\mathbb{R}^m
+\]
+be path connected and let
+\[
+  f:E\to\mathbb{R}^n
+\]
+be continuous.  Then $f(E)$ is path connected.
+\end{theorem}
+
+\begin{proof}
+Take
+\[
+  y_0,y_1\in f(E).
+\]
+Choose $x_0,x_1\in E$ such that
+\[
+  f(x_0)=y_0,
+  \qquad
+  f(x_1)=y_1.
+\]
+Since $E$ is path connected, there exists
+\[
+  \Gamma:[0,1]\to E
+\]
+with
+\[
+  \Gamma(0)=x_0,
+  \qquad
+  \Gamma(1)=x_1.
+\]
+Then
+\[
+  f\circ\Gamma:[0,1]\to f(E)
+\]
+is continuous and joins $y_0$ to $y_1$.
+\end{proof}
+
+
+\begin{proposition}[Union of path-connected sets]
+\label{prop:union-path-connected-common-point}
+Let $\{E_\alpha\}_{\alpha\in A}$ be a family of path-connected subsets of
+$\mathbb{R}^m$.  If
+\[
+  \bigcap_{\alpha\in A}E_\alpha\neq\varnothing,
+\]
+then
+\[
+  \bigcup_{\alpha\in A}E_\alpha
+\]
+is path connected.
+\end{proposition}
+
+\begin{proof}
+Choose a common point
+\[
+  p\in\bigcap_{\alpha\in A}E_\alpha.
+\]
+Given
+\[
+  x\in E_\alpha,
+  \qquad
+  y\in E_\beta,
+\]
+join $x$ to $p$ by a path in $E_\alpha$, and $p$ to $y$ by a path in
+$E_\beta$.  Concatenating the two paths produces a path from $x$ to $y$
+inside the union.
+\end{proof}
+
+
+\begin{corollary}[Spheres are path connected]
+\label{cor:sphere-path-connected}
+For $m\geq2$, the sphere
+\[
+  S^{m-1}
+  =
+  \{x\in\mathbb{R}^m:d(x,0)=1\}
+\]
+is path connected.
+\end{corollary}
+
+\begin{proof}
+The upper and lower hemispheres
+\[
+  H_+
+  :=
+  \{x\in S^{m-1}:x_m\geq0\},
+\]
+\[
+  H_-
+  :=
+  \{x\in S^{m-1}:x_m\leq0\}
+\]
+are path connected, and they intersect along the equator
+\[
+  \{x\in S^{m-1}:x_m=0\}.
+\]
+Hence
+\[
+  S^{m-1}=H_+\cup H_-
+\]
+is path connected by
+\cref{prop:union-path-connected-common-point}.
+\end{proof}
+
+\begin{remark}
+For $m=1$, the ``sphere''
+\[
+  S^0=\{-1,1\}
+\]
+is not path connected.  Thus the assumption $m\geq2$ is essential.
+\end{remark}
+
+
+\begin{corollary}[Path-connected subsets of the line]
+\label{cor:path-connected-subsets-real-line}
+A path-connected subset $E\subseteq\mathbb{R}$ is an interval.
+\end{corollary}
+
+\begin{proof}
+Take $a,b\in E$ with $a<b$.  If $c\in(a,b)$, choose a path
+\[
+  \Gamma:[0,1]\to E
+\]
+joining $a$ to $b$.  By the intermediate value theorem applied to the
+real-valued continuous function $\Gamma$, there exists $t\in[0,1]$ such
+that
+\[
+  \Gamma(t)=c.
+\]
+Hence $c\in E$.  Therefore $E$ contains every point between any two of its
+points and is consequently an interval.
+\end{proof}
+
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:multivariable-continuity-selected-exercises}
+
+Many of the original exercises have now been incorporated into the main
+theory: openness and closedness of level sets, compactness of coercive
+sublevel sets, the open-set characterization of continuity, preservation of
+path connectedness under continuous mappings, and connectedness properties
+of hemispheres and spheres.
+
+We retain two problems that sharpen the local and geometric ideas developed
+above.
+
+
+\begin{exercise}[Large oscillation occurs on a closed set]
+\label{ex:oscillation-superlevel-closed}
+Let
+\[
+  f:\mathbb{R}^m\to\mathbb{R}
+\]
+be arbitrary, not necessarily continuous, and let $\varepsilon>0$.  Prove
+that
+\[
+  E_\varepsilon
+  :=
+  \{x\in\mathbb{R}^m:
+    \omega(f;x)\geq\varepsilon\}
+\]
+is closed.
+\end{exercise}
+
+\begin{solution}
+We show that its complement is open.
+
+Let
+\[
+  a\notin E_\varepsilon.
+\]
+Then
+\[
+  \omega(f;a)<\varepsilon.
+\]
+By the definition of oscillation at a point, there exists $r>0$ such that
+\[
+  \omega(f;B(a,r))<\varepsilon.
+\]
+
+Choose
+\[
+  b\in B(a,r/2).
+\]
+Then
+\[
+  B(b,r/2)\subseteq B(a,r).
+\]
+Consequently, for every $0<\rho<r/2$,
+\[
+  B(b,\rho)\subseteq B(a,r),
+\]
+and therefore
+\[
+  \omega(f;B(b,\rho))
+  \leq
+  \omega(f;B(a,r))
+  <
+  \varepsilon.
+\]
+Passing to the limit as $\rho\to0+$ gives
+\[
+  \omega(f;b)<\varepsilon.
+\]
+Thus
+\[
+  b\notin E_\varepsilon.
+\]
+
+Hence
+\[
+  B(a,r/2)
+  \subseteq
+  \mathbb{R}^m\setminus E_\varepsilon,
+\]
+so the complement of $E_\varepsilon$ is open.  Therefore
+$E_\varepsilon$ is closed.
+\end{solution}
+
+
+\begin{exercise}[Every path from the interior to the exterior meets the boundary]
+\label{ex:path-meets-boundary}
+Let
+\[
+  M\subseteq\mathbb{R}^m.
+\]
+Suppose $x_0$ is an interior point of $M$ and $x_1$ is an exterior point of
+$M$.  Show that the image of every continuous path
+\[
+  \Gamma:[0,1]\to\mathbb{R}^m
+\]
+with
+\[
+  \Gamma(0)=x_0,
+  \qquad
+  \Gamma(1)=x_1
+\]
+intersects the boundary $\partial M$.
+\end{exercise}
+
+\begin{solution}
+Assume, to the contrary, that
+\[
+  \Gamma([0,1])\cap\partial M=\varnothing.
+\]
+Then every point of the path is either an interior point or an exterior
+point of $M$.
+
+Set
+\[
+  A
+  :=
+  \Gamma^{-1}(\operatorname{int}M),
+\]
+and
+\[
+  B
+  :=
+  \Gamma^{-1}
+  \bigl(
+    \operatorname{int}(\mathbb{R}^m\setminus M)
+  \bigr).
+\]
+Both sets are open in $[0,1]$, because $\Gamma$ is continuous and both
+target sets are open.
+
+Moreover,
+\[
+  0\in A,
+  \qquad
+  1\in B,
+\]
+so both $A$ and $B$ are nonempty.  Our assumption that the path avoids the
+boundary implies
+\[
+  [0,1]=A\cup B,
+\]
+while clearly
+\[
+  A\cap B=\varnothing.
+\]
+
+But the interval $[0,1]$ is path connected, and hence cannot be written as
+the union of two disjoint nonempty relatively open sets.  This is a
+contradiction.
+
+Therefore there exists $t_0\in[0,1]$ such that
+\[
+  \Gamma(t_0)\in\partial M.
+\]
+\end{solution}
+
+
+\begin{observation}[From one variable to many]
+\label{obs:chapter-seven-transition}
+The theory developed in this chapter has preserved the essential structure
+of one-variable limits and continuity:
+\[
+  |x-a|
+  \quad\rightsquigarrow\quad
+  d(x,a),
+\]
+and
+\[
+  |f(x)-A|
+  \quad\rightsquigarrow\quad
+  d(f(x),A).
+\]
+The principal new feature is geometric: in several variables there is no
+distinguished direction of approach.  Limits and continuity must therefore
+control all nearby points simultaneously.
+
+This Euclidean language is precisely what is needed for the next chapter,
+where the local behavior of
+\[
+  f:\mathbb{R}^m\to\mathbb{R}^n
+\]
+will be approximated by linear mappings.
+\end{observation}

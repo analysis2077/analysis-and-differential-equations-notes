@@ -1,0 +1,2951 @@
+\HAChapter{06}{\texorpdfstring{$H^1$}{H¹} and BMO}{\HABookSource{115--132}}
+\label{ch:h1-bmo}
+
+\HABriefing{
+  focus={Atoms in $H^1$, mean oscillation and the John--Nirenberg inequality.},
+  advice={Add a constant to $b$, Sensei. What changes in $b-b_Q$?},
+  duty={Use $\int_Q a=0$ to replace $b$ by $b-b_Q$ when pairing it with an atom $a$.}
+}{
+  objective={Explain how atomic cancellation and mean oscillation give endpoint estimates for singular integrals.},
+  prerequisites={Cube averages, the Calderón--Zygmund decomposition and $L^2$ bounds.},
+  route={\HARoute
+    {Estimate $Ta$ near and far from the support of an atom.}
+    {Measure the mean of $|b-b_Q|$ on each cube.}
+    {Iterate the cube decomposition to obtain exponential decay.}},
+  output={\textbf{Theorem~\ref{th:c6-jn}.} If $\|b\|_{\mathrm{BMO}}=1$, then for every cube $Q$ and $\lambda>0$,\\[2pt]
+    $|\{x\in Q:|b(x)-b_Q|>\lambda\}|\le C e^{-c\lambda}|Q|$.}
+}
+
+\clearpage
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\HBlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\HBavg}[2]{\langle #1\rangle_{#2}}
+\newcommand{\HBat}{H^1_{\rm at}}
+\newcommand{\HBb}{\mathrm{BMO}}
+\newcommand{\HBR}{\mathbb R}
+\newcommand{\HBone}{\mathbf 1}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 115
+\section{The space atomic \texorpdfstring{$H^1$}{H¹}}\label{sec:atomic-h1}
+
+\HAIdea{Remove the part that looks constant from far away}
+At $x>2$ an observer sees the interval $[0,1]$ at distance roughly
+$x$. The first term in the following exact identity cannot distinguish
+where the mass sits inside that interval.
+\[
+ \frac{1}{x-y}=\frac1x+\frac{y}{x(x-y)},\qquad
+ 0\le \frac{y}{x(x-y)}\le\frac{2}{x^2}\quad(0\le y\le1).
+\]
+Multiply by $a(y)$ and integrate. For integrable $a$ supported on $[0,1]$,
+\[
+ \pi Ha(x)=\frac{1}{x}\int_0^1a(y)\,dy+E(x),
+ \qquad |E(x)|\le\frac{2}{x^2}\|a\|_1 .
+\]
+For $a=\HBone_{[0,1]}$ we get $\pi Ha(x)=\log(x/(x-1))\ge 1/x$.
+For an input of integral zero only $E$ survives. Test both tails
+on the same interval $(2,R)$:
+\[
+ \int_2^R\frac{dx}{x}=\log(R/2)\longrightarrow\infty,
+ \qquad
+ \int_2^R\frac{2\,dx}{x^2}=1-\frac{2}{R}\le1 .
+\]
+Weak type $(1,1)$ allows the first tail. For a strong $L^1$ bound
+we want the second. Near the interval we can use the $L^2$ estimate
+of \eqref{eq:c3-l2} if we also control the size of $a$. Both estimates
+must be independent of the location and length of the interval.
+
+
+\begin{definition}[Atom]\label{def:c6-atom}
+A complex measurable function $a$ on $\HBR^n$ is an atom if it vanishes
+a.e. outside a cube $Q$ of positive finite volume and
+\[
+ \int_Q a=0,\qquad \|a\|_\infty\le |Q|^{-1}.
+\]
+Cubes have sides parallel to the coordinate axes. Their centers and
+side lengths are denoted by $c_Q$ and $\ell(Q)$.
+\end{definition}
+
+\HARemark{Calculate the size before rescaling}
+For $1\le p<\infty$ integrate the height bound on the support:
+\[
+ \|a\|_p^p\le |Q|\,(|Q|^{-1})^p=|Q|^{1-p},
+ \qquad \|a\|_1\le1,\quad\|a\|_2\le |Q|^{-1/2}.
+\]
+Split $Q$ into halves of equal volume. The values $|Q|^{-1}$ and
+$-|Q|^{-1}$ give equality throughout. For example let
+$a_0=\HBone_{[0,1/2)}-\HBone_{[1/2,1)}$ on the line.
+\input{figures/learn06-atom}
+For any atom on $\HBR^n$, put $a_{z,r}(x)=r^{-n}a((x-z)/r)$ with
+$r>0$. Substituting $x=z+ru$ checks both conditions:
+\[
+ \int_{z+rQ} a_{z,r}(x)\,dx=\int_Q r^{-n}a(u)r^n\,du=0,\qquad
+ \|a_{z,r}\|_\infty\le\frac{r^{-n}}{|Q|}=\frac1{|z+rQ|}.
+\]
+For the model $a_0$ the transform can be checked without an inequality.
+Subtract the two interval transforms for $x>2$:
+\[
+ \begin{aligned}
+ \pi Ha_0(x)
+ &=\log\frac{x}{x-1/2}-\log\frac{x-1/2}{x-1}\\
+ &=\log\left(1-\frac1{4(x-1/2)^2}\right).
+ \end{aligned}
+\]
+The sign is negative because the negative mass is closer to $x$.
+Using $\log(1-u)/u\to-1$ gives $x^2\pi Ha_0(x)\to-1/4$.
+The power $2$ in the error estimate is attained.
+
+\HBlead{How much does it cost to move a unit of mass?}
+For an interval $I$ put $u_I=|I|^{-1}\HBone_I$. Fix $m\ge1$,
+$R=2^m$, and take the two unit intervals at the ends of $[0,R]$.
+The difference $f_m=u_{[0,1]}-u_{[R-1,R]}$ has $L^1$ norm two.
+Writing it as a single multiple of an atom on $[0,R]$ costs $R$.
+We can do considerably better. Set
+\[
+ I_j=[0,2^j],\quad J_j=[R-2^j,R],\qquad 0\le j\le m.
+\]
+For either chain, say the first, $u_{I_j}-u_{I_{j+1}}$ has the
+values $2^{-j-1}$ and $-2^{-j-1}$ on the two halves of $I_{j+1}$.
+This is exactly an atom. Since $I_m=J_m$,
+\[
+ f_m=\sum_{j=0}^{m-1}(u_{I_j}-u_{I_{j+1}})
+       -\sum_{j=0}^{m-1}(u_{J_j}-u_{J_{j+1}}).
+\]
+The cost is now $2m$. We shall check below that the dependence on
+$m$ cannot be eliminated by a more ingenious decomposition.
+\begin{proposition}[The cost of one atom]\label{prop:c6-one}
+Let $T$ be linear on $L^2$, with norm $A$, represented off the
+support by \eqref{eq:c5-off}. Assume the integrated difference in
+the source variable, \eqref{eq:c5-hy}. For every atom,
+\[
+ \|Ta\|_1\le (2\sqrt n)^{n/2}A+D_y .
+\]
+\end{proposition}
+\begin{proof}
+Take $Q^*=(2\sqrt n)Q$, the concentric enlargement. On this cube
+we have a bound without using any kernel representation,
+\[
+ \int_{Q^*}|Ta|\le |Q^*|^{1/2}\|Ta\|_2
+ \le A\,|Q^*|^{1/2}|Q|^{-1/2}.
+\]
+This also handles any term in the operator supported on the diagonal.
+On the complement the representation is available. For $y\in Q$
+and $x$ outside $Q^*$ we have $2|y-c_Q|\le\sqrt n\,\ell(Q)\le|x-c_Q|$.
+Boundaries have measure zero. Center the difference test at $c_Q$
+and subtract $K(x,c_Q)\int a$ to obtain
+\[
+ \begin{aligned}
+ \int_{(Q^*)^c}|Ta(x)|\,dx
+ &\le\int_Q |a(y)| \int_{|x-c_Q|>2|y-c_Q|}
+           |K(x,y)-K(x,c_Q)|\,dx\,dy\\
+ &\le D_y\|a\|_1 .
+ \end{aligned}
+\]
+Tonelli applies to the absolute difference. The two undifferenced
+terms need never be integrated separately over the exterior.
+\end{proof}
+
+For a standard kernel the integrand estimate gives more detail.
+On $|x-c_Q|>2\sqrt n\,\ell(Q)$,
+\[
+ |Ta(x)|\le C\ell(Q)^\delta |x-c_Q|^{-n-\delta}.
+\]
+The shell $|x-c_Q|\simeq 2^j\ell(Q)$ therefore costs $O(2^{-j\delta})$
+in $L^1$. Estimating by the size of the kernel alone would have given
+the same cost on every shell.
+\HARemark{Keep both powers of the side length}
+Put $l=\ell(Q)$ and $r_j=2^jl$ with $2^j>2\sqrt n$. On the shell
+$A_j=\{r_j<|x-c_Q|\le 2r_j\}$ the volume and the pointwise bound
+combine as follows:
+\[
+ \begin{array}{c|c|c}
+   \text{bound used}&\text{volume times bound}&
+                        \text{result up to a constant}\\ \hline
+   \text{size}&r_j^n r_j^{-n}&1\\
+   \text{difference}&r_j^n l^\delta r_j^{-n-\delta}
+                      &(l/r_j)^\delta=2^{-j\delta}.
+ \end{array}
+\]
+For $\delta=1$ and $j\ge J$ the second row of costs sums to
+$2^{1-J}$ up to the same constant. The first estimate alone yields
+no finite sum. This calculation uses the standard kernel bound.
+Proposition~\ref{prop:c6-one} also works when only the integrated
+difference bound is known.
+
+
+\HBlead{Summing atoms.}
+The atomic Hardy space $\HBat(\HBR^n)$ consists of the functions
+admitting a representation
+\begin{equation}\label{eq:c6-series}
+ f=\sum_{j=1}^\infty \lambda_j a_j\quad\text{in }L^1,\qquad
+ \lambda_j\in\mathbb C,\quad \sum_j|\lambda_j|<\infty ,
+\end{equation}
+where all $a_j$ are atoms. Its norm is the infimum of the last sum
+over such representations. Write $s_m=\sum_{j\le m}\lambda_j a_j$.
+Tonelli first gives
+\[
+ \int\sum_j|\lambda_j|\,|a_j|
+ =\sum_j|\lambda_j|\,\|a_j\|_1\le\sum_j|\lambda_j|.
+\]
+Thus the series is absolutely convergent a.e. and
+$\|f\|_1\le\|f\|_{\HBat}$. In particular, zero norm forces $f=0$.
+Concatenating representations of $f$ and $g$ at costs within
+$\varepsilon$ of their infima gives
+\[
+ \|f+g\|_{\HBat}\le \|f\|_{\HBat}+\|g\|_{\HBat}+2\varepsilon .
+\]
+Let $\varepsilon\downarrow0$. Scaling gives homogeneity. Finally
+$\int f=\lim_m\int s_m=0$ by $L^1$ convergence.
+
+\HARemark{Which series represents the error?}
+For any one representation, its tail is itself a representation:
+\[
+ \|f-s_m\|_{\HBat}
+ \le \sum_{j>m}|\lambda_j|\longrightarrow0 .
+\]
+For completeness, choose a subsequence $(f_k)$ of an atomic Cauchy
+sequence so that $\|f_{k+1}-f_k\|_{\HBat}<2^{-k}$. Use an atomic
+series for each row of the following sum:
+\[
+ \begin{aligned}
+ f&= f_1+(f_2-f_1)+(f_3-f_2)+\cdots,\\
+ \text{row costs}&\le C_1,\quad 2^{-1},\quad 2^{-2},\quad\ldots
+ \end{aligned}
+\]
+Here $C_1$ is any finite cost for $f_1$. The total cost is finite,
+so Tonelli lets us combine all rows in $L^1$ and defines $f\in\HBat$.
+Deleting the first $k$ rows gives
+\[
+ f-f_k=\sum_{j\ge k}(f_{j+1}-f_j),\qquad
+ \|f-f_k\|_{\HBat}\le\sum_{j\ge k}2^{-j}=2^{1-k}.
+\]
+The Cauchy property now gives convergence of the original sequence.
+Exercise~\ref{fa:ex:6.1} gives another description of this Banach space.
+
+\begin{corollary}[The lower endpoint]\label{cor:c6-h1}
+Under the hypotheses of Proposition~\ref{prop:c6-one}, the weak
+$(1,1)$ extension of $T$ satisfies
+$\|Tf\|_1\le C\|f\|_{\HBat}$ for $f\in\HBat$.
+\end{corollary}
+\begin{proof}
+For one representation put $s_m=\sum_{j\le m}\lambda_j a_j$.
+The finite sum belongs to $L^1\cap L^2$. By linearity there,
+$Ts_m=\sum_{j\le m}\lambda_j Ta_j$ converges in $L^1$ to some $v$
+with $\|v\|_1\le C\sum_j|\lambda_j|$. Is $v$ determined by $f$?
+Theorem~\ref{th:c5-general} applies with precisely the source
+difference assumed here. Its extension agrees with the $L^2$
+operator on the intersection, and for $\eta>0$,
+\[
+ |\{|Ts_m-Tf|>\eta\}|\le C'\eta^{-1}\|s_m-f\|_1\longrightarrow0 .
+\]
+The $L^1$ convergence implies convergence in measure to $v$ as well.
+The inclusion $\{|Tf-v|>2\eta\}\subset
+\{|Tf-Ts_m|>\eta\}\cup\{|Ts_m-v|>\eta\}$ gives $v=Tf$ a.e.
+Now take the infimum over representations. A bound on individual
+atoms alone would have left the identification of the sum open.
+\end{proof}
+
+\HBlead{A lower bound for the transport example.}
+Take $m\ge3$. On $2<x<R/2$ the two pieces of $Hf_m$ have the
+same sign. Indeed the kernel is positive to the right of the first
+interval and negative to the left of the second, whose coefficient
+is negative. In particular
+\[
+ \|Hf_m\|_1\ge \frac1\pi\int_2^{R/2}\int_0^1\frac{dy\,dx}{x-y}
+ \ge \frac{(m-2)\log 2}{\pi}.
+\]
+Since $H$ satisfies the corollary, this proves
+$c(m-2)\le\|f_m\|_{\HBat}\le2m$. Thus there is no uniform way
+to turn zero integral and an $L^1$ estimate into an atomic estimate.
+
+There are even integrable functions of integral zero that admit
+no atomic representation. We will give one after computing the
+oscillation of a logarithm. A lower bound diverging along a sequence
+does not by itself exhibit such a function.
+\HBlead{A test with finitely many operators.}
+Take the Riesz transforms $R_j$ with multipliers $-i\xi_j/|\xi|$
+from \eqref{eq:c4-riesz}, using their weak extensions on $L^1$.
+In dimension one this gives $H$. Introduce the graph norm
+\[
+ H^1(\HBR^n)=\{f\in L^1:R_j f\in L^1,\ 1\le j\le n\},\qquad
+ \|f\|_{H^1}=\|f\|_1+\sum_{j=1}^n\|R_j f\|_1 .
+\]
+Each of these operators has a standard kernel, so we have already
+proved the inclusion $\HBat\subset H^1$ continuously.
+
+\begin{theorem}[Atomic characterization]\label{th:c6-atomic}
+$H^1(\HBR^n)=\HBat(\HBR^n)$, with equivalent norms.
+\end{theorem}
+The decomposition on p.~117 needs two estimates in opposite
+directions. To keep track of them, write
+$R(f)=\|f\|_1+\sum_{\nu=1}^n\|R_\nu f\|_1$.
+For any atomic expansion Corollary~\ref{cor:c6-h1} gives
+\[
+ R(f)\le C\sum_j|\lambda_j|
+ \quad\Longrightarrow\quad R(f)\le C\|f\|_{\HBat}.
+\]
+The reverse arrow requires the construction of one efficient expansion.
+In \S\ref{sec:h1-bmo-notes} we define a smooth maximal function $Gf$
+and prove both steps
+\[
+ R(f)<\infty
+ \quad\Longrightarrow\quad \|Gf\|_1\le C_n R(f)
+ \quad\Longrightarrow\quad
+ \begin{cases}
+ f=\sum_j\lambda_j a_j\quad\text{in }L^1,\\
+ \sum_j|\lambda_j|\le C_n'\|Gf\|_1 .
+ \end{cases}
+\]
+See also García-Cuerva and Rubio de Francia, \emph{Weighted Norm
+Inequalities and Related Topics}, Ch.~III, or Stein, \emph{Harmonic
+Analysis}, Ch.~III.
+
+Consequently any $L^1$ function on which \emph{all} the operators
+of Corollary~\ref{cor:c6-h1} have integrable images lies in $H^1$:
+the list includes the $n$ Riesz transforms. One fixed operator could
+be the identity, which accepts all of $L^1$. We use the atomic norm
+below.
+
+
+
+% Textbook, p. 117
+\section{The space BMO}\label{sec:bmo}
+
+\HAIdea{Separate a level from a fluctuation}
+Take a locally integrable $b$. On each cube $Q$ separate the part
+that every atom on $Q$ ignores:
+\[
+ b=b_Q+(b-b_Q),\qquad b_Q=\HBavg bQ=\frac1{|Q|}\int_Q b.
+\]
+For an atom $a$ on $Q$ this gives
+\[
+ \begin{aligned}
+ \int a\,\overline b
+  &=\overline{b_Q}\underbrace{\int_Q a}_{0}
+     +\int_Q a\,\overline{(b-b_Q)},\\
+ \left|\int a\,\overline b\right|
+  &\le \|a\|_\infty\int_Q|b-b_Q|
+  \le \frac{1}{|Q|}\int_Q|b-b_Q|.
+ \end{aligned}
+\]
+The last expression allows the level $b_Q$ to drift between cubes.
+
+
+Define the \emph{sharp maximal function} by
+\begin{equation}\label{eq:c6-sharp}
+ \omega_Q(b)=\frac1{|Q|}\int_Q |b-b_Q|,
+ \qquad M^\# b(x)=\sup_{Q\ni x}\omega_Q(b).
+\end{equation}
+The cubes may have $x$ anywhere in them. To make the supremum
+measurable, enclose $Q$ in cubes $Q_j$ with rational centers and
+side lengths, all in $2Q$ and with $|Q_j\setminus Q|\to0$.
+Absolute continuity of the integral gives
+\[
+ \int_{Q_j\setminus Q}|b|\to0,\qquad b_{Q_j}\to b_Q.
+\]
+Indeed, for the oscillations, the possible errors before division by
+the volumes are bounded by
+\[
+ \left|\int_{Q_j}|b-b_{Q_j}|-\int_Q|b-b_Q|\right|
+ \le |Q_j|\,|b_{Q_j}-b_Q|+\int_{Q_j\setminus Q}|b-b_Q|\to0.
+\]
+Hence the countable family suffices. Each $\omega_Q(b)$ is a lower
+bound for $M^\#b$ throughout $Q$, a set of positive measure. Thus
+
+\begin{equation}\label{def:c6-bmo}
+ \|b\|_*=\sup_Q\omega_Q(b)=\|M^\# b\|_\infty,\qquad
+ \HBb=\{b\in L^1_{\rm loc}:\|b\|_*<\infty\}/\mathbb C .
+\end{equation}
+The quotient identifies functions differing by a constant a.e.
+Indeed, zero oscillation on a cube forces equality to its mean a.e.
+there. Apply this to an increasing sequence of cubes covering space.
+The constants agree on the overlaps. Conversely every constant has
+zero oscillation, and the triangle inequality follows by linearity of
+averaging.
+
+\HBlead{Choosing a representative.}
+Fix a unit cube $U$ and require $b_U=0$. If $P\subset Q$, then
+\begin{equation}\label{eq:c6-drift}
+ |b_P-b_Q|\le\HBavg{|b-b_Q|}P\le\frac{|Q|}{|P|}\omega_Q(b).
+\end{equation}
+In particular $|b_Q-b_{2^j Q}|\le j2^n\|b\|_*$ for $j\ge1$.
+\HARemark{Why fix the mean on one cube?}
+Without this convention the sequence $b_k(x)=k$ has all pairwise
+oscillation distances zero but diverges on every cube. Once $b_U=0$,
+a cube $Q\supset U$ gives
+\[
+ \begin{aligned}
+ |b_Q|&=|b_Q-b_U|\le (|Q|/|U|)\|b\|_*,\\
+ \int_Q |b|&\le\int_Q |b-b_Q|+|Q||b_Q|
+      \le |Q|(1+|Q|/|U|)\|b\|_*.
+ \end{aligned}
+\]
+Apply this to $b_k-b_m$ for a normalized Cauchy sequence. We obtain
+an $L^1$ limit on each cube of an increasing exhaustion containing
+$U$. Uniqueness on overlaps gives a single locally integrable $b$.
+For any fixed cube $P$, averaging the triangle inequality gives
+\[
+ |\omega_P(b_k-b)-\omega_P(b_k-b_m)|
+ \le 2\HBavg{|b_m-b|}P\longrightarrow0 .
+\]
+Choose $N$ first so that $\omega_P(b_k-b_m)\le\varepsilon$ for
+\emph{all} $P$ if $k,m\ge N$. For $k\ge N$ let $m\to\infty$ at
+fixed $P$, then take the supremum. This proves completeness.
+
+\HARemark{Count doublings instead of comparing volumes once}
+Suppose $Q$ is an interval and the larger interval is $64Q$.
+One use of \eqref{eq:c6-drift} costs $64\|b\|_*$. Six uses cost
+\[
+ |b_Q-b_{64Q}|\le
+ \sum_{j=0}^{5}|b_{2^jQ}-b_{2^{j+1}Q}|
+ \le6\cdot 2\|b\|_*.
+\]
+In dimension $n$ an enlargement by $R\ge1$ uses at most
+$\lceil\log_2 R\rceil$ steps of ratio at most two, including a
+possibly shorter final step. This is the logarithm in
+Exercise~\ref{fa:ex:6.7}.
+
+
+We have $M^\# b\le2M_u b\le C_n Mb$ by bounding $|b_Q|$ by the
+average of $|b|$. In particular $\|b\|_*\le2\|b\|_\infty$.
+Often an operator gives a convenient comparison value on $Q$
+without giving the mean of its output.
+
+\begin{proposition}[Choice of a constant]\label{prop:c6-constant}
+For $b\in L^1_{\rm loc}$,
+\[
+ \tfrac12\omega_Q(b)\le\inf_{c\in\mathbb C}\HBavg{|b-c|}Q
+ \le\omega_Q(b),\qquad M^\#(|b|)\le2M^\# b .
+\]
+\end{proposition}
+\begin{proof}
+Take $c=b_Q$ for the upper estimate. For the other inequality,
+$|b_Q-c|\le\HBavg{|b-c|}Q$, so averaging
+$|b-b_Q|\le|b-c|+|c-b_Q|$ gives the factor two. For $|b|$
+use the comparison constant $|b_Q|$ and
+$\big||b|-|b_Q|\big|\le|b-b_Q|$, then take the supremum.
+\end{proof}
+
+\HARemark{Compute a two-level oscillation}
+Put $b=\HBone_E$ and $\theta=|E\cap Q|/|Q|$. Its mean on $Q$ is
+$\theta$. The two contributions to the mean absolute deviation are
+\[
+ \omega_Q(b)
+ =\underbrace{\theta(1-\theta)}_{E\cap Q}
+  +\underbrace{(1-\theta)\theta}_{Q\setminus E}
+ =\tfrac12-2(\theta-\tfrac12)^2.
+\]
+\input{figures/learn06-mean}
+For $\theta=1/4$ the error about zero is $1/4$, smaller than
+$\omega_Q(b)=3/8$. The mean need not minimize absolute error.
+Taking $E$ to be a half-space and centering $Q$ on its boundary
+gives the exact seminorm $\|\HBone_E\|_*=1/2$.
+
+For a Lipschitz map $\Phi$, compare with the constant $\Phi(b_Q)$:
+\[
+ \omega_Q(\Phi(b))\le 2\HBavg{|\Phi(b)-\Phi(b_Q)|}Q
+ \le2\,\mathrm{Lip}(\Phi)\,\omega_Q(b).
+\]
+This avoids assuming that averaging commutes with $\Phi$.
+
+
+\HBlead{The importance of sign.}
+The function $\log|x|$ on $\HBR^n$ has bounded mean oscillation.
+Let $d=\sqrt n\,\ell(Q)$. If $|c_Q|\ge 2d$, comparison with
+$\log|c_Q|$ gives bounded error since the ratio of distances lies
+between $1/2$ and $3/2$. Otherwise compare with $\log d$ and rescale,
+\[
+ \HBavg{\big|\log|x|-\log d\big|}Q
+ \le n^{n/2}\int_{|u|<3}|\log|u||\,du <\infty .
+\]
+The radial integral at zero can be evaluated without a limiting
+boundary term. Put $r=e^{-s}$ and then integrate by parts:
+\[
+ \int_0^1|\log r|r^{n-1}dr
+ =\int_0^\infty s e^{-ns}ds
+ =\left[-\frac{s}{n}e^{-ns}\right]_0^\infty
+  +\frac1n\int_0^\infty e^{-ns}ds=\frac1{n^2}.
+\]
+On the line put $v(x)=\max(0,\log(1/|x|))$, a Lipschitz composition
+of the logarithm, and $w(x)=\operatorname{sgn}(x)v(x)$. On
+$Q=(-r,r)$ with $0<r<1$, evenness of $v$ and oddness of $w$ give
+\[
+ \begin{aligned}
+ v_Q&=\frac1r\int_0^r-\log x\,dx=1-\log r,&
+ w_Q&=0,\\
+ \omega_Q(v)&=\int_0^1|-\log u-1|\,du=2/e,&
+ \omega_Q(w)&=v_Q\longrightarrow\infty\quad(r\downarrow0).
+ \end{aligned}
+\]
+To obtain the first oscillation use $x=ru$, then split at
+$u=e^{-1}$, where the sign changes. Thus $|w|\in\HBb$ does not
+suffice for $w\in\HBb$. The two computations have identical absolute
+values before subtracting the mean.
+
+
+\HBlead{Zero integral without atomic cancellation.}
+On the line let
+\[
+ f(x)=\frac{\HBone_{(e,\infty)}(x)}{x(\log x)^2}
+            -\HBone_{(0,1)}(x),
+\]
+where the fraction is understood as zero off its indicated interval.
+With $s=\log x$ the first integral is $\int_1^\infty s^{-2}ds=1$.
+Test against $b_N=\min(N,\max(0,\log|x|))$ with $N>1$.
+The Lipschitz estimate above gives a uniform bound for $\|b_N\|_*$.
+For each atom on $Q$,
+\[
+ \left|\int a b_N\right|
+  =\left|\int_Q a(b_N-(b_N)_Q)\right|\le\|b_N\|_* .
+\]
+For fixed $N$, $b_N$ is bounded, so any series
+\eqref{eq:c6-series} can be integrated term by term against it.
+This would bound the following quantity independently of $N$,
+\[
+ \int f b_N=\int_1^N\frac{ds}{s}+N\int_N^\infty\frac{ds}{s^2}
+            =\log N+1 .
+\]
+This contradiction proves $f\notin\HBat$. The order of operations
+matters. We only let the bounded test grow after summing the atoms.
+\begin{theorem}[The upper endpoint]\label{th:c6-bmo}
+Let $T$ be bounded and linear on $L^2$ with norm $A$, and assume
+\eqref{eq:c5-off} and the observation-variable estimate
+\eqref{eq:c5-hx}. For bounded compactly supported $f$,
+\[
+ \|Tf\|_*\le 2\big((2\sqrt n)^{n/2}A+D_x\big)\|f\|_\infty .
+\]
+There is a linear realization on all of $L^\infty$ with values in
+$\HBb$ and the same bound.
+\end{theorem}
+\begin{proof}
+For each $Q$ split $f=f_1+f_2$ at $Q^*=(2\sqrt n)Q$, with
+$f_1=f\HBone_{Q^*}$. The part we keep near $Q$ costs
+\[
+ \HBavg{|Tf_1|}Q\le |Q|^{-1/2}A\|f_1\|_2
+ \le (2\sqrt n)^{n/2}A\|f\|_\infty .
+\]
+The far part admits a subtraction. Put
+\begin{equation}\label{eq:c6-patch}
+ F_Q(x)=T(f\HBone_{Q^*})(x)+
+ \int_{(Q^*)^c}\big(K(x,y)-K(c_Q,y)\big)f(y)\,dy,\quad x\in Q .
+\end{equation}
+Since $|y-c_Q|>2|x-c_Q|$ off $Q^*$ up to a boundary, the last
+integral converges absolutely and is bounded by $D_x\|f\|_\infty$.
+We used $c_Q$ as the first observation point in \eqref{eq:c5-hx}.
+For compactly supported $f$, \eqref{eq:c5-off} represents $Tf_2$
+on $Q$ a.e. Fix just one such $x$ where the integral is absolute.
+Then
+\[
+ \int |K(c_Q,y)f_2(y)|\,dy
+ \le \int |K(x,y)f_2(y)|\,dy+D_x\|f\|_\infty<\infty .
+\]
+Thus $Tf-F_Q=\int K(c_Q,y)f_2(y)\,dy$ a.e. on $Q$. This constant
+was defined by an absolutely convergent integral, without choosing a
+point value of the $L^2$ class at $c_Q$.
+Proposition~\ref{prop:c6-constant} now gives the estimate.
+
+
+\HBlead{Compatibility for general bounded data.}
+For $f^{(m)}=f\HBone_{B(0,m)}$ write $F_Q^{(m)}$ for
+\eqref{eq:c6-patch}. On a fixed $Q$ the first term stabilizes
+once $Q^*\subset B(0,m)$. The second converges by dominated
+convergence in $y$ at each $x$, and then in $L^1(Q)$ by the
+uniform bound above.
+
+Let $E=Q\cap R$ have positive measure. The constant differences
+on $E$ satisfy
+\[
+ F_Q^{(m)}-F_R^{(m)}
+ =\HBavg{F_Q^{(m)}-F_R^{(m)}}E
+ \longrightarrow\HBavg{F_Q-F_R}E.
+\]
+The left side also converges in $L^1(E)$ to $F_Q-F_R$, which
+must therefore be constant. For concentric $Q\subset R$ this gives
+
+\[
+ F_Q-F_R=-\int_{R^*\setminus Q^*}K(c_Q,y)f(y)\,dy.
+\]
+This finite shell formula also follows by canceling the two near
+terms against the off-support representation.
+
+For clarity, let $Q_1\subset Q_2\subset\cdots$ be concentric and
+write $d_j$ for the constant $F_{Q_j}-F_{Q_{j+1}}$ on $Q_j$.
+Then on $Q_j$,
+\[
+ F_{Q_{j+1}}+\sum_{i=1}^j d_i
+ = F_{Q_j}+\sum_{i=1}^{j-1}d_i .
+\]
+There is no requirement that $\sum_i d_i$ converge. At a point of
+$Q_j$ all subsequent corrected values already agree outside a null
+set. This is why compatibility of classes suffices even for data
+with no decay.
+
+Countably many such agreements give one locally integrable function.
+On any cube compare with a member of the exhaustion containing it.
+The resulting class agrees there with \eqref{eq:c6-patch} modulo
+a constant. Thus it is independent of the exhaustion, is linear
+in $f$ and has the required bound.
+
+When $f\in L^\infty\cap L^2$, the initial operator satisfies
+\[
+ \|Tf^{(m)}-Tf\|_{L^1(Q)}
+ \le |Q|^{1/2}\|T\|_{2\to2}
+       \|f\HBone_{B(0,m)^c}\|_2\to0 .
+\]
+The preceding constant-difference argument on successive cubes
+identifies the two outputs modulo a single global constant.
+
+\end{proof}
+
+Truncating a nonzero constant function to a bounded set never
+approximates it in $L^\infty$. The local construction supplies
+information that extension by norm density could not give. In
+particular it assigns a meaning to $T1$ when the $L^2$ bound is
+known. In \S\ref{sec:t1-applications} it will be important to test
+on functions of integral zero even before such a bound is available.
+
+\begin{example}[A logarithm from the sign function]\label{ex:c6-sign}
+With $H$ normalized as in \eqref{eq:c3-principal},
+$H(\operatorname{sgn})(x)=(2/\pi)\log|x|$ modulo constants.
+\end{example}
+\begin{proof}
+Let $0<|x|<a/2$ and take $Q=(-a/2,a/2)$. Omitting the factor
+$1/\pi$, the local integral, with symmetric deletion at $x$, is
+\[
+ \operatorname{p.v.}\int_{-a}^a\frac{\operatorname{sgn}y}{x-y}\,dy
+ =2\log|x|-\log(a^2-x^2).
+\]
+Indeed the two half intervals give $\log|x|-\log|x-a|$ and
+$\log|x|-\log|x+a|$. Theorem~\ref{th:c3-pv} identifies this with
+the $L^2$ transform of the cutoff a.e. after division by $\pi$.
+In the tail the subtraction in \eqref{eq:c6-patch} adds $1/y$ to
+$1/(x-y)$. The difference has size $O(|x|/y^2)$ and its integral
+against the sign is
+\[
+ \lim_{R\to\infty}\left(
+  \log\frac{a^2-x^2}{R^2-x^2}+2\log\frac Ra\right)
+ =\log(a^2-x^2)-2\log a.
+\]
+Adding the two terms leaves $2\log|x|-2\log a$. Changing $a$ shifts
+the constant. As a check, $-iz=y-ix$ lies in the open right half-plane
+when $z=x+iy$, $y>0$. There
+$i\log(-iz)=\arctan(x/y)+i\log|z|$. Multiplication by $2/\pi$ gives
+the same pair of boundary values for $x\ne0$.
+\end{proof}
+
+
+% Textbook, p. 121
+\section{An interpolation result}\label{sec:h1-bmo-interpolation}
+
+\HAIdea{Recover size in two steps}
+An oscillation estimate ignores constants. If $u(x)=7$ everywhere,
+then $M^\#u=0$ and $M_du=7$. The preliminary hypothesis
+$u\in L^{p_0}(\HBR^n)$ rules out this example when $p_0<\infty$.
+Here is the route for $u=Tf$ initially in $L^{p_0}$:
+\[
+ \underbrace{|Tf|\le M_d(Tf)}_{\text{a.e. by differentiation}},
+ \qquad
+ \underbrace{\|M_d(Tf)\|_p\lesssim\|M^\#(Tf)\|_p}_{\text{integrate a level-set estimate}},
+ \qquad
+ \underbrace{\|M^\#(Tf)\|_p\lesssim\|f\|_p}_{\text{interpolate}}.
+\]
+The first comparison is pointwise. For the second, the cubes where
+$Tf$ is large can differ from those where it oscillates.
+
+
+\begin{theorem}[Interpolation with an oscillation bound]\label{th:c6-interp}
+Suppose $1<p_0<\infty$ and $T$ is linear and bounded on $L^{p_0}$
+with norm $A$, and from $L^\infty$ to $\HBb$ with norm $B$.
+On the intersection the two outputs must agree modulo constants.
+For $p_0<p<\infty$, $T$ has an extension to $L^p$ satisfying
+\[
+ \|Tf\|_p\le C_{n,p,p_0} A^{p_0/p}B^{1-p_0/p}\|f\|_p .
+\]
+\end{theorem}
+
+Here and below $M_d f$ takes the dyadic averages of $|f|$.
+The reverse of $M^\# f\le C_n Mf$ fails pointwise even for bounded
+compactly supported data with a uniform constant. Indeed
+$\min(v,N)$ for the logarithm $v$ of \S\ref{sec:bmo} has uniformly
+bounded sharp function, while its maximal function is at least $N$
+on $(-e^{-N},e^{-N})$. We seek an integrated comparison.
+
+\begin{lemma}[Sharp function estimate]\label{lem:c6-sharp}
+If $1<p_0<p<\infty$ and $u\in L^{p_0}$, then
+\[
+ \|M_d u\|_p\le C_{n,p}\|M^\# u\|_p .
+\]
+One can replace $M_d$ on the left by $M$, with a dimensional
+change of constant.
+\end{lemma}
+
+Suppose $M_d u$ exceeds $\lambda$ somewhere in a large cube, and
+is much larger on a smaller cube. Is this growth due to a large
+mean already present at the first crossing? Looking at the dyadic
+parent distinguishes a large mean from a large deviation.
+
+\begin{lemma}[A good-$\lambda$ inequality]\label{lem:c6-good}
+For $u\in L^{p_0}$, $1<p_0<\infty$, and $\gamma,\lambda>0$,
+\[
+ |\{M_d u>2\lambda,\ M^\#u\le\gamma\lambda\}|
+ \le 2^n\gamma\,|\{M_d u>\lambda\}|.
+\]
+\end{lemma}
+\begin{proof}
+Averages over cubes of increasing volume tend to zero uniformly in
+location, since $\HBavg{|u|}Q\le |Q|^{-1/p_0}\|u\|_{p_0}$.
+Consequently the set $E_\lambda=\{M_d u>\lambda\}$ is the disjoint
+union of maximal dyadic cubes $Q$ with $\HBavg{|u|}Q>\lambda$.
+Use half-open grid cells as in Theorem~\ref{th:c2-cz}. This selection
+argument needs no global integrability in $L^1$.
+
+For such a $Q$ let $P$ be its dyadic parent. We have
+$|u_P|\le\HBavg{|u|}P\le\lambda$. If $x\in Q$ and $M_d u(x)>2\lambda$,
+some cube $R\ni x$ witnessing this strict inequality lies in $Q$,
+since all larger ancestors have average at most $\lambda$.
+Then
+\[
+ \HBavg{|u-u_P|}R\ge\HBavg{|u|}R-|u_P|>\lambda .
+\]
+Thus the local excess is contained in the level set at height
+$\lambda$ of $M_d((u-u_P)\HBone_Q)$. At this step $u_P$ is a
+complex average. We did not have to replace $M^\#u$ by $M^\#(|u|)$.
+
+If some $x_0\in Q$ satisfies $M^\#u(x_0)\le\gamma\lambda$, the
+parent is among its admissible cubes. The input just localized
+belongs to $L^1$, and the constant-one weak estimate of
+Theorem~\ref{th:c2-dyadic} yields
+\begin{equation}\label{eq:c6-local-good}
+ |Q\cap E_{2\lambda}|
+ \le\lambda^{-1}\int_Q|u-u_P|
+ \le\lambda^{-1}|P|\,\omega_P(u)\le 2^n\gamma|Q|.
+\end{equation}
+When there is no such $x_0$, $Q$ contributes nothing to the desired
+intersection. Summing over the other cubes proves the claim.
+\end{proof}
+\HARemark{Run the parent argument on four cells}
+In dimension one let $P=[0,1)$ have four successive quarter-cell
+values $3,0,1/2,1/2$ for $u$, with $u=0$ off $P$. At $\lambda=1$,
+the first selected interval containing $1/8$ is $Q=[0,1/2)$.
+The witness for $2\lambda$ is $R=[0,1/4)$:
+\[
+ \HBavg{|u|}P=1,\quad\HBavg{|u|}Q=3/2,\quad\HBavg{|u|}R=3 .
+\]
+\input{figures/learn06-parent}
+Subtracting $u_P=1$ leaves an average of $2$ on $R$, strictly above
+$\lambda$. To check the other hypothesis, calculate
+\[
+ \omega_P(u)=\tfrac14(2+1+1/2+1/2)=1.
+\]
+If $\gamma<1$, every point of $Q$ already fails the small-oscillation
+test on $P$. This particular $Q$ then contributes no points to the
+intersection, although it contains an entire quarter interval of
+$E_2$. The logic of the two cases in the proof matters.
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:c6-sharp}]
+Integration straight to infinity would put the unknown norm on both
+sides. Start with
+\[
+ F(N)=p\int_0^N t^{p-1}|E_t|\,dt
+     =\int\min(M_d u,N)^p
+     \le N^{p-p_0}\|M_d u\|_{p_0}^{p_0}<\infty
+\]
+since $M_d u\le C_n Mu$ and Theorem~\ref{th:c2-hl-maximal} applies.
+This cutoff at the top also leaves
+an integral near zero, which explains the need for the preliminary
+bound. Let $G_s=\{M^\#u>s\}$. Substitute $t=2\lambda$ first, split
+$E_{2\lambda}$ according to $G_{\gamma\lambda}$, and apply
+Lemma~\ref{lem:c6-good}. We get
+\[
+ \begin{aligned}
+ F(N)&\le 2^p p\int_0^{N/2}\lambda^{p-1}
+      \big(2^n\gamma|E_\lambda|+|G_{\gamma\lambda}|\big)\,d\lambda\\
+ &\le 2^{p+n}\gamma F(N/2)
+       +(2/\gamma)^p p\int_0^{\gamma N/2}s^{p-1}|G_s|\,ds .
+ \end{aligned}
+\]
+Fix $p$ first and take $\gamma=2^{-p-n-1}$ independently of $N$.
+If $\|M^\#u\|_p$ is finite, subtract $\tfrac12 F(N)$ using
+$F(N/2)\le F(N)$ and let $N\uparrow\infty$ by monotone convergence.
+If the right side is infinite the assertion already holds in the
+extended sense. For balls, $Mu\le C_n M_c u$. Lemma~\ref{lem:c2-cover}
+compares the distribution of $M_c u$ with that of $M_d u$ at a
+fixed multiple of the threshold. Integrating that comparison gives
+the last assertion.
+\end{proof}
+\HARemark{Absorb a number you can actually subtract}
+With $n=1$, $p_0=2$, $p=3$ the choice $\gamma=1/32$ gives
+\[
+ \begin{aligned}
+ F(N)&\le 2^{3+1}\tfrac1{32}F(N/2)+64^3\|M^\#u\|_3^3,\\
+ F(N)&\le \tfrac12 F(N)+64^3\|M^\#u\|_3^3,\\
+ F(N)&\le 2\cdot64^3\|M^\#u\|_3^3.
+ \end{aligned}
+\]
+This subtraction is legitimate since $F(N)\le N\|M_du\|_2^2$.
+The final bound has lost its dependence on $N$. Passing to the limit
+earlier could have left an inequality of the form
+$\infty\le\tfrac12\infty+C$.
+
+
+\begin{proof}[Proof of Theorem~\ref{th:c6-interp}]
+On $L^{p_0}+L^\infty$ use the sum of the two realizations of $T$
+modulo constants. Two splittings differ by an element of the
+intersection, so compatibility makes the class independent of the
+splitting. The operator $S f=M^\#(Tf)$ is well defined on this sum
+and sublinear by \eqref{eq:c6-sharp}. On $L^{p_0}$ we have
+$\|Sf\|_{p_0}\le C_n\|M(Tf)\|_{p_0}\le C_{n,p_0}A\|f\|_{p_0}$
+by Theorem~\ref{th:c2-hl-maximal}. On $L^\infty$ the bound is
+$\|Sf\|_\infty\le B\|f\|_\infty$. Here is the calculation in
+Theorem~\ref{th:c2-marcinkiewicz} for these particular endpoints.
+If $B>0$, decompose $f\in L^p$ at each height $t>0$ as
+\[
+ f=h_t+g_t,\qquad
+ h_t=f\HBone_{\{|f|>t/(2B)\}},\qquad \|g_t\|_\infty\le t/(2B).
+\]
+On the support of $h_t$, $|f|^{p_0}\le (t/(2B))^{p_0-p}|f|^p$,
+so $h_t\in L^{p_0}$, which also proves membership in the sum space.
+Since $Sg_t\le t/2$ a.e., Chebyshev gives
+\[
+ |\{Sf>t\}|\le C A^{p_0}t^{-p_0}
+                 \int_{\{|f|>t/(2B)\}}|f|^{p_0}.
+\]
+Integrate in $t$ first at each point, using Tonelli on the positive
+integrand. The region for $t$ is now a bounded interval,
+\[
+ \begin{aligned}
+ \|Sf\|_p^p
+ &\le C p A^{p_0}\int |f(x)|^{p_0}
+          \int_0^{2B|f(x)|}t^{p-p_0-1}\,dt\,dx\\
+ &=\frac{Cp\,2^{p-p_0}}{p-p_0}A^{p_0}B^{p-p_0}\|f\|_p^p .
+ \end{aligned}
+\]
+This displays both the power of $B$ and the obstruction at $p=p_0$.
+When $B=0$ we may run the same calculation with any positive bound
+in its place and let that bound tend to zero.
+
+First take $f\in L^{p_0}\cap L^p$, so that the original representative
+$Tf$ lies in $L^{p_0}$. Dyadic differentiation and
+Lemma~\ref{lem:c6-sharp} now give
+\[
+ \|Tf\|_p\le\|M_d(Tf)\|_p\le C_{n,p}\|Sf\|_p .
+\]
+For arbitrary $f\in L^p$ put
+$f_m=f\HBone_{\{|x|\le m,\ |f|\le m\}}$. These inputs belong to
+the intersection and converge in $L^p$ by dominated convergence.
+The estimate on differences makes $Tf_m$ Cauchy in $L^p$. Denote
+the limit by $v$ and any representative of the original sum-space
+class $Tf$ by $w$. For every $Q$,
+\[
+ \begin{aligned}
+ \omega_Q(v-w)
+ &\le 2\HBavg{|v-Tf_m|}Q+\omega_Q(Tf_m-w)\\
+ &\le |Q|^{-1/p}\big(2\|v-Tf_m\|_p+\|S(f_m-f)\|_p\big)\to0 .
+ \end{aligned}
+\]
+Hence $v-w$ is constant a.e. The extension is unique by density.
+
+\end{proof}
+
+\HARemark{Reverse the order at one fixed point}
+Set $p_0=2$, $p=4$ and $|f(x)|=3$ with $B>0$. The condition
+$|f(x)|>t/(2B)$ cuts the $t$-axis precisely at $6B$:
+\[
+ |f(x)|^2\int_0^{2B|f(x)|}t^{4-2-1}\,dt
+   =9\int_0^{6B}t\,dt=162 B^2=2B^2\,3^4 .
+\]
+Replacing $3$ by $|f(x)|$ and integrating in $x$ produces the
+factor $B^2\|f\|_4^4$. Chebyshev supplied $A^2$ before this step,
+so taking fourth roots leaves $A^{1/2}B^{1/2}$.
+
+The calculation with $F(N)$ works for many pairs of level sets,
+as in Exercise~\ref{fa:ex:6.12}. In \S\ref{sec:weighted-singular-integrals}
+we shall need the estimate inside a single $Q$ before summing,
+since a weight may distribute mass unevenly inside the cubes.
+
+
+% Textbook, p. 123
+\section{The John--Nirenberg inequality}\label{sec:john-nirenberg}
+
+\HAIdea{Compute the tail before trying to bound it}
+Take $Q=(-a,a)$ and $b(x)=\log(1/|x|)$. Evenness and an elementary
+antiderivative give
+\[
+ b_Q=\frac1a\int_0^a-\log x\,dx
+     =\frac{[-x\log x+x]_0^a}{a}=1-\log a .
+\]
+For $0<|x|<a$, the centered value $b-b_Q=\log(a/|x|)-1$ is bounded
+below by $-1$. For any $t\ge0$ the exceptional set has two possible
+pieces. Solve each inequality for $|x|$:
+\[
+ \begin{aligned}
+ b-b_Q>t&\iff |x|<ae^{-1-t},\\
+ b-b_Q<-t&\iff ae^{t-1}<|x|<a \quad (x\in Q).
+ \end{aligned}
+\]
+The second piece vanishes at $t=1$. Dividing lengths by $2a$ yields
+\[
+ D(t)=\frac{|\{x\in Q:|b(x)-b_Q|>t\}|}{|Q|}
+     =e^{-1-t}+\max(1-e^{t-1},0).
+\]
+\input{figures/learn06-logtail}
+At $t=2$ only a proportion $e^{-3}$ remains. Chebyshev applied
+on $Q$ gives only $\omega_Q(b)/t$. How can information on
+\emph{smaller} cubes improve the decay to exponential?
+
+
+\begin{theorem}[John--Nirenberg]\label{th:c6-jn}
+Let $b\in\HBb$ and $B=\|b\|_*>0$. There are dimensional constants
+$C,c>0$ such that for every cube $Q$ and $t>0$,
+\begin{equation}\label{eq:c6-jn}
+ |\{x\in Q:|b(x)-b_Q|>t\}|
+       \le C e^{-ct/B}|Q|.
+\end{equation}
+For $B=0$ the set on the left is null at every positive height.
+\end{theorem}
+\begin{proof}
+We proved the last assertion after \eqref{def:c6-bmo}. Otherwise
+divide by $B$ and call the new function $b$, so that $\|b\|_*=1$.
+
+\HBlead{One generation.}
+Begin with any cube $P$. Bisect all sides repeatedly within $P$.
+Stop on the first subcubes $R$ along each descending chain for which
+$\HBavg{|b-b_P|}R>2$. The initial average is at most one.
+The stopped cubes are disjoint and their immediate dyadic parents
+have average at most two, so
+\[
+ 2<\HBavg{|b-b_P|}R\le2^{n+1},\qquad
+ \sum_R |R|\le\tfrac12\int_P|b-b_P|\le\tfrac12|P| .
+\]
+Outside their union $|b-b_P|\le2$ a.e. by dyadic differentiation
+in the translated and rescaled grid of $P$. Also
+\begin{equation}\label{eq:c6-jump}
+ |b_R-b_P|\le\HBavg{|b-b_P|}R\le D,\qquad D=2^{n+1}.
+\end{equation}
+The dyadic parent controls the overshoot at the first crossing.
+The comparison in \eqref{eq:c6-jump} is with the earlier starting
+cube $P$, possibly many grid levels higher.
+
+\HBlead{Restart with a new mean.}
+Let $\mathcal G_0=\{Q\}$, and let $\mathcal G_{k+1}$ consist of all
+stopped cubes produced from the members of $\mathcal G_k$. In a
+selected $R$ subtract $b_R$ before starting again. This restores
+the average bound one at each restart. The unions $E_k$ decrease,
+and $|E_k|\le 2^{-k}|Q|$ by induction. Figure~\ref{fig:c6-tree}
+models this volume estimate.
+\input{figures/ch06-generations}
+
+Remove the countable union of the differentiation exceptions and
+cube boundaries. If $x\in E_j\setminus E_{j+1}$, its chain is
+$Q=P_0\supset P_1\supset\cdots\supset P_j$ and
+\[
+ |b(x)-b_Q|\le |b(x)-b_{P_j}|+
+        \sum_{i=1}^j|b_{P_i}-b_{P_{i-1}}|\le 2+jD .
+\]
+Thus off $E_k$ the deviation is at most $kD$ for $k\ge1$.
+Points surviving every generation form a null set since
+$|E_k|\to0$.
+
+\HBlead{Recover all thresholds.}
+Set $k=\lfloor t/D\rfloor$. For $k\ge1$ the exceptional set is
+contained in $E_k$ up to a null set. For $k=0$ the trivial bound by
+$|E_0|$ suffices. In both cases
+$2^{-k}\le 2\exp(-t(\log 2)/D)$. Replacing $t$ by $t/B$ for the
+original function proves \eqref{eq:c6-jn}.
+\end{proof}
+
+\HARemark{Read the generations at a noninteger threshold}
+In one dimension, after normalization, $D=2^{1+1}=4$ in the
+stopping argument. For a point leaving at the next selection after
+$j$ successes, the triangle inequality costs $2+4j$.
+\[
+ \begin{array}{c|cccc}
+ j&0&1&2&3\\\hline
+ \text{upper bound on exit}&2&6&10&14\\
+ |E_j|/|Q|\ \text{at most}&1&1/2&1/4&1/8
+ \end{array}
+\]
+For $t=11$, the floor in the proof gives $k=2$ and hence a bound
+$1/4$. Reading the first row more closely even gives $1/8$ here.
+Either bound controls the tail. Rounding \emph{up} in general would
+require new information: at $t=9$, exit after two successes still
+allows deviation $10$.
+
+\HBlead{What a single interval detects.}
+On $(0,a)$ use $b(x)=\log(a/x)$, so $b_Q=1$. Under normalized
+Lebesgue measure the substitution $x=ae^{-s}$ gives the probability
+density $e^{-s}$ on $s>0$. Thus, for example,
+\[
+ \omega_Q(b)=2\int_1^\infty(s-1)e^{-s}\,ds=2/e,\qquad
+ \HBavg{|b-1|^2}Q=2-2+1=1.
+\]
+The factor two comes from equality of the integrals of the positive
+and negative parts of a mean-zero function. Moreover
+\[
+ \HBavg{e^{\eta |b-1|}}Q
+   =\int_0^1 e^{\eta(1-s)-s}\,ds+
+      e^{-\eta}\int_1^\infty e^{-(1-\eta)s}\,ds.
+\]
+For $\eta>0$ this is finite precisely when $\eta<1$. A theorem
+uniform over cubes must allow a restriction on the exponential
+parameter, even for this elementary function.
+\begin{corollary}[Local moments]\label{cor:c6-moments}
+For $1\le p<\infty$, the formula
+$\|b\|_{*,p}=\sup_Q\HBavg{|b-b_Q|^p}Q^{1/p}$ defines an equivalent
+norm on $\HBb$.
+\end{corollary}
+\begin{proof}
+On the probability space $(Q,dx/|Q|)$, Hölder gives
+$\omega_Q(b)\le\HBavg{|b-b_Q|^p}Q^{1/p}$. In the other direction
+write $B=\|b\|_*$ and first assume $B>0$. Layer integration using
+\eqref{eq:c6-jn} gives
+\[
+ \HBavg{|b-b_Q|^p}Q
+ \le Cp\int_0^\infty t^{p-1}e^{-ct/B}\,dt
+ =C(B/c)^p\Gamma(p+1).
+\]
+The last equality uses $s=ct/B$. The constant is uniform in $Q$,
+and $B=0$ is immediate. Minkowski gives the triangle inequality.
+In particular $b$ itself is locally in every finite $L^p$ because
+$b_Q$ is finite. There is no uniform $p=\infty$ conclusion, as the
+logarithm shows.
+\end{proof}
+
+\HARemark{How expensive are high moments?}
+For a positive integer $m$, put
+$X=|b-b_Q|$ and average with $dx/|Q|$. Since $m!\le m^m$, the proof
+gives $\|X\|_m\le C^{1/m}m B/c$. The logarithm detects the order
+of growth without Stirling's formula. On the example above,
+\[
+ \HBavg{X^m}Q\ge m^m D(m)=m^m e^{-1-m},\qquad
+ \HBavg{X^m}Q^{1/m}\ge m e^{-1-1/m}.
+\]
+Conversely, if $\|X\|_m\le Km$ for every positive integer $m$, with
+$K>0$, then at $t\ge 2eK$ choose $m=\lfloor t/(eK)\rfloor$:
+\[
+ \frac{|\{X>t\}\cap Q|}{|Q|}
+ \le\left(\frac{Km}{t}\right)^m\le e^{-m}
+ \le e^{-t/(2eK)} .
+\]
+Enlarging the prefactor handles $0\le t<2eK$. Uniform linear growth
+of the moments and an exponential tail therefore imply one another.
+
+\begin{corollary}[An exponential moment]\label{cor:c6-exp}
+For $B>0$ and $0<\eta<c$ as in \eqref{eq:c6-jn},
+$\sup_Q\HBavg{\exp(\eta |b-b_Q|/B)}Q\le 1+C\eta/(c-\eta)$.
+For a constant function every positive exponent is admissible
+without normalization.
+\end{corollary}
+\begin{proof}
+Write $e^{\eta s}=1+\int_0^s\eta e^{\eta v}\,dv$ for
+$s=|b-b_Q|/B$. By Tonelli the normalized average of the integral
+is at most $C\eta\int_0^\infty e^{-(c-\eta)v}\,dv$.
+\end{proof}
+
+\begin{corollary}[Converse tail test]\label{cor:c6-converse}
+If $b\in L^1_{\rm loc}$ satisfies \eqref{eq:c6-jn} on every cube
+with fixed constants $C,c$ and a fixed $K>0$ in place of $B$,
+then $\|b\|_*\le CK/c$.
+\end{corollary}
+\begin{proof}
+Integrate the normalized distribution function from zero to infinity.
+Its integral is $\omega_Q(b)$ and is at most
+$C\int_0^\infty e^{-ct/K}\,dt=CK/c$ independently of $Q$.
+\end{proof}
+The exponential estimate will allow a multiplicative change of
+measure. For instance, when $b$ is real, both cube averages of
+$e^{\pm\eta(b-b_Q)/B}$ are bounded. On multiplying the estimates,
+the two factors involving the unknown mean $b_Q$ cancel.
+More explicitly, put $w=e^{\eta b/B}$ when $B>0$. Then
+\[
+ \HBavg wQ\HBavg{w^{-1}}Q
+ =\HBavg{e^{\eta(b-b_Q)/B}}Q\HBavg{e^{-\eta(b-b_Q)/B}}Q
+ \le \left(1+\frac{C\eta}{c-\eta}\right)^2.
+\]
+Conversely, if a positive $w$ and its reciprocal have average
+product at most $K$ on all cubes, then $\log w$ is locally
+integrable since $|\log t|\le t+t^{-1}$. Compare $\log w$ with
+$\log(w_Q)$. On $\{w\ge w_Q\}$ the absolute difference is at most
+$w/w_Q$ and elsewhere it is at most $w_Q/w$. Averaging and applying
+Proposition~\ref{prop:c6-constant} yields
+$\|\log w\|_*\le 2(1+K)$. The product bound is the $A_2$ condition
+of the next chapter.
+
+
+% Textbook, p. 126
+\section{Notes and further results}\label{sec:h1-bmo-notes}
+
+\subsection{Where the two endpoints meet}
+
+Stein's work on Hardy spaces and multipliers (1966) put estimates of
+the form $H^1\to L^1$ to use in real analysis. Bounded mean oscillation
+arose independently in the work of John and Nirenberg on partial
+differential equations (1961). The observation that a singular integral
+can send bounded functions into this space appears in work of Spanne,
+Peetre and Stein. Fefferman and Stein, \emph{Acta Math.} 129 (1972),
+137--193, developed the sharp function and the interpolation principle
+of \S\ref{sec:h1-bmo-interpolation}.
+
+There is a concrete link between the endpoints. Pairing a bounded
+input with $T^*a$ for one atom $a$ tests the oscillation of $Tf$,
+because the atom removes a constant.
+
+\HAIdea{Let a single atom measure an oscillation}
+Here is a test that nearly attains the entire mean oscillation.
+Set $u=(b-b_Q)/|b-b_Q|$ on $Q$ where the denominator is positive,
+and set $u=0$ elsewhere. Subtract its mean to create an atom:
+\[
+ a=\frac{(u-u_Q)\HBone_Q}{2|Q|},\qquad
+ |u-u_Q|\le |u|+|u_Q|\le 2,\quad \int a=0 .
+\]
+For this specific atom the constant $u_Q$ drops out of the pairing:
+\[
+ \begin{aligned}
+ \int a\,\overline b
+ &=\frac1{2|Q|}\int_Q (u-u_Q)\overline{(b-b_Q)}\\
+ &=\frac1{2|Q|}\int_Q |b-b_Q|=\tfrac12\omega_Q(b).
+ \end{aligned}
+\]
+Along with the estimate opening \S\ref{sec:bmo}, this compares
+$\|b\|_*$ with the supremum of the atom pairings up to a factor two.
+The duality theorem below will also have to construct $b$ from a
+functional which was given without any formula.
+
+
+\subsection{Analytic, maximal and square function descriptions}
+
+For $0<p<\infty$ the Hardy conditions on an analytic function $F$
+on the disk and on the upper half-plane, respectively, are
+\[
+ \sup_{0<r<1}\int_{-\pi}^{\pi}|F(re^{i\theta})|^p\,d\theta<\infty,
+ \qquad \sup_{y>0}\int_{\HBR}|F(x+iy)|^p\,dx<\infty .
+\]
+For $1<p<\infty$ let $f\in L^p(\HBR)$ be real.
+Theorem~\ref{th:c3-riesz} puts $Hf$ in the same space. Its role in
+the analytic extension is visible in the frequency calculation.
+First take $f$ Schwartz and compute away from zero:
+\[
+ \widehat{f+iHf}(\xi)
+  =(1+i(-i\operatorname{sgn}\xi))\widehat f(\xi)
+  =\begin{cases}2\widehat f(\xi)&\xi>0,\\0&\xi<0.\end{cases}
+\]
+The conjugate component removes the negative half and doubles the
+positive half. This is twice the projection in \eqref{eq:c3-project}.
+For $F(x+iy)=(P_y*f)(x)+i(P_y*Hf)(x)$ the remaining exponentials are
+\[
+ e^{2\pi ix\xi} e^{-2\pi y|\xi|}
+      = e^{2\pi i(x+iy)\xi}\qquad (\xi>0).
+\]
+On any compact subset of $y>0$, the exponential decay allows
+differentiation under this integral. General real $L^p$ inputs
+follow by approximation: Hölder bounds the local uniform error by
+$\|P_y\|_{p'}(\|f-f_j\|_p+\|H(f-f_j)\|_p)$, with
+$\|P_y\|_{p'}=y^{-1/p}\|P_1\|_{p'}$. Also
+\[
+ \sup_{y>0}\|F(\cdot+iy)\|_p\le \|f\|_p+\|Hf\|_p,\qquad
+ \|F(\cdot+iy)-(f+iHf)\|_p\to0
+\]
+by contraction and Theorem~\ref{th:c2-ai}. The converse uses the
+analytic boundary value theorem. On the disk normalize the imaginary
+constant, for instance at zero. In the real $L^p$ identification it
+is the real part of the boundary value which is freely prescribed.
+
+For the analytic boundary and factorization theorems see Koosis,
+\emph{Introduction to} $H^p$ \emph{Spaces}, cited on pp.~126--127.
+
+At $p=1$ the example opening this chapter prevents arbitrary real
+$L^1$ data from passing this test. In higher dimensions Stein and
+Weiss replaced the real and imaginary parts by a harmonic vector
+$(u_0,\ldots,u_n)$ on the upper half-space. With $x_0=t$ the height,
+the system is
+\[
+ \partial_j u_k=\partial_k u_j,\qquad
+ \sum_{j=0}^n\partial_j u_j=0 .
+\]
+For the Poisson extension of $(f,R_1 f,\ldots,R_n f)$ this follows
+by applying the multipliers $-2\pi|\xi|$ for $\partial_t$ and
+$2\pi i\xi_j$ for $\partial_j$ to the common Poisson factor.
+For instance $\partial_t u_j$ has precisely the symbol of
+$\partial_j u_0$. The first-order characterization uses
+$p>(n-1)/n$ and in particular includes $p=1$ (Stein and Weiss,
+\emph{Acta Math.} 103 (1960), 25--62).
+
+\HBlead{A real-variable definition.}
+Fix $a>0$ and a Schwartz function $\phi$ of nonzero integral. For a
+tempered distribution $f$ set
+\[
+ \Gamma_a(x)=\{(z,t):t>0,\ |z-x|<at\},\qquad
+ M_{\phi,a}^* f(x)=\sup_{(z,t)\in\Gamma_a(x)}|(\phi_t*f)(z)|,
+\]
+where $\phi_t(z)=t^{-n}\phi(z/t)$. The open cone and joint continuity at positive heights let us take the
+supremum over rational points. The real $H^p$ criterion is
+$M_{\phi,a}^*f\in L^p$. We quote the maximal characterization of
+Fefferman and Stein, building on the analytic cone theorem of
+Burkholder, Gundy and Silverstein. For $0<p<\infty$ the resulting
+quasi-norms for different fixed $\phi,a$ are equivalent, and at $p=1$
+they give Theorem~\ref{th:c6-atomic}'s space. A grand maximal
+function permits a supremum over test functions with, for sufficiently
+large $N=N(n,p)$,
+\[
+ \max_{|\beta|\le N}\sup_x(1+|x|)^N|\partial^\beta\phi(x)|\le1.
+\]
+This normalization is essential. Allowing all nonzero integrals with
+no size restriction would let scalar multiples blow up the answer.
+For $p>1$ the maximal criterion on $L^p$ follows from the usual
+maximal bound in one direction and recovery of $f\int\phi$ in the
+other. Indeed in the cone $|\phi_t(z-y)|$ is bounded by
+$C_{a,\phi}t^{-n}(1+|x-y|/t)^{-n-1}$, whose annular majorant costs
+$C_{a,\phi}Mf(x)$.
+
+\HARemark{Keep the supremum outside the convolution}
+Write $\alpha$ for an atom on $Q$, $c=c_Q$, $r=\ell(Q)$ and $R=|x-c|$.
+In the cone $|z-x|<at$ the near part at $p=1$ is immediate:
+\[
+ |\phi_t*\alpha(z)|\le \|\phi\|_1/|Q|,\qquad
+ \int_{R\le4\sqrt n r}\frac{\|\phi\|_1}{|Q|}\,dx
+   = |B(0,1)|(4\sqrt n)^n\|\phi\|_1 .
+\]
+For $R>4\sqrt n r$ subtract $\phi_t(z-c)$ under the integral.
+Write $w=z-c-\theta(y-c)$ with $y\in Q$, $0\le\theta\le1$.
+The chain rule and Schwartz decay give
+\[
+ |\nabla\phi_t(w)|\le C t^{-n-1}(1+|w|/t)^{-n-1}.
+\]
+Compare the height with $R$ in two ranges:
+\[
+ \begin{aligned}
+ t\ge R/[4(1+a)]&\ \Longrightarrow\
+                  t^{-n-1}\le [4(1+a)/R]^{n+1},\\
+ t<R/[4(1+a)]&\ \Longrightarrow\
+           |w|\ge R-at-\sqrt n r/2>R/2.
+ \end{aligned}
+\]
+In either case $|\nabla\phi_t(w)|\le C_{a,\phi}R^{-n-1}$.
+The mean value bound times $\int|y-c||\alpha(y)|\,dy\le\sqrt n r/2$
+now holds for \emph{every} point in the cone. Thus the outer cost is
+\[
+ C r\int_{4\sqrt n r}^{\infty}R^{-n-1}R^{n-1}\,dR
+ =\frac{C}{4\sqrt n}.
+\]
+For fixed $(z,t)$ the atomic series may be convolved term by term
+by $L^1$ convergence and boundedness of $\phi_t$. The sum of the
+maximal majorants controls the supremum and has integral bounded by
+a constant times the cost. For the reverse decomposition see Coifman
+(1974) and Latter (1978) on p.~128. At $p<1$ one uses atoms normalized
+by $|Q|^{-1/p}$ with moments through degree
+
+$\lfloor n(1/p-1)\rfloor$ vanishing and coefficients in $\ell^p$.
+Coifman and Weiss extend atomic methods to spaces of homogeneous
+type, with a lower threshold for $p$ depending on the geometry.
+
+\HBlead{From the Riesz tests to a smooth maximal bound.}
+Write $Gf$ for the grand maximal function at aperture one, allowing
+all tests in the displayed seminorm ball, including those of zero
+integral. Here we prove the estimate needed at $p=1$,
+\[
+ \|Gf\|_1\le C_n\left(\|f\|_1+\sum_{j=1}^n\|R_jf\|_1\right),
+\]
+assuming the right side finite. No general Hardy space characterization
+is needed for this implication.
+
+Write $f=f_1+if_2$ with $f_1,f_2$ real. Since the Riesz kernels are
+real, on $L^1\cap L^2$ we have $R_jf_1=\operatorname{Re}(R_jf)$
+and $R_jf_2=\operatorname{Im}(R_jf)$. Approximation in $L^1$ and
+uniqueness of limits in measure preserve these identities. Thus
+\[
+ Gf\le Gf_1+Gf_2,\qquad
+ \|f_l\|_1+\sum_j\|R_jf_l\|_1
+ \le\|f\|_1+\sum_j\|R_jf\|_1\quad(l=1,2).
+\]
+It suffices to work with real $f$. Fix
+\[
+ \frac{n-1}{n}<q=\frac{n}{n+1}<1,\qquad
+ m\in 2\mathbb N,\quad m>\frac{n+1}{q},\qquad
+ N>m+n+\frac{n+1}{q}.
+\]
+Here $N$ is the integer in the test seminorm. Constants may depend
+on these choices.
+
+
+\HARemark{Try the parameter choices in the plane}
+For $n=2$, $q=2/3$ gives $1/q=3/2$ and $d=(n+1)/q=9/2$.
+Taking $m=6$ and $N=13$ meets the two strict inequalities:
+\[
+ 6>9/2,\qquad 13>6+2+9/2 .
+\]
+The three margins will be used separately. The maximal theorem
+applies at $3/2>1$, the Taylor remainder costs
+$\int_0^1 u^{6-9/2-1}du=2/3$, and the test function decay at infinity
+leaves a radial integral bounded by a multiple of
+$\int_1^\infty v^{1+9/2-13}dv$. These checks explain why an even
+integer and a larger decay index were chosen before starting.
+
+\HBlead{Identify the boundary vector.}
+For $t>0$ set
+\[
+ F(x,t)=(P_t*f,Q_{1,t}*f,\ldots,Q_{n,t}*f)(x),\qquad
+ (P_t,Q_{1,t},\ldots,Q_{n,t})(x)
+     = c_n\,\frac{(t,x)}{(t^2+|x|^2)^{(n+1)/2}},
+\]
+with $c_n$ as in \eqref{eq:c4-riesz}. This formula only convolves
+bounded kernels with $L^1$ data at positive heights. It makes no
+assumption about taking Fourier transforms of weak $L^1$ limits.
+In coordinates $X=(t,x)$ the derivative matrix of the vector kernel
+has entries
+\[
+ c_n\left(\frac{\delta_{ij}}{|X|^{n+1}}
+           -(n+1)\frac{X_i X_j}{|X|^{n+3}}\right),\qquad 0\le i,j\le n.
+\]
+It is symmetric and its trace is zero. Differentiation under the
+integral on $t\ge s>0$ is allowed by boundedness of the derivatives
+there. Hence $DF$ is symmetric with trace zero. In particular
+$\Delta F_j=\sum_i\partial_i\partial_j F_i
+=\partial_j\sum_i\partial_iF_i=0$.
+
+Let $K_j(x)=c_n x_j|x|^{-n-1}$ and subtract the sharp truncation:
+\[
+ Q_{j,t}(x)-K_j(x)\HBone_{\{|x|>t\}}=t^{-n}D_j(x/t),\qquad
+ D_j=Q_{j,1}-K_j\HBone_{\{|x|>1\}} .
+\]
+At unit scale $D_j$ is odd and bounded. For $|x|>1$ the extra factor
+multiplying $K_j$ is $(1+|x|^{-2})^{-(n+1)/2}-1=O(|x|^{-2})$.
+Thus $|D_j(x)|\le C(1+|x|)^{-n-2}$, so it integrates to zero.
+
+The difference convolutions are bounded by $CMf$ by radial
+majorization. For their limit let
+$E_x(r)=|B(x,r)|^{-1}\int_{B(x,r)}|f(y)-f(x)|\,dy$.
+Subtracting $f(x)$ and dividing into a ball and successive annuli gives
+\[
+ \left|\int t^{-n}D_j(y/t)(f(x-y)-f(x))\,dy\right|
+ \le C E_x(t)+C\sum_{k\ge1}2^{-2k}E_x(2^k t).
+\]
+Indeed the volume $(2^k t)^n$ cancels $t^{-n}2^{-kn}$ on each
+annulus. At a Lebesgue point each fixed term tends to zero and
+$E_x(r)\le Mf(x)+|f(x)|$ for all $r$. The weights are summable.
+
+
+The deleted Riesz integrals converge a.e. to the weak extension
+$R_jf$. Indeed this holds for compact smooth $h$ by oddness and
+\eqref{eq:c4-riesz}. For $f-h$ the limsup of the error is bounded
+by the maximal truncation on $f-h$ plus $|R_j(f-h)|$. Their weak
+bounds from Theorems~\ref{th:c5-maximal} and~\ref{th:c5-general}
+give exceptional measure at most $C\|f-h\|_1/\lambda$ at any
+height $\lambda>0$. Approximate in $L^1$. Together with the
+Poisson limit this proves, a.e.,
+\[
+ F(x,t)\to V(x)=(f,R_1f,\ldots,R_nf)(x),\qquad
+ \sup_{t>0}|F(x,t)|\le W(x),
+\]
+where $W$ is a fixed multiple of $Mf$ plus the sum of the maximal
+Riesz truncations. Hence $|\{W>\lambda\}|\le C_n\|f\|_1/\lambda$.
+The vector $V$ is integrable by hypothesis. We have no such
+integrability assertion about $W$.
+
+\HBlead{The gain from a power below one.}
+For a real symmetric trace-zero matrix $D$ of size $n+1$,
+\[
+ |D v|^2\le \frac n{n+1}|v|^2\sum_{i,j}|D_{ij}|^2 .
+\]
+Indeed diagonalize $D$ orthogonally. Each eigenvalue is minus the
+sum of the other $n$, so its square is at most $n$ times the sum
+of their squares. Add $n$ times its own square on both sides.
+This is the point of the trace condition. Write
+$U=|F|^2+\epsilon$ with $\epsilon>0$ and
+$|DF|^2=\sum_{i,j}|\partial_iF_j|^2$. By harmonicity,
+$\Delta U=2|DF|^2$ and $|\nabla U|^2=4|(DF)^t F|^2$. Thus
+\[
+ \begin{aligned}
+ \Delta U^{q/2}
+ &=q U^{q/2-1}\left(|DF|^2-(2-q)\frac{|(DF)^tF|^2}{U}\right)\\
+ &\ge q U^{q/2-1}|DF|^2\left(1-(2-q)\frac n{n+1}\right)\ge0 .
+ \end{aligned}
+\]
+The last inequality requires exactly $q\ge(n-1)/n$.
+
+For fixed $s>0$, compare $U^{q/2}$ above the horizontal plane
+at height $s$ with the harmonic Poisson extension of its boundary
+values there. The maximum principle on half-balls gives
+\[
+ (|F(x,t+s)|^2+\epsilon)^{q/2}
+   \le P_t*(|F(\cdot,s)|^2+\epsilon)^{q/2}(x).
+\]
+To justify comparison at infinity, fix $s>0$. For any one of the
+kernels $L_t=P_t,Q_{1,t},\ldots,Q_{n,t}$, split at radius $A$:
+\[
+ |L_t*f(x)|\le
+ \|f\|_1\sup_{|y|\le A}|L_t(x-y)|
+       +C_ns^{-n}\int_{|y|>A}|f(y)|\,dy\qquad(t\ge s).
+\]
+Choose $A$ for the second term first. For that fixed $A$ the first
+vanishes uniformly as $|(x,t)|\to\infty$ by the kernel formulas.
+Thus on large hemispheres the left side of the comparison exceeds
+$\epsilon^{q/2}$ by a quantity tending to zero, while the harmonic
+majorant is at least $\epsilon^{q/2}$. On the base the data agree
+by continuity. Let the radius tend to infinity and then let
+$\epsilon\downarrow0$.
+
+
+To send $s$ to zero, use the probability measure $P_t(x-y)\,dy$ at
+fixed $x,t$. Under it $\{W>\lambda\}$ has mass at most
+$\min(1,C_nt^{-n}\|f\|_1/\lambda)$. Integrating against
+$q\lambda^{q-1}d\lambda$ shows that $W^q$ is integrable for this
+measure, precisely because $q<1$. Dominated convergence yields
+\[
+ |F(y,s)|^q\le(P_s*|V|^q)(y)\qquad(s>0).
+\]
+Put $H(x)=(M(|V|^q)(x))^{1/q}$. Since $1/q>1$, the ordinary
+maximal theorem gives
+\[
+ \int H=\|M(|V|^q)\|_{1/q}^{1/q}\le C_n\int |V|.
+\]
+The Poisson kernel satisfies
+$P_s(y-u)\le C_n(1+|x-y|/s)^{n+1}P_s(x-u)$ by the triangle
+inequality. Comparing the centered convolution with the maximal
+function now gives, with $d=(n+1)/q$,
+\[
+ |F(y,s)|\le C_n(1+|x-y|/s)^d H(x).
+\]
+
+\HBlead{Pass from a harmonic function to arbitrary smooth tests.}
+Fix $|z-x|<r$ and a normalized test $\phi$. Write $u=P_s*f$
+at height $s$ and
+\[
+ B(s)=\int \phi_r(z-y)u(y,s)\,dy .
+\]
+At $s=0$ take $B(0)=\phi_r*f(z)$. Continuity there follows from
+$L^1$ approximation by the Poisson kernels. We shall estimate this
+boundary value by starting at $s=r$. For $0\le l<m$,
+\[
+ |\partial_s^l u(y,r)|\le C_l r^{-l}(1+|x-y|/r)^d H(x).
+\]
+To justify it, average $u$ against a smooth radial bump of mass one
+in the $(n+1)$-dimensional ball of radius $r/4$ about $(y,r)$.
+The mean value property on spheres gives back $u$ there and at
+nearby centers. Differentiate the translated bump with fixed radius.
+The $L^1$ cost is $C_l r^{-l}$, and the preceding pointwise bound
+controls $u$ throughout this ball. Since
+$1+|x-y|/r\le2+|z-y|/r$, integration gives
+$|B^{(l)}(r)|\le C r^{-l}H(x)$ by the seminorm bound on $\phi$.
+
+For the highest derivative, harmonicity and even $m$ transfer all
+derivatives to the test,
+\[
+ B^{(m)}(s)=
+ \int [(-\Delta)^{m/2}\phi_r](z-y)\,u(y,s)\,dy .
+\]
+For fixed $s>0$ the differentiations and integrations by parts are
+valid since the derivatives of $u$ are bounded and $\phi_r$ decays
+rapidly. For $0<s\le r$ use
+$1+|x-y|/s\le(r/s)(2+|z-y|/r)$ to get
+$|B^{(m)}(s)|\le C r^{-m}(r/s)^d H(x)$.
+Taylor's formula based at $r$ and evaluated at $0<\tau<r$ gives
+\[
+ |B(\tau)|\le
+ \sum_{l=0}^{m-1}\frac{r^l}{l!}|B^{(l)}(r)|
+  +\frac1{(m-1)!}\int_\tau^r(s-\tau)^{m-1}|B^{(m)}(s)|\,ds .
+\]
+The last term costs at most
+$C H(x)r^{d-m}\int_0^r s^{m-d-1}\,ds=C H(x)/(m-d)$.
+Let $\tau\downarrow0$ and take the supremum in $\phi,z,r$.
+This proves $Gf(x)\le C H(x)$ and hence the asserted integral
+bound. All constants are uniform in the test because
+$N>n+d$ and $N\ge m$.
+
+\HBlead{Constructing the atoms from a smooth maximal bound.}
+Here is the second step promised in Theorem~\ref{th:c6-atomic}.
+Suppose $f\in L^1$ and $Gf$ is integrable. We shall control the
+cost of an atomic representation by $\|Gf\|_1$. In particular
+$|f|\le C Gf$ a.e., by using a fixed smooth approximate identity,
+rescaled by a constant to pass the seminorm test.
+
+We will frequently use the following consequence of the definition.
+If a smooth function $v$ is supported within distance $A d$ of $z$,
+and $|\partial^\beta v|\le A_\beta d^{-|\beta|}$ for
+$|\beta|\le N$, then
+\[
+ \left|\int f(y)v(y)\,dy\right|\le C d^n Gf(z).
+\]
+Indeed use the test $\phi(u)=v(z-du)/C$ at $(z,d)$. Its support
+and its derivatives have bounds independent of $d$, so one fixed
+$C$ works. The integral here is signed. Replacing $f$ by $|f|$
+at this step would destroy the argument.
+
+\HBlead{Cover each open level set at its own local scale.}
+Let $\Omega_k=\{Gf>2^k\}$ for $k\in\mathbb Z$. This is open, since
+a strict cone test at a vertex persists at all sufficiently close
+vertices. Its measure is finite. Inside it take the maximal dyadic
+cubes $Q_i$ for which the closed dilate $8Q_i$ lies in $\Omega_k$.
+Every point belongs to an eligible cube of sufficiently small side
+length, and the chain stops by finite measure. The chosen half-open
+cubes are disjoint and cover $\Omega_k$. An empty set needs no cubes.
+
+Put $d_i=\ell(Q_i)$ and $Q_i^*=(9/8)Q_i$. For $x\in Q_i^*$ the
+distance in the maximum norm to $\Omega_k^c$ satisfies
+\[
+ 3d_i\le \operatorname{dist}_\infty(x,\Omega_k^c)\le10d_i .
+\]
+Indeed $4-9/16>3$ gives the lower bound. Eight times the parent
+meets the complement, and the distance to its center is at most
+$(9/16+1/2)d_i$. Thus all $Q_i^*$ meeting at a point have comparable
+sides. Their original disjoint cubes lie in a common cube of comparable
+volume, so their number is bounded in terms of $n$. The family is
+locally finite in $\Omega_k$ by these same distance bounds.
+
+Choose smooth cutoffs $\theta_i$ equal to one on $Q_i$, between
+zero and one, supported in $Q_i^*$, by translating and dilating one
+fixed cutoff. Put $\eta_i=\theta_i/\sum_l\theta_l$ inside $\Omega_k$,
+extended by zero outside. The denominator is between one and the
+overlap bound wherever needed. Differentiating the quotient on
+$Q_i^*$ costs at most $C_\beta d_i^{-|\beta|}$ since all terms
+meeting it have comparable scales. We now have
+\[
+ \sum_i\eta_i=\HBone_{\Omega_k},\qquad
+ \int\eta_i\asymp |Q_i|,\qquad
+ c_i=\frac{\int f\eta_i}{\int\eta_i},\qquad |c_i|\le C2^k.
+\]
+For the last estimate use the smooth test above at a point of the
+complement within $10d_i$ of the center, in maximum norm.
+Passing to Euclidean distance only changes $A$.
+
+\HAIdea{Follow a point through two consecutive level sets}
+Suppose $2^k=4$. Where $Gf$ is $3$, neither replacement acts.
+Where it is $6$, only the coarser replacement acts. Where it is
+$10$, both act:
+\[
+ \begin{array}{c|ccc}
+  Gf(x)&3&6&10\\\hline
+  g_k(x)&f(x)&\sum_i c_i\eta_i(x)&\sum_i c_i\eta_i(x)\\
+  g_{k+1}(x)&f(x)&f(x)&\sum_j c'_j\eta'_j(x)
+ \end{array}
+\]
+Here primes denote the cutoffs and averages at the next level.
+Even when $f(x)$ is very large, the last column contains only
+bounded averages. The middle column uses $|f(x)|\le C Gf(x)$ a.e.
+\input{figures/learn06-cutoffs}
+
+\HBlead{Replace the bad values and identify both limits.}
+Write
+\[
+ b_i=(f-c_i)\eta_i,\qquad
+ g_k=f-\sum_i b_i=f\HBone_{\Omega_k^c}+\sum_i c_i\eta_i .
+\]
+Each $b_i$ has integral zero. The sum converges absolutely in
+$L^1$ since $\sum_i\|b_i\|_1\le2\int_{\Omega_k}|f|$.
+Thus $g_k\to f$ in $L^1$ as $k\to+\infty$. Also
+$\|g_k\|_\infty\le C2^k$, so $g_k\to0$ locally in $L^1$ as
+$k\to-\infty$. We need to split $g_{k+1}-g_k$ into bounded
+pieces having zero integral separately.
+
+Mark the data at level $k+1$ by primes and use index $j$ there.
+Since $\Omega_{k+1}\subset\Omega_k$,
+\[
+ g_{k+1}-g_k=\sum_i\left(b_i-\sum_j\eta_i b'_j\right).
+\]
+The expression inside parentheses is $\eta_i(g_{k+1}-c_i)$
+and so is bounded by $C2^k$. Its integral, however, need not vanish.
+Return precisely the missing masses by setting
+\[
+ m_{ij}=\frac{\int\eta_i b'_j}{\int\eta'_j},\qquad
+ A_i=\eta_i(g_{k+1}-c_i)+\sum_j m_{ij}\eta'_j .
+\]
+Now $\int A_i=0$. The correction sums to zero over $i$ because
+$\sum_i\int\eta_i b'_j=\int b'_j=0$. All these interchanges are
+valid in $L^1$ since $\sum_{i,j}|m_{ij}|\int\eta'_j
+\le\sum_j\|b'_j\|_1$.
+
+\HARemark{Check the sign of the mass correction}
+Suppose one fine piece $b'_j$ meets two coarse cutoffs with
+$\int\eta_1 b'_j=3$ and $\int\eta_2 b'_j=-3$ and let
+$\int\eta'_j=2$. The relevant entries of the calculation are
+\[
+ \begin{array}{c|rr}
+ &i=1&i=2\\\hline
+ \int(-\eta_i b'_j)&-3&3\\
+ m_{ij}&3/2&-3/2\\
+ \int m_{ij}\eta'_j&3&-3
+ \end{array}
+\]
+Adding the first and last rows down each column restores zero
+integral. Summing the two coefficients along the middle row gives
+zero, so the extra functions cancel \emph{pointwise} on adding the
+pieces. The correction serves both purposes.
+
+\HBlead{Check that returning the masses preserves size.}
+Only intersecting enlarged cubes can contribute. At a point of
+intersection, distance to $\Omega_{k+1}^c$ is at most distance to
+$\Omega_k^c$. Thus $3d'_j\le10d_i$. The smaller-level-set cutoff
+$\eta'_j$ and the product $\eta_i\eta'_j$ both satisfy the smooth
+test bounds at scale $d'_j$ by the product rule. Test at a nearby
+point outside $\Omega_{k+1}$ to obtain
+\[
+ |m_{ij}|\le
+ \frac{|\int f\eta_i\eta'_j|+|c'_j|\int\eta'_j}{\int\eta'_j}
+ \le C2^{k+1}.
+\]
+The sum in $A_i$ is bounded by $C2^k$ since $\sum_j\eta'_j\le1$.
+Every contributing enlarged cube lies in $16Q_i$. Indeed the
+maximum distance in each coordinate from $c_{Q_i}$ is at most
+$9d_i/16+9d'_j/8\le (69/16)d_i<8d_i$, measuring first to a point
+in the intersection and then across the entire second cube. Therefore $A_i$ divided by
+$C2^k|16Q_i|$ is an atom whenever it is nonzero.
+
+Finally the cost summed over all $k,i$ is at most
+\[
+ C\sum_k 2^k|\Omega_k|
+   =C\int\sum_{2^k<Gf(x)}2^k\,dx
+   \le 2C\|Gf\|_1 .
+\]
+This gives absolute convergence in $L^1$. The sums over
+$-M\le k\le M$ telescope to $g_{M+1}-g_{-M}$, whose local
+$L^1$ limit is $f$. Hence the global sum is $f$. The use of
+smooth cutoffs is exactly what allowed two overlapping generations
+to exchange mass without increasing the bound on an atom.
+\HBlead{Area versus a vertical line.}
+For a harmonic function $u$ put
+\[
+ \begin{aligned}
+ S_{a,h}u(x)^2&=\iint_{\Gamma_a(x),\,0<t<h}
+         |\nabla_{z,t}u(z,t)|^2 t^{1-n}\,dz\,dt,\\
+ g(u)(x)^2&=\int_0^\infty|\nabla_{x,t}u(x,t)|^2t\,dt .
+ \end{aligned}
+\]
+In the plane the Jacobian of the analytic map with real part $u$
+is $|\nabla u|^2$, explaining the name area integral, with
+multiplicity. In any dimension Tonelli gives
+\[
+ \int S_{a,\infty}u(x)^2\,dx=|B(0,1)|a^n\int g(u)(x)^2\,dx,
+\]
+since the horizontal section of possible vertices has volume
+$|B(0,1)|(at)^n$. More explicitly, at fixed $(y,t)$ integrate
+over the vertices $x$ first:
+\[
+ \int_{\HBR^n}\HBone_{\{|y-x|<at\}}\,t^{1-n}\,dx
+ =t^{1-n}|B(0,1)|a^nt^n=|B(0,1)|a^nt.
+\]
+The remaining power of $t$ is precisely the vertical square function
+weight.
+
+The Hardy space characterizations by area and vertical square
+functions use the full cone $h\uparrow\infty$ and a normalization
+excluding constants. For Poisson extensions of $L^1$ data, membership
+in $H^1$ is equivalent to either square function being integrable.
+Here $u(\cdot,t)\to0$ uniformly as $t\to\infty$ by the bound
+$Ct^{-n}\|f\|_1$.
+
+For the general normalized harmonic theory we refer to the results
+of Calderón and of Fefferman and Stein cited on p.~128.
+Exercise~\ref{fa:ex:6.13} shows why normalization also matters when
+one measures square integrals in boxes.
+
+For a numerical check take $u(\cdot,t)=P_t*f$ with $f\in L^2$.
+The horizontal gradient contributes $4\pi^2|\xi|^2$ after squaring
+the multipliers and summing. The vertical derivative contributes
+the same amount. Plancherel and Tonelli therefore give
+\[
+ \begin{aligned}
+ \|g(u)\|_2^2
+ &=\int|\widehat f(\xi)|^2
+    \int_0^\infty 8\pi^2|\xi|^2 e^{-4\pi t|\xi|}t\,dt\,d\xi\\
+ &=\tfrac12\|f\|_2^2\int_0^\infty s e^{-s}\,ds
+   =\tfrac12\|f\|_2^2 .
+ \end{aligned}
+\]
+We used $s=4\pi t|\xi|$ for $\xi\ne0$, ignoring a single null
+point. The calculation illustrates the role of the factor $t$.
+\subsection{Duality}
+
+\begin{theorem}[Fefferman's duality]\label{th:c6-duality}
+The continuous dual of $\HBat(\HBR^n)$ identifies with $\HBb$.
+With the first variable linear, $b$ represents on finite atomic sums
+the functional $L_b(f)=\int f\,\overline b$. Its operator norm is
+comparable to $\|b\|_*$, and $b$ is unique modulo constants.
+\end{theorem}
+
+The textbook quotes this result. We give the atomic argument, taking
+care with the norm on finite sums. A finite sum can have a cheaper
+infinite representation, so its displayed cost alone does not give
+continuity for the norm we use.
+
+\begin{proof}
+\HBlead{From oscillation to a functional.}
+For bounded $b$ integrate the $L^1$ series term by term:
+\[
+ \left|\int f\,\overline b\right|
+ \le\sum_j |\lambda_j|\left|\int a_j\,\overline b\right|
+ \le\|b\|_*\sum_j|\lambda_j|.
+\]
+Take the infimum. For arbitrary $b\in\HBb$ truncate
+\emph{radially}, setting $b_m=P_m(b)$, where
+$P_m(re^{i\theta})=\min(r,m)e^{i\theta}$ for $r\ge0$.
+To see why the Lipschitz constant is one, compute
+\[
+ |re^{i\theta}-se^{i\phi}|^2
+   =(r-s)^2+2rs[1-\cos(\theta-\phi)].
+\]
+Replacing both radii by their minima with $m$ preserves the
+angles and increases neither $|r-s|$ nor $rs$. Thus
+\[
+ \|b_m\|_*\le 2\|b\|_*,\qquad
+ \left|\int f\,\overline{b_m}\right|\le2\|b\|_*\|f\|_{\HBat}.
+\]
+Only now restrict $f$ to a finite atomic sum. Such $f$ is bounded
+and compactly supported. Then $|f||b_m|\le |f||b|\in L^1$ and
+dominated convergence gives the same bound for $b$. The order
+prevents a difficulty: the atomic norm of a finite sum may involve
+an infimum over \emph{infinite} representations.
+
+For an arbitrary $f$ let $s_j$ be finite sums tending to $f$ in
+$\HBat$. The estimate on $s_j-s_k$ shows that the following limit
+exists and is independent of the approximation:
+\[
+ L_b(f)=\lim_{j\to\infty}\int s_j\,\overline b,\qquad
+ |L_b(f)|\le2\|b\|_*\|f\|_{\HBat}.
+\]
+Absolute integrability of the product $f b$ is not required.
+
+
+\HBlead{A local Hilbert space estimate.}
+For $v\in L^2(Q)$ of integral zero, extend by zero. We claim
+\begin{equation}\label{eq:c6-l2atom}
+ \|v\|_{\HBat}\le C_n |Q|^{1/2}\|v\|_2 .
+\end{equation}
+If $v\ne0$, put $s=|Q|^{-1/2}\|v\|_2$ and stop on maximal subcubes
+of $Q$ with average of $|v|$ above $2^j s$ for $j\ge0$.
+Call their union $U_j$, and let $g_j$ equal $v$ off $U_j$ and
+its average on each stopped cube. The initial average is at most
+$s$, so $\|g_j\|_\infty\le2^n2^j s$. Jensen on each stopped cube
+gives $|U_j|\le(2^j s)^{-2}\|v\|_2^2=2^{-2j}|Q|$.
+In particular $\|v-g_j\|_1\le2\int_{U_j}|v|\to0$. Write
+\[
+ v=g_0+\sum_{j\ge0}(g_{j+1}-g_j).
+\]
+The first term has integral zero and costs at most $2^n s|Q|$.
+Each difference vanishes off $U_j$. On each stopped cube $R$ at
+level $j$, both approximants have integral $\int_R v$ by nesting.
+The restriction of the difference to $R$ is a multiple of an atom
+of cost at most $C_n 2^j s|R|$. The total cost is bounded by
+$C_n s(|Q|+\sum_j 2^j |U_j|)\le C'_n s|Q|$. This proves
+\eqref{eq:c6-l2atom} without using the duality under proof.
+
+\HBlead{Represent a functional on cubes.}
+Let $L$ be continuous on $\HBat$. By \eqref{eq:c6-l2atom} its
+restriction to the closed subspace $L^2_0(Q)$ of zero-mean functions
+is bounded by $C_n\|L\||Q|^{1/2}$ in Hilbert norm. Hilbert space
+representation gives $b^{(Q)}\in L^2_0(Q)$ of at most this norm
+with $L(v)=\int_Q v\,\overline{b^{(Q)}}$.
+
+Here is a short derivation of the representation for use again in
+Chapter~\ref{ch:t1-theorem}. For a nonzero bounded linear functional
+on a Hilbert space, take the infimum $d$ of $\|w\|$ subject to
+$L(w)=1$. It is positive since $1\le\|L\|\|w\|$. If $w_j$ is a
+minimizing sequence, every midpoint is still admissible, so
+\[
+ \|w_j-w_k\|^2
+ \le 2\|w_j\|^2+2\|w_k\|^2-4d^2\longrightarrow0
+\]
+by the parallelogram law. Completeness and continuity give a
+minimizer $w$. For $z\in\ker L$, expanding $\|w+tz\|^2\ge d^2$
+for both real and imaginary $t$ gives $\langle z,w\rangle=0$.
+Now $v-L(v)w\in\ker L$ shows
+$L(v)=\langle v,w/d^2\rangle$. Cauchy--Schwarz and the unit test
+$w/d$ give equality of the representing vector norm and the
+functional norm. The zero functional is represented by zero.
+
+For $Q\subset R$ the
+difference $b^{(Q)}-b^{(R)}$ on $Q$ is orthogonal to $L^2_0(Q)$
+and is therefore constant. Adjust along increasing cubes exhausting
+space. This gives $b\in L^2_{\rm loc}$ with $b-b_Q=b^{(Q)}$ on
+every cube by comparison with an enclosing member. Consequently
+\[
+ \omega_Q(b)\le |Q|^{-1/2}\|b^{(Q)}\|_2\le C_n\|L\|.
+\]
+Every finite atomic sum belongs to $L^2_0(Q)$ on a sufficiently
+large cube. Equality $L=L_b$ there passes by density to the whole
+space. The same orthogonality argument shows uniqueness, since
+every BMO function is locally square integrable by
+Corollary~\ref{cor:c6-moments}.
+\end{proof}
+
+For a standard kernel and bounded $f$, let $f_m=f\HBone_{B(0,m)}$.
+For every atom $a$ on $Q$ the $L^2$ adjoint identity gives
+\[
+ \int T^*a\,\overline{f_m}=\int a\,\overline{Tf_m}
+             =\int_Q a\,\overline{F_Q^{(m)}}.
+\]
+On the left use $T^*a\in L^1$ and $|f_m|\le\|f\|_\infty$.
+On the right use $\|a\|_\infty\le |Q|^{-1}$ and local $L^1$
+convergence in \eqref{eq:c6-patch}. The limit says precisely
+$\int T^*a\,\overline f=L_{Tf}(a)$. This is the promised dual link.
+
+For $p<1$ the corresponding
+duals involve homogeneous Lipschitz spaces of order $n(1/p-1)$,
+with higher differences and polynomial ambiguity at high orders.
+See Duren, Romberg and Shields for the circle and Walsh for
+$\HBR^n$ (textbook p.~129).
+
+
+
+\HBlead{Can the duality bracket always be written as an integral?}
+Let $I_j=[e^{j^2},e^{j^2}+1]$ for $j\ge1$, and put $a_j=1$
+on its left half, $-1$ on its right half and zero elsewhere.
+These are atoms on disjoint intervals. Take
+$f=\sum_{j\ge1}j^{-2}a_j$ and $b(x)=\log|x|$. On $I_j$ one has
+$j^2\le b\le j^2+e^{-j^2}$, by $\log(1+t)\le t$. Hence
+\[
+ \int |fb|\ge\sum_{j\ge1}j^{-2}j^2=\infty,\qquad
+ \left|\int a_j b\right|
+  =\left|\int a_j(b-j^2)\right|\le e^{-j^2}.
+\]
+Both signs of $fb$ have infinite integral. Nevertheless the duality
+bracket is the absolutely convergent series
+$\sum_j j^{-2}\int a_j b$. The continuity proof above ensures this
+answer is independent of the chosen atomic expansion.
+\subsection{When the maximal function is finite}
+
+\HARemark{Track a shell inside a large ball}
+For $b(x)=\log|x|$ and fixed $x$, take $R>4\max(1,|x|)$.
+For $R/4<|y|<R/2$,
+\[
+ |y-x|<R/2+R/4<R,\qquad |b(y)|\ge\log(R/4).
+\]
+The exact fraction of the ball occupied by this shell gives
+\[
+ \frac1{|B(x,R)|}\int_{B(x,R)} |b(y)|\,dy
+ \ge \underbrace{\frac{(R/2)^n-(R/4)^n}{R^n}}_{2^{-n}-4^{-n}}
+       \log(R/4)\longrightarrow\infty.
+\]
+Thus $Mb$ can be infinite everywhere. The absolute values in $M$
+also require a representative of the class modulo constants.
+For example $M0=0$ and $M1=1$ although $0$ and $1$ represent
+the same BMO class.
+
+
+Here is the finite alternative of Bennett, DeVore and Sharpley.
+Suppose $Mb(x_0)<\infty$ somewhere. Then $Mb$ is finite a.e. and
+$\|Mb\|_*\le C_n\|b\|_*$. To see finiteness on a bounded cube $Q$,
+choose $L$ larger than $\sup_{x\in Q}|x-x_0|$. For $r>L$ we have
+$B(x,r)\subset B(x_0,2r)$, so the large averages are bounded by
+$2^n Mb(x_0)$. For smaller radii use the weak $(1,1)$ estimate on
+$|b|\HBone_{B(x_0,2L)}$. An exhaustion gives finiteness a.e.
+
+Write $u=|b|$, $d=\operatorname{diam}Q$ and $A_ru(x)$ for the
+centered ball average. For $x,y\in Q$ and $r\ge d$, the cube
+$P$ centered at $x$ of side $4r$ contains both balls up to boundaries.
+Then
+\[
+ \begin{aligned}
+ |A_ru(x)-A_ru(y)|
+ &\le |A_ru(x)-u_P|+|A_ru(y)-u_P|\\
+ &\le\frac{2|P|}{|B(x,r)|}\omega_P(u)
+   \le C_n\|u\|_* .
+ \end{aligned}
+\]
+Take the supremum in $A_ru(x)\le A_ru(y)+C_n\|u\|_*$ and interchange
+$x,y$. Thus $V(x)=\sup_{r\ge d} A_ru(x)$ is finite throughout $Q$
+by comparison with one finite value, and
+$|V(x)-V(y)|\le C_n\|u\|_*$.
+
+A fixed concentric cube $S$ of side $4d$ contains all smaller
+balls and $B(x,d)$. Set $h=(u-u_S)\HBone_S$. For $r<d$ we have
+\[
+ \begin{aligned}
+ A_ru(x)&\le u_S+Mh(x),\\
+ u_S&\le A_du(x)+\frac{|S|}{|B(x,d)|}\omega_S(u)
+           \le V(x)+C_n\|u\|_*,\\
+ 0\le Mb(x)-V(x)&\le Mh(x)+C_n\|u\|_* .
+ \end{aligned}
+\]
+Average on $Q$, using Theorem~\ref{th:c2-hl-maximal} and
+Corollary~\ref{cor:c6-moments}:
+\[
+ \HBavg{Mh}Q
+ \le |Q|^{-1/2}\|Mh\|_2
+ \le C_n |Q|^{-1/2}\|h\|_2
+ \le C'_n(|S|/|Q|)^{1/2}\|u\|_* .
+\]
+The ratio is dimensional. Compare $Mb$ with $V(y)$ at one fixed
+$y\in Q$ and use $\|u\|_*\le2\|b\|_*$ to finish
+Exercise~\ref{fa:ex:6.8}.
+
+
+\subsection{Interpolation at the lower endpoint}
+
+\begin{theorem}[Hardy space interpolation]\label{th:c6-hinterp}
+Suppose $1<p_1<\infty$. Let $T$ be sublinear on $\HBat+L^{p_1}$,
+bounded from $\HBat$ to $L^1$ with constant $A$, and of weak
+type $(p_1,p_1)$ with constant $B$. Then $T$ is bounded on $L^p$
+for $1<p<p_1$, with constant depending only on $n,p,p_1,A,B$.
+\end{theorem}
+\begin{proof}
+A cut at $|f|=\lambda$ would not preserve cancellation. Instead,
+for $f\in L^p$ and $s>0$, let $U_s=\{M_d f>s\}$, and form $g_s$
+by replacing $f$ by its average on every maximal cube of $U_s$.
+The same ancestor estimate as in Lemma~\ref{lem:c6-good} justifies
+the choice. By differentiation and the parent bound
+\[
+ |g_s|\le2^n s,\qquad
+ \|g_s\|_{p_1}^{p_1}\le
+ \int_{\{|f|\le s\}}|f|^{p_1}+(2^n s)^{p_1}|U_s|.
+\]
+The right side is finite by $p<p_1$ and $M_d f\in L^p$.
+On every maximal cube of $U_s$, $g_{2s}-g_s$ has integral zero,
+since finer replacements preserve the integral. It vanishes
+elsewhere and is bounded by $C_n s$. Thus its atomic norm is at
+most $C_n s|U_s|$.
+
+Sum these differences at $s=2^j\lambda$ for $j\ge0$. Their costs
+sum to a finite number because
+$|U_s|\le s^{-p}\|M_d f\|_p^p$ and $p>1$.
+The sum converges in $L^1$. Also $g_{2^j\lambda}\to f$ a.e. since
+$M_d f<\infty$ a.e., identifying the sum with $f-g_\lambda$.
+Consequently this is a splitting in the stated domain and
+\[
+ \|f-g_\lambda\|_{\HBat}
+ \le C_n\sum_{j\ge0}2^j\lambda |U_{2^j\lambda}|.
+\]
+Sublinearity and the endpoint bounds now give
+\[
+ \begin{aligned}
+ |\{|Tf|>2\lambda\}|
+ &\le C_n A\sum_{j\ge0}2^j |U_{2^j\lambda}|\\
+ &\quad+B^{p_1}\lambda^{-p_1}\int_{|f|\le\lambda}|f|^{p_1}
+       +(2^n B)^{p_1}|U_\lambda|.
+ \end{aligned}
+\]
+Multiply by $p\lambda^{p-1}$ and integrate. The $j$th term of the
+sum contributes $2^{j(1-p)}\|M_d f\|_p^p$ before constants.
+For the middle term Tonelli at points with $|f|>0$ gives the
+inner integral $p\int_{|f|}^\infty t^{p-p_1-1}dt
+=p|f|^{p-p_1}/(p_1-p)$. Its product with $|f|^{p_1}$ is integrable.
+The final contribution is a multiple of $\|M_d f\|_p^p$ and the
+left side integrates to $2^{-p}\|Tf\|_p^p$.
+The bound $M_d f\le C_n Mf$ and Theorem~\ref{th:c2-hl-maximal}
+finish the proof.
+\end{proof}
+
+\subsection{Critical fractional integrals and Sobolev functions}
+
+In Theorem~\ref{th:c4-hls} the scaling relation
+$1/q=1/p-\alpha/n$ suggests $q=\infty$ at $p=n/\alpha$.
+The example $f(y)=\HBone_{\{|y|>e\}}|y|^{-\alpha}/\log|y|$
+belongs to this critical $L^p$ since $p>1$ and
+$\int_e^\infty dr/(r\log^p r)<\infty$. But at every fixed $x$
+the tail of the potential dominates a positive multiple of
+$\int_{2|x|+e}^\infty dr/(r\log r)=\infty$.
+
+\begin{theorem}[Adams, critical bound]\label{th:c6-critical}
+Let $0<\alpha<n$ and $p=n/\alpha$. For $f\in L^p(\HBR^n)$ the
+potential $I_\alpha f$, defined modulo constants, belongs to
+$\HBb$ and $\|I_\alpha f\|_*\le C_{n,\alpha}\|f\|_p$.
+\end{theorem}
+
+Write $k(z)=c_{n,\alpha}|z|^{\alpha-n}$ as in
+\eqref{eq:c4-potential}. We use the representative
+\begin{equation}\label{eq:c6-renorm}
+ U(x)=\int_{\HBR^n}
+  \big(k(x-y)-\HBone_{\{|y|>1\}}k(-y)\big)f(y)\,dy .
+\end{equation}
+For $|x|\le R$ with $R\ge1$ the part $|y|\le 2R$ is locally
+integrable in $x$ by Fubini since $k$ is locally integrable and $f$
+is integrable on bounded sets. Beyond $2R$ the absolute difference
+is at most $C R|y|^{\alpha-n-1}$ by differentiation of $k$.
+This belongs to $L^{p'}$ there because $(n+1-\alpha)p'>n$.
+Thus \eqref{eq:c6-renorm} exists a.e. and defines a locally integrable
+function. Changing the cutoff radius changes a constant.
+
+\begin{theorem}[Comparison with fractional averages]\label{th:c6-adams}
+Suppose $0<\alpha<n$, $f\in L^1_{\rm loc}$ and
+$\int_{|y|>1}|y|^{\alpha-n-1}|f(y)|\,dy<\infty$.
+For $U$ in \eqref{eq:c6-renorm},
+\[
+ M^\#U(x)\le C_{n,\alpha}M_\alpha f(x).
+\]
+If $f\ge0$ and $M_\alpha f$ is finite somewhere, the reverse bound $M_\alpha f(x)\le C_{n,\alpha}M^\#U(x)$
+also holds. Here $M_\alpha$ uses absolute values as in
+\S\ref{sec:singular-integrals-i-notes}.
+\end{theorem}
+
+\begin{proof}
+\HBlead{Upper bound.}
+Fix $x\in Q$ and put $r=\operatorname{diam}Q$. For the contribution
+to $U(z)$ of $y\in B(x,2r)$, drop the subtracted constant. Since
+$\int_Q k(z-y)\,dz\le C r^\alpha$ there, its average absolute
+value is at most $C r^{\alpha-n}\int_{B(x,2r)}|f|\le C M_\alpha f(x)$.
+For the exterior part compare with its value at $x$, retaining
+the subtraction at infinity in both values. The annulus
+$2^j r\le|y-x|<2^{j+1}r$, $j\ge1$, contributes at most
+\[
+ C r(2^j r)^{\alpha-n-1}\int_{B(x,2^{j+1}r)}|f(y)|\,dy
+ \le C 2^{-j}M_\alpha f(x)
+\]
+by the mean value theorem. Sum and use
+Proposition~\ref{prop:c6-constant}.
+
+\HBlead{A test that recovers a positive mass.}
+Choose a real smooth compactly supported $\eta\ge0$ equal to one on
+the unit ball. We need a bounded integrable function $\psi$ with
+\begin{equation}\label{eq:c6-inverse}
+ \int\psi=0,\qquad |\psi(z)|\le C(1+|z|)^{-n-\alpha},
+ \qquad k*\psi=\eta .
+\end{equation}
+Set $\widehat\psi(\xi)=|\xi|^\alpha\widehat\eta(\xi)$. Here are
+details at the origin where this multiplier may fail to be smooth.
+Choose a smooth radial cutoff $\chi$, one on the unit ball and zero
+outside twice that ball. The part with $1-\chi$ is Schwartz.
+Write $\chi(\xi)=\sum_{j\le0}\rho(2^{-j}\xi)$ for $\xi\ne0$,
+where $\rho(\xi)=\chi(\xi)-\chi(2\xi)$. At scale $2^j$ the rescaled
+symbol after removing $2^{j\alpha}$ is
+$\rho(\zeta)|\zeta|^\alpha\widehat\eta(2^j\zeta)$,
+supported in a fixed annulus with all derivatives uniformly bounded.
+Integration by parts in a coordinate of largest modulus gives for
+the inverse transform the bound
+\[
+ C_N 2^{j(n+\alpha)}(1+2^j|z|)^{-N}.
+\]
+Substituting $v=2^jz$ gives an $L^1$ bound $C 2^{j\alpha}$ per
+piece for $N>n+\alpha$. These bounds sum for $j\le0$. All pieces
+have Fourier transform zero at zero, so $\int\psi=0$.
+
+To check decay for $|z|>1$, choose $J_0$ with
+$2^{J_0}|z|\le1<2^{J_0+1}|z|$ and write $a=n+\alpha$. Then
+\[
+ \begin{aligned}
+ \sum_{j\le J_0}2^{ja}
+   &=\frac{2^{J_0a}}{1-2^{-a}}\le C |z|^{-a},\\
+ |z|^{-N}\sum_{J_0<j\le0}2^{j(a-N)}
+   &\le |z|^{-N}\frac{2^{(J_0+1)(a-N)}}{1-2^{a-N}}
+     \le C |z|^{-a}.
+ \end{aligned}
+\]
+The last inequality uses the \emph{negative} exponent $a-N$.
+For $|z|\le1$ sum the first bound through $j=0$.
+
+Keep only $j\ge-J$ in this series along with the high part,
+obtaining $\psi_J\in\mathcal S$. Telescoping and
+\eqref{eq:c4-potential} give
+\[
+ \widehat{k*\psi_J}=(1-\chi(2^{J+1}\xi))\widehat\eta(\xi),\qquad
+ \|\chi(2^{J+1}\cdot)\widehat\eta\|_1
+ \le 2^{-(J+1)n}\|\chi\|_1\|\widehat\eta\|_\infty .
+\]
+The inverse transforms converge uniformly to $\eta$. In physical
+space the estimate $|\psi_J(u)|\le C(1+|u|)^{-n-\alpha}$ is uniform
+in $J$. Its product with $|k(z-u)|$ is locally integrable near $z$
+and integrable at infinity. Dominated convergence at each $z$ now
+identifies the limit with $k*\psi$, proving \eqref{eq:c6-inverse}.
+
+
+Set $\psi_{x,r}(z)=r^{-n}\psi((z-x)/r)$. For $f\ge0$ let
+$f_m=f\HBone_{B(0,m)}$ and $U_m$ be its renormalized potential.
+By scaling, Fubini and cancellation,
+\[
+ r^{\alpha-n}\int_{B(x,r)} f_m
+ \le r^{\alpha-n}\int \eta((y-x)/r)f_m(y)\,dy
+ =\int U_m(z)\psi_{x,r}(z)\,dz .
+\]
+Fubini is valid for the cutoffs since $k*|\psi_{x,r}|$ is bounded
+for fixed $r$ by boundedness near the singularity and integrability
+at infinity. To justify passage to the limit even for a slowly
+decaying $f$, suppose first that $M^\# U(x)<\infty$. For a cube
+$P$ centered at $x$ of side $2r$, telescoping as in
+\eqref{eq:c6-drift} gives
+\[
+ \HBavg{|U-U_P|}{2^jP}
+ \le (1+2^n j)M^\# U(x).
+\]
+Consequently the integral of $|U-U_P||\psi_{x,r}|$ is at most
+$C\sum_{j\ge0}(1+j)2^{-j\alpha}M^\# U(x)$ by shells.
+
+
+On each fixed cube $U_m\to U$ in $L^1$ by the integrable tail
+difference. Here we also need a bound uniform in $m$ on expanding
+cubes. Take $x_0$ with $M_\alpha f(x_0)<\infty$ and choose $j_0$
+so $x_0\in 2^{j_0}P$. For $j\ge j_0$ write $P_j=2^jP$.
+By the upper bound and local convergence, respectively,
+\[
+ \omega_{P_j}(U_m)\le C M_\alpha f(x_0),\qquad
+ \sup_m |(U_m)_{P_{j_0}}|<\infty.
+\]
+Apply \eqref{eq:c6-drift} to the intervening pairs:
+\[
+ \HBavg{|U_m|}{P_j}
+ \le \omega_{P_j}(U_m)+|(U_m)_{P_{j_0}}|
+    +2^n\sum_{l=j_0+1}^{j}\omega_{P_l}(U_m)
+ \le C_{x,r,f}(1+j).
+\]
+On $P_{j+1}\setminus P_j$ the test contributes
+$C r^{-n} 2^{-j(n+\alpha)}$. Multiplication by the volume cancels
+$2^{-jn}r^{-n}$, leaving
+\[
+ \sup_m\int_{P_J^c}|U_m\psi_{x,r}|
+ \le C_{x,r,f}\sum_{j\ge J}(1+j)2^{-j\alpha}
+ \longrightarrow0 .
+\]
+Fix $J$ for this error, then pass to the limit in $m$ inside $P_J$.
+The same tail bound holds for $U$ by taking local limits on each
+shell. Subtract $U_P$ by cancellation and use the preceding bound for
+$U-U_P$. Taking the supremum over $r$ proves the reverse estimate
+up to the fixed ball-volume factor. At points with $M^\#U=\infty$
+the estimate is automatic.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c6-critical}]
+Hölder gives
+$|B|^{\alpha/n-1}\int_B |f|\le |B|^{\alpha/n-1+1/p'}\|f\|_p
+=\|f\|_p$. The tail hypothesis was checked after
+\eqref{eq:c6-renorm}. The upper bound of
+Theorem~\ref{th:c6-adams} therefore controls $\|U\|_*$.
+\end{proof}
+
+The comparison on p.~130 requires care about the sign. Take
+$f_N(y)=e^{2\pi iNy_1}\HBone_{B(0,1)}(y)$.
+The unit ball gives a fixed positive lower bound on $M_\alpha f_N(0)$.
+To see what cancellation does, set $h_x(y)=k(x-y)\HBone_{B(0,1)}(y)$.
+Then
+\[
+ I_\alpha f_N(x)=\widehat h_x(-Ne_1),\qquad
+ \sup_{|x|\ge R}\|h_x\|_1\le C R^{\alpha-n}\quad(R>2).
+\]
+For fixed $R$, $\{h_x:|x|\le R\}$ is compact in $L^1$ by local
+translation continuity of $k$. Choose a finite $\varepsilon$-net
+$h^{(1)},\ldots,h^{(M)}$. The triangle inequality gives
+\[
+ \sup_{|x|\le R}|\widehat h_x(-Ne_1)|
+ \le\varepsilon+\max_{l\le M}|\widehat h^{(l)}(-Ne_1)|.
+\]
+Riemann--Lebesgue sends every term in the finite maximum to zero.
+Choose $R$ large, then the net, then $N$. This proves
+$\|I_\alpha f_N\|_\infty\to0$, hence uniform decay of its sharp
+function as well.
+
+For real data take $g_N=\operatorname{Re} f_N$. On the unit ball
+$|g_N|\ge\cos^2(2\pi Ny_1)$. Its integral there is at least
+
+\[
+ \tfrac12|B(0,1)|+\tfrac12\int_{B(0,1)}\cos(4\pi Ny_1)\,dy
+ \longrightarrow \tfrac12|B(0,1)|.
+\]
+Thus $M_\alpha g_N(0)$ is bounded below while
+$|I_\alpha g_N|\le|I_\alpha f_N|$. In fact the same lower bound
+up to a fixed factor holds throughout the unit ball by using balls
+of radius two. This rules out even an a.e. estimate for signed
+inputs. At infinity one must also specify the
+potential or its normalization. The version above uses the mass
+growth condition to justify testing after truncation.
+
+\HBlead{The other endpoint.}
+For $q=n/(n-\alpha)$, $I_\alpha$ maps $\HBat$ into strong $L^q$.
+Let $a$ be an atom on $Q$, $l=\ell(Q)$, $d=2\sqrt n\,l$ and
+$\rho=|x-c_Q|$. Near $Q$ use the size bound for $a$ and integrate
+the kernel. Far away subtract $k(x-c_Q)$:
+\[
+ \begin{aligned}
+ \rho\le d:\quad |I_\alpha a(x)|
+   &\le C l^{-n}\int_0^{2d}s^{\alpha-1}ds\le C l^{\alpha-n},\\
+ \rho>d:\quad |I_\alpha a(x)|
+   &\le C l\,\rho^{\alpha-n-1}\int_Q |a|\le C l\,\rho^{\alpha-n-1}.
+ \end{aligned}
+\]
+Since $q(n-\alpha)=n$, both powers of $l$ cancel separately:
+\[
+ \begin{aligned}
+ \int_{\rho\le d}|I_\alpha a|^q&\le C d^n l^{-n}\le C_n',\\
+ \int_{\rho>d}|I_\alpha a|^q&\le C l^q\int_d^\infty
+           s^{-1-q}\,ds=\frac Cq(l/d)^q .
+ \end{aligned}
+\]
+The estimate for partial atomic sums follows by the triangle
+inequality. The weak $(1,q)$ bound in Theorem~\ref{th:c4-hls}
+identifies the $L^q$ limit by convergence in measure as in
+Corollary~\ref{cor:c6-h1}. Use symmetry of $k$ and
+Theorem~\ref{th:c6-duality} for the dual construction
+in Exercise~\ref{fa:ex:6.9}.
+
+
+\HBlead{Integer derivatives.}
+For the inhomogeneous Sobolev spaces of Theorem~\ref{th:c4-sobolev},
+$W^{k,n/k}\subset\HBb$ for integral $1\le k\le n$.
+Here is a direct check of the borderline convention on p.~130.
+For smooth $v$ on $Q$, average $|v(x)-v(y)|$ over $Q\times Q$
+and change one coordinate at a time. In coordinate $j$ bound the
+difference by the integral of $|\partial_j v|$ over the full side
+interval with all other coordinates fixed. Averaging those remaining
+coordinates gives
+\[
+ \omega_Q(v)\le \ell(Q)\sum_{j=1}^n\HBavg{|\partial_j v|}Q
+ \le \sum_{j=1}^n\|\partial_j v\|_{L^n(Q)}.
+\]
+Approximation in $W^{1,n}$ passes this inequality to the limit.
+For $k>1$ apply the subcritical part of Theorem~\ref{th:c4-sobolev}
+to each first derivative in $W^{k-1,n/k}$. Its target exponent is
+$n$ because $k/n-(k-1)/n=1/n$.
+
+\begin{theorem}[An exponential bound at the critical index]\label{th:c6-trudinger}
+For $0<\alpha<n$, $p=n/\alpha$, $p'=p/(p-1)$, and a cube $Q$,
+extend $0\ne f\in L^p(Q)$ by zero. There are constants depending
+only on $n,\alpha$ such that
+\[
+ \frac1{|Q|}\int_Q
+ \exp\!\left(\left|\frac{I_\alpha f(x)}{C_1\|f\|_{L^p(Q)}}\right|^{p'}\right)
+ \,dx\le C_2 .
+\]
+\end{theorem}
+\begin{proof}
+Take $s\ge p$ and set $1/r=1/p'+1/s$, so $1\le r<p'$.
+On $Q$ truncate $k$ to the ball of radius $d=\sqrt n\,\ell(Q)$.
+Integration in polar coordinates and Young's inequality
+(Corollary~\ref{cor:c1-young}) give
+\[
+ \begin{aligned}
+ \|I_\alpha f\|_{L^s(Q)}
+ &\le\|f\|_p\|k\HBone_{B(0,d)}\|_r\\
+ &\le C\|f\|_p\big(n-r(n-\alpha)\big)^{-1/r}
+                   d^{n/r-(n-\alpha)}
+ \le C'\|f\|_p s^{1/p'} |Q|^{1/s}.
+ \end{aligned}
+\]
+Indeed $n-r(n-\alpha)=nr/s$, the power of $d$ is $n/s$, and
+$s^{1/r}=s^{1/p'}s^{1/s}$ with the last factor bounded.
+For $1\le s<p$ the normalized $s$-moment follows from the estimate
+at $p$ by Hölder. Expand the exponential using monotone convergence,
+and take $s=jp'$ for $j\ge1$. The $j$th term after averaging is
+at most
+\[
+ (C'/C_1)^{jp'}(jp')^j/j!
+ \le \big(e p'(C'/C_1)^{p'}\big)^j ,
+\]
+using $j!\ge(j/e)^j$ by integration of $\log t$.
+Enlarge $C_1$ until this geometric ratio is at most $1/2$.
+\end{proof}
+
+\HARemark{Why the exponent is two for a planar potential}
+Take $n=2$, $\alpha=1$, hence $p=p'=2$. The case $s=4$ in Young's
+inequality requires $r=4/3$. For the unnormalized kernel,
+\[
+ \left\|\frac{\HBone_{\{|x|<d\}}}{|x|}\right\|_{4/3}^{4/3}
+   =2\pi\int_0^d \rho^{-1/3}\,d\rho=3\pi d^{2/3}.
+\]
+Raising to $3/4$ yields $C d^{1/2}=C'|Q|^{1/4}$, exactly the
+volume power that cancels on taking a normalized fourth moment.
+For $s=2j$ the same bookkeeping reads
+\[
+ r=\frac{2j}{j+1},\qquad 2-r=\frac2{j+1},\qquad
+ \frac{2}{r}-1=\frac1j.
+\]
+The kernel norm therefore grows at most as $C\sqrt j\,d^{1/j}$
+since $(j+1)^{1/(2j)}$ stays bounded. Let $X=|I_1 f|/\|f\|_2$.
+After taking the $2j$th power and averaging, $\HBavg{X^{2j}}Q\le
+(C^2 j)^j$. Division by $j!$ in the exponential series removes the
+power of $j$. This is the extra gain over using only BMO moments.
+
+This is the nonsharp form of the Trudinger--Strichartz estimate
+discussed on p.~130. The power $p'>1$ in the exponential comes
+from the growth $s^{1/p'}$ of the moments. John--Nirenberg alone
+provides exponential integrability with power one after subtracting
+the mean. The sharp-constant questions lead to work of Moser and Adams.
+
+\HBlead{Why the power cannot be increased.}
+Fix $Q=(-1,1)^n$, write $\sigma=|\mathbb S^{n-1}|$, and for
+$L>1$ concentrate the data on an annulus,
+\[
+ f_L(y)=(\sigma L)^{-1/p}|y|^{-\alpha}
+              \HBone_{\{e^{-L}<|y|<1\}} .
+\]
+Because $\alpha p=n$, the $p$th power of its norm is
+$L^{-1}\int_{e^{-L}}^1 dr/r=1$. When $|x|<e^{-L}/2$ and $y$
+is in the annulus, $|x-y|\le3|y|/2$. The exponent $\alpha-n$
+is negative, hence
+\[
+ I_\alpha f_L(x)\ge
+ cL^{-1/p}\int_{e^{-L}}^1 r^{\alpha-n}r^{-\alpha}r^{n-1}\,dr
+ =cL^{1/p'}.
+\]
+For any fixed $a>0$ and $\beta>p'$ this small ball contributes
+at least $c_n\exp(-nL+a c^\beta L^{\beta/p'})$ to the integral
+of $\exp(a|I_\alpha f_L|^\beta)$ over $Q$. It tends to infinity.
+This calculation settles the power, while leaving open the best
+value of the coefficient when $\beta=p'$.
+\subsection{Vanishing mean oscillation}
+
+For $b\in\HBb$ consider uniform smallness of $\omega_Q(b)$ as the
+side of $Q$ tends to zero. This is a local regularity condition
+associated with Sarason's VMO. On all of $\HBR^n$ conventions differ.
+For compactness questions we use
+$\mathrm{CMO}=\overline{C_c^\infty}^{\,\HBb}
+=\overline{C_0}^{\,\HBb}$, where $C_0$ means continuous and vanishing
+at infinity. The closures agree by uniform approximation with cutoffs
+and mollifiers and $\|v\|_*\le2\|v\|_\infty$. In the global vanishing
+criterion one requires all three limits
+\[
+ \begin{aligned}
+ &\sup_{\ell(Q)\le s}\omega_Q(b)\to0\quad(s\downarrow0),\\
+ &\sup_{\ell(Q)\ge s}\omega_Q(b)\to0\quad(s\uparrow\infty),\\
+ &\sup_{Q\cap B(0,R)=\varnothing}\omega_Q(b)\to0\quad(R\uparrow\infty).
+ \end{aligned}
+\]
+They hold on smooth compactly supported functions by the gradient
+bound, the estimate $2\|b\|_1/|Q|$, and the support condition.
+They pass to the closure since
+$|\omega_Q(b)-\omega_Q(g)|\le\omega_Q(b-g)$.
+Here is a proof of the converse in the whole-space criterion
+associated with Uchiyama's work cited on p.~132.
+
+\HBlead{First remove the tail, allowing a constant to remain.}
+Fix $\varepsilon>0$. Choose $R$ so large that every cube of side at
+least $R/4$ and every cube disjoint from $B(0,R/2)$ has oscillation
+at most $\varepsilon$. Use the maximum norm to describe the cutoff.
+Let $\chi_R$ be one on $[-R,R]^n$, zero outside $[-2R,2R]^n$,
+between zero and one and Lipschitz with constant $C_n/R$.
+Set $D=[-6R,6R]^n$, $c=b_D$, $v=\chi_R(b-c)$. The error modulo
+constants is $h=(1-\chi_R)(b-c)$. For $\ell(Q)\ge R/4$,
+\[
+ \omega_Q(h)\le\omega_Q(b)+\frac{2}{|Q|}\int_D|b-c|
+ \le \left(1+2\frac{|D|}{|Q|}\right)\varepsilon\le C_n\varepsilon.
+\]
+For $\ell=\ell(Q)<R/4$ there is nothing to check if $\chi_R$ is
+one throughout $Q$. If it is zero throughout, $Q$ is far out and
+$\omega_Q(h)=\omega_Q(b)\le\varepsilon$.
+
+Otherwise the center has maximum norm between $R-\ell/2$ and
+$2R+\ell/2$. Double $Q$ concentrically until the first $2^mQ$ of
+side at least $R/4$. Thus
+\[
+ 2^{m-1}\ell<R/4\le 2^m\ell<R/2,\qquad 2^mQ\subset D .
+\]
+Every earlier cube lies outside $B(0,R/2)$. Consecutive means differ
+by at most $2^n\varepsilon$ by \eqref{eq:c6-drift}, and the last
+mean differs from $c$ by at most $|D|\varepsilon/|2^mQ|$. Consequently
+
+\[
+ |b_Q-c|\le C_n(1+\log(R/\ell))\varepsilon .
+\]
+Compare $h$ on $Q$ with $(1-\chi_R(c_Q))(b_Q-c)$. The average
+error is bounded by
+\[
+ \omega_Q(b)+C_n\frac{\ell}{R}|b_Q-c|\le C'_n\varepsilon
+\]
+because $t(1+\log(1/t))$ stays bounded for $0<t\le1$.
+Proposition~\ref{prop:c6-constant} now gives $\|h\|_*\le C_n\varepsilon$.
+The use of $c=b_D$ prevents a large mean at infinity from entering
+the estimate.
+
+\HBlead{Then smooth at a small scale.}
+For the compactly supported function $v$ put
+$\delta(s)=\sup_{\ell(Q)\le s}\omega_Q(v)$. Since $v=b-c-h$,
+$\delta(s)\le C_n\varepsilon$ for all sufficiently small $s$ by
+the first vanishing condition. Take a smooth nonnegative mollifier
+$\rho_t$ of integral one supported in $B(0,t)$. For $\ell(Q)<t$,
+averaging translates shows
+$\omega_Q(v-\rho_t*v)\le2\delta(t)$.
+For $\ell(Q)\ge t$, cover $Q$ by the grid cubes $P$ of side $t$
+meeting it. Their total volume is at most $3^n|Q|$. For each such
+$P$ and $|y|\le t$, both $P$ and $P-y$ lie in $3P$, so
+\[
+ \int_P |v(x)-v(x-y)|\,dx
+ \le 2\int_{3P}|v-v_{3P}|\le 2\cdot3^n|P|\delta(3t).
+\]
+Integrate against $\rho_t(y)$, sum and compare the error with zero.
+It follows that $\|v-\rho_t*v\|_*\le C_n\delta(3t)$.
+For small $t$, $\rho_t*v$ is a smooth compactly supported approximant
+to $b$ in BMO with error at most $C'_n\varepsilon$. This proves
+the converse.
+
+The first two size limits on p.~131 alone can miss the third.
+On the line translate a fixed nonconstant smooth bump supported
+in $(0,1)$ to $2^j$ for all integers $j\ge1$ and add the translates.
+The sum is Lipschitz, and an interval of length $L\ge2$ meets at
+most $C\log(2+L)$ bumps by the increasing gaps. Its mean oscillation
+therefore tends to zero uniformly as $L\to\infty$. Yet the unit
+intervals at $2^j$ all have the same positive oscillation.
+
+Conversely this global closure admits unbounded functions. On the
+line put $v(x)=\log(1/|x|)$ and $b(x)=\log(\max(1,v(x)))$
+off zero. This is $\log\log(1/|x|)$ for $0<|x|<e^{-1}$ and zero
+outside. Its truncations $b_N=\min(b,N)$ are continuous with compact
+support after setting $b_N(0)=N$. The remainder
+$b-b_N=\max(0,\log(\max(1,v))-N)$ is a Lipschitz function of $v$
+with Lipschitz constant at most $e^{-N}$. Thus
+$\|b-b_N\|_*\le2e^{-N}\|v\|_*\to0$.
+
+For a convolution operator of Theorem~\ref{th:c6-bmo}, bounded on
+$L^2$, we also have $T(C_0)\subset\mathrm{CMO}$. For
+$u\in C_c^\infty$ its bounded Fourier symbol times $\widehat u$
+belongs to $L^1$, hence $Tu\in C_0$ by Fourier inversion and
+Riemann--Lebesgue. Approximate a general element of $C_0$ uniformly
+and use the endpoint bound. For an arbitrary nontranslation-invariant
+operator, the bound alone cannot imply this. Multiplication by
+$\HBone_{\{x_1>0\}}$ has zero off-diagonal kernel and is $L^2$
+bounded, but a continuous input equal to one near zero acquires a
+jump across the hyperplane.
+
+
+\subsection{Commutators and mean oscillation}
+
+Let $M_b$ now denote multiplication by $b$. In the commutator
+$[b,T]=M_bT-TM_b$ a constant in $b$ disappears. For compactly
+supported bounded $f$ and $b\in L^2_{\rm loc}$ the $L^2$ operator
+gives, a.e. off the support of $f$,
+\begin{equation}\label{eq:c6-comm}
+ [b,T]f(x)=\int (b(x)-b(y))K(x,y)f(y)\,dy .
+\end{equation}
+Here $M_b$ has a different meaning from a maximal operator.
+The oscillation of $b$ permits an estimate even when multiplication
+alone is unbounded.
+
+\HARemark{A commutator with a step function}
+On the line take $b=\HBone_{(0,\infty)}$, $T=H$ and
+$f=\HBone_{(-1,0)}$. Since $bf=0$, the whole output vanishes for
+$x<0$ a.e. On the positive half-line \eqref{eq:c6-comm} gives
+\[
+ [b,H]f(x)=\frac1\pi\int_{-1}^0\frac{dy}{x-y}
+          =\frac1\pi\log(1+1/x).
+\]
+Near zero the singularity is at most $\pi^{-1}\log(2/x)$, whose
+$p$th power integrates by $x=e^{-s}$. For $x\ge1$ integrate
+$1/(1+s)$ from $0$ to $1/x$ to find
+\[
+ \frac1{2\pi x}\le [b,H]f(x)\le\frac1{\pi x}.
+\]
+Hence this output belongs to every $L^p$ with $1<p<\infty$ while
+its $L^1$ norm diverges. The same input tests both ends of the range.
+
+\begin{theorem}[Commutator bound and a converse]\label{th:c6-crw}
+Let $T$ be as in Definition~\ref{def:c5-czo} and $1<p<\infty$.
+For $b\in\HBb$,
+$\|[b,T]f\|_p\le C_{n,p,T}\|b\|_*\|f\|_p$.
+Conversely, for a Riesz transform $R_j$ and
+$b\in L^1_{\rm loc}$, boundedness of the commutator on $L^p$
+implies $b\in\HBb$. In the converse it suffices that the bounded
+operator have the pairings given by \eqref{eq:c6-comm} on separated
+compact supports.
+\end{theorem}
+\begin{proof}
+\HBlead{An oscillation estimate.}
+Begin with bounded $b$ and bounded compactly supported $f$.
+Write $B=\|b\|_*$ and $M_s u=(M(|u|^s))^{1/s}$, with $1<s<p$.
+For $x\in Q$, put $S=4\sqrt n\,Q$ and $v=b-b_S$. Split
+\[
+ [b,T]f=vTf-T(vf\HBone_S)-T(vf\HBone_{S^c}).
+\]
+By Hölder, \eqref{eq:c6-drift} and Corollary~\ref{cor:c6-moments},
+the average absolute value of the first term over $Q$ is at most
+$C_{n,s}B M_s(Tf)(x)$. Here and below a concentric enlargement of
+$Q$ lies in a ball about $x$ of comparable volume.
+To see where the two different means enter, let $s'=s/(s-1)$.
+Then
+\[
+ \begin{aligned}
+ \HBavg{|vTf|}Q
+ &\le\left(\HBavg{|b-b_Q|^{s'}}Q^{1/s'}+|b_Q-b_S|\right)
+                    \HBavg{|Tf|^s}Q^{1/s}\\
+ &\le \left(C_{s'}+|S|/|Q|\right)B\, C_n M_s(Tf)(x).
+ \end{aligned}
+\]
+The fixed ratio $|S|/|Q|$ is harmless here. For a distant annulus
+using that ratio directly would instead introduce an exponentially
+growing factor, which is why we telescope below.
+For the second term take $1<r<s$ and $1/h=1/r-1/s$. By the
+strong $L^r$ estimate from Theorem~\ref{th:c5-general},
+\[
+ \HBavg{|T(vf\HBone_S)|}Q
+ \le C|Q|^{-1/r}\|v\|_{L^h(S)}\|f\|_{L^s(S)}
+ \le C' B M_s f(x).
+\]
+Indeed $\|v\|_{L^h(S)}\le C_h |S|^{1/h}B$, and the volume powers
+give $|Q|^{-1/r}|S|^{1/h+1/s}=(|S|/|Q|)^{1/r}$.
+
+For the last term subtract its off-support kernel integral at $c_Q$.
+On $2^{j+1}S\setminus2^jS$, $j\ge0$, the difference in
+\eqref{eq:c5-standard} is at most $C 2^{-j\delta}|2^{j+1}S|^{-1}$
+for observation points in $Q$. Put $P=2^{j+1}S$. Telescope from
+$S$ to $P$, then use the local $s'$ moment:
+\[
+ \HBavg{|v|^{s'}}P^{1/s'}
+ \le \HBavg{|b-b_P|^{s'}}P^{1/s'}+|b_P-b_S|
+ \le C_s(j+1)B .
+\]
+Hölder on $P$ bounds the sum of the errors by
+$C B M_s f(x)\sum_{j\ge0}(j+1)2^{-j\delta}$.
+Comparison with the subtracted constant now proves
+
+\[
+ M^\#([b,T]f)\le C B\big(M_s(Tf)+M_s f\big).
+\]
+The right side has $L^p$ norm at most $C'B\|f\|_p$ by $p/s>1$.
+For bounded $b$ the commutator on these inputs belongs to $L^{p_0}$
+for any $1<p_0<p$. Apply Lemma~\ref{lem:c6-sharp} and dyadic
+differentiation. The resulting bound is independent of $\|b\|_\infty$.
+
+Use the disk projections $b_m$ of Theorem~\ref{th:c6-duality}.
+Then $b_m f\to bf$ in $L^2$ by local square integrability and
+dominated convergence. Hence $T(b_m f)\to T(bf)$ in $L^2$ and
+along a subsequence a.e., while $b_m Tf\to bTf$ a.e. Fatou and
+$\|b_m\|_*\le2B$ give the desired bound. Extend from bounded
+compactly supported inputs by $L^p$ density.
+
+\HBlead{Testing a nondegenerate kernel.}
+First take real $b$ and $Q'=Q+4\sqrt n\,\ell(Q)e_j$. For
+$(x,y)\in Q\times Q'$ we have
+\[
+ y_j-x_j\ge(4\sqrt n-1)\ell(Q),\qquad
+ |x-y|\le5\sqrt n\,\ell(Q).
+\]
+Thus the real Riesz kernel has fixed sign and magnitude at least
+$c_n/|Q|$. Choose a median $m$ of $b$ on $Q'$ by a half-mass
+quantile of the distribution. Define
+\[
+ F_\pm=\{y\in Q':\pm(b(y)-m)\ge0\},\quad
+ E_\pm=\{x\in Q:\pm(b(x)-m)\ge0\}.
+\]
+Both $F_\pm$ have measure at least $|Q|/2$. Pair the opposite signs:
+\[
+ \begin{array}{ll}
+ E_+\times F_-:& b(x)-b(y)\ge b(x)-m=|b(x)-m|,\\
+ E_-\times F_+:& b(y)-b(x)\ge m-b(x)=|b(x)-m|.
+ \end{array}
+\]
+There is no sign cancellation in either integral. Writing $D$ for the
+operator norm gives
+
+\[
+ c_n\int_{E_\pm}|b(x)-m|\,dx
+ \le\left|\int_{E_\pm}[b,R_j]\HBone_{F_\mp}\right|
+ \le D |E_\pm|^{1/p'}|F_\mp|^{1/p}\le D |Q|.
+\]
+The kernel is bounded on the separated product, so characteristic
+function tests there also follow by bounded a.e. approximation with
+smooth functions on slightly enlarged separated cubes. Add the two
+bounds and use Proposition~\ref{prop:c6-constant}. For complex $b$,
+conjugating the operator on conjugate inputs gives the estimate for
+$\overline b$ since the kernel is real. Apply the real case to both
+components.
+\end{proof}
+
+Coifman, Rochberg and Weiss (1976) connected commutators with Hardy
+space factorization. Janson (1978) gives converses for suitable
+homogeneous kernels. Some detection of oscillation by the kernel is
+essential to the converse on p.~131. The zero operator has a standard
+kernel and its commutator vanishes for every $b$.
+
+For a Riesz transform, Uchiyama's compactness theorem,
+\emph{Tôhoku Math. J.} 30 (1978), 163--171, replaces boundedness
+by compactness and $\HBb$ by the global closure $\mathrm{CMO}$
+described above. We quote this last equivalence. For an application
+to products of functions and Riesz transforms see
+Exercise~\ref{fa:ex:6.3}.
+
+
+\begin{theorem}[Pérez, logarithmic endpoint]\label{th:c6-perez}
+Under the upper-bound assumptions of Theorem~\ref{th:c6-crw} put
+$\Phi(t)=t(1+\log^+t)$ for $t>0$, $\Phi(0)=0$. For bounded compactly
+supported $f$ and $\lambda>0$,
+\[
+ |\{|[b,T]f|>\lambda\}|
+ \le C_{n,T}\int_{\HBR^n}
+     \Phi\!\left(\frac{\|b\|_*|f(y)|}{\lambda}\right)\,dy .
+\]
+\end{theorem}
+\begin{proof}
+For $\|b\|_*=0$ the operator is zero. Normalize $\|b\|_*=1$ and
+$\lambda=1$ by scaling both inputs. Decompose $f=g+\sum_Q h_Q$ at
+height one by Theorem~\ref{th:c2-cz}, with
+$h_Q=(f-f_Q)\HBone_Q$. We have $\|g\|_2^2\le C\|f\|_1$.
+The $L^2$ bound just proved and Chebyshev control
+$\{|[b,T]g|>1/2\}$ by $C\|f\|_1$ in measure. Discard also
+$\bigcup_Q 4\sqrt n\,Q$ at the same cost.
+
+For a finite collection of the bad cubes write
+\[
+ [b,T]\sum_Qh_Q=\sum_Q(b-b_Q)Th_Q
+             -T\!\left(\sum_Q (b-b_Q)h_Q\right).
+\]
+Off the enlarged cubes, cancellation gives
+$|Th_Q(x)|\le C\ell(Q)^\delta |x-c_Q|^{-n-\delta}\|h_Q\|_1$.
+On successive doubled shells the average bound for $|b-b_Q|$
+over the enclosing dilate is at most $C_n(j+1)$ by
+\eqref{eq:c6-drift}. The integral of the absolute first sum on the
+remaining set is therefore at most
+\[
+ C\sum_Q\|h_Q\|_1\sum_{j\ge0}(j+1)2^{-j\delta}\le C'\|f\|_1 .
+\]
+For the second sum use weak type $(1,1)$ of $T$. Its input has
+$L^1$ norm at most
+$\sum_Q(\int_Q |b-b_Q||f|+|f_Q||Q|)$.
+For small fixed $\eta>0$ use the numerical bound
+$st\le C_\eta(\Phi(t)+e^{\eta s})$ for $s,t\ge0$.
+Indeed if $t\ge e^{\eta s/2}$ use $s\le2\log(t)/\eta$,
+and otherwise use $s e^{\eta s/2}\le C_\eta e^{\eta s}$.
+Corollary~\ref{cor:c6-exp} bounds the exponential integral on each
+cube by $C|Q|$. The cubes are disjoint with total volume at most
+$\|f\|_1$, so the estimated input norm is at most $C\int\Phi(|f|)$.
+
+Apply the two distribution bounds at height $1/4$. The finite
+bad sums converge in $L^2$ since their supports are disjoint and
+the input belongs to $L^2$. Hence their commutators converge in
+$L^2$ and along a subsequence a.e. Fatou on the strict superlevel
+sets passes the uniform estimate at height $1/2$ to the limit.
+Adding the discarded sets finishes the proof.
+\end{proof}
+
+The estimate extends by truncation to inputs with finite right side
+for $\|b\|_*>0$. At each fixed positive height, the right side for
+a difference of two cutoffs tends to zero by dominated convergence
+since $\Phi(Ct)\le C'(C)\Phi(t)$ for fixed $C>0$. Thus the outputs
+converge in measure, defining the extension, and a subsequence gives
+the bound by Fatou. The normalization inside the logarithm records
+exactly the scaling of the commutator.
+
+For $b(x)=\log|x|$, $f=\HBone_{(0,1)}$ and $x>2$,
+\[
+ [b,H]f(x)=\frac1\pi\int_0^1\frac{\log x-\log y}{x-y}\,dy
+          \ge\frac{\log x}{\pi x}.
+\]
+On $[R,2R]$ this exceeds $\log R/(3\pi R)$, so height times
+measure is unbounded as $R\to\infty$. Weak type $(1,1)$ really
+can fail. Pérez's endpoint estimate is discussed on p.~132.
+
+The repeated use of small subsets of cubes raises the next question.
+If volume is replaced by $\int_E w$, how much of the mass of a cube
+can a set of small relative volume carry? The local estimate
+\eqref{eq:c6-local-good} will be useful once we can answer that
+question quantitatively.
+
+
+\endgroup
+\clearpage
+\section{Exercises}\label{sec:exercises-06}\label{fa:set:6}
+\begin{HAexercises}
+An atom is supported in a cube $Q$, has integral zero and satisfies
+$\|a\|_\infty\le |Q|^{-1}$. Use the atomic norm on $H^1_{\mathrm{at}}$ and write
+$\|b\|_*=\sup_Q |Q|^{-1}\int_Q|b-b_Q|$, where $b_Q$ is the average.
+We take $\mathrm{BMO}$ modulo constants and $\phi_t=t^{-n}\phi(\cdot/t)$.
+
+% Source PDF, p. 62
+\begin{HAexercise}{6.1}{Completeness of the atomic space}
+Prove that $H^1_{\mathrm{at}}(\mathbb{R}^n)$ with its infimum of sums of absolute coefficients
+is a Banach space.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.1]
+Let $\mathcal A$ be the set of atoms. The map
+$S:\ell^1(\mathcal A)\to L^1$, $S\lambda=\sum_{a\in\mathcal A}\lambda_a a$,
+is a contraction since $\|a\|_1\le1$. Every member of this $\ell^1$
+space has countable support. The atomic space with its prescribed norm
+is isometric to $\ell^1(\mathcal A)/\ker S$ by the definition of the
+quotient norm. The kernel is closed, so the quotient is complete.
+\end{solution}
+
+% Source PDF, p. 63
+\begin{HAexercise}{6.2}{The non-tangential Hardy maximal function}
+For $\phi\in\mathcal{S}(\mathbb{R}^n)$ with $\widehat\phi(0)\ne0$ let
+$M^*_\phi f(x)=\sup_{t>0,\,|y-x|<t}|\phi_t*f(y)|$.
+Prove $\|M_\phi^* f\|_1\lesssim_\phi\|f\|_{H^1_{\mathrm{at}}}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.2]
+Take an atom in a cube with center $c$ and side $r$.
+On $|x-c|\le 4\sqrt n r$ use
+$M_\phi^*a\le\|\phi\|_1/|Q|$. Farther out put $R=|x-c|$.
+Subtract $\phi_t(y-c)$ in the convolution by cancellation.
+If $t\ge R/4$ the gradient is $O(t^{-n-1})$. For $t<R/4$ the
+arguments along the difference segment have modulus at least $R/2$,
+giving $O(t^{-n-1}(1+R/t)^{-n-1})$. Thus the maximal function is
+$O(rR^{-n-1})$, integrable with uniform bound. Sum over atoms by
+sublinearity and $L^1$ convergence at each fixed convolution scale.
+\end{solution}
+
+% Source PDF, p. 64
+\begin{HAexercise}{6.3}{A bilinear cancellation}
+Let $1<p<\infty$, $f\in L^p$, $g\in L^{p'}$ and $\phi$ as in 6.2.
+Show $\|M_\phi^*(fR_jg+gR_jf)\|_1\lesssim\|f\|_p\|g\|_{p'}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.3]
+First let $f,g$ be smooth and compactly supported. Then
+$h=fR_jg+gR_jf$ is bounded and compactly supported with integral zero
+by skew-symmetry for the bilinear pairing, hence a multiple of an atom.
+For $b\in\mathrm{BMO}$, moving one Riesz transform gives
+\[
+ \int bh=\int g\,[b,R_j]f,\qquad [b,R_j]f=bR_jf-R_j(bf).
+\]
+Local integrability to all finite powers follows from John--Nirenberg.
+The Coifman--Rochberg--Weiss commutator bound and Hardy--BMO duality
+give $\|h\|_{H^1_{\mathrm{at}}}\lesssim\|f\|_p\|g\|_{p'}$. Membership was checked
+before applying the dual norm. Approximate both inputs by such tests.
+Bilinearity and this bound make the outputs Cauchy in $H^1_{\mathrm{at}}$.
+Their $L^1$ limit is the stated product sum by H\"older and Riesz
+boundedness. Apply 6.1 and 6.2.
+\end{solution}
+
+% Source PDF, p. 65
+\begin{HAexercise}{6.4}{Fractional integration at the Hardy endpoint}
+For $0<\alpha<n$ show
+$\|I_\alpha f\|_{n/(n-\alpha)}\lesssim\|f\|_{H^1_{\mathrm{at}}}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.4]
+Let $q=n/(n-\alpha)$ and use an atom of center $c$ and side $r$.
+For $R=|x-c|\le4\sqrt n r$, integrate the kernel directly to get
+$|I_\alpha a|\lesssim r^{-n}\int_0^{C_nr}s^{\alpha-1}\,ds
+\lesssim r^{\alpha-n}$. For larger $R$, subtract the value of the
+kernel at $x-c$, obtaining $CrR^{\alpha-n-1}$. The $q$th powers have
+uniform integrals since $q(n-\alpha)=n$. Sum by the triangle inequality.
+The extension agrees with the potential by weak $(1,q)$ convergence
+from 4.5.
+\end{solution}
+
+% Source PDF, p. 66
+\begin{HAexercise}{6.5}{Hardy's Fourier inequality}
+Show $\int_{\mathbb{R}^n}|\widehat f(\xi)|\,|\xi|^{-n}\,d\xi\lesssim\|f\|_{H^1_{\mathrm{at}}}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.5]
+For an atom of side $r$, subtract the phase at its center to get
+$|\widehat a(\xi)|\le Cr|\xi|$. This integrates against the weight up to
+$1/r$ with bound $Cr\int_0^{1/r}ds$. Outside use Cauchy--Schwarz:
+\[
+ \|\widehat a\|_2\left(\int_{|\xi|>1/r}|\xi|^{-2n}\,d\xi\right)^{1/2}
+ \lesssim r^{-n/2}r^{n/2}=1 .
+\]
+Sum the estimates and take the infimum over decompositions.
+\end{solution}
+
+% Source PDF, p. 67
+\begin{HAexercise}{6.6}{Decay and one vanishing moment}
+Show that $|f(x)|\le C/(1+|x|^{n+\varepsilon})$, $\varepsilon>0$, and $\int f=0$
+imply $f\in H^1_{\mathrm{at}}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.6]
+Take centered cubes $Q_k$ of side $2^k$, $k\ge0$. Put
+$m_k=\int_{Q_k} f$ and $g_k=f\mathbf{1}_{Q_k}-m_k\mathbf{1}_{Q_k}/|Q_k|$.
+Then $|m_k|\le\int_{Q_k^c}|f|\lesssim 2^{-k\varepsilon}$ and $g_k\to f$ in $L^1$.
+The function $g_0$ is a bounded multiple of an atom.
+For $k\ge1$, $g_k-g_{k-1}$ has mean zero, support in $Q_k$ and sup
+norm $\lesssim 2^{-k\varepsilon}/|Q_k|$ by the decay on the intervening shell
+and the bounds for both means. Telescope and sum the geometric series.
+\end{solution}
+
+% Source PDF, p. 67
+\begin{HAexercise}{6.7}{Weighted integrability of BMO}
+For $b\in\mathrm{BMO}$ and $\varepsilon>0$ prove
+$\int |b(x)|/(1+|x|^{n+\varepsilon})\,dx<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.7]
+With the cubes of 6.6,
+$|b_{Q_{k+1}}-b_{Q_k}|\le2^n\|b\|_*$ by comparing both means on the
+smaller cube. Hence $\int_{Q_k}|b|\le|Q_k|(|b_{Q_0}|+C(k+1)\|b\|_*)$.
+Sum on the shells using $\sum_{k\ge0}(k+1)2^{-k\varepsilon}<\infty$.
+\end{solution}
+
+% Source PDF, p. 68
+\begin{HAexercise}{6.8}{The maximal function on BMO}
+Show that for $f\in\mathrm{BMO}$ either $Mf=\infty$ everywhere or
+$Mf\in\mathrm{BMO}$ as an a.e. finite function.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.8]
+Put $u=|f|$, so $\|u\|_*\le2\|f\|_*$. If $Mf$ is finite at one point,
+it is finite a.e. by 2.5. Fix a cube $Q$ of diameter $d$ and write
+$A_r(x)$ for the average of $u$ on $B(x,r)$. For $x,y\in Q$ and $r\ge d$
+both balls lie in a common cube of volume $O(r^n)$. Subtracting its
+average shows $|A_r(x)-A_r(y)|\lesssim\|u\|_*$.
+Thus $V(x)=\sup_{r\ge d} A_r(x)$ is finite throughout $Q$ and has
+oscillation at most $C\|u\|_*$ there.
+All smaller balls lie in a fixed concentric enlargement $Q^*$ of
+comparable volume, and $|u_{Q^*}-A_d(x)|\lesssim\|u\|_*$.
+Hence on $Q$
+\[
+ 0\le Mf-V\le M((u-u_{Q^*})\mathbf{1}_{Q^*})+C\|u\|_*.
+\]
+The average of the right side is $O(\|u\|_*)$ by the maximal $L^2$
+bound and John--Nirenberg. Compare $Mf$ to a fixed value of $V$ on $Q$.
+\end{solution}
+
+% Source PDF, p. 69
+\begin{HAexercise}{6.9}{The critical potential}
+For $0<\alpha<n$ and $p=n/\alpha$ prove
+$\|I_\alpha f\|_*\lesssim\|f\|_p$, specifying the meaning of $I_\alpha$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.9]
+By 6.4 the functional $a\mapsto\int f I_\alpha a$ is bounded on
+$H^1_{\mathrm{at}}$, so duality defines a BMO class, with the required bound.
+For compactly supported bounded $f$ it agrees with the usual potential
+modulo constants by Fubini on atoms. For general data one representative
+is
+\[
+ c_{n,\alpha}\int\left(|x-y|^{\alpha-n}
+       -\mathbf{1}_{\{|y|>1\}}|y|^{\alpha-n}\right) f(y)\,dy .
+\]
+On bounded $x$ sets the near part is locally integrable by Fubini, and
+the tail is bounded by H\"older using $O(|x|\,|y|^{\alpha-n-1})$.
+Testing against atoms removes the subtracted term, by first truncating
+in $y$. The unmodified integral may diverge: use
+$f(y)=\mathbf{1}_{\{|y|>e\}}|y|^{-\alpha}/\log|y|$, which belongs to $L^p$.
+\end{solution}
+
+% Source PDF, p. 69
+\begin{HAexercise}{6.10}{Products of two BMO functions}
+For $1\le p<\infty$, $f,g\in L^p\cap\mathrm{BMO}$, show
+$\|fg\|_p\lesssim\|f\|_p\|g\|_*+\|g\|_p\|f\|_*$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.10]
+We prove $\|u\|_{2p}^{2p}\lesssim\|u\|_*^p\|u\|_p^p$.
+Put $B=\|u\|_*>0$ (if zero, $u=0$ a.e.). Take maximal dyadic cubes on
+which the average of $|u|^p$ exceeds $B^p$. Their total volume is at
+most $B^{-p}\|u\|_p^p$ and on each, $|u_Q|\le 2^{n/p}B$ by the parent
+estimate. John--Nirenberg therefore gives $\int_Q |u|^{2p}\lesssim B^{2p}|Q|$.
+Off their union $|u|\le B$ a.e. by differentiation. Adding proves
+the claim even at $p=1$. Apply H\"older with exponents $2p,2p$ and the
+arithmetic--geometric mean inequality to the two cross products.
+\end{solution}
+
+% Source PDF, p. 70
+\begin{HAexercise}{6.11}{Atoms with a finite size exponent}
+Let $1<q\le\infty$ and $a$ be supported on $Q$ with $\int a=0$,
+$\|a\|_q\le |Q|^{1/q-1}$. Prove $\|a\|_{H^1_{\mathrm{at}}}\le C_{n,q}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.11]
+For $q=\infty$ this is the definition. For finite $q$ approximate $a$
+in $L^q(Q)$ by bounded functions $a_j$ with their means subtracted,
+extending by zero. Each difference $v=a_j-a_k$ is a multiple of an atom.
+By Hardy--BMO duality on these known elements and John--Nirenberg,
+\[
+ \|v\|_{H^1_{\mathrm{at}}}\lesssim\sup_{\|b\|_*\le1}
+ \left|\int_Q v(b-b_Q)\right|\lesssim_q |Q|^{1/q'}\|v\|_q .
+\]
+Thus $a_j$ converges in the atomic norm by 6.1, and its $L^1$ limit
+identifies the limit as $a$. The same bound for $a_j$ gives the claim.
+\end{solution}
+
+% Source PDF, p. 70
+\begin{HAexercise}{6.12}{Integrating a good-lambda inequality}
+Suppose $\alpha>1$, $\varepsilon_\beta\to0$ as $\beta\downarrow0$, and
+\[
+ |\{|f|>\alpha\lambda,\ |g|\le\beta\lambda\}|
+ \le\varepsilon_\beta|\{|f|>\lambda\}|\qquad(\beta,\lambda>0).
+\]
+For $1\le p<\infty$ prove $\|f\|_p\lesssim\|g\|_p$ assuming
+$\int\min(|f|,R)^p<\infty$ for each $R>0$. Explain the qualification.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.12]
+Write $F(R)=p\int_0^R t^{p-1}|\{|f|>t\}|\,dt$.
+The assumption says exactly that $F(R)$ is finite. By splitting according
+to $|g|$ and integrating to $R/\alpha$,
+\[
+ F(R)\le\alpha^p\varepsilon_\beta F(R/\alpha)
+                 +(\alpha/\beta)^p\|g\|_p^p .
+\]
+Choose $\alpha^p\varepsilon_\beta<1/2$, use $F(R/\alpha)\le F(R)$, absorb
+and pass to the limit. This does not presuppose the full conclusion.
+Without a finiteness condition $f=1$, $g=0$ on $\mathbb{R}^n$ satisfies the
+extended-measure inequalities with $\varepsilon_\beta=\beta$ and contradicts
+the conclusion.
+\end{solution}
+
+% Source PDF, p. 71
+\begin{HAexercise}{6.13}{Carleson boxes and invisible polynomials}
+Let $0\ne\phi\in\mathcal{S}$ be radial with $\widehat\phi(0)=0$.
+For locally integrable $f$ of polynomially weighted integrability set
+$F(x,t)=\phi_t*f(x)$ and
+\[
+ A^2=\sup_Q\frac1{|Q|}\int_0^{\ell(Q)}\int_Q |F(x,t)|^2\,dx\,\frac{dt}{t}.
+\]
+Prove that $A<\infty$ is equivalent to $f\in\mathrm{BMO}$ under the normalization
+$\int |f(x)|(1+|x|)^{-n-1}\,dx<\infty$.
+Describe what remains true if only $\int |f(x)|(1+|x|)^{-N}\,dx<\infty$
+for some $N$ is assumed.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 6.13]
+\textbf{Why a normalization matters.}\enspace
+The box is $Q\times(0,\ell(Q))$. For $f(x)=x_1$, both the mass and
+first moments of $\phi$ vanish by cancellation and radial symmetry.
+Then $F=0$ although $f\notin\mathrm{BMO}$. More generally the exact conclusion
+with arbitrary polynomial growth is $f=b+P$ with $b\in\mathrm{BMO}$ and a
+polynomial $P$ annihilated by every $\phi_t$.
+
+\HAExercisePart{Forward estimate.}
+Use
+$c_\phi=\int_0^\infty|\widehat\phi(se_1)|^2\,ds/s\in(0,\infty)$.
+Plancherel gives
+$\iint|\phi_t*u|^2\,dx\,dt/t=c_\phi\|u\|_2^2$ by radiality.
+For $b\in\mathrm{BMO}$ subtract $b_{2Q}$ and split into $2Q$ and its complement.
+The local contribution to the box is bounded by
+$C|Q|\|b\|_*^2$ by this identity and John--Nirenberg.
+For $x\in Q$, $t\le r=\ell(Q)$, the outer annulus
+$2^{j+1}Q\setminus2^jQ$, $j\ge1$, contributes at most
+$C(j+1)2^{-j}(t/r)\|b\|_*$ by Schwartz decay of order $n+1$
+and telescoping averages as in 6.7. Sum and integrate the square.
+
+\HAExercisePart{Reconstruction away from zero.}
+Write $\widetilde\phi(x)=\overline{\phi(-x)}$ and put
+$b_{\varepsilon,R}=c_\phi^{-1}\int_\varepsilon^R\widetilde\phi_t*F(\cdot,t)\,dt/t$.
+These functions have uniformly bounded BMO seminorm. Indeed test on
+any bounded atom $a$ with center $z$ and side $r$. The pairing reduces
+to integrating $F\overline{\phi_t*a}$ against $dx\,dt/t$.
+On a fixed enlarged box the two $L^2$ norms are
+$O(Ar^{n/2})$ and $O(r^{-n/2})$ by the Carleson bound and Plancherel.
+On successive differences of doubled boxes at size $s=2^jr\gg r$,
+cancellation and the Schwartz gradient give
+\[
+ |\phi_t*a(x)|\lesssim r t\,(t+|x-z|)^{-n-2}\lesssim rt\,s^{-n-2}.
+\]
+Its $L^2(dx\,dt/t)$ norm there is $O((r/s)s^{-n/2})$,
+whereas that of $F$ is $O(As^{n/2})$. Summation gives $CA$.
+Testing with the phase of the oscillation minus its cube average,
+divided by $2|Q|$, proves the stated BMO bound.
+
+\HAExercisePart{Pass to the limit without a compactness assumption.}
+For each atom the absolute integral estimated above is finite over
+all heights. Thus $\int a\,\overline{b_{\varepsilon,R}}$ has a limit,
+as does the pairing for every finite sum of atoms. By
+Theorem~\ref{th:c6-duality}, the functionals have norm at most $CA$
+uniformly. If $v$ is approximated by a finite sum $w$ in atomic norm,
+the two errors from replacing $v$ by $w$ in a difference of pairings
+cost at most $2CA\|v-w\|_{H^1_{\mathrm{at}}}$. This proves convergence
+on the whole space, with limit represented by some $b\in\mathrm{BMO}$.
+
+Test now with $v$ whose Fourier transform is smooth and compactly
+supported away from zero. This Schwartz function has mean zero.
+Exercise~\ref{fa:ex:6.6} supplies its atomic approximation by $g_k$.
+For any BMO function the ordinary integral against $v$ gives the
+duality pairing here. Indeed rapid decay and
+Exercise~\ref{fa:ex:6.7} handle the discarded tail, and the mean
+correction costs $|m_k||b_{Q_k}|=O_b((1+k)2^{-k})$ using decay
+exponent one. The same reasoning applies to each truncated
+representative. Moving the convolutions to $v$ on a finite height
+interval is legitimate by Schwartz decay and the growth assumption
+on $f$. The multiplier acting on $\widehat v$ is
+\[
+ c_\phi^{-1}\int_\varepsilon^R|\widehat\phi(t\xi)|^2\,dt/t.
+\]
+The omitted small scales are $O(\varepsilon^2)$ with every fixed
+number of derivatives on this compact frequency set. In fact each
+factor vanishes to order at least one in $t$ by cancellation, and
+a differentiated factor gains at least one power of $t$ by the
+chain rule. Rapid decrease away from zero handles the large scales.
+Thus the multiplier times $\widehat v$ tends to $\widehat v$ in
+$\mathcal S$, and the limiting pairings with $f$ and $b$ agree.
+
+\HAExercisePart{Why the ambiguity is polynomial.}
+It follows that $U=\widehat{f-b}$ is supported at zero.
+On tests supported in the unit ball its absolute value is bounded
+by a constant times the maximum of derivatives through some order
+$m$, by distributional continuity. If the derivatives of a test
+$w$ through order $m$ vanish at zero, take a smooth cutoff $\chi$
+equal to one near zero and supported in the unit ball. Then
+$U(w)=U(\chi(\cdot/r)w)$. Each derivative of order $j\le m$
+of that product is $O(r^{m+1-j})$ by Taylor's formula and the product
+rule. Sending $r$ to zero gives $U(w)=0$. Subtracting the Taylor
+polynomial of any test times $\chi$ shows $U$ depends only on its
+finite list of derivatives at zero. Hence $U$ is a finite sum of
+derivatives of $\delta_0$, and $f-b=P$ is a polynomial.
+
+Since $\phi_t*P$ has finite Carleson norm by the forward
+estimate, it must vanish. Indeed it is a polynomial in $(x,t)$ with
+only positive powers of $t$. On boxes centered at zero dilated to size
+$L$, a nonzero highest homogeneous term of degree $d\ge1$ would give
+normalized square integral growing as $L^{2d}$, already on $L/2<t<L$.
+This proves the exact assertion. Under the stronger integrability
+condition 6.7 implies that $P$ has that integrability too, and only
+constant polynomials do.
+\end{solution}
+\end{HAexercises}

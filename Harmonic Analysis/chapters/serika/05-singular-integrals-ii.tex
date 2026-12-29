@@ -1,0 +1,3299 @@
+\HAChapter{05}{Singular Integrals (II)}{\HABookSource{91--114}}
+\label{ch:singular-integrals-ii}
+
+\HABriefing{
+  focus={Calderón--Zygmund decomposition and the Hörmander kernel condition.},
+  advice={If $\int_Q b_Q=0$, which constant can you subtract from the kernel?},
+  duty={Compare $K(x-y)$ with $K(x-c_Q)$ far from the cube $Q$ with center $c_Q$.}
+}{
+  objective={Derive a weak $(1,1)$ estimate from an $L^2$ bound and an integral estimate for differences of the kernel.},
+  prerequisites={Dyadic cubes, Chebyshev's inequality, interpolation and duality.},
+  route={\HARoute
+    {Split $f=g+\sum_Q b_Q$ at height $\lambda$.}
+    {Use the $L^2$ bound to control $Tg$.}
+    {Estimate $Tb_Q$ outside an enlarged cube using $\int_Q b_Q=0$.}},
+  output={\textbf{Theorem~\ref{th:c5-cz}.} If $\widehat K$ is bounded and $K$ satisfies the Hörmander condition, $Tf=K*f$ has weak type $(1,1)$ and is bounded on $L^p$ for $1<p<\infty$.}
+}
+
+\clearpage
+\begingroup
+% The numbered statements follow the book, including the two in the Notes.
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\CZlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\CZR}{\mathbb R}
+\newcommand{\CZS}{\mathcal S}
+\newcommand{\CZpv}{\operatorname{p.v.}}
+\newcommand{\CZind}{\mathbf 1}
+\newcommand{\CZhor}{\mathcal H}
+\newcommand{\CZnat}{T_{\natural}}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 91
+\section{The Calderón--Zygmund theorem}\label{sec:calderon-zygmund-theorem}
+
+What remains of the argument by rotations if the kernel changes its
+angular profile from one sphere to the next? There may be no fixed
+one-dimensional operator to average.
+
+Think instead of the proof of
+Theorem~\ref{th:c3-riesz}. For a small interval carrying data of
+integral zero, we could move the entire mass to the centre at no cost
+in the integral of the data. The error in its transform was integrable
+far from the interval. This suggests asking directly for a bound on
+the cost of moving a point source.
+
+For a locally integrable function $K$ on $\CZR^n\setminus\{0\}$ put
+\begin{equation}\label{eq:c5-hormander}
+ \CZhor(K)=\sup_{h\ne0}
+    \int_{|u|>2|h|}|K(u-h)-K(u)|\,du .
+\end{equation}
+Finiteness of this quantity is the \emph{Hörmander condition}.
+Both terms may have infinite integral at infinity. We must take their
+difference before integrating the absolute value.
+
+\HAIdea{Move a source and keep the displacement visible}
+Start with two point masses of opposite sign at $y$ and $c$.
+Away from these two points the formal output is the difference
+$K(x-y)-K(x-c)$. No norm estimate on a point mass is needed
+for the following calculation. Set $h=y-c$ and $u=x-c$. Then
+\[
+ \begin{aligned}
+ &\int_{|x-c|>2|y-c|}|K(x-y)-K(x-c)|\,dx\\
+ &\qquad=\int_{|u|>2|h|}|K(u-h)-K(u)|\,du
+ \le\CZhor(K).
+ \end{aligned}
+\]
+When $y=c$ the integrand vanishes. Thus a function $b$ supported
+in a cube about $c$ with $\int b=0$ is a natural test. In the
+integral for $Tb$ every $b(y)\,dy$ can be paired with the opposite
+mass at $c$. The proof will justify this operation outside a larger
+cube. Close to $c$ a separate estimate is required.
+
+\begin{theorem}[Calderón--Zygmund]\label{th:c5-cz}
+Suppose $K\in\CZS'(\CZR^n)$ agrees off the origin with a locally
+integrable function, also denoted by $K$. Suppose
+$\|\widehat K\|_\infty\le A$ and $\CZhor(K)\le B$.
+Then $Tf=K*f$, initially on $\CZS$, has compatible extensions satisfying
+\begin{align*}
+ |\{x:|Tf(x)|>\lambda\}|&\le C_n(A+B)\lambda^{-1}\|f\|_1
+       &&(\lambda>0),\\
+ \|Tf\|_p&\le C_{n,p}(A+B)\|f\|_p
+       &&(1<p<\infty).
+\end{align*}
+\end{theorem}
+
+Agreement off zero means that $\langle K,\phi\rangle=\int K(u)\phi(u)\,du$
+whenever $\phi\in C_c^\infty$ vanishes near zero. The Fourier
+hypothesis concerns the whole distribution. Adding $a\delta_0$ leaves
+\eqref{eq:c5-hormander} unchanged and adds $aI$ to $T$.
+
+\HARemark{Why a second hypothesis is needed}
+The kernel $K(u)=|u|^{-n}$ has gradient of size $n|u|^{-n-1}$,
+so it passes the next differential test. Its integrals over
+concentric annuli, however, have the same positive sign at every
+scale. To see why \emph{no} distributional extension can have
+bounded Fourier transform, take a smooth radial cutoff $\psi$
+equal to one on the unit ball and zero for $|x|\ge2$. Let
+$\psi_R(x)=\psi(x/R)$ with $R>2$. The difference $\psi_R-\psi$
+vanishes near zero. For any extension $U$ we therefore have
+\[
+ \begin{aligned}
+ \langle U,\psi_R-\psi\rangle
+ &=|S^{n-1}|\int_0^\infty
+     [\psi(re_1/R)-\psi(re_1)]\,\frac{dr}{r}\\
+ &=|S^{n-1}|\log R .
+ \end{aligned}
+\]
+For the last equality start both integrals at $a\in(0,1)$.
+Changing variables in the first leaves just $\int_{a/R}^a dr/r$.
+If $\|\widehat U\|_\infty\le A$, Fourier duality would instead give
+\[
+ |\langle U,\psi_R-\psi\rangle|
+ \le A\big(\|R^n\widehat\psi(R\cdot)\|_1+\|\widehat\psi\|_1\big)
+ =2A\|\widehat\psi\|_1 .
+\]
+Let $R$ tend to infinity to obtain a contradiction. The Fourier
+assumption controls an obstruction invisible to the difference
+test.
+
+\begin{proposition}[A differential test]\label{prop:c5-gradient}
+If $K$ is differentiable off zero and
+$|\nabla K(u)|\le D|u|^{-n-1}$ there, then $\CZhor(K)\le C_nD$.
+\end{proposition}
+\begin{proof}
+Take $h\ne0$. Along the segment from $u$ to $u-h$ we have
+\[
+ |u-sh|\ge |u|-s|h|>|u|/2
+ \qquad (0\le s\le1,\ |u|>2|h|).
+\]
+A mean value estimate now gives
+$|K(u-h)-K(u)|\le2^{n+1}D|h|\,|u|^{-n-1}$.
+For complex values use the real part after rotating the difference
+onto the positive real axis. Polar integration yields
+\[
+ \begin{aligned}
+ \int_{|u|>2|h|}|K(u-h)-K(u)|\,du
+ &\le2^{n+1}D|S^{n-1}|\,|h|\int_{2|h|}^\infty r^{-n-1}r^{n-1}dr\\
+ &=2^{n+1}D|S^{n-1}|\,|h|\frac1{2|h|}
+   =2^n D|S^{n-1}|.
+ \end{aligned}
+\]
+This is independent of the displacement.
+\end{proof}
+
+\CZlead{A scale check on an actual kernel.}
+On the line take $K(u)=1/(\pi u)$ off zero. For $h>0$, substitute
+$u=hs$ and use the two half-lines. This gives
+\[
+ \begin{aligned}
+ \pi\int_{|u|>2h}|K(u-h)-K(u)|\,du
+ &=\int_2^\infty\left(\frac1{s-1}-\frac1s\right)ds
+   +\int_2^\infty\left(\frac1s-\frac1{s+1}\right)ds\\
+ &=\log 2+\log(3/2)=\log 3 .
+ \end{aligned}
+\]
+Reflection handles $h<0$. Neither $|K(u-h)|$ nor $|K(u)|$ has
+finite integral on the same region. In higher dimensions the
+role of the two summands is played by the two translates in
+\eqref{eq:c5-hormander}. This condition quantifies the effect of
+subtraction without requiring any pointwise derivative.
+
+
+\input{figures/learn05-difference}
+
+\HARemark{Replace the separation factor by a parameter}
+For the same line kernel replace $2$ by $c>1$. Integrate first
+up to $R>c$, then let $R\to\infty$ to find the two contributions,
+\[
+ \begin{aligned}
+ \int_c^\infty\left(\frac1{s-1}-\frac1s\right)ds
+   &=\lim_{R\to\infty}\log\frac{R-1}{R}-\log\frac{c-1}{c}
+      =\log\frac c{c-1},\\
+ \int_c^\infty\left(\frac1s-\frac1{s+1}\right)ds
+   &=\log\frac{c+1}{c}.
+ \end{aligned}
+\]
+Their sum is $\log((c+1)/(c-1))$, which gives $\log3$ at $c=2$.
+The first term diverges as $c\downarrow1$. Geometrically, the
+domain then approaches the second pole at $s=1$.
+
+\begin{proof}[Proof of Theorem~\ref{th:c5-cz}]
+\emph{Where we may use an ordinary integral.}
+For $f\in\CZS$, $Tf(x)=\langle K,f(x-\cdot)\rangle$ has transform
+$\widehat K\widehat f$. Indeed, testing against $\widehat\phi(x)$
+puts $\int f(x-u)\widehat\phi(x)\,dx=\widehat{(\widehat f\phi)}(u)$
+inside the distribution. This passage is legitimate since every
+Schwartz seminorm of $f(x-\cdot)$ grows at most polynomially in $x$.
+By Theorem~\ref{th:c1-plancherel} the multiplier therefore defines
+$T$ on $L^2$ with norm at most $A$.
+
+For clarity, the computation inside the pairing uses $v=x-u$,
+\[
+ \begin{aligned}
+ \int f(x-u)\widehat\phi(x)\,dx
+ &=\int\!\!\int f(v)\phi(\xi)e^{-2\pi i (v+u)\cdot\xi}\,d\xi\,dv\\
+ &=\int \widehat f(\xi)\phi(\xi)e^{-2\pi i u\cdot\xi}\,d\xi .
+ \end{aligned}
+\]
+The double integral costs $\|f\|_1\|\phi\|_1$ at fixed $u$.
+For the earlier interchange with $K$, the elementary bound
+$1+|u|\le(1+|x|)(1+|x-u|)$ gives, for every $N$ and $\alpha$,
+\[
+ \sup_u(1+|u|)^N|\partial_u^\alpha f(x-u)|
+   \le (1+|x|)^N\sup_v (1+|v|)^N|\partial^\alpha f(v)|.
+\]
+Multiplication by $|\widehat\phi(x)|$ makes each of these bounds
+integrable in $x$. One can first take Riemann sums on a compact
+box in $x$, then use the estimates to send the box to all of
+$\CZR^n$ in the Schwartz topology. Continuity of $K$ justifies
+both limits.
+
+If $b\in L^2$ is supported on a bounded cube $Q$, we claim that
+\begin{equation}\label{eq:c5-separated}
+ Tb(x)=\int_Q K(x-y)b(y)\,dy
+ \qquad\text{for almost every }x\notin\overline Q .
+\end{equation}
+For smooth $b$ we may test the distribution away from zero.
+For general $b$, smooth by convolution with a compactly supported
+approximate identity. The approximations converge in $L^2$ and $L^1$.
+On a compact set $F$ disjoint from $\overline Q$, take a bounded
+neighbourhood $U$ of $\overline Q$ whose closure misses $F$.
+For all sufficiently fine approximations the supports lie in $U$, and
+\[
+ \int_F\!\int_U|K(x-y)|\,|b_j(y)-b(y)|\,dy\,dx
+ \le \|K\|_{L^1(F-\overline U)}\|b_j-b\|_1 .
+\]
+The left sides of \eqref{eq:c5-separated} converge in $L^2$, the
+right sides in $L^1(F)$, hence their limits agree on $F$. Exhaust the
+exterior by countably many such sets.
+
+For example take
+$F_m=\{x:|x|\le m,\ \operatorname{dist}(x,\overline Q)\ge1/m\}$
+and $U_m=\{y:\operatorname{dist}(y,\overline Q)<1/(3m)\}$.
+Here $F_m-\overline U_m$ means the set of \emph{differences}
+$x-y$. Every one of these differences has length at least $2/(3m)$.
+For fixed $y\in U_m$ change variables $u=x-y$ to obtain
+\[
+ \int_{F_m}|K(x-y)|\,dx
+  =\int_{F_m-y}|K(u)|\,du
+  \le\int_{F_m-\overline U_m}|K(u)|\,du .
+\]
+The right side is finite by local integrability away from zero.
+It also bounds the integral with $|b|$ in place of $|b_j-b|$
+after multiplication by $\|b\|_1$. Hence even the assertion of
+absolute convergence for almost every exterior $x$ follows from
+exactly the hypotheses of the theorem.
+
+\emph{The part controlled in $L^2$.}
+If $A=0$ the multiplier vanishes. Otherwise fix $f\in L^1\cap L^2$
+and $\lambda>0$. At height $s$ the good part will have squared
+$L^2$ norm of order $s\|f\|_1$. To balance the cost
+$A^2s/\lambda^2$ with the cost $1/s$ of removing bad cubes,
+take $s=\lambda/A$. Theorem~\ref{th:c2-cz} gives disjoint cubes
+$Q$, with $f_Q=|Q|^{-1}\int_Q f$, and
+\[
+ b_Q=(f-f_Q)\CZind_Q,\qquad f=g+b,\qquad b=\sum_Q b_Q,
+ \qquad
+ \sum_Q|Q|\le s^{-1}\|f\|_1,\quad
+ \sum_Q\|b_Q\|_1\le2\|f\|_1.
+\]
+Here $\int b_Q=0$, $\|g\|_1\le\|f\|_1$ and
+$\|g\|_\infty\le 2^ns$. Thus $b=f-g\in L^2$ and disjointness gives
+convergence of the series in $L^2$. For the good part we obtain
+\[
+ |\{|Tg|>\lambda/2\}|
+ \le 4\lambda^{-2}A^2\|g\|_2^2
+ \le 2^{n+2}A\lambda^{-1}\|f\|_1.
+\]
+
+\emph{What must be discarded for the other part?}
+Write $c_Q$ and $\ell(Q)$ for the centre and side length. Use the
+closed concentric cube $Q^*$ of side $2\sqrt n\,\ell(Q)$.
+We want to shift by $h=y-c_Q$ in \eqref{eq:c5-hormander}.
+Figure~\ref{fig:c5-bad-cubes} gives the reason for this enlargement.
+
+\input{figures/ch05-bad-cubes}
+
+For $x\notin Q^*$ and $y\in Q$ we have
+$|x-c_Q|>\sqrt n\,\ell(Q)\ge2|y-c_Q|$. Since $K(x-c_Q)$ is
+independent of $y$, its integral against $b_Q$ is zero. Thus
+\eqref{eq:c5-separated}, Tonelli and $u=x-c_Q$ give
+\begin{equation}\label{eq:c5-far}
+\begin{aligned}
+ \int_{(Q^*)^c}|Tb_Q(x)|\,dx
+ &\le\int_Q |b_Q(y)|\int_{(Q^*)^c}
+     |K(x-y)-K(x-c_Q)|\,dx\,dy\\
+ &\le B\|b_Q\|_1 .
+\end{aligned}
+\end{equation}
+The point $x=c_Q$ never occurs here. No value of the distribution
+at the origin has entered this estimate.
+
+\HARemark{How the shift enters the integral}
+The displacement used in the preceding estimate depends on the
+integration variable $y$. For example, let $Q=[-1,1]^2$ and
+$c_Q=0$. Then $Q^*=[-2\sqrt2,2\sqrt2]^2$. A corner $y=(1,1)$
+gives $h=(1,1)$ and $2|h|=2\sqrt2$. A point $y=(1/2,0)$ gives
+$h=(1/2,0)$ and $2|h|=1$. Both exterior integrals have the same
+upper bound $B$, since
+\[
+ (Q^*)^c\subseteq\{|x|>2\sqrt2\}
+             \subseteq\{|x|>2|y|\}\qquad (y\in Q).
+\]
+Tonelli puts the integration in $x$ first, so that $h$ really is
+fixed at the moment when we use the supremum in
+\eqref{eq:c5-hormander}.
+
+The same calculation applies to \emph{any} mean-zero function $a$
+supported in $Q$ with $\|a\|_2\le |Q|^{-1/2}$, since
+$\|a\|_1\le |Q|^{1/2}\|a\|_2\le1$. In this normalized case we can
+also pay for the near region in $L^1$. Indeed,
+\[
+ \begin{aligned}
+ \int_{Q^*}|Ta|&\le |Q^*|^{1/2}\|Ta\|_2
+    \le (2\sqrt n)^{n/2} |Q|^{1/2} A\|a\|_2
+    \le (2\sqrt n)^{n/2} A ,\\
+ \int_{(Q^*)^c}|Ta|&\le B .
+ \end{aligned}
+\]
+The bound is independent of the location and side length. We cannot
+assume a similar normalization of every $b_Q$ using its $L^1$ mass,
+since an arbitrarily concentrated spike may occur inside $Q$.
+This is why the present proof discards the enlarged cubes in the
+level estimate. Chapter~\ref{ch:h1-bmo} will use the normalized
+calculation directly.
+
+Set $E=\bigcup_Q Q^*$. Its measure is at most
+$(2\sqrt n)^n A\|f\|_1/\lambda$. On $E^c$, the transforms of finite
+partial sums of $b$ have $L^1$ norms bounded by $2B\|f\|_1$.
+They converge in $L^2$ to $Tb$, so Fatou along an almost everywhere
+convergent subsequence gives the same bound for $Tb$ on $E^c$.
+Consequently
+\[
+ |\{|Tf|>\lambda\}|
+ \le |\{|Tg|>\lambda/2\}|+|E|+
+       (2/\lambda)\int_{E^c}|Tb|
+ \le C_n(A+B)\|f\|_1/\lambda .
+\]
+
+\emph{Completion at the endpoint.}
+Given $f_j\in L^1\cap L^2$ tending to $f$ in $L^1$, the last bound
+on differences makes $Tf_j$ Cauchy in measure on the whole space.
+Choose a subsequence $f_{k_j}$ for which the exceptional sets satisfy
+\[
+ E_j=\{|Tf_{k_{j+1}}-Tf_{k_j}|>2^{-j}\},\qquad |E_j|\le2^{-j}.
+\]
+The limsup is null because
+$|\bigcup_{j\ge N} E_j|\le\sum_{j\ge N}2^{-j}\to0$.
+Outside it, the series of differences converges absolutely. Fatou,
+first on differences from a fixed term and then on the level sets,
+gives convergence in measure of the full sequence and the stated weak
+bound for its limit. Interleaving two approximations gives independence
+of the choice. Linearity passes through convergence in measure.
+
+\emph{The two sides of $2$.}
+On $L^1\cap L^2$ the endpoint definitions agree, since we may
+choose the constant approximating sequence there. Thus $T(u+v)=
+Tu+Tv$ is independent of the splitting on $L^1+L^2$.
+The weak $(1,1)$ and strong $(2,2)$ estimates give the range
+$1<p<2$ by Theorem~\ref{th:c2-marcinkiewicz}. One may first divide
+$T$ by $A+B$ to keep the dependence linear.
+
+For the complex inner
+product the adjoint has symbol $\overline{\widehat K}$ and kernel
+$K^*(u)=\overline{K(-u)}$ off zero. Reflection sends $h$ to $-h$
+in \eqref{eq:c5-hormander}, preserving the constant. For $p>2$ and
+$f,v\in\CZS$ we now have
+\[
+ |\langle Tf,v\rangle|
+   =|\langle f,T^*v\rangle|
+   \le C_{n,p'}(A+B)\|f\|_p\|v\|_{p'} .
+\]
+Duality gives an $L^p$ representative agreeing with the $L^2$ output
+on tests. Density gives the unique bounded extension. On intersections
+approximate simultaneously in both norms by cutting off size and
+support, then smoothing. The limits agree in measure, including when
+one input norm is $L^1$.
+\end{proof}
+
+\subsection{Angular regularity and the endpoint}
+
+Consider again $K(u)=|u|^{-n}\Omega(u')$, $u'=u/|u|$. In comparing
+$u$ and $u-h$ we always have control of the radial factor. The
+remaining question is how much the change of direction costs when
+summed over all radii. For a finite-valued function on $S^{n-1}$ put
+\[
+ \omega_\infty(t)=
+  \sup\{|\Omega(v)-\Omega(w)|:v,w\in S^{n-1},\ |v-w|\le t\}.
+\]
+
+\begin{proposition}[Dini's condition]\label{prop:c5-dini}
+If $\int_0^1\omega_\infty(t)\,dt/t<\infty$, then
+$\CZhor(K)\le C_n(\|\Omega\|_\infty+
+\int_0^1\omega_\infty(t)\,dt/t)$.
+\end{proposition}
+\begin{proof}
+Monotonicity forces $\omega_\infty(t)\to0$ at zero. Thus $\Omega$
+is continuous and bounded on the compact sphere. Insert the
+intermediate vector $(u-h)/|u|$ to see that
+$|(u-h)'-u'|\le2|h|/|u|$. For $|u|>2|h|$ we get
+\[
+ |K(u-h)-K(u)|
+ \le \frac{2^n}{|u|^n}\,\omega_\infty(2|h|/|u|)
+       +C_n\|\Omega\|_\infty\frac{|h|}{|u|^{n+1}} .
+\]
+The second term was integrated in Proposition~\ref{prop:c5-gradient}.
+For the first term polar coordinates give a constant times
+$\int_{2|h|}^\infty\omega_\infty(2|h|/r)\,dr/r$.
+With $t=2|h|/r$ this is exactly the Dini integral up to that constant.
+\end{proof}
+
+It is helpful to count the angular cost shell by shell. For
+$j\ge0$ monotonicity gives
+\[
+ (\log2)\omega_\infty(2^{-j-1})
+ \le \int_{2^{-j-1}}^{2^{-j}}\omega_\infty(t)\,\frac{dt}{t}
+ \le(\log2)\omega_\infty(2^{-j}).
+\]
+The angular error contributed by $2^{j+1}|h|<|u|\le2^{j+2}|h|$
+therefore has a summable majorant precisely under this integral
+test. For an angular Hölder estimate of order $\beta>0$ the costs
+are bounded by a geometric series in $2^{-\beta}$. A weaker bound
+$\omega_\infty(t)\le C(\log(e/t))^{-\gamma}$ for $0<t<1/2$
+still suffices when $\gamma>1$, since the series now has terms
+$O((j+1)^{-\gamma})$. The value $\gamma=1$ in this last upper
+bound alone does not decide whether the actual differences are
+integrable.
+
+\begin{corollary}\label{cor:c5-dini}
+If also $\int_{S^{n-1}}\Omega\,d\sigma=0$, convolution with the
+principal value distribution of $K$ has weak type $(1,1)$ and
+strong type $(p,p)$ for $1<p<\infty$.
+\end{corollary}
+\begin{proof}
+Cancellation supplies the principal value on test functions.
+Boundedness of $\Omega$ puts the odd part in $L^1$ and the even
+part in $L^2$ on the sphere. Corollary~\ref{cor:c4-symbol} supplies
+a bounded Fourier transform, so Theorem~\ref{th:c5-cz} applies.
+\end{proof}
+
+The angular estimate controlled differences without using the mean.
+Taking $\Omega=1$ would leave that estimate intact, while the
+integrals of the kernel over expanding annuli would grow logarithmically.
+We next isolate the precise use of cancellation in Fourier space.
+
+% Textbook, p. 94
+\section{Truncated integrals and the principal value}\label{sec:truncated-principal-value}
+
+Suppose now that we have only a function $K$ off zero. We can
+calculate the Fourier transform of each integrable piece
+$K_{\varepsilon,R}=K\CZind_{\{\varepsilon<|x|<R\}}$.
+At frequency zero we need a signed integral over the whole annulus.
+Near its edges even a small displacement may pick up an uncontrolled
+part of a shell. This suggests a second estimate with absolute values,
+but only over shells of bounded ratio.
+
+\HAIdea{Measure signed mass and absolute mass separately}
+For the Hilbert kernel on the line, every symmetric annulus has
+signed integral zero. Its absolute integral is
+\[
+ \int_{a<|x|<b}\frac{dx}{\pi|x|}
+    =\frac2\pi\log\frac ba.
+\]
+Thus the annulus $(1,2^{10})$ in the radial variable costs ten
+times as much absolute mass as $(1,2)$. We will be able to pay
+for a bounded number of doubling shells near a moving boundary.
+We cannot afford to use the absolute mass over the entire
+truncation. In the interior the alternatives are cancellation
+of the constant term and oscillation of the exponential.
+
+\begin{proposition}[A uniform Fourier estimate]\label{prop:c5-annuli}
+Let $K\in L^1_{\mathrm{loc}}(\CZR^n\setminus\{0\})$ and suppose
+\begin{equation}\label{eq:c5-annuli}
+ \sup_{0<a<b}\left|\int_{a<|x|<b}K(x)\,dx\right|\le A,\qquad
+ \sup_{a>0}\int_{a<|x|<2a}|K(x)|\,dx\le B,\qquad
+ \CZhor(K)\le D .
+\end{equation}
+Then $\|\widehat{K_{\varepsilon,R}}\|_\infty\le C_n(A+B+D)$
+for all $0<\varepsilon<R<\infty$.
+\end{proposition}
+
+\begin{proof}
+We first record the equivalent first moment estimate
+\begin{equation}\label{eq:c5-moment}
+ \int_{|x|<a}|x||K(x)|\,dx
+ \le B\sum_{k\ge0}2^{-k}a=2Ba .
+\end{equation}
+In fact the $k$th term corresponds to
+$2^{-k-1}a<|x|<2^{-k}a$. Conversely a bound $B'a$ for the moment,
+applied at $2a$ and divided by $a$, bounds the absolute shell mass by
+$2B'$.
+
+At $\xi=0$ use the first bound in \eqref{eq:c5-annuli}. Otherwise set
+$s=|\xi|^{-1}$. On $U=\{\varepsilon<|x|<\min(s,R)\}$ subtract
+the constant phase at the origin. We get
+\[
+ \left|\int_U K(x)e^{-2\pi ix\cdot\xi}\,dx\right|
+ \le A+2\pi|\xi|\int_{|x|<s}|x||K(x)|\,dx\le A+4\pi B .
+\]
+The empty region contributes zero. The factor $s$ in the moment
+cancels exactly the price $|\xi|$ of subtracting the phase.
+
+\HARemark{Choose the half-period at a specific frequency}
+For $\xi=(3,4)$ in the plane the dividing scale is $s=1/5$ and
+the appropriate translation is $h=(3/50,4/50)$. It satisfies
+\[
+ |h|=\frac1{10},\qquad h\cdot\xi=\frac9{50}+\frac{16}{50}
+ =\frac12,\qquad e^{-2\pi ih\cdot\xi}=-1 .
+\]
+The translation has changed the phase by half a cycle.
+At the same time $|x|>s$ implies $|x|>2|h|$, the condition
+required to estimate the translated kernel difference.
+This is why the frequency split uses the reciprocal of $|\xi|$.
+
+On $V=\{a<|x|<R\}$ with $a=\max(s,\varepsilon)<R$, the phase
+can make many turns. Translate by just half a period, taking
+$h=\xi/(2|\xi|^2)$, so $e^{2\pi ih\cdot\xi}=-1$ and $2|h|=s$.
+Writing $J$ for this part of the Fourier integral gives
+\[
+ 2J=\int e^{-2\pi ix\cdot\xi}
+  \big[\CZind_V(x)K(x)-\CZind_V(x-h)K(x-h)\big]\,dx .
+\]
+To see the sign, in the second integral put $u=x-h$.
+Its value before subtraction is
+\[
+ e^{-2\pi ih\cdot\xi}\int_V K(u)e^{-2\pi iu\cdot\xi}\,du
+     = e^{-\pi i}J=-J .
+\]
+This is a finite difference substitute for integration by parts.
+The kernel need not have derivatives. We pay for the difference on
+the overlap and for the two strips where the characteristic
+functions differ.
+
+\input{figures/learn05-shift}
+
+On the overlap, $|x|>2|h|$ and the integral of the absolute
+difference is at most $D$. On each unmatched part use its own
+variable $u=x$ or $u=x-h$ in $V$. The other point is outside $V$,
+so either $a<|u|\le a+|h|$ or $R-|h|\le |u|<R$.
+These strips lie in the shells $(a,2a)$ and $(R/2,R)$ up to null
+boundaries. Each unmatched part costs at most $2B$, even when the
+strips overlap. This proves the bound in all positions of $s$.
+\end{proof}
+
+\HARemark{Add the three estimates explicitly}
+For $V$ nonempty the preceding argument gives $2|J|\le D+4B$.
+With $U$ as above, for every $\xi\ne0$ we obtain
+\[
+ \begin{aligned}
+ |\widehat{K_{\varepsilon,R}}(\xi)|
+ &\le \left|\int_U e^{-2\pi ix\cdot\xi} K(x)\,dx\right|+|J|\\
+ &\le A+(4\pi+2)B+D/2 .
+ \end{aligned}
+\]
+If $s\ge R$ the second integral is absent. If $s\le\varepsilon$
+only the second remains. The same upper bound therefore covers
+radii ordered in either way, and it also covers $\xi=0$.
+We are taking the supremum of the Fourier transforms here.
+The pointwise supremum of the outputs of all the operators is a
+different question.
+
+\begin{corollary}\label{cor:c5-uniform}
+Under \eqref{eq:c5-annuli} the operators $f\mapsto K_{\varepsilon,R}*f$
+are uniformly of weak type $(1,1)$ and strong type $(p,p)$ for
+$1<p<\infty$, with constants at most $C_{n,p}(A+B+D)$.
+\end{corollary}
+\begin{proof}
+For the truncated kernel we still need \eqref{eq:c5-hormander},
+now for \emph{every} $h$. In the region $|x|>2|h|$ both
+$|x|$ and $|x-h|$ are within a factor two of each other.
+
+If exactly one lies in $(\varepsilon,R)$, the radius inside that
+interval belongs to $(\varepsilon,2\varepsilon)$ or $(R/2,R)$.
+Integrate its own kernel there, translating when needed. The cost
+is at most $4B$ in total. When both are inside we use $D$ and
+when both are outside we pay nothing. Apply Theorem~\ref{th:c5-cz}
+with Proposition~\ref{prop:c5-annuli}.
+\end{proof}
+
+More explicitly, let $r=|x|>2|h|$ and $s=|x-h|$. Then
+$r/2<s<3r/2$, so $\max(r,s)<2\min(r,s)$. Write $u$ for whichever
+of $x$ and $x-h$ lies in the annulus, and $v$ for the other one.
+If $|v|\le\varepsilon$ then
+$\varepsilon<|u|<2|v|\le2\varepsilon$.
+If $|v|\ge R$ then $R/2\le |v|/2<|u|<R$. Each of these alternatives
+costs $B$ for each of the two possibilities for $u$. The total
+$4B$ is independent of $R/\varepsilon$, however many doubling
+shells fit \emph{between} the two cuts.
+
+For a homogeneous kernel the shell mass equals
+$(\log 2)\|\Omega\|_1$ and the signed annular integral is
+$\log(b/a)\int\Omega\,d\sigma$. This explains exactly how the
+familiar angular assumptions enter. The converse implication from
+an operator bound to signed annular cancellation, given the shell
+bound, is the subject of Exercise~\ref{fa:ex:5.9}.
+Uniform bounds on individual truncations do not by themselves control
+their pointwise supremum. Compare Exercise~\ref{fa:ex:5.3}.
+
+\subsection{The scalar limit that survives subtraction}
+
+\begin{proposition}[Existence of a principal value]\label{prop:c5-pv}
+Assume only the absolute shell bound in \eqref{eq:c5-annuli}.
+Then $\CZpv K$, defined by letting $\varepsilon\downarrow0$
+in $\int_{|x|>\varepsilon}K(x)\phi(x)\,dx$ for all $\phi\in\CZS$,
+exists in $\CZS'$ precisely when the following limit is finite.
+\begin{equation}\label{eq:c5-mass}
+ L=\lim_{\varepsilon\downarrow0}\int_{\varepsilon<|x|<1}K(x)\,dx .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For every test function,
+\[
+ \int_{|x|>1}|K(x)\phi(x)|\,dx
+ \le B\sup_x |x||\phi(x)|\sum_{k\ge0}2^{-k}.
+\]
+Here the $k$th shell starts at $2^k$. A smooth compactly supported
+test equal to one on the unit ball therefore forces
+\eqref{eq:c5-mass}. Conversely subtract $\phi(0)$ only in the unit
+ball. The subtracted integrand is dominated by
+$\|\nabla\phi\|_\infty |x||K(x)|$, integrable there by
+\eqref{eq:c5-moment}. Dominated convergence gives
+\begin{equation}\label{eq:c5-finitepart}
+ \langle\CZpv K,\phi\rangle
+  =L\phi(0)+\int_{|x|<1} K(x)[\phi(x)-\phi(0)]\,dx
+          +\int_{|x|>1}K(x)\phi(x)\,dx .
+\end{equation}
+The three bounds use only fixed Schwartz seminorms, so the resulting
+functional is continuous.
+\end{proof}
+
+\HARemark{Check that the unit radius is arbitrary}
+Repeat the subtraction with a fixed $b>0$ in place of $1$.
+For $b>1$ the scalar in \eqref{eq:c5-finitepart} changes by
+\[
+ L_b-L=\int_{1<|x|<b}K(x)\,dx.
+\]
+The remaining integrals on that shell change from the integrand
+$K(x)\phi(x)$ to $K(x)(\phi(x)-\phi(0))$. Their change equals
+$-(L_b-L)\phi(0)$, so the total pairing is unchanged.
+For $0<b<1$ interchange the two radii. This check explains why
+the scalar term must accompany the subtraction even when both
+remaining integrals converge absolutely.
+
+\begin{corollary}\label{cor:c5-pv}
+Assume \eqref{eq:c5-annuli} and \eqref{eq:c5-mass}. The formula
+\[
+ Tf(x)=\lim_{\varepsilon\downarrow0}\int_{|y|>\varepsilon}K(y)f(x-y)\,dy
+ \qquad (f\in\CZS)
+\]
+defines an operator with the extensions in Corollary~\ref{cor:c5-uniform}.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:c5-finitepart} on $\phi(y)=f(x-y)$ for each fixed
+$x$. In particular $K_{1/j,j}*f(x)\to Tf(x)$.
+For the strong bound apply Fatou to the $p$th powers. For the weak
+bound use
+$\CZind_{\{|Tf|>\lambda\}}\le\liminf_j\CZind_{\{|K_{1/j,j}*f|>\lambda\}}$.
+Complete as in Theorem~\ref{th:c5-cz}. This proves boundedness of
+the extension. Identifying a pointwise limit on the extended domain
+requires a further argument.
+\end{proof}
+
+\begin{example}[An oscillation in the logarithm of the radius]\label{ex:c5-power}
+Let $t\in\CZR\setminus\{0\}$ and $K(x)=|x|^{-n-it}$.
+All three estimates in \eqref{eq:c5-annuli} hold, yet the principal
+value fails even on a Gaussian. Different sequences of radii can
+produce different bounded operators.
+\end{example}
+
+Write $\sigma_{n-1}=|S^{n-1}|$. Direct integration gives
+\[
+ \int_{a<|x|<b}K(x)\,dx
+   =\sigma_{n-1}\frac{b^{-it}-a^{-it}}{-it},\qquad
+ \int_{a<|x|<2a}|K(x)|\,dx=\sigma_{n-1}\log2.
+\]
+The first expression has modulus at most $2\sigma_{n-1}/|t|$.
+Also $|\nabla K(x)|=|n+it|\,|x|^{-n-1}$, so we may apply
+Proposition~\ref{prop:c5-gradient}. But
+$\varepsilon^{-it}=\exp(-it\log\varepsilon)$ keeps circling as
+$\varepsilon\downarrow0$. Along
+$\varepsilon_j=\exp(-2\pi j/|t|)$ its value is one, and along
+$\varepsilon'_j=\exp(-(2j+1)\pi/|t|)$ it is minus one.
+The two absolutely convergent integrals in
+\eqref{eq:c5-finitepart} are unchanged. Denote their sum by
+$P_t(\phi)$. The two limiting distributions are
+\[
+ P_t\qquad\text{and}\qquad
+ P_t-\frac{2\sigma_{n-1}}{it}\delta_0 .
+\]
+Each yields the bounds by the same Fatou argument. For a Schwartz
+input the two limits differ wherever $f(x)\ne0$.
+
+\HARemark{Watch the missing scalar oscillate}
+Set $t=1$ and $\varepsilon=e^{-s}$. Then
+\[
+ \begin{aligned}
+ \frac1{\sigma_{n-1}}\int_{\varepsilon<|x|<1}K(x)\,dx
+ &=\frac{e^{is}-1}{i}\\
+ &=\sin s+i(1-\cos s).
+ \end{aligned}
+\]
+The real part alone has the same value at $s=2\pi j$ and
+$s=(2j+1)\pi$. The imaginary part alternates between $0$ and $2$.
+This gives $P_1$ and $P_1+2i\sigma_{n-1}\delta_0$ on the two
+subsequences. For $\phi(x)=e^{-\pi |x|^2}$ the difference between
+the two limiting pairings is exactly $2i\sigma_{n-1}$ since
+$\phi(0)=1$.
+
+\input{figures/learn05-phases}
+
+\CZlead{Which extension respects dilations?}
+For $\operatorname{Re}z<n$ separating the value at zero gives
+\begin{align*}
+ U_z(\phi)=\int |x|^{-z}\phi(x)\,dx
+ &=\int_{|x|<1}\frac{\phi(x)-\phi(0)}{|x|^z}\,dx
+   +\int_{|x|>1}\frac{\phi(x)}{|x|^z}\,dx
+   +\frac{\sigma_{n-1}}{n-z}\phi(0).
+\end{align*}
+The right side continues meromorphically to
+$\operatorname{Re}z<n+1$. On compact substrips the first integrand
+gains a power of $|x|$, so even the additional logarithms from
+differentiation in $z$ are integrable. At infinity rapid decay
+suffices. The identity $U_z(\phi_\lambda)=\lambda^{-z}U_z(\phi)$,
+where $\phi_\lambda(x)=\lambda^{-n}\phi(x/\lambda)$, continues
+by the identity theorem. In particular
+$U_{n+it}=P_t-\sigma_{n-1}\delta_0/(it)$ is homogeneous of
+degree $-n-it$. Since $\delta_0$ has degree $-n$, $P_t$ is not.
+
+We can also find the necessary correction without analytic
+continuation. Use $x=\lambda y$ in the two absolutely convergent
+integrals defining $P_t(\phi_\lambda)$. The cutoff for subtracting
+$\phi(0)$ has moved from $1$ to $1/\lambda$. Restoring it gives
+\[
+ \begin{aligned}
+ P_t(\phi_\lambda)
+ &=\lambda^{-n-it}\left(
+    P_t(\phi)+\sigma_{n-1}\phi(0)\int_{1/\lambda}^{1}r^{-1-it}\,dr
+                        \right)\\
+ &=\lambda^{-n-it}P_t(\phi)+\frac{\sigma_{n-1}}{it}
+              (\lambda^{-n}-\lambda^{-n-it})\phi(0).
+ \end{aligned}
+\]
+The oriented integral also handles $0<\lambda<1$. Since
+$\phi_\lambda(0)=\lambda^{-n}\phi(0)$, subtracting
+$\sigma_{n-1}\delta_0/(it)$ cancels the excess exactly.
+In particular $P_t$ already scales correctly at the isolated scales
+$\lambda=e^{2\pi j/|t|}$. Such a discrete test would miss the
+defect in continuous homogeneity.
+
+There is an additional distinction between a homogeneous extension
+and a subsequential limit. Along any sequence with
+$\varepsilon^{-it}\to w$ the extension obtained is
+$P_t+\sigma_{n-1}(w-1)\delta_0/(it)$. Conversely convergence on a
+single test with value one at zero forces this scalar phase to have
+a limit, since the other two terms converge. Every such $w$ has
+modulus one. The homogeneous extension would require $w=0$, so it
+cannot be obtained by choosing a sequence of these sharp deletions.
+
+For uniqueness, the difference of two homogeneous extensions would
+be supported at zero. Recall why such a distribution uses only finitely
+many derivatives at zero. On tests in a fixed ball its continuity
+bounds it by sup norms through some order $m$.
+
+If that jet vanishes,
+multiply the test by a cutoff equal to one near zero with support of
+radius $r$. Its value under the distribution stays unchanged. In the product rule put $\ell$ derivatives on the cutoff and
+$j-\ell$ on the test. Taylor's formula bounds the corresponding
+product for $j\le m$ by
+\[
+ C r^{-\ell}r^{m+1-(j-\ell)}=C r^{m+1-j}\longrightarrow0.
+\]
+The value of the distribution is therefore zero. Subtracting a cutoff Taylor polynomial now expresses
+the distribution as a finite combination of $\partial^\alpha\delta_0$.
+Their degrees $-n-|\alpha|$ exclude $-n-it$.
+
+Finally continue \eqref{eq:c4-power} from
+$0<\operatorname{Re}z<n$ through the same strip up to
+$\operatorname{Re}z<n+1$, avoiding $z=n$. On the frequency side
+$|\xi|^{z-n}$ is locally integrable for $\operatorname{Re}z>0$.
+Since $\widehat{\delta_0}=1$, we obtain
+\begin{equation}\label{eq:c5-power}
+ \widehat{P_t}(\xi)=
+ \pi^{n/2+it}\frac{\Gamma(-it/2)}{\Gamma((n+it)/2)}
+             |\xi|^{it}+\frac{\sigma_{n-1}}{it}\qquad(\xi\ne0).
+\end{equation}
+The extra constant records exactly which sequence was used.
+
+% Textbook, p. 98
+\section{Generalized Calderón--Zygmund operators}\label{sec:generalized-cz-operators}
+
+In \eqref{eq:c5-far} the Fourier transform has already done its work.
+The remaining argument compares a source at $y$ with a source at
+$c_Q$. There is no need for the response at $x$ to depend only on
+$x-y$. Let $\Delta_0=\{(x,x):x\in\CZR^n\}$ be the diagonal.
+A measurable kernel $K(x,y)$ off $\Delta_0$ represents $T$ away
+from the support if, for compactly supported inputs in its stated
+domain,
+\begin{equation}\label{eq:c5-off}
+ Tf(x)=\int_{\CZR^n}K(x,y)f(y)\,dy
+       \quad\text{for almost every } x\notin\operatorname{supp}f .
+\end{equation}
+Here the support is the closed essential support. We understand the
+integral on the right as an ordinary Lebesgue integral. On the
+support no formula is imposed.
+
+\HAIdea{Decide which point is moving}
+Think of $y$ as the position of a unit source, and $x$ as the
+observation point. A source at $y$ paired with an opposite source
+at $z$ gives $K(x,y)-K(x,z)$. For an adjoint operator an analogous
+pair of sources in the \emph{other} variable gives
+$\overline{K(x,y)-K(w,y)}$. This second expression is integrated
+in $y$ because $y$ is now the output variable. The two tests below
+record precisely these two experiments.
+
+We need two regularity tests. They differ in which variable is
+integrated.
+\begin{align}
+ \sup_{y\ne z}\int_{|x-y|>2|y-z|}
+     |K(x,y)-K(x,z)|\,dx&\le D_y,\label{eq:c5-hy}\\
+ \sup_{x\ne w}\int_{|x-y|>2|x-w|}
+     |K(x,y)-K(w,y)|\,dy&\le D_x.\label{eq:c5-hx}
+\end{align}
+In the first test one holds the sources fixed. In the second the
+observation points are fixed. Reflection made these two tests
+equivalent for convolutions.
+
+\HARemark{Verify both tests for convolution}
+For $K(x,y)=k(x-y)$ set $u=x-y$. In the source test
+$x-z=u-(z-y)$ and $dx=du$. In the observation test
+$w-y=u-(x-w)$ and the change of variables in $y$ is a
+reflection followed by a translation. The absolute Jacobian is
+one in both cases. Explicitly,
+\[
+ \begin{aligned}
+ \int_{|x-y|>2|y-z|}|K(x,y)-K(x,z)|\,dx
+ &=\int_{|u|>2|h|}|k(u)-k(u-h)|\,du \quad(h=z-y),\\
+ \int_{|x-y|>2|x-w|}|K(x,y)-K(w,y)|\,dy
+ &=\int_{|u|>2|h|}|k(u)-k(u-h)|\,du \quad(h=x-w).
+ \end{aligned}
+\]
+Both suprema are $\CZhor(k)$. If the kernel has a coefficient
+depending separately on $x$, the two formulas can behave very
+differently.
+
+\begin{theorem}[The two-variable estimate]\label{th:c5-general}
+Let $T$ be linear and bounded on $L^2(\CZR^n)$ and assume
+\eqref{eq:c5-off} for compactly supported $L^2$ inputs.
+Under \eqref{eq:c5-hy}, $T$ has weak type $(1,1)$ and strong type
+$(p,p)$ for $1<p\le2$. With \eqref{eq:c5-hx} as well, the strong
+bounds hold for $1<p<\infty$. The constants depend only on $n,p$,
+$\|T\|_{2\to2}$ and the indicated difference bounds.
+\end{theorem}
+
+\begin{proof}
+Start with bounded inputs of bounded support. Their bad parts
+$b_Q$ are bounded and supported on $\overline Q$. For $x\notin Q^*$
+subtract $K(x,c_Q)$ inside the integral against $b_Q$. In
+\eqref{eq:c5-hy} take the first source to be $c_Q$ and the second
+to be $y$. The region $|x-c_Q|>2|y-c_Q|$ then contains $(Q^*)^c$
+by Figure~\ref{fig:c5-bad-cubes}. Thus
+\[
+ \int_{(Q^*)^c}|Tb_Q(x)|\,dx
+ \le\int_Q |b_Q(y)|\int_{|x-c_Q|>2|y-c_Q|}
+               |K(x,y)-K(x,c_Q)|\,dx\,dy
+ \le D_y\|b_Q\|_1 .
+\]
+This replaces \eqref{eq:c5-far}. With $A=\|T\|_{2\to2}$ the good
+part and the enlarged cubes have precisely the old bounds. The
+$L^2$ limit of the bad sum, completion in measure and interpolation
+in the proof of Theorem~\ref{th:c5-cz} give the first assertion.
+In particular the proof has used \eqref{eq:c5-off} only on bounded
+inputs of bounded support.
+
+One can see why the second condition enters by testing a kernel
+with a rough dependence on just one variable. On the line let
+$T f(x)=\CZind_{(0,\infty)}(x) Hf(x)$. Its $L^2$ norm is at most
+one, and the first difference condition for
+$K(x,y)=\CZind_{(0,\infty)}(x)/(\pi(x-y))$ follows from the
+calculation at the beginning of the chapter. For $x>0$ and $w<0$,
+however, the second integral contains
+\[
+ \frac1\pi\int_{|x-y|>2|x-w|}\frac{dy}{|x-y|}=\infty .
+\]
+This example still has all the strong bounds by the factorization
+through $H$. The two hypotheses are sufficient. The first alone
+does not automatically supply the estimate on the adjoint kernel.
+
+\HARemark{Check absolute integrability before forming the adjoint}
+Let $E,F$ be nonempty compact sets with distance $d>0$.
+Cover $F$ by finitely many open balls $V=B(v,d/10)$ with
+$v\in F$. If $x\in E$ and $y,z\in V$, then
+\[
+ |x-z|\ge d-d/10=9d/10,\qquad 2|y-z|<4d/10 .
+\]
+Thus \eqref{eq:c5-hy} can be used with first source $z$.
+For almost every $x\in E$, equation \eqref{eq:c5-off} gives
+\[
+ a_V(x)=\frac1{|V|}T\CZind_V(x)
+       =\frac1{|V|}\int_V K(x,z)\,dz .
+\]
+The average has a quantitative integral bound,
+\[
+ \int_E |a_V(x)|\,dx\le
+ |E|^{1/2}|V|^{-1}\|T\CZind_V\|_2
+ \le \|T\|_{2\to2}(|E|/|V|)^{1/2}.
+\]
+Subtract this average from $K(x,y)$ and use Tonelli for the
+absolute differences to obtain
+\[
+ \int_V\!\int_E |K(x,y)-a_V(x)|\,dx\,dy
+ \le |V|^{-1}\int_V\!\int_V\!\int_E
+       |K(x,y)-K(x,z)|\,dx\,dz\,dy\le D_y|V|.
+\]
+
+It follows that
+\[
+ \int_V\!\int_E |K(x,y)|\,dx\,dy
+ \le D_y|V|+\|T\|_{2\to2}|E|^{1/2}|V|^{1/2}<\infty.
+\]
+Summing over the finite cover proves integrability on $E\times F$.
+
+Thus for bounded $f,g$ supported on $F,E$ respectively,
+\[
+ \langle Tf,g\rangle=
+  \int_F f(y)\overline{\left(\int_E\overline{K(x,y)}g(x)\,dx\right)}\,dy .
+\]
+Varying $f$ and exhausting the complement of $\operatorname{supp}g$
+shows that the kernel of $T^*$ there is $K^*(y,x)=\overline{K(x,y)}$.
+Its first difference estimate is exactly \eqref{eq:c5-hx}. The
+preceding proof on bounded inputs gives the bounds for $T^*$ up to
+exponent two. Here is the variable check with the letters of the
+kernel kept in their original order. For fixed $x,w$ the integral
+to be bounded for the adjoint is
+\[
+ \int_{|y-x|>2|x-w|}
+       |K^*(y,x)-K^*(y,w)|\,dy
+ =\int_{|x-y|>2|x-w|}|K(x,y)-K(w,y)|\,dy .
+\]
+It is the source difference for $T^*$ and the observation difference
+for $T$. If $p>2$, then $p'<2$, so for bounded compactly supported
+$f,g$ this yields
+$|\langle Tf,g\rangle|\le\|f\|_p\|T^*g\|_{p'}
+\le C\|f\|_p\|g\|_{p'}$. Testing with the truncated phase and
+power of $Tf$ used in Theorem~\ref{th:c3-riesz} proves the $L^p$
+bound. Density finishes the proof.
+\end{proof}
+
+\subsection{Pointwise tests and two examples on the line}
+
+Following Coifman and Meyer, call $K$ a \emph{standard kernel} if,
+for some $0<\delta\le1$ and $C<\infty$, writing $d=|x-y|>0$,
+\begin{equation}\label{eq:c5-standard}
+\begin{aligned}
+ |K(x,y)|&\le Cd^{-n},\\
+ |K(x,y)-K(x,z)|&\le C|y-z|^\delta d^{-n-\delta}
+                   &&(2|y-z|\le d),\\
+ |K(x,y)-K(w,y)|&\le C|x-w|^\delta d^{-n-\delta}
+                   &&(2|x-w|\le d).
+\end{aligned}
+\end{equation}
+For a displacement of length $h>0$, the radial integral in either
+test is bounded by a dimensional constant times
+$Ch^\delta\int_{2h}^\infty r^{-1-\delta}\,dr=C2^{-\delta}/\delta$.
+The size bound has a different use. It gives absolute convergence of
+the truncated integrals away from the diagonal.
+
+\CZlead{The Cauchy integral above a graph.}
+Let $A:\CZR\to\CZR$ be Lipschitz with constant $L$ and put
+$\gamma(u)=u+iA(u)$. The parametrization gives
+$|u-v|\le|\gamma(u)-\gamma(v)|\le(1+L)|u-v|$.
+For smooth compactly supported data and $\operatorname{Im}z>A(\operatorname{Re}z)$
+the integral
+\[
+ C_\Gamma f(z)=\frac{1}{2\pi i}\int_\CZR
+            \frac{f(t)(1+iA'(t))}{\gamma(t)-z}\,dt
+\]
+is analytic in $z$. Indeed, $A'$ exists almost everywhere and is
+bounded by $L$, and the denominator stays away from zero on compact
+subsets above the graph. The boundary jump formula
+on pp.~99--100 of the text gives almost everywhere
+\[
+ \lim_{\varepsilon\downarrow0}C_\Gamma f(\gamma(x)+i\varepsilon)
+ =\tfrac12 f(x)+\frac{i}{2\pi}\lim_{\varepsilon\downarrow0}
+   \int_{|x-t|>\varepsilon}
+        \frac{f(t)(1+iA'(t))}{\gamma(x)-\gamma(t)}\,dt .
+\]
+We can verify this jump directly for the present smooth data.
+Fix a point $x$ where $A$ is differentiable, write
+$w(t)=\gamma(t)-\gamma(x)$ and choose $r>0$. Split the numerator
+by writing
+\[
+ f(t)=\big(f(t)-f(x)\CZind_{\{|t-x|<r\}}\big)
+          + f(x)\CZind_{\{|t-x|<r\}} .
+\]
+For the bracket the two limiting procedures coincide by dominated
+convergence. On $|t-x|<r$ its modulus is at most
+$\|f'\|_\infty|t-x|$ and $|w(t)-i\varepsilon|\ge |t-x|$.
+The bounded factor $\gamma'(t)=1+iA'(t)$ remains. Farther away
+use compact support and the fixed gap $r$.
+
+For the constant part choose the logarithm with argument in
+$(-3\pi/2,\pi/2)$, whose cut is the positive imaginary ray.
+The path $w(t)-i\varepsilon$ does not meet the cut. Its real part
+is $t-x$, and at the only possible crossing it is $-i\varepsilon$.
+The fundamental theorem for absolutely continuous functions gives
+\[
+ \int_{x-r}^{x+r}\frac{\gamma'(t)}{w(t)-i\varepsilon}\,dt
+ =\log(w(x+r)-i\varepsilon)-\log(w(x-r)-i\varepsilon).
+\]
+Indeed the path at each positive height has compact image away
+from the cut, so composition with the logarithm is absolutely
+continuous. The limit of the right side is
+$D=\log w(x+r)-\log w(x-r)$. In the deleted integral at height
+zero apply the primitive separately on the two intervals. We obtain
+\[
+ \int_{\delta<|t-x|<r}\frac{\gamma'(t)}{w(t)}\,dt
+ =D+\log w(x-\delta)-\log w(x+\delta).
+\]
+Since $w(x\pm\delta)=\pm\delta(1+iA'(x))+o(\delta)$, the log moduli
+in the last difference cancel in the limit. If
+$\theta=\arg(1+iA'(x))\in(-\pi/2,\pi/2)$, the left and right
+arguments tend to $\theta-\pi$ and $\theta$. Thus the deleted
+integral tends to $D-i\pi$. The upper boundary value exceeds it
+by $i\pi$ before multiplication by $f(x)/(2\pi i)$.
+This gives $f(x)/2$. Reversing $w(t)$ to
+$\gamma(x)-\gamma(t)$ in the principal value changes the prefactor
+from $1/(2\pi i)$ to $i/(2\pi)$, which verifies both signs.
+For $A=0$ the result reduces to $(f+iHf)/2$, in agreement with
+the positive frequency projection of Chapter~\ref{ch:hilbert-transform}.
+
+
+The rough factor $1+iA'$ is attached to the input. What remains is
+the kernel $K(x,y)=1/(\gamma(x)-\gamma(y))$. For $2|y-z|\le d$,
+\[
+ |K(x,y)-K(x,z)|
+ \le\frac{|\gamma(y)-\gamma(z)|}{|x-y||x-z|}
+ \le 2(1+L)|y-z|/d^2 .
+\]
+Antisymmetry gives the other difference bound, and the size estimate
+has constant one. These calculations alone give no $L^2$ estimate.
+
+\HARemark{Check the jump on a tilted straight line}
+Take $A(t)=mt$, $m\in\CZR$. With
+$\gamma(t)=(1+im)t$ the two factors proportional to $1+im$ cancel,
+\[
+ \frac{\gamma'(t)}{\gamma(t)-\gamma(x)}
+       =\frac{1+im}{(1+im)(t-x)}=\frac1{t-x}.
+\]
+For the approach from above,
+\[
+ \frac{\gamma'(t)}{\gamma(t)-\gamma(x)-i\varepsilon}
+ =\frac1{t-x-\varepsilon(m+i)/(1+m^2)}.
+\]
+The shifted pole has positive imaginary part
+$\varepsilon/(1+m^2)$ for every real slope. This agrees with the
+choice of logarithm and the same jump $f(x)/2$ at every slope.
+
+\CZlead{Calderón commutators.}
+Set $q(x,y)=(A(x)-A(y))/(x-y)$. If $L<1$, then $|q|\le L$ and
+\[
+ \frac{1}{x-y+i(A(x)-A(y))}
+    =\frac1{x-y}\sum_{k\ge0}(-i)^k q(x,y)^k .
+\]
+This is a geometric series of kernels at separated points.
+Interchanging its sum with a principal value limit would require
+additional bounds. For every finite $L$ the kernels
+$K_k(x,y)=q(x,y)^k/(x-y)$ still satisfy \eqref{eq:c5-standard}.
+In fact
+\[
+ |q(x,y)-q(x,z)|
+ \le \frac{|A(z)-A(y)|}{d}
+        +|q(x,z)|\frac{|y-z|}{d}
+ \le 2L |y-z|/d .
+\]
+For $k\ge1$ the difference of the powers costs at most $kL^{k-1}$
+times this quantity. Also
+$|(x-y)^{-1}-(x-z)^{-1}|\le 2|y-z|/d^2$.
+The product estimate and antisymmetry give both bounds, including
+the case $k=0$ by the last calculation alone.
+
+For example the product difference can be arranged as
+\[
+ \big(K_k(x,y)-K_k(x,z)\big)
+ =\frac{q(x,y)^k-q(x,z)^k}{x-y}
+  + q(x,z)^k\left(\frac1{x-y}-\frac1{x-z}\right).
+\]
+Factoring $a^k-b^k=(a-b)\sum_{j=0}^{k-1}a^{k-1-j}b^j$ gives the
+bound $2(k+1)L^k|y-z|/d^2$ for $k\ge1$. When $A(t)=ct+d_0$ is
+affine the quotient $q$ is exactly $c$, so
+the $k$th operator reduces to $\pi c^kH$. For a general Lipschitz
+graph these pointwise kernel estimates give no such factorization
+of the operators.
+
+\begin{definition}[Calderón--Zygmund operator]\label{def:c5-czo}
+A linear operator bounded on $L^2(\CZR^n)$ is a
+\emph{Calderón--Zygmund operator} if it has a standard kernel
+satisfying \eqref{eq:c5-off} for compactly supported $L^2$ inputs.
+\end{definition}
+
+By Theorem~\ref{th:c5-general} such an operator has the full range
+of strong bounds between $1$ and $\infty$ and the weak lower endpoint.
+For the two examples we have checked the kernel estimates only.
+Section~\ref{sec:t1-applications} returns to the separate task of
+proving the initial $L^2$ bound.
+
+% Textbook, p. 101
+\section{Calderón--Zygmund singular integrals}\label{sec:cz-singular-integrals}
+
+Let $T$ satisfy Definition~\ref{def:c5-czo}. What part of $T$ can
+we reconstruct by deleting a neighbourhood of the diagonal and
+letting its width tend to zero? For $\varepsilon>0$ set
+\begin{equation}\label{eq:c5-truncation}
+ T_\varepsilon f(x)=\int_{|x-y|>\varepsilon}K(x,y)f(y)\,dy,\qquad
+ \CZnat f(x)=\sup_{\varepsilon>0}|T_\varepsilon f(x)|.
+\end{equation}
+We keep $T^*$ for the adjoint. For $f\in L^p$, $1\le p<\infty$,
+the integral is absolutely convergent. Indeed the truncated majorant
+$C|x-y|^{-n}\CZind_{\{|x-y|>\varepsilon\}}$ has $L^{p'}(dy)$ norm
+at most $C_{n,p}\varepsilon^{-n/p}$, using the supremum for $p=1$.
+For fixed $x$ this same bound with $\varepsilon/2$ as inner radius
+gives continuity in the radius at $\varepsilon$ by dominated
+convergence, since spheres have measure zero. The supremum over
+positive rationals gives the same measurable function. For each
+input we use these integral representatives at all radii.
+
+\HAIdea{Isolate the one coefficient that can fail to converge}
+Fix $x$ and a smooth compactly supported function $f$. For
+$0<\varepsilon<1$ separate the inner constant from the increment,
+\[
+ \begin{aligned}
+ T_\varepsilon f(x)
+ &= f(x)\,c_\varepsilon(x)+d_\varepsilon(x)+e(x),\\
+ c_\varepsilon(x)
+ &=\int_{\varepsilon<|x-y|<1}K(x,y)\,dy,\\
+ d_\varepsilon(x)
+ &=\int_{\varepsilon<|x-y|<1}K(x,y)\big(f(y)-f(x)\big)\,dy,\\
+ e(x)&=\int_{|x-y|\ge1}K(x,y)f(y)\,dy .
+ \end{aligned}
+\]
+The last term does not change with $\varepsilon$. For
+$0<\eta<\varepsilon$ the difference of the middle terms satisfies
+\[
+ \begin{aligned}
+ |d_\eta(x)-d_\varepsilon(x)|
+ &\le C\|\nabla f\|_\infty |S^{n-1}|
+                      \int_\eta^\varepsilon r^{1-n}r^{n-1}\,dr\\
+ &=C\|\nabla f\|_\infty |S^{n-1}|(\varepsilon-\eta).
+ \end{aligned}
+\]
+This tends to zero uniformly in $x$. Thus $c_\varepsilon(x)$
+is the only potential obstacle. If $f(x)=0$, this particular
+test would fail to detect any divergence of the coefficient.
+
+\begin{proposition}[A test for existence]\label{prop:c5-localmass}
+The truncations converge almost everywhere as $\varepsilon\downarrow0$
+for every $f\in C_c^\infty$ if and only if
+\[
+ \lim_{\varepsilon\downarrow0}
+       \int_{\varepsilon<|x-y|<1} K(x,y)\,dy
+\]
+exists and is finite for almost every $x$.
+\end{proposition}
+\begin{proof}
+By the preceding decomposition the scalar limit suffices at each
+point where it exists. To prove necessity we need a countable
+choice of tests, since the exceptional set for a general input
+may depend on that input. For each integer $j\ge1$ choose
+$\psi_j\in C_c^\infty$ equal to one on $B(0,j+1)$. For $|x|<j$
+and $|x-y|<1$ we have $|y|<j+1$, so
+\[
+ T_\varepsilon\psi_j(x)
+ =c_\varepsilon(x)+\int_{|x-y|\ge1}K(x,y)\psi_j(y)\,dy .
+\]
+Outside the union of the exceptional sets of this list, choose
+$j>|x|$ and let $\varepsilon$ tend to zero. The last term stays
+fixed and convergence on the left gives the scalar limit.
+\end{proof}
+
+Example~\ref{ex:c5-power} supplies a standard kernel for which
+existence fails. Even when the test succeeds there is the question
+of identification. The identity operator satisfies
+\eqref{eq:c5-off} with $K=0$, so all its truncations vanish.
+The same holds for multiplication by any $a\in L^\infty$.
+
+For a nonzero off-diagonal example take the line operator
+$T=H+aI$ for constant $a$. Its kernel away from the diagonal is
+$1/(\pi(x-y))$, independently of $a$, and the scalar test integral
+vanishes by symmetry. Consequently $T_\varepsilon f=H_\varepsilon f$
+tends to $Hf$ almost everywhere for each $f\in L^2$. At any point of
+convergence with $a f(x)\ne0$, the limiting value differs from $Tf(x)$.
+The Fourier multiplier of $T$ is $a-i\operatorname{sgn}\xi$, so a
+frequency description that includes the constant does distinguish
+these operators.
+
+\HARemark{A spatially varying coefficient}
+Let $a$ be any bounded measurable function, and consider
+$T_a f=Hf+a(x)f$ on the line. The integral representation at
+points outside the support of $f$ again agrees with that of $H$.
+The operators can still be distinguished by data which are
+constant on a neighbourhood. On the input
+$f=\CZind_{(0,1)}$ the two answers inside the interval are
+\[
+ \begin{aligned}
+ \lim_{\varepsilon\downarrow0}(T_a)_\varepsilon f(x)
+   &=\frac1\pi\log\frac{x}{1-x},\\
+ T_a f(x)&=\frac1\pi\log\frac{x}{1-x}+a(x)
+       \qquad\text{a.e. on }(0,1).
+ \end{aligned}
+\]
+The difference recovers the coefficient on the interval.
+The next proposition explains why this procedure captures the
+entire ambiguity in the general case.
+
+\begin{proposition}[The ambiguity on the diagonal]\label{prop:c5-diagonal}
+If two Calderón--Zygmund operators have the same kernel off the
+diagonal, their difference $S$ is multiplication by some
+$a\in L^\infty$, with $\|a\|_\infty\le\|S\|_{2\to2}$.
+\end{proposition}
+\begin{proof}
+For any bounded cube $Q$, $S\CZind_Q$ vanishes outside $\overline Q$.
+Partition space into half-open unit cubes $Q$ and set $a=S\CZind_Q$
+on each. Partition $Q$ into dyadic descendants $D$ of a fixed depth.
+The summands in $S\CZind_Q=\sum_D S\CZind_D$ have disjoint supports
+up to null boundaries, hence $S\CZind_D=a\CZind_D$. Consequently
+\[
+ |D|^{-1}\int_D |a|^2\le\|S\|_{2\to2}^2 .
+\]
+Dyadic differentiation gives the asserted bound almost everywhere,
+using a single exceptional set for the countable grid. To see the
+last step in detail, the unit cubes are disjoint even before taking
+closures, so the definition of $a$ is measurable and $|a|^2$ is
+locally integrable.
+
+For each fixed depth we have only finitely many
+descendants of one unit cube, and on the interior of $D$ all other
+summands vanish almost everywhere. The union of the exceptional sets
+over cubes and depths still has measure zero. Thus for almost every
+$x$ the averages over its shrinking dyadic cubes $D_j(x)$ satisfy
+\[
+ |a(x)|^2=\lim_{j\to\infty}|D_j(x)|^{-1}
+       \int_{D_j(x)}|a|^2\le\|S\|_{2\to2}^2 .
+\]
+One can also obtain the limit from ordinary ball differentiation
+by enclosing each such cube in $B(x,2\sqrt n\,\ell(D_j(x)))$.
+The ratio of volumes is fixed and the ball averages of
+$\big||a|^2-|a(x)|^2\big|$ tend to zero.
+
+Finite linear
+combinations of these indicators are dense in $L^2$, as one sees by
+approximating continuous functions of compact support on fine grids.
+The bounded operators $S$ and multiplication by $a$ agree there.
+\end{proof}
+
+This argument uses the operator bound essentially. On smooth functions
+a derivative also vanishes away from the support, but it cannot equal
+multiplication by a bounded function. See Exercise~\ref{fa:ex:5.6}.
+
+We call $T$ a \emph{Calderón--Zygmund singular integral} when the
+truncations in \eqref{eq:c5-truncation} converge almost everywhere to
+$Tf$ for every smooth compactly supported input. Our next objective is
+to transfer this identity to all finite exponents, including $p=1$.
+
+\subsection{A fractional average of the output}
+
+\begin{theorem}[Maximal truncations]\label{th:c5-maximal}
+For every Calderón--Zygmund operator $T$, $\CZnat$ is bounded on
+$L^p$, $1<p<\infty$, and is of weak type $(1,1)$.
+The bounds depend only on $n,p$, the constants in
+\eqref{eq:c5-standard} and the initial $L^2$ bound.
+\end{theorem}
+
+There is no hypothesis of principal value convergence here.
+The argument starts from the comparison used on the line in
+Lemma~\ref{lem:c3-cotlar}. To reach the weak endpoint we will
+average a small power of $|Tf|$, since a weak $L^1$ function may
+have infinite integral even on a bounded interval.
+
+\begin{lemma}[Cotlar's inequality]\label{lem:c5-cotlar}
+For $f\in C_c^\infty$ and $0<\nu<1$,
+\begin{equation}\label{eq:c5-cotlar}
+ \CZnat f(x)\le C_\nu
+ \left[\big(M(|Tf|^\nu)(x)\big)^{1/\nu}+Mf(x)\right].
+\end{equation}
+The estimate with $\nu=1$ also holds.
+\end{lemma}
+
+The following calculation explains the choice $\nu<1$.
+We use the weak norm $\|u\|_{1,\infty}=\sup_{s>0}s|\{|u|>s\}|$.
+
+\begin{lemma}[Kolmogorov's local inequality]\label{lem:c5-kolmogorov}
+If $\|Sf\|_{1,\infty}\le W\|f\|_1$ and $0<|E|<\infty$, then
+for $0<\nu<1$,
+\[
+ \left(\frac1{|E|}\int_E |Sf|^\nu\right)^{1/\nu}
+ \le (1-\nu)^{-1/\nu}\frac{W\|f\|_1}{|E|}.
+\]
+\end{lemma}
+\begin{proof}
+Write $D=W\|f\|_1$. If $D=0$, the result is immediate. Otherwise
+the two estimates for $|E\cap\{|Sf|>s\}|$ agree at $s_0=D/|E|$.
+Integrating the distribution function gives
+\[
+ \int_E |Sf|^\nu
+ \le \nu|E|\int_0^{s_0}s^{\nu-1}\,ds
+      +\nu D\int_{s_0}^\infty s^{\nu-2}\,ds
+ =\frac{|E|^{1-\nu}D^\nu}{1-\nu}.
+\]
+The second integral is exactly where $\nu=1$ would fail.
+\end{proof}
+
+\HARemark{Follow the exponent through the distribution integral}
+For a numerical case take $|E|=4$, $D=2$ and $\nu=1/2$. The
+two estimates $\min(4,2/s)$ cross at $s=1/2$. Evaluate the two
+pieces separately,
+\[
+ \begin{aligned}
+ \frac12\int_0^{1/2}4s^{-1/2}\,ds
+    &=4\sqrt{1/2}=2\sqrt2,\\
+ \frac12\int_{1/2}^\infty 2s^{-3/2}\,ds
+    &=2(1/2)^{-1/2}=2\sqrt2.
+ \end{aligned}
+\]
+Divide their sum by $|E|$ and take the power $1/\nu=2$.
+This gives $(4\sqrt2/4)^2=2$, the same as
+$(1-\nu)^{-1/\nu}D/|E|=4\cdot2/4$.
+
+\input{figures/learn05-weak}
+
+Sharpness of the local calculation is visible on $(0,1)$.
+Take $v(t)=1/t$ there, extended by zero off this interval.
+Then $|\{v>s\}|=\min(1,1/s)$ and $\|v\|_{1,\infty}=1$.
+On $E=(0,b)$ with $0<b\le1$,
+\[
+ \left(\frac1b\int_0^b t^{-\nu}\,dt\right)^{1/\nu}
+      =(1-\nu)^{-1/\nu} b^{-1}.
+\]
+At $\nu=1$ the average is infinite on every such interval. At
+$\nu=1/2$ it is finite after taking the half power, with
+$(b^{-1}\int_0^b v^{1/2})^2=4/b$. We shall use precisely this
+kind of estimate for the part of the output produced by data
+supported close to $x$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:c5-cotlar}]
+Fix $x$ and $\varepsilon>0$. Take $B=B(x,\varepsilon/2)$,
+$h=f\CZind_{2B}$ and $u=f-h$. Then $T_\varepsilon f(x)$
+integrates only $u$, whose support is separated from $B$.
+We compare the truncated value at $x$ with $Tu(z)$ for almost
+every $z\in B$. This choice avoids evaluating an $L^2$ class at a
+prescribed point. How far may the observation point move?
+See Figure~\ref{fig:c5-truncation}.
+
+\input{figures/ch05-truncation}
+
+Put $A_k=\{y:2^k\varepsilon<|x-y|\le2^{k+1}\varepsilon\}$ for
+$k\ge0$. Since $2|x-z|\le |x-y|$ on these annuli,
+\eqref{eq:c5-standard} and the centred ball maximal function give
+\begin{equation}\label{eq:c5-shell}
+\begin{aligned}
+ |T_\varepsilon f(x)-Tu(z)|
+ &\le C\sum_{k\ge0}
+   \frac{\varepsilon^\delta}{(2^k\varepsilon)^{n+\delta}}
+          \int_{A_k}|f(y)|\,dy\\
+ &\le C_n C\sum_{k\ge0}2^{-k\delta}Mf(x)
+ \le C_{n,\delta,K}Mf(x).
+\end{aligned}
+\end{equation}
+\HARemark{Account for each power of two}
+Let $v_n=|B(0,1)|$. Passing from $A_k$ to its enclosing ball gives
+\[
+ \begin{aligned}
+ \frac{\varepsilon^\delta}{(2^k\varepsilon)^{n+\delta}}
+             \int_{A_k}|f|
+ &\le \frac{\varepsilon^\delta v_n(2^{k+1}\varepsilon)^n}
+                {(2^k\varepsilon)^{n+\delta}} Mf(x)\\
+ &=2^n v_n\,2^{-k\delta} Mf(x).
+ \end{aligned}
+\]
+The power $\varepsilon^\delta$ gained by moving the observation
+point compensates for the extra factor $\varepsilon^{-\delta}$
+from the difference quotient. In dimension $2$ with $\delta=1/2$,
+the bound from all the shells together is
+$4\pi(1-2^{-1/2})^{-1}Mf(x)$, before multiplying by the kernel
+constant. The strict gain $\delta>0$ is used in summing the series.
+Since $Tu=Tf-Th$ almost everywhere on $B$,
+\begin{equation}\label{eq:c5-three}
+ |T_\varepsilon f(x)|\le CMf(x)+|Tf(z)|+|Th(z)|
+       \quad\text{for almost every }z\in B .
+\end{equation}
+Raise this inequality to $\nu<1$ using
+$(a+b)^\nu\le a^\nu+b^\nu$ for nonnegative $a,b$, and average
+in $z$. The middle average is at most $M(|Tf|^\nu)(x)$. By
+Theorem~\ref{th:c5-general} and Lemma~\ref{lem:c5-kolmogorov},
+\[
+ \left(\frac1{|B|}\int_B|Th|^\nu\right)^{1/\nu}
+ \le C_\nu |B|^{-1}\int_{2B}|f|
+ \le 2^n C_\nu Mf(x).
+\]
+Taking the $1/\nu$ power and using the finite sum inequality
+$(a+b+c)^{1/\nu}\le 3^{1/\nu-1}(a^{1/\nu}+b^{1/\nu}+c^{1/\nu})$
+gives a bound independent of the radius. The exceptional set for
+$z$ has disappeared before taking the supremum in $\varepsilon$.
+Finally, Jensen's inequality gives
+$(M(|Tf|^\nu))^{1/\nu}\le M(Tf)$, proving the last assertion with,
+for example, the constant at $\nu=1/2$.
+\end{proof}
+
+\HARemark{A direct check when the fractional exponent is one half}
+For nonnegative $a,b,c$ the inequalities
+\[
+ \sqrt{a+b+c}\le\sqrt a+\sqrt b+\sqrt c,\qquad
+ (\sqrt a+\sqrt b+\sqrt c)^2\le3(a+b+c)
+\]
+follow by expanding the squares and applying Cauchy--Schwarz.
+In \eqref{eq:c5-three} use the first inequality before averaging
+over $z$, and the second after averaging. This gives
+\[
+ \begin{aligned}
+ |T_\varepsilon f(x)|
+ &\le 3CMf(x)+3\left(\frac1{|B|}\int_B |Tf|^{1/2}\right)^2
+                  +3\left(\frac1{|B|}\int_B |Th|^{1/2}\right)^2\\
+ &\le 3CMf(x)+3M(|Tf|^{1/2})(x)^2+
+                            12 W\,2^n Mf(x),
+ \end{aligned}
+\]
+where $W$ is the weak $(1,1)$ norm of $T$. The factor $4$ in the
+local estimate on $Th$ is exactly the one computed above. Taking
+the supremum over $\varepsilon$ at this stage costs no extra
+factor.
+
+
+Here is a second derivation of the $\nu=1$ assertion that explains
+the threshold argument on pp.~103--104. In \eqref{eq:c5-three}
+take $0<s<|T_\varepsilon f(x)|$. If $CMf(x)\ge s/3$, the desired
+bound for $s$ is immediate. Otherwise almost every $z\in B$ lies in
+$\{|Tf|>s/3\}$ or $\{|Th|>s/3\}$. If $W$ is the weak constant of
+$T$, then
+\[
+ |B|\le \frac3s\int_B|Tf(z)|\,dz+\frac{3W}s\|h\|_1
+       \le\frac{3|B|}{s}\big(M(Tf)(x)+2^nW Mf(x)\big).
+\]
+Divide by $|B|$, let $s$ increase to the truncated value, then
+take the supremum. This comparison works because the weak estimate
+controls the \emph{size of the set} where $Th$ is large. There was
+no integration of $|Th|$ at the endpoint.
+
+\begin{proof}[Proof of Theorem~\ref{th:c5-maximal}]
+For $1<p<\infty$ use the last assertion of Lemma~\ref{lem:c5-cotlar}.
+Theorems~\ref{th:c2-hl-maximal} and~\ref{th:c5-general} bound both
+$M(Tf)$ and $Mf$ in $L^p$.
+
+At $p=1$ the term $Mf$ already has the desired weak estimate.
+Write $v=|Tf|$, $D=\|v\|_{1,\infty}\le C\|f\|_1$.
+For a threshold $s>0$ set $a=2^{-1/\nu}s$.
+The part of $v^\nu$ on $\{v\le a\}$ has maximal function at most
+$s^\nu/2$. For the remaining part the distribution formula gives
+\[
+ \int_{\{v>a\}} v^\nu
+  =a^\nu|\{v>a\}|+\nu\int_a^\infty t^{\nu-1}|\{v>t\}|\,dt
+  \le D a^{\nu-1}/(1-\nu).
+\]
+Apply the weak $(1,1)$ estimate for $M$ to this remaining part.
+It gives
+\[
+ |\{(M(v^\nu))^{1/\nu}>s\}|
+ \le 2C_n s^{-\nu}D a^{\nu-1}/(1-\nu)
+ \le C_{n,\nu}D/s.
+\]
+Take $\nu=1/2$, then $s=\lambda/(2C_\nu)$ in
+\eqref{eq:c5-cotlar}. The union of the two resulting exceptional
+sets has measure at most $C\|f\|_1/\lambda$.
+
+To remove the smoothness assumption, take $f_j\to f$ in $L^p$
+with $f_j\in C_c^\infty$, including $p=1$. For each fixed positive
+radius the estimate following \eqref{eq:c5-truncation} gives
+$T_\varepsilon f_j(x)\to T_\varepsilon f(x)$. Hence
+$\CZnat f\le\liminf_j\CZnat f_j$ by taking the supremum after this
+comparison. Fatou for powers or for strict level sets passes both
+estimates to the actual integral representatives.
+\end{proof}
+
+\CZlead{Recovery of the operator.}
+Assume the principal value equals $Tg$ almost everywhere on
+$C_c^\infty$. Continuity in the positive radius and
+Theorem~\ref{th:c5-maximal} verify the measurability and maximal
+hypotheses of Theorem~\ref{th:c2-density}. To see the identification
+directly, fix $f\in L^p$, $1\le p<\infty$. For each smooth compact
+approximation $g$, outside its exceptional set we have
+\[
+ \limsup_{\varepsilon\downarrow0}|T_\varepsilon f-Tf|
+       \le \CZnat(f-g)+|T(f-g)|.
+\]
+The measure where the left side exceeds $\lambda$ is bounded by
+$C_p\lambda^{-p}\|f-g\|_p^p$ using the two operator bounds, weak
+when $p=1$. Approximate along one sequence and use
+$\lambda=1/j$. The resulting null set may depend on $f$.
+If only the scalar test of Proposition~\ref{prop:c5-localmass} is
+known, the same density principle gives existence. The resulting
+limit defines an $L^2$ bounded operator by the maximal bound and
+agrees with \eqref{eq:c5-off} away from each compact support, where
+all small truncations stabilize. Proposition~\ref{prop:c5-diagonal}
+then describes the possible difference from $T$.
+
+For unbounded inputs, the limsup estimate just used only involves
+quantities defined for the input under consideration. More explicitly,
+the exceptional set for an approximant $g_j$ is fixed after $g_j$
+is chosen, and we use the countable union over $j$. The remaining
+set where the limsup exceeds $\lambda$ lies, for every $j$, in
+\[
+ \{\CZnat(f-g_j)>\lambda/2\}
+      \ \cup\ \{|T(f-g_j)|>\lambda/2\}.
+\]
+Its measure is therefore bounded by the \emph{infimum} of the
+resulting estimates. No summability of $\|f-g_j\|_p^p$ is needed,
+and no common exceptional set for all $f\in L^p$ has been asserted.
+
+% Textbook, p. 105
+\section{A vector-valued extension}\label{sec:vector-valued-extension}
+
+Suppose a calculation produces a family $(T_j f)_j$. To bound
+$\|(\sum_j |T_j f|^2)^{1/2}\|_p$, separate scalar estimates may
+introduce a factor growing with the number of terms. At $p=2$ the
+square and the integral fit together exactly. Can we use this one
+exponent to treat the whole family at once?
+
+\HAIdea{Take the coordinate norm at each point}
+For two scalar functions form $F=(f_1,f_2)$. If
+$f_1=\CZind_{(0,1)}$ and $f_2=\CZind_{(1,2)}$, the pointwise
+Euclidean norm is $1$ on a set of measure $2$. Therefore
+\[
+ \begin{aligned}
+ \|F\|_{L^p(\ell^2)}&=2^{1/p},\\
+ \big(\|f_1\|_p^2+\|f_2\|_p^2\big)^{1/2}&=2^{1/2}.
+ \end{aligned}
+\]
+On $N$ disjoint unit intervals these answers become $N^{1/p}$
+and $N^{1/2}$. They agree for every $N$ at $p=2$.
+If all $N$ functions are the same unit-interval indicator, both
+answers are $N^{1/2}$ for every $p$. Thus passing the coordinate
+norm through the integral can lose information about overlap.
+The initial exponent $2$ is useful precisely because squares can
+be integrated in either order.
+
+\subsection{Integrating vectors and testing their norms}
+
+Let $B$ be a Banach space. A strongly measurable $F:\CZR^n\to B$
+is an almost everywhere limit in norm of measurable simple functions.
+When $B$ is separable it is enough that $b^*(F)$ be measurable
+for all $b^*\in B^*$. Here is the role of separability. Take a
+countable dense set in the unit sphere, and for each of its members
+choose by Hahn--Banach a norm-one functional taking value one there.
+If $b\ne0$ choose a unit vector $v_j$ from the dense set with
+$\|b/\|b\|_B-v_j\|_B<\eta$. Its functional satisfies
+\[
+ 1-\eta\le |b_j^*(b/\|b\|_B)|\le1 .
+\]
+Let $\eta$ decrease to zero. This proves
+$\|b\|_B=\sup_j|b_j^*(b)|$, with equality also at zero.
+Thus distances from $F$ to fixed vectors are measurable.
+
+From a
+countable dense set in $B$, choose at each $x$ the closest among the
+first $m$ vectors, breaking ties by the first index. These measurable
+finite-valued choices converge to $F$. In a general $B$ the same
+argument applies if the range off a null set lies in a separable
+subspace, as it must for strongly measurable functions.
+
+Write $L^p(B)$ for the almost everywhere classes with finite norm
+$\|F\|_{L^p(B)}=\|\|F(\cdot)\|_B\|_p$, using the essential supremum
+at $p=\infty$. These spaces are complete. Indeed a subsequence of a
+Cauchy sequence can be chosen with summable norms of successive
+differences. Calling the subsequence $F_j$, we have by the triangle inequality
+and monotone convergence for finite $p$,
+\[
+ \left\|\sum_j\|F_{j+1}(\cdot)-F_j(\cdot)\|_B\right\|_p
+ \le\sum_j\|F_{j+1}-F_j\|_{L^p(B)}<\infty .
+\]
+For $p=\infty$ take the countable union of the exceptional sets
+in the essential supremum bounds. Completeness of $B$ gives a pointwise limit off a
+null set, and the norm of the tail tends to zero.
+
+For $p<\infty$,
+simple functions of bounded support are dense. Cut off the support
+and the norm first, and include zero among the candidates in the
+preceding approximation. The error is dominated by $\|F(x)\|_B$.
+
+\HARemark{Construct a simple approximation explicitly}
+Suppose $B=\CZR^2$ with Euclidean norm and
+$F(x)=(x,x^2)$ on $[0,1]$, extended by zero. Let
+$F_N(x)=(j/N,(j/N)^2)$ on $[j/N,(j+1)/N)$,
+$0\le j<N$, and zero outside. For $x$ in such an interval,
+\[
+ |x-j/N|\le1/N,\qquad
+ |x^2-(j/N)^2|=|x-j/N|(x+j/N)\le 2/N .
+\]
+The error in $L^p(B)$ is at most $\sqrt5/N$ for all $p\ge1$.
+Integrating the simple functions by summing their vector values
+times the interval lengths gives
+\[
+ \frac1N\sum_{j=0}^{N-1}\left(\frac jN,\frac{j^2}{N^2}\right)
+ =\left(\frac{N-1}{2N},\frac{(N-1)(2N-1)}{6N^2}\right)
+ \longrightarrow\left(\frac12,\frac13\right).
+\]
+In infinite dimensions this construction still makes sense
+whenever we can approximate in the integral of the norm.
+
+For a simple $F=\sum_j\CZind_{E_j}b_j$ on disjoint sets of finite
+measure define $\int F=\sum_j |E_j|b_j$. Refining partitions proves
+independence of the representation. Since
+$\|\int F\|_B\le\int\|F\|_B$, the integral extends by continuity to
+$L^1(B)$. This is the Bochner integral. It commutes with bounded
+linear operators, first on simple functions and then by continuity.
+In particular $b^*(\int F)=\int b^*(F)$ for every $b^*\in B^*$,
+which determines the integral uniquely.
+
+For $1<p<\infty$ use the bilinear evaluation pairing
+$[F,G]=\int G(x)(F(x))\,dx$ with $G\in L^{p'}(B^*)$.
+Hölder gives $|[F,G]|\le\|F\|_{L^p(B)}\|G\|_{L^{p'}(B^*)}$.
+In fact
+\begin{equation}\label{eq:c5-norming}
+ \|F\|_{L^p(B)}=
+  \sup\{|[F,G]|:G\text{ simple of bounded support},
+                       \ \|G\|_{L^{p'}(B^*)}\le1\}.
+\end{equation}
+\HARemark{Find a dual function with the right normalization}
+First let $F=\sum_j\CZind_{E_j}b_j$ be nonzero, simple and of
+bounded support. Write $N=\|F\|_{L^p(B)}$. For $b_j\ne0$ use
+Hahn--Banach to choose $b_j^*$ of norm one with
+$b_j^*(b_j)=\|b_j\|$. For $b_j=0$ take the zero functional.
+Set
+\[
+ G=N^{1-p}\sum_j\CZind_{E_j}\|b_j\|^{p-1} b_j^* .
+\]
+There are two checks. The relation $(p-1)p'=p$ gives
+\[
+ \begin{aligned}
+ \|G\|_{L^{p'}(B^*)}^{p'}
+ &=N^{-p}\sum_j |E_j|\|b_j\|^{p}=1,\\
+ [F,G]&=N^{1-p}\sum_j |E_j|\|b_j\|^{p}=N .
+ \end{aligned}
+\]
+For a general $F\in L^p(B)$ choose simple $F_k\to F$ and a unit
+test $G_k$ attaining the norm for each nonzero $F_k$. Then
+\[
+ |[F,G_k]|\ge |[F_k,G_k]|-|[F-F_k,G_k]|
+             \ge\|F_k\|_{L^p(B)}-\|F-F_k\|_{L^p(B)} .
+\]
+Taking $k\to\infty$ proves the reverse bound. A uniform estimate
+on the pairings also proves membership. Restrict $F$ to
+$\{|x|\le N,\ \|F(x)\|_B\le N\}$, use tests supported there,
+and let $N$ increase.
+
+Conversely $G\mapsto [\,\cdot\,,G]$ embeds $L^{p'}(B^*)$
+isometrically in $(L^p(B))^*$. For simple $G$ take unit vectors
+on which each value nearly attains its norm, adjust the phases and
+use the scalar powers $p'-1$. Approximation in $L^{p'}$ finishes the
+argument. This embedding can fail to be onto for general $B$.
+
+For finite-dimensional $B$ surjectivity follows by applying scalar
+duality to each coordinate. In detail, fix a basis $b_1,\ldots,b_m$
+with dual basis $\lambda_1,\ldots,\lambda_m$. A bounded functional
+$\ell$ on $L^p(B)$ gives bounded functionals $f\mapsto\ell(f b_j)$
+on scalar $L^p$. Let $g_j\in L^{p'}$ represent them with the
+bilinear convention. Then
+\[
+ G(x)=\sum_{j=1}^m g_j(x)\lambda_j,\qquad
+ [F,G]=\sum_{j=1}^m\int g_j(x)\lambda_j(F(x))\,dx=\ell(F).
+\]
+At this point the crude bound
+$\|G\|_{L^{p'}(B^*)}\le\sum_j\|g_j\|_{p'}\|\lambda_j\|$ establishes
+only finiteness. The isometry proved above improves this to the exact
+identity $\|G\|_{L^{p'}(B^*)}=\|\ell\|$, with no basis constant.
+This distinction is essential when the number of coordinates will
+be allowed to increase.
+
+\CZlead{A concrete norming function.}
+On $\CZR^n$ take $B=\mathbb C^2$ with its Euclidean norm and
+$F(x)=(f_1(x),f_2(x))$. Write $v(x)=(|f_1|^2+|f_2|^2)^{1/2}$.
+For $0<\|v\|_p<\infty$ use the functional
+\[
+ G(x)(b)=\frac{v(x)^{p-2}}{\|v\|_p^{p-1}}
+      \big(\overline{f_1(x)}b_1+\overline{f_2(x)}b_2\big)
+              \quad(v(x)>0)
+\]
+and zero elsewhere. Cauchy--Schwarz, with equality in the direction
+of $F(x)$, gives $\|G(x)\|=(v(x)/\|v\|_p)^{p-1}$.
+Thus $\int\|G\|^{p'}=1$ and $[F,G]=\|v\|_p$. The conjugates occur
+inside the coefficients of the functional, so evaluation is linear
+in $b$. For general $B$, choosing a separate supporting functional
+on every level of a simple function achieves the same effect without
+any measurability assumption about a choice depending on all of $B$.
+
+\subsection{The operator norm inside the kernel estimates}
+
+Let $A,B$ be Banach spaces and let $\mathcal L(A,B)$ denote the
+bounded linear maps with the operator norm. Suppose $K(x,y)$ takes
+values in this space, acts measurably on fixed vectors, and the
+norms below are measurable. For bounded, compactly supported $A$-valued $F$ we require
+\eqref{eq:c5-off} in the form
+\[
+ TF(x)=\int K(x,y)F(y)\,dy
+ \quad\text{in }B\quad\text{for almost every }x\notin\operatorname{supp}F .
+\]
+Write $\|\cdot\|_{\mathrm{op}}$ for the norm in $\mathcal L(A,B)$.
+Our two assumptions become
+\begin{equation}\label{eq:c5-vector}
+\begin{aligned}
+ \sup_{y\ne z}\int_{|x-y|>2|y-z|}
+        \|K(x,y)-K(x,z)\|_{\mathrm{op}}\,dx &\le D_y,\\
+ \sup_{x\ne w}\int_{|x-y|>2|x-w|}
+        \|K(x,y)-K(w,y)\|_{\mathrm{op}}\,dy &\le D_x .
+\end{aligned}
+\end{equation}
+
+\HARemark{Compute the operator norm for a diagonal family}
+For a finite set of indices take $A=B=\ell^2$ on that set and
+$K(x,y)v=(k_j(x,y)v_j)_j$. Put $d_j=k_j(x,y)-k_j(x,z)$.
+For $\sum |v_j|^2=1$ we have
+\[
+ \sum_j |d_jv_j|^2
+ \le(\max_j|d_j|)^2\sum_j|v_j|^2
+ =(\max_j|d_j|)^2 .
+\]
+A coordinate vector corresponding to a largest $|d_j|$ gives
+equality. Thus in the first condition of \eqref{eq:c5-vector}
+one has to integrate $\max_j|d_j|$. A common pointwise majorant
+$|d_j|\le C|y-z|^\delta |x-y|^{-n-\delta}$ on that exterior
+region is sufficient with a constant independent of the number
+of coordinates.
+
+For the initial $L^2$ bound, suppose the scalar operators $T_j$
+have norms at most $A_0$. Then
+\[
+ \int\sum_j |T_j f_j(x)|^2\,dx
+ =\sum_j\|T_j f_j\|_2^2
+ \le A_0^2\int\sum_j|f_j(x)|^2\,dx .
+\]
+In particular the initial bound is uniform in the family size.
+Apply the next theorem with $r=2$ once the representation and
+both difference bounds have been verified.
+
+\begin{theorem}[The vector-valued estimate]\label{th:c5-vector}
+Suppose $T:L^r(A)\to L^r(B)$ is bounded and linear for one
+$1<r<\infty$, with the representation above and
+\eqref{eq:c5-vector}. Then
+\begin{align*}
+ |\{x:\|TF(x)\|_B>\lambda\}|&\le C\lambda^{-1}\|F\|_{L^1(A)},\\
+ \|TF\|_{L^p(B)}&\le C_p\|F\|_{L^p(A)}
+                     \qquad (1<p<\infty).
+\end{align*}
+The constants depend only on $n,r$, the initial norm and the two
+difference bounds, and in the second estimate on $p$. They are
+independent of the dimensions of the spaces.
+\end{theorem}
+
+\begin{proof}
+\emph{A scalar selection and a vector subtraction.}
+By division we can assume that the initial norm and both difference
+bounds are at most one. Begin with bounded $F$ of bounded support.
+Apply Theorem~\ref{th:c2-cz} to $\|F\|_A$ at height $\lambda$.
+On the selected cubes take
+\[
+ F_Q=|Q|^{-1}\int_Q F,\qquad b_Q=(F-F_Q)\CZind_Q,\qquad
+ G=F-\sum_Q b_Q .
+\]
+The choice of cubes uses a scalar average. The quantity subtracted
+must be the vector average, since we need $\int b_Q=0$ in $A$.
+
+For instance, suppose $F$ takes the two values $a,-a$ on halves of
+a cube $Q$ of equal measure. The average of $\|F\|_A$ is $\|a\|_A$
+while the average of $F$ is zero. The size test would select the cube
+at sufficiently low height if its parent falls below the threshold.
+Its whole contribution on that cube is then a cancelling vector.
+
+The distinction persists in the next integration. For fixed
+$x\notin Q^*$ the term removed has integral
+\[
+ \int_Q K(x,c_Q)b_Q(y)\,dy
+   = K(x,c_Q)\left(\int_Q F(y)\,dy-|Q|F_Q\right)=0\quad\text{in }B.
+\]
+Only after this equality is established do we take a norm.
+The integral inequality gives $\|F_Q\|_A\le2^n\lambda$,
+$\|G\|_{L^1(A)}\le\|F\|_{L^1(A)}$ and
+$\sum_Q\|b_Q\|_{L^1(A)}\le 2\|F\|_{L^1(A)}$.
+In particular
+\[
+ |\{\|TG\|_B>\lambda/2\}|
+ \le (2/\lambda)^r\|G\|_{L^r(A)}^r
+ \le (2/\lambda)^r(2^n\lambda)^{r-1}\|F\|_{L^1(A)} .
+\]
+Outside $Q^*$, the map $K(x,c_Q)$ commutes with integration of
+$b_Q$. Subtracting it gives the bound
+\[
+ \int_{(Q^*)^c}\|Tb_Q(x)\|_B\,dx
+ \le\int_Q\|b_Q(y)\|_A \int_{(Q^*)^c}
+       \|K(x,y)-K(x,c_Q)\|_{\mathrm{op}}\,dx\,dy
+ \le\|b_Q\|_{L^1(A)} .
+\]
+Only the first line of \eqref{eq:c5-vector} was used. Disjointness
+gives convergence of the bad sum in $L^r(A)$, so the output sum
+converges in $L^r(B)$. Taking a subsequence and using Fatou on the
+complement of $\bigcup Q^*$ finishes the weak estimate as before.
+Completion in measure works for $B$-valued outputs since $B$ is
+complete.
+
+\emph{Exponents below $r$.}
+The proof of Marcinkiewicz interpolation applies directly. To display
+the change, put $v(x)=\|F(x)\|_A$. At level $2t$ apply weak type
+to $F\CZind_{\{v>t\}}$ and strong type to $F\CZind_{\{v\le t\}}$.
+Thus
+\[
+ |\{\|TF\|_B>2t\}|\le
+ C t^{-1}\int_{\{v>t\}}v+t^{-r}\int_{\{v\le t\}}v^r .
+\]
+After multiplication by $p2^pt^{p-1}$ and integration in $t$,
+Tonelli gives the two inner integrals $\int_0^v t^{p-2}\,dt$
+and $\int_v^\infty t^{p-r-1}\,dt$ where $v>0$. The resulting
+terms are constant multiples of $\int v^p/(p-1)$ and
+$\int v^p/(r-p)$. This proves the assertion for $1<p<r$.
+
+\emph{Exponents above $r$ without a dual space identification.}
+Take a simple input $F$ of bounded support, and let $A_0$ be the
+finite-dimensional span of its values. Restrict $T$ to $L^r(A_0)$,
+calling the restriction $T_0$. For $G\in L^{r'}(B^*)$, the functional
+$U\mapsto[T_0 U,G]$ on $L^r(A_0)$ is represented by
+$T_0^*G\in L^{r'}(A_0^*)$, with norm at most $\|G\|_{L^{r'}(B^*)}$.
+This is the adjoint for evaluation, so its kernel acts by
+\[
+ (K_0^*(y,x)b^*)(a)=b^*(K(x,y)a),\qquad a\in A_0 .
+\]
+To verify the representation, pair on separated compact supports.
+For each basis vector $a$ of $A_0$, the averaging argument in
+Theorem~\ref{th:c5-general}, with $T(\CZind_V a)$ in place of
+$T\CZind_V$, gives local integrability of $\|K(x,y)a\|_B$ there.
+Fubini applies in each coordinate. This step needs only finiteness,
+so no basis constant enters the estimates. For example let $U$ be
+bounded with support in a compact set $E$ and $G$ bounded with
+support in a disjoint compact set $F$. Then
+\[
+ \begin{aligned}
+ [T_0U,G]
+ &=\int_F\!\int_E G(x)\big(K(x,y)U(y)\big)\,dy\,dx\\
+ &=\int_E\left(\int_F K_0^*(y,x)G(x)\,dx\right)(U(y))\,dy .
+ \end{aligned}
+\]
+Here $U$ takes values in $A_0$. Each coordinate of the inner
+$A_0^*$-valued integral is measurable since $G$ is a limit of simple
+functions and $K$ acts measurably on fixed vectors. Its operator
+norm estimate uses a countable dense subset of the unit sphere of
+$A_0$. For a dense sequence $(a_j)$ in that sphere and
+$L=K(x,y)|_{A_0}$, we have
+\[
+ \|L^*\|_{\mathrm{op}}=\|L\|_{\mathrm{op}}=\sup_j \|La_j\|_B .
+\]
+The same equality holds for each kernel difference. Thus all the
+integrands needed for the adjoint argument are measurable even if
+$B^*$ is not separable. Varying $U$ through scalar indicators
+times each basis vector identifies the inner integral with
+$T_0^*G$ almost everywhere on $E$. A countable exhaustion gives
+the off-support identity.
+
+The first difference bound for $K_0^*$ follows from the second
+in \eqref{eq:c5-vector}, since restriction and passage to the dual
+do not increase operator norms. The already proved part applied at
+$r'$ gives $\|T_0^*G\|_{L^{p'}(A_0^*)}\le C_{p'}\|G\|_{L^{p'}(B^*)}$
+for $1<p'<r'$. Hence for simple compactly supported $G$,
+\[
+ |[TF,G]|=|[F,T_0^*G]|
+ \le C_{p'}\|F\|_{L^p(A)}\|G\|_{L^{p'}(B^*)}.
+\]
+Equation~\eqref{eq:c5-norming} proves the bound for $TF$ with
+no dependence on $A_0$. Density removes the finite range
+restriction. Simultaneous approximation on intersections identifies
+the extensions with each other and with the original operator.
+\end{proof}
+
+For instance, let a scalar operator satisfying
+Theorem~\ref{th:c5-general} act on each of $N$ coordinates.
+Take $A=B=\ell^r_N$. The initial $L^r$ bound follows by summing
+the $r$th powers of the scalar estimates. The operator norm of
+$K(x,y)I$ is $|K(x,y)|$, independent of $N$. We obtain
+\[
+ \left\|\left(\sum_{j=1}^N|Tf_j|^r\right)^{1/r}\right\|_p
+ \le C_{p,r}
+ \left\|\left(\sum_{j=1}^N|f_j|^r\right)^{1/r}\right\|_p .
+\]
+For the representation use the bounded-support formula in each
+coordinate. Letting $N$ increase gives the infinite version by
+monotone convergence, also for strict level sets at the weak endpoint.
+For a family of different kernels this proof requires the integral of the operator
+norm of their differences. A uniform bound for the separate integrals
+would put the supremum in the wrong place.
+
+For instance, for a diagonal kernel on $\ell^2_N$ with entries
+$K_j(x,y)$, the difference operator has norm
+\[
+ \max_{1\le j\le N}|K_j(x,y)-K_j(x,z)|.
+\]
+The upper estimate follows by summing coordinate squares and the
+lower estimate by testing a maximizing coordinate vector. Recall
+that $\max_j\int_0^N \CZind_{[j-1,j)}=1$ while
+$\int_0^N\max_j\CZind_{[j-1,j)}=N$. A single integrable majorant
+before the maximum, or an estimate directly on the maximum, is
+what keeps the constants independent of $N$. This is the distinction
+used for the vector kernels in Chapter~8.
+
+% Textbook, p. 107
+\section{Notes and further results}\label{sec:singular-integrals-ii-notes}
+
+\subsection{References}
+
+The proof of Theorem~\ref{th:c5-cz} separates two contributions.
+Calderón and Zygmund used the decomposition with a derivative estimate
+in \emph{Acta Math.} 88 (1952), 85--139. Hörmander isolated the
+integrated difference condition in \emph{Acta Math.} 104 (1960),
+93--139. The annular Fourier estimate comes from Benedek, Calderón
+and Panzone, \emph{Proc. Nat. Acad. Sci. USA} 48 (1962), 356--365.
+Muckenhoupt's examples in \emph{Pacific J. Math.} 10 (1960),
+239--261 include the oscillations of Example~\ref{ex:c5-power}.
+
+For the passage to two variables see Coifman and Meyer, Journé and
+Stein (references [2], [8] and [17] in the text). For the Cauchy
+integral and its expansion, compare Calderón's work on commutators,
+\emph{Proc. Nat. Acad. Sci. USA} 53 (1965), 1092--1099, and
+\S\ref{sec:t1-theorem-notes} below. The operator-valued approach to
+maximal functions is developed by Rubio de Francia, Ruiz and Torrea
+in \emph{Adv. Math.} 62 (1986), 7--48. C.~Fefferman's Vancouver
+ICM survey (1974, vol.~1, pp.~95--118) relates these estimates
+to other problems of Fourier analysis.
+
+\subsection{A more general Dini-type condition}
+
+For a homogeneous kernel the uniform angular modulus in
+Proposition~\ref{prop:c5-dini} controls even the worst point of
+the sphere. In polar coordinates the argument only needs an angular
+integral. For $\Omega\in L^1(S^{n-1})$ define
+\[
+ d(\rho,I)=\sup_{|u|=1}|\rho u-u|,\qquad
+ \omega_1(t)=\sup_{\substack{\rho\in O(n)\\d(\rho,I)\le t}}
+         \int_{S^{n-1}}|\Omega(\rho u)-\Omega(u)|\,d\sigma(u).
+\]
+The bound $\omega_1(t)\le |S^{n-1}|\omega_\infty(t)$ puts the
+earlier Dini class inside this one. The new hypothesis can tolerate
+jumps. For example, if $n\ge2$ and $\Omega(u)=\operatorname{sgn}u_1$,
+a change of sign under such a rotation forces $|u_1|\le t$.
+This belt has area $O_n(t)$ for $t\le1/2$, by slicing the sphere at
+$u_1=s$ with area density $|S^{n-2}|(1-s^2)^{(n-3)/2}$.
+Thus $\int_0^1\omega_1(t)\,dt/t$ is finite although
+$\omega_\infty$ does not tend to zero.
+
+\HAIdea{Measure the part of the sphere affected by a jump}
+On $S^1$ let $\Omega(\theta)=\operatorname{sgn}\cos\theta$.
+Rotate by an angle $\alpha$ with $0<|\alpha|<\pi$.
+The old and new positive semicircles overlap in an arc of length
+$\pi-|\alpha|$. On two arcs of length $|\alpha|$ the signs differ.
+The pointwise difference has modulus $2$ there, hence
+\[
+ \begin{aligned}
+ \sup_\theta|\Omega(\theta+\alpha)-\Omega(\theta)|&=2,\\
+ \int_0^{2\pi}|\Omega(\theta+\alpha)-\Omega(\theta)|\,d\theta
+   &=4|\alpha|.
+ \end{aligned}
+\]
+The displacement of every point is $2|\sin(\alpha/2)|$.
+A planar reflection has distance $2$ from the identity, so only
+rotations matter for $0<t<1$. Consequently
+$\omega_1(t)=8\arcsin(t/2)$ there. The derivative of
+$\arcsin s$ is bounded by $2/\sqrt3$ on $0\le s\le1/2$,
+which gives $\omega_1(t)\le 8t/\sqrt3$. We have a finite
+integral after dividing by $t$, despite the fixed jump height.
+
+For $K(x)=\Omega(x')|x|^{-n}$ the results on pp.~107--108
+give the equivalence
+\[
+ \CZhor(K)<\infty\quad\Longleftrightarrow\quad
+          \int_0^1\omega_1(t)\,\frac{dt}{t}<\infty .
+\]
+Calderón, Weiss and Zygmund (1967) proved that the integral
+condition suffices. It also implies
+$\int|\Omega|\log^+|\Omega|\,d\sigma<\infty$.
+Calderón and Zygmund (1979) proved necessity. A direct substitution
+of $\omega_1$ into our earlier proof would miss a point. The map
+$u\mapsto(ru-h)'$ on the sphere is generally not a single orthogonal
+transformation. A separate comparison of averaged moduli is needed.
+
+\CZlead{From rotations to small changes of direction.}
+Here is a proof of the comparison and of both implications.
+Assume $n\ge2$ and put $S=S^{n-1}$, $d=n-1$. The caps
+$C_t(u)=\{v\in S:|u-v|<t\}$ have area comparable to $t^d$ for
+$0<t<1/2$ by the slicing calculation in
+\S\ref{sec:kernel-transform}. Set
+\[
+ D(t)=t^{-d}\int_S\int_{C_t(u)}
+                       |\Omega(v)-\Omega(u)|\,d\sigma(v)\,d\sigma(u).
+\]
+We first show $D(t)\le C\omega_1(Ct)$ for all sufficiently small $t$.
+
+To see how to average over ordinary rotations, start at the last
+coordinate vector $e_n$. For $s=(s_1,\ldots,s_d)$, let $R_s$ be
+the product in fixed order of the rotations through $s_j$ in the
+$(e_j,e_n)$ planes, with the sign chosen to move $e_n$ toward $e_j$.
+At $s=0$ each component rotation is the identity. Its derivative
+on $e_n$ is given by
+\[
+ \left.\frac d{dt}(\cos t\,e_n+\sin t\,e_j)\right|_{t=0}=e_j.
+\]
+Use the first $d$ components as local coordinates on the upper
+hemisphere. The differential of $(u,s)\mapsto (u,R_su)$ at
+$(e_n,0)$ has the block form
+\[
+ \begin{pmatrix} I&0\\ I&I\end{pmatrix},
+\]
+with determinant one. Apply the
+inverse function theorem to $(u,s)\mapsto (u,R_su)$ at $(e_n,0)$
+in those coordinates. There is a neighbourhood $U$ of $e_n$ such
+that, for $u\in U$ and $v$ sufficiently close to $u$, one can
+solve $v=R_su$ smoothly with $|s|\le C|v-u|$. Indeed the inverse
+takes $(u,u)$ to $(u,0)$ and has bounded derivatives after shrinking
+the neighbourhoods. The surface Jacobian in the forward change
+is bounded there too.
+
+A finite number of rotated copies of these
+neighbourhoods covers the sphere.
+
+On $U$ change $v$ to $s$ in the inner integral. For each such
+rotation $d(R_s,I)\le\sum_j|s_j|$ by telescoping the product.
+The contribution of $U$ to $D(t)$ is at most
+\[
+ C t^{-d}\int_{|s|<Ct}\int_S
+    |\Omega(R_su)-\Omega(u)|\,d\sigma(u)\,ds
+ \le C'\omega_1(C't).
+\]
+The same calculation in the other charts uses conjugate rotations,
+whose distance to the identity is unchanged. This proves the
+comparison.
+
+For a unit vector $e$ and $0<t<1/2$ put $F(u)=(u-te)'$.
+This map moves each $u$ by at most $2t$. It is a smooth bijection
+of the sphere with uniformly bounded inverse Jacobian. Indeed
+$F(u)=w$ implies $u=te+\lambda w$ where the positive solution of
+$|u|=1$ is
+\[
+ \lambda=-t(e\cdot w)+\sqrt{1-t^2+t^2(e\cdot w)^2}.
+\]
+The square root stays above $\sqrt3/2$, so its first derivatives
+in $w$ are uniformly bounded. In the difference between
+$\Omega(F(u))$ and $\Omega(u)$ insert $\Omega(v)$ and average
+over $v\in C_t(u)$. The part with $\Omega(u)$ costs $CD(t)$ after
+integration in $u$. For the other part use
+$C_t(u)\subset C_{3t}(F(u))$ and change $u$ to $w=F(u)$.
+We obtain
+\[
+ \int_S|\Omega((u-te)')-\Omega(u)|\,d\sigma(u)
+     \le C\big(D(t)+D(3t)\big)\le C'\omega_1(C't)
+\]
+for small $t$. On the rest of $(0,1/2)$ the bound $C\|\Omega\|_1$
+suffices by the same change of variables. In polar coordinates
+$x=ru$, $h=|h|e$, the parameter is $t=|h|/r$. The extra radial
+factor obeys $\big||u-te|^{-n}-1\big|\le C_nt$ there. Thus
+\[
+ \begin{aligned}
+ \int_{|x|>2|h|}|K(x-h)-K(x)|\,dx
+ &=\int_0^{1/2}\int_S\left|
+   |u-te|^{-n}\Omega((u-te)')-\Omega(u)\right|\,d\sigma(u)\frac{dt}{t}\\
+ &\le C_n\left(\|\Omega\|_1+\int_0^1\omega_1(s)\frac{ds}{s}\right).
+ \end{aligned}
+\]
+This proves sufficiency with a uniform constant in $e$.
+
+\CZlead{Why logarithmic integrability follows.}
+If $\|\Omega\|_1=0$ the assertion is immediate. Otherwise let
+$\Omega_t(u)$ be its average over $C_t(u)$. Then
+$|\Omega_t|\le A t^{-d}$ for $A=C_n\|\Omega\|_1>0$, and
+$\|\Omega-\Omega_t\|_1\le C D(t)$. On
+$\{|\Omega|>2At^{-d}\}$ the difference has modulus at least
+$|\Omega|/2$. Integrate first over this set and then over
+$0<t<t_0$ with measure $dt/t$, where $t_0$ is small enough for the
+comparison. At a point with $|\Omega(u)|=b>0$ the admissible
+parameters are $(2A/b)^{1/d}<t<t_0$. Tonelli therefore gives
+\[
+ \frac1d\int_S |\Omega|\log^+\left(\frac{t_0^d|\Omega|}{2A}\right)d\sigma
+ \le C\int_0^{t_0} \omega_1(Ct)\,\frac{dt}{t}.
+\]
+Changing the fixed factor inside the logarithm costs at most a
+constant times $\|\Omega\|_1$. This proves the stated $L\log L$
+conclusion.
+
+\CZlead{The converse by averaging translations.}
+Let $U=\{1<|x|<2\}$. For a rotation or reflection $\rho$ with
+$d(\rho,I)\le t$ we have $|\rho x-x|\le2t$ on $U$. Insert $K(y)$
+between $K(\rho x)$ and $K(x)$ and average over $|y-x|<t$.
+For the first difference change variables $z=\rho x$ and use
+$|y-z|<3t$. The other difference already has $|y-x|<t$.
+Thus for $0<t<1/6$,
+\[
+ \begin{aligned}
+ (\log2)\int_S|\Omega(\rho u)-\Omega(u)|\,d\sigma(u)
+ &=\int_U|K(\rho x)-K(x)|\,dx\\
+ &\le C_n t^{-n}\int_{|h|<3t}\int_U|K(x+h)-K(x)|\,dx\,dh .
+ \end{aligned}
+\]
+The bound is independent of $\rho$. Take the supremum and integrate
+in $dt/t$. For each $0<|h|<1/2$ the inner integral of $t^{-n-1}$
+from $|h|/3$ to $1/6$ is at most $C_n|h|^{-n}$. In polar coordinates
+$h=se$, the remaining radial integral for fixed $e$ is
+\[
+ \begin{aligned}
+ &\int_0^{1/2}\int_U |K(x+se)-K(x)|\,dx\,\frac{ds}{s}\\
+ &\qquad=\int_0^{1/2}\int_{1/s<|z|<2/s}
+                 |K(z+e)-K(z)|\,dz\,\frac{ds}{s}
+ \le(\log2)\CZhor(K).
+ \end{aligned}
+\]
+We used $x=sz$ and homogeneity. Each $z$ occurs only if $|z|>2$
+and $1/|z|<s<2/|z|$. Integrating in $e$ finishes the small scales.
+For $1/6\le t\le1$ use $\omega_1(t)\le2\|\Omega\|_1$.
+In dimension one the sphere has just two points. Small orthogonal
+changes are the identity, and each half-line kernel is a multiple
+of $1/x$ there, so all the claims follow directly.
+
+\subsection{Nonisotropic dilations}
+
+For exponents $a_j>0$ let
+$\delta_t x=(t^{a_1}x_1,\ldots,t^{a_n}x_n)$, $t>0$.
+Which sets should play the part of balls? Put $\rho(0)=0$ and,
+when $x\ne0$, define $\rho(x)$ by
+\[
+ \sum_{j=1}^n x_j^2\,\rho(x)^{-2a_j}=1 .
+\]
+As a function of the positive unknown the left side decreases
+continuously from infinity to zero. Uniqueness gives
+$\rho(\delta_t x)=t\rho(x)$ and $\rho(x)=1$ on the Euclidean
+unit sphere. Also $\{\rho<r\}=\delta_r B(0,1)$, hence
+\[
+ |\{\rho<r\}|=r^{a_1+\cdots+a_n}|B(0,1)|.
+\]
+The sum of the exponents replaces the Euclidean dimension in volume
+calculations. With $R=\rho(x)+\rho(y)>0$, both
+$\delta_{1/R}x$ and $\delta_{1/R}y$ have Euclidean norm at most one.
+Their sum lies in the Euclidean ball of radius two, where
+$\rho\le 2^{1/\min_j a_j}$. Rescaling proves
+$\rho(x+y)\le L(\rho(x)+\rho(y))$ with this choice of $L$.
+
+For the heat scaling $(x,s)\mapsto(tx,t^2s)$, an increase of the
+spatial radius by two increases the time length by four. A difference
+estimate adapted to this geometry integrates over
+$\rho(x-y)>c\rho(y-z)$ and has a companion in the other variable.
+The constant $c$ is chosen large enough for the quasi-triangle
+inequality. This geometry occurs in the parabolic theory of Fabes
+and Rivière, \emph{Studia Math.} 27 (1966), 19--38. The dilations in
+\S\ref{sec:parabola} preserve the curve $(t,t^2)$.
+
+In two coordinates with weights $1,2$ we can solve explicitly.
+The equation $\rho^4-x^2\rho^2-s^2=0$ gives
+\[
+ \rho(x,s)^2=\tfrac12\left(x^2+\sqrt{x^4+4s^2}\right),\qquad
+ \max(|x|,|s|^{1/2})\le\rho(x,s)\le |x|+|s|^{1/2}.
+\]
+The quasi-ball of radius $r$ is the ellipse $x^2/r^2+s^2/r^4<1$
+of area $\pi r^3$. The radial integration rule therefore reads
+\[
+ \int_{\CZR^2} a(\rho(x,s))\,dx\,ds=3\pi\int_0^\infty a(t)t^2\,dt
+\]
+for nonnegative measurable $a$, first for interval indicators by
+subtracting two volumes, then by approximation. The analogue of
+$|x|^{-n}$ is $\rho^{-3}$, with mass $3\pi\log2$ in every doubling
+shell. Along the curve $(t,t^2)$ the same formula for $\rho^2$
+reduces to $t^2(1+\sqrt5)/2$, making the matching of scales explicit.
+
+\input{figures/learn05-heat}
+
+\HARemark{Compare two radii in the heat geometry}
+At radius $1$ the set is the unit disk. At radius $2$ its
+semi-axes are $2$ and $4$ and its area is $8\pi$. At radius
+$1/2$ its semi-axes are $1/2$ and $1/4$ and its area is
+$\pi/8$. To compute an actual average over one of these sets,
+write $E_r=\{\rho<r\}$ and substitute $x=ru,\ s=r^2v$.
+The Jacobian is $r^3$. Hence
+\[
+ \begin{aligned}
+ \frac1{|E_r|}\int_{E_r}x^2\,dx\,ds
+   &=\frac{r^2}\pi\int_{u^2+v^2<1}u^2\,du\,dv=\frac{r^2}{4},\\
+ \frac1{|E_r|}\int_{E_r}s^2\,dx\,ds
+   &=\frac{r^4}\pi\int_{u^2+v^2<1}v^2\,du\,dv=\frac{r^4}{4}.
+ \end{aligned}
+\]
+The two integrals on the disk are equal by symmetry, and their
+sum is $2\pi\int_0^1 t^3\,dt=\pi/2$.
+Thus doubling $r$ multiplies the first average by four and the
+second by sixteen. These factors record the different lengths
+in the two variables.
+
+\subsection{Spaces of homogeneous type}
+
+The proof with bad cubes singles out two uses of Euclidean
+geometry. We need a selection with bounded total measure after
+enlargement, and the enlargement must put us in the region of the
+difference estimate. A quasi-distance $d$ separates points, is
+symmetric and satisfies $d(x,z)\le L(d(x,y)+d(y,z))$.
+Suppose the balls form a neighbourhood basis and a Borel measure
+$\mu$ satisfies
+\[
+ 0<\mu(B(x,2r))\le D\mu(B(x,r))<\infty .
+\]
+Such a triple $(X,d,\mu)$ is a space of homogeneous type in the
+measured sense. Doubling also gives the geometric packing property
+used in the text. For points $x_j$ in $B(x,r)$ at pairwise
+distance greater than $r/2$, the balls $B(x_j,r/(4L))$ are disjoint
+and lie in $B(x,2Lr)$. Each has measure at least a fixed multiple of
+$\mu(B(x,r))$, since $B(x,r)\subset B(x_j,2Lr)$ and we may iterate
+doubling. Summing proves a bound on their number in terms of $D,L$.
+
+Here is the Coifman--Weiss result in the integral setting of p.~109,
+quoted without its covering argument. Suppose $K\in L^2(\mu\times\mu)$,
+$Tf(x)=\int K(x,y)f(y)\,d\mu(y)$ and $T$ is bounded on $L^q(\mu)$
+for some $1<q<\infty$. If
+\[
+ \sup_{y\ne z}\int_{d(x,y)>2L d(y,z)}
+        |K(x,y)-K(x,z)|\,d\mu(x)<\infty ,
+\]
+then $T$ has weak type $(1,1)$ and strong type $(p,p)$ for
+$1<p<q$. As in Theorem~\ref{th:c5-general}, the first difference
+estimate runs downwards from the given exponent.
+
+Even without doubling, upper growth gives some control. In the
+nonhomogeneous theory of Nazarov, Treil and Volberg
+(\emph{Int. Math. Res. Not.} 1998, 463--487), a model case uses a
+Borel measure on Euclidean space with $\mu(B(x,r))\le Cr^v$,
+$v>0$, an $L^2(\mu)$ bounded operator and a standard kernel relative
+to dimension $v$.
+
+Thus its size is $O(d(x,y)^{-v})$, and for
+$d(x,y)>2d(y,z)$ the difference in the second variable is at most
+$C d(y,z)^\delta/d(x,y)^{v+\delta}$, with the corresponding first
+variable bound. One again has weak type $(1,1)$ and the interior
+strong bounds. This is a separate theorem. Upper growth alone cannot
+compare the measure of a selected ball with its enlargement.
+
+For example on the line take $d\mu(x)=e^{-|x|}\,dx$.
+The upper growth bound holds with $v=1$ and $C=2$. For $x=R>0$
+the balls of radii $R/2$ and $R$ have measures
+\[
+ \mu(B(R,R/2))=e^{-R/2}-e^{-3R/2},\qquad
+ \mu(B(R,R))=1-e^{-2R}.
+\]
+Their ratio in the doubling inequality grows without bound. The
+restriction of a measure to a finite but very small amount of mass
+at the centre is exactly where an enlargement argument can fail.
+
+\subsection{The size of constants}
+
+Write $D=A+B$ in Theorem~\ref{th:c5-cz}. For $D>0$ divide $T$ by
+$D$ and call the result $S$. Its weak $(1,1)$ and strong $(2,2)$
+constants depend only on dimension. At height $2t$, the two pieces
+of the interpolation argument give
+\[
+ |\{|Sf|>2t\}|\le C_n\left[
+      t^{-1}\int_{|f|>t}|f|+
+      t^{-2}\int_{|f|\le t}|f|^2\right].
+\]
+\HARemark{Locate both singular factors in the exponent}
+Multiply the distribution estimate by $p2^pt^{p-1}$ and integrate
+for $1<p<2$. The factor $2^p$ comes from writing the level as
+$\lambda=2t$, since $\lambda^{p-1}d\lambda=2^pt^{p-1}dt$.
+At a nonzero value $s=|f(x)|$, the two layers contribute
+\[
+ \begin{aligned}
+ s\int_0^s t^{p-2}\,dt&=\frac{s^p}{p-1},\\
+ s^2\int_s^\infty t^{p-3}\,dt&=\frac{s^p}{2-p}.
+ \end{aligned}
+\]
+At $s=0$ both contributions are zero. Tonelli consequently gives
+\[
+ \|Sf\|_p^p\le C_n p2^p
+       \left(\frac1{p-1}+\frac1{2-p}\right)\|f\|_p^p .
+\]
+For $1<p\le3/2$ we have $1/(2-p)\le2$ and
+$(p-1)^{-1/p}\le(p-1)^{-1}$. Taking the $p$th root gives
+$\|S\|_{p\to p}\le C_n/(p-1)$ on this interval. Near $2$ the
+second denominator in the layer bound would diverge. Interpolate
+between the two fixed finite bounds at $3/2$ and $2$ using
+Theorem~\ref{th:c1-rt}. This gives one common upper bound there.
+For $p>2$ the adjoint satisfies the same two hypotheses as $S$,
+so use the result at $p'=p/(p-1)$. Since $p'-1=1/(p-1)$, the
+adjoint estimate grows at most linearly in $p$. Restoring $D$
+and using
+\[
+ \max\!\left(p,\frac{1}{p-1}\right)\le\frac{p^2}{p-1}
+\]
+gives, in one formula,
+\begin{equation}\label{eq:c5-pgrowth}
+ \|T\|_{p\to p}\le C_n D\,\frac{p^2}{p-1}\qquad(1<p<\infty).
+\end{equation}
+
+To see why neither end can be improved in general, assume the
+gradient bound of Proposition~\ref{prop:c5-gradient} and
+$|K(x)|\ge c|x|^{-n}$ on a cone of positive solid angle.
+Let $U=B(0,1)$ and $f=|U|^{-1/p}\CZind_U$. For $x$ in the cone,
+$|x|>2$, the separated formula gives
+\[
+ |Tf(x)|\ge |U|^{1-1/p}\big(c|x|^{-n}-C|x|^{-n-1}\big).
+\]
+
+\HARemark{Keep the phase in a lower estimate}
+The kernel need not have constant sign even on the cone. The
+preceding lower bound uses the value at $x$ as a reference.
+For $|x|>2$ and $y\in U$ the segment from $x$ to $x-y$ stays
+outside the ball of radius $|x|/2$. Thus
+\[
+ \begin{aligned}
+ Tf(x)&=|U|^{1-1/p}K(x)+
+        |U|^{-1/p}\int_U[K(x-y)-K(x)]\,dy,\\
+ \left||U|^{-1/p}\int_U[K(x-y)-K(x)]\,dy\right|
+ &\le C |U|^{-1/p}|x|^{-n-1}\int_U|y|\,dy\\
+ &\le C |U|^{1-1/p}|x|^{-n-1}.
+ \end{aligned}
+\]
+Apply $|a+b|\ge |a|-|b|$ to these two terms. In particular the
+error has gained one inverse power uniformly over directions.
+This makes it possible to choose the lower cutoff independently
+of the exponent.
+
+Choose $R>2$ with $C/R\le c/2$, independently of $p$.
+For $1<p\le3/2$ this yields
+\[
+ \|Tf\|_p^p\gtrsim \int_R^\infty r^{n-1-np}\,dr
+             =\frac{R^{-n(p-1)}}{n(p-1)} .
+\]
+As $p\downarrow1$, $(p-1)^{-1/p}$ is comparable to $(p-1)^{-1}$
+because $(1-1/p)\log(p-1)\to0$. The reflected cone works for
+the adjoint. Duality therefore gives growth at least of order $p$
+as $p\to\infty$. Riesz kernels meet the lower bound on the cone
+$|x_j|\ge |x|/2$.
+
+\subsection{More on truncated integrals}
+
+Let $T$ be a Calderón--Zygmund singular integral in the sense of
+\S\ref{sec:cz-singular-integrals}. For $1<p<\infty$ almost
+everywhere convergence and the $L^p$ majorant $2\CZnat f$ for
+$|T_\varepsilon f-Tf|$ give convergence in norm. At $p=1$
+Calderón and Capri (\emph{Studia Math.} 78 (1984), 321--327) show
+that $f,Tf\in L^1$ suffice. Here is a way to recover this conclusion
+for our standard kernels by retaining the radii in the local comparison.
+
+Write $A_r v(x)=|B(x,r)|^{-1}\int_{B(x,r)}v$ for $v\ge0$.
+In \eqref{eq:c5-shell} retain each average before taking a supremum.
+With $B,h$ as in that proof, choose $z\in B$ where
+\[
+ |Tf(z)|\le4 A_{\varepsilon/2}|Tf|(x),\qquad
+ |Th(z)|\le 4W\|h\|_1/|B|,
+\]
+where $W$ is the weak $(1,1)$ constant of $T$. Each inequality
+removes at most a quarter of $B$ by Chebyshev or weak type.
+The separated representation for $f-h$ used here remains valid
+on $B$ for integrable $f$. Indeed, truncate the size and support
+of $f-h$. The resulting integrals converge uniformly on $B$ by
+the size bound and the gap $\varepsilon/2$, while the operator
+outputs converge in measure. Thus for a constant independent of
+$\varepsilon$,
+\[
+ |T_\varepsilon f|\le
+ C\left(A_{\varepsilon/2}|Tf|+A_\varepsilon|f|
+     +\sum_{k\ge0}2^{-k\delta}A_{2^{k+1}\varepsilon}|f|\right)
+ =:G_\varepsilon .
+\]
+Each fixed average converges in $L^1$ to its input as
+$\varepsilon\downarrow0$. The tail starting at $k=N$ has $L^1$
+norm at most $C\|f\|_1\sum_{k\ge N}2^{-k\delta}$ uniformly in
+$\varepsilon$. Consequently $G_\varepsilon\to G$ in $L^1$ for a
+nonnegative integrable $G$. Put $v_\varepsilon=|T_\varepsilon f-Tf|$.
+Then
+\[
+ v_\varepsilon\le
+ \min(v_\varepsilon,G+|Tf|)+|G_\varepsilon-G| .
+\]
+The minimum tends to zero almost everywhere with a fixed integrable
+majorant, and the second term tends to zero in norm. This proves
+$L^1$ convergence without assuming $\CZnat f\in L^1$.
+
+To identify the moving majorant explicitly, each averaging radius
+is a fixed multiple of $\varepsilon$ for fixed $k$. Thus
+\[
+ G=C\left(|Tf|+
+       \left(1+\frac1{1-2^{-\delta}}\right)|f|\right).
+\]
+If $v\in L^1$ is nonnegative, a change of variables gives
+\[
+ \|A_r v-v\|_1\le |B(0,1)|^{-1}
+   \int_{B(0,1)}\|v(\cdot-rz)-v\|_1\,dz\longrightarrow0
+\]
+by translation continuity and domination by $2\|v\|_1$.
+Consequently the norm of the difference of the two series defining
+the geometric parts of $G_\varepsilon$ and $G$ is at most
+\[
+ \sum_{k<N}2^{-k\delta}
+       \|A_{2^{k+1}\varepsilon}|f|-|f|\|_1
+     +\frac{2^{1-N\delta}}{1-2^{-\delta}}\|f\|_1 .
+\]
+First make the tail small by fixing $N$, then control the finitely
+many radii with a single choice of $\varepsilon$. No assertion about
+uniform convergence of averages over \emph{all} radii is required.
+
+\HARemark{A moving majorant can converge without a common bound}
+On the line put $v=\CZind_{(0,1)}$. For $0<r<1/2$ the average
+$A_r v$ is one on $(r,1-r)$ and zero off $(-r,1+r)$. At the left
+edge it equals $(x+r)/(2r)$ for $-r<x<r$. Its discrepancy from
+$v$ on each side of that edge has area
+\[
+ \int_{-r}^0\frac{x+r}{2r}\,dx
+ =\int_0^r\frac{r-x}{2r}\,dx=\frac r4 .
+\]
+Reflection about $1/2$ gives the same areas at the right edge,
+so $\|A_r v-v\|_1=r$. In contrast the supremum over all radii
+is at least $1/(2x)$ for $x>1$ by taking $r=x$.
+That supremum has infinite integral. Even for this simple input
+it would be too expensive to take a supremum before estimating
+the averages in the infinite sum.
+
+To see the moving bound explicitly, take $\delta=1$ and
+$0<\varepsilon<1/8$. Let $m$ be the largest nonnegative integer
+such that $2^{m+1}\varepsilon<1/2$. The sum of the errors is
+bounded by
+\[
+ \begin{aligned}
+ \sum_{k\ge0}2^{-k}\|A_{2^{k+1}\varepsilon}v-v\|_1
+ &\le\sum_{k=0}^m 2^{-k}2^{k+1}\varepsilon
+                     +2\sum_{k>m}2^{-k}\\
+ &=2(m+1)\varepsilon+2^{1-m}.
+ \end{aligned}
+\]
+Here $m\to\infty$ and $m\le\log_2(1/\varepsilon)$, so both
+terms go to zero. The previous argument works without this
+explicit rate for any integrable input.
+
+\subsection{Vector-valued singular integrals and maximal functions}
+
+A supremum of convolutions has a linear description before taking
+the norm. Choose a nonnegative $\phi\in\CZS$ with $\phi\ge1$
+on the unit ball. For a finite set $J$ of positive rational numbers
+form
+\[
+ T_J f=(\phi_t*f)_{t\in J},\qquad
+ K_J(u)c=(c\phi_t(u))_{t\in J}\in\ell^\infty(J).
+\]
+The initial bound is independent of $|J|$. Indeed
+\[
+ \begin{aligned}
+ \|T_J f(x)\|_{\ell^\infty(J)}
+ &\le \max_{t\in J}\int |\phi_t(u)|\,|f(x-u)|\,du\\
+ &\le\|f\|_\infty\max_{t\in J}\|\phi_t\|_1
+   =\|\phi\|_1\|f\|_\infty .
+ \end{aligned}
+\]
+Here is how the weak estimate in Theorem~\ref{th:c5-vector}
+extends to an operator bounded on $L^\infty$ with the same off-support
+representation for bounded inputs of compact support. We first seek
+the weak bound on $C_c$, which is dense in $L^1$.
+
+Start with a continuous compactly supported input. The bad sum
+converges even in $L^\infty$ because $\|F-F_Q\|$ on each cube
+is bounded by the modulus of continuity at its diameter. Only
+finitely many disjoint bad cubes can exceed any prescribed volume.
+The $L^\infty$ bound therefore allows passage through the operator,
+and the same far estimate applies.
+
+For the particular convolutions
+above one may also start with bounded compactly supported data.
+The bad sum converges in $L^1$, and Young's inequality gives
+convergence of each output in $L^1$ for fixed finite $J$.
+
+In detail, decompose at height $s=\lambda/(2^{n+1}\|\phi\|_1)$.
+The good output has norm at most $\lambda/2$ pointwise almost
+everywhere. For the bad output use
+\[
+ \sup_{t>0}|\nabla\phi_t(u)|
+ \le |u|^{-n-1}\sup_v |v|^{n+1}|\nabla\phi(v)| .
+\]
+Thus the first difference bound is uniform in $J$ by the proof of
+Proposition~\ref{prop:c5-gradient}. Summing the far estimates and
+adding the enlarged cubes yields weak type $(1,1)$ uniformly.
+Interpolation with the bound at infinity gives the strong estimates
+for $1<p<\infty$. Exhaust the positive rationals by finite sets
+and use monotone convergence. For $f\in L^p$, $1\le p<\infty$,
+continuity of $\phi_t$ in $L^{p'}$ for $t>0$ follows by rapid decay
+and smoothness, also in the sup norm. Hence we obtain the supremum
+over all positive $t$. Finally,
+\[
+ Mf(x)\le |B(0,1)|^{-1}\sup_{t>0}(\phi_t*|f|)(x).
+\]
+This recovers the maximal estimates of Chapter~\ref{ch:maximal-function}
+by a different route. Finite sets of scales avoid a strong
+measurability issue for the nonseparable space
+$\ell^\infty(\mathbb Q_+)$. Exercise~\ref{fa:ex:5.4} adds a second
+index with an $\ell^r$ norm, the form needed in
+\S\ref{sec:vector-valued-inequalities}.
+
+\HARemark{Take the finite maximum before the limit}
+Enumerate the positive rationals as $(t_j)$, let
+$J_N=\{t_1,\ldots,t_N\}$ and define
+$V_N(x)=\max_{j\le N}|(\phi_{t_j}*f)(x)|$.
+For $V(x)=\sup_N V_N(x)$, monotonicity gives both
+\[
+ \begin{aligned}
+ |\{V>\lambda\}|&=\lim_{N\to\infty}|\{V_N>\lambda\}|,\\
+ \int V^p&=\lim_{N\to\infty}\int V_N^p .
+ \end{aligned}
+\]
+In the first identity the strict inequality is useful. If a
+supremum equals $\lambda$ without attaining it, the corresponding
+identity with $\ge$ can fail. Constants independent of $N$ survive
+the limit in each line. The enumeration itself plays no role in
+the result.
+
+\subsection{Strongly singular integrals}
+
+The decay of a multiplier can compensate for an enlarged exceptional
+region in the kernel difference test. The model in the text uses a
+smooth cutoff $\chi$ vanishing near zero and equal to one outside
+a compact set. For $0<a<1$, $b>0$, put
+\[
+ m_{a,b}(\xi)=\chi(\xi)|\xi|^{-b} e^{i|\xi|^a},
+ \qquad \widehat{T_{a,b}f}=m_{a,b}\widehat f .
+\]
+Why should small spatial scales be delicate? The phase of the inverse
+transform is $2\pi x\cdot\xi+|\xi|^a$. For $x\ne0$ the critical point equation gives
+\[
+ 2\pi x+a|\xi|^{a-2}\xi=0,\qquad
+ \frac{\xi}{|\xi|}=-\frac{x}{|x|},\qquad
+ |\xi|=\left(\frac{a}{2\pi|x|}\right)^{1/(1-a)} .
+\] The responsible frequencies
+escape to infinity as $x$ tends to zero. In the strongly singular
+range $0<b<na/2$ the stationary phase estimate quoted on p.~112
+gives a kernel of size comparable near zero to $|x|^{-n-\eta}$,
+where $\eta=(na/2-b)/(1-a)>0$.
+
+Indeed rescaling $\xi$ by the stationary radius $R$ gives the
+amplitude factor $R^{n-b}$ and the stationary phase factor
+$(R^a)^{-n/2}$. Their product is proportional to $|x|^{-n-\eta}$.
+This calculation explains the exponent, leaving the stationary phase
+estimate itself as an external result.
+
+The nondegeneracy behind this exponent is worth checking. Write
+$x=|x|e$ and $\xi=Ru$, with $2\pi |x|R=aR^a$. The normalized phase is
+$\Phi_e(u)=a e\cdot u+|u|^a$ and the critical point is $u=-e$.
+Its Hessian there is
+\[
+ \big(\partial_j\partial_k\Phi_e(-e)\big)_{j,k}
+      =aI+a(a-2)ee^T .
+\]
+Along $e$ the eigenvalue is $a(a-1)$, while in the $n-1$
+perpendicular directions it is $a$. None is zero for $0<a<1$.
+The product $R^{n-b-an/2}$ found above has exponent in $1/|x|$
+equal to
+\[
+ \frac{n-b-an/2}{1-a}
+    = n+\frac{na/2-b}{1-a}.
+\]
+When $n=2$, $a=1/2$ and $b=1/4$, for example, the spatial growth
+power is $5/2$. The multiplier is still bounded because of the
+cutoff near frequency zero.
+
+\begin{theorem}[Oscillating multipliers, quoted]\label{th:c5-oscillating}
+For $1<p<\infty$ the multiplier $m_{a,b}$ is bounded on $L^p$
+precisely in the range
+\begin{equation}\label{eq:c5-oscillating}
+       \left|\frac1p-\frac12\right|\le\frac{b}{na}.
+\end{equation}
+In particular equality at the lower critical exponent $1<p<2$
+implies a map from $L^p$ to $L^{p,p'}$.
+\end{theorem}
+
+The open range and failure outside the closed interval go back to
+Hirschman and Wainger. For the strong endpoint use C.~Fefferman
+and E.~M.~Stein, \emph{Acta Math.} 129 (1972), 137--193.
+The multiplier parametrization and endpoint are also discussed by
+Ciatti and Wright, \emph{Strongly singular integrals on stratified
+groups}, \S1, with $\theta=a$ and $\beta=2b/a$.
+
+For $0<b<na/2$ the right side of the text's (5.23) simplifies since
+$b+\eta=a(n/2+\eta)$. The simplified fraction also avoids a
+$0/0$ at $b=n/2$. For $b\ge na/2$ the whole open range
+$1<p<\infty$ satisfies \eqref{eq:c5-oscillating}.
+When $0<b<na/2$, failure at some interior $p$ shows by
+Theorem~\ref{th:c5-cz} that the ordinary Hörmander condition cannot
+hold, even though the symbol is bounded.
+
+For the same numerical example the right side of
+\eqref{eq:c5-oscillating} is $1/4$. Thus the condition is
+$1/4\le1/p\le3/4$, or $4/3\le p\le4$. For general $0<b<na/2$
+the endpoints are $2na/(na+2b)$ and $2na/(na-2b)$, a conjugate pair.
+As $b$ decreases to zero with $a$ fixed these endpoints approach
+$2$ from opposite sides. This explains how even a small change in
+frequency decay affects the accessible exponents.
+
+\CZlead{Which Lorentz endpoint?}
+The Lorentz conclusion on p.~112 needs a side specified. For $p<2$
+we have $p'>p$ and $L^{p,p}=L^p\subset L^{p,p'}$.
+Indeed if $v^*$ is the decreasing rearrangement of $|v|$, then
+$t^{1/p}v^*(t)\le\|v\|_p$, so the extra $p'-p$ powers in the
+Lorentz integral cost at most $\|v\|_p^{p'-p}$.
+At the conjugate exponent one obtains the dual estimate
+$L^{p,p'}\to L^p$ for $p>2$, also immediate from the embedding
+$L^{p,p'}\subset L^p$. One cannot assert $L^p\to L^{p,p'}$ on
+this upper side.
+
+Here is an obstruction that does not depend on the phase. Take a
+smooth compactly supported $g$ with $T_{a,b}g\ne0$.
+Its output is continuous and vanishes at infinity since
+$m_{a,b}\widehat g\in L^1$. On some ball $U$ it has modulus at least
+$c>0$.
+
+For fixed $N$ superpose translates
+$\sum_{j=1}^N j^{-1/p}g(\cdot-x_j)$ so far apart that the supports
+are disjoint, as are the translates of $U$. On each $x_j+U$
+the sum of the other outputs can be made smaller than
+$cN^{-1/p}/2$ by increasing the separations. Write $f_N$ for the input and $v=T_{a,b}f_N$. Disjointness of
+the supports gives the first identity below. The first $j$ balls
+each carry values of modulus at least $(c/2)j^{-1/p}$, giving
+the rearrangement bound,
+\[
+ \|f_N\|_p^p=\|g\|_p^p\sum_{j\le N}\frac1j,\qquad
+ v^*(t)\ge\frac c2\, j^{-1/p}\quad (0<t<j|U|).
+\]
+Integrate $(t^{1/p}v^*(t))^{p'}\,dt/t$ over the successive
+intervals $((j-1)|U|,j|U|)$, $2\le j\le N$. The output norm is
+at least a constant times $(\sum_{j=2}^N j^{-1})^{1/p'}$.
+This grows too fast when $p'<p$.
+
+\begin{theorem}[C.~Fefferman, quoted]\label{th:c5-fefferman}
+Let $K$ be a compactly supported distribution locally integrable
+off zero. Suppose for some $0<\theta<1$,
+\[
+ |\widehat K(\xi)|\le A(1+|\xi|)^{-n\theta/2},\qquad
+ \sup_{0<|h|\le1}
+    \int_{|x|>2|h|^{1-\theta}} |K(x-h)-K(x)|\,dx\le B .
+\]
+Then convolution with $K$ has weak type $(1,1)$ and is bounded on
+$L^p$ for $1<p<\infty$.
+\end{theorem}
+
+For $|h|<1$ the excluded ball has grown by a factor $|h|^{-\theta}$.
+The compensation is \emph{decay} by $n\theta/2$ powers on the
+Fourier side. In the denominator of the fraction on p.~113 the
+exponent must therefore be positive.
+
+A simple check is to take
+$K=\partial_1\delta_0$ in a dimension with $n\theta/2\ge1$.
+The difference integral vanishes and a growth bound would allow
+its symbol $2\pi i\xi_1$, although this is unbounded on $L^2$.
+For the theorem see C.~Fefferman, \emph{Acta Math.} 124 (1970),
+9--36. Sjölin, \emph{Ark. Mat.} 14 (1976), 59--64, studies related
+conditions with different exponents for separation and Fourier decay.
+
+\subsection{Pseudo-differential operators}
+
+A frequency test that varies from point to point leads to the formula
+\begin{equation}\label{eq:c5-psido}
+ \operatorname{Op}(\sigma)f(x)=\int_{\CZR^n}
+       e^{2\pi ix\cdot\xi}\sigma(x,\xi)\widehat f(\xi)\,d\xi .
+\end{equation}
+For $f\in\CZS$ polynomial growth in $\xi$ suffices for absolute
+convergence at each $x$. A symbol depending only on $\xi$ gives a
+multiplier, one depending only on $x$ gives pointwise multiplication.
+In both examples the $L^2$ norm of the operator is the essential
+supremum of the symbol. In contrast, for
+$\sigma(x,\xi)=b(x)m(\xi)$ with $b,m\in L^2$,
+\[
+ \|\operatorname{Op}(\sigma)f\|_2\le\|b\|_2\|m\widehat f\|_1
+          \le\|b\|_2\|m\|_2\|f\|_2 .
+\]
+Both factors can be unbounded.
+
+\HARemark{A bounded two-variable symbol can destroy decay}
+Use the symbol $\sigma(x,\xi)=e^{-2\pi i x\cdot\xi}$. Its modulus
+is one everywhere. For Schwartz data Fourier inversion gives
+\[
+ \operatorname{Op}(\sigma)f(x)=\int\widehat f(\xi)\,d\xi=f(0).
+\]
+A Gaussian is sent to a nonzero constant, outside $L^2$.
+The obstruction is visible in the derivatives,
+\[
+ \partial_{x_j}\sigma=-2\pi i\xi_j\sigma,\qquad
+ \partial_{\xi_j}\sigma=-2\pi i x_j\sigma .
+\]
+Neither family is uniformly bounded. The next hypotheses control
+precisely the variation that allowed the canceling exponential to
+erase all spatial dependence.
+
+\CZlead{Order zero and a standard kernel.}
+The symbol class $S^m=S^m_{1,0}$ consists of smooth symbols with
+\[
+ |\partial_x^\beta\partial_\xi^\alpha\sigma(x,\xi)|
+       \le C_{\alpha,\beta}(1+|\xi|)^{m-|\alpha|}
+\]
+for all multi-indices. Formally the kernel is
+$K(x,y)=\mathcal F^{-1}_\xi[\sigma(x,\cdot)](x-y)$.
+Even $\sigma=1$ gives a delta distribution, so this formula needs
+interpretation. Here is the verification off the diagonal for $m=0$.
+
+Choose a smooth cutoff $\psi$ equal to one on the unit ball and zero
+outside twice that ball. Split the symbol using
+$\psi_0=\psi$ and
+$\psi_j(\xi)=\psi(2^{-j}\xi)-\psi(2^{1-j}\xi)$ for $j\ge1$.
+Their sum through $N$ is $\psi(2^{-N}\xi)$.
+Write $K_j$ for the kernel of $\sigma\psi_j$.
+\HARemark{Rescale one frequency annulus}
+For $j\ge1$ put $\chi(u)=\psi(u)-\psi(2u)$, supported in
+$1/2\le|u|\le2$. The substitution $\xi=2^ju$ yields
+\[
+ \begin{aligned}
+ K_j(x,y)&=2^{jn}\int e^{2\pi i 2^j(x-y)\cdot u}
+                                      a_j(x,u)\,du,\\
+ a_j(x,u)&=\sigma(x,2^j u)\chi(u).
+ \end{aligned}
+\]
+For a multi-index $\gamma$ the chain rule and the symbol bound give
+\[
+ \begin{aligned}
+ |\partial_u^\gamma\partial_x^\beta[\sigma(x,2^ju)]|
+ &\le C_{\gamma,\beta}2^{j|\gamma|}
+                          (1+2^j|u|)^{-|\gamma|}\\
+ &\le 2^{|\gamma|} C_{\gamma,\beta}
+                    \qquad(1/2\le |u|\le2).
+ \end{aligned}
+\]
+Leibniz's rule gives uniform bounds also after multiplying by
+$\chi$. For $j=0$ the amplitude $\sigma(x,u)\psi(u)$ has the
+same bounds by compact frequency support. Differentiating $K_j$
+in $x_\ell$ or $y_\ell$ introduces at most one extra factor
+$2^j$ since $|u_\ell|\le2$.
+
+For $d=|x-y|>0$ set $e=(x-y)/d$. At $2^jd\ge1$, use
+\[
+ (e\cdot\nabla_u)e^{2\pi i 2^j(x-y)\cdot u}
+ =2\pi i\,2^jd\,e^{2\pi i 2^j(x-y)\cdot u}.
+\]
+Every integration by parts contributes $(2\pi 2^jd)^{-1}$ in
+absolute value and puts one derivative on the amplitude.
+Compact support removes the boundary terms. After $N$ steps use
+the uniform bounds on the differentiated amplitudes. For $2^jd<1$
+take absolute values directly. Combining these two bounds gives
+\[
+ |K_j(x,y)|+2^{-j}|\nabla_{x,y}K_j(x,y)|
+       \le C_N\,2^{jn}(1+2^j|x-y|)^{-N}.
+\]
+\HARemark{Sum the low and high frequencies on either side of the split}
+For $k=0$ or $1$ write $a=n+k$ and choose $N>n+1$.
+Suppose first that $0<d\le1$. Let $J$ satisfy
+$2^Jd\le1<2^{J+1}d$. The two geometric sums are
+\[
+ \begin{aligned}
+ \sum_{j=0}^J2^{ja}
+ &\le\frac{2^{Ja}}{1-2^{-a}}\le\frac{d^{-a}}{1-2^{-a}},\\
+ \sum_{j>J}2^{ja}(2^jd)^{-N}
+ &=d^{-a}\frac{(2^{J+1}d)^{a-N}}{1-2^{a-N}}
+ \le\frac{d^{-a}}{1-2^{a-N}} .
+ \end{aligned}
+\]
+For $d>1$ only the second sum occurs, starting with $j=0$.
+Its first factor after $d^{-a}$ is now $d^{a-N}\le1$.
+These estimates apply to the kernel itself for $k=0$ and to
+each first derivative for $k=1$. The series converge uniformly
+on any region $d\ge d_0>0$ by the same high-frequency tail bound.
+
+The series therefore gives size $Cd^{-n}$ and gradient
+$Cd^{-n-1}$, hence \eqref{eq:c5-standard}. For smooth compactly
+supported $f$ and $x$ separated from its support the sum may now
+be taken under the kernel integral. On the frequency side use
+$\|\sigma\|_\infty\|\psi\|_\infty|\widehat f|$ as majorant.
+Once the $L^2$ bound is given, approximation as in
+\eqref{eq:c5-separated} extends the representation to compact
+$L^2$ inputs.
+
+\CZlead{The missing $L^2$ bound for order zero.}
+For this step it suffices that all mixed derivatives of $\sigma$
+are bounded, including $\sigma$ itself. This includes $S^0_{1,0}$
+and proves the $S^0_{0,0}$ case of the Calderón--Vaillancourt
+theorem directly. We shall estimate interactions between translated
+and modulated copies of a single function.
+
+Fix $g\in\CZS(\CZR^n)$ with $\|g\|_2=1$. For
+$Y=(y,\eta)\in\CZR^n\times\CZR^n$ define
+\[
+ g_Y(x)=e^{2\pi ix\cdot\eta}g(x-y),\qquad
+ Vf(Y)=\langle f,g_Y\rangle
+       =\int f(x)\overline{g(x-y)}e^{-2\pi ix\cdot\eta}\,dx .
+\]
+We again use the scalar inner product linear in its first variable.
+For fixed $y$ this is a Fourier transform in $x$. Plancherel and
+Tonelli yield
+\[
+ \int_{\CZR^{2n}} |Vf(Y)|^2\,dY
+   =\int_{\CZR^n}|f(x)|^2
+              \int_{\CZR^n}|g(x-y)|^2\,dy\,dx=\|f\|_2^2 .
+\]
+For $f\in\CZS$ the product $f(x)\overline{g(x-y)}$ is Schwartz
+jointly in $(x,y)$, by the invertible change $(x,y)\mapsto(x,x-y)$.
+Partial Fourier transformation therefore makes $Vf$ Schwartz in
+$(y,\eta)$. Inverting first in $\eta$ and then integrating in $y$
+gives
+\[
+ f(x)=\int_{\CZR^{2n}} Vf(Y)g_Y(x)\,dY .
+\]
+Indeed at fixed $y$ the inner inverse integral gives
+$f(x)\overline{g(x-y)}$, which is then multiplied by $g(x-y)$.
+The integral converges in each Schwartz seminorm because the
+seminorms of $g_Y$ grow at most polynomially in $Y$.
+
+Let $Z=(z,\zeta)$ and $T=\operatorname{Op}(\sigma)$. We claim that
+for each integer $N>0$,
+\[
+ |\langle Tg_Y,g_Z\rangle|
+       \le C_N(1+|z-y|^2+|\eta-\zeta|^2)^{-N}.
+\]
+The transform of $g_Y$ is
+$e^{-2\pi iy\cdot(\xi-\eta)}\widehat g(\xi-\eta)$.
+Insert this in \eqref{eq:c5-psido} and write
+$x=z+u$, $\xi=\eta+v$. Apart from the factor
+$e^{2\pi iz\cdot(\eta-\zeta)}$ of modulus one, the pairing is
+\[
+ \int\!\!\int e^{2\pi i[u\cdot(\eta-\zeta)+v\cdot(z-y)]}
+          a_{z,\eta}(u,v)\,du\,dv ,
+ \quad
+ a_{z,\eta}=e^{2\pi iu\cdot v}
+       \sigma(z+u,\eta+v)\widehat g(v)\overline{g(u)} .
+\]
+Each derivative of $e^{2\pi iu\cdot v}$ only introduces polynomial
+factors. Derivatives of the symbol remain bounded uniformly in
+$z,\eta$, and the two Schwartz factors absorb every polynomial.
+Hence all fixed-order derivatives of $a_{z,\eta}$ have uniformly
+bounded $L^1(du\,dv)$ norms. Apply
+$(1-(\Delta_u+\Delta_v)/(4\pi^2))^N$ to the linear exponential.
+This multiplies it by $(1+|\eta-\zeta|^2+|z-y|^2)^N$.
+Integrating by parts moves the differential operator onto the
+amplitude. The uniform integral bound proves the claim.
+
+Finally take $f,h\in\CZS$ and insert both reconstruction formulas.
+The pairing is continuous on test pairs since
+$|\langle Tf,h\rangle|\le\|\sigma\|_\infty\|\widehat f\|_1\|h\|_1$.
+Consequently
+\[
+ \langle Tf,h\rangle=\int\!\!\int
+   Vf(Y)\overline{Vh(Z)}\langle Tg_Y,g_Z\rangle\,dY\,dZ .
+\]
+Take $N>n$, so $W(X)=C_N(1+|X|^2)^{-N}$ is integrable on
+$\CZR^{2n}$. The absolute value is at most
+\[
+ \int (W*|Vf|)(Z)|Vh(Z)|\,dZ
+ \le\|W\|_1\|Vf\|_2\|Vh\|_2
+ =\|W\|_1\|f\|_2\|h\|_2 .
+\]
+The estimates are Young's inequality in $2n$ variables and
+Cauchy--Schwarz. Duality and density give the $L^2$ bound.
+For $S^0_{1,0}$ the preceding kernel calculation now supplies
+the other hypotheses of Theorem~\ref{th:c5-general}.
+For $S^0_{0,0}$ we have proved only the initial bound.
+
+\CZlead{Composition and ellipticity.}
+For $\sigma_i\in S^{m_i}$, the symbolic calculus quoted on p.~114
+gives $\operatorname{Op}(\sigma_1)\operatorname{Op}(\sigma_2)
+=\operatorname{Op}(\tau)$ with $\tau\in S^{m_1+m_2}$ and
+\[
+ \tau-\sum_{|\alpha|<N}
+  \frac{\partial_\xi^\alpha\sigma_1\,\partial_x^\alpha\sigma_2}
+       {(2\pi i)^{|\alpha|}\alpha!}
+       \in S^{m_1+m_2-N}.
+\]
+This describes the error after each finite truncation. The zeroth
+term is the product, as in the multiplier algebra of
+\S\ref{sec:operator-algebra}. For $\sigma_1=2\pi i\xi_j$ and
+$\sigma_2=b(x)$ the first correction is $\partial_j b$, precisely
+the product rule. If $|\sigma|\ge c(1+|\xi|)^m$ for large $|\xi|$
+uniformly in $x$, the reciprocal cut off near low frequencies is in
+$S^{-m}$ by the chain rule. Composition gives the identity modulo an
+operator of order $-1$. This first approximate inverse is called a
+parametrix to that order.
+
+\HARemark{Verify a second-order composition directly}
+In one dimension let $\sigma_1(\xi)=(2\pi i\xi)^2$ and
+$\sigma_2(x)=b(x)$ with $b$ smooth and all derivatives bounded.
+The product and the next two terms of the symbol expansion are
+\[
+ \begin{aligned}
+ \sigma_1\sigma_2&=(2\pi i\xi)^2 b(x),\\
+ (2\pi i)^{-1}\partial_\xi \sigma_1\,\partial_x\sigma_2
+             &=2(2\pi i\xi)b'(x),\\
+ \frac{\partial_\xi^2\sigma_1\,\partial_x^2\sigma_2}
+      {2(2\pi i)^2}&=b''(x).
+ \end{aligned}
+\]
+Acting on $f$ gives $bf''+2b'f'+b''f=(bf)''$, so the expansion
+is exact here by the ordinary product rule. Reversing the order
+gives only $bf''$. The difference is a first-order operator, one
+order below the leading product in this example.
+
+\CZlead{How far does the argument extend?}
+The classes $S^m_{\rho,\delta}$ use
+$(1+|\xi|)^{m-\rho|\alpha|+\delta|\beta|}$ in the derivative test,
+$0\le\rho,\delta\le1$. Calderón and Vaillancourt
+(\emph{Proc. Nat. Acad. Sci. USA} 69 (1972), 1185--1187) give
+$L^2$ boundedness for $S^0_{\rho,\rho}$ when $0\le\rho<1$.
+For $\rho=0$ we have just given an independent proof. At positive
+$\rho$ the $x$ derivatives can grow in $\xi$ and the uniform
+amplitude estimate above no longer follows. We quote that extension.
+Their proof uses almost orthogonality, the subject of
+\S\ref{sec:cotlar} and Exercise~\ref{fa:ex:5.11}.
+
+The statement about standard kernels on p.~114 requires care.
+For $\rho<1$, each frequency derivative in the rescaled amplitude
+may now cost $2^{j(1-\rho)}$. The preceding proof breaks down, and
+the whole class need not have the usual $L^p$ bounds.
+For instance $\chi(\xi)e^{i|\xi|^a}$ belongs to
+$S^0_{1-a,1-a}$ by differentiation. If its kernel were standard,
+its $L^2$ bound and separated representation would imply boundedness
+on every interior $L^p$.
+
+The separated representation follows by
+taking $N$ frequency derivatives in a coordinate where $x-y$ is
+nonzero. Their decay $O(|\xi|^{-N(1-a)})$ is integrable for
+$N>n/(1-a)$, so the inverse transform away from zero is a function.
+
+Composing with the multiplier $(1+|\xi|^2)^{-b/2}$ and a smooth
+order-zero correction would give the same bounds for $m_{a,b}$.
+Indeed the correction can equal
+$(1+|\xi|^2)^{b/2}|\xi|^{-b}$ on the support of $\chi$ and vanish
+near zero. Both extra symbols lie in $S^0_{1,0}$.
+For $0<b<na/2$ this contradicts Theorem~\ref{th:c5-oscillating}.
+
+At $\rho=\delta=1$ even the initial bound can fail. In one dimension
+choose $\varphi\in C_c^\infty((3/4,5/4))$ equal to one near $1$ and
+set
+\[
+ \sigma(x,\xi)=\sum_{j\ge1}e^{-2\pi i2^jx}\varphi(2^{-j}\xi).
+\]
+The frequency supports are disjoint. Each $x$ derivative costs
+$O(2^j)$ and each frequency derivative gains $2^{-j}$, proving
+$\sigma\in S^0_{1,1}$. Choose nonzero $g$ with smooth Fourier
+transform supported so close to zero that
+$\varphi(2^{-j}(\xi+2^j))=1$ there for every $j\ge1$.
+The inputs $e^{2\pi i2^jx}g(x)$ are orthogonal, yet
+\eqref{eq:c5-psido} sends every one of them to $g$. Putting $f_N(x)=\sum_{j=1}^N e^{2\pi i2^jx}g(x)$ and applying
+Plancherel before and after the operator gives
+\[
+ \|f_N\|_2^2=N\|g\|_2^2,\qquad
+ \|\operatorname{Op}(\sigma)f_N\|_2^2=\|Ng\|_2^2=N^2\|g\|_2^2 .
+\] Thus even a bounded symbol can lose orthogonality.
+For nonzero orders the natural domain and target may differ by
+derivatives, as in the Sobolev and potential spaces of
+\S\ref{sec:singular-integrals-i-notes} and Exercise~\ref{fa:ex:5.10}.
+
+The weak endpoint of Theorem~\ref{th:c5-general} still falls short
+of an integrable output for general $L^1$ data. But
+\eqref{eq:c5-far} already gives an integrable tail for a single piece
+of mean zero. Chapter~\ref{ch:h1-bmo} asks what happens when we
+build this cancellation into the input space.
+
+\endgroup
+\clearpage
+
+\section{Exercises}\label{sec:exercises-05}\label{fa:set:5}
+\begin{HAexercises}
+For an off-origin kernel set
+$\mathcal H(K)=\sup_{y\ne0}\int_{|x|>2|y|}|K(x-y)-K(x)|\,dx$.
+A standard kernel has size $C|x-y|^{-n}$ and the usual H\"older
+difference estimate in each variable with some exponent $0<\delta\le1$.
+
+% Source PDF, p. 52
+\begin{HAexercise}{5.1}{Cancellation under an integrable output}
+Let $T$ be a convolution operator bounded on $L^2$, $f\in L^1\cap L^2$,
+$\int f=0$ and $Tf\in L^1$. Prove $\int Tf=0$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.1]
+The $L^2$ symbol satisfies $|m|\le\|T\|_{2\to2}$ a.e.
+Thus $|\widehat{Tf}|\le\|T\|_{2\to2}|\widehat f|$ a.e.
+Both sides are continuous, so the inequality holds everywhere.
+Evaluate at zero. There is no need to assign a value to $m(0)$.
+\end{solution}
+
+% Source PDF, p. 53
+\begin{HAexercise}{5.2}{A bump-test characterization}
+Let $N>n/2$ be an integer and $\mathcal{D}_N$ consist of smooth functions
+supported compactly in the unit ball with $\|D^\beta\phi\|_\infty\le1$
+for $|\beta|\le N$. Suppose $K\in\mathcal{S}'$ is $C^1$ off zero and
+$|K(x)|+|x||\nabla K(x)|\le A_1|x|^{-n}$ there.
+Prove $\widehat K\in L^\infty$ exactly when
+$\sup_{\phi\in\mathcal{D}_N,R>0}|\langle K,\phi(\cdot/R)\rangle|<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.2]
+Plancherel and Cauchy--Schwarz give
+\[
+ \|\widehat\phi\|_1
+ \le\|(1+|\xi|^2)^{-N/2}\|_2
+       \|(1+|\xi|^2)^{N/2}\widehat\phi\|_2
+ \lesssim\sum_{|\beta|\le N}\|D^\beta\phi\|_2\lesssim1.
+\]
+This $L^1$ norm is dilation invariant for the indicated test.
+Fourier duality proves necessity. The square on the weight is essential.
+
+Conversely take a fixed smooth cutoff $\chi$ supported in the unit
+ball and equal to one on the half ball. Let $\chi_R(x)=\chi(x/R)$.
+We bound $\widehat{\chi_RK}(\xi)$ uniformly. If $R|\xi|\le1$,
+the rescaled modulated cutoff has bounded derivatives through $N$,
+so the test condition applies after a fixed normalization.
+Otherwise put $r=|\xi|^{-1}<R$ and treat $\chi_rK$ this way.
+The remainder $w=(\chi_R-\chi_r)K$ is supported away from zero and
+$\|\nabla w\|_1\lesssim A_1/r$ by integration of $|x|^{-n-1}$ and the
+two cutoff contributions. Integration by parts in the frequency
+direction gives $|\widehat w(\xi)|\lesssim A_1/(r|\xi|)$.
+Since $\chi_RK\to K$ in $\mathcal{S}'$ as $R\to\infty$, the uniform bound passes
+to $\widehat K$ by $L^1$ duality. The same proof uses weak gradients
+under the stated bounds.
+\end{solution}
+
+% Source PDF, p. 55
+\begin{HAexercise}{5.3}{Annular conditions and the maximal truncation}
+Let $K\in L^1_{\mathrm{loc}}(\mathbb{R}^n\setminus\{0\})$ satisfy
+\[
+ \sup_{a<b}\left|\int_{a<|x|<b}K\right|\le A,\quad
+ \sup_{a>0}\int_{a<|x|<2a}|K|\le B,\qquad \mathcal H(K)\le C,
+\]
+where radii are positive. Put $K_{a,b}=K\mathbf{1}_{\{a<|x|<b\}}$.
+Show $K\in L^{1,\infty}$ and $\|\sup_{a<b}|K_{a,b}*f|\|_p\lesssim\|f\|_p$
+for $1<p<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.3]
+For a fixed annulus the truncated kernels have uniformly bounded
+Fourier transforms and H\"ormander constants (Duoandikoetxea,
+Proposition 5.5 and Corollary 5.6, pp.~94--95).
+For the Fourier estimate split at $|\xi|^{-1}$. In the inner part
+subtract $1$ from the exponential and sum the first moments using $B$,
+keeping the constant term by $A$. In the outer part translate by
+$\xi/(2|\xi|^2)$ to reverse the phase. The overlap costs $C$ and the
+boundary strips cost $O(B)$. At zero use $A$ directly.
+The same strip estimate for each fixed truncation proves the difference
+bound. Apply the resulting uniform weak $(1,1)$ inequality to a smooth
+approximate identity of mass one and take the limit at Lebesgue points.
+Then exhaust the punctured space to get $K\in L^{1,\infty}$.
+
+For the supremum a separate result is required. A weak-star cluster
+point of $\widehat K_{1/j,j}$ in $L^\infty$ gives an $L^2$ bounded
+convolution whose kernel agrees with $K$ away from zero, by testing
+against functions supported there. The kernel $K(x-y)$ and its adjoint
+both satisfy the annular absolute bound and the integral difference
+bound, the latter by reflection. The maximal truncation theorem of
+Rivi\`ere in the form of L.~Grafakos, \emph{Estimates for maximal
+singular integrals}, Colloq. Math. 96 (2003), Theorem~1, applies.
+It yields the asserted $L^p$ estimate. Here is why the supremum can
+be handled with countably many endpoints. For every integer $j\ge2$,
+\[
+ \|\,|K_{1/j,j}|*|f|\,\|_p
+ \le\|K_{1/j,j}\|_1\|f\|_p<\infty .
+\]
+Remove the union of the corresponding null sets of divergence.
+At each remaining point and near any fixed $0<a<b<\infty$, one
+of these larger annuli dominates the absolute integrals for all
+nearby pairs of endpoints. Spheres have zero Lebesgue measure, so
+dominated convergence yields continuity in both endpoints. The
+rational supremum equals the full one. This countability argument
+addresses measurability. The maximal theorem above is what supplies
+the norm bound uniformly over simultaneous choices of the radii.
+\end{solution}
+
+% Source PDF, p. 56
+\begin{HAexercise}{5.4}{Vector-valued maximal estimates}
+For $1<p,r<\infty$ and $F=(\sum|f_j|^r)^{1/r}$ prove
+\[
+ \|(\sum|Mf_j|^r)^{1/r}\|_p\lesssim\|F\|_p,\qquad
+ \|(\sum|Mf_j|^r)^{1/r}\|_{1,\infty}\lesssim\|F\|_1 .
+\]
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.4]
+Choose $0\le\eta\in C_c^\infty$ dominating the unit ball indicator.
+On finite families use the linear map
+$(g_j)\mapsto(\eta_t*g_j)_{j,t}$ with domain $\ell^r$ and target
+$\ell^r(\ell^\infty_t)$, initially for finitely many positive rational
+$t$. Its $L^r$ bound follows by summing the scalar maximal bounds,
+since $\sup_t|\eta_t*g|\lesssim Mg$.
+The kernel norm and the norm of its gradient are bounded by
+$\sup_t|\eta_t(x)|\lesssim|x|^{-n}$ and $C|x|^{-n-1}$ respectively.
+The vector-valued Calder\'on--Zygmund decomposition gives weak $(1,1)$
+and interpolation gives $1<p<r$. Apply the same argument to the
+adjoint with initial exponent $r'$ and dualize for $p>r$.
+Constants are dimension-free in the finite index sets.
+Apply to $g_j=|f_j|$ and increase the sets, using continuity in $t$.
+\end{solution}
+
+% Source PDF, p. 57
+\begin{HAexercise}{5.5}{Smooth deletion of the diagonal}
+If $K$ is standard and $\phi$ is smooth radial, zero on $|z|\le1/2$
+and one on $|z|\ge1$, prove that
+$K(x,y)\phi((x-y)/\varepsilon)$ is standard uniformly in $\varepsilon>0$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.5]
+Size is immediate. Let $d=|x-y|$, $|h|\le d/2$.
+The difference falling on $K$ has the required bound.
+If the cutoff changes along the segment, $d\asymp\varepsilon$, so its
+difference is at most $C|h|/\varepsilon\lesssim(|h|/d)^\delta$.
+Multiply by $Cd^{-n}$. The other variable is identical.
+\end{solution}
+
+% Source PDF, p. 58
+\begin{HAexercise}{5.6}{Two operators with the same kernel}
+Show that two Calder\'on--Zygmund operators with identical off-diagonal
+kernel differ by multiplication by an $L^\infty$ function.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.6]
+Their difference $S$ is $L^2$ bounded and sends the indicator of a
+bounded cube to a function supported in its closure. For each half-open
+unit dyadic cube $Q$ define $a=S\mathbf{1}_Q$ on $Q$.
+Partition $Q$ into its descendants at a fixed generation. The images of
+the indicators have disjoint supports modulo boundaries, so for every
+descendant $D$, $S\mathbf{1}_D=a\mathbf{1}_D$. Therefore
+$\int_D|a|^2\le\|S\|^2|D|$. Dyadic differentiation yields
+$|a|\le\|S\|$ a.e. Extend from finite dyadic step functions by density.
+\end{solution}
+
+% Source PDF, p. 58
+\begin{HAexercise}{5.7}{The missing scale in a multiplier hypothesis}
+Let $N>n/2$ be an integer, $K=\check m$ locally integrable off zero.
+Does $|\partial^\beta m|\le A$ for $|\beta|\le N$ imply
+$\mathcal H(K)\lesssim A$? Prove the corrected assertion with
+$|\xi|^{|\beta|}|\partial^\beta m(\xi)|\le A$ for $\xi\ne0$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.7]
+\textbf{Counterexample in dimension one.}\enspace
+Choose $\phi\in C_c^\infty((1,2))$ equal to one on $[5/4,7/4]$,
+$r_k=4^{-k}$ and $\lambda_k=4^{3k}$ for $k\ge1$. Define
+\[
+ K=\sum_{k\ge1}r_k^{-1}\phi(x/r_k)e^{2\pi i\lambda_kx},
+ \qquad m(\xi)=\sum_{k\ge1}\widehat\phi(r_k(\xi-\lambda_k)).
+\]
+The intervals $(\lambda_k/2,3\lambda_k/2)$ are disjoint. Outside the
+$k$th interval the $k$th symbol term and any fixed derivative are
+$O((r_k\lambda_k)^{-2})$ by rapid decay. Inside it that term is uniformly
+bounded. This proves bounded derivatives of every order, convergence
+in $\mathcal{S}'$ and the displayed transform relation. In space the sum is
+locally finite off zero.
+
+Let $h$ range in $[0,r_J/16]$. For $\lceil J/2\rceil\le k\le J$ and
+$x\in[11r_k/8,13r_k/8]$, both arguments $x,x-h$ are in the plateau
+of the same packet and $x>2h$. Its contribution to the difference
+integral is $\tfrac14|1-e^{-2\pi i\lambda_k h}|$.
+The average over $h$ is bounded below by a positive constant for large
+$J$, since $\lambda_k r_J\to\infty$ uniformly in this range.
+The disjoint packets give $\mathcal H(K)\ge cJ$ for arbitrarily large $J$.
+
+\HAExercisePart{Correct estimate.}
+Localize $m$ smoothly to $|\xi|\asymp2^j$ with a dyadic partition
+and denote the inverse transforms by $K_j$. After rescaling to a fixed
+annulus the symbol and its product with each frequency coordinate have
+$W^{N,2}$ norm $O(A)$. Plancherel and weighted Cauchy--Schwarz give
+\[
+ \|\nabla K_j\|_1\lesssim A2^j,\qquad
+ \int_{|x|>r}|K_j(x)|\,dx\lesssim A(2^jr)^{n/2-N}
+ \quad(2^jr\ge1).
+\]
+Use the first estimate times $|y|$ for $2^j|y|\le1$ and twice the
+second with $r=|y|$ otherwise. Both sums converge geometrically.
+The decomposition converges locally in $L^1$ off zero by the high
+frequency tail bound and $\|K_j\|_\infty\lesssim A2^{jn}$ at low
+frequencies.
+\end{solution}
+
+% Source PDF, p. 59
+\begin{HAexercise}{5.8}{A local square test}
+For a Calder\'on--Zygmund operator with standard kernel $K$ put
+\[
+ I_{\varepsilon,N}(x)=\int_{\varepsilon<|x-y|<N}K(x,y)\,dy .
+\]
+Prove $\int_{B(x',N)}|I_{\varepsilon,N}|^2\le CN^n$ uniformly.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.8]
+Assume $\varepsilon<N$. For $x\in B(x',N)$ the ball $B(x,N)$ lies in
+$B=B(x',2N)$. Thus $I_{\varepsilon,N}=T_\varepsilon\mathbf{1}_B+O(1)$, since the
+difference lies in $N\le|x-y|\le3N$ and the size bound integrates to
+a constant there. The standard Cotlar maximal truncation theorem
+gives $\|T_\varepsilon\mathbf{1}_B\|_2\lesssim |B|^{1/2}$ uniformly.
+Square and integrate.
+\end{solution}
+
+% Source PDF, p. 59
+\begin{HAexercise}{5.9}{Annular cancellation from an operator bound}
+Suppose $K\in\mathcal{S}'$ is locally integrable off zero with
+$\sup_{a>0}\int_{a<|x|<2a}|K|=B<\infty$ and convolution by $K$ is
+$L^2$ bounded. Show $\sup_{0<a<b}|\int_{a<|x|<b}K|<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.9]
+Let $A$ be the operator norm. At first $m=\widehat K$ is a distribution.
+Taking $f$ with $\widehat f=\varphi\in C_c^\infty$ gives
+$\|m\varphi\|_2=\|K*f\|_2\le A\|\varphi\|_2$ by Plancherel.
+Choose $\varphi=1$ on successive balls. This represents $m$ by a
+locally square integrable function, since the representatives agree
+as distributions on the overlaps. If $E$ is a bounded measurable set,
+approximate $\mathbf1_E$ in $L^2$ and a.e. by smooth compactly supported
+functions. Fatou gives $\int_E |m|^2\le A^2|E|$. Taking $E$ inside
+$\{|m|>A+\delta\}$ proves $\|m\|_\infty\le A$.
+
+Choose $0\le\chi\le1$ smooth, equal to one on the unit ball and zero
+outside twice that ball. For $\chi_R(x)=\chi(x/R)$,
+\[
+ |\langle K,\chi_R\rangle|
+ \le A\int R^n|\widehat\chi(R\xi)|\,d\xi=A\|\widehat\chi\|_1 .
+\]
+The difference $\chi_b-\chi_a$ vanishes near zero, so its pairing is
+an ordinary integral. Each $\chi_R-\mathbf1_{B(0,R)}$ costs at most
+$B$ in absolute integral against $K$. Subtract the two errors separately
+to obtain $2A\|\widehat\chi\|_1+2B$, even if $b<2a$.
+\end{solution}
+
+% Source PDF, p. 60
+\begin{HAexercise}{5.10}{Bessel potential spaces}
+Set $J^s=(1-\Delta)^{s/2}$ with symbol $(1+4\pi^2|\xi|^2)^{s/2}$,
+$s>0$, and $L_s^p=\{f\in\mathcal{S}':J^sf\in L^p\}$. Prove the following.
+For $1<p<q<\infty$ and $1/p-1/q=s/n$, $L_s^p\subset L^q$.
+For $1<p<\infty$, $D^\beta f\in L^p$ if $f\in L_s^p$ and $|\beta|\le s$.
+For $1\le p<\infty$, $sp>n$, show that $f$ has a bounded continuous
+representative.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.10]
+Write $f=G_s*g$, $g=J^sf$. The Gamma integral gives
+\[
+ G_s(x)=\frac1{\Gamma(s/2)}\int_0^\infty
+ t^{s/2-1}e^{-t}(4\pi t)^{-n/2}e^{-|x|^2/(4t)}\,dt.
+\]
+Indeed the Gaussian $h_t$ in this formula has integral one. Tonelli
+gives $\|G_s\|_1=1$. Taking the transform under the integral puts
+$e^{-4\pi^2t|\xi|^2}$ in place of $h_t$. Substitution of
+$u=t(1+4\pi^2|\xi|^2)$ now gives the reciprocal symbol of $J^s$.
+This proves the formula for Schwartz $g$. Approximation in $L^p$
+and Young's inequality give it for general $g$, since the reciprocal
+symbol acts continuously on tempered distributions.
+
+In the first assertion $0<s<n$. Drop $e^{-t}$ and put
+$u=|x|^2/(4t)$ for $x\ne0$. Then
+\[
+ G_s(x)\le C_{n,s}|x|^{s-n}
+       \int_0^\infty u^{(n-s)/2-1}e^{-u}\,du .
+\]
+The integral is finite. Apply Theorem~\ref{th:c4-hls} to $|g|$
+with $\alpha=s$, or use Exercise~\ref{fa:ex:4.5}.
+
+For a derivative the symbol is
+$m(\xi)=(2\pi i\xi)^\beta(1+4\pi^2|\xi|^2)^{-s/2}$.
+On $1/2\le|u|\le2$ write, for $R\ge1$,
+\[
+ m(Ru)=R^{|\beta|-s}(2\pi iu)^\beta(R^{-2}+4\pi^2|u|^2)^{-s/2}.
+\]
+The prefactor is at most one and the last base stays away from zero.
+Every fixed derivative in $u$ is uniformly bounded there. Undoing
+the dilation gives $|\partial^\gamma m(\xi)|\le C_\gamma|\xi|^{-|\gamma|}$
+at infinity. Smoothness suffices at zero. Corollary~\ref{cor:c8-mihlin}
+gives the required bound, including $|\beta|=s$.
+
+Finally $h_t(x)=t^{-n/2}h_1(x/\sqrt t)$, so
+$\|h_t\|_{p'}=t^{-n/(2p)}\|h_1\|_{p'}$, also for $p=1$.
+The remaining integral at zero is bounded by a multiple of
+$\int_0^1t^{(s-n/p)/2-1}\,dt$, finite if $sp>n$. The exponential
+controls infinity. Thus $G_s\in L^{p'}$, and $\|\tau_yG_s-G_s\|_{p'}$
+tends to zero by dominated convergence in $t$. For each $t>0$
+even uniform continuity holds for $h_t$, and $2\|h_t\|_{p'}$
+dominates the translated difference. H\"older bounds the convolution
+by $\|G_s\|_{p'}\|g\|_p$ and its translation difference by
+$\|\tau_yG_s-G_s\|_{p'}\|g\|_p$.
+\end{solution}
+
+% Source PDF, p. 61
+\begin{HAexercise}{5.11}{Almost orthogonality and the topology of convergence}
+Let $T_j$ act on $L^2$ and suppose
+$\|T_j^*T_k\|+\|T_jT_k^*\|\le\gamma(j-k)$,
+$A=\sum_{d\in\mathbb{Z}}\sqrt{\gamma(d)}<\infty$.
+Prove $\|\sum_{|j|\le N}T_j\|\le A$ and that the partial sums
+are Cauchy on each fixed $f\in L^2$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 5.11]
+Use the finite-sum argument proved in Lemma~\ref{lem:c9-cotlar}
+with $a(d)=\gamma(d)$. It gives $\|S_F\|\le A$ for
+$S_F=\sum_{j\in F}T_j$ on every finite set $F$, including each
+difference of two nested partial sums.
+For strong convergence put $V=\overline{\operatorname{span}}\{\operatorname{ran}
+T_k^*:k\in\mathbb{Z}\}$. If $h\perp V$ then
+$\langle T_jh,g\rangle=\langle h,T_j^*g\rangle=0$ for all $g$.
+For $v=T_k^*g$ we have
+\[
+ \sum_j\|T_jv\|_2\le\|g\|_2\sum_j\gamma(j-k)\le A^2\|g\|_2 .
+\]
+Thus the series converges absolutely on the algebraic span.
+Write $f=u+h$ with $u\in V$ and $h\perp V$. Choose $v$ in the
+span with $\|u-v\|_2<\varepsilon/(1+A)$. For a finite set $F$
+outside $[-N,N]$ we obtain
+\[
+ \|S_F f\|_2\le A\|u-v\|_2+\sum_{|j|>N}\|T_jv\|_2<2\varepsilon
+\]
+once $N$ is large enough for this fixed $v$. This is the Cauchy
+criterion even for sums over arbitrary finite sets.
+Pairwise orthogonal nonzero projections satisfy the assumptions with
+$\gamma=2\mathbf{1}_{\{0\}}$, yet every nonempty tail has operator norm one.
+The difference index $j-k$ can remain zero far out in a tail.
+\end{solution}
+\end{HAexercises}

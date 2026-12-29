@@ -1,0 +1,44 @@
+% Limit the compact style to the three longest student profiles.
+\makeatletter
+\newcommand{\ACAProfileFont}{%
+  \ifnum\value{chapter}=7 \footnotesize
+  \else\ifnum\value{chapter}=13 \footnotesize
+  \else\ifnum\value{chapter}=14 \footnotesize
+  \else\small\fi\fi\fi}
+\patchcmd{\BA@ArchiveField}{\small}{\ACAProfileFont}%
+  {}{\PackageError{aca}{Student profile format not found}{}}
+% The two longer fields in the Kazusa card share the right column.
+\newcommand{\ACAProfileLeft}{\ifnum\value{chapter}=13 0.39\else 0.48\fi}
+\newcommand{\ACAProfileRight}{\ifnum\value{chapter}=13 0.57\else 0.48\fi}
+\patchcmd{\BA@StudentDossierRow}{0.48\linewidth}{\ACAProfileLeft\linewidth}%
+  {}{\PackageError{aca}{Left column not found}{}}
+\patchcmd{\BA@StudentDossierRow}{0.48\linewidth}{\ACAProfileRight\linewidth}%
+  {}{\PackageError{aca}{Right column not found}{}}
+\makeatother
+
+% Keep the four parts of Exercise 12.39 with the section heading.
+\newcommand{\ACACompactDisplays}{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+% Some long textbook references are wider than the attached title tab.
+% Keep the original title height and the full wording, including the source number.
+\makeatletter
+\newsavebox{\ACATitleBox}
+\let\ACAOriginalTitle\BAThmTitle
+\renewcommand{\BAThmTitle}[3]{%
+  \ifnum\value{chapter}>10\relax
+    \sbox{\ACATitleBox}{\ACAOriginalTitle{#1}{#2}{#3}}%
+    \ifdim\wd\ACATitleBox>137mm
+      \raisebox{0pt}[\ht\ACATitleBox][\dp\ACATitleBox]{%
+        \resizebox{137mm}{!}{\usebox{\ACATitleBox}}}%
+    \else
+      \usebox{\ACATitleBox}%
+    \fi
+  \else
+    \ACAOriginalTitle{#1}{#2}{#3}%
+  \fi
+}
+\makeatother

@@ -1,0 +1,1876 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch1.jpg},
+  student = {Wakamo},
+  quote = {A norm turns linear structure into geometry, while completeness determines whether limits remain inside the space.},
+  mission = {Build the basic language of normed and Banach spaces, develop the standard examples and constructions, and identify the first essential distinctions between finite- and infinite-dimensional analysis.},
+  label = {CHAPTER}
+}
+
+\chapter{Normed and Banach Spaces}
+\label{ch:normed-banach-spaces}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+All things are determined\\by measure, number, and weight.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Wakamo},
+  school = {Hyakkiyako},
+  role = {Banach Space Guide},
+  focus = {Norms, completeness, quotient spaces, and the finite--infinite dimensional divide},
+  advice = {Keep the linear structure in sight: the norm controls convergence, completeness controls limits, and infinite dimension is where familiar geometric intuition first begins to fail.},
+  duty = {Establish a compact but reliable foundation for the operator, duality, weak-topology, and compactness theories developed in the following chapters.},
+  image = {assets/character/Wakamo.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {BANACH SPACE ROUTE},
+  objective = {Construct the basic geometric and topological framework in which functional analysis will operate.},
+  prerequisites = {Vector spaces, metric spaces, convergence, compactness, and basic Lebesgue integration.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Pass from norms to topology, convergence, and completeness.}
+    \BACheckpoint{02}{Build the standard Banach-space examples and the basic subspace, product, and quotient constructions.}
+    \BACheckpoint{03}{Separate finite-dimensional phenomena from genuinely infinite-dimensional behavior.}
+    \BACheckpoint{04}{Extend the viewpoint from norms to seminorm families and Fr\'echet spaces.}
+  },
+  output = {A working foundation for bounded operators, dual spaces, Hahn--Banach theory, weak convergence, and compactness.}
+}
+
+\section{Normed Spaces, Norm Topology, and Completeness}
+\label{sec:normed-topology-completeness}
+
+Let $X$ be a vector space over
+\[
+\mathbb K\in\{\mathbb R,\mathbb C\}.
+\]
+In functional analysis the algebraic structure of $X$ is supplemented by a notion of
+size.  This simultaneously produces a distance, a topology, and hence notions of
+convergence and completeness.
+
+\begin{definition}[Normed space]
+A \emph{norm} on $X$ is a map
+\[
+\|\cdot\|:X\longrightarrow[0,\infty)
+\]
+such that, for all $x,y\in X$ and $\lambda\in\mathbb K$,
+\[
+\|x\|=0\iff x=0,
+\]
+\[
+\|\lambda x\|=|\lambda|\,\|x\|,
+\]
+and
+\[
+\|x+y\|\le \|x\|+\|y\|.
+\]
+The pair $(X,\|\cdot\|)$ is called a \emph{normed space}.
+\end{definition}
+
+The triangle inequality immediately yields the reverse triangle inequality
+\[
+\bigl|\|x\|-\|y\|\bigr|
+\le
+\|x-y\|,
+\qquad x,y\in X.
+\]
+In particular, the norm itself is a $1$-Lipschitz function on $X$ with respect to
+the distance induced by the norm.
+
+\Needspace{14\baselineskip}
+\begin{proposition}[Geometry induced by a norm]
+Let $(X,\|\cdot\|)$ be a normed space and define
+\[
+d(x,y):=\|x-y\|.
+\]
+Then $d$ is a metric on $X$. Moreover,
+\[
+d(x+z,y+z)=d(x,y),
+\]
+and
+\[
+d(\lambda x,\lambda y)=|\lambda|\,d(x,y).
+\]
+Every open or closed ball is convex.
+\end{proposition}
+
+\begin{proof}
+The metric axioms follow directly from the norm axioms. Translation invariance and
+homogeneity are immediate. To verify convexity, it suffices by translation invariance
+to consider a ball centered at the origin. If $x,y\in B_X(0,r)$ and
+$0\le\theta\le1$, then
+\[
+\|\theta x+(1-\theta)y\|
+\le
+\theta\|x\|+(1-\theta)\|y\|
+<r.
+\]
+The same argument with non-strict inequalities applies to closed balls.
+\end{proof}
+
+The metric $d(x,y)=\|x-y\|$ determines the \emph{norm topology}. We write
+\[
+B_X(x,r)
+=
+\{y\in X:\|y-x\|<r\},
+\qquad
+\overline B_X(x,r)
+=
+\{y\in X:\|y-x\|\le r\}.
+\]
+All ordinary metric notions---open and closed sets, closure, density, continuity,
+and bound\-edness---will always refer to this topology unless another topology is
+explicitly specified.
+
+\begin{definition}[Norm convergence and completeness]
+A sequence $(x_n)\subset X$ \emph{converges in norm} to $x\in X$ if
+\[
+\|x_n-x\|\longrightarrow0.
+\]
+We then write
+\[
+x_n\longrightarrow x
+\qquad\text{in }X.
+\]
+
+The sequence $(x_n)$ is a \emph{Cauchy sequence} if
+\[
+\forall\varepsilon>0\quad
+\exists N\in\mathbb N\quad
+m,n\ge N
+\Longrightarrow
+\|x_m-x_n\|<\varepsilon.
+\]
+
+The normed space $X$ is \emph{complete} if every Cauchy sequence in $X$
+converges to an element of $X$. A complete normed space is called a
+\emph{Banach space}.
+\end{definition}
+
+As in every metric space, norm convergence implies the Cauchy property.  The
+content of completeness is the converse: an approximation that is internally
+consistent must converge to an element that still belongs to the ambient space.
+
+For a sequence $(x_k)\subset X$, the series
+\[
+\sum_{k=1}^{\infty}x_k
+\]
+is said to converge to $x\in X$ if its partial sums
+\[
+s_n=\sum_{k=1}^{n}x_k
+\]
+satisfy $s_n\to x$ in norm. The series is \emph{absolutely convergent} if
+\[
+\sum_{k=1}^{\infty}\|x_k\|<\infty.
+\]
+
+\begin{theorem}[Absolute convergence criterion]
+\label{thm:absolute-series-banach}
+A normed space $X$ is Banach if and only if every absolutely convergent
+series in $X$ converges; equivalently,
+\[
+\sum_{k=1}^{\infty}\|x_k\|<\infty
+\quad\Longrightarrow\quad
+\sum_{k=1}^{\infty}x_k
+\ \text{converges in }X.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume first that $X$ is Banach. If
+\[
+\sum_{k=1}^{\infty}\|x_k\|<\infty,
+\]
+then for $m>n$,
+\[
+\left\|
+\sum_{k=1}^{m}x_k-\sum_{k=1}^{n}x_k
+\right\|
+=
+\left\|
+\sum_{k=n+1}^{m}x_k
+\right\|
+\le
+\sum_{k=n+1}^{m}\|x_k\|.
+\]
+Thus the sequence of partial sums is Cauchy, hence convergent in $X$.
+
+Conversely, suppose that every absolutely convergent series has a sum in $X$,
+and let $(x_n)$ be a Cauchy sequence. Choose inductively a subsequence
+$(x_{n_j})$ such that
+\[
+\|x_{n_{j+1}}-x_{n_j}\|\le 2^{-j},
+\qquad j\ge1.
+\]
+Then
+\[
+\sum_{j=1}^{\infty}
+\|x_{n_{j+1}}-x_{n_j}\|
+<\infty,
+\]
+so by assumption the series
+\[
+\sum_{j=1}^{\infty}
+(x_{n_{j+1}}-x_{n_j})
+\]
+converges. Since
+\[
+x_{n_j}
+=
+x_{n_1}
++
+\sum_{k=1}^{j-1}
+(x_{n_{k+1}}-x_{n_k}),
+\]
+the subsequence $(x_{n_j})$ converges to some $x\in X$.
+
+Finally, the original sequence is Cauchy. Given $\varepsilon>0$, choose $j$
+large enough that
+\[
+\|x_{n_j}-x\|<\frac{\varepsilon}{2}
+\]
+and also $n_j$ beyond a Cauchy index for $\varepsilon/2$. Then, for all sufficiently
+large $n$,
+\[
+\|x_n-x\|
+\le
+\|x_n-x_{n_j}\|+\|x_{n_j}-x\|
+<\varepsilon.
+\]
+Hence $x_n\to x$, and $X$ is complete.
+\end{proof}
+
+\begin{remark}[Why completeness matters]
+Theorem~\ref{thm:absolute-series-banach} is one of the most useful working forms of
+completeness. It allows convergent scalar estimates such as
+\[
+\sum_k\|x_k\|<\infty
+\]
+to produce an actual element of the space. This mechanism will reappear for
+quotient spaces, operator series, and approximation arguments.
+\end{remark}
+
+
+\begin{exercise}[Stability of norm convergence]
+Let $x_n\to x$ and $y_n\to y$ in a normed space $X$, and let
+$\lambda_n\to\lambda$ in $\mathbb K$. Prove that
+\[
+x_n+y_n\longrightarrow x+y,
+\qquad
+\lambda_nx_n\longrightarrow\lambda x.
+\]
+\end{exercise}
+
+\begin{exercise}[An incomplete normed space]
+Let
+\[
+c_{00}
+=
+\bigl\{
+x=(x_k)_{k\ge1}:
+x_k=0\text{ for all but finitely many }k
+\bigr\}
+\]
+with the norm
+\[
+\|x\|_\infty=\sup_{k\ge1}|x_k|.
+\]
+Show that $c_{00}$ is not complete.
+\end{exercise}
+
+\begin{proofidea}[Hints for the Exercises]
+For the first exercise, use
+\[
+\|(x_n+y_n)-(x+y)\|
+\le
+\|x_n-x\|+\|y_n-y\|
+\]
+and
+\[
+\|\lambda_nx_n-\lambda x\|
+\le
+|\lambda_n|\,\|x_n-x\|
++
+|\lambda_n-\lambda|\,\|x\|,
+\]
+noting that every convergent scalar sequence is bounded.
+
+For the second exercise, consider
+\[
+x^{(n)}
+=
+\left(
+1,\frac12,\ldots,\frac1n,0,0,\ldots
+\right).
+\]
+This is Cauchy in the supremum norm, but its natural limit
+$(1,1/2,1/3,\ldots)$ does not belong to $c_{00}$.
+\end{proofidea}
+
+
+
+\section{Standard Examples and Equivalent Norms}
+\label{sec:standard-examples-equivalent-norms}
+
+The usefulness of abstract functional analysis depends on a small collection of
+model spaces.  The same abstract theorem will later be applied to spaces of vectors,
+sequences, functions, and derivatives of functions, so it is useful to fix the main
+examples and their norms from the outset.
+
+\begin{example}[Finite-dimensional sequence norms]
+On $\mathbb K^N$, for $1\le p<\infty$, define
+\[
+\|x\|_p
+=
+\left(
+\sum_{j=1}^{N}|x_j|^p
+\right)^{1/p},
+\qquad
+x=(x_1,\ldots,x_N),
+\]
+and
+\[
+\|x\|_\infty
+=
+\max_{1\le j\le N}|x_j|.
+\]
+In particular,
+\[
+\|x\|_1=\sum_{j=1}^{N}|x_j|,
+\qquad
+\|x\|_2=
+\left(\sum_{j=1}^{N}|x_j|^2\right)^{1/2}.
+\]
+Each of these norms makes $\mathbb K^N$ a Banach space. Indeed, a Cauchy
+sequence is Cauchy in every coordinate, and coordinatewise convergence immediately
+gives convergence in any fixed $\ell^p$ norm.
+\end{example}
+
+The geometry of a norm is already visible in dimension two.  The three standard
+unit balls have rather different shapes.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+
+  \begin{scope}[xshift=-4.2cm]
+    \draw[->,color=BAThemeLine] (-1.35,0)--(1.35,0);
+    \draw[->,color=BAThemeLine] (0,-1.35)--(0,1.35);
+    \fill[
+      color=BAThemeSoft,
+      fill opacity=.60
+    ]
+      (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+    \draw[
+      color=BAThemePrimary,
+      line width=.9pt
+    ]
+      (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+    \node at (0,-1.65) {$\|x\|_1\le1$};
+  \end{scope}
+
+  \begin{scope}
+    \draw[->,color=BAThemeLine] (-1.35,0)--(1.35,0);
+    \draw[->,color=BAThemeLine] (0,-1.35)--(0,1.35);
+    \fill[
+      color=BAThemeSoft,
+      fill opacity=.60
+    ]
+      (0,0) circle (1);
+    \draw[
+      color=BAThemePrimary,
+      line width=.9pt
+    ]
+      (0,0) circle (1);
+    \node at (0,-1.65) {$\|x\|_2\le1$};
+  \end{scope}
+
+  \begin{scope}[xshift=4.2cm]
+    \draw[->,color=BAThemeLine] (-1.35,0)--(1.35,0);
+    \draw[->,color=BAThemeLine] (0,-1.35)--(0,1.35);
+    \fill[
+      color=BAThemeSoft,
+      fill opacity=.60
+    ]
+      (-1,-1) rectangle (1,1);
+    \draw[
+      color=BAThemePrimary,
+      line width=.9pt
+    ]
+      (-1,-1) rectangle (1,1);
+    \node at (0,-1.65) {$\|x\|_\infty\le1$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{The unit balls of the $\ell^1$, Euclidean, and $\ell^\infty$ norms on
+$\mathbb R^2$.}
+\label{fig:finite-dimensional-unit-balls}
+\end{figure}
+
+
+\begin{proposition}[The space of continuous functions]
+\label{prop:fa:Ck-banach}
+Let $K$ be a compact metric space. Then
+\[
+C(K)
+=
+\{f:K\to\mathbb K:f\text{ is continuous}\},
+\]
+equipped with the uniform norm
+\[
+\|f\|_\infty
+=
+\max_{x\in K}|f(x)|,
+\]
+is a Banach space.
+\end{proposition}
+
+\begin{proof}
+Let $(f_n)$ be Cauchy in the uniform norm. For every $x\in K$,
+\[
+|f_n(x)-f_m(x)|
+\le
+\|f_n-f_m\|_\infty,
+\]
+so $(f_n(x))$ is Cauchy in $\mathbb K$. Define
+\[
+f(x):=\lim_{n\to\infty}f_n(x).
+\]
+Given $\varepsilon>0$, choose $N$ such that
+\[
+\|f_n-f_m\|_\infty<\varepsilon
+\qquad(m,n\ge N).
+\]
+Fix $n\ge N$ and let $m\to\infty$. Then
+\[
+|f_n(x)-f(x)|\le\varepsilon
+\qquad\text{for every }x\in K,
+\]
+hence
+\[
+\|f_n-f\|_\infty\le\varepsilon.
+\]
+Thus $f_n\to f$ uniformly. The uniform limit of continuous functions is continuous,
+so $f\in C(K)$.
+\end{proof}
+
+
+\medskip
+\noindent\textbf{$L^p$ spaces.}
+Let $(\Omega,\mathcal M,\mu)$ be a measure space. For $1\le p<\infty$,
+\[
+L^p(\Omega)
+=
+\left\{
+f:\Omega\to\mathbb K\text{ measurable}:
+\int_\Omega |f|^p\,d\mu<\infty
+\right\}/\!\sim,
+\]
+where functions equal almost everywhere are identified, and
+\[
+\|f\|_{L^p}
+=
+\left(
+\int_\Omega|f|^p\,d\mu
+\right)^{1/p}.
+\]
+Likewise,
+\[
+\|f\|_{L^\infty}
+=
+\operatorname*{ess\,sup}_{x\in\Omega}|f(x)|.
+\]
+As established in the Measure and Integration part, $L^p(\Omega)$ is Banach for
+every $1\le p\le\infty$.  Here these spaces are used as fundamental examples of
+Banach spaces rather than reconstructed from measure theory.
+
+
+\begin{example}[Sequence spaces]
+For $1\le p<\infty$, define
+\[
+\ell^p
+=
+\left\{
+x=(x_k)_{k\ge1}:
+\sum_{k=1}^{\infty}|x_k|^p<\infty
+\right\},
+\]
+with
+\[
+\|x\|_p
+=
+\left(
+\sum_{k=1}^{\infty}|x_k|^p
+\right)^{1/p}.
+\]
+Also define
+\[
+\ell^\infty
+=
+\left\{
+x=(x_k)_{k\ge1}:
+\sup_{k\ge1}|x_k|<\infty
+\right\},
+\qquad
+\|x\|_\infty
+=
+\sup_{k\ge1}|x_k|.
+\]
+These are Banach spaces. Indeed, they are precisely the spaces
+\[
+L^p(\mathbb N,\#),
+\qquad
+1\le p\le\infty,
+\]
+for counting measure $\#$ on $\mathbb N$.
+
+Inside $\ell^\infty$, let
+\[
+c_0
+=
+\{x=(x_k)_{k\ge1}:x_k\to0\}.
+\]
+Then $c_0$ is closed in $\ell^\infty$. Indeed, if
+$x^{(n)}\in c_0$ and
+\[
+\|x^{(n)}-x\|_\infty\longrightarrow0,
+\]
+then, given $\varepsilon>0$, choose $n$ such that
+\[
+\|x^{(n)}-x\|_\infty<\frac{\varepsilon}{2},
+\]
+and then $N$ such that
+\[
+|x^{(n)}_k|<\frac{\varepsilon}{2},
+\qquad k\ge N.
+\]
+It follows that
+\[
+|x_k|<\varepsilon,
+\qquad k\ge N.
+\]
+Hence $x\in c_0$, so $c_0$ is itself a Banach space.
+\end{example}
+
+
+Let
+\[
+e_1=(1,0,0,\ldots),\quad
+e_2=(0,1,0,\ldots),\quad\ldots
+\]
+and denote by
+\[
+c_{00}
+=
+\operatorname{span}\{e_k:k\ge1\}
+\]
+the space of finitely supported sequences.  If
+$x=(x_k)\in\ell^p$, $1\le p<\infty$, then the truncations
+\[
+x^{(N)}
+=
+\sum_{k=1}^{N}x_ke_k
+\]
+satisfy
+\[
+\|x-x^{(N)}\|_p^p
+=
+\sum_{k>N}|x_k|^p
+\longrightarrow0.
+\]
+Thus
+\[
+\overline{c_{00}}^{\,\ell^p}=\ell^p,
+\]
+and every $x\in\ell^p$ admits the norm-convergent expansion
+\[
+x=\sum_{k=1}^{\infty}x_ke_k.
+\]
+
+\begin{remark}[Algebraic versus norm-convergent expansions]
+The vectors $(e_k)$ do not form a Hamel basis of the infinite-dimensional space
+$\ell^p$: an algebraic linear combination is always finite.  Their significance is
+instead that every element of $\ell^p$, $1\le p<\infty$, is recovered as the norm
+limit of its finite truncations.  Later this distinction becomes part of the theory
+of Schauder bases.
+\end{remark}
+
+
+We now make precise when two norms describe the same topology.
+
+\begin{definition}[Equivalent norms]
+Let $\|\cdot\|_a$ and $\|\cdot\|_b$ be two norms on the same vector space $X$.
+They are \emph{equivalent} if there exist constants $c,C>0$ such that
+\[
+c\|x\|_a
+\le
+\|x\|_b
+\le
+C\|x\|_a
+\qquad
+\text{for every }x\in X.
+\]
+\end{definition}
+
+\begin{proposition}[Consequences of norm equivalence]
+If $\|\cdot\|_a$ and $\|\cdot\|_b$ are equivalent norms on $X$, then they
+determine the same
+\begin{itemize}
+  \item convergent sequences and limits;
+  \item Cauchy sequences;
+  \item open and closed sets;
+  \item bounded sets.
+\end{itemize}
+In particular,
+\[
+(X,\|\cdot\|_a)\text{ is Banach}
+\quad\Longleftrightarrow\quad
+(X,\|\cdot\|_b)\text{ is Banach}.
+\]
+\end{proposition}
+
+\begin{proof}
+If
+\[
+c\|z\|_a\le\|z\|_b\le C\|z\|_a,
+\]
+then
+\[
+\|x_n-x\|_a\to0
+\quad\Longleftrightarrow\quad
+\|x_n-x\|_b\to0,
+\]
+and the same comparison applied to $x_m-x_n$ gives equivalence of the Cauchy
+properties. The assertions concerning topology, boundedness, and completeness
+follow immediately.
+\end{proof}
+
+
+In finite-dimensional spaces all norms will turn out to be equivalent; this will be
+proved in Section~\ref{sec:finite-dimensional-normed-spaces}. In infinite dimension
+there is no such principle.
+
+\begin{example}[Nonequivalent norms on a polynomial space]
+\label{ex:nonequivalent-polynomial-norms}
+Let
+\[
+\mathcal P[0,1]
+\]
+be the vector space of all polynomial functions on $[0,1]$. Consider
+\[
+\|f\|_\infty
+=
+\max_{x\in[0,1]}|f(x)|
+\]
+and
+\[
+\|f\|_1
+=
+\int_0^1|f(x)|\,dx.
+\]
+Both are norms on $\mathcal P[0,1]$, but they are not equivalent.
+
+Indeed, take
+\[
+f_n(x)=x^n.
+\]
+Then
+\[
+\|f_n\|_1
+=
+\int_0^1x^n\,dx
+=
+\frac{1}{n+1}
+\longrightarrow0,
+\]
+whereas
+\[
+\|f_n\|_\infty=1
+\qquad\text{for every }n.
+\]
+If the two norms were equivalent, an estimate
+\[
+\|f\|_\infty\le C\|f\|_1
+\]
+would hold uniformly on $\mathcal P[0,1]$, contradicting this sequence.
+Thus the same underlying vector space can carry genuinely different notions of
+convergence.
+\end{example}
+
+
+\begin{exercise}[Comparing standard norms on $\mathbb K^N$]
+Let $1\le p<\infty$. Prove that
+\[
+\|x\|_\infty
+\le
+\|x\|_p
+\le
+N^{1/p}\|x\|_\infty
+\qquad
+\text{for every }x\in\mathbb K^N.
+\]
+Hence the $\ell^p$ and $\ell^\infty$ norms on $\mathbb K^N$ are equivalent.
+\end{exercise}
+
+\begin{exercise}[Finite sequences in $\ell^p$ and $\ell^\infty$]
+Let $c_{00}$ denote the finitely supported sequences.
+
+\begin{enumerate}
+  \item Show that
+  \[
+  \overline{c_{00}}^{\,\ell^p}=\ell^p,
+  \qquad 1\le p<\infty.
+  \]
+  \item Show that
+  \[
+  \overline{c_{00}}^{\,\ell^\infty}=c_0.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[A norm without completeness]
+On $C([0,1])$ define
+\[
+\|f\|_1
+=
+\int_0^1|f(x)|\,dx.
+\]
+Show that this is a norm, but that
+\[
+\bigl(C([0,1]),\|\cdot\|_1\bigr)
+\]
+is not a Banach space.
+\end{exercise}
+
+\begin{proofidea}[Hints for the Exercises]
+For the first exercise,
+\[
+|x_j|\le\|x\|_p
+\]
+for every $j$, while
+\[
+\sum_{j=1}^{N}|x_j|^p
+\le
+N\|x\|_\infty^p.
+\]
+
+For the second exercise, use the truncations
+\[
+x^{(N)}=(x_1,\ldots,x_N,0,0,\ldots).
+\]
+For $x\in\ell^p$ the $\ell^p$ tail tends to zero.  In the supremum norm,
+$x^{(N)}\to x$ precisely when $x_k\to0$.
+
+For the third exercise, approximate the discontinuous step function
+\[
+\chi_{[1/2,1]}
+\]
+in $L^1$ by continuous functions whose transition from $0$ to $1$ occurs on
+an interval of length tending to zero.  The resulting sequence is Cauchy in
+$\|\cdot\|_1$, while no continuous function can represent its $L^1$ limit.
+\end{proofidea}
+
+\section{Subspaces, Products, and Quotient Spaces}
+\label{sec:subspaces-products-quotients}
+
+The basic constructions of linear algebra remain available in normed spaces, but
+their topological behavior depends essentially on closedness and completeness.
+Subspaces inherit norms directly, finite products combine several normed spaces,
+while quotient spaces collapse a subspace to the origin. The last construction will
+be used repeatedly when kernels, ranges, and complementary subspaces enter the
+theory.
+
+\medskip
+\noindent\textbf{Subspaces.}
+Let $X$ be a normed space and let $M\subset X$ be a linear subspace. The
+restriction of the norm of $X$ to $M$,
+\[
+\|m\|_M:=\|m\|_X,
+\qquad m\in M,
+\]
+makes $M$ a normed space.
+
+\begin{proposition}[Closed subspaces and completeness]
+\label{prop:closed-subspace-banach}
+Let $M$ be a linear subspace of a normed space $X$.
+
+\begin{enumerate}
+  \item If $M$ is complete with respect to the induced norm, then $M$ is closed
+  in $X$.
+  \item If $X$ is Banach and $M$ is closed, then $M$ is Banach.
+\end{enumerate}
+
+Consequently, if $X$ is Banach, then
+\[
+M\text{ is Banach}
+\quad\Longleftrightarrow\quad
+M\text{ is closed in }X.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume first that $M$ is complete. If $(m_n)\subset M$ and $m_n\to x$ in
+$X$, then $(m_n)$ is Cauchy in $M$. Hence $m_n\to m$ for some $m\in M$.
+By uniqueness of limits in $X$, $x=m\in M$, so $M$ is closed.
+
+Conversely, suppose that $X$ is Banach and $M$ is closed. Every Cauchy
+sequence $(m_n)$ in $M$ is Cauchy in $X$, and therefore converges in $X$ to
+some $x$. Since $M$ is closed, $x\in M$. Thus $M$ is complete.
+\end{proof}
+
+This simple criterion is fundamental in applications. Once a function space has
+been realized as a closed linear subspace of a known Banach space, its completeness
+requires no new Cauchy-sequence argument.
+
+
+\medskip
+\noindent\textbf{Finite products.}
+Let $X_1,\ldots,X_N$ be normed spaces over the same scalar field. Their Cartesian
+product
+\[
+X_1\times\cdots\times X_N
+\]
+is a vector space under componentwise operations. A convenient norm is
+\[
+\|(x_1,\ldots,x_N)\|_{\max}
+:=
+\max_{1\le j\le N}\|x_j\|_{X_j}.
+\]
+
+\begin{proposition}[Finite products of Banach spaces]
+\label{prop:finite-product-banach}
+If $X_1,\ldots,X_N$ are Banach spaces, then
+\[
+X_1\times\cdots\times X_N
+\]
+is a Banach space with respect to $\|\cdot\|_{\max}$.
+\end{proposition}
+
+\Needspace{6\baselineskip}
+\begin{proof}
+Let
+\[
+x^{(n)}
+=
+\bigl(x_1^{(n)},\ldots,x_N^{(n)}\bigr)
+\]
+be Cauchy in the product norm. For every $j$,
+\[
+\|x_j^{(n)}-x_j^{(m)}\|_{X_j}
+\le
+\|x^{(n)}-x^{(m)}\|_{\max},
+\]
+so $(x_j^{(n)})_n$ is Cauchy in $X_j$. Hence
+\[
+x_j^{(n)}\longrightarrow x_j\in X_j,
+\qquad 1\le j\le N.
+\]
+Setting $x=(x_1,\ldots,x_N)$, we obtain
+\[
+\|x^{(n)}-x\|_{\max}
+=
+\max_{1\le j\le N}
+\|x_j^{(n)}-x_j\|_{X_j}
+\longrightarrow0.
+\]
+Thus the product is complete.
+\end{proof}
+
+Another frequently used norm is
+\[
+\|(x_1,\ldots,x_N)\|_{\Sigma}
+=
+\sum_{j=1}^{N}\|x_j\|_{X_j}.
+\]
+The elementary estimates
+\[
+\|x\|_{\max}
+\le
+\|x\|_{\Sigma}
+\le
+N\|x\|_{\max}
+\]
+show that these two norms are equivalent. More generally, the usual finite
+$p$-product norms give the same topology. We shall therefore choose whichever
+product norm is most convenient in a given argument.
+
+
+\medskip
+\noindent\textbf{Quotient spaces.}
+Let $M$ be a linear subspace of a normed space $X$. Define an equivalence
+relation on $X$ by
+\[
+x\sim y
+\quad\Longleftrightarrow\quad
+x-y\in M.
+\]
+The equivalence class of $x$ is the affine subspace
+\[
+[x]=x+M,
+\]
+and the set of all equivalence classes is denoted by
+\[
+X/M.
+\]
+With the operations
+\[
+[x]+[y]=[x+y],
+\qquad
+\lambda[x]=[\lambda x],
+\]
+the quotient $X/M$ becomes a vector space.
+
+\begin{definition}[Quotient seminorm and quotient norm]
+\label{def:quotient-norm}
+For $[x]\in X/M$, define
+\[
+\|[x]\|_{X/M}
+:=
+\inf_{m\in M}\|x-m\|_X
+=
+\operatorname{dist}(x,M).
+\]
+This is called the \emph{quotient seminorm}. If $M$ is closed, it is a norm
+and is called the \emph{quotient norm}.
+\end{definition}
+
+The definition does not depend on the representative. Indeed, if
+$[x]=[y]$, then $x-y\in M$, and translation by $x-y$ permutes the elements
+of $M$, giving
+\[
+\inf_{m\in M}\|x-m\|
+=
+\inf_{m\in M}\|y-m\|.
+\]
+Homogeneity and the triangle inequality follow directly from the corresponding
+properties of the norm on $X$. Moreover,
+\[
+\|[x]\|_{X/M}=0
+\quad\Longleftrightarrow\quad
+x\in\overline M.
+\]
+Hence the quotient seminorm separates points precisely when $M$ is closed.
+
+\begin{remark}[Why closedness is the correct hypothesis]
+If $M$ is not closed, there may exist $x\notin M$ with
+\[
+\operatorname{dist}(x,M)=0.
+\]
+Thus the nonzero class $[x]$ has zero quotient seminorm. Closedness is therefore
+not a technical convenience: it is exactly what turns the quotient seminorm into
+a genuine norm.
+\end{remark}
+
+
+\begin{definition}[Canonical projection]
+The map
+\[
+\pi:X\longrightarrow X/M,
+\qquad
+\pi(x)=[x],
+\]
+is called the \emph{canonical projection} or \emph{quotient map}.
+\end{definition}
+
+It is linear and surjective. If $M$ is closed, then
+\[
+\|\pi(x)-\pi(y)\|_{X/M}
+=
+\operatorname{dist}(x-y,M)
+\le
+\|x-y\|_X,
+\]
+so $\pi$ is $1$-Lipschitz.
+
+The quotient norm also gives a useful description of open balls.
+
+\begin{proposition}[Open balls under the quotient map]
+\label{prop:quotient-map-open-balls}
+Let $M$ be a closed subspace of $X$. For every $x\in X$ and $r>0$,
+\[
+\pi\bigl(B_X(x,r)\bigr)
+=
+B_{X/M}\bigl(\pi(x),r\bigr).
+\]
+In particular, the canonical projection $\pi$ maps open sets onto open sets.
+\end{proposition}
+
+\begin{proof}
+If $y\in B_X(x,r)$, then
+\[
+\|\pi(y)-\pi(x)\|_{X/M}
+\le
+\|y-x\|_X
+<r,
+\]
+which proves one inclusion.
+
+Conversely, let $\eta\in X/M$ satisfy
+\[
+\|\eta-\pi(x)\|_{X/M}<r.
+\]
+Choose $y\in X$ such that $\pi(y)=\eta$. By the definition of the quotient
+norm,
+\[
+\inf_{m\in M}\|y-x-m\|_X<r,
+\]
+so there exists $m\in M$ such that
+\[
+\|y-m-x\|_X<r.
+\]
+Thus $y-m\in B_X(x,r)$ and
+\[
+\pi(y-m)=\pi(y)=\eta.
+\]
+This proves the reverse inclusion.
+\end{proof}
+
+The preceding statement is an immediate property of the quotient norm; it does not
+require the Open Mapping Theorem, which will appear much later.
+
+
+\begin{theorem}[Completeness of quotient spaces]
+\label{thm:quotient-banach}
+Let $X$ be a Banach space and let $M\subset X$ be a closed linear subspace.
+Then the quotient space
+\[
+X/M
+\]
+equipped with the quotient norm is a Banach space.
+\end{theorem}
+
+\begin{proof}
+We use the absolute convergence criterion from
+Theorem~\ref{thm:absolute-series-banach}.
+
+Let $(\xi_n)\subset X/M$ satisfy
+\[
+\sum_{n=1}^{\infty}\|\xi_n\|_{X/M}<\infty.
+\]
+For every $n$ with $\xi_n\neq0$, choose $x_n\in X$ such that
+\[
+\pi(x_n)=\xi_n
+\]
+and
+\[
+\|x_n\|_X
+\le
+2\|\xi_n\|_{X/M};
+\]
+when $\xi_n=0$, take $x_n=0$. Then
+\[
+\sum_{n=1}^{\infty}\|x_n\|_X
+\le
+2\sum_{n=1}^{\infty}\|\xi_n\|_{X/M}
+<\infty.
+\]
+Since $X$ is Banach, the series
+\[
+\sum_{n=1}^{\infty}x_n
+\]
+converges to some $x\in X$.
+
+If
+\[
+s_N=\sum_{n=1}^{N}x_n,
+\]
+then the $1$-Lipschitz property of $\pi$ gives
+\[
+\left\|
+\sum_{n=1}^{N}\xi_n-\pi(x)
+\right\|_{X/M}
+=
+\|\pi(s_N)-\pi(x)\|_{X/M}
+\le
+\|s_N-x\|_X
+\longrightarrow0.
+\]
+Thus every absolutely convergent series in $X/M$ converges.\par
+By
+Theorem~\ref{thm:absolute-series-banach}, $X/M$ is Banach.
+\end{proof}
+
+
+\begin{example}[A quotient of $C([0,1])$]
+\label{ex:quotient-continuous-functions}
+Let
+\[
+X=C([0,1]),
+\qquad
+M=\{f\in C([0,1]):f(0)=0\},
+\]
+with the uniform norm. The subspace $M$ is closed, and for every $f\in X$,
+\[
+\|[f]\|_{X/M}=|f(0)|.
+\]
+
+Indeed, for every $g\in M$,
+\[
+\|f-g\|_\infty
+\ge
+|f(0)-g(0)|
+=
+|f(0)|,
+\]
+while the function
+\[
+g=f-f(0)
+\]
+belongs to $M$ and satisfies
+\[
+\|f-g\|_\infty=|f(0)|.
+\]
+Hence
+\[
+C([0,1])/M
+\]
+is naturally isometric to the scalar field $\mathbb K$: passing to the quotient
+forgets all information about $f$ except its value at the origin.
+\end{example}
+
+
+\begin{exercise}[Two product norms]
+Let $X$ and $Y$ be normed spaces. On $X\times Y$ define
+\[
+\|(x,y)\|_{\max}
+=
+\max\{\|x\|_X,\|y\|_Y\},
+\]
+and
+\[
+\|(x,y)\|_{\Sigma}
+=
+\|x\|_X+\|y\|_Y.
+\]
+Show directly that these norms are equivalent, and prove that $X\times Y$ is
+complete under one of them if and only if both $X$ and $Y$ are complete.
+\end{exercise}
+
+
+\begin{exercise}[What happens when the subspace is not closed?]
+Let $M$ be an arbitrary linear subspace of a normed space $X$. Show that
+\[
+\|[x]\|_{X/M}=0
+\quad\Longleftrightarrow\quad
+x\in\overline M.
+\]
+Deduce that the null space of the quotient seminorm is
+\[
+\overline M/M,
+\]
+and explain why the resulting normed quotient may naturally be identified with
+\[
+X/\overline M.
+\]
+\end{exercise}
+
+
+\begin{exercise}[A concrete codimension-one quotient]
+Let
+\[
+X=C([0,1])
+\]
+with the uniform norm and
+\[
+M=
+\left\{
+f\in C([0,1]):
+\int_0^1 f(t)\,dt=0
+\right\}.
+\]
+Show that $M$ is closed and compute explicitly the quotient norm
+\[
+\|[f]\|_{X/M}.
+\]
+Conclude that $X/M$ is isometrically isomorphic to $\mathbb K$.
+\end{exercise}
+
+
+\begin{proofidea}[Hints for the Exercises]
+For the first exercise, use
+\[
+\|(x,y)\|_{\max}
+\le
+\|(x,y)\|_{\Sigma}
+\le
+2\|(x,y)\|_{\max}.
+\]
+For completeness, a Cauchy sequence in the product is Cauchy in each coordinate.
+Conversely, convergence of both coordinates gives convergence in either product norm.
+
+For the second exercise, the condition
+\[
+\inf_{m\in M}\|x-m\|=0
+\]
+is precisely the statement that $x$ belongs to the closure of $M$. The zero
+classes of the seminorm are therefore exactly those represented by elements of
+$\overline M$. Compare the cosets modulo $M$ and modulo $\overline M$.
+
+For the third exercise, first use
+\[
+\left|
+\int_0^1 f(t)\,dt
+\right|
+=
+\left|
+\int_0^1 (f-g)(t)\,dt
+\right|
+\le
+\|f-g\|_\infty
+\qquad (g\in M)
+\]
+to obtain a lower bound. For the reverse inequality, subtract from $f$ the
+constant function
+\[
+\int_0^1 f(t)\,dt.
+\]
+\end{proofidea}
+
+\section{Finite-Dimensional Normed Spaces}
+\label{sec:finite-dimensional-normed-spaces}
+
+Finite-dimensional normed spaces retain most of the familiar structure of
+Euclidean space. In particular, the choice of norm does not affect the topology,
+completeness is automatic, and closed and bounded sets are compact. These properties
+form one of the sharpest dividing lines between finite- and infinite-dimensional
+analysis.
+
+\begin{definition}[Equivalent norms]
+Let $X$ be a vector space. Two norms $\|\cdot\|_1$ and $\|\cdot\|_2$ on $X$
+are called \emph{equivalent} if there exists a constant $C\geq 1$ such that
+\[
+\frac{1}{C}\|x\|_1
+\leq
+\|x\|_2
+\leq
+C\|x\|_1
+\qquad
+\text{for every }x\in X.
+\]
+Equivalent norms induce the same convergent sequences, the same Cauchy
+sequences, and the same topology.
+\end{definition}
+
+As seen in Section~\ref{sec:standard-examples-equivalent-norms}, norms on an
+infinite-dimensional space need not be equivalent. The finite-dimensional
+situation is completely different.
+
+\begin{theorem}[Coordinate estimates in finite dimensions]
+\label{thm:finite-dimensional-coordinate-estimates}
+Let $X$ be an $N$-dimensional normed space over $\mathbb K$, and let
+\[
+\{e_1,\ldots,e_N\}
+\]
+be a basis of $X$. Define
+\[
+\Lambda:\mathbb K^N\longrightarrow X,
+\qquad
+\Lambda(\alpha_1,\ldots,\alpha_N)
+=
+\sum_{j=1}^{N}\alpha_j e_j.
+\]
+Then there exist constants $c,C>0$ such that
+\[
+c|\alpha|_2
+\leq
+\|\Lambda\alpha\|_X
+\leq
+C|\alpha|_2
+\qquad
+\text{for every }\alpha\in\mathbb K^N.
+\]
+Consequently, $\Lambda$ is a linear homeomorphism from $\mathbb K^N$ onto
+$X$, and every finite-dimensional normed space is complete.
+\end{theorem}
+
+\begin{proof}
+For the upper estimate, the triangle inequality and Cauchy--Schwarz yield
+\[
+\|\Lambda\alpha\|_X
+\leq
+\sum_{j=1}^{N}|\alpha_j|\,\|e_j\|_X
+\leq
+\left(
+\sum_{j=1}^{N}|\alpha_j|^2
+\right)^{1/2}
+\left(
+\sum_{j=1}^{N}\|e_j\|_X^2
+\right)^{1/2}.
+\]
+Thus
+\[
+\|\Lambda\alpha\|_X
+\leq
+C|\alpha|_2,
+\qquad
+C=
+\left(
+\sum_{j=1}^{N}\|e_j\|_X^2
+\right)^{1/2}.
+\]
+
+For the reverse estimate, consider the Euclidean unit sphere
+\[
+S^{N-1}_{\mathbb K}
+=
+\{\alpha\in\mathbb K^N:|\alpha|_2=1\}.
+\]
+The function
+\[
+\Phi(\alpha)=\|\Lambda\alpha\|_X
+\]
+is continuous by the upper estimate. Since $\Lambda$ is injective,
+\[
+\Phi(\alpha)>0
+\qquad
+\text{for every }\alpha\in S^{N-1}_{\mathbb K}.
+\]
+The unit sphere is compact, hence $\Phi$ attains a positive minimum:
+\[
+c
+=
+\min_{\alpha\in S^{N-1}_{\mathbb K}}
+\|\Lambda\alpha\|_X
+>0.
+\]
+For $\alpha\neq0$, homogeneity gives
+\[
+\|\Lambda\alpha\|_X
+=
+|\alpha|_2
+\left\|
+\Lambda\left(\frac{\alpha}{|\alpha|_2}\right)
+\right\|_X
+\geq
+c|\alpha|_2.
+\]
+The estimate is trivial for $\alpha=0$.
+
+It follows that convergence in $X$ is equivalent, through $\Lambda$, to
+Euclidean convergence in $\mathbb K^N$. Finally, if $(x_n)$ is Cauchy in
+$X$, write $x_n=\Lambda\alpha^{(n)}$. Then
+\[
+|\alpha^{(n)}-\alpha^{(m)}|_2
+\leq
+\frac{1}{c}\|x_n-x_m\|_X,
+\]
+so $(\alpha^{(n)})$ is Cauchy in $\mathbb K^N$. Since $\mathbb K^N$ is
+complete,
+\[
+\alpha^{(n)}\longrightarrow\alpha
+\]
+for some $\alpha\in\mathbb K^N$, and therefore
+\[
+x_n=\Lambda\alpha^{(n)}
+\longrightarrow
+\Lambda\alpha
+\]
+in $X$.
+\end{proof}
+
+
+\begin{corollary}[Equivalence of norms in finite dimensions]
+\label{cor:finite-dimensional-norm-equivalence}
+Any two norms on a finite-dimensional vector space are equivalent.
+\end{corollary}
+
+\begin{proof}
+Let $\|\cdot\|_1$ and $\|\cdot\|_2$ be two norms on an $N$-dimensional
+space $X$, and fix a basis $\{e_1,\ldots,e_N\}$. By
+Theorem~\ref{thm:finite-dimensional-coordinate-estimates}, there exist positive
+constants $c_i,C_i$, $i=1,2$, such that
+\[
+c_i|\alpha|_2
+\leq
+\left\|
+\sum_{j=1}^{N}\alpha_j e_j
+\right\|_i
+\leq
+C_i|\alpha|_2.
+\]
+Hence, for every $x\in X$,
+\[
+\|x\|_2
+\leq
+\frac{C_2}{c_1}\|x\|_1,
+\qquad
+\|x\|_1
+\leq
+\frac{C_1}{c_2}\|x\|_2.
+\]
+Thus the two norms are equivalent.
+\end{proof}
+
+
+\begin{corollary}[Finite-dimensional subspaces are closed]
+\label{cor:finite-dimensional-subspaces-closed}
+Every finite-dimensional linear subspace of a normed space is closed.
+\end{corollary}
+
+\begin{proof}
+Let $M$ be a finite-dimensional subspace of a normed space $X$. Equipped
+with the norm inherited from $X$, the space $M$ is complete by
+Theorem~\ref{thm:finite-dimensional-coordinate-estimates}. Hence
+Proposition~\ref{prop:closed-subspace-banach} implies that $M$ is closed in
+$X$.
+\end{proof}
+
+
+\begin{corollary}[Heine--Borel theorem in finite dimensions]
+\label{cor:finite-dimensional-heine-borel}
+Let $X$ be a finite-dimensional normed space. A subset $K\subset X$ is
+compact if and only if it is closed and bounded.
+\end{corollary}
+
+\begin{proof}
+Compact subsets of metric spaces are closed and bounded.
+
+Conversely, let $K\subset X$ be closed and bounded, and let
+\[
+\Lambda:\mathbb K^N\longrightarrow X
+\]
+be the coordinate map associated with a basis of $X$. By
+Theorem~\ref{thm:finite-dimensional-coordinate-estimates},
+$\Lambda^{-1}(K)$ is closed and bounded in $\mathbb K^N$. The ordinary
+Heine--Borel theorem therefore implies that $\Lambda^{-1}(K)$ is compact.
+Since $\Lambda$ is continuous,
+\[
+K=\Lambda\bigl(\Lambda^{-1}(K)\bigr)
+\]
+is compact.
+\end{proof}
+
+
+The preceding result is automatic in finite dimensions but fails completely in
+general normed spaces. In fact, compactness of only one distinguished bounded set,
+the closed unit ball, already forces finite dimensionality.
+
+\begin{theorem}[Compact unit balls characterize finite dimension]
+\label{thm:compact-unit-ball-finite-dimension}
+Let $X$ be a normed space. The following statements are equivalent:
+\begin{enumerate}
+  \item $X$ is finite-dimensional;
+  \item the closed unit ball
+  \[
+  \overline B_X
+  =
+  \{x\in X:\|x\|_X\leq1\}
+  \]
+  is compact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $X$ is finite-dimensional, the closed unit ball is closed and bounded,
+hence compact by Corollary~\ref{cor:finite-dimensional-heine-borel}.
+
+Conversely, assume that $\overline B_X$ is compact. Since
+\[
+\overline B_X
+\subset
+\bigcup_{p\in\overline B_X} B(p,1/2),
+\]
+compactness yields points $p_1,\ldots,p_m\in\overline B_X$ such that
+\[
+\overline B_X
+\subset
+\bigcup_{j=1}^{m} B(p_j,1/2).
+\]
+Set
+\[
+V=\operatorname{span}\{p_1,\ldots,p_m\}.
+\]
+The space $V$ is finite-dimensional and therefore closed by
+Corollary~\ref{cor:finite-dimensional-subspaces-closed}.
+
+We claim that $V=X$. Suppose otherwise and choose $x\in X\setminus V$.
+Since $V$ is closed,
+\[
+\rho
+:=
+\operatorname{dist}(x,V)
+=
+\inf_{v\in V}\|x-v\|_X
+>0.
+\]
+By the definition of the infimum, there exists $v\in V$ such that
+\[
+\rho
+\leq
+\|x-v\|_X
+<
+\frac{3}{2}\rho.
+\]
+Define
+\[
+z
+=
+\frac{x-v}{\|x-v\|_X}.
+\]
+Then $\|z\|_X=1$, so $z\in\overline B_X$. Hence, for some $j$,
+\[
+\|z-p_j\|_X<\frac12.
+\]
+Since
+\[
+v+\|x-v\|_X p_j\in V,
+\]
+the definition of $\rho$ gives
+\[
+\rho
+\leq
+\left\|
+x-\bigl(v+\|x-v\|_X p_j\bigr)
+\right\|_X
+=
+\|x-v\|_X\,\|z-p_j\|_X
+<
+\frac12\|x-v\|_X.
+\]
+Therefore
+\[
+\|x-v\|_X>2\rho,
+\]
+contradicting
+\[
+\|x-v\|_X<\frac32\rho.
+\]
+Thus $X=V$, and $X$ is finite-dimensional.
+\end{proof}
+
+
+\begin{remark}[The finite-dimensional compactness principle]
+In finite-dimensional normed spaces,
+\[
+\text{bounded sequence}
+\quad\Longrightarrow\quad
+\text{convergent subsequence after extraction}.
+\]
+This principle fails in every infinite-dimensional normed space.
+
+For example, in $\ell^2$ let
+\[
+e_n=(0,\ldots,0,1,0,\ldots)
+\]
+be the standard unit vectors. Then
+\[
+\|e_n\|_{\ell^2}=1,
+\qquad
+\|e_n-e_m\|_{\ell^2}=\sqrt2
+\quad(n\neq m).
+\]
+Thus $(e_n)$ is bounded but has no Cauchy, hence no convergent,
+subsequence. Recovering compactness in infinite-dimensional spaces will
+therefore require additional structure: compact operators, compact embeddings,
+or weaker notions of convergence.
+\end{remark}
+
+
+\begin{exercise}[Best approximation from a finite-dimensional subspace]
+Let $M$ be a finite-dimensional subspace of a normed space $X$. Prove that
+for every $x\in X$ there exists $m_0\in M$ such that
+\[
+\|x-m_0\|_X
+=
+\operatorname{dist}(x,M).
+\]
+\end{exercise}
+
+\begin{exercise}[The standard basis and failure of compactness]
+Let $1\leq p\leq\infty$ and let $(e_n)$ be the standard unit vectors in
+$\ell^p$. Show that the sequence $(e_n)$ has no convergent subsequence.
+Deduce directly that the closed unit ball of $\ell^p$ is not compact.
+\end{exercise}
+
+
+\begin{proofidea}[Hints for the Exercises]
+For the first exercise, take a minimizing sequence $(m_n)\subset M$. First show
+that $(m_n)$ is bounded; otherwise $\|x-m_n\|$ cannot remain close to the
+finite number $\operatorname{dist}(x,M)$. Since closed bounded subsets of the
+finite-dimensional space $M$ are compact, extract a convergent subsequence and
+pass to the limit in the norm.
+
+For the second exercise, compute the distance between distinct standard basis
+vectors:
+\[
+\|e_n-e_m\|_{\ell^p}
+=
+2^{1/p}
+\qquad
+(1\leq p<\infty),
+\]
+while
+\[
+\|e_n-e_m\|_{\ell^\infty}=1.
+\]
+Thus no subsequence can be Cauchy.
+\end{proofidea}
+
+
+
+\section{Seminorms and Fr\'echet Spaces}
+\label{sec:seminorms-frechet-spaces}
+
+A single norm is sometimes too rigid to describe the natural convergence of a
+function space. A typical example is
+\[
+C(\Omega),
+\]
+where $\Omega\subset\mathbb R^n$ is open and functions need not be bounded on
+all of $\Omega$. In such spaces it is often more natural to measure a function
+on each compact subset separately.
+
+\begin{example}[Why seminorms arise]
+Consider $C((0,1))$. The quantity
+\[
+\sup_{0<x<1}|f(x)|
+\]
+need not be finite for every $f\in C((0,1))$. On the other hand, for every
+compact interval
+\[
+[a,b]\subset(0,1),
+\]
+the quantity
+\[
+p_{a,b}(f)
+=
+\max_{x\in[a,b]}|f(x)|
+\]
+is always finite. It is not a norm, however, since a nonzero function may vanish
+identically on $[a,b]$.
+\end{example}
+
+
+\Needspace{19\baselineskip}
+\begin{definition}[Seminorm and separating family]
+Let $X$ be a vector space over $\mathbb K$. A map
+\[
+p:X\longrightarrow[0,\infty)
+\]
+is called a \emph{seminorm} if
+\[
+p(\lambda x)=|\lambda|p(x),
+\qquad
+p(x+y)\leq p(x)+p(y)
+\]
+for all $x,y\in X$ and $\lambda\in\mathbb K$.
+
+Unlike a norm, a seminorm may satisfy
+\[
+p(x)=0
+\]
+for some $x\neq0$.
+
+A sequence of seminorms $(p_k)_{k\geq1}$ is called \emph{separating} if
+\[
+x\neq0
+\quad\Longrightarrow\quad
+p_k(x)>0
+\quad
+\text{for at least one }k.
+\]
+\end{definition}
+
+
+A separating family restores the information that may be lost by each individual
+seminorm.
+
+\begin{lemma}[Metric generated by a sequence of seminorms]
+\label{lem:metric-from-seminorms}
+Let $(p_k)_{k\geq1}$ be a separating sequence of seminorms on $X$. Then
+\[
+d(x,y)
+=
+\sum_{k=1}^{\infty}
+2^{-k}
+\frac{p_k(x-y)}{1+p_k(x-y)}
+\]
+defines a translation-invariant metric on $X$.
+\end{lemma}
+
+\begin{proof}
+The series is well defined because every summand lies between $0$ and
+$2^{-k}$. Symmetry is immediate, and the separating property gives
+\[
+d(x,y)=0
+\quad\Longleftrightarrow\quad
+x=y.
+\]
+
+For the triangle inequality, note that for $a,b\geq0$,
+\[
+\frac{a+b}{1+a+b}
+\leq
+\frac{a}{1+a}
++
+\frac{b}{1+b}.
+\]
+Since
+\[
+p_k(x-z)
+\leq
+p_k(x-y)+p_k(y-z),
+\]
+and $t\mapsto t/(1+t)$ is increasing on $[0,\infty)$, we obtain
+\[
+\frac{p_k(x-z)}{1+p_k(x-z)}
+\leq
+\frac{p_k(x-y)}{1+p_k(x-y)}
++
+\frac{p_k(y-z)}{1+p_k(y-z)}.
+\]
+Multiplying by $2^{-k}$ and summing over $k$ yields
+\[
+d(x,z)\leq d(x,y)+d(y,z).
+\]
+Translation invariance follows directly from the fact that $d(x,y)$ depends
+only on $x-y$.
+\end{proof}
+
+
+\Needspace{13\baselineskip}
+\begin{proposition}[Convergence in the seminorm metric]
+\label{prop:seminorm-metric-convergence}
+With the notation of Lemma~\ref{lem:metric-from-seminorms},
+\[
+x_n\longrightarrow x \text{ in }d
+\quad\Longleftrightarrow\quad
+p_k(x_n-x)\longrightarrow0
+\quad
+\text{for every }k\geq1.
+\]
+\end{proposition}
+
+\begin{proof}
+If $d(x_n,x)\to0$, then for every fixed $k$,
+\[
+2^{-k}
+\frac{p_k(x_n-x)}{1+p_k(x_n-x)}
+\leq
+d(x_n,x),
+\]
+so $p_k(x_n-x)\to0$.
+
+Conversely, assume that every seminorm tends to zero. Given $\varepsilon>0$,
+choose $N$ so large that
+\[
+\sum_{k>N}2^{-k}<\frac{\varepsilon}{2}.
+\]
+The first $N$ summands in the definition of $d(x_n,x)$ tend to zero, hence
+their sum is smaller than $\varepsilon/2$ for all sufficiently large $n$.
+Therefore $d(x_n,x)<\varepsilon$.
+\end{proof}
+
+
+\begin{definition}[Fr\'echet space]
+In the countable setting above, a vector space whose topology is generated by a
+separating sequence of seminorms is called a \emph{Fr\'echet space} if the
+corresponding metric is complete.
+\end{definition}
+
+
+\begin{example}[The Fr\'echet space $C(\Omega)$]
+\label{ex:C-omega-frechet}
+Let $\Omega\subset\mathbb R^n$ be open. Choose a compact exhaustion
+\[
+K_1\subset K_2^\circ\subset K_2\subset K_3^\circ\subset\cdots,
+\qquad
+\bigcup_{k=1}^{\infty}K_k=\Omega,
+\]
+and define
+\[
+p_k(f)
+=
+\max_{x\in K_k}|f(x)|,
+\qquad
+f\in C(\Omega).
+\]
+The sequence $(p_k)$ is separating, and the associated metric
+\[
+d(f,g)
+=
+\sum_{k=1}^{\infty}
+2^{-k}
+\frac{p_k(f-g)}{1+p_k(f-g)}
+\]
+makes $C(\Omega)$ into a Fr\'echet space.
+
+Indeed, if $(f_n)$ is Cauchy for $d$, then
+Proposition~\ref{prop:seminorm-metric-convergence} shows that, for every
+fixed $k$,
+\[
+\sup_{x\in K_k}|f_n(x)-f_m(x)|
+\longrightarrow0
+\qquad
+(n,m\to\infty).
+\]
+Thus $(f_n)$ converges uniformly on each $K_k$ to a continuous function
+$f^{(k)}$. These local limits agree on overlaps, and therefore define a function
+$f\in C(\Omega)$. Moreover,
+\[
+p_k(f_n-f)\longrightarrow0
+\qquad
+\text{for every }k,
+\]
+so $f_n\to f$ in the metric $d$.
+
+Hence the topology of $C(\Omega)$ is precisely the topology of uniform
+convergence on compact subsets.
+\end{example}
+
+
+\begin{remark}[Scope of this bridge]
+Seminorms allow one to retain linear and topological structure even when no
+single natural norm controls the whole space. The same mechanism will later
+reappear in spaces of smooth functions and distributions. We do not develop the
+general theory of locally convex spaces here; only this countable, metrizable
+interface will be needed before the dedicated treatment of distributions and
+function spaces.
+\end{remark}
+
+
+\begin{exercise}[Independence of the compact exhaustion]
+Let $(K_j)$ and $(L_j)$ be two compact exhaustions of an open set
+$\Omega\subset\mathbb R^n$, and let $d_K$ and $d_L$ be the corresponding
+metrics on $C(\Omega)$. Prove that
+\[
+f_n\longrightarrow f \text{ in }d_K
+\quad\Longleftrightarrow\quad
+f_n\longrightarrow f \text{ in }d_L.
+\]
+Equivalently, both metrics describe uniform convergence on compact subsets of
+$\Omega$.
+\end{exercise}
+
+
+\begin{exercise}[$C^m(\Omega)$ as a Fr\'echet space]
+Let $m\in\mathbb N_0$ and let $(K_j)$ be a compact exhaustion of
+$\Omega\subset\mathbb R^n$. For $f\in C^m(\Omega)$ define
+\[
+p_j(f)
+=
+\sum_{|\alpha|\leq m}
+\max_{x\in K_j}|D^\alpha f(x)|.
+\]
+Show that $(p_j)$ is a separating family of seminorms and that the associated
+metric makes $C^m(\Omega)$ into a Fr\'echet space.
+\end{exercise}
+
+
+\begin{proofidea}[Hints for the Exercises]
+For the first exercise, every compact $K_j$ is contained in some $L_m$, and
+conversely every $L_j$ is contained in some $K_m$. Hence the seminorms coming
+from either exhaustion locally dominate those coming from the other. Use
+Proposition~\ref{prop:seminorm-metric-convergence}.
+
+For the second exercise, a Cauchy sequence $(f_n)$ is uniformly Cauchy on every
+compact set together with all derivatives $D^\alpha f_n$, $|\alpha|\leq m$.
+Take the corresponding local uniform limits. To identify the limits as derivatives
+of the limiting function, work on a small ball or cube compactly contained in
+$\Omega$ and pass to the limit in the fundamental theorem of calculus along line
+segments. Proceed inductively with respect to the order of the derivative.
+\end{proofidea}

@@ -1,0 +1,4922 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch4.jpg},
+  student = {Nagusa},
+  quote = {Completeness turns pointwise control into global structure.},
+  mission = {Develop the fundamental Banach-space operator theorems and extend them to complementary subspaces, adjoints, and closed-range theory.},
+  label = {CHAPTER}
+}
+
+\chapter{Banach Space Operator Theorems}
+\label{ch:banach-operator-theorems}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be done decently and in order.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Nagusa},
+  school = {Hyakkiyako},
+  role = {Operator Theory Guide},
+  focus = {Baire category, uniform boundedness, open mapping, closed graphs, adjoints, and closed ranges},
+  advice = {Track how completeness converts local or pointwise information into uniform operator estimates and structural consequences.},
+  duty = {Build the Banach-space machinery required for weak topology, unbounded operators, spectral theory, and PDE applications.},
+  image = {assets/character/Nagusa2.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {BANACH OPERATOR ROUTE},
+  objective = {Pass from Baire category to the fundamental operator theorems, then apply them to complements, adjoints, and closed-range theory.},
+  prerequisites = {Banach spaces, bounded operators, dual spaces, Hahn--Banach separation, biduality, and annihilators.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Use Baire category to prove uniform boundedness and obtain global operator estimates.}
+    \BACheckpoint{02}{Establish the open mapping, bounded inverse, and closed graph theorems.}
+    \BACheckpoint{03}{Develop complementary subspaces, one-sided inverses, and dual orthogonality relations.}
+    \BACheckpoint{04}{Introduce unbounded adjoints and derive closed-range and surjectivity criteria.}
+  },
+  output = {A unified Banach-space operator framework linking completeness, duality, closed graphs, adjoints, and a priori estimates.}
+}
+
+\section{Baire Category Theorem}
+\label{sec:baire-category}
+
+The results of this chapter rest on a simple but powerful consequence of
+completeness.  Roughly speaking, a complete metric space cannot be assembled
+from countably many closed sets that are all topologically negligible.  This
+principle will provide the common topological engine behind the uniform
+boundedness and open mapping theorems.
+
+\begin{theorem}[Baire Category Theorem]
+\label{thm:baire-category}
+Let $(X,d)$ be a complete metric space, and let $(X_n)_{n\geq 1}$ be a
+sequence of closed subsets of $X$.  Assume that
+\[
+  \operatorname{Int} X_n=\varnothing
+  \qquad \text{for every } n\geq 1.
+\]
+Then
+\[
+  \operatorname{Int}\left(\bigcup_{n=1}^{\infty}X_n\right)
+  =\varnothing.
+\]
+Equivalently, if $(O_n)_{n\geq 1}$ is a sequence of open dense subsets of
+$X$, then
+\[
+  \bigcap_{n=1}^{\infty} O_n
+\]
+is dense in $X$.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  O_n=X\setminus X_n .
+\]
+Since $X_n$ is closed and has empty interior, $O_n$ is open and dense in
+$X$.  It therefore suffices to prove that
+\[
+  G:=\bigcap_{n=1}^{\infty}O_n
+\]
+is dense.
+
+Let $\omega\subset X$ be a nonempty open set.  We shall show that
+$\omega\cap G\neq\varnothing$.  Choose $x_0\in\omega$ and $r_0>0$ such
+that
+\[
+  \overline{B}(x_0,r_0)\subset\omega .
+\]
+Since $O_1$ is open and dense, we may choose
+\[
+  x_1\in B(x_0,r_0)\cap O_1
+\]
+and then $r_1>0$ such that
+\[
+  \overline{B}(x_1,r_1)
+  \subset B(x_0,r_0)\cap O_1,
+  \qquad
+  0<r_1<\frac{r_0}{2}.
+\]
+Proceeding inductively, we construct sequences $(x_n)$ and $(r_n)$ such that
+\[
+  \overline{B}(x_{n+1},r_{n+1})
+  \subset B(x_n,r_n)\cap O_{n+1},
+  \qquad
+  0<r_{n+1}<\frac{r_n}{2}
+\]
+for every $n\geq 0$.
+
+If $m>n$, the nested-ball construction gives
+\[
+  x_m\in B(x_n,r_n),
+\]
+and hence
+\[
+  d(x_m,x_n)<r_n
+  \leq \frac{r_0}{2^n}.
+\]
+Thus $(x_n)$ is a Cauchy sequence.  Since $X$ is complete, there exists
+$\xi\in X$ such that
+\[
+  x_n\longrightarrow \xi .
+\]
+
+Fix $n\geq 1$.  For every sufficiently large $m$,
+\[
+  x_m\in B(x_n,r_n),
+\]
+so, by passing to the limit,
+\[
+  \xi\in\overline{B}(x_n,r_n)\subset O_n.
+\]
+Therefore $\xi\in O_n$ for every $n\geq 1$, and hence $\xi\in G$.
+Similarly,
+\[
+  \xi\in\overline{B}(x_0,r_0)\subset\omega.
+\]
+Thus $\xi\in\omega\cap G$.  Since $\omega$ was arbitrary, $G$ is dense in
+$X$, which proves the theorem.
+\end{proof}
+
+\begin{remark}[The form used in applications]
+\label{rem:baire-covering-form}
+Let $X$ be a nonempty complete metric space and let $(X_n)_{n\geq1}$ be
+closed subsets such that
+\[
+  X=\bigcup_{n=1}^{\infty}X_n.
+\]
+Then
+\[
+  \operatorname{Int}X_{n_0}\neq\varnothing
+\]
+for some $n_0$.  This covering form is the one that will be used repeatedly
+below: a pointwise condition produces a countable closed covering, and
+Baire's theorem forces one member of the covering to contain an open ball.
+\end{remark}
+
+Completeness is the decisive hypothesis in the argument: it converts the
+nested sequence of increasingly small balls into an actual point of their
+common limiting intersection.  In the next section, this mechanism will
+turn pointwise boundedness of a family of operators into a uniform estimate.
+
+
+\begin{exercise}[Closed subspaces and completeness]
+\label{ex:baire-closed-subspaces}
+Let $E$ be a Banach space and let $(F_n)_{n\geq1}$ be closed linear
+subspaces such that
+\[
+  E=\bigcup_{n=1}^{\infty}F_n.
+\]
+
+\begin{enumerate}
+  \item Prove that $F_{n_0}=E$ for some $n_0$.
+  \item Show that completeness cannot be omitted by considering
+  \[
+    c_{00}
+    =
+    \left\{
+      x=(x_k)_{k\geq1}:
+      x_k=0 \text{ for all but finitely many }k
+    \right\}
+  \]
+  equipped with the $\ell^2$ norm.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+For the first part, Baire's theorem yields an index $n_0$ for which
+$F_{n_0}$ has nonempty interior.  A linear subspace containing a ball
+$B(x_0,r)$ also contains $B(0,r)$, since $x_0\in F_{n_0}$; homogeneity then
+implies $F_{n_0}=E$.
+
+For the second part, set
+\[
+  F_n=\operatorname{span}\{e_1,\ldots,e_n\}.
+\]
+Each $F_n$ is finite-dimensional and therefore closed in $c_{00}$, while
+\[
+  c_{00}=\bigcup_{n=1}^{\infty}F_n.
+\]
+Every $F_n$ is a proper subspace and hence has empty interior.  Thus the
+conclusion of Baire's theorem fails because $c_{00}$ is not complete in the
+$\ell^2$ norm.
+\end{proofidea}
+
+
+\begin{exercise}[Local boundedness of convex functions]
+\label{ex:baire-convex-local-boundedness}
+Let $E$ be a Banach space and let
+\[
+  \varphi:E\longrightarrow(-\infty,+\infty]
+\]
+be convex and lower semicontinuous.  Write
+\[
+  D(\varphi)=\{x\in E:\varphi(x)<+\infty\},
+\]
+and assume that
+\[
+  x_0\in\operatorname{Int}D(\varphi).
+\]
+Prove that there exist constants $R>0$ and $M\in\mathbb R$ such that
+\[
+  \varphi(x)\leq M
+  \qquad
+  \text{whenever } \|x-x_0\|\leq R.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Choose $\rho>0$ such that
+\[
+  K=\overline{B}(x_0,\rho)\subset D(\varphi)
+\]
+and consider the closed subsets of the complete metric space $K$
+\[
+  F_n
+  =
+  \left\{
+    x\in K:\varphi(x)\leq n
+  \right\}.
+\]
+Lower semicontinuity makes each $F_n$ closed, while
+\[
+  K=\bigcup_{n=1}^{\infty}F_n.
+\]
+Baire therefore yields a ball $B(y,r)$ on which $\varphi$ is bounded above.
+
+To transfer this estimate to $x_0$, use the reflected point
+\[
+  y'=2x_0-y\in D(\varphi).
+\]
+For $x$ sufficiently close to $x_0$, the point
+\[
+  z=2x-y'
+\]
+lies in $B(y,r)$ and
+\[
+  x=\frac12 y'+\frac12 z.
+\]
+Convexity then gives a uniform upper bound for $\varphi(x)$ in a
+neighborhood of $x_0$.
+\end{proofidea}
+
+\section{The Uniform Boundedness Principle}
+\label{sec:uniform-boundedness}
+
+The Baire category theorem becomes an operator-theoretic tool when
+pointwise information is encoded by closed level sets.  The resulting
+principle is one of the fundamental mechanisms of Banach space theory:
+pointwise boundedness of a family of bounded linear operators forces a
+single uniform bound on their operator norms.
+
+We retain the notation
+\[
+  \mathcal L(E,F)
+  =
+  \{T:E\to F:T\text{ is linear and continuous}\},
+\]
+equipped with
+\[
+  \|T\|_{\mathcal L(E,F)}
+  =
+  \sup_{\|x\|_E\leq1}\|Tx\|_F.
+\]
+When $E=F$, we simply write $\mathcal L(E)$.
+
+
+\begin{theorem}[Banach--Steinhaus]
+\label{thm:uniform-boundedness}
+Let $E$ and $F$ be Banach spaces, and let $(T_i)_{i\in I}$ be an arbitrary
+family of operators in $\mathcal L(E,F)$.  Assume that
+\[
+  \sup_{i\in I}\|T_i x\|_F<\infty
+  \qquad
+  \text{for every }x\in E.
+\]
+Then
+\[
+  \sup_{i\in I}\|T_i\|_{\mathcal L(E,F)}<\infty.
+\]
+Equivalently, there exists $C\geq0$ such that
+\[
+  \|T_i x\|_F\leq C\|x\|_E
+  \qquad
+  \text{for every }x\in E,\quad i\in I.
+\]
+\end{theorem}
+
+\begin{proof}
+For each $n\geq1$, define
+\[
+  X_n
+  =
+  \left\{
+    x\in E:
+    \|T_i x\|_F\leq n
+    \text{ for every }i\in I
+  \right\}.
+\]
+Each $X_n$ is closed, since
+\[
+  X_n
+  =
+  \bigcap_{i\in I}
+  \left\{
+    x\in E:\|T_i x\|_F\leq n
+  \right\},
+\]
+and every $T_i$ is continuous.  The pointwise boundedness assumption gives
+\[
+  E=\bigcup_{n=1}^{\infty}X_n.
+\]
+By the Baire category theorem, there exists $n_0\geq1$ such that
+\[
+  \operatorname{Int}X_{n_0}\neq\varnothing.
+\]
+Hence there are $x_0\in E$ and $r>0$ such that
+\[
+  B(x_0,r)\subset X_{n_0}.
+\]
+
+Let $z\in E$ with $\|z\|_E<1$.  Since $x_0+rz\in X_{n_0}$,
+\[
+  \|T_i(x_0+rz)\|_F\leq n_0
+  \qquad
+  \text{for every }i\in I.
+\]
+Therefore
+\[
+\begin{aligned}
+  r\|T_i z\|_F
+  &=
+  \|T_i(x_0+rz)-T_i x_0\|_F \\
+  &\leq
+  \|T_i(x_0+rz)\|_F+\|T_i x_0\|_F \\
+  &\leq
+  n_0+\|T_i x_0\|_F.
+\end{aligned}
+\]
+By pointwise boundedness at $x_0$,
+\[
+  M_0:=\sup_{i\in I}\|T_i x_0\|_F<\infty,
+\]
+and hence
+\[
+  \|T_i z\|_F
+  \leq
+  \frac{n_0+M_0}{r}
+  \qquad
+  \text{for every }i\in I,\quad \|z\|_E<1.
+\]
+Taking the supremum over the unit ball yields
+\[
+  \sup_{i\in I}\|T_i\|_{\mathcal L(E,F)}
+  \leq
+  \frac{n_0+M_0}{r}<\infty.
+\]
+\end{proof}
+
+The content of the theorem is the passage
+\[
+  \forall x\in E,\qquad
+  \sup_{i\in I}\|T_i x\|<\infty
+  \quad\Longrightarrow\quad
+  \sup_{i\in I}\|T_i\|<\infty.
+\]
+The bound on the left may depend arbitrarily on $x$; completeness and
+linearity force all these pointwise bounds to arise from one global
+constant.
+
+
+\begin{remark}[Why completeness matters]
+\label{rem:ubp-completeness}
+The conclusion may fail if the domain is not complete.  Let
+\[
+  E=c_{00}
+  =
+  \left\{
+    x=(x_k)_{k\geq1}:
+    x_k=0\text{ for all but finitely many }k
+  \right\}
+\]
+with the $\ell^2$ norm, and define
+\[
+  T_nx=n x_n,
+  \qquad
+  T_n:E\to\mathbb R.
+\]
+Then
+\[
+  \|T_n\|=n,
+\]
+so the family $(T_n)$ is not uniformly bounded.  On the other hand, for
+every fixed $x\in c_{00}$,
+\[
+  \sup_{n\geq1}|T_nx|<\infty,
+\]
+because $x$ has finite support.  Thus pointwise boundedness alone is
+insufficient without the completeness hypothesis.
+\end{remark}
+
+
+A first consequence concerns pointwise limits of bounded linear operators.
+
+\begin{corollary}[Pointwise limits of bounded operators]
+\label{cor:pointwise-limit-bounded}
+Let $E$ and $F$ be Banach spaces, and let $(T_n)_{n\geq1}$ be a sequence
+in $\mathcal L(E,F)$.  Assume that, for every $x\in E$,
+\[
+  T_nx\longrightarrow Tx
+  \qquad\text{in }F
+\]
+for some map $T:E\to F$.  Then
+\[
+  \sup_{n\geq1}\|T_n\|_{\mathcal L(E,F)}<\infty,
+\]
+the map $T$ belongs to $\mathcal L(E,F)$, and
+\[
+  \|T\|_{\mathcal L(E,F)}
+  \leq
+  \liminf_{n\to\infty}
+  \|T_n\|_{\mathcal L(E,F)}.
+\]
+\end{corollary}
+
+\begin{proof}
+For each $x\in E$, the convergent sequence $(T_nx)$ is bounded.  The
+uniform boundedness principle therefore gives
+\[
+  C:=\sup_{n\geq1}\|T_n\|_{\mathcal L(E,F)}<\infty.
+\]
+Hence
+\[
+  \|T_nx\|_F\leq C\|x\|_E
+  \qquad
+  \text{for every }n\geq1.
+\]
+Passing to the limit,
+\[
+  \|Tx\|_F\leq C\|x\|_E.
+\]
+Since $T$ is linear as a pointwise limit of linear maps, we conclude that
+$T\in\mathcal L(E,F)$.
+
+Finally, for every $x\in E$,
+\[
+  \|T_nx\|_F
+  \leq
+  \|T_n\|_{\mathcal L(E,F)}\|x\|_E.
+\]
+Taking the limit on the left and the lower limit on the right gives
+\[
+  \|Tx\|_F
+  \leq
+  \left(
+    \liminf_{n\to\infty}
+    \|T_n\|_{\mathcal L(E,F)}
+  \right)\|x\|_E.
+\]
+Taking the supremum over $\|x\|_E\leq1$ proves the final assertion.
+\end{proof}
+
+\begin{remark}[Pointwise convergence is not norm convergence]
+\label{rem:strong-not-operator-norm}
+Linearity is essential in the preceding result, but even for linear operators
+pointwise convergence need not imply convergence in operator norm.
+
+For example, on $\ell^2$ let
+\[
+  P_n(x_1,x_2,\ldots)
+  =
+  (x_1,\ldots,x_n,0,0,\ldots).
+\]
+Then
+\[
+  P_nx\longrightarrow x
+  \qquad
+  \text{for every }x\in\ell^2,
+\]
+whereas
+\[
+  \|P_n-I\|_{\mathcal L(\ell^2)}=1
+  \qquad
+  \text{for every }n.
+\]
+\end{remark}
+
+
+The next two consequences express boundedness entirely through duality.
+
+\begin{corollary}[Weak boundedness implies norm boundedness]
+\label{cor:weakly-bounded-is-bounded}
+Let $G$ be a Banach space and let $B\subset G$.  Assume that for every
+$f\in G^*$ the set
+\[
+  f(B)
+  =
+  \{
+    \langle f,x\rangle:x\in B
+  \}
+\]
+is bounded in $\mathbb R$.  Then $B$ is bounded in $G$.
+\end{corollary}
+
+\begin{proof}
+For each $b\in B$, define
+\[
+  T_b:G^*\to\mathbb R,
+  \qquad
+  T_b(f)=\langle f,b\rangle.
+\]
+Thus $T_b$ is the canonical image of $b$ in $G^{**}$, and
+\[
+  \|T_b\|_{G^{**}}=\|b\|_G.
+\]
+By assumption,
+\[
+  \sup_{b\in B}|T_b(f)|
+  =
+  \sup_{b\in B}|\langle f,b\rangle|
+  <\infty
+  \qquad
+  \text{for every }f\in G^*.
+\]
+Since $G^*$ is a Banach space, the uniform boundedness principle gives
+\[
+  \sup_{b\in B}\|T_b\|_{G^{**}}<\infty.
+\]
+Consequently,
+\[
+  \sup_{b\in B}\|b\|_G<\infty.
+\]
+\end{proof}
+
+\begin{remark}[Boundedness through linear functionals]
+\label{rem:weak-strong-boundedness}
+In finite-dimensional spaces, boundedness can be checked by controlling the
+coordinates of a vector.  Corollary~\ref{cor:weakly-bounded-is-bounded}
+plays the analogous role in a Banach space: all continuous linear
+functionals together replace the finite collection of coordinate maps.
+
+In the terminology introduced later, this says that
+\[
+  \text{weakly bounded}
+  \quad\Longleftrightarrow\quad
+  \text{norm bounded}.
+\]
+\end{remark}
+
+
+There is a dual version in which the bounded set itself lies in the dual
+space.
+
+\begin{corollary}[Pointwise bounded subsets of the dual]
+\label{cor:pointwise-bounded-dual}
+Let $G$ be a Banach space and let $B\subset G^*$.  Assume that for every
+$x\in G$,
+\[
+  \{
+    \langle f,x\rangle:f\in B
+  \}
+\]
+is bounded in $\mathbb R$.  Then $B$ is bounded in $G^*$.
+\end{corollary}
+
+\begin{proof}
+For each $f\in B$, regard $f$ as the bounded linear operator
+\[
+  T_f:G\to\mathbb R,
+  \qquad
+  T_f(x)=\langle f,x\rangle.
+\]
+The assumption says precisely that the family $(T_f)_{f\in B}$ is
+pointwise bounded on $G$.  Hence the uniform boundedness principle yields
+\[
+  \sup_{f\in B}\|T_f\|_{\mathcal L(G,\mathbb R)}<\infty.
+\]
+Since
+\[
+  \|T_f\|_{\mathcal L(G,\mathbb R)}=\|f\|_{G^*},
+\]
+we obtain
+\[
+  \sup_{f\in B}\|f\|_{G^*}<\infty.
+\]
+\end{proof}
+
+Thus the uniform boundedness principle has two recurring uses:
+it converts pointwise convergence of operators into uniform operator
+control, and it converts scalar bounds obtained by duality into norm bounds.
+Both forms will reappear repeatedly in the theory of weak convergence and
+in the closed-range arguments later in this chapter.
+
+
+\begin{exercise}[Moving points under pointwise convergence]
+\label{ex:ubp-moving-points}
+Let $E$ and $F$ be Banach spaces, and let $(T_n)$ be a sequence in
+$\mathcal L(E,F)$.  Assume that
+\[
+  T_nx\longrightarrow Tx
+  \qquad
+  \text{for every }x\in E.
+\]
+If $x_n\to x$ in $E$, prove that
+\[
+  T_nx_n\longrightarrow Tx
+  \qquad
+  \text{in }F.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+By Corollary~\ref{cor:pointwise-limit-bounded},
+\[
+  \sup_n\|T_n\|_{\mathcal L(E,F)}\leq C
+\]
+for some $C$.  Decompose
+\[
+  T_nx_n-Tx
+  =
+  T_n(x_n-x)+(T_nx-Tx).
+\]
+The first term is bounded by
+\[
+  C\|x_n-x\|_E,
+\]
+while the second tends to zero by pointwise convergence at the fixed point
+$x$.
+\end{proofidea}
+
+
+\begin{exercise}[Separately continuous bilinear forms]
+\label{ex:ubp-bilinear-form}
+Let $E$ and $F$ be Banach spaces, and let
+\[
+  a:E\times F\to\mathbb R
+\]
+be bilinear.  Assume that
+
+\begin{enumerate}
+  \item for every fixed $x\in E$, the map
+  \[
+    y\longmapsto a(x,y)
+  \]
+  is continuous on $F$;
+
+  \item for every fixed $y\in F$, the map
+  \[
+    x\longmapsto a(x,y)
+  \]
+  is continuous on $E$.
+\end{enumerate}
+
+Prove that there exists $C\geq0$ such that
+\[
+  |a(x,y)|
+  \leq
+  C\|x\|_E\|y\|_F
+  \qquad
+  \text{for every }x\in E,\ y\in F.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Define
+\[
+  T:E\to F^*,
+  \qquad
+  \langle Tx,y\rangle=a(x,y).
+\]
+The first assumption ensures that $Tx\in F^*$ for every $x$.
+
+Consider
+\[
+  B=\{Tx:\|x\|_E\leq1\}\subset F^*.
+\]
+For every fixed $y\in F$, the second assumption gives
+\[
+  \sup_{\|x\|_E\leq1}
+  |\langle Tx,y\rangle|
+  =
+  \sup_{\|x\|_E\leq1}|a(x,y)|
+  <\infty.
+\]
+Corollary~\ref{cor:pointwise-bounded-dual} therefore implies that $B$ is
+bounded in $F^*$.  Hence
+\[
+  \|Tx\|_{F^*}\leq C\|x\|_E,
+\]
+and consequently
+\[
+  |a(x,y)|
+  =
+  |\langle Tx,y\rangle|
+  \leq
+  C\|x\|_E\|y\|_F.
+\]
+\end{proofidea}
+
+% Primary: Brezis, Chapter 2, Section 2.3.
+% Secondary: Bressan, Chapter 4, Sections 4.2--4.3.
+% Promoted exercises: none.
+
+\section{Open Mapping and Closed Graph}
+\label{sec:open-mapping-closed-graph}
+
+We now derive two fundamental consequences of completeness.  The open
+mapping theorem asserts that a surjective bounded linear operator between
+Banach spaces cannot collapse open sets into sets with empty interior.
+Its consequences include the bounded inverse theorem and the equivalence
+of comparable Banach norms.  The closed graph theorem will then follow
+from the same principle through the graph norm.
+
+
+\begin{theorem}[Open Mapping Theorem]
+\label{thm:open-mapping}
+Let $E$ and $F$ be Banach spaces, and let
+\[
+  T\in\mathcal L(E,F)
+\]
+be surjective.  Then there exists a constant $c>0$ such that
+\[
+  T\bigl(B_E(0,1)\bigr)
+  \supset
+  B_F(0,c).
+\]
+\end{theorem}
+
+The ball formulation already contains the usual open-mapping statement.
+Indeed, let $U\subset E$ be open and let $y_0\in T(U)$.  Choose
+$x_0\in U$ such that $Tx_0=y_0$, and then $r>0$ such that
+\[
+  x_0+B_E(0,r)\subset U.
+\]
+By linearity and \cref{thm:open-mapping},
+\[
+  T\bigl(B_E(0,r)\bigr)
+  \supset B_F(0,rc),
+\]
+and therefore
+\[
+  B_F(y_0,rc)
+  \subset
+  y_0+T\bigl(B_E(0,r)\bigr)
+  \subset T(U).
+\]
+Thus $T(U)$ is open in $F$.
+
+Before proving the theorem, we record two of its basic consequences.
+
+
+\begin{corollary}[Bounded Inverse Theorem]
+\label{cor:bounded-inverse}
+Let $E$ and $F$ be Banach spaces, and let
+\[
+  T\in\mathcal L(E,F)
+\]
+be bijective.  Then
+\[
+  T^{-1}\in\mathcal L(F,E).
+\]
+Equivalently, there exists $C>0$ such that
+\[
+  \|x\|_E
+  \leq
+  C\|Tx\|_F
+  \qquad
+  \text{for every }x\in E.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $c>0$ be given by \cref{thm:open-mapping}.  If
+\[
+  \|Tx\|_F<c,
+\]
+then $Tx\in B_F(0,c)$, so there exists $z\in E$ with
+\[
+  \|z\|_E<1,
+  \qquad
+  Tz=Tx.
+\]
+Since $T$ is injective, $z=x$, and hence $\|x\|_E<1$.
+
+By homogeneity,
+\[
+  \|x\|_E
+  \leq
+  \frac{1}{c}\|Tx\|_F
+  \qquad
+  \text{for every }x\in E.
+\]
+Thus $T^{-1}$ is bounded.
+\end{proof}
+
+
+\begin{corollary}[Equivalence of Banach Norms]
+\label{cor:equivalent-banach-norms}
+Let $E$ be a vector space equipped with two norms
+\[
+  \|\cdot\|_1,
+  \qquad
+  \|\cdot\|_2.
+\]
+Assume that $E$ is complete with respect to both norms and that
+\[
+  \|x\|_2
+  \leq
+  C\|x\|_1
+  \qquad
+  \text{for every }x\in E
+\]
+for some $C>0$.  Then the two norms are equivalent: there exists $C'>0$
+such that
+\[
+  \|x\|_1
+  \leq
+  C'\|x\|_2
+  \qquad
+  \text{for every }x\in E.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \cref{cor:bounded-inverse} to the identity operator
+\[
+  I:(E,\|\cdot\|_1)\longrightarrow(E,\|\cdot\|_2).
+\]
+The assumed inequality says that $I$ is continuous, while $I$ is clearly
+bijective.  Hence its inverse
+\[
+  I^{-1}:(E,\|\cdot\|_2)\longrightarrow(E,\|\cdot\|_1)
+\]
+is continuous.
+\end{proof}
+
+
+We now prove the open mapping theorem.  The argument consists of two
+distinct steps.  Baire category first gives an open ball inside the
+\emph{closure} of the image of the unit ball; completeness of $E$ then
+allows successive approximations to remove the closure.
+
+\begin{proof}[Proof of \cref{thm:open-mapping}]
+Write
+\[
+  B_E=B_E(0,1).
+\]
+
+\medskip
+\noindent
+\textbf{Step 1. Baire category gives approximate openness.}
+
+We claim that there exists $c>0$ such that
+\[
+  \overline{T(B_E)}
+  \supset
+  B_F(0,2c).
+  \tag{4.1}
+  \label{eq:open-mapping-step1}
+\]
+
+For $n\geq1$, set
+\[
+  X_n
+  =
+  n\,\overline{T(B_E)}.
+\]
+Since $T$ is surjective, every $y\in F$ has the form $y=Tx$ for some
+$x\in E$.  Choosing $n>\|x\|_E$, we obtain
+\[
+  y\in nT(B_E)\subset X_n,
+\]
+and therefore
+\[
+  F=\bigcup_{n=1}^{\infty}X_n.
+\]
+Each $X_n$ is closed.  By the Baire category theorem, there exists
+$n_0$ such that
+\[
+  \operatorname{Int}X_{n_0}\neq\varnothing.
+\]
+Scaling by $n_0^{-1}$ gives
+\[
+  \operatorname{Int}\overline{T(B_E)}
+  \neq\varnothing.
+\]
+Hence there exist $y_0\in F$ and $c>0$ such that
+\[
+  B_F(y_0,4c)
+  \subset
+  \overline{T(B_E)}.
+  \tag{4.2}
+  \label{eq:open-mapping-y0}
+\]
+
+Since $B_E$ is symmetric, so is $\overline{T(B_E)}$; in particular,
+\[
+  -y_0\in\overline{T(B_E)}.
+\]
+Thus
+\[
+  B_F(0,4c)
+  \subset
+  \overline{T(B_E)}
+  +
+  \overline{T(B_E)}.
+\]
+The set $\overline{T(B_E)}$ is convex, and therefore
+\[
+  \overline{T(B_E)}
+  +
+  \overline{T(B_E)}
+  =
+  2\,\overline{T(B_E)}.
+\]
+Dividing by $2$ yields
+\[
+  B_F(0,2c)
+  \subset
+  \overline{T(B_E)},
+\]
+which proves \eqref{eq:open-mapping-step1}.
+
+\medskip
+\noindent
+\textbf{Step 2. Successive approximation removes the closure.}
+
+We claim that
+\[
+  T(B_E)
+  \supset
+  B_F(0,c).
+  \tag{4.3}
+  \label{eq:open-mapping-step2}
+\]
+
+Let $y\in F$ satisfy
+\[
+  \|y\|_F<c.
+\]
+From \eqref{eq:open-mapping-step1}, for every $\varepsilon>0$ there exists
+$z\in E$ such that
+\[
+  \|z\|_E<\frac12,
+  \qquad
+  \|y-Tz\|_F<\varepsilon.
+  \tag{4.4}
+  \label{eq:open-mapping-approximation}
+\]
+Indeed, $2y\in B_F(0,2c)\subset\overline{T(B_E)}$; approximate $2y$ by
+$Tw$ with $\|w\|_E<1$ and put $z=w/2$.
+
+Taking $\varepsilon=c/2$, choose $z_1\in E$ such that
+\[
+  \|z_1\|_E<\frac12,
+  \qquad
+  \|y-Tz_1\|_F<\frac{c}{2}.
+\]
+Applying the same argument, after scaling, to the remainder
+$y-Tz_1$, choose $z_2$ such that
+\[
+  \|z_2\|_E<\frac14,
+  \qquad
+  \|y-T(z_1+z_2)\|_F<\frac{c}{4}.
+\]
+Proceeding inductively, we obtain a sequence $(z_n)$ satisfying
+\[
+  \|z_n\|_E<\frac{1}{2^n},
+\]
+and
+\[
+  \left\|
+    y-T\sum_{k=1}^{n}z_k
+  \right\|_F
+  <
+  \frac{c}{2^n}.
+  \tag{4.5}
+  \label{eq:open-mapping-geometric-error}
+\]
+
+Set
+\[
+  x_n=\sum_{k=1}^{n}z_k.
+\]
+Since
+\[
+  \sum_{k=1}^{\infty}\|z_k\|_E<1,
+\]
+the sequence $(x_n)$ is Cauchy.  The completeness of $E$ gives
+\[
+  x_n\longrightarrow x
+  \qquad\text{in }E
+\]
+for some $x\in E$, with
+\[
+  \|x\|_E<1.
+\]
+Since $T$ is continuous,
+\[
+  Tx_n\longrightarrow Tx,
+\]
+while \eqref{eq:open-mapping-geometric-error} gives
+\[
+  Tx_n\longrightarrow y.
+\]
+Hence
+\[
+  Tx=y.
+\]
+Thus $y\in T(B_E)$, proving \eqref{eq:open-mapping-step2} and completing
+the proof.
+\end{proof}
+
+
+\begin{remark}[The two roles of completeness]
+\label{rem:open-mapping-completeness}
+The proof uses completeness twice but in different spaces.  Completeness of
+$F$ enters through the Baire category theorem, while completeness of $E$
+ensures convergence of the correction series
+\[
+  \sum_{n=1}^{\infty}z_n.
+\]
+The mechanism is therefore
+\[
+  \text{surjectivity}
+  \Longrightarrow
+  \text{approximate local surjectivity}
+  \Longrightarrow
+  \text{exact local surjectivity}.
+\]
+\end{remark}
+
+
+The closed graph theorem is another consequence of the bounded inverse
+principle.  Its natural setting is obtained by placing on the domain the
+norm that simultaneously controls $x$ and $Tx$.
+
+
+\begin{theorem}[Closed Graph Theorem]
+\label{thm:closed-graph}
+Let $E$ and $F$ be Banach spaces, and let
+\[
+  T:E\longrightarrow F
+\]
+be linear.  Assume that its graph
+\[
+  G(T)
+  =
+  \{(x,Tx):x\in E\}
+\]
+is closed in $E\times F$.  Then
+\[
+  T\in\mathcal L(E,F).
+\]
+\end{theorem}
+
+\begin{proof}
+Define on $E$ the graph norm
+\[
+  \|x\|_G
+  :=
+  \|x\|_E+\|Tx\|_F.
+\]
+We first verify that $(E,\|\cdot\|_G)$ is a Banach space.
+
+Let $(x_n)$ be Cauchy with respect to $\|\cdot\|_G$.  Then
+\[
+  \|x_n-x_m\|_E
+  \leq
+  \|x_n-x_m\|_G,
+\]
+and
+\[
+  \|Tx_n-Tx_m\|_F
+  \leq
+  \|x_n-x_m\|_G.
+\]
+Thus $(x_n)$ is Cauchy in $E$ and $(Tx_n)$ is Cauchy in $F$.  Since both
+spaces are complete, there exist $x\in E$ and $y\in F$ such that
+\[
+  x_n\to x
+  \quad\text{in }E,
+  \qquad
+  Tx_n\to y
+  \quad\text{in }F.
+\]
+Hence
+\[
+  (x_n,Tx_n)\longrightarrow(x,y)
+  \qquad\text{in }E\times F.
+\]
+Because $G(T)$ is closed,
+\[
+  (x,y)\in G(T),
+\]
+so $y=Tx$.  Consequently,
+\[
+  \|x_n-x\|_G
+  =
+  \|x_n-x\|_E+\|Tx_n-Tx\|_F
+  \longrightarrow0.
+\]
+Therefore $(E,\|\cdot\|_G)$ is Banach.
+
+Now consider the two Banach norms
+\[
+  \|x\|_1=\|x\|_G,
+  \qquad
+  \|x\|_2=\|x\|_E.
+\]
+Clearly,
+\[
+  \|x\|_2\leq\|x\|_1.
+\]
+By \cref{cor:equivalent-banach-norms}, the two norms are equivalent.
+Hence there exists $C>0$ such that
+\[
+  \|x\|_E+\|Tx\|_F
+  \leq
+  C\|x\|_E.
+\]
+In particular,
+\[
+  \|Tx\|_F
+  \leq
+  C\|x\|_E,
+\]
+and therefore $T\in\mathcal L(E,F)$.
+\end{proof}
+
+
+\begin{remark}[Closed graph versus continuity]
+\label{rem:closed-graph-converse}
+The converse requires no linearity: the graph of every continuous map
+between metric spaces is closed.  The content of
+\cref{thm:closed-graph} is the reverse implication for linear maps between
+Banach spaces.
+\end{remark}
+
+
+\begin{exercise}[Positive linear operators]
+\label{ex:positive-operator-closed-graph}
+Let $E$ be a Banach space and let
+\[
+  T:E\longrightarrow E^*
+\]
+be linear.  Assume that
+\[
+  \langle Tx,x\rangle\geq0
+  \qquad
+  \text{for every }x\in E.
+\]
+Prove that $T$ is bounded.
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Use the closed graph theorem.  Suppose
+\[
+  x_n\to x
+  \quad\text{in }E,
+  \qquad
+  Tx_n\to f
+  \quad\text{in }E^*.
+\]
+Set
+\[
+  z_n=x_n-x,
+  \qquad
+  g=f-Tx.
+\]
+Then $z_n\to0$ and $Tz_n\to g$.
+
+For arbitrary $y\in E$ and $t\in\mathbb R$, positivity applied to
+$z_n+ty$ gives
+\[
+  \langle T(z_n+ty),z_n+ty\rangle\geq0.
+\]
+Expand this expression and let $n\to\infty$.  The terms containing $z_n$
+vanish except for
+\[
+  t\langle g,y\rangle,
+\]
+and one obtains
+\[
+  t\langle g,y\rangle
+  +
+  t^2\langle Ty,y\rangle
+  \geq0
+  \qquad
+  \text{for every }t\in\mathbb R.
+\]
+Considering both signs of sufficiently small $t$ forces
+\[
+  \langle g,y\rangle=0.
+\]
+Since $y$ is arbitrary, $g=0$, so $f=Tx$.  Thus $G(T)$ is closed, and
+\cref{thm:closed-graph} yields the boundedness of $T$.
+\end{proofidea}
+
+
+\begin{exercise}[Symmetric linear operators]
+\label{ex:symmetric-operator-closed-graph}
+Let $E$ be a Banach space and let
+\[
+  T:E\longrightarrow E^*
+\]
+be linear.  Assume that
+\[
+  \langle Tx,y\rangle
+  =
+  \langle Ty,x\rangle
+  \qquad
+  \text{for every }x,y\in E.
+\]
+Prove that $T$ is bounded.
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Again prove that the graph is closed.  Suppose
+\[
+  x_n\to x
+  \quad\text{in }E,
+  \qquad
+  Tx_n\to f
+  \quad\text{in }E^*.
+\]
+For every fixed $y\in E$,
+\[
+\begin{aligned}
+  \langle f,y\rangle
+  &=
+  \lim_{n\to\infty}\langle Tx_n,y\rangle \\
+  &=
+  \lim_{n\to\infty}\langle Ty,x_n\rangle \\
+  &=
+  \langle Ty,x\rangle
+  =
+  \langle Tx,y\rangle.
+\end{aligned}
+\]
+Hence $f=Tx$.  The graph of $T$ is closed, and the closed graph theorem
+implies
+\[
+  T\in\mathcal L(E,E^*).
+\]
+\end{proofidea}
+
+% Primary: Brezis, Chapter 2, Section 2.4.
+% Secondary: Conway/Bressan only for cross-checks on complements and projections.
+% Promoted exercise: Brezis Exercise 2.16.
+
+\section{Complementary Subspaces and One-Sided Inverses}
+\label{sec:complements-one-sided-inverses}
+
+The open mapping theorem has an important geometric consequence for sums
+of closed subspaces.  When $G+L$ is closed, a vector in the sum can be
+decomposed into components in $G$ and $L$ with uniform control of their
+norms.  This quantitative decomposition leads naturally to complementary
+subspaces and, in turn, to right and left inverses of bounded operators.
+
+
+\begin{theorem}[Controlled decomposition of a closed sum]
+\label{thm:controlled-decomposition}
+Let $E$ be a Banach space, and let $G,L\subset E$ be closed linear
+subspaces.  Assume that $G+L$ is closed.  Then there exists $C>0$ such
+that every $z\in G+L$ admits a decomposition
+\[
+  z=x+y,
+  \qquad
+  x\in G,\quad y\in L,
+\]
+satisfying
+\[
+  \|x\|_E\leq C\|z\|_E,
+  \qquad
+  \|y\|_E\leq C\|z\|_E.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $G$ and $L$ are closed, the product
+\[
+  G\times L
+\]
+is a Banach space for the norm
+\[
+  \|(x,y)\|_{G\times L}
+  =
+  \|x\|_E+\|y\|_E.
+\]
+The space $G+L$ is also Banach because it is closed in $E$.
+
+Consider
+\[
+  T:G\times L\longrightarrow G+L,
+  \qquad
+  T(x,y)=x+y.
+\]
+This map is linear, continuous, and surjective.  By the open mapping
+theorem, there exists $c>0$ such that
+\[
+  T\bigl(B_{G\times L}(0,1)\bigr)
+  \supset
+  B_{G+L}(0,c).
+\]
+Thus every $z\in G+L$ with $\|z\|_E<c$ can be written as
+\[
+  z=x+y,
+  \qquad
+  \|x\|_E+\|y\|_E<1.
+\]
+By homogeneity, every $z\in G+L$ admits a decomposition satisfying
+\[
+  \|x\|_E+\|y\|_E
+  \leq
+  \frac{1}{c}\|z\|_E.
+\]
+The result follows with $C=1/c$.
+\end{proof}
+
+
+A useful consequence is an estimate for the distance to an intersection.
+
+\begin{corollary}[Distance estimate for intersections]
+\label{cor:distance-intersection}
+Under the assumptions of
+\cref{thm:controlled-decomposition}, there exists $C>0$ such that
+\[
+  \operatorname{dist}(x,G\cap L)
+  \leq
+  C\Bigl(
+    \operatorname{dist}(x,G)
+    +
+    \operatorname{dist}(x,L)
+  \Bigr)
+\]
+for every $x\in E$.
+\end{corollary}
+
+\begin{proof}
+Fix $x\in E$ and $\varepsilon>0$.  Choose $a\in G$ and $b\in L$ such
+that
+\[
+  \|x-a\|_E
+  \leq
+  \operatorname{dist}(x,G)+\varepsilon,
+\]
+and
+\[
+  \|x-b\|_E
+  \leq
+  \operatorname{dist}(x,L)+\varepsilon.
+\]
+Since
+\[
+  a-b\in G+L,
+\]
+\cref{thm:controlled-decomposition} yields $a'\in G$ and $b'\in L$
+such that
+\[
+  a-b=a'+b',
+\]
+and
+\[
+  \|a'\|_E,\ \|b'\|_E
+  \leq
+  C_0\|a-b\|_E.
+\]
+Now
+\[
+  a-a'=b+b'\in G\cap L.
+\]
+Therefore
+\[
+\begin{aligned}
+  \operatorname{dist}(x,G\cap L)
+  &\leq
+  \|x-(a-a')\|_E                                      \\
+  &\leq
+  \|x-a\|_E+\|a'\|_E                                  \\
+  &\leq
+  \|x-a\|_E+C_0\|a-b\|_E                              \\
+  &\leq
+  (1+C_0)\|x-a\|_E+C_0\|x-b\|_E.
+\end{aligned}
+\]
+Hence
+\[
+  \operatorname{dist}(x,G\cap L)
+  \leq
+  (1+C_0)\operatorname{dist}(x,G)
+  +
+  C_0\operatorname{dist}(x,L)
+  +(1+2C_0)\varepsilon.
+\]
+Letting $\varepsilon\to0$ proves the assertion.
+\end{proof}
+
+
+The converse is also true.  The following slightly sharper formulation is
+the version implicit in Brezis's \hyperref[prop:distance-criterion-closed-sum]{Exercise~2.16}.
+
+\begin{proposition}[Distance criterion for closed sums]
+\label{prop:distance-criterion-closed-sum}
+Let $E$ be a Banach space and let $G,L\subset E$ be closed linear
+subspaces.  Then the following conditions are equivalent:
+\begin{enumerate}
+  \item $G+L$ is closed in $E$;
+  \item there exists $C>0$ such that
+  \[
+    \operatorname{dist}(x,G\cap L)
+    \leq
+    C\,\operatorname{dist}(x,L)
+    \qquad
+    \text{for every }x\in G.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $G+L$ is closed, the estimate follows immediately from
+\cref{cor:distance-intersection}, since
+\[
+  \operatorname{dist}(x,G)=0
+  \qquad (x\in G).
+\]
+
+Conversely, assume the stated estimate and set
+\[
+  H=G\cap L.
+\]
+Let
+\[
+  z_n=g_n+\ell_n\longrightarrow z
+  \qquad
+  \text{in }E,
+\]
+where $g_n\in G$ and $\ell_n\in L$.  For every $n,m$,
+\[
+\begin{aligned}
+  \operatorname{dist}(g_n-g_m,H)
+  &\leq
+  C\,\operatorname{dist}(g_n-g_m,L)                 \\
+  &\leq
+  C\|
+    (g_n-g_m)+(\ell_n-\ell_m)
+  \|_E                                               \\
+  &=
+  C\|z_n-z_m\|_E.
+\end{aligned}
+\]
+Hence the classes $(g_n+H)$ form a Cauchy sequence in the quotient
+Banach space $G/H$.  There exists $g\in G$ such that
+\[
+  g_n+H\longrightarrow g+H.
+\]
+Equivalently,
+\[
+  \operatorname{dist}(g_n-g,H)\longrightarrow0.
+\]
+Choose $h_n\in H$ so that
+\[
+  g_n-h_n\longrightarrow g.
+\]
+Since $h_n\in L$,
+\[
+  \ell_n+h_n
+  =
+  z_n-(g_n-h_n)
+  \longrightarrow z-g.
+\]
+The subspace $L$ is closed, so $z-g\in L$.  Consequently
+\[
+  z=g+(z-g)\in G+L.
+\]
+Thus $G+L$ is closed.
+\end{proof}
+
+
+We now isolate the case in which the decomposition is unique.
+
+\begin{definition}[Complementary subspaces]
+\label{def:complementary-subspaces}
+Let $G$ be a closed subspace of a Banach space $E$.  A subspace
+$L\subset E$ is called a \emph{topological complement}, or simply a
+\emph{complement}, of $G$ if
+\[
+  L\text{ is closed},
+  \qquad
+  G\cap L=\{0\},
+  \qquad
+  G+L=E.
+\]
+In this case we write
+\[
+  E=G\oplus L
+\]
+and say that $G$ and $L$ are complementary subspaces.
+\end{definition}
+
+If
+\[
+  E=G\oplus L,
+\]
+every $z\in E$ has a unique representation
+\[
+  z=x+y,
+  \qquad
+  x\in G,\quad y\in L.
+\]
+The corresponding projections
+\[
+  P_Gz=x,
+  \qquad
+  P_Lz=y
+\]
+are linear.  By \cref{thm:controlled-decomposition},
+\[
+  \|P_Gz\|_E+\|P_Lz\|_E
+  \leq
+  C\|z\|_E,
+\]
+so both projections are continuous.  Thus topological complementarity may
+equivalently be viewed as an algebraic direct-sum decomposition whose
+associated projections are bounded.
+
+
+\paragraph{Examples.}
+
+\begin{enumerate}
+  \item
+  \textbf{Finite-dimensional subspaces.}
+  Every finite-dimensional subspace $G\subset E$ admits a complement.
+
+  Indeed, let $(e_1,\ldots,e_n)$ be a basis of $G$, and write
+  \[
+    x=\sum_{i=1}^{n}\varphi_i(x)e_i,
+    \qquad x\in G,
+  \]
+  where $\varphi_i\in G^*$ are the coordinate functionals.  By
+  Hahn--Banach, each $\varphi_i$ has an extension
+  \[
+    \widetilde\varphi_i\in E^*.
+  \]
+  Set
+  \[
+    L
+    =
+    \bigcap_{i=1}^{n}\ker\widetilde\varphi_i.
+  \]
+  Then $L$ is closed.  Moreover, for every $x\in E$,
+  \[
+    x
+    =
+    \sum_{i=1}^{n}
+    \widetilde\varphi_i(x)e_i
+    +
+    \left(
+      x-
+      \sum_{i=1}^{n}
+      \widetilde\varphi_i(x)e_i
+    \right),
+  \]
+  where the first term belongs to $G$ and the second to $L$.  The
+  intersection $G\cap L$ is trivial, and hence
+  \[
+    E=G\oplus L.
+  \]
+
+  \item
+  \textbf{Finite-codimensional subspaces.}
+  Every closed subspace $G\subset E$ of finite codimension admits a
+  complement.  Choose a finite-dimensional subspace $L$ such that
+  algebraically
+  \[
+    E=G\oplus L.
+  \]
+  Since every finite-dimensional subspace is closed, $L$ is a topological
+  complement of $G$.
+
+  A typical instance is obtained from a finite-dimensional subspace
+  \[
+    N\subset E^*,
+    \qquad
+    \dim N=p.
+  \]
+  If $(f_1,\ldots,f_p)$ is a basis of $N$, set
+  \[
+    G=N^\perp
+    =
+    \{
+      x\in E:
+      \langle f_i,x\rangle=0,\ 1\leq i\leq p
+    \}.
+  \]
+  Consider
+  \[
+    \Phi:E\longrightarrow\mathbb R^p,
+    \qquad
+    \Phi(x)
+    =
+    \bigl(
+      \langle f_1,x\rangle,\ldots,
+      \langle f_p,x\rangle
+    \bigr).
+  \]
+  The map $\Phi$ is surjective.  Otherwise there would exist
+  $\alpha=(\alpha_1,\ldots,\alpha_p)\neq0$ annihilating its range, and
+  hence
+  \[
+    \sum_{i=1}^{p}\alpha_i f_i=0,
+  \]
+  contradicting the linear independence of the $f_i$.
+
+  We may therefore choose $e_1,\ldots,e_p\in E$ such that
+  \[
+    \langle f_i,e_j\rangle=\delta_{ij}.
+  \]
+  Then
+  \[
+    L=\operatorname{span}\{e_1,\ldots,e_p\}
+  \]
+  is a complement of $N^\perp$, and in particular
+  \[
+    \operatorname{codim}N^\perp=p.
+  \]
+
+  \item
+  \textbf{Hilbert spaces.}
+  In a Hilbert space every closed subspace admits a complement.  This will
+  follow later from the orthogonal projection theorem.
+\end{enumerate}
+
+
+\begin{remark}[Not every closed subspace is complemented]
+\label{rem:uncomplemented-subspaces}
+Complementability is a genuine infinite-dimensional restriction.  There
+exist closed subspaces, even in reflexive Banach spaces, which admit no
+topological complement.  More generally, a theorem of Lindenstrauss and
+Tzafriri asserts that every Banach space in which every closed subspace is
+complemented is isomorphic to a Hilbert space.
+\end{remark}
+
+
+We now translate complementability into operator-theoretic language.
+
+\begin{definition}[Right and left inverses]
+\label{def:one-sided-inverses}
+Let
+\[
+  T\in\mathcal L(E,F).
+\]
+An operator
+\[
+  S\in\mathcal L(F,E)
+\]
+is called a \emph{right inverse} of $T$ if
+\[
+  T\circ S=I_F,
+\]
+and a \emph{left inverse} of $T$ if
+\[
+  S\circ T=I_E.
+\]
+A right inverse can exist only when $T$ is surjective, while a left inverse
+can exist only when $T$ is injective.
+\end{definition}
+
+
+\begin{theorem}[Existence of right inverses]
+\label{thm:right-inverse-complement}
+Let $E$ and $F$ be Banach spaces and let
+\[
+  T\in\mathcal L(E,F)
+\]
+be surjective.  The following properties are equivalent:
+\begin{enumerate}
+  \item $T$ admits a right inverse;
+  \item $N(T)$ admits a complement in $E$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $S\in\mathcal L(F,E)$ satisfies
+\[
+  TS=I_F.
+\]
+Then $S$ is injective and
+\[
+  \|f\|_F
+  =
+  \|TSf\|_F
+  \leq
+  \|T\|\,\|Sf\|_E.
+\]
+Thus $S$ is bounded below, and $R(S)$ is closed.
+
+For every $x\in E$,
+\[
+  x=(x-STx)+STx,
+\]
+with
+\[
+  T(x-STx)=Tx-TSTx=0.
+\]
+Hence
+\[
+  x-STx\in N(T),
+  \qquad
+  STx\in R(S).
+\]
+Moreover, if $x\in N(T)\cap R(S)$, write $x=Sf$.  Then
+\[
+  f=TSf=Tx=0,
+\]
+so $x=0$.  Therefore
+\[
+  E=N(T)\oplus R(S),
+\]
+and $R(S)$ is a complement of $N(T)$.
+
+Conversely, suppose
+\[
+  E=N(T)\oplus L
+\]
+for some closed subspace $L$.  The restriction
+\[
+  T_L:=T|_L:L\longrightarrow F
+\]
+is injective because
+\[
+  L\cap N(T)=\{0\}.
+\]
+It is also surjective: if $f=Tx$, write
+\[
+  x=n+\ell,
+  \qquad
+  n\in N(T),\quad \ell\in L,
+\]
+and then
+\[
+  f=Tx=T\ell.
+\]
+Thus $T_L$ is a bounded bijection between Banach spaces.  By the bounded
+inverse theorem,
+\[
+  S:=T_L^{-1}\in\mathcal L(F,L)\subset\mathcal L(F,E),
+\]
+and
+\[
+  TS=I_F.
+\]
+Hence $S$ is a right inverse of $T$.
+\end{proof}
+
+
+\begin{remark}[Surjectivity does not guarantee a right inverse]
+\label{rem:surjective-no-right-inverse}
+Let $G$ be a closed subspace of a Banach space $E$ which has no complement,
+and let
+\[
+  Q:E\longrightarrow E/G
+\]
+be the canonical quotient map.  Then $Q$ is bounded and surjective, but
+\[
+  N(Q)=G.
+\]
+By \cref{thm:right-inverse-complement}, $Q$ cannot admit a bounded right
+inverse.
+\end{remark}
+
+
+The corresponding characterization of left invertibility involves the
+geometry of the range.
+
+\begin{theorem}[Existence of left inverses]
+\label{thm:left-inverse-complement}
+Let $E$ and $F$ be Banach spaces and let
+\[
+  T\in\mathcal L(E,F)
+\]
+be injective.  The following properties are equivalent:
+\begin{enumerate}
+  \item $T$ admits a left inverse;
+  \item $R(T)$ is closed and admits a complement in $F$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose that
+\[
+  S\in\mathcal L(F,E),
+  \qquad
+  ST=I_E.
+\]
+We first show that $R(T)$ is closed.  Let
+\[
+  Tx_n\longrightarrow f
+  \qquad
+  \text{in }F.
+\]
+Since
+\[
+  x_n=STx_n,
+\]
+we have
+\[
+  x_n\longrightarrow Sf
+  \qquad
+  \text{in }E.
+\]
+By continuity of $T$,
+\[
+  Tx_n\longrightarrow TSf.
+\]
+Hence
+\[
+  f=TSf\in R(T),
+\]
+so $R(T)$ is closed.
+
+For every $f\in F$,
+\[
+  f
+  =
+  TSf+(f-TSf).
+\]
+The first term belongs to $R(T)$, while
+\[
+  S(f-TSf)
+  =
+  Sf-STSf
+  =
+  0,
+\]
+so the second belongs to $N(S)$.  Furthermore,
+\[
+  R(T)\cap N(S)=\{0\},
+\]
+because if $f=Tx$ and $Sf=0$, then
+\[
+  x=STx=Sf=0.
+\]
+Since $N(S)$ is closed,
+\[
+  F=R(T)\oplus N(S).
+\]
+
+Conversely, assume that $R(T)$ is closed and that
+\[
+  F=R(T)\oplus L
+\]
+for some closed subspace $L$.  Let
+\[
+  P:F\longrightarrow R(T)
+\]
+be the associated continuous projection.  Since
+\[
+  T:E\longrightarrow R(T)
+\]
+is a bounded bijection between Banach spaces, its inverse
+\[
+  T^{-1}:R(T)\longrightarrow E
+\]
+is bounded.  Define
+\[
+  S=T^{-1}P.
+\]
+Then $S\in\mathcal L(F,E)$ and, for every $x\in E$,
+\[
+  STx
+  =
+  T^{-1}PTx
+  =
+  T^{-1}Tx
+  =
+  x.
+\]
+Therefore
+\[
+  ST=I_E,
+\]
+and $S$ is a left inverse of $T$.
+\end{proof}
+
+
+The two preceding theorems isolate the additional geometric obstruction
+that appears in infinite dimensions.  Surjectivity alone does not produce
+a bounded linear choice of preimages: the kernel must be complemented.
+Likewise, injectivity alone does not produce a bounded left inverse: the
+range must be closed and complemented.
+
+
+\begin{exercise}[Closed images under a surjection]
+\label{ex:surjection-closed-image}
+Let $E$ and $F$ be Banach spaces and let
+\[
+  T\in\mathcal L(E,F)
+\]
+be surjective.
+
+\begin{enumerate}
+  \item Let $M\subset E$ be arbitrary.  Prove that
+  \[
+    T(M)\text{ is closed in }F
+    \quad\Longleftrightarrow\quad
+    M+N(T)\text{ is closed in }E.
+  \]
+
+  \item Deduce that if $M$ is a closed linear subspace of $E$ and
+  \[
+    \dim N(T)<\infty,
+  \]
+  then $T(M)$ is closed.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+For the easy direction, observe that
+\[
+  T^{-1}(T(M))=M+N(T).
+\]
+Hence closedness of $T(M)$ implies closedness of $M+N(T)$.
+
+Conversely, suppose $M+N(T)$ is closed and let $y\notin T(M)$.  Choose
+$x\in E$ with $Tx=y$.  Then
+\[
+  x\notin M+N(T),
+\]
+so some ball $B(x,r)$ is disjoint from $M+N(T)$.  Since $T$ is an open
+map,
+\[
+  T(B(x,r))
+\]
+is a neighborhood of $y$.  Show that it cannot meet $T(M)$; otherwise
+$Tz=Tm$ for some $z\in B(x,r)$ and $m\in M$, which would imply
+$z\in M+N(T)$.
+
+For the second part, use that the sum of a closed subspace and a
+finite-dimensional subspace is closed; equivalently, pass to the quotient
+$E/M$, where the image of $N(T)$ is finite-dimensional and hence closed.
+\end{proofidea}
+
+
+\begin{exercise}[A right inverse for maps onto $\ell^1$]
+\label{ex:right-inverse-l1}
+Let $E$ be a Banach space and let
+\[
+  T\in\mathcal L(E,\ell^1)
+\]
+be surjective.  Prove directly, without using
+\cref{thm:right-inverse-complement}, that $T$ admits a right inverse
+\[
+  S\in\mathcal L(\ell^1,E).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Let $(e_n)$ be the canonical basis of $\ell^1$.  By the open mapping
+theorem there exists $C>0$ such that, for each $n$, one can choose
+$x_n\in E$ satisfying
+\[
+  Tx_n=e_n,
+  \qquad
+  \|x_n\|_E\leq C.
+\]
+For
+\[
+  a=(a_n)\in\ell^1,
+\]
+define
+\[
+  Sa=\sum_{n=1}^{\infty}a_nx_n.
+\]
+The series converges absolutely in $E$ because
+\[
+  \sum_{n=1}^{\infty}|a_n|\|x_n\|_E
+  \leq
+  C\|a\|_{\ell^1}.
+\]
+This also gives boundedness of $S$.  Finally use continuity of $T$ to pass
+it through the convergent series:
+\[
+  TSa
+  =
+  \sum_{n=1}^{\infty}a_nTx_n
+  =
+  \sum_{n=1}^{\infty}a_ne_n
+  =
+  a.
+\]
+Thus $TS=I_{\ell^1}$.
+\end{proofidea}
+
+% Primary: Brezis, Chapter 2, Section 2.5.
+% Secondary: previous Hahn--Banach and convex-duality chapter.
+% Promoted exercises: none.
+
+\section{Orthogonality Revisited}
+\label{sec:orthogonality-revisited}
+
+We return to the annihilator notation introduced earlier.  If
+$M\subset E$, then
+\[
+  M^\perp
+  =
+  \{f\in E^*:\langle f,x\rangle=0
+  \text{ for every }x\in M\},
+\]
+while, for $N\subset E^*$,
+\[
+  N^\perp
+  =
+  \{x\in E:\langle f,x\rangle=0
+  \text{ for every }f\in N\}.
+\]
+The following identities describe sums and intersections entirely in
+duality terms.
+
+
+\begin{proposition}[Annihilators of sums and intersections]
+\label{prop:annihilator-sum-intersection}
+Let $G$ and $L$ be closed linear subspaces of a normed space $E$.  Then
+\[
+  G\cap L
+  =
+  (G^\perp+L^\perp)^\perp,
+  \tag{4.16}
+  \label{eq:annihilator-intersection}
+\]
+and
+\[
+  G^\perp\cap L^\perp
+  =
+  (G+L)^\perp.
+  \tag{4.17}
+  \label{eq:annihilator-sum}
+\]
+\end{proposition}
+
+\begin{proof}
+If $x\in G\cap L$ and
+\[
+  f=g^*+\ell^*,
+  \qquad
+  g^*\in G^\perp,\quad
+  \ell^*\in L^\perp,
+\]
+then
+\[
+  \langle f,x\rangle
+  =
+  \langle g^*,x\rangle
+  +
+  \langle \ell^*,x\rangle
+  =
+  0.
+\]
+Hence
+\[
+  G\cap L
+  \subset
+  (G^\perp+L^\perp)^\perp.
+\]
+Conversely,
+\[
+  G^\perp\subset G^\perp+L^\perp,
+\]
+so
+\[
+  (G^\perp+L^\perp)^\perp
+  \subset
+  (G^\perp)^\perp
+  =
+  G,
+\]
+where the last equality uses the closedness of $G$.  Similarly,
+\[
+  (G^\perp+L^\perp)^\perp\subset L,
+\]
+which proves \eqref{eq:annihilator-intersection}.
+
+For \eqref{eq:annihilator-sum}, a functional belongs to
+$G^\perp\cap L^\perp$ precisely when it vanishes on both $G$ and $L$,
+and hence precisely when it vanishes on $G+L$.
+\end{proof}
+
+
+Taking annihilators once more gives the corresponding closure relations.
+
+\begin{corollary}
+\label{cor:annihilator-closure-relations}
+Let $G$ and $L$ be closed linear subspaces of $E$.  Then
+\[
+  G^\perp+L^\perp
+  \subset
+  (G\cap L)^\perp,
+  \tag{4.18}
+  \label{eq:annihilator-intersection-inclusion}
+\]
+and
+\[
+  (G^\perp\cap L^\perp)^\perp
+  =
+  \overline{G+L}.
+  \tag{4.19}
+  \label{eq:double-annihilator-sum}
+\]
+\end{corollary}
+
+\begin{proof}
+The first inclusion is immediate.  For the second, use
+\cref{eq:annihilator-sum} and the double-annihilator formula
+\[
+  (M^\perp)^\perp=\overline M
+\]
+for linear subspaces $M\subset E$.
+\end{proof}
+
+
+The inclusion in \eqref{eq:annihilator-intersection-inclusion} need not
+be an equality in general.  The missing condition is precisely the
+closedness of the sum.
+
+\begin{theorem}[Closed-sum duality]
+\label{thm:closed-sum-duality}
+Let $G$ and $L$ be closed linear subspaces of a Banach space $E$.  The
+following properties are equivalent:
+\begin{enumerate}
+  \item[(a)] $G+L$ is closed in $E$;
+
+  \item[(b)] $G^\perp+L^\perp$ is closed in $E^*$;
+
+  \item[(c)]
+  \[
+    G+L
+    =
+    (G^\perp\cap L^\perp)^\perp;
+  \]
+
+  \item[(d)]
+  \[
+    G^\perp+L^\perp
+    =
+    (G\cap L)^\perp.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{eq:double-annihilator-sum},
+\[
+  \text{(a)}
+  \quad\Longleftrightarrow\quad
+  \text{(c)}.
+\]
+Moreover, (d) implies (b), since $(G\cap L)^\perp$ is closed in $E^*$.
+It remains to prove
+\[
+  \text{(a)}\Longrightarrow\text{(d)}
+  \qquad\text{and}\qquad
+  \text{(b)}\Longrightarrow\text{(a)}.
+\]
+
+\medskip
+\noindent
+\textbf{Step 1. Closedness of $G+L$ gives the exact dual decomposition.}
+
+Assume that $G+L$ is closed.  In view of
+\eqref{eq:annihilator-intersection-inclusion}, it suffices to prove
+\[
+  (G\cap L)^\perp
+  \subset
+  G^\perp+L^\perp.
+\]
+
+Let
+\[
+  f\in(G\cap L)^\perp.
+\]
+For $x\in G+L$, choose a representation
+\[
+  x=a+b,
+  \qquad
+  a\in G,\quad b\in L,
+\]
+and define
+\[
+  \varphi(x)=\langle f,a\rangle.
+\]
+This is well defined.  Indeed, if
+\[
+  a+b=a'+b',
+\]
+then
+\[
+  a-a'=-(b-b')\in G\cap L,
+\]
+so
+\[
+  \langle f,a-a'\rangle=0.
+\]
+
+Since $G+L$ is closed,
+\cref{thm:controlled-decomposition} gives a constant $C>0$ such that
+$x$ admits a decomposition with
+\[
+  \|a\|_E\leq C\|x\|_E.
+\]
+Therefore
+\[
+  |\varphi(x)|
+  =
+  |\langle f,a\rangle|
+  \leq
+  C\|f\|_{E^*}\|x\|_E,
+\]
+and hence
+\[
+  \varphi\in(G+L)^*.
+\]
+
+By Hahn--Banach, $\varphi$ extends to some
+\[
+  \widetilde\varphi\in E^*.
+\]
+For $b\in L$ we may use the decomposition $b=0+b$, and thus
+\[
+  \widetilde\varphi(b)=\varphi(b)=0.
+\]
+Hence
+\[
+  \widetilde\varphi\in L^\perp.
+\]
+Similarly, if $a\in G$,
+\[
+  \widetilde\varphi(a)
+  =
+  \varphi(a)
+  =
+  \langle f,a\rangle,
+\]
+so
+\[
+  f-\widetilde\varphi\in G^\perp.
+\]
+Consequently
+\[
+  f
+  =
+  (f-\widetilde\varphi)
+  +
+  \widetilde\varphi
+  \in
+  G^\perp+L^\perp.
+\]
+Thus (d) holds.
+
+\medskip
+\noindent
+\textbf{Step 2. Closedness of the dual sum gives a uniform dual estimate.}
+
+Assume now that
+\[
+  G^\perp+L^\perp
+\]
+is closed in $E^*$.  Since $G^\perp$ and $L^\perp$ are closed subspaces
+of the Banach space $E^*$,
+\cref{cor:distance-intersection} applied in $E^*$ gives a constant
+$C>0$ such that
+\[
+  \operatorname{dist}
+  \bigl(f,G^\perp\cap L^\perp\bigr)
+  \leq
+  C\left\{
+    \operatorname{dist}(f,G^\perp)
+    +
+    \operatorname{dist}(f,L^\perp)
+  \right\}
+  \tag{4.20}
+  \label{eq:dual-distance-estimate}
+\]
+for every $f\in E^*$.
+
+The distance formulas obtained from Hahn--Banach duality give
+\[
+  \operatorname{dist}(f,G^\perp)
+  =
+  \sup_{\substack{x\in G\\ \|x\|_E\leq1}}
+  |\langle f,x\rangle|,
+  \tag{4.21}
+  \label{eq:distance-G-perp}
+\]
+and similarly
+\[
+  \operatorname{dist}(f,L^\perp)
+  =
+  \sup_{\substack{x\in L\\ \|x\|_E\leq1}}
+  |\langle f,x\rangle|.
+  \tag{4.22}
+  \label{eq:distance-L-perp}
+\]
+Moreover, by \cref{eq:annihilator-sum},
+\[
+  G^\perp\cap L^\perp
+  =
+  (G+L)^\perp
+  =
+  \bigl(\overline{G+L}\bigr)^\perp,
+\]
+and therefore
+\[
+  \operatorname{dist}
+  \bigl(f,G^\perp\cap L^\perp\bigr)
+  =
+  \sup_{\substack{x\in\overline{G+L}\\ \|x\|_E\leq1}}
+  |\langle f,x\rangle|.
+  \tag{4.23}
+  \label{eq:distance-sum-perp}
+\]
+Combining \eqref{eq:dual-distance-estimate}--%
+\eqref{eq:distance-sum-perp}, we obtain
+\[
+\begin{aligned}
+  \sup_{\substack{x\in\overline{G+L}\\ \|x\|_E\leq1}}
+  |\langle f,x\rangle|
+  \leq C
+  \Biggl(
+  &
+  \sup_{\substack{x\in G\\ \|x\|_E\leq1}}
+  |\langle f,x\rangle|
+  \\
+  &+
+  \sup_{\substack{x\in L\\ \|x\|_E\leq1}}
+  |\langle f,x\rangle|
+  \Biggr)
+\end{aligned}
+\tag{4.24}
+\label{eq:dual-unit-ball-estimate}
+\]
+for every $f\in E^*$.
+
+\medskip
+\noindent
+\textbf{Step 3. Separation converts the estimate into a ball inclusion.}
+
+For a subspace $M\subset E$, write
+\[
+  B_M=\{x\in M:\|x\|_E\leq1\}.
+\]
+We claim that
+\[
+  \overline{B_G+B_L}
+  \supset
+  \frac1C B_{\overline{G+L}}.
+  \tag{4.25}
+  \label{eq:dual-ball-inclusion}
+\]
+
+Suppose otherwise.  Then there exists
+\[
+  x_0\in\overline{G+L},
+  \qquad
+  \|x_0\|_E\leq\frac1C,
+\]
+such that
+\[
+  x_0\notin\overline{B_G+B_L}.
+\]
+Since $\overline{B_G+B_L}$ is closed and convex, the geometric
+Hahn--Banach theorem yields some $f_0\in E^*$ such that
+\[
+  \sup_{x\in B_G+B_L}
+  \langle f_0,x\rangle
+  <
+  \langle f_0,x_0\rangle.
+\]
+Because
+\[
+  \sup_{x\in B_G+B_L}\langle f_0,x\rangle
+  =
+  \sup_{x\in B_G}\langle f_0,x\rangle
+  +
+  \sup_{x\in B_L}\langle f_0,x\rangle,
+\]
+while \eqref{eq:dual-unit-ball-estimate} and
+$\|x_0\|_E\leq1/C$ imply
+\[
+  \langle f_0,x_0\rangle
+  \leq
+  \sup_{x\in B_G}\langle f_0,x\rangle
+  +
+  \sup_{x\in B_L}\langle f_0,x\rangle,
+\]
+we obtain a contradiction.  Hence
+\eqref{eq:dual-ball-inclusion} holds.
+
+\medskip
+\noindent
+\textbf{Step 4. Successive approximation closes the primal sum.}
+
+Set
+\[
+  X=G\times L,
+  \qquad
+  \|(x,y)\|_X
+  =
+  \max\{\|x\|_E,\|y\|_E\},
+\]
+and
+\[
+  Y=\overline{G+L},
+\]
+with the norm inherited from $E$.  Both $X$ and $Y$ are Banach spaces.
+
+Consider
+\[
+  T:X\longrightarrow Y,
+  \qquad
+  T(x,y)=x+y.
+\]
+The map $T$ is linear and continuous, and
+\eqref{eq:dual-ball-inclusion} says precisely that
+\[
+  \overline{T(B_X)}
+  \supset
+  \frac1C B_Y.
+\]
+Applying the successive-approximation argument from the proof of the open
+mapping theorem yields
+\[
+  T(B_X)
+  \supset
+  \frac1{2C}B_Y.
+\]
+Hence $T$ is surjective onto $Y$.  Therefore
+\[
+  G+L
+  =
+  R(T)
+  =
+  Y
+  =
+  \overline{G+L},
+\]
+and so $G+L$ is closed.  This proves (a) and completes the proof.
+\end{proof}
+
+
+\begin{remark}[The dual geometry of closed sums]
+\label{rem:dual-geometry-closed-sums}
+The symbol $\perp$ here denotes annihilation under the dual pairing, not
+Hilbert-space orthogonality.  The theorem says that closedness of a sum is
+itself a dual property:
+\[
+  G+L\text{ closed}
+  \quad\Longleftrightarrow\quad
+  G^\perp+L^\perp\text{ closed}.
+\]
+When the sum is closed, the inclusions coming from elementary
+annihilator calculus become exact identities on both sides.
+\end{remark}
+
+
+The importance of \cref{thm:closed-sum-duality} will become apparent in
+the next two sections.  By representing an operator through its graph,
+kernel and range identities will be transformed into precisely the
+sum--intersection relations proved above.
+
+
+\begin{exercise}[Dual complements]
+\label{ex:dual-complements}
+Let $E$ be a Banach space and suppose that
+\[
+  E=G\oplus L
+\]
+with $G$ and $L$ closed.  Prove that
+\[
+  E^*
+  =
+  G^\perp\oplus L^\perp.
+\]
+Moreover, if $P_G$ and $P_L$ are the corresponding bounded projections
+onto $G$ and $L$, identify explicitly the two components of an arbitrary
+$f\in E^*$.
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Since
+\[
+  G+L=E
+\]
+is closed, \cref{thm:closed-sum-duality} and $G\cap L=\{0\}$ give
+\[
+  G^\perp+L^\perp
+  =
+  (G\cap L)^\perp
+  =
+  E^*.
+\]
+On the other hand,
+\[
+  G^\perp\cap L^\perp
+  =
+  (G+L)^\perp
+  =
+  \{0\},
+\]
+so the sum is direct.
+
+For the explicit decomposition, write
+\[
+  f
+  =
+  f\circ P_G+f\circ P_L.
+\]
+Check that
+\[
+  f\circ P_G\in L^\perp,
+  \qquad
+  f\circ P_L\in G^\perp.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[A quantitative criterion for a closed direct sum]
+\label{ex:closed-direct-sum-estimate}
+Let $G$ and $L$ be closed subspaces of a Banach space $E$ and assume
+\[
+  G\cap L=\{0\}.
+\]
+Prove that $G+L$ is closed if and only if there exists $C>0$ such that
+\[
+  \|g\|_E+\|\ell\|_E
+  \leq
+  C\|g+\ell\|_E
+\]
+for every $g\in G$ and $\ell\in L$.
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+If $G+L$ is closed, the decomposition
+\[
+  z=g+\ell
+\]
+is unique.  Apply
+\cref{thm:controlled-decomposition} to obtain the desired estimate.
+
+Conversely, suppose the estimate holds and let
+\[
+  g_n+\ell_n\longrightarrow x
+  \qquad
+  \text{in }E.
+\]
+Then
+\[
+  \|g_n-g_m\|_E+\|\ell_n-\ell_m\|_E
+  \leq
+  C\|
+    (g_n+\ell_n)-(g_m+\ell_m)
+  \|_E.
+\]
+Thus $(g_n)$ and $(\ell_n)$ are Cauchy.  Since $G$ and $L$ are closed,
+they converge to some $g\in G$ and $\ell\in L$, respectively, and
+\[
+  x=g+\ell\in G+L.
+\]
+Hence $G+L$ is closed.
+\end{proofidea}
+
+% Primary: Brezis, Chapter 2, Section 2.6.
+% Secondary: bounded adjoint from local Functional Analysis Chapter 2;
+%            Bressan only for operator/PDE motivation.
+% Promoted exercises: none.
+
+\section{Unbounded Operators and Adjoints}
+\label{sec:unbounded-operators-adjoints}
+
+Many operators arising from differential equations are not naturally
+defined on an entire Banach space.  Their domains are proper linear
+subspaces determined by differentiability, boundary conditions, or other
+regularity requirements.  This makes the domain part of the operator
+itself and forces particular care when defining closedness and adjoints.
+
+
+\begin{definition}[Unbounded linear operator]
+\label{def:unbounded-operator}
+Let $E$ and $F$ be Banach spaces.  An \emph{unbounded linear operator}
+from $E$ into $F$ is a linear map
+\[
+  A:D(A)\subset E\longrightarrow F,
+\]
+where $D(A)$ is a linear subspace of $E$, called the \emph{domain} of
+$A$.
+
+We use the notation
+\[
+  G(A)
+  =
+  \{(u,Au):u\in D(A)\}
+  \subset E\times F,
+\]
+\[
+  R(A)
+  =
+  \{Au:u\in D(A)\}
+  \subset F,
+\]
+and
+\[
+  N(A)
+  =
+  \{u\in D(A):Au=0\}
+  \subset E
+\]
+for the graph, range, and kernel of $A$, respectively.
+
+The operator $A$ is called \emph{closed} if
+\[
+  G(A)
+\]
+is closed in $E\times F$.
+\end{definition}
+
+The terminology ``unbounded operator'' is conventional: such an operator
+may happen to be bounded.  In the present setting, however, a bounded
+operator means an everywhere-defined map
+\[
+  A:E\to F
+\]
+satisfying
+\[
+  \|Au\|_F\leq C\|u\|_E
+  \qquad
+  \text{for every }u\in E,
+\]
+in which case
+\[
+  \|A\|_{\mathcal L(E,F)}
+  =
+  \sup_{u\neq0}
+  \frac{\|Au\|_F}{\|u\|_E}.
+\]
+
+
+\begin{remark}[Testing closedness]
+\label{rem:testing-closedness}
+Since $E\times F$ is metrizable, $A$ is closed precisely when the
+following implication holds:
+\[
+  u_n\in D(A),\qquad
+  u_n\to u\text{ in }E,\qquad
+  Au_n\to f\text{ in }F
+\]
+implies
+\[
+  u\in D(A),
+  \qquad
+  Au=f.
+\]
+Both conclusions are essential.  In particular, it is not enough merely
+to prove that
+\[
+  u_n\to0,\qquad Au_n\to f
+  \quad\Longrightarrow\quad
+  f=0,
+\]
+because for a proper domain one cannot subtract an arbitrary limit
+$u\notin D(A)$.
+
+If $A$ is closed, then $N(A)$ is closed in $E$, whereas $R(A)$ need not
+be closed in $F$.
+\end{remark}
+
+
+In applications, the operators of interest are usually both closed and
+densely defined.  Density is the hypothesis that makes the adjoint
+single-valued.
+
+
+\begin{definition}[Adjoint of a densely defined operator]
+\label{def:unbounded-adjoint}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined, that is,
+\[
+  \overline{D(A)}=E.
+\]
+Define
+\[
+  D(A^*)
+  =
+  \left\{
+    v\in F^*:
+    \exists\,C_v\geq0
+    \text{ such that }
+    |\langle v,Au\rangle|
+    \leq
+    C_v\|u\|_E
+    \ \forall u\in D(A)
+  \right\}.
+  \tag{4.26}
+  \label{eq:domain-unbounded-adjoint}
+\]
+For $v\in D(A^*)$, the map
+\[
+  g_v:D(A)\longrightarrow\mathbb R,
+  \qquad
+  g_v(u)=\langle v,Au\rangle
+\]
+is linear and bounded with respect to the norm of $E$.
+
+By Hahn--Banach, $g_v$ extends to an element of $E^*$.  Since $D(A)$ is
+dense in $E$, this continuous extension is unique.  We denote it by
+\[
+  A^*v\in E^*.
+\]
+Thus
+\[
+  A^*:D(A^*)\subset F^*\longrightarrow E^*
+\]
+is the \emph{adjoint} of $A$, characterized by
+\[
+  \boxed{
+  \langle v,Au\rangle_{F^*,F}
+  =
+  \langle A^*v,u\rangle_{E^*,E}
+  }
+  \tag{4.27}
+  \label{eq:fundamental-adjoint-relation}
+\]
+for every
+\[
+  u\in D(A),
+  \qquad
+  v\in D(A^*).
+\]
+\end{definition}
+
+The order of this construction is important: one first determines which
+$v\in F^*$ make
+\[
+  u\longmapsto\langle v,Au\rangle
+\]
+continuous with respect to the ambient $E$-norm, and only then defines
+$A^*v$.  The domain $D(A^*)$ is therefore part of the adjoint and cannot
+be suppressed from the notation when domain issues matter.
+
+The use of Hahn--Banach above is not essential.  Since $D(A)$ is dense
+and $g_v$ is uniformly continuous there, $g_v$ may equivalently be
+extended uniquely to $E$ by continuity.
+
+
+\begin{remark}[The domain of the adjoint]
+\label{rem:domain-adjoint-density}
+Even when $A$ is closed, $D(A^*)$ need not be norm-dense in $F^*$.
+Later, after weak and weak-$*$ topologies have been introduced, we shall
+see that for a densely defined closed operator,
+\[
+  D(A^*)
+\]
+is dense in $F^*$ for the weak-$*$ topology
+\[
+  \sigma(F^*,F).
+\]
+In particular, if $F$ is reflexive, then $D(A^*)$ is norm-dense in
+$F^*$.
+\end{remark}
+
+
+The present definition agrees with the bounded adjoint introduced
+earlier.
+
+\begin{proposition}[Consistency with bounded adjoints]
+\label{prop:bounded-adjoint-consistency}
+If
+\[
+  A\in\mathcal L(E,F),
+\]
+then
+\[
+  D(A^*)=F^*,
+  \qquad
+  A^*\in\mathcal L(F^*,E^*),
+\]
+and
+\[
+  \|A^*\|_{\mathcal L(F^*,E^*)}
+  =
+  \|A\|_{\mathcal L(E,F)}.
+\]
+\end{proposition}
+
+\begin{proof}
+For every $v\in F^*$ and $u\in E$,
+\[
+  |\langle v,Au\rangle|
+  \leq
+  \|v\|_{F^*}\|A\|_{\mathcal L(E,F)}\|u\|_E,
+\]
+so
+\[
+  v\in D(A^*)
+\]
+and
+\[
+  \|A^*v\|_{E^*}
+  \leq
+  \|A\|_{\mathcal L(E,F)}\|v\|_{F^*}.
+\]
+Hence
+\[
+  \|A^*\|
+  \leq
+  \|A\|.
+\]
+
+Conversely, using \cref{eq:fundamental-adjoint-relation},
+\[
+  |\langle v,Au\rangle|
+  =
+  |\langle A^*v,u\rangle|
+  \leq
+  \|A^*\|\|v\|_{F^*}\|u\|_E.
+\]
+Taking the supremum over $\|v\|_{F^*}\leq1$ gives
+\[
+  \|Au\|_F
+  \leq
+  \|A^*\|\|u\|_E,
+\]
+and therefore
+\[
+  \|A\|\leq\|A^*\|.
+\]
+\end{proof}
+
+
+A basic advantage of the adjoint construction is that closedness is
+automatic.
+
+\begin{proposition}[The adjoint is closed]
+\label{prop:adjoint-closed}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined.  Then
+\[
+  A^*:D(A^*)\subset F^*\longrightarrow E^*
+\]
+is closed.
+\end{proposition}
+
+\begin{proof}
+Let $(v_n)\subset D(A^*)$ satisfy
+\[
+  v_n\to v
+  \qquad\text{in }F^*
+\]
+and
+\[
+  A^*v_n\to f
+  \qquad\text{in }E^*.
+\]
+For every $u\in D(A)$,
+\[
+  \langle v_n,Au\rangle
+  =
+  \langle A^*v_n,u\rangle.
+\]
+Passing to the limit gives
+\[
+  \langle v,Au\rangle
+  =
+  \langle f,u\rangle
+  \qquad
+  \text{for every }u\in D(A).
+\]
+Hence
+\[
+  |\langle v,Au\rangle|
+  \leq
+  \|f\|_{E^*}\|u\|_E,
+\]
+so
+\[
+  v\in D(A^*).
+\]
+By the defining relation of the adjoint,
+\[
+  A^*v=f.
+\]
+Thus $G(A^*)$ is closed in $F^*\times E^*$.
+\end{proof}
+
+
+The graph of the adjoint has an especially simple description through
+annihilators.  Equip
+\[
+  X=E\times F
+\]
+with any standard product norm, so that
+\[
+  X^*=E^*\times F^*
+\]
+under the pairing
+\[
+  \langle (f,v),(u,w)\rangle
+  =
+  \langle f,u\rangle
+  +
+  \langle v,w\rangle.
+\]
+Consider the isomorphism
+\[
+  I:F^*\times E^*
+  \longrightarrow
+  E^*\times F^*,
+  \qquad
+  I(v,f)=(-f,v).
+\]
+
+\begin{proposition}[Graph orthogonality]
+\label{prop:graph-adjoint-orthogonality}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined.  Then
+\[
+  I\bigl(G(A^*)\bigr)
+  =
+  G(A)^\perp.
+  \tag{4.28}
+  \label{eq:graph-adjoint-orthogonality}
+\]
+\end{proposition}
+
+\begin{proof}
+For $(v,f)\in F^*\times E^*$,
+\[
+\begin{aligned}
+  (v,f)\in G(A^*)
+  &\iff
+  f=A^*v                                      \\
+  &\iff
+  \langle f,u\rangle
+  =
+  \langle v,Au\rangle
+  \quad\forall u\in D(A)                      \\
+  &\iff
+  -\langle f,u\rangle
+  +
+  \langle v,Au\rangle
+  =
+  0
+  \quad\forall u\in D(A)                      \\
+  &\iff
+  (-f,v)\in G(A)^\perp.
+\end{aligned}
+\]
+This is precisely
+\eqref{eq:graph-adjoint-orthogonality}.
+\end{proof}
+
+
+We can now transfer the annihilator formulas of
+\cref{sec:orthogonality-revisited} directly to kernels and ranges of
+operators.
+
+\begin{corollary}[Kernel--range orthogonality]
+\label{cor:kernel-range-adjoint}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined and closed.  Then
+\[
+  N(A)
+  =
+  R(A^*)^\perp,
+  \tag{4.29}
+  \label{eq:kernel-range-adjoint-1}
+\]
+\[
+  N(A^*)
+  =
+  R(A)^\perp,
+  \tag{4.30}
+  \label{eq:kernel-range-adjoint-2}
+\]
+\[
+  R(A^*)
+  \subset
+  N(A)^\perp,
+  \tag{4.31}
+  \label{eq:kernel-range-adjoint-3}
+\]
+and
+\[
+  \overline{R(A)}
+  =
+  N(A^*)^\perp.
+  \tag{4.32}
+  \label{eq:kernel-range-adjoint-4}
+\]
+\end{corollary}
+
+\begin{proof}
+Set
+\[
+  X=E\times F,
+  \qquad
+  G=G(A),
+  \qquad
+  L=E\times\{0\}.
+\]
+Since $A$ is closed, both $G$ and $L$ are closed subspaces of $X$.
+
+We have
+\[
+  G\cap L
+  =
+  N(A)\times\{0\},
+  \tag{4.33}
+  \label{eq:graph-intersection-kernel}
+\]
+and
+\[
+  G+L
+  =
+  E\times R(A).
+  \tag{4.34}
+  \label{eq:graph-sum-range}
+\]
+On the dual side,
+\cref{prop:graph-adjoint-orthogonality} yields
+\[
+  G^\perp\cap L^\perp
+  =
+  \{0\}\times N(A^*),
+  \tag{4.35}
+  \label{eq:dual-graph-intersection}
+\]
+and
+\[
+  G^\perp+L^\perp
+  =
+  R(A^*)\times F^*.
+  \tag{4.36}
+  \label{eq:dual-graph-sum}
+\]
+
+Using
+\[
+  G\cap L
+  =
+  (G^\perp+L^\perp)^\perp
+\]
+from \cref{prop:annihilator-sum-intersection}, together with
+\eqref{eq:graph-intersection-kernel} and
+\eqref{eq:dual-graph-sum}, gives
+\[
+  N(A)\times\{0\}
+  =
+  R(A^*)^\perp\times\{0\},
+\]
+and hence
+\[
+  N(A)=R(A^*)^\perp.
+\]
+
+Similarly,
+\[
+  (G+L)^\perp
+  =
+  G^\perp\cap L^\perp,
+\]
+so by \eqref{eq:graph-sum-range} and
+\eqref{eq:dual-graph-intersection},
+\[
+  \{0\}\times R(A)^\perp
+  =
+  \{0\}\times N(A^*),
+\]
+which proves
+\[
+  N(A^*)=R(A)^\perp.
+\]
+
+The inclusion
+\[
+  R(A^*)\subset N(A)^\perp
+\]
+follows immediately from
+\eqref{eq:kernel-range-adjoint-1}.  Finally,
+\eqref{eq:kernel-range-adjoint-2} and the double-annihilator formula give
+\[
+  N(A^*)^\perp
+  =
+  \bigl(R(A)^\perp\bigr)^\perp
+  =
+  \overline{R(A)}.
+\]
+\end{proof}
+
+
+\begin{remark}[Why the closure cannot be dropped]
+\label{rem:range-adjoint-closure}
+The identity
+\[
+  N(A^*)^\perp=\overline{R(A)}
+\]
+already shows where the main difficulty of the next section lies:
+$R(A)$ need not be closed.
+
+Likewise, in general one has only
+\[
+  R(A^*)\subset N(A)^\perp.
+\]
+The missing equality is again a closure phenomenon.  After weak topology
+has been developed, this will be interpreted as a weak-$*$ closure
+statement for $R(A^*)$.  The closed-range theorem will identify precisely
+when these inclusions become exact norm-topological identities.
+\end{remark}
+
+
+\begin{exercise}[The differentiation operator on $C([0,1])$]
+\label{ex:closed-differentiation-operator}
+Let
+\[
+  E=C([0,1])
+\]
+with the supremum norm, and define
+\[
+  A:D(A)\subset E\longrightarrow E,
+  \qquad
+  D(A)=C^1([0,1]),
+  \qquad
+  Au=u'.
+\]
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    \overline{D(A)}=E.
+  \]
+
+  \item Prove that $A$ is closed.
+
+  \item Define
+  \[
+    B:D(B)\subset E\longrightarrow E,
+    \qquad
+    D(B)=C^2([0,1]),
+    \qquad
+    Bu=u'.
+  \]
+  Determine whether $B$ is closed.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Density follows, for example, from polynomial approximation.
+
+For closedness of $A$, suppose
+\[
+  u_n\to u,
+  \qquad
+  u_n'\to v
+\]
+uniformly.  Using
+\[
+  u_n(x)-u_n(0)
+  =
+  \int_0^x u_n'(t)\,dt
+\]
+and passing to the limit gives
+\[
+  u(x)-u(0)
+  =
+  \int_0^x v(t)\,dt.
+\]
+Hence $u\in C^1([0,1])$ and $u'=v$.
+
+For $B$, choose a function
+\[
+  u\in C^1([0,1])\setminus C^2([0,1])
+\]
+and approximate $u'$ uniformly by smooth functions $v_n$.  Integrating
+$v_n$ produces $u_n\in C^2([0,1])$ with
+\[
+  u_n\to u,
+  \qquad
+  u_n'\to u',
+\]
+while $u\notin D(B)$.  Thus $B$ is not closed.
+\end{proofidea}
+
+
+\begin{exercise}[Direct kernel--range relations]
+\label{ex:direct-kernel-range-adjoint}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined.
+
+\begin{enumerate}
+  \item Prove directly that
+  \[
+    N(A^*)=R(A)^\perp
+  \]
+  and
+  \[
+    N(A)\subset R(A^*)^\perp.
+  \]
+
+  \item Assume in addition that $A$ is closed.  Prove directly that
+  \[
+    N(A)=R(A^*)^\perp
+  \]
+  without using
+  \cref{cor:kernel-range-adjoint}.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+For the first identity,
+\[
+  A^*v=0
+\]
+is equivalent, by the defining relation of the adjoint, to
+\[
+  \langle v,Au\rangle=0
+  \qquad
+  \forall u\in D(A),
+\]
+which is precisely
+\[
+  v\in R(A)^\perp.
+\]
+If $u\in N(A)$ and $v\in D(A^*)$, then
+\[
+  \langle A^*v,u\rangle
+  =
+  \langle v,Au\rangle
+  =
+  0,
+\]
+giving the second inclusion.
+
+For the converse under closedness, suppose
+\[
+  u_0\in R(A^*)^\perp
+  \qquad\text{but}\qquad
+  u_0\notin N(A).
+\]
+Then
+\[
+  (u_0,0)\notin G(A).
+\]
+Since $G(A)$ is a closed linear subspace of $E\times F$, Hahn--Banach
+separates $(u_0,0)$ from $G(A)$.  Write the separating functional as
+\[
+  (f,v)\in E^*\times F^*.
+\]
+Its vanishing on $G(A)$ gives
+\[
+  \langle f,w\rangle+\langle v,Aw\rangle=0
+  \qquad
+  \forall w\in D(A),
+\]
+so
+\[
+  v\in D(A^*),
+  \qquad
+  f=-A^*v.
+\]
+The separation at $(u_0,0)$ then yields
+\[
+  \langle A^*v,u_0\rangle\neq0,
+\]
+contradicting
+\[
+  u_0\in R(A^*)^\perp.
+\]
+Therefore $u_0\in N(A)$.
+\end{proofidea}
+
+% Primary: Brezis, Chapter 2, Section 2.7.
+% Secondary: previous closed-sum duality and graph-orthogonality results.
+% Promoted result: Brezis Remark 18 / Exercise 2.14.
+% Completed proof: Brezis Theorem 2.21.
+
+\section{Closed Range and Surjectivity}
+\label{sec:closed-range-surjectivity}
+
+The preceding two sections now combine into a complete description of
+closed ranges.  The essential point is that the range of an operator can
+be represented as a sum involving its graph, while the corresponding
+dual sum encodes the range of the adjoint.  Thus the closed-sum theorem
+immediately becomes a closed-range theorem.
+
+
+\begin{theorem}[Closed Range Theorem]
+\label{thm:closed-range}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined and closed, where $E$ and $F$ are Banach spaces.
+Then the following properties are equivalent:
+\begin{enumerate}
+  \item[(i)] $R(A)$ is closed in $F$;
+
+  \item[(ii)] $R(A^*)$ is closed in $E^*$;
+
+  \item[(iii)]
+  \[
+    R(A)=N(A^*)^\perp;
+  \]
+
+  \item[(iv)]
+  \[
+    R(A^*)=N(A)^\perp.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use the notation introduced in the proof of
+\cref{cor:kernel-range-adjoint}:
+\[
+  X=E\times F,
+  \qquad
+  G=G(A),
+  \qquad
+  L=E\times\{0\}.
+\]
+Since $A$ is closed, $G$ and $L$ are closed subspaces of the Banach
+space $X$.  Recall that
+\[
+  G\cap L
+  =
+  N(A)\times\{0\},
+  \tag{4.37}
+  \label{eq:closed-range-graph-intersection}
+\]
+\[
+  G+L
+  =
+  E\times R(A),
+  \tag{4.38}
+  \label{eq:closed-range-graph-sum}
+\]
+and, in
+\[
+  X^*=E^*\times F^*,
+\]
+\[
+  G^\perp\cap L^\perp
+  =
+  \{0\}\times N(A^*),
+  \tag{4.39}
+  \label{eq:closed-range-dual-intersection}
+\]
+\[
+  G^\perp+L^\perp
+  =
+  R(A^*)\times F^*.
+  \tag{4.40}
+  \label{eq:closed-range-dual-sum}
+\]
+
+Consequently,
+\[
+  R(A)\text{ is closed}
+  \quad\Longleftrightarrow\quad
+  G+L\text{ is closed},
+\]
+while
+\[
+  R(A^*)\text{ is closed}
+  \quad\Longleftrightarrow\quad
+  G^\perp+L^\perp\text{ is closed}.
+\]
+Moreover,
+\[
+  R(A)=N(A^*)^\perp
+\]
+is equivalent to
+\[
+  G+L
+  =
+  (G^\perp\cap L^\perp)^\perp,
+\]
+and
+\[
+  R(A^*)=N(A)^\perp
+\]
+is equivalent to
+\[
+  G^\perp+L^\perp
+  =
+  (G\cap L)^\perp.
+\]
+
+The four assertions are therefore precisely the four equivalent
+conditions of \cref{thm:closed-sum-duality}, applied to the subspaces
+$G$ and $L$ of $X$.
+\end{proof}
+
+
+Thus closedness of the range is itself a dual property:
+\[
+  R(A)\text{ closed}
+  \quad\Longleftrightarrow\quad
+  R(A^*)\text{ closed}.
+\]
+When this happens, the inclusions obtained previously become the exact
+identities
+\[
+  R(A)=N(A^*)^\perp,
+  \qquad
+  R(A^*)=N(A)^\perp.
+\]
+
+
+A second characterization expresses closedness of the range by an
+estimate modulo the kernel.  Brezis states this result as Remark~18 and
+leaves its proof to \hyperref[prop:closed-range-estimate]{Exercise~2.14}; because it will be repeatedly useful
+later, we record it explicitly.
+
+\begin{proposition}[Closed-range estimate]
+\label{prop:closed-range-estimate}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be a closed linear operator.  Then $R(A)$ is closed if and only if there
+exists $C>0$ such that
+\[
+  \operatorname{dist}(u,N(A))
+  \leq
+  C\|Au\|_F
+  \qquad
+  \text{for every }u\in D(A).
+  \tag{4.41}
+  \label{eq:closed-range-distance-estimate}
+\]
+\end{proposition}
+
+\begin{proof}
+Assume first that $R(A)$ is closed.  Equip $D(A)$ with the graph norm
+\[
+  \|u\|_{D(A)}
+  =
+  \|u\|_E+\|Au\|_F.
+\]
+Since $A$ is closed,
+\[
+  (D(A),\|\cdot\|_{D(A)})
+\]
+is a Banach space, while $R(A)$ is Banach with the norm inherited from
+$F$.
+
+Consider
+\[
+  A:D(A)\longrightarrow R(A).
+\]
+This map is linear, continuous, and surjective.  By the open mapping
+theorem, there exists $C>0$ such that, for every $f\in R(A)$, one can
+find $v\in D(A)$ satisfying
+\[
+  Av=f,
+  \qquad
+  \|v\|_{D(A)}
+  \leq
+  C\|f\|_F.
+\]
+Given $u\in D(A)$, apply this assertion with $f=Au$.  Then
+\[
+  Av=Au,
+\]
+so
+\[
+  u-v\in N(A).
+\]
+Hence
+\[
+\begin{aligned}
+  \operatorname{dist}(u,N(A))
+  &\leq
+  \|v\|_E                                      \\
+  &\leq
+  \|v\|_{D(A)}                                 \\
+  &\leq
+  C\|Au\|_F.
+\end{aligned}
+\]
+
+Conversely, assume \eqref{eq:closed-range-distance-estimate}.  Since $A$
+is closed,
+\[
+  N(A)
+\]
+is closed in $E$, and therefore the quotient
+\[
+  E/N(A)
+\]
+is a Banach space.
+
+Let
+\[
+  Au_n\longrightarrow f
+  \qquad
+  \text{in }F.
+\]
+The assumed estimate gives
+\[
+\begin{aligned}
+  \|(u_n-u_m)+N(A)\|_{E/N(A)}
+  &=
+  \operatorname{dist}(u_n-u_m,N(A))              \\
+  &\leq
+  C\|A(u_n-u_m)\|_F.
+\end{aligned}
+\]
+Thus $(u_n+N(A))$ is Cauchy in $E/N(A)$.  Hence there exists $u\in E$
+such that
+\[
+  u_n+N(A)\longrightarrow u+N(A).
+\]
+Equivalently,
+\[
+  \operatorname{dist}(u_n-u,N(A))
+  \longrightarrow0.
+\]
+Choose $z_n\in N(A)$ so that
+\[
+  u_n-z_n\longrightarrow u
+  \qquad
+  \text{in }E.
+\]
+Since
+\[
+  A(u_n-z_n)=Au_n\longrightarrow f,
+\]
+the closedness of $A$ implies
+\[
+  u\in D(A),
+  \qquad
+  Au=f.
+\]
+Thus $f\in R(A)$, and $R(A)$ is closed.
+\end{proof}
+
+
+When $N(A)=\{0\}$, the preceding estimate reduces to the familiar
+bounded-below condition
+\[
+  \|u\|_E
+  \leq
+  C\|Au\|_F.
+\]
+In the general case, the correct quantity is not $\|u\|_E$ but the
+distance from $u$ to the entire kernel.
+
+
+We now turn to surjectivity.
+
+\begin{theorem}[Surjectivity criterion]
+\label{thm:surjectivity-adjoint-estimate}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined and closed.  The following properties are equivalent:
+\begin{enumerate}
+  \item[(a)]
+  \[
+    R(A)=F;
+  \]
+
+  \item[(b)] there exists $C>0$ such that
+  \[
+    \|v\|_{F^*}
+    \leq
+    C\|A^*v\|_{E^*}
+    \qquad
+    \text{for every }v\in D(A^*);
+    \tag{4.42}
+    \label{eq:adjoint-apriori-estimate}
+  \]
+
+  \item[(c)]
+  \[
+    N(A^*)=\{0\}
+    \qquad\text{and}\qquad
+    R(A^*)\text{ is closed}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) $\Rightarrow$ (b).}
+Set
+\[
+  B
+  =
+  \left\{
+    v\in D(A^*):
+    \|A^*v\|_{E^*}\leq1
+  \right\}.
+\]
+By homogeneity it suffices to prove that $B$ is bounded in $F^*$.
+
+By \cref{cor:pointwise-bounded-dual}, it is enough to prove that for
+every fixed $f_0\in F$,
+\[
+  \sup_{v\in B}|\langle v,f_0\rangle|<\infty.
+\]
+Since $A$ is surjective, there exists $u_0\in D(A)$ such that
+\[
+  Au_0=f_0.
+\]
+For every $v\in B$,
+\[
+\begin{aligned}
+  |\langle v,f_0\rangle|
+  &=
+  |\langle v,Au_0\rangle|                    \\
+  &=
+  |\langle A^*v,u_0\rangle|                  \\
+  &\leq
+  \|A^*v\|_{E^*}\|u_0\|_E                    \\
+  &\leq
+  \|u_0\|_E.
+\end{aligned}
+\]
+Thus $B$ is pointwise bounded and hence norm bounded.  Therefore
+\eqref{eq:adjoint-apriori-estimate} holds.
+
+\medskip
+\noindent
+\textbf{(b) $\Rightarrow$ (c).}
+The estimate immediately gives
+\[
+  N(A^*)=\{0\}.
+\]
+It remains to prove that $R(A^*)$ is closed.
+
+Suppose
+\[
+  A^*v_n\longrightarrow f
+  \qquad
+  \text{in }E^*.
+\]
+Then
+\[
+  \|v_n-v_m\|_{F^*}
+  \leq
+  C\|A^*(v_n-v_m)\|_{E^*},
+\]
+so $(v_n)$ is Cauchy in the Banach space $F^*$.  Hence
+\[
+  v_n\longrightarrow v
+  \qquad
+  \text{in }F^*
+\]
+for some $v\in F^*$.  Since $A^*$ is closed,
+\[
+  v\in D(A^*),
+  \qquad
+  A^*v=f.
+\]
+Thus $R(A^*)$ is closed.
+
+\medskip
+\noindent
+\textbf{(c) $\Rightarrow$ (a).}
+By the closed range theorem,
+\[
+  R(A)
+  =
+  N(A^*)^\perp.
+\]
+Since $N(A^*)=\{0\}$,
+\[
+  R(A)=F.
+\]
+\end{proof}
+
+
+\begin{remark}[A priori estimates]
+\label{rem:apriori-estimates-surjectivity}
+The implication
+\[
+  \eqref{eq:adjoint-apriori-estimate}
+  \quad\Longrightarrow\quad
+  R(A)=F
+\]
+is one of the standard functional-analytic methods for proving existence.
+
+One does not begin by constructing a solution of the equation
+\[
+  A^*v=f.
+\]
+Instead, one assumes that a sufficiently regular $v$ is already given and
+derives an estimate
+\[
+  \|v\|_{F^*}
+  \leq
+  C\|f\|_{E^*},
+\]
+with $C$ independent of $v$ and $f$.  Such an inequality is called an
+\emph{a priori estimate}.  Once it is available, the abstract closed-range
+machinery converts the estimate into a surjectivity statement.
+
+This estimate-first philosophy will reappear throughout variational,
+elliptic, and evolution problems.
+\end{remark}
+
+
+There is a completely dual form of the preceding theorem.
+
+\begin{theorem}[Dual surjectivity criterion]
+\label{thm:dual-surjectivity-criterion}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined and closed.  The following properties are equivalent:
+\begin{enumerate}
+  \item[(a)]
+  \[
+    R(A^*)=E^*;
+  \]
+
+  \item[(b)] there exists $C>0$ such that
+  \[
+    \|u\|_E
+    \leq
+    C\|Au\|_F
+    \qquad
+    \text{for every }u\in D(A);
+    \tag{4.43}
+    \label{eq:primal-apriori-estimate}
+  \]
+
+  \item[(c)]
+  \[
+    N(A)=\{0\}
+    \qquad\text{and}\qquad
+    R(A)\text{ is closed}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) $\Rightarrow$ (b).}
+Set
+\[
+  B
+  =
+  \left\{
+    u\in D(A):
+    \|Au\|_F\leq1
+  \right\}.
+\]
+We prove that $B$ is bounded in $E$.
+
+Let $f\in E^*$.  Since $A^*$ is surjective, there exists
+\[
+  v\in D(A^*)
+\]
+such that
+\[
+  A^*v=f.
+\]
+For every $u\in B$,
+\[
+\begin{aligned}
+  |\langle f,u\rangle|
+  &=
+  |\langle A^*v,u\rangle|                   \\
+  &=
+  |\langle v,Au\rangle|                     \\
+  &\leq
+  \|v\|_{F^*}.
+\end{aligned}
+\]
+Thus every functional $f\in E^*$ is bounded on $B$.  By
+\cref{cor:weakly-bounded-is-bounded}, $B$ is bounded in $E$, which is
+equivalent by homogeneity to \eqref{eq:primal-apriori-estimate}.
+
+\medskip
+\noindent
+\textbf{(b) $\Rightarrow$ (c).}
+The estimate immediately yields
+\[
+  N(A)=\{0\}.
+\]
+If
+\[
+  Au_n\longrightarrow f
+  \qquad
+  \text{in }F,
+\]
+then
+\[
+  \|u_n-u_m\|_E
+  \leq
+  C\|A(u_n-u_m)\|_F.
+\]
+Hence $(u_n)$ is Cauchy in $E$, and therefore
+\[
+  u_n\longrightarrow u
+\]
+for some $u\in E$.  Since $A$ is closed,
+\[
+  u\in D(A),
+  \qquad
+  Au=f.
+\]
+Thus $R(A)$ is closed.
+
+\medskip
+\noindent
+\textbf{(c) $\Rightarrow$ (a).}
+The closed range theorem gives
+\[
+  R(A^*)
+  =
+  N(A)^\perp.
+\]
+Since $N(A)=\{0\}$,
+\[
+  R(A^*)=E^*.
+\]
+\end{proof}
+
+
+\begin{remark}[The infinite-dimensional obstruction]
+\label{rem:closed-range-infinite-dimensional}
+If either $E$ or $F$ is finite-dimensional, the relevant ranges are
+automatically closed, and one recovers the familiar finite-dimensional
+duality:
+\[
+  A\text{ surjective}
+  \quad\Longleftrightarrow\quad
+  A^*\text{ injective},
+\]
+and
+\[
+  A^*\text{ surjective}
+  \quad\Longleftrightarrow\quad
+  A\text{ injective}.
+\]
+
+In infinite-dimensional spaces only the forward implications hold in
+general.  A simple example is
+\[
+  E=F=\ell^2,
+  \qquad
+  A(x_1,x_2,\ldots)
+  =
+  \left(
+    x_1,\frac{x_2}{2},\frac{x_3}{3},\ldots
+  \right).
+\]
+Under the canonical identification
+\[
+  (\ell^2)^*\simeq\ell^2,
+\]
+one has
+\[
+  A^*=A.
+\]
+The operator is injective, and its range is dense because
+\[
+  c_{00}\subset R(A).
+\]
+However it is not surjective: for instance
+\[
+  \left(\frac1n\right)_{n\geq1}\in\ell^2
+\]
+does not belong to $R(A)$, since its only possible preimage would be
+\[
+  (1,1,1,\ldots)\notin\ell^2.
+\]
+Thus $R(A)$ is dense but not closed.  The obstruction absent from
+finite-dimensional linear algebra is precisely the failure of closedness
+of the range.
+\end{remark}
+
+
+The results of this section may be summarized schematically as
+\[
+  R(A)\text{ closed}
+  \Longleftrightarrow
+  R(A^*)\text{ closed},
+\]
+together with
+\[
+  R(A)=F
+  \Longleftrightarrow
+  \|v\|_{F^*}\leq C\|A^*v\|_{E^*},
+\]
+and, dually,
+\[
+  R(A^*)=E^*
+  \Longleftrightarrow
+  \|u\|_E\leq C\|Au\|_F.
+\]
+Thus existence questions for linear equations are reduced to closed-range
+information and quantitative estimates.
+
+
+\begin{exercise}[An estimate yielding invertibility]
+\label{ex:closed-range-bijectivity}
+Let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined and closed.  Assume that there exists $C>0$ such that
+\[
+  \|u\|_E
+  \leq
+  C\|Au\|_F
+  \qquad
+  \text{for every }u\in D(A),
+\]
+and assume in addition that
+\[
+  N(A^*)=\{0\}.
+\]
+Prove that
+\[
+  A:D(A)\longrightarrow F
+\]
+is bijective and that its inverse satisfies
+\[
+  \|A^{-1}f\|_E
+  \leq
+  C\|f\|_F.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+The estimate implies immediately that
+\[
+  N(A)=\{0\}.
+\]
+It also implies, either directly or by
+\cref{prop:closed-range-estimate}, that $R(A)$ is closed.
+
+Since
+\[
+  N(A^*)=\{0\},
+\]
+the closed range theorem yields
+\[
+  R(A)
+  =
+  N(A^*)^\perp
+  =
+  F.
+\]
+Thus $A$ is bijective.  If
+\[
+  Au=f,
+\]
+the assumed estimate gives
+\[
+  \|A^{-1}f\|_E
+  =
+  \|u\|_E
+  \leq
+  C\|f\|_F.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[The diagonal counterexample]
+\label{ex:closed-range-diagonal}
+Let
+\[
+  A:\ell^2\longrightarrow\ell^2,
+  \qquad
+  A(x_n)_{n\geq1}
+  =
+  \left(\frac{x_n}{n}\right)_{n\geq1}.
+\]
+
+\begin{enumerate}
+  \item Prove that $A\in\mathcal L(\ell^2)$ and
+  \[
+    A^*=A.
+  \]
+
+  \item Prove that $A$ is injective and that
+  \[
+    \overline{R(A)}=\ell^2.
+  \]
+
+  \item Prove that $R(A)$ is not closed.
+
+  \item Show directly that there is no constant $C>0$ such that
+  \[
+    \|x\|_{\ell^2}
+    \leq
+    C\|Ax\|_{\ell^2}
+    \qquad
+    \text{for every }x\in\ell^2.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution Sketch]
+Boundedness follows from
+\[
+  \|Ax\|_{\ell^2}^2
+  =
+  \sum_{n=1}^{\infty}\frac{|x_n|^2}{n^2}
+  \leq
+  \|x\|_{\ell^2}^2.
+\]
+The diagonal coefficients are real, so $A^*=A$.
+
+Injectivity is immediate.  Every finitely supported sequence belongs to
+$R(A)$, hence
+\[
+  c_{00}\subset R(A)
+  \]
+and the range is dense.
+
+On the other hand,
+\[
+  y=\left(\frac1n\right)_{n\geq1}
+  \]
+belongs to $\ell^2$ but not to $R(A)$, so the dense range is not all of
+$\ell^2$ and therefore cannot be closed.
+
+Finally, applying the hypothetical estimate to the canonical basis vector
+$e_n$ would give
+\[
+  1
+  =
+  \|e_n\|_{\ell^2}
+  \leq
+  C\|Ae_n\|_{\ell^2}
+  =
+  \frac{C}{n},
+\]
+which is impossible for large $n$.
+\end{proofidea}
+
+% ============================================================
+% Comments on Chapter 4
+% Primary: Brezis, Comments on Chapter 2.
+% ============================================================
+
+\section{Comments on Chapter 4}
+\label{sec:comments-banach-operator-theorems}
+
+Complementability is a genuinely restrictive property in infinite-dimensional
+Banach spaces.  For example, $c_0$ is a closed subspace of $\ell^\infty$
+which admits no complement; similar phenomena occur in $L^1$ and in
+$\ell^p$ for $p\neq2$.
+
+Most of the major results of this chapter extend, in suitable forms, from
+Banach spaces to Fr\'echet spaces.  This extension is particularly important
+in distribution theory, where many natural spaces are complete and locally
+convex but not normable, and consequently also in the functional-analytic
+treatment of PDE.
+
+Finally, the closed-sum and annihilator relations of
+\cref{sec:orthogonality-revisited} admit further extensions in operator
+theory; a systematic treatment may be found in Kato's theory of linear
+operators.
+
+
+% ============================================================
+% Selected Chapter Exercises
+% Primary: Brezis, Exercises 2.12, 2.13, 2.15, 2.19--2.24.
+% Exercises already used locally are deliberately not repeated.
+% ============================================================
+
+\section{Exercises}
+\label{sec:exercises-banach-operator-theorems}
+
+The following problems emphasize quantitative estimates, perturbation
+arguments, closed ranges, and the domain phenomena specific to unbounded
+operators.
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.12
+% ------------------------------------------------------------
+
+\begin{problem}[A compactness-type estimate]
+\label{prob:chapter4-weaker-norm-estimate}
+Let $E$ and $F$ be Banach spaces, let
+\[
+  T\in\mathcal L(E,F),
+\]
+and assume that $R(T)$ is closed and
+\[
+  \dim N(T)<\infty.
+\]
+Let $|\cdot|$ be another norm on $E$ satisfying
+\[
+  |x|\leq M\|x\|_E
+  \qquad
+  \text{for every }x\in E.
+\]
+Prove that there exists $C>0$ such that
+\[
+  \|x\|_E
+  \leq
+  C\bigl(\|Tx\|_F+|x|\bigr)
+  \qquad
+  \text{for every }x\in E.
+\]
+\end{problem}
+
+\begin{solution}
+Suppose the conclusion is false.  Then there exists a sequence $(x_n)$
+such that
+\[
+  \|x_n\|_E=1,
+  \qquad
+  \|Tx_n\|_F+|x_n|\longrightarrow0.
+\]
+Since $R(T)$ is closed,
+\cref{prop:closed-range-estimate} yields
+\[
+  \operatorname{dist}(x_n,N(T))
+  \leq
+  C_0\|Tx_n\|_F
+  \longrightarrow0.
+\]
+Choose $y_n\in N(T)$ so that
+\[
+  \|x_n-y_n\|_E\longrightarrow0.
+\]
+Hence
+\[
+  \|y_n\|_E\longrightarrow1.
+\]
+On the other hand,
+\[
+  |y_n|
+  \leq
+  |x_n|+|x_n-y_n|
+  \leq
+  |x_n|+M\|x_n-y_n\|_E
+  \longrightarrow0.
+\]
+Since $N(T)$ is finite-dimensional, the two norms
+$\|\cdot\|_E$ and $|\cdot|$ are equivalent on $N(T)$.  Thus
+$|y_n|\to0$ implies $\|y_n\|_E\to0$, contradicting
+$\|y_n\|_E\to1$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.13
+% ------------------------------------------------------------
+
+\begin{problem}[Stability of left invertibility]
+\label{prob:chapter4-left-invertible-open}
+Let $E$ and $F$ be Banach spaces.  Prove that
+\[
+  \mathcal U
+  =
+  \left\{
+    T\in\mathcal L(E,F):
+    T\text{ admits a left inverse}
+  \right\}
+\]
+is open in $\mathcal L(E,F)$.
+\end{problem}
+
+\begin{solution}
+Let $T\in\mathcal U$, and choose
+\[
+  S\in\mathcal L(F,E)
+\]
+such that
+\[
+  ST=I_E.
+\]
+Let $U\in\mathcal L(E,F)$.  Then
+\[
+  SU
+  =
+  I_E+S(U-T).
+\]
+If
+\[
+  \|U-T\|
+  <
+  \frac1{\|S\|},
+\]
+then
+\[
+  \|S(U-T)\|<1.
+\]
+Hence $SU$ is invertible, for instance by the Neumann series.  Define
+\[
+  L=(SU)^{-1}S\in\mathcal L(F,E).
+\]
+Then
+\[
+  LU
+  =
+  (SU)^{-1}SU
+  =
+  I_E.
+\]
+Thus every sufficiently small perturbation of $T$ remains left invertible,
+and $\mathcal U$ is open.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.15
+% ------------------------------------------------------------
+
+\begin{problem}[Two transverse ranges]
+\label{prob:chapter4-transverse-ranges}
+Let $E_1,E_2,F$ be Banach spaces and let
+\[
+  T_1\in\mathcal L(E_1,F),
+  \qquad
+  T_2\in\mathcal L(E_2,F).
+\]
+Assume that
+\[
+  R(T_1)\cap R(T_2)=\{0\},
+  \qquad
+  R(T_1)+R(T_2)=F.
+\]
+Prove that both $R(T_1)$ and $R(T_2)$ are closed.
+\end{problem}
+
+\begin{solution}
+Consider
+\[
+  T:E_1\times E_2\longrightarrow F,
+  \qquad
+  T(x_1,x_2)=T_1x_1+T_2x_2.
+\]
+By assumption, $T$ is surjective.  Moreover,
+\[
+  N(T)
+  =
+  N(T_1)\times N(T_2).
+\]
+Indeed, if
+\[
+  T_1x_1=-T_2x_2,
+\]
+the common value belongs to
+$R(T_1)\cap R(T_2)=\{0\}$.
+
+Let
+\[
+  M_1=E_1\times\{0\}.
+\]
+Then
+\[
+  M_1+N(T)
+  =
+  E_1\times N(T_2),
+\]
+which is closed in $E_1\times E_2$.  Since $T$ is surjective, the
+quotient map induced by $T$,
+\[
+  \widetilde T:
+  (E_1\times E_2)/N(T)\longrightarrow F,
+\]
+is a bounded bijection and hence a homeomorphism.  The subspace
+\[
+  (M_1+N(T))/N(T)
+\]
+is closed in the quotient, so its image
+\[
+  T(M_1)=R(T_1)
+\]
+is closed in $F$.
+
+Interchanging $E_1,T_1$ and $E_2,T_2$ proves that $R(T_2)$ is also
+closed.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.19
+% ------------------------------------------------------------
+
+\begin{problem}[A quadratic estimate and the adjoint kernel]
+\label{prob:chapter4-quadratic-adjoint-kernel}
+Let $E$ be a Banach space and let
+\[
+  A:D(A)\subset E\longrightarrow E^*
+\]
+be densely defined.
+
+\begin{enumerate}
+  \item Assume that there exists $C\geq0$ such that
+  \[
+    \langle Au,u\rangle
+    \geq
+    -C\|Au\|_{E^*}^2
+    \qquad
+    \text{for every }u\in D(A).
+  \]
+  Prove, under the canonical embedding $E\subset E^{**}$, that
+  \[
+    N(A)\subset N(A^*).
+  \]
+
+  \item Conversely, assume
+  \[
+    N(A)\subset N(A^*),
+  \]
+  and assume that $A$ is closed and $R(A)$ is closed.  Prove that such
+  a constant $C$ exists.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Let $u\in N(A)$ and $v\in D(A)$.  For every $t\in\mathbb R$,
+\[
+  A(v+tu)=Av.
+\]
+The assumed inequality gives
+\[
+  \langle Av,v\rangle
+  +
+  t\langle Av,u\rangle
+  \geq
+  -C\|Av\|_{E^*}^2
+  \qquad
+  \forall t\in\mathbb R.
+\]
+Since the right-hand side is independent of $t$, necessarily
+\[
+  \langle Av,u\rangle=0
+  \qquad
+  \forall v\in D(A).
+\]
+Thus $u\in D(A^*)$ and $A^*u=0$.  Hence
+\[
+  N(A)\subset N(A^*).
+\]
+
+Conversely, since $R(A)$ is closed,
+\cref{prop:closed-range-estimate} gives
+\[
+  \operatorname{dist}(u,N(A))
+  \leq
+  C_0\|Au\|_{E^*}.
+\]
+Fix $u\in D(A)$.  For $z\in N(A)$, the hypothesis
+$z\in N(A^*)$ yields
+\[
+  \langle Au,z\rangle
+  =
+  \langle A^*z,u\rangle
+  =
+  0.
+\]
+Choose $z\in N(A)$ with
+\[
+  \|u-z\|_E
+  \leq
+  2C_0\|Au\|_{E^*}.
+\]
+Then
+\[
+\begin{aligned}
+  \langle Au,u\rangle
+  &=
+  \langle Au,u-z\rangle                                  \\
+  &\geq
+  -\|Au\|_{E^*}\|u-z\|_E                                 \\
+  &\geq
+  -2C_0\|Au\|_{E^*}^2.
+\end{aligned}
+\]
+Thus the desired estimate holds.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.20
+% ------------------------------------------------------------
+
+\begin{problem}[Bounded perturbations of closed operators]
+\label{prob:chapter4-bounded-perturbation}
+Let $E$ and $F$ be Banach spaces,
+\[
+  T\in\mathcal L(E,F),
+\]
+and let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined and closed.  Define
+\[
+  D(B)=D(A),
+  \qquad
+  B=A+T.
+\]
+
+\begin{enumerate}
+  \item Prove that $B$ is closed.
+  \item Prove that
+  \[
+    D(B^*)=D(A^*),
+    \qquad
+    B^*=A^*+T^*.
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Let
+\[
+  u_n\to u
+  \quad\text{in }E,
+  \qquad
+  Bu_n\to f
+  \quad\text{in }F.
+\]
+Since $T$ is bounded,
+\[
+  Tu_n\to Tu,
+\]
+and therefore
+\[
+  Au_n
+  =
+  Bu_n-Tu_n
+  \longrightarrow
+  f-Tu.
+\]
+The closedness of $A$ yields
+\[
+  u\in D(A)=D(B),
+  \qquad
+  Au=f-Tu.
+\]
+Hence $Bu=f$, and $B$ is closed.
+
+Now let $v\in F^*$.  For $u\in D(A)$,
+\[
+  \langle v,Bu\rangle
+  =
+  \langle v,Au\rangle
+  +
+  \langle T^*v,u\rangle.
+\]
+The second term is always bounded with respect to $\|u\|_E$.  Consequently
+\[
+  v\in D(B^*)
+  \quad\Longleftrightarrow\quad
+  v\in D(A^*).
+\]
+For such $v$,
+\[
+  \langle B^*v,u\rangle
+  =
+  \langle A^*v+T^*v,u\rangle
+  \qquad
+  \forall u\in D(A),
+\]
+and hence
+\[
+  B^*=A^*+T^*.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.21
+% ------------------------------------------------------------
+
+\begin{problem}[A nonclosed everywhere-defined operator]
+\label{prob:chapter4-discontinuous-functional-operator}
+Let $E$ be an infinite-dimensional Banach space.  Fix
+$a\in E\setminus\{0\}$ and a discontinuous linear functional
+\[
+  f:E\longrightarrow\mathbb R.
+\]
+Define
+\[
+  D(A)=E,
+  \qquad
+  Ax=x-f(x)a.
+\]
+Determine $N(A)$, $R(A)$, $A^*$, $N(A^*)$, and $R(A^*)$, and compare
+the corresponding annihilator identities with
+\cref{cor:kernel-range-adjoint}.
+\end{problem}
+
+\begin{solution}
+Set
+\[
+  \alpha=f(a).
+\]
+
+If $Ax=0$, then
+\[
+  x=f(x)a.
+\]
+Writing $x=\lambda a$ gives
+\[
+  \lambda=\lambda\alpha.
+\]
+Therefore
+\[
+  N(A)
+  =
+  \begin{cases}
+    \{0\}, & \alpha\neq1,\\[1mm]
+    \operatorname{span}\{a\}, & \alpha=1.
+  \end{cases}
+\]
+
+If $\alpha\neq1$, the rank-one algebraic identity
+\[
+  A^{-1}y
+  =
+  y+\frac{f(y)}{1-\alpha}a
+\]
+shows that
+\[
+  R(A)=E.
+\]
+If $\alpha=1$, then
+\[
+  f(Ax)=0,
+\]
+so $R(A)\subset\ker f$.  Conversely, if $f(y)=0$, then
+\[
+  Ay=y.
+\]
+Hence
+\[
+  R(A)=\ker f.
+\]
+
+The operator $A$ is not bounded, because otherwise
+\[
+  f(x)a=x-Ax
+\]
+would depend continuously on $x$, forcing $f$ to be continuous.  Since
+$D(A)=E$, the closed graph theorem therefore implies that $A$ is not
+closed.
+
+Let $g\in E^*$.  Then
+\[
+  \langle g,Ax\rangle
+  =
+  \langle g,x\rangle
+  -
+  g(a)f(x).
+\]
+This is continuous in $x$ precisely when
+\[
+  g(a)=0;
+\]
+otherwise it would express the discontinuous functional $f$ as a
+continuous one.  Thus
+\[
+  D(A^*)
+  =
+  a^\perp
+  :=
+  \{g\in E^*:g(a)=0\},
+\]
+and for $g\in D(A^*)$,
+\[
+  A^*g=g.
+\]
+Consequently,
+\[
+  N(A^*)=\{0\},
+  \qquad
+  R(A^*)=a^\perp.
+\]
+Therefore
+\[
+  R(A^*)^\perp
+  =
+  (a^\perp)^\perp
+  =
+  \operatorname{span}\{a\}.
+\]
+Hence
+\[
+  N(A)=R(A^*)^\perp
+\]
+holds only when $\alpha=1$; when $\alpha\neq1$ the inclusion is strict.
+
+On the other hand,
+\[
+  N(A^*)=\{0\}=R(A)^\perp.
+\]
+Indeed, for $\alpha\neq1$ this is immediate from $R(A)=E$, while for
+$\alpha=1$ the hyperplane $\ker f$ is dense because $f$ is discontinuous.
+
+Thus the identity involving $N(A)$ may fail without closedness of $A$,
+whereas the relation
+\[
+  N(A^*)=R(A)^\perp
+\]
+uses only dense definition.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.22
+% ------------------------------------------------------------
+
+\begin{problem}[A closed unbounded diagonal operator on $\ell^1$]
+\label{prob:chapter4-unbounded-diagonal-l1}
+Let
+\[
+  E=\ell^1
+\]
+and define
+\[
+  D(A)
+  =
+  \left\{
+    u=(u_n)\in\ell^1:
+    (nu_n)\in\ell^1
+  \right\},
+  \qquad
+  Au=(nu_n).
+\]
+Prove that $A$ is densely defined and closed.  Determine
+\[
+  D(A^*),\qquad A^*,\qquad \overline{D(A^*)}
+\]
+in $E^*=\ell^\infty$.
+\end{problem}
+
+\begin{solution}
+Since
+\[
+  c_{00}\subset D(A)
+\]
+and $c_{00}$ is dense in $\ell^1$, the operator is densely defined.
+
+Suppose
+\[
+  u^{(k)}\to u
+  \quad\text{in }\ell^1,
+  \qquad
+  Au^{(k)}\to v
+  \quad\text{in }\ell^1.
+\]
+For every fixed $n$,
+\[
+  u_n^{(k)}\to u_n,
+  \qquad
+  nu_n^{(k)}\to v_n.
+\]
+Hence
+\[
+  v_n=nu_n.
+\]
+Since $v\in\ell^1$, it follows that $(nu_n)\in\ell^1$, so
+$u\in D(A)$ and $Au=v$.  Thus $A$ is closed.
+
+Let $w=(w_n)\in\ell^\infty$.  For $u\in D(A)$,
+\[
+  \langle w,Au\rangle
+  =
+  \sum_{n=1}^{\infty}nw_nu_n.
+\]
+This functional is bounded with respect to the $\ell^1$ norm precisely when
+\[
+  (nw_n)\in\ell^\infty.
+\]
+Therefore
+\[
+  D(A^*)
+  =
+  \left\{
+    w\in\ell^\infty:
+    (nw_n)\in\ell^\infty
+  \right\},
+\]
+and
+\[
+  A^*w=(nw_n).
+\]
+
+Every $w\in D(A^*)$ satisfies
+\[
+  |w_n|\leq\frac{C}{n},
+\]
+so
+\[
+  D(A^*)\subset c_0.
+\]
+Conversely,
+\[
+  c_{00}\subset D(A^*),
+\]
+and $c_{00}$ is dense in $c_0$ for the supremum norm.  Hence
+\[
+  \boxed{
+  \overline{D(A^*)}^{\,\|\cdot\|_\infty}=c_0
+  }
+\]
+and in particular
+\[
+  \overline{D(A^*)}\neq\ell^\infty.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.23
+% ------------------------------------------------------------
+
+\begin{problem}[A dense but nonclosed adjoint range]
+\label{prob:chapter4-diagonal-adjoint-range}
+Let $E=\ell^1$ and define
+\[
+  T\in\mathcal L(E,E),
+  \qquad
+  T(u_n)
+  =
+  \left(\frac{u_n}{n}\right).
+\]
+Determine
+\[
+  N(T),\qquad
+  N(T)^\perp,\qquad
+  T^*,\qquad
+  R(T^*),\qquad
+  \overline{R(T^*)},
+\]
+and compare the result with
+\cref{cor:kernel-range-adjoint}.
+\end{problem}
+
+\begin{solution}
+Clearly
+\[
+  N(T)=\{0\},
+\]
+and therefore
+\[
+  N(T)^\perp=\ell^\infty.
+\]
+
+For $v=(v_n)\in\ell^\infty$ and $u\in\ell^1$,
+\[
+  \langle T^*v,u\rangle
+  =
+  \langle v,Tu\rangle
+  =
+  \sum_{n=1}^{\infty}\frac{v_n}{n}u_n.
+\]
+Hence
+\[
+  T^*v
+  =
+  \left(\frac{v_n}{n}\right),
+\]
+and
+\[
+  R(T^*)
+  =
+  \left\{
+    w=(w_n)\in\ell^\infty:
+    \sup_{n\geq1}n|w_n|<\infty
+  \right\}.
+\]
+Every such $w$ tends to zero, so
+\[
+  R(T^*)\subset c_0.
+\]
+Since $c_{00}\subset R(T^*)$, we obtain
+\[
+  \overline{R(T^*)}^{\,\|\cdot\|_\infty}
+  =
+  c_0.
+\]
+Consequently,
+\[
+  R(T^*)
+  \subsetneq
+  c_0
+  \subsetneq
+  \ell^\infty
+  =
+  N(T)^\perp.
+\]
+Thus the general inclusion
+\[
+  R(T^*)\subset N(T)^\perp
+\]
+may be strict, even after taking norm closure.  The missing equality is a
+weak-$*$ closure phenomenon, which will be clarified in the next chapter.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Brezis Exercise 2.24
+% ------------------------------------------------------------
+
+\begin{problem}[Composition with a bounded operator]
+\label{prob:chapter4-composition-unbounded}
+Let $E,F,G$ be Banach spaces, let
+\[
+  A:D(A)\subset E\longrightarrow F
+\]
+be densely defined, and let
+\[
+  T\in\mathcal L(F,G).
+\]
+Define
+\[
+  D(B)=D(A),
+  \qquad
+  B=T\circ A.
+\]
+
+\begin{enumerate}
+  \item Determine $B^*$.
+  \item Give an example showing that $B$ need not be closed even when $A$
+  is closed.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Let $w\in G^*$.  For $u\in D(A)$,
+\[
+  \langle w,Bu\rangle
+  =
+  \langle w,TAu\rangle
+  =
+  \langle T^*w,Au\rangle.
+\]
+Therefore
+\[
+  w\in D(B^*)
+  \quad\Longleftrightarrow\quad
+  T^*w\in D(A^*),
+\]
+and in that case
+\[
+  \boxed{
+  B^*w=A^*T^*w.
+  }
+\]
+Thus
+\[
+  D(B^*)
+  =
+  \{w\in G^*:T^*w\in D(A^*)\}.
+\]
+
+For the second assertion, take the closed unbounded operator
+$A$ from \cref{prob:chapter4-unbounded-diagonal-l1} and let
+\[
+  T=0.
+\]
+Then
+\[
+  B=0
+  \qquad\text{on }D(B)=D(A).
+\]
+Since $A$ is genuinely unbounded and densely defined,
+$D(A)$ is a proper dense subspace of $E$, hence it is not closed.
+Consequently
+\[
+  G(B)
+  =
+  D(A)\times\{0\}
+\]
+is not closed in $E\times G$.  Thus $B$ need not be closed even though
+$A$ is closed.
+\end{solution}

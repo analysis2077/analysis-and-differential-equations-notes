@@ -1,0 +1,3301 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch5.png},
+  student = {Koharu},
+  quote = {Zeros reveal the local geometry and rigidity of holomorphic maps.},
+  mission = {Develop the argument principle, local mapping theory, Rouché's theorem, Hurwitz's theorem, maximum principles, and the Schwarz--Pick theory.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter{The Zeros of a Holomorphic Function}
+\label{ch:zeros-holomorphic-function}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The truth shall make you free.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Koharu},
+  school = {Trinity},
+  role = {Holomorphic Geometry Navigator},
+  focus = {Zeros and multiplicities, the argument principle, local mapping geometry, Rouché's theorem, Hurwitz's theorem, maximum principles, and Schwarz--Pick rigidity},
+  advice = {Follow the zeros: multiplicity becomes winding number, winding number controls local mapping behavior, and local geometry ultimately produces global rigidity.},
+  duty = {Turn the local structure of zeros into geometric and qualitative information about holomorphic mappings.},
+  image = {assets/character/Koharu.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {ZEROS AND HOLOMORPHIC GEOMETRY},
+  objective = {Understand how zeros, multiplicities, and boundary winding determine the local geometry and rigidity of holomorphic functions.},
+  prerequisites = {Holomorphic functions, power-series expansions, isolated zeros, contour integration, winding numbers, meromorphic functions, residues, and compact convergence.},
+  route = {
+    \BACheckpoint{01}{Count zeros and poles by multiplicity and establish the argument principle for holomorphic and meromorphic functions.}
+    \BACheckpoint{02}{Develop the local geometry of holomorphic maps, including the open mapping theorem and the local inverse theorem.}
+    \BACheckpoint{03}{Establish Rouché's theorem and Hurwitz's theorem as stability principles for zeros.}
+    \BACheckpoint{04}{Derive the maximum and minimum modulus principles from the geometric rigidity of holomorphic mappings.}
+    \BACheckpoint{05}{Prove the Schwarz lemma and Schwarz--Pick theorem and identify their rigidity and contraction consequences.}
+  },
+  output = {A geometric theory of holomorphic functions in which multiplicity is encoded by winding number, zeros are stable under analytic perturbation, and maximum principles and Schwarz--Pick estimates emerge as manifestations of complex-analytic rigidity.}
+}
+
+%========================================================
+% Chapter 5
+% Section 5.1
+% Greene--Krantz, Chapter 5, Section 5.1
+%========================================================
+
+\section{Counting Zeros and Poles}
+\label{sec:counting-zeros-poles}
+
+\BALocalMission[SECTION MISSION]{
+Turn the local multiplicity of a zero into a contour invariant.
+Develop the logarithmic derivative \(f'/f\), prove the argument principle
+for holomorphic and meromorphic functions, and interpret zero--pole counting
+through the winding of the boundary image.
+}
+
+The Cauchy integral formula tells us that the values of a holomorphic function
+inside a disc are determined by its values on the boundary.  In particular,
+the zero set inside the disc is encoded by boundary data.  What is less
+immediate is that the \emph{number} of zeros, when counted with the correct
+multiplicities, is recovered by a single contour integral.
+
+The local ingredient is the factorization of a holomorphic function at an
+isolated zero.
+
+\subsection{Multiplicity and the Logarithmic Derivative}
+
+Let \(U\subset\mathbb C\) be open and connected, and let
+\(f\in\mathcal O(U)\) be nonzero.  Suppose that
+\[
+  f(z_0)=0.
+\]
+Since the zeros of \(f\) are isolated, the Taylor expansion of \(f\) at
+\(z_0\) possesses a first nonvanishing term.
+
+\begin{definition}[Order and multiplicity of a zero]
+\label{def:zero-order-multiplicity}
+Let \(f\in\mathcal O(U)\), \(f\not\equiv0\), and suppose \(f(z_0)=0\).
+The \emph{order}, or \emph{multiplicity}, of the zero \(z_0\) is the least
+integer \(n\geq1\) such that
+\[
+  f^{(n)}(z_0)\neq0.
+\]
+Equivalently,
+\begin{equation}
+\label{eq:zero-local-factorization}
+  f(z)
+  =
+  (z-z_0)^n H(z),
+\end{equation}
+where \(H\) is holomorphic near \(z_0\) and
+\[
+  H(z_0)\neq0.
+\]
+
+A zero of multiplicity \(1\) is called a \emph{simple zero}; a zero of
+multiplicity greater than \(1\) is called a \emph{multiple zero}.
+
+More generally, if \(f(z_0)=w_0\) and \(f-w_0\) has a zero of order \(n\)
+at \(z_0\), then we say that \(f\) \emph{assumes the value \(w_0\) to
+order \(n\)} at \(z_0\).
+\end{definition}
+
+Indeed, if \(n\) is the first index for which \(f^{(n)}(z_0)\neq0\), then
+\[
+  f(z)
+  =
+  \sum_{j=n}^{\infty}
+  \frac{f^{(j)}(z_0)}{j!}(z-z_0)^j
+  =
+  (z-z_0)^n
+  \sum_{j=n}^{\infty}
+  \frac{f^{(j)}(z_0)}{j!}(z-z_0)^{j-n},
+\]
+and the second factor is nonzero at \(z_0\).
+
+The logarithmic derivative detects this multiplicity directly.
+
+\begin{lemma}[Local zero-counting formula]
+\label{lem:local-zero-counting}
+Suppose that \(f\) is holomorphic on a neighborhood of the closed disc
+\[
+  \overline{D(z_0,r)},
+\]
+that \(z_0\) is a zero of \(f\) of order \(n\), and that \(f\) has no other
+zeros in \(\overline{D(z_0,r)}\).  Then
+\begin{equation}
+\label{eq:local-zero-counting}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_{\partial D(z_0,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  n.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \cref{def:zero-order-multiplicity},
+\[
+  f(z)
+  =
+  (z-z_0)^nH(z),
+\]
+where \(H\) is holomorphic on a neighborhood of
+\(\overline{D(z_0,r)}\) and nowhere zero there.  Hence, away from \(z_0\),
+\[
+  \frac{f'(z)}{f(z)}
+  =
+  \frac{H'(z)}{H(z)}
+  +
+  \frac{n}{z-z_0}.
+\]
+Since \(H\) has no zeros,
+\[
+  \frac{H'}{H}
+\]
+is holomorphic on a neighborhood of the closed disc.  Therefore Cauchy's
+theorem gives
+\[
+  \int_{\partial D(z_0,r)}
+  \frac{H'(\zeta)}{H(\zeta)}
+  \,d\zeta
+  =
+  0,
+\]
+while
+\[
+  \int_{\partial D(z_0,r)}
+  \frac{d\zeta}{\zeta-z_0}
+  =
+  2\pi i.
+\]
+Consequently,
+\[
+  \frac{1}{2\pi i}
+  \int_{\partial D(z_0,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  n.
+\]
+\end{proof}
+
+The significance of the preceding formula is that a quantity defined locally
+by the Taylor expansion at \(z_0\) can be read entirely from the values of
+\(f\) and \(f'\) on a surrounding boundary.
+
+\subsection{The Argument Principle}
+
+The preceding calculation does not depend on the zero being located at the
+center of the circle, and several zeros may be treated simultaneously.
+
+\begin{proposition}[Argument principle for holomorphic functions]
+\label{prop:argument-principle-holomorphic}
+Let \(f\in\mathcal O(U)\), where \(U\subset\mathbb C\) is open, and suppose
+\[
+  \overline{D(P,r)}\subset U.
+\]
+Assume that \(f\) has no zeros on \(\partial D(P,r)\).  Let
+\[
+  z_1,\ldots,z_k
+\]
+be the zeros of \(f\) in \(D(P,r)\), and let \(n_j\) be the multiplicity of
+\(z_j\).  Then
+\begin{equation}
+\label{eq:argument-principle-holomorphic}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  \sum_{j=1}^{k}n_j.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  H(z)
+  =
+  \frac{f(z)}
+  {(z-z_1)^{n_1}\cdots(z-z_k)^{n_k}}
+\]
+away from the zeros \(z_j\).
+
+At each \(z_j\), the local factorization of \(f\) shows that the apparent
+singularity of \(H\) is removable.  Thus \(H\) extends holomorphically to
+a neighborhood of \(\overline{D(P,r)}\).  By construction, \(H\) has no
+zeros there.
+
+On the complement of the zeros,
+\begin{equation}
+\label{eq:logarithmic-derivative-zero-factorization}
+  \frac{f'(z)}{f(z)}
+  =
+  \frac{H'(z)}{H(z)}
+  +
+  \sum_{j=1}^{k}
+  \frac{n_j}{z-z_j}.
+\end{equation}
+The first term is holomorphic on a neighborhood of the closed disc.
+Integrating around \(\partial D(P,r)\) therefore yields
+\[
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  \sum_{j=1}^{k}
+  n_j
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}{\zeta-z_j}.
+\]
+Every \(z_j\) lies inside the positively oriented circle, so
+\[
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}{\zeta-z_j}
+  =
+  1.
+\]
+The stated formula follows.
+\end{proof}
+
+The integer occurring in
+\cref{eq:argument-principle-holomorphic} has an immediate geometric
+interpretation.  Parameterize the boundary circle by
+\[
+  \zeta(t)=P+re^{it},
+  \qquad 0\leq t\leq2\pi,
+\]
+and define
+\[
+  \gamma(t)
+  =
+  f(P+re^{it}).
+\]
+Since \(f\) does not vanish on the boundary, \(\gamma\) is a closed curve in
+\(\mathbb C\setminus\{0\}\).  Moreover,
+\[
+  \gamma'(t)
+  =
+  f'(P+re^{it})\,ire^{it},
+\]
+and hence
+\begin{align}
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  &=
+  \frac{1}{2\pi i}
+  \int_0^{2\pi}
+  \frac{\gamma'(t)}{\gamma(t)}
+  \,dt
+  \notag\\
+  &=
+  \operatorname{Ind}(\gamma,0).
+\label{eq:argument-principle-index}
+\end{align}
+
+Thus the argument principle may be written as
+\begin{equation}
+\label{eq:zeros-as-winding-number}
+  \boxed{
+  \sum_{j=1}^{k}n_j
+  =
+  \operatorname{Ind}
+  \bigl(
+    f(\partial D(P,r)),0
+  \bigr).
+  }
+\end{equation}
+
+\begin{remark}[Boundary winding and local degree]
+\label{rem:boundary-winding-local-degree}
+The identity
+\[
+  \text{number of interior zeros}
+  =
+  \text{winding of the boundary image}
+\]
+is the first appearance of a more general topological principle: interior
+multiplicity may be detected from boundary behavior.
+
+For a \(C^1\) map into \(\mathbb C\setminus\{0\}\), the boundary index still
+makes sense even when the map is not holomorphic.  The corresponding
+notion is the local degree of a differentiable mapping.  We shall not develop
+that theory here; the relevant homotopy machinery belongs to the later
+topological chapter.
+\end{remark}
+
+We now incorporate poles.  The logarithmic derivative treats a pole exactly
+as it treats a zero, but with the opposite sign.
+
+\begin{lemma}[Contribution of a pole]
+\label{lem:pole-logarithmic-derivative}
+Let
+\[
+  f:U\setminus\{Q\}\longrightarrow\mathbb C
+\]
+be holomorphic and nowhere zero, and suppose that \(f\) has a pole of order
+\(m\) at \(Q\).  If
+\[
+  \overline{D(Q,r)}\subset U,
+\]
+then
+\begin{equation}
+\label{eq:pole-logarithmic-derivative}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_{\partial D(Q,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  -m.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(f\) has a pole of order \(m\) at \(Q\),
+\[
+  H(z)
+  =
+  (z-Q)^m f(z)
+\]
+extends holomorphically across \(Q\), with
+\[
+  H(Q)\neq0.
+\]
+Shrinking the neighborhood if necessary, \(H\) is nowhere zero there.  On
+the punctured neighborhood,
+\[
+  \frac{H'(z)}{H(z)}
+  =
+  \frac{m}{z-Q}
+  +
+  \frac{f'(z)}{f(z)}.
+\]
+Integrating around \(\partial D(Q,r)\), the integral of \(H'/H\) vanishes,
+and therefore
+\[
+  0
+  =
+  m
+  +
+  \frac{1}{2\pi i}
+  \int_{\partial D(Q,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta.
+\]
+This gives the result.
+\end{proof}
+
+Combining the local contributions of zeros and poles gives the meromorphic
+form of the argument principle.
+
+\begin{theorem}[Argument principle for meromorphic functions]
+\label{thm:argument-principle-meromorphic}
+Let \(f\) be meromorphic on an open set \(U\), and suppose that
+\[
+  \overline{D(P,r)}\subset U.
+\]
+Assume that \(f\) has neither zeros nor poles on \(\partial D(P,r)\).
+Let
+\[
+  z_1,\ldots,z_p
+\]
+be its zeros in \(D(P,r)\), with multiplicities
+\[
+  n_1,\ldots,n_p,
+\]
+and let
+\[
+  w_1,\ldots,w_q
+\]
+be its poles there, of orders
+\[
+  m_1,\ldots,m_q.
+\]
+Then
+\begin{equation}
+\label{eq:argument-principle-meromorphic}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  \sum_{j=1}^{p}n_j
+  -
+  \sum_{\ell=1}^{q}m_\ell.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider
+\begin{equation}
+\label{eq:argument-principle-meromorphic-factor}
+  H(z)
+  =
+  f(z)
+  \frac{
+    \displaystyle\prod_{\ell=1}^{q}(z-w_\ell)^{m_\ell}
+  }{
+    \displaystyle\prod_{j=1}^{p}(z-z_j)^{n_j}
+  }.
+\end{equation}
+Initially this expression is defined away from the zeros and poles of \(f\).
+The local zero factorization and the local description of a pole show that
+all apparent singularities in \cref{eq:argument-principle-meromorphic-factor}
+are removable.  Hence \(H\) extends to a holomorphic function on a
+neighborhood of \(\overline{D(P,r)}\), and the extension is nowhere zero.
+
+Taking logarithmic derivatives gives
+\[
+  \frac{f'(z)}{f(z)}
+  =
+  \frac{H'(z)}{H(z)}
+  +
+  \sum_{j=1}^{p}
+  \frac{n_j}{z-z_j}
+  -
+  \sum_{\ell=1}^{q}
+  \frac{m_\ell}{z-w_\ell}.
+\]
+Since \(H'/H\) is holomorphic on a neighborhood of the closed disc,
+its integral around the boundary is zero.  Every zero and every pole lies
+inside the circle, so
+\[
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}{\zeta-z_j}
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}{\zeta-w_\ell}
+  =
+  1.
+\]
+The result follows.
+\end{proof}
+
+\begin{observation}[The logarithmic derivative records the divisor]
+\label{obs:logarithmic-derivative-divisor}
+Locally,
+\[
+  \frac{f'}{f}
+  \sim
+  \frac{n}{z-z_0}
+\]
+at a zero of order \(n\), while
+\[
+  \frac{f'}{f}
+  \sim
+  -\frac{m}{z-w_0}
+\]
+at a pole of order \(m\).
+
+Thus every zero or pole of \(f\) becomes a \emph{simple} pole of the
+logarithmic derivative, with residue equal to its signed multiplicity:
+\[
+  \operatorname{Res}_{z_0}\frac{f'}{f}
+  =
+  \begin{cases}
+    n, & z_0 \text{ is a zero of order }n,\\[2mm]
+    -m, & z_0 \text{ is a pole of order }m.
+  \end{cases}
+\]
+The argument principle is therefore the global contour count obtained by
+summing these local contributions.
+\end{observation}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Section Exercise}
+
+\begin{exercise}[Finiteness of zeros in a closed disc]
+\label{ex:finite-zeros-closed-disc}
+Let \(f\) be holomorphic on a neighborhood of
+\(\overline{D(P,r)}\), and suppose that \(f\) is not identically zero on
+\(D(P,r)\).  Prove that \(f\) has at most finitely many zeros in
+\(\overline{D(P,r)}\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If there were infinitely many zeros in the compact set
+\(\overline{D(P,r)}\), they would possess an accumulation point
+\(z_0\in\overline{D(P,r)}\).  Because \(f\) is holomorphic on a
+\emph{neighborhood} of the closed disc, \(z_0\) is an interior point of
+the domain of holomorphy.  The identity theorem would then force
+\(f\equiv0\) on the relevant connected component, hence on \(D(P,r)\),
+contrary to the hypothesis.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 5
+% Section 5.2
+% Greene--Krantz, Chapter 5, Section 5.2
+%========================================================
+
+
+\section{The Local Geometry of Holomorphic Functions}
+\label{sec:local-geometry-holomorphic-functions}
+
+\BALocalMission[SECTION MISSION]{
+Translate multiplicity into local mapping geometry.  Prove that every
+nonconstant holomorphic function is open, show that a value assumed to order
+\(k\) produces a locally \(k\)-to-one map, isolate the critical points, and
+deduce the holomorphic local inverse theorem.
+}
+
+The argument principle contains substantially more information than the mere
+existence of zeros.  Applied to the functions
+\[
+  f(\zeta)-w,
+\]
+it counts the preimages of nearby values \(w\).  This observation converts
+the analytic notion of multiplicity into the local geometry of a holomorphic
+mapping.
+
+\subsection{The Open Mapping Theorem}
+
+Recall that a map is called \emph{open} if it sends open sets to open sets.
+This property is distinct from continuity, which concerns inverse images of
+open sets.
+
+\begin{theorem}[Open mapping theorem]
+\label{thm:aca:open-mapping}
+Let \(U\subset\mathbb C\) be connected and open, and let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be a nonconstant holomorphic function.  Then \(f(U)\) is open.  Equivalently,
+\(f\) maps every open subset of \(U\) onto an open subset of \(\mathbb C\).
+\end{theorem}
+
+Before proving the theorem, note that this property is genuinely complex
+analytic.  For example,
+\[
+  g(z)=|z|^2
+\]
+is real analytic as a mapping \(\mathbb R^2\to\mathbb R^2\), but
+\[
+  g(\mathbb C)=[0,\infty)
+\]
+is not open in \(\mathbb C\).  In contrast, a nonconstant holomorphic
+function cannot collapse an open set onto a curve or a region of empty
+interior.
+
+\begin{proof}
+Fix
+\[
+  Q\in f(U).
+\]
+Choose \(P\in U\) such that
+\[
+  f(P)=Q.
+\]
+The function
+\[
+  g(z)=f(z)-Q
+\]
+is nonconstant and vanishes at \(P\).  Since its zeros are isolated, choose
+\(r>0\) such that
+\[
+  \overline{D(P,r)}\subset U
+\]
+and
+\[
+  f(z)\neq Q
+  \qquad
+  \text{for }
+  z\in\overline{D(P,r)}\setminus\{P\}.
+\]
+Suppose that \(f-Q\) has a zero of order \(n\geq1\) at \(P\).  By
+\cref{prop:argument-principle-holomorphic},
+\begin{equation}
+\label{eq:open-map-count-at-Q}
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}
+       {f(\zeta)-Q}
+  \,d\zeta
+  =
+  n.
+\end{equation}
+
+Since \(f(\zeta)-Q\neq0\) on the compact set \(\partial D(P,r)\),
+\[
+  m
+  :=
+  \min_{\zeta\in\partial D(P,r)}
+  |f(\zeta)-Q|
+  >
+  0.
+\]
+Choose
+\[
+  0<\varepsilon<m.
+\]
+For \(w\in D(Q,\varepsilon)\), define
+\begin{equation}
+\label{eq:open-map-Nw}
+  N(w)
+  :=
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}
+       {f(\zeta)-w}
+  \,d\zeta.
+\end{equation}
+For \(\zeta\in\partial D(P,r)\),
+\[
+  |f(\zeta)-w|
+  \geq
+  |f(\zeta)-Q|-|w-Q|
+  >
+  m-\varepsilon
+  >
+  0,
+\]
+so \cref{eq:open-map-Nw} is well defined.
+
+The uniform lower bound on the denominator shows that \(N\) depends
+continuously on \(w\).  On the other hand, the argument principle says that
+\(N(w)\) is precisely the number of zeros of
+\[
+  f(\zeta)-w
+\]
+inside \(D(P,r)\), counted with multiplicity.  Thus
+\[
+  N(w)\in\mathbb Z
+  \qquad
+  (w\in D(Q,\varepsilon)).
+\]
+A continuous integer-valued function on the connected disc
+\(D(Q,\varepsilon)\) is constant.  From
+\cref{eq:open-map-count-at-Q},
+\[
+  N(Q)=n,
+\]
+and hence
+\[
+  N(w)=n
+  \qquad
+  \text{for every }w\in D(Q,\varepsilon).
+\]
+Since \(n\geq1\), the equation
+\[
+  f(z)=w
+\]
+has at least one solution in \(D(P,r)\) for every
+\(w\in D(Q,\varepsilon)\).  Consequently,
+\[
+  D(Q,\varepsilon)
+  \subset
+  f(D(P,r))
+  \subset
+  f(U).
+\]
+Since \(Q\in f(U)\) was arbitrary, \(f(U)\) is open.
+\end{proof}
+
+The proof contains more information than openness alone.  The same
+integer-valued function \(N(w)\) shows that the number of local preimages,
+when multiplicities are counted, remains constant as the target value is
+perturbed without crossing the boundary image.
+
+\subsection{Multiplicity as Local Mapping Degree}
+
+If \(f(P)=Q\) and \(f-Q\) vanishes to order \(k\), then locally
+\[
+  f(z)
+  =
+  Q
+  +
+  a_k(z-P)^k
+  +
+  a_{k+1}(z-P)^{k+1}
+  +\cdots,
+  \qquad
+  a_k\neq0.
+\]
+Thus the model mapping is
+\[
+  z\longmapsto Q+(z-P)^k.
+\]
+The argument principle makes this heuristic exact.
+
+We first isolate the points at which the local multiplicity can exceed one.
+
+\begin{lemma}[Isolation of multiple points]
+\label{lem:multiple-points-isolated}
+Let \(U\subset\mathbb C\) be connected and open, and let
+\(f\in\mathcal O(U)\) be nonconstant.  Then the multiple points of \(f\)
+are isolated.
+\end{lemma}
+
+\begin{proof}
+Since \(f\) is nonconstant,
+\[
+  f'\not\equiv0.
+\]
+The zeros of \(f'\) are therefore isolated.
+
+If \(P\) is a multiple point of \(f\), then
+\[
+  f(z)-f(P)
+  =
+  (z-P)^kH(z),
+  \qquad
+  k\geq2,
+  \qquad
+  H(P)\neq0,
+\]
+and hence
+\[
+  f'(P)=0.
+\]
+Thus every multiple point belongs to the zero set of \(f'\), and the result
+follows.
+\end{proof}
+
+\begin{theorem}[Local \(k\)-to-one behavior]
+\label{thm:local-k-to-one}
+Let \(U\subset\mathbb C\) be connected and open, and let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be nonconstant and holomorphic.  Suppose
+\[
+  P\in U,
+  \qquad
+  f(P)=Q,
+\]
+and that \(f-Q\) has a zero of order \(k\) at \(P\).
+
+Then there exist \(\delta,\varepsilon>0\) such that every
+\[
+  q\in D(Q,\varepsilon)\setminus\{Q\}
+\]
+has exactly \(k\) distinct preimages in \(D(P,\delta)\), and every one of
+these preimages is a simple point of \(f\).
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:multiple-points-isolated}, there exists \(\delta_1>0\) such
+that
+\[
+  \overline{D(P,\delta_1)}\subset U
+\]
+and every point of
+\[
+  D(P,\delta_1)\setminus\{P\}
+\]
+is a simple point of \(f\).
+
+Because \(P\) is an isolated zero of \(f-Q\), choose
+\[
+  0<\delta<\delta_1
+\]
+so that
+\begin{equation}
+\label{eq:local-k-Q-only-preimage}
+  Q
+  \notin
+  f\bigl(
+    \overline{D(P,\delta)}\setminus\{P\}
+  \bigr).
+\end{equation}
+
+By the open mapping theorem,
+\[
+  f(D(P,\delta))
+\]
+is open and contains \(Q\).  Hence it contains some disc centered at \(Q\).
+Moreover, by \cref{eq:local-k-Q-only-preimage},
+\[
+  Q\notin f(\partial D(P,\delta)).
+\]
+Since \(f(\partial D(P,\delta))\) is compact, we may choose
+\(\varepsilon>0\) sufficiently small that
+\begin{equation}
+\label{eq:local-k-target-choice}
+  D(Q,\varepsilon)
+  \subset
+  f(D(P,\delta))
+\end{equation}
+and
+\begin{equation}
+\label{eq:local-k-boundary-avoidance}
+  D(Q,\varepsilon)
+  \cap
+  f(\partial D(P,\delta))
+  =
+  \varnothing.
+\end{equation}
+
+For \(q\in D(Q,\varepsilon)\), set
+\[
+  N(q)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,\delta)}
+  \frac{f'(\zeta)}
+       {f(\zeta)-q}
+  \,d\zeta.
+\]
+Exactly as in the proof of \cref{thm:aca:open-mapping}, the boundary avoidance
+condition implies that \(N\) is continuous and integer-valued on
+\(D(Q,\varepsilon)\).  Hence it is constant.  At \(q=Q\), the only zero of
+\(f-Q\) in the disc is \(P\), and its multiplicity is \(k\).  Therefore
+\[
+  N(Q)=k,
+\]
+and consequently
+\begin{equation}
+\label{eq:local-k-count}
+  N(q)=k
+  \qquad
+  (q\in D(Q,\varepsilon)).
+\end{equation}
+
+Fix now
+\[
+  q\in D(Q,\varepsilon)\setminus\{Q\}.
+\]
+Let
+\[
+  p_1,\ldots,p_\ell
+\]
+be the zeros of \(f-q\) in \(D(P,\delta)\), and let their multiplicities be
+\[
+  n_1,\ldots,n_\ell.
+\]
+The argument principle and
+\cref{eq:local-k-count} give
+\[
+  n_1+\cdots+n_\ell=k.
+\]
+Since \(q\neq Q\), none of the \(p_j\) equals \(P\).  Because
+\(\delta<\delta_1\), every point of
+\(D(P,\delta)\setminus\{P\}\) is a simple point of \(f\).  Hence
+\[
+  n_1=\cdots=n_\ell=1,
+\]
+and therefore
+\[
+  \ell=k.
+\]
+Thus \(q\) has precisely \(k\) distinct preimages in \(D(P,\delta)\), all
+simple.
+\end{proof}
+
+\begin{remark}[What local openness does not say]
+\label{rem:local-openness-not-disc-to-disc}
+Neither the open mapping theorem nor
+\cref{thm:local-k-to-one} says that a disc must be mapped onto a disc, or
+that the inverse image of a disc must itself be a disc.
+
+The precise local statement is weaker and more useful:
+\[
+  \boxed{
+  \text{every neighborhood of }P
+  \text{ has image containing a neighborhood of }f(P).
+  }
+\]
+Near a point of multiplicity \(k\), nearby target values occur exactly
+\(k\) times when the neighborhood is chosen sufficiently small.
+\end{remark}
+
+The case \(k=1\) is especially important.  It occurs precisely when
+\[
+  f'(P)\neq0.
+\]
+Then nearby values possess a unique local preimage.
+
+\Needspace{18\baselineskip}
+\subsection{The Holomorphic Local Inverse Theorem}
+
+\begin{theorem}[Holomorphic local inverse theorem]
+\label{thm:holomorphic-local-inverse}
+Let \(U\subset\mathbb C\) be open and let \(f\in\mathcal O(U)\).
+Suppose
+\[
+  P\in U,
+  \qquad
+  f'(P)\neq0,
+\]
+and set
+\[
+  Q=f(P).
+\]
+Then there exist neighborhoods \(U_0\) of \(P\) and \(V_0\) of \(Q\) such
+that
+\[
+  f:U_0\longrightarrow V_0
+\]
+is one-to-one and onto.  Its inverse
+\[
+  f^{-1}:V_0\longrightarrow U_0
+\]
+is holomorphic, and
+\begin{equation}
+\label{eq:local-inverse-derivative}
+  \boxed{
+  (f^{-1})'(w)
+  =
+  \frac{1}
+       {f'(f^{-1}(w))}
+  \qquad
+  (w\in V_0).
+  }
+\end{equation}
+In particular,
+\[
+  (f^{-1})'(Q)
+  =
+  \frac1{f'(P)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since \(f'(P)\neq0\), the function
+\[
+  f(z)-Q
+\]
+has a simple zero at \(P\).  Applying
+\cref{thm:local-k-to-one} with \(k=1\), we may choose
+\(\delta,\varepsilon>0\) so that every
+\[
+  w\in D(Q,\varepsilon)
+\]
+has exactly one preimage in \(D(P,\delta)\), with \(P\) being the unique
+preimage of \(Q\).  Thus we may define
+\[
+  g
+  :=
+  f^{-1}
+  :
+  D(Q,\varepsilon)
+  \longrightarrow
+  D(P,\delta)
+\]
+by taking the unique preimage lying in \(D(P,\delta)\).
+
+We first verify continuity.  Let \(\rho>0\) be small enough that
+\[
+  D(P,\rho)\subset D(P,\delta).
+\]
+By the open mapping theorem,
+\[
+  f(D(P,\rho))
+\]
+is an open neighborhood of \(Q\).  Hence there exists
+\(0<\varepsilon_1<\varepsilon\) such that
+\[
+  D(Q,\varepsilon_1)
+  \subset
+  f(D(P,\rho)).
+\]
+Every point of \(D(Q,\varepsilon_1)\) has a preimage in \(D(P,\rho)\);
+but it has only one preimage in \(D(P,\delta)\).  Therefore
+\[
+  g(D(Q,\varepsilon_1))
+  \subset
+  D(P,\rho).
+\]
+Thus \(g\) is continuous at \(Q\).  The same argument, centered at any
+other point of \(D(Q,\varepsilon)\), shows that \(g\) is continuous
+throughout the target disc.
+
+Now let
+\[
+  Q'\longrightarrow Q,
+  \qquad
+  P'=g(Q').
+\]
+Continuity gives
+\[
+  P'\longrightarrow P.
+\]
+For \(Q'\neq Q\),
+\begin{align*}
+  \frac{g(Q')-g(Q)}
+       {Q'-Q}
+  &=
+  \frac{P'-P}
+       {f(P')-f(P)}
+  \\[2mm]
+  &=
+  \left(
+    \frac{f(P')-f(P)}
+         {P'-P}
+  \right)^{-1}.
+\end{align*}
+Since \(f'(P)\neq0\),
+\[
+  \lim_{Q'\to Q}
+  \frac{g(Q')-g(Q)}
+       {Q'-Q}
+  =
+  \frac1{f'(P)}.
+\]
+Hence \(g\) is complex differentiable at \(Q\).
+
+There is nothing special about the chosen point \(Q\).  Repeating the same
+argument at an arbitrary \(w\in D(Q,\varepsilon)\), with
+\[
+  z=g(w),
+\]
+gives
+\[
+  g'(w)
+  =
+  \frac1{f'(z)}
+  =
+  \frac1{f'(g(w))}.
+\]
+Thus \(g=f^{-1}\) is holomorphic on \(D(Q,\varepsilon)\), and
+\cref{eq:local-inverse-derivative} follows.
+\end{proof}
+
+The theorem exhibits the sharp division between regular and critical points:
+\[
+  f'(P)\neq0
+  \quad\Longrightarrow\quad
+  \text{\(f\) is locally biholomorphic at \(P\),}
+\]
+whereas
+\[
+  f'(P)=0
+\]
+signals local branching.  In the latter case the model is not a linear map
+but a power map of degree at least two.
+
+\begin{observation}[Multiplicity and local geometry]
+\label{obs:multiplicity-local-geometry}
+If
+\[
+  f(z)-f(P)
+  =
+  (z-P)^kH(z),
+  \qquad
+  H(P)\neq0,
+\]
+then \(k\) simultaneously records three pieces of information:
+\[
+  \boxed{
+  \begin{gathered}
+    \text{the order with which \(f\) assumes the value \(f(P)\),}\\
+    \text{the zero count of \(f-w\) near \(P\) for nearby \(w\),}\\
+    \text{the local number of sheets of the mapping \(f\).}
+  \end{gathered}
+  }
+\]
+Thus multiplicity is not merely algebraic data attached to a zero; it is
+the local mapping degree of a holomorphic function.
+\end{observation}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Section Exercises}
+
+\begin{exercise}[Holomorphic inverse of a bijective holomorphic map]
+\label{ex:bijective-holomorphic-inverse}
+Let \(U,V\subset\mathbb C\) be open, and suppose that
+\[
+  f:U\longrightarrow V
+\]
+is holomorphic, one-to-one, and onto.  Prove that
+\[
+  f^{-1}:V\longrightarrow U
+\]
+is holomorphic.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since \(f\) is nonconstant on every connected component on which it is
+injective, the open mapping theorem shows that \(f^{-1}\) is continuous.
+Moreover, injectivity rules out critical points: if \(f'(P)=0\), then the
+local multiplicity at \(P\) is at least two, and
+\cref{thm:local-k-to-one} would produce nearby values with at least two
+distinct preimages.  Hence
+\[
+  f'(P)\neq0
+  \qquad
+  \text{for every }P\in U.
+\]
+Apply \cref{thm:holomorphic-local-inverse} at every point of \(U\).
+The resulting local inverses agree with the globally defined \(f^{-1}\),
+so \(f^{-1}\) is holomorphic on \(V\).
+\end{proofidea}
+
+
+\begin{exercise}[Critical points obstruct local injectivity]
+\label{ex:critical-point-not-locally-injective}
+Let \(U\subset\mathbb C\) be open, let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be holomorphic, and suppose that
+\[
+  P\in U,
+  \qquad
+  f'(P)=0.
+\]
+Prove that \(f\) is not one-to-one on any neighborhood of \(P\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If \(f\) is constant on some neighborhood of \(P\), there is nothing to
+prove.  Otherwise, restrict \(f\) to a sufficiently small connected disc
+about \(P\).  Since
+\[
+  f'(P)=0,
+\]
+the zero of
+\[
+  f(z)-f(P)
+\]
+at \(P\) has multiplicity \(k\geq2\).  By
+\cref{thm:local-k-to-one}, every sufficiently nearby value
+\(q\neq f(P)\) has exactly \(k\) distinct preimages in a sufficiently small
+disc about \(P\).  Hence no neighborhood of \(P\) can be a set on which
+\(f\) is injective.
+\end{proofidea}
+
+%========================================================
+% Chapter 5
+% Section 5.3
+% Greene--Krantz, Chapter 5, Section 5.3
+%========================================================
+
+
+
+\section{Further Results on the Zeros of Holomorphic Functions}
+\label{sec:further-results-zeros-holomorphic}
+
+\BALocalMission[SECTION MISSION]{
+Use the argument principle beyond purely local zero counting.
+Establish Rouché's theorem as a homotopy invariance of zero number,
+apply it to polynomial zero location, and prove Hurwitz's theorem as
+the fundamental stability result for zero-free holomorphic functions
+under compact convergence.
+}
+
+The preceding sections used the argument principle to describe the local
+mapping behavior of a holomorphic function.  The same mechanism also
+controls how zeros behave under perturbation.  Two fundamental consequences
+are Rouché's theorem and Hurwitz's theorem.
+
+\subsection{Rouché's Theorem}
+
+The usual form of Rouché's theorem compares one function with a dominant
+part on the boundary.  Greene--Krantz use a slightly stronger formulation
+whose geometric content is especially transparent.
+
+\begin{theorem}[Rouché's theorem]
+\label{thm:rouche}
+Let \(U\subset\mathbb C\) be open, and let
+\[
+  f,g\in\mathcal O(U).
+\]
+Suppose
+\[
+  \overline{D(P,r)}\subset U
+\]
+and that
+\begin{equation}
+\label{eq:rouche-general-hypothesis}
+  |f(\zeta)-g(\zeta)|
+  <
+  |f(\zeta)|+|g(\zeta)|
+  \qquad
+  \text{for every }
+  \zeta\in\partial D(P,r).
+\end{equation}
+Then \(f\) and \(g\) have the same number of zeros in \(D(P,r)\),
+counting multiplicities.  Equivalently,
+\begin{equation}
+\label{eq:rouche-logarithmic-integrals}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{g'(\zeta)}{g(\zeta)}
+  \,d\zeta.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First observe that neither \(f\) nor \(g\) can vanish on
+\(\partial D(P,r)\).  Indeed, if \(f(\zeta)=0\), then
+\[
+  |f(\zeta)-g(\zeta)|
+  =
+  |g(\zeta)|
+  =
+  |f(\zeta)|+|g(\zeta)|,
+\]
+contradicting \cref{eq:rouche-general-hypothesis}; the same argument applies
+to \(g\).
+
+We next note that
+\begin{equation}
+\label{eq:rouche-ratio-avoids-negative-axis}
+  \frac{f(\zeta)}{g(\zeta)}
+  \notin
+  (-\infty,0]
+  \qquad
+  \text{for }
+  \zeta\in\partial D(P,r).
+\end{equation}
+Indeed, if
+\[
+  \frac{f(\zeta)}{g(\zeta)}
+  =
+  \lambda<0,
+\]
+then
+\[
+  f(\zeta)=\lambda g(\zeta),
+\]
+and therefore
+\begin{align*}
+  |f(\zeta)-g(\zeta)|
+  &=
+  |\lambda-1|\,|g(\zeta)|
+  \\
+  &=
+  (1-\lambda)|g(\zeta)|
+  \\
+  &=
+  |f(\zeta)|+|g(\zeta)|,
+\end{align*}
+again contradicting the hypothesis.
+
+For \(t\in[0,1]\), define
+\[
+  f_t
+  =
+  tf+(1-t)g.
+\]
+We claim that
+\[
+  f_t(\zeta)\neq0
+  \qquad
+  \text{for }
+  \zeta\in\partial D(P,r)
+  \text{ and }t\in[0,1].
+\]
+The assertion is already known for \(t=0,1\).  If \(0<t<1\) and
+\(f_t(\zeta)=0\), then
+\[
+  \frac{f(\zeta)}{g(\zeta)}
+  =
+  -\frac{1-t}{t},
+\]
+which lies on the negative real axis, contradicting
+\cref{eq:rouche-ratio-avoids-negative-axis}.
+
+Hence the integral
+\begin{equation}
+\label{eq:rouche-It}
+  I(t)
+  :=
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f_t'(\zeta)}{f_t(\zeta)}
+  \,d\zeta
+\end{equation}
+is well defined for every \(t\in[0,1]\).
+
+Because the denominator remains nonzero on the compact set
+\[
+  [0,1]\times\partial D(P,r),
+\]
+the integrand depends continuously on \(t\), and therefore \(I(t)\) is
+continuous.  On the other hand, the argument principle gives
+\[
+  I(t)\in\mathbb Z,
+\]
+since it counts the zeros of \(f_t\) inside the disc according to
+multiplicity.
+
+Thus
+\[
+  I:[0,1]\longrightarrow\mathbb Z
+\]
+is continuous.  Since \([0,1]\) is connected, \(I\) is constant.  Hence
+\[
+  I(1)=I(0),
+\]
+which is precisely
+\cref{eq:rouche-logarithmic-integrals}.
+\end{proof}
+
+The theorem is more commonly used in the following slightly stronger but
+simpler form.
+
+\begin{corollary}[Classical form of Rouché's theorem]
+\label{cor:rouche-classical}
+Under the hypotheses of \cref{thm:rouche}, suppose that
+\begin{equation}
+\label{eq:rouche-classical-hypothesis}
+  |f(\zeta)-g(\zeta)|
+  <
+  |g(\zeta)|
+  \qquad
+  \text{for }
+  \zeta\in\partial D(P,r).
+\end{equation}
+Then \(f\) and \(g\) have the same number of zeros in \(D(P,r)\),
+counting multiplicities.
+\end{corollary}
+
+\begin{proof}
+The hypothesis immediately implies
+\[
+  |f-g|
+  <
+  |g|
+  \leq
+  |f|+|g|
+\]
+on the boundary, so \cref{thm:rouche} applies.
+\end{proof}
+
+\begin{remark}[The geometric content of Rouché's theorem]
+\label{rem:rouche-geometric-content}
+The stronger hypothesis
+\[
+  |f-g|<|g|
+\]
+says that
+\[
+  \frac{f}{g}
+\]
+maps the boundary circle into the disc \(D(1,1)\), which does not contain
+the origin.  The more general hypothesis
+\[
+  |f-g|<|f|+|g|
+\]
+allows \(f/g\) to range over the larger slit plane
+\[
+  \mathbb C\setminus(-\infty,0].
+\]
+
+In either case, the homotopy
+\[
+  f_t=tf+(1-t)g
+\]
+never crosses zero on the boundary.  Consequently the winding number of the
+boundary image about \(0\), and therefore the number of interior zeros,
+cannot change.
+\end{remark}
+
+\begin{example}[Counting zeros in the unit disc]
+\label{ex:rouche-polynomial-unit-disc}
+Consider
+\[
+  f(z)
+  =
+  z^7+5z^3-z-2.
+\]
+We compare \(f\) with
+\[
+  g(z)=5z^3.
+\]
+If \(|z|=1\), then
+\begin{align*}
+  |f(z)-g(z)|
+  &=
+  |z^7-z-2|
+  \\
+  &\leq
+  |z|^7+|z|+2
+  \\
+  &=
+  4
+  \\
+  &<
+  5
+  =
+  |g(z)|.
+\end{align*}
+Hence \cref{cor:rouche-classical} applies.
+
+The function \(g(z)=5z^3\) has exactly three zeros in the unit disc,
+counting multiplicity.  Therefore
+\[
+  \boxed{
+  z^7+5z^3-z-2
+  \text{ has exactly three zeros in }D(0,1),
+  }
+\]
+again counting multiplicity.
+\end{example}
+
+Rouché's theorem provides a convenient way to locate zeros without solving
+the equation explicitly.  It also gives another proof of the fundamental
+theorem of algebra.
+
+\begin{proposition}[Rouché's proof of the fundamental theorem of algebra]
+\label{prop:fta-via-rouche}
+Let
+\[
+  P(z)
+  =
+  z^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0
+\]
+be a monic polynomial of degree \(n\geq1\).  Then \(P\) has exactly
+\(n\) zeros in \(\mathbb C\), counted with multiplicity.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  M
+  =
+  \max_{0\leq j\leq n-1}|a_j|.
+\]
+Choose
+\[
+  R>\max\{1,nM\}.
+\]
+For \(|z|=R\),
+\begin{align*}
+  |P(z)-z^n|
+  &=
+  \left|
+    a_{n-1}z^{n-1}
+    +\cdots
+    +a_0
+  \right|
+  \\
+  &\leq
+  M
+  \sum_{j=0}^{n-1}R^j
+  \\
+  &\leq
+  nMR^{n-1}
+  \\
+  &<
+  R^n
+  =
+  |z^n|.
+\end{align*}
+Rouché's theorem therefore implies that \(P\) and \(z^n\) have the same
+number of zeros in \(D(0,R)\), namely \(n\), counted with multiplicity.
+
+Since \(P\) has degree \(n\), these are all of its zeros.
+\end{proof}
+
+The preceding argument illustrates why multiplicity is indispensable in
+zero-counting theorems: although \(z^n\) has only one distinct zero, its zero
+at the origin has multiplicity \(n\).
+
+\subsection{Hurwitz's Theorem}
+
+Rouché's theorem controls finite perturbations on a boundary.  Hurwitz's
+theorem gives the corresponding stability statement for sequences of
+holomorphic functions converging uniformly on compact subsets.
+
+\begin{theorem}[Hurwitz's theorem]
+\label{thm:hurwitz}
+Let \(U\subset\mathbb C\) be a domain, and let
+\[
+  f_j\in\mathcal O(U),
+  \qquad
+  j=1,2,\ldots,
+\]
+be nowhere vanishing.  Suppose that
+\[
+  f_j\longrightarrow f
+\]
+uniformly on compact subsets of \(U\).  Then either
+\[
+  f\equiv0
+\]
+or \(f\) is nowhere vanishing on \(U\).
+\end{theorem}
+
+\begin{proof}
+The locally uniform limit \(f\) is holomorphic.  Suppose, toward a
+contradiction, that
+\[
+  f\not\equiv0
+\]
+but
+\[
+  f(P)=0
+\]
+for some \(P\in U\).
+
+Since the zeros of \(f\) are isolated, choose \(r>0\) such that
+\[
+  \overline{D(P,r)}\subset U
+\]
+and \(P\) is the only zero of \(f\) in \(\overline{D(P,r)}\).
+If the order of this zero is \(m\geq1\), then the argument principle gives
+\begin{equation}
+\label{eq:hurwitz-limit-zero-count}
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta
+  =
+  m.
+\end{equation}
+
+On the other hand, every \(f_j\) is nowhere vanishing, so
+\begin{equation}
+\label{eq:hurwitz-fj-zero-count}
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f_j'(\zeta)}{f_j(\zeta)}
+  \,d\zeta
+  =
+  0
+  \qquad
+  \text{for every }j.
+\end{equation}
+
+It remains to justify passage to the limit in the integrals.  Since \(f\)
+does not vanish on the compact circle \(\partial D(P,r)\),
+\[
+  \eta
+  :=
+  \min_{\zeta\in\partial D(P,r)}
+  |f(\zeta)|
+  >
+  0.
+\]
+The convergence \(f_j\to f\) is uniform there, so for all sufficiently large
+\(j\),
+\[
+  |f_j(\zeta)|
+  \geq
+  \frac{\eta}{2}
+  \qquad
+  \text{on }\partial D(P,r).
+\]
+Moreover, local uniform convergence of holomorphic functions implies
+\[
+  f_j'\longrightarrow f'
+\]
+uniformly on compact subsets.  Therefore, on the boundary circle,
+\begin{align*}
+  \left|
+    \frac{f_j'}{f_j}
+    -
+    \frac{f'}{f}
+  \right|
+  &\leq
+  \frac{|f_j'-f'|}{|f_j|}
+  +
+  |f'|
+  \frac{|f_j-f|}
+       {|f_j||f|}
+  \\
+  &\longrightarrow
+  0
+\end{align*}
+uniformly.
+
+Hence
+\[
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f_j'(\zeta)}{f_j(\zeta)}
+  \,d\zeta
+  \longrightarrow
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{f'(\zeta)}{f(\zeta)}
+  \,d\zeta.
+\]
+By \cref{eq:hurwitz-fj-zero-count}, the left-hand side is identically zero,
+whereas by \cref{eq:hurwitz-limit-zero-count} the limit is the positive
+integer \(m\).  This contradiction proves the theorem.
+\end{proof}
+
+\begin{remark}[Why Hurwitz is genuinely complex analytic]
+\label{rem:hurwitz-real-complex}
+There is no corresponding statement for ordinary real functions.  For
+example,
+\[
+  f_j(x)
+  =
+  x^2+\frac1j
+\]
+is nowhere zero on \(\mathbb R\) for every \(j\), while
+\[
+  f_j\longrightarrow x^2
+\]
+uniformly on compact subsets, and the limit has a double zero at the origin.
+
+After complexification the situation changes:
+\[
+  f_j(z)
+  =
+  z^2+\frac1j
+\]
+already has two complex zeros.  As \(j\to\infty\), those two zeros coalesce
+at the origin, producing the double zero of \(z^2\).  Multiplicity is exactly
+the quantity that remains stable in the complex-analytic limit.
+\end{remark}
+
+\begin{observation}[Two forms of stability]
+\label{obs:rouche-hurwitz-stability}
+The two principal results of this section may be read as complementary
+stability principles:
+\[
+  \boxed{
+  \text{boundary perturbation}
+  \quad\Longrightarrow\quad
+  \text{stable zero count}
+  }
+\]
+through Rouché's theorem, while
+\[
+  \boxed{
+  \text{locally uniform convergence}
+  \quad\Longrightarrow\quad
+  \text{zeros cannot appear in isolation}
+  }
+\]
+through Hurwitz's theorem.
+\end{observation}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Section Exercise}
+
+\begin{exercise}[Stability of the zero count under boundary perturbation]
+\label{ex:zero-count-boundary-perturbation}
+Let \(f\in\mathcal O(U)\), suppose that
+\[
+  \overline{D(P,r)}\subset U,
+\]
+and assume that \(f\) is nowhere zero on \(\partial D(P,r)\).
+
+Show that if \(g\in\mathcal O(U)\) is sufficiently uniformly close to \(f\)
+on \(\partial D(P,r)\), then \(f\) and \(g\) have the same number of zeros
+in \(D(P,r)\), counting multiplicities.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since \(f\) does not vanish on the compact boundary circle,
+\[
+  m
+  :=
+  \min_{\partial D(P,r)}|f|
+  >
+  0.
+\]
+It is enough to require
+\[
+  \sup_{\partial D(P,r)}
+  |g-f|
+  <
+  m.
+\]
+Then
+\[
+  |g-f|
+  <
+  |f|
+\]
+on the entire boundary.  Apply the classical form of Rouché's theorem,
+with \(f\) as the comparison function.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 5
+% Section 5.4
+% Greene--Krantz, Chapter 5, Section 5.4
+%========================================================
+
+
+
+\section{The Maximum Modulus Principle}
+\label{sec:maximum-modulus-principle}
+
+\BALocalMission[SECTION MISSION]{
+Convert the open mapping theorem into a rigidity principle for the modulus
+of a holomorphic function.  Establish the global and local maximum modulus
+principles, derive the boundary maximum theorem and the corresponding
+minimum principle for zero-free functions, and identify the limitation
+caused by unbounded domains.
+}
+
+A smooth function of two real variables may easily attain a strict maximum
+at an interior point.  For example,
+\[
+  g(z)
+  =
+  2-|z|^2,
+  \qquad z\in D(0,1),
+\]
+satisfies
+\[
+  g(0)=2,
+\]
+while
+\[
+  g(z)<2
+  \qquad
+  (z\neq0).
+\]
+Nonconstant holomorphic functions cannot exhibit this behavior.
+
+Since connected open sets occur repeatedly in this discussion, we adopt
+the standard terminology.
+
+\begin{definition}[Domain]
+\label{def:complex-domain}
+A \emph{domain} in \(\mathbb C\) is a connected open subset of
+\(\mathbb C\).
+
+A domain \(U\) is called \emph{bounded} if there exists \(R>0\) such that
+\[
+  |z|<R
+  \qquad
+  \text{for every }z\in U.
+\]
+\end{definition}
+
+\Needspace{18\baselineskip}
+\subsection{The Maximum Principle}
+
+\begin{theorem}[Maximum modulus principle]
+\label{thm:maximum-modulus-principle}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  f\in\mathcal O(U).
+\]
+If there exists \(P\in U\) such that
+\begin{equation}
+\label{eq:global-maximum-modulus}
+  |f(P)|
+  \geq
+  |f(z)|
+  \qquad
+  \text{for every }z\in U,
+\end{equation}
+then \(f\) is constant.
+\end{theorem}
+
+\begin{proof}
+Suppose that \(f\) is not constant.  By the open mapping theorem,
+\[
+  f(U)
+\]
+is open.
+
+Since \(f(P)\in f(U)\), there exists \(\varepsilon>0\) such that
+\[
+  D(f(P),\varepsilon)
+  \subset
+  f(U).
+\]
+Every open disc centered at \(f(P)\) contains points whose modulus is
+strictly larger than \(|f(P)|\).  Hence there exists
+\[
+  w\in f(U)
+\]
+such that
+\[
+  |w|>|f(P)|.
+\]
+Writing \(w=f(z)\) for some \(z\in U\) contradicts
+\cref{eq:global-maximum-modulus}.  Therefore \(f\) must be constant.
+\end{proof}
+
+The theorem is a direct geometric consequence of openness.  A nonconstant
+holomorphic map sends every neighborhood to an open set; an open set cannot
+terminate at a point of maximal modulus.
+
+A particularly useful consequence occurs when the function extends
+continuously to the boundary of a bounded domain.
+
+\begin{corollary}[Maximum modulus theorem]
+\label{cor:maximum-modulus-boundary}
+Let \(U\subset\mathbb C\) be a bounded domain and suppose that
+\[
+  f\in C(\overline U)\cap\mathcal O(U).
+\]
+Then
+\begin{equation}
+\label{eq:boundary-maximum-modulus}
+  \boxed{
+  \max_{z\in\overline U}|f(z)|
+  =
+  \max_{z\in\partial U}|f(z)|.
+  }
+\end{equation}
+In particular, the maximum of \(|f|\) on \(\overline U\) is attained on
+\(\partial U\).
+\end{corollary}
+
+\begin{proof}
+Because \(U\) is bounded,
+\[
+  \overline U
+\]
+is compact.  Since \(|f|\) is continuous on \(\overline U\), it attains a
+maximum there.
+
+If \(f\) is constant, the conclusion is immediate.  If \(f\) is
+nonconstant, the maximum modulus principle prevents the maximum from being
+attained at any point of \(U\).  It must therefore occur on
+\(\partial U\).
+\end{proof}
+
+The global hypothesis in
+\cref{thm:maximum-modulus-principle} can be weakened to a purely local one.
+
+\begin{theorem}[Local maximum modulus principle]
+\label{thm:local-maximum-modulus}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  f\in\mathcal O(U).
+\]
+If \(|f|\) has a local maximum at some point \(P\in U\), then \(f\) is
+constant on \(U\).
+\end{theorem}
+
+\begin{proof}
+Choose \(r>0\) sufficiently small that
+\[
+  \overline{D(P,r)}\subset U
+\]
+and
+\[
+  |f(P)|
+  \geq
+  |f(z)|
+  \qquad
+  \text{for every }z\in D(P,r).
+\]
+Applying \cref{thm:maximum-modulus-principle} to the domain
+\(D(P,r)\), we conclude that \(f\) is constant on this disc.
+
+Hence \(f-f(P)\) vanishes on a nonempty open subset of the connected domain
+\(U\).  The identity theorem therefore gives
+\[
+  f\equiv f(P)
+  \qquad
+  \text{on }U.
+\]
+\end{proof}
+
+\subsection{The Minimum Modulus Principle}
+
+A holomorphic function may certainly have an interior minimum of its
+modulus.  For instance,
+\[
+  f(z)=z^2
+\]
+has
+\[
+  |f(0)|=0.
+\]
+What makes such a minimum possible is precisely the presence of a zero.
+
+\begin{proposition}[Minimum modulus principle]
+\label{prop:minimum-modulus-principle}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  f\in\mathcal O(U)
+\]
+be nowhere vanishing.  Suppose that there exists \(P\in U\) such that
+\[
+  |f(P)|
+  \leq
+  |f(z)|
+  \qquad
+  \text{for every }z\in U.
+\]
+Then \(f\) is constant.
+\end{proposition}
+
+\begin{proof}
+Since \(f\) never vanishes,
+\[
+  g(z)
+  =
+  \frac1{f(z)}
+\]
+is holomorphic on \(U\).  The assumed minimum of \(|f|\) at \(P\) is
+equivalent to
+\[
+  |g(P)|
+  \geq
+  |g(z)|
+  \qquad
+  \text{for every }z\in U.
+\]
+The maximum modulus principle implies that \(g\), and hence \(f\), is
+constant.
+\end{proof}
+
+\begin{observation}[Extremal rigidity]
+\label{obs:maximum-minimum-rigidity}
+For a nonconstant holomorphic function,
+\[
+  \boxed{
+  \text{an interior maximum of }|f|
+  \text{ is impossible},
+  }
+\]
+while an interior minimum is possible only where
+\[
+  f=0.
+\]
+Thus nonzero values of a nonconstant holomorphic function cannot be
+extremal in modulus at an interior point.
+\end{observation}
+
+\subsection{Why Boundedness Matters}
+
+The boundary form of the maximum modulus theorem cannot be transferred
+unchanged to arbitrary unbounded domains.
+
+Consider
+\[
+  f(z)
+  =
+  \exp(e^z)
+\]
+on the horizontal strip
+\[
+  U
+  =
+  \left\{
+    z=x+iy:
+    -\frac{\pi}{2}
+    <
+    y
+    <
+    \frac{\pi}{2}
+  \right\}.
+\]
+On either boundary line
+\[
+  y=\pm\frac{\pi}{2},
+\]
+we have
+\[
+  e^z
+  =
+  \pm i e^x,
+\]
+so
+\[
+  \operatorname{Re}(e^z)=0
+\]
+and therefore
+\[
+  |f(z)|
+  =
+  e^{\operatorname{Re}(e^z)}
+  =
+  1.
+\]
+Thus
+\[
+  |f|=1
+\]
+on the boundary of the strip.
+
+Along the real axis, however,
+\[
+  f(x)
+  =
+  e^{e^x},
+\]
+and hence
+\[
+  f(x)\longrightarrow+\infty
+  \qquad
+  \text{as }x\to+\infty.
+\]
+Therefore boundary control alone does not imply interior boundedness on an
+unbounded domain.
+
+\begin{remark}[The unbounded-domain replacement]
+\label{rem:phragmen-lindelof-preview}
+The obstruction in the preceding example occurs at infinity rather than at
+a finite boundary point.  Maximum principles on unbounded domains therefore
+require additional growth information.
+
+The classical refinement is the Phragmén--Lindelöf principle, which combines
+boundary control with restrictions on growth at infinity.  We do not develop
+that theory here.
+\end{remark}
+
+The maximum modulus principle is the rigidity mechanism needed in the next
+section: once a suitable auxiliary holomorphic function is bounded by \(1\),
+an equality at an interior point forces that auxiliary function to be
+constant.  This is the essential mechanism behind Schwarz's lemma.
+
+%========================================================
+% Chapter 5
+% Section 5.5
+% Greene--Krantz, Chapter 5, Section 5.5
+% Conway I, Chapter VI, Section 2 as structural supplement
+%========================================================
+
+
+
+\section{The Schwarz Lemma}
+\label{sec:schwarz-lemma}
+
+\BALocalMission[SECTION MISSION]{
+Use the maximum modulus principle to obtain sharp estimates for
+holomorphic self-maps of the unit disc.  Establish Schwarz's lemma and
+its rigidity statement, remove the normalization at the origin through
+disc automorphisms, and derive the differential and two-point forms of
+the Schwarz--Pick theorem.
+}
+
+Write
+\[
+  \mathbb D
+  :=
+  D(0,1).
+\]
+The maximum modulus principle has an especially strong consequence for
+holomorphic mappings of the unit disc into itself.  Although the setting
+appears specialized, the resulting estimates form one of the basic geometric
+rigidity principles of complex analysis.
+
+\Needspace{18\baselineskip}
+\subsection{Schwarz's Lemma}
+
+\begin{proposition}[Schwarz's lemma]
+\label{prop:schwarz-lemma}
+Let
+\[
+  f:\mathbb D\longrightarrow\mathbb D
+\]
+be holomorphic and suppose that
+\[
+  f(0)=0.
+\]
+Then
+\begin{equation}
+\label{eq:schwarz-pointwise}
+  \boxed{
+  |f(z)|
+  \leq
+  |z|
+  \qquad
+  (z\in\mathbb D),
+  }
+\end{equation}
+and
+\begin{equation}
+\label{eq:schwarz-derivative}
+  \boxed{
+  |f'(0)|
+  \leq
+  1.
+  }
+\end{equation}
+
+Moreover, if either
+\[
+  |f(z_0)|=|z_0|
+\]
+for some \(z_0\neq0\), or
+\[
+  |f'(0)|=1,
+\]
+then there exists \(\alpha\in\mathbb C\), \(|\alpha|=1\), such that
+\begin{equation}
+\label{eq:schwarz-rigidity}
+  \boxed{
+  f(z)=\alpha z
+  \qquad
+  (z\in\mathbb D).
+  }
+\end{equation}
+Thus equality occurs only for rotations of the disc.
+\end{proposition}
+
+\begin{proof}
+For \(z\neq0\), define
+\[
+  g(z)
+  =
+  \frac{f(z)}{z}.
+\]
+Since \(f(0)=0\),
+\[
+  \lim_{z\to0}\frac{f(z)}{z}
+  =
+  f'(0).
+\]
+Hence the singularity at the origin is removable, and defining
+\[
+  g(0)=f'(0)
+\]
+makes \(g\) holomorphic on all of \(\mathbb D\).
+
+Fix \(0<r<1\).  For \(|z|=r\),
+\[
+  |g(z)|
+  =
+  \frac{|f(z)|}{r}
+  \leq
+  \frac1r.
+\]
+The maximum modulus theorem applied on \(\overline{D(0,r)}\) therefore
+gives
+\[
+  |g(z)|
+  \leq
+  \frac1r
+  \qquad
+  (|z|\leq r).
+\]
+For a fixed \(z\in\mathbb D\), let \(r\to1^{-}\) through values satisfying
+\(|z|<r\).  Then
+\[
+  |g(z)|\leq1.
+\]
+Consequently,
+\[
+  |f(z)|
+  =
+  |z|\,|g(z)|
+  \leq
+  |z|,
+\]
+and at the origin
+\[
+  |f'(0)|
+  =
+  |g(0)|
+  \leq1.
+\]
+
+Suppose now that
+\[
+  |f(z_0)|=|z_0|
+\]
+for some \(z_0\neq0\).  Then
+\[
+  |g(z_0)|=1.
+\]
+Since \(|g|\leq1\) on \(\mathbb D\), the maximum modulus principle implies
+that \(g\) is constant.  Hence
+\[
+  g\equiv\alpha,
+  \qquad
+  |\alpha|=1,
+\]
+and therefore
+\[
+  f(z)=\alpha z.
+\]
+
+The same argument applies if
+\[
+  |f'(0)|=|g(0)|=1.
+\]
+\end{proof}
+
+\begin{observation}[Contraction and rigidity]
+\label{obs:schwarz-contraction-rigidity}
+Schwarz's lemma contains two logically distinct conclusions:
+\[
+  \boxed{
+  |f(z)|\leq|z|
+  }
+  \qquad\text{and}\qquad
+  \boxed{
+  \text{equality at one nontrivial point forces a rotation}.
+  }
+\]
+Thus a holomorphic self-map of \(\mathbb D\) fixing the origin is either
+strictly contracting away from the origin or is an automorphism of the
+simplest possible form.
+\end{observation}
+
+Schwarz's lemma already suggests the classification of biholomorphic
+self-maps of the disc.  To remove the normalization \(f(0)=0\), we introduce
+the natural Möbius transformations preserving \(\mathbb D\).
+
+\subsection{Disc Automorphisms and the Schwarz--Pick Theorem}
+
+For \(c\in\mathbb D\), define
+\begin{equation}
+\label{eq:disc-automorphism-phi}
+  \phi_c(z)
+  :=
+  \frac{z-c}{1-\overline c z}.
+\end{equation}
+Then
+\[
+  \phi_c(c)=0,
+  \qquad
+  \phi_c(0)=-c.
+\]
+
+Moreover,
+\begin{align}
+  1-|\phi_c(z)|^2
+  &=
+  \frac{
+    |1-\overline c z|^2-|z-c|^2
+  }{
+    |1-\overline c z|^2
+  }
+  \notag\\
+  &=
+  \frac{
+    (1-|c|^2)(1-|z|^2)
+  }{
+    |1-\overline c z|^2
+  }.
+\label{eq:phi-disk-identity}
+\end{align}
+Hence
+\[
+  z\in\mathbb D
+  \quad\Longleftrightarrow\quad
+  \phi_c(z)\in\mathbb D.
+\]
+A direct computation also gives
+\begin{equation}
+\label{eq:phi-inverse}
+  \phi_c^{-1}
+  =
+  \phi_{-c}.
+\end{equation}
+Thus every \(\phi_c\) is a biholomorphic self-map of \(\mathbb D\).
+
+Its derivative is
+\begin{equation}
+\label{eq:phi-derivative}
+  \phi_c'(z)
+  =
+  \frac{1-|c|^2}
+       {(1-\overline c z)^2}.
+\end{equation}
+In particular,
+\begin{equation}
+\label{eq:phi-special-derivatives}
+  \phi_c'(c)
+  =
+  \frac1{1-|c|^2},
+  \qquad
+  \phi_{-c}'(0)
+  =
+  1-|c|^2.
+\end{equation}
+
+These transformations allow any point of the disc to be moved to the origin,
+where Schwarz's lemma applies.
+
+\begin{theorem}[Schwarz--Pick theorem]
+\label{thm:schwarz-pick}
+Let
+\[
+  f:\mathbb D\longrightarrow\mathbb D
+\]
+be holomorphic.
+
+Then for every \(a\in\mathbb D\),
+\begin{equation}
+\label{eq:schwarz-pick-derivative}
+  \boxed{
+  |f'(a)|
+  \leq
+  \frac{1-|f(a)|^2}
+       {1-|a|^2}.
+  }
+\end{equation}
+
+Moreover, for every \(a_1,a_2\in\mathbb D\),
+\begin{equation}
+\label{eq:schwarz-pick-two-point}
+  \boxed{
+  \left|
+    \frac{
+      f(a_2)-f(a_1)
+    }{
+      1-\overline{f(a_1)}\,f(a_2)
+    }
+  \right|
+  \leq
+  \left|
+    \frac{
+      a_2-a_1
+    }{
+      1-\overline{a_1}a_2
+    }
+  \right|.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(a\in\mathbb D\), and set
+\[
+  b=f(a).
+\]
+Consider
+\begin{equation}
+\label{eq:schwarz-pick-normalized-map}
+  g
+  =
+  \phi_b
+  \circ f
+  \circ\phi_{-a}.
+\end{equation}
+Since
+\[
+  \phi_{-a}(0)=a
+\]
+and
+\[
+  \phi_b(b)=0,
+\]
+we have
+\[
+  g(0)=0.
+\]
+Thus Schwarz's lemma gives
+\[
+  |g'(0)|\leq1.
+\]
+
+By the chain rule and
+\cref{eq:phi-special-derivatives},
+\begin{align*}
+  |g'(0)|
+  &=
+  |\phi_b'(b)|
+  |f'(a)|
+  |\phi_{-a}'(0)|
+  \\
+  &=
+  \frac1{1-|b|^2}
+  |f'(a)|
+  (1-|a|^2).
+\end{align*}
+Hence
+\[
+  |f'(a)|
+  \leq
+  \frac{1-|b|^2}{1-|a|^2}
+  =
+  \frac{1-|f(a)|^2}{1-|a|^2},
+\]
+which proves
+\cref{eq:schwarz-pick-derivative}.
+
+For the two-point estimate, set
+\[
+  b_j=f(a_j),
+  \qquad
+  j=1,2,
+\]
+and consider
+\[
+  h
+  =
+  \phi_{b_1}
+  \circ f
+  \circ\phi_{-a_1}.
+\]
+Again,
+\[
+  h(0)=0.
+\]
+Schwarz's lemma therefore yields
+\[
+  |h(z)|
+  \leq
+  |z|.
+\]
+Take
+\[
+  z=\phi_{a_1}(a_2).
+\]
+Since
+\[
+  \phi_{-a_1}
+  \bigl(
+    \phi_{a_1}(a_2)
+  \bigr)
+  =
+  a_2,
+\]
+we obtain
+\[
+  |\phi_{b_1}(b_2)|
+  \leq
+  |\phi_{a_1}(a_2)|.
+\]
+Writing out the two Möbius transformations gives precisely
+\cref{eq:schwarz-pick-two-point}.
+\end{proof}
+
+The two-point inequality becomes particularly transparent after introducing
+the quantity
+\begin{equation}
+\label{eq:pseudohyperbolic-distance}
+  \rho(z,w)
+  :=
+  \left|
+    \frac{z-w}
+         {1-\overline w z}
+  \right|,
+  \qquad
+  z,w\in\mathbb D.
+\end{equation}
+Then Schwarz--Pick is simply
+\begin{equation}
+\label{eq:pseudohyperbolic-contraction}
+  \boxed{
+  \rho(f(z),f(w))
+  \leq
+  \rho(z,w).
+  }
+\end{equation}
+
+\begin{remark}[Equality and disc automorphisms]
+\label{rem:schwarz-pick-equality}
+There is an equality statement corresponding to the rigidity part of
+Schwarz's lemma.
+
+If equality holds in
+\cref{eq:schwarz-pick-derivative} at one point, or if equality holds in
+\cref{eq:schwarz-pick-two-point} for two distinct points, then the normalized
+map
+\[
+  \phi_{f(a)}
+  \circ f
+  \circ\phi_{-a}
+\]
+has equality in Schwarz's lemma and is therefore a rotation.  Consequently
+\(f\) is a biholomorphic self-map of the disc.
+
+We postpone the formal classification of all such maps until
+\cref{ch:holomorphic-geometric-mappings}, where the automorphism group of
+\(\mathbb D\) is treated systematically.
+\end{remark}
+
+\begin{observation}[From Euclidean to intrinsic geometry]
+\label{obs:schwarz-pick-intrinsic-geometry}
+Schwarz's lemma is normalized at the origin, whereas Schwarz--Pick is
+invariant under the natural symmetries of the disc.  The passage
+\[
+  f
+  \quad\longmapsto\quad
+  \phi_{f(a)}
+  \circ f
+  \circ\phi_{-a}
+\]
+removes the distinguished point \(a\) and reveals the invariant content:
+holomorphic self-maps of \(\mathbb D\) are contractions for the geometry
+encoded by \(\rho\).
+
+This is the point at which the local rigidity developed throughout this
+chapter begins to turn into the geometric mapping theory of the next one.
+\end{observation}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Section Exercise}
+
+\begin{exercise}[Rigidity from a nonzero fixed point]
+\label{ex:schwarz-fixed-point-rigidity}
+Let
+\[
+  f:\mathbb D\longrightarrow\mathbb D
+\]
+be holomorphic and suppose that
+\[
+  f(0)=0.
+\]
+Assume that there exists \(a\in\mathbb D\setminus\{0\}\) such that
+\[
+  f(a)=a.
+\]
+Prove that
+\[
+  f(z)\equiv z.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Schwarz's lemma gives
+\[
+  |f(a)|
+  \leq
+  |a|.
+\]
+But \(f(a)=a\), so equality holds at the nonzero point \(a\).  The rigidity
+part of Schwarz's lemma therefore gives
+\[
+  f(z)=\alpha z,
+  \qquad
+  |\alpha|=1.
+\]
+Since \(a\neq0\) and
+\[
+  \alpha a=f(a)=a,
+\]
+we obtain \(\alpha=1\).
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 5
+% Selected Exercises
+% Greene--Krantz Exercises 2, 5, 11, 12--13, 14
+%========================================================
+
+
+
+\section{Exercises}
+\label{sec:zeros-holomorphic-exercises}
+
+The following problems develop the argument principle, stability of zeros,
+local inversion, critical points, and parameter-dependent zero sets.  Zeros
+are counted with multiplicity unless explicitly stated otherwise.
+
+
+%--------------------------------------------------------
+% Exercise 1: Greene--Krantz Exercise 2
+%--------------------------------------------------------
+
+\begin{exercise}[A weighted argument principle]
+\label{ex:weighted-argument-principle}
+Let \(f\) and \(g\) be holomorphic on a neighborhood of
+\(\overline{\mathbb D}\).  Suppose that the distinct zeros of \(f\) in
+\(\mathbb D\) are
+\[
+  P_1,\ldots,P_k,
+\]
+with respective multiplicities
+\[
+  m_1,\ldots,m_k,
+\]
+and assume that \(f\) has no zeros on \(\partial\mathbb D\).
+
+Let \(\gamma=\partial\mathbb D\), oriented counterclockwise.  Compute
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f'(z)}{f(z)}
+  g(z)\,dz.
+\]
+\end{exercise}
+
+\begin{solution}
+Near a zero \(P_j\) of multiplicity \(m_j\), write
+\[
+  f(z)
+  =
+  (z-P_j)^{m_j}h_j(z),
+  \qquad
+  h_j(P_j)\neq0.
+\]
+Then
+\[
+  \frac{f'(z)}{f(z)}
+  =
+  \frac{m_j}{z-P_j}
+  +
+  \frac{h_j'(z)}{h_j(z)}.
+\]
+Hence
+\[
+  \frac{f'(z)}{f(z)}g(z)
+\]
+has a simple pole at \(P_j\), with residue
+\[
+  m_jg(P_j).
+\]
+
+There are no other poles inside \(\gamma\).  Therefore the residue theorem
+gives
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f'(z)}{f(z)}
+  g(z)\,dz
+  =
+  \sum_{j=1}^{k}m_jg(P_j).
+\]
+
+Thus
+\[
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f'}{f}g\,dz
+  =
+  \sum_{j=1}^{k}m_jg(P_j).
+  }
+\]
+For \(g\equiv1\), this reduces to the ordinary argument principle.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 2: Greene--Krantz Exercise 5
+%--------------------------------------------------------
+
+\begin{exercise}[Zeros escaping to the boundary]
+\label{ex:zeros-escaping-boundary}
+Let
+\[
+  f_j:\mathbb D\longrightarrow\mathbb C
+\]
+be holomorphic, and suppose that each \(f_j\) has at least \(k\) zeros in
+\(\mathbb D\), counting multiplicities.  Assume that
+\[
+  f_j\longrightarrow f
+\]
+uniformly on compact subsets of \(\mathbb D\).
+
+\begin{enumerate}
+  \item Show by example that \(f\) need not have \(k\) zeros in
+  \(\mathbb D\).
+
+  \item More precisely, for each fixed
+  \[
+    0\leq\ell\leq k,
+  \]
+  construct such a sequence for which \(f\) has exactly \(\ell\) zeros in
+  \(\mathbb D\), counting multiplicities.
+
+  \item Give a simple additional hypothesis that guarantees that \(f\) has
+  at least \(k\) zeros in \(\mathbb D\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For \(j\geq2\), set
+\[
+  a_j
+  =
+  1-\frac1j.
+\]
+Then
+\[
+  a_j\in\mathbb D,
+  \qquad
+  a_j\longrightarrow1.
+\]
+
+Fix \(0\leq\ell\leq k\), and define
+\[
+  f_j(z)
+  =
+  z^\ell(z-a_j)^{k-\ell}.
+\]
+Each \(f_j\) has exactly \(k\) zeros in \(\mathbb D\), counted with
+multiplicity: a zero of order \(\ell\) at \(0\) and one of order
+\(k-\ell\) at \(a_j\).
+
+Since \(a_j\to1\),
+\[
+  f_j(z)
+  \longrightarrow
+  f(z)
+  :=
+  z^\ell(z-1)^{k-\ell}
+\]
+uniformly on compact subsets of \(\mathbb D\).  But \(1\notin\mathbb D\),
+so the limit has exactly \(\ell\) zeros in the unit disc, all concentrated
+at \(0\).
+
+This proves both the first and second assertions and shows precisely what can
+go wrong: zeros may escape through the boundary.
+
+For the last assertion, suppose in addition that there exists
+\[
+  0<r<1
+\]
+such that, for all sufficiently large \(j\), the function \(f_j\) has at
+least \(k\) zeros in \(D(0,r)\).
+
+If \(f\equiv0\), there is nothing to prove.  Otherwise choose
+\[
+  r<R<1
+\]
+so that \(f\) has no zeros on \(\partial D(0,R)\).  This is possible because
+the zeros of \(f\) are isolated.
+
+Since
+\[
+  f_j\longrightarrow f
+\]
+uniformly on the compact circle \(\partial D(0,R)\), for sufficiently large
+\(j\),
+\[
+  \sup_{|z|=R}|f_j(z)-f(z)|
+  <
+  \min_{|z|=R}|f(z)|.
+\]
+Rouché's theorem implies that \(f_j\) and \(f\) have the same number of
+zeros in \(D(0,R)\).
+
+But \(f_j\) has at least \(k\) zeros already in \(D(0,r)\subset D(0,R)\).
+Hence \(f\) has at least \(k\) zeros in \(D(0,R)\), and therefore in
+\(\mathbb D\).
+
+Thus one sufficient hypothesis is that the relevant zeros remain in a fixed
+compact subset of the unit disc.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 3: Greene--Krantz Exercise 11
+%--------------------------------------------------------
+
+\begin{exercise}[Lagrange inversion formula]
+\label{ex:lagrange-inversion}
+Let \(f:U\to\mathbb C\) be holomorphic and one-to-one, let \(P\in U\), and
+set
+\[
+  Q=f(P).
+\]
+Choose \(r>0\) sufficiently small that
+\[
+  \overline{D(P,r)}\subset U.
+\]
+
+Show that, for \(w\) sufficiently near \(Q\),
+\begin{equation}
+\label{eq:lagrange-inverse-integral}
+  f^{-1}(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\zeta f'(\zeta)}
+       {f(\zeta)-w}
+  \,d\zeta.
+\end{equation}
+
+Deduce
+\begin{equation}
+\label{eq:lagrange-inverse-derivative}
+  (f^{-1})'(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\zeta f'(\zeta)}
+       {(f(\zeta)-w)^2}
+  \,d\zeta,
+\end{equation}
+and then prove
+\begin{equation}
+\label{eq:lagrange-inverse-geometric}
+  (f^{-1})'(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac1{f(\zeta)-Q}
+  \left(
+    1-\frac{w-Q}{f(\zeta)-Q}
+  \right)^{-1}
+  d\zeta.
+\end{equation}
+
+If
+\[
+  f^{-1}(w)
+  =
+  \sum_{n=0}^{\infty}
+  a_n(w-Q)^n,
+\]
+show that
+\begin{equation}
+\label{eq:lagrange-coefficient-integral}
+  na_n
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}
+       {(f(\zeta)-Q)^n},
+\end{equation}
+and hence obtain Lagrange's formula
+\begin{equation}
+\label{eq:lagrange-formula-final}
+  \boxed{
+  a_n
+  =
+  \frac1{n!}
+  \left.
+  \frac{d^{\,n-1}}{d\zeta^{\,n-1}}
+  \left(
+    \frac{\zeta-P}
+         {f(\zeta)-Q}
+  \right)^n
+  \right|_{\zeta=P}.
+  }
+\end{equation}
+\end{exercise}
+
+\begin{solution}
+Because \(f\) is one-to-one, the local inverse theorem gives
+\[
+  f'(P)\neq0.
+\]
+Choose \(r>0\) so small that \(P\) is the only point in
+\(\overline{D(P,r)}\) mapped to \(Q\), and choose \(w\) sufficiently close
+to \(Q\) so that \(f(\zeta)-w\) does not vanish on
+\(\partial D(P,r)\).
+
+For such \(w\), the function
+\[
+  \frac{\zeta f'(\zeta)}
+       {f(\zeta)-w}
+\]
+has exactly one pole in \(D(P,r)\), namely at
+\[
+  \zeta=f^{-1}(w).
+\]
+This pole is simple, and its residue is
+\[
+  f^{-1}(w).
+\]
+Thus the residue theorem gives
+\[
+  f^{-1}(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\zeta f'(\zeta)}
+       {f(\zeta)-w}
+  \,d\zeta.
+\]
+
+For \(w\) restricted to a sufficiently small compact disc about \(Q\), the
+denominator remains uniformly separated from zero on the contour.  We may
+therefore differentiate under the integral sign to obtain
+\[
+  (f^{-1})'(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{\zeta f'(\zeta)}
+       {(f(\zeta)-w)^2}
+  \,d\zeta.
+\]
+
+Now
+\[
+  \frac{d}{d\zeta}
+  \left(
+    \frac{\zeta}{f(\zeta)-w}
+  \right)
+  =
+  \frac1{f(\zeta)-w}
+  -
+  \frac{\zeta f'(\zeta)}
+       {(f(\zeta)-w)^2}.
+\]
+The integral of the derivative around the closed contour is zero, so
+\[
+  (f^{-1})'(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}{f(\zeta)-w}.
+\]
+Since
+\[
+  f(\zeta)-w
+  =
+  (f(\zeta)-Q)
+  \left[
+    1-\frac{w-Q}{f(\zeta)-Q}
+  \right],
+\]
+we obtain
+\[
+  (f^{-1})'(w)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac1{f(\zeta)-Q}
+  \left(
+    1-\frac{w-Q}{f(\zeta)-Q}
+  \right)^{-1}
+  d\zeta.
+\]
+
+Choose \(w\) sufficiently near \(Q\) that
+\[
+  \left|
+    \frac{w-Q}{f(\zeta)-Q}
+  \right|
+  <1
+\]
+uniformly on the boundary.  The geometric series then converges uniformly,
+so termwise integration is justified:
+\begin{align*}
+  (f^{-1})'(w)
+  &=
+  \sum_{m=0}^{\infty}
+  (w-Q)^m
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}
+       {(f(\zeta)-Q)^{m+1}}.
+\end{align*}
+On the other hand,
+\[
+  (f^{-1})'(w)
+  =
+  \sum_{n=1}^{\infty}
+  na_n(w-Q)^{n-1}.
+\]
+Comparison of coefficients gives
+\[
+  na_n
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(P,r)}
+  \frac{d\zeta}
+       {(f(\zeta)-Q)^n}.
+\]
+
+Finally, define
+\[
+  H_n(\zeta)
+  =
+  \left(
+    \frac{\zeta-P}
+         {f(\zeta)-Q}
+  \right)^n.
+\]
+Since
+\[
+  f(\zeta)-Q
+  =
+  (\zeta-P)h(\zeta),
+  \qquad
+  h(P)=f'(P)\neq0,
+\]
+the function \(H_n\) is holomorphic near \(P\).  Moreover,
+\[
+  \frac1{(f(\zeta)-Q)^n}
+  =
+  \frac{H_n(\zeta)}
+       {(\zeta-P)^n}.
+\]
+Cauchy's differentiation formula therefore yields
+\[
+  na_n
+  =
+  \frac{H_n^{(n-1)}(P)}
+       {(n-1)!}.
+\]
+Equivalently,
+\[
+  a_n
+  =
+  \frac1{n!}
+  \left.
+  \frac{d^{\,n-1}}{d\zeta^{\,n-1}}
+  \left(
+    \frac{\zeta-P}
+         {f(\zeta)-Q}
+  \right)^n
+  \right|_{\zeta=P}.
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 4: Greene--Krantz Exercises 12--13
+%--------------------------------------------------------
+
+\begin{exercise}[Critical points and the Gauss--Lucas theorem]
+\label{ex:gauss-lucas}
+\begin{enumerate}
+  \item Suppose that \(f\) is holomorphic on a domain \(U\) and has
+  \(n\) zeros in \(U\), counting multiplicities.  Must \(f'\) have exactly
+  \(n-1\) zeros in \(U\)?  Determine what can be concluded in general.
+
+  \item Let \(p\) be a nonconstant polynomial.  Prove that every zero of
+  \(p'\) lies in the closed convex hull of the zeros of \(p\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For the first part, there is no complex analogue of Rolle's theorem that
+would force one critical point between each pair of distinct zeros.
+
+For example, let
+\[
+  f(z)
+  =
+  e^z-1
+\]
+on the rectangle
+\[
+  U
+  =
+  \left\{
+    x+iy:
+    |x|<1,\;
+    -\pi<y<3\pi
+  \right\}.
+\]
+The zeros of \(f\) in \(U\) are
+\[
+  0
+  \qquad\text{and}\qquad
+  2\pi i,
+\]
+both simple.  Thus \(f\) has two zeros in \(U\), whereas
+\[
+  f'(z)=e^z
+\]
+has no zeros at all.
+
+There is nevertheless a local conclusion.  If \(a\) is a zero of \(f\) of
+multiplicity \(m\), then
+\[
+  f(z)
+  =
+  (z-a)^m h(z),
+  \qquad
+  h(a)\neq0,
+\]
+and therefore
+\[
+  f'(z)
+  =
+  (z-a)^{m-1}
+  \left[
+    mh(z)+(z-a)h'(z)
+  \right].
+\]
+The expression in brackets is nonzero at \(a\).  Hence \(a\) is a zero of
+\(f'\) of multiplicity exactly \(m-1\).
+
+Thus multiplicities at an existing zero are controlled, but distinct simple
+zeros impose no general global count on the zeros of \(f'\).
+
+For the polynomial statement, write
+\[
+  p(z)
+  =
+  c\prod_{j=1}^{N}(z-\lambda_j),
+\]
+where the roots \(\lambda_j\) are repeated according to multiplicity.
+
+Let \(H\) be any closed half-plane containing all the \(\lambda_j\).  After
+a translation and rotation, it suffices to consider
+\[
+  H
+  =
+  \{z:\operatorname{Re}z\leq0\}.
+\]
+Suppose that
+\[
+  \operatorname{Re}z>0.
+\]
+Then \(z\neq\lambda_j\) for every \(j\), and
+\[
+  \frac{p'(z)}{p(z)}
+  =
+  \sum_{j=1}^{N}
+  \frac1{z-\lambda_j}.
+\]
+Since
+\[
+  \operatorname{Re}(z-\lambda_j)>0,
+\]
+we also have
+\[
+  \operatorname{Re}
+  \frac1{z-\lambda_j}
+  =
+  \frac{
+    \operatorname{Re}(z-\lambda_j)
+  }{
+    |z-\lambda_j|^2
+  }
+  >
+  0.
+\]
+Consequently,
+\[
+  \operatorname{Re}
+  \frac{p'(z)}{p(z)}
+  >
+  0,
+\]
+so
+\[
+  p'(z)\neq0.
+\]
+Thus every zero of \(p'\) lies in \(H\).
+
+Since this conclusion holds for every closed half-plane containing all the
+zeros of \(p\), every zero of \(p'\) belongs to the intersection of all such
+half-planes.  That intersection is precisely the closed convex hull of the
+zeros of \(p\).  Therefore
+\[
+  \boxed{
+  Z(p')
+  \subset
+  \operatorname{conv} Z(p).
+  }
+\]
+This is the Gauss--Lucas theorem.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 5: Greene--Krantz Exercise 14
+%--------------------------------------------------------
+
+\begin{exercise}[Zeros of parameter-dependent polynomials]
+\label{ex:parameter-dependent-polynomial-zeros}
+For \(0\leq t\leq1\), let
+\[
+  P_t(z)
+  =
+  \sum_{j=0}^{N}a_j(t)z^j,
+\]
+where every coefficient \(a_j(t)\) is continuous in \(t\).
+
+Suppose that
+\[
+  P_{t_0}(z_0)=0.
+\]
+
+\begin{enumerate}
+  \item If
+  \[
+    P_{t_0}'(z_0)\neq0,
+  \]
+  prove that there exists \(\varepsilon>0\) such that, for all \(t\)
+  sufficiently close to \(t_0\), the polynomial \(P_t\) has a unique zero
+  in \(D(z_0,\varepsilon)\).
+
+  \item What is the corresponding conclusion if \(z_0\) is a zero of order
+  \(k\) of \(P_{t_0}\)?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Assume first that \(z_0\) is a simple zero of \(P_{t_0}\).  Since zeros of
+a nonzero polynomial are isolated, choose \(\varepsilon>0\) so small that
+\[
+  z_0
+\]
+is the only zero of \(P_{t_0}\) in
+\[
+  \overline{D(z_0,\varepsilon)}.
+\]
+In particular,
+\[
+  P_{t_0}(z)\neq0
+  \qquad
+  (|z-z_0|=\varepsilon).
+\]
+Hence
+\[
+  m
+  :=
+  \min_{|z-z_0|=\varepsilon}
+  |P_{t_0}(z)|
+  >
+  0.
+\]
+
+Because each coefficient \(a_j(t)\) is continuous,
+\[
+  P_t
+  \longrightarrow
+  P_{t_0}
+\]
+uniformly on the compact circle
+\[
+  |z-z_0|=\varepsilon
+\]
+as \(t\to t_0\).  Indeed,
+\[
+  |P_t(z)-P_{t_0}(z)|
+  \leq
+  \sum_{j=0}^{N}
+  |a_j(t)-a_j(t_0)|\,|z|^j,
+\]
+and \(|z|\) is uniformly bounded on that circle.
+
+Thus, for \(t\) sufficiently close to \(t_0\),
+\[
+  |P_t(z)-P_{t_0}(z)|
+  <
+  |P_{t_0}(z)|
+\]
+on the boundary.  Rouché's theorem implies that \(P_t\) and
+\(P_{t_0}\) have the same number of zeros in \(D(z_0,\varepsilon)\),
+counting multiplicity.
+
+Since \(P_{t_0}\) has exactly one simple zero there, \(P_t\) also has
+exactly one zero there, counted with multiplicity.  Hence that zero is unique
+and simple.
+
+Now suppose that \(P_{t_0}\) vanishes to order \(k\) at \(z_0\).  Choose
+\(\varepsilon\) so that \(z_0\) is the only zero of \(P_{t_0}\) in the
+closed disc.  The same Rouché argument shows that, for all \(t\) sufficiently
+close to \(t_0\),
+\[
+  P_t
+\]
+has exactly \(k\) zeros in \(D(z_0,\varepsilon)\), counting
+multiplicities.
+
+Thus
+\[
+  \boxed{
+  \begin{gathered}
+  \text{a zero of multiplicity \(k\) may split under perturbation,} \\[2pt]
+  \text{but its total local multiplicity remains \(k\).}
+  \end{gathered}
+  }
+\]
+In particular, when \(k=1\) the nearby zero is unique; when \(k>1\), the
+multiple zero may separate into several distinct zeros whose multiplicities
+sum to \(k\).
+\end{solution}

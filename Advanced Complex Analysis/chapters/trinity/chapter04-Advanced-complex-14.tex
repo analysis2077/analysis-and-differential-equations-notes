@@ -1,0 +1,3446 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch14.jpg},
+  student = {Natsu},
+  quote = {Hilbert-space structure turns analytic evaluation into a geometric kernel.},
+  mission = {Develop Bergman spaces and kernels, their conformal transformation laws, the Bergman projection, and applications to smooth boundary regularity of conformal mappings.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter[Bergman Kernels and Conformal Mappings]{Bergman Kernels and \mbox{Conformal Mappings}}
+\label{ch:bergman-kernels-conformal-mappings}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+In thy light shall we see light.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Natsu},
+  school = {Trinity},
+  role = {Kernel Analyst},
+  focus = {Bergman spaces, orthogonal expansions, reproducing kernels, Bergman projection, conformal invariance, Condition $R$, and smooth boundary extension},
+  advice = {Hilbert theory: compact analytic toolkit; bounded evaluation yields kernels, kernels yield projections, projections regularity reveals conformal geometry.},
+  duty = {Reveal how the Hilbert-space structure of square-integrable holomorphic functions encodes the geometry of a domain and controls the boundary behavior of biholomorphic mappings.},
+  image = {assets/character/Natsu.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {BERGMAN KERNELS, PROJECTIONS, AND BOUNDARY REGULARITY},
+  objective = {Use the Hilbert space $A^2(\Omega)$ to construct the Bergman kernel and projection, establish their conformal covariance, and apply projection regularity to the smooth extension of conformal mappings.},
+  prerequisites = {Complex Hilbert spaces, orthogonal projections and the Riesz representation theorem, $L^2$ spaces, the mean-value property, conformal mappings, the Riemann mapping theorem, harmonic functions, smooth defining functions, and elementary boundary regularity},
+  route = {
+    \BACheckpoint{01}{Recall only the Hilbert-space machinery needed in this chapter, define the Bergman space $A^2(\Omega)$, and prove its completeness from local $L^2$ estimates for holomorphic functions.}
+    \BACheckpoint{02}{Record orthonormal expansions and Parseval theory in compressed form, establish separability of Bergman spaces, and compute the canonical orthonormal basis of $A^2(\mathbb D)$.}
+    \BACheckpoint{03}{Construct the Bergman kernel from bounded point evaluations, derive its reproducing and extremal properties, obtain its orthonormal-basis expansion, compute $K_{\mathbb D}$, and prove the conformal transformation law.}
+    \BACheckpoint{04}{Introduce the Bergman projection and Bell's Condition $R$, develop the boundary-jet cancellation mechanism, and prove the required projection regularity for the unit disc.}
+    \BACheckpoint{05}{Combine Hopf-type boundary estimates, conformal covariance, and Bergman projection regularity to prove smooth boundary extension of conformal mappings, then consolidate the theory through seven selected problems.}
+  },
+  output = {A function-space approach to conformal geometry in which bounded evaluation produces the Bergman kernel, kernel covariance produces projection identities, and analytic regularity of the projection yields smooth geometric control at the boundary.}
+}
+
+% ============================================================
+% Chapter 14, Section 14.1
+% The Geometry of Hilbert Space
+% Greene--Krantz, Chapter 14
+% Conway II, Chapter 18, Section 1 as a selective supplement
+% ============================================================
+
+\section{The Geometry of Hilbert Space}
+\label{sec:geometry-hilbert-space}
+
+\BALocalMission[SECTION MISSION]{
+Isolate the small amount of Hilbert-space geometry needed for Bergman theory.
+After recording orthogonal projection and the Riesz representation theorem,
+construct the Bergman space $A^2(\Omega)$ and show that square-integrable
+holomorphic functions enjoy local pointwise control strong enough to make
+evaluation continuous.
+}
+
+\subsection{The Hilbert-Space Toolkit}
+
+We shall use Hilbert-space theory only as a structural language for spaces of
+holomorphic functions.  Accordingly, we record the relevant facts in a compact
+form.
+
+Throughout this chapter the inner product on a complex Hilbert space is taken
+to be linear in the first variable and conjugate-linear in the second.
+
+\begin{definition}[Complex Hilbert Space]
+\label{def:complex-hilbert-space}
+A complex vector space $H$ equipped with a Hermitian inner product
+\[
+  \langle \cdot,\cdot\rangle:H\times H\longrightarrow\mathbb C
+\]
+is called a Hilbert space if it is complete with respect to the norm
+\[
+  \|x\|
+  =
+  \langle x,x\rangle^{1/2}.
+\]
+Thus
+\[
+  \langle x,y\rangle
+  =
+  \overline{\langle y,x\rangle},
+  \qquad
+  \langle \alpha x+\beta y,z\rangle
+  =
+  \alpha\langle x,z\rangle
+  +
+  \beta\langle y,z\rangle.
+\]
+\end{definition}
+
+The fundamental estimate is the Cauchy--Schwarz inequality
+\begin{equation}
+\label{eq:hilbert-cauchy-schwarz}
+  \boxed{
+  |\langle x,y\rangle|
+  \le
+  \|x\|\,\|y\|.
+  }
+\end{equation}
+It implies the triangle inequality and hence the metric structure associated
+with the Hilbert norm.
+
+For $M\subset H$, write
+\[
+  M^\perp
+  =
+  \{x\in H:\langle x,m\rangle=0
+  \text{ for every }m\in M\}.
+\]
+
+The two Hilbert-space results that will actually drive the chapter are the
+following.
+
+\begin{theorem}[Orthogonal Decomposition]
+\label{thm:hilbert-orthogonal-decomposition}
+Let $M$ be a closed subspace of a Hilbert space $H$.  Then every $x\in H$
+has a unique decomposition
+\[
+  x=x_M+x_\perp,
+  \qquad
+  x_M\in M,
+  \qquad
+  x_\perp\in M^\perp.
+\]
+The map
+\[
+  P_M:H\longrightarrow M,
+  \qquad
+  P_Mx=x_M,
+\]
+is the orthogonal projection onto $M$.
+\end{theorem}
+
+Equivalently,
+\[
+  H=M\oplus M^\perp.
+\]
+Moreover, $P_Mx$ is characterized by
+\[
+  \|x-P_Mx\|
+  =
+  \inf_{m\in M}\|x-m\|.
+\]
+
+\begin{theorem}[Riesz Representation Theorem]
+\label{thm:riesz-representation-hilbert}
+Let $H$ be a complex Hilbert space and let
+\[
+  \Lambda:H\longrightarrow\mathbb C
+\]
+be a bounded linear functional.  Then there exists a unique $y_\Lambda\in H$
+such that
+\begin{equation}
+\label{eq:riesz-representation}
+  \boxed{
+  \Lambda(x)
+  =
+  \langle x,y_\Lambda\rangle
+  \qquad
+  \text{for every }x\in H.
+  }
+\end{equation}
+Furthermore,
+\[
+  \|\Lambda\|_{H^*}
+  =
+  \|y_\Lambda\|.
+\]
+\end{theorem}
+
+We shall not reproduce the standard proofs here.  The first theorem converts
+closed subspaces into orthogonal projections; the second converts bounded
+linear functionals into vectors.  The Bergman kernel will arise by applying
+\cref{thm:riesz-representation-hilbert} to point evaluation.
+
+
+\subsection{The Bergman Space}
+
+Let $\Omega\subset\mathbb C$ be a domain and let
+\[
+  dA(z)=dx\,dy
+\]
+denote ordinary planar Lebesgue area measure.
+
+\begin{definition}[Bergman Space]
+\label{def:bergman-space}
+The Bergman space of $\Omega$ is
+\begin{equation}
+\label{eq:bergman-space-definition}
+  \boxed{
+  A^2(\Omega)
+  =
+  \left\{
+    f\in\mathcal O(\Omega):
+    \int_\Omega |f(z)|^2\,dA(z)<\infty
+  \right\}.
+  }
+\end{equation}
+For $f,g\in A^2(\Omega)$ we set
+\begin{equation}
+\label{eq:bergman-inner-product}
+  \langle f,g\rangle_{A^2(\Omega)}
+  =
+  \int_\Omega
+  f(z)\overline{g(z)}\,dA(z),
+\end{equation}
+with associated norm
+\[
+  \|f\|_{A^2(\Omega)}
+  =
+  \left(
+    \int_\Omega |f(z)|^2\,dA(z)
+  \right)^{1/2}.
+\]
+\end{definition}
+
+The first decisive feature of $A^2(\Omega)$ is that its integral norm controls
+pointwise values in the interior.
+
+\begin{proposition}[Local $L^2$ Estimate]
+\label{prop:bergman-local-l2-estimate}
+Let $f\in A^2(\Omega)$ and suppose
+\[
+  \overline{D(w,r)}
+  \subset\Omega.
+\]
+Then
+\begin{equation}
+\label{eq:bergman-local-pointwise-estimate}
+  \boxed{
+  |f(w)|
+  \le
+  \frac{1}{\sqrt{\pi}\,r}
+  \|f\|_{A^2(\Omega)}.
+  }
+\end{equation}
+Consequently, for every compact set $K\Subset\Omega$ there is a constant
+$C_K>0$ such that
+\begin{equation}
+\label{eq:bergman-compact-pointwise-estimate}
+  \boxed{
+  \sup_{w\in K}|f(w)|
+  \le
+  C_K\|f\|_{A^2(\Omega)}.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the area mean-value property for holomorphic functions,
+\[
+  f(w)
+  =
+  \frac{1}{\pi r^2}
+  \int_{D(w,r)}f(z)\,dA(z).
+\]
+Hence Cauchy--Schwarz gives
+\begin{align*}
+  |f(w)|
+  &\le
+  \frac{1}{\pi r^2}
+  \left(
+    \int_{D(w,r)}|f(z)|^2\,dA(z)
+  \right)^{1/2}
+  \left(
+    \int_{D(w,r)}1\,dA(z)
+  \right)^{1/2}
+  \\
+  &=
+  \frac{1}{\sqrt{\pi}\,r}
+  \left(
+    \int_{D(w,r)}|f(z)|^2\,dA(z)
+  \right)^{1/2}
+  \\
+  &\le
+  \frac{1}{\sqrt{\pi}\,r}
+  \|f\|_{A^2(\Omega)}.
+\end{align*}
+
+If $K\Subset\Omega$, choose $r>0$ so that
+\[
+  \overline{D(w,r)}\subset\Omega
+  \qquad
+  \text{for every }w\in K.
+\]
+Then the same estimate holds uniformly on $K$.
+\end{proof}
+
+\begin{corollary}[Continuity of Point Evaluation]
+\label{cor:bergman-point-evaluation-continuous}
+For every $w\in\Omega$, the evaluation map
+\[
+  E_w:A^2(\Omega)\longrightarrow\mathbb C,
+  \qquad
+  E_w(f)=f(w),
+\]
+is a bounded linear functional.
+\end{corollary}
+
+This apparently elementary estimate contains the analytic input that
+distinguishes Bergman spaces from arbitrary closed subspaces of $L^2$.
+
+\begin{theorem}[Completeness of the Bergman Space]
+\label{thm:bergman-space-complete}
+The space $A^2(\Omega)$ is a Hilbert space.
+Equivalently, $A^2(\Omega)$ is a closed subspace of $L^2(\Omega)$.
+\end{theorem}
+
+\begin{proof}
+Let $(f_n)$ be a Cauchy sequence in $A^2(\Omega)$.  Since $L^2(\Omega)$
+is complete, there exists $F\in L^2(\Omega)$ such that
+\[
+  f_n\longrightarrow F
+  \qquad
+  \text{in }L^2(\Omega).
+\]
+
+Fix a compact set $K\Subset\Omega$.  By
+\cref{eq:bergman-compact-pointwise-estimate},
+\[
+  \sup_K|f_n-f_m|
+  \le
+  C_K\|f_n-f_m\|_{L^2(\Omega)}.
+\]
+Thus $(f_n)$ is uniformly Cauchy on $K$.  Since $K$ was arbitrary, there is
+a function $f$ such that
+\[
+  f_n\longrightarrow f
+\]
+uniformly on compact subsets of $\Omega$.  The compact convergence theorem
+for holomorphic functions implies
+\[
+  f\in\mathcal O(\Omega).
+\]
+
+From the $L^2$ convergence we may choose a subsequence $(f_{n_j})$ satisfying
+\[
+  f_{n_j}(z)\longrightarrow F(z)
+\]
+for almost every $z\in\Omega$.  The same subsequence converges everywhere
+to $f$ locally uniformly, so
+\[
+  F=f
+  \qquad
+  \text{almost everywhere}.
+\]
+Hence
+\[
+  f\in A^2(\Omega)
+\]
+and
+\[
+  \|f_n-f\|_{A^2(\Omega)}
+  =
+  \|f_n-F\|_{L^2(\Omega)}
+  \longrightarrow0.
+\]
+Therefore $A^2(\Omega)$ is complete.
+\end{proof}
+
+\begin{observation}[Analyticity Upgrades the $L^2$ Norm]
+\label{obs:bergman-l2-to-local-control}
+The structural mechanism to retain is
+\[
+  \boxed{
+  L^2\text{-control}
+  +
+  \text{holomorphicity}
+  \Longrightarrow
+  \text{local uniform control}.
+  }
+\]
+In particular,
+\[
+  f\mapsto f(w)
+\]
+is continuous on $A^2(\Omega)$ even though point evaluation is not a
+continuous operation on general $L^2$ functions.  This is exactly the fact
+that makes a reproducing kernel possible.
+\end{observation}
+
+
+% ============================================================
+% Chapter 14, Section 14.2
+% Orthonormal Systems in Hilbert Space
+% ============================================================
+
+\section{Orthonormal Systems in Hilbert Space}
+\label{sec:orthonormal-systems-hilbert-space}
+
+\BALocalMission[SECTION MISSION]{
+Record the orthonormal-expansion machinery needed to represent Bergman kernels.
+Combine Bessel's inequality, the Riesz--Fischer theorem, and Parseval's identity
+into a single usable package, then construct the canonical orthonormal basis of
+the Bergman space of the unit disc.
+}
+
+\Needspace{18\baselineskip}
+\subsection{Complete Orthonormal Systems and Expansion}
+
+\begin{definition}[Complete Orthonormal System]
+\label{def:complete-orthonormal-system}
+Let $H$ be a Hilbert space.  A finite or countable family
+\[
+  (e_j)_{j\ge1}\subset H
+\]
+is an orthonormal system if
+\[
+  \langle e_j,e_k\rangle
+  =
+  \delta_{jk}.
+\]
+It is complete if
+\[
+  \langle x,e_j\rangle=0
+  \quad
+  \text{for every }j
+\]
+implies
+\[
+  x=0.
+\]
+\end{definition}
+
+For a finite orthonormal family $e_1,\ldots,e_N$, the orthogonal projection
+of $x$ onto its span is
+\[
+  P_Nx
+  =
+  \sum_{j=1}^{N}
+  \langle x,e_j\rangle e_j.
+\]
+Pythagoras gives
+\begin{equation}
+\label{eq:finite-orthonormal-projection}
+  \left\|
+    x-
+    \sum_{j=1}^{N}
+    \langle x,e_j\rangle e_j
+  \right\|^2
+  =
+  \|x\|^2
+  -
+  \sum_{j=1}^{N}
+  |\langle x,e_j\rangle|^2.
+\end{equation}
+
+The entire infinite-dimensional expansion theory needed below follows from
+this identity.
+
+\begin{theorem}[Bessel, Riesz--Fischer, and Parseval]
+\label{thm:orthonormal-expansion-toolkit}
+Let $(e_j)_{j\ge1}$ be an orthonormal system in a Hilbert space $H$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $x\in H$,
+  \begin{equation}
+  \label{eq:bessel-inequality}
+    \boxed{
+    \sum_{j=1}^{\infty}
+    |\langle x,e_j\rangle|^2
+    \le
+    \|x\|^2.
+    }
+  \end{equation}
+
+  \item If $(a_j)\in\ell^2$, then
+  \[
+    \sum_{j=1}^{\infty}a_je_j
+  \]
+  converges in $H$, and
+  \begin{equation}
+  \label{eq:riesz-fischer-norm}
+    \left\|
+      \sum_{j=1}^{\infty}a_je_j
+    \right\|^2
+    =
+    \sum_{j=1}^{\infty}|a_j|^2.
+  \end{equation}
+
+  \item If $(e_j)$ is complete, then every $x\in H$ has the norm-convergent
+  expansion
+  \begin{equation}
+  \label{eq:hilbert-orthonormal-expansion}
+    \boxed{
+    x
+    =
+    \sum_{j=1}^{\infty}
+    \langle x,e_j\rangle e_j,
+    }
+  \end{equation}
+  and Parseval's identity holds:
+  \begin{equation}
+  \label{eq:parseval-hilbert}
+    \boxed{
+    \|x\|^2
+    =
+    \sum_{j=1}^{\infty}
+    |\langle x,e_j\rangle|^2.
+    }
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:finite-orthonormal-projection} immediately gives
+\[
+  \sum_{j=1}^{N}
+  |\langle x,e_j\rangle|^2
+  \le
+  \|x\|^2,
+\]
+and letting $N\to\infty$ proves Bessel's inequality.
+
+If $(a_j)\in\ell^2$, then for $M>N$,
+\[
+  \left\|
+    \sum_{j=N+1}^{M}a_je_j
+  \right\|^2
+  =
+  \sum_{j=N+1}^{M}|a_j|^2.
+\]
+Thus the partial sums form a Cauchy sequence in $H$, and completeness gives
+their limit.  Passing to the limit yields
+\cref{eq:riesz-fischer-norm}.
+
+Finally suppose that $(e_j)$ is complete and put
+\[
+  y
+  =
+  \sum_{j=1}^{\infty}
+  \langle x,e_j\rangle e_j,
+\]
+whose convergence follows from Bessel's inequality and the preceding part.
+For each $m$,
+\[
+  \langle x-y,e_m\rangle=0.
+\]
+Completeness therefore gives $x=y$.  Taking norms and using
+\cref{eq:riesz-fischer-norm} proves Parseval's identity.
+\end{proof}
+
+
+\subsection{Orthonormal Bases for Bergman Spaces}
+
+Because we shall ultimately express the Bergman kernel as a series, it is
+important that $A^2(\Omega)$ admit a countable complete orthonormal system.
+
+\begin{proposition}[Countable Orthonormal Basis of $A^2(\Omega)$]
+\label{prop:bergman-countable-orthonormal-basis}
+Let $\Omega\subset\mathbb C$ be a domain.  Then $A^2(\Omega)$ has a
+countable complete orthonormal system.
+\end{proposition}
+
+\begin{proof}
+The Hilbert space $L^2(\Omega)$ is separable.  By
+\cref{thm:bergman-space-complete}, $A^2(\Omega)$ is a closed subspace of
+$L^2(\Omega)$ and hence is separable.
+
+Choose a countable dense subset of $A^2(\Omega)$ and apply the
+Gram--Schmidt procedure after discarding vectors already lying in the span
+of their predecessors.  The resulting orthonormal system has dense closed
+linear span and is therefore complete.
+\end{proof}
+
+The basic model can be computed explicitly.
+
+\begin{example}[The Canonical Basis of $A^2(\mathbb D)$]
+\label{ex:bergman-disk-orthonormal-basis}
+Let
+\[
+  \mathbb D
+  =
+  \{z\in\mathbb C:|z|<1\}.
+\]
+For $m,n\ge0$,
+\begin{align*}
+  \langle z^n,z^m\rangle_{A^2(\mathbb D)}
+  &=
+  \int_0^1
+  \int_0^{2\pi}
+  r^{n+m}e^{i(n-m)\theta}
+  r\,d\theta\,dr.
+\end{align*}
+Hence
+\[
+  \langle z^n,z^m\rangle=0
+  \qquad
+  (n\neq m),
+\]
+while
+\[
+  \|z^n\|_{A^2(\mathbb D)}^2
+  =
+  2\pi
+  \int_0^1r^{2n+1}\,dr
+  =
+  \frac{\pi}{n+1}.
+\]
+Therefore
+\begin{equation}
+\label{eq:disk-bergman-basis}
+  \boxed{
+  e_n(z)
+  =
+  \sqrt{\frac{n+1}{\pi}}\,z^n,
+  \qquad
+  n=0,1,2,\ldots,
+  }
+\end{equation}
+is an orthonormal system in $A^2(\mathbb D)$.
+
+It remains to check completeness.  Suppose
+\[
+  f\in A^2(\mathbb D),
+  \qquad
+  \langle f,z^n\rangle=0
+  \quad
+  \text{for every }n\ge0.
+\]
+Write
+\[
+  f(z)
+  =
+  \sum_{k=0}^{\infty}a_kz^k.
+\]
+For $0<R<1$, compact convergence of the power series permits termwise
+integration and gives
+\begin{align*}
+  \int_{|z|<R}
+  f(z)\overline{z}^{\,n}\,dA(z)
+  &=
+  \int_0^R
+  \int_0^{2\pi}
+  \left(
+    \sum_{k=0}^{\infty}
+    a_kr^ke^{ik\theta}
+  \right)
+  r^ne^{-in\theta}
+  r\,d\theta\,dr
+  \\
+  &=
+  2\pi a_n
+  \int_0^Rr^{2n+1}\,dr
+  \\
+  &=
+  \frac{\pi a_n}{n+1}R^{2n+2}.
+\end{align*}
+Letting $R\uparrow1$ gives
+\[
+  \langle f,z^n\rangle
+  =
+  \frac{\pi a_n}{n+1}.
+\]
+Thus $a_n=0$ for every $n$, and hence $f\equiv0$.
+
+Consequently the family in \cref{eq:disk-bergman-basis} is a complete
+orthonormal system for $A^2(\mathbb D)$.
+\end{example}
+
+The unit-disc calculation will become the model computation of the Bergman
+kernel in the next section.
+
+
+% ============================================================
+% Chapter 14, Section 14.3
+% The Bergman Kernel
+% ============================================================
+
+\section{The Bergman Kernel}
+\label{sec:bergman-kernel}
+
+\BALocalMission[SECTION MISSION]{
+Turn bounded point evaluation on $A^2(\Omega)$ into a canonical reproducing
+kernel.  Establish its symmetry, uniqueness, extremal characterization, and
+orthonormal-basis expansion; compute the kernel of the unit disc; then prove
+its conformal transformation law and obtain the Bergman projection and Bell's
+projection formula.
+}
+
+Throughout this section $\Omega\subset\mathbb C$ will be a bounded domain
+unless otherwise indicated.
+
+
+\subsection{Construction and Reproducing Properties}
+
+Fix $z\in\Omega$.  By
+\cref{cor:bergman-point-evaluation-continuous}, the functional
+\[
+  E_z(f)=f(z)
+\]
+is bounded on $A^2(\Omega)$.  The Riesz representation theorem therefore
+provides a unique element
+\[
+  k_z\in A^2(\Omega)
+\]
+such that
+\begin{equation}
+\label{eq:bergman-riesz-representative}
+  f(z)
+  =
+  \langle f,k_z\rangle
+  =
+  \int_\Omega
+  f(w)\overline{k_z(w)}\,dA(w)
+\end{equation}
+for every $f\in A^2(\Omega)$.
+
+\begin{definition}[Bergman Kernel]
+\label{def:bergman-kernel}
+The Bergman kernel of $\Omega$ is the function
+\[
+  K_\Omega:\Omega\times\Omega\longrightarrow\mathbb C
+\]
+defined by
+\begin{equation}
+\label{eq:bergman-kernel-definition}
+  \boxed{
+  K_\Omega(z,w)
+  =
+  \overline{k_z(w)}.
+  }
+\end{equation}
+Thus
+\begin{equation}
+\label{eq:bergman-reproducing-property}
+  \boxed{
+  f(z)
+  =
+  \int_\Omega
+  f(w)K_\Omega(z,w)\,dA(w),
+  \qquad
+  f\in A^2(\Omega).
+  }
+\end{equation}
+\end{definition}
+
+The definition initially makes the second variable transparent.  The first
+variable becomes holomorphic through Hermitian symmetry.
+
+\begin{proposition}[Basic Properties of the Bergman Kernel]
+\label{prop:bergman-kernel-basic-properties}
+For $z,w\in\Omega$ one has
+\begin{equation}
+\label{eq:bergman-kernel-hermitian-symmetry}
+  \boxed{
+  K_\Omega(z,w)
+  =
+  \overline{K_\Omega(w,z)}.
+  }
+\end{equation}
+Consequently,
+\[
+  K_\Omega(\,\cdot\,,w)\in A^2(\Omega)
+\]
+for every fixed $w\in\Omega$, while
+\[
+  K_\Omega(z,\,\cdot\,)
+\]
+is anti-holomorphic in its second variable.
+
+Moreover, the reproducing property uniquely determines $K_\Omega$.
+\end{proposition}
+
+\begin{proof}
+Using \cref{eq:bergman-riesz-representative} first with $f=k_w$ and then
+with $f=k_z$ gives
+\[
+  k_w(z)
+  =
+  \langle k_w,k_z\rangle,
+  \qquad
+  k_z(w)
+  =
+  \langle k_z,k_w\rangle.
+\]
+Therefore
+\[
+  \overline{k_z(w)}
+  =
+  \overline{\langle k_z,k_w\rangle}
+  =
+  \langle k_w,k_z\rangle
+  =
+  k_w(z).
+\]
+Thus
+\[
+  K_\Omega(z,w)
+  =
+  \overline{k_z(w)}
+  =
+  k_w(z)
+  =
+  \overline{K_\Omega(w,z)}.
+\]
+Since $k_w\in A^2(\Omega)$, the first-variable holomorphicity follows.
+
+For uniqueness, suppose $\widetilde K$ has the same reproducing property and
+that
+\[
+  \widetilde K(\,\cdot\,,z)\in A^2(\Omega)
+\]
+in the corresponding Hermitian sense.  Then, for every $f\in A^2(\Omega)$,
+\[
+  \int_\Omega
+  f(w)
+  \bigl[
+    K_\Omega(z,w)-\widetilde K(z,w)
+  \bigr]
+  \,dA(w)
+  =
+  0.
+\]
+The function
+\[
+  w\longmapsto
+  \overline{
+    K_\Omega(z,w)-\widetilde K(z,w)
+  }
+\]
+belongs to $A^2(\Omega)$.  Choosing it as $f$ shows that its norm is zero,
+hence
+\[
+  K_\Omega(z,w)
+  =
+  \widetilde K(z,w).
+\]
+\end{proof}
+
+Point evaluation has an equivalent extremal formulation.
+
+\begin{proposition}[Extremal Characterization]
+\label{prop:bergman-kernel-extremal}
+For every $z\in\Omega$,
+\begin{equation}
+\label{eq:bergman-kernel-diagonal-extremal}
+  \boxed{
+  K_\Omega(z,z)
+  =
+  \|E_z\|^2
+  =
+  \sup_{\substack{f\in A^2(\Omega)\\ \|f\|_{A^2}\le1}}
+  |f(z)|^2.
+  }
+\end{equation}
+In particular,
+\[
+  K_\Omega(z,z)>0.
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  K_\Omega(z,z)
+  =
+  k_z(z),
+\]
+the reproducing property gives
+\[
+  K_\Omega(z,z)
+  =
+  \langle k_z,k_z\rangle
+  =
+  \|k_z\|^2.
+\]
+By the norm statement in the Riesz representation theorem,
+\[
+  \|k_z\|
+  =
+  \|E_z\|.
+\]
+This proves \cref{eq:bergman-kernel-diagonal-extremal}.
+
+Because $\Omega$ is bounded, the constant function $1$ belongs to
+$A^2(\Omega)$ and does not vanish at $z$.  Thus $E_z\neq0$, so
+\[
+  K_\Omega(z,z)>0.
+\]
+\end{proof}
+
+\begin{observation}[Kernel as the Geometry of Evaluation]
+\label{obs:bergman-kernel-evaluation-geometry}
+The diagonal value
+\[
+  K_\Omega(z,z)
+\]
+is not merely a value of a two-variable function.  It is exactly the squared
+operator norm of point evaluation:
+\[
+  \boxed{
+  K_\Omega(z,z)
+  =
+  \sup_{\|f\|_{A^2}\le1}|f(z)|^2.
+  }
+\]
+Thus the Bergman kernel records how expensive, in $L^2$ norm, it is for a
+holomorphic function to attain a prescribed size at a given point.
+\end{observation}
+
+
+\subsection{Orthonormal Expansion and the Unit Disc}
+
+Let
+\[
+  (\phi_j)_{j\ge1}
+\]
+be a complete orthonormal system for $A^2(\Omega)$.
+
+For fixed $z\in\Omega$, the Riesz representative $k_z$ has the expansion
+\[
+  k_z
+  =
+  \sum_{j=1}^{\infty}
+  \langle k_z,\phi_j\rangle\phi_j.
+\]
+Since
+\[
+  \phi_j(z)
+  =
+  \langle\phi_j,k_z\rangle,
+\]
+we have
+\[
+  \langle k_z,\phi_j\rangle
+  =
+  \overline{\phi_j(z)},
+\]
+and therefore
+\begin{equation}
+\label{eq:bergman-riesz-vector-basis-expansion}
+  k_z
+  =
+  \sum_{j=1}^{\infty}
+  \overline{\phi_j(z)}\,\phi_j
+\end{equation}
+in $A^2(\Omega)$.
+
+Parseval immediately yields the diagonal formula.
+
+\begin{proposition}[Orthonormal Extremal Formula]
+\label{prop:bergman-orthonormal-extremal}
+Let $(\phi_j)$ be a complete orthonormal system for $A^2(\Omega)$.  Then
+\begin{equation}
+\label{eq:bergman-diagonal-basis-sum}
+  \boxed{
+  \sum_{j=1}^{\infty}|\phi_j(z)|^2
+  =
+  K_\Omega(z,z)
+  =
+  \sup_{\|f\|_{A^2}\le1}|f(z)|^2.
+  }
+\end{equation}
+The series on the left converges uniformly on compact subsets of $\Omega$.
+\end{proposition}
+
+\begin{proof}
+Applying Parseval to \cref{eq:bergman-riesz-vector-basis-expansion},
+\[
+  \|k_z\|^2
+  =
+  \sum_{j=1}^{\infty}
+  |\phi_j(z)|^2.
+\]
+The remaining equalities follow from
+\cref{prop:bergman-kernel-extremal}.
+
+We indicate the compact-uniform assertion, which will also be used below.
+Let $L\Subset\Omega$.  Cauchy's estimate, together with
+\cref{prop:bergman-local-l2-estimate}, shows that
+\[
+  \|E_z-E_w\|_{(A^2)^*}
+  \longrightarrow0
+  \qquad
+  \text{as }w\to z,
+\]
+locally uniformly in $z$.  Hence
+\[
+  z\longmapsto k_z
+\]
+is norm-continuous, and
+\[
+  \{k_z:z\in L\}
+\]
+is compact in $A^2(\Omega)$.
+
+Let $P_N$ denote orthogonal projection onto
+\[
+  \operatorname{span}\{\phi_1,\ldots,\phi_N\}.
+\]
+Since $P_N\to I$ strongly and $\|I-P_N\|\le1$, this convergence is uniform
+on compact subsets of $A^2(\Omega)$.  Consequently,
+\[
+  \sup_{z\in L}
+  \sum_{j>N}|\phi_j(z)|^2
+  =
+  \sup_{z\in L}
+  \|(I-P_N)k_z\|^2
+  \longrightarrow0.
+\]
+This is precisely the desired local uniform convergence.
+\end{proof}
+
+We now obtain the principal representation formula.
+
+\begin{theorem}[Orthonormal-Basis Expansion of the Bergman Kernel]
+\label{thm:bergman-kernel-basis-expansion}
+Let $(\phi_j)_{j\ge1}$ be any complete orthonormal system for
+$A^2(\Omega)$.  Then
+\begin{equation}
+\label{eq:bergman-kernel-basis-series}
+  \boxed{
+  K_\Omega(z,w)
+  =
+  \sum_{j=1}^{\infty}
+  \phi_j(z)\overline{\phi_j(w)}.
+  }
+\end{equation}
+The series converges absolutely and uniformly on compact subsets of
+\[
+  \Omega\times\Omega.
+\]
+In particular, the expression is independent of the chosen orthonormal basis.
+\end{theorem}
+
+\begin{proof}
+From \cref{eq:bergman-riesz-vector-basis-expansion},
+\[
+  k_z(w)
+  =
+  \sum_{j=1}^{\infty}
+  \overline{\phi_j(z)}\,\phi_j(w).
+\]
+Taking complex conjugates gives
+\[
+  K_\Omega(z,w)
+  =
+  \sum_{j=1}^{\infty}
+  \phi_j(z)\overline{\phi_j(w)}.
+\]
+
+For pointwise absolute convergence, Cauchy--Schwarz gives
+\begin{align*}
+  \sum_{j=1}^{\infty}
+  |\phi_j(z)\phi_j(w)|
+  &\le
+  \left(
+    \sum_{j=1}^{\infty}|\phi_j(z)|^2
+  \right)^{1/2}
+  \left(
+    \sum_{j=1}^{\infty}|\phi_j(w)|^2
+  \right)^{1/2}
+  \\
+  &=
+  K_\Omega(z,z)^{1/2}
+  K_\Omega(w,w)^{1/2}.
+\end{align*}
+
+If $L\Subset\Omega$, then for the tail
+\[
+  R_N(z,w)
+  =
+  \sum_{j>N}
+  \phi_j(z)\overline{\phi_j(w)}
+\]
+we similarly have
+\[
+  |R_N(z,w)|
+  \le
+  \left(
+    \sum_{j>N}|\phi_j(z)|^2
+  \right)^{1/2}
+  \left(
+    \sum_{j>N}|\phi_j(w)|^2
+  \right)^{1/2}.
+\]
+By \cref{prop:bergman-orthonormal-extremal}, the right-hand side tends to
+zero uniformly for $(z,w)\in L\times L$.  This proves local uniform
+convergence.
+
+Finally, any two such sums possess the reproducing property, so uniqueness of
+the Bergman kernel shows that the result is independent of the chosen basis.
+\end{proof}
+
+The unit disc now requires only one summation.
+
+\begin{example}[The Bergman Kernel of the Unit Disc]
+\label{ex:bergman-kernel-unit-disc}
+By \cref{eq:disk-bergman-basis},
+\[
+  \phi_n(z)
+  =
+  \sqrt{\frac{n+1}{\pi}}\,z^n,
+  \qquad
+  n\ge0,
+\]
+is a complete orthonormal system for $A^2(\mathbb D)$.  Hence
+\begin{align*}
+  K_{\mathbb D}(z,w)
+  &=
+  \frac{1}{\pi}
+  \sum_{n=0}^{\infty}
+  (n+1)
+  (z\overline w)^n.
+\end{align*}
+Since
+\[
+  \sum_{n=0}^{\infty}(n+1)\zeta^n
+  =
+  \frac{1}{(1-\zeta)^2},
+  \qquad
+  |\zeta|<1,
+\]
+we obtain
+\begin{equation}
+\label{eq:bergman-kernel-disc}
+  \boxed{
+  K_{\mathbb D}(z,w)
+  =
+  \frac{1}
+  {\pi(1-z\overline w)^2}.
+  }
+\end{equation}
+In particular,
+\begin{equation}
+\label{eq:bergman-kernel-disc-diagonal}
+  K_{\mathbb D}(z,z)
+  =
+  \frac{1}
+  {\pi(1-|z|^2)^2}.
+\end{equation}
+\end{example}
+
+
+\subsection{Conformal Covariance and the Bergman Projection}
+
+The Bergman kernel is intrinsic to the conformal geometry of the domain.
+Its transformation law is the central result of this section.
+
+\begin{theorem}[Transformation Law for the Bergman Kernel]
+\label{thm:bergman-kernel-transformation}
+Let
+\[
+  \Phi:\Omega_1\longrightarrow\Omega_2
+\]
+be a conformal mapping of domains.  Then
+\begin{equation}
+\label{eq:bergman-kernel-transformation}
+  \boxed{
+  K_{\Omega_1}(z,w)
+  =
+  \Phi'(z)\,
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\Phi(w)
+  \bigr)
+  \overline{\Phi'(w)}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+  \widetilde K(z,w)
+  =
+  \Phi'(z)\,
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\Phi(w)
+  \bigr)
+  \overline{\Phi'(w)}.
+\]
+For fixed $z$, this has the required anti-holomorphic dependence on $w$;
+for fixed $w$ it is holomorphic in $z$.
+
+Let $f\in A^2(\Omega_1)$ and define
+\[
+  g(\eta)
+  =
+  f\bigl(\Phi^{-1}(\eta)\bigr)
+  (\Phi^{-1})'(\eta),
+  \qquad
+  \eta\in\Omega_2.
+\]
+The change-of-variables formula
+\[
+  dA(\Phi(w))
+  =
+  |\Phi'(w)|^2\,dA(w)
+\]
+gives
+\begin{align*}
+  \int_{\Omega_2}|g(\eta)|^2\,dA(\eta)
+  &=
+  \int_{\Omega_1}
+  |f(w)|^2
+  \left|
+    (\Phi^{-1})'(\Phi(w))
+  \right|^2
+  |\Phi'(w)|^2
+  \,dA(w)
+  \\
+  &=
+  \int_{\Omega_1}|f(w)|^2\,dA(w).
+\end{align*}
+Thus
+\[
+  g\in A^2(\Omega_2).
+\]
+
+Now
+\begin{align*}
+  \int_{\Omega_1}
+  f(w)\widetilde K(z,w)\,dA(w)
+  &=
+  \Phi'(z)
+  \int_{\Omega_1}
+  f(w)
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\Phi(w)
+  \bigr)
+  \overline{\Phi'(w)}
+  \,dA(w).
+\end{align*}
+Put
+\[
+  \eta=\Phi(w).
+\]
+Since
+\[
+  \overline{\Phi'(w)}\,dA(w)
+  =
+  \frac{1}{\Phi'(w)}\,dA(\eta)
+  =
+  (\Phi^{-1})'(\eta)\,dA(\eta),
+\]
+the last expression becomes
+\begin{align*}
+  \Phi'(z)
+  \int_{\Omega_2}
+  g(\eta)
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\eta
+  \bigr)
+  \,dA(\eta)
+  &=
+  \Phi'(z)g(\Phi(z))
+  \\
+  &=
+  \Phi'(z)
+  f(z)
+  (\Phi^{-1})'(\Phi(z))
+  \\
+  &=
+  f(z).
+\end{align*}
+Thus $\widetilde K$ reproduces every function in $A^2(\Omega_1)$.
+Uniqueness of the Bergman kernel now gives
+\[
+  \widetilde K
+  =
+  K_{\Omega_1},
+\]
+which is \cref{eq:bergman-kernel-transformation}.
+\end{proof}
+
+Taking $z=w$ yields the useful diagonal identity
+\begin{equation}
+\label{eq:bergman-diagonal-transformation}
+  \boxed{
+  K_{\Omega_1}(z,z)
+  =
+  |\Phi'(z)|^2
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\Phi(z)
+  \bigr).
+  }
+\end{equation}
+
+We next reinterpret the kernel as the integral kernel of an orthogonal
+projection.
+
+\begin{definition}[Bergman Projection]
+\label{def:bergman-projection}
+Since
+\[
+  A^2(\Omega)
+  \subset L^2(\Omega)
+\]
+is a closed subspace, the orthogonal projection
+\[
+  P_\Omega:
+  L^2(\Omega)
+  \longrightarrow
+  A^2(\Omega)
+\]
+is called the Bergman projection.
+\end{definition}
+
+\begin{proposition}[Integral Formula for the Bergman Projection]
+\label{prop:bergman-projection-integral}
+For $f\in L^2(\Omega)$,
+\begin{equation}
+\label{eq:bergman-projection-integral}
+  \boxed{
+  P_\Omega f(z)
+  =
+  \int_\Omega
+  f(w)K_\Omega(z,w)\,dA(w).
+  }
+\end{equation}
+In particular,
+\[
+  P_\Omega f=f
+  \qquad
+  \text{for }f\in A^2(\Omega),
+\]
+and
+\[
+  P_\Omega f=0
+  \qquad
+  \text{for }f\perp A^2(\Omega).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $k_z\in A^2(\Omega)$ and
+\[
+  f-P_\Omega f
+  \perp
+  A^2(\Omega),
+\]
+we have
+\[
+  \langle f,k_z\rangle
+  =
+  \langle P_\Omega f,k_z\rangle.
+\]
+The reproducing property applied to $P_\Omega f$ therefore gives
+\begin{align*}
+  P_\Omega f(z)
+  &=
+  \langle P_\Omega f,k_z\rangle
+  \\
+  &=
+  \langle f,k_z\rangle
+  \\
+  &=
+  \int_\Omega
+  f(w)K_\Omega(z,w)\,dA(w).
+\end{align*}
+\end{proof}
+
+The kernel transformation law may now be written directly at the level of
+orthogonal projections.
+
+\begin{proposition}[Bell's Projection Formula]
+\label{prop:bell-projection-formula}
+Let
+\[
+  \Phi:\Omega_1\longrightarrow\Omega_2
+\]
+be conformal.  For $f\in L^2(\Omega_1)$,
+\begin{equation}
+\label{eq:bell-projection-formula}
+  \boxed{
+  P_{\Omega_2}
+  \left[
+    (\Phi^{-1})'
+    \bigl(f\circ\Phi^{-1}\bigr)
+  \right]
+  =
+  (\Phi^{-1})'
+  \left[
+    (P_{\Omega_1}f)\circ\Phi^{-1}
+  \right].
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $\zeta\in\Omega_2$ and put
+\[
+  z=\Phi^{-1}(\zeta).
+\]
+By \cref{prop:bergman-projection-integral},
+\begin{align*}
+  &
+  P_{\Omega_2}
+  \left[
+    (\Phi^{-1})'
+    (f\circ\Phi^{-1})
+  \right](\zeta)
+  \\
+  &\qquad=
+  \int_{\Omega_2}
+  (\Phi^{-1})'(\eta)
+  f(\Phi^{-1}(\eta))
+  K_{\Omega_2}(\zeta,\eta)
+  \,dA(\eta).
+\end{align*}
+Set
+\[
+  \eta=\Phi(w).
+\]
+Then
+\[
+  dA(\eta)
+  =
+  |\Phi'(w)|^2\,dA(w),
+  \qquad
+  (\Phi^{-1})'(\Phi(w))
+  =
+  \frac{1}{\Phi'(w)}.
+\]
+Hence
+\begin{align*}
+  &
+  P_{\Omega_2}
+  \left[
+    (\Phi^{-1})'
+    (f\circ\Phi^{-1})
+  \right](\zeta)
+  \\
+  &\qquad=
+  \int_{\Omega_1}
+  f(w)\,
+  \overline{\Phi'(w)}
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\Phi(w)
+  \bigr)
+  \,dA(w).
+\end{align*}
+By the transformation law,
+\[
+  \overline{\Phi'(w)}
+  K_{\Omega_2}
+  \bigl(
+    \Phi(z),\Phi(w)
+  \bigr)
+  =
+  \frac{
+    K_{\Omega_1}(z,w)
+  }{\Phi'(z)}.
+\]
+Therefore
+\begin{align*}
+  &
+  P_{\Omega_2}
+  \left[
+    (\Phi^{-1})'
+    (f\circ\Phi^{-1})
+  \right](\zeta)
+  \\
+  &\qquad=
+  \frac{1}{\Phi'(z)}
+  \int_{\Omega_1}
+  f(w)K_{\Omega_1}(z,w)\,dA(w)
+  \\
+  &\qquad=
+  \frac{1}{\Phi'(z)}
+  P_{\Omega_1}f(z).
+\end{align*}
+Since
+\[
+  \frac{1}{\Phi'(z)}
+  =
+  (\Phi^{-1})'(\zeta),
+\]
+we obtain
+\[
+  P_{\Omega_2}
+  \left[
+    (\Phi^{-1})'
+    (f\circ\Phi^{-1})
+  \right](\zeta)
+  =
+  (\Phi^{-1})'(\zeta)
+  (P_{\Omega_1}f)(\Phi^{-1}(\zeta)),
+\]
+which is exactly
+\cref{eq:bell-projection-formula}.
+\end{proof}
+
+% ============================================================
+% Chapter 14, Section 14.4
+% Bergman Projection and Boundary Regularity
+%
+% Greene--Krantz:
+%   Section 14.4 Bell's Condition R
+%   Section 14.5 Smoothness to the Boundary of Conformal Mappings
+% ============================================================
+
+\section{Bergman Projection and Boundary Regularity}
+\label{sec:bergman-projection-boundary-regularity}
+
+\BALocalMission[SECTION MISSION]{
+Use regularity of the Bergman projection to control the boundary behavior of
+conformal mappings.  Develop Bell's Condition $R$ and the boundary-jet
+cancellation lemma, establish Condition $R$ for the unit disc, and combine
+these tools with Hopf-type boundary estimates and conformal covariance to
+prove smooth extension of conformal mappings between smoothly bounded
+planar domains.
+}
+
+
+% ------------------------------------------------------------
+% 14.4.1
+% ------------------------------------------------------------
+
+\subsection{Bell's Condition \(R\) and Boundary Jets}
+
+We first formulate the regularity property of the Bergman projection that
+will be transferred through conformal mappings.
+
+For an integer \(k\ge0\), let \(C_b^k(\Omega)\) denote the space of
+functions whose real partial derivatives of total order at most \(k\) exist,
+are continuous on \(\Omega\), and are bounded.  We write
+\[
+  \|u\|_{C_b^k(\Omega)}
+  =
+  \max_{|\alpha|\le k}
+  \sup_{z\in\Omega}
+  |D^\alpha u(z)|.
+\]
+We distinguish this from \(C^k(\overline\Omega)\), where all derivatives
+through order \(k\) are required to extend continuously to the boundary.
+
+\begin{definition}[Bell's Condition \(R\)]
+\label{def:bell-condition-r}
+A bounded domain \(\Omega\subset\mathbb C\) satisfies
+\emph{Bell's Condition \(R\)} if, for every \(k\ge0\), there is an
+integer \(\ell\ge0\) such that
+\[
+  u\in C_b^\ell(\Omega)
+  \quad\Longrightarrow\quad
+  P_\Omega u\in C_b^k(\Omega),
+\]
+where
+\[
+  P_\Omega:L^2(\Omega)\longrightarrow A^2(\Omega)
+\]
+is the Bergman projection.
+\end{definition}
+
+Thus Condition \(R\) asserts that sufficiently much regularity of the input
+survives orthogonal projection onto the holomorphic subspace.
+
+We shall work with smoothly bounded domains in defining-function form.
+
+\begin{definition}[Smooth Defining Function]
+\label{def:smooth-defining-function}
+A bounded domain \(\Omega\subset\mathbb C\) has \(C^\infty\) boundary if
+there exists
+\[
+  \rho\in C^\infty(\mathbb C;\mathbb R)
+\]
+such that
+\[
+  \Omega
+  =
+  \{z\in\mathbb C:\rho(z)<0\},
+\]
+and
+\[
+  \nabla\rho(z)\neq0,
+  \qquad
+  z\in\partial\Omega.
+\]
+Such a function \(\rho\) is called a defining function for \(\Omega\).
+\end{definition}
+
+For instance,
+\[
+  \rho(z)=|z|^2-1
+\]
+is a defining function for the unit disc.
+
+We also need a precise language for boundary jets.
+
+\begin{definition}[Agreement of Boundary Jets]
+\label{def:boundary-jet-agreement}
+Let \(m\ge1\) and let
+\[
+  f,g\in C^m(\overline\Omega).
+\]
+We say that \(f\) and \(g\) \emph{agree through order \(m-1\)} on
+\(\partial\Omega\) if
+\[
+  D^\alpha(f-g)
+  =
+  0
+  \qquad
+  \text{on }\partial\Omega
+\]
+for every multi-index \(\alpha\) with
+\[
+  |\alpha|<m.
+\]
+Equivalently, \(f-g\) is said to vanish to order \(m\) on
+\(\partial\Omega\).
+\end{definition}
+
+We shall repeatedly use a standard cutoff construction.
+
+\begin{lemma}[Boundary Cutoff]
+\label{lem:bergman-boundary-cutoff}
+Let \(\Omega=\{\rho<0\}\) be smoothly bounded and let \(U\) be a
+neighborhood of \(\partial\Omega\).  Then there exists
+\[
+  \chi\in C^\infty(\overline\Omega)
+\]
+such that
+\[
+  0\le\chi\le1,
+  \qquad
+  \chi=1
+  \quad\text{near }\partial\Omega,
+\]
+and
+\[
+  \operatorname{supp}\chi
+  \subset U\cap\overline\Omega.
+\]
+\end{lemma}
+
+The point of the defining function is that multiplication by \(\rho\)
+produces a boundary zero which removes the boundary term in integration by
+parts.
+
+\begin{lemma}[Annihilation by Integration by Parts]
+\label{lem:bergman-annihilation}
+Let
+\[
+  \Omega=\{\rho<0\}
+\]
+be a bounded smoothly bounded domain.  Suppose
+\[
+  q\in C^1(\overline\Omega)
+  \qquad\text{and}\qquad
+  w=\rho q.
+\]
+Then
+\begin{equation}
+\label{eq:bergman-derivative-annihilation}
+  \boxed{
+  P_\Omega
+  \left(
+    \frac{\partial w}{\partial z}
+  \right)
+  =
+  0.
+  }
+\end{equation}
+Equivalently,
+\[
+  \frac{\partial w}{\partial z}
+  \perp A^2(\Omega).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(h\in A^2(\Omega)\).  Since \(h\) need not be defined on
+\(\partial\Omega\), introduce the interior approximating domains
+\[
+  \Omega_\varepsilon
+  =
+  \{z\in\Omega:\rho(z)<-\varepsilon\}
+\]
+for sufficiently small \(\varepsilon>0\), and set
+\[
+  w_\varepsilon
+  =
+  (\rho+\varepsilon)q.
+\]
+Then
+\[
+  w_\varepsilon=0
+  \qquad
+  \text{on }\partial\Omega_\varepsilon.
+\]
+
+Green's formula gives
+\[
+  \int_{\Omega_\varepsilon}
+  \frac{\partial w_\varepsilon}{\partial z}
+  \overline{h}\,dA
+  =
+  -
+  \int_{\Omega_\varepsilon}
+  w_\varepsilon
+  \frac{\partial\overline h}{\partial z}
+  \,dA.
+\]
+There is no boundary term because \(w_\varepsilon\) vanishes on
+\(\partial\Omega_\varepsilon\).  Since \(h\) is holomorphic,
+\[
+  \frac{\partial\overline h}{\partial z}=0,
+\]
+and therefore
+\[
+  \int_{\Omega_\varepsilon}
+  \frac{\partial w_\varepsilon}{\partial z}
+  \overline h\,dA
+  =
+  0.
+\]
+
+As \(\varepsilon\downarrow0\),
+\[
+  \frac{\partial w_\varepsilon}{\partial z}
+  \longrightarrow
+  \frac{\partial w}{\partial z}
+\]
+uniformly on \(\overline\Omega\), while
+\[
+  \chi_{\Omega_\varepsilon}
+  \longrightarrow1
+\]
+almost everywhere.  Cauchy--Schwarz and the \(L^2\)-integrability of \(h\)
+permit passage to the limit.  Hence
+\[
+  \int_\Omega
+  \frac{\partial w}{\partial z}
+  \overline h\,dA
+  =
+  0.
+\]
+Since \(h\in A^2(\Omega)\) was arbitrary,
+\cref{eq:bergman-derivative-annihilation} follows.
+\end{proof}
+
+We now come to the central device introduced by Bell.
+
+\begin{proposition}[Bell's Lemma]
+\label{prop:bells-lemma}
+Let
+\[
+  \Omega=\{\rho<0\}
+\]
+be a bounded domain with \(C^\infty\) boundary, let
+\[
+  u\in C^\infty(\overline\Omega),
+\]
+and let \(m\ge1\).  Then there exists
+\[
+  g\in C^m(\overline\Omega)
+\]
+such that
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \(g\) agrees with \(u\) through order \(m-1\) on
+  \(\partial\Omega\);
+  \item
+  \[
+    P_\Omega g=0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose a cutoff \(\chi\) as in
+\cref{lem:bergman-boundary-cutoff}, supported where
+\[
+  \rho_z
+  =
+  \frac{\partial\rho}{\partial z}
+\]
+does not vanish.
+
+We construct functions
+\[
+  w_r\in C^{r+1}(\overline\Omega),
+  \qquad
+  v_r
+  =
+  \frac{\partial w_r}{\partial z},
+\]
+so that \(v_r\) agrees with \(u\) through order \(r-1\) on the boundary
+and
+\[
+  P_\Omega v_r=0.
+\]
+
+For \(r=1\), set
+\[
+  w_1
+  =
+  \frac{\chi u\rho}{\rho_z},
+  \qquad
+  v_1
+  =
+  \frac{\partial w_1}{\partial z}.
+\]
+Near \(\partial\Omega\), where \(\chi=1\),
+\[
+  v_1
+  =
+  u
+  +
+  \rho\,
+  \frac{\partial}{\partial z}
+  \left(
+    \frac{u}{\rho_z}
+  \right).
+\]
+Thus
+\[
+  v_1-u
+  =
+  \rho\,\eta_1
+\]
+near the boundary, for a continuous function \(\eta_1\), so
+\[
+  v_1=u
+  \qquad
+  \text{on }\partial\Omega.
+\]
+Since \(w_1\) is divisible by \(\rho\),
+\cref{lem:bergman-annihilation} gives
+\[
+  P_\Omega v_1=0.
+\]
+
+Suppose now that \(v_{r-1}=\partial_z w_{r-1}\) has been constructed and
+agrees with \(u\) through order \(r-2\).  Choose a smooth real vector field
+\(N\), supported in the boundary collar, such that
+\[
+  N\rho=1
+  \qquad
+  \text{on }\partial\Omega.
+\]
+Thus \(N\) is transverse to the boundary.  Define
+\[
+  \theta_r
+  =
+  \frac{
+    \chi\,N^{r-1}(u-v_{r-1})
+  }{
+    r!\,\rho_z
+  }
+\]
+near the boundary, extended smoothly to \(\overline\Omega\), and put
+\begin{equation}
+\label{eq:bell-inductive-wr}
+  w_r
+  =
+  w_{r-1}
+  +
+  \theta_r\rho^r.
+\end{equation}
+Set
+\[
+  v_r
+  =
+  \frac{\partial w_r}{\partial z}.
+\]
+
+On \(\partial\Omega\), all terms containing an explicit factor of \(\rho\)
+vanish, while
+\[
+  N^{r-1}
+  \frac{\partial}{\partial z}
+  \bigl(
+    \theta_r\rho^r
+  \bigr)
+  =
+  r!\,\theta_r\rho_z.
+\]
+Hence
+\[
+  N^{r-1}(u-v_r)=0
+  \qquad
+  \text{on }\partial\Omega.
+\]
+The lower-order jets already vanish by induction.  Tangential derivatives of
+these vanishing boundary functions also vanish, so every mixed derivative of
+total order \(<r\) vanishes on \(\partial\Omega\).  Thus \(v_r\) agrees with
+\(u\) through order \(r-1\).
+
+Finally, every \(w_r\) remains divisible by \(\rho\).  Therefore
+\[
+  P_\Omega v_r
+  =
+  0
+\]
+by \cref{lem:bergman-annihilation}.  Taking
+\[
+  g=v_m
+\]
+completes the construction.
+\end{proof}
+
+Bell's lemma allows us to alter a function without changing a prescribed
+finite boundary jet while forcing its Bergman projection to vanish.
+
+We now use it on the unit disc.
+
+Two elementary estimates will be needed.  From
+\[
+  K_{\mathbb D}(z,\zeta)
+  =
+  \frac{1}
+  {\pi(1-z\overline\zeta)^2},
+\]
+we obtain
+\begin{equation}
+\label{eq:disk-kernel-derivative-estimate}
+  \left|
+  \frac{\partial^j}{\partial z^j}
+  K_{\mathbb D}(z,\zeta)
+  \right|
+  \le
+  \frac{C_j}
+  {(1-|\zeta|)^{j+2}}.
+\end{equation}
+Also, if
+\[
+  q\in C^m(\overline{\mathbb D})
+\]
+vanishes to order \(m\) on \(\partial\mathbb D\), Taylor's theorem in the
+normal direction gives
+\begin{equation}
+\label{eq:disk-boundary-vanishing}
+  |q(\zeta)|
+  \le
+  C(1-|\zeta|)^m.
+\end{equation}
+
+\begin{theorem}[Condition \(R\) for the Disc]
+\label{thm:condition-r-disc}
+Let \(k\ge0\).  If
+\[
+  u\in C^{k+2}(\overline{\mathbb D}),
+\]
+then
+\[
+  P_{\mathbb D}u
+  \in
+  C_b^k(\mathbb D).
+\]
+More precisely,
+\[
+  \boxed{
+  \|P_{\mathbb D}u\|_{C_b^k(\mathbb D)}
+  <\infty.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Apply \cref{prop:bells-lemma} to obtain
+\[
+  v\in C^{k+2}(\overline{\mathbb D})
+\]
+such that
+\[
+  P_{\mathbb D}v=0
+\]
+and \(v\) agrees with \(u\) through order \(k+1\) on
+\(\partial\mathbb D\).  Hence
+\[
+  q=u-v
+\]
+vanishes to order \(k+2\), and
+\[
+  P_{\mathbb D}u
+  =
+  P_{\mathbb D}q.
+\]
+
+By \cref{eq:disk-boundary-vanishing},
+\[
+  |q(\zeta)|
+  \le
+  C(1-|\zeta|)^{k+2}.
+\]
+For \(0\le j\le k\),
+\begin{align*}
+  \left|
+  \frac{\partial^j}{\partial z^j}
+  P_{\mathbb D}u(z)
+  \right|
+  &=
+  \left|
+  \int_{\mathbb D}
+  \frac{\partial^j}{\partial z^j}
+  K_{\mathbb D}(z,\zeta)
+  q(\zeta)\,dA(\zeta)
+  \right|
+  \\
+  &\le
+  C
+  \int_{\mathbb D}
+  (1-|\zeta|)^{-j-2}
+  (1-|\zeta|)^{k+2}
+  \,dA(\zeta)
+  \\
+  &=
+  C
+  \int_{\mathbb D}
+  (1-|\zeta|)^{k-j}
+  \,dA(\zeta).
+\end{align*}
+Since \(j\le k\), the last integral is finite and independent of \(z\).
+Thus all derivatives through order \(k\) are bounded.
+\end{proof}
+
+The same Taylor argument gives a form that will be used below.
+
+\begin{lemma}[Boundary Vanishing Estimate]
+\label{lem:boundary-vanishing-distance}
+Let \(\Omega\) be smoothly bounded and write
+\[
+  \delta_\Omega(w)
+  =
+  \operatorname{dist}(w,\partial\Omega).
+\]
+If
+\[
+  q\in C^m(\overline\Omega)
+\]
+vanishes to order \(m\) on \(\partial\Omega\), then
+\begin{equation}
+\label{eq:boundary-distance-vanishing}
+  |q(w)|
+  \le
+  C\,\delta_\Omega(w)^m.
+\end{equation}
+More generally, for \(|\alpha|<m\),
+\begin{equation}
+\label{eq:boundary-derivative-vanishing}
+  |D^\alpha q(w)|
+  \le
+  C_\alpha
+  \delta_\Omega(w)^{m-|\alpha|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A smooth boundary has a tubular neighborhood in which every point can be
+written uniquely in normal coordinates
+\[
+  w=P-t\nu(P),
+  \qquad
+  P\in\partial\Omega,
+  \qquad
+  t=\delta_\Omega(w).
+\]
+Taylor's theorem in the normal variable, together with the vanishing of the
+boundary jets, gives the asserted estimates.
+\end{proof}
+
+
+% ------------------------------------------------------------
+% 14.4.2
+% ------------------------------------------------------------
+
+\subsection{Boundary Estimates for Conformal Maps}
+
+Let
+\[
+  \Omega=\{\rho<0\}
+\]
+be a bounded simply connected domain with \(C^\infty\) boundary, and let
+\[
+  F:\mathbb D\longrightarrow\Omega
+\]
+be conformal.  By the boundary correspondence theorem from
+\cref{ch:special-classes-holomorphic-functions}, \(F\) already extends to a
+homeomorphism
+\[
+  F:\overline{\mathbb D}\longrightarrow\overline\Omega.
+\]
+We now seek smoothness.
+
+The first ingredient is a quantitative boundary maximum principle.
+
+\begin{lemma}[Hopf Boundary Point Lemma]
+\label{lem:hopf-boundary-point}
+Let \(U\subset\mathbb C\) be smoothly bounded and let
+\[
+  u\in C(\overline U)
+\]
+be harmonic in \(U\).  Suppose that \(u\) assumes a nonconstant local maximum
+at
+\[
+  P\in\partial U.
+\]
+If \(\nu\) is the unit outward normal at \(P\), then the one-sided lower
+normal derivative
+\[
+  \frac{\partial u}{\partial\nu}(P)
+  =
+  \liminf_{t\downarrow0}
+  \frac{
+    u(P)-u(P-t\nu)
+  }{t}
+\]
+is strictly positive.
+\end{lemma}
+
+\begin{proof}
+After subtracting \(u(P)\) and changing sign, it suffices to consider a
+positive harmonic function \(v\) which has boundary minimum \(0\) at \(P\).
+
+Smoothness of the boundary gives an internally tangent disc at \(P\).  After
+translation and dilation we may restrict \(v\) to the unit disc and take
+\(P=1\).  Harnack's inequality yields
+\[
+  v(r)
+  \ge
+  \frac{1-r}{1+r}v(0),
+  \qquad
+  0<r<1.
+\]
+Therefore
+\[
+  \frac{v(r)}{1-r}
+  \ge
+  \frac{v(0)}{1+r},
+\]
+and hence
+\[
+  \liminf_{r\uparrow1}
+  \frac{v(r)}{1-r}
+  \ge
+  \frac{v(0)}2
+  >
+  0.
+\]
+Returning to \(u\) gives the desired outward normal derivative.
+\end{proof}
+
+The next estimate compares Euclidean distance to the two boundaries.
+
+\begin{lemma}[Boundary-Distance Estimate]
+\label{lem:conformal-boundary-distance}
+There exists \(C>0\) such that
+\begin{equation}
+\label{eq:conformal-boundary-distance}
+  \boxed{
+  \delta_\Omega(F(z))
+  \le
+  C(1-|z|),
+  \qquad
+  z\in\mathbb D.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider
+\[
+  U(w)
+  =
+  \log|F^{-1}(w)|.
+\]
+It is harmonic on
+\[
+  \Omega\setminus\{F(0)\},
+\]
+negative there, and extends continuously to \(\partial\Omega\) with boundary
+value \(0\).
+
+Hopf's lemma at each boundary point, together with compactness of
+\(\partial\Omega\), gives constants \(c>0\) and \(\varepsilon>0\) such that
+whenever
+\[
+  \delta_\Omega(w)<\varepsilon,
+\]
+one has
+\[
+  -U(w)
+  \ge
+  c\,\delta_\Omega(w).
+\]
+Hence
+\[
+  \delta_\Omega(w)
+  \le
+  C[-U(w)].
+\]
+Putting \(w=F(z)\),
+\[
+  -U(F(z))
+  =
+  -\log|z|.
+\]
+For \(|z|\) sufficiently close to \(1\),
+\[
+  -\log|z|
+  \le
+  C(1-|z|).
+\]
+This proves \cref{eq:conformal-boundary-distance} near the boundary, and
+enlarging \(C\) handles the remaining compact subset of \(\mathbb D\).
+\end{proof}
+
+Cauchy's estimates give the complementary derivative bound.
+
+\begin{lemma}[Growth of Derivatives of a Conformal Map]
+\label{lem:conformal-derivative-growth}
+For every integer \(j\ge0\), there exists \(C_j>0\) such that
+\begin{equation}
+\label{eq:conformal-derivative-growth}
+  \boxed{
+  |F^{(j)}(z)|
+  \le
+  C_j(1-|z|)^{-j},
+  \qquad
+  z\in\mathbb D.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(\Omega\) is bounded, \(F\) is bounded.  Apply the Cauchy estimates
+on
+\[
+  D\left(
+    z,\frac{1-|z|}{2}
+  \right)
+  \subset\mathbb D.
+\]
+\end{proof}
+
+High-order boundary vanishing now compensates for the possible growth of the
+derivatives of \(F\).
+
+\begin{lemma}[Vanishing Jets under Conformal Pullback]
+\label{lem:vanishing-jets-conformal-pullback}
+Let \(k\ge0\), and suppose
+\[
+  \phi\in C^{2k+2}(\overline\Omega)
+\]
+vanishes to order \(2k+1\) on \(\partial\Omega\).  Then
+\begin{equation}
+\label{eq:vanishing-pullback-bounded}
+  \boxed{
+  F'(z)\,
+  \phi(F(z))
+  \in
+  C_b^k(\mathbb D).
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiate
+\[
+  F'(\phi\circ F)
+\]
+\(j\) times, where \(0\le j\le k\).  By Leibniz' rule and the chain rule,
+every resulting term is a constant multiple of an expression of schematic
+form
+\[
+  F^{(a_0)}(z)
+  \,
+  (D^\beta\phi)(F(z))
+  \,
+  \prod_{\nu=1}^{q}
+  F^{(a_\nu)}(z),
+\]
+where
+\[
+  |\beta|=q\le j,
+  \qquad
+  a_\nu\ge1,
+  \qquad
+  a_0+\cdots+a_q=j+1.
+\]
+
+Since \(\phi\) vanishes to order \(2k+1\),
+\cref{lem:boundary-vanishing-distance} gives
+\[
+  |D^\beta\phi(F(z))|
+  \le
+  C\,
+  \delta_\Omega(F(z))^{2k+1-q}.
+\]
+Using \cref{lem:conformal-boundary-distance},
+\[
+  |D^\beta\phi(F(z))|
+  \le
+  C(1-|z|)^{2k+1-q}.
+\]
+On the other hand,
+\cref{lem:conformal-derivative-growth} yields
+\[
+  \left|
+  F^{(a_0)}(z)
+  \prod_{\nu=1}^{q}
+  F^{(a_\nu)}(z)
+  \right|
+  \le
+  C(1-|z|)^{-(j+1)}.
+\]
+Hence every term is bounded by
+\[
+  C(1-|z|)^{2k-j-q}.
+\]
+Because
+\[
+  j\le k,
+  \qquad
+  q\le j\le k,
+\]
+the exponent is nonnegative.  Thus all derivatives through order \(k\) are
+bounded.
+\end{proof}
+
+The final elementary step converts bounded derivatives into actual boundary
+extensions.
+
+\begin{lemma}[Continuous Extension from Bounded Derivatives]
+\label{lem:bounded-derivatives-continuous-extension}
+Let
+\[
+  G:\mathbb D\longrightarrow\mathbb C
+\]
+be holomorphic.  Suppose that
+\[
+  |G^{(j)}(z)|
+  \le
+  C_j
+\]
+for
+\[
+  0\le j\le k+1.
+\]
+Then
+\[
+  G^{(j)}
+\]
+extends continuously to \(\overline{\mathbb D}\) for every
+\[
+  0\le j\le k.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices first to treat \(k=0\).  For
+\[
+  \zeta\in\partial\mathbb D,
+\]
+define
+\[
+  \widetilde G(\zeta)
+  =
+  G(0)
+  +
+  \int_0^1
+  G'(t\zeta)\,\zeta\,dt.
+\]
+The boundedness of \(G'\) shows that this integral is well defined and depends
+continuously on \(\zeta\).  For \(0<r<1\),
+\[
+  G(r\zeta)
+  =
+  G(0)
+  +
+  \int_0^r
+  G'(t\zeta)\,\zeta\,dt,
+\]
+so
+\[
+  G(r\zeta)
+  \longrightarrow
+  \widetilde G(\zeta)
+\]
+uniformly in \(\zeta\) as \(r\uparrow1\).  Hence \(G\) extends
+continuously.
+
+Applying the same argument successively to
+\[
+  G',G'',\ldots,G^{(k)}
+\]
+proves the general case.
+\end{proof}
+
+
+% ------------------------------------------------------------
+% 14.4.3
+% ------------------------------------------------------------
+
+\subsection{Smooth Extension: Painlevé's Theorem}
+
+We can now combine all previous ingredients.  This is the endpoint of the
+Bell--Ligocka method in one complex variable.
+
+\begin{theorem}[Painlevé Smooth-Boundary Theorem]
+\label{thm:painleve-smooth-boundary}
+Let
+\[
+  \Omega=\{\rho<0\}\Subset\mathbb C
+\]
+be bounded, simply connected, and have \(C^\infty\) boundary.  If
+\[
+  F:\mathbb D\longrightarrow\Omega
+\]
+is conformal, then
+\[
+  \boxed{
+  F\in C^\infty(\overline{\mathbb D}),
+  \qquad
+  F^{-1}\in C^\infty(\overline\Omega).
+  }
+\]
+Thus the Carathéodory homeomorphism
+\[
+  F:\overline{\mathbb D}
+  \longrightarrow
+  \overline\Omega
+\]
+is in fact a \(C^\infty\)-diffeomorphism.
+\end{theorem}
+
+\begin{proof}
+Fix an integer \(k\ge1\).
+
+\medskip
+\noindent
+\textbf{Step 1. Construct a projection-compatible function with high-order
+boundary vanishing.}
+
+Apply Bell's lemma to the constant function
+\[
+  u\equiv1
+\]
+with
+\[
+  m=2k+8.
+\]
+There exists
+\[
+  v\in C^{2k+8}(\overline\Omega)
+\]
+such that
+\[
+  P_\Omega v=0
+\]
+and \(v\) agrees with \(1\) through order \(2k+7\) on
+\(\partial\Omega\).
+
+Set
+\[
+  \phi=1-v.
+\]
+Since \(1\in A^2(\Omega)\),
+\[
+  P_\Omega1=1,
+\]
+and therefore
+\begin{equation}
+\label{eq:painleve-projection-phi}
+  \boxed{
+  P_\Omega\phi
+  =
+  1.
+  }
+\end{equation}
+Moreover, \(\phi\) vanishes to order \(2k+8\) on
+\(\partial\Omega\).
+
+\medskip
+\noindent
+\textbf{Step 2. Pull the vanishing jet back to the disc.}
+
+Apply \cref{lem:vanishing-jets-conformal-pullback} with \(k\) replaced
+by \(k+3\).  Since
+\[
+  \phi\in C^{2k+8}(\overline\Omega)
+\]
+and its boundary jet vanishes to more than the required order,
+\[
+  G
+  :=
+  F'(\phi\circ F)
+  \in
+  C_b^{k+3}(\mathbb D).
+\]
+By \cref{lem:bounded-derivatives-continuous-extension},
+\[
+  G\in C^{k+2}(\overline{\mathbb D}).
+\]
+
+\medskip
+\noindent
+\textbf{Step 3. Apply Condition \(R\) and the projection transformation law.}
+
+By \cref{thm:condition-r-disc},
+\[
+  P_{\mathbb D}G
+  \in
+  C_b^k(\mathbb D).
+\]
+Now apply Bell's projection formula (\cref{prop:bell-projection-formula}) to the conformal map
+\[
+  F^{-1}:\Omega\longrightarrow\mathbb D.
+\]
+It gives
+\begin{align*}
+  P_{\mathbb D}
+  \bigl[
+    F'(\phi\circ F)
+  \bigr]
+  &=
+  F'
+  \bigl[
+    (P_\Omega\phi)\circ F
+  \bigr]
+  \\
+  &=
+  F',
+\end{align*}
+where we used
+\cref{eq:painleve-projection-phi}.
+
+Thus
+\[
+  F'\in C_b^k(\mathbb D).
+\]
+Since \(k\) was arbitrary, all derivatives of \(F\) are bounded in the disc.
+Repeated application of
+\cref{lem:bounded-derivatives-continuous-extension} yields
+\[
+  F\in C^\infty(\overline{\mathbb D}).
+\]
+
+\medskip
+\noindent
+\textbf{Step 4. Nondegeneracy on the boundary and smoothness of the inverse.}
+
+It remains to show
+\[
+  F'(\zeta)\neq0,
+  \qquad
+  \zeta\in\partial\mathbb D.
+\]
+Fix \(\zeta_0\in\partial\mathbb D\), and put
+\[
+  w_0=F(\zeta_0)\in\partial\Omega.
+\]
+
+Smoothness of \(\partial\Omega\) provides a local exterior tangent disc:
+there are \(a\notin\overline\Omega\), \(R>0\), and a neighborhood \(U\)
+of \(w_0\) such that
+\[
+  |w-a|\ge R
+  \qquad
+  \text{for }w\in U\cap\overline\Omega,
+\]
+with equality only at \(w_0\).  Hence
+\[
+  b(w)
+  =
+  \log\frac{R}{|w-a|}
+\]
+is harmonic and smooth near \(U\cap\overline\Omega\), satisfies
+\[
+  b(w_0)=0,
+  \qquad
+  b(w)<0
+  \quad
+  \text{for }
+  w\in U\cap\Omega,
+  \ w\neq w_0.
+\]
+
+Therefore
+\[
+  b\circ F
+\]
+is harmonic near \(\zeta_0\) inside the disc and has a strict local boundary
+maximum at \(\zeta_0\).  Hopf's lemma gives
+\[
+  \frac{\partial}{\partial\nu}
+  (b\circ F)(\zeta_0)
+  >
+  0.
+\]
+If
+\[
+  F'(\zeta_0)=0,
+\]
+then the real differential
+\[
+  dF_{\zeta_0}
+\]
+would vanish, and the chain rule would give
+\[
+  \frac{\partial}{\partial\nu}
+  (b\circ F)(\zeta_0)
+  =
+  0,
+\]
+a contradiction.  Hence
+\[
+  F'(\zeta)\neq0
+  \qquad
+  \text{for every }
+  \zeta\in\partial\mathbb D.
+\]
+
+Since \(F'\neq0\) also in \(\mathbb D\),
+\[
+  J_F
+  =
+  |F'|^2
+  >
+  0
+  \qquad
+  \text{on }\overline{\mathbb D}.
+\]
+The smooth inverse function theorem therefore gives a smooth local inverse
+near every point of \(\overline{\mathbb D}\).  Since \(F\) is already a
+homeomorphism
+\[
+  \overline{\mathbb D}
+  \longrightarrow
+  \overline\Omega,
+\]
+these local inverses agree and form the global inverse.  Consequently
+\[
+  F^{-1}
+  \in
+  C^\infty(\overline\Omega).
+\]
+\end{proof}
+
+
+\begin{remark}[Classical and Bergman-Space Proofs]
+\label{rem:painleve-classical-bell}
+The smooth-boundary theorem goes back to Painlevé and was classically proved
+through Green functions.  The argument above follows the Bergman-space
+approach of Bell and Ligocka: the essential analytic input is regularity of the
+Bergman projection together with its transformation law under conformal maps.
+\end{remark}
+
+% ============================================================
+% Chapter 14, Exercises
+% Selected from Greene--Krantz, Chapter 14
+% ============================================================
+
+\Needspace{0.30\textheight}
+
+\section{Exercises}
+\label{sec:bergman-kernels-exercises}
+
+The following problems emphasize the analytic and geometric structures
+developed in this chapter rather than the elementary Hilbert-space background.
+Throughout, \(dA\) denotes planar Lebesgue area measure.
+
+
+% ------------------------------------------------------------
+% Exercise 1
+% Greene--Krantz, Exercises 1 and 5
+% ------------------------------------------------------------
+
+\begin{exercise}[Local Regularity of \(A^2\)-Convergence]
+\label{ex:bergman-local-derivative-control}
+
+Let \(U\subset\mathbb C\) be open, let \(K\Subset U\), and let
+\(m\ge0\).
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Prove that there exists a constant
+  \[
+    C=C(U,K,m)>0
+  \]
+  such that
+  \[
+    \boxed{
+    \sup_{z\in K}|f^{(m)}(z)|
+    \le
+    C\|f\|_{A^2(U)}
+    }
+  \]
+  for every \(f\in A^2(U)\).
+
+  \item Deduce that if
+  \[
+    f_j\longrightarrow f
+    \qquad
+    \text{in }A^2(U),
+  \]
+  then, for every \(m\ge0\),
+  \[
+    f_j^{(m)}
+    \longrightarrow
+    f^{(m)}
+  \]
+  uniformly on compact subsets of \(U\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  d=\operatorname{dist}(K,\mathbb C\setminus U)>0
+\]
+and choose
+\[
+  r=\frac d4.
+\]
+If \(z\in K\) and
+\[
+  |\zeta-z|=r,
+\]
+then
+\[
+  D(\zeta,r)\Subset U.
+\]
+By the local \(L^2\) estimate,
+\[
+  |f(\zeta)|
+  \le
+  \frac{1}{\sqrt{\pi}\,r}
+  \|f\|_{A^2(U)}.
+\]
+Cauchy's estimate on \(D(z,r)\) therefore gives
+\[
+  |f^{(m)}(z)|
+  \le
+  \frac{m!}{r^m}
+  \max_{|\zeta-z|=r}|f(\zeta)|
+  \le
+  \frac{m!}{\sqrt{\pi}\,r^{m+1}}
+  \|f\|_{A^2(U)}.
+\]
+Taking the supremum over \(K\) proves (a).
+
+For (b), apply the same estimate to
+\[
+  f_j-f.
+\]
+Then
+\[
+  \sup_K
+  |f_j^{(m)}-f^{(m)}|
+  \le
+  C\|f_j-f\|_{A^2(U)}
+  \longrightarrow0.
+\]
+Thus convergence in the Bergman norm automatically implies convergence in
+every local holomorphic derivative.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 2
+% Greene--Krantz, Exercise 13
+% ------------------------------------------------------------
+
+\begin{exercise}[Domain Monotonicity of the Bergman Kernel]
+\label{ex:bergman-domain-monotonicity}
+
+Let
+\[
+  U_1\subset U_2
+\]
+be domains, and let \(K_1\) and \(K_2\) denote their Bergman kernels.
+Prove that
+\[
+  \boxed{
+  K_1(z,z)
+  \ge
+  K_2(z,z),
+  \qquad
+  z\in U_1.
+  }
+\]
+
+\end{exercise}
+
+\begin{solution}
+Recall the extremal characterization
+\[
+  K_j(z,z)
+  =
+  \sup_{\substack{f\in A^2(U_j)\\
+                   \|f\|_{A^2(U_j)}\le1}}
+  |f(z)|^2.
+\]
+If
+\[
+  f\in A^2(U_2),
+  \qquad
+  \|f\|_{A^2(U_2)}\le1,
+\]
+then
+\[
+  f|_{U_1}\in A^2(U_1)
+\]
+and
+\[
+  \|f\|_{A^2(U_1)}
+  \le
+  \|f\|_{A^2(U_2)}
+  \le1.
+\]
+Hence
+\[
+  |f(z)|^2
+  \le
+  K_1(z,z).
+\]
+Taking the supremum over the unit ball of \(A^2(U_2)\) yields
+\[
+  K_2(z,z)
+  \le
+  K_1(z,z).
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 3
+% Greene--Krantz, Exercise 6
+% ------------------------------------------------------------
+
+\begin{exercise}[Exhaustion and Convergence of Bergman Kernels]
+\label{ex:bergman-kernel-exhaustion}
+
+Let
+\[
+  U_1\subset U_2\subset\cdots
+\]
+be bounded domains and suppose
+\[
+  U
+  =
+  \bigcup_{j=1}^{\infty}U_j.
+\]
+Let \(K_j\) and \(K\) be the Bergman kernels of \(U_j\) and \(U\),
+respectively.
+
+Prove that
+\[
+  \boxed{
+  K_j(z,w)
+  \longrightarrow
+  K(z,w)
+  }
+\]
+uniformly on compact subsets of
+\[
+  U\times U.
+\]
+
+\end{exercise}
+
+\begin{solution}
+Fix
+\[
+  L\Subset U.
+\]
+Choose \(N\) such that
+\[
+  L\subset U_N.
+\]
+For \(j\ge N\), domain monotonicity gives
+\[
+  K_j(z,z)
+  \le
+  K_N(z,z),
+  \qquad
+  z\in L.
+\]
+Moreover, the kernel Cauchy--Schwarz inequality gives
+\[
+  |K_j(z,w)|^2
+  \le
+  K_j(z,z)K_j(w,w).
+\]
+Hence \((K_j)\) is uniformly bounded on \(L\times L\).  Since each \(K_j\)
+is holomorphic in \(z\) and anti-holomorphic in \(w\), Montel's theorem
+shows that every subsequence possesses a further subsequence converging
+uniformly on compact subsets of \(U\times U\).
+
+We identify any such limit.  Fix \(z\in U\), and write
+\[
+  k_{j,z}(w)
+  =
+  \overline{K_j(z,w)}.
+\]
+Extend \(k_{j,z}\) by zero from \(U_j\) to \(U\).  Then
+\[
+  \|k_{j,z}\|_{L^2(U)}^2
+  =
+  K_j(z,z),
+\]
+so the preceding monotonicity estimate makes this sequence bounded in
+\(L^2(U)\).  Passing to a subsequence if necessary,
+\[
+  k_{j,z}
+  \rightharpoonup h_z
+  \qquad
+  \text{weakly in }L^2(U).
+\]
+
+For every \(f\in A^2(U)\), the reproducing property on \(U_j\) gives
+\[
+  f(z)
+  =
+  \int_{U_j}
+  f(w)K_j(z,w)\,dA(w)
+  =
+  \langle f,k_{j,z}\rangle_{L^2(U)}.
+\]
+Passing to the weak limit,
+\[
+  f(z)
+  =
+  \langle f,h_z\rangle.
+\]
+Thus \(h_z\) is the Riesz representative of point evaluation on \(A^2(U)\),
+hence
+\[
+  h_z(w)
+  =
+  \overline{K(z,w)}.
+\]
+Therefore every compactly convergent subsequence has the same limit \(K\).
+Consequently the full sequence satisfies
+\[
+  K_j\longrightarrow K
+\]
+locally uniformly on \(U\times U\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 4
+% Greene--Krantz, Exercises 7--9 and 11
+% ------------------------------------------------------------
+
+\begin{exercise}[The Szegő Kernel of the Disc]
+\label{ex:szego-kernel-disc}
+
+Recall the Hardy space \(H^2(\mathbb D)\) with inner product
+\[
+  \langle f,g\rangle_{H^2}
+  =
+  \frac{1}{2\pi}
+  \int_0^{2\pi}
+  f^*(e^{i\theta})
+  \overline{g^*(e^{i\theta})}
+  \,d\theta.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that point evaluation
+  \[
+    f\longmapsto f(z)
+  \]
+  is bounded on \(H^2(\mathbb D)\).  Hence construct a reproducing kernel
+  \(S(z,w)\), called the \emph{Szegő kernel}.
+
+  \item If \((e_n)\) is a complete orthonormal system for \(H^2(\mathbb D)\),
+  prove that
+  \[
+    S(z,w)
+    =
+    \sum_{n=0}^{\infty}
+    e_n(z)\overline{e_n(w)}.
+  \]
+
+  \item Compute \(S\) explicitly for the unit disc.
+
+  \item Explain the relation between \(S\) and the usual Cauchy kernel on
+  \(\partial\mathbb D\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{solution}
+If
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^n,
+\]
+then
+\[
+  \|f\|_{H^2}^2
+  =
+  \sum_{n=0}^{\infty}|a_n|^2.
+\]
+Thus
+\begin{align*}
+  |f(z)|
+  &\le
+  \left(
+    \sum_{n=0}^{\infty}|a_n|^2
+  \right)^{1/2}
+  \left(
+    \sum_{n=0}^{\infty}|z|^{2n}
+  \right)^{1/2}
+  \\
+  &=
+  \frac{\|f\|_{H^2}}
+       {\sqrt{1-|z|^2}}.
+\end{align*}
+Point evaluation is therefore bounded, and the Riesz representation theorem
+produces \(S\).
+
+Exactly as for the Bergman kernel, expansion of the Riesz representative in
+a complete orthonormal system gives
+\[
+  S(z,w)
+  =
+  \sum_{n=0}^{\infty}
+  e_n(z)\overline{e_n(w)}.
+\]
+
+For \(H^2(\mathbb D)\),
+\[
+  e_n(z)=z^n,
+  \qquad
+  n\ge0,
+\]
+is a complete orthonormal system.  Hence
+\[
+  \boxed{
+  S(z,w)
+  =
+  \sum_{n=0}^{\infty}
+  (z\overline w)^n
+  =
+  \frac{1}{1-z\overline w}.
+  }
+\]
+
+If
+\[
+  \xi\in\partial\mathbb D,
+\]
+then
+\[
+  \overline\xi=\frac1\xi,
+\]
+so
+\[
+  S(z,\xi)
+  =
+  \frac{1}{1-z/\xi}
+  =
+  \frac{\xi}{\xi-z}.
+\]
+Therefore
+\[
+  \frac{1}{2\pi}
+  \int_0^{2\pi}
+  f^*(e^{i\theta})
+  S(z,e^{i\theta})
+  \,d\theta
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{f(\xi)}{\xi-z}\,d\xi.
+\]
+Thus the Szegő reproducing formula on the disc is precisely the Cauchy
+integral formula written in the \(H^2\) boundary inner product.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 5
+% Greene--Krantz, Exercise 10
+% ------------------------------------------------------------
+
+\begin{exercise}[A Reproducing Kernel for Harmonic Functions]
+\label{ex:harmonic-bergman-kernel}
+
+Let
+\[
+  b^2(\mathbb D)
+  =
+  \left\{
+    u:\mathbb D\to\mathbb C:
+    u\text{ is harmonic and }
+    \int_{\mathbb D}|u|^2\,dA<\infty
+  \right\}.
+\]
+
+Show that \(b^2(\mathbb D)\) is a reproducing-kernel Hilbert space and
+calculate its kernel explicitly.
+
+\end{exercise}
+
+\begin{solution}
+A square-integrable complex-valued harmonic function on the disc has an
+expansion
+\[
+  u(z)
+  =
+  a_0
+  +
+  \sum_{n=1}^{\infty}a_nz^n
+  +
+  \sum_{n=1}^{\infty}b_n\overline z^{\,n}.
+\]
+Using polar coordinates,
+\[
+  \left\{
+    \frac1{\sqrt\pi},
+    \sqrt{\frac{n+1}{\pi}}\,z^n,
+    \sqrt{\frac{n+1}{\pi}}\,\overline z^{\,n}
+    :n\ge1
+  \right\}
+\]
+is a complete orthonormal system for \(b^2(\mathbb D)\).
+
+The reproducing kernel is therefore
+\begin{align*}
+  H_{\mathbb D}(z,w)
+  &=
+  \frac1\pi
+  +
+  \frac1\pi
+  \sum_{n=1}^{\infty}
+  (n+1)(z\overline w)^n
+  +
+  \frac1\pi
+  \sum_{n=1}^{\infty}
+  (n+1)(\overline z w)^n
+  \\
+  &=
+  \boxed{
+  \frac{1}
+       {\pi(1-z\overline w)^2}
+  +
+  \frac{1}
+       {\pi(1-\overline z w)^2}
+  -
+  \frac1\pi.
+  }
+\end{align*}
+Consequently
+\[
+  u(z)
+  =
+  \int_{\mathbb D}
+  u(w)H_{\mathbb D}(z,w)\,dA(w)
+\]
+for every \(u\in b^2(\mathbb D)\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 6
+% Greene--Krantz, Exercises 14 and 15
+% ------------------------------------------------------------
+
+\begin{exercise}[The Bergman Metric and Conformal Invariance]
+\label{ex:bergman-metric-invariance}
+
+Let \(U\Subset\mathbb C\) be a bounded domain with Bergman kernel
+\(K_U\).  Define
+\[
+  \rho_U(z)
+  =
+  \frac{\partial^2}
+       {\partial z\,\partial\overline z}
+  \log K_U(z,z),
+\]
+and for a tangent vector \(v\in\mathbb C\) set
+\[
+  \|v\|_{B,z}
+  =
+  \sqrt{\rho_U(z)}\,|v|.
+\]
+
+The resulting length element is called the \emph{Bergman metric}.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Compute the Bergman metric of the unit disc.
+
+  \item For
+  \[
+    0<r<1,
+    \qquad
+    \gamma(t)=rt,
+    \qquad
+    0\le t\le1,
+  \]
+  compute the Bergman length of \(\gamma\).
+
+  \item Let
+  \[
+    \Phi:U_1\longrightarrow U_2
+  \]
+  be conformal.  Prove that
+  \[
+    \boxed{
+    \|d\Phi_z(v)\|_{B,\Phi(z)}
+    =
+    \|v\|_{B,z}.
+    }
+  \]
+  Hence conformal mappings preserve Bergman lengths and Bergman distance.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{solution}
+For the disc,
+\[
+  K_{\mathbb D}(z,z)
+  =
+  \frac{1}
+       {\pi(1-|z|^2)^2}.
+\]
+Hence
+\[
+  \log K_{\mathbb D}(z,z)
+  =
+  -\log\pi
+  -
+  2\log(1-z\overline z),
+\]
+so
+\[
+  \rho_{\mathbb D}(z)
+  =
+  \frac{2}
+       {(1-|z|^2)^2}.
+\]
+Therefore
+\[
+  \boxed{
+  \|v\|_{B,z}
+  =
+  \frac{\sqrt2\,|v|}
+       {1-|z|^2}.
+  }
+\]
+
+For \(\gamma(t)=rt\),
+\[
+  |\gamma'(t)|=r,
+\]
+and thus
+\begin{align*}
+  \ell_B(\gamma)
+  &=
+  \sqrt2
+  \int_0^1
+  \frac{r}
+       {1-r^2t^2}
+  \,dt
+  \\
+  &=
+  \sqrt2\,\operatorname{arctanh}r
+  \\
+  &=
+  \boxed{
+  \frac1{\sqrt2}
+  \log\frac{1+r}{1-r}.
+  }
+\end{align*}
+
+Finally, the transformation law for the Bergman kernel gives
+\[
+  K_{U_1}(z,z)
+  =
+  |\Phi'(z)|^2
+  K_{U_2}(\Phi(z),\Phi(z)).
+\]
+Taking logarithms,
+\[
+  \log K_{U_1}(z,z)
+  =
+  \log|\Phi'(z)|^2
+  +
+  \log K_{U_2}(\Phi(z),\Phi(z)).
+\]
+Since \(\Phi'\neq0\),
+\[
+  \log|\Phi'|^2
+\]
+is harmonic, and its mixed \(z,\overline z\) derivative vanishes.
+The chain rule therefore yields
+\[
+  \boxed{
+  \rho_{U_1}(z)
+  =
+  |\Phi'(z)|^2
+  \rho_{U_2}(\Phi(z)).
+  }
+\]
+Hence
+\begin{align*}
+  \|d\Phi_z(v)\|_{B,\Phi(z)}
+  &=
+  \sqrt{\rho_{U_2}(\Phi(z))}
+  |\Phi'(z)v|
+  \\
+  &=
+  \sqrt{\rho_{U_1}(z)}\,|v|
+  \\
+  &=
+  \|v\|_{B,z}.
+\end{align*}
+Integrating along curves proves preservation of length, and taking infima
+over connecting curves proves preservation of Bergman distance.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 7
+% Greene--Krantz, Exercise 20
+% ------------------------------------------------------------
+
+\begin{exercise}[Green's Function and the Bergman Kernel]
+\label{ex:green-function-bergman-kernel}
+
+Let \(U\subset\mathbb C\) be a domain possessing a Green function
+\[
+  G(z,w),
+\]
+with the convention that \(G(z,w)>0\) in \(U\), vanishes on the boundary,
+and has logarithmic singularity at \(z=w\).
+
+Show that
+\begin{equation}
+\label{eq:green-bergman-relation-exercise}
+  \boxed{
+  K_U(z,w)
+  =
+  -\frac{2}{\pi}
+  \frac{\partial^2G}
+       {\partial z\,\partial\overline w}(z,w).
+  }
+\end{equation}
+
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  L(z,w)
+  =
+  -\frac{2}{\pi}
+  G_{z\overline w}(z,w).
+\]
+Away from the diagonal, harmonicity of \(G\) in each variable shows that
+\(L\) is holomorphic in \(z\) and anti-holomorphic in \(w\).
+
+It remains to verify the reproducing property.  Fix \(z\in U\) and let
+\(f\in A^2(U)\).  Apply Green's theorem, or equivalently the complex
+Stokes formula, on
+\[
+  U_\varepsilon
+  =
+  U\setminus\overline{D(z,\varepsilon)}.
+\]
+Since
+\[
+  f_{\overline w}=0,
+\]
+we obtain
+\[
+  \int_{U_\varepsilon}
+  f(w)
+  G_{z\overline w}(z,w)
+  \,dA(w)
+  =
+  \frac{1}{2i}
+  \int_{\partial U_\varepsilon}
+  f(w)G_z(z,w)\,dw.
+\]
+
+On \(\partial U\),
+\[
+  G(z,w)=0
+\]
+for every \(z\), and therefore
+\[
+  G_z(z,w)=0.
+\]
+Thus only the small circular boundary contributes.
+
+Near \(w=z\), the Green function has the form
+\[
+  G(z,w)
+  =
+  -\log|z-w|
+  +
+  H(z,w),
+\]
+where \(H\) is harmonic and smooth near the diagonal.  Hence
+\[
+  G_z(z,w)
+  =
+  -\frac{1}{2(z-w)}
+  +
+  O(1).
+\]
+Remembering that the inner boundary of \(U_\varepsilon\) carries clockwise
+orientation, the small-circle integral tends to
+\[
+  -\frac{\pi}{2}f(z).
+\]
+Consequently
+\[
+  \int_U
+  f(w)G_{z\overline w}(z,w)\,dA(w)
+  =
+  -\frac{\pi}{2}f(z),
+\]
+and therefore
+\[
+  f(z)
+  =
+  \int_U
+  f(w)
+  \left[
+    -\frac{2}{\pi}
+    G_{z\overline w}(z,w)
+  \right]
+  dA(w).
+\]
+Thus \(L\) has exactly the reproducing property that uniquely determines
+the Bergman kernel.  Hence
+\[
+  K_U(z,w)
+  =
+  -\frac{2}{\pi}
+  G_{z\overline w}(z,w).
+\]
+\end{solution}

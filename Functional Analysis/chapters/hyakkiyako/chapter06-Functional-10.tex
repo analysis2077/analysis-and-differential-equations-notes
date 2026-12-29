@@ -1,0 +1,7746 @@
+% ============================================================
+% Chapter 10
+% Primary source: Brezis, Chapter 8
+% Chapter title compressed from:
+% "Sobolev Spaces and the Variational Formulation of
+%  Boundary Value Problems in One Dimension"
+% ============================================================
+
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch10.jpg},
+  student = {Kaede},
+  quote = {Weak formulations turn differential equations into variational identities.},
+  mission = {Develop one-dimensional Sobolev spaces and apply variational methods to boundary value problems, maximum principles, and spectral decomposition.},
+  label = {CHAPTER}
+}
+
+\chapter[One-Dimensional Sobolev Spaces and Boundary Value Problems]{One-Dimensional Sobolev Spaces\\and Boundary Value Problems}
+\label{ch:one-dimensional-sobolev}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+But the path of the righteous is like the dawning light.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Kaede},
+  school = {Hyakkiyako},
+  role = {Variational Methods Guide},
+  focus = {Weak derivatives, Sobolev spaces, boundary conditions, and variational problems},
+  advice = {Follow the weak formulation first: existence, regularity, and classical solvability will emerge from the functional setting.},
+  duty = {Connect the abstract machinery of functional analysis with differential equations through one-dimensional Sobolev theory.},
+  image = {assets/character/Kaede.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {VARIATIONAL ROUTE},
+  objective = {Build the one-dimensional Sobolev framework and use it to solve and analyze boundary value problems.},
+  prerequisites = {Lebesgue and $L^p$ spaces, Hilbert spaces, Lax--Milgram, compact embeddings, and spectral theory.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Pass from classical differential equations to weak formulations and Sobolev spaces.}
+    \BACheckpoint{02}{Encode homogeneous boundary conditions through $W_0^{1,p}(I)$ and establish the basic inequalities.}
+    \BACheckpoint{03}{Solve boundary value problems variationally and recover regularity and classical solutions.}
+    \BACheckpoint{04}{Develop maximum principles and recover Sturm--Liouville spectral decomposition through compactness.}
+  },
+  output = {A complete one-dimensional model of the variational method linking Sobolev spaces, elliptic boundary problems, and spectral theory.}
+}
+
+
+% ============================================================
+% Section 10.1
+% Brezis §8.1: Motivation
+% No local exercises.
+% ============================================================
+
+\section{Motivation}
+\label{sec:sobolev-motivation}
+
+Let $I=(a,b)$ and let $f\in C([a,b])$. Consider the boundary value problem
+\begin{equation}
+\label{eq:motivation-classical-problem}
+\begin{cases}
+-u''+u=f & \text{in } I,\\
+u(a)=u(b)=0.
+\end{cases}
+\end{equation}
+A \emph{classical}, or \emph{strong}, solution of
+\eqref{eq:motivation-classical-problem} is a function
+$u\in C^2([a,b])$ satisfying the equation and the boundary conditions in
+the usual pointwise sense.
+
+Although this one-dimensional problem can be solved explicitly, we shall
+deliberately avoid doing so.  Its purpose is to display, in the simplest
+possible setting, the variational method that will later survive in much
+more general differential equations.
+
+Let $\varphi\in C^1([a,b])$ satisfy
+\[
+\varphi(a)=\varphi(b)=0.
+\]
+Multiplying the differential equation by $\varphi$ and integrating by parts
+gives
+\begin{equation}
+\label{eq:motivation-weak-identity}
+\int_a^b u'\varphi'
++
+\int_a^b u\varphi
+=
+\int_a^b f\varphi .
+\end{equation}
+The decisive point is that
+\eqref{eq:motivation-weak-identity} involves only the first derivative of
+$u$, whereas the original equation requires two derivatives.  In fact, the
+identity still makes sense under substantially weaker assumptions once the
+derivative $u'$ is interpreted appropriately.
+
+For the moment, we say provisionally that a function
+$u\in C^1([a,b])$ satisfying the boundary conditions and
+\eqref{eq:motivation-weak-identity} for every such $\varphi$ is a
+\emph{weak solution}.  The precise meaning of this notion will be supplied
+by Sobolev spaces.
+
+The variational approach follows four steps.
+
+\paragraph{Step A. Weak formulation.}
+Give a precise meaning to weak derivatives and weak solutions.  The natural
+framework is provided by Sobolev spaces.
+
+\paragraph{Step B. Existence and uniqueness.}
+Establish a weak solution by interpreting
+\eqref{eq:motivation-weak-identity} as an equation in a Hilbert space and
+applying the Lax--Milgram theorem.
+
+\paragraph{Step C. Regularity.}
+Show that the weak solution possesses additional differentiability.  In the
+present model problem one ultimately recovers $u\in C^2([a,b])$ when the
+data are continuous.
+
+\paragraph{Step D. Recovery of the classical equation.}
+Once the weak solution has sufficient regularity, prove that it satisfies
+the original differential equation pointwise.
+
+Only the last step can already be carried out.  Suppose that
+$u\in C^2([a,b])$, that $u(a)=u(b)=0$, and that
+\eqref{eq:motivation-weak-identity} holds.  A second integration by parts
+yields
+\[
+\int_a^b
+\bigl(-u''+u-f\bigr)\varphi
+=0
+\]
+for every $\varphi\in C^1([a,b])$ vanishing at the endpoints.  In particular,
+\[
+\int_a^b
+\bigl(-u''+u-f\bigr)\varphi
+=0
+\qquad
+\forall\,\varphi\in C_c^1(I).
+\]
+Hence
+\[
+-u''+u=f
+\qquad\text{a.e. in }I.
+\]
+Since $u''$, $u$, and $f$ are continuous, the equality holds everywhere on
+$[a,b]$.  Thus every sufficiently regular weak solution is a classical
+solution.
+
+The remaining task is therefore not to solve
+\eqref{eq:motivation-classical-problem} directly, but to construct the
+function spaces in which Steps A--C can be carried out.  This begins with
+$W^{1,p}(I)$.
+
+% ============================================================
+% Section 10.2
+% Primary source: Brezis, Chapter 8, Section 8.2
+% Secondary cross-check: Bressan, Chapter 8
+% ============================================================
+
+\section{The Sobolev Space \texorpdfstring{$W^{1,p}(I)$}{W¹,ᵖ(I)}}
+\label{sec:w1p-interval}
+
+Let $I=(a,b)$ be an open interval, bounded or unbounded, and let
+$1\le p\le\infty$.  The weak formulation introduced in the preceding
+section requires a notion of derivative that is stable under $L^p$
+convergence and does not presuppose pointwise differentiability.
+
+\begin{definition}[The space $W^{1,p}(I)$]
+\label{def:w1p-interval}
+The Sobolev space $W^{1,p}(I)$ is defined by
+\[
+W^{1,p}(I)
+=
+\left\{
+u\in L^p(I):
+\begin{array}{l}
+\text{there exists }g\in L^p(I)\text{ such that}\\[1mm]
+\displaystyle
+\int_I u\varphi'
+=
+-\int_I g\varphi
+\quad
+\forall\,\varphi\in C_c^1(I)
+\end{array}
+\right\}.
+\]
+The function $g$ is uniquely determined almost everywhere and is denoted by
+\[
+u'=Du=g.
+\]
+We also set
+\[
+H^1(I)=W^{1,2}(I).
+\]
+\end{definition}
+
+The functions $\varphi\in C_c^1(I)$ are called \emph{test functions}.
+One may equivalently use $C_c^\infty(I)$ in
+\Cref{def:w1p-interval}: mollification of a compactly supported
+$C^1$ function gives convergence in $C^1$.
+
+If $u\in C^1(I)\cap L^p(I)$ and its classical derivative belongs to
+$L^p(I)$, then $u\in W^{1,p}(I)$ and the weak derivative coincides with
+the classical derivative.
+
+\begin{example}[A weak derivative across a corner]
+\label{ex:absolute-value-w1p}
+Let $I=(-1,1)$ and
+\[
+u(x)=|x|.
+\]
+Then $u\in W^{1,p}(I)$ for every $1\le p\le\infty$, with
+\[
+u'(x)=
+\begin{cases}
+-1, & -1<x<0,\\
+ 1, & 0<x<1,
+\end{cases}
+\qquad\text{a.e.}
+\]
+Indeed, integration by parts separately on $(-1,0)$ and $(0,1)$ shows
+that the boundary terms at $0$ cancel.
+
+More generally, every continuous function on $\overline I$ that is
+piecewise $C^1$ with derivative in $L^p(I)$ belongs to $W^{1,p}(I)$.
+In contrast, the sign function above does not belong to $W^{1,p}(I)$:
+its distributional derivative is concentrated at the origin and is not
+represented by an $L^p$ function.
+\end{example}
+
+\begin{remark}[Distributional viewpoint]
+\label{rem:w1p-distribution}
+Every locally integrable function has a derivative in the sense of
+distributions.  Thus
+\[
+W^{1,p}(I)
+=
+\{u\in L^p(I):Du\in L^p(I)\},
+\]
+where the derivative on the right is initially understood
+distributionally.  This viewpoint will be developed systematically in the
+later distribution-theory part; here the integral identity in
+\Cref{def:w1p-interval} is sufficient.
+\end{remark}
+
+We equip $W^{1,p}(I)$ with the norm
+\[
+\|u\|_{W^{1,p}(I)}
+=
+\|u\|_{L^p(I)}
++
+\|u'\|_{L^p(I)}.
+\]
+For $1<p<\infty$ one may equivalently use
+\[
+\left(
+\|u\|_{L^p(I)}^p
++
+\|u'\|_{L^p(I)}^p
+\right)^{1/p}.
+\]
+The space $H^1(I)$ is endowed with the scalar product
+\[
+(u,v)_{H^1(I)}
+=
+\int_I uv+\int_Iu'v',
+\]
+and the corresponding norm
+\[
+\|u\|_{H^1(I)}
+=
+\left(
+\|u\|_{L^2(I)}^2+\|u'\|_{L^2(I)}^2
+\right)^{1/2}.
+\]
+
+\begin{proposition}[Basic structure of $W^{1,p}$]
+\label{prop:w1p-basic-structure}
+For $1\le p\le\infty$, the space $W^{1,p}(I)$ is a Banach space.
+It is reflexive when $1<p<\infty$ and separable when
+$1\le p<\infty$.  In particular, $H^1(I)$ is a separable Hilbert space.
+\end{proposition}
+
+\begin{proof}
+Let $(u_n)$ be Cauchy in $W^{1,p}(I)$.  Then $(u_n)$ and $(u_n')$
+are Cauchy in $L^p(I)$, so that
+\[
+u_n\to u,
+\qquad
+u_n'\to g
+\quad\text{in }L^p(I)
+\]
+for some $u,g\in L^p(I)$.  For every $\varphi\in C_c^1(I)$,
+\[
+\int_Iu_n\varphi'=-\int_Iu_n'\varphi.
+\]
+Passing to the limit gives
+\[
+\int_Iu\varphi'=-\int_Ig\varphi,
+\]
+hence $u\in W^{1,p}(I)$ and $u'=g$.  Thus
+$u_n\to u$ in $W^{1,p}(I)$.
+
+For the remaining assertions consider
+\[
+T:W^{1,p}(I)\longrightarrow L^p(I)\times L^p(I),
+\qquad
+Tu=(u,u').
+\]
+With the sum norm this is an isometry, and its range is closed because
+$W^{1,p}(I)$ is complete.  If $1<p<\infty$, the product
+$L^p\times L^p$ is reflexive, hence so is its closed subspace $T(W^{1,p})$.
+If $1\le p<\infty$, the product is separable, and therefore so is
+$T(W^{1,p})$.  The Hilbert case $p=2$ follows directly from the scalar
+product above.
+\end{proof}
+
+The preceding proof also gives a useful closedness principle:
+if
+\[
+u_n\to u\quad\text{in }L^p(I),
+\qquad
+u_n'\to g\quad\text{in }L^p(I),
+\]
+then
+\[
+u\in W^{1,p}(I),\qquad u'=g,
+\qquad
+u_n\to u\quad\text{in }W^{1,p}(I).
+\]
+
+The decisive simplification in one dimension is that every Sobolev
+function is represented by an actual primitive of its weak derivative.
+
+\begin{lemma}[Vanishing weak derivative]
+\label{lem:weak-derivative-zero}
+Let $f\in L_{\mathrm{loc}}^1(I)$ satisfy
+\[
+\int_I f\varphi'=0
+\qquad
+\forall\,\varphi\in C_c^1(I).
+\]
+Then $f$ is constant almost everywhere on $I$.
+\end{lemma}
+
+\begin{proof}
+Choose $\psi\in C_c(I)$ with
+\[
+\int_I\psi=1.
+\]
+For $w\in C_c(I)$ set
+\[
+h=w-\left(\int_Iw\right)\psi.
+\]
+Then $h\in C_c(I)$ and $\int_Ih=0$, so $h$ admits a primitive
+$\varphi\in C_c^1(I)$ satisfying $\varphi'=h$.  Hence
+\[
+0
+=
+\int_If\varphi'
+=
+\int_Ifw
+-
+\left(\int_Iw\right)\int_If\psi.
+\]
+Therefore
+\[
+\int_I
+\left(
+f-\int_If\psi
+\right)w=0
+\qquad
+\forall\,w\in C_c(I).
+\]
+The fundamental lemma for $L_{\mathrm{loc}}^1$ functions yields
+\[
+f=\int_If\psi
+\qquad\text{a.e. on }I.
+\]
+\end{proof}
+
+\begin{lemma}[Weak derivative of a primitive]
+\label{lem:primitive-weak-derivative}
+Let $g\in L_{\mathrm{loc}}^1(I)$ and fix $y_0\in I$.  Define
+\[
+v(x)=\int_{y_0}^xg(t)\,dt.
+\]
+Then $v\in C(I)$ and
+\[
+\int_Iv\varphi'
+=
+-\int_Ig\varphi
+\qquad
+\forall\,\varphi\in C_c^1(I).
+\]
+\end{lemma}
+
+\begin{proof}
+Continuity follows from absolute continuity of the Lebesgue integral.
+For $\varphi\in C_c^1(I)$, Fubini's theorem gives
+\[
+\begin{aligned}
+\int_Iv(x)\varphi'(x)\,dx
+&=
+\int_I
+\left(
+\int_{y_0}^xg(t)\,dt
+\right)\varphi'(x)\,dx\\
+&=
+-\int_Ig(t)\varphi(t)\,dt.
+\end{aligned}
+\]
+Thus the weak derivative of $v$ is $g$.
+\end{proof}
+
+\begin{theorem}[Continuous representative]
+\label{thm:w1p-continuous-representative}
+Let $u\in W^{1,p}(I)$, where $1\le p\le\infty$.
+Then there exists a unique continuous representative
+$\widetilde u\in C(\overline I)$ such that
+\[
+u=\widetilde u
+\qquad\text{a.e. on }I,
+\]
+and
+\[
+\widetilde u(x)-\widetilde u(y)
+=
+\int_y^xu'(t)\,dt
+\qquad
+\forall\,x,y\in\overline I.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $y_0\in I$ and set
+\[
+v(x)=\int_{y_0}^xu'(t)\,dt.
+\]
+By \Cref{lem:primitive-weak-derivative},
+\[
+\int_Iv\varphi'=-\int_Iu'\varphi
+\qquad
+\forall\,\varphi\in C_c^1(I).
+\]
+Since the same identity holds with $u$ in place of $v$,
+\[
+\int_I(u-v)\varphi'=0.
+\]
+By \Cref{lem:weak-derivative-zero},
+\[
+u-v=C
+\qquad\text{a.e.}
+\]
+for some constant $C$.  Hence
+\[
+\widetilde u(x)=C+\int_{y_0}^xu'(t)\,dt
+\]
+is a continuous representative of $u$, and the integral formula follows.
+
+If two continuous representatives agree almost everywhere, their
+difference is continuous and vanishes almost everywhere; hence it vanishes
+everywhere.  Thus the representative is unique.
+\end{proof}
+
+From now on we identify every $u\in W^{1,p}(I)$ with this continuous
+representative whenever pointwise values are used.  In particular,
+if $u'\in C(\overline I)$, then
+\[
+u\in C^1(\overline I)
+\]
+and its weak derivative is the ordinary derivative.
+
+\begin{proposition}[A dual characterization of the weak derivative]
+\label{prop:w1p-dual-characterization}
+Let $1<p\le\infty$ and $u\in L^p(I)$.  The following are equivalent:
+\begin{enumerate}
+  \item $u\in W^{1,p}(I)$;
+  \item there exists $C\ge0$ such that
+  \[
+  \left|
+  \int_Iu\varphi'
+  \right|
+  \le
+  C\|\varphi\|_{L^{p'}(I)}
+  \qquad
+  \forall\,\varphi\in C_c^1(I).
+  \]
+\end{enumerate}
+Moreover, in the second condition one may take
+\[
+C=\|u'\|_{L^p(I)}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $u\in W^{1,p}(I)$, then
+\[
+\left|
+\int_Iu\varphi'
+\right|
+=
+\left|
+\int_Iu'\varphi
+\right|
+\le
+\|u'\|_p\|\varphi\|_{p'}.
+\]
+
+Conversely, define
+\[
+F(\varphi)
+=
+-\int_Iu\varphi',
+\qquad
+\varphi\in C_c^1(I).
+\]
+Since $p'<\infty$, $C_c^1(I)$ is dense in $L^{p'}(I)$, and the assumed
+estimate extends $F$ uniquely to a bounded functional on $L^{p'}(I)$.
+By the representation theorem for $(L^{p'})^*$, there exists
+$g\in L^p(I)$ such that
+\[
+F(\varphi)=\int_Ig\varphi.
+\]
+Thus
+\[
+\int_Iu\varphi'=-\int_Ig\varphi,
+\]
+so $u\in W^{1,p}(I)$ with $u'=g$.
+\end{proof}
+
+\begin{remark}[The endpoint $p=1$: absolute continuity and $BV$]
+\label{rem:w11-bv}
+For $p=1$, the implication
+\[
+u\in W^{1,1}(I)
+\quad\Longrightarrow\quad
+\left|
+\int_Iu\varphi'
+\right|
+\le C\|\varphi\|_\infty
+\]
+remains true, but the converse fails.
+
+On a bounded interval the continuous representatives of
+$W^{1,1}(I)$ are precisely the absolutely continuous functions.  By
+contrast, the latter estimate characterizes functions whose distributional
+derivative is a finite measure, namely functions of bounded variation.
+Thus
+\[
+W^{1,1}(I)\subset BV(I),
+\]
+and the inclusion is strict.  This is the one-dimensional interface with
+the $BV$ theory developed earlier in Measure and Integration.
+\end{remark}
+
+\begin{proposition}[$W^{1,\infty}$ and Lipschitz functions]
+\label{prop:w1infty-lipschitz}
+Let $u\in L^\infty(I)$.  Then $u\in W^{1,\infty}(I)$ if and only if
+there exists $C\ge0$ such that
+\[
+|u(x)-u(y)|
+\le
+C|x-y|
+\]
+for almost every $x,y\in I$.  Equivalently, $u$ admits a Lipschitz
+representative.
+\end{proposition}
+
+\begin{proof}
+If $u\in W^{1,\infty}(I)$, then
+\Cref{thm:w1p-continuous-representative} gives
+\[
+|u(x)-u(y)|
+=
+\left|
+\int_y^xu'(t)\,dt
+\right|
+\le
+\|u'\|_\infty|x-y|.
+\]
+
+Conversely, assume the Lipschitz estimate.  For
+$\varphi\in C_c^1(I)$ and sufficiently small $h$,
+\[
+\int_I[u(x+h)-u(x)]\varphi(x)\,dx
+=
+\int_Iu(x)[\varphi(x-h)-\varphi(x)]\,dx.
+\]
+Hence
+\[
+\left|
+\int_Iu(x)
+\frac{\varphi(x-h)-\varphi(x)}{h}\,dx
+\right|
+\le
+C\|\varphi\|_{L^1(I)}.
+\]
+Letting $h\to0$ yields
+\[
+\left|
+\int_Iu\varphi'
+\right|
+\le
+C\|\varphi\|_1.
+\]
+The characterization in
+\Cref{prop:w1p-dual-characterization} with $p=\infty$ gives
+$u\in W^{1,\infty}(I)$.
+\end{proof}
+
+For functions on the whole line, the preceding argument has an
+$L^p$ version.  Write
+\[
+(\tau_hu)(x)=u(x+h).
+\]
+
+\begin{proposition}[Translation characterization]
+\label{prop:w1p-translation}
+Let $1<p<\infty$ and $u\in L^p(\mathbb R)$.  The following are equivalent:
+\begin{enumerate}
+  \item $u\in W^{1,p}(\mathbb R)$;
+  \item there exists $C\ge0$ such that
+  \[
+  \|\tau_hu-u\|_{L^p(\mathbb R)}
+  \le
+  C|h|
+  \qquad
+  \forall\,h\in\mathbb R.
+  \]
+\end{enumerate}
+If $u\in W^{1,p}(\mathbb R)$, one may take
+\[
+C=\|u'\|_{L^p(\mathbb R)}.
+\]
+The implication $(1)\Rightarrow(2)$ remains valid for $p=1$.
+\end{proposition}
+
+\begin{proof}
+Assume first that $u\in W^{1,p}(\mathbb R)$.  By
+\Cref{thm:w1p-continuous-representative},
+\[
+u(x+h)-u(x)
+=
+h\int_0^1u'(x+sh)\,ds.
+\]
+Jensen's inequality gives
+\[
+|u(x+h)-u(x)|^p
+\le
+|h|^p
+\int_0^1|u'(x+sh)|^p\,ds.
+\]
+Integrating in $x$ and using translation invariance of Lebesgue measure,
+\[
+\|\tau_hu-u\|_p^p
+\le
+|h|^p\|u'\|_p^p.
+\]
+
+Conversely, suppose the translation estimate holds.  For
+$\varphi\in C_c^1(\mathbb R)$,
+\[
+\int_{\mathbb R}
+[u(x+h)-u(x)]\varphi(x)\,dx
+=
+\int_{\mathbb R}
+u(x)[\varphi(x-h)-\varphi(x)]\,dx.
+\]
+By Hölder's inequality,
+\[
+\left|
+\int_{\mathbb R}
+u(x)
+\frac{\varphi(x-h)-\varphi(x)}{h}\,dx
+\right|
+\le
+C\|\varphi\|_{p'}.
+\]
+Letting $h\to0$ gives
+\[
+\left|
+\int_{\mathbb R}u\varphi'
+\right|
+\le
+C\|\varphi\|_{p'}.
+\]
+Apply \Cref{prop:w1p-dual-characterization}.
+\end{proof}
+
+Many analytic operations, particularly convolution, are naturally defined
+on the whole line.  We therefore need to extend Sobolev functions without
+destroying their Sobolev regularity.
+
+\begin{theorem}[Extension operator]
+\label{thm:w1p-extension}
+Let $1\le p\le\infty$.  There exists a bounded linear operator
+\[
+P:W^{1,p}(I)\longrightarrow W^{1,p}(\mathbb R)
+\]
+such that
+\[
+(Pu)|_I=u
+\qquad
+\forall\,u\in W^{1,p}(I),
+\]
+and
+\[
+\|Pu\|_{L^p(\mathbb R)}
+\le
+C\|u\|_{L^p(I)},
+\qquad
+\|Pu\|_{W^{1,p}(\mathbb R)}
+\le
+C\|u\|_{W^{1,p}(I)}.
+\]
+The constant $C$ depends only on the length of $I$.
+\end{theorem}
+
+\begin{proof}
+We first consider the half-line $I=(0,\infty)$.  For
+$u\in W^{1,p}(0,\infty)$ define its even reflection by
+\[
+u^*(x)
+=
+\begin{cases}
+u(x), & x\ge0,\\
+u(-x), & x<0.
+\end{cases}
+\]
+Set
+\[
+v(x)
+=
+\begin{cases}
+u'(x), & x>0,\\
+-u'(-x), & x<0.
+\end{cases}
+\]
+Then
+\[
+u^*(x)-u^*(0)
+=
+\int_0^xv(t)\,dt.
+\]
+By the primitive characterization,
+\[
+u^*\in W^{1,p}(\mathbb R),
+\qquad
+(u^*)'=v,
+\]
+and
+\[
+\|u^*\|_{W^{1,p}(\mathbb R)}
+\le
+2\|u\|_{W^{1,p}(0,\infty)}.
+\]
+
+Now suppose that $I$ is bounded.  After an affine change of variables it
+suffices to treat $I=(0,1)$.  Choose
+$\eta\in C^1(\mathbb R)$ such that
+\[
+0\le\eta\le1,
+\qquad
+\eta=1\text{ on }(-\infty,\tfrac14],
+\qquad
+\eta=0\text{ on }[\tfrac34,\infty).
+\]
+Write
+\[
+u=\eta u+(1-\eta)u.
+\]
+
+Extend $\eta u$ by zero to $(0,\infty)$.  Since $\eta$ vanishes near
+$x=1$,
+\[
+\widetilde{\eta u}\in W^{1,p}(0,\infty),
+\qquad
+(\widetilde{\eta u})'
+=
+\widetilde{\eta'u}+\widetilde{\eta u'}.
+\]
+Reflect this function across $0$ to obtain
+$v_1\in W^{1,p}(\mathbb R)$.  Similarly, extend $(1-\eta)u$ across the
+right endpoint and reflect about $x=1$, obtaining
+$v_2\in W^{1,p}(\mathbb R)$.  Both satisfy
+\[
+\|v_j\|_{L^p(\mathbb R)}
+\le
+C\|u\|_{L^p(I)},
+\qquad
+\|v_j\|_{W^{1,p}(\mathbb R)}
+\le
+C\|u\|_{W^{1,p}(I)}.
+\]
+Then
+\[
+Pu=v_1+v_2
+\]
+has the required properties.
+\end{proof}
+
+\begin{remark}[Extension is not zero extension]
+\label{rem:extension-not-zero}
+For a general $u\in W^{1,p}(I)$, extending $u$ by zero outside $I$
+does \emph{not} produce an element of $W^{1,p}(\mathbb R)$: jumps at the
+endpoints create singular distributional derivatives.  The precise class
+for which zero extension works will be identified in the next section by
+$W_0^{1,p}(I)$.
+\end{remark}
+
+The extension theorem allows us to transfer regularization and cut-off
+arguments from $\mathbb R$ back to arbitrary intervals.
+
+\begin{lemma}[Differentiation of a convolution]
+\label{lem:w1p-convolution}
+Let $\rho\in L^1(\mathbb R)$ and
+$v\in W^{1,p}(\mathbb R)$, $1\le p\le\infty$.  Then
+\[
+\rho*v\in W^{1,p}(\mathbb R),
+\qquad
+(\rho*v)'=\rho*v'.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\rho$ has compact support, then for every
+$\varphi\in C_c^1(\mathbb R)$, Fubini's theorem gives
+\[
+\int_{\mathbb R}(\rho*v)\varphi'
+=
+\int_{\mathbb R}v\,(\check\rho*\varphi)'
+=
+-\int_{\mathbb R}v'(\check\rho*\varphi)
+=
+-\int_{\mathbb R}(\rho*v')\varphi.
+\]
+Thus the assertion follows from the definition of weak derivative.
+
+For general $\rho\in L^1$, choose
+$\rho_n\in C_c(\mathbb R)$ with
+$\rho_n\to\rho$ in $L^1$.  Young's inequality yields
+\[
+\rho_n*v\to\rho*v,
+\qquad
+\rho_n*v'\to\rho*v'
+\quad\text{in }L^p,
+\]
+and the closedness principle proved after
+\Cref{prop:w1p-basic-structure} gives the conclusion.
+\end{proof}
+
+\begin{theorem}[Density]
+\label{thm:w1p-density}
+Let $1\le p<\infty$ and $u\in W^{1,p}(I)$.  Then there exists a sequence
+\[
+u_n\in C_c^\infty(\mathbb R)
+\]
+such that
+\[
+u_n|_I\longrightarrow u
+\qquad
+\text{in }W^{1,p}(I).
+\]
+\end{theorem}
+
+\begin{proof}
+By \Cref{thm:w1p-extension}, it suffices to treat the case
+$I=\mathbb R$.
+
+Choose $\zeta\in C_c^\infty(\mathbb R)$ such that
+\[
+0\le\zeta\le1,
+\qquad
+\zeta=1\text{ on }[-1,1],
+\qquad
+\zeta=0\text{ outside }[-2,2],
+\]
+and set
+\[
+\zeta_n(x)=\zeta(x/n).
+\]
+For every $f\in L^p(\mathbb R)$,
+\[
+\zeta_nf\to f
+\qquad\text{in }L^p(\mathbb R).
+\]
+
+Let $(\rho_n)$ be a sequence of mollifiers and define
+\[
+u_n=\zeta_n(\rho_n*u).
+\]
+Then $u_n\in C_c^\infty(\mathbb R)$.  Moreover,
+\[
+\begin{aligned}
+\|u_n-u\|_p
+&\le
+\|\rho_n*u-u\|_p
++
+\|\zeta_nu-u\|_p
+\longrightarrow0.
+\end{aligned}
+\]
+By \Cref{lem:w1p-convolution},
+\[
+u_n'
+=
+\zeta_n'(\rho_n*u)
++
+\zeta_n(\rho_n*u').
+\]
+Since
+\[
+\|\zeta_n'\|_\infty
+\le
+\frac{C}{n},
+\]
+we obtain
+\[
+\begin{aligned}
+\|u_n'-u'\|_p
+&\le
+\frac{C}{n}\|u\|_p
++
+\|\rho_n*u'-u'\|_p
++
+\|\zeta_nu'-u'\|_p\\
+&\longrightarrow0.
+\end{aligned}
+\]
+Hence $u_n\to u$ in $W^{1,p}(\mathbb R)$.
+\end{proof}
+
+Notice the distinction between
+\[
+C_c^\infty(\mathbb R)|_I
+\quad\text{and}\quad
+C_c^\infty(I).
+\]
+The former is dense in $W^{1,p}(I)$ by
+\Cref{thm:w1p-density}; the latter is generally not.  This distinction is
+precisely what leads to $W_0^{1,p}(I)$.
+
+We now reach the basic one-dimensional Sobolev inequality.
+
+\begin{theorem}[One-dimensional Sobolev embedding]
+\label{thm:w1p-sobolev-embedding}
+There exists a constant $C$, depending only on the length of $I$, such that
+\[
+\|u\|_{L^\infty(I)}
+\le
+C\|u\|_{W^{1,p}(I)}
+\qquad
+\forall\,u\in W^{1,p}(I),
+\quad
+1\le p\le\infty.
+\]
+Thus
+\[
+W^{1,p}(I)\hookrightarrow L^\infty(I)
+\]
+continuously for every $1\le p\le\infty$.
+
+If $I$ is bounded, then
+\[
+W^{1,p}(I)\hookrightarrow C(\overline I)
+\]
+is compact for every $1<p\le\infty$, while
+\[
+W^{1,1}(I)\hookrightarrow L^q(I)
+\]
+is compact for every $1\le q<\infty$.
+\end{theorem}
+
+\begin{proof}
+By the extension theorem it suffices first to prove the $L^\infty$
+estimate on $\mathbb R$.  Let
+$v\in C_c^1(\mathbb R)$ and $1\le p<\infty$.  Set
+\[
+G(s)=|s|^{p-1}s.
+\]
+Then
+\[
+(G(v))'
+=
+p|v|^{p-1}v',
+\]
+and therefore
+\[
+|v(x)|^p
+\le
+p\int_{\mathbb R}|v|^{p-1}|v'|.
+\]
+Hölder's inequality gives
+\[
+|v(x)|^p
+\le
+p\|v\|_p^{p-1}\|v'\|_p,
+\]
+hence
+\[
+\|v\|_\infty
+\le
+C\|v\|_{W^{1,p}(\mathbb R)}.
+\]
+The constant may be chosen independently of $p$.  Density now extends the
+estimate to every $u\in W^{1,p}(\mathbb R)$.  The case $p=\infty$ is
+immediate.
+
+Suppose next that $I$ is bounded and $1<p\le\infty$.  If
+$\|u\|_{W^{1,p}}\le1$, then
+\[
+|u(x)-u(y)|
+=
+\left|
+\int_y^xu'(t)\,dt
+\right|
+\le
+\|u'\|_p|x-y|^{1/p'}
+\le
+|x-y|^{1/p'}.
+\]
+Together with the uniform $L^\infty$ estimate, the unit ball of
+$W^{1,p}(I)$ is uniformly bounded and equicontinuous in
+$C(\overline I)$.  Ascoli--Arzelà therefore yields compactness.
+
+Finally let the unit ball of $W^{1,1}(I)$ be denoted by $H$, and extend it
+to a bounded family $F\subset W^{1,1}(\mathbb R)$ by
+\Cref{thm:w1p-extension}.  The family is bounded in both $L^1$ and
+$L^\infty$, hence in every finite $L^q$.  Moreover,
+\Cref{prop:w1p-translation} gives
+\[
+\|\tau_hf-f\|_1
+\le
+|h|\|f'\|_1
+\le
+C|h|.
+\]
+Consequently,
+\[
+\|\tau_hf-f\|_q^q
+\le
+(2\|f\|_\infty)^{q-1}
+\|\tau_hf-f\|_1
+\le
+C|h|,
+\]
+uniformly for $f\in F$.  The strong compactness criterion in
+$L^q(\mathbb R)$ now gives compactness in $L^q(I)$.
+\end{proof}
+
+\begin{remark}[The compactness endpoints]
+\label{rem:w1p-compactness-endpoints}
+The embedding
+\[
+W^{1,1}(I)\hookrightarrow C(\overline I)
+\]
+is continuous but not compact, even when $I$ is bounded.  For
+$1<p\le\infty$, compactness in $C(\overline I)$ also fails when $I$ is
+unbounded: translations can move a fixed profile to infinity without
+changing its Sobolev norm.
+
+Nevertheless, bounded sequences in $W^{1,p}(I)$, $p>1$, are locally
+compact in the uniform topology, while bounded sequences in $W^{1,1}$
+still enjoy the pointwise compactness furnished by Helly's selection
+theorem.
+\end{remark}
+
+On a bounded interval, the same estimates show that for every
+$1\le q\le\infty$,
+\[
+u\longmapsto
+\|u'\|_{L^p(I)}+\|u\|_{L^q(I)}
+\]
+defines a norm equivalent to the usual $W^{1,p}$ norm.
+
+If $I$ is unbounded and $u\in W^{1,p}(I)$, then
+\[
+u\in L^q(I)
+\qquad
+\forall\,q\in[p,\infty],
+\]
+because
+\[
+\int_I|u|^q
+\le
+\|u\|_\infty^{q-p}\|u\|_p^p.
+\]
+In general there is no inclusion into $L^q(I)$ for $q<p$.
+
+\begin{corollary}[Decay at infinity]
+\label{cor:w1p-decay-infinity}
+Let $I$ be an unbounded interval and let
+$u\in W^{1,p}(I)$ with $1\le p<\infty$.  Then
+\[
+\lim_{\substack{x\in I\\ |x|\to\infty}}u(x)=0.
+\]
+\end{corollary}
+
+\begin{proof}
+Choose $u_n\in C_c^\infty(\mathbb R)$ with
+\[
+u_n|_I\to u
+\qquad
+\text{in }W^{1,p}(I).
+\]
+By \Cref{thm:w1p-sobolev-embedding},
+\[
+\|u_n-u\|_{L^\infty(I)}\to0.
+\]
+Given $\varepsilon>0$, choose $n$ such that
+$\|u_n-u\|_\infty<\varepsilon$.  Since $u_n$ has compact support,
+$u_n(x)=0$ for sufficiently large $|x|$, and hence
+$|u(x)|<\varepsilon$ there.
+\end{proof}
+
+The density theorem also allows the usual differential rules to be
+transferred from smooth functions to Sobolev functions.
+
+\begin{corollary}[Product rule]
+\label{cor:w1p-product-rule}
+Let $u,v\in W^{1,p}(I)$, $1\le p\le\infty$.  Then
+\[
+uv\in W^{1,p}(I)
+\]
+and
+\[
+(uv)'=u'v+uv'
+\qquad\text{a.e. on }I.
+\]
+Moreover,
+\[
+\int_y^xu'v
+=
+u(x)v(x)-u(y)v(y)
+-
+\int_y^xuv'
+\qquad
+\forall\,x,y\in\overline I.
+\]
+\end{corollary}
+
+\begin{proof}
+Assume first $p<\infty$.  By
+\Cref{thm:w1p-density}, choose
+$u_n,v_n\in C_c^\infty(\mathbb R)$ converging respectively to $u,v$ in
+$W^{1,p}(I)$.  The Sobolev embedding also gives uniform convergence on
+$I$.  Hence
+\[
+u_nv_n\to uv
+\quad\text{in }L^p(I),
+\]
+while
+\[
+(u_nv_n)'
+=
+u_n'v_n+u_nv_n'
+\longrightarrow
+u'v+uv'
+\quad\text{in }L^p(I).
+\]
+Closedness of the weak derivative yields the product rule.  Integration of
+that identity gives the integration-by-parts formula.
+
+For $p=\infty$, localize to an arbitrary bounded interval
+$J\Subset I$ containing the support of the test function and apply the
+already proved finite-$p$ result there.
+\end{proof}
+
+In particular, $W^{1,p}(I)$ is a Banach algebra: using
+\Cref{thm:w1p-sobolev-embedding},
+\[
+\|uv\|_{W^{1,p}}
+\le
+C\|u\|_{W^{1,p}}\|v\|_{W^{1,p}}.
+\]
+
+\begin{corollary}[Chain rule]
+\label{cor:w1p-chain-rule}
+Let $G\in C^1(\mathbb R)$ satisfy $G(0)=0$, and let
+$u\in W^{1,p}(I)$ with $1\le p\le\infty$.  Then
+\[
+G\circ u\in W^{1,p}(I)
+\]
+and
+\[
+(G\circ u)'
+=
+(G'\circ u)u'
+\qquad\text{a.e. on }I.
+\]
+If $I$ is bounded, or if $p=\infty$, the condition $G(0)=0$ is unnecessary.
+\end{corollary}
+
+\begin{proof}
+Set $M=\|u\|_\infty$.  Since $G(0)=0$,
+\[
+|G(s)|\le C|s|
+\qquad
+(|s|\le M),
+\]
+while $G'$ is bounded on $[-M,M]$.  Thus
+\[
+G(u)\in L^p(I),
+\qquad
+G'(u)u'\in L^p(I).
+\]
+
+For $p<\infty$, take a smooth approximating sequence
+$u_n\to u$ in $W^{1,p}(I)$.  Then $u_n\to u$ uniformly, and therefore
+\[
+G(u_n)\to G(u)
+\quad\text{in }L^p(I),
+\]
+and
+\[
+G'(u_n)u_n'
+\to
+G'(u)u'
+\quad\text{in }L^p(I).
+\]
+Since
+\[
+(G(u_n))'=G'(u_n)u_n',
+\]
+closedness of the weak derivative gives the result.  The case
+$p=\infty$ follows by localization as in
+\Cref{cor:w1p-product-rule}.
+\end{proof}
+
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{The Sobolev Spaces Wᵐ,ᵖ(I)}{fa.extra.10.1}
+\subsection*{The Sobolev Spaces $W^{m,p}(I)$}
+
+\begin{definition}[Higher-order Sobolev spaces]
+\label{def:wmp-interval}
+Let $m\ge2$ be an integer and $1\le p\le\infty$.  Define inductively
+\[
+W^{m,p}(I)
+=
+\left\{
+u\in W^{m-1,p}(I):
+u'\in W^{m-1,p}(I)
+\right\}.
+\]
+We also set
+\[
+H^m(I)=W^{m,2}(I).
+\]
+\end{definition}
+
+Equivalently, $u\in W^{m,p}(I)$ if and only if there exist
+$g_1,\dots,g_m\in L^p(I)$ such that
+\[
+\int_Iu\,D^j\varphi
+=
+(-1)^j\int_Ig_j\varphi
+\qquad
+\forall\,\varphi\in C_c^\infty(I),
+\quad
+1\le j\le m.
+\]
+We then write
+\[
+D^ju=g_j.
+\]
+
+The space $W^{m,p}(I)$ is equipped with
+\[
+\|u\|_{W^{m,p}(I)}
+=
+\|u\|_{L^p(I)}
++
+\sum_{j=1}^m
+\|D^ju\|_{L^p(I)},
+\]
+while $H^m(I)$ carries the scalar product
+\[
+(u,v)_{H^m(I)}
+=
+\int_Iuv
++
+\sum_{j=1}^m
+\int_ID^ju\,D^jv.
+\]
+
+The norm above is equivalent to
+\[
+\|u\|_{L^p(I)}
++
+\|D^mu\|_{L^p(I)}.
+\]
+More precisely, for $1\le j\le m-1$ and every $\varepsilon>0$ there
+exists $C=C(\varepsilon,m,p,|I|)$ such that
+\[
+\|D^ju\|_{L^p(I)}
+\le
+\varepsilon\|D^mu\|_{L^p(I)}
++
+C\|u\|_{L^p(I)}
+\qquad
+\forall\,u\in W^{m,p}(I).
+\]
+
+Repeated application of the one-dimensional results above gives the
+corresponding structural properties of $W^{m,p}$.  In particular, if $I$
+is bounded,
+\[
+W^{m,p}(I)\hookrightarrow C^{m-1}(\overline I)
+\]
+continuously for every $1\le p\le\infty$, and compactly for
+$1<p\le\infty$.
+
+
+% ============================================================
+% Local exercises
+% ============================================================
+
+\begin{exercise}[Integrability on an unbounded interval]
+\label{ex:w1p-tail-example}
+Let $0<\alpha<1$ and define
+\[
+u(x)
+=
+(1+x^2)^{-\alpha/2}
+\bigl(\log(2+x^2)\bigr)^{-1},
+\qquad
+x\in\mathbb R.
+\]
+Show that
+\[
+u\in W^{1,p}(\mathbb R)
+\qquad
+\forall\,p\in[1/\alpha,\infty],
+\]
+whereas
+\[
+u\notin L^q(\mathbb R)
+\qquad
+\forall\,1\le q<1/\alpha.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Only the behavior as $|x|\to\infty$ matters.  There,
+\[
+u(x)\asymp
+|x|^{-\alpha}(\log|x|)^{-1},
+\]
+so compare $\int^\infty |u|^r$ with
+\[
+\int^\infty
+x^{-\alpha r}(\log x)^{-r}\,dx.
+\]
+At the endpoint $r=1/\alpha$, the extra logarithmic factor makes the
+integral finite.  Differentiate $u$ explicitly; its derivative has one
+additional power of $|x|^{-1}$ and therefore lies in all the required
+$L^p$ spaces.
+\end{proofidea}
+
+
+\begin{exercise}[Translations and failure of compactness]
+\label{ex:w1p-translation-noncompact}
+Fix a nonzero function $\varphi\in C_c^\infty(\mathbb R)$ and define
+\[
+u_n(x)=\varphi(x+n).
+\]
+Let $1\le p\le\infty$.
+
+\begin{enumerate}
+  \item Show that $(u_n)$ is bounded in $W^{1,p}(\mathbb R)$.
+  \item Show that no subsequence of $(u_n)$ converges strongly in
+  $L^q(\mathbb R)$ for any $1\le q\le\infty$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Translation invariance gives
+\[
+\|u_n\|_p=\|\varphi\|_p,
+\qquad
+\|u_n'\|_p=\|\varphi'\|_p,
+\]
+so the Sobolev norms are constant.
+
+Since $\varphi$ has compact support, sufficiently distant translates have
+disjoint supports.  For such $m,n$,
+\[
+\|u_n-u_m\|_q
+\]
+is bounded below by a positive constant independent of $m,n$.  Hence no
+subsequence can be Cauchy in $L^q(\mathbb R)$.
+\end{proofidea}
+
+
+\begin{exercise}[Difference quotients]
+\label{ex:w1p-difference-quotients}
+Let $1\le p<\infty$ and
+$u\in W^{1,p}(\mathbb R)$.  For $h>0$ define
+\[
+D_hu(x)
+=
+\frac{u(x+h)-u(x)}{h}.
+\]
+Prove that
+\[
+D_hu\longrightarrow u'
+\qquad
+\text{in }L^p(\mathbb R)
+\]
+as $h\to0$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $v\in C_c^1(\mathbb R)$,
+\[
+D_hv(x)
+=
+\int_0^1v'(x+th)\,dt,
+\]
+so translation continuity in $L^p$ gives
+\[
+D_hv\to v'
+\quad\text{in }L^p.
+\]
+Now approximate $u$ by
+$v\in C_c^1(\mathbb R)$ in $W^{1,p}$.  The estimate
+\[
+\|D_h(u-v)\|_p
+\le
+\|(u-v)'\|_p,
+\]
+which follows from the integral representation in
+\Cref{thm:w1p-continuous-representative}, is uniform in $h$.  Use
+\[
+\|D_hu-u'\|_p
+\le
+\|D_h(u-v)\|_p
++
+\|D_hv-v'\|_p
++
+\|v'-u'\|_p
+\]
+and first choose $v$ close to $u$, then let $h\to0$.
+\end{proofidea}
+
+% ============================================================
+% Section 10.3
+% Primary source: Brezis, Chapter 8, Section 8.3
+% Secondary cross-check: Bressan, Chapter 8
+% ============================================================
+
+\section{The Space \texorpdfstring{$W_0^{1,p}(I)$}{W₀¹,ᵖ(I)}}
+\label{sec:w01p-interval}
+
+The space $W^{1,p}(I)$ contains functions with arbitrary boundary values.
+For homogeneous Dirichlet problems the appropriate subspace is obtained by
+closing compactly supported smooth functions in the Sobolev norm.
+
+\begin{definition}[The space $W_0^{1,p}(I)$]
+\label{def:w01p-interval}
+Let $1\le p<\infty$.  We define
+\[
+W_0^{1,p}(I)
+=
+\overline{C_c^1(I)}^{\,W^{1,p}(I)}
+\]
+and set
+\[
+H_0^1(I)=W_0^{1,2}(I).
+\]
+\end{definition}
+
+We do not define $W_0^{1,\infty}(I)$ in this way.  The space
+$W_0^{1,p}(I)$ is a closed subspace of $W^{1,p}(I)$; hence it is a
+separable Banach space, and it is reflexive for $1<p<\infty$.
+In particular, $H_0^1(I)$ is a separable Hilbert space.
+
+When $I=\mathbb R$, the density theorem of the preceding section gives
+\[
+W_0^{1,p}(\mathbb R)=W^{1,p}(\mathbb R),
+\qquad
+1\le p<\infty.
+\]
+Moreover,
+\[
+C_c^\infty(I)
+\quad\text{is dense in }W_0^{1,p}(I),
+\]
+and every function
+\[
+u\in W^{1,p}(I)\cap C_c(I)
+\]
+belongs to $W_0^{1,p}(I)$.
+
+The main point is that, in one dimension, the abstract closure condition
+has an exact pointwise interpretation.
+
+\begin{theorem}[Characterization of $W_0^{1,p}(I)$]
+\label{thm:w01p-boundary-characterization}
+Let $1\le p<\infty$ and $u\in W^{1,p}(I)$.  Then
+\[
+u\in W_0^{1,p}(I)
+\quad\Longleftrightarrow\quad
+u=0\ \text{on }\partial I,
+\]
+where pointwise boundary values are understood through the continuous
+representative furnished by
+\Cref{thm:w1p-continuous-representative}.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $u\in W_0^{1,p}(I)$.  There exists
+$(u_n)\subset C_c^1(I)$ such that
+\[
+u_n\to u
+\qquad\text{in }W^{1,p}(I).
+\]
+By the one-dimensional Sobolev embedding,
+\[
+\|u_n-u\|_{L^\infty(I)}
+\longrightarrow0.
+\]
+Since each $u_n$ vanishes in a neighborhood of $\partial I$, its continuous
+representative vanishes on the boundary.  Passing to the uniform limit gives
+\[
+u=0
+\qquad\text{on }\partial I.
+\]
+
+Conversely, suppose that $u\in W^{1,p}(I)$ and
+\[
+u=0\qquad\text{on }\partial I.
+\]
+Choose $G\in C^1(\mathbb R)$ such that
+\[
+G(t)=
+\begin{cases}
+0, & |t|\le1,\\
+t, & |t|\ge2,
+\end{cases}
+\qquad
+|G(t)|\le |t|,
+\]
+with $G'$ bounded, and define
+\[
+u_n=\frac1nG(nu).
+\]
+By the Sobolev chain rule,
+\[
+u_n\in W^{1,p}(I),
+\qquad
+u_n'=G'(nu)u'.
+\]
+Moreover,
+\[
+\operatorname{supp}u_n
+\subset
+\left\{
+x\in I:\ |u(x)|\ge\frac1n
+\right\}.
+\]
+Since $u$ vanishes at every finite endpoint and, on an unbounded end,
+$u(x)\to0$ by \Cref{cor:w1p-decay-infinity}, this set is compactly
+contained in $I$.  Hence
+\[
+u_n\in W_0^{1,p}(I).
+\]
+
+Finally,
+\[
+u_n(x)\to u(x)
+\qquad\text{a.e.},
+\qquad
+|u_n|\le |u|,
+\]
+and therefore
+\[
+u_n\to u
+\qquad\text{in }L^p(I).
+\]
+Also
+\[
+u_n'=G'(nu)u'\to u'
+\qquad\text{a.e.}
+\]
+and
+\[
+|u_n'|\le C|u'|.
+\]
+Here we use the standard fact that the derivative of an absolutely
+continuous function vanishes almost everywhere on each level set; in
+particular $u'=0$ a.e. on $\{u=0\}$.  Dominated convergence yields
+\[
+u_n'\to u'
+\qquad\text{in }L^p(I).
+\]
+Thus
+\[
+u_n\to u
+\qquad\text{in }W^{1,p}(I),
+\]
+and, since $W_0^{1,p}(I)$ is closed,
+\[
+u\in W_0^{1,p}(I).
+\]
+\end{proof}
+
+This theorem explains the role of $W_0^{1,p}(I)$ in boundary value
+problems: a homogeneous Dirichlet condition is no longer imposed as a
+separate pointwise constraint, but is built directly into the function
+space.
+
+\begin{remark}[Equivalent characterizations]
+\label{rem:w01p-equivalent-characterizations}
+Two further descriptions are useful.
+
+Let $u\in L^p(I)$ and define its zero extension
+\[
+\overline u(x)
+=
+\begin{cases}
+u(x), & x\in I,\\
+0, & x\in\mathbb R\setminus I.
+\end{cases}
+\]
+Then
+\[
+u\in W_0^{1,p}(I)
+\quad\Longleftrightarrow\quad
+\overline u\in W^{1,p}(\mathbb R).
+\]
+
+If $1<p<\infty$, then $u\in L^p(I)$ belongs to $W_0^{1,p}(I)$ if and
+only if there exists $C\ge0$ such that
+\[
+\left|
+\int_Iu\varphi'
+\right|
+\le
+C\|\varphi\|_{L^{p'}(I)}
+\qquad
+\forall\,\varphi\in C_c^1(\mathbb R).
+\]
+The difference from the characterization of $W^{1,p}(I)$ is that the test
+functions need not vanish near the endpoints; the resulting identity therefore
+detects boundary jumps.
+\end{remark}
+
+We next obtain the inequality that will provide coercivity in the variational
+problems of the following section.
+
+\begin{proposition}[Poincaré inequality]
+\label{prop:poincare-w01p}
+Suppose that $I=(a,b)$ is bounded and $1\le p<\infty$.  There exists a
+constant $C=C(|I|)$ such that
+\[
+\|u\|_{W^{1,p}(I)}
+\le
+C\|u'\|_{L^p(I)}
+\qquad
+\forall\,u\in W_0^{1,p}(I).
+\]
+Consequently,
+\[
+u\longmapsto\|u'\|_{L^p(I)}
+\]
+is a norm on $W_0^{1,p}(I)$ equivalent to the usual Sobolev norm.
+\end{proposition}
+
+\begin{proof}
+By \Cref{thm:w01p-boundary-characterization},
+\[
+u(a)=0.
+\]
+Hence, for every $x\in[a,b]$,
+\[
+u(x)
+=
+\int_a^xu'(t)\,dt,
+\]
+and therefore
+\[
+|u(x)|
+\le
+\|u'\|_{L^1(I)}.
+\]
+Thus
+\[
+\|u\|_{L^\infty(I)}
+\le
+\|u'\|_{L^1(I)}
+\le
+|I|^{1/p'}\|u'\|_{L^p(I)}.
+\]
+It follows that
+\[
+\|u\|_{L^p(I)}
+\le
+|I|^{1/p}\|u\|_\infty
+\le
+|I|\|u'\|_{L^p(I)}.
+\]
+Hence
+\[
+\|u\|_{W^{1,p}(I)}
+\le
+(1+|I|)\|u'\|_{L^p(I)}.
+\]
+\end{proof}
+
+In particular, on $H_0^1(I)$ the formula
+\[
+(u,v)_{H_0^1}
+=
+\int_Iu'v'
+\]
+defines a scalar product whose associated norm
+\[
+\|u\|_{H_0^1,0}
+=
+\|u'\|_{L^2(I)}
+\]
+is equivalent to the standard $H^1$ norm.
+
+\begin{remark}[Higher-order zero boundary spaces]
+\label{rem:wm0p-interval}
+For $m\ge2$ and $1\le p<\infty$, one defines
+\[
+W_0^{m,p}(I)
+=
+\overline{C_c^m(I)}^{\,W^{m,p}(I)}.
+\]
+In one dimension,
+\[
+W_0^{m,p}(I)
+=
+\left\{
+u\in W^{m,p}(I):
+u=Du=\cdots=D^{m-1}u=0
+\text{ on }\partial I
+\right\}.
+\]
+In particular,
+\[
+W_0^{2,p}(I)
+=
+\left\{
+u\in W^{2,p}(I):
+u=u'=0\text{ on }\partial I
+\right\},
+\]
+whereas
+\[
+W^{2,p}(I)\cap W_0^{1,p}(I)
+=
+\left\{
+u\in W^{2,p}(I):
+u=0\text{ on }\partial I
+\right\}.
+\]
+Thus membership in $W_0^{m,p}$ imposes vanishing traces of all derivatives
+of order below $m$, not merely of the function itself.
+\end{remark}
+
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{The Dual Space of W₀¹,ᵖ(I)}{fa.extra.10.2}
+\subsection*{The Dual Space of $W_0^{1,p}(I)$}
+
+The dual of $W_0^{1,p}(I)$ provides the natural space for right-hand sides
+that need not themselves be functions of the same regularity.
+
+\begin{definition}[Negative-order Sobolev spaces]
+\label{def:wminus1p-interval}
+For $1\le p<\infty$, we denote
+\[
+W^{-1,p'}(I)
+=
+\bigl(W_0^{1,p}(I)\bigr)^*.
+\]
+In the Hilbert case,
+\[
+H^{-1}(I)
+=
+\bigl(H_0^1(I)\bigr)^*.
+\]
+\end{definition}
+
+As usual, $L^2(I)$ is identified with its dual, whereas
+$H_0^1(I)$ is not identified with $H^{-1}(I)$.  Through the pairing
+\[
+f\longmapsto
+\left(
+u\longmapsto\int_Ifu
+\right),
+\]
+we obtain continuous dense injections
+\[
+H_0^1(I)
+\hookrightarrow
+L^2(I)
+\hookrightarrow
+H^{-1}(I).
+\]
+
+If $I$ is bounded, then for every $1\le p<\infty$,
+\[
+W_0^{1,p}(I)
+\hookrightarrow
+L^2(I)
+\hookrightarrow
+W^{-1,p'}(I)
+\]
+continuously; the injections are dense when $1<p<\infty$.
+
+If $I$ is unbounded, the corresponding continuous inclusions hold for
+\[
+1\le p\le2.
+\]
+
+The elements of $W^{-1,p'}(I)$ admit a concrete representation.
+
+\begin{proposition}[Representation of $W^{-1,p'}(I)$]
+\label{prop:wminus1p-representation}
+Let
+\[
+F\in W^{-1,p'}(I),
+\qquad
+1\le p<\infty.
+\]
+Then there exist
+\[
+f_0,f_1\in L^{p'}(I)
+\]
+such that
+\[
+\langle F,u\rangle
+=
+\int_If_0u
++
+\int_If_1u'
+\qquad
+\forall\,u\in W_0^{1,p}(I).
+\]
+The functions may be chosen so that
+\[
+\|F\|_{W^{-1,p'}(I)}
+=
+\max
+\left\{
+\|f_0\|_{L^{p'}(I)},
+\|f_1\|_{L^{p'}(I)}
+\right\}.
+\]
+
+If $I$ is bounded, one may choose a representation with
+\[
+f_0=0.
+\]
+With $W_0^{1,p}(I)$ equipped with the equivalent norm
+$\|u'\|_{L^p}$, the corresponding dual norm may be represented by
+$\|f_1\|_{L^{p'}}$.
+\end{proposition}
+
+\begin{proof}
+Consider
+\[
+E=L^p(I)\times L^p(I)
+\]
+with norm
+\[
+\|(h_0,h_1)\|_E
+=
+\|h_0\|_{L^p}
++
+\|h_1\|_{L^p}.
+\]
+Define
+\[
+T:W_0^{1,p}(I)\longrightarrow E,
+\qquad
+Tu=(u,u').
+\]
+With the standard Sobolev norm, $T$ is an isometry.  Let
+\[
+G=T(W_0^{1,p}(I))
+\]
+and let
+\[
+S=T^{-1}:G\longrightarrow W_0^{1,p}(I).
+\]
+The map
+\[
+\Phi:G\longrightarrow\mathbb R,
+\qquad
+\Phi(h)=\langle F,Sh\rangle,
+\]
+is a bounded linear functional satisfying
+\[
+\|\Phi\|_{G^*}
+=
+\|F\|_{W^{-1,p'}}.
+\]
+
+By the Hahn--Banach theorem, $\Phi$ extends to a functional
+$\widetilde\Phi\in E^*$ with the same norm.  Since
+\[
+E=L^p(I)\times L^p(I),
+\]
+the $L^p$ representation theorem yields functions
+$f_0,f_1\in L^{p'}(I)$ such that
+\[
+\widetilde\Phi(h_0,h_1)
+=
+\int_If_0h_0+\int_If_1h_1.
+\]
+For the sum norm on $E$,
+\[
+\|\widetilde\Phi\|_{E^*}
+=
+\max
+\left\{
+\|f_0\|_{p'},
+\|f_1\|_{p'}
+\right\}.
+\]
+Taking $h=Tu$ gives
+\[
+\langle F,u\rangle
+=
+\int_If_0u+\int_If_1u',
+\]
+together with the asserted norm identity.
+
+If $I$ is bounded, Poincaré's inequality allows us to equip
+$W_0^{1,p}(I)$ with the equivalent norm
+\[
+\|u'\|_p.
+\]
+Repeating the same Hahn--Banach argument with
+\[
+T_0u=u'
+\]
+and $E=L^p(I)$ produces a representation involving only the derivative
+term.
+\end{proof}
+
+\begin{remark}[Distributional notation]
+\label{rem:wminus1p-distribution}
+The representation above is usually written
+\[
+F=f_0-f_1'
+\]
+in the sense of distributions, since
+\[
+\langle f_0-f_1',u\rangle
+=
+\int_If_0u+\int_If_1u'
+\qquad
+\forall\,u\in C_c^\infty(I).
+\]
+The pair $(f_0,f_1)$ is generally not unique.
+
+The same Hahn--Banach argument also shows that every continuous linear
+functional on $W^{1,p}(I)$ has a representation of the form
+\[
+\langle F,u\rangle
+=
+\int_If_0u+\int_If_1u'
+\]
+for suitable $f_0,f_1\in L^{p'}(I)$.
+\end{remark}
+
+
+% ============================================================
+% Local exercises
+% ============================================================
+
+\begin{exercise}[Zero extension]
+\label{ex:w01p-zero-extension}
+Let $1\le p<\infty$ and $u\in W^{1,p}(I)$.  Define
+\[
+\overline u(x)
+=
+\begin{cases}
+u(x), & x\in I,\\
+0, & x\notin I.
+\end{cases}
+\]
+Prove that
+\[
+u\in W_0^{1,p}(I)
+\quad\Longleftrightarrow\quad
+\overline u\in W^{1,p}(\mathbb R).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If $u\in W_0^{1,p}(I)$, choose
+$u_n\in C_c^1(I)$ with
+\[
+u_n\to u
+\quad\text{in }W^{1,p}(I).
+\]
+The zero extensions $\overline u_n$ belong to $C_c^1(\mathbb R)$, and
+\[
+\|\overline u_n-\overline u_m\|_{W^{1,p}(\mathbb R)}
+=
+\|u_n-u_m\|_{W^{1,p}(I)}.
+\]
+Completeness therefore yields $\overline u\in W^{1,p}(\mathbb R)$.
+
+Conversely, if $\overline u\in W^{1,p}(\mathbb R)$, its continuous
+representative vanishes outside $I$ and hence also at every finite endpoint
+of $I$.  Restrict to $I$ and apply
+\Cref{thm:w01p-boundary-characterization}.
+\end{proofidea}
+
+
+\begin{exercise}[First- and second-order boundary conditions]
+\label{ex:w02p-distinction}
+Let $I=(0,1)$ and
+\[
+u(x)=x(1-x).
+\]
+Show that for every $1\le p<\infty$,
+\[
+u\in W^{2,p}(I)\cap W_0^{1,p}(I),
+\]
+but
+\[
+u\notin W_0^{2,p}(I).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since $u$ is smooth and
+\[
+u(0)=u(1)=0,
+\]
+\Cref{thm:w01p-boundary-characterization} gives
+$u\in W_0^{1,p}(I)$.
+
+On the other hand,
+\[
+u'(x)=1-2x,
+\qquad
+u'(0)=1,
+\qquad
+u'(1)=-1.
+\]
+If $u$ belonged to $W_0^{2,p}(I)$, there would exist
+$u_n\in C_c^2(I)$ with $u_n\to u$ in $W^{2,p}$.  Then
+\[
+u_n'\to u'
+\quad\text{in }W^{1,p}(I),
+\]
+hence uniformly.  Since every $u_n'$ vanishes at the endpoints, this would
+force
+\[
+u'(0)=u'(1)=0,
+\]
+a contradiction.
+\end{proofidea}
+
+
+\begin{exercise}[A basic $H^{-1}$ functional]
+\label{ex:hminus1-basic-functional}
+Let $I$ be bounded and let $f,g\in L^2(I)$.  Define
+\[
+\langle F,u\rangle
+=
+\int_Ifu+\int_Igu',
+\qquad
+u\in H_0^1(I).
+\]
+Prove that
+\[
+F\in H^{-1}(I),
+\]
+obtain an estimate for $\|F\|_{H^{-1}}$, and identify $F$ in
+distributional notation.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+By Cauchy--Schwarz,
+\[
+|\langle F,u\rangle|
+\le
+\|f\|_2\|u\|_2
++
+\|g\|_2\|u'\|_2.
+\]
+Using either the standard $H^1$ norm directly, or Poincaré's inequality to
+replace $\|u\|_2$ by $C\|u'\|_2$, gives
+\[
+|\langle F,u\rangle|
+\le
+C\bigl(\|f\|_2+\|g\|_2\bigr)
+\|u\|_{H_0^1}.
+\]
+Thus $F$ is continuous on $H_0^1(I)$.  For
+$\varphi\in C_c^\infty(I)$,
+\[
+\langle F,\varphi\rangle
+=
+\int_If\varphi+\int_Ig\varphi'
+=
+\langle f-g',\varphi\rangle,
+\]
+so
+\[
+F=f-g'
+\]
+in the sense of distributions.
+\end{proofidea}
+
+% ============================================================
+% Section 10.4
+% Primary source: Brezis, Chapter 8, Section 8.4
+% Secondary perspective: Bressan, Chapter 9, elliptic weak formulations
+% ============================================================
+
+\section{Boundary Value Problems}
+\label{sec:one-dimensional-boundary-value-problems}
+
+We now put into action the variational program introduced in
+\Cref{sec:sobolev-motivation}.  The model equation is
+\begin{equation}
+\label{eq:homogeneous-dirichlet-model}
+\begin{cases}
+-u''+u=f & \text{in }I=(0,1),\\
+u(0)=u(1)=0,
+\end{cases}
+\end{equation}
+where $f\in L^2(I)$.
+
+The essential point is no longer the explicit solution of an ordinary
+differential equation.  Rather, we seek a formulation in which existence
+follows from the geometry of a Hilbert space, while regularity recovers the
+original differential equation afterward.
+
+\begin{definition}[Classical and weak solutions]
+\label{def:dirichlet-classical-weak}
+A \emph{classical solution} of
+\eqref{eq:homogeneous-dirichlet-model} is a function
+$u\in C^2(\overline I)$ satisfying the equation and boundary conditions
+pointwise.
+
+A \emph{weak solution} is a function $u\in H_0^1(I)$ such that
+\begin{equation}
+\label{eq:dirichlet-weak-form}
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H_0^1(I).
+\end{equation}
+\end{definition}
+
+Every classical solution is a weak solution by integration by parts.
+Conversely, the weak problem can be solved without assuming the existence
+of a second derivative.
+
+\begin{proposition}[Homogeneous Dirichlet problem]
+\label{prop:homogeneous-dirichlet}
+For every $f\in L^2(I)$ there exists a unique
+$u\in H_0^1(I)$ satisfying
+\eqref{eq:dirichlet-weak-form}.  Moreover, $u$ is the unique minimizer of
+\begin{equation}
+\label{eq:dirichlet-energy}
+J(v)
+=
+\frac12\int_I\bigl(|v'|^2+|v|^2\bigr)
+-
+\int_Ifv
+\end{equation}
+over $H_0^1(I)$.
+\end{proposition}
+
+\begin{proof}
+On $H_0^1(I)$ define
+\[
+a(u,v)
+=
+\int_Iu'v'
++
+\int_Iuv.
+\]
+This is a continuous symmetric bilinear form and
+\[
+a(v,v)
+=
+\|v\|_{H^1(I)}^2,
+\]
+so it is coercive.  The functional
+\[
+L(v)=\int_Ifv
+\]
+is continuous on $H_0^1(I)$ by Cauchy--Schwarz.  The Lax--Milgram theorem
+therefore yields a unique $u\in H_0^1(I)$ satisfying
+\[
+a(u,v)=L(v)
+\qquad
+\forall\,v\in H_0^1(I).
+\]
+Since $a$ is symmetric, the variational characterization in
+Lax--Milgram gives precisely the minimization of
+\eqref{eq:dirichlet-energy}.
+\end{proof}
+
+This minimization statement is usually called \emph{Dirichlet's
+principle}.  The abstract solution also has the regularity required to
+recover the differential equation.
+
+\begin{proposition}[Regularity and classical recovery]
+\label{prop:dirichlet-regularity}
+Let $u\in H_0^1(I)$ be the weak solution of
+\eqref{eq:homogeneous-dirichlet-model}.
+
+\begin{enumerate}
+  \item If $f\in L^2(I)$, then
+  \[
+  u\in H^2(I).
+  \]
+  \item If $f\in C(\overline I)$, then
+  \[
+  u\in C^2(\overline I)
+  \]
+  and $u$ is the unique classical solution of
+  \eqref{eq:homogeneous-dirichlet-model}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For every $v\in C_c^1(I)$,
+\[
+\int_Iu'v'
+=
+\int_I(f-u)v.
+\]
+Since $f-u\in L^2(I)$, the definition of weak derivative gives
+\[
+u'\in H^1(I),
+\]
+hence
+\[
+u\in H^2(I).
+\]
+
+If $f\in C(\overline I)$, then $u\in H^2(I)\subset C^1(\overline I)$ and
+\[
+u''=u-f
+\qquad\text{a.e.}
+\]
+The right-hand side is continuous, so $u''$ has a continuous
+representative.  Hence $u\in C^2(\overline I)$ and
+\[
+-u''+u=f
+\]
+holds everywhere.  The boundary conditions are already encoded in
+$u\in H_0^1(I)$.
+\end{proof}
+
+\begin{remark}[Higher regularity]
+\label{rem:dirichlet-higher-regularity}
+The same argument iterates.  If $f\in H^k(I)$ for an integer $k\ge1$,
+then the weak solution satisfies
+\[
+u\in H^{k+2}(I).
+\]
+Thus, in this one-dimensional model, regularity follows directly from the
+equation once the weak solution has been constructed.
+\end{remark}
+
+The strength of the method is its flexibility.  We now keep the same
+strategy while varying the boundary conditions and the differential
+operator.
+
+\paragraph{Inhomogeneous Dirichlet condition.}
+
+Consider
+\begin{equation}
+\label{eq:inhomogeneous-dirichlet}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u(0)=\alpha,\qquad u(1)=\beta,
+\end{cases}
+\end{equation}
+where $\alpha,\beta\in\mathbb R$.
+
+\begin{proposition}[Inhomogeneous Dirichlet problem]
+\label{prop:inhomogeneous-dirichlet}
+For every $\alpha,\beta\in\mathbb R$ and $f\in L^2(I)$ there exists a
+unique $u\in H^2(I)$ satisfying
+\eqref{eq:inhomogeneous-dirichlet}.  Moreover, $u$ minimizes
+\[
+J(v)
+=
+\frac12\int_I(|v'|^2+|v|^2)
+-
+\int_Ifv
+\]
+over the affine set
+\[
+K
+=
+\left\{
+v\in H^1(I):
+v(0)=\alpha,\;
+v(1)=\beta
+\right\}.
+\]
+If $f\in C(\overline I)$, then
+$u\in C^2(\overline I)$.
+\end{proposition}
+
+\begin{proof}
+There are two useful approaches.
+
+\emph{Method 1: lifting the boundary data.}
+Choose $u_0\in C^\infty(\overline I)$ such that
+\[
+u_0(0)=\alpha,
+\qquad
+u_0(1)=\beta,
+\]
+for example the affine interpolant, and set
+\[
+\widetilde u=u-u_0.
+\]
+Then $\widetilde u$ satisfies
+\[
+\begin{cases}
+-\widetilde u''+\widetilde u
+=
+f+u_0''-u_0,\\
+\widetilde u(0)=\widetilde u(1)=0.
+\end{cases}
+\]
+Thus the problem reduces to
+\Cref{prop:homogeneous-dirichlet}.
+
+\emph{Method 2: affine constraints.}
+The set $K$ is a nonempty closed convex subset of $H^1(I)$, since endpoint
+evaluation is continuous on $H^1(I)$.  A classical solution satisfies
+\[
+\int_Iu'(v-u)'
++
+\int_Iu(v-u)
+=
+\int_If(v-u)
+\qquad
+\forall\,v\in K,
+\]
+and hence in particular the corresponding variational inequality
+\begin{equation}
+\label{eq:inhom-dirichlet-variational-inequality}
+\int_Iu'(v-u)'
++
+\int_Iu(v-u)
+\ge
+\int_If(v-u)
+\qquad
+\forall\,v\in K.
+\end{equation}
+Stampacchia's theorem gives a unique $u\in K$ satisfying
+\eqref{eq:inhom-dirichlet-variational-inequality}, characterized by the
+minimization of $J$ over $K$.
+
+For any $w\in H_0^1(I)$, both $u+w$ and $u-w$ belong to $K$.  Inserting
+them into \eqref{eq:inhom-dirichlet-variational-inequality} yields
+\[
+\int_Iu'w'
++
+\int_Iuw
+=
+\int_Ifw
+\qquad
+\forall\,w\in H_0^1(I).
+\]
+The preceding regularity argument now gives $u\in H^2(I)$, and
+$f\in C(\overline I)$ implies $u\in C^2(\overline I)$.
+\end{proof}
+
+
+\paragraph{Sturm--Liouville problems.}
+
+Let
+\[
+p\in C^1(\overline I),
+\qquad
+q\in C(\overline I),
+\qquad
+p(x)\ge\alpha>0,
+\]
+and consider
+\begin{equation}
+\label{eq:sturm-liouville-bvp}
+\begin{cases}
+-(pu')'+qu=f & \text{in }I,\\
+u(0)=u(1)=0.
+\end{cases}
+\end{equation}
+
+Assume first that $q\ge0$.  On $H_0^1(I)$ define
+\[
+a(u,v)
+=
+\int_Ipu'v'
++
+\int_Iquv.
+\]
+The form is symmetric and continuous, while
+\[
+a(v,v)
+\ge
+\alpha\|v'\|_2^2.
+\]
+By Poincaré's inequality this is coercive on $H_0^1(I)$.
+
+\begin{proposition}[Sturm--Liouville problem]
+\label{prop:sturm-liouville-bvp}
+Assume $q\ge0$.  For every $f\in L^2(I)$ there exists a unique
+$u\in H_0^1(I)$ satisfying
+\begin{equation}
+\label{eq:sturm-liouville-weak}
+\int_Ipu'v'
++
+\int_Iquv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H_0^1(I).
+\end{equation}
+Moreover,
+\[
+u
+=
+\operatorname*{arg\,min}_{v\in H_0^1(I)}
+\left\{
+\frac12\int_I
+\bigl(p|v'|^2+q|v|^2\bigr)
+-
+\int_Ifv
+\right\}.
+\]
+The solution belongs to $H^2(I)$; if $f\in C(\overline I)$, then
+$u\in C^2(\overline I)$ and solves
+\eqref{eq:sturm-liouville-bvp} classically.
+\end{proposition}
+
+\begin{proof}
+Existence, uniqueness, and the minimizing property follow from
+Lax--Milgram.  From
+\eqref{eq:sturm-liouville-weak},
+\[
+\int_Ipu'v'
+=
+\int_I(f-qu)v
+\qquad
+\forall\,v\in C_c^1(I),
+\]
+so
+\[
+(pu')'=qu-f\in L^2(I).
+\]
+Hence
+\[
+pu'\in H^1(I).
+\]
+Since $1/p\in C^1(\overline I)$,
+\[
+u'
+=
+\frac1p(pu')
+\in H^1(I),
+\]
+and therefore $u\in H^2(I)$.
+
+If $f$ is continuous, then $(pu')'=qu-f$ is continuous; hence
+$pu'\in C^1(\overline I)$ and consequently $u'\in C^1(\overline I)$.
+Thus $u\in C^2(\overline I)$.
+\end{proof}
+
+Brezis also considers the more general equation
+\begin{equation}
+\label{eq:sturm-liouville-first-order}
+\begin{cases}
+-(pu')'+ru'+qu=f & \text{in }I,\\
+u(0)=u(1)=0,
+\end{cases}
+\end{equation}
+where $r\in C(\overline I)$.  Its natural bilinear form is
+\[
+a(u,v)
+=
+\int_Ipu'v'
++
+\int_Iru'v
++
+\int_Iquv.
+\]
+This form is continuous but in general neither symmetric nor automatically
+coercive.  Sufficient conditions for coercivity include, for example,
+\[
+q\ge1,
+\qquad
+r(x)^2<4\alpha
+\quad\text{on }\overline I,
+\]
+or
+\[
+q\ge1,
+\qquad
+r\in C^1(\overline I),
+\qquad
+r'\le2.
+\]
+In the second case one uses
+\[
+\int_Irv'v
+=
+-\frac12\int_Ir'v^2
+\qquad
+(v\in H_0^1(I)).
+\]
+
+There is also a useful one-dimensional device that restores symmetry.
+Choose a primitive $R$ of $r/p$ and set
+\[
+\zeta=e^{-R}.
+\]
+Then
+\[
+\zeta'p+\zeta r=0,
+\]
+and multiplication of
+\eqref{eq:sturm-liouville-first-order} by $\zeta$ gives
+\[
+-(\zeta pu')'
++
+\zeta qu
+=
+\zeta f.
+\]
+Thus one may instead use the symmetric form
+\[
+a_\zeta(u,v)
+=
+\int_I\zeta p\,u'v'
++
+\int_I\zeta q\,uv.
+\]
+When $q\ge0$, this form is coercive on $H_0^1(I)$, and the preceding
+Sturm--Liouville argument applies.  In particular, the weak solution is the
+minimizer of
+\[
+v\longmapsto
+\frac12\int_I
+\bigl(
+\zeta p|v'|^2+\zeta q|v|^2
+\bigr)
+-
+\int_I\zeta fv.
+\]
+
+\begin{remark}[Symmetry and minimization]
+\label{rem:symmetry-minimization-bvp}
+Lax--Milgram does not require symmetry.  Symmetry becomes important when
+one wants to interpret the weak equation as the Euler equation of a
+quadratic minimization problem.  The integrating factor above is therefore
+more than an ODE trick: it converts a nonsymmetric variational formulation
+into a symmetric one.
+\end{remark}
+
+
+\paragraph{Homogeneous Neumann condition.}
+
+Consider
+\begin{equation}
+\label{eq:homogeneous-neumann}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u'(0)=u'(1)=0.
+\end{cases}
+\end{equation}
+
+The crucial change from the Dirichlet case is the choice of function
+space.  Since the values of $u$ at the endpoints are not prescribed, the
+natural space is the whole $H^1(I)$.
+
+\begin{proposition}[Homogeneous Neumann problem]
+\label{prop:homogeneous-neumann}
+For every $f\in L^2(I)$ there exists a unique $u\in H^2(I)$ satisfying
+\eqref{eq:homogeneous-neumann}.  Moreover,
+\[
+u
+=
+\operatorname*{arg\,min}_{v\in H^1(I)}
+\left\{
+\frac12\int_I(|v'|^2+|v|^2)
+-
+\int_Ifv
+\right\}.
+\]
+If $f\in C(\overline I)$, then $u\in C^2(\overline I)$.
+\end{proposition}
+
+\begin{proof}
+A classical solution satisfies
+\begin{equation}
+\label{eq:neumann-weak-form}
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H^1(I).
+\end{equation}
+On $H^1(I)$ the bilinear form
+\[
+a(u,v)=\int_Iu'v'+\int_Iuv
+\]
+is precisely the $H^1$ scalar product.  Lax--Milgram therefore gives a
+unique $u\in H^1(I)$ satisfying
+\eqref{eq:neumann-weak-form}, together with the minimizing property.
+
+Taking first $v\in C_c^1(I)$ gives
+\[
+-u''+u=f
+\qquad\text{in the weak sense},
+\]
+hence $u\in H^2(I)$.  Integration by parts is now legitimate and gives
+\[
+\int_I(-u''+u-f)v
++
+u'(1)v(1)-u'(0)v(0)
+=
+0
+\qquad
+\forall\,v\in H^1(I).
+\]
+Choosing first $v\in H_0^1(I)$ yields
+\[
+-u''+u=f
+\qquad\text{a.e.}
+\]
+and therefore
+\[
+u'(1)v(1)-u'(0)v(0)=0
+\qquad
+\forall\,v\in H^1(I).
+\]
+Since the two endpoint values of $v$ can be chosen independently,
+\[
+u'(0)=u'(1)=0.
+\]
+The final regularity assertion follows as before.
+\end{proof}
+
+The proof exhibits a fundamental distinction:
+
+\[
+\boxed{
+\begin{gathered}
+\text{Dirichlet conditions are built into the space,}\\
+\text{whereas Neumann conditions emerge from the weak identity.}
+\end{gathered}
+}
+\]
+
+The latter are therefore often called \emph{natural boundary conditions}.
+
+
+\paragraph{Inhomogeneous Neumann condition.}
+
+Consider
+\begin{equation}
+\label{eq:inhomogeneous-neumann}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u'(0)=\alpha,\qquad u'(1)=\beta.
+\end{cases}
+\end{equation}
+
+\begin{proposition}[Inhomogeneous Neumann problem]
+\label{prop:inhomogeneous-neumann}
+For every $f\in L^2(I)$ and $\alpha,\beta\in\mathbb R$, there exists a
+unique $u\in H^2(I)$ satisfying
+\eqref{eq:inhomogeneous-neumann}.  It is characterized by
+\[
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+-\alpha v(0)
++\beta v(1)
+\qquad
+\forall\,v\in H^1(I),
+\]
+and minimizes
+\[
+J(v)
+=
+\frac12\int_I(|v'|^2+|v|^2)
+-
+\int_Ifv
++
+\alpha v(0)-\beta v(1)
+\]
+over $H^1(I)$.
+\end{proposition}
+
+\begin{proof}
+The endpoint maps
+\[
+v\longmapsto v(0),
+\qquad
+v\longmapsto v(1)
+\]
+are continuous on $H^1(I)$.  Hence
+\[
+L(v)
+=
+\int_Ifv-\alpha v(0)+\beta v(1)
+\]
+is a continuous linear functional.  Lax--Milgram gives the unique weak
+solution.  The argument of
+\Cref{prop:homogeneous-neumann} yields
+$u\in H^2(I)$ and then recovers
+\[
+u'(0)=\alpha,
+\qquad
+u'(1)=\beta.
+\]
+\end{proof}
+
+
+\paragraph{Mixed boundary conditions.}
+
+Consider
+\begin{equation}
+\label{eq:mixed-bvp}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u(0)=0,\qquad u'(1)=0.
+\end{cases}
+\end{equation}
+The correct Hilbert space is
+\[
+H
+=
+\left\{
+v\in H^1(I):v(0)=0
+\right\},
+\]
+and the weak formulation is
+\begin{equation}
+\label{eq:mixed-weak-form}
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H.
+\end{equation}
+The form on the left is coercive on $H$, so Lax--Milgram gives a unique
+weak solution.  As in the Neumann case, regularity first yields
+$u\in H^2(I)$ and integration by parts then recovers the natural condition
+\[
+u'(1)=0.
+\]
+
+
+\paragraph{Robin boundary conditions.}
+
+Let $k\in\mathbb R$ and consider
+\begin{equation}
+\label{eq:robin-bvp}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u'(0)=ku(0),\qquad u(1)=0.
+\end{cases}
+\end{equation}
+The appropriate space is
+\[
+H
+=
+\left\{
+v\in H^1(I):v(1)=0
+\right\},
+\]
+and the weak formulation is
+\[
+\int_Iu'v'
++
+\int_Iuv
++
+ku(0)v(0)
+=
+\int_Ifv
+\qquad
+\forall\,v\in H.
+\]
+Thus we consider
+\[
+a(u,v)
+=
+\int_Iu'v'
++
+\int_Iuv
++
+ku(0)v(0).
+\]
+The trace estimate shows that $a$ is continuous.  If $k\ge0$, then
+\[
+a(v,v)
+=
+\|v\|_{H^1(I)}^2
++
+k|v(0)|^2
+\ge
+\|v\|_{H^1(I)}^2,
+\]
+so $a$ is coercive and Lax--Milgram applies.
+
+For negative $k$ the situation is subtler.  Coercivity still holds when
+$|k|$ is sufficiently small, but it may fail for larger negative values;
+indeed, for suitable negative $k$ even solvability can fail.  This is the
+first warning that the sign of a boundary term can alter the variational
+structure.
+
+
+\paragraph{Periodic boundary conditions.}
+
+Consider
+\begin{equation}
+\label{eq:periodic-bvp}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u(0)=u(1),\\
+u'(0)=u'(1).
+\end{cases}
+\end{equation}
+Set
+\[
+H_{\mathrm{per}}^1(I)
+=
+\left\{
+v\in H^1(I):
+v(0)=v(1)
+\right\}.
+\]
+This is a closed subspace of $H^1(I)$.  The weak formulation is
+\begin{equation}
+\label{eq:periodic-weak-form}
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H_{\mathrm{per}}^1(I).
+\end{equation}
+Lax--Milgram gives a unique
+\[
+u\in H_{\mathrm{per}}^1(I).
+\]
+Testing first with $H_0^1(I)$ yields $u\in H^2(I)$ and
+\[
+-u''+u=f.
+\]
+Integration by parts in
+\eqref{eq:periodic-weak-form} then gives
+\[
+u'(1)v(1)-u'(0)v(0)=0
+\qquad
+\forall\,v\in H_{\mathrm{per}}^1(I).
+\]
+Since $v(0)=v(1)$ may take arbitrary values,
+\[
+u'(0)=u'(1).
+\]
+Thus the value condition is encoded in the space, whereas the derivative
+condition emerges naturally from the weak formulation.
+
+
+\paragraph{A problem on the whole line.}
+
+Finally consider
+\begin{equation}
+\label{eq:whole-line-bvp}
+\begin{cases}
+-u''+u=f & \text{on }\mathbb R,\\
+u(x)\to0 & \text{as }|x|\to\infty.
+\end{cases}
+\end{equation}
+A weak solution is a function $u\in H^1(\mathbb R)$ satisfying
+\begin{equation}
+\label{eq:whole-line-weak}
+\int_{\mathbb R}u'v'
++
+\int_{\mathbb R}uv
+=
+\int_{\mathbb R}fv
+\qquad
+\forall\,v\in H^1(\mathbb R).
+\end{equation}
+
+There is one additional point that was absent on bounded intervals:
+a classical solution satisfying the decay condition must first be shown to
+belong to $H^1(\mathbb R)$.
+
+Let $\zeta\in C_c^\infty(\mathbb R)$ satisfy
+\[
+0\le\zeta\le1,
+\qquad
+\zeta=1\text{ on }[-1,1],
+\qquad
+\zeta=0\text{ outside }[-2,2],
+\]
+and set
+\[
+\zeta_n(x)=\zeta(x/n).
+\]
+Multiplying
+\[
+-u''+u=f
+\]
+by $\zeta_nu$ and integrating by parts gives
+\[
+\int_{\mathbb R}
+u'(\zeta_nu'+\zeta_n'u)
++
+\int_{\mathbb R}\zeta_nu^2
+=
+\int_{\mathbb R}\zeta_nfu.
+\]
+Since
+\[
+\int_{\mathbb R}\zeta_n'uu'
+=
+-\frac12
+\int_{\mathbb R}\zeta_n''u^2,
+\]
+we obtain
+\begin{equation}
+\label{eq:whole-line-cutoff-energy}
+\int_{\mathbb R}
+\zeta_n\bigl(|u'|^2+|u|^2\bigr)
+=
+\int_{\mathbb R}\zeta_nfu
++
+\frac12\int_{\mathbb R}\zeta_n''u^2.
+\end{equation}
+Moreover,
+\[
+\left|
+\frac12\int_{\mathbb R}\zeta_n''u^2
+\right|
+\le
+\frac{C}{n^2}
+\int_{\{n<|x|<2n\}}u^2.
+\]
+Because $u(x)\to0$ as $|x|\to\infty$,
+\[
+\frac1{n^2}
+\int_{\{n<|x|<2n\}}u^2
+\longrightarrow0.
+\]
+Using
+\[
+\int_{\mathbb R}\zeta_nfu
+\le
+\frac12\int_{\mathbb R}\zeta_nu^2
++
+\frac12\int_{\mathbb R}\zeta_nf^2
+\]
+in \eqref{eq:whole-line-cutoff-energy}, we obtain a uniform bound for
+\[
+\int_{\mathbb R}
+\zeta_n\bigl(|u'|^2+|u|^2\bigr).
+\]
+Letting $n\to\infty$ shows that
+\[
+u\in H^1(\mathbb R).
+\]
+A classical solution therefore satisfies
+\eqref{eq:whole-line-weak} first for compactly supported test functions and,
+by density, for every $v\in H^1(\mathbb R)$.
+
+Conversely, on $H^1(\mathbb R)$ the bilinear form
+\[
+a(u,v)
+=
+\int_{\mathbb R}u'v'
++
+\int_{\mathbb R}uv
+\]
+is the Hilbert scalar product.  Lax--Milgram gives a unique weak solution
+for each $f\in L^2(\mathbb R)$.  As before,
+\[
+u\in H^2(\mathbb R).
+\]
+Furthermore,
+\[
+u(x)\to0
+\qquad
+\text{as }|x|\to\infty
+\]
+by \Cref{cor:w1p-decay-infinity}.  If in addition
+$f\in C(\mathbb R)$, then
+\[
+u\in C^2(\mathbb R),
+\]
+so \eqref{eq:whole-line-bvp} has a unique classical solution.
+
+\begin{remark}[Why the zeroth-order term matters]
+\label{rem:whole-line-no-coercivity}
+The analogous problem
+\[
+-u''=f
+\quad\text{on }\mathbb R,
+\qquad
+u(x)\to0
+\quad\text{as }|x|\to\infty,
+\]
+cannot be treated by the same argument, because
+\[
+a(u,v)=\int_{\mathbb R}u'v'
+\]
+is not coercive with respect to the $H^1(\mathbb R)$ norm.  This is not
+merely a defect of the method: even for smooth compactly supported $f$,
+the problem need not possess a decaying solution.
+
+On the other hand, the same variational argument applies on the half-line
+to
+\[
+\begin{cases}
+-u''+u=f & \text{in }(0,\infty),\\
+u(0)=0,\\
+u(x)\to0 & \text{as }x\to\infty,
+\end{cases}
+\]
+with $f\in L^2(0,\infty)$.
+\end{remark}
+
+
+% ============================================================
+% Local exercises
+% ============================================================
+
+\begin{exercise}[Mixed boundary conditions]
+\label{ex:mixed-boundary-basic}
+Let $f\in L^2(0,1)$ and set
+\[
+H
+=
+\left\{
+v\in H^1(0,1):v(0)=0
+\right\}.
+\]
+Prove that there exists a unique $u\in H^2(0,1)$ satisfying
+\[
+\begin{cases}
+-u''+u=f & \text{in }(0,1),\\
+u(0)=0,\qquad u'(1)=0.
+\end{cases}
+\]
+Show that $u$ minimizes
+\[
+J(v)
+=
+\frac12\int_0^1(|v'|^2+|v|^2)
+-
+\int_0^1fv
+\]
+over $H$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The space $H$ is a closed subspace of $H^1(0,1)$.  Apply Lax--Milgram
+with
+\[
+a(u,v)
+=
+\int_0^1u'v'
++
+\int_0^1uv.
+\]
+This gives a unique weak solution and, by symmetry, the minimizing
+property.  Testing with $C_c^1(0,1)$ first yields
+\[
+-u''+u=f,
+\]
+so $u\in H^2$.  Integration by parts in the weak identity then leaves only
+the boundary term at $x=1$, forcing $u'(1)=0$.
+\end{proofidea}
+
+
+\begin{exercise}[A basic Robin problem]
+\label{ex:robin-basic}
+Let $k\ge0$ and
+\[
+H
+=
+\left\{
+v\in H^1(0,1):v(1)=0
+\right\}.
+\]
+Given $f\in L^2(0,1)$, prove that the Robin problem
+\[
+\begin{cases}
+-u''+u=f,\\
+u'(0)=ku(0),\\
+u(1)=0
+\end{cases}
+\]
+has a unique weak solution.  Find the corresponding energy functional.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\[
+a(u,v)
+=
+\int_0^1u'v'
++
+\int_0^1uv
++
+ku(0)v(0).
+\]
+The trace map $v\mapsto v(0)$ is continuous on $H^1$, so $a$ is
+continuous.  Since $k\ge0$,
+\[
+a(v,v)
+\ge
+\|v\|_{H^1}^2,
+\]
+hence $a$ is coercive.  Lax--Milgram gives the solution.  Because the form
+is symmetric, the energy is
+\[
+J(v)
+=
+\frac12\int_0^1(|v'|^2+|v|^2)
++
+\frac{k}{2}|v(0)|^2
+-
+\int_0^1fv.
+\]
+After obtaining $H^2$ regularity, integration by parts recovers
+$u'(0)=ku(0)$.
+\end{proofidea}
+
+
+\begin{exercise}[Recovering the periodic derivative condition]
+\label{ex:periodic-natural-condition}
+Let
+\[
+H_{\mathrm{per}}^1(0,1)
+=
+\left\{
+v\in H^1(0,1):v(0)=v(1)
+\right\}.
+\]
+Suppose $u\in H_{\mathrm{per}}^1(0,1)$ satisfies
+\[
+\int_0^1u'v'
++
+\int_0^1uv
+=
+\int_0^1fv
+\qquad
+\forall\,v\in H_{\mathrm{per}}^1(0,1),
+\]
+where $f\in L^2(0,1)$.  Prove that
+\[
+u\in H^2(0,1),
+\qquad
+u'(0)=u'(1).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since
+\[
+H_0^1(0,1)\subset H_{\mathrm{per}}^1(0,1),
+\]
+testing first with $H_0^1$ gives
+\[
+-u''+u=f
+\]
+distributionally and hence $u\in H^2$.  Now integrate by parts in the full
+weak identity:
+\[
+u'(1)v(1)-u'(0)v(0)=0.
+\]
+For periodic test functions $v(0)=v(1)$, and this common endpoint value is
+arbitrary.  Therefore
+\[
+u'(1)-u'(0)=0.
+\]
+\end{proofidea}
+
+% ============================================================
+% Section 10.5
+% Primary source: Brezis, Chapter 8, Section 8.5
+% ============================================================
+
+\section{The Maximum Principle}
+\label{sec:one-dimensional-maximum-principle}
+
+Variational methods give existence, uniqueness, and regularity, but they
+also contain qualitative information about the solution.  The first such
+property is the maximum principle.
+
+Let
+\[
+I=(0,1).
+\]
+
+\begin{theorem}[Maximum principle for the Dirichlet problem]
+\label{thm:dirichlet-maximum-principle}
+Let $f\in L^2(I)$ and let $u\in H^2(I)$ solve
+\begin{equation}
+\label{eq:dirichlet-max-principle-problem}
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u(0)=\alpha,\qquad u(1)=\beta.
+\end{cases}
+\end{equation}
+Then, for every $x\in\overline I$,
+\[
+\min
+\left\{
+\alpha,\beta,\operatorname*{ess\,inf}_{I}f
+\right\}
+\le
+u(x)
+\le
+\max
+\left\{
+\alpha,\beta,\operatorname*{ess\,sup}_{I}f
+\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We use Stampacchia's truncation method.  The weak formulation of
+\eqref{eq:dirichlet-max-principle-problem} is
+\begin{equation}
+\label{eq:maximum-principle-weak}
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H_0^1(I).
+\end{equation}
+
+Choose a function $G\in C^1(\mathbb R)$ such that
+\[
+G(t)=0
+\qquad
+\forall\,t\le0,
+\]
+and $G$ is strictly increasing on $(0,\infty)$.  In particular,
+\[
+G\ge0,
+\qquad
+G'\ge0.
+\]
+
+Set
+\[
+K
+=
+\max
+\left\{
+\alpha,\beta,\operatorname*{ess\,sup}_{I}f
+\right\},
+\]
+and assume $K<\infty$, since otherwise there is nothing to prove.
+
+We claim that $u\le K$.  By the Sobolev chain rule,
+\[
+v=G(u-K)\in H^1(I).
+\]
+Moreover,
+\[
+u(0)-K\le0,
+\qquad
+u(1)-K\le0,
+\]
+and therefore
+\[
+v(0)=v(1)=0.
+\]
+Hence
+\[
+G(u-K)\in H_0^1(I).
+\]
+
+Using this function as a test function in
+\eqref{eq:maximum-principle-weak}, we obtain
+\[
+\int_I
+|u'|^2G'(u-K)
++
+\int_IuG(u-K)
+=
+\int_IfG(u-K).
+\]
+Subtracting
+\[
+K\int_IG(u-K)
+\]
+from both sides gives
+\begin{equation}
+\label{eq:truncation-maximum-identity}
+\int_I
+|u'|^2G'(u-K)
++
+\int_I
+(u-K)G(u-K)
+=
+\int_I
+(f-K)G(u-K).
+\end{equation}
+Since
+\[
+f-K\le0
+\quad\text{a.e.},
+\qquad
+G(u-K)\ge0,
+\]
+the right-hand side is nonpositive.  The first term on the left-hand side
+is nonnegative, so
+\[
+\int_I
+(u-K)G(u-K)
+\le0.
+\]
+But
+\[
+tG(t)\ge0
+\qquad
+\forall\,t\in\mathbb R.
+\]
+Consequently,
+\[
+(u-K)G(u-K)=0
+\qquad
+\text{a.e. on }I.
+\]
+Since $G(t)>0$ for $t>0$, it follows that
+\[
+u\le K
+\qquad
+\text{a.e. on }I.
+\]
+The continuous representative of $u$ therefore satisfies the same inequality
+everywhere on $\overline I$.
+
+Applying the upper estimate to $-u$, which satisfies
+\[
+-(-u)''+(-u)=-f,
+\]
+gives the lower bound.
+\end{proof}
+
+\begin{remark}[Weak and classical maximum principles]
+\label{rem:weak-classical-max-principle}
+If $f\in C(\overline I)$, then $u\in C^2(\overline I)$ and the upper
+estimate also follows from the classical argument.  If $u$ attains its
+maximum at an interior point $x_0$, then
+\[
+u'(x_0)=0,
+\qquad
+u''(x_0)\le0,
+\]
+and hence
+\[
+u(x_0)
+=
+f(x_0)+u''(x_0)
+\le
+f(x_0).
+\]
+The truncation proof is more robust: it extracts the same order information
+directly from the weak formulation and therefore survives in settings where
+pointwise second derivatives are unavailable.
+\end{remark}
+
+The theorem immediately yields the following useful consequences.
+
+\begin{corollary}
+\label{cor:dirichlet-maximum-consequences}
+Let $u\in H^2(I)$ solve
+\[
+-u''+u=f
+\qquad
+\text{in }I.
+\]
+
+\begin{enumerate}
+  \item If
+  \[
+  u\ge0
+  \quad\text{on }\partial I,
+  \qquad
+  f\ge0
+  \quad\text{a.e. on }I,
+  \]
+  then
+  \[
+  u\ge0
+  \qquad
+  \text{on }\overline I.
+  \]
+
+  \item If
+  \[
+  u=0
+  \quad\text{on }\partial I
+  \]
+  and $f\in L^\infty(I)$, then
+  \[
+  \|u\|_{L^\infty(I)}
+  \le
+  \|f\|_{L^\infty(I)}.
+  \]
+
+  \item If $f=0$, then
+  \[
+  \|u\|_{L^\infty(I)}
+  \le
+  \|u\|_{L^\infty(\partial I)}
+  =
+  \max\{|u(0)|,|u(1)|\}.
+  \]
+\end{enumerate}
+\end{corollary}
+
+The same truncation mechanism applies to natural boundary conditions.
+
+\begin{proposition}[Maximum principle for the Neumann problem]
+\label{prop:neumann-maximum-principle}
+Let $f\in L^2(I)$ and let $u\in H^2(I)$ solve
+\[
+\begin{cases}
+-u''+u=f & \text{in }I,\\
+u'(0)=u'(1)=0.
+\end{cases}
+\]
+Then, for every $x\in\overline I$,
+\[
+\operatorname*{ess\,inf}_{I}f
+\le
+u(x)
+\le
+\operatorname*{ess\,sup}_{I}f.
+\]
+\end{proposition}
+
+\begin{proof}
+The weak formulation is
+\[
+\int_Iu'v'
++
+\int_Iuv
+=
+\int_Ifv
+\qquad
+\forall\,v\in H^1(I).
+\]
+Set
+\[
+K=\operatorname*{ess\,sup}_{I}f
+\]
+and take
+\[
+v=G(u-K).
+\]
+Unlike the Dirichlet case, no boundary verification is needed because the
+test space is all of $H^1(I)$.  Repeating the computation in
+\Cref{thm:dirichlet-maximum-principle} yields
+\[
+u\le K.
+\]
+Applying the same argument to $-u$ gives the lower bound.
+\end{proof}
+
+If $f\in C(\overline I)$, the Neumann estimate also has a classical proof.
+At a boundary maximum, say $x=0$, the condition $u'(0)=0$ permits an even
+reflection across the endpoint; the reflected function has a local maximum
+at $0$, and therefore
+\[
+u''(0)\le0.
+\]
+
+Finally, the whole-line problem discussed in the preceding section enjoys
+the same order estimate.
+
+\begin{proposition}[Maximum principle on the whole line]
+\label{prop:whole-line-maximum-principle}
+Let $f\in L^2(\mathbb R)$ and let $u\in H^2(\mathbb R)$ be the solution of
+\[
+-u''+u=f
+\qquad
+\text{on }\mathbb R,
+\]
+with
+\[
+u(x)\to0
+\qquad
+\text{as }|x|\to\infty.
+\]
+Then
+\[
+\operatorname*{ess\,inf}_{\mathbb R}f
+\le
+u(x)
+\le
+\operatorname*{ess\,sup}_{\mathbb R}f
+\qquad
+\forall\,x\in\mathbb R.
+\]
+\end{proposition}
+
+\begin{proof}
+The weak identity holds for every $v\in H^1(\mathbb R)$.  If
+\[
+K=\operatorname*{ess\,sup}_{\mathbb R}f,
+\]
+then $G(u-K)\in H^1(\mathbb R)$; when $K\ge0$ this also follows directly
+from $u(x)\to0$ at infinity, while the general estimate is obtained by the
+same truncation argument applied at the appropriate level.  Substitution
+into the weak identity yields
+\[
+u\le K.
+\]
+The lower estimate follows by replacing $u$ with $-u$.
+\end{proof}
+
+
+% ============================================================
+% Local exercises
+% ============================================================
+
+\begin{exercise}[Comparison principle]
+\label{ex:comparison-principle-1d}
+For $i=1,2$, let $u_i\in H^2(0,1)$ solve
+\[
+\begin{cases}
+-u_i''+u_i=f_i,\\
+u_i(0)=\alpha_i,\qquad u_i(1)=\beta_i.
+\end{cases}
+\]
+Assume
+\[
+f_1\le f_2
+\quad\text{a.e.},
+\qquad
+\alpha_1\le\alpha_2,
+\qquad
+\beta_1\le\beta_2.
+\]
+Prove that
+\[
+u_1\le u_2
+\qquad
+\text{on }[0,1].
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set
+\[
+w=u_1-u_2.
+\]
+Then
+\[
+-w''+w=f_1-f_2\le0,
+\qquad
+w(0)\le0,
+\qquad
+w(1)\le0.
+\]
+Apply the upper half of
+\Cref{thm:dirichlet-maximum-principle} to $w$ to obtain
+\[
+w\le0.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[$L^\infty$ stability]
+\label{ex:linfty-stability-dirichlet}
+Let $u_1,u_2$ be as in
+\Cref{ex:comparison-principle-1d}, and assume
+$f_1-f_2\in L^\infty(0,1)$.  Prove that
+\[
+\|u_1-u_2\|_\infty
+\le
+\max
+\left\{
+|\alpha_1-\alpha_2|,
+|\beta_1-\beta_2|,
+\|f_1-f_2\|_\infty
+\right\}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Apply the full maximum-principle estimate to
+\[
+w=u_1-u_2,
+\]
+which satisfies
+\[
+-w''+w=f_1-f_2.
+\]
+Apply it once to $w$ and once to $-w$, then combine the two estimates.
+\end{proofidea}
+
+
+\begin{exercise}[Positivity for the Neumann problem]
+\label{ex:neumann-positivity}
+Let $u\in H^2(0,1)$ solve
+\[
+\begin{cases}
+-u''+u=f,\\
+u'(0)=u'(1)=0,
+\end{cases}
+\]
+where $f\ge0$ almost everywhere.  Prove that
+\[
+u\ge0
+\qquad
+\text{on }[0,1],
+\]
+and, if $f\in L^\infty(0,1)$, show that
+\[
+\|u\|_\infty\le\|f\|_\infty.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\Cref{prop:neumann-maximum-principle}:
+\[
+\operatorname*{ess\,inf} f
+\le
+u
+\le
+\operatorname*{ess\,sup} f.
+\]
+The first assertion follows from
+$\operatorname*{ess\,inf}f\ge0$; the second follows by applying the same
+estimate to both $f$ and $-f$.
+\end{proofidea}
+
+
+
+% ============================================================
+% Section 10.6
+% Primary source: Brezis, Chapter 8, Section 8.6
+% Secondary cross-check: compact self-adjoint theory from earlier chapter
+% ============================================================
+
+\section{Eigenfunctions and Spectral Decomposition}
+\label{sec:sturm-liouville-spectral-decomposition}
+
+We now return to the Sturm--Liouville operator
+\[
+Au=-(pu')'+qu
+\]
+with homogeneous Dirichlet boundary conditions.  The central observation is
+that the inverse boundary-value operator constructed variationally is a
+compact self-adjoint operator on $L^2(I)$.  The spectral theorem from the
+compact-operator chapter can therefore be applied directly.
+
+\begin{theorem}[Sturm--Liouville spectral decomposition]
+\label{thm:sturm-liouville-spectral-decomposition}
+Let
+\[
+I=(0,1),
+\qquad
+p\in C^1(\overline I),
+\qquad
+p(x)\ge\alpha>0,
+\qquad
+q\in C(\overline I).
+\]
+Then there exist a sequence of real numbers $(\lambda_n)_{n\ge1}$ and a
+Hilbert basis $(e_n)_{n\ge1}$ of $L^2(I)$ such that
+\[
+e_n\in C^2(\overline I)
+\qquad
+\forall\,n,
+\]
+and
+\begin{equation}
+\label{eq:sturm-liouville-eigenproblem}
+\begin{cases}
+-(pe_n')'+qe_n=\lambda_ne_n & \text{in }I,\\
+e_n(0)=e_n(1)=0.
+\end{cases}
+\end{equation}
+Moreover,
+\[
+\lambda_n\longrightarrow+\infty.
+\]
+\end{theorem}
+
+The numbers $\lambda_n$ are the eigenvalues of the Sturm--Liouville
+operator
+\[
+A u=-(pu')'+qu
+\]
+with Dirichlet boundary condition, and the functions $e_n$ are the
+corresponding eigenfunctions.
+
+\begin{proof}
+We divide the argument according to the operator-theoretic mechanism.
+
+\paragraph{Step 1. Reduction to the coercive case.}
+
+Choose $C\in\mathbb R$ sufficiently large that
+\[
+q+C\ge0
+\qquad
+\text{on }\overline I.
+\]
+Replacing $A$ by
+\[
+A_C=A+CI
+\]
+does not change the eigenfunctions; it only shifts every eigenvalue by
+$C$.  It therefore suffices to prove the theorem under the assumption
+\[
+q\ge0.
+\]
+
+For every $f\in L^2(I)$, the variational theory of
+\Cref{prop:sturm-liouville-bvp} gives a unique
+\[
+u\in H^2(I)\cap H_0^1(I)
+\]
+satisfying
+\begin{equation}
+\label{eq:sturm-liouville-resolvent}
+\begin{cases}
+-(pu')'+qu=f & \text{in }I,\\
+u(0)=u(1)=0.
+\end{cases}
+\end{equation}
+Define
+\[
+T:L^2(I)\longrightarrow L^2(I),
+\qquad
+Tf=u.
+\]
+
+\paragraph{Step 2. Compactness of the solution operator.}
+
+Testing the weak formulation with $u$ gives
+\[
+\int_Ip|u'|^2
++
+\int_Iq|u|^2
+=
+\int_Ifu.
+\]
+Since $p\ge\alpha$ and $q\ge0$,
+\[
+\alpha\|u'\|_2^2
+\le
+\|f\|_2\|u\|_2.
+\]
+By Poincaré's inequality,
+\[
+\|u\|_2\le C\|u'\|_2,
+\]
+hence
+\[
+\|u\|_{H^1(I)}
+\le
+C\|f\|_{L^2(I)}.
+\]
+Equivalently,
+\[
+\|Tf\|_{H^1(I)}
+\le
+C\|f\|_{L^2(I)}.
+\]
+
+Thus $T$ maps bounded subsets of $L^2(I)$ into bounded subsets of
+$H^1(I)$.  Since
+\[
+H^1(I)\hookrightarrow L^2(I)
+\]
+is compact on the bounded interval $I$, it follows that
+\[
+T:L^2(I)\longrightarrow L^2(I)
+\]
+is compact.
+
+\paragraph{Step 3. Self-adjointness.}
+
+Let
+\[
+u=Tf,
+\qquad
+v=Tg.
+\]
+Then
+\[
+-(pu')'+qu=f,
+\qquad
+-(pv')'+qv=g,
+\]
+with homogeneous Dirichlet boundary conditions.  Testing the first equation
+with $v$ and the second with $u$ gives
+\[
+\int_Ipu'v'
++
+\int_Iquv
+=
+\int_Ifv,
+\]
+and
+\[
+\int_Ipv'u'
++
+\int_Iqvu
+=
+\int_Igu.
+\]
+Therefore
+\[
+(Tf,g)_{L^2}
+=
+(f,Tg)_{L^2},
+\]
+so $T$ is self-adjoint.
+
+\paragraph{Step 4. Positivity and trivial kernel.}
+
+For $u=Tf$,
+\[
+(Tf,f)_{L^2}
+=
+\int_Iuf
+=
+\int_Ip|u'|^2
++
+\int_Iq|u|^2
+\ge0.
+\]
+Thus $T$ is positive.
+
+Moreover,
+\[
+Tf=0
+\quad\Longrightarrow\quad
+u=0.
+\]
+Equation \eqref{eq:sturm-liouville-resolvent} then gives
+\[
+f=0,
+\]
+and hence
+\[
+N(T)=\{0\}.
+\]
+
+\paragraph{Step 5. Apply the compact self-adjoint spectral theorem.}
+
+The compact self-adjoint spectral theorem yields a Hilbert basis
+$(e_n)_{n\ge1}$ of $L^2(I)$ consisting of eigenvectors of $T$:
+\[
+Te_n=\mu_ne_n.
+\]
+Positivity gives
+\[
+\mu_n\ge0,
+\]
+while $N(T)=\{0\}$ implies
+\[
+\mu_n>0
+\qquad
+\forall\,n.
+\]
+Since $T$ is compact,
+\[
+\mu_n\longrightarrow0.
+\]
+
+Because $Te_n=\mu_ne_n$, applying $A$ gives
+\[
+Ae_n
+=
+\frac1{\mu_n}e_n.
+\]
+Thus
+\[
+-(pe_n')'+qe_n
+=
+\lambda_ne_n,
+\qquad
+\lambda_n=\frac1{\mu_n},
+\]
+and therefore
+\[
+\lambda_n\longrightarrow+\infty.
+\]
+
+Finally,
+\[
+e_n
+=
+\frac1{\mu_n}Te_n
+\in H^2(I)\cap H_0^1(I),
+\]
+hence
+\[
+e_n\in C^1(\overline I).
+\]
+Thus $\lambda_ne_n\in C(\overline I)$, and the one-dimensional regularity
+argument applied to
+\[
+-(pe_n')'+qe_n=\lambda_ne_n
+\]
+gives
+\[
+e_n\in C^2(\overline I).
+\]
+
+Undoing the initial shift of $q$ shifts the eigenvalues back by the same
+constant and leaves
+\[
+\lambda_n\to+\infty.
+\]
+\end{proof}
+
+\begin{remark}[The proof mechanism]
+\label{rem:sturm-liouville-spectral-mechanism}
+The differential operator $A$ itself is unbounded on $L^2(I)$, so the
+compact spectral theorem is not applied directly to $A$.  Instead one
+passes to the solution operator
+\[
+T=A^{-1},
+\]
+after a harmless spectral shift if necessary.  Variational estimates give
+\[
+L^2
+\overset{T}{\longrightarrow}
+H^1
+\hookrightarrow\hookrightarrow
+L^2,
+\]
+which produces compactness.  The eigenvalues are then inverted:
+\[
+\mu_n(T)\to0
+\qquad\Longleftrightarrow\qquad
+\lambda_n(A)=\frac1{\mu_n(T)}\to+\infty.
+\]
+\end{remark}
+
+\begin{example}[The Dirichlet Laplacian on an interval]
+\label{ex:dirichlet-laplacian-spectrum}
+For
+\[
+p\equiv1,
+\qquad
+q\equiv0,
+\]
+the eigenvalue equation becomes
+\[
+-e''=\lambda e,
+\qquad
+e(0)=e(1)=0.
+\]
+The normalized eigenfunctions are
+\[
+e_n(x)
+=
+\sqrt2\,\sin(n\pi x),
+\qquad
+n=1,2,\dots,
+\]
+and the corresponding eigenvalues are
+\[
+\lambda_n=n^2\pi^2.
+\]
+Thus
+\[
+\left(
+\sqrt2\,\sin(n\pi x)
+\right)_{n\ge1}
+\]
+is a Hilbert basis of $L^2(0,1)$.
+\end{example}
+
+\begin{remark}[Boundary conditions change the spectrum]
+\label{rem:boundary-conditions-change-spectrum}
+The spectrum is attached not only to the differential expression
+\[
+-(pu')'+qu,
+\]
+but also to its boundary conditions.  The same expression with Dirichlet,
+Neumann, mixed, Robin, or periodic conditions generally produces different
+eigenvalues and eigenfunctions; multiplicities may change as well.
+\end{remark}
+
+The boundedness of the interval is also essential in the argument.
+
+\begin{remark}[Bounded intervals and discrete spectrum]
+\label{rem:bounded-interval-discrete-spectrum}
+The compactness of $T$ rests on the compact embedding
+\[
+H^1(I)\hookrightarrow L^2(I),
+\]
+which uses the boundedness of $I$.  On an unbounded interval this
+compactness generally fails, and the discrete spectral picture of
+\Cref{thm:sturm-liouville-spectral-decomposition} need not persist.
+
+For example, the solution operator associated with
+\[
+-u''+u=f
+\qquad
+\text{on }\mathbb R
+\]
+is bounded and self-adjoint on $L^2(\mathbb R)$ but is not compact.
+This is the first appearance, in the present notes, of the distinction
+between discrete and continuous spectrum.
+\end{remark}
+
+
+% ============================================================
+% Local exercises
+% ============================================================
+
+\begin{exercise}[Neumann eigenfunctions]
+\label{ex:neumann-laplacian-spectrum}
+Determine all eigenvalues and eigenfunctions of
+\[
+\begin{cases}
+-u''=\lambda u & \text{in }(0,1),\\
+u'(0)=u'(1)=0.
+\end{cases}
+\]
+Normalize the eigenfunctions in $L^2(0,1)$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Treat separately the cases $\lambda<0$, $\lambda=0$, and $\lambda>0$.
+The boundary conditions exclude negative eigenvalues.  For $\lambda=0$,
+the eigenfunctions are constants.  For $\lambda=\mu^2>0$,
+\[
+u(x)=A\cos(\mu x)+B\sin(\mu x),
+\]
+and $u'(0)=0$ gives $B=0$.  The condition $u'(1)=0$ then gives
+\[
+\sin\mu=0.
+\]
+Hence
+\[
+\lambda_n=n^2\pi^2,
+\qquad
+n=0,1,2,\dots,
+\]
+with the constant eigenfunction for $n=0$ and cosine eigenfunctions for
+$n\ge1$.
+\end{proofidea}
+
+
+\begin{exercise}[Mixed boundary conditions]
+\label{ex:mixed-laplacian-spectrum}
+Determine the eigenvalues of
+\[
+\begin{cases}
+-u''=\lambda u & \text{in }(0,1),\\
+u(0)=0,\qquad u'(1)=0.
+\end{cases}
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Again $\lambda\le0$ yields only the zero solution.  Write
+\[
+\lambda=\mu^2>0.
+\]
+The condition $u(0)=0$ gives
+\[
+u(x)=A\sin(\mu x),
+\]
+while $u'(1)=0$ requires
+\[
+\cos\mu=0.
+\]
+Thus
+\[
+\mu_n
+=
+\left(n+\frac12\right)\pi,
+\qquad
+n=0,1,2,\dots,
+\]
+and hence
+\[
+\lambda_n
+=
+\left(n+\frac12\right)^2\pi^2.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Periodic spectrum and multiplicity]
+\label{ex:periodic-laplacian-spectrum}
+Consider
+\[
+\begin{cases}
+-u''=\lambda u & \text{in }(0,1),\\
+u(0)=u(1),\\
+u'(0)=u'(1).
+\end{cases}
+\]
+Determine all eigenvalues and show that every positive eigenvalue has
+multiplicity two.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $\lambda=0$, the eigenfunctions are constants.  For
+$\lambda=\mu^2>0$ write
+\[
+u(x)=A\cos(\mu x)+B\sin(\mu x).
+\]
+The periodic conditions lead to a homogeneous $2\times2$ system for
+$(A,B)$ whose determinant vanishes precisely when
+\[
+\cos\mu=1.
+\]
+Hence
+\[
+\mu=2\pi n,
+\qquad
+\lambda_n=4\pi^2n^2,
+\qquad
+n\ge1.
+\]
+For each $n\ge1$, both
+\[
+\cos(2\pi nx)
+\qquad\text{and}\qquad
+\sin(2\pi nx)
+\]
+are linearly independent eigenfunctions, so the corresponding eigenspace
+has dimension two.
+\end{proofidea}
+
+% ============================================================
+% Comments on Chapter 10
+% Primary source: Brezis, Comments on Chapter 8
+% Supplementary references: Bressan Ch. 8; classical
+% Sturm--Liouville and spectral references indicated below.
+% ============================================================
+
+\section{Comments on Chapter 10}
+\label{sec:comments-ch10}
+
+The one-dimensional theory developed in this chapter is elementary enough
+that many arguments can be seen explicitly, but it already contains most of
+the structural mechanisms that reappear in higher-dimensional elliptic theory:
+weak derivatives, traces, compact embeddings, coercive variational problems,
+regularity, maximum principles, and compact resolvents.
+
+\paragraph{Further Sobolev inequalities.}
+
+Several inequalities used throughout analysis admit especially transparent
+forms on a bounded interval $I$.  If
+\[
+\overline u
+=
+\frac1{|I|}
+\int_I u,
+\]
+then the Poincaré--Wirtinger inequality gives
+\[
+\|u-\overline u\|_{L^\infty(I)}
+\le
+\|u'\|_{L^1(I)}
+\qquad
+\forall\,u\in W^{1,1}(I).
+\]
+Its proof will be revisited later as a selected problem, since the same
+principle becomes one of the standard coercivity mechanisms in PDE.
+
+For $1<p<\infty$, Hardy's inequality states that
+\[
+u\in W_0^{1,p}(0,1)
+\quad\Longrightarrow\quad
+\frac{u(x)}{x(1-x)}\in L^p(0,1),
+\]
+with
+\[
+\left\|
+\frac{u}{x(1-x)}
+\right\|_{L^p}
+\le
+C_p\|u'\|_{L^p}.
+\]
+The singular weights appearing here are not accidental: Hardy inequalities
+are the natural estimates for controlling functions near a boundary or a
+singular point.
+
+Another fundamental family is provided by the Gagliardo--Nirenberg
+interpolation inequalities.  If $I$ is bounded,
+\[
+1\le r\le\infty,
+\qquad
+1\le q\le p\le\infty,
+\]
+then
+\[
+\|u\|_{L^p}
+\le
+C
+\|u\|_{L^q}^{1-a}
+\|u\|_{W^{1,r}}^a,
+\]
+where $0\le a\le1$ is determined by
+\[
+a
+\left(
+\frac1q-\frac1r+1
+\right)
+=
+\frac1q-\frac1p.
+\]
+A useful consequence is the small-constant estimate
+\begin{equation}
+\label{eq:ch10-ehrling-form}
+\forall\,\varepsilon>0
+\quad
+\exists\,C_\varepsilon>0
+\quad\text{such that}\quad
+\|u\|_{L^p}
+\le
+\varepsilon\|u\|_{W^{1,r}}
++
+C_\varepsilon\|u\|_{L^q}.
+\end{equation}
+Such estimates are often called \emph{Ehrling-type inequalities}.  Their
+importance lies less in the precise constants than in the possibility of
+absorbing the first term into the coercive part of an energy estimate.
+
+A related higher-order inequality is
+\[
+\|u'\|_{L^p}
+\le
+C
+\|u\|_{W^{2,r}}^{1/2}
+\|u\|_{L^q}^{1/2},
+\qquad
+\frac1p
+=
+\frac12
+\left(
+\frac1q+\frac1r
+\right).
+\]
+These inequalities are prototypes of the interpolation estimates that occur
+throughout nonlinear PDE.
+
+\paragraph{Compactness beyond compact operators.}
+
+For
+\[
+Au=-(pu')'+qu,
+\qquad
+u(0)=u(1)=0,
+\]
+with
+\[
+p\ge\alpha>0,
+\qquad
+q\ge0,
+\]
+the solution operator
+\[
+T:f\longmapsto A^{-1}f
+\]
+was shown to be compact and self-adjoint on $L^2(0,1)$.  In fact one can say
+more: $T$ is a Hilbert--Schmidt operator.  If $(\mu_n)$ are its eigenvalues,
+then
+\[
+\sum_{n=1}^\infty |\mu_n|^2<\infty.
+\]
+Since
+\[
+\mu_n=\frac1{\lambda_n}
+\]
+for the corresponding Sturm--Liouville eigenvalues, this implies, after
+discarding at most finitely many eigenvalues,
+\[
+\sum_{n}
+\frac1{\lambda_n^2}
+<\infty.
+\]
+This strengthens compactness quantitatively.  The general Hilbert--Schmidt
+machinery is best treated together with the corresponding operator-theoretic
+problem later in the selected-problems chapter.
+
+\paragraph{Further Sturm--Liouville theory.}
+
+The compact spectral theorem proves discreteness of the Dirichlet spectrum,
+but classical Sturm--Liouville theory gives considerably more.  If
+\[
+Au=-(pu')'+qu,
+\qquad
+u(0)=u(1)=0,
+\]
+then the following properties hold under the usual regularity and ellipticity
+assumptions.
+
+First, every eigenvalue is simple.  Second, if the eigenvalues are ordered
+increasingly,
+\[
+\lambda_1<\lambda_2<\cdots,
+\]
+an eigenfunction associated with $\lambda_n$ has exactly $n-1$ zeros in
+$(0,1)$.  In particular, the first eigenfunction may be chosen strictly
+positive.  Finally,
+\[
+\frac{\lambda_n}{n^2}
+\longrightarrow
+c>0.
+\]
+The first assertion is proved in the exercises below; the oscillation and
+precise variational description of the eigenvalues lead naturally to the
+Sturm comparison theory and the Courant--Fischer min--max principle.
+
+There is also an inverse question.  For an operator such as
+\[
+A=-\frac{d^2}{dx^2}+q(x),
+\]
+one may ask how much of the potential $q$ can be reconstructed from spectral
+data.  This is the starting point of the Gelfand--Levitan inverse spectral
+theory.
+
+\paragraph{Bounded versus unbounded domains.}
+
+The compactness used in the spectral decomposition depends essentially on
+the boundedness of the interval.  On $\mathbb R$, the solution operator
+\[
+T=(-D^2+I)^{-1}
+\]
+is bounded, positive, and self-adjoint on $L^2(\mathbb R)$, but it is not
+compact.  In fact,
+\[
+\sigma(T)=[0,1],
+\]
+while $T$ has no eigenvalues.  Thus the discrete eigenfunction picture of a
+bounded interval gives way to continuous spectrum.  Exercise
+\ref{ex:ch10-continuous-spectrum} makes this transition explicit.
+
+\begin{remark}[Further reading]
+For the inequalities above, see the classical work of
+L.~Nirenberg and the references collected by Brezis; Bressan's treatment of
+Sobolev spaces gives a useful parallel route from weak derivatives to compact
+embeddings.
+
+For Sturm--Liouville theory, standard references include
+E.~Coddington--N.~Levinson,
+R.~Courant--D.~Hilbert, and A.~Zettl.
+Maximum principles are developed systematically in
+M.~Protter--H.~Weinberger.
+For the transition from discrete to continuous spectrum, see
+M.~Reed--B.~Simon.
+Classical inverse Sturm--Liouville theory begins with the work of
+Gelfand and Levitan.
+\end{remark}
+
+\begin{remark}[What this chapter gives us]
+The conceptual route of the chapter may be summarized as
+\[
+\boxed{
+\begin{array}{c}
+\text{weak derivative}
+\\[2mm]
+\Downarrow
+\\[2mm]
+W^{1,p}(I),\ W_0^{1,p}(I)
+\\[2mm]
+\Downarrow
+\\[2mm]
+\text{traces, compactness, and coercivity}
+\\[2mm]
+\Downarrow
+\\[2mm]
+\text{weak boundary-value problems}
+\\[2mm]
+\Downarrow
+\\[2mm]
+\text{regularity and maximum principles}
+\\[2mm]
+\Downarrow
+\\[2mm]
+\text{compact resolvents and spectral decomposition}.
+\end{array}
+}
+\]
+This is the basic variational architecture of elliptic PDE in its simplest
+setting.  Higher-dimensional Sobolev theory will enlarge the function-space
+machinery, but the functional-analytic strategy will remain the same.
+\end{remark}
+
+
+% ============================================================
+% Outlook beyond the main Functional Analysis spine
+%
+% Purpose:
+% A compressed guide to Brezis Chapters 9--11 and to the
+% larger theories to which they lead.
+%
+% This section is intentionally introductory:
+% no proofs, no exercises, and no attempt to replace a
+% dedicated course in Sobolev spaces or PDE.
+% ============================================================
+
+\section{Outlook: Beyond One Dimension}
+\label{sec:fa-beyond-one-dimension}
+
+Section~\ref{sec:one-dimensional-boundary-value-problems} developed the variational method in one dimension.
+This was not merely a convenient collection of ODE techniques.  Almost
+every mechanism encountered above survives in higher dimensions:
+weak derivatives, Sobolev spaces, extension and compactness, coercive
+variational formulations, regularity, maximum principles, and spectral
+decomposition.
+
+Brezis continues precisely in this direction.  His subsequent chapters
+enlarge the one-dimensional theory to Sobolev spaces on domains in
+$\mathbb R^N$, elliptic boundary value problems, and evolution equations.
+Each of these subjects rapidly grows beyond the scope of an introductory
+functional-analysis course.  The purpose of this section is therefore only
+to record the main routes that begin here and to indicate suitable references
+for further study.
+
+
+% ------------------------------------------------------------
+\subsection{Higher-Dimensional Sobolev Spaces}
+
+Let $\Omega\subset\mathbb R^N$ be open.  The natural higher-dimensional
+analogue of $W^{1,p}(I)$ is
+\[
+W^{1,p}(\Omega)
+=
+\left\{
+u\in L^p(\Omega):
+D_i u\in L^p(\Omega),\quad 1\le i\le N
+\right\},
+\]
+where the partial derivatives are understood weakly:
+\[
+\int_\Omega u\,\frac{\partial\varphi}{\partial x_i}
+=
+-
+\int_\Omega
+\frac{\partial u}{\partial x_i}\varphi
+\qquad
+\forall\,\varphi\in C_c^\infty(\Omega).
+\]
+More generally,
+\[
+W^{m,p}(\Omega)
+=
+\left\{
+u\in L^p(\Omega):
+D^\alpha u\in L^p(\Omega)
+\text{ for }|\alpha|\le m
+\right\}.
+\]
+
+At first sight this is only a change from one derivative to several partial
+derivatives.  The geometry of $\Omega$ immediately makes the theory much
+richer.  Extension operators now depend on the regularity of the boundary,
+and notions such as Lipschitz domains, cone conditions, and segment
+conditions naturally enter the theory.  Brezis develops the basic theory
+under regularity assumptions on $\Omega$ and emphasizes that many results
+remain valid under weaker geometric hypotheses.
+
+The central phenomenon is the Sobolev embedding.  When
+\[
+1\le p<N,
+\qquad
+p^*=\frac{Np}{N-p},
+\]
+one has, in its model form,
+\[
+W^{1,p}(\mathbb R^N)
+\hookrightarrow
+L^{p^*}(\mathbb R^N).
+\]
+On suitable bounded domains this combines with extension and compactness to
+produce the Rellich--Kondrachov embeddings.  When $p>N$, derivatives control
+not only integrability but also continuity, leading to Morrey-type
+embeddings.
+
+The one-dimensional identity
+\[
+W_0^{1,p}(I)
+=
+\{u\in W^{1,p}(I):u|_{\partial I}=0\}
+\]
+also survives, but the boundary value must now be understood through a
+\emph{trace operator}.  This is the beginning of a substantial theory in
+its own right.
+
+Thus the sequence
+\[
+\boxed{
+\text{weak derivatives}
+\longrightarrow
+\text{extension}
+\longrightarrow
+\text{Sobolev embedding}
+\longrightarrow
+\text{compactness}
+\longrightarrow
+\text{trace}
+}
+\]
+already contains enough material for a full course on Sobolev spaces.
+
+\paragraph{Further reading.}
+Brezis, Chapter 9, gives a concise functional-analytic introduction.
+For a systematic treatment of Sobolev spaces, useful references are
+R.~A.~Adams--J.~J.~F.~Fournier,
+\emph{Sobolev Spaces},
+and G.~Leoni,
+\emph{A First Course in Sobolev Spaces}.
+L.~C.~Evans,
+\emph{Partial Differential Equations},
+provides a PDE-oriented presentation.
+For deeper embedding, capacity, and fine-property questions, classical
+references include V.~Maz'ya and W.~Ziemer.
+
+
+% ------------------------------------------------------------
+\subsection{Elliptic Boundary Value Problems}
+
+Once the Sobolev framework has been established, the one-dimensional
+variational argument extends almost verbatim to elliptic equations.
+
+Consider, for example,
+\[
+-\sum_{i,j=1}^N
+\frac{\partial}{\partial x_j}
+\left(
+a_{ij}(x)
+\frac{\partial u}{\partial x_i}
+\right)
++
+a_0(x)u
+=
+f
+\qquad
+\text{in }\Omega,
+\]
+together with a homogeneous Dirichlet condition.  Its weak formulation is
+naturally posed in $H_0^1(\Omega)$:
+\[
+\sum_{i,j=1}^N
+\int_\Omega
+a_{ij}
+\frac{\partial u}{\partial x_i}
+\frac{\partial v}{\partial x_j}
++
+\int_\Omega a_0uv
+=
+\int_\Omega fv
+\qquad
+\forall\,v\in H_0^1(\Omega).
+\]
+
+Uniform ellipticity,
+\[
+\sum_{i,j=1}^N
+a_{ij}(x)\xi_i\xi_j
+\ge
+\alpha|\xi|^2,
+\]
+plays the role of the positive coefficient $p(x)\ge\alpha$ in the
+one-dimensional Sturm--Liouville problem.  Together with Poincaré's
+inequality it supplies coercivity, and Lax--Milgram gives a weak solution.
+
+Existence, however, is only the beginning.  One then asks
+
+\[
+\boxed{
+\text{weak solution}
+\quad\Longrightarrow\quad
+\text{how regular is }u?
+}
+\]
+
+Interior and boundary regularity form one of the central branches of
+elliptic PDE.  Brezis already shows the characteristic phenomenon that
+regularity is local: although the value of a solution at one point depends
+globally on the data, interior smoothness depends only on the local
+regularity of the coefficients and forcing term.
+
+The maximum principle also extends to several dimensions.  Weak versions
+can again be proved by Stampacchia truncation, while classical theory leads
+further to the strong maximum principle, Hopf's lemma, Harnack inequalities,
+and comparison principles.
+
+Finally, on bounded domains the compact embedding
+\[
+H_0^1(\Omega)\hookrightarrow L^2(\Omega)
+\]
+turns the inverse elliptic operator into a compact operator.  The same
+argument as in the Sturm--Liouville case then produces eigenvalues
+\[
+\lambda_n\to+\infty
+\]
+and an $L^2$-basis of eigenfunctions for symmetric elliptic operators.
+
+Thus a second major course begins from the chain
+\[
+\boxed{
+\begin{gathered}
+\text{Lax--Milgram}
+\longrightarrow
+\text{elliptic regularity}
+\longrightarrow
+\text{maximum principles}
+\\[2pt]
+{}\longrightarrow
+\text{compact resolvent}
+\longrightarrow
+\text{spectral theory}.\end{gathered}
+}
+\]
+
+\paragraph{Further reading.}
+For a first graduate treatment, Evans is an excellent continuation.
+For classical second-order elliptic equations and maximum principles,
+D.~Gilbarg--N.~Trudinger,
+\emph{Elliptic Partial Differential Equations of Second Order},
+is a standard reference.
+Q.~Han--F.~Lin provide another accessible elliptic route.
+More advanced regularity theory leads toward Morrey, Giaquinta,
+Ladyzhenskaya--Uraltseva, DiBenedetto, Krylov, and related modern
+developments.
+
+
+% ------------------------------------------------------------
+\subsection{Parabolic Equations and Heat Flow}
+
+Brezis next turns from stationary equations to evolution.  The basic model is
+the heat equation
+\[
+\begin{cases}
+u_t-\Delta u=0
+&
+\text{in }\Omega\times(0,\infty),
+\\
+u=0
+&
+\text{on }\partial\Omega\times(0,\infty),
+\\
+u(\cdot,0)=u_0.
+\end{cases}
+\]
+
+From the functional-analytic viewpoint this may be written formally as
+\[
+u'(t)+Au(t)=0,
+\qquad
+A=-\Delta,
+\]
+and therefore connects directly with the Hille--Yosida theory developed
+earlier.
+
+The stationary elliptic theory identifies the correct realization of
+$A$, while semigroup theory constructs
+\[
+u(t)=e^{-tA}u_0.
+\]
+When $A$ is positive and self-adjoint, the spectral theorem gives
+\[
+u(t)
+=
+\sum_{n=1}^\infty
+e^{-\lambda_n t}
+(u_0,e_n)_{L^2}e_n.
+\]
+High-frequency modes decay rapidly, which is the spectral origin of
+parabolic smoothing.
+
+The heat equation also possesses properties that go beyond abstract
+semigroup existence: positivity, maximum principles, instantaneous
+regularization, and decay estimates.  For nonlinear diffusion equations
+the same broad philosophy remains visible, but the theory soon requires
+monotone operators, nonlinear semigroups, compactness, and finer estimates.
+
+A more flexible language for weak evolution problems uses a Hilbert triple
+\[
+V\hookrightarrow H\hookrightarrow V^*,
+\]
+typically
+\[
+H_0^1(\Omega)
+\hookrightarrow
+L^2(\Omega)
+\hookrightarrow
+H^{-1}(\Omega).
+\]
+Solutions are then sought in spaces involving both space and time, such as
+\[
+u\in L^2(0,T;V),
+\qquad
+u_t\in L^2(0,T;V^*).
+\]
+This leads naturally to Bochner spaces, weak time derivatives,
+evolution triples, and compactness results of Aubin--Lions type.
+
+\paragraph{Further reading.}
+Brezis, Chapter 10, gives the direct continuation of the present notes.
+Bressan's treatment of linear PDE also provides a compact functional-analytic
+viewpoint.
+For a general PDE introduction see Evans.
+The classical abstract framework for weak evolution equations is developed
+in J.-L.~Lions--E.~Magenes,
+\emph{Non-Homogeneous Boundary Value Problems and Applications}.
+For parabolic equations and maximum principles, A.~Friedman and
+M.~Protter--H.~Weinberger are classical references.
+
+
+% ------------------------------------------------------------
+\subsection{Hyperbolic Equations and Energy Methods}
+
+The second evolution model in Brezis is the wave equation
+\[
+\begin{cases}
+u_{tt}-\Delta u=f,
+\\
+u=0\quad\text{on }\partial\Omega,
+\\
+u(\cdot,0)=u_0,
+\qquad
+u_t(\cdot,0)=v_0.
+\end{cases}
+\]
+
+Unlike the heat equation, the wave equation does not smooth the initial
+data in the same way.  Its natural structure is instead governed by energy.
+For the homogeneous problem one expects an identity of the form
+\[
+E(t)
+=
+\frac12
+\int_\Omega
+\left(
+|u_t(x,t)|^2
++
+|\nabla u(x,t)|^2
+\right)\,dx,
+\]
+with
+\[
+E(t)=E(0).
+\]
+
+Consequently the natural phase space is
+\[
+H_0^1(\Omega)\times L^2(\Omega),
+\]
+corresponding to displacement and velocity.  Spectral decomposition reduces
+the PDE formally to infinitely many scalar oscillators,
+\[
+c_n''(t)+\lambda_n c_n(t)=f_n(t),
+\]
+while the abstract formulation treats the problem without requiring an
+explicit eigenfunction expansion.
+
+Brezis records a general Lions theorem for equations associated with
+time-dependent symmetric bilinear forms on
+\[
+V\hookrightarrow H\hookrightarrow V^*.
+\]
+This framework is one of the starting points for the modern weak theory of
+hyperbolic equations.
+
+From here several distinct directions emerge: variable-coefficient wave
+equations, finite propagation, microlocal and Fourier methods, nonlinear
+wave equations, dispersive estimates, and hyperbolic systems.  Each of
+these rapidly leaves the scope of elementary functional analysis.
+
+\paragraph{Further reading.}
+For the abstract weak theory, Lions--Magenes is a classical reference.
+Evans provides a standard PDE introduction, while Bressan gives a concise
+functional-analytic treatment of linear hyperbolic equations.
+Energy methods developed here remain foundational even in substantially
+more advanced hyperbolic and dispersive theories.
+
+
+% ------------------------------------------------------------
+\subsection{Banach-Space Complements}
+
+Brezis concludes the main text with several functional-analytic complements.
+They do not form another unified PDE theory, but they clarify structural
+points used throughout analysis.
+
+Finite-dimensional and finite-codimensional subspaces explain why many
+Fredholm arguments behave as ``finite-dimensional errors'' inside an
+infinite-dimensional space.  Quotient spaces
+\[
+E/F
+\]
+formalize the idea of identifying vectors that differ by an element of a
+closed subspace and are fundamental in the study of kernels, ranges, and
+factor operators.
+
+Classical sequence spaces such as
+\[
+\ell^p,
+\qquad
+c_0,
+\qquad
+\ell^\infty
+\]
+provide canonical examples on which abstract notions---duality,
+reflexivity, weak convergence, compactness, and adjoints---can be tested
+explicitly.
+
+The last point concerns the scalar field.  Brezis develops most of the book
+over $\mathbb R$.  Much of Banach-space theory carries over almost unchanged
+to complex spaces, although one must replace real separation expressions by
+their real parts.  Spectral theory is more sensitive: over $\mathbb C$ the
+complex spectrum is the natural object, and complexification is therefore
+not merely cosmetic.
+
+These complements are intentionally not expanded here.  Quotient spaces,
+sequence spaces, finite-dimensional structure, and duality have already
+appeared earlier in the present notes; the complex theory is best revisited
+when a more systematic operator or spectral theory is needed.
+
+\paragraph{Further reading.}
+Brezis, Chapter 11, gives a concise comparison with the preceding theory.
+For a broader treatment of Banach spaces, quotient constructions, operators,
+and complex spectral theory, Conway's
+\emph{A Course in Functional Analysis}
+is a natural continuation.
+
+
+% ------------------------------------------------------------
+\subsection{A Map of Further Study}
+
+The material suppressed after the present chapter should therefore not be
+regarded as omitted mathematics, but as the point where functional analysis
+branches into several mature subjects.
+
+A natural continuation is
+\[
+\begin{array}{ccc}
+\text{Functional Analysis}
+&
+\longrightarrow
+&
+\text{Sobolev and Function Spaces}
+\\[1mm]
+&&
+\downarrow
+\\[-1mm]
+&&
+\text{Elliptic PDE}
+\\[2mm]
+\text{Semigroups}
+&
+\longrightarrow
+&
+\text{Parabolic and Evolution Equations}
+\\[2mm]
+\text{Hilbert/Spectral Theory}
+&
+\longrightarrow
+&
+\text{Elliptic and Hyperbolic Spectral Problems}.
+\end{array}
+\]
+
+The first route develops extension, trace, interpolation, fractional
+Sobolev spaces, negative spaces, Besov-type scales, and fine properties of
+weakly differentiable functions.  The second develops elliptic regularity,
+De Giorgi--Nash--Moser theory, Schauder and $L^p$ estimates, nonlinear
+elliptic equations, variational inequalities, free boundaries, and geometric
+problems.  The third develops Bochner spaces, weak time derivatives,
+Aubin--Lions compactness, nonlinear semigroups, maximal regularity, and
+nonlinear evolution equations.
+
+At that stage functional analysis no longer appears as a separate collection
+of abstract theorems.  It becomes the language in which modern PDE is
+formulated:
+\[
+\boxed{
+\text{function spaces}
++
+\text{duality}
++
+\text{compactness}
++
+\text{operators}
++
+\text{energy}
+=
+\text{PDE framework}.
+}
+\]
+
+The purpose of the present Part is to establish this language.  The theories
+beyond it deserve separate treatments rather than compressed appendices.
+
+
+% ============================================================
+% Exercises for Chapter 10
+% Primary source: selected exercises from Brezis, Chapter 8
+%
+% Selected:
+% 8.3, 8.5, 8.8, 8.15, 8.16, 8.19, 8.20,
+% 8.21, 8.23, 8.33, 8.35, 8.36, 8.38, 8.39.
+%
+% Global Problems 45, 47, 49 are intentionally reserved.
+% ============================================================
+
+\section{Exercises for Chapter 10}
+\label{sec:exercises-ch10}
+
+
+% ------------------------------------------------------------
+% Exercise 1 -- Brezis 8.3
+% ------------------------------------------------------------
+
+\begin{exercise}[Helly selection theorem]
+\label{ex:ch10-helly}
+Let $(u_n)$ be bounded in $W^{1,1}(0,1)$.
+
+\begin{enumerate}
+  \item Show that, in proving the existence of a subsequence converging
+  pointwise everywhere on $[0,1]$, it is enough to consider the case in
+  which every $u_n$ is nondecreasing.
+
+  \item Assuming that every $u_n$ is nondecreasing, show that there exist
+  a subsequence $(u_{n_k})$, a null set $E\subset[0,1]$, and a function
+  $u$ such that
+  \[
+  u_{n_k}(x)\longrightarrow u(x)
+  \qquad
+  \forall\,x\in[0,1]\setminus E.
+  \]
+
+  \item Show that the limit can be extended to a nondecreasing function
+  on $(0,1)$ whose set of discontinuities is at most countable.
+
+  \item Prove that $u_{n_k}(x)\to u(x)$ at every continuity point of this
+  extension.
+
+  \item Deduce that a further subsequence converges at every point of
+  $[0,1]$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+M=\sup_n\|u_n\|_{W^{1,1}}<\infty.
+\]
+
+\textit{1.}
+Define
+\[
+v_n(x)=\int_0^x|u_n'(t)|\,dt,
+\qquad
+w_n=v_n-u_n.
+\]
+Then
+\[
+v_n'=|u_n'|\ge0,
+\qquad
+w_n'=|u_n'|-u_n'\ge0,
+\]
+so both $v_n$ and $w_n$ are nondecreasing.  They are bounded in
+$W^{1,1}(0,1)$, and
+\[
+u_n=v_n-w_n.
+\]
+Thus, if the theorem is known for bounded sequences of nondecreasing
+functions, apply it first to $(v_n)$ and then to the corresponding
+subsequence of $(w_n)$.  Their difference gives the desired subsequence of
+$(u_n)$.
+
+\textit{2.}
+Assume now that every $u_n$ is nondecreasing.  The compact embedding
+\[
+W^{1,1}(0,1)\hookrightarrow L^1(0,1)
+\]
+gives a subsequence, still denoted by $(u_n)$, and $u\in L^1(0,1)$ such that
+\[
+u_n\to u
+\qquad
+\text{in }L^1(0,1).
+\]
+After passing to a further subsequence,
+\[
+u_n(x)\to u(x)
+\qquad
+\text{for a.e. }x.
+\]
+This proves the assertion with a null set $E$.
+
+\textit{3.}
+Since every $u_n$ is nondecreasing,
+\[
+x<y,\qquad x,y\notin E
+\quad\Longrightarrow\quad
+u(x)\le u(y).
+\]
+Hence $u$ is nondecreasing on $[0,1]\setminus E$.
+
+Because the complement of a null set is dense, define its monotone extension
+by
+\[
+\widetilde u(x)
+=
+\sup_{\substack{y<x\\y\notin E}}u(y).
+\]
+A monotone function has left and right limits everywhere and has at most
+countably many discontinuities.  Denote this discontinuity set by $D$.
+
+\textit{4.}
+Fix $x\notin D$.  Choose
+\[
+y<x<z,
+\qquad
+y,z\notin E.
+\]
+Monotonicity gives
+\[
+u_n(y)\le u_n(x)\le u_n(z).
+\]
+Passing to the limit,
+\[
+\widetilde u(y)
+\le
+\liminf_n u_n(x)
+\le
+\limsup_n u_n(x)
+\le
+\widetilde u(z).
+\]
+Letting $y\uparrow x$ and $z\downarrow x$, continuity of $\widetilde u$ at
+$x$ yields
+\[
+u_n(x)\to\widetilde u(x).
+\]
+
+\textit{5.}
+The set $D\cup\{0,1\}$ is countable.  Apply a diagonal extraction so that
+the subsequence also converges at every point of this set.  The convergence
+at all remaining points has already been proved.  Hence the resulting
+subsequence converges pointwise on all of $[0,1]$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 2 -- Brezis 8.5
+% ------------------------------------------------------------
+
+\begin{exercise}[Compactness and small-constant inequalities]
+\label{ex:ch10-ehrling}
+Let $I=(0,1)$.
+
+\begin{enumerate}
+  \item Let $p>1$.  Prove that for every $\varepsilon>0$ there exists
+  $C_{\varepsilon,p}>0$ such that
+  \[
+  \|u\|_\infty
+  \le
+  \varepsilon\|u'\|_p
+  +
+  C_{\varepsilon,p}\|u\|_1
+  \qquad
+  \forall\,u\in W^{1,p}(I).
+  \]
+
+  \item Show that this assertion fails for $p=1$.
+
+  \item Let $1\le q<\infty$.  Prove that for every $\varepsilon>0$ there
+  exists $C_{\varepsilon,q}>0$ such that
+  \[
+  \|u\|_q
+  \le
+  \varepsilon\|u'\|_1
+  +
+  C_{\varepsilon,q}\|u\|_1
+  \qquad
+  \forall\,u\in W^{1,1}(I).
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+Suppose the assertion is false.  Then for some $\varepsilon_0>0$ and every
+$n$ there exists $u_n\in W^{1,p}(I)$ such that
+\[
+\|u_n\|_\infty
+>
+\varepsilon_0\|u_n'\|_p+n\|u_n\|_1.
+\]
+After normalization,
+\[
+\|u_n\|_\infty=1.
+\]
+Hence
+\[
+\|u_n'\|_p\le\frac1{\varepsilon_0},
+\qquad
+\|u_n\|_1\le\frac1n.
+\]
+Thus $(u_n)$ is bounded in $W^{1,p}(I)$.  Since $p>1$,
+\[
+W^{1,p}(I)\hookrightarrow C(\overline I)
+\]
+compactly.  A subsequence therefore converges uniformly to some $u$.
+But
+\[
+\|u_n\|_1\to0,
+\]
+so $u=0$, whereas uniform convergence and $\|u_n\|_\infty=1$ imply
+\[
+\|u\|_\infty=1,
+\]
+a contradiction.
+
+\textit{2.}
+Take
+\[
+u_n(x)=x^n.
+\]
+Then
+\[
+\|u_n\|_\infty=1,
+\qquad
+\|u_n'\|_1=1,
+\qquad
+\|u_n\|_1=\frac1{n+1}.
+\]
+If the desired estimate held with, say, $\varepsilon=\frac12$, then
+\[
+1
+\le
+\frac12+\frac{C}{n+1},
+\]
+which is impossible for $n$ large.
+
+\textit{3.}
+Suppose the assertion fails.  For some $\varepsilon_0>0$ choose $u_n$ with
+\[
+\|u_n\|_q=1,
+\qquad
+\varepsilon_0\|u_n'\|_1+n\|u_n\|_1<1.
+\]
+Then $(u_n)$ is bounded in $W^{1,1}(I)$ and
+\[
+\|u_n\|_1\to0.
+\]
+The embedding
+\[
+W^{1,1}(I)\hookrightarrow L^q(I),
+\qquad q<\infty,
+\]
+is compact.  Hence, along a subsequence,
+\[
+u_n\to u
+\qquad
+\text{in }L^q.
+\]
+The $L^1$ convergence forces $u=0$, contradicting
+\[
+\|u_n\|_q=1.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 3 -- Brezis 8.8
+% ------------------------------------------------------------
+
+\begin{exercise}[Hardy's inequality and boundary cutoffs]
+\label{ex:ch10-hardy}
+Let $I=(0,1)$.
+
+\begin{enumerate}
+  \item Let $1<p<\infty$ and $u\in W^{1,p}(I)$ with $u(0)=0$.
+  Prove
+  \[
+  \left\|\frac{u}{x}\right\|_p
+  \le
+  \frac{p}{p-1}\|u'\|_p.
+  \]
+
+  \item Conversely, if $u\in W^{1,p}(I)$, $1\le p<\infty$, and
+  $u/x\in L^p(I)$, prove that $u(0)=0$.
+
+  \item Show that
+  \[
+  u(x)=\frac1{1+|\log x|}
+  \]
+  belongs to $W^{1,1}(0,1)$ and satisfies $u(0)=0$, but
+  \[
+  \frac{u}{x}\notin L^1(0,1).
+  \]
+
+  \item Let $\zeta\in C^\infty(\mathbb R)$ satisfy
+  \[
+  \zeta=0\quad\text{on }(-\infty,1],
+  \qquad
+  \zeta=1\quad\text{on }[2,\infty),
+  \]
+  and set
+  \[
+  \zeta_n(x)=\zeta(nx),
+  \qquad
+  u_n=\zeta_nu.
+  \]
+  If $1\le p<\infty$, $u\in W^{1,p}(I)$, and $u(0)=0$, prove that
+  \[
+  u_n\to u
+  \qquad
+  \text{in }W^{1,p}(I).
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+We first argue for smooth $u$ with $u(0)=0$.  Since
+\[
+\frac{d}{dx}x^{1-p}
+=
+(1-p)x^{-p},
+\]
+integration by parts gives
+\[
+\int_0^1\frac{|u|^p}{x^p}\,dx
+\le
+\frac{p}{p-1}
+\int_0^1
+\frac{|u|^{p-1}|u'|}{x^{p-1}}\,dx.
+\]
+Hölder's inequality yields
+\[
+\left\|\frac{u}{x}\right\|_p^p
+\le
+\frac{p}{p-1}
+\left\|\frac{u}{x}\right\|_p^{p-1}
+\|u'\|_p.
+\]
+Hence
+\[
+\left\|\frac{u}{x}\right\|_p
+\le
+\frac{p}{p-1}\|u'\|_p.
+\]
+Approximation by smooth functions preserving the zero trace gives the
+general case.
+
+\textit{2.}
+If $u(0)\ne0$, continuity of the Sobolev representative gives constants
+$c,\delta>0$ such that
+\[
+|u(x)|\ge c
+\qquad
+0<x<\delta.
+\]
+Thus
+\[
+\int_0^\delta
+\left|\frac{u(x)}x\right|^pdx
+\ge
+c^p\int_0^\delta x^{-p}\,dx
+=
+\infty,
+\]
+a contradiction.
+
+\textit{3.}
+For $0<x<1$,
+\[
+u(x)=\frac1{1-\log x},
+\qquad
+u'(x)=\frac1{x(1-\log x)^2}.
+\]
+The substitution $s=1-\log x$ gives
+\[
+\int_0^1|u'(x)|\,dx
+=
+\int_1^\infty\frac{ds}{s^2}<\infty.
+\]
+Hence $u\in W^{1,1}(0,1)$ and its continuous representative satisfies
+$u(0)=0$.  On the other hand,
+\[
+\int_0^1\frac{u(x)}x\,dx
+=
+\int_1^\infty\frac{ds}{s}
+=
+\infty.
+\]
+
+\textit{4.}
+Clearly
+\[
+u_n-u=(\zeta_n-1)u
+\]
+vanishes for $x\ge 2/n$. Since the cutoffs are uniformly bounded,
+\[
+u_n\to u
+\qquad
+\text{in }L^p.
+\]
+Moreover,
+\[
+u_n'
+=
+\zeta_nu'
++
+n\zeta'(nx)u.
+\]
+The first term converges to $u'$ in $L^p$.
+
+For $1<p<\infty$, the support condition gives
+\[
+n|u(x)|
+\le
+2\frac{|u(x)|}{x}
+\qquad
+\text{on }\operatorname{supp}\zeta'(nx),
+\]
+so Hardy's inequality and absolute continuity of the integral yield
+\[
+\|n\zeta'(nx)u\|_p
+\le
+C
+\left\|
+\frac{u}{x}
+\right\|_{L^p(0,2/n)}
+\longrightarrow0.
+\]
+
+If $p=1$, using
+\[
+u(x)=\int_0^x u'(t)\,dt
+\]
+gives
+\[
+\int_{1/n}^{2/n}n|u(x)|\,dx
+\le
+C\int_0^{2/n}|u'(t)|\,dt
+\longrightarrow0.
+\]
+Thus
+\[
+u_n'\to u'
+\qquad
+\text{in }L^p,
+\]
+and therefore $u_n\to u$ in $W^{1,p}$. For $p=\infty$ the conclusion fails.
+Take $u(x)=x$. On $(0,1/n)$ we have $u_n'=0$ and $u'=1$, so
+$\|u_n'-u'\|_\infty\ge1$ for every $n$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 4 -- Brezis 8.15
+% ------------------------------------------------------------
+
+\begin{exercise}[Gagliardo--Nirenberg interpolation]
+\label{ex:ch10-gn}
+Let $I=(0,1)$.
+
+\begin{enumerate}
+  \item Let $1\le q<\infty$ and $1<r\le\infty$.  Prove
+  \[
+  \|u\|_\infty
+  \le
+  C
+  \|u\|_{W^{1,r}}^a
+  \|u\|_q^{1-a},
+  \]
+  where
+  \[
+  a\left(\frac1q+1-\frac1r\right)=\frac1q.
+  \]
+
+  \item If
+  \[
+  1\le q<p<\infty,
+  \qquad
+  1\le r\le\infty,
+  \]
+  prove
+  \[
+  \|u\|_p
+  \le
+  C
+  \|u\|_{W^{1,r}}^b
+  \|u\|_q^{1-b},
+  \]
+  where
+  \[
+  b\left(\frac1q+1-\frac1r\right)
+  =
+  \frac1q-\frac1p.
+  \]
+
+  \item Under the assumptions of part $2$, prove that if
+  \[
+  \int_Iu=0,
+  \]
+  then
+  \[
+  \|u\|_p
+  \le
+  C
+  \|u'\|_r^b
+  \|u\|_q^{1-b}.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+Suppose first that $u(0)=0$.  Set
+\[
+\alpha=\frac1a.
+\]
+The relation defining $a$ is equivalent to
+\[
+\frac{\alpha-1}{q}+\frac1r=1.
+\]
+For
+\[
+G(t)=|t|^{\alpha-1}t,
+\]
+we have
+\[
+|u(x)|^\alpha
+=
+\left|
+\int_0^x G'(u(t))u'(t)\,dt
+\right|
+\le
+C
+\int_0^1|u|^{\alpha-1}|u'|.
+\]
+Hölder's inequality therefore gives
+\[
+\|u\|_\infty^\alpha
+\le
+C
+\|u\|_q^{\alpha-1}
+\|u'\|_r.
+\]
+Taking the $\alpha$-th root,
+\[
+\|u\|_\infty
+\le
+C
+\|u'\|_r^a
+\|u\|_q^{1-a}.
+\]
+
+For a general $u$, multiply it by a fixed cutoff vanishing at one endpoint
+and equal to $1$ on one half of the interval.  Applying the preceding
+estimate on each half yields
+\[
+\|u\|_\infty
+\le
+C
+\|u\|_{W^{1,r}}^a
+\|u\|_q^{1-a}.
+\]
+
+\textit{2.}
+If $r>1$,
+\[
+\|u\|_p^p
+=
+\int_I|u|^q|u|^{p-q}
+\le
+\|u\|_q^q
+\|u\|_\infty^{p-q}.
+\]
+Insert part $1$ and take the $p$-th root.  The exponent of the
+$W^{1,r}$ norm is
+\[
+b=\frac{a(p-q)}p,
+\]
+and direct calculation gives
+\[
+b
+\left(
+\frac1q+1-\frac1r
+\right)
+=
+\frac1q-\frac1p.
+\]
+
+When $r=1$, use the continuous embedding
+\[
+W^{1,1}(I)\hookrightarrow L^\infty(I)
+\]
+in the same interpolation argument.
+
+\textit{3.}
+Since $u$ is continuous and has mean zero, either $u\equiv0$ or there exists
+$x_0\in[0,1]$ such that $u(x_0)=0$.  Hence
+\[
+|u(x)|
+\le
+\int_I|u'|,
+\]
+and consequently
+\[
+\|u\|_{W^{1,r}}
+\le
+C\|u'\|_r.
+\]
+Substituting this estimate into part $2$ yields the claim.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 5 -- Brezis 8.16
+% ------------------------------------------------------------
+
+\begin{exercise}[The derivative as an unbounded operator]
+\label{ex:ch10-derivative-adjoint}
+Let
+\[
+E=L^p(0,1),
+\qquad
+1\le p<\infty,
+\]
+and define
+\[
+D(A)
+=
+\{u\in W^{1,p}(0,1):u(0)=0\},
+\qquad
+Au=u'.
+\]
+
+\begin{enumerate}
+  \item Prove that $D(A)$ is dense in $E$ and that $A$ is closed.
+
+  \item Determine $N(A)$ and $R(A)$.
+
+  \item Compute the adjoint $A^*$.  Show that, for $1<p<\infty$,
+  \[
+  D(A^*)
+  =
+  \{v\in W^{1,p'}(0,1):v(1)=0\},
+  \qquad
+  A^*v=-v'.
+  \]
+  Determine what changes when $p=1$.
+
+  \item Repeat the analysis for
+  \[
+  D(\widetilde A)=W_0^{1,p}(0,1),
+  \qquad
+  \widetilde Au=u'.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+Since
+\[
+C_c^\infty(0,1)\subset D(A),
+\]
+the domain is dense in $L^p$.
+
+Suppose
+\[
+u_n\to u
+\quad\text{in }L^p,
+\qquad
+Au_n=u_n'\to f
+\quad\text{in }L^p.
+\]
+The closedness property of weak derivatives implies
+\[
+u\in W^{1,p},
+\qquad
+u'=f.
+\]
+Moreover $u_n\to u$ in $W^{1,p}$, so continuity of the trace gives
+\[
+u(0)=\lim_nu_n(0)=0.
+\]
+Thus $A$ is closed.
+
+\textit{2.}
+If $Au=0$, then $u$ is constant; since $u(0)=0$,
+\[
+N(A)=\{0\}.
+\]
+For arbitrary $f\in L^p(0,1)$ define
+\[
+u(x)=\int_0^xf(t)\,dt.
+\]
+Then
+\[
+u\in D(A),
+\qquad
+Au=f.
+\]
+Hence
+\[
+R(A)=L^p(0,1).
+\]
+
+\textit{3.}
+Let first $1<p<\infty$.  A function $v\in L^{p'}$ belongs to $D(A^*)$
+iff there exists $g\in L^{p'}$ such that
+\[
+\int_0^1u'v
+=
+\int_0^1ug
+\qquad
+\forall\,u\in D(A).
+\]
+Taking $u\in C_c^\infty(0,1)$ shows
+\[
+v\in W^{1,p'},
+\qquad
+g=-v'.
+\]
+Integration by parts then gives
+\[
+\int_0^1u'v
+=
+-\int_0^1uv'
++
+u(1)v(1),
+\]
+because $u(0)=0$.  Since $u(1)$ is arbitrary,
+\[
+v(1)=0.
+\]
+Therefore
+\[
+D(A^*)
+=
+\{v\in W^{1,p'}:v(1)=0\},
+\qquad
+A^*v=-v'.
+\]
+
+For $p=1$ the same computation yields
+\[
+D(A^*)
+=
+\{v\in W^{1,\infty}(0,1):v(1)=0\},
+\qquad
+A^*v=-v'.
+\]
+This domain is not dense in $L^\infty(0,1)$.  Indeed, every
+$v\in D(A^*)$ is continuous and vanishes at $1$, so
+\[
+\|1-v\|_\infty\ge1.
+\]
+
+\textit{4.}
+The operator $\widetilde A$ is again densely defined and closed, and
+\[
+N(\widetilde A)=\{0\}.
+\]
+Since
+\[
+\int_0^1u'=u(1)-u(0)=0
+\]
+for $u\in W_0^{1,p}$,
+\[
+R(\widetilde A)
+\subset
+\left\{
+f\in L^p:
+\int_0^1f=0
+\right\}.
+\]
+Conversely, if $\int_0^1f=0$, then
+\[
+u(x)=\int_0^xf(t)\,dt
+\]
+belongs to $W_0^{1,p}$ and $\widetilde Au=f$.  Hence
+\[
+R(\widetilde A)
+=
+\left\{
+f\in L^p:
+\int_0^1f=0
+\right\}.
+\]
+
+For the adjoint, the boundary term vanishes automatically because
+$u(0)=u(1)=0$.  Therefore, when $1<p<\infty$,
+\[
+D(\widetilde A^*)=W^{1,p'}(0,1),
+\qquad
+\widetilde A^*v=-v'.
+\]
+For $p=1$ the same formula holds with $W^{1,\infty}$, whose image is not
+dense in $L^\infty$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 6 -- Brezis 8.19
+% ------------------------------------------------------------
+
+\begin{exercise}[A convex conjugate on $L^2$]
+\label{ex:ch10-convex-conjugate}
+Let
+\[
+H=L^2(0,1)
+\]
+and define $\Phi:H\to(-\infty,+\infty]$ by
+\[
+\Phi(u)
+=
+\begin{cases}
+\displaystyle
+\frac12\int_0^1|u'|^2,
+&
+u\in H^1(0,1),
+\\[2mm]
++\infty,
+&
+u\notin H^1(0,1).
+\end{cases}
+\]
+
+\begin{enumerate}
+  \item Prove that $\Phi$ is convex and lower semicontinuous on $L^2(0,1)$.
+
+  \item Compute its convex conjugate
+  \[
+  \Phi^*(f)
+  =
+  \sup_{u\in L^2}
+  \bigl\{
+  (f,u)_{L^2}-\Phi(u)
+  \bigr\}.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+Convexity follows immediately from the convexity of
+\[
+u\longmapsto\frac12\|u'\|_2^2.
+\]
+
+Let $u_n\to u$ in $L^2$ and assume
+\[
+\liminf_n\Phi(u_n)<\infty.
+\]
+After passing to a subsequence,
+\[
+\sup_n\|u_n'\|_2<\infty.
+\]
+Together with $u_n\to u$ in $L^2$, this shows that $(u_n)$ is bounded in
+$H^1$.  Hence
+\[
+u_n\rightharpoonup u
+\qquad
+\text{weakly in }H^1
+\]
+along a subsequence.  Weak lower semicontinuity of the $L^2$ norm gives
+\[
+\Phi(u)
+=
+\frac12\|u'\|_2^2
+\le
+\liminf_n
+\frac12\|u_n'\|_2^2.
+\]
+
+\textit{2.}
+If
+\[
+\int_0^1f\ne0,
+\]
+take $u\equiv c$.  Then $\Phi(u)=0$ and
+\[
+\int_0^1fu
+=
+c\int_0^1f,
+\]
+which is unbounded above as $c$ varies.  Thus
+\[
+\Phi^*(f)=+\infty.
+\]
+
+Assume now
+\[
+\int_0^1f=0
+\]
+and set
+\[
+F(x)=\int_0^xf(t)\,dt.
+\]
+Then
+\[
+F(0)=F(1)=0,
+\]
+and integration by parts yields
+\[
+\int_0^1fu
+=
+-\int_0^1Fu'
+\qquad
+\forall\,u\in H^1(0,1).
+\]
+Consequently
+\[
+\Phi^*(f)
+=
+\sup_{g\in L^2}
+\left\{
+-\int_0^1Fg-\frac12\|g\|_2^2
+\right\}.
+\]
+Completing the square,
+\[
+-\int Fg-\frac12\|g\|_2^2
+=
+\frac12\|F\|_2^2
+-
+\frac12\|g+F\|_2^2.
+\]
+Hence
+\[
+\boxed{
+\Phi^*(f)
+=
+\begin{cases}
+\displaystyle
+\frac12\int_0^1
+\left|
+\int_0^xf(t)\,dt
+\right|^2dx,
+&
+\displaystyle\int_0^1f=0,
+\\[4mm]
++\infty,
+&
+\displaystyle\int_0^1f\ne0.
+\end{cases}}
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 7 -- Brezis 8.20
+% ------------------------------------------------------------
+
+\begin{exercise}[A singular variational problem]
+\label{ex:ch10-singular-variational}
+Set
+\[
+V=\{v\in H^1(0,1):v(0)=0\}.
+\]
+
+\begin{enumerate}
+  \item Let $f\in L^2(0,1)$ satisfy
+  \[
+  \frac{f}{x}\in L^2(0,1).
+  \]
+  Prove that there exists a unique $u\in V$ such that
+  \begin{equation}
+  \label{eq:ch10-singular-weak}
+  \int_0^1u'v'
+  +
+  \int_0^1\frac{uv}{x^2}
+  =
+  \int_0^1\frac{fv}{x^2}
+  \qquad
+  \forall\,v\in V.
+  \end{equation}
+
+  \item Identify the associated minimization problem.
+
+  \item Assume now
+  \[
+  \frac{f}{x^2}\in L^2(0,1).
+  \]
+  Taking
+  \[
+  v(x)=\frac{u(x)}{(x+\varepsilon)^2},
+  \]
+  prove
+  \[
+  \int_0^1
+  \left|
+  \frac{d}{dx}
+  \left(
+  \frac{u}{x+\varepsilon}
+  \right)
+  \right|^2
+  \le
+  \int_0^1
+  \frac{f(x)u(x)}
+  {x^2(x+\varepsilon)^2}\,dx.
+  \]
+
+  \item Deduce that
+  \[
+  \frac{u}{x^2}\in L^2,
+  \qquad
+  \frac ux\in H^1,
+  \qquad
+  \frac{u'}x\in L^2.
+  \]
+
+  \item Prove that $u\in H^2(0,1)$ and
+  \[
+  \begin{cases}
+  \displaystyle
+  -u''+\frac{u}{x^2}=\frac{f}{x^2}
+  & \text{a.e. in }(0,1),\\[2mm]
+  u(0)=u'(0)=0,\qquad u'(1)=0.
+  \end{cases}
+  \]
+
+  \item Prove the converse implication.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+Hardy's inequality gives
+\[
+\left\|\frac vx\right\|_2
+\le
+2\|v'\|_2
+\qquad
+\forall\,v\in V.
+\]
+Therefore
+\[
+\left|
+\int_0^1\frac{fv}{x^2}
+\right|
+\le
+\left\|\frac fx\right\|_2
+\left\|\frac vx\right\|_2
+\le
+C\left\|\frac fx\right\|_2\|v\|_{H^1}.
+\]
+The form
+\[
+a(u,v)
+=
+\int_0^1u'v'
++
+\int_0^1\frac{uv}{x^2}
+\]
+is continuous on $V$.  Moreover,
+\[
+a(v,v)\ge\|v'\|_2^2,
+\]
+and since $v(0)=0$, Poincaré's inequality shows that this controls
+$\|v\|_{H^1}^2$.  Lax--Milgram gives existence and uniqueness.
+
+\textit{2.}
+The solution is the unique minimizer on $V$ of
+\[
+J(v)
+=
+\frac12\int_0^1|v'|^2
++
+\frac12\int_0^1\frac{v^2}{x^2}
+-
+\int_0^1\frac{fv}{x^2}.
+\]
+
+\textit{3.}
+For fixed $\varepsilon>0$,
+\[
+v=\frac{u}{(x+\varepsilon)^2}\in V.
+\]
+Substitution in \eqref{eq:ch10-singular-weak} gives
+\[
+\int_0^1
+\left[
+\frac{|u'|^2}{(x+\varepsilon)^2}
+-
+\frac{2uu'}{(x+\varepsilon)^3}
++
+\frac{u^2}{x^2(x+\varepsilon)^2}
+\right]
+=
+\int_0^1
+\frac{fu}{x^2(x+\varepsilon)^2}.
+\]
+Since
+\[
+\left|
+\left(
+\frac{u}{x+\varepsilon}
+\right)'
+\right|^2
+=
+\frac{|u'|^2}{(x+\varepsilon)^2}
+-
+\frac{2uu'}{(x+\varepsilon)^3}
++
+\frac{u^2}{(x+\varepsilon)^4},
+\]
+and
+\[
+\frac1{x^2(x+\varepsilon)^2}
+\ge
+\frac1{(x+\varepsilon)^4},
+\]
+the desired estimate follows.
+
+\textit{4.}
+Set
+\[
+w_\varepsilon=\frac{u}{x+\varepsilon}.
+\]
+Since $w_\varepsilon(0)=0$, Hardy's inequality gives
+\[
+\left\|\frac{w_\varepsilon}{x}\right\|_2
+\le
+2\|w_\varepsilon'\|_2.
+\]
+Furthermore,
+\[
+\left|
+\frac{u}{(x+\varepsilon)^2}
+\right|
+=
+\frac{|w_\varepsilon|}{x+\varepsilon}
+\le
+\frac{|w_\varepsilon|}{x}.
+\]
+Hence part $3$ implies
+\[
+\|w_\varepsilon'\|_2^2
+\le
+2
+\left\|\frac f{x^2}\right\|_2
+\|w_\varepsilon'\|_2.
+\]
+Thus $(w_\varepsilon)$ is bounded in $H^1(0,1)$.
+
+Passing to a weakly convergent subsequence and identifying the limit away
+from $x=0$ gives
+\[
+\frac ux\in H^1(0,1).
+\]
+The trace is zero because every $w_\varepsilon(0)=0$.  Applying Hardy once
+more,
+\[
+\frac{u}{x^2}
+=
+\frac1x\frac ux
+\in L^2.
+\]
+Finally,
+\[
+\left(\frac ux\right)'
+=
+\frac{u'}x-\frac{u}{x^2},
+\]
+so
+\[
+\frac{u'}x\in L^2.
+\]
+
+\textit{5.}
+From \eqref{eq:ch10-singular-weak},
+\[
+-u''
+=
+\frac{f-u}{x^2}
+\]
+in the sense of distributions.  The right-hand side lies in $L^2$, hence
+\[
+u\in H^2(0,1).
+\]
+Since $u'\in H^1$, it has a continuous representative.  Because
+\[
+\frac{u'}x\in L^2,
+\]
+we must have
+\[
+u'(0)=0.
+\]
+The condition $u(0)=0$ is already contained in the definition of $V$.
+
+Integrating by parts in the weak formulation and using the differential
+equation leaves
+\[
+u'(1)v(1)=0
+\qquad
+\forall\,v\in V.
+\]
+Thus
+\[
+u'(1)=0.
+\]
+
+\textit{6.}
+Conversely, assume the stated differential equation, boundary conditions,
+and $u/x^2\in L^2$.  Multiplication by $v\in V$ and integration by parts
+gives \eqref{eq:ch10-singular-weak}, since the boundary terms vanish.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 8 -- Brezis 8.21
+% ------------------------------------------------------------
+
+\begin{exercise}[A critical Robin parameter]
+\label{ex:ch10-critical-robin}
+Assume
+\[
+p\in C^1([0,1]),
+\qquad
+p\ge\alpha>0,
+\qquad
+q\in C([0,1]),
+\qquad
+q\ge0.
+\]
+Let $v_0$ solve
+\[
+\begin{cases}
+-(pv_0')'+qv_0=0,\\
+v_0(0)=1,\qquad v_0(1)=0,
+\end{cases}
+\]
+and set
+\[
+k_0=v_0'(0).
+\]
+
+\begin{enumerate}
+  \item Prove
+  \[
+  k_0\le-\frac{\alpha}{p(0)}.
+  \]
+
+  \item Consider
+  \[
+  \begin{cases}
+  -(pu')'+qu=f,\\
+  u'(0)=ku(0),\\
+  u(1)=0.
+  \end{cases}
+  \]
+  When $k=k_0$, prove that a solution exists iff
+  \[
+  \int_0^1fv_0=0.
+  \]
+  Describe the nonuniqueness.
+
+  \item Prove that if $k\ne k_0$, then for every $f\in L^2(0,1)$ there exists a
+  unique solution $u\in H^2(0,1)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+Multiply the equation for $v_0$ by $v_0$ and integrate:
+\[
+p(0)k_0
++
+\int_0^1p|v_0'|^2
++
+\int_0^1qv_0^2
+=
+0.
+\]
+Therefore
+\[
+-p(0)k_0
+\ge
+\alpha\|v_0'\|_2^2.
+\]
+Since
+\[
+1
+=
+|v_0(1)-v_0(0)|
+\le
+\|v_0'\|_1
+\le
+\|v_0'\|_2,
+\]
+we obtain
+\[
+k_0\le-\frac{\alpha}{p(0)}.
+\]
+
+\textit{2.}
+Let
+\[
+V=\{v\in H^1(0,1):v(1)=0\}
+\]
+and define
+\[
+b_k(u,v)
+=
+\int_0^1
+(pu'v'+quv)
++
+p(0)k\,u(0)v(0).
+\]
+The weak problem is
+\[
+b_k(u,v)=\int_0^1fv
+\qquad
+\forall\,v\in V.
+\]
+For $k=k_0$,
+\[
+b_{k_0}(v_0,v)=0
+\qquad
+\forall\,v\in V.
+\]
+Hence every solution must satisfy
+\[
+\int_0^1fv_0=0.
+\]
+
+Conversely, add a sufficiently large multiple of
+\[
+\int_0^1uv
+\]
+to $b_{k_0}$.  The resulting form is coercive, its inverse is compact on
+$L^2$, and the Fredholm alternative applies.  Since the kernel is
+\[
+\operatorname{span}\{v_0\},
+\]
+the range is precisely its orthogonal complement.  Thus the displayed
+orthogonality condition is also sufficient.
+
+If $u$ is one solution, then
+\[
+u+cv_0
+\]
+is another for every $c\in\mathbb R$, and these are all the solutions.
+
+\textit{3.}
+The trace estimate
+\[
+|u(0)|^2
+\le
+\varepsilon\|u'\|_2^2+C_\varepsilon\|u\|_2^2
+\]
+shows that for $K$ sufficiently large,
+\[
+b_k(u,u)+K\|u\|_2^2
+\ge
+c\|u\|_{H^1}^2.
+\]
+Let $S$ be the solution operator of the shifted problem.  Then $S$ is
+compact as an operator on $L^2$, and the original equation may be written
+\[
+u=S(f+Ku).
+\]
+
+It remains to identify the kernel.  Any nonzero solution of
+\[
+-(pu')'+qu=0,
+\qquad
+u(1)=0
+\]
+is a scalar multiple of $v_0$.  Its quotient
+\[
+\frac{u'(0)}{u(0)}
+\]
+is therefore exactly $k_0$.  Hence, when $k\ne k_0$, the homogeneous
+problem has only the zero solution.  The Fredholm alternative now gives
+existence and uniqueness for every $f\in L^2$.
+
+The equation then implies $(pu')'\in L^2$, and the assumptions on $p$
+give
+\[
+u\in H^2(0,1).
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 9 -- Brezis 8.23
+% ------------------------------------------------------------
+
+\begin{exercise}[$L^p$ estimates for the Dirichlet resolvent]
+\label{ex:ch10-lp-resolvent}
+Let $I=(0,1)$ and $k>0$.
+
+\begin{enumerate}
+  \item For $f\in L^1(I)$ prove that there exists a unique
+  $u\in H_0^1(I)$ such that
+  \[
+  \int_Iu'v'
+  +
+  k\int_Iuv
+  =
+  \int_Ifv
+  \qquad
+  \forall\,v\in H_0^1(I).
+  \]
+
+  \item Prove that $u\in W^{2,1}(I)$.
+
+  \item Show that
+  \[
+  \|u\|_1
+  \le
+  \frac1k\|f\|_1.
+  \]
+
+  \item If $1<p<\infty$, prove that there exists an absolute
+  $\delta>0$ such that
+  \[
+  \|u\|_p
+  \le
+  \frac1{k+\delta/(pp')}
+  \|f\|_p.
+  \]
+
+  \item For $f\in L^\infty(I)$ determine the best constant $C_k$ in
+  \[
+  \|u\|_\infty
+  \le
+  C_k\|f\|_\infty.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+In one dimension
+\[
+H_0^1(I)\hookrightarrow L^\infty(I),
+\]
+so
+\[
+\left|\int_Ifv\right|
+\le
+\|f\|_1\|v\|_\infty
+\le
+C\|f\|_1\|v\|_{H^1}.
+\]
+The form
+\[
+a(u,v)=\int_Iu'v'+k\int_Iuv
+\]
+is continuous and coercive on $H_0^1(I)$.  Lax--Milgram gives the unique
+solution.
+
+\textit{2.}
+The weak equation gives
+\[
+-u''=f-ku
+\]
+in the sense of distributions.  Since the right-hand side belongs to
+$L^1(I)$,
+\[
+u\in W^{2,1}(I).
+\]
+
+\textit{3.}
+Let $\gamma\in C^1(\mathbb R)$ be nondecreasing, with
+\[
+|\gamma|\le1,
+\qquad
+\gamma(t)=\operatorname{sign}t
+\quad\text{for }|t|\ge1.
+\]
+Use
+\[
+v=\gamma(nu)
+\]
+as a test function.  The derivative term is nonnegative, hence
+\[
+k\int_Iu\,\gamma(nu)
+\le
+\int_I|f|.
+\]
+Letting $n\to\infty$ and using dominated convergence,
+\[
+k\|u\|_1\le\|f\|_1.
+\]
+
+\textit{4.}
+Assume first $p\ge2$ and test with
+\[
+v=|u|^{p-2}u.
+\]
+Then
+\[
+(p-1)
+\int_I|u|^{p-2}|u'|^2
++
+k\|u\|_p^p
+\le
+\|f\|_p\|u\|_p^{p-1}.
+\]
+Set
+\[
+w=|u|^{p/2}.
+\]
+Then $w\in H_0^1(I)$ and
+\[
+(p-1)
+\int|u|^{p-2}|u'|^2
+=
+\frac{4(p-1)}{p^2}
+\int|w'|^2.
+\]
+Using
+\[
+\|w'\|_2^2
+\ge
+\pi^2\|w\|_2^2,
+\]
+we find
+\[
+\left(
+k+\frac{4\pi^2}{pp'}
+\right)
+\|u\|_p^p
+\le
+\|f\|_p\|u\|_p^{p-1}.
+\]
+Thus the assertion holds with
+\[
+\delta=4\pi^2.
+\]
+
+For $1<p<2$, apply the preceding estimate with exponent $p'>2$.
+The resolvent of $-D^2+kI$ with Dirichlet boundary conditions is
+self-adjoint, so duality gives the same operator norm on $L^p$ and
+$L^{p'}$.  Since
+\[
+pp'=p'p,
+\]
+the same estimate follows.
+
+\textit{5.}
+Let $w$ be the solution corresponding to $f\equiv1$:
+\[
+-w''+kw=1,
+\qquad
+w(0)=w(1)=0.
+\]
+Writing $r=\sqrt{k}$,
+\[
+w(x)
+=
+\frac1k
+\left[
+1-
+\frac{\cosh(r(x-\frac12))}
+{\cosh(r/2)}
+\right].
+\]
+It is nonnegative and
+\[
+\max_{[0,1]}w
+=
+w\left(\frac12\right)
+=
+\frac1k
+\left(
+1-\frac1{\cosh(\sqrt{k}/2)}
+\right).
+\]
+
+If $\|f\|_\infty\le M$, the comparison principle gives
+\[
+-Mw\le u\le Mw.
+\]
+Therefore
+\[
+\|u\|_\infty
+\le
+M\|w\|_\infty.
+\]
+Equality is attained for $f\equiv1$, so
+\[
+\boxed{
+C_k
+=
+\frac1k
+\left(
+1-\operatorname{sech}\frac{\sqrt{k}}2
+\right).
+}
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 10 -- Brezis 8.33
+% ------------------------------------------------------------
+
+\begin{exercise}[Simplicity of Sturm--Liouville eigenvalues]
+\label{ex:ch10-simple-eigenvalues}
+Let
+\[
+Au=-(pu')'+qu
+\]
+on $(0,1)$, where
+\[
+p\in C^1([0,1]),
+\qquad
+p\ge\alpha>0,
+\qquad
+q\in C([0,1]).
+\]
+Set
+\[
+N
+=
+\left\{
+u\in H^2(0,1):
+\int_0^1(pu'v'+quv)=0
+\quad
+\forall\,v\in H_0^1(0,1)
+\right\}.
+\]
+
+\begin{enumerate}
+  \item Prove that there exists a unique $U\in N$ satisfying
+  \[
+  U(0)=1,\qquad U'(0)=0.
+  \]
+
+  \item Prove that $\dim N=2$.
+
+  \item Show that
+  \[
+  N_0=\{u\in N:u(0)=0\}
+  \]
+  has dimension $1$.
+
+  \item Show that
+  \[
+  N_{00}=\{u\in N:u(0)=u(1)=0\}
+  \]
+  has dimension either $0$ or $1$.
+
+  \item Deduce that every Dirichlet eigenvalue of $A$ is simple.
+
+  \item Extend the conclusion to $p\in C([0,1])$, $p\ge\alpha>0$, using weak
+  solutions in $H^1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+The equation
+\[
+-(pu')'+qu=0
+\]
+can be written as the first-order system
+\[
+\begin{cases}
+u'=p^{-1}z,\\
+z'=qu,
+\end{cases}
+\qquad
+z=pu'.
+\]
+Its coefficients are continuous, so the standard existence--uniqueness
+theorem for ODEs gives a unique solution for prescribed initial data.
+Taking
+\[
+u(0)=1,
+\qquad
+u'(0)=0
+\]
+produces $U$.
+
+\textit{2.}
+Let $V$ be the unique solution satisfying
+\[
+V(0)=0,
+\qquad
+V'(0)=1.
+\]
+For arbitrary $u\in N$, uniqueness of the initial-value problem gives
+\[
+u
+=
+u(0)U+u'(0)V.
+\]
+Thus
+\[
+N=\operatorname{span}\{U,V\},
+\]
+and $U,V$ are linearly independent.  Hence
+\[
+\dim N=2.
+\]
+
+\textit{3.}
+If $u(0)=0$, then
+\[
+u=u'(0)V.
+\]
+Therefore
+\[
+N_0=\operatorname{span}\{V\},
+\qquad
+\dim N_0=1.
+\]
+
+\textit{4.}
+The condition $u(1)=0$ imposes one additional linear condition on the
+one-dimensional space $N_0$.  Hence
+\[
+\dim N_{00}\in\{0,1\}.
+\]
+It equals $1$ precisely when $0$ is a Dirichlet eigenvalue.
+
+\textit{5.}
+Let $\lambda$ be a Dirichlet eigenvalue.  Replace $q$ by $q-\lambda$ in the
+preceding argument.  The eigenspace
+\[
+\{u:Au=\lambda u,\ u(0)=u(1)=0\}
+\]
+has dimension at most $1$.  Since $\lambda$ is an eigenvalue, this space is
+nonzero, and therefore has dimension exactly $1$.
+
+\textit{6.}
+Assume only $p\in C([0,1])$.  If $u\in H^1$ is a weak solution, then
+\[
+(pu')'=qu
+\]
+in distributions.  Since $u$ is continuous in one dimension and $q$ is
+continuous,
+\[
+qu\in C([0,1]).
+\]
+Hence $pu'$ has a continuous representative.  Since $p$ is continuous and
+bounded away from zero,
+\[
+u'=\frac{pu'}p
+\]
+is continuous as well.
+
+Introducing
+\[
+z=pu',
+\]
+we again obtain the first-order system
+\[
+u'=p^{-1}z,
+\qquad
+z'=qu
+\]
+with continuous coefficients.  The preceding dimension argument therefore
+remains valid.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 11 -- Brezis 8.35
+% ------------------------------------------------------------
+
+\begin{exercise}[Fredholm alternative for a nonsymmetric equation]
+\label{ex:ch10-fredholm-bvp}
+Let
+\[
+a,b\in C([0,1])
+\]
+and consider
+\[
+\begin{cases}
+-u''+au'+bu=f,\\
+u(0)=u(1)=0.
+\end{cases}
+\]
+Let
+\[
+Sg=v,
+\]
+where $v$ is the unique solution of
+\[
+-v''=g,
+\qquad
+v(0)=v(1)=0.
+\]
+
+\begin{enumerate}
+  \item Show that the boundary-value problem is equivalent to
+  \[
+  u=S(f-au'-bu).
+  \]
+
+  \item Define
+  \[
+  Tu=-S(au'+bu).
+  \]
+  Prove that $T:H_0^1(0,1)\to H_0^1(0,1)$ is compact.
+
+  \item Prove that the problem has a solution for every $f\in L^2(0,1)$ iff
+  the homogeneous problem has only the zero solution.
+
+  \item Assume $b\ge0$.  Prove uniqueness for the homogeneous problem and hence
+  existence and uniqueness for every $f$.
+
+  \item In general show that the homogeneous solution space has dimension
+  $0$ or $1$.  If it has dimension $1$, find a compatibility condition
+  \[
+  \int_0^1f\phi_0=0
+  \]
+  characterizing solvability.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+If $u$ solves the differential equation, then
+\[
+-u''
+=
+f-au'-bu,
+\]
+and the Dirichlet condition gives
+\[
+u=S(f-au'-bu).
+\]
+Conversely, the latter identity implies
+\[
+u\in H^2\cap H_0^1
+\]
+and hence the original differential equation.
+
+\textit{2.}
+The map
+\[
+u\longmapsto au'+bu
+\]
+is bounded from $H_0^1$ to $L^2$.  Moreover,
+\[
+S:L^2\longrightarrow H^2\cap H_0^1
+\]
+is bounded.  Since
+\[
+H^2(0,1)\hookrightarrow H^1(0,1)
+\]
+compactly, $T$ is compact on $H_0^1$.
+
+\textit{3.}
+The equation is
+\[
+(I-T)u=Sf.
+\]
+Because $T$ is compact, the Fredholm alternative applies.  If
+\[
+N(I-T)=\{0\},
+\]
+then $I-T$ is bijective and a solution exists uniquely for every $f$.
+
+Conversely, if solutions exist for every $f$, the range contains
+$S(L^2)$, which is dense in $H_0^1$.  Since the Fredholm range of $I-T$ is
+closed, it is all of $H_0^1$.  The Fredholm index of $I-T$ is zero, hence
+its kernel is trivial.
+
+\textit{4.}
+Choose $k>0$ so large that
+\[
+k^2-k\,a(x)-b(x)>0
+\qquad
+\forall\,x\in[0,1].
+\]
+Suppose $u$ solves the homogeneous equation and set
+\[
+u_\varepsilon=u+\varepsilon e^{kx}.
+\]
+Then
+\[
+-u_\varepsilon''
++
+a u_\varepsilon'
++
+b u_\varepsilon
+=
+\varepsilon e^{kx}
+(-k^2+ka+b)
+<0.
+\]
+At a positive interior maximum of $u_\varepsilon$ one has
+\[
+u_\varepsilon'=0,
+\qquad
+u_\varepsilon''\le0,
+\]
+and, since $b\ge0$,
+\[
+-u_\varepsilon''
++
+a u_\varepsilon'
++
+b u_\varepsilon
+\ge0,
+\]
+a contradiction.  Hence
+\[
+u_\varepsilon(x)
+\le
+\max\{u_\varepsilon(0),u_\varepsilon(1)\}
+=
+\varepsilon e^k.
+\]
+Letting $\varepsilon\downarrow0$ gives
+\[
+u\le0.
+\]
+Apply the same argument to $-u$ to obtain $u\ge0$.  Therefore $u=0$.
+
+Part $3$ now gives existence and uniqueness for every $f$.
+
+\textit{5.}
+Set
+\[
+m(x)
+=
+\exp
+\left(
+-\int_0^xa(s)\,ds
+\right).
+\]
+Multiplication of the equation by $m$ transforms it into
+\[
+-(mu')'+mbu=mf.
+\]
+The homogeneous operator is now a Sturm--Liouville operator.  By
+Exercise \ref{ex:ch10-simple-eigenvalues}, its Dirichlet kernel has
+dimension at most $1$.
+
+If this kernel is nontrivial, let $u_0$ span it.  Since the transformed
+operator is self-adjoint, the Fredholm alternative gives
+\[
+\int_0^1mfu_0=0
+\]
+as the necessary and sufficient compatibility condition.  Thus one may
+take
+\[
+\boxed{
+\phi_0(x)=m(x)u_0(x).
+}
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 12 -- Brezis 8.36
+% ------------------------------------------------------------
+
+\begin{exercise}[A coupled elliptic system]
+\label{ex:ch10-coupled-system}
+Let $I=(0,1)$ and consider
+\[
+\begin{cases}
+-u_1''+u_2=f_1,\\
+-u_2''-u_1=f_2.
+\end{cases}
+\]
+
+\medskip
+\noindent
+\textbf{A. Dirichlet boundary conditions.}
+Assume
+\[
+u_1(0)=u_1(1)=u_2(0)=u_2(1)=0.
+\]
+
+\begin{enumerate}
+  \item Define the weak problem and prove existence and uniqueness for every
+  \[
+  (f_1,f_2)\in L^2(I)^2.
+  \]
+
+  \item Prove
+  \[
+  u_1,u_2\in H^2(I).
+  \]
+
+  \item Show that the corresponding solution operator
+  \[
+  T:L^2(I)^2\to L^2(I)^2
+  \]
+  is compact.
+
+  \item Over the real Hilbert space, prove that $T$ has no eigenvalues and that
+  \[
+  \sigma(T)=\{0\}.
+  \]
+
+  \item Compute $T^*$.
+\end{enumerate}
+
+\medskip
+\noindent
+\textbf{B. Neumann boundary conditions.}
+Assume
+\[
+u_1'(0)=u_1'(1)=u_2'(0)=u_2'(1)=0.
+\]
+
+\begin{enumerate}
+  \item Explain why the preceding Lax--Milgram argument is no longer coercive.
+
+  \item For $\varepsilon>0$, solve uniquely
+  \[
+  \begin{cases}
+  -u_1''+u_2+\varepsilon u_1=f_1,\\
+  -u_2''-u_1+\varepsilon u_2=f_2,
+  \end{cases}
+  \]
+  with Neumann boundary conditions.
+
+  \item Prove the uniform estimate
+  \[
+  \|u_1^\varepsilon\|_2^2
+  +
+  \|u_2^\varepsilon\|_2^2
+  \le
+  \|f_1\|_2^2+\|f_2\|_2^2.
+  \]
+
+  \item Deduce uniform boundedness in $H^2(I)^2$ as $\varepsilon\downarrow0$,
+  and obtain existence and uniqueness for the original Neumann system.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textbf{A.}
+
+\textit{1.}
+Set
+\[
+X=H_0^1(I)\times H_0^1(I).
+\]
+The weak formulation is
+\[
+B(U,V)=F(V)
+\qquad
+\forall\,V=(v_1,v_2)\in X,
+\]
+where
+\[
+B(U,V)
+=
+\int_I
+\bigl(
+u_1'v_1'+u_2v_1
++
+u_2'v_2'-u_1v_2
+\bigr)
+\]
+and
+\[
+F(V)
+=
+\int_I(f_1v_1+f_2v_2).
+\]
+The coupling terms cancel on the diagonal:
+\[
+B(U,U)
+=
+\|u_1'\|_2^2+\|u_2'\|_2^2.
+\]
+Poincaré's inequality therefore makes $B$ coercive on $X$.  Lax--Milgram
+gives a unique weak solution.
+
+\textit{2.}
+The equations imply
+\[
+-u_1''=f_1-u_2\in L^2,
+\qquad
+-u_2''=f_2+u_1\in L^2.
+\]
+Hence
+\[
+u_1,u_2\in H^2(I).
+\]
+
+\textit{3.}
+The solution operator maps bounded subsets of $L^2(I)^2$ into bounded
+subsets of $H^2(I)^2$.  Since
+\[
+H^2(I)\hookrightarrow L^2(I)
+\]
+compactly, $T$ is compact.
+
+\textit{4.}
+Clearly $T$ is injective, so $0$ is not an eigenvalue.  Suppose
+\[
+Tf=\lambda f,
+\qquad
+\lambda\ne0.
+\]
+Set
+\[
+U=Tf.
+\]
+Then
+\[
+f=\frac1\lambda U,
+\]
+and
+\[
+\begin{cases}
+-u_1''+u_2=\lambda^{-1}u_1,\\
+-u_2''-u_1=\lambda^{-1}u_2.
+\end{cases}
+\]
+Test the first equation with $u_2$ and the second with $u_1$.  Subtracting
+the resulting identities gives
+\[
+\int_I(u_1^2+u_2^2)=0.
+\]
+Thus $U=0$, a contradiction.  Hence $T$ has no real eigenvalues.
+
+Since $T$ is compact, every nonzero real spectral value would be an
+eigenvalue.  Therefore
+\[
+\sigma(T)\subset\{0\}.
+\]
+The range of $T$ is contained in $H^2(I)^2$ and cannot equal
+$L^2(I)^2$, so $T$ is not surjective.  Hence
+\[
+0\in\sigma(T),
+\]
+and therefore
+\[
+\sigma(T)=\{0\}.
+\]
+
+\textit{5.}
+Write
+\[
+AU
+=
+\begin{pmatrix}
+-D^2&I\\
+-I&-D^2
+\end{pmatrix}
+U.
+\]
+Integration by parts gives
+\[
+A^*
+=
+\begin{pmatrix}
+-D^2&-I\\
+I&-D^2
+\end{pmatrix}
+\]
+with the same Dirichlet boundary conditions.  Therefore $T^*G=V$, where
+$V=(v_1,v_2)$ is the unique solution of
+\[
+\begin{cases}
+-v_1''-v_2=g_1,\\
+-v_2''+v_1=g_2,\\
+v_1(0)=v_1(1)=v_2(0)=v_2(1)=0.
+\end{cases}
+\]
+
+\medskip
+\textbf{B.}
+
+\textit{1.}
+On $H^1(I)^2$ the same bilinear form satisfies
+\[
+B(U,U)
+=
+\|u_1'\|_2^2+\|u_2'\|_2^2,
+\]
+which does not control the constant components.  Thus it is not coercive.
+
+\textit{2.}
+Introduce
+\[
+B_\varepsilon(U,V)
+=
+B(U,V)
++
+\varepsilon
+\int_I(u_1v_1+u_2v_2).
+\]
+Then
+\[
+B_\varepsilon(U,U)
+=
+\|u_1'\|_2^2+\|u_2'\|_2^2
++
+\varepsilon
+(\|u_1\|_2^2+\|u_2\|_2^2),
+\]
+which is coercive on $H^1(I)^2$.  Lax--Milgram yields a unique weak
+solution.  As in the scalar Neumann problem, regularity gives the natural
+boundary conditions and
+\[
+u_1^\varepsilon,u_2^\varepsilon\in H^2(I).
+\]
+
+\textit{3.}
+Test the first equation with $u_2^\varepsilon$ and the second with
+$-u_1^\varepsilon$.  The derivative and $\varepsilon$ cross terms cancel:
+\[
+\|u_1^\varepsilon\|_2^2
++
+\|u_2^\varepsilon\|_2^2
+=
+\int_I
+\left(
+f_1u_2^\varepsilon
+-
+f_2u_1^\varepsilon
+\right).
+\]
+Cauchy--Schwarz gives
+\[
+\|U^\varepsilon\|_{L^2(I)^2}^2
+\le
+\|F\|_{L^2(I)^2}
+\|U^\varepsilon\|_{L^2(I)^2},
+\]
+hence
+\[
+\|U^\varepsilon\|_{L^2(I)^2}
+\le
+\|F\|_{L^2(I)^2}.
+\]
+
+\textit{4.}
+For $0<\varepsilon\le1$, the equations imply uniform $L^2$ bounds on
+$u_1^{\varepsilon\,\prime\prime}$ and
+$u_2^{\varepsilon\,\prime\prime}$.  Together with the $L^2$ estimate and
+the Neumann conditions,
+\[
+\|U^\varepsilon\|_{H^2(I)^2}
+\le C\|F\|_{L^2(I)^2}.
+\]
+Thus, along a sequence $\varepsilon_n\downarrow0$,
+\[
+U^{\varepsilon_n}\rightharpoonup U
+\quad\text{in }H^2(I)^2,
+\]
+and strongly in $H^1(I)^2$.  Passing to the limit gives a solution of the
+original system with Neumann boundary conditions.
+
+For uniqueness, take $F=0$, test the first equation with $u_2$ and the
+second with $-u_1$, and obtain
+\[
+\|u_1\|_2^2+\|u_2\|_2^2=0.
+\]
+Hence the solution is unique.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 13 -- Brezis 8.38
+% ------------------------------------------------------------
+
+\begin{exercise}[Continuous spectrum on $\mathbb R$]
+\label{ex:ch10-continuous-spectrum}
+For $f\in L^2(\mathbb R)$ let $u=Tf\in H^1(\mathbb R)$ be the unique weak
+solution of
+\[
+-u''+u=f
+\qquad
+\text{on }\mathbb R.
+\]
+
+\begin{enumerate}
+  \item Prove that
+  \[
+  T=T^*,
+  \qquad
+  \|T\|\le1.
+  \]
+
+  \item Prove that $T$ has no eigenvalues and is not compact.
+
+  \item Show that
+  \[
+  (-\infty,0)\cup(1,\infty)
+  \subset\rho(T).
+  \]
+
+  \item Prove that
+  \[
+  0,1\in\sigma(T)
+  \]
+  and that $\|T\|=1$.
+
+  \item Prove that every $\lambda\in(0,1)$ belongs to $\sigma(T)$.
+
+  \item Conclude that
+  \[
+  \boxed{\sigma(T)=[0,1].}
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+If
+\[
+u=Tf,
+\qquad
+v=Tg,
+\]
+then
+\[
+\int_{\mathbb R}(u'v'+uv)
+=
+\int_{\mathbb R}fv
+=
+\int_{\mathbb R}ug.
+\]
+Hence
+\[
+(Tf,g)=(f,Tg),
+\]
+so $T$ is self-adjoint.
+
+Testing the equation for $u$ with $u$ gives
+\[
+\|u'\|_2^2+\|u\|_2^2
+=
+(f,u)
+\le
+\|f\|_2\|u\|_2.
+\]
+Therefore
+\[
+\|Tf\|_2\le\|f\|_2,
+\]
+and $\|T\|\le1$.
+
+\textit{2.}
+Suppose
+\[
+Tf=\lambda f.
+\]
+Since $T$ is injective, $\lambda\ne0$.  Setting $u=Tf$ gives
+\[
+-u''+u=\frac1\lambda u,
+\]
+or
+\[
+-u''
++
+\left(
+1-\frac1\lambda
+\right)u
+=
+0.
+\]
+Every nonzero solution is exponential, affine, or oscillatory according to
+the sign of the coefficient; none belongs to $L^2(\mathbb R)$.  Hence
+$u=0$, a contradiction.
+
+If $T$ were compact and self-adjoint, the compact spectral theorem would
+provide a nonzero eigenvalue unless $T=0$.  Since $T\ne0$, $T$ cannot be
+compact.  Equivalently, one may translate a fixed nonzero datum and use
+translation invariance.
+
+\textit{3.}
+If $\lambda<0$, then
+\[
+((T-\lambda I)f,f)
+=
+(Tf,f)-\lambda\|f\|_2^2
+\ge
+(-\lambda)\|f\|_2^2.
+\]
+Thus the bilinear form associated with $T-\lambda I$ is coercive on
+$L^2$, and Lax--Milgram gives surjectivity and injectivity.
+
+If $\lambda>1$,
+\[
+((\lambda I-T)f,f)
+\ge
+(\lambda-1)\|f\|_2^2.
+\]
+Again Lax--Milgram gives invertibility.  Therefore
+\[
+(-\infty,0)\cup(1,\infty)
+\subset\rho(T).
+\]
+
+\textit{4.}
+Since
+\[
+R(T)\subset H^2(\mathbb R)
+\subsetneq L^2(\mathbb R),
+\]
+$T$ is not surjective.  Hence
+\[
+0\in\sigma(T).
+\]
+
+Suppose $T-I$ were surjective.  Given $g\in L^2$, write
+\[
+(T-I)f=g,
+\qquad
+u=Tf.
+\]
+Then
+\[
+u-f=g
+\]
+and the equation $-u''+u=f$ gives
+\[
+u''=g.
+\]
+Choose $g\in C_c^\infty(\mathbb R)$ with
+\[
+\int_{\mathbb R}g\ne0.
+\]
+If $u\in H^2$, then $u'\in H^1$ and tends to zero at both infinities, so
+\[
+\int_{\mathbb R}g
+=
+\int_{\mathbb R}u''
+=
+0,
+\]
+a contradiction.  Thus
+\[
+1\in\sigma(T).
+\]
+Since $\|T\|\le1$ and the spectral radius does not exceed the operator norm,
+\[
+1\le\|T\|\le1,
+\]
+so
+\[
+\|T\|=1.
+\]
+
+\textit{5.}
+Fix $\lambda\in(0,1)$ and suppose $T-\lambda I$ is surjective.  Given $g$,
+write
+\[
+(T-\lambda I)f=g,
+\qquad
+u=Tf.
+\]
+Eliminating $f$ yields
+\[
+\lambda u''
++
+(1-\lambda)u
+=
+g.
+\]
+Set
+\[
+\omega^2=\frac{1-\lambda}{\lambda}>0.
+\]
+Thus
+\[
+u''+\omega^2u=\frac1\lambda g.
+\]
+
+Choose $g\in C_c^\infty(\mathbb R)$ such that
+\[
+\int_{\mathbb R}g(x)e^{-i\omega x}\,dx\ne0.
+\]
+Testing the equation against
+\[
+\eta_R(x)e^{-i\omega x},
+\]
+where $\eta_R$ is a standard cutoff equal to $1$ on $[-R,R]$, and
+integrating by parts twice, the terms involving $u$ cancel because
+\[
+(D^2+\omega^2)e^{-i\omega x}=0.
+\]
+The remaining cutoff terms tend to zero as $R\to\infty$, since
+$u,u'\in L^2$.  Hence necessarily
+\[
+\int_{\mathbb R}g(x)e^{-i\omega x}\,dx=0,
+\]
+a contradiction.  Therefore $T-\lambda I$ is not surjective and
+\[
+\lambda\in\sigma(T).
+\]
+
+\textit{6.}
+Combining the preceding parts,
+\[
+[0,1]\subset\sigma(T)
+\subset[0,1],
+\]
+and therefore
+\[
+\sigma(T)=[0,1].
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 14 -- Brezis 8.39
+% ------------------------------------------------------------
+
+\begin{exercise}[A nonlinear variational Neumann problem]
+\label{ex:ch10-nonlinear-variational}
+Let $f\in L^2(0,1)$ and define
+\[
+\Phi(v)
+=
+\frac12\int_0^1|v'|^2
++
+\frac14\int_0^1v^4
+-
+\int_0^1fv,
+\qquad
+v\in H^1(0,1).
+\]
+
+\begin{enumerate}
+  \item Prove that $\Phi$ is convex and continuous on $H^1(0,1)$.
+
+  \item Prove that
+  \[
+  \Phi(v)\to+\infty
+  \qquad
+  \text{as }\|v\|_{H^1}\to\infty.
+  \]
+
+  \item Deduce that $\Phi$ has a unique minimizer $u\in H^1(0,1)$.
+
+  \item Derive the Euler equation
+  \[
+  \int_0^1(u'v'+u^3v)
+  =
+  \int_0^1fv
+  \qquad
+  \forall\,v\in H^1(0,1).
+  \]
+
+  \item Prove that $u\in H^2(0,1)$ and
+  \[
+  \begin{cases}
+  -u''+u^3=f,\\
+  u'(0)=u'(1)=0.
+  \end{cases}
+  \]
+
+  \item Prove uniqueness directly from the differential equation.
+
+  \item If $f\ge0$, prove that $u\ge0$.
+
+  \item If $f\in L^\infty(0,1)$, prove
+  \[
+  \|u^3\|_\infty
+  \le
+  \|f\|_\infty.
+  \]
+
+  \item Replace $\Phi$ by
+  \[
+  \Psi(v)
+  =
+  \frac12\int_0^1|v'|^2
+  +
+  \frac14v(0)^4
+  -
+  \int_0^1fv.
+  \]
+  Determine the Euler equation and the resulting boundary conditions.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textit{1.}
+The maps
+\[
+v\mapsto\frac12\|v'\|_2^2,
+\qquad
+v\mapsto\frac14\|v\|_4^4
+\]
+are convex.  The last term is linear.  Since
+\[
+H^1(0,1)\hookrightarrow L^\infty(0,1),
+\]
+all three terms depend continuously on $v\in H^1$.
+
+\textit{2.}
+Young's inequality gives
+\[
+\left|\int_0^1fv\right|
+\le
+\|f\|_2\|v\|_2
+\le
+\varepsilon\|v\|_4^4+C_{\varepsilon,f}.
+\]
+Choosing $\varepsilon<1/4$,
+\[
+\Phi(v)
+\ge
+\frac12\|v'\|_2^2
++
+c\|v\|_4^4
+-
+C.
+\]
+Thus $\Phi(v)\to\infty$ whenever $\|v\|_{H^1}\to\infty$.
+
+\textit{3.}
+Let $(v_n)$ be a minimizing sequence.  Coercivity makes it bounded in
+$H^1$, hence
+\[
+v_n\rightharpoonup u
+\qquad
+\text{in }H^1
+\]
+along a subsequence.  Convexity and continuity imply weak lower
+semicontinuity, so
+\[
+\Phi(u)
+\le
+\liminf_n\Phi(v_n).
+\]
+Thus $u$ is a minimizer.
+
+The function $t\mapsto t^4$ is strictly convex.  Together with the derivative
+term this makes $\Phi$ strictly convex, hence the minimizer is unique.
+
+\textit{4.}
+For every $v\in H^1$ and $t\in\mathbb R$,
+\[
+\Phi(u)\le\Phi(u+tv).
+\]
+Differentiating at $t=0$ gives
+\[
+\int_0^1u'v'
++
+\int_0^1u^3v
+=
+\int_0^1fv.
+\]
+
+\textit{5.}
+Taking first $v\in C_c^\infty(0,1)$,
+\[
+-u''
+=
+f-u^3
+\]
+in distributions.  Since $u\in H^1\hookrightarrow L^\infty$,
+\[
+f-u^3\in L^2.
+\]
+Hence
+\[
+u\in H^2(0,1).
+\]
+Integration by parts in the Euler equation then gives
+\[
+u'(1)v(1)-u'(0)v(0)=0
+\qquad
+\forall\,v\in H^1.
+\]
+Since the endpoint values of $v$ are arbitrary,
+\[
+u'(0)=u'(1)=0.
+\]
+
+\textit{6.}
+If $u_1,u_2$ are two solutions, set
+\[
+w=u_1-u_2.
+\]
+Subtracting the equations and testing with $w$ gives
+\[
+\int_0^1|w'|^2
++
+\int_0^1
+(u_1^3-u_2^3)(u_1-u_2)
+=
+0.
+\]
+But
+\[
+(s^3-t^3)(s-t)
+=
+(s-t)^2(s^2+st+t^2)
+\ge0.
+\]
+Therefore $w'=0$ and
+\[
+(u_1^3-u_2^3)(u_1-u_2)=0
+\]
+a.e., so $w=0$.
+
+\textit{7.}
+Let
+\[
+u^-=\max\{-u,0\}.
+\]
+Use $v=-u^-$ in the weak equation.  Then
+\[
+\int_{\{u<0\}}
+|(u^-)'|^2
++
+\int_{\{u<0\}}(u^-)^4
+=
+-\int_0^1fu^-
+\le0.
+\]
+The left-hand side is nonnegative, hence it vanishes and
+\[
+u^-=0.
+\]
+Thus $u\ge0$.
+
+\textit{8.}
+Let
+\[
+K=\|f\|_\infty,
+\qquad
+M=K^{1/3}.
+\]
+Choose a nonnegative increasing truncation $G$ with
+\[
+G(t)=0
+\qquad
+t\le0.
+\]
+Using
+\[
+v=G(u-M)
+\]
+in the weak equation gives
+\[
+\int|u'|^2G'(u-M)
++
+\int(u^3-K)G(u-M)
+\le0.
+\]
+Both terms are nonnegative, so
+\[
+u\le M.
+\]
+Applying the same argument to $-u$ yields
+\[
+|u|\le M.
+\]
+Therefore
+\[
+\|u^3\|_\infty
+\le
+K
+=
+\|f\|_\infty.
+\]
+
+\textit{9.}
+The same direct-method argument gives a unique minimizer of $\Psi$.  Its
+Euler equation is
+\[
+\int_0^1u'v'
++
+u(0)^3v(0)
+=
+\int_0^1fv
+\qquad
+\forall\,v\in H^1(0,1).
+\]
+Taking compactly supported test functions gives
+\[
+-u''=f.
+\]
+After integration by parts,
+\[
+u'(1)v(1)
++
+\bigl(-u'(0)+u(0)^3\bigr)v(0)
+=
+0
+\qquad
+\forall\,v\in H^1.
+\]
+Hence
+\[
+\boxed{
+\begin{cases}
+-u''=f & \text{in }(0,1),\\
+u'(1)=0,\\
+u'(0)=u(0)^3.
+\end{cases}}
+\]
+Thus a nonlinear term placed on the boundary of the energy produces a
+nonlinear natural boundary condition.
+\end{solution}

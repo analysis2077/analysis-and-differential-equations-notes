@@ -1,0 +1,4581 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch2.png},
+  student = {Nagisa},
+  quote = {Complex integration turns local holomorphic structure into global analytic information.},
+  mission = {Develop complex line integrals, primitives, conformality, the Cauchy integral theorem and formula, and the first deformation principles for complex contours.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter{Complex Line Integrals}
+\label{ch:complex-line-integrals}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Your word is a lamp to my feet, and a light for my path.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Nagisa},
+  school = {Trinity},
+  role = {Cauchy Theory Navigator},
+  focus = {Complex line integrals, complex differentiability, conformality, primitives, the Cauchy integral theorem and formula, and contour deformation},
+  advice = {Think structurally before computing: search first for a primitive, a Cauchy theorem, or a Cauchy formula, and parametrize only when the integral itself must be evaluated directly.},
+  duty = {Build the first rigorous Cauchy theory and expose how integration converts local holomorphicity into global information along curves.},
+  image = {assets/character/Nagisa.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {CAUCHY THEORY},
+  objective = {Establish complex integration as the principal bridge from local differential structure to global properties of holomorphic functions.},
+  prerequisites = {Complex differentiability, Wirtinger derivatives, the Cauchy--Riemann equations, harmonic functions, real line integrals, and local antiderivatives.},
+  route = {
+    \BACheckpoint{01}{Define complex line integrals along parametrized curves, establish their basic estimates, and prove invariance under admissible reparametrization.}
+    \BACheckpoint{02}{Relate holomorphicity to the classical complex derivative and interpret nonvanishing derivatives as conformal infinitesimal mappings.}
+    \BACheckpoint{03}{Refine the theory of antiderivatives and obtain the local primitive results needed for the Cauchy theory.}
+    \BACheckpoint{04}{Prove the Cauchy integral formula and the Cauchy integral theorem, emphasizing their structural consequences rather than repetitive computations.}
+    \BACheckpoint{05}{Extend the theory to piecewise smooth curves and local contour deformations, while postponing the full topological theory to the later global treatment.}
+  },
+  output = {A rigorous first Cauchy theory in which primitives, boundary integrals, and contour deformation become the basic tools for the analytic rigidity developed in the next chapter.}
+}
+
+% ============================================================
+% Chapter 2, Section 2.1
+% Greene--Krantz: Real and Complex Line Integrals
+% ============================================================
+
+\section{Real and Complex Line Integrals}
+\label{sec:real-complex-line-integrals}
+
+\BALocalMission[SECTION MISSION]{
+Extend the one-dimensional fundamental theorem of calculus to parametrized
+curves in the complex plane, define the complex line integral, and establish
+the estimates and reparametrization principles that allow contour integrals to
+be treated geometrically rather than as artifacts of a particular parameter.
+}
+
+The antiderivative constructions of the preceding chapter used horizontal and
+vertical segments.  Such paths are convenient for coordinate calculations but
+are geometrically artificial.  We now replace them by general parametrized
+curves and formulate line integration directly in complex notation.
+
+A curve is fundamentally a parametrized object rather than merely its image.
+Thus we distinguish
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C
+\]
+from its trace
+\[
+  \gamma([a,b])\subset\mathbb C.
+\]
+Writing
+\[
+  \gamma(t)=\gamma_1(t)+i\gamma_2(t),
+\]
+we call \(\gamma\) \emph{closed} if
+\[
+  \gamma(a)=\gamma(b),
+\]
+and \emph{simple closed} if
+\[
+  \gamma(a)=\gamma(b)
+\]
+and \(\gamma\) is one-to-one on \([a,b)\).
+
+\subsection{Differentiable Curves and Integration Along a Parameter}
+
+Because our curves are defined on closed intervals, differentiability at the
+endpoints is understood through one-sided extension.
+
+\begin{definition}[\(C^1\) Functions on a Closed Interval]
+\label{def:c1-closed-interval}
+A function
+\[
+  \phi:[a,b]\longrightarrow\mathbb R
+\]
+belongs to \(C^1([a,b])\) if
+
+\begin{enumerate}
+  \item \(\phi\) is continuous on \([a,b]\);
+  \item \(\phi'\) exists on \((a,b)\);
+  \item \(\phi'\) extends continuously to \([a,b]\).
+\end{enumerate}
+
+Equivalently, the one-sided limits
+\[
+  \lim_{t\to a^+}\phi'(t),
+  \qquad
+  \lim_{t\to b^-}\phi'(t)
+\]
+exist and are finite.
+\end{definition}
+
+With this convention the ordinary fundamental theorem of calculus remains
+valid:
+\[
+  \phi(b)-\phi(a)
+  =
+  \int_a^b\phi'(t)\,dt.
+\]
+
+\begin{definition}[\(C^1\) Curves]
+\label{def:c1-complex-curve}
+Let
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C,
+  \qquad
+  \gamma=\gamma_1+i\gamma_2.
+\]
+The curve \(\gamma\) is of class \(C^1\) if
+\[
+  \gamma_1,\gamma_2\in C^1([a,b]).
+\]
+Its derivative is
+\[
+  \gamma'(t)
+  =
+  \frac{d\gamma}{dt}(t)
+  =
+  \gamma_1'(t)+i\gamma_2'(t).
+\]
+\end{definition}
+
+Complex-valued integration on an interval is defined componentwise.
+
+\begin{definition}[Integral of a Complex-Valued Function]
+\label{def:complex-valued-real-integral}
+Let
+\[
+  \psi:[a,b]\longrightarrow\mathbb C,
+  \qquad
+  \psi=\psi_1+i\psi_2,
+\]
+be continuous.  Define
+\[
+  \int_a^b\psi(t)\,dt
+  :=
+  \int_a^b\psi_1(t)\,dt
+  +
+  i\int_a^b\psi_2(t)\,dt.
+\]
+\end{definition}
+
+Consequently, if \(\gamma\in C^1([a,b])\), then
+\begin{equation}
+\label{eq:complex-ftc-parameter}
+  \gamma(b)-\gamma(a)
+  =
+  \int_a^b\gamma'(t)\,dt.
+\end{equation}
+
+The corresponding real-variable statement along a curve is simply the chain
+rule integrated over the parameter interval.
+
+\begin{proposition}[Fundamental Theorem Along a Curve]
+\label{prop:fundamental-theorem-along-curve}
+Let \(U\subset\mathbb C\) be open and let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be a \(C^1\) curve.  If
+\[
+  f:U\longrightarrow\mathbb R
+\]
+belongs to \(C^1(U)\), then
+\begin{equation}
+\label{eq:gradient-line-integral-ftc}
+  f(\gamma(b))-f(\gamma(a))
+  =
+  \int_a^b
+  \left[
+    \frac{\partial f}{\partial x}(\gamma(t))\gamma_1'(t)
+    +
+    \frac{\partial f}{\partial y}(\gamma(t))\gamma_2'(t)
+  \right]dt.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the chain rule,
+\[
+  \frac{d}{dt}(f\circ\gamma)(t)
+  =
+  \frac{\partial f}{\partial x}(\gamma(t))\gamma_1'(t)
+  +
+  \frac{\partial f}{\partial y}(\gamma(t))\gamma_2'(t).
+\]
+Integration from \(a\) to \(b\) gives
+\cref{eq:gradient-line-integral-ftc}.
+\end{proof}
+
+The same formula applies componentwise when \(f\) is complex-valued.  Suppose
+now that
+\[
+  f=u+iv
+\]
+is holomorphic.  Using the Cauchy--Riemann equations
+\[
+  u_x=v_y,
+  \qquad
+  u_y=-v_x,
+\]
+the integrand in \cref{eq:gradient-line-integral-ftc} becomes
+\begin{align*}
+&
+u_x(\gamma(t))\gamma_1'(t)
++
+u_y(\gamma(t))\gamma_2'(t)
+\\
+&\qquad
++
+i\left[
+v_x(\gamma(t))\gamma_1'(t)
++
+v_y(\gamma(t))\gamma_2'(t)
+\right]
+\\[4pt]
+&=
+\left(
+  u_x(\gamma(t))
+  +
+  iv_x(\gamma(t))
+\right)
+\left(
+  \gamma_1'(t)+i\gamma_2'(t)
+\right)
+\\[4pt]
+&=
+\frac{\partial f}{\partial z}(\gamma(t))\gamma'(t).
+\end{align*}
+
+Thus
+\begin{equation}
+\label{eq:holomorphic-ftc-parametric}
+  f(\gamma(b))-f(\gamma(a))
+  =
+  \int_a^b
+  \frac{\partial f}{\partial z}(\gamma(t))
+  \gamma'(t)\,dt.
+\end{equation}
+
+This identity motivates the complex line integral.
+
+\Needspace{18\baselineskip}
+\subsection{The Complex Line Integral}
+
+\begin{definition}[Complex Line Integral]
+\label{def:complex-line-integral}
+Let \(U\subset\mathbb C\) be open, let
+\[
+  F:U\longrightarrow\mathbb C
+\]
+be continuous, and let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be a \(C^1\) curve.  The \emph{complex line integral of \(F\) along
+\(\gamma\)} is
+\begin{equation}
+\label{eq:complex-line-integral-definition}
+  \boxed{
+  \int_\gamma F(z)\,dz
+  :=
+  \int_a^b
+  F(\gamma(t))\gamma'(t)\,dt.
+  }
+\end{equation}
+\end{definition}
+
+The product in
+\cref{eq:complex-line-integral-definition} is ordinary multiplication in
+\(\mathbb C\).  The preceding computation immediately yields the complex
+analogue of the fundamental theorem of calculus.
+
+\begin{proposition}[Fundamental Theorem for Holomorphic Functions]
+\label{prop:complex-line-integral-ftc}
+Let \(U\subset\mathbb C\) be open, let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be a \(C^1\) curve, and let \(f\) be holomorphic on \(U\).  Then
+\begin{equation}
+\label{eq:complex-ftc-holomorphic}
+  \boxed{
+  f(\gamma(b))-f(\gamma(a))
+  =
+  \int_\gamma
+  \frac{\partial f}{\partial z}(z)\,dz.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This is precisely
+\cref{eq:holomorphic-ftc-parametric} written using
+\cref{eq:complex-line-integral-definition}.
+\end{proof}
+
+The formula is the complex counterpart of
+\[
+  F(b)-F(a)=\int_a^bF'(t)\,dt.
+\]
+Its real strength will become visible once antiderivatives and closed curves
+are combined later in this chapter.
+
+\begin{remark}[The Holomorphic Hypothesis]
+\label{rem:complex-ftc-holomorphic-hypothesis}
+The simplification leading to
+\cref{eq:complex-ftc-holomorphic} uses the Cauchy--Riemann equations.
+For a general \(C^1\) function of \(x\) and \(y\), the differential contains
+both \(dz\) and \(d\bar z\) contributions, and the formula above need not hold.
+\end{remark}
+
+\subsection{Estimates, Length, and Reparametrization}
+
+We first record the elementary inequality for complex-valued integrals.
+
+\begin{proposition}[Integral Triangle Inequality]
+\label{prop:complex-integral-triangle}
+If
+\[
+  \phi:[a,b]\longrightarrow\mathbb C
+\]
+is continuous, then
+\begin{equation}
+\label{eq:complex-integral-triangle}
+  \boxed{
+  \left|
+  \int_a^b\phi(t)\,dt
+  \right|
+  \le
+  \int_a^b|\phi(t)|\,dt.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  \alpha=\int_a^b\phi(t)\,dt.
+\]
+If \(\alpha=0\), there is nothing to prove.  Otherwise let
+\[
+  \eta=\frac{\overline{\alpha}}{|\alpha|},
+  \qquad |\eta|=1.
+\]
+Then
+\[
+  |\alpha|
+  =
+  \Re(\eta\alpha)
+  =
+  \int_a^b\Re(\eta\phi(t))\,dt.
+\]
+Since
+\[
+  \Re(\eta\phi(t))
+  \le
+  |\eta\phi(t)|
+  =
+  |\phi(t)|,
+\]
+integration gives the result.
+\end{proof}
+
+\begin{definition}[Length of a \(C^1\) Curve]
+\label{def:length-c1-curve}
+For a \(C^1\) curve
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C,
+\]
+define
+\begin{equation}
+\label{eq:length-c1-curve}
+  \ell(\gamma)
+  :=
+  \int_a^b|\gamma'(t)|\,dt.
+\end{equation}
+\end{definition}
+
+Because
+\[
+  |\gamma'(t)|
+  =
+  \sqrt{
+    (\gamma_1'(t))^2
+    +
+    (\gamma_2'(t))^2
+  },
+\]
+this is exactly the usual Euclidean arc length.
+
+\begin{proposition}[\(ML\)-Estimate]
+\label{prop:ml-estimate-complex-line-integral}
+Let \(U\subset\mathbb C\) be open, let \(f\) be continuous on \(U\), and let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be a \(C^1\) curve.  Then
+\begin{equation}
+\label{eq:ml-estimate}
+  \boxed{
+  \left|
+  \int_\gamma f(z)\,dz
+  \right|
+  \le
+  \left(
+    \sup_{t\in[a,b]}|f(\gamma(t))|
+  \right)
+  \ell(\gamma).
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By
+\cref{prop:complex-integral-triangle},
+\begin{align*}
+\left|
+\int_\gamma f(z)\,dz
+\right|
+&=
+\left|
+\int_a^b
+f(\gamma(t))\gamma'(t)\,dt
+\right|
+\\
+&\le
+\int_a^b
+|f(\gamma(t))|
+|\gamma'(t)|\,dt
+\\
+&\le
+\left(
+  \sup_{t\in[a,b]}|f(\gamma(t))|
+\right)
+\int_a^b|\gamma'(t)|\,dt.
+\end{align*}
+The last integral is \(\ell(\gamma)\).
+\end{proof}
+
+\begin{remark}[Why the \(ML\)-Estimate Matters]
+\label{rem:ml-estimate-role}
+The estimate is usually more important than explicit evaluation.  It allows
+one to control contour integrals using only a uniform bound for the integrand
+and the geometric length of the contour.  This principle will repeatedly
+replace direct calculation once Cauchy's theory is available.
+\end{remark}
+
+The integral should depend on the oriented curve, not on the particular
+speed with which the curve is traversed.
+
+\begin{proposition}[Invariance under Orientation-Preserving Reparametrization]
+\label{prop:aca:line-integral-reparametrization}
+Let \(U\subset\mathbb C\) be open, let
+\[
+  F:U\longrightarrow\mathbb C
+\]
+be continuous, and let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be a \(C^1\) curve.  Suppose
+\[
+  \phi:[c,d]\longrightarrow[a,b]
+\]
+is one-to-one, onto, increasing, of class \(C^1\), and has a \(C^1\)
+inverse.  Define
+\[
+  \widetilde{\gamma}
+  =
+  \gamma\circ\phi.
+\]
+Then
+\begin{equation}
+\label{eq:reparametrization-invariance}
+  \boxed{
+  \int_{\widetilde{\gamma}}F(z)\,dz
+  =
+  \int_\gamma F(z)\,dz.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the chain rule,
+\[
+  \widetilde{\gamma}'(s)
+  =
+  \gamma'(\phi(s))\phi'(s).
+\]
+Hence
+\begin{align*}
+\int_{\widetilde{\gamma}}F(z)\,dz
+&=
+\int_c^d
+F(\gamma(\phi(s)))
+\gamma'(\phi(s))
+\phi'(s)\,ds
+\\
+&=
+\int_a^b
+F(\gamma(t))
+\gamma'(t)\,dt
+\\
+&=
+\int_\gamma F(z)\,dz,
+\end{align*}
+by the ordinary change-of-variables theorem.
+\end{proof}
+
+Thus, once an orientation has been chosen, the notation
+\[
+  \int_\gamma f(z)\,dz
+\]
+may be used geometrically without repeatedly specifying a convenient
+parametrization.
+
+If the direction is reversed, however, the sign changes.  If
+\[
+  (-\gamma)(t)=\gamma(a+b-t),
+\]
+then
+\begin{equation}
+\label{eq:orientation-reversal-line-integral}
+  \boxed{
+  \int_{-\gamma}f(z)\,dz
+  =
+  -
+  \int_\gamma f(z)\,dz.
+  }
+\end{equation}
+
+\begin{example}[One Direct Parametrization]
+\label{ex:bar-z-unit-circle}
+Let \(\gamma\) be the positively oriented unit circle,
+\[
+  \gamma(t)=e^{it},
+  \qquad
+  0\le t\le2\pi.
+\]
+Then
+\[
+  \overline{\gamma(t)}=e^{-it},
+  \qquad
+  \gamma'(t)=ie^{it},
+\]
+and therefore
+\begin{align*}
+\int_\gamma\bar z\,dz
+&=
+\int_0^{2\pi}
+e^{-it}ie^{it}\,dt
+\\
+&=
+i\int_0^{2\pi}dt
+\\
+&=
+\boxed{2\pi i}.
+\end{align*}
+Traversing the same circle clockwise gives \(-2\pi i\).
+
+This calculation is the basic computational template:
+\[
+  z=\gamma(t),
+  \qquad
+  dz=\gamma'(t)\,dt.
+\]
+Later results should normally be used before resorting to direct
+parametrization.
+\end{example}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Exercises}
+
+\begin{exercise}[Closed Curves in a Disc or Rectangle]
+\label{ex:sec21-closed-curve-primitive}
+Let \(U\subset\mathbb C\) be the interior of a disc or a rectangle, and let
+\(f\) be holomorphic on \(U\).  If
+\[
+  \gamma:[0,1]\longrightarrow U
+\]
+is a \(C^1\) closed curve, prove that
+\[
+  \int_\gamma f(z)\,dz=0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+By the antiderivative theorem from the preceding chapter, \(f\) possesses a
+holomorphic primitive \(F\) on \(U\):
+\[
+  \frac{\partial F}{\partial z}=f.
+\]
+Then
+\[
+  \int_\gamma f(z)\,dz
+  =
+  F(\gamma(1))-F(\gamma(0))
+\]
+by
+\cref{prop:complex-line-integral-ftc}.
+Since \(\gamma(0)=\gamma(1)\), the difference vanishes.
+\end{proofidea}
+
+\begin{exercise}[Path Independence in a Disc or Rectangle]
+\label{ex:sec21-path-independence}
+Let \(U\) and \(f\) be as above.  Let \(p,q\in U\), and let
+\[
+  \gamma_j:[a,b]\longrightarrow U,
+  \qquad j=1,2,
+\]
+be \(C^1\) curves satisfying
+\[
+  \gamma_j(a)=p,
+  \qquad
+  \gamma_j(b)=q.
+\]
+Show that
+\[
+  \int_{\gamma_1}f(z)\,dz
+  =
+  \int_{\gamma_2}f(z)\,dz.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose a holomorphic primitive \(F\) of \(f\) on \(U\).  Applying the
+fundamental theorem to either path gives
+\[
+  \int_{\gamma_j}f(z)\,dz
+  =
+  F(q)-F(p),
+  \qquad j=1,2.
+\]
+Thus the integral depends only on the endpoints.
+\end{proofidea}
+
+\begin{exercise}[A Radial Construction of an Antiderivative]
+\label{ex:sec21-radial-antiderivative}
+Let \(U\subset\mathbb C\) be an open disc centered at \(0\), and let \(f\) be
+holomorphic on \(U\).  For \(z\in U\), define
+\[
+  \gamma_z(t)=tz,
+  \qquad
+  0\le t\le1,
+\]
+and
+\[
+  F(z)=\int_{\gamma_z}f(\zeta)\,d\zeta.
+\]
+Prove that \(F\) is a holomorphic antiderivative of \(f\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since
+\[
+  \gamma_z'(t)=z,
+\]
+one has
+\[
+  F(z)
+  =
+  z\int_0^1f(tz)\,dt.
+\]
+Differentiate under the integral sign using the Wirtinger operators.
+Holomorphicity of \(f\) gives
+\[
+  \frac{\partial F}{\partial\bar z}=0.
+\]
+Moreover,
+\begin{align*}
+\frac{\partial F}{\partial z}
+&=
+\int_0^1f(tz)\,dt
++
+z\int_0^1
+t\frac{\partial f}{\partial z}(tz)\,dt
+\\
+&=
+\int_0^1
+\frac{d}{dt}
+\bigl[t f(tz)\bigr]\,dt
+\\
+&=
+f(z).
+\end{align*}
+Hence \(F\) is holomorphic and \(F_z=f\).
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.2
+% Greene--Krantz: Complex Differentiability and Conformality
+% ============================================================
+
+\section{Complex Differentiability and Conformality}
+\label{sec:complex-differentiability-conformality}
+
+\BALocalMission[SECTION MISSION]{
+Reconcile the classical difference-quotient definition of complex
+differentiability with the Wirtinger formulation of holomorphicity, and identify
+the geometric meaning of a nonzero complex derivative as an infinitesimal
+rotation followed by a uniform dilation.
+}
+
+The differential theory developed in the preceding chapter treated a complex
+function as a map between real two-dimensional spaces and characterized
+holomorphicity by the Cauchy--Riemann equations.  Classical complex analysis
+instead begins with a single complex difference quotient.  The field structure
+of \(\mathbb C\) makes these two viewpoints equivalent.
+
+\subsection{The Classical Complex Derivative}
+
+Let \(U\subset\mathbb C\) be open, let \(P\in U\), and let
+\[
+  g:U\setminus\{P\}\longrightarrow\mathbb C.
+\]
+We write
+\[
+  \lim_{z\to P}g(z)=L
+\]
+if for every \(\varepsilon>0\) there exists \(\delta>0\) such that
+\[
+  0<|z-P|<\delta
+  \quad\Longrightarrow\quad
+  |g(z)-L|<\varepsilon.
+\]
+Continuity at \(P\) is defined by
+\[
+  \lim_{z\to P}f(z)=f(P).
+\]
+
+\begin{definition}[Complex Derivative]
+\label{def:classical-complex-derivative}
+Let \(f:U\to\mathbb C\), with \(U\subset\mathbb C\) open, and let
+\(z_0\in U\).  If the limit
+\begin{equation}
+\label{eq:complex-derivative-definition}
+  \boxed{
+  \lim_{z\to z_0}
+  \frac{f(z)-f(z_0)}{z-z_0}
+  }
+\end{equation}
+exists, then \(f\) is said to possess a \emph{complex derivative} at \(z_0\).
+The value of the limit is denoted by
+\[
+  f'(z_0).
+\]
+\end{definition}
+
+Equivalently, setting \(h=z-z_0\),
+\[
+  f'(z_0)
+  =
+  \lim_{h\to0}
+  \frac{f(z_0+h)-f(z_0)}{h}.
+\]
+
+The existence of the complex derivative immediately implies continuity at the
+point; this will also be recorded as a section exercise below.
+
+The first theorem identifies the classical derivative with the Wirtinger
+derivative already used in our definition of holomorphicity.
+
+\begin{theorem}[Holomorphicity Implies Complex Differentiability]
+\label{thm:holomorphic-implies-complex-derivative}
+Let \(U\subset\mathbb C\) be open and let \(f\) be holomorphic on \(U\).
+Then \(f'(z)\) exists for every \(z\in U\), and
+\begin{equation}
+\label{eq:complex-derivative-equals-wirtinger}
+  \boxed{
+  f'(z)
+  =
+  \frac{\partial f}{\partial z}(z).
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(z_0\in U\).  Since \(U\) is open, choose \(r>0\) such that
+\[
+  D(z_0,r)\subset U.
+\]
+For \(z\in D(z_0,r)\), define the line segment
+\[
+  \gamma(t)
+  =
+  (1-t)z_0+tz,
+  \qquad
+  0\le t\le1.
+\]
+Then
+\[
+  \gamma'(t)=z-z_0.
+\]
+By
+\cref{prop:complex-line-integral-ftc},
+\begin{align*}
+f(z)-f(z_0)
+&=
+\int_\gamma
+\frac{\partial f}{\partial z}(\zeta)\,d\zeta
+\\
+&=
+(z-z_0)
+\int_0^1
+\frac{\partial f}{\partial z}(\gamma(t))\,dt.
+\end{align*}
+For \(z\neq z_0\),
+\begin{equation}
+\label{eq:difference-quotient-segment-average}
+  \frac{f(z)-f(z_0)}{z-z_0}
+  =
+  \int_0^1
+  \frac{\partial f}{\partial z}(\gamma(t))\,dt.
+\end{equation}
+
+Subtracting
+\[
+  \frac{\partial f}{\partial z}(z_0)
+\]
+from both sides yields
+\[
+  \frac{f(z)-f(z_0)}{z-z_0}
+  -
+  \frac{\partial f}{\partial z}(z_0)
+  =
+  \int_0^1
+  \left[
+    \frac{\partial f}{\partial z}(\gamma(t))
+    -
+    \frac{\partial f}{\partial z}(z_0)
+  \right]dt.
+\]
+Since
+\[
+  |\gamma(t)-z_0|
+  =
+  t|z-z_0|
+  \le
+  |z-z_0|,
+\]
+continuity of \(f_z\) at \(z_0\) implies that, given
+\(\varepsilon>0\), the integrand has modulus less than
+\(\varepsilon\) whenever \(z\) is sufficiently close to \(z_0\).
+Therefore
+\begin{align*}
+\left|
+  \frac{f(z)-f(z_0)}{z-z_0}
+  -
+  \frac{\partial f}{\partial z}(z_0)
+\right|
+&\le
+\int_0^1
+\left|
+  \frac{\partial f}{\partial z}(\gamma(t))
+  -
+  \frac{\partial f}{\partial z}(z_0)
+\right|dt
+\\
+&<
+\varepsilon.
+\end{align*}
+Hence the difference quotient converges and its limit is
+\[
+  \frac{\partial f}{\partial z}(z_0).
+\]
+\end{proof}
+
+Thus, for holomorphic functions, we shall freely write
+\[
+  f'
+  =
+  \frac{\partial f}{\partial z}.
+\]
+
+The converse recovers the Cauchy--Riemann equations directly from the fact
+that the difference quotient has the same limit from every complex direction.
+
+\begin{theorem}[Complex Differentiability and Holomorphicity]
+\label{thm:complex-differentiable-c1-holomorphic}
+Let \(U\subset\mathbb C\) be open.
+
+\begin{enumerate}
+  \item If
+  \[
+    f\in C^1(U)
+  \]
+  and \(f\) possesses a complex derivative at every point of \(U\), then
+  \(f\) is holomorphic on \(U\).
+
+  \item More generally, suppose \(f:U\to\mathbb C\) possesses a complex
+  derivative at every point and the function
+  \[
+    f':U\longrightarrow\mathbb C
+  \]
+  is continuous.  Then \(f\in C^1(U)\), and hence \(f\) is holomorphic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  f=u+iv,
+  \qquad
+  z_0=x_0+iy_0.
+\]
+Assume first that \(f\in C^1(U)\).  Approaching \(z_0\) horizontally,
+\begin{align*}
+f'(z_0)
+&=
+\lim_{h\to0,\ h\in\mathbb R}
+\frac{f(z_0+h)-f(z_0)}{h}
+\\
+&=
+u_x(x_0,y_0)
++
+iv_x(x_0,y_0).
+\end{align*}
+Approaching vertically,
+\begin{align*}
+f'(z_0)
+&=
+\lim_{h\to0,\ h\in\mathbb R}
+\frac{f(z_0+ih)-f(z_0)}{ih}
+\\
+&=
+\frac1i
+\left[
+  u_y(x_0,y_0)+iv_y(x_0,y_0)
+\right]
+\\
+&=
+v_y(x_0,y_0)
+-
+iu_y(x_0,y_0).
+\end{align*}
+Since the two expressions represent the same complex number,
+\[
+  u_x=v_y,
+  \qquad
+  u_y=-v_x
+\]
+at \(z_0\).  Because \(z_0\) was arbitrary, the Cauchy--Riemann equations
+hold throughout \(U\), and therefore \(f\) is holomorphic.
+
+For the second assertion, the same directional limits show
+\[
+  u_x=\Re f',
+  \qquad
+  v_x=\Im f',
+\]
+and
+\[
+  v_y=\Re f',
+  \qquad
+  u_y=-\Im f'.
+\]
+If \(f'\) is continuous, then all four real first partial derivatives are
+continuous.  Hence
+\[
+  f\in C^1(U),
+\]
+and the first part applies.
+\end{proof}
+
+\begin{remark}[Goursat's Improvement]
+\label{rem:goursat-complex-differentiability}
+Our present definition of holomorphicity begins with \(C^1\) regularity.
+Within that class,
+\cref{thm:holomorphic-implies-complex-derivative,thm:complex-differentiable-c1-holomorphic}
+show that the Cauchy--Riemann formulation and the classical complex
+difference quotient are equivalent.
+
+Goursat's theorem is stronger: the mere existence of the complex derivative
+at every point already forces holomorphicity; continuity of \(f'\) need not
+be assumed.  Its proof uses ideas developed later, so the full argument is
+deferred to the appendix after the Cauchy theory and the regularity results of
+the next chapter have been established.
+\end{remark}
+
+
+\subsection{Directional Derivatives and Conformality}
+
+The complex derivative also contains geometric information.  Multiplication by
+a nonzero complex number performs a rotation and a uniform dilation, and the
+first-order behavior of a holomorphic map is exactly of this form.
+
+Let \(P\in\mathbb C\) and let \(w\in\mathbb C\) satisfy \(|w|=1\).  Whenever
+the limit exists, define the directional derivative
+\begin{equation}
+\label{eq:directional-derivative-complex}
+  D_wf(P)
+  :=
+  \lim_{t\to0,\ t\in\mathbb R}
+  \frac{f(P+tw)-f(P)}{t}.
+\end{equation}
+
+\begin{theorem}[Infinitesimal Conformality]
+\label{thm:holomorphic-infinitesimal-conformality}
+Let \(f\) be holomorphic in a neighborhood of \(P\in\mathbb C\), and let
+\[
+  |w_1|=|w_2|=1.
+\]
+Then the directional derivatives exist and satisfy
+\begin{equation}
+\label{eq:directional-derivative-complex-derivative}
+  \boxed{
+  D_{w_j}f(P)
+  =
+  f'(P)w_j,
+  \qquad
+  j=1,2.
+  }
+\end{equation}
+Consequently,
+\begin{equation}
+\label{eq:equal-stretching-directions}
+  \boxed{
+  |D_{w_1}f(P)|
+  =
+  |D_{w_2}f(P)|.
+  }
+\end{equation}
+If
+\[
+  f'(P)\neq0,
+\]
+then the directed angle from \(w_1\) to \(w_2\) equals the directed angle
+from
+\[
+  D_{w_1}f(P)
+\]
+to
+\[
+  D_{w_2}f(P).
+\]
+\end{theorem}
+
+\begin{proof}
+For \(j=1,2\),
+\begin{align*}
+D_{w_j}f(P)
+&=
+\lim_{t\to0}
+\frac{f(P+tw_j)-f(P)}{t}
+\\
+&=
+\lim_{t\to0}
+\frac{f(P+tw_j)-f(P)}{tw_j}\,w_j
+\\
+&=
+f'(P)w_j.
+\end{align*}
+Since \(|w_j|=1\),
+\[
+  |D_{w_j}f(P)|
+  =
+  |f'(P)|.
+\]
+This proves the equal-stretching assertion.
+
+If
+\[
+  f'(P)=re^{i\theta},
+  \qquad r>0,
+\]
+then multiplication by \(f'(P)\) multiplies every length by \(r\) and rotates
+every direction by the same angle \(\theta\).  Hence directed angles are
+preserved.
+\end{proof}
+
+The same conclusion can be read directly from the real Jacobian.  Write
+\[
+  f=u+iv.
+\]
+At \(P\),
+\begin{equation}
+\label{eq:real-jacobian-complex-map}
+  D_{\mathbb R}f(P)
+  =
+  \begin{pmatrix}
+    u_x & u_y\\
+    v_x & v_y
+  \end{pmatrix}.
+\end{equation}
+For a holomorphic function the Cauchy--Riemann equations imply
+\[
+  u_x=v_y=:a,
+  \qquad
+  v_x=-u_y=:b,
+\]
+and therefore
+\begin{equation}
+\label{eq:complex-linear-jacobian}
+  D_{\mathbb R}f(P)
+  =
+  \begin{pmatrix}
+    a & -b\\
+    b & a
+  \end{pmatrix}.
+\end{equation}
+
+If \(a=b=0\), the first-order map is zero.  Otherwise set
+\[
+  A=\sqrt{a^2+b^2}>0
+\]
+and choose \(\theta\) so that
+\[
+  \cos\theta=\frac{a}{A},
+  \qquad
+  \sin\theta=\frac{b}{A}.
+\]
+Then
+\begin{equation}
+\label{eq:jacobian-dilation-rotation}
+  \boxed{
+  D_{\mathbb R}f(P)
+  =
+  \begin{pmatrix}
+    A&0\\
+    0&A
+  \end{pmatrix}
+  \begin{pmatrix}
+    \cos\theta&-\sin\theta\\
+    \sin\theta&\cos\theta
+  \end{pmatrix}.
+  }
+\end{equation}
+
+Thus the differential of a holomorphic map is either zero or a positive
+dilation followed by a rotation.  Moreover,
+\begin{equation}
+\label{eq:jacobian-scale-fprime}
+  A
+  =
+  \sqrt{u_x^2+v_x^2}
+  =
+  |f'(P)|.
+\end{equation}
+
+\begin{observation}[Complex Linearity of the Differential]
+\label{obs:complex-linearity-differential}
+The matrix
+\[
+  \begin{pmatrix}
+    a&-b\\
+    b&a
+  \end{pmatrix}
+\]
+is precisely the real matrix representing multiplication by
+\[
+  a+ib=f'(P).
+\]
+Hence the Cauchy--Riemann equations may be read geometrically as the statement
+that the real differential
+\[
+  D_{\mathbb R}f(P):\mathbb R^2\to\mathbb R^2
+\]
+is actually complex-linear.
+
+At points where \(f'(P)\neq0\), its determinant is
+\[
+  \det D_{\mathbb R}f(P)
+  =
+  |f'(P)|^2>0,
+\]
+so the infinitesimal map preserves orientation as well as angles.
+\end{observation}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Exercises}
+
+\begin{exercise}[Recovering the Wirtinger Derivative]
+\label{ex:sec22-complex-derivative-partials}
+Suppose \(F\) possesses a complex derivative at \(P\).  Prove directly from
+the definition that
+\[
+  \frac{\partial F}{\partial x}(P),
+  \qquad
+  \frac1i\frac{\partial F}{\partial y}(P),
+  \qquad
+  \frac{\partial F}{\partial z}(P)
+\]
+all exist and are equal.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Approach \(P\) first along real increments:
+\[
+  F'(P)
+  =
+  \lim_{h\to0,\ h\in\mathbb R}
+  \frac{F(P+h)-F(P)}{h}
+  =
+  F_x(P).
+\]
+Approaching along \(ih\) gives
+\[
+  F'(P)
+  =
+  \frac1iF_y(P).
+\]
+Hence
+\[
+  F_y(P)=iF'(P).
+\]
+Using
+\[
+  F_z
+  =
+  \frac12(F_x-iF_y)
+\]
+now gives
+\[
+  F_z(P)=F'(P).
+\]
+\end{proofidea}
+
+\begin{exercise}[Complex Differentiability Implies Continuity]
+\label{ex:sec22-derivative-implies-continuity}
+Let \(U\subset\mathbb C\) be open and suppose
+\[
+  f:U\longrightarrow\mathbb C
+\]
+has a complex derivative at every point of \(U\).  Prove that \(f\) is
+continuous on \(U\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Fix \(P\in U\).  For \(z\neq P\),
+\[
+  f(z)-f(P)
+  =
+  (z-P)
+  \frac{f(z)-f(P)}{z-P}.
+\]
+The quotient converges to \(f'(P)\), hence is bounded in a sufficiently small
+punctured neighborhood of \(P\).  Since \(z-P\to0\), the product tends to
+zero:
+\[
+  f(z)\to f(P).
+\]
+\end{proofidea}
+
+\begin{exercise}[A Converse to Infinitesimal Conformality]
+\label{ex:sec22-converse-conformality}
+Formulate and prove a converse to
+\cref{thm:holomorphic-infinitesimal-conformality}
+for a \(C^1\) map
+\[
+  F:U\longrightarrow\mathbb C.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+A convenient formulation is the following: if the nonzero real differential
+\(D_{\mathbb R}F(P)\) preserves directed angles and stretches all unit
+directions by the same factor, then
+\[
+  D_{\mathbb R}F(P)
+  =
+  A R_\theta
+\]
+for some \(A>0\).  Writing this matrix explicitly gives
+\[
+  D_{\mathbb R}F(P)
+  =
+  \begin{pmatrix}
+    a&-b\\
+    b&a
+  \end{pmatrix},
+\]
+which is exactly the Cauchy--Riemann form.  Therefore the complex derivative
+exists at \(P\).
+
+For the finer distinction between angle preservation and equal stretching
+taken separately, compare the orientation-preserving and
+orientation-reversing possibilities for a real conformal linear map.
+\end{proofidea}
+
+% ============================================================
+% Chapter 2, Section 2.3
+% Greene--Krantz: Antiderivatives Revisited
+% ============================================================
+
+\section{Antiderivatives Revisited}
+\label{sec:antiderivatives-revisited}
+
+\BALocalMission[SECTION MISSION]{
+Extend the local antiderivative theorem across an isolated exceptional point.
+The resulting primitive theorem will remove the apparent singularity in the
+difference quotient
+\[
+  \frac{f(\zeta)-f(z)}{\zeta-z},
+\]
+which is the decisive local device in the proof of the Cauchy integral formula.
+}
+
+The antiderivative theorem of the preceding chapter assumed differentiability
+everywhere.  For the proof of the Cauchy integral formula we need a slightly
+more flexible statement: the relevant function will be continuous everywhere
+but initially known to be holomorphic only away from one point.
+
+The essential real-variable observation is that a single exceptional point
+cannot obstruct differentiability when the proposed derivative remains
+continuous across that point.
+
+\Needspace{18\baselineskip}
+\subsection{Removing One Exceptional Point}
+
+\begin{lemma}[A One-Dimensional Exceptional-Point Lemma]
+\label{lem:one-dimensional-exceptional-point}
+Let
+\[
+  (\alpha,\beta)\subset\mathbb R
+\]
+be an open interval, and let
+\[
+  H,F:(\alpha,\beta)\longrightarrow\mathbb R
+\]
+be continuous.  Fix \(p\in(\alpha,\beta)\).  Suppose that \(H'(x)\) exists and
+\[
+  H'(x)=F(x)
+\]
+for every
+\[
+  x\in(\alpha,\beta)\setminus\{p\}.
+\]
+Then \(H'(p)\) also exists and
+\[
+  \boxed{
+  H'(x)=F(x)
+  \qquad
+  \text{for every }x\in(\alpha,\beta).
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a compact interval
+\[
+  [a,b]\subset(\alpha,\beta)
+\]
+with
+\[
+  a<p<b.
+\]
+Define
+\[
+  K(x)
+  =
+  H(a)+\int_a^xF(t)\,dt.
+\]
+Since \(F\) is continuous,
+\[
+  K'(x)=F(x)
+\]
+throughout \([a,b]\).
+
+On each of the intervals \([a,p)\) and \((p,b]\),
+\[
+  (K-H)'=0.
+\]
+Hence \(K-H\) is constant on each side of \(p\).  Since both \(K\) and \(H\)
+are continuous at \(p\), the two constants must coincide.  Moreover,
+\[
+  K(a)-H(a)=0.
+\]
+Thus
+\[
+  K=H
+\]
+on \([a,b]\).  Consequently \(H\) is differentiable at \(p\) and
+\[
+  H'(p)=K'(p)=F(p).
+\]
+Since the argument is local, the conclusion holds on the entire interval.
+\end{proof}
+
+The lemma allows the usual potential construction to survive a single
+exceptional point.
+
+\begin{theorem}[Potential Functions with One Exceptional Point]
+\label{thm:potential-one-exceptional-point}
+Let \(U\subset\mathbb C\) be either an open rectangle or an open disc, and let
+\[
+  P=P_1+iP_2\in U.
+\]
+Suppose that
+\[
+  f,g:U\longrightarrow\mathbb R
+\]
+are continuous on \(U\), are of class \(C^1\) on
+\[
+  U\setminus\{P\},
+\]
+and satisfy
+\begin{equation}
+\label{eq:compatibility-one-exceptional-point}
+  \frac{\partial f}{\partial y}
+  =
+  \frac{\partial g}{\partial x}
+  \qquad
+  \text{on }U\setminus\{P\}.
+\end{equation}
+Then there exists
+\[
+  h\in C^1(U)
+\]
+such that
+\begin{equation}
+\label{eq:potential-one-exceptional-point-conclusion}
+  \boxed{
+  \frac{\partial h}{\partial x}=f,
+  \qquad
+  \frac{\partial h}{\partial y}=g
+  }
+\end{equation}
+throughout \(U\), including at \(P\).
+\end{theorem}
+
+\begin{proof}
+Choose a base point
+\[
+  (a_0,b_0)\in U
+\]
+so that the horizontal--vertical path from \((a_0,b_0)\) to every point of
+\(U\) remains in \(U\).  For a disc we take its center; for a rectangle we may
+take its center as well.
+
+Define
+\begin{equation}
+\label{eq:potential-construction-one-singularity}
+  h(x,y)
+  =
+  \int_{a_0}^{x}f(t,b_0)\,dt
+  +
+  \int_{b_0}^{y}g(x,s)\,ds.
+\end{equation}
+Since \(f\) and \(g\) are continuous, \(h\) is continuous.  The fundamental
+theorem of calculus immediately gives
+\[
+  \frac{\partial h}{\partial y}(x,y)=g(x,y)
+\]
+at every point of \(U\).
+
+We next consider the \(x\)-derivative.  Suppose first that
+\[
+  x\neq P_1.
+\]
+Then the vertical segment
+\[
+  \{x+is:s\text{ lies between }b_0\text{ and }y\}
+\]
+does not pass through \(P\), so differentiation under the integral sign is
+legitimate.  Using
+\cref{eq:compatibility-one-exceptional-point},
+\begin{align*}
+\frac{\partial}{\partial x}
+\int_{b_0}^{y}g(x,s)\,ds
+&=
+\int_{b_0}^{y}
+\frac{\partial g}{\partial x}(x,s)\,ds
+\\
+&=
+\int_{b_0}^{y}
+\frac{\partial f}{\partial y}(x,s)\,ds
+\\
+&=
+f(x,y)-f(x,b_0).
+\end{align*}
+Also,
+\[
+  \frac{\partial}{\partial x}
+  \int_{a_0}^{x}f(t,b_0)\,dt
+  =
+  f(x,b_0).
+\]
+Hence
+\[
+  \frac{\partial h}{\partial x}(x,y)
+  =
+  f(x,y)
+\]
+whenever \(x\neq P_1\).
+
+Now fix \(y\).  Regard
+\[
+  H(x):=h(x,y),
+  \qquad
+  F(x):=f(x,y).
+\]
+Both functions are continuous, and
+\[
+  H'(x)=F(x)
+\]
+except possibly when \(x=P_1\).  By
+\cref{lem:one-dimensional-exceptional-point},
+\[
+  H'(P_1)=F(P_1).
+\]
+Thus
+\[
+  h_x=f
+\]
+everywhere on \(U\).  Since \(f\) and \(g\) are continuous, both first
+partial derivatives of \(h\) are continuous, so
+\[
+  h\in C^1(U).
+\]
+\end{proof}
+
+
+\subsection{The Holomorphic Primitive Theorem}
+
+We now obtain the form needed in the Cauchy theory.
+
+\begin{theorem}[Holomorphic Primitive across an Isolated Point]
+\label{thm:primitive-across-isolated-point}
+Let \(U\subset\mathbb C\) be either an open rectangle or an open disc, and
+fix
+\[
+  P\in U.
+\]
+Suppose
+\[
+  F:U\longrightarrow\mathbb C
+\]
+is continuous on \(U\) and holomorphic on
+\[
+  U\setminus\{P\}.
+\]
+Then there exists a holomorphic function
+\[
+  H:U\longrightarrow\mathbb C
+\]
+such that
+\begin{equation}
+\label{eq:primitive-across-isolated-point}
+  \boxed{
+  \frac{\partial H}{\partial z}=F
+  \qquad\text{on }U.
+  }
+\end{equation}
+Equivalently,
+\[
+  H'=F.
+\]
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  F=u+iv.
+\]
+The functions \(u\) and \(v\) are continuous on \(U\) and of class \(C^1\)
+on \(U\setminus\{P\}\).  Since \(F\) is holomorphic there, the
+Cauchy--Riemann equations give
+\[
+  u_y=-v_x,
+  \qquad
+  u_x=v_y
+\]
+on \(U\setminus\{P\}\).
+
+Apply
+\cref{thm:potential-one-exceptional-point}
+first to
+\[
+  f=u,
+  \qquad
+  g=-v.
+\]
+Because
+\[
+  f_y=u_y=-v_x=g_x,
+\]
+there exists a real-valued \(h_1\in C^1(U)\) satisfying
+\[
+  (h_1)_x=u,
+  \qquad
+  (h_1)_y=-v.
+\]
+
+Apply the theorem again to
+\[
+  f=v,
+  \qquad
+  g=u.
+\]
+Since
+\[
+  f_y=v_y=u_x=g_x,
+\]
+there exists a real-valued \(h_2\in C^1(U)\) satisfying
+\[
+  (h_2)_x=v,
+  \qquad
+  (h_2)_y=u.
+\]
+
+Set
+\[
+  H=h_1+ih_2.
+\]
+Then
+\[
+  (h_1)_x=(h_2)_y,
+  \qquad
+  (h_1)_y=-(h_2)_x,
+\]
+so \(H\) satisfies the Cauchy--Riemann equations and is holomorphic on \(U\).
+Moreover,
+\[
+  H'
+  =
+  H_x
+  =
+  (h_1)_x+i(h_2)_x
+  =
+  u+iv
+  =
+  F.
+\]
+\end{proof}
+
+\begin{remark}[What the Theorem Does and Does Not Say]
+\label{rem:isolated-point-primitive-role}
+The point \(P\) is not assumed to be a removable singularity of an originally
+defined holomorphic function.  Rather, \(F\) is already assumed continuous
+at \(P\); what may fail there a priori is differentiability.  The theorem says
+that this single failure of differentiability does not obstruct the existence
+of a holomorphic primitive.
+\end{remark}
+
+
+\subsection{The Difference Quotient Needed for Cauchy's Formula}
+
+Let \(f\) be holomorphic on \(U\), fix \(z\in U\), and define
+\begin{equation}
+\label{eq:extended-difference-quotient}
+  \Phi_z(\zeta)
+  :=
+  \begin{cases}
+    \displaystyle
+    \frac{f(\zeta)-f(z)}{\zeta-z},
+    & \zeta\neq z,
+    \\[9pt]
+    f'(z),
+    & \zeta=z.
+  \end{cases}
+\end{equation}
+
+By the definition of the complex derivative,
+\[
+  \lim_{\zeta\to z}
+  \frac{f(\zeta)-f(z)}{\zeta-z}
+  =
+  f'(z),
+\]
+so
+\[
+  \Phi_z
+\]
+is continuous at \(z\).  Away from \(z\), it is holomorphic.
+
+Therefore, whenever \(U\) is a disc or rectangle,
+\cref{thm:primitive-across-isolated-point}
+produces a holomorphic primitive \(H\) satisfying
+\[
+  H'=\Phi_z.
+\]
+
+\begin{observation}[The Device to Remember]
+\label{obs:difference-quotient-device-cauchy}
+The entire section is designed to justify one step:
+\[
+  \boxed{
+  \frac{f(\zeta)-f(z)}{\zeta-z}
+  \text{ has a holomorphic primitive on a disc.}
+  }
+\]
+Although the quotient appears singular at \(\zeta=z\), complex
+differentiability supplies exactly the value
+\[
+  f'(z)
+\]
+needed to fill the point continuously.  This is the mechanism that will
+produce the Cauchy integral formula.
+\end{observation}
+
+The same argument extends, by repeating the one-point lemma, to any finite
+set of exceptional points.  We shall not need that additional generality for
+the first Cauchy formula.
+
+
+\Needspace{18\baselineskip}
+\subsection*{Exercises}
+
+\begin{exercise}[Harmonicity with One Exceptional Point]
+\label{ex:sec23-harmonic-one-exceptional-point}
+Let \(U\) be an open disc centered at \(0\), and let
+\[
+  u:U\longrightarrow\mathbb R
+\]
+be of class \(C^1\).  Suppose that \(u\) is harmonic on
+\[
+  U\setminus\{0\}.
+\]
+Prove that \(u\) is the real part of a holomorphic function on all of \(U\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set
+\[
+  f=-u_y,
+  \qquad
+  g=u_x.
+\]
+These functions are continuous on \(U\), and away from \(0\),
+\[
+  f_y=-u_{yy}=u_{xx}=g_x
+\]
+because
+\[
+  \Delta u=0.
+\]
+Apply
+\cref{thm:potential-one-exceptional-point}
+to obtain \(v\in C^1(U)\) satisfying
+\[
+  v_x=-u_y,
+  \qquad
+  v_y=u_x.
+\]
+Thus \(u+iv\) satisfies the Cauchy--Riemann equations throughout \(U\).
+\end{proofidea}
+
+\begin{exercise}[Why Continuity Is Essential]
+\label{ex:sec23-continuity-essential}
+Give an example showing that
+\cref{lem:one-dimensional-exceptional-point}
+fails if \(F\) is not assumed continuous at the exceptional point.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+On \((-1,1)\), take
+\[
+  H(x)=|x|,
+  \]
+and define
+\[
+  F(x)
+  =
+  \begin{cases}
+    -1, & x<0,\\
+    0, & x=0,\\
+    1, & x>0.
+  \end{cases}
+\]
+Then
+\[
+  H'(x)=F(x)
+\]
+for every \(x\neq0\), but \(H'(0)\) does not exist.  The obstruction is
+precisely the jump discontinuity of \(F\) at \(0\).
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.4
+% Greene--Krantz: The Cauchy Integral Formula and
+%                 the Cauchy Integral Theorem
+% ============================================================
+
+\section[The Cauchy Integral Formula and the Cauchy Integral Theorem]{The Cauchy Integral Formula\\and the Cauchy Integral Theorem}
+\label{sec:cauchy-integral-formula-theorem}
+
+\BALocalMission[SECTION MISSION]{
+Establish the first fundamental Cauchy theory on discs: compute the Cauchy
+kernel around a circle, prove that boundary values reproduce holomorphic
+functions in the interior, and deduce the vanishing of integrals of
+holomorphic functions around closed curves in discs and rectangles.
+}
+
+We now reach the two results on which much of one-variable complex analysis
+rests.  The \emph{Cauchy integral formula} reconstructs the value of a
+holomorphic function at an interior point entirely from its values on a
+surrounding circle.  The \emph{Cauchy integral theorem} states that
+holomorphic functions have zero integral around closed curves in a disc.
+
+At this stage the statements are deliberately local.  More general curves and
+regions will be treated later in this chapter, while the full topological
+meaning of the hypotheses is postponed to the later chapter on topology.
+
+\subsection{Orientation of Circular Boundaries}
+
+For
+\[
+  z_0\in\mathbb C,
+  \qquad
+  r>0,
+\]
+write
+\[
+  D(z_0,r)
+  =
+  \{z\in\mathbb C:|z-z_0|<r\}.
+\]
+Its boundary is
+\[
+  \partial D(z_0,r)
+  =
+  \{z\in\mathbb C:|z-z_0|=r\}.
+\]
+
+The parametrization
+\[
+  \gamma(t)
+  =
+  z_0+re^{2\pi it},
+  \qquad
+  0\le t\le1,
+\]
+traverses the circle counterclockwise.  This orientation is called
+\emph{positive}.  The parametrization
+\[
+  \gamma_-(t)
+  =
+  z_0+re^{-2\pi it}
+\]
+gives the opposite, clockwise orientation.
+
+Unless explicitly stated otherwise, an integral written as
+\[
+  \int_{\partial D(z_0,r)}f(\zeta)\,d\zeta
+\]
+will always mean integration with positive orientation.
+
+
+\subsection{The Cauchy Kernel on a Circle}
+
+The universal constant \(2\pi i\) enters complex analysis through the
+following elementary but fundamental calculation.
+
+\begin{lemma}[Integral of the Cauchy Kernel]
+\label{lem:cauchy-kernel-circle}
+Let \(\gamma\) be the positively oriented boundary of
+\[
+  D(z_0,r).
+\]
+If
+\[
+  z\in D(z_0,r),
+\]
+then
+\begin{equation}
+\label{eq:cauchy-kernel-circle}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{d\zeta}{\zeta-z}
+  =
+  1.
+  }
+\end{equation}
+Equivalently,
+\[
+  \int_\gamma
+  \frac{d\zeta}{\zeta-z}
+  =
+  2\pi i.
+\]
+\end{lemma}
+
+\begin{proof}
+Define
+\[
+  I(z)
+  =
+  \int_\gamma
+  \frac{d\zeta}{\zeta-z},
+  \qquad
+  z\in D(z_0,r).
+\]
+We prove that \(I\) is constant on the disc and then evaluate it at the
+center.
+
+Since the circle remains a positive distance from every fixed point of the
+disc, the standard theorem on differentiation under the integral sign applies.
+Thus
+\[
+  \frac{\partial I}{\partial\bar z}(z)
+  =
+  0,
+\]
+and
+\begin{equation}
+\label{eq:derivative-cauchy-kernel-I}
+  \frac{\partial I}{\partial z}(z)
+  =
+  \int_\gamma
+  \frac{d\zeta}{(\zeta-z)^2}.
+\end{equation}
+For fixed \(z\), the function
+\[
+  \zeta\longmapsto
+  -\frac{1}{\zeta-z}
+\]
+is holomorphic on a neighborhood of the curve \(\gamma\), and its derivative
+with respect to \(\zeta\) is
+\[
+  \frac{1}{(\zeta-z)^2}.
+\]
+Hence the fundamental theorem for complex line integrals gives
+\[
+  \int_\gamma
+  \frac{d\zeta}{(\zeta-z)^2}
+  =
+  0
+\]
+because \(\gamma\) is closed.  Therefore
+\[
+  I_z=I_{\bar z}=0
+\]
+throughout \(D(z_0,r)\), and \(I\) is constant there.
+
+It remains to calculate \(I(z_0)\).  Parametrize the circle by
+\[
+  \gamma(t)
+  =
+  z_0+re^{it},
+  \qquad
+  0\le t\le2\pi.
+\]
+Then
+\[
+  \gamma'(t)=ire^{it},
+  \qquad
+  \gamma(t)-z_0=re^{it},
+\]
+and hence
+\begin{align*}
+I(z_0)
+&=
+\int_0^{2\pi}
+\frac{ire^{it}}{re^{it}}\,dt
+\\
+&=
+i\int_0^{2\pi}dt
+\\
+&=
+2\pi i.
+\end{align*}
+Since \(I\) is constant,
+\[
+  I(z)=2\pi i
+\]
+for every \(z\in D(z_0,r)\).
+\end{proof}
+
+\begin{remark}[Inside versus Outside]
+\label{rem:cauchy-kernel-inside-outside}
+The hypothesis
+\[
+  z\in D(z_0,r)
+\]
+is essential.  If \(z\) lies outside the closed disc, then
+\[
+  \zeta\longmapsto\frac{1}{\zeta-z}
+\]
+has a holomorphic primitive in a neighborhood of the entire disc, and the
+integral around its boundary is \(0\).
+
+The transition from \(0\) to \(2\pi i\) is the first appearance of the
+topological information later encoded by the winding number.
+\end{remark}
+
+
+\subsection{The Cauchy Integral Formula}
+
+We can now combine the kernel computation with the isolated-point primitive
+theorem from the preceding section.
+
+\begin{theorem}[Cauchy Integral Formula]
+\label{thm:cauchy-integral-formula-disc}
+Let \(U\subset\mathbb C\) be open and let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be holomorphic.  Suppose
+\[
+  \overline{D(z_0,r)}
+  \subset U.
+\]
+Then, for every
+\[
+  z\in D(z_0,r),
+\]
+\begin{equation}
+\label{eq:cauchy-integral-formula-disc}
+  \boxed{
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(z_0,r)}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+  }
+\end{equation}
+The boundary circle is oriented counterclockwise.
+\end{theorem}
+
+\begin{proof}
+Because
+\[
+  \overline{D(z_0,r)}\subset U,
+\]
+there exists \(\varepsilon>0\) such that
+\[
+  D(z_0,r+\varepsilon)\subset U.
+\]
+Fix
+\[
+  z\in D(z_0,r).
+\]
+
+Define
+\[
+  \Phi(\zeta)
+  =
+  \begin{cases}
+    \displaystyle
+    \frac{f(\zeta)-f(z)}{\zeta-z},
+    & \zeta\neq z,
+    \\[9pt]
+    f'(z),
+    & \zeta=z.
+  \end{cases}
+\]
+By complex differentiability of \(f\), the function \(\Phi\) is continuous on
+\[
+  D(z_0,r+\varepsilon),
+\]
+and it is holomorphic away from the single point \(z\).
+
+By
+\cref{thm:primitive-across-isolated-point},
+there exists a holomorphic function \(H\) on
+\[
+  D(z_0,r+\varepsilon)
+\]
+such that
+\[
+  H'=\Phi.
+\]
+Let \(\gamma\) be the positively oriented boundary of \(D(z_0,r)\).  Since
+\(\gamma\) is closed, the fundamental theorem for complex line integrals gives
+\[
+  0
+  =
+  \int_\gamma H'(\zeta)\,d\zeta
+  =
+  \int_\gamma
+  \frac{f(\zeta)-f(z)}
+       {\zeta-z}
+  \,d\zeta.
+\]
+Therefore
+\begin{align}
+  \int_\gamma
+  \frac{f(\zeta)}
+       {\zeta-z}
+  \,d\zeta
+  &=
+  f(z)
+  \int_\gamma
+  \frac{d\zeta}
+       {\zeta-z}
+  \notag\\
+  &=
+  2\pi i\,f(z),
+\label{eq:cauchy-formula-proof-final}
+\end{align}
+where the last equality follows from
+\cref{lem:cauchy-kernel-circle}.
+Dividing by \(2\pi i\) proves
+\cref{eq:cauchy-integral-formula-disc}.
+\end{proof}
+
+\begin{observation}[Boundary Values Determine the Interior]
+\label{obs:cauchy-boundary-determination}
+Formula~\eqref{eq:cauchy-integral-formula-disc}
+contains a rigidity phenomenon with no analogue for arbitrary \(C^1\)
+functions of two real variables:
+\[
+  \boxed{
+  f|_{\partial D(z_0,r)}
+  \quad\Longrightarrow\quad
+  f|_{D(z_0,r)}.
+  }
+\]
+Indeed, once the values of a holomorphic function on the boundary circle are
+known, every interior value is recovered by an explicit integral operator.
+
+The dependence on the interior point is equally important:
+\[
+  \frac{1}{\zeta-z}
+\]
+is a particularly simple holomorphic function of \(z\) for each fixed boundary
+point \(\zeta\).  This will allow differentiation under the integral sign in
+the next chapter and ultimately force holomorphic functions to possess
+derivatives of every order.
+\end{observation}
+
+
+\subsection{The Cauchy Integral Theorem}
+
+The vanishing theorem for closed curves in a disc is already implicit in the
+primitive theory.
+
+\begin{theorem}[Cauchy Integral Theorem on a Disc]
+\label{thm:cauchy-integral-theorem-disc}
+Let \(U\subset\mathbb C\) be an open disc and let \(f\) be holomorphic on
+\(U\).  If
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+is a \(C^1\) closed curve, then
+\begin{equation}
+\label{eq:cauchy-integral-theorem-disc}
+  \boxed{
+  \int_\gamma f(z)\,dz=0.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the holomorphic antiderivative theorem, there exists a holomorphic function
+\[
+  G:U\longrightarrow\mathbb C
+\]
+such that
+\[
+  G'=f.
+\]
+Since
+\[
+  \gamma(a)=\gamma(b),
+\]
+the fundamental theorem for complex line integrals yields
+\begin{align*}
+\int_\gamma f(z)\,dz
+&=
+\int_\gamma G'(z)\,dz
+\\
+&=
+G(\gamma(b))-G(\gamma(a))
+\\
+&=
+0.
+\end{align*}
+\end{proof}
+
+Exactly the same argument gives the rectangle version.
+
+\begin{corollary}[Cauchy Integral Theorem on a Rectangle]
+\label{cor:cauchy-integral-theorem-rectangle}
+If \(U\subset\mathbb C\) is an open rectangle, \(f\) is holomorphic on \(U\),
+and \(\gamma\) is any \(C^1\) closed curve contained in \(U\), then
+\[
+  \int_\gamma f(z)\,dz=0.
+\]
+\end{corollary}
+
+\begin{remark}[Primitive, Closed Integrals, and Path Independence]
+\label{rem:primitive-closed-path-independence}
+The mechanism is the same as in ordinary calculus:
+\[
+  \boxed{
+  \text{holomorphic primitive}
+  \Longrightarrow
+  \text{closed integrals vanish}
+  \Longrightarrow
+  \text{path independence}.
+  }
+\]
+On discs and rectangles the primitive theorem has already been established,
+so the Cauchy integral theorem follows immediately.
+
+For general domains this implication cannot simply be reversed without
+understanding the topology of the domain.  The obstruction created by holes
+will be developed systematically later rather than being hidden inside the
+present local theory.
+\end{remark}
+
+
+\subsection{A Green's Theorem Viewpoint}
+
+There is a useful real-variable interpretation of the Cauchy theorem.  It is
+not needed for the rigorous proof above, but it explains why the
+Cauchy--Riemann equations and contour integration fit together so naturally.
+
+Suppose, under the regularity assumptions required by Green's theorem, that
+\(\gamma=\partial\Omega\) is a positively oriented simple closed curve and
+that
+\[
+  f=u+iv
+\]
+is holomorphic on a neighborhood of \(\overline{\Omega}\).  Then
+\begin{align*}
+\int_{\partial\Omega}f(z)\,dz
+&=
+\int_{\partial\Omega}
+(u+iv)(dx+i\,dy)
+\\
+&=
+\int_{\partial\Omega}
+(u\,dx-v\,dy)
++
+i\int_{\partial\Omega}
+(v\,dx+u\,dy).
+\end{align*}
+Green's theorem transforms these integrals into
+\[
+  \iint_\Omega
+  (-v_x-u_y)\,dx\,dy
+  +
+  i
+  \iint_\Omega
+  (u_x-v_y)\,dx\,dy,
+\]
+which vanishes by the Cauchy--Riemann equations.
+
+The same viewpoint also suggests the Cauchy integral formula.  For fixed
+\(z\in\Omega\), remove a small disc
+\[
+  \overline{D(z,\varepsilon)}
+\]
+and apply the preceding argument to
+\[
+  \frac{f(\zeta)}{\zeta-z}
+\]
+on the punctured region.  The outer boundary integral is transferred to the
+small circle around \(z\).  There,
+\begin{align*}
+\frac{f(\zeta)}{\zeta-z}
+&=
+\frac{f(\zeta)-f(z)}{\zeta-z}
++
+\frac{f(z)}{\zeta-z}.
+\end{align*}
+The first term contributes \(o(1)\) as \(\varepsilon\to0\), while the second
+contributes
+\[
+  2\pi i\,f(z).
+\]
+
+\begin{remark}[Why This Is Only a Secondary Proof Route]
+\label{rem:green-secondary-route-cauchy}
+The Green-theorem argument is geometrically illuminating, but making it fully
+general requires precise hypotheses on the boundary and, eventually,
+topological control of the region.  For that reason the primitive-based
+argument above remains the logical proof spine of the present chapter.
+The general topological Cauchy theory will be developed only after the
+necessary machinery has been introduced.
+\end{remark}
+
+
+\subsection{Regularity and Goursat's Theorem}
+
+Our present definition of holomorphicity includes \(C^1\) regularity together
+with the Cauchy--Riemann equations.  The classical formulation starts instead
+from the existence of the complex derivative at every point.
+
+Goursat's theorem shows that the additional continuity of the first
+derivatives is unnecessary: complex differentiability alone suffices for the
+Cauchy integral theorem, and hence ultimately for the full regularity theory.
+The complete proof is retained in the appendix on Goursat's theorem.  Thus no
+regularity assumption is being silently smuggled into the classical form of
+Cauchy's theorem.
+
+
+\Needspace{18\baselineskip}
+\subsection*{Exercises}
+
+\begin{exercise}[Cauchy Representation Implies Holomorphicity]
+\label{ex:sec24-cauchy-representation-holomorphic}
+Let \(U\subset\mathbb C\) be open and let
+\[
+  F\in C^0(U).
+\]
+Suppose that for every closed disc
+\[
+  \overline{D(a,r)}\subset U,
+\]
+with positively oriented boundary \(\gamma\), and every
+\[
+  w\in D(a,r),
+\]
+one has
+\[
+  F(w)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{F(\zeta)}{\zeta-w}\,d\zeta.
+\]
+Prove that \(F\) is holomorphic on \(U\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Fix a disc compactly contained in \(U\).  On every smaller compact subdisc,
+the denominator \(\zeta-w\) stays uniformly away from zero for
+\(\zeta\in\gamma\).  Hence differentiation with respect to \(w\) may be
+passed under the integral sign:
+\[
+  F'(w)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{F(\zeta)}
+       {(\zeta-w)^2}
+  \,d\zeta.
+\]
+Thus the complex derivative exists at every interior point of the disc.
+Since every point of \(U\) lies in such a disc, \(F\) is holomorphic.
+\end{proofidea}
+
+\begin{exercise}[Cauchy Formula with Boundary Continuity]
+\label{ex:sec24-cauchy-formula-boundary-continuity}
+Let
+\[
+  D=D(z_0,r).
+\]
+Suppose that
+\[
+  F\in C^0(\overline D)
+\]
+and that \(F\) is holomorphic on \(D\).  Prove that, for every \(z\in D\),
+\[
+  F(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D}
+  \frac{F(\zeta)}{\zeta-z}\,d\zeta.
+\]
+Thus the hypothesis in
+\cref{thm:cauchy-integral-formula-disc}
+may be weakened from holomorphicity on a neighborhood of \(\overline D\)
+to continuity on \(\overline D\) and holomorphicity in \(D\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose radii
+\[
+  r_n\uparrow r
+\]
+with
+\[
+  |z-z_0|<r_n.
+\]
+Apply the Cauchy integral formula on each smaller circle
+\[
+  |\zeta-z_0|=r_n.
+\]
+Parametrize all circles by
+\[
+  \zeta_n(t)=z_0+r_ne^{it}.
+\]
+Because \(F\) is uniformly continuous on \(\overline D\), while
+\[
+  |\zeta_n(t)-z|
+\]
+is uniformly bounded away from zero for large \(n\), the resulting integrands
+converge uniformly to the boundary integrand on
+\(\partial D\).  Pass to the limit in the parameter integral.
+\end{proofidea}
+
+\begin{exercise}[Parameter Integral versus Complex Line Integral]
+\label{ex:sec24-parameter-vs-line-integral}
+Let
+\[
+  f(z)=z^2.
+\]
+Show that
+\[
+  \int_0^{2\pi}
+  f(2+e^{i\theta})\,d\theta
+\]
+is not zero, whereas the Cauchy integral theorem gives
+\[
+  \int_{\partial D(2,1)}
+  f(\zeta)\,d\zeta
+  =
+  0.
+\]
+Explain why there is no contradiction.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The first expression is an ordinary integral with respect to the real
+parameter \(\theta\).  A complex line integral along
+\[
+  \gamma(\theta)=2+e^{i\theta}
+\]
+is instead
+\[
+  \int_0^{2\pi}
+  f(\gamma(\theta))
+  \gamma'(\theta)\,d\theta
+  =
+  \int_0^{2\pi}
+  f(2+e^{i\theta})
+  i e^{i\theta}\,d\theta.
+\]
+The missing factor
+\[
+  \gamma'(\theta)=ie^{i\theta}
+\]
+is exactly what distinguishes the two integrals.
+\end{proofidea}
+
+% ============================================================
+% Chapter 2, Section 2.5
+% Greene--Krantz:
+% The Cauchy Integral Formula: Some Examples
+% ============================================================
+
+\section{The Cauchy Integral Formula: Some Examples}
+\label{sec:cauchy-formula-examples}
+
+\BALocalMission[SECTION MISSION]{
+Extract the computational structure hidden in the Cauchy integral formula:
+identify the distinguished role of the power $(\zeta-z)^{-1}$, interpret
+contour integration as a coefficient-selection mechanism, and use one
+representative polynomial calculation to anticipate the power-series theory
+of the next chapter.
+}
+
+The Cauchy integral formula is not merely a device for evaluating contour
+integrals.  Even in elementary examples it reveals a structural phenomenon:
+integration around a closed curve annihilates most holomorphic terms and
+retains exactly the contribution associated with the Cauchy kernel.
+
+Because the computational aspects of contour integration were already treated
+extensively in Part I, we retain here only the calculations that expose this
+mechanism.
+
+\subsection{The Basic Monomial Integral}
+
+Let
+\[
+  \gamma(t)=e^{it},
+  \qquad
+  0\le t\le2\pi,
+\]
+be the positively oriented unit circle.
+
+\begin{proposition}[Monomial Integrals around the Unit Circle]
+\label{prop:unit-circle-monomial-integral}
+For every integer \(k\),
+\begin{equation}
+\label{eq:unit-circle-monomial-integral}
+  \boxed{
+  \int_\gamma \zeta^k\,d\zeta
+  =
+  \begin{cases}
+    2\pi i, & k=-1,\\[4pt]
+    0, & k\neq-1.
+  \end{cases}
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If \(k=-1\), then
+\[
+  \int_\gamma\frac{d\zeta}{\zeta}
+  =
+  2\pi i
+\]
+by the Cauchy kernel computation.
+
+Now suppose \(k\neq-1\).  On
+\[
+  \mathbb C\setminus\{0\},
+\]
+the function
+\[
+  F(\zeta)
+  =
+  \frac{\zeta^{k+1}}{k+1}
+\]
+is holomorphic and satisfies
+\[
+  F'(\zeta)=\zeta^k.
+\]
+Since \(\gamma\) is closed, the fundamental theorem for complex line
+integrals gives
+\[
+  \int_\gamma\zeta^k\,d\zeta
+  =
+  F(\gamma(2\pi))-F(\gamma(0))
+  =
+  0.
+\]
+\end{proof}
+
+\begin{observation}[The Distinguished Power]
+\label{obs:distinguished-minus-one-power}
+Among all integer powers of \(\zeta\), precisely one survives integration
+around the positively oriented unit circle:
+\[
+  \boxed{
+  \zeta^{-1}.
+  }
+\]
+Thus contour integration already behaves like a coefficient extractor:
+if an expression can be decomposed into powers of \(\zeta\), the coefficient
+of \(\zeta^{-1}\) is the only one detected by the integral.
+
+This observation will later become the algebraic heart of Laurent
+coefficients and residues.
+\end{observation}
+
+
+\subsection{The Cauchy Formula for a Polynomial}
+
+We now retain one representative computation from the source because it
+reveals the relation between the Cauchy kernel and power series.
+
+Let
+\[
+  P(\zeta)
+  =
+  \sum_{n=0}^{N}a_n\zeta^n
+\]
+be a polynomial, and suppose
+\[
+  |z|<1.
+\]
+On the unit circle,
+\[
+  |\zeta|=1,
+\]
+so
+\[
+  \left|\frac{z}{\zeta}\right|<1.
+\]
+Formally applying the geometric-series identity gives
+\begin{equation}
+\label{eq:cauchy-kernel-geometric-preview}
+  \frac{1}{\zeta-z}
+  =
+  \frac{1}{\zeta}
+  \frac{1}{1-z/\zeta}
+  =
+  \sum_{k=0}^{\infty}
+  z^k\zeta^{-k-1}.
+\end{equation}
+Hence
+\begin{align*}
+\frac{P(\zeta)}{\zeta-z}
+&=
+\left(
+  \sum_{n=0}^{N}a_n\zeta^n
+\right)
+\left(
+  \sum_{k=0}^{\infty}z^k\zeta^{-k-1}
+\right)
+\\
+&=
+\sum_{k=0}^{\infty}
+\sum_{n=0}^{N}
+a_n z^k\zeta^{\,n-k-1}.
+\end{align*}
+
+If we integrate term by term, then
+\cref{prop:unit-circle-monomial-integral}
+shows that every term vanishes except when
+\[
+  n-k-1=-1,
+\]
+that is,
+\[
+  n=k.
+\]
+Therefore
+\begin{align*}
+\int_\gamma
+\frac{P(\zeta)}{\zeta-z}\,d\zeta
+&=
+2\pi i
+\sum_{k=0}^{N}a_kz^k
+\\
+&=
+2\pi i\,P(z).
+\end{align*}
+Thus
+\[
+  \boxed{
+  P(z)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{P(\zeta)}{\zeta-z}\,d\zeta.
+  }
+\]
+
+This is exactly the Cauchy integral formula for the polynomial \(P\).
+
+\begin{remark}[A Formal Step to Be Justified Later]
+\label{rem:formal-termwise-cauchy-example}
+The passage from
+\cref{eq:cauchy-kernel-geometric-preview}
+to term-by-term integration uses an infinite series.  At this stage we are
+using the manipulation only to reveal the structure of the formula.
+
+The required convergence theory, including uniform convergence on compact
+subdiscs and legitimate term-by-term integration, will be established in
+Chapter~\ref{ch:applications-cauchy-integral}.
+\end{remark}
+
+\begin{observation}[Cauchy Integration as Coefficient Selection]
+\label{obs:cauchy-coefficient-selection}
+The preceding calculation may be summarized schematically as
+\[
+  \frac{P(\zeta)}{\zeta-z}
+  =
+  \sum_{m\in\mathbb Z}c_m(z)\zeta^m,
+\]
+followed by
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{P(\zeta)}{\zeta-z}\,d\zeta
+  =
+  c_{-1}(z).
+\]
+For the Cauchy kernel,
+\[
+  c_{-1}(z)=P(z).
+\]
+
+Thus the Cauchy integral formula is already announcing a principle that will
+recur throughout the subject:
+\[
+  \boxed{
+  \text{contour integration}
+  \quad\longleftrightarrow\quad
+  \text{coefficient extraction}.
+  }
+\]
+\end{observation}
+
+
+\subsection{Preview of Power-Series Representations}
+
+The same formal computation suggests what should happen if the polynomial
+\[
+  P(z)
+  =
+  \sum_{n=0}^{N}a_nz^n
+\]
+is replaced by an infinite series
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^n.
+\]
+If convergence is sufficiently well controlled, then the identical
+coefficient-selection argument should yield
+\[
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+\]
+
+The converse phenomenon is even more important: the Cauchy integral formula
+will imply that every holomorphic function admits a local power-series
+representation.  Establishing that statement rigorously is one of the main
+tasks of Chapter~\ref{ch:applications-cauchy-integral}.
+
+\begin{observation}[A Practical Hierarchy for Contour Integrals]
+\label{obs:practical-contour-hierarchy}
+When evaluating a contour integral, direct parametrization should usually be
+the last method considered.  The natural hierarchy is
+\[
+  \boxed{
+  \begin{gathered}
+  \text{primitive}
+  \;\longrightarrow\;
+  \text{Cauchy integral theorem} \\[2pt]
+  \;\longrightarrow\;
+  \text{Cauchy integral formula}
+  \;\longrightarrow\;
+  \text{direct parametrization}.
+  \end{gathered}
+  }
+\]
+The point of Cauchy theory is precisely to replace computation by structure.
+\end{observation}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Exercises}
+
+\begin{exercise}[Monomials on an Arbitrary Circle]
+\label{ex:sec25-monomials-arbitrary-circle}
+Let \(\gamma\) be a positively oriented circle whose interior contains the
+origin.  Evaluate
+\[
+  \int_\gamma z^j\,dz
+\]
+for every integer \(j\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If
+\[
+  j\neq-1,
+\]
+the function
+\[
+  \frac{z^{j+1}}{j+1}
+\]
+is a holomorphic primitive of \(z^j\) on
+\(\mathbb C\setminus\{0\}\), so the integral vanishes.
+
+For \(j=-1\), apply the Cauchy integral formula to the constant function
+\(1\) at the point \(0\):
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma\frac{dz}{z}
+  =
+  1.
+\]
+\end{proofidea}
+
+\begin{exercise}[Translation of the Polynomial Calculation]
+\label{ex:sec25-polynomial-arbitrary-circle}
+Let
+\[
+  P(z)
+\]
+be a polynomial and let
+\[
+  z\in D(a,r).
+\]
+Recover the Cauchy formula
+\[
+  P(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial D(a,r)}
+  \frac{P(\zeta)}{\zeta-z}\,d\zeta
+\]
+by translating the unit-circle calculation.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Introduce
+\[
+  w=\frac{\zeta-a}{r},
+  \qquad
+  \eta=\frac{z-a}{r}.
+\]
+Then
+\[
+  |w|=1,
+  \qquad
+  |\eta|<1,
+  \qquad
+  d\zeta=r\,dw,
+\]
+and
+\[
+  \zeta-z=r(w-\eta).
+\]
+The integral therefore reduces to the unit-circle situation for the
+polynomial
+\[
+  w\longmapsto P(a+rw).
+\]
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.6
+% Greene--Krantz:
+% An Introduction to the Cauchy Integral Theorem and the
+% Cauchy Integral Formula for More General Curves
+% ============================================================
+
+\section{Cauchy Theory for More General Curves}
+\label{sec:cauchy-theory-general-curves}
+
+\BALocalMission[SECTION MISSION]{
+Extend complex line integration to piecewise smooth curves and develop the
+local deformation principle behind more general forms of Cauchy's theorem.
+Establish the invariance of contour integrals under the concrete deformations
+needed later, while postponing the full topological theory of homotopy,
+index, and multiply connected domains to Chapter~\ref{ch:topology}.
+}
+
+The versions of Cauchy's theorem proved so far are formulated on discs and
+rectangles.  Those forms are already sufficient for many local arguments, but
+later applications require curves with corners and regions whose geometry is
+not itself a disc.
+
+A completely general theorem involves genuine topology.  Rather than
+introducing that machinery prematurely, we first develop a concrete
+deformation method that is rigorous in the situations needed immediately.
+The full global theory will be reconstructed in Chapter~\ref{ch:topology}.
+
+
+\subsection{Piecewise \(C^1\) Curves}
+
+Polygonal paths, boundaries of rectangles, and contours assembled from arcs
+and line segments are not usually \(C^1\) at their joining points.  The
+appropriate class is therefore piecewise \(C^1\).
+
+\begin{definition}[Piecewise \(C^1\) Curve]
+\label{def:piecewise-c1-curve}
+A continuous curve
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C
+\]
+is called \emph{piecewise \(C^1\)} if there exists a finite partition
+\[
+  a=t_0<t_1<\cdots<t_N=b
+\]
+such that each restriction
+\[
+  \gamma|_{[t_{j-1},t_j]}
+\]
+is a \(C^1\) curve.
+
+If \(U\subset\mathbb C\) is open, we say that \(\gamma\) is a piecewise
+\(C^1\) curve in \(U\) when
+\[
+  \gamma([a,b])\subset U.
+\]
+\end{definition}
+
+Thus a piecewise \(C^1\) curve is simply a finite collection of \(C^1\)
+arcs joined continuously at their endpoints.
+
+\begin{definition}[Integral over a Piecewise \(C^1\) Curve]
+\label{def:piecewise-c1-integral}
+Let \(U\subset\mathbb C\) be open, let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be piecewise \(C^1\), and let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be continuous.  For any partition adapted to \(\gamma\), define
+\begin{equation}
+\label{eq:piecewise-c1-integral}
+  \boxed{
+  \int_\gamma f(z)\,dz
+  :=
+  \sum_{j=1}^{N}
+  \int_{\gamma|_{[t_{j-1},t_j]}}
+  f(z)\,dz.
+  }
+\end{equation}
+\end{definition}
+
+The definition does not depend on the choice of an adapted partition.
+
+\begin{proposition}[Well-Definedness of Piecewise Integration]
+\label{prop:piecewise-integral-well-defined}
+The value in
+\cref{eq:piecewise-c1-integral}
+is independent of the partition used to decompose \(\gamma\) into \(C^1\)
+pieces.
+\end{proposition}
+
+\begin{proof}
+Suppose two adapted partitions are given.  Their union is a common refinement.
+For an ordinary \(C^1\) line integral, subdividing the parameter interval does
+not change the integral:
+\[
+  \int_\alpha f(z)\,dz
+  =
+  \int_{\alpha|_{[c,d]}}f(z)\,dz
+  +
+  \int_{\alpha|_{[d,e]}}f(z)\,dz.
+\]
+Therefore passing from either original partition to the common refinement
+leaves the total sum unchanged.  Hence the two definitions agree.
+\end{proof}
+
+
+\subsection{Reparametrization and the Fundamental Theorem}
+
+The invariance properties established for \(C^1\) curves extend directly to
+the piecewise setting.
+
+\begin{lemma}[Reparametrization of Piecewise \(C^1\) Curves]
+\label{lem:piecewise-reparametrization}
+Let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be piecewise \(C^1\), and let
+\[
+  \phi:[c,d]\longrightarrow[a,b]
+\]
+be piecewise \(C^1\), strictly increasing, with
+\[
+  \phi(c)=a,
+  \qquad
+  \phi(d)=b.
+\]
+If \(f\) is continuous on \(U\), then
+\[
+  \gamma\circ\phi
+\]
+is piecewise \(C^1\) and
+\begin{equation}
+\label{eq:piecewise-reparametrization}
+  \boxed{
+  \int_{\gamma\circ\phi}f(z)\,dz
+  =
+  \int_\gamma f(z)\,dz.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Refine the partitions for \(\gamma\) and \(\phi\) so that on each resulting
+subinterval both curves involved are \(C^1\).  The ordinary
+orientation-preserving change-of-parameter formula applies on every such
+piece.  Summing over the finitely many pieces gives
+\cref{eq:piecewise-reparametrization}.
+\end{proof}
+
+Reversing the orientation similarly gives
+\[
+  \int_{-\gamma}f(z)\,dz
+  =
+  -\int_\gamma f(z)\,dz.
+\]
+
+The fundamental theorem also survives unchanged.
+
+\begin{lemma}[Fundamental Theorem for Piecewise \(C^1\) Curves]
+\label{lem:piecewise-complex-ftc}
+Let \(U\subset\mathbb C\) be open, let
+\[
+  F:U\longrightarrow\mathbb C
+\]
+be holomorphic, and let
+\[
+  \gamma:[a,b]\longrightarrow U
+\]
+be piecewise \(C^1\).  Then
+\begin{equation}
+\label{eq:piecewise-complex-ftc}
+  \boxed{
+  \int_\gamma F'(z)\,dz
+  =
+  F(\gamma(b))-F(\gamma(a)).
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose an adapted partition
+\[
+  a=t_0<t_1<\cdots<t_N=b.
+\]
+On each \(C^1\) piece,
+\[
+  \int_{\gamma|_{[t_{j-1},t_j]}}
+  F'(z)\,dz
+  =
+  F(\gamma(t_j))-F(\gamma(t_{j-1})).
+\]
+Summing gives the telescoping identity
+\begin{align*}
+\int_\gamma F'(z)\,dz
+&=
+\sum_{j=1}^{N}
+\left[
+F(\gamma(t_j))-F(\gamma(t_{j-1}))
+\right]
+\\
+&=
+F(\gamma(b))-F(\gamma(a)).
+\end{align*}
+\end{proof}
+
+In particular, if \(\gamma\) is closed and \(f\) has a holomorphic primitive,
+then
+\[
+  \int_\gamma f(z)\,dz=0.
+\]
+
+
+\subsection{Local Deformation inside a Disc}
+
+The essential mechanism for deforming contours is local.
+
+Suppose that two piecewise \(C^1\) curves agree except along one portion.
+Assume that the two differing arcs have the same endpoints
+\[
+  p,q
+\]
+and both lie inside a disc
+\[
+  D\subset U.
+\]
+If \(f\) is holomorphic on \(U\), then the two local integrals are equal.
+
+\begin{lemma}[Local Replacement Principle]
+\label{lem:local-replacement-principle}
+Let \(f\) be holomorphic on an open set \(U\).  Suppose two piecewise
+\(C^1\) curves \(\gamma\) and \(\mu\) in \(U\) are identical except that one
+arc of \(\gamma\) joining \(p\) to \(q\) is replaced by another arc joining
+the same endpoints.  If both arcs lie in a disc
+\[
+  D\subset U,
+\]
+then
+\begin{equation}
+\label{eq:local-replacement-integral}
+  \boxed{
+  \int_\gamma f(z)\,dz
+  =
+  \int_\mu f(z)\,dz.
+  }
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(D\) is a disc, \(f|_D\) possesses a holomorphic primitive \(F\).
+Hence the integral of \(f\) along either of the two arcs from \(p\) to \(q\)
+equals
+\[
+  F(q)-F(p).
+\]
+The remaining portions of \(\gamma\) and \(\mu\) coincide, so their
+contributions are identical.  Therefore the complete contour integrals are
+equal.
+\end{proof}
+
+\begin{observation}[The Local-to-Global Mechanism]
+\label{obs:local-global-deformation}
+A large deformation need not take place inside a single disc.
+
+Instead, one may perform
+\[
+  \boxed{
+  \text{many small replacements},
+  }
+\]
+each contained in a disc on which a primitive exists.  Since every individual
+replacement preserves the integral, any finite succession of such
+replacements preserves the integral as well.
+
+This elementary observation is the analytic core behind contour deformation.
+\end{observation}
+
+
+\subsection{Deformation of Concentric Circles}
+
+The first important application occurs in the punctured plane.
+
+For \(r>0\), let
+\[
+  \gamma_r(t)
+  =
+  re^{2\pi it},
+  \qquad
+  0\le t\le1,
+\]
+denote the positively oriented circle of radius \(r\) about the origin.
+
+\begin{proposition}[Deformation of Circles in the Punctured Plane]
+\label{prop:circle-deformation-punctured-plane}
+Let
+\[
+  f:\mathbb C\setminus\{0\}\longrightarrow\mathbb C
+\]
+be holomorphic.  If
+\[
+  0<r_1<r_2,
+\]
+then
+\begin{equation}
+\label{eq:circle-deformation-punctured-plane}
+  \boxed{
+  \int_{\gamma_{r_1}}f(z)\,dz
+  =
+  \int_{\gamma_{r_2}}f(z)\,dz.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider the compact annular region
+\[
+  K
+  =
+  \{z:r_1\le|z|\le r_2\}
+  \subset
+  \mathbb C\setminus\{0\}.
+\]
+It may be subdivided into finitely many sufficiently small pieces so that each
+piece lies in a disc contained in
+\[
+  \mathbb C\setminus\{0\}.
+\]
+Starting with \(\gamma_{r_1}\), successively replace short portions of the
+curve across these pieces until the curve has been moved to
+\(\gamma_{r_2}\).
+
+Every replacement occurs inside a disc avoiding the origin, and therefore
+preserves the integral by
+\cref{lem:local-replacement-principle}.
+After finitely many replacements,
+\[
+  \int_{\gamma_{r_1}}f(z)\,dz
+  =
+  \int_{\gamma_{r_2}}f(z)\,dz.
+\]
+\end{proof}
+
+\begin{remark}[The Integrals Need Not Vanish]
+\label{rem:annular-integrals-not-zero}
+The conclusion of
+\cref{prop:circle-deformation-punctured-plane}
+is equality, not vanishing.
+
+For example,
+\[
+  f(z)=\frac1z
+\]
+is holomorphic on
+\[
+  \mathbb C\setminus\{0\},
+\]
+and for every \(r>0\),
+\[
+  \int_{\gamma_r}\frac{dz}{z}
+  =
+  2\pi i.
+\]
+Thus a hole in the domain may prevent the existence of a global primitive
+even though local primitives exist everywhere.
+\end{remark}
+
+The same argument requires only an annular domain.
+
+\begin{proposition}[Contour Invariance in an Annulus]
+\label{prop:circle-deformation-annulus}
+Let
+\[
+  0<r<R<\infty,
+\]
+and set
+\[
+  A
+  =
+  \{z\in\mathbb C:r<|z|<R\}.
+\]
+Suppose
+\[
+  f:A\longrightarrow\mathbb C
+\]
+is holomorphic.  If
+\[
+  r<r_1<r_2<R,
+\]
+then
+\begin{equation}
+\label{eq:circle-deformation-annulus}
+  \boxed{
+  \int_{\gamma_{r_1}}f(z)\,dz
+  =
+  \int_{\gamma_{r_2}}f(z)\,dz.
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The closed annulus
+\[
+  \{z:r_1\le|z|\le r_2\}
+\]
+is compactly contained in \(A\).  Repeat the finite sequence of local
+replacements used in
+\cref{prop:circle-deformation-punctured-plane}.
+Every replacement now lies in a disc compactly contained in \(A\), so
+\cref{lem:local-replacement-principle}
+applies throughout.
+\end{proof}
+
+\begin{observation}[Why the Annulus Matters Later]
+\label{obs:annular-invariance-later}
+For a holomorphic function on an annulus, the quantity
+\[
+  \int_{|z|=\rho}f(z)\,dz
+\]
+is independent of the radius \(\rho\) as long as the circle remains inside
+the annulus.
+
+This fact will be used repeatedly in the theory of Laurent expansions,
+isolated singularities, and residues.
+\end{observation}
+
+
+\subsection{The First Topological Obstruction}
+
+The preceding propositions suggest a much broader principle.
+
+Suppose \(f\) is holomorphic on an open set \(U\), and suppose two piecewise
+\(C^1\) closed curves
+\[
+  \gamma,
+  \mu
+\]
+can be continuously moved into one another through closed curves that remain
+inside \(U\).  One expects
+\[
+  \int_\gamma f(z)\,dz
+  =
+  \int_\mu f(z)\,dz.
+\]
+
+At present this statement is intentionally heuristic.  To formulate and prove
+it properly requires the notions of homotopy, index, and simple connectivity,
+which belong to Chapter~\ref{ch:topology}.
+
+What matters now is the obstruction.
+
+If
+\[
+  U=\mathbb C\setminus\{0\},
+\]
+then a circle surrounding the origin cannot be continuously contracted,
+while remaining in \(U\), to a small circle that does not surround the
+origin.  The missing point prevents the deformation.
+
+\begin{remark}[Local Holomorphicity versus Global Topology]
+\label{rem:local-holomorphicity-global-topology}
+Holomorphicity is a local analytic condition, but contour integrals can detect
+global features of the domain.
+
+The function
+\[
+  \frac1z
+\]
+is holomorphic at every point of
+\[
+  \mathbb C\setminus\{0\},
+\]
+yet
+\[
+  \int_{|z|=1}\frac{dz}{z}
+  =
+  2\pi i.
+\]
+Thus
+\[
+  \boxed{
+  \text{local holomorphicity}
+  \not\Rightarrow
+  \text{global primitive}.
+  }
+\]
+The precise topological obstruction will be identified later.
+\end{remark}
+
+
+\subsection{A More General Cauchy Integral Formula}
+
+The same deformation idea extends the Cauchy integral formula beyond
+circles.
+
+\begin{proposition}[Cauchy Formula under an Explicit Deformation]
+\label{prop:cauchy-formula-explicit-deformation}
+Let \(U\subset\mathbb C\) be open and let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be holomorphic.  Let
+\[
+  \gamma
+\]
+be a positively oriented piecewise \(C^1\), simple closed curve in \(U\),
+and let
+\[
+  P\notin\gamma([a,b]).
+\]
+Assume that, inside
+\[
+  U\setminus\{P\},
+\]
+the curve \(\gamma\) can be reduced by finitely many allowable local
+deformations to a sufficiently small positively oriented circle
+\[
+  C_\varepsilon
+  =
+  \partial D(P,\varepsilon).
+\]
+Then
+\begin{equation}
+\label{eq:cauchy-formula-general-deformation}
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}
+       {\zeta-P}
+  \,d\zeta
+  =
+  f(P).
+  }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The function
+\[
+  \zeta
+  \longmapsto
+  \frac{f(\zeta)}{\zeta-P}
+\]
+is holomorphic on
+\[
+  U\setminus\{P\}.
+\]
+Hence every allowable local deformation inside this punctured domain
+preserves its integral.  Therefore
+\[
+  \int_\gamma
+  \frac{f(\zeta)}
+       {\zeta-P}
+  \,d\zeta
+  =
+  \int_{C_\varepsilon}
+  \frac{f(\zeta)}
+       {\zeta-P}
+  \,d\zeta.
+\]
+The ordinary Cauchy integral formula on the small disc gives
+\[
+  \frac{1}{2\pi i}
+  \int_{C_\varepsilon}
+  \frac{f(\zeta)}
+       {\zeta-P}
+  \,d\zeta
+  =
+  f(P).
+\]
+\end{proof}
+
+\begin{remark}[What Is Still Missing]
+\label{rem:general-cauchy-topology-deferred}
+For a concrete contour, the required deformation can often be seen and
+verified directly.  What we do \emph{not} yet possess is a general theorem
+stating exactly when such a deformation exists.
+
+For example, if the entire region enclosed by a simple closed curve lies in
+\(U\), then the expected Cauchy formula is valid.  Proving this in complete
+generality requires topological information about Jordan curves and domains.
+That work is deliberately postponed to Chapter~\ref{ch:topology}.
+\end{remark}
+
+
+\subsection{Contours with Several Loops}
+
+Piecewise curves also allow a contour to be decomposed into simpler closed
+pieces.
+
+Suppose
+\[
+  \gamma=\gamma_1+\gamma_2
+\]
+is obtained by traversing two closed loops successively, and suppose \(P\)
+lies inside the second loop but outside the first.  If \(f\) is holomorphic
+on a neighborhood of the relevant regions, then
+\begin{align*}
+\frac{1}{2\pi i}
+\int_\gamma
+\frac{f(\zeta)}{\zeta-P}\,d\zeta
+&=
+\frac{1}{2\pi i}
+\int_{\gamma_1}
+\frac{f(\zeta)}{\zeta-P}\,d\zeta
+\\
+&\qquad
++
+\frac{1}{2\pi i}
+\int_{\gamma_2}
+\frac{f(\zeta)}{\zeta-P}\,d\zeta.
+\end{align*}
+The first loop may be contracted away from \(P\), so its contribution is
+zero; the second may be reduced to a small positive circle about \(P\), so
+its contribution is \(f(P)\).  Hence
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-P}\,d\zeta
+  =
+  f(P).
+\]
+
+This example already indicates that for a general closed contour it is not
+merely the geometric picture of an ``inside'' that matters.  What matters is
+how the curve winds around the point.  The precise numerical invariant that
+measures this phenomenon will appear later.
+
+
+\subsection{The Informal General Cauchy Principle}
+
+The discussion of this section may be summarized in two principles.  They are
+mathematically correct, but their fully general formulation and proof require
+the topology developed later.
+
+\begin{observation}[Informal General Cauchy Principle]
+\label{obs:informal-general-cauchy-principle}
+Let \(f\) be holomorphic on an open set \(U\).
+
+\medskip
+
+\noindent
+\textbf{Vanishing principle.}
+If a piecewise \(C^1\) closed curve \(\gamma\) can be continuously deformed
+inside \(U\) to a closed curve lying entirely in a disc contained in \(U\),
+then
+\[
+  \boxed{
+  \int_\gamma f(z)\,dz=0.
+  }
+\]
+
+\medskip
+
+\noindent
+\textbf{Cauchy representation principle.}
+Fix \(P\in U\).  If a piecewise \(C^1\) closed curve \(\gamma\) in
+\(U\setminus\{P\}\) can be continuously deformed there to a sufficiently
+small positively oriented circle around \(P\), then
+\[
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}
+       {\zeta-P}
+  \,d\zeta
+  =
+  f(P).
+  }
+\]
+
+The rigorous notions behind ``continuously deformed'' and the corresponding
+general theorems are postponed to Chapter~\ref{ch:topology}.
+\end{observation}
+
+
+\subsection{From Cauchy Theory to Analytic Rigidity}
+
+The development of this chapter can now be summarized as
+\[
+  \boxed{
+  \begin{gathered}
+  \text{complex line integrals}
+  \longrightarrow
+  \text{primitives}
+  \longrightarrow
+  \text{Cauchy theorem} \\[2pt]
+  \longrightarrow
+  \text{Cauchy formula}
+  \longrightarrow
+  \text{contour deformation}.
+  \end{gathered}
+  }
+\]
+
+The next chapter reverses the perspective.  Instead of asking how to compute
+integrals of a holomorphic function, we use the Cauchy formula to recover
+information about the function itself.  Differentiation under the integral
+sign will lead to higher derivatives, power-series expansions, Cauchy
+estimates, Liouville's theorem, stability under uniform convergence, and the
+rigidity of zeros.
+
+Thus the integral formula is not the end of integration theory; it is the
+beginning of the structural theory of holomorphic functions.
+
+
+\Needspace{18\baselineskip}
+\subsection*{Exercises}
+
+\begin{exercise}[Equal Integrals without a Deformation]
+\label{ex:sec26-equal-integrals-no-deformation}
+Let
+\[
+  \gamma_1=\partial D(1,1)
+\]
+with counterclockwise orientation and let
+\[
+  \gamma_2=\partial D(-1,1)
+\]
+with clockwise orientation.  Verify that
+\[
+  \frac{1}{2\pi i}
+  \int_{\gamma_1}
+  \frac{d\zeta}
+       {(\zeta-1)(\zeta+1)}
+  =
+  \frac{1}{2\pi i}
+  \int_{\gamma_2}
+  \frac{d\zeta}
+       {(\zeta-1)(\zeta+1)}.
+\]
+Explain why this does not imply that \(\gamma_1\) and \(\gamma_2\) may be
+deformed into one another inside
+\[
+  \mathbb C\setminus\{-1,1\}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Around \(1\), write
+\[
+  \frac{1}{(\zeta-1)(\zeta+1)}
+  =
+  \frac{1}{\zeta-1}
+  \frac{1}{\zeta+1}.
+\]
+The Cauchy formula gives
+\[
+  \frac{1}{2\pi i}
+  \int_{\gamma_1}
+  \frac{d\zeta}
+       {(\zeta-1)(\zeta+1)}
+  =
+  \frac12.
+\]
+
+Around \(-1\), the corresponding counterclockwise integral would be
+\[
+  \frac{1}{-2}
+  =
+  -\frac12.
+\]
+Since \(\gamma_2\) is clockwise, its orientation contributes another minus
+sign, again giving \(1/2\).
+
+Thus equality of two particular integrals does not imply deformability of the
+curves.  Deformability is a sufficient structural condition for equality of
+integrals of \emph{all} holomorphic functions on the domain, not a necessary
+condition for one specially chosen integrand.
+\end{proofidea}
+
+\begin{exercise}[Piecewise Linear Replacement]
+\label{ex:sec26-piecewise-linear-replacement}
+Let \(U\subset\mathbb C\) be open and let
+\[
+  \gamma:[0,1]\longrightarrow U
+\]
+be piecewise \(C^1\).  Show that there exists a piecewise linear curve
+\[
+  \mu:[0,1]\longrightarrow U
+\]
+with the same endpoints as \(\gamma\) such that, for every holomorphic
+function \(F\) on \(U\),
+\[
+  \int_\gamma F(\zeta)\,d\zeta
+  =
+  \int_\mu F(\zeta)\,d\zeta.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The compact set
+\[
+  \gamma([0,1])
+\]
+has positive distance locally from the complement of \(U\).  Cover it by
+finitely many discs contained in \(U\), and choose a sufficiently fine
+partition
+\[
+  0=t_0<t_1<\cdots<t_N=1
+\]
+so that each subarc
+\[
+  \gamma([t_{j-1},t_j])
+\]
+lies in one of these discs.
+
+Replace that subarc by the straight segment joining
+\[
+  \gamma(t_{j-1})
+  \quad\text{to}\quad
+  \gamma(t_j).
+\]
+Both curves lie in the same disc, where \(F\) has a primitive, so the local
+replacement principle shows that the integral is unchanged.  Concatenating
+the finitely many line segments produces the desired piecewise linear curve.
+\end{proofidea}
+
+\begin{exercise}[A Converse Suggested by Green's Theorem]
+\label{ex:sec26-circle-integrals-imply-holomorphic}
+Let \(U\subset\mathbb C\) be open and let
+\[
+  f=u+iv\in C^1(U).
+\]
+Suppose that
+\[
+  \int_{\partial D}f(z)\,dz=0
+\]
+for every closed disc
+\[
+  \overline D\subset U.
+\]
+Prove that \(f\) is holomorphic on \(U\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For each such disc \(D\),
+\begin{align*}
+0
+&=
+\int_{\partial D}
+(u+iv)(dx+i\,dy)
+\\
+&=
+\int_{\partial D}
+(u\,dx-v\,dy)
++
+i
+\int_{\partial D}
+(v\,dx+u\,dy).
+\end{align*}
+Green's theorem gives
+\[
+  \iint_D
+  (-v_x-u_y)\,dA
+  =
+  0
+\]
+and
+\[
+  \iint_D
+  (u_x-v_y)\,dA
+  =
+  0.
+\]
+The integrands are continuous.  If, for example,
+\[
+  u_x-v_y
+\]
+were nonzero at some point, it would retain one sign on a sufficiently small
+disc around that point, contradicting the vanishing of its integral.
+Therefore
+\[
+  u_x=v_y,
+  \qquad
+  u_y=-v_x
+\]
+throughout \(U\).  These are the Cauchy--Riemann equations, so \(f\) is
+holomorphic.
+\end{proofidea}
+
+% ============================================================
+% Chapter 2
+% Selected Exercises
+% Greene--Krantz, Chapter 2
+% ============================================================
+
+\section{Exercises}
+\label{sec:complex-line-integrals-exercises}
+
+The following problems emphasize the structural consequences of complex
+integration rather than routine contour calculation.  In particular, they
+develop uniqueness of primitives, boundary phenomena for the Cauchy
+transform, an early form of the maximum modulus principle, deformation of
+contours, nontrivial periods on annuli, and converse criteria for
+holomorphicity.
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 14
+% ------------------------------------------------------------
+
+\begin{exercise}[Functions with the Same Complex Derivative]
+\label{ex:ch2-same-complex-derivative}
+Let \(U\subset\mathbb C\) be open, and let
+\[
+  f,g\in C^1(U).
+\]
+Assume that the complex derivatives \(f'\) and \(g'\) exist throughout \(U\)
+and satisfy
+\[
+  f'(z)=g'(z)
+  \qquad
+  \text{for every }z\in U.
+\]
+Determine the relation between \(f\) and \(g\).
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  h=f-g.
+\]
+Then \(h\in C^1(U)\), \(h\) is holomorphic, and
+\[
+  h'(z)=0
+  \qquad
+  \text{for every }z\in U.
+\]
+
+Let \(V\) be a connected component of \(U\), and choose \(p,q\in V\).
+Since an open connected subset of \(\mathbb C\) is polygonally connected,
+there exists a piecewise \(C^1\) curve
+\[
+  \gamma:[a,b]\longrightarrow V
+\]
+with
+\[
+  \gamma(a)=p,
+  \qquad
+  \gamma(b)=q.
+\]
+The fundamental theorem for complex line integrals gives
+\[
+  h(q)-h(p)
+  =
+  \int_\gamma h'(z)\,dz
+  =
+  0.
+\]
+Hence
+\[
+  h(q)=h(p).
+\]
+Since \(p,q\) were arbitrary, \(h\) is constant on \(V\).
+
+Therefore, on every connected component \(V\) of \(U\), there exists a
+constant \(c_V\in\mathbb C\) such that
+\[
+  \boxed{
+  f(z)-g(z)=c_V,
+  \qquad z\in V.
+  }
+\]
+In particular, if \(U\) is connected, then
+\[
+  \boxed{
+  f-g\equiv c
+  }
+\]
+for one constant \(c\in\mathbb C\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 21
+% ------------------------------------------------------------
+
+\begin{exercise}[Boundary Values and the Cauchy Transform]
+\label{ex:ch2-boundary-cauchy-transform}
+Let
+\[
+  f:\{z:|z|=1\}\longrightarrow\mathbb C
+\]
+be continuous, and let \(\gamma\) be the positively oriented unit circle.
+Define \(F\) on the closed unit disc by
+\[
+  F(z)
+  =
+  \begin{cases}
+    f(z),
+    & |z|=1,
+    \\[6pt]
+    \displaystyle
+    \frac{1}{2\pi i}
+    \int_\gamma
+    \frac{f(\zeta)}
+         {\zeta-z}
+    \,d\zeta,
+    & |z|<1.
+  \end{cases}
+\]
+Must \(F\) be continuous on the closed unit disc?
+\end{exercise}
+
+\begin{solution}
+No.
+
+Take
+\[
+  f(\zeta)=\overline{\zeta},
+  \qquad
+  |\zeta|=1.
+\]
+Since
+\[
+  \overline{\zeta}
+  =
+  \frac1\zeta
+\]
+on the unit circle, for \(|z|<1\),
+\[
+  F(z)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{1}
+       {\zeta(\zeta-z)}
+  \,d\zeta.
+\]
+
+Suppose first that \(z\neq0\).  The partial-fraction identity
+\[
+  \frac{1}{\zeta(\zeta-z)}
+  =
+  -\frac1z\frac1\zeta
+  +
+  \frac1z\frac1{\zeta-z}
+\]
+gives
+\begin{align*}
+F(z)
+&=
+-\frac1z
+\frac{1}{2\pi i}
+\int_\gamma\frac{d\zeta}{\zeta}
++
+\frac1z
+\frac{1}{2\pi i}
+\int_\gamma\frac{d\zeta}{\zeta-z}
+\\
+&=
+-\frac1z+\frac1z
+\\
+&=
+0.
+\end{align*}
+At \(z=0\),
+\[
+  F(0)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma\frac{d\zeta}{\zeta^2}
+  =
+  0,
+\]
+since \(1/\zeta^2\) has the primitive \(-1/\zeta\) along a neighborhood of
+the unit circle.
+
+Thus
+\[
+  F(z)=0
+  \qquad
+  (|z|<1).
+\]
+On the boundary, however,
+\[
+  F(z)=f(z)=\overline z,
+  \qquad |z|=1,
+\]
+which never vanishes.
+
+For example,
+\[
+  \lim_{r\uparrow1}F(r)=0,
+  \qquad
+  F(1)=1.
+\]
+Hence \(F\) is not continuous on the closed disc.
+
+Thus
+\[
+  \boxed{
+  \begin{gathered}
+  \text{continuous boundary data need not be} \\[2pt]
+  \text{reproduced continuously by its Cauchy integral.}
+  \end{gathered}
+  }
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 22
+% ------------------------------------------------------------
+
+\begin{exercise}[A Maximum-Modulus Estimate from Cauchy's Formula]
+\label{ex:ch2-maximum-modulus-preview}
+Let
+\[
+  F\in C^0(\overline{D(0,1)})
+\]
+be holomorphic on \(D(0,1)\), and suppose that
+\[
+  |F(\zeta)|\le1
+  \qquad
+  \text{whenever }|\zeta|=1.
+\]
+Prove that
+\[
+  \boxed{
+  |F(z)|\le1
+  \qquad
+  \text{for every }z\in D(0,1).
+  }
+\]
+\end{exercise}
+
+\begin{solution}
+Fix
+\[
+  z\in D(0,1).
+\]
+For every positive integer \(n\), the function \(F^n\) is continuous on the
+closed unit disc and holomorphic in its interior.
+
+We first justify the boundary form of the Cauchy integral formula.  For
+\[
+  |z|<\rho<1,
+\]
+Cauchy's formula on the circle \(|\zeta|=\rho\) gives
+\[
+  F(z)^n
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta|=\rho}
+  \frac{F(\zeta)^n}{\zeta-z}\,d\zeta.
+\]
+Parametrize
+\[
+  \zeta=\rho e^{it}.
+\]
+As \(\rho\uparrow1\), continuity of \(F\) on the compact closed disc implies
+uniform convergence
+\[
+  F(\rho e^{it})^n
+  \longrightarrow
+  F(e^{it})^n.
+\]
+Moreover,
+\[
+  |\rho e^{it}-z|
+  \ge
+  \rho-|z|,
+\]
+which is bounded below by a positive constant for \(\rho\) sufficiently
+close to \(1\).  Hence we may pass to the limit and obtain
+\[
+  F(z)^n
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta|=1}
+  \frac{F(\zeta)^n}{\zeta-z}\,d\zeta.
+\]
+
+Taking absolute values and using
+\[
+  |F(\zeta)|\le1
+  \qquad (|\zeta|=1),
+\]
+we find
+\begin{align*}
+|F(z)|^n
+&\le
+\frac1{2\pi}
+\int_{|\zeta|=1}
+\frac{|F(\zeta)|^n}{|\zeta-z|}
+\,|d\zeta|
+\\
+&\le
+\frac1{2\pi}
+\int_{|\zeta|=1}
+\frac{|d\zeta|}{1-|z|}
+\\
+&=
+\frac{1}{1-|z|}.
+\end{align*}
+Therefore
+\[
+  |F(z)|
+  \le
+  \left(
+    \frac{1}{1-|z|}
+  \right)^{1/n}.
+\]
+Letting \(n\to\infty\) yields
+\[
+  |F(z)|\le1.
+\]
+
+Hence
+\[
+  \boxed{
+  |F(z)|\le1
+  \quad\text{throughout }D(0,1).
+  }
+\]
+
+This argument already contains the essential idea behind the maximum modulus
+principle: apply the same integral estimate not to \(F\), but to arbitrarily
+large powers \(F^n\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 24
+% Figure-free reformulation of the configuration in Figure 2.10
+% ------------------------------------------------------------
+
+\begin{exercise}[Deformation of the Cauchy Kernel]
+\label{ex:ch2-deformation-cauchy-kernel}
+Let \(D\subset\mathbb C\) be a disc, let \(P\in D\), and suppose that
+\(F\) is holomorphic on a neighborhood of \(\overline D\).
+
+Let \(\gamma_1\) and \(\gamma_2\) be positively oriented piecewise \(C^1\)
+closed contours in \(D\setminus\{P\}\), each surrounding \(P\), and assume
+that \(\gamma_1\) may be deformed to \(\gamma_2\) by finitely many local
+replacements inside \(D\setminus\{P\}\).
+
+Prove that
+\[
+  \boxed{
+  \int_{\gamma_1}
+  \frac{F(\zeta)}
+       {\zeta-P}
+  \,d\zeta
+  =
+  \int_{\gamma_2}
+  \frac{F(\zeta)}
+       {\zeta-P}
+  \,d\zeta.
+  }
+\]
+\end{exercise}
+
+\begin{solution}
+Define
+\[
+  G(\zeta)
+  =
+  \frac{F(\zeta)}
+       {\zeta-P}.
+\]
+The function \(G\) is holomorphic on
+\[
+  D\setminus\{P\}.
+\]
+
+Consider one local replacement in the deformation from \(\gamma_1\) to
+\(\gamma_2\).  By assumption, the original arc and the replacing arc lie
+inside some disc
+\[
+  B\subset D\setminus\{P\}
+\]
+and have the same endpoints.
+
+Since \(G\) is holomorphic on \(B\), it has a holomorphic primitive \(H\)
+there.  Therefore the integral of \(G\) over either arc equals the difference
+of the same endpoint values of \(H\).  Hence that local replacement does not
+change the contour integral.
+
+Applying this argument successively to the finitely many replacements gives
+\[
+  \int_{\gamma_1}G(\zeta)\,d\zeta
+  =
+  \int_{\gamma_2}G(\zeta)\,d\zeta.
+\]
+Substituting the definition of \(G\) yields
+\[
+  \boxed{
+  \int_{\gamma_1}
+  \frac{F(\zeta)}
+       {\zeta-P}
+  \,d\zeta
+  =
+  \int_{\gamma_2}
+  \frac{F(\zeta)}
+       {\zeta-P}
+  \,d\zeta.
+  }
+\]
+
+Thus the value of the Cauchy integral is unchanged as long as the contour is
+deformed without crossing the singular point \(P\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 25
+% ------------------------------------------------------------
+
+\begin{exercise}[Insufficient Tests for Holomorphicity]
+\label{ex:ch2-insufficient-contour-tests}
+
+\begin{enumerate}
+  \item Let \(\gamma\) be the positively oriented unit circle.  Construct a
+  \(C^1\) function \(f\), defined on a neighborhood of
+  \(\overline{D(0,1)}\), such that
+  \[
+    \int_\gamma f(z)\,dz=0,
+  \]
+  but \(f\) is not holomorphic on any nonempty open set.
+
+  \item Suppose \(f\) is continuous on \(D(0,1)\) and satisfies
+  \[
+    \int_{\partial D(0,r)}f(z)\,dz=0
+    \qquad
+    \text{for every }0<r<1.
+  \]
+  Must \(f\) be holomorphic on \(D(0,1)\)?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For both parts, consider
+\[
+  f(z)=\overline z^{\,2}.
+\]
+
+Since \(f\) is a polynomial in \(\overline z\), it belongs to
+\(C^\infty(\mathbb C)\).  Moreover,
+\[
+  \frac{\partial f}{\partial\overline z}
+  =
+  2\overline z.
+\]
+Thus \(f\) can be holomorphic only at the isolated point \(z=0\); in
+particular, it is not holomorphic on any nonempty open subset of
+\(\mathbb C\).
+
+For part (1), parametrize the unit circle by
+\[
+  z=e^{it},
+  \qquad
+  0\le t\le2\pi.
+\]
+Then
+\[
+  \overline z^{\,2}=e^{-2it},
+  \qquad
+  dz=ie^{it}\,dt,
+\]
+and hence
+\[
+  \int_\gamma\overline z^{\,2}\,dz
+  =
+  i\int_0^{2\pi}e^{-it}\,dt
+  =
+  0.
+\]
+This proves the required example.
+
+For part (2), let
+\[
+  z=re^{it}.
+\]
+Then
+\[
+  \overline z^{\,2}
+  =
+  r^2e^{-2it},
+  \qquad
+  dz=ire^{it}\,dt.
+\]
+Therefore
+\[
+  \int_{\partial D(0,r)}
+  \overline z^{\,2}\,dz
+  =
+  ir^3
+  \int_0^{2\pi}e^{-it}\,dt
+  =
+  0
+\]
+for every \(0<r<1\).
+
+Nevertheless \(f(z)=\overline z^{\,2}\) is not holomorphic.
+
+Hence the answer to part (2) is
+\[
+  \boxed{\text{No}.}
+\]
+
+The essential point is that testing only one contour, or even only the
+concentric circles about one fixed center, is too weak.  Holomorphicity is
+recovered when vanishing is required for a sufficiently rich local family of
+curves.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 39
+% ------------------------------------------------------------
+
+\begin{exercise}[Prescribing a Period on an Annulus]
+\label{ex:ch2-prescribed-annular-period}
+Let \(\gamma\) be the unit circle equipped with clockwise orientation.
+For each real number \(A\), construct a nonconstant holomorphic function
+\(F\) on
+\[
+  \left\{
+    z\in\mathbb C:
+    \frac12<|z|<2
+  \right\}
+\]
+such that
+\[
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_\gamma F(z)\,dz
+  =
+  A.
+  }
+\]
+\end{exercise}
+
+\begin{solution}
+Consider
+\[
+  F(z)
+  =
+  z-\frac{A}{z}.
+\]
+This function is holomorphic on the annulus
+\[
+  \frac12<|z|<2,
+\]
+and it is nonconstant for every \(A\).
+
+Since \(z\) has the primitive \(z^2/2\),
+\[
+  \int_\gamma z\,dz=0.
+\]
+Because \(\gamma\) has clockwise orientation,
+\[
+  \int_\gamma\frac{dz}{z}
+  =
+  -2\pi i.
+\]
+Consequently,
+\begin{align*}
+\frac{1}{2\pi i}
+\int_\gamma F(z)\,dz
+&=
+\frac{1}{2\pi i}
+\left[
+\int_\gamma z\,dz
+-
+A\int_\gamma\frac{dz}{z}
+\right]
+\\
+&=
+\frac{1}{2\pi i}
+\left[
+0-A(-2\pi i)
+\right]
+\\
+&=
+A.
+\end{align*}
+
+Thus
+\[
+  \boxed{
+  F(z)=z-\frac{A}{z}
+  }
+\]
+has the required property.
+
+In fact, the construction works for arbitrary
+\[
+  A\in\mathbb C,
+\]
+not only for real \(A\).  The term \(A/z\) records the nontrivial period
+around the hole of the annulus.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 42
+% ------------------------------------------------------------
+
+\begin{exercise}[Vanishing Polygonal Integrals and a Global Primitive]
+\label{ex:ch2-polygonal-integrals-global-primitive}
+Let
+\[
+  f:\mathbb C\longrightarrow\mathbb C
+\]
+be of class \(C^1\).  Suppose that
+\[
+  \int_\gamma f(z)\,dz=0
+\]
+for every closed piecewise linear curve
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C.
+\]
+
+Prove that there exists a holomorphic function
+\[
+  F:\mathbb C\longrightarrow\mathbb C
+\]
+such that
+\[
+  F'=f.
+\]
+Conclude that \(f\) itself is holomorphic.
+\end{exercise}
+
+\begin{solution}
+For \(z\in\mathbb C\), let \([0,z]\) denote the oriented line segment from
+\(0\) to \(z\), and define
+\[
+  F(z)
+  =
+  \int_{[0,z]}f(\zeta)\,d\zeta.
+\]
+
+Let \(z,h\in\mathbb C\), with \(h\neq0\).  Consider the closed piecewise
+linear triangle formed by the segments
+\[
+  [0,z],
+  \qquad
+  [z,z+h],
+  \qquad
+  [z+h,0].
+\]
+By hypothesis,
+\[
+  \int_{[0,z]}f(\zeta)\,d\zeta
+  +
+  \int_{[z,z+h]}f(\zeta)\,d\zeta
+  -
+  \int_{[0,z+h]}f(\zeta)\,d\zeta
+  =
+  0.
+\]
+Therefore
+\[
+  F(z+h)-F(z)
+  =
+  \int_{[z,z+h]}f(\zeta)\,d\zeta.
+\]
+
+Parametrize this segment by
+\[
+  \zeta=z+th,
+  \qquad
+  0\le t\le1.
+\]
+Then
+\[
+  d\zeta=h\,dt,
+\]
+and hence
+\[
+  \frac{F(z+h)-F(z)}{h}
+  =
+  \int_0^1f(z+th)\,dt.
+\]
+Since \(f\) is continuous,
+\[
+  \sup_{0\le t\le1}
+  |f(z+th)-f(z)|
+  \longrightarrow0
+  \qquad
+  (h\to0).
+\]
+Thus
+\[
+  \lim_{h\to0}
+  \frac{F(z+h)-F(z)}{h}
+  =
+  f(z).
+\]
+Hence the complex derivative of \(F\) exists everywhere and
+\[
+  \boxed{
+  F'(z)=f(z).
+  }
+\]
+
+Since \(f\in C^1(\mathbb C)\), the first derivatives of \(F\) are themselves
+\(C^1\), so \(F\in C^2(\mathbb C)\).
+
+Write
+\[
+  F=U+iV,
+  \qquad
+  f=u+iv.
+\]
+Because
+\[
+  F'=f,
+\]
+we have
+\[
+  U_x=u,
+  \qquad
+  V_x=v.
+\]
+Since \(F\) is holomorphic,
+\[
+  U_y=-V_x=-v,
+  \qquad
+  V_y=U_x=u.
+\]
+The mixed partials of \(U\) and \(V\) commute, and therefore
+\[
+  u_y
+  =
+  U_{xy}
+  =
+  U_{yx}
+  =
+  -v_x,
+\]
+while
+\[
+  v_y
+  =
+  V_{xy}
+  =
+  V_{yx}
+  =
+  u_x.
+\]
+Hence
+\[
+  u_x=v_y,
+  \qquad
+  u_y=-v_x.
+\]
+These are precisely the Cauchy--Riemann equations for \(f\).
+
+Since \(f\in C^1\), it follows that
+\[
+  \boxed{
+  f\text{ is holomorphic on }\mathbb C.
+  }
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Greene--Krantz Exercise 43
+% ------------------------------------------------------------
+
+\begin{exercise}[Recovering Polynomial Coefficients from Boundary Integrals]
+\label{ex:ch2-polynomial-boundary-orthogonality}
+Let
+\[
+  f(z)=\sum_{n=0}^{N}a_nz^n
+\]
+be a holomorphic polynomial.  Suppose that
+\[
+  \int_{\partial D(0,1)}
+  f(z)\overline z^{\,j}\,dz
+  =
+  0,
+  \qquad
+  j=0,1,2,\ldots.
+\]
+Prove that
+\[
+  \boxed{
+  f\equiv0.
+  }
+\]
+\end{exercise}
+
+\begin{solution}
+On the unit circle,
+\[
+  |z|=1,
+\]
+we have
+\[
+  \overline z=\frac1z.
+\]
+Hence
+\[
+  \overline z^{\,j}=z^{-j}.
+\]
+
+For \(j\ge1\),
+\begin{align*}
+0
+&=
+\int_{\partial D(0,1)}
+f(z)\overline z^{\,j}\,dz
+\\
+&=
+\int_{\partial D(0,1)}
+\left(
+  \sum_{n=0}^{N}a_nz^n
+\right)
+z^{-j}\,dz
+\\
+&=
+\sum_{n=0}^{N}
+a_n
+\int_{\partial D(0,1)}
+z^{n-j}\,dz.
+\end{align*}
+The monomial integral vanishes unless
+\[
+  n-j=-1,
+\]
+or equivalently
+\[
+  n=j-1.
+\]
+Therefore, whenever
+\[
+  1\le j\le N+1,
+\]
+we obtain
+\[
+  0
+  =
+  2\pi i\,a_{j-1}.
+\]
+Thus
+\[
+  a_0=a_1=\cdots=a_N=0.
+\]
+Hence
+\[
+  \boxed{
+  f\equiv0.
+  }
+\]
+
+Equivalently, the family of boundary integrals
+\[
+  \frac{1}{2\pi i}
+  \int_{|z|=1}
+  f(z)\overline z^{\,j+1}\,dz
+\]
+extracts the coefficients \(a_j\) one at a time.  This is the same
+coefficient-selection mechanism already visible in the Cauchy kernel.
+\end{solution}

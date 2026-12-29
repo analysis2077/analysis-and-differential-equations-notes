@@ -1,0 +1,4290 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch8.jpg},
+  student = {Mimori},
+  quote = {Compactness restores finite-dimensional spectral structure in infinite-dimensional spaces.},
+  mission = {Develop compact operators, Fredholm theory, compact spectra, and the spectral decomposition of self-adjoint compact operators.},
+  label = {CHAPTER}
+}
+
+\chapter[Compact Operators and Spectral Decomposition]{Compact Operators and\\Spectral Decomposition}
+\label{ch:compact-spectral}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+You are the light of the world.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Mimori},
+  school = {Hyakkiyako},
+  role = {Spectral Theory Guide},
+  focus = {Compact operators, Fredholm theory, spectra, and self-adjoint spectral decomposition},
+  advice = {Follow the finite-dimensional analogy carefully: compactness controls the spectrum, while self-adjointness restores orthogonal diagonalization.},
+  duty = {Build the compact-operator and spectral machinery required for eigenvalue methods and later PDE applications.},
+  image = {assets/character/Mimori.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {COMPACT SPECTRAL ROUTE},
+  objective = {Develop the Fredholm and spectral structure of compact operators and obtain orthogonal spectral decomposition in Hilbert spaces.},
+  prerequisites = {Banach and Hilbert spaces, adjoint operators, weak convergence, orthogonality, and Lax--Milgram theory.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Develop compact operators, finite-rank approximation, and compactness of the adjoint.}
+    \BACheckpoint{02}{Establish the Riesz lemma and the Fredholm alternative for operators of the form $I-T$.}
+    \BACheckpoint{03}{Describe the spectrum of a compact operator and isolate its nonzero eigenvalues.}
+    \BACheckpoint{04}{Diagonalize compact self-adjoint operators by an orthonormal basis of eigenvectors.}
+  },
+  output = {A compact-operator framework linking Fredholm solvability, discrete spectra, and orthogonal eigenfunction expansions.}
+}
+
+% ============================================================
+% Chapter 8, Section 8.1
+% Primary: Brezis, Chapter 6, Section 6.1
+% Secondary: Bressan, Sections 4.5 and 6.1
+% Treatment: Expanded, with Brezis's original logical order preserved
+% ============================================================
+
+\section{Definitions, Elementary Properties, and Adjoint}
+\label{sec:compact-operators-basic}
+
+Throughout this chapter, unless otherwise specified, $E$ and $F$ denote Banach spaces.
+We write
+\[
+B_E=\{x\in E:\|x\|_E\leq 1\}
+\]
+for the closed unit ball of $E$.
+
+\begin{definition}[Compact operator]
+\label{def:compact-operator}
+An operator $T\in\mathcal L(E,F)$ is called \emph{compact} if $T(B_E)$ has compact
+closure in $F$ with respect to the norm topology.
+
+The space of compact operators from $E$ into $F$ is denoted by
+\[
+\mathcal K(E,F),
+\]
+and we write $\mathcal K(E)=\mathcal K(E,E)$.
+\end{definition}
+
+Equivalently, $T$ is compact if every bounded sequence $(u_n)$ in $E$ admits a
+subsequence $(u_{n_k})$ such that $(Tu_{n_k})$ converges strongly in $F$.
+Indeed, after rescaling it is enough to consider sequences in $B_E$.
+
+\begin{theorem}[Closedness of the space of compact operators]
+\label{thm:compact-operators-closed}
+The set $\mathcal K(E,F)$ is a closed linear subspace of
+$\mathcal L(E,F)$ with respect to the operator norm.
+\end{theorem}
+
+\begin{proof}
+The sum of two compact operators is compact, and scalar multiples of compact
+operators are compact. Hence $\mathcal K(E,F)$ is a linear subspace.
+
+Let $(T_n)\subset\mathcal K(E,F)$ and suppose
+\[
+\|T_n-T\|_{\mathcal L(E,F)}\longrightarrow 0
+\]
+for some $T\in\mathcal L(E,F)$. We prove that $T$ is compact.
+
+Since $F$ is complete, it suffices to prove that $T(B_E)$ is totally bounded.
+Fix $\varepsilon>0$ and choose $n$ such that
+\[
+\|T_n-T\|_{\mathcal L(E,F)}<\frac{\varepsilon}{2}.
+\]
+Since $T_n$ is compact, $T_n(B_E)$ can be covered by finitely many balls of
+radius $\varepsilon/2$:
+\[
+T_n(B_E)\subset\bigcup_{j=1}^{N}
+B_F\left(f_j,\frac{\varepsilon}{2}\right).
+\]
+For $u\in B_E$, choose $j$ such that
+\[
+\|T_nu-f_j\|_F<\frac{\varepsilon}{2}.
+\]
+Then
+\[
+\|Tu-f_j\|_F
+\leq
+\|(T-T_n)u\|_F+\|T_nu-f_j\|_F
+<\varepsilon.
+\]
+Thus
+\[
+T(B_E)\subset\bigcup_{j=1}^{N}B_F(f_j,\varepsilon),
+\]
+so $T(B_E)$ is totally bounded. Its closure is therefore compact in $F$.
+\end{proof}
+
+\begin{definition}[Finite-rank operator]
+\label{def:finite-rank-operator}
+An operator $T\in\mathcal L(E,F)$ is said to have \emph{finite rank} if its range
+\[
+R(T)=T(E)
+\]
+is finite-dimensional.
+\end{definition}
+
+Every finite-rank operator is compact. Indeed, $T(B_E)$ is bounded and contained
+in the finite-dimensional space $R(T)$, where bounded sets have compact closure.
+
+\begin{corollary}[Operator-norm limits of finite-rank operators]
+\label{cor:finite-rank-limit-compact}
+Let $(T_n)$ be a sequence of finite-rank operators in $\mathcal L(E,F)$ and let
+$T\in\mathcal L(E,F)$. If
+\[
+\|T_n-T\|_{\mathcal L(E,F)}\longrightarrow 0,
+\]
+then $T\in\mathcal K(E,F)$.
+\end{corollary}
+
+\begin{remark}[The approximation problem]
+\label{rem:approximation-problem}
+The converse of \cref{cor:finite-rank-limit-compact} is false for general Banach
+spaces: a compact operator need not be the operator-norm limit of finite-rank
+operators. This is the classical approximation problem of Banach and Grothendieck.
+
+There are, however, important positive cases. Suppose, for example, that $F=H$
+is a Hilbert space and $T\in\mathcal K(E,H)$. Given $\varepsilon>0$, choose
+$f_1,\ldots,f_N\in H$ such that
+\[
+T(B_E)\subset\bigcup_{j=1}^{N}B_H(f_j,\varepsilon).
+\]
+Let
+\[
+G=\operatorname{span}\{f_1,\ldots,f_N\}
+\]
+and let $P_G:H\to G$ be the orthogonal projection. Define
+\[
+T_\varepsilon=P_G T.
+\]
+Then $T_\varepsilon$ has finite rank. If $u\in B_E$ and
+$\|Tu-f_j\|_H<\varepsilon$, then $P_Gf_j=f_j$ and
+\[
+\|P_GTu-f_j\|_H
+=
+\|P_G(Tu-f_j)\|_H
+\leq
+\|Tu-f_j\|_H
+<\varepsilon.
+\]
+Consequently,
+\[
+\|T_\varepsilon u-Tu\|_H<2\varepsilon,
+\]
+and hence
+\[
+\|T_\varepsilon-T\|_{\mathcal L(E,H)}\leq 2\varepsilon.
+\]
+Thus every compact operator with values in a Hilbert space is approximable in
+operator norm by finite-rank operators. More generally, the same conclusion holds
+when the target space has a Schauder basis.
+\end{remark}
+
+There is a related finite-dimensional approximation which remains available for
+nonlinear maps. Let $X$ be a topological space, $F$ a Banach space, and let
+$T:X\to F$ be continuous with relatively compact range. Given $\varepsilon>0$,
+choose
+\[
+\overline{T(X)}
+\subset
+\bigcup_{i=1}^{N}B_F\left(f_i,\frac{\varepsilon}{2}\right)
+\]
+and set
+\[
+q_i(x)=\max\{\varepsilon-\|T(x)-f_i\|_F,0\}.
+\]
+Since at least one $q_i(x)$ is positive, the map
+\[
+T_\varepsilon(x)
+=
+\frac{\displaystyle\sum_{i=1}^{N}q_i(x)f_i}
+     {\displaystyle\sum_{i=1}^{N}q_i(x)}
+\]
+is well-defined and continuous, takes its values in
+$\operatorname{span}\{f_1,\ldots,f_N\}$, and satisfies
+\[
+\|T_\varepsilon(x)-T(x)\|_F<\varepsilon
+\qquad\text{for every }x\in X.
+\]
+This construction is one of the standard links between finite-dimensional and
+infinite-dimensional fixed-point arguments.
+
+\begin{proposition}[Composition with compact operators]
+\label{prop:compact-composition}
+Let $E,F,G$ be Banach spaces.
+
+If
+\[
+T\in\mathcal L(E,F),
+\qquad
+S\in\mathcal K(F,G),
+\]
+then
+\[
+S\circ T\in\mathcal K(E,G).
+\]
+Likewise, if
+\[
+T\in\mathcal K(E,F),
+\qquad
+S\in\mathcal L(F,G),
+\]
+then
+\[
+S\circ T\in\mathcal K(E,G).
+\]
+\end{proposition}
+
+\begin{proof}
+If $T$ is bounded, then $T(B_E)$ is bounded in $F$, and the compactness of $S$
+implies that $S(T(B_E))$ is relatively compact in $G$.
+
+If $T$ is compact, then $\overline{T(B_E)}$ is compact in $F$. Since $S$ is
+continuous,
+\[
+S\bigl(\overline{T(B_E)}\bigr)
+\]
+is compact in $G$ and contains $(S\circ T)(B_E)$.
+\end{proof}
+
+Thus compact operators form an operator ideal: bounded operators may be composed
+with compact operators on either side without destroying compactness.
+
+The next theorem shows that compactness is also preserved by passage to the
+adjoint. Recall that for $T\in\mathcal L(E,F)$,
+\[
+T^*:F^*\longrightarrow E^*
+\]
+is defined by
+\[
+\langle T^*v,u\rangle
+=
+\langle v,Tu\rangle,
+\qquad
+u\in E,\quad v\in F^*.
+\]
+
+\begin{theorem}[Schauder]
+\label{thm:schauder-adjoint-compact}
+Let $E$ and $F$ be Banach spaces and let $T\in\mathcal L(E,F)$. Then
+\[
+T\in\mathcal K(E,F)
+\quad\Longleftrightarrow\quad
+T^*\in\mathcal K(F^*,E^*).
+\]
+\end{theorem}
+
+\begin{proof}
+Assume first that $T\in\mathcal K(E,F)$. Set
+\[
+K=\overline{T(B_E)}.
+\]
+Then $K$ is a compact metric space. Let $(v_n)$ be a sequence in $B_{F^*}$.
+For every $n$, define
+\[
+\varphi_n:K\longrightarrow\mathbb R,
+\qquad
+\varphi_n(x)=\langle v_n,x\rangle.
+\]
+Since $\|v_n\|_{F^*}\leq 1$,
+\[
+|\varphi_n(x)-\varphi_n(y)|
+\leq
+\|x-y\|_F
+\qquad
+(x,y\in K),
+\]
+so the family $(\varphi_n)$ is equicontinuous. It is also uniformly bounded,
+because $K$ is bounded. By the Ascoli--Arzelà theorem there exist a subsequence,
+still denoted by $(\varphi_{n_k})$, and a function $\varphi\in C(K)$ such that
+\[
+\varphi_{n_k}\longrightarrow\varphi
+\qquad\text{uniformly on }K.
+\]
+Hence
+\[
+\sup_{u\in B_E}
+\left|
+\langle v_{n_k},Tu\rangle-\varphi(Tu)
+\right|
+\longrightarrow 0.
+\]
+In particular,
+\[
+\begin{aligned}
+\|T^*v_{n_k}-T^*v_{n_\ell}\|_{E^*}
+&=
+\sup_{u\in B_E}
+\left|
+\langle v_{n_k}-v_{n_\ell},Tu\rangle
+\right|\\
+&\longrightarrow 0
+\qquad (k,\ell\to\infty).
+\end{aligned}
+\]
+Thus $(T^*v_{n_k})$ is Cauchy in the Banach space $E^*$ and therefore converges.
+This proves that $T^*$ is compact.
+
+Conversely, suppose that $T^*\in\mathcal K(F^*,E^*)$. Applying the first part to
+$T^*$ yields
+\[
+T^{**}\in\mathcal K(E^{**},F^{**}).
+\]
+Let
+\[
+J_E:E\longrightarrow E^{**},
+\qquad
+J_F:F\longrightarrow F^{**}
+\]
+be the canonical isometric embeddings. They satisfy
+\[
+T^{**}J_E=J_FT.
+\]
+Therefore
+\[
+J_F\bigl(T(B_E)\bigr)
+=
+T^{**}\bigl(J_E(B_E)\bigr)
+\subset
+T^{**}(B_{E^{**}}).
+\]
+The right-hand side has compact closure in $F^{**}$. Since $J_F(F)$ is a closed
+subspace of $F^{**}$, the set $J_F(T(B_E))$ has compact closure in $J_F(F)$.
+As $J_F$ is an isometry, $T(B_E)$ has compact closure in $F$. Hence
+$T\in\mathcal K(E,F)$.
+\end{proof}
+
+\begin{remark}[Compact operators convert weak convergence into strong convergence]
+\label{rem:compact-weak-strong}
+If $T\in\mathcal K(E,F)$ and
+\[
+u_n\rightharpoonup u
+\qquad\text{weakly in }E,
+\]
+then
+\[
+Tu_n\longrightarrow Tu
+\qquad\text{strongly in }F.
+\]
+
+Indeed, $(u_n-u)$ is bounded. Given any subsequence of $(T(u_n-u))$, compactness
+provides a further subsequence converging strongly to some $y\in F$. For every
+$f\in F^*$,
+\[
+\langle f,y\rangle
+=
+\lim_{k\to\infty}
+\langle f,T(u_{n_k}-u)\rangle
+=
+\lim_{k\to\infty}
+\langle T^*f,u_{n_k}-u\rangle
+=0.
+\]
+Thus $y=0$. Since every subsequence admits a further subsequence converging to
+$0$, the whole sequence satisfies
+\[
+T(u_n-u)\longrightarrow 0.
+\]
+
+When $E$ is reflexive, an appropriate converse also holds; this will be revisited
+among the chapter exercises.
+\end{remark}
+
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Exercises}{fa.extra.8.1}
+\subsection*{Exercises}
+
+\begin{exercise}[Diagonal operators on $\ell^p$]
+\label{ex:compact-diagonal-lp}
+Let $1\leq p\leq\infty$, let $(\lambda_n)$ be a bounded sequence of real numbers,
+and define
+\[
+T:\ell^p\longrightarrow\ell^p,
+\qquad
+T(x_1,x_2,\ldots)
+=
+(\lambda_1x_1,\lambda_2x_2,\ldots).
+\]
+Prove that $T$ is compact if and only if
+\[
+\lambda_n\longrightarrow 0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If $\lambda_n\to0$, truncate the diagonal:
+\[
+T_N(x_1,x_2,\ldots)
+=
+(\lambda_1x_1,\ldots,\lambda_Nx_N,0,0,\ldots).
+\]
+Each $T_N$ has finite rank and
+\[
+\|T-T_N\|_{\mathcal L(\ell^p)}
+=
+\sup_{n>N}|\lambda_n|
+\longrightarrow0.
+\]
+Hence $T$ is compact.
+
+Conversely, if $\lambda_n\not\to0$, choose a subsequence $(n_k)$ and
+$\delta>0$ such that $|\lambda_{n_k}|\geq\delta$. Apply $T$ to the canonical
+basis vectors $e_{n_k}$. The sequence $(Te_{n_k})$ has no convergent subsequence,
+contradicting compactness.
+\end{proofidea}
+
+
+\begin{exercise}[A continuous but noncompact inclusion]
+\label{ex:lp-c0-inclusion}
+Let $1\leq p<\infty$. Prove that the canonical inclusion
+\[
+\ell^p\hookrightarrow c_0
+\]
+is continuous but not compact.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $x=(x_n)\in\ell^p$,
+\[
+\|x\|_\infty\leq\|x\|_p,
+\]
+and every $\ell^p$ sequence converges to zero, so the inclusion is continuous.
+For noncompactness, use the canonical basis $(e_n)$. It is bounded in $\ell^p$,
+whereas
+\[
+\|e_n-e_m\|_\infty=1
+\qquad(n\neq m),
+\]
+so its image has no convergent subsequence in $c_0$.
+\end{proofidea}
+
+
+\begin{exercise}[The Volterra operator]
+\label{ex:volterra-compact}
+Let
+\[
+E=C([0,1])
+\]
+with the supremum norm, and define
+\[
+(Tu)(t)=\int_0^t u(s)\,ds.
+\]
+Show that
+\[
+T\in\mathcal K(E).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $u\in B_E$,
+\[
+|(Tu)(t)|\leq1,
+\]
+so $T(B_E)$ is uniformly bounded. Moreover, for $0\leq s<t\leq1$,
+\[
+|(Tu)(t)-(Tu)(s)|
+=
+\left|\int_s^t u(r)\,dr\right|
+\leq |t-s|.
+\]
+Thus $T(B_E)$ is uniformly bounded and equicontinuous. Apply the
+Ascoli--Arzelà theorem to conclude that its closure in $C([0,1])$ is compact.
+\end{proofidea}
+
+% ============================================================
+% Chapter 8, Section 8.2
+% Primary: Brezis, Chapter 6, Section 6.2
+% Secondary: Bressan, Section 6.1
+% Treatment: Strongly expanded, preserving Brezis's proof spine
+% ============================================================
+
+\section{The Riesz--Fredholm Theory}
+\label{sec:riesz-fredholm}
+
+We begin with a geometric lemma that measures how far a unit vector may be chosen
+from a proper closed subspace.
+
+\begin{lemma}[Riesz's lemma]
+\label{lem:riesz}
+Let $E$ be a normed vector space and let $M\subset E$ be a proper closed linear
+subspace. Then, for every $\varepsilon>0$, there exists $u\in E$ such that
+\[
+\|u\|_E=1,
+\qquad
+\operatorname{dist}(u,M)\geq 1-\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $v\in E\setminus M$. Since $M$ is closed,
+\[
+d:=\operatorname{dist}(v,M)>0.
+\]
+For $0<\varepsilon<1$, choose $m_0\in M$ such that
+\[
+d\leq \|v-m_0\|_E\leq \frac{d}{1-\varepsilon},
+\]
+and set
+\[
+u=\frac{v-m_0}{\|v-m_0\|_E}.
+\]
+Then $\|u\|_E=1$. For every $m\in M$,
+\[
+\begin{aligned}
+\|u-m\|_E
+&=
+\left\|
+\frac{v-m_0}{\|v-m_0\|_E}-m
+\right\|_E\\
+&=
+\frac{
+\|v-(m_0+\|v-m_0\|_E m)\|_E
+}{
+\|v-m_0\|_E
+}\\
+&\geq
+\frac{d}{\|v-m_0\|_E}
+\geq 1-\varepsilon,
+\end{aligned}
+\]
+because
+\[
+m_0+\|v-m_0\|_E m\in M.
+\]
+Hence
+\[
+\operatorname{dist}(u,M)\geq 1-\varepsilon.
+\]
+\end{proof}
+
+\begin{remark}
+If $M$ is finite-dimensional, or more generally reflexive, the distance from a point
+to $M$ is attained. In that case one may choose a unit vector $u$ satisfying
+\[
+\operatorname{dist}(u,M)=1.
+\]
+For a general closed subspace this need not be possible.
+\end{remark}
+
+
+The first consequence is the fundamental obstruction to compactness in
+infinite-dimensional normed spaces.
+
+\begin{theorem}[Riesz]
+\label{thm:riesz-finite-dimensional}
+Let $E$ be a normed vector space. If the closed unit ball $B_E$ is compact, then
+$E$ is finite-dimensional.
+\end{theorem}
+
+\begin{proof}
+Suppose, to the contrary, that $E$ is infinite-dimensional. Choose a strictly
+increasing sequence of finite-dimensional subspaces
+\[
+E_1\subsetneq E_2\subsetneq\cdots.
+\]
+Since each $E_n$ is closed, \cref{lem:riesz} yields, for $n\geq2$, an element
+$u_n\in E_n$ such that
+\[
+\|u_n\|_E=1,
+\qquad
+\operatorname{dist}(u_n,E_{n-1})\geq\frac12.
+\]
+If $m<n$, then $u_m\in E_m\subset E_{n-1}$, and therefore
+\[
+\|u_n-u_m\|_E
+\geq
+\operatorname{dist}(u_n,E_{n-1})
+\geq\frac12.
+\]
+Thus $(u_n)$ has no Cauchy subsequence and hence no convergent subsequence,
+contradicting the compactness of $B_E$.
+\end{proof}
+
+
+We now turn to the central result of the section. It recovers, for operators of the
+form identity minus compact, the finite-dimensional relation between injectivity,
+surjectivity, and solvability.
+
+\begin{theorem}[Fredholm alternative]
+\label{thm:fredholm-alternative}
+Let $E$ be a Banach space and let $T\in\mathcal K(E)$. Then:
+
+\begin{enumerate}
+  \item[\textup{(a)}]
+  $N(I-T)$ is finite-dimensional;
+
+  \item[\textup{(b)}]
+  $R(I-T)$ is closed, and
+  \[
+  R(I-T)=N(I-T^*)^\perp;
+  \]
+
+  \item[\textup{(c)}]
+  \[
+  N(I-T)=\{0\}
+  \quad\Longleftrightarrow\quad
+  R(I-T)=E;
+  \]
+
+  \item[\textup{(d)}]
+  \[
+  \dim N(I-T)=\dim N(I-T^*).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) Finite-dimensionality of the kernel.}
+Set
+\[
+E_1=N(I-T).
+\]
+If $u\in B_{E_1}$, then $u=Tu$, and therefore
+\[
+B_{E_1}\subset T(B_E).
+\]
+Since $T$ is compact, $B_{E_1}$ has compact closure. But $E_1$ is closed in $E$,
+hence $B_{E_1}$ itself is compact in $E_1$. By
+\cref{thm:riesz-finite-dimensional},
+\[
+\dim N(I-T)<\infty.
+\]
+
+
+\medskip
+
+\noindent
+\textbf{(b) Closedness and orthogonality of the range.}
+Suppose
+\[
+f_n=u_n-Tu_n\longrightarrow f
+\qquad\text{in }E.
+\]
+We must prove that $f\in R(I-T)$.
+
+Since $N(I-T)$ is finite-dimensional, for every $n$ there exists
+$v_n\in N(I-T)$ such that
+\[
+\|u_n-v_n\|_E
+=
+\operatorname{dist}\bigl(u_n,N(I-T)\bigr).
+\]
+Because $(I-T)v_n=0$,
+\[
+f_n=(u_n-v_n)-T(u_n-v_n).
+\]
+We claim that the sequence $(u_n-v_n)$ is bounded.
+
+Assume otherwise. Passing to a subsequence, still denoted by $(u_n-v_n)$, suppose
+\[
+\|u_n-v_n\|_E\longrightarrow\infty,
+\]
+and set
+\[
+w_n=
+\frac{u_n-v_n}{\|u_n-v_n\|_E}.
+\]
+Then
+\[
+\|w_n\|_E=1
+\]
+and
+\[
+w_n-Tw_n
+=
+\frac{f_n}{\|u_n-v_n\|_E}
+\longrightarrow0.
+\]
+Since $T$ is compact, after extracting a further subsequence we may assume
+\[
+Tw_n\longrightarrow z
+\qquad\text{in }E.
+\]
+It follows that
+\[
+w_n\longrightarrow z,
+\qquad
+z-Tz=0,
+\]
+so
+\[
+z\in N(I-T).
+\]
+Hence
+\[
+\operatorname{dist}\bigl(w_n,N(I-T)\bigr)\longrightarrow0.
+\]
+On the other hand, by the choice of $v_n$,
+\[
+\operatorname{dist}\bigl(w_n,N(I-T)\bigr)
+=
+\frac{
+\operatorname{dist}(u_n,N(I-T))
+}{
+\|u_n-v_n\|_E
+}
+=1,
+\]
+a contradiction. Thus $(u_n-v_n)$ is bounded.
+
+By compactness, after passing to a subsequence,
+\[
+T(u_n-v_n)\longrightarrow \ell
+\]
+for some $\ell\in E$. Since
+\[
+u_n-v_n
+=
+f_n+T(u_n-v_n),
+\]
+we obtain
+\[
+u_n-v_n\longrightarrow f+\ell=:g.
+\]
+Passing to the limit gives
+\[
+g-Tg=f,
+\]
+and therefore
+\[
+f\in R(I-T).
+\]
+Thus $R(I-T)$ is closed.
+
+The closed-range orthogonality relations proved earlier now give
+\[
+R(I-T)=N(I-T^*)^\perp,
+\qquad
+R(I-T^*)=N(I-T)^\perp.
+\]
+
+
+\medskip
+
+\noindent
+\textbf{(c) Injectivity is equivalent to surjectivity.}
+
+Assume first that
+\[
+N(I-T)=\{0\}.
+\]
+Suppose, for contradiction, that
+\[
+E_1:=R(I-T)\neq E.
+\]
+By part \textup{(b)}, $E_1$ is closed. Moreover,
+\[
+T(E_1)\subset E_1,
+\]
+because $T$ commutes with $I-T$. Hence
+\[
+T|_{E_1}\in\mathcal K(E_1),
+\]
+and another application of part \textup{(b)} shows that
+\[
+E_2:=(I-T)(E_1)
+\]
+is closed in $E_1$.
+
+More generally, define
+\[
+E_n=(I-T)^n(E),
+\qquad n\geq1.
+\]
+The same argument shows inductively that every $E_n$ is closed and
+\[
+E_{n+1}\subset E_n.
+\]
+These inclusions are strict. Indeed, if
+\[
+E_{n+1}=E_n
+\]
+for some $n$, injectivity of $I-T$ implies successively
+\[
+E_n=E_{n-1}=\cdots=E_1=E,
+\]
+contrary to $E_1\neq E$.
+
+By Riesz's lemma, for each $n$ we may choose
+\[
+u_n\in E_n,
+\qquad
+\|u_n\|_E=1,
+\qquad
+\operatorname{dist}(u_n,E_{n+1})\geq\frac12.
+\]
+If $n>m$, then
+\[
+E_{n+1}\subset E_n\subset E_{m+1}\subset E_m.
+\]
+Moreover,
+\[
+(I-T)u_n\in E_{n+1}\subset E_{m+1},
+\qquad
+(I-T)u_m\in E_{m+1},
+\qquad
+u_n\in E_n\subset E_{m+1}.
+\]
+Using
+\[
+Tu_n-Tu_m
+=
+-(u_n-Tu_n)+(u_m-Tu_m)+(u_n-u_m),
+\]
+we find that
+\[
+Tu_n-Tu_m+u_m\in E_{m+1}.
+\]
+Therefore
+\[
+\|Tu_n-Tu_m\|_E
+\geq
+\operatorname{dist}(u_m,E_{m+1})
+\geq\frac12.
+\]
+This contradicts the compactness of $T$, since $(u_n)$ is bounded. Hence
+\[
+R(I-T)=E.
+\]
+
+Conversely, assume
+\[
+R(I-T)=E.
+\]
+The annihilator relation gives
+\[
+N(I-T^*)=R(I-T)^\perp=\{0\}.
+\]
+By Schauder's theorem,
+\[
+T^*\in\mathcal K(E^*).
+\]
+Applying the implication just proved to $T^*$ gives
+\[
+R(I-T^*)=E^*.
+\]
+Using the second annihilator relation,
+\[
+N(I-T)=R(I-T^*)^\perp=\{0\}.
+\]
+Thus
+\[
+N(I-T)=\{0\}
+\quad\Longleftrightarrow\quad
+R(I-T)=E.
+\]
+
+
+\medskip
+
+\noindent
+\textbf{(d) Equality of the defect dimensions.}
+
+Set
+\[
+d=\dim N(I-T),
+\qquad
+d^*=\dim N(I-T^*).
+\]
+We first prove
+\[
+d^*\leq d.
+\]
+Suppose instead that
+\[
+d<d^*.
+\]
+Since $N(I-T)$ is finite-dimensional, it admits a closed complement in $E$.
+Let
+\[
+P:E\longrightarrow N(I-T)
+\]
+be the associated continuous projection.
+
+By part \textup{(b)},
+\[
+R(I-T)=N(I-T^*)^\perp,
+\]
+so $R(I-T)$ has codimension $d^*$. Choose a finite-dimensional complement
+$F\subset E$ such that
+\[
+E=R(I-T)\oplus F,
+\qquad
+\dim F=d^*.
+\]
+Since $d<d^*$, there exists an injective, non-surjective linear map
+\[
+\Lambda:N(I-T)\longrightarrow F.
+\]
+Define
+\[
+S=T+\Lambda P.
+\]
+The operator $\Lambda P$ has finite rank, hence
+\[
+S\in\mathcal K(E).
+\]
+
+We claim that
+\[
+N(I-S)=\{0\}.
+\]
+Indeed, suppose
+\[
+u-Su=0.
+\]
+Then
+\[
+(u-Tu)-\Lambda Pu=0.
+\]
+The first term belongs to $R(I-T)$ and the second to $F$. Since
+\[
+R(I-T)\cap F=\{0\},
+\]
+both terms vanish:
+\[
+u-Tu=0,
+\qquad
+\Lambda Pu=0.
+\]
+Thus
+\[
+u\in N(I-T),
+\qquad
+Pu=u,
+\]
+and therefore
+\[
+\Lambda u=0.
+\]
+Since $\Lambda$ is injective, $u=0$.
+
+Part \textup{(c)} applied to $S$ now yields
+\[
+R(I-S)=E.
+\]
+But this is impossible. Choose
+\[
+f\in F\setminus R(\Lambda).
+\]
+If
+\[
+u-Su=f,
+\]
+then
+\[
+(u-Tu)-\Lambda Pu=f.
+\]
+By the direct sum decomposition
+\[
+E=R(I-T)\oplus F,
+\]
+we must have
+\[
+u-Tu=0
+\]
+and
+\[
+-\Lambda u=f,
+\]
+which contradicts $f\notin R(\Lambda)$. Hence
+\[
+d^*\leq d.
+\]
+
+Apply the same inequality to the compact operator $T^*$:
+\[
+\dim N(I-T^{**})
+\leq
+\dim N(I-T^*).
+\]
+Under the canonical embedding $E\hookrightarrow E^{**}$,
+\[
+N(I-T)\subset N(I-T^{**}),
+\]
+and therefore
+\[
+\dim N(I-T)
+\leq
+\dim N(I-T^{**})
+\leq
+\dim N(I-T^*)
+\leq
+\dim N(I-T).
+\]
+All inequalities are equalities, and hence
+\[
+\dim N(I-T)=\dim N(I-T^*).
+\]
+\end{proof}
+
+
+\begin{remark}[Solvability form of the Fredholm alternative]
+\label{rem:fredholm-solvability}
+The theorem may be read directly as a solvability statement for
+\[
+u-Tu=f.
+\]
+There are two possibilities.
+
+If
+\[
+N(I-T)=\{0\},
+\]
+then $I-T$ is bijective, and for every $f\in E$ there exists a unique solution.
+
+Otherwise,
+\[
+n:=\dim N(I-T)>0,
+\]
+and the homogeneous equation
+\[
+u-Tu=0
+\]
+has $n$ linearly independent solutions. Since
+\[
+R(I-T)=N(I-T^*)^\perp,
+\]
+the inhomogeneous equation is solvable precisely when
+\[
+f\in N(I-T^*)^\perp.
+\]
+Thus solvability is controlled by finitely many orthogonality conditions.
+\end{remark}
+
+
+\begin{remark}[The finite-dimensional analogy]
+For a linear map on a finite-dimensional vector space, injectivity and surjectivity
+are equivalent. This fails for general bounded operators on infinite-dimensional
+spaces. The Fredholm alternative shows that the finite-dimensional equivalence is
+restored for operators of the form
+\[
+I-T,
+\qquad
+T\in\mathcal K(E).
+\]
+This principle is one of the main mechanisms by which compactness enters linear
+boundary-value problems.
+\end{remark}
+
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Exercises}{fa.extra.8.2}
+\subsection*{Exercises}
+
+\begin{exercise}[A nonzero spectral parameter]
+\label{ex:fredholm-nonzero-parameter}
+Let $T\in\mathcal K(E)$ and let $\lambda\neq0$. Prove that
+\[
+N(T-\lambda I)
+\]
+is finite-dimensional and that
+\[
+R(T-\lambda I)
+\]
+is closed.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+T-\lambda I
+=
+-\lambda
+\left(
+I-\frac{1}{\lambda}T
+\right).
+\]
+Since $\lambda^{-1}T$ is compact, apply parts \textup{(a)} and \textup{(b)} of the
+Fredholm alternative to $I-\lambda^{-1}T$. Multiplication by the nonzero scalar
+$-\lambda$ does not change the kernel or closedness of the range.
+\end{proofidea}
+
+
+\begin{exercise}[An a priori estimate]
+\label{ex:fredholm-apriori-estimate}
+Let $T\in\mathcal K(E)$ and assume
+\[
+N(I-T)=\{0\}.
+\]
+Show that there exists a constant $C>0$ such that
+\[
+\|u\|_E
+\leq
+C\|u-Tu\|_E
+\qquad
+\text{for every }u\in E.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+By the Fredholm alternative,
+\[
+I-T:E\longrightarrow E
+\]
+is bijective. Since it is bounded and $E$ is Banach, the bounded inverse theorem
+gives
+\[
+(I-T)^{-1}\in\mathcal L(E).
+\]
+Writing
+\[
+u=(I-T)^{-1}(u-Tu)
+\]
+yields the desired estimate with
+\[
+C=\|(I-T)^{-1}\|.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[A simple sufficient condition for uniqueness]
+\label{ex:fredholm-small-norm}
+Let $T\in\mathcal K(E)$ satisfy
+\[
+\|T\|_{\mathcal L(E)}<1.
+\]
+Prove that, for every $f\in E$, the equation
+\[
+u-Tu=f
+\]
+has a unique solution. Moreover, show that
+\[
+\|u\|_E
+\leq
+\frac{1}{1-\|T\|_{\mathcal L(E)}}\|f\|_E.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If
+\[
+u-Tu=0,
+\]
+then
+\[
+\|u\|_E
+=
+\|Tu\|_E
+\leq
+\|T\|\,\|u\|_E.
+\]
+Since $\|T\|<1$, this forces $u=0$. The Fredholm alternative therefore gives
+surjectivity and uniqueness.
+
+For the estimate, start from
+\[
+u=f+Tu
+\]
+and obtain
+\[
+\|u\|_E
+\leq
+\|f\|_E+\|T\|\,\|u\|_E.
+\]
+Rearranging gives
+\[
+(1-\|T\|)\|u\|_E\leq\|f\|_E.
+\]
+\end{proofidea}
+
+% ============================================================
+% Chapter 8, Section 8.3
+% Primary: Brezis, Chapter 6, Section 6.3
+% Secondary: Bressan, Section 6.2
+% Treatment: Full, preserving Brezis's original logical order
+% ============================================================
+
+\section{The Spectrum of a Compact Operator}
+\label{sec:spectrum-compact-operator}
+
+We now describe the spectral structure of compact operators. The main point is that,
+away from the origin, compact operators recover much of the finite-dimensional
+behavior of matrices.
+
+\begin{definition}[Resolvent and spectrum]
+\label{def:resolvent-spectrum}
+Let $T\in\mathcal L(E)$. The \emph{resolvent set} of $T$ is
+\[
+\rho(T)
+=
+\left\{
+\lambda\in\mathbb R:
+T-\lambda I:E\to E
+\text{ is bijective}
+\right\}.
+\]
+The \emph{spectrum} of $T$ is
+\[
+\sigma(T)=\mathbb R\setminus\rho(T).
+\]
+
+A real number $\lambda$ is called an \emph{eigenvalue} of $T$ if
+\[
+N(T-\lambda I)\neq\{0\}.
+\]
+The corresponding space
+\[
+N(T-\lambda I)
+\]
+is the \emph{eigenspace} associated with $\lambda$. We denote the set of
+eigenvalues by
+\[
+EV(T).
+\]
+\end{definition}
+
+If $\lambda\in\rho(T)$, then the bounded inverse theorem implies
+\[
+(T-\lambda I)^{-1}\in\mathcal L(E).
+\]
+
+Clearly,
+\[
+EV(T)\subset\sigma(T),
+\]
+but equality need not hold in infinite-dimensional spaces. For example, consider
+the right shift on $\ell^2$,
+\[
+S_r(x_1,x_2,\ldots)
+=
+(0,x_1,x_2,\ldots).
+\]
+The operator $S_r$ is injective but not surjective, so
+\[
+0\in\sigma(S_r),
+\qquad
+0\notin EV(S_r).
+\]
+In fact,
+\[
+EV(S_r)=\varnothing,
+\qquad
+\sigma(S_r)=[-1,1].
+\]
+The full calculation will be left to the chapter exercises.
+
+\begin{remark}[Real and complex spectra]
+\label{rem:real-complex-spectrum}
+Throughout the present chapter the underlying vector spaces are real. Consequently,
+the spectrum of a bounded operator may even be empty. For instance, a rotation
+through $\pi/2$ on $\mathbb R^2$ has no real eigenvalues and no real spectrum.
+
+Over complex Banach spaces the situation is different: the spectrum of every
+bounded operator is nonempty. That result belongs to the complex spectral theory
+and is not needed here.
+\end{remark}
+
+
+We first record a general fact valid for every bounded operator.
+
+\begin{proposition}[Basic properties of the spectrum]
+\label{prop:spectrum-compact-bounded}
+Let $T\in\mathcal L(E)$. Then $\sigma(T)$ is a compact subset of $\mathbb R$ and
+\[
+\sigma(T)\subset[-\|T\|,\|T\|].
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\lambda\in\mathbb R$ satisfy
+\[
+|\lambda|>\|T\|.
+\]
+Given $f\in E$, the equation
+\[
+Tu-\lambda u=f
+\]
+is equivalent to
+\[
+u=\frac{1}{\lambda}(Tu-f).
+\]
+The map
+\[
+u\longmapsto \frac{1}{\lambda}(Tu-f)
+\]
+has Lipschitz constant
+\[
+\frac{\|T\|}{|\lambda|}<1.
+\]
+Hence the contraction mapping theorem yields a unique solution $u\in E$. Thus
+\[
+\lambda\in\rho(T),
+\]
+and therefore
+\[
+\sigma(T)\subset[-\|T\|,\|T\|].
+\]
+
+It remains to prove that $\rho(T)$ is open. Let $\lambda_0\in\rho(T)$. For
+$\lambda$ near $\lambda_0$, the equation
+\[
+Tu-\lambda u=f
+\]
+may be rewritten as
+\[
+Tu-\lambda_0u
+=
+f+(\lambda-\lambda_0)u,
+\]
+or equivalently
+\[
+u
+=
+(T-\lambda_0I)^{-1}
+\bigl[f+(\lambda-\lambda_0)u\bigr].
+\]
+The right-hand side defines a contraction whenever
+\[
+|\lambda-\lambda_0|
+\,
+\|(T-\lambda_0I)^{-1}\|
+<1.
+\]
+Hence every $\lambda$ sufficiently close to $\lambda_0$ lies in $\rho(T)$.
+Therefore $\rho(T)$ is open, so $\sigma(T)$ is closed. Since it is also bounded,
+$\sigma(T)$ is compact.
+\end{proof}
+
+
+We now exploit compactness. The following theorem is the central result of the
+section.
+
+\begin{theorem}[Spectrum of a compact operator]
+\label{thm:spectrum-compact}
+Let $E$ be an infinite-dimensional Banach space and let
+\[
+T\in\mathcal K(E).
+\]
+Then:
+
+\begin{enumerate}
+  \item[\textup{(a)}]
+  \[
+  0\in\sigma(T);
+  \]
+
+  \item[\textup{(b)}]
+  \[
+  \sigma(T)\setminus\{0\}
+  =
+  EV(T)\setminus\{0\};
+  \]
+
+  \item[\textup{(c)}]
+  exactly one of the following possibilities occurs:
+  \[
+  \sigma(T)=\{0\},
+  \]
+  or $\sigma(T)\setminus\{0\}$ is finite, or
+  \[
+  \sigma(T)\setminus\{0\}
+  =
+  \{\lambda_1,\lambda_2,\ldots\},
+  \qquad
+  \lambda_n\longrightarrow0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) The origin belongs to the spectrum.}
+Suppose, to the contrary, that
+\[
+0\notin\sigma(T).
+\]
+Then $T$ is bijective and
+\[
+T^{-1}\in\mathcal L(E).
+\]
+Hence
+\[
+I=T\circ T^{-1}
+\]
+is compact. It follows that the closed unit ball of $E$ is compact, which by
+Riesz's theorem forces $E$ to be finite-dimensional. This contradicts the
+hypothesis.
+
+
+\medskip
+
+\noindent
+\textbf{(b) Every nonzero spectral point is an eigenvalue.}
+Let
+\[
+\lambda\in\sigma(T),
+\qquad
+\lambda\neq0.
+\]
+Suppose that $\lambda$ is not an eigenvalue. Then
+\[
+N(T-\lambda I)=\{0\}.
+\]
+Since
+\[
+T-\lambda I
+=
+-\lambda
+\left(
+I-\frac{1}{\lambda}T
+\right)
+\]
+and $\lambda^{-1}T$ is compact, the Fredholm alternative gives
+\[
+R(T-\lambda I)=E.
+\]
+Thus $T-\lambda I$ is bijective, so
+\[
+\lambda\in\rho(T),
+\]
+contrary to $\lambda\in\sigma(T)$. Therefore
+\[
+\sigma(T)\setminus\{0\}
+=
+EV(T)\setminus\{0\}.
+\]
+
+To prove part \textup{(c)}, we first establish the crucial isolation property.
+\end{proof}
+
+
+\begin{lemma}[Nonzero spectral points are isolated]
+\label{lem:nonzero-spectrum-isolated}
+Let $T\in\mathcal K(E)$, and let $(\lambda_n)_{n\geq1}$ be a sequence of distinct
+nonzero spectral values such that
+\[
+\lambda_n\longrightarrow\lambda.
+\]
+Then
+\[
+\lambda=0.
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{thm:spectrum-compact}(b), every $\lambda_n$ is an eigenvalue. Choose
+$e_n\neq0$ such that
+\[
+Te_n=\lambda_ne_n,
+\]
+and define
+\[
+E_n=\operatorname{span}\{e_1,\ldots,e_n\}.
+\]
+
+The vectors $e_1,\ldots,e_n$ are linearly independent. Indeed, eigenvectors
+associated with distinct eigenvalues are linearly independent. Consequently,
+\[
+E_1\subsetneq E_2\subsetneq\cdots.
+\]
+
+Moreover,
+\[
+(T-\lambda_nI)E_n\subset E_{n-1}.
+\]
+Indeed, for $i<n$,
+\[
+(T-\lambda_nI)e_i
+=
+(\lambda_i-\lambda_n)e_i\in E_{n-1},
+\]
+whereas
+\[
+(T-\lambda_nI)e_n=0.
+\]
+
+By Riesz's lemma, for each $n\geq2$ we may choose
+\[
+u_n\in E_n,
+\qquad
+\|u_n\|=1,
+\qquad
+\operatorname{dist}(u_n,E_{n-1})\geq\frac12.
+\]
+If $2\leq m<n$, then
+\[
+E_m\subset E_{n-1}.
+\]
+Furthermore,
+\[
+\frac{Tu_n-\lambda_nu_n}{\lambda_n}\in E_{n-1},
+\qquad
+\frac{Tu_m-\lambda_mu_m}{\lambda_m}\in E_{m-1}\subset E_{n-1},
+\]
+and $u_m\in E_{n-1}$. Hence
+\[
+\begin{aligned}
+\left\|
+\frac{Tu_n}{\lambda_n}
+-
+\frac{Tu_m}{\lambda_m}
+\right\|
+&=
+\left\|
+\frac{Tu_n-\lambda_nu_n}{\lambda_n}
+-
+\frac{Tu_m-\lambda_mu_m}{\lambda_m}
++
+u_n-u_m
+\right\|\\
+&\geq
+\operatorname{dist}(u_n,E_{n-1})\\
+&\geq\frac12.
+\end{aligned}
+\]
+
+Suppose now that $\lambda\neq0$. Since $(u_n)$ is bounded and $T$ is compact,
+there exists a subsequence $(u_{n_k})$ such that
+\[
+Tu_{n_k}
+\]
+converges in $E$. Since
+\[
+\lambda_{n_k}\longrightarrow\lambda\neq0,
+\]
+the sequence
+\[
+\frac{Tu_{n_k}}{\lambda_{n_k}}
+\]
+also converges. This contradicts the preceding separation estimate. Therefore
+\[
+\lambda=0.
+\]
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of \cref{thm:spectrum-compact}]
+For each integer $m\geq1$, consider
+\[
+A_m
+=
+\sigma(T)\cap
+\left\{
+\lambda\in\mathbb R:
+|\lambda|\geq\frac1m
+\right\}.
+\]
+We claim that $A_m$ is finite. Otherwise, since $\sigma(T)$ is compact, $A_m$
+would contain a sequence of distinct points converging to some
+\[
+\lambda\in\sigma(T),
+\qquad
+|\lambda|\geq\frac1m.
+\]
+This contradicts \cref{lem:nonzero-spectrum-isolated}.
+
+Thus only finitely many spectral values can lie outside any neighborhood of the
+origin. Consequently, if $\sigma(T)\setminus\{0\}$ is infinite, it is countable and
+may be enumerated as
+\[
+\{\lambda_1,\lambda_2,\ldots\}
+\]
+in such a way that
+\[
+\lambda_n\longrightarrow0.
+\]
+This proves \textup{(c)}.
+\end{proof}
+
+
+A further consequence of the Fredholm alternative is worth recording. If
+\[
+\lambda\in\sigma(T)\setminus\{0\},
+\]
+then
+\[
+N(T-\lambda I)
+=
+N\left(
+I-\frac{1}{\lambda}T
+\right)
+\]
+is finite-dimensional. Thus every nonzero eigenvalue of a compact operator has
+finite geometric multiplicity.
+
+\begin{remark}[A diagonal model]
+\label{rem:diagonal-compact-spectrum}
+The spectral description above is sharp. Let $(\alpha_n)$ be any real sequence
+satisfying
+\[
+\alpha_n\longrightarrow0.
+\]
+On $\ell^2$, define
+\[
+T(u_1,u_2,\ldots)
+=
+(\alpha_1u_1,\alpha_2u_2,\ldots).
+\]
+For
+\[
+T_N(u_1,u_2,\ldots)
+=
+(\alpha_1u_1,\ldots,\alpha_Nu_N,0,0,\ldots),
+\]
+we have
+\[
+\|T-T_N\|
+=
+\sup_{n>N}|\alpha_n|
+\longrightarrow0.
+\]
+Hence $T$ is compact.
+
+Moreover,
+\[
+\sigma(T)
+=
+\{0\}\cup\{\alpha_n:n\geq1\}.
+\]
+This example also illustrates the special role of the origin. The value $0$ always
+belongs to the spectrum when $\ell^2$ is infinite-dimensional, but it need not be an
+eigenvalue. If it is an eigenvalue, the kernel $N(T)$ may be finite-dimensional or
+infinite-dimensional.
+\end{remark}
+
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Exercises}{fa.extra.8.3}
+\subsection*{Exercises}
+
+\begin{exercise}[A resolvent estimate]
+\label{ex:resolvent-estimate-outside-spectrum}
+Let $T\in\mathcal L(E)$ and let $\lambda\in\mathbb R$ satisfy
+\[
+|\lambda|>\|T\|.
+\]
+Prove that
+\[
+(T-\lambda I)^{-1}
+=
+-\frac1\lambda
+\sum_{n=0}^{\infty}
+\frac{T^n}{\lambda^n}
+\]
+with convergence in operator norm. Deduce that
+\[
+\|(T-\lambda I)^{-1}\|
+\leq
+\frac{1}{|\lambda|-\|T\|}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Factor
+\[
+T-\lambda I
+=
+-\lambda
+\left(
+I-\frac{T}{\lambda}
+\right).
+\]
+Since
+\[
+\left\|\frac{T}{\lambda}\right\|<1,
+\]
+the geometric series
+\[
+\sum_{n=0}^{\infty}
+\left(\frac{T}{\lambda}\right)^n
+\]
+converges in $\mathcal L(E)$ and is the inverse of
+$I-T/\lambda$. The norm estimate follows from summing the geometric series
+of norms.
+\end{proofidea}
+
+
+\begin{exercise}[Spectrum of a rank-one operator]
+\label{ex:spectrum-rank-one}
+Let $E$ be an infinite-dimensional Banach space, let $f\in E^*$ and $x_0\in E$,
+and define
+\[
+Tu=\langle f,u\rangle x_0.
+\]
+Determine $\sigma(T)$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The operator $T$ has rank at most one and is therefore compact. Moreover,
+\[
+Tx_0=\langle f,x_0\rangle x_0.
+\]
+Hence, if
+\[
+\mu=\langle f,x_0\rangle\neq0,
+\]
+then $\mu$ is an eigenvalue. By the compact spectral theorem, every nonzero
+spectral value must be an eigenvalue, while $0\in\sigma(T)$ because $E$ is
+infinite-dimensional. Thus
+\[
+\sigma(T)=\{0,\mu\}.
+\]
+If $\mu=0$, observe that
+\[
+T^2=0,
+\]
+and conclude that $\sigma(T)=\{0\}$.
+\end{proofidea}
+
+
+\begin{exercise}[A nilpotent operator]
+\label{ex:nilpotent-spectrum}
+Let $T\in\mathcal L(E)$ satisfy
+\[
+T^m=0
+\]
+for some integer $m\geq1$. Prove that
+\[
+\sigma(T)\subset\{0\}.
+\]
+For $\lambda\neq0$, find an explicit expression for
+\[
+(T-\lambda I)^{-1}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $\lambda\neq0$, factor
+\[
+T-\lambda I
+=
+-\lambda
+\left(
+I-\frac{T}{\lambda}
+\right).
+\]
+Since $T^m=0$, the geometric series terminates:
+\[
+\left(
+I-\frac{T}{\lambda}
+\right)^{-1}
+=
+I+\frac{T}{\lambda}
++\cdots+
+\frac{T^{m-1}}{\lambda^{m-1}}.
+\]
+Therefore every $\lambda\neq0$ belongs to the resolvent set. Hence
+\[
+\sigma(T)\subset\{0\}.
+\]
+If $E$ is infinite-dimensional and $T$ is compact, then
+\cref{thm:spectrum-compact}(a) additionally yields
+\[
+\sigma(T)=\{0\}.
+\]
+\end{proofidea}
+
+% ============================================================
+% Chapter 8, Section 8.4
+% Primary: Brezis, Chapter 6, Section 6.4
+% Secondary: Bressan, Section 6.3
+% Treatment: Strongly expanded, preserving Brezis's proof spine
+% ============================================================
+
+\section[Spectral Decomposition of Self-Adjoint Compact Operators]{Spectral Decomposition of\\Self-Adjoint Compact Operators}
+\label{sec:self-adjoint-compact-spectral}
+
+We now specialize to a Hilbert space $H$. Through the Riesz--Fréchet
+representation theorem we identify $H$ with its dual, so that the adjoint of an
+operator in $\mathcal L(H)$ may again be regarded as an operator on $H$.
+
+\begin{definition}[Self-adjoint operator]
+\label{def:self-adjoint-operator}
+An operator $T\in\mathcal L(H)$ is called \emph{self-adjoint} if
+\[
+T^*=T,
+\]
+or equivalently,
+\[
+(Tu,v)_H=(u,Tv)_H
+\qquad
+\text{for every }u,v\in H.
+\]
+\end{definition}
+
+The quadratic form
+\[
+u\longmapsto (Tu,u)_H
+\]
+contains substantial information about the spectrum of a self-adjoint operator.
+
+\begin{proposition}[Spectrum and the quadratic form]
+\label{prop:self-adjoint-spectrum-quadratic}
+Let $T\in\mathcal L(H)$ be self-adjoint, and set
+\[
+m
+=
+\inf_{\substack{u\in H\\ \|u\|_H=1}}
+(Tu,u)_H,
+\qquad
+M
+=
+\sup_{\substack{u\in H\\ \|u\|_H=1}}
+(Tu,u)_H.
+\]
+Then
+\[
+\sigma(T)\subset[m,M],
+\]
+and
+\[
+m,M\in\sigma(T).
+\]
+Moreover,
+\[
+\|T\|_{\mathcal L(H)}
+=
+\max\{|m|,|M|\}.
+\]
+\end{proposition}
+
+\begin{proof}
+We first prove that
+\[
+\sigma(T)\subset[m,M].
+\]
+Let $\lambda>M$. Then
+\[
+(Tu,u)_H\leq M\|u\|_H^2
+\qquad
+\text{for every }u\in H,
+\]
+and therefore
+\[
+\bigl((\lambda I-T)u,u\bigr)_H
+\geq
+(\lambda-M)\|u\|_H^2.
+\]
+The bilinear form
+\[
+a(u,v)
+=
+\bigl((\lambda I-T)u,v\bigr)_H
+\]
+is continuous and coercive. By the Lax--Milgram theorem, for every $f\in H$
+there exists a unique $u\in H$ such that
+\[
+a(u,v)=(f,v)_H
+\qquad
+\text{for every }v\in H.
+\]
+Thus
+\[
+(\lambda I-T)u=f,
+\]
+and $\lambda I-T$ is bijective. Hence
+\[
+\lambda\in\rho(T).
+\]
+Similarly, if $\lambda<m$, the operator $T-\lambda I$ is coercive and bijective.
+Consequently,
+\[
+\sigma(T)\subset[m,M].
+\]
+
+We next show that
+\[
+M\in\sigma(T).
+\]
+Consider the symmetric bilinear form
+\[
+a(u,v)
+=
+(Mu-Tu,v)_H.
+\]
+By the definition of $M$,
+\[
+a(v,v)\geq0
+\qquad
+\text{for every }v\in H.
+\]
+Hence the Cauchy--Schwarz inequality for nonnegative symmetric bilinear forms gives
+\[
+|a(u,v)|
+\leq
+a(u,u)^{1/2}a(v,v)^{1/2}.
+\]
+Moreover,
+\[
+a(v,v)
+=
+M\|v\|_H^2-(Tv,v)_H
+\leq
+(M-m)\|v\|_H^2.
+\]
+Therefore
+\[
+\begin{aligned}
+\|(MI-T)u\|_H
+&=
+\sup_{\|v\|_H=1}
+|a(u,v)|\\
+&\leq
+(M-m)^{1/2}
+a(u,u)^{1/2}.
+\end{aligned}
+\]
+Thus
+\[
+\|(MI-T)u\|_H
+\leq
+(M-m)^{1/2}
+\bigl(M\|u\|_H^2-(Tu,u)_H\bigr)^{1/2}.
+\]
+
+By the definition of $M$, there exists a sequence $(u_n)$ such that
+\[
+\|u_n\|_H=1,
+\qquad
+(Tu_n,u_n)_H\longrightarrow M.
+\]
+Hence
+\[
+\|(MI-T)u_n\|_H\longrightarrow0.
+\]
+If $M\in\rho(T)$, then
+\[
+u_n
+=
+(MI-T)^{-1}(MI-T)u_n
+\longrightarrow0,
+\]
+contradicting $\|u_n\|_H=1$. Therefore
+\[
+M\in\sigma(T).
+\]
+The proof that $m\in\sigma(T)$ is analogous.
+
+Finally, set
+\[
+\mu=\max\{|m|,|M|\}.
+\]
+For every $w\in H$,
+\[
+|(Tw,w)_H|
+\leq
+\mu\|w\|_H^2.
+\]
+Since $T$ is self-adjoint,
+\[
+\begin{aligned}
+4(Tu,v)_H
+&=
+\bigl(T(u+v),u+v\bigr)_H
+-
+\bigl(T(u-v),u-v\bigr)_H.
+\end{aligned}
+\]
+It follows that
+\[
+4|(Tu,v)_H|
+\leq
+\mu
+\left(
+\|u+v\|_H^2+\|u-v\|_H^2
+\right),
+\]
+and the parallelogram identity yields
+\[
+4|(Tu,v)_H|
+\leq
+2\mu
+\left(
+\|u\|_H^2+\|v\|_H^2
+\right).
+\]
+
+Replacing $v$ by $\alpha v$, with $\alpha>0$, and dividing by $\alpha$, we obtain
+\[
+4|(Tu,v)_H|
+\leq
+2\mu
+\left(
+\frac{\|u\|_H^2}{\alpha}
++
+\alpha\|v\|_H^2
+\right).
+\]
+For $u,v\neq0$, choose
+\[
+\alpha=\frac{\|u\|_H}{\|v\|_H}.
+\]
+Then
+\[
+|(Tu,v)_H|
+\leq
+\mu\|u\|_H\|v\|_H.
+\]
+Taking the supremum over $\|v\|_H=1$ gives
+\[
+\|Tu\|_H\leq\mu\|u\|_H,
+\]
+so that
+\[
+\|T\|_{\mathcal L(H)}\leq\mu.
+\]
+Conversely,
+\[
+|(Tu,u)_H|
+\leq
+\|T\|_{\mathcal L(H)}\|u\|_H^2,
+\]
+hence
+\[
+|m|\leq\|T\|_{\mathcal L(H)},
+\qquad
+|M|\leq\|T\|_{\mathcal L(H)}.
+\]
+Thus
+\[
+\|T\|_{\mathcal L(H)}
+=
+\max\{|m|,|M|\}.
+\]
+\end{proof}
+
+
+\begin{corollary}
+\label{cor:self-adjoint-zero-spectrum}
+Let $T\in\mathcal L(H)$ be self-adjoint. If
+\[
+\sigma(T)=\{0\},
+\]
+then
+\[
+T=0.
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:self-adjoint-spectrum-quadratic},
+\[
+m,M\in\sigma(T).
+\]
+Hence
+\[
+m=M=0,
+\]
+and therefore
+\[
+\|T\|_{\mathcal L(H)}
+=
+\max\{|m|,|M|\}
+=0.
+\]
+Thus $T=0$.
+\end{proof}
+
+
+We may now obtain the infinite-dimensional analogue of the diagonalization theorem
+for real symmetric matrices.
+
+\begin{theorem}[Spectral decomposition of compact self-adjoint operators]
+\label{thm:compact-self-adjoint-spectral}
+Let $H$ be a separable Hilbert space and let
+\[
+T\in\mathcal K(H)
+\]
+be self-adjoint. Then $H$ admits an orthonormal basis consisting entirely of
+eigenvectors of $T$.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+\lambda_1,\lambda_2,\ldots
+\]
+denote the distinct nonzero eigenvalues of $T$, with the understanding that the
+family may be finite. Set
+\[
+\lambda_0=0,
+\qquad
+E_0=N(T),
+\qquad
+E_n=N(T-\lambda_n I)
+\quad (n\geq1).
+\]
+For every $n\geq1$,
+\[
+0<\dim E_n<\infty,
+\]
+because every nonzero eigenvalue of a compact operator has finite-dimensional
+eigenspace.
+
+We prove that $H$ is the Hilbert sum of the eigenspaces $E_n$.
+
+\medskip
+
+\noindent
+\textbf{Step 1. The eigenspaces are mutually orthogonal.}
+
+Let
+\[
+u\in E_m,
+\qquad
+v\in E_n,
+\qquad
+m\neq n.
+\]
+Then
+\[
+Tu=\lambda_m u,
+\qquad
+Tv=\lambda_n v.
+\]
+Since $T$ is self-adjoint,
+\[
+\lambda_m(u,v)_H
+=
+(Tu,v)_H
+=
+(u,Tv)_H
+=
+\lambda_n(u,v)_H.
+\]
+As $\lambda_m\neq\lambda_n$,
+\[
+(u,v)_H=0.
+\]
+Thus the spaces $(E_n)_{n\geq0}$ are mutually orthogonal.
+
+\medskip
+
+\noindent
+\textbf{Step 2. The eigenspaces span a dense subspace of $H$.}
+
+Let
+\[
+F
+=
+\operatorname{span}
+\bigcup_{n\geq0}E_n.
+\]
+Clearly,
+\[
+T(F)\subset F.
+\]
+We claim that
+\[
+T(F^\perp)\subset F^\perp.
+\]
+Indeed, if $u\in F^\perp$ and $v\in F$, then
+\[
+(Tu,v)_H
+=
+(u,Tv)_H
+=0,
+\]
+because $Tv\in F$. Hence $Tu\in F^\perp$.
+
+Let
+\[
+T_0=T|_{F^\perp}.
+\]
+Then $T_0$ is a compact self-adjoint operator on the Hilbert space $F^\perp$.
+We claim that
+\[
+\sigma(T_0)=\{0\}.
+\]
+Suppose that some
+\[
+\lambda\neq0
+\]
+belongs to $\sigma(T_0)$. Since $T_0$ is compact,
+\[
+\lambda\in EV(T_0).
+\]
+Thus there exists
+\[
+u\in F^\perp,
+\qquad
+u\neq0,
+\]
+such that
+\[
+T_0u=\lambda u.
+\]
+Then $\lambda$ is a nonzero eigenvalue of $T$, so
+\[
+\lambda=\lambda_n
+\]
+for some $n\geq1$, and therefore
+\[
+u\in E_n\subset F.
+\]
+Hence
+\[
+u\in F\cap F^\perp=\{0\},
+\]
+a contradiction.
+
+Thus the only possible spectral value of $T_0$ is $0$. Since
+\cref{prop:self-adjoint-spectrum-quadratic} guarantees that the spectrum of a
+self-adjoint operator is nonempty,
+\[
+\sigma(T_0)=\{0\}.
+\]
+By \cref{cor:self-adjoint-zero-spectrum},
+\[
+T_0=0.
+\]
+Therefore
+\[
+F^\perp\subset N(T)=E_0\subset F.
+\]
+Consequently,
+\[
+F^\perp\subset F\cap F^\perp=\{0\},
+\]
+and hence
+\[
+F^\perp=\{0\}.
+\]
+Thus
+\[
+\overline F=H.
+\]
+
+Finally, choose an orthonormal basis in each $E_n$. For $n\geq1$ this is possible
+because $E_n$ is finite-dimensional, while $E_0$ is a closed subspace of the
+separable Hilbert space $H$ and hence itself separable. The union of these
+orthonormal bases is an orthonormal basis of $H$, and every basis vector is an
+eigenvector of $T$.
+\end{proof}
+
+
+The theorem gives a genuine diagonal form. If $(e_j)_{j\geq1}$ is an orthonormal
+basis of eigenvectors and
+\[
+Te_j=\mu_j e_j,
+\]
+then every $u\in H$ admits the expansion
+\[
+u=\sum_{j=1}^{\infty}(u,e_j)_H e_j,
+\]
+and
+\[
+Tu
+=
+\sum_{j=1}^{\infty}
+\mu_j (u,e_j)_H e_j.
+\]
+Thus a compact self-adjoint operator is diagonal with respect to a suitable
+orthonormal basis, exactly as a symmetric matrix is diagonal with respect to an
+orthonormal basis of eigenvectors.
+
+
+\begin{remark}[Finite-rank spectral truncation]
+\label{rem:spectral-finite-rank-truncation}
+Using the eigenspaces above, write
+\[
+u=\sum_{n=0}^{\infty}u_n,
+\qquad
+u_n\in E_n.
+\]
+Then
+\[
+Tu
+=
+\sum_{n=1}^{\infty}\lambda_nu_n.
+\]
+For $k\geq1$, define
+\[
+T_ku
+=
+\sum_{n=1}^{k}\lambda_nu_n.
+\]
+Each $T_k$ has finite rank. If there are infinitely many nonzero eigenvalues, then
+\[
+\lambda_n\longrightarrow0,
+\]
+and
+\[
+\|T-T_k\|_{\mathcal L(H)}
+\leq
+\sup_{n\geq k+1}|\lambda_n|
+\longrightarrow0.
+\]
+If only finitely many nonzero eigenvalues occur, then $T=T_k$ for all sufficiently
+large $k$.
+
+Thus the spectral decomposition itself produces finite-rank approximations of
+compact self-adjoint operators. In fact, as seen earlier, every compact operator
+between Hilbert spaces is an operator-norm limit of finite-rank operators; the
+self-adjoint case reveals the approximation explicitly through its eigenspaces.
+\end{remark}
+
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Exercises}{fa.extra.8.4}
+\subsection*{Exercises}
+
+\begin{exercise}[A finite-rank self-adjoint model]
+\label{ex:finite-rank-self-adjoint-model}
+Let $H$ be an infinite-dimensional Hilbert space, let
+$e_1,\ldots,e_N$ be orthonormal vectors, and let
+$\alpha_1,\ldots,\alpha_N\in\mathbb R$. Define
+\[
+Tu
+=
+\sum_{j=1}^{N}
+\alpha_j (u,e_j)_H e_j.
+\]
+Prove that $T$ is compact and self-adjoint. Determine its nonzero eigenvalues and
+describe its kernel.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The range of $T$ is contained in
+\[
+\operatorname{span}\{e_1,\ldots,e_N\},
+\]
+so $T$ has finite rank and is compact. Self-adjointness follows directly from
+\[
+(Tu,v)_H
+=
+\sum_{j=1}^{N}
+\alpha_j (u,e_j)_H(e_j,v)_H.
+\]
+Moreover,
+\[
+Te_j=\alpha_j e_j.
+\]
+Thus the nonzero eigenvalues are precisely the distinct nonzero values among the
+$\alpha_j$. The kernel consists of the orthogonal complement of the span of those
+$e_j$ for which $\alpha_j\neq0$, together with any directions $e_j$ corresponding
+to $\alpha_j=0$.
+\end{proofidea}
+
+
+\begin{exercise}[Positive compact self-adjoint operators]
+\label{ex:positive-compact-self-adjoint}
+Let $T\in\mathcal K(H)$ be self-adjoint and assume
+\[
+(Tu,u)_H\geq0
+\qquad
+\text{for every }u\in H.
+\]
+Prove that every eigenvalue of $T$ is nonnegative. If $T\neq0$, show that
+\[
+\|T\|_{\mathcal L(H)}
+\]
+is an eigenvalue of $T$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If
+\[
+Tu=\lambda u,
+\qquad
+u\neq0,
+\]
+then
+\[
+\lambda\|u\|_H^2
+=
+(Tu,u)_H
+\geq0,
+\]
+so $\lambda\geq0$.
+
+For the second assertion, positivity gives
+\[
+m\geq0.
+\]
+Hence
+\[
+\|T\|
+=
+\max\{|m|,|M|\}
+=
+M.
+\]
+By \cref{prop:self-adjoint-spectrum-quadratic},
+\[
+M\in\sigma(T).
+\]
+Since $T\neq0$, $M=\|T\|>0$, and every nonzero spectral value of a compact
+operator is an eigenvalue.
+\end{proofidea}
+
+
+\begin{exercise}[Solving an equation by spectral expansion]
+\label{ex:spectral-solution-I-minus-T}
+Let $T\in\mathcal K(H)$ be self-adjoint, and let $(e_j)_{j\geq1}$ be an
+orthonormal basis of eigenvectors:
+\[
+Te_j=\mu_j e_j.
+\]
+Assume that
+\[
+1\notin\sigma(T).
+\]
+Show that for every $f\in H$, the equation
+\[
+u-Tu=f
+\]
+has the unique solution
+\[
+u
+=
+\sum_{j=1}^{\infty}
+\frac{(f,e_j)_H}{1-\mu_j}\,e_j.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Since $\sigma(T)$ is compact and $1\notin\sigma(T)$,
+\[
+\delta
+=
+\operatorname{dist}(1,\sigma(T))
+>0.
+\]
+Hence
+\[
+|1-\mu_j|\geq\delta
+\qquad
+\text{for every }j.
+\]
+If
+\[
+f=\sum_{j=1}^{\infty}(f,e_j)_He_j,
+\]
+then
+\[
+\sum_{j=1}^{\infty}
+\left|
+\frac{(f,e_j)_H}{1-\mu_j}
+\right|^2
+\leq
+\frac{1}{\delta^2}\|f\|_H^2.
+\]
+Therefore the proposed series converges in $H$. Applying $I-T$ termwise gives
+$f$. Uniqueness follows either coefficientwise or directly from
+$1\notin\sigma(T)$.
+\end{proofidea}
+
+% ============================================================
+% Chapter 8, Comments and Chapter Exercises
+% Primary: Brezis, Chapter 6, Comments and Exercises
+% Secondary: Bressan, Chapter 6
+% Comments audited: yes
+% ============================================================
+
+\section{Comments on Chapter 8}
+\label{sec:compact-spectral-comments}
+
+The preceding sections contain the compact-operator theory needed in the main
+development. We conclude the chapter by recording several directions that enlarge
+this theory without entering the full machinery of operator theory. They will reappear
+naturally in variational problems, elliptic equations, and spectral approximation.
+
+
+% ------------------------------------------------------------
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Fredholm operators}{fa.extra.8.5}
+\subsection*{Fredholm operators}
+
+The Fredholm alternative proved in \cref{thm:fredholm-alternative} is the first
+instance of a more general theory.
+
+\begin{definition}[Fredholm operator]
+\label{def:fredholm-operator}
+Let $E$ and $F$ be Banach spaces. An operator
+\[
+A\in\mathcal L(E,F)
+\]
+is called a \emph{Fredholm operator} if
+
+\[
+\dim N(A)<\infty,
+\]
+and
+\[
+R(A)\ \text{is closed and has finite codimension in }F.
+\]
+
+Its \emph{index} is
+\[
+\operatorname{ind}A
+=
+\dim N(A)-\operatorname{codim}R(A).
+\]
+We denote the class of Fredholm operators from $E$ into $F$ by
+\[
+\operatorname{Fred}(E,F).
+\]
+\end{definition}
+
+The Fredholm alternative immediately gives an important model:
+if
+\[
+K\in\mathcal K(E),
+\]
+then
+\[
+I-K\in\operatorname{Fred}(E,E)
+\]
+and
+\[
+\operatorname{ind}(I-K)=0.
+\]
+
+The general Fredholm theory extends this picture.
+
+\begin{proposition}[Basic structure of Fredholm operators]
+\label{prop:fredholm-basic-structure}
+Let $E,F,G$ be Banach spaces.
+
+\begin{enumerate}
+  \item[\textup{(i)}]
+  The set
+  \[
+  \operatorname{Fred}(E,F)
+  \]
+  is open in $\mathcal L(E,F)$. Moreover, the index is locally constant:
+  if $A$ and $B$ are sufficiently close in operator norm and $A$ is Fredholm,
+  then
+  \[
+  \operatorname{ind}B=\operatorname{ind}A.
+  \]
+
+  \item[\textup{(ii)}]
+  If $A\in\operatorname{Fred}(E,F)$, then $A$ is invertible modulo finite-rank
+  operators: there exists $B\in\mathcal L(F,E)$ such that
+  \[
+  AB-I_F
+  \qquad\text{and}\qquad
+  BA-I_E
+  \]
+  have finite rank.
+
+  Conversely, if $A\in\mathcal L(E,F)$ and there exists
+  $B\in\mathcal L(F,E)$ such that
+  \[
+  AB-I_F\in\mathcal K(F),
+  \qquad
+  BA-I_E\in\mathcal K(E),
+  \]
+  then $A$ is Fredholm.
+
+  \item[\textup{(iii)}]
+  Fredholm operators are stable under compact perturbations:
+  if
+  \[
+  A\in\operatorname{Fred}(E,F),
+  \qquad
+  K\in\mathcal K(E,F),
+  \]
+  then
+  \[
+  A+K\in\operatorname{Fred}(E,F)
+  \]
+  and
+  \[
+  \operatorname{ind}(A+K)=\operatorname{ind}A.
+  \]
+
+  \item[\textup{(iv)}]
+  Fredholm operators are stable under composition. If
+  \[
+  A\in\operatorname{Fred}(E,F),
+  \qquad
+  B\in\operatorname{Fred}(F,G),
+  \]
+  then
+  \[
+  BA\in\operatorname{Fred}(E,G)
+  \]
+  and
+  \[
+  \operatorname{ind}(BA)
+  =
+  \operatorname{ind}A+\operatorname{ind}B.
+  \]
+\end{enumerate}
+\end{proposition}
+
+These properties explain why the Fredholm index is so useful in perturbation
+problems: finite-dimensional defects may move under perturbation, while their
+difference remains stable.
+
+In particular, many elliptic boundary-value operators become Fredholm after
+passing to the correct function spaces. Solvability is then reduced to the same
+finite-dimensional obstruction already visible in
+\cref{thm:fredholm-alternative}.
+
+
+% ------------------------------------------------------------
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Hilbert--Schmidt operators}{fa.extra.8.6}
+\subsection*{Hilbert--Schmidt operators}
+
+Compact operators on Hilbert spaces contain an important subclass that can be
+measured by a square-summability condition.
+
+\begin{definition}[Hilbert--Schmidt operator]
+\label{def:hilbert-schmidt}
+Let $H$ be a separable Hilbert space and let $(e_n)_{n\geq1}$ be an orthonormal
+basis. An operator $T\in\mathcal L(H)$ is called \emph{Hilbert--Schmidt} if
+\[
+\sum_{n=1}^{\infty}\|Te_n\|_H^2<\infty.
+\]
+In this case we set
+\[
+\|T\|_{\mathrm{HS}}
+=
+\left(
+\sum_{n=1}^{\infty}\|Te_n\|_H^2
+\right)^{1/2}.
+\]
+\end{definition}
+
+The definition does not depend on the orthonormal basis. Indeed, if
+$(f_m)_{m\geq1}$ is another orthonormal basis, Parseval's identity gives
+\[
+\begin{aligned}
+\sum_n\|Te_n\|_H^2
+&=
+\sum_{n,m}|(Te_n,f_m)_H|^2\\
+&=
+\sum_m\sum_n|(e_n,T^*f_m)_H|^2\\
+&=
+\sum_m\|T^*f_m\|_H^2.
+\end{aligned}
+\]
+Thus the quantity is intrinsic to $T$; in particular,
+\[
+\|T\|_{\mathrm{HS}}
+=
+\|T^*\|_{\mathrm{HS}}.
+\]
+
+\begin{proposition}
+\label{prop:hilbert-schmidt-compact}
+Every Hilbert--Schmidt operator is compact. Moreover,
+\[
+\|T\|_{\mathcal L(H)}
+\leq
+\|T\|_{\mathrm{HS}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $(e_n)$ be an orthonormal basis and define
+\[
+T_Nu
+=
+\sum_{n=1}^{N}(u,e_n)_H\,Te_n.
+\]
+Then $T_N$ has finite rank. For $\|u\|_H\leq1$,
+\[
+\begin{aligned}
+\|(T-T_N)u\|_H
+&\leq
+\sum_{n>N}|(u,e_n)_H|\,\|Te_n\|_H\\
+&\leq
+\left(
+\sum_{n>N}|(u,e_n)_H|^2
+\right)^{1/2}
+\left(
+\sum_{n>N}\|Te_n\|_H^2
+\right)^{1/2}\\
+&\leq
+\left(
+\sum_{n>N}\|Te_n\|_H^2
+\right)^{1/2}.
+\end{aligned}
+\]
+Hence
+\[
+\|T-T_N\|_{\mathcal L(H)}
+\longrightarrow0.
+\]
+Since every $T_N$ has finite rank, $T$ is compact.
+
+Taking $N=0$ in the same estimate gives
+\[
+\|Tu\|_H\leq\|T\|_{\mathrm{HS}}\|u\|_H.
+\]
+\end{proof}
+
+
+Integral operators provide the canonical examples.
+
+\begin{theorem}[Hilbert--Schmidt kernel theorem]
+\label{thm:hilbert-schmidt-kernel}
+Let
+\[
+H=L^2(\Omega)
+\]
+and let
+\[
+K\in L^2(\Omega\times\Omega).
+\]
+Define
+\[
+(Tu)(x)
+=
+\int_\Omega K(x,y)u(y)\,dy.
+\]
+Then $T$ is Hilbert--Schmidt and
+\[
+\|T\|_{\mathrm{HS}}
+=
+\|K\|_{L^2(\Omega\times\Omega)}.
+\]
+
+Conversely, every Hilbert--Schmidt operator on $L^2(\Omega)$ is represented in
+this way by a unique kernel
+\[
+K\in L^2(\Omega\times\Omega).
+\]
+\end{theorem}
+
+To see the first assertion, let $(e_n)$ be an orthonormal basis of
+$L^2(\Omega)$. Fubini's theorem and Parseval's identity yield
+\[
+\begin{aligned}
+\sum_n\|Te_n\|_2^2
+&=
+\int_\Omega
+\sum_n
+\left|
+\int_\Omega K(x,y)e_n(y)\,dy
+\right|^2dx\\
+&=
+\int_\Omega\int_\Omega |K(x,y)|^2\,dy\,dx.
+\end{aligned}
+\]
+For the converse, one may construct the kernel from an orthonormal basis by
+\[
+K(x,y)
+=
+\sum_{n=1}^{\infty}(Te_n)(x)e_n(y),
+\]
+where the series converges in $L^2(\Omega\times\Omega)$.
+
+Thus
+\[
+L^2\text{-kernel}
+\quad\Longrightarrow\quad
+\text{Hilbert--Schmidt}
+\quad\Longrightarrow\quad
+\text{compact}.
+\]
+This chain will become especially useful when solution operators of differential
+equations are represented by Green kernels.
+
+
+% ------------------------------------------------------------
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Multiplicity of nonzero eigenvalues}{fa.extra.8.7}
+\subsection*{Multiplicity of nonzero eigenvalues}
+
+Let $T\in\mathcal K(E)$ and
+\[
+\lambda\in\sigma(T)\setminus\{0\}.
+\]
+The sequence
+\[
+N(T-\lambda I)
+\subset
+N((T-\lambda I)^2)
+\subset
+N((T-\lambda I)^3)
+\subset\cdots
+\]
+eventually stabilizes. More precisely, there exists an integer $p\geq1$ such that
+\[
+N((T-\lambda I)^p)
+=
+N((T-\lambda I)^{p+1})
+=
+\cdots.
+\]
+
+The smallest such $p$ is called the \emph{ascent} of $T-\lambda I$.
+
+The number
+\[
+\dim N(T-\lambda I)
+\]
+is the \emph{geometric multiplicity} of $\lambda$, whereas
+\[
+\dim N((T-\lambda I)^p)
+\]
+is its \emph{algebraic multiplicity}.
+
+For a compact operator these numbers are finite when $\lambda\neq0$.
+
+The self-adjoint case is particularly simple.
+
+\begin{proposition}
+\label{prop:self-adjoint-multiplicity}
+Let $T\in\mathcal K(H)$ be self-adjoint and let $\lambda\neq0$ be an eigenvalue.
+Then
+\[
+N((T-\lambda I)^2)=N(T-\lambda I).
+\]
+Consequently the ascent is $1$, and the geometric and algebraic multiplicities
+of $\lambda$ coincide.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+A=T-\lambda I.
+\]
+Then $A=A^*$. If $A^2u=0$, then
+\[
+\|Au\|_H^2
+=
+(Au,Au)_H
+=
+(A^2u,u)_H
+=0.
+\]
+Hence $Au=0$, so
+\[
+N(A^2)=N(A).
+\]
+\end{proof}
+
+For non-self-adjoint compact operators generalized eigenvectors may genuinely be
+needed. The finite stabilization of the generalized eigenspaces is part of the
+deeper Riesz--Fredholm theory.
+
+
+% ------------------------------------------------------------
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Beyond compact operators: spectral analysis}{fa.extra.8.8}
+\subsection*{Beyond compact operators: spectral analysis}
+
+Compactness makes the nonzero spectrum discrete, which is why the spectral
+decomposition in \cref{thm:compact-self-adjoint-spectral} can be expressed by an
+orthonormal basis of eigenvectors.
+
+For a general bounded self-adjoint operator this is no longer true: the spectrum
+may contain intervals and need not consist of eigenvalues. The appropriate
+replacement is a \emph{spectral family}, or equivalently a projection-valued
+measure.
+
+Schematically, a bounded self-adjoint operator may be represented as
+\[
+T
+=
+\int_{\sigma(T)}
+\lambda\,d\mathsf E(\lambda),
+\]
+and for a continuous function
+\[
+f:\sigma(T)\to\mathbb R
+\]
+one defines
+\[
+f(T)
+=
+\int_{\sigma(T)}
+f(\lambda)\,d\mathsf E(\lambda).
+\]
+This is the continuous functional calculus.
+
+In the complex Hilbert-space setting the theory extends from self-adjoint
+operators to normal operators,
+\[
+TT^*=T^*T,
+\]
+and, with additional domain considerations, to important classes of unbounded
+operators.
+
+The compact self-adjoint theorem proved in this chapter should therefore be
+viewed as the discrete spectral model of a considerably larger theory.
+
+
+% ------------------------------------------------------------
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{The min--max principle}{fa.extra.8.9}
+\subsection*{The min--max principle}
+
+The eigenvalues of compact self-adjoint operators also admit a variational
+description.
+
+\begin{theorem}[Courant--Fischer min--max principle]
+\label{thm:minmax-compact-positive}
+Let $T\in\mathcal K(H)$ be self-adjoint and nonnegative:
+\[
+(Tu,u)_H\geq0
+\qquad
+\text{for every }u\in H.
+\]
+Let its positive eigenvalues, repeated according to multiplicity, be ordered as
+\[
+\lambda_1\geq\lambda_2\geq\cdots>0.
+\]
+Then, for every $k$ for which $\lambda_k$ exists,
+\[
+\lambda_k
+=
+\min_{\substack{V\subset H\\ \dim V=k-1}}
+\;
+\max_{\substack{u\in V^\perp\\ \|u\|_H=1}}
+(Tu,u)_H,
+\]
+and equivalently,
+\[
+\lambda_k
+=
+\max_{\substack{W\subset H\\ \dim W=k}}
+\;
+\min_{\substack{u\in W\\ \|u\|_H=1}}
+(Tu,u)_H.
+\]
+\end{theorem}
+
+The spectral theorem makes the mechanism transparent. If
+\[
+Te_j=\lambda_j e_j,
+\]
+then choosing
+\[
+V=\operatorname{span}\{e_1,\ldots,e_{k-1}\}
+\]
+gives the upper bound in the first formula. Conversely, every
+$(k-1)$-dimensional $V$ has
+\[
+V^\perp\cap
+\operatorname{span}\{e_1,\ldots,e_k\}
+\neq\{0\},
+\]
+which yields the reverse inequality.
+
+The min--max principle is one of the principal bridges from abstract spectral theory
+to variational eigenvalue problems. In elliptic PDE, the quadratic form
+$(Tu,u)$ is replaced by an energy, and the same formulas become methods for
+estimating eigenvalues.
+
+
+% ------------------------------------------------------------
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{The Krein--Rutman theorem}{fa.extra.8.10}
+\subsection*{The Krein--Rutman theorem}
+
+The spectral theorem exploits symmetry. A different mechanism appears when an
+operator preserves positivity.
+
+\begin{definition}[Cone]
+A subset $P\subset E$ is a \emph{convex cone with vertex at $0$} if
+\[
+\lambda x+\mu y\in P
+\]
+for every
+\[
+x,y\in P,
+\qquad
+\lambda,\mu\geq0.
+\]
+\end{definition}
+
+\begin{theorem}[Krein--Rutman]
+\label{thm:krein-rutman}
+Let $E$ be a Banach space and let $P\subset E$ be a closed convex cone satisfying
+\[
+\operatorname{Int}P\neq\varnothing,
+\qquad
+P\neq E.
+\]
+Let
+\[
+T\in\mathcal K(E)
+\]
+satisfy the strong positivity condition
+\[
+T(P\setminus\{0\})
+\subset
+\operatorname{Int}P.
+\]
+Then there exist
+\[
+x_0\in\operatorname{Int}P,
+\qquad
+\lambda_0>0,
+\]
+such that
+\[
+Tx_0=\lambda_0x_0.
+\]
+
+Moreover, if
+\[
+Tx=\lambda x,
+\qquad
+x\in P\setminus\{0\},
+\]
+then
+\[
+\lambda=\lambda_0
+\]
+and
+\[
+x=mx_0
+\]
+for some $m>0$.
+
+Finally,
+\[
+\lambda_0
+=
+\max\{|\lambda|:\lambda\in\sigma(T)\},
+\]
+and the geometric and algebraic multiplicities of $\lambda_0$ are both equal to
+one.
+\end{theorem}
+
+This is an infinite-dimensional analogue of the Perron--Frobenius principle.
+Its importance for PDE comes from positive compact solution operators: a strong
+maximum principle often implies strong positivity, while Krein--Rutman then
+produces a distinguished positive principal eigenfunction.
+
+
+% ============================================================
+% Chapter exercises
+% ============================================================
+
+\section{Exercises}
+\label{sec:compact-spectral-exercises}
+
+The following problems are selected to complement the short exercises distributed
+throughout the chapter. They emphasize compact embeddings, weak compactness,
+Fredholm estimates, spectral counterexamples, and finite-dimensional reduction.
+
+
+% ------------------------------------------------------------
+\begin{exercise}[A weighted compact embedding]
+\label{ex:chapter-weighted-l2}
+Let $(\lambda_n)_{n\geq1}$ be positive numbers satisfying
+\[
+\lambda_n\longrightarrow+\infty.
+\]
+Define
+\[
+V
+=
+\left\{
+u=(u_n):
+\sum_{n=1}^{\infty}\lambda_n|u_n|^2<\infty
+\right\}
+\]
+with inner product
+\[
+((u,v))_V
+=
+\sum_{n=1}^{\infty}\lambda_nu_nv_n.
+\]
+
+Prove that $V$ is a Hilbert space and that the canonical injection
+\[
+V\hookrightarrow\ell^2
+\]
+is compact.
+\end{exercise}
+
+\begin{proof}[Solution]
+Define
+\[
+J:V\longrightarrow\ell^2,
+\qquad
+Ju=(\sqrt{\lambda_n}u_n)_{n\geq1}.
+\]
+Then
+\[
+\|Ju\|_{\ell^2}^2
+=
+\sum_n\lambda_n|u_n|^2
+=
+\|u\|_V^2.
+\]
+Moreover, $J$ is onto: if $y=(y_n)\in\ell^2$, set
+\[
+u_n=\frac{y_n}{\sqrt{\lambda_n}}.
+\]
+Then $u\in V$ and $Ju=y$. Thus $V$ is isometrically isomorphic to $\ell^2$ and
+is therefore complete.
+
+Since $\lambda_n>0$ and $\lambda_n\to\infty$,
+\[
+\lambda_*:=\inf_n\lambda_n>0.
+\]
+Hence
+\[
+\|u\|_{\ell^2}^2
+=
+\sum_n|u_n|^2
+\leq
+\frac1{\lambda_*}
+\sum_n\lambda_n|u_n|^2,
+\]
+so the injection is continuous.
+
+Let $(u^{(j)})$ be bounded in $V$:
+\[
+\|u^{(j)}\|_V\leq C.
+\]
+Set
+\[
+\mu_N=\inf_{n>N}\lambda_n.
+\]
+Then $\mu_N\to\infty$, and
+\[
+\sum_{n>N}|u_n^{(j)}|^2
+\leq
+\frac1{\mu_N}
+\sum_{n>N}\lambda_n|u_n^{(j)}|^2
+\leq
+\frac{C^2}{\mu_N}.
+\]
+Thus the $\ell^2$ tails are uniformly small.
+
+For each fixed $N$, the vectors
+\[
+(u_1^{(j)},\ldots,u_N^{(j)})
+\]
+form a bounded sequence in $\mathbb R^N$. A diagonal extraction gives a subsequence
+for which every finite collection of coordinates converges. The uniform tail estimate
+then shows that this subsequence is Cauchy in $\ell^2$. Hence the injection
+$V\hookrightarrow\ell^2$ is compact.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[Compactness and weak-to-strong convergence]
+\label{ex:chapter-weak-strong-characterization}
+Let $E$ be a reflexive Banach space, $F$ a Banach space, and
+\[
+T\in\mathcal L(E,F).
+\]
+Prove that the following are equivalent:
+
+\begin{enumerate}
+  \item[\textup{(i)}]
+  $T$ is compact;
+
+  \item[\textup{(ii)}]
+  whenever
+  \[
+  u_n\rightharpoonup u
+  \qquad\text{in }E,
+  \]
+  one has
+  \[
+  Tu_n\longrightarrow Tu
+  \qquad\text{strongly in }F.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Assume first that $T$ is compact. This implication was established in
+\cref{rem:compact-weak-strong}: compact operators transform weakly convergent
+sequences into strongly convergent sequences.
+
+Conversely, assume \textup{(ii)}. Let $(u_n)$ be bounded in $E$. Since $E$ is
+reflexive, there exists a subsequence $(u_{n_k})$ and $u\in E$ such that
+\[
+u_{n_k}\rightharpoonup u.
+\]
+By \textup{(ii)},
+\[
+Tu_{n_k}\longrightarrow Tu
+\]
+strongly in $F$. Thus every bounded sequence has a subsequence whose image under
+$T$ converges strongly. This is precisely the sequential characterization of
+compactness.
+\end{solution}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[Fredholm estimates and compact perturbations]
+\label{ex:chapter-fredholm-estimates}
+Let $E,F$ be Banach spaces and let $T\in\mathcal L(E,F)$. Prove that the following
+conditions are equivalent:
+
+\begin{enumerate}
+  \item[\textup{(A)}]
+  \[
+  \dim N(T)<\infty
+  \qquad\text{and}\qquad
+  R(T)\text{ is closed}.
+  \]
+
+  \item[\textup{(B)}]
+  There exist a finite-rank projection $P\in\mathcal L(E)$ and $C>0$ such that
+  \[
+  \|u\|_E
+  \leq
+  C\bigl(\|Tu\|_F+\|Pu\|_E\bigr)
+  \qquad
+  \forall u\in E.
+  \]
+
+  \item[\textup{(C)}]
+  There exist a Banach space $G$, an operator
+  \[
+  Q\in\mathcal K(E,G),
+  \]
+  and $C>0$ such that
+  \[
+  \|u\|_E
+  \leq
+  C\bigl(\|Tu\|_F+\|Qu\|_G\bigr)
+  \qquad
+  \forall u\in E.
+  \]
+\end{enumerate}
+
+Deduce that if $T$ satisfies \textup{(A)} and
+\[
+S\in\mathcal K(E,F),
+\]
+then $T+S$ also satisfies \textup{(A)}.
+\end{exercise}
+
+\begin{solution}
+Assume \textup{(A)}. Since $N(T)$ is finite-dimensional, it admits a closed
+complement:
+\[
+E=N(T)\oplus E_0.
+\]
+Let
+\[
+P:E\to N(T)
+\]
+be the corresponding continuous projection. The restriction
+\[
+T_0=T|_{E_0}:E_0\to R(T)
+\]
+is bijective. Since $R(T)$ is Banach, the bounded inverse theorem yields
+\[
+\|v\|_E\leq C_0\|Tv\|_F
+\qquad
+(v\in E_0).
+\]
+For $u\in E$,
+\[
+u-Pu\in E_0,
+\]
+so
+\[
+\begin{aligned}
+\|u\|_E
+&\leq
+\|u-Pu\|_E+\|Pu\|_E\\
+&\leq
+C_0\|T(u-Pu)\|_F+\|Pu\|_E\\
+&=
+C_0\|Tu\|_F+\|Pu\|_E.
+\end{aligned}
+\]
+Thus \textup{(B)} holds.
+
+Since a finite-rank operator is compact, \textup{(B)} immediately implies
+\textup{(C)}, with $G=E$ and $Q=P$.
+
+It remains to prove that \textup{(C)} implies \textup{(A)}.
+
+First consider a sequence $(u_n)$ in the unit ball of $N(T)$. Since $Q$ is
+compact, after passing to a subsequence,
+\[
+Qu_n
+\]
+converges in $G$. Applying the estimate to $u_n-u_m$ gives
+\[
+\|u_n-u_m\|_E
+\leq
+C\|Q(u_n-u_m)\|_G.
+\]
+Thus $(u_n)$ has a convergent subsequence. Hence the unit ball of $N(T)$ is
+compact, and Riesz's theorem gives
+\[
+\dim N(T)<\infty.
+\]
+
+Choose a closed complement
+\[
+E=N(T)\oplus E_0.
+\]
+To prove that $R(T)$ is closed, let
+\[
+Tu_n\longrightarrow f.
+\]
+Replacing $u_n$ by its $E_0$ component, we may assume
+\[
+u_n\in E_0.
+\]
+
+We first claim that $(u_n)$ is bounded. Otherwise, after passing to a subsequence,
+\[
+\|u_n\|_E\longrightarrow\infty.
+\]
+Set
+\[
+v_n=\frac{u_n}{\|u_n\|_E}.
+\]
+Then
+\[
+\|v_n\|_E=1,
+\qquad
+Tv_n\longrightarrow0.
+\]
+By compactness, a subsequence of $(Qv_n)$ converges. Applying \textup{(C)} to
+differences shows that the corresponding subsequence of $(v_n)$ is Cauchy.
+Let
+\[
+v_n\longrightarrow v.
+\]
+Then
+\[
+v\in E_0,
+\qquad
+\|v\|_E=1,
+\qquad
+Tv=0,
+\]
+contradicting
+\[
+E_0\cap N(T)=\{0\}.
+\]
+
+Thus $(u_n)$ is bounded. Compactness of $Q$ provides a subsequence such that
+$Qu_n$ converges. Since $Tu_n$ is already Cauchy, condition \textup{(C)} applied
+to differences shows that this subsequence of $(u_n)$ is Cauchy. Hence
+\[
+u_n\longrightarrow u
+\]
+along a subsequence, and therefore
+\[
+Tu=f.
+\]
+Thus $R(T)$ is closed.
+
+Finally, assume $T$ satisfies \textup{(A)} and $S\in\mathcal K(E,F)$. By
+\textup{(C)}, there exist $Q\in\mathcal K(E,G)$ and $C>0$ such that
+\[
+\|u\|_E
+\leq
+C\bigl(\|Tu\|_F+\|Qu\|_G\bigr).
+\]
+Since
+\[
+Tu=(T+S)u-Su,
+\]
+we obtain
+\[
+\|u\|_E
+\leq
+C\bigl(
+\|(T+S)u\|_F+\|Su\|_F+\|Qu\|_G
+\bigr).
+\]
+Equip $F\times G$ with the norm
+\[
+\|(f,g)\|=\|f\|_F+\|g\|_G,
+\]
+and define
+\[
+\widetilde Q u=(Su,Qu).
+\]
+Then $\widetilde Q$ is compact, so condition \textup{(C)} holds for $T+S$.
+Hence $T+S$ satisfies \textup{(A)}.
+\end{solution}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[Compactness with a weaker norm]
+\label{ex:chapter-compact-weaker-norm}
+Let $E$ be reflexive, let $F$ be a Banach space, and let
+\[
+T\in\mathcal K(E,F).
+\]
+Suppose that $|\cdot|$ is another norm on $E$ satisfying
+\[
+|u|\leq C\|u\|_E
+\qquad
+\forall u\in E.
+\]
+Prove that for every $\varepsilon>0$ there exists $C_\varepsilon\geq0$ such that
+\[
+\|Tu\|_F
+\leq
+\varepsilon\|u\|_E+C_\varepsilon|u|
+\qquad
+\forall u\in E.
+\]
+
+Show that reflexivity cannot in general be omitted.
+\end{exercise}
+
+\begin{solution}
+Suppose the conclusion is false. Then for some $\varepsilon_0>0$ and every
+integer $n$ there exists $u_n\neq0$ such that
+\[
+\|Tu_n\|_F
+>
+\varepsilon_0\|u_n\|_E+n|u_n|.
+\]
+Set
+\[
+v_n=\frac{u_n}{\|u_n\|_E}.
+\]
+Then
+\[
+\|v_n\|_E=1,
+\qquad
+\|Tv_n\|_F>\varepsilon_0,
+\]
+and
+\[
+n|v_n|
+<
+\|Tv_n\|_F
+\leq
+\|T\|.
+\]
+Hence
+\[
+|v_n|\longrightarrow0.
+\]
+
+Since $E$ is reflexive, after extracting a subsequence,
+\[
+v_n\rightharpoonup v
+\qquad\text{in }E.
+\]
+The norm $|\cdot|$ is convex and continuous with respect to $\|\cdot\|_E$,
+hence weakly lower semicontinuous. Therefore
+\[
+|v|
+\leq
+\liminf_{n\to\infty}|v_n|
+=0,
+\]
+so $v=0$.
+
+Compactness of $T$ then gives
+\[
+Tv_n\longrightarrow0
+\qquad\text{strongly in }F,
+\]
+contradicting
+\[
+\|Tv_n\|_F>\varepsilon_0.
+\]
+
+For the failure without reflexivity, take
+\[
+E=C([0,1]),
+\qquad
+\|u\|_E=\|u\|_\infty,
+\qquad
+|u|=\|u\|_{L^1(0,1)},
+\]
+and let
+\[
+F=\mathbb R,
+\qquad
+Tu=u(0).
+\]
+The operator $T$ has rank one and is therefore compact.
+
+Define
+\[
+u_n(t)=\max\{1-nt,0\}.
+\]
+Then
+\[
+\|u_n\|_\infty=1,
+\qquad
+Tu_n=1,
+\qquad
+\|u_n\|_{L^1}=\frac1{2n}.
+\]
+If the desired estimate held for $\varepsilon=1/2$, then
+\[
+1
+\leq
+\frac12+\frac{C_{1/2}}{2n},
+\]
+which is impossible for sufficiently large $n$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[Spectral properties of the shifts]
+\label{ex:chapter-shifts}
+On
+\[
+H=\ell^2
+\]
+define the right and left shifts by
+\[
+S_r(x_1,x_2,\ldots)
+=
+(0,x_1,x_2,\ldots)
+\]
+and
+\[
+S_\ell(x_1,x_2,\ldots)
+=
+(x_2,x_3,\ldots).
+\]
+
+\begin{enumerate}
+  \item Determine $\|S_r\|$ and $\|S_\ell\|$ and decide whether either operator
+  is compact.
+
+  \item Determine $EV(S_r)$.
+
+  \item Determine $\sigma(S_r)$.
+
+  \item Determine $EV(S_\ell)$ and its eigenspaces.
+
+  \item Determine $\sigma(S_\ell)$.
+
+  \item Compute $S_r^*$ and $S_\ell^*$.
+
+  \item For $|\lambda|<1$, determine
+  \[
+  R(S_r-\lambda I),
+  \qquad
+  R(S_\ell-\lambda I),
+  \]
+  and show that both ranges are closed.
+
+  \item Show that
+  \[
+  R(S_r\pm I),
+  \qquad
+  R(S_\ell\pm I)
+  \]
+  are dense but not closed.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Since
+\[
+\|S_rx\|_2=\|x\|_2,
+\]
+we have
+\[
+\|S_r\|=1.
+\]
+Also
+\[
+\|S_\ell x\|_2\leq\|x\|_2,
+\]
+and equality holds for vectors with first component zero, so
+\[
+\|S_\ell\|=1.
+\]
+Neither operator is compact: the sequence $(e_n)$ is bounded and
+\[
+S_re_n=e_{n+1},
+\]
+while
+\[
+S_\ell e_{n+1}=e_n;
+\]
+neither image sequence possesses a convergent subsequence.
+
+Suppose
+\[
+S_rx=\lambda x.
+\]
+If $\lambda\neq0$, the first coordinate gives $x_1=0$, and recursion gives
+$x_n=0$ for every $n$. If $\lambda=0$, the injectivity of $S_r$ again gives
+$x=0$. Hence
+\[
+EV(S_r)=\varnothing.
+\]
+
+A direct computation gives
+\[
+S_r^*=S_\ell,
+\qquad
+S_\ell^*=S_r.
+\]
+
+For $|\lambda|<1$, the vector
+\[
+v_\lambda
+=
+(1,\lambda,\lambda^2,\ldots)
+\]
+belongs to $\ell^2$ and satisfies
+\[
+S_\ell v_\lambda=\lambda v_\lambda.
+\]
+Therefore
+\[
+N(S_\ell-\lambda I)\neq\{0\}.
+\]
+Since
+\[
+(S_r-\lambda I)^*=S_\ell-\lambda I,
+\]
+the range of $S_r-\lambda I$ cannot be dense, hence it cannot be all of $H$.
+Thus
+\[
+(-1,1)\subset\sigma(S_r).
+\]
+Since $\|S_r\|=1$,
+\[
+\sigma(S_r)\subset[-1,1].
+\]
+The spectrum is closed, hence
+\[
+\sigma(S_r)=[-1,1].
+\]
+
+Now solve
+\[
+S_\ell x=\lambda x.
+\]
+The recursion gives
+\[
+x_n=\lambda^{n-1}x_1.
+\]
+A nonzero such sequence lies in $\ell^2$ precisely when
+\[
+|\lambda|<1.
+\]
+Consequently
+\[
+EV(S_\ell)=(-1,1)
+\]
+and
+\[
+N(S_\ell-\lambda I)
+=
+\operatorname{span}\{v_\lambda\}.
+\]
+Therefore
+\[
+(-1,1)\subset\sigma(S_\ell).
+\]
+Using $\|S_\ell\|=1$ and closedness of the spectrum,
+\[
+\sigma(S_\ell)=[-1,1].
+\]
+
+Let now $|\lambda|<1$. The reverse triangle inequality gives
+\[
+\|(S_r-\lambda I)x\|
+\geq
+\|S_rx\|-|\lambda|\|x\|
+=
+(1-|\lambda|)\|x\|.
+\]
+Thus $S_r-\lambda I$ is bounded below and has closed range. By the closed-range
+orthogonality relation,
+\[
+R(S_r-\lambda I)
+=
+N(S_\ell-\lambda I)^\perp
+=
+v_\lambda^\perp.
+\]
+
+Since $R(S_r-\lambda I)$ is closed, the closed-range theorem implies that
+$R(S_\ell-\lambda I)$ is also closed. Moreover,
+\[
+R(S_\ell-\lambda I)
+=
+N(S_r-\lambda I)^\perp
+=
+H,
+\]
+because $S_r$ has no eigenvalues.
+
+Finally, for $\lambda=\pm1$,
+\[
+N(S_\ell-\lambda I)=N(S_r-\lambda I)=\{0\}.
+\]
+Hence
+\[
+R(S_r-\lambda I)^\perp
+=
+R(S_\ell-\lambda I)^\perp
+=
+\{0\},
+\]
+so both ranges are dense.
+
+If either range were closed, it would equal $H$. Since both operators are injective
+at $\lambda=\pm1$, this would make the corresponding operator bijective, contradicting
+\[
+\pm1\in\sigma(S_r)=\sigma(S_\ell).
+\]
+Thus the four endpoint ranges are dense but not closed.
+\end{solution}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[Positivity and the spectrum of a self-adjoint operator]
+\label{ex:chapter-self-adjoint-positive}
+Let $T\in\mathcal L(H)$ be self-adjoint.
+
+\begin{enumerate}
+  \item Prove that the following are equivalent:
+  \[
+  (Tu,u)_H\geq0
+  \quad\forall u\in H,
+  \]
+  and
+  \[
+  \sigma(T)\subset[0,\infty).
+  \]
+
+  \item Prove that the following conditions are equivalent:
+  \[
+  \|T\|\leq1
+  \quad\text{and}\quad
+  (Tu,u)_H\geq0,
+  \]
+  \[
+  0\leq(Tu,u)_H\leq\|u\|_H^2,
+  \]
+  \[
+  \sigma(T)\subset[0,1],
+  \]
+  and
+  \[
+  (Tu,u)_H\geq\|Tu\|_H^2
+  \qquad
+  \forall u\in H.
+  \]
+
+  \item Prove that
+  \[
+  (Tu,u)_H\leq\|Tu\|_H^2
+  \qquad
+  \forall u\in H
+  \]
+  if and only if
+  \[
+  (0,1)\subset\rho(T).
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+m=\inf_{\|u\|=1}(Tu,u),
+\qquad
+M=\sup_{\|u\|=1}(Tu,u).
+\]
+By \cref{prop:self-adjoint-spectrum-quadratic},
+\[
+m,M\in\sigma(T),
+\qquad
+\sigma(T)\subset[m,M].
+\]
+
+The condition
+\[
+(Tu,u)\geq0
+\]
+is equivalent to $m\geq0$, which is equivalent to
+\[
+\sigma(T)\subset[0,\infty).
+\]
+This proves the first part.
+
+The equivalence
+\[
+\|T\|\leq1,\quad T\geq0
+\quad\Longleftrightarrow\quad
+0\leq(Tu,u)\leq\|u\|^2
+\]
+follows immediately from
+\[
+|(Tu,u)|\leq\|T\|\|u\|^2
+\]
+and the norm formula in
+\cref{prop:self-adjoint-spectrum-quadratic}.
+
+Likewise,
+\[
+0\leq(Tu,u)\leq\|u\|^2
+\]
+is equivalent to
+\[
+0\leq m\leq M\leq1,
+\]
+and hence to
+\[
+\sigma(T)\subset[0,1].
+\]
+
+Suppose now that $T\geq0$. The bilinear form
+\[
+a(u,v)=(Tu,v)
+\]
+is nonnegative and satisfies the Cauchy--Schwarz inequality. Thus
+\[
+|(Tu,v)|^2
+\leq
+(Tu,u)(Tv,v).
+\]
+Taking the supremum over $\|v\|=1$ gives
+\[
+\|Tu\|^2
+\leq
+\|T\|(Tu,u).
+\]
+Consequently, if $\|T\|\leq1$,
+\[
+\|Tu\|^2\leq(Tu,u).
+\]
+
+Conversely, suppose
+\[
+(Tu,u)\geq\|Tu\|^2.
+\]
+Then $T\geq0$, and
+\[
+\|Tu\|^2
+\leq
+(Tu,u)
+\leq
+\|Tu\|\|u\|.
+\]
+Hence
+\[
+\|Tu\|\leq\|u\|,
+\]
+so
+\[
+\|T\|\leq1.
+\]
+This completes part 2.
+
+For part 3, set
+\[
+U=2T-I.
+\]
+A direct calculation gives
+\[
+\|Uu\|^2-\|u\|^2
+=
+4\bigl(\|Tu\|^2-(Tu,u)\bigr).
+\]
+Therefore
+\[
+(Tu,u)\leq\|Tu\|^2
+\]
+is equivalent to
+\[
+\|Uu\|\geq\|u\|
+\qquad
+\forall u\in H.
+\]
+
+Assume this inequality. Then $U$ is injective and has closed range. Since $U$ is
+self-adjoint,
+\[
+R(U)^\perp=N(U)=\{0\}.
+\]
+Thus $R(U)$ is dense and closed, hence
+\[
+R(U)=H.
+\]
+Therefore $U$ is bijective and
+\[
+\|U^{-1}\|\leq1.
+\]
+For $|\mu|<1$,
+\[
+U-\mu I
+=
+U(I-\mu U^{-1})
+\]
+is bijective by the Neumann series. Hence
+\[
+(-1,1)\subset\rho(U).
+\]
+Since
+\[
+U-(2\lambda-1)I
+=
+2(T-\lambda I),
+\]
+we obtain
+\[
+(0,1)\subset\rho(T).
+\]
+
+Conversely, assume
+\[
+(0,1)\subset\rho(T).
+\]
+Then
+\[
+(-1,1)\subset\rho(U),
+\]
+so in particular $U$ is invertible.
+
+For $\nu\neq0$,
+\[
+U^{-1}-\nu I
+=
+-\nu U^{-1}
+\left(
+U-\frac1\nu I
+\right).
+\]
+Hence
+\[
+\sigma(U^{-1})
+=
+\left\{
+\frac1\mu:\mu\in\sigma(U)
+\right\}.
+\]
+Because $\sigma(U)$ avoids $(-1,1)$,
+\[
+\sigma(U^{-1})\subset[-1,1].
+\]
+The operator $U^{-1}$ is self-adjoint, so
+\cref{prop:self-adjoint-spectrum-quadratic} yields
+\[
+\|U^{-1}\|\leq1.
+\]
+Therefore
+\[
+\|u\|
+=
+\|U^{-1}Uu\|
+\leq
+\|Uu\|,
+\]
+which is equivalent to
+\[
+(Tu,u)\leq\|Tu\|^2.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[Inverse modulo finite-dimensional defects]
+\label{ex:chapter-inverse-modulo-finite-rank}
+Let $E$ be a Banach space and let
+\[
+K\in\mathcal K(E).
+\]
+Prove that there exist
+\[
+M,\widetilde M\in\mathcal L(E)
+\]
+and finite-rank projections
+\[
+P,\widetilde P\in\mathcal L(E)
+\]
+such that
+\[
+M(I+K)=I-P
+\]
+and
+\[
+(I+K)\widetilde M=I-\widetilde P.
+\]
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+A=I+K.
+\]
+Since $-K$ is compact, the Fredholm alternative applies to $A$.
+
+The kernel $N(A)$ is finite-dimensional. Choose a closed complement
+\[
+E=N(A)\oplus X
+\]
+and let
+\[
+P:E\to N(A)
+\]
+be the corresponding projection. Then $P$ has finite rank.
+
+The restriction
+\[
+A|_X:X\to R(A)
+\]
+is bijective. Since $R(A)$ is closed, the bounded inverse theorem gives
+\[
+B=(A|_X)^{-1}\in\mathcal L(R(A),X).
+\]
+
+The Fredholm alternative also implies that $R(A)$ has finite codimension.
+Choose a finite-dimensional complement $Y$:
+\[
+E=R(A)\oplus Y.
+\]
+Let
+\[
+\widetilde P:E\to Y
+\]
+be the associated projection and put
+\[
+Q=I-\widetilde P.
+\]
+Then
+\[
+Q:E\to R(A)
+\]
+is the projection onto $R(A)$.
+
+Define
+\[
+M=BQ.
+\]
+For
+\[
+u=x+n,
+\qquad
+x\in X,\quad n\in N(A),
+\]
+we have
+\[
+Au=Ax\in R(A),
+\]
+and hence
+\[
+MAu
+=
+B(Ax)
+=
+x
+=
+u-Pu.
+\]
+Therefore
+\[
+MA=I-P.
+\]
+
+Similarly, define
+\[
+\widetilde M=BQ.
+\]
+For every $f\in E$,
+\[
+A\widetilde Mf
+=
+ABQf
+=
+Qf
+=
+f-\widetilde Pf.
+\]
+Thus
+\[
+A\widetilde M
+=
+I-\widetilde P.
+\]
+Both defect projections have finite rank.
+\end{solution}
+
+
+% ------------------------------------------------------------
+\begin{exercise}[From Brouwer to Schauder]
+\label{ex:chapter-brouwer-schauder}
+Assume Brouwer's fixed-point theorem:
+
+\medskip
+\noindent
+If $Q$ is a nonempty compact convex subset of a finite-dimensional normed space
+and $f:Q\to Q$ is continuous, then $f$ has a fixed point.
+\medskip
+
+Let $E$ be a Banach space, let $C\subset E$ be nonempty, closed, and convex, and
+let
+\[
+F:C\to C
+\]
+be continuous. Assume that
+\[
+F(C)\subset K
+\]
+for some compact set $K\subset C$.
+
+Prove that $F$ has a fixed point.
+\end{exercise}
+
+\begin{solution}
+Fix $\varepsilon>0$. Since $K$ is compact, choose
+\[
+y_1,\ldots,y_N\in K
+\]
+such that
+\[
+K
+\subset
+\bigcup_{i=1}^{N}
+B\left(y_i,\frac{\varepsilon}{2}\right).
+\]
+For $x\in C$, define
+\[
+q_i(x)
+=
+\max\{
+\varepsilon-\|F(x)-y_i\|,
+0
+\},
+\]
+and
+\[
+q(x)=\sum_{i=1}^{N}q_i(x).
+\]
+Each $q_i$ is continuous. Since $F(x)\in K$, for some $i$,
+\[
+\|F(x)-y_i\|<\frac{\varepsilon}{2},
+\]
+and therefore
+\[
+q_i(x)>\frac{\varepsilon}{2}.
+\]
+Thus
+\[
+q(x)\geq\frac{\varepsilon}{2}.
+\]
+
+Define
+\[
+F_\varepsilon(x)
+=
+\frac{
+\sum_{i=1}^{N}q_i(x)y_i
+}{
+q(x)
+}.
+\]
+This map is continuous. Since the coefficients are nonnegative and sum to $1$,
+and since $C$ is convex,
+\[
+F_\varepsilon(C)\subset C.
+\]
+More precisely,
+\[
+F_\varepsilon(C)
+\subset
+Q
+:=
+\operatorname{conv}\{y_1,\ldots,y_N\}.
+\]
+
+Whenever $q_i(x)>0$,
+\[
+\|F(x)-y_i\|<\varepsilon.
+\]
+Hence
+\[
+\begin{aligned}
+\|F_\varepsilon(x)-F(x)\|
+&\leq
+\frac{
+\sum_iq_i(x)\|y_i-F(x)\|
+}{
+q(x)
+}\\
+&\leq
+\varepsilon.
+\end{aligned}
+\]
+
+The set $Q$ is contained in the finite-dimensional space
+\[
+\operatorname{span}\{y_1,\ldots,y_N\}.
+\]
+It is compact and convex. Since
+\[
+F_\varepsilon(Q)\subset Q,
+\]
+Brouwer's theorem gives
+\[
+x_\varepsilon\in Q
+\]
+such that
+\[
+F_\varepsilon(x_\varepsilon)=x_\varepsilon.
+\]
+Therefore
+\[
+\|x_\varepsilon-F(x_\varepsilon)\|
+\leq
+\varepsilon.
+\]
+
+Choose
+\[
+\varepsilon_n\downarrow0
+\]
+and write
+\[
+x_n=x_{\varepsilon_n}.
+\]
+Since
+\[
+F(x_n)\in K
+\]
+and
+\[
+\|x_n-F(x_n)\|
+\leq
+\varepsilon_n,
+\]
+we have
+\[
+\operatorname{dist}(x_n,K)\longrightarrow0.
+\]
+For each $n$, choose $z_n\in K$ such that
+\[
+\|x_n-z_n\|
+\leq
+2\varepsilon_n.
+\]
+Compactness of $K$ yields a subsequence such that
+\[
+z_{n_k}\longrightarrow x
+\qquad
+\text{for some }x\in K.
+\]
+Then
+\[
+x_{n_k}\longrightarrow x.
+\]
+By continuity of $F$,
+\[
+F(x_{n_k})\longrightarrow F(x),
+\]
+while
+\[
+\|F(x_{n_k})-x_{n_k}\|
+\longrightarrow0.
+\]
+Hence
+\[
+F(x)=x.
+\]
+Thus $F$ has a fixed point in $K\subset C$.
+\end{solution}

@@ -1,0 +1,4164 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch11.jpg},
+  student = {Mari},
+  quote = {Topology reveals which global hypotheses complex analysis truly needs.},
+  mission = {Develop homotopy, homology, multiply connected Cauchy theory, and topological characterizations of planar simple connectivity.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter{Topology}
+\label{ch:topology}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The truth shall make you free.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Mari},
+  school = {Trinity},
+  role = {Topology Navigator},
+  focus = {homotopy, fundamental groups, homology, winding numbers, multiply connected Cauchy theory, and planar simple connectivity},
+  advice = {Track what the contour actually surrounds: homotopy records path deformation, while winding numbers retain precisely the topological information needed by Cauchy's theorem.},
+  duty = {Identify the weakest topological conditions under which global integral formulas and simple-connectivity results remain valid.},
+  image = {assets/character/Mari.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {HOMOTOPY, HOMOLOGY, AND GLOBAL CAUCHY THEORY},
+  objective = {Introduce the topology needed to extend classical complex analysis from simply connected regions to general planar domains.},
+  prerequisites = {winding numbers, Cauchy's theorem and integral formula, primitives, conformal equivalence, the Riemann mapping theorem, and elementary analytic continuation},
+  route = {
+    \BACheckpoint{01}{Introduce homotopy classes, the fundamental group, and multiply connected planar domains.}
+    \BACheckpoint{02}{Develop homology through winding numbers and prove the Cauchy theorem and integral formula under homological hypotheses.}
+    \BACheckpoint{03}{Relate topological and holomorphic simple connectivity and recover the topological form of the Riemann mapping theorem.}
+    \BACheckpoint{04}{Characterize planar simple connectivity through the complement and relate finite connectivity, free groups, and first homology.}
+  },
+  output = {A topological formulation of global one-variable complex analysis in which homotopy, homology, and the geometry of the complement determine the valid forms of Cauchy's theory.}
+}
+
+% ============================================================
+% Chapter 11, Section 1
+% Multiply Connected Domains
+% Greene--Krantz, Chapter 11, Section 11.1
+% ============================================================
+
+
+\section{Multiply Connected Domains}
+\label{sec:multiply-connected-domains}
+
+\BALocalMission[SECTION MISSION]{
+Introduce the topological information carried by closed curves in a planar
+domain.  Starting from homotopy with fixed base point, construct the
+fundamental group, record its naturality under continuous maps, and use the
+disc and the annulus to distinguish simply connected from multiply connected
+domains.
+}
+
+Throughout this chapter, a \emph{domain} means a connected open subset
+\(U\subset\mathbb C\).  The analytic theory developed earlier repeatedly
+required some form of simple connectivity.  We now isolate the underlying
+topological content.
+
+Fix a point \(P\in U\), and let
+\[
+  \mathcal C(U,P)
+  =
+  \left\{
+    \gamma:[0,1]\to U:
+    \gamma(0)=\gamma(1)=P
+  \right\}.
+\]
+Thus \(\mathcal C(U,P)\) is the collection of continuous closed curves based at
+\(P\).
+
+\subsection{Homotopy Classes and the Fundamental Group}
+
+The notion of homotopy already appeared in the study of analytic continuation.
+Here the endpoints are kept fixed throughout the deformation.
+
+\begin{definition}[Homotopy of Based Closed Curves]
+\label{def:based-loop-homotopy}
+Let
+\[
+  \gamma_0,\gamma_1\in\mathcal C(U,P).
+\]
+We say that \(\gamma_0\) and \(\gamma_1\) are \emph{homotopic at \(P\) in
+\(U\)}, and write
+\[
+  \gamma_0\simeq_P\gamma_1,
+\]
+if there exists a continuous map
+\[
+  H:[0,1]\times[0,1]\to U
+\]
+such that
+\[
+  H(0,t)=\gamma_0(t),
+  \qquad
+  H(1,t)=\gamma_1(t),
+\]
+for every \(t\in[0,1]\), and
+\[
+  H(s,0)=H(s,1)=P
+\]
+for every \(s\in[0,1]\).
+\end{definition}
+
+The relation \(\simeq_P\) is an equivalence relation.  Reflexivity is obtained
+from the constant deformation
+\[
+  H(s,t)=\gamma(t),
+\]
+symmetry by reversing the homotopy parameter,
+\[
+  \widetilde H(s,t)=H(1-s,t),
+\]
+and transitivity by concatenating two homotopies in the \(s\)-variable.
+
+We denote the equivalence class of a based loop \(\gamma\) by
+\[
+  [\gamma].
+\]
+
+The essential additional structure is obtained by following one loop by
+another.  For \(\gamma,\mu\in\mathcal C(U,P)\), define their concatenation
+\(\gamma*\mu\) by
+\[
+  (\gamma*\mu)(t)
+  =
+  \begin{cases}
+    \gamma(2t),
+      & 0\le t\le \dfrac12,\\[6pt]
+    \mu(2t-1),
+      & \dfrac12\le t\le1.
+  \end{cases}
+\]
+The precise speed at which the two pieces are traversed is irrelevant to the
+resulting homotopy class.
+
+If \(\gamma_0\simeq_P\gamma_1\) through \(H\) and
+\(\mu_0\simeq_P\mu_1\) through \(K\), then
+\[
+  L(s,t)
+  =
+  \begin{cases}
+    H(s,2t),
+      &0\le t\le\dfrac12,\\[6pt]
+    K(s,2t-1),
+      &\dfrac12\le t\le1
+  \end{cases}
+\]
+is a homotopy between
+\[
+  \gamma_0*\mu_0
+  \qquad\text{and}\qquad
+  \gamma_1*\mu_1.
+\]
+Hence concatenation is well defined on homotopy classes.
+
+Let
+\[
+  e_P(t)=P,
+  \qquad 0\le t\le1,
+\]
+be the constant loop, and define the reverse of a loop by
+\[
+  \gamma^{-1}(t)=\gamma(1-t).
+\]
+
+\begin{theorem}[The Fundamental Group]
+\label{thm:fundamental-group}
+The homotopy classes of closed curves based at \(P\), equipped with
+\[
+  [\gamma][\mu]
+  :=
+  [\gamma*\mu],
+\]
+form a group.  This group is denoted by
+\[
+  \boxed{
+  \pi_1(U,P)
+  }
+\]
+and is called the \emph{fundamental group} of \(U\) based at \(P\).
+\end{theorem}
+
+\begin{proof}
+We have already checked that multiplication is well defined.
+
+For associativity, regard the two curves
+\[
+  (\gamma*\mu)*\eta,
+  \qquad
+  \gamma*(\mu*\eta)
+\]
+as different parametrizations of the same ordered traversal of
+\(\gamma,\mu,\eta\).  More precisely, let
+\[
+  \omega:[0,3]\to U
+\]
+be given by
+\[
+  \omega(u)
+  =
+  \begin{cases}
+    \gamma(u), &0\le u\le1,\\
+    \mu(u-1), &1\le u\le2,\\
+    \eta(u-2), &2\le u\le3.
+  \end{cases}
+\]
+There are continuous nondecreasing maps
+\[
+  \alpha,\beta:[0,1]\to[0,3]
+\]
+with
+\[
+  \alpha(0)=\beta(0)=0,
+  \qquad
+  \alpha(1)=\beta(1)=3,
+\]
+such that
+\[
+  (\gamma*\mu)*\eta=\omega\circ\alpha,
+  \qquad
+  \gamma*(\mu*\eta)=\omega\circ\beta.
+\]
+The interpolation
+\[
+  H(s,t)
+  =
+  \omega\bigl((1-s)\alpha(t)+s\beta(t)\bigr)
+\]
+is a homotopy with fixed base point.  Thus multiplication is associative on
+homotopy classes.
+
+The class \([e_P]\) is an identity.  Indeed, inserting or deleting a constant
+portion of a curve changes only its parametrization, hence not its homotopy
+class.
+
+Finally,
+\[
+  \gamma*\gamma^{-1}
+  \simeq_P e_P.
+\]
+An explicit homotopy is
+\[
+  H(s,t)
+  =
+  \begin{cases}
+    \gamma(2st),
+      &0\le t\le\dfrac12,\\[6pt]
+    \gamma\bigl(2s(1-t)\bigr),
+      &\dfrac12\le t\le1.
+  \end{cases}
+\]
+At \(s=0\) this is the constant loop, while at \(s=1\) it is
+\(\gamma*\gamma^{-1}\).  The same argument gives
+\[
+  \gamma^{-1}*\gamma\simeq_P e_P.
+\]
+Hence
+\[
+  [\gamma]^{-1}=[\gamma^{-1}],
+\]
+and all group axioms are satisfied.
+\end{proof}
+
+The base point is needed to define multiplication unambiguously, but for a
+domain it does not affect the group up to isomorphism.  We first record the
+elementary planar fact that makes this possible.
+
+\begin{lemma}[Domains Are Path Connected]
+\label{lem:domain-path-connected}
+Every connected open subset \(U\subset\mathbb C\) is path connected.
+\end{lemma}
+
+\begin{proof}
+Fix \(P\in U\), and let
+\[
+  A
+  =
+  \left\{
+    Q\in U:
+    \text{there exists a continuous path in \(U\) from \(P\) to \(Q\)}
+  \right\}.
+\]
+Certainly \(P\in A\).
+
+If \(Q\in A\), choose \(r>0\) such that
+\[
+  D(Q,r)\subset U.
+\]
+Every point of \(D(Q,r)\) can be joined to \(Q\) by a line segment, so
+\[
+  D(Q,r)\subset A.
+\]
+Thus \(A\) is open in \(U\).
+
+If \(Q\in U\setminus A\), choose \(r>0\) with \(D(Q,r)\subset U\).  Were some
+point of \(D(Q,r)\) in \(A\), the line segment joining that point to \(Q\)
+would imply \(Q\in A\), a contradiction.  Hence
+\[
+  D(Q,r)\subset U\setminus A,
+\]
+so \(U\setminus A\) is open in \(U\).
+
+Thus \(A\) is nonempty, open, and closed in the connected set \(U\).  Therefore
+\(A=U\).
+\end{proof}
+
+\begin{proposition}[Independence of the Base Point]
+\label{prop:fundamental-group-basepoint}
+Let \(P,Q\in U\).  Then
+\[
+  \pi_1(U,P)
+  \cong
+  \pi_1(U,Q).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a continuous path
+\[
+  r:[0,1]\to U,
+  \qquad
+  r(0)=P,
+  \qquad
+  r(1)=Q.
+\]
+For a loop \(\gamma\) based at \(P\), the concatenation
+\[
+  r^{-1}*\gamma*r
+\]
+is a loop based at \(Q\).  Define
+\[
+  T_r:\pi_1(U,P)\to\pi_1(U,Q)
+\]
+by
+\[
+  T_r([\gamma])
+  =
+  [r^{-1}*\gamma*r].
+\]
+A homotopy of \(\gamma\) induces a homotopy of the corresponding conjugated
+loops, so \(T_r\) is well defined.  Associativity on homotopy classes gives
+\[
+  T_r([\gamma][\mu])
+  =
+  T_r([\gamma])T_r([\mu]).
+\]
+
+The path \(r^{-1}\) defines a homomorphism in the opposite direction.  Using
+\[
+  r*r^{-1}\simeq_P e_P,
+  \qquad
+  r^{-1}*r\simeq_Q e_Q,
+\]
+we obtain
+\[
+  T_{r^{-1}}\circ T_r
+  =
+  \operatorname{id}_{\pi_1(U,P)}
+\]
+and
+\[
+  T_r\circ T_{r^{-1}}
+  =
+  \operatorname{id}_{\pi_1(U,Q)}.
+\]
+Hence \(T_r\) is an isomorphism.
+\end{proof}
+
+We shall therefore often suppress the base point and simply write
+\[
+  \pi_1(U),
+\]
+understanding that the group is determined only up to canonical-looking, but
+path-dependent, isomorphism.
+
+\subsection{Continuous Maps and Topological Invariance}
+
+The fundamental group behaves naturally under continuous maps.
+
+\begin{proposition}[The Induced Homomorphism]
+\label{prop:induced-fundamental-group-map}
+Let
+\[
+  \Psi:U\to V
+\]
+be continuous, and suppose
+\[
+  \Psi(P)=Q.
+\]
+Then
+\[
+  \Psi_*:\pi_1(U,P)\to\pi_1(V,Q),
+  \qquad
+  \Psi_*([\gamma])
+  =
+  [\Psi\circ\gamma],
+\]
+is a well-defined group homomorphism.
+
+If
+\[
+  \Phi:V\to W
+\]
+is another continuous map, then
+\[
+  \boxed{
+  (\Phi\circ\Psi)_*
+  =
+  \Phi_*\circ\Psi_*.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+If \(H\) is a homotopy from \(\gamma_0\) to \(\gamma_1\) with fixed base
+point \(P\), then
+\[
+  (s,t)\longmapsto \Psi(H(s,t))
+\]
+is a homotopy from \(\Psi\circ\gamma_0\) to
+\(\Psi\circ\gamma_1\) with fixed base point \(Q\).  Hence \(\Psi_*\) is well
+defined.
+
+Moreover,
+\[
+  \Psi\circ(\gamma*\mu)
+  =
+  (\Psi\circ\gamma)*(\Psi\circ\mu),
+\]
+so
+\[
+  \Psi_*([\gamma][\mu])
+  =
+  \Psi_*([\gamma])\Psi_*([\mu]).
+\]
+The composition identity follows directly from
+\[
+  (\Phi\circ\Psi)\circ\gamma
+  =
+  \Phi\circ(\Psi\circ\gamma).
+\]
+\end{proof}
+
+\begin{corollary}[Homeomorphism Invariance of the Fundamental Group]
+\label{cor:fundamental-group-homeomorphism-invariant}
+If
+\[
+  \Psi:U\to V
+\]
+is a homeomorphism, then
+\[
+  \Psi_*:\pi_1(U)\to\pi_1(V)
+\]
+is a group isomorphism.
+\end{corollary}
+
+\begin{proof}
+The inverse homeomorphism \(\Psi^{-1}\) induces
+\[
+  (\Psi^{-1})_*.
+\]
+By \cref{prop:induced-fundamental-group-map},
+\[
+  (\Psi^{-1})_*\circ\Psi_*
+  =
+  (\Psi^{-1}\circ\Psi)_*
+  =
+  \operatorname{id},
+\]
+and similarly
+\[
+  \Psi_*\circ(\Psi^{-1})_*
+  =
+  \operatorname{id}.
+\]
+\end{proof}
+
+We may now make the topological meaning of simple connectivity precise.
+
+\begin{definition}[Topological Simple Connectivity]
+\label{def:topological-simple-connectivity}
+A domain \(U\subset\mathbb C\) is \emph{topologically simply connected} if
+\[
+  \pi_1(U)
+\]
+consists only of the identity element.  Equivalently, every closed curve in
+\(U\) is homotopic, with fixed base point, to a constant curve.
+
+If \(\pi_1(U)\) contains more than one element, then \(U\) is called
+\emph{multiply connected}.
+\end{definition}
+
+At this stage ``topologically simply connected'' is deliberately distinguished
+from the holomorphic notion introduced earlier.  Their equivalence for planar
+domains will be proved in \cref{sec:holomorphic-topological-simple-connectivity}.
+
+A first consequence of
+\cref{cor:fundamental-group-homeomorphism-invariant} is immediate:
+a simply connected domain cannot be homeomorphic to a multiply connected one.
+
+\subsection{The Disc and the Annulus}
+
+The unit disc supplies the basic contractible example.
+
+\begin{example}[The Unit Disc]
+\label{ex:unit-disc-fundamental-group}
+Let
+\[
+  \mathbb D
+  =
+  \{z\in\mathbb C:|z|<1\}.
+\]
+Take the base point \(P=0\).  For any closed curve
+\[
+  \gamma:[0,1]\to\mathbb D
+\]
+based at \(0\), define
+\[
+  H(s,t)
+  =
+  (1-s)\gamma(t).
+\]
+Since
+\[
+  |H(s,t)|
+  \le
+  |\gamma(t)|
+  <
+  1,
+\]
+the image of \(H\) remains in \(\mathbb D\).  Moreover,
+\[
+  H(0,t)=\gamma(t),
+  \qquad
+  H(1,t)=0.
+\]
+Thus every loop contracts to the constant loop, and
+\[
+  \boxed{
+  \pi_1(\mathbb D)=\{e\}.
+  }
+\]
+\end{example}
+
+The same linear contraction shows more generally that every star-shaped
+domain is simply connected.
+
+The annulus exhibits the opposite behavior.  Let
+\[
+  A
+  =
+  \{z\in\mathbb C:1<|z|<3\},
+\]
+with base point \(Q=2\), and define
+\[
+  \gamma_j(t)
+  =
+  2e^{2\pi ijt},
+  \qquad
+  j\in\mathbb Z.
+\]
+Then \(\gamma_0\) is constant, \(\gamma_1\) travels once counterclockwise
+around the hole, and \(\gamma_{-1}\) travels once clockwise.
+
+After the homotopy version of Cauchy's theorem has been established in
+\cref{cor:cauchy-theorem-null-homotopic}, we shall have a simple analytic
+obstruction to
+\[
+  \gamma_j\simeq_Q\gamma_k
+  \qquad
+  (j\neq k).
+\]
+Indeed, if
+\[
+  \gamma_j*\gamma_k^{-1}
+\]
+were null-homotopic, then
+\[
+  \int_{\gamma_j*\gamma_k^{-1}}\frac{dz}{z}
+  =
+  0.
+\]
+But direct computation gives
+\[
+  \int_{\gamma_j*\gamma_k^{-1}}
+  \frac{dz}{z}
+  =
+  2\pi i(j-k).
+\]
+Hence the classes
+\[
+  [\gamma_j],
+  \qquad j\in\mathbb Z,
+\]
+are pairwise distinct.
+
+The chapter exercises complete the remaining classification argument: every
+based loop in \(A\) is homotopic to exactly one \(\gamma_j\).  Consequently
+\[
+  \boxed{
+  \pi_1(A)
+  \cong
+  (\mathbb Z,+).
+  }
+\]
+
+\begin{remark}[Complex Integrals as Topological Detectors]
+\label{rem:integral-detects-topology}
+The annulus already displays the main philosophy of the chapter.  A loop is a
+topological object, but the period
+\[
+  \frac{1}{2\pi i}\int_\gamma\frac{dz}{z}
+\]
+detects how many times it winds around the missing point.  The next section
+systematizes this interaction: winding number will replace the stronger
+requirement that a curve actually contract to a point.
+\end{remark}
+
+
+% ============================================================
+% Chapter 11, Section 2
+% The Cauchy Integral Formula for Multiply Connected Domains
+% Greene--Krantz, Chapter 11, Section 11.2
+% ============================================================
+
+\section[The Cauchy Integral Formula for Multiply Connected Domains]{The Cauchy Integral Formula\\for Multiply Connected Domains}
+\label{sec:cauchy-multiply-connected}
+
+\BALocalMission[SECTION MISSION]{
+Replace simple connectivity by the weaker topological condition actually
+required by Cauchy's theorem.  Extend contour integration to continuous
+curves, formulate homological triviality through winding numbers, prove the
+general Cauchy integral theorem by a square-mesh argument, and derive the
+corresponding Cauchy integral formula.
+}
+
+Earlier forms of Cauchy's theorem were usually applied to discs, squares, or
+simply connected domains.  On a multiply connected domain the obstruction is
+not holomorphicity of the integrand itself: a hole may contain points at which
+the integrand is not even defined.  The relevant question is therefore whether
+the curve winds around the missing part of the domain.
+
+There is one preliminary technical point.  Homotopies consist of continuous
+curves, and the intermediate curves need not be piecewise \(C^1\).  We
+therefore extend the contour integral to continuous curves before using winding
+numbers in this setting.
+
+\subsection{Integration Along Continuous Curves}
+
+We first record the compactness device that makes the construction possible.
+
+\begin{lemma}[Lebesgue Covering Lemma]
+\label{lem:lebesgue-covering}
+Let \(K\) be a compact subset of a Euclidean space and let
+\(\{U_\alpha\}_{\alpha\in A}\) be an open cover of \(K\).  Then there exists
+\(\varepsilon>0\) such that for every \(x\in K\) there is an index
+\(\alpha\) for which
+\[
+  B(x,\varepsilon)\subset U_\alpha.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose no such \(\varepsilon\) exists.  For every \(n\ge1\) choose
+\(x_n\in K\) such that
+\[
+  B\left(x_n,\frac1n\right)
+\]
+is contained in no member of the cover.
+
+Compactness gives a subsequence \(x_{n_j}\to x\in K\).  Choose
+\(U_{\alpha_0}\) containing \(x\).  Since \(U_{\alpha_0}\) is open, there is
+\(r>0\) such that
+\[
+  B(x,r)\subset U_{\alpha_0}.
+\]
+For sufficiently large \(j\),
+\[
+  |x_{n_j}-x|<\frac r2,
+  \qquad
+  \frac1{n_j}<\frac r2.
+\]
+Hence
+\[
+  B\left(x_{n_j},\frac1{n_j}\right)
+  \subset
+  B(x,r)
+  \subset
+  U_{\alpha_0},
+\]
+contradicting the construction of \(x_{n_j}\).
+\end{proof}
+
+Let
+\[
+  \gamma:[a,b]\to U
+\]
+be continuous and let \(f\in\mathcal O(U)\).  Since
+\(\gamma([a,b])\) is compact, it can be covered by open discs compactly
+contained in \(U\).  By \cref{lem:lebesgue-covering} and uniform continuity
+of \(\gamma\), there is a partition
+\[
+  a=t_0<t_1<\cdots<t_N=b
+\]
+such that for each \(j\),
+\[
+  \gamma([t_j,t_{j+1}])
+  \subset
+  D_j
+  \Subset U
+\]
+for some open disc \(D_j\).
+
+Since every disc is simply connected, there exists
+\[
+  F_j\in\mathcal O(D_j)
+\]
+such that
+\[
+  F_j'=f
+  \qquad\text{on }D_j.
+\]
+
+\begin{definition}[Integral Along a Continuous Curve]
+\label{def:continuous-curve-integral}
+With the notation above, define
+\[
+  \boxed{
+  \int_\gamma f(z)\,dz
+  :=
+  \sum_{j=0}^{N-1}
+  \left[
+    F_j(\gamma(t_{j+1}))
+    -
+    F_j(\gamma(t_j))
+  \right].
+  }
+\]
+\end{definition}
+
+The definition must be independent of all auxiliary choices.
+
+\begin{proposition}[Well-Definedness of the Continuous-Curve Integral]
+\label{prop:continuous-curve-integral-well-defined}
+The integral in \cref{def:continuous-curve-integral} is independent of
+
+\begin{enumerate}
+  \item the chosen local primitives;
+  \item the chosen discs;
+  \item the chosen admissible subdivision.
+\end{enumerate}
+
+If \(\gamma\) is piecewise \(C^1\), then this definition agrees with the
+usual contour integral
+\[
+  \int_a^b
+  f(\gamma(t))\gamma'(t)\,dt.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(F_j\) and \(\widetilde F_j\) are two primitives of \(f\) on the same
+disc \(D_j\), then
+\[
+  F_j-\widetilde F_j
+\]
+is constant.  Hence the endpoint difference is unchanged.
+
+Now consider two admissible subdivisions.  Pass to their common refinement.
+It therefore suffices to show that refining one interval does not change the
+sum.  If
+\[
+  t_j<u<t_{j+1},
+\]
+then
+\begin{align*}
+  F_j(\gamma(t_{j+1}))
+  -
+  F_j(\gamma(t_j))
+  &=
+  \bigl[
+    F_j(\gamma(t_{j+1}))
+    -
+    F_j(\gamma(u))
+  \bigr]
+  \\
+  &\quad+
+  \bigl[
+    F_j(\gamma(u))
+    -
+    F_j(\gamma(t_j))
+  \bigr].
+\end{align*}
+Thus refinement using the same primitive leaves the value unchanged.
+
+If different discs and primitives are used after refinement, each refined
+subarc lies in the intersection of two relevant discs.  The intersection of
+two discs is convex whenever nonempty, hence connected, and the two
+primitives differ there by a constant.  The preceding argument therefore
+shows that the resulting endpoint differences agree.
+
+Finally, suppose that \(\gamma\) is piecewise \(C^1\).  On an interval on
+which \(\gamma\) is \(C^1\),
+\[
+  \frac{d}{dt}
+  F_j(\gamma(t))
+  =
+  f(\gamma(t))\gamma'(t).
+\]
+Hence
+\[
+  F_j(\gamma(t_{j+1}))
+  -
+  F_j(\gamma(t_j))
+  =
+  \int_{t_j}^{t_{j+1}}
+  f(\gamma(t))\gamma'(t)\,dt.
+\]
+Summing over the subdivision recovers the ordinary contour integral.
+\end{proof}
+
+From now on, the word \emph{curve} will include continuity as part of its
+meaning, and contour integrals of holomorphic functions along continuous
+curves will be understood in the sense of
+\cref{def:continuous-curve-integral} whenever piecewise smoothness is not
+available.
+
+\subsection{Winding Number and Homological Triviality}
+
+Let \(\gamma\) be a continuous closed curve and let
+\[
+  a\notin\gamma([0,1]).
+\]
+Since
+\[
+  z\longmapsto\frac1{z-a}
+\]
+is holomorphic on a neighborhood of the trace of \(\gamma\), the preceding
+construction permits us to define
+\[
+  \operatorname{Ind}_\gamma(a)
+  :=
+  \frac1{2\pi i}
+  \int_\gamma
+  \frac{dz}{z-a}.
+\]
+
+The familiar integer-valued nature of the index survives for continuous
+curves.
+
+\begin{proposition}[Index of a Continuous Closed Curve]
+\label{prop:continuous-curve-index}
+If \(\gamma\) is a continuous closed curve, then
+\[
+  \operatorname{Ind}_\gamma(a)\in\mathbb Z
+\]
+for every
+\[
+  a\in\mathbb C\setminus\gamma([0,1]).
+\]
+Moreover,
+\[
+  a\longmapsto\operatorname{Ind}_\gamma(a)
+\]
+is locally constant on
+\[
+  \mathbb C\setminus\gamma([0,1]).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose an admissible subdivision
+\[
+  0=t_0<t_1<\cdots<t_N=1
+\]
+such that
+\[
+  \gamma([t_j,t_{j+1}])
+  \subset D_j
+  \subset
+  \mathbb C\setminus\{a\}.
+\]
+On \(D_j\) choose a branch \(L_j\) of
+\[
+  \log(z-a).
+\]
+Then
+\[
+  L_j'(z)
+  =
+  \frac1{z-a},
+\]
+so
+\[
+  \int_\gamma\frac{dz}{z-a}
+  =
+  \sum_{j=0}^{N-1}
+  \left[
+    L_j(\gamma(t_{j+1}))
+    -
+    L_j(\gamma(t_j))
+  \right].
+\]
+At every subdivision point, two logarithms of the same nonzero number differ
+by an integral multiple of \(2\pi i\).  Since
+\[
+  \gamma(0)=\gamma(1),
+\]
+the endpoint terms telescope modulo \(2\pi i\mathbb Z\).  Hence
+\[
+  \int_\gamma\frac{dz}{z-a}
+  \in
+  2\pi i\mathbb Z,
+\]
+which proves
+\[
+  \operatorname{Ind}_\gamma(a)\in\mathbb Z.
+\]
+
+Fix \(a_0\notin\gamma([0,1])\).  For \(a\) sufficiently close to \(a_0\),
+the same finite localization of the curve may be used to define the integral,
+and the corresponding endpoint expressions depend continuously on \(a\).
+Thus
+\[
+  a\mapsto\operatorname{Ind}_\gamma(a)
+\]
+is continuous near \(a_0\).  Since it is integer-valued, it is locally
+constant.
+\end{proof}
+
+The condition relevant to the global Cauchy theorem can now be stated without
+requiring the entire curve to contract to a point.
+
+\begin{definition}[Homologous to Zero]
+\label{def:homologous-to-zero}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  \gamma:[0,1]\to U
+\]
+be a continuous closed curve.  We say that \(\gamma\) is
+\emph{homologous to zero in \(U\)} if
+\[
+  \boxed{
+  \operatorname{Ind}_\gamma(a)=0
+  \qquad
+  \text{for every }a\in\mathbb C\setminus U.
+  }
+\]
+\end{definition}
+
+For a simple closed curve, the geometric interpretation is immediate: the
+condition says that no missing point of the domain is enclosed with nonzero
+winding number.  Thus homology records exactly the obstruction produced by
+holes in the domain.
+
+\begin{definition}[Homologically Trivial Domain]
+\label{def:homologically-trivial-domain}
+A domain \(U\subset\mathbb C\) is \emph{homologically trivial} if every
+closed curve in \(U\) is homologous to zero in \(U\).
+\end{definition}
+
+Null-homotopy is stronger than the condition just introduced.
+
+\begin{lemma}[Null-Homotopy Implies Homological Triviality]
+\label{lem:null-homotopy-implies-homology}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  \gamma:[0,1]\to U
+\]
+be a closed curve based at \(P\in U\).  If \(\gamma\) is homotopic at \(P\)
+to the constant curve, then \(\gamma\) is homologous to zero.
+
+In particular, every topologically simply connected domain is homologically
+trivial.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  H:[0,1]\times[0,1]\to U
+\]
+be a homotopy from \(\gamma\) to the constant curve at \(P\), and write
+\[
+  H_s(t)=H(s,t).
+\]
+Fix
+\[
+  c\in\mathbb C\setminus U
+\]
+and define
+\[
+  I(s)
+  =
+  \operatorname{Ind}_{H_s}(c)
+  =
+  \frac1{2\pi i}
+  \int_{H_s}
+  \frac{d\zeta}{\zeta-c}.
+\]
+
+The compact set
+\[
+  H([0,1]^2)
+\]
+is disjoint from \(c\).  Using a finite localization by discs on which
+\(1/(\zeta-c)\) has primitives, the endpoint formula for continuous-curve
+integration shows that \(I(s)\) depends continuously on \(s\).  By
+\cref{prop:continuous-curve-index},
+\[
+  I(s)\in\mathbb Z.
+\]
+Hence \(I\) is constant on \([0,1]\).
+
+Choose \(r>0\) such that
+\[
+  \overline{D(P,r)}
+  \subset U.
+\]
+Since
+\[
+  H(1,t)=P
+\]
+uniformly in \(t\), for \(s\) sufficiently close to \(1\),
+\[
+  H_s([0,1])
+  \subset D(P,r).
+\]
+The function
+\[
+  \frac1{z-c}
+\]
+has a holomorphic primitive on this disc, because \(c\notin U\).  Hence
+\[
+  I(s)=0
+\]
+for such \(s\).  Since \(I\) is constant,
+\[
+  I(0)=0.
+\]
+Thus
+\[
+  \operatorname{Ind}_\gamma(c)=0.
+\]
+As \(c\in\mathbb C\setminus U\) was arbitrary, \(\gamma\) is homologous to
+zero.
+\end{proof}
+
+\begin{remark}[Homotopy Versus Homology]
+\label{rem:homotopy-versus-homology}
+For an individual curve,
+\[
+  \gamma\simeq0
+  \quad\Longrightarrow\quad
+  \gamma\text{ is homologous to }0,
+\]
+but the converse is false in general.  Thus homology is the weaker condition.
+
+A stronger domain-level statement will emerge in
+\cref{sec:simple-connectivity-complement}: for planar domains,
+\[
+  \text{every closed curve is homologous to zero}
+\]
+is equivalent to simple connectivity.  The distinction between the two
+notions only becomes visible when individual loops are compared.
+\end{remark}
+
+\subsection{The Cauchy Integral Theorem Under a Homological Hypothesis}
+
+We now reach the principal result of the section.  The hypothesis no longer
+requires \(U\) itself to be simply connected.
+
+\begin{theorem}[Cauchy Integral Theorem for Multiply Connected Domains]
+\label{thm:cauchy-theorem-homologous-zero}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  f\in\mathcal O(U).
+\]
+If \(\gamma\) is a closed curve in \(U\) that is homologous to zero, then
+\[
+  \boxed{
+  \int_\gamma f(z)\,dz=0.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+We first assume that \(U\) is bounded.
+
+\medskip
+\noindent
+\textbf{Step 1: Construct a polygonal region around the curve.}
+
+Set
+\[
+  K=\gamma([0,1]).
+\]
+Since \(K\Subset U\),
+\[
+  \rho
+  =
+  \operatorname{dist}
+  \bigl(
+    K,\mathbb C\setminus U
+  \bigr)
+  >
+  0.
+\]
+Choose
+\[
+  0<\delta<\frac{\rho}{2}.
+\]
+
+Cover the plane by a square mesh of side length \(\delta\), with sides parallel
+to the coordinate axes and pairwise disjoint interiors.  Let
+\[
+  Q_1,\ldots,Q_N
+\]
+be all closed mesh squares that lie entirely in \(U\), and define
+\[
+  U_\delta
+  =
+  \operatorname{int}
+  \left(
+    \bigcup_{j=1}^{N}Q_j
+  \right).
+\]
+Because \(U\) is bounded, only finitely many such squares occur.
+
+Every square meeting \(K\) lies entirely in \(U\): any point of such a square
+has distance at most \(\sqrt2\,\delta<\rho\) from \(K\).  Therefore
+\[
+  K\subset U_\delta.
+\]
+
+Let
+\[
+  C_\delta=\partial U_\delta.
+\]
+Give every \(Q_j\) counterclockwise orientation.  Whenever two selected
+squares share an edge, that edge occurs once in each direction and cancels.
+The uncancelled edges form the oriented polygonal boundary \(C_\delta\).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.72]
+    % square mesh
+    \draw[step=0.45cm,BAThemeLine!35,very thin]
+      (-4.5,-3.0) grid (4.5,3.0);
+
+    % ambient domain U
+    \draw[BAThemePrimary,very thick]
+      plot[smooth cycle,tension=0.75] coordinates {
+        (-3.8,-0.2)
+        (-3.1,2.0)
+        (-1.0,2.55)
+        (1.3,2.35)
+        (3.7,1.1)
+        (3.45,-1.4)
+        (1.4,-2.45)
+        (-1.3,-2.35)
+        (-3.6,-1.4)
+      };
+
+    % polygonal artificial boundary
+    \draw[BAThemeSecondary,thick]
+      (-3.15,-1.35)
+      --(-3.15,1.35)
+      --(-2.25,1.35)
+      --(-2.25,1.80)
+      --(-0.45,1.80)
+      --(-0.45,2.25)
+      --(1.35,2.25)
+      --(1.35,1.80)
+      --(2.70,1.80)
+      --(2.70,0.90)
+      --(3.15,0.90)
+      --(3.15,-0.90)
+      --(2.25,-0.90)
+      --(2.25,-1.80)
+      --(0.45,-1.80)
+      --(0.45,-2.25)
+      --(-1.35,-2.25)
+      --(-1.35,-1.80)
+      --(-2.70,-1.80)
+      --(-2.70,-1.35)
+      --cycle;
+
+    % curve gamma
+    \draw[BAThemeDark,very thick]
+      plot[smooth cycle,tension=0.75] coordinates {
+        (-2.1,0.3)
+        (-1.4,1.0)
+        (-0.4,0.55)
+        (0.25,1.25)
+        (1.35,0.9)
+        (2.0,0.1)
+        (1.25,-0.75)
+        (0.25,-0.45)
+        (-0.55,-1.05)
+        (-1.75,-0.65)
+      };
+
+    \node[BAThemePrimary] at (3.7,2.15) {$U$};
+    \node[BAThemeSecondary] at (2.55,-1.45) {$C_\delta$};
+    \node[BAThemeDark] at (-0.35,0.15) {$\gamma$};
+    \node[BAThemeSecondary] at (1.15,1.45) {$U_\delta$};
+  \end{tikzpicture}
+  \caption{The square-mesh region \(U_\delta\) surrounding the trace of
+  \(\gamma\).  Interior mesh edges cancel, leaving the oriented polygonal
+  boundary \(C_\delta\).}
+  \label{fig:square-mesh-cauchy}
+\end{figure}
+
+\medskip
+\noindent
+\textbf{Step 2: The winding number vanishes on \(C_\delta\).}
+
+Let
+\[
+  c\in U\setminus U_\delta.
+\]
+Choose a mesh square \(Q\) containing \(c\) that is not among the selected
+squares.  Since \(Q\not\subset U\), there exists
+\[
+  x\in Q\cap(\mathbb C\setminus U).
+\]
+The segment joining \(c\) to \(x\) lies in \(Q\) and does not meet
+\(U_\delta\), hence does not meet \(\gamma\).
+
+Because the index is constant on connected subsets of the complement of the
+curve,
+\[
+  \operatorname{Ind}_\gamma(c)
+  =
+  \operatorname{Ind}_\gamma(x).
+\]
+The curve is homologous to zero, while
+\[
+  x\in\mathbb C\setminus U,
+\]
+so
+\[
+  \operatorname{Ind}_\gamma(x)=0.
+\]
+Consequently
+\[
+  \operatorname{Ind}_\gamma(c)=0
+  \qquad
+  (c\in U\setminus U_\delta).
+\]
+In particular,
+\[
+  \boxed{
+  \operatorname{Ind}_\gamma(\zeta)=0
+  \qquad
+  (\zeta\in C_\delta).
+  }
+\]
+
+\medskip
+\noindent
+\textbf{Step 3: Recover \(f\) from the square boundaries.}
+
+Take first a point \(z\in U_\delta\) lying in the interior of one mesh square,
+say \(Q_{j_0}\).  For every selected square \(Q_j\), the Cauchy integral
+formula gives
+\[
+  \frac1{2\pi i}
+  \int_{\partial Q_j}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  =
+  \begin{cases}
+    f(z), & j=j_0,\\
+    0,    & j\neq j_0.
+  \end{cases}
+\]
+Summing over \(j\), all common interior edges cancel.  Hence
+\begin{equation}
+  \boxed{
+  f(z)
+  =
+  \frac1{2\pi i}
+  \int_{C_\delta}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+  }
+  \label{eq:cauchy-square-mesh-representation}
+\end{equation}
+The same identity holds for every \(z\in U_\delta\) by continuity, since
+points lying in interiors of mesh squares are dense in \(U_\delta\) and
+\(z\) remains separated from \(C_\delta\).
+
+\medskip
+\noindent
+\textbf{Step 4: Integrate the representation along \(\gamma\).}
+
+Since
+\[
+  \gamma([0,1])\Subset U_\delta,
+\]
+the two compact sets
+\[
+  \gamma([0,1])
+  \qquad\text{and}\qquad
+  C_\delta
+\]
+are disjoint.  Integrating
+\cref{eq:cauchy-square-mesh-representation} along \(\gamma\) gives
+\[
+  \int_\gamma f(z)\,dz
+  =
+  \int_\gamma
+  \left[
+    \frac1{2\pi i}
+    \int_{C_\delta}
+    \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  \right]dz.
+\]
+
+We briefly justify the interchange of the two integrations under the
+continuous-curve definition.  Subdivide \(\gamma\) so that each subarc lies in
+a disc \(D_\ell\) whose closure is disjoint from \(C_\delta\).  Fix
+\(z_\ell\in D_\ell\), and for \(\zeta\in C_\delta\), \(z\in D_\ell\), set
+\[
+  G_\ell(\zeta,z)
+  =
+  \int_{[z_\ell,z]}
+  \frac{f(\zeta)}{\zeta-w}\,dw,
+\]
+where the integration is along the straight segment in \(D_\ell\).  Then
+\[
+  \frac{\partial}{\partial z}
+  G_\ell(\zeta,z)
+  =
+  \frac{f(\zeta)}{\zeta-z},
+\]
+and \(G_\ell\) is jointly continuous on the relevant compact sets.
+
+Hence
+\[
+  z\longmapsto
+  \frac1{2\pi i}
+  \int_{C_\delta}
+  G_\ell(\zeta,z)\,d\zeta
+\]
+is a primitive on \(D_\ell\) of
+\[
+  z\longmapsto
+  \frac1{2\pi i}
+  \int_{C_\delta}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+\]
+Applying the endpoint definition on every subarc and summing yields
+\[
+  \int_\gamma f(z)\,dz
+  =
+  \int_{C_\delta}
+  f(\zeta)
+  \left[
+    \frac1{2\pi i}
+    \int_\gamma
+    \frac{dz}{\zeta-z}
+  \right]
+  d\zeta.
+\]
+But
+\[
+  \frac1{2\pi i}
+  \int_\gamma
+  \frac{dz}{\zeta-z}
+  =
+  -
+  \operatorname{Ind}_\gamma(\zeta).
+\]
+By Step 2 this vanishes for every
+\(\zeta\in C_\delta\).  Therefore
+\[
+  \int_\gamma f(z)\,dz=0.
+\]
+
+\medskip
+\noindent
+\textbf{Step 5: Remove the boundedness assumption.}
+
+Suppose now that \(U\) is unbounded.  Choose \(R>0\) sufficiently large that
+\[
+  \gamma([0,1])
+  \subset D(0,R).
+\]
+Set
+\[
+  U_R
+  =
+  U\cap D(0,R).
+\]
+By increasing \(R\) slightly if necessary, we may assume that the curve lies
+compactly in \(U_R\).
+
+If
+\[
+  a\in\mathbb C\setminus U_R,
+\]
+then either
+\[
+  a\notin U,
+\]
+in which case homological triviality gives
+\[
+  \operatorname{Ind}_\gamma(a)=0,
+\]
+or \(a\) lies outside the large disc.  Since the index vanishes on the
+unbounded component of the complement of a compact curve,
+\[
+  \operatorname{Ind}_\gamma(a)=0
+\]
+there as well.
+
+Thus \(\gamma\) is homologous to zero in the bounded domain \(U_R\).  The
+bounded case therefore applies and gives
+\[
+  \int_\gamma f(z)\,dz=0.
+\]
+\end{proof}
+
+Combining this theorem with
+\cref{lem:null-homotopy-implies-homology} gives the homotopy form of Cauchy's
+theorem.
+
+\begin{corollary}[Homotopy Version of the Cauchy Integral Theorem]
+\label{cor:cauchy-theorem-null-homotopic}
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  f\in\mathcal O(U).
+\]
+If a closed curve \(\gamma\) based at \(P\in U\) is homotopic at \(P\) to
+the constant curve, then
+\[
+  \boxed{
+  \int_\gamma f(z)\,dz=0.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:null-homotopy-implies-homology}, the curve \(\gamma\) is
+homologous to zero.  The conclusion follows from
+\cref{thm:cauchy-theorem-homologous-zero}.
+\end{proof}
+
+This is the promised obstruction used in the annulus example of
+\cref{sec:multiply-connected-domains}.  If two loops were homotopic, every
+holomorphic differential would have the same period over them.
+
+\begin{remark}[Why the Homological Theorem Is Stronger]
+\label{rem:homological-cauchy-stronger}
+The corollary could also be proved directly by subdividing the homotopy square
+into sufficiently small squares, integrating around the image of each small
+boundary, and cancelling all interior edges.  That argument is geometrically
+natural, but it proves only the null-homotopic case.
+
+Theorem~\ref{thm:cauchy-theorem-homologous-zero} identifies the weaker and therefore
+sharper hypothesis:
+\[
+  \boxed{
+  \operatorname{Ind}_\gamma(a)=0
+  \quad
+  \text{for all }a\notin U.
+  }
+\]
+For Cauchy's theorem, the curve need not actually contract to a point.
+\end{remark}
+
+\subsection{The Cauchy Integral Formula}
+
+The index now enters the integral formula exactly where ordinary simply
+connected theory would have produced the number \(1\).
+
+\begin{theorem}[Cauchy Integral Formula for Multiply Connected Domains]
+\label{thm:cauchy-formula-multiply-connected}
+Let \(U\subset\mathbb C\) be a domain, let
+\[
+  f\in\mathcal O(U),
+\]
+and let \(\gamma\) be a closed curve in \(U\) that is homologous to zero.
+For every
+\[
+  z\in U\setminus\gamma([0,1]),
+\]
+one has
+\[
+  \boxed{
+  \operatorname{Ind}_\gamma(z)\,f(z)
+  =
+  \frac1{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+  }
+\]
+In particular, the formula holds whenever \(\gamma\) is homotopic to a
+constant curve.
+\end{theorem}
+
+\begin{proof}
+Fix
+\[
+  z\in U\setminus\gamma([0,1]).
+\]
+Define
+\[
+  g_z(\zeta)
+  =
+  \begin{cases}
+    \dfrac{f(\zeta)-f(z)}{\zeta-z},
+      & \zeta\neq z,\\[10pt]
+    f'(z),
+      & \zeta=z.
+  \end{cases}
+\]
+The apparent singularity at \(\zeta=z\) is removable, so
+\[
+  g_z\in\mathcal O(U).
+\]
+Since \(\gamma\) is homologous to zero,
+\cref{thm:cauchy-theorem-homologous-zero} gives
+\[
+  0
+  =
+  \int_\gamma g_z(\zeta)\,d\zeta.
+\]
+Therefore
+\[
+  0
+  =
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  -
+  f(z)
+  \int_\gamma
+  \frac{d\zeta}{\zeta-z}.
+\]
+By the definition of the index,
+\[
+  \int_\gamma
+  \frac{d\zeta}{\zeta-z}
+  =
+  2\pi i\,
+  \operatorname{Ind}_\gamma(z).
+\]
+Hence
+\[
+  \operatorname{Ind}_\gamma(z)\,f(z)
+  =
+  \frac1{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+\]
+
+If \(\gamma\) is null-homotopic, then it is homologous to zero by
+\cref{lem:null-homotopy-implies-homology}, so the second assertion follows.
+\end{proof}
+
+\begin{observation}[The Global Cauchy Principle]
+\label{obs:global-cauchy-principle}
+The classical formula
+\[
+  f(z)
+  =
+  \frac1{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+\]
+does not fundamentally require that the ambient domain be simply connected.
+What is required is
+
+\[
+  \operatorname{Ind}_\gamma(z)=1
+\]
+at the point being recovered and
+\[
+  \operatorname{Ind}_\gamma(a)=0
+  \qquad
+  (a\in\mathbb C\setminus U).
+\]
+
+Thus the global topology of the domain enters Cauchy's formula only through
+the winding data of the particular curve.
+\end{observation}
+
+% ============================================================
+% Chapter 11, Section 3
+% Holomorphic Simple Connectivity and Topological Simple Connectivity
+% Greene--Krantz, Chapter 11, Section 11.3
+% ============================================================
+
+\section[Holomorphic Simple Connectivity and Topological Simple Connectivity]{Holomorphic Simple Connectivity\\and Topological Simple Connectivity}
+\label{sec:holomorphic-topological-simple-connectivity}
+
+\BALocalMission[SECTION MISSION]{
+Identify the analytic and topological notions of simple connectivity for
+planar domains.  Use the homotopy form of Cauchy's theorem to construct global
+primitives on topologically simply connected domains, and thereby recover the
+usual topological formulation of the Riemann mapping theorem.
+}
+
+Earlier we introduced \emph{holomorphic simple connectivity} as the condition
+that every holomorphic function admit a global holomorphic antiderivative.
+The preceding sections have now supplied the topological notion:
+\[
+  U\text{ is simply connected}
+  \quad\Longleftrightarrow\quad
+  \pi_1(U)=\{e\}.
+\]
+For planar domains these two conditions coincide.
+
+Recall that a domain \(U\subset\mathbb C\) is
+\emph{holomorphically simply connected} if, for every
+\[
+  f\in\mathcal O(U),
+\]
+there exists
+\[
+  F\in\mathcal O(U)
+\]
+such that
+\[
+  F'=f.
+\]
+
+\begin{proposition}[Two Notions of Simple Connectivity]
+\label{prop:analytic-topological-simple-connectivity}
+Let \(U\subset\mathbb C\) be a domain.  Then the following are equivalent:
+\begin{enumerate}
+  \item \(U\) is topologically simply connected;
+  \item \(U\) is holomorphically simply connected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose first that \(U\) is holomorphically simply connected.
+
+If
+\[
+  U=\mathbb C,
+\]
+then \(U\) is convex and hence every closed curve contracts by the linear
+homotopy
+\[
+  H(s,t)
+  =
+  P+(1-s)(\gamma(t)-P).
+\]
+Thus \(U\) is topologically simply connected.
+
+Now suppose
+\[
+  U\neq\mathbb C.
+\]
+By the analytic form of the Riemann mapping theorem established earlier,
+there exists a biholomorphic map
+\[
+  \Phi:U\to\mathbb D.
+\]
+In particular, \(\Phi\) is a homeomorphism.  Since
+\[
+  \pi_1(\mathbb D)=\{e\},
+\]
+homeomorphism invariance of the fundamental group gives
+\[
+  \pi_1(U)=\{e\}.
+\]
+Hence \(U\) is topologically simply connected.
+
+Conversely, suppose that \(U\) is topologically simply connected, and let
+\[
+  f\in\mathcal O(U).
+\]
+Fix a point \(P\in U\).  If
+\[
+  \gamma_1,\gamma_2
+\]
+are two piecewise \(C^1\) curves in \(U\) joining \(P\) to a point \(Q\),
+then
+\[
+  \Gamma
+  =
+  \gamma_1*\gamma_2^{-1}
+\]
+is a closed curve based at \(P\).
+
+Since \(U\) is simply connected,
+\[
+  \Gamma\simeq_P e_P.
+\]
+The homotopy version of Cauchy's theorem,
+\cref{cor:cauchy-theorem-null-homotopic}, therefore gives
+\[
+  0
+  =
+  \int_\Gamma f(z)\,dz
+  =
+  \int_{\gamma_1}f(z)\,dz
+  -
+  \int_{\gamma_2}f(z)\,dz.
+\]
+Thus
+\[
+  \int_{\gamma_1}f(z)\,dz
+  =
+  \int_{\gamma_2}f(z)\,dz.
+\]
+
+We may consequently define
+\[
+  F(Q)
+  =
+  \int_P^Q f(z)\,dz,
+\]
+where the integral is taken along any piecewise \(C^1\) curve in \(U\)
+joining \(P\) to \(Q\).
+
+It remains only to verify that
+\[
+  F'=f.
+\]
+Fix \(Q_0\in U\) and choose \(r>0\) such that
+\[
+  D(Q_0,r)\subset U.
+\]
+For \(Q\in D(Q_0,r)\), path independence allows us to calculate \(F(Q)\)
+using a fixed path from \(P\) to \(Q_0\), followed by the line segment from
+\(Q_0\) to \(Q\).  Hence
+\[
+  F(Q)-F(Q_0)
+  =
+  \int_{[Q_0,Q]}f(z)\,dz.
+\]
+Since \(f\) has a holomorphic primitive \(G\) on the disc \(D(Q_0,r)\),
+\[
+  F(Q)-F(Q_0)
+  =
+  G(Q)-G(Q_0).
+\]
+Therefore
+\[
+  F'(Q_0)
+  =
+  G'(Q_0)
+  =
+  f(Q_0).
+\]
+As \(Q_0\) was arbitrary,
+\[
+  F'=f
+  \qquad\text{on }U.
+\]
+Thus \(U\) is holomorphically simply connected.
+\end{proof}
+
+The argument gives a useful equivalence chain:
+\[
+  \boxed{
+  \begin{aligned}
+  U\text{ topologically simply connected}
+  &\Longleftrightarrow
+  \text{every }f\in\mathcal O(U)
+  \text{ has a global primitive}
+  \\
+  &\Longleftrightarrow
+  U\text{ holomorphically simply connected}.
+  \end{aligned}
+  }
+\]
+
+For a proper planar domain, the analytic Riemann mapping theorem adds one more
+equivalent condition.
+
+\begin{theorem}[Riemann Mapping Theorem]
+\label{thm:riemann-mapping-simply-connected-domain}
+Let \(U\subset\mathbb C\) be a connected, simply connected open set.  Then
+either
+\[
+  U=\mathbb C,
+\]
+or there exists a biholomorphic map
+\[
+  \boxed{
+  \Phi:U\longrightarrow\mathbb D.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+By
+\cref{prop:analytic-topological-simple-connectivity},
+topological simple connectivity implies holomorphic simple connectivity.
+If \(U\neq\mathbb C\), the analytic form of the Riemann mapping theorem
+therefore applies and yields a biholomorphic map
+\[
+  U\to\mathbb D.
+\]
+\end{proof}
+
+\begin{remark}[The Analytic Route to a Topological Classification]
+\label{rem:rmt-topological-classification}
+For a proper planar domain \(U\), we have
+\[
+  \boxed{
+  \begin{aligned}
+  U\text{ simply connected}
+  &\Longleftrightarrow
+  U\text{ holomorphically simply connected}
+  \\
+  &\Longleftrightarrow
+  U\cong_{\mathrm{conf}}\mathbb D.
+  \end{aligned}
+  }
+\]
+Thus complex analysis supplies a remarkably strong topological conclusion:
+every proper simply connected planar domain is not merely homeomorphic to
+every other such domain, but conformally equivalent to the unit disc.
+\end{remark}
+
+
+% ============================================================
+% Chapter 11, Section 4
+% Simple Connectivity and Connectedness of the Complement
+% Greene--Krantz, Chapter 11, Section 11.4
+% ============================================================
+
+\section[Simple Connectivity and Connectedness of the Complement]{Simple Connectivity and Connectedness\\of the Complement}
+\label{sec:simple-connectivity-complement}
+
+\BALocalMission[SECTION MISSION]{
+Convert simple connectivity of a bounded planar domain into a geometric
+condition on its complement.  Relate complement components to winding
+numbers, prove the difficult converse by a finite square-grid construction,
+and expose the approximation-theoretic form of the same phenomenon that
+will reappear in Runge's theorem.
+}
+
+The winding number of a closed curve is locally constant away from the curve.
+For a curve lying in a domain \(U\), it is therefore constant on every
+connected component of
+\[
+  \mathbb C\setminus U.
+\]
+The unbounded component is distinguished by the fact that this constant must
+be zero.
+
+\begin{lemma}[Vanishing of the Index on the Unbounded Component]
+\label{lem:index-unbounded-component}
+Let \(\gamma\) be a closed curve in \(\mathbb C\).  Then
+\[
+  \operatorname{Ind}_\gamma(a)=0
+\]
+for every \(a\) belonging to the unbounded component of
+\[
+  \mathbb C\setminus\gamma([0,1]).
+\]
+\end{lemma}
+
+\begin{proof}
+The trace
+\[
+  K=\gamma([0,1])
+\]
+is compact.  Choose \(R>0\) with
+\[
+  K\subset D(0,R).
+\]
+If
+\[
+  |a|>R,
+\]
+then the function
+\[
+  z\longmapsto\frac1{z-a}
+\]
+is holomorphic on the simply connected disc \(D(0,R)\), and therefore has a
+primitive there.  Hence
+\[
+  \operatorname{Ind}_\gamma(a)
+  =
+  \frac1{2\pi i}
+  \int_\gamma\frac{dz}{z-a}
+  =
+  0.
+\]
+
+By
+\cref{prop:continuous-curve-index}, the index is constant on every connected
+component of the complement of the trace.  The unbounded component contains
+points of arbitrarily large modulus, so the index vanishes throughout that
+component.
+\end{proof}
+
+If \(U\) is bounded, then
+\[
+  \mathbb C\setminus U
+\]
+has exactly one unbounded component.  Indeed, for \(R\) sufficiently large,
+\[
+  \{z:|z|>R\}
+  \subset
+  \mathbb C\setminus U
+\]
+is connected, and every unbounded component of the complement must meet this
+set.
+
+This observation leads to the principal characterization of the section.
+
+\begin{theorem}[Simple Connectivity and the Complement]
+\label{thm:simple-connectivity-complement}
+Let \(U\subset\mathbb C\) be bounded, open, and connected.  Then the
+following conditions are equivalent:
+\begin{enumerate}
+  \item[\textnormal{(a)}]
+  \(U\) is simply connected;
+
+  \item[\textnormal{(b)}]
+  \(\mathbb C\setminus U\) is connected;
+
+  \item[\textnormal{(c)}]
+  for every closed curve \(\gamma\) in \(U\) and every
+  \(a\in\mathbb C\setminus U\),
+  \[
+    \operatorname{Ind}_\gamma(a)=0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The logical structure of the proof is
+
+\[
+  \boxed{
+  (a)\Longrightarrow(c),
+  \qquad
+  (b)\Longrightarrow(c),
+  \qquad
+  (c)\Longrightarrow(a),
+  }
+\]
+together with the nontrivial implication
+\[
+  \boxed{
+  (c)\Longrightarrow(b).
+  }
+\]
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=6.3cm,
+  every node/.style={
+    draw,
+    rounded corners,
+    inner sep=7pt,
+    align=center
+  },
+  >={Latex[length=2.2mm]}
+]
+\node (a) {
+  \textnormal{(a)}\\
+  \(U\) simply connected
+};
+
+\node[right of=a] (c) {
+  \textnormal{(c)}\\
+  \(\operatorname{Ind}_\gamma=0\)
+  on \(\mathbb C\setminus U\)
+};
+
+\node[below of=c, node distance=2.2cm] (b) {
+  \textnormal{(b)}\\
+  \(\mathbb C\setminus U\)
+  connected
+};
+
+\draw[->,thick] (a) -- node[draw=none,above,inner sep=2pt]
+  {\scriptsize \S\ref{sec:cauchy-multiply-connected}} (c);
+
+\draw[->,thick] (b) -- (c);
+\draw[->,thick] (c) to[bend left=18] (a);
+\draw[->,thick] (c) to[bend left=18] (b);
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Assume first \textnormal{(a)}.  Every closed curve in \(U\) is then
+null-homotopic.  By
+\cref{lem:null-homotopy-implies-homology},
+every such curve is homologous to zero.  Thus
+\[
+  \operatorname{Ind}_\gamma(a)=0
+  \qquad
+  (a\in\mathbb C\setminus U),
+\]
+and \textnormal{(c)} follows.
+
+Now assume \textnormal{(b)}.  For a fixed closed curve \(\gamma\subset U\),
+the function
+\[
+  a\longmapsto\operatorname{Ind}_\gamma(a)
+\]
+is locally constant on
+\[
+  \mathbb C\setminus U.
+\]
+Since this set is connected, the index is constant there.  Because \(U\) is
+bounded, \(\mathbb C\setminus U\) is the unbounded component, and
+\cref{lem:index-unbounded-component} gives
+\[
+  \operatorname{Ind}_\gamma(a)=0
+  \qquad
+  (a\in\mathbb C\setminus U).
+\]
+Hence \textnormal{(c)} holds.
+
+Next assume \textnormal{(c)}.  Then every closed curve in \(U\) is homologous
+to zero.  Consequently, for every
+\[
+  f\in\mathcal O(U),
+\]
+the general Cauchy theorem~\ref{thm:cauchy-theorem-homologous-zero} gives
+\[
+  \int_\gamma f(z)\,dz=0
+\]
+for every closed curve \(\gamma\subset U\).
+
+Fix \(P\in U\).  For \(Q\in U\), define
+\[
+  F(Q)
+  =
+  \int_P^Q f(z)\,dz.
+\]
+The vanishing of all closed integrals makes this definition independent of
+the chosen path.  The usual local argument in a disc shows that
+\[
+  F'=f.
+\]
+Thus every holomorphic function on \(U\) has a global primitive, so \(U\) is
+holomorphically simply connected.  By
+\cref{prop:analytic-topological-simple-connectivity},
+\(U\) is topologically simply connected.  Hence
+\[
+  \textnormal{(c)}
+  \Longrightarrow
+  \textnormal{(a)}.
+\]
+
+It remains to prove
+\[
+  \textnormal{(c)}
+  \Longrightarrow
+  \textnormal{(b)}.
+\]
+This is the content of
+\cref{prop:disconnected-complement-nonzero-index} below.
+\end{proof}
+
+The difficult implication is best proved contrapositively.  The point is to
+replace the potentially irregular topology of the complement by a finite
+polygonal configuration.
+
+\begin{proposition}[A Disconnected Complement Produces Nonzero Index]
+\label{prop:disconnected-complement-nonzero-index}
+Let \(U\subset\mathbb C\) be bounded, open, and connected.  If
+\[
+  \mathbb C\setminus U
+\]
+is not connected, then there exist a closed piecewise linear curve
+\[
+  \gamma\subset U
+\]
+and a point
+\[
+  a\in\mathbb C\setminus U
+\]
+such that
+\[
+  \boxed{
+  \operatorname{Ind}_\gamma(a)\neq0.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  \mathbb C\setminus U
+\]
+is disconnected, there exist disjoint nonempty sets \(C_1,C_2\), closed in
+\(\mathbb C\), such that
+\[
+  \mathbb C\setminus U
+  =
+  C_1\cup C_2.
+\]
+Exactly one of these two sets is unbounded.  Relabel them so that \(C_1\) is
+bounded and \(C_2\) is unbounded.
+
+Choose
+\[
+  a\in C_1.
+\]
+Since \(C_1\) is compact, \(C_2\) is closed, and the two sets are disjoint,
+\[
+  d
+  :=
+  \operatorname{dist}(C_1,C_2)
+  =
+  \inf
+  \{
+    |z-w|:
+    z\in C_1,\ w\in C_2
+  \}
+  >
+  0.
+\]
+
+\medskip
+\noindent
+\textbf{Step 1: Introduce a sufficiently fine square grid.}
+
+Cover the plane by a grid of closed squares of side length
+\[
+  \frac d{10},
+\]
+with sides parallel to the coordinate axes.  Translate the grid, if necessary,
+so that \(a\) is the center of one of its squares.
+
+Let \(\mathcal S\) be the finite collection of grid squares that meet \(C_1\).
+No square in \(\mathcal S\) can meet \(C_2\).  Indeed, if one square met both
+sets, there would be points
+\[
+  z\in C_1,
+  \qquad
+  w\in C_2
+\]
+with
+\[
+  |z-w|
+  \le
+  \frac{\sqrt2\,d}{10}
+  <
+  d,
+\]
+contradicting the definition of \(d\).
+
+Let \(Q_a\) denote the square containing \(a\).  Define
+\(\mathcal S_1\subset\mathcal S\) to consist of all squares that can be joined
+to \(Q_a\) by a finite chain
+\[
+  Q_a=Q_0,Q_1,\ldots,Q_m
+\]
+of squares in \(\mathcal S\), where consecutive squares share an entire edge.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=0.72]
+    \draw[step=0.55cm,BAThemeLine!35,very thin]
+      (-4.4,-2.8) grid (4.4,2.8);
+
+    % Stylized bounded complementary component C1
+    \fill[BAThemePrimary!10]
+      plot[smooth cycle,tension=0.8] coordinates {
+        (-2.3,-0.6)
+        (-1.8,1.3)
+        (-0.3,1.7)
+        (1.1,1.25)
+        (2.0,0.25)
+        (1.4,-1.35)
+        (-0.2,-1.55)
+        (-1.7,-1.25)
+      };
+
+    \draw[BAThemePrimary,very thick]
+      plot[smooth cycle,tension=0.8] coordinates {
+        (-2.3,-0.6)
+        (-1.8,1.3)
+        (-0.3,1.7)
+        (1.1,1.25)
+        (2.0,0.25)
+        (1.4,-1.35)
+        (-0.2,-1.55)
+        (-1.7,-1.25)
+      };
+
+    % square-chain emphasis
+    \draw[BAThemeSecondary,very thick]
+      (-2.75,-1.65)
+      --(-2.75,1.65)
+      --(-1.65,1.65)
+      --(-1.65,2.20)
+      --(0.55,2.20)
+      --(0.55,1.65)
+      --(1.65,1.65)
+      --(1.65,1.10)
+      --(2.20,1.10)
+      --(2.20,-1.10)
+      --(1.65,-1.10)
+      --(1.65,-1.65)
+      --(0.55,-1.65)
+      --(0.55,-2.20)
+      --(-1.65,-2.20)
+      --(-1.65,-1.65)
+      --cycle;
+
+    \fill[BAThemeDark] (-0.55,0) circle (2.2pt);
+    \node[below right] at (-0.55,0) {$a$};
+
+    \node[BAThemePrimary] at (0.1,0.6) {$C_1$};
+    \node[BAThemeSecondary] at (2.9,-1.55)
+      {$\partial\mathcal S_1$};
+  \end{tikzpicture}
+
+  \caption{A square-grid approximation to the bounded part \(C_1\) of the
+  complement.  Only the edge-connected component of squares containing the
+  square \(Q_a\) is retained.}
+  \label{fig:complement-square-chain}
+\end{figure}
+
+\medskip
+\noindent
+\textbf{Step 2: Extract closed polygonal curves lying in \(U\).}
+
+Orient the boundary of every square in \(\mathcal S_1\) counterclockwise.
+Whenever two squares share an edge, that edge occurs once in each direction
+and cancels.
+
+The remaining oriented edges form a finite collection of closed polygonal
+curves
+\[
+  \gamma_1,\ldots,\gamma_N.
+\]
+
+We verify that these curves lie in \(U\).  A remaining edge cannot meet
+\(C_2\), because it belongs to a square in \(\mathcal S\), and no such square
+meets \(C_2\).
+
+Nor can a remaining edge contain a point of \(C_1\).  If a point of the edge
+belonged to \(C_1\), then the square on the opposite side of that edge would
+also meet \(C_1\), hence would belong to \(\mathcal S\); since it shares an
+edge with a square in \(\mathcal S_1\), it would itself belong to
+\(\mathcal S_1\).  The edge would then be an interior edge and would have
+cancelled.
+
+Thus every remaining edge lies in
+\[
+  \mathbb C\setminus(C_1\cup C_2)
+  =
+  U.
+\]
+Hence
+\[
+  \gamma_j\subset U
+  \qquad
+  (j=1,\ldots,N).
+\]
+
+\medskip
+\noindent
+\textbf{Step 3: Compute the total winding number about \(a\).}
+
+Consider
+\[
+  \sum_{Q\in\mathcal S_1}
+  \frac1{2\pi i}
+  \int_{\partial Q}
+  \frac{d\zeta}{\zeta-a}.
+\]
+For the square \(Q_a\) containing \(a\),
+\[
+  \frac1{2\pi i}
+  \int_{\partial Q_a}
+  \frac{d\zeta}{\zeta-a}
+  =
+  1.
+\]
+For every other square \(Q\in\mathcal S_1\),
+\[
+  a\notin Q,
+\]
+and therefore
+\[
+  \frac1{2\pi i}
+  \int_{\partial Q}
+  \frac{d\zeta}{\zeta-a}
+  =
+  0.
+\]
+Consequently,
+\[
+  \sum_{Q\in\mathcal S_1}
+  \frac1{2\pi i}
+  \int_{\partial Q}
+  \frac{d\zeta}{\zeta-a}
+  =
+  1.
+\]
+
+All common edges cancel, so the same sum is
+\[
+  \sum_{j=1}^{N}
+  \frac1{2\pi i}
+  \int_{\gamma_j}
+  \frac{d\zeta}{\zeta-a}.
+\]
+Thus
+\[
+  \sum_{j=1}^{N}
+  \operatorname{Ind}_{\gamma_j}(a)
+  =
+  1.
+\]
+At least one term is nonzero.  Hence for some \(j\),
+\[
+  \operatorname{Ind}_{\gamma_j}(a)\neq0,
+\]
+with
+\[
+  \gamma_j\subset U,
+  \qquad
+  a\in C_1\subset\mathbb C\setminus U.
+\]
+This is the desired curve.
+\end{proof}
+
+\begin{remark}[Why the Square Grid Matters]
+\label{rem:square-grid-topology}
+The boundary of an arbitrary component of
+\(\mathbb C\setminus U\) may be extremely irregular.  The square-grid
+argument avoids any theorem about such boundaries.  It replaces the
+potentially wild set \(C_1\) by a finite polygonal configuration for which
+orientation, cancellation, and winding number are completely explicit.
+
+The proof therefore converts the informal statement ``a curve can go around
+a hole'' into the precise assertion
+\[
+  \operatorname{Ind}_\gamma(a)\neq0.
+\]
+\end{remark}
+
+\begin{proof}[Completion of the proof of
+\cref{thm:simple-connectivity-complement}]
+Suppose \textnormal{(c)} holds but \textnormal{(b)} fails.  Then
+\cref{prop:disconnected-complement-nonzero-index} produces a closed curve
+\(\gamma\subset U\) and a point
+\[
+  a\in\mathbb C\setminus U
+\]
+such that
+\[
+  \operatorname{Ind}_\gamma(a)\neq0,
+\]
+contradicting \textnormal{(c)}.  Hence
+\[
+  \textnormal{(c)}
+  \Longrightarrow
+  \textnormal{(b)}.
+\]
+All three conditions are therefore equivalent.
+\end{proof}
+
+The theorem provides the planar form of the slogan that a simply connected
+domain has ``no holes.''  For bounded domains, the statement is exact:
+\[
+  \boxed{
+  U\text{ simply connected}
+  \quad\Longleftrightarrow\quad
+  \mathbb C\setminus U\text{ connected}.
+  }
+\]
+
+It is useful to record one further viewpoint.  A holomorphic function
+\(f\) on \(U\) has a global primitive whenever
+\[
+  \int_\gamma f(z)\,dz=0
+\]
+for every piecewise smooth closed curve \(\gamma\subset U\).  This condition
+is stable under uniform convergence on the trace of \(\gamma\), and therefore
+under compact-uniform convergence.
+
+This observation links topology to the approximation theory developed in the
+next chapter.
+
+\begin{proposition}[Polynomial Approximation Preview]
+\label{prop:runge-preview-polynomial-approximation}
+Let \(U\subset\mathbb C\) be bounded, open, and connected, and suppose that
+\[
+  \mathbb C\setminus U
+\]
+is connected.  Then for every
+\[
+  f\in\mathcal O(U)
+\]
+there exists a sequence of polynomials \((P_n)\) such that
+\[
+  P_n\longrightarrow f
+\]
+uniformly on every compact subset of \(U\).
+\end{proposition}
+
+The proposition is a corollary of Runge's theorem and will be proved
+independently in the next chapter.  At present we use it only to expose a
+second route from connected complement to simple connectivity.
+
+Indeed, fix a piecewise smooth closed curve
+\[
+  \gamma\subset U.
+\]
+For every polynomial \(P_n\),
+\[
+  \int_\gamma P_n(z)\,dz=0,
+\]
+since polynomials possess entire antiderivatives.
+
+Because the compact set
+\[
+  \gamma([0,1])
+\]
+lies in \(U\), the approximation proposition gives
+\[
+  P_n\to f
+\]
+uniformly on the trace of \(\gamma\).  Therefore
+\[
+  \int_\gamma f(z)\,dz
+  =
+  \lim_{n\to\infty}
+  \int_\gamma P_n(z)\,dz
+  =
+  0.
+\]
+Thus every \(f\in\mathcal O(U)\) has a global primitive.  Consequently \(U\)
+is holomorphically simply connected and hence, by
+\cref{prop:analytic-topological-simple-connectivity}, topologically simply
+connected.
+
+\begin{observation}[Topology and Approximation]
+\label{obs:topology-approximation-preview}
+The same geometric condition
+\[
+  \boxed{
+  \mathbb C\setminus U\text{ connected}
+  }
+\]
+has now appeared in two apparently different ways:
+\[
+  \mathbb C\setminus U\text{ connected}
+  \Longleftrightarrow
+  U\text{ simply connected},
+\]
+while the Runge-theoretic preview says
+\[
+  \mathbb C\setminus U\text{ connected}
+  \Longrightarrow
+  \overline{\{\text{polynomials}\}}^{\,\mathrm{loc.\,unif.}}
+  =
+  \mathcal O(U).
+\]
+The next chapter will develop this second connection systematically.
+\end{observation}
+
+% ============================================================
+% Chapter 11, Section 5
+% Multiply Connected Domains Revisited
+% Greene--Krantz, Chapter 11, Section 11.5
+% ============================================================
+
+\section{Multiply Connected Domains Revisited}
+\label{sec:multiply-connected-domains-revisited}
+
+\BALocalMission[SECTION MISSION]{
+Return to multiply connected planar domains from an algebraic-topological
+viewpoint.  Relate finite connectivity to free fundamental groups, explain
+how commutators distinguish homotopy from homology, and identify the first
+homology group as the abelianization of the fundamental group.
+}
+
+The preceding sections made the informal phrase ``a domain with no holes''
+precise.  For a bounded planar domain \(U\),
+\[
+  U\text{ is simply connected}
+  \quad\Longleftrightarrow\quad
+  \mathbb C\setminus U\text{ is connected}.
+\]
+We now briefly describe what happens when the complement has finitely many
+components.
+
+This final section is intentionally limited in scope.  The results belong
+properly to algebraic topology; our purpose is only to record the structural
+facts that clarify the topology underlying complex integration.
+
+\subsection{Finite Connectivity and Free Groups}
+
+Let \(U\subset\mathbb C\) be a bounded domain.  Its complement has exactly
+one unbounded connected component.  If in addition
+\[
+  \mathbb C\setminus U
+\]
+has exactly \(k\) bounded connected components, we say that \(U\) has
+\emph{\(k\) holes}.  Equivalently, \(U\) is said to have
+\emph{connectivity \(k+1\)}.
+
+Thus
+\[
+  k=0
+\]
+corresponds precisely to the simply connected case.
+
+We record without proof the topological classification used in this setting.
+
+\begin{theorem}[Finite Connectivity of Planar Domains]
+\label{thm:finitely-connected-domain-classification}
+Let \(U\subset\mathbb C\) be a bounded domain with \(k\) holes.  Then \(U\)
+is homeomorphic to the open unit disc with \(k\) points removed.
+
+Moreover, if \(k\neq\ell\), then a disc with \(k\) points removed is not
+homeomorphic to a disc with \(\ell\) points removed.
+\end{theorem}
+
+The distinction between different values of \(k\) is encoded by the
+fundamental group.  To describe that group, we need one elementary
+construction from group theory.
+
+\begin{definition}[Free Group]
+\label{def:free-group}
+Let
+\[
+  A=\{a_\lambda:\lambda\in\Lambda\}
+\]
+be a set of symbols.  A \emph{reduced word} in \(A\) is a finite expression
+\[
+  a_{\lambda_1}^{\varepsilon_1}
+  a_{\lambda_2}^{\varepsilon_2}
+  \cdots
+  a_{\lambda_n}^{\varepsilon_n},
+  \qquad
+  \varepsilon_j\in\{-1,1\},
+\]
+in which no adjacent pair has the form
+\[
+  a_\lambda a_\lambda^{-1}
+  \qquad\text{or}\qquad
+  a_\lambda^{-1}a_\lambda.
+\]
+
+The \emph{free group} generated by \(A\), denoted \(F(A)\), consists of all
+reduced words, together with the empty word.  Multiplication is
+concatenation followed by cancellation of adjacent inverse pairs.
+\end{definition}
+
+The empty word is the identity.  The inverse of
+\[
+  w
+  =
+  a_{\lambda_1}^{\varepsilon_1}
+  \cdots
+  a_{\lambda_n}^{\varepsilon_n}
+\]
+is
+\[
+  w^{-1}
+  =
+  a_{\lambda_n}^{-\varepsilon_n}
+  \cdots
+  a_{\lambda_1}^{-\varepsilon_1}.
+\]
+
+For example,
+\[
+  (a_1a_2a_3)
+  (a_3^{-1}a_2^{-1}a_1)
+  =
+  a_1^2.
+\]
+
+When \(A\) contains exactly \(k\) generators, we write
+\[
+  F_k
+  =
+  F(a_1,\ldots,a_k).
+\]
+
+The important topological fact is the following.
+
+\begin{theorem}[Fundamental Group of a Finitely Connected Planar Domain]
+\label{thm:fundamental-group-finitely-connected-domain}
+Let \(U\subset\mathbb C\) be a bounded domain with \(k\) holes.  Then
+\[
+  \boxed{
+  \pi_1(U)\cong F_k.
+  }
+\]
+\end{theorem}
+
+The proof belongs to algebraic topology and will not be developed here.  The
+first cases are already familiar:
+\[
+  F_0=\{e\},
+\]
+so a domain with no holes has trivial fundamental group, while
+\[
+  F_1\cong\mathbb Z,
+\]
+which recovers
+\[
+  \pi_1(\text{annulus})\cong\mathbb Z.
+\]
+
+For \(k\ge2\), the free group \(F_k\) is nonabelian.  Hence the fundamental
+group records more than merely a list of winding numbers around the holes.
+
+\subsection{Commutators, Homology, and Abelianization}
+
+To understand what information remains after ordering of loops is forgotten,
+recall the following group-theoretic construction.
+
+\begin{definition}[Commutator Subgroup]
+\label{def:commutator-subgroup}
+Let \(G\) be a group.  For \(g,h\in G\), their \emph{commutator} is
+\[
+  [g,h]
+  =
+  ghg^{-1}h^{-1}.
+\]
+The subgroup generated by all commutators is denoted
+\[
+  [G,G]
+\]
+and is called the \emph{commutator subgroup} of \(G\).
+\end{definition}
+
+The quotient
+\[
+  G/[G,G]
+\]
+is always abelian and is called the \emph{abelianization} of \(G\).
+
+For a free group this quotient is especially simple.
+
+\begin{proposition}[Abelianization of a Free Group]
+\label{prop:abelianization-free-group}
+For the free group \(F_k\) on \(k\) generators,
+\[
+  \boxed{
+  F_k/[F_k,F_k]
+  \cong
+  \mathbb Z^k.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  F_k=F(a_1,\ldots,a_k).
+\]
+For a reduced word \(w\), let \(n_j(w)\) denote the total exponent of
+\(a_j\) occurring in \(w\).  Define
+\[
+  \Phi:F_k\to\mathbb Z^k
+\]
+by
+\[
+  \Phi(w)
+  =
+  \bigl(
+    n_1(w),\ldots,n_k(w)
+  \bigr).
+\]
+Exponent sums add under multiplication, so \(\Phi\) is a surjective
+homomorphism.
+
+Every commutator has zero exponent sum in each generator, hence
+\[
+  [F_k,F_k]\subset\ker\Phi.
+\]
+Conversely, modulo the commutator subgroup the generators commute.
+Therefore every word is equivalent in
+\[
+  F_k/[F_k,F_k]
+\]
+to a unique expression
+\[
+  a_1^{m_1}\cdots a_k^{m_k}.
+\]
+If all exponent sums vanish, then all \(m_j=0\), so the class is the
+identity.  Hence
+\[
+  \ker\Phi=[F_k,F_k],
+\]
+and the first isomorphism theorem gives
+\[
+  F_k/[F_k,F_k]\cong\mathbb Z^k.
+\]
+\end{proof}
+
+In particular,
+\[
+  F_k\not\cong F_\ell
+  \qquad
+  (k\neq\ell),
+\]
+since their abelianizations
+\[
+  \mathbb Z^k
+  \qquad\text{and}\qquad
+  \mathbb Z^\ell
+\]
+have different ranks.  Thus the fundamental group determines the number of
+holes of a finitely connected planar domain.
+
+There is also a direct connection between the commutator subgroup and the
+notion of homology introduced in
+\cref{sec:cauchy-multiply-connected}.
+
+\begin{theorem}[Null Homology and the Commutator Subgroup]
+\label{thm:null-homology-commutator}
+Let \(U\subset\mathbb C\) be a domain and let \(\gamma\) be a closed curve
+based at \(P\in U\).  Then
+\[
+  \boxed{
+  \gamma\text{ is homologous to zero}
+  \quad\Longleftrightarrow\quad
+  [\gamma]\in[\pi_1(U),\pi_1(U)].
+  }
+\]
+\end{theorem}
+
+We again record this as a standard fact from algebraic topology.  Its
+consequence is already significant.  If \(U\) is a bounded domain with
+\(k\ge2\) holes, then
+\[
+  \pi_1(U)\cong F_k
+\]
+is nonabelian and
+\[
+  [\pi_1(U),\pi_1(U)]\neq\{e\}.
+\]
+Hence there exist closed curves \(\gamma\) such that
+\[
+  \gamma\text{ is homologous to zero},
+\]
+but
+\[
+  \gamma\not\simeq e_P.
+\]
+
+This gives the promised strict distinction between homotopy and homology for
+individual curves.
+
+We now formulate homology itself as a group of curve classes.
+
+\begin{definition}[Homologous Closed Curves]
+\label{def:homologous-curves}
+Let \(\gamma_1,\gamma_2\) be closed curves in \(U\), based at the same point
+\(P\).  We write
+\[
+  \gamma_1\sim_H\gamma_2
+\]
+if
+\[
+  \operatorname{Ind}_{\gamma_1}(Q)
+  =
+  \operatorname{Ind}_{\gamma_2}(Q)
+\]
+for every
+\[
+  Q\in\mathbb C\setminus U.
+\]
+
+The corresponding equivalence class is denoted
+\[
+  [\gamma]_h
+\]
+and is called the \emph{homology class} of \(\gamma\).
+\end{definition}
+
+Equivalently,
+\[
+  \gamma_1\sim_H\gamma_2
+\]
+if and only if
+\[
+  \gamma_1*\gamma_2^{-1}
+\]
+is homologous to zero.
+
+Indeed,
+\[
+  \operatorname{Ind}_{\gamma_1*\gamma_2^{-1}}(Q)
+  =
+  \operatorname{Ind}_{\gamma_1}(Q)
+  -
+  \operatorname{Ind}_{\gamma_2}(Q).
+\]
+
+The homology classes themselves form a group.
+
+\begin{proposition}[The First Homology Group]
+\label{prop:first-homology-group}
+Define
+\[
+  [\gamma_1]_h+[\gamma_2]_h
+  :=
+  [\gamma_1*\gamma_2]_h.
+\]
+Then this operation is well defined and turns the set of homology classes
+into an abelian group, denoted
+\[
+  \boxed{
+  H_1(U).
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+For any
+\[
+  Q\in\mathbb C\setminus U,
+\]
+additivity of the index gives
+\[
+  \operatorname{Ind}_{\gamma_1*\gamma_2}(Q)
+  =
+  \operatorname{Ind}_{\gamma_1}(Q)
+  +
+  \operatorname{Ind}_{\gamma_2}(Q).
+\]
+Hence the operation depends only on the homology classes.
+
+The constant curve represents the identity, while
+\[
+  [\gamma^{-1}]_h
+\]
+is the inverse of \([\gamma]_h\).  Associativity follows from concatenation.
+
+Finally,
+\[
+  \operatorname{Ind}_{\gamma_1*\gamma_2}(Q)
+  =
+  \operatorname{Ind}_{\gamma_1}(Q)
+  +
+  \operatorname{Ind}_{\gamma_2}(Q)
+  =
+  \operatorname{Ind}_{\gamma_2*\gamma_1}(Q).
+\]
+Thus
+\[
+  [\gamma_1]_h+[\gamma_2]_h
+  =
+  [\gamma_2]_h+[\gamma_1]_h,
+\]
+so \(H_1(U)\) is abelian.
+\end{proof}
+
+The precise relationship between homotopy and homology is now transparent.
+
+\begin{theorem}[Homology as Abelianized Homotopy]
+\label{thm:first-homology-abelianization}
+For a planar domain \(U\),
+\[
+  \boxed{
+  H_1(U)
+  \cong
+  \pi_1(U)/
+  [\pi_1(U),\pi_1(U)].
+  }
+\]
+\end{theorem}
+
+This is the algebraic form of the fact that winding numbers add but do not
+remember the order in which different holes are traversed.
+
+Combining
+\cref{thm:fundamental-group-finitely-connected-domain,prop:abelianization-free-group,thm:first-homology-abelianization}
+gives the finite-connectivity formula
+\[
+  \boxed{
+  H_1(U)\cong\mathbb Z^k
+  }
+\]
+for a bounded domain with \(k\) holes.
+
+\begin{remark}[What Homology Forgets]
+\label{rem:homology-forgets-order}
+For \(k\ge2\), the group
+\[
+  \pi_1(U)\cong F_k
+\]
+remembers the order in which generators are traversed:
+\[
+  a_1a_2
+  \neq
+  a_2a_1
+\]
+in general.
+
+After passage to \(H_1(U)\), only the total winding around each hole remains:
+\[
+  (n_1,\ldots,n_k)\in\mathbb Z^k.
+\]
+This is precisely the information that enters the Cauchy integral theorem
+through the index.
+\end{remark}
+
+\begin{observation}[From Topology to Approximation]
+\label{obs:topology-to-runge}
+Chapter~\ref{ch:topology} has progressively weakened the geometric hypotheses
+needed by global complex analysis:
+\[
+  \text{null-homotopy}
+  \Longrightarrow
+  \text{null-homology}
+  \Longrightarrow
+  \text{vanishing of holomorphic periods}.
+\]
+For bounded planar domains, the absence or presence of holes is equivalently
+visible through
+\[
+  \mathbb C\setminus U,
+  \qquad
+  \pi_1(U),
+  \qquad
+  H_1(U).
+\]
+
+The next chapter approaches the same topology from a different direction:
+the connected components of the complement determine where poles must be
+allowed when holomorphic functions are approximated by rational functions.
+\end{observation}
+
+
+% ============================================================
+% Chapter 11 Exercises
+% Selected from Greene--Krantz, Chapter 11
+% Full solutions
+% ============================================================
+
+\Needspace{19\baselineskip}
+\section{Exercises}
+\label{sec:topology-exercises}
+
+\begin{exercise}[Unions and intersections of simply connected sets;
+Greene--Krantz Exercise 4]
+Is the union of two topologically simply connected open sets in the plane
+necessarily simply connected?  What about their intersection?
+
+Answer the same questions when the plane is replaced by the Riemann sphere.
+\end{exercise}
+
+\begin{solution}
+The answer is negative in both cases.
+
+For the plane, let
+\[
+  U
+  =
+  \mathbb C\setminus[0,\infty)
+\]
+and
+\[
+  V
+  =
+  \mathbb C\setminus(-\infty,0].
+\]
+Each is a slit plane and is simply connected.  However,
+\[
+  U\cup V
+  =
+  \mathbb C\setminus\{0\},
+\]
+which is not simply connected: the unit circle has winding number \(1\)
+about the omitted point \(0\).
+
+The intersection is
+\[
+  U\cap V
+  =
+  \mathbb C\setminus\mathbb R,
+\]
+which has two connected components.  It is therefore not simply connected
+as a set.
+
+The same phenomenon occurs on the Riemann sphere.  Let \(A\) and \(B\) be
+two simple arcs joining \(0\) to \(\infty\), having no common points except
+their endpoints, and such that
+\[
+  A\cup B
+\]
+is a simple closed curve.  Set
+\[
+  U=\widehat{\mathbb C}\setminus A,
+  \qquad
+  V=\widehat{\mathbb C}\setminus B.
+\]
+The complement of a simple arc in the sphere is simply connected, so
+\(U\) and \(V\) are simply connected.  But
+\[
+  U\cup V
+  =
+  \widehat{\mathbb C}\setminus\{0,\infty\}
+  \cong
+  \mathbb C\setminus\{0\},
+\]
+which is not simply connected.  On the other hand,
+\[
+  U\cap V
+  =
+  \widehat{\mathbb C}\setminus(A\cup B)
+\]
+has two connected components by the Jordan curve theorem.
+
+Thus neither union nor intersection preserves simple connectivity without
+additional hypotheses.
+\end{solution}
+
+
+\begin{exercise}[Increasing unions;
+Greene--Krantz Exercise 5]
+Let
+\[
+  U_1\subset U_2\subset\cdots\subset\mathbb C
+\]
+be topologically simply connected open sets, and define
+\[
+  U=\bigcup_{j=1}^{\infty}U_j.
+\]
+Prove that \(U\) is topologically simply connected.
+
+Show that the conclusion may fail if the sets \(U_j\) are not assumed open.
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  \gamma:[0,1]\to U
+\]
+be a closed curve.  Its image
+\[
+  K=\gamma([0,1])
+\]
+is compact.
+
+The family
+\[
+  \{U_j:j\ge1\}
+\]
+is an open cover of \(K\).  Hence compactness gives finitely many indices
+\[
+  j_1,\ldots,j_m
+\]
+such that
+\[
+  K\subset U_{j_1}\cup\cdots\cup U_{j_m}.
+\]
+Since the sets are increasing, if
+\[
+  N=\max\{j_1,\ldots,j_m\},
+\]
+then
+\[
+  K\subset U_N.
+\]
+The set \(U_N\) is simply connected, so \(\gamma\) is null-homotopic in
+\(U_N\), and therefore also in \(U\).  Thus \(U\) is simply connected.
+
+Openness is essential.  On the unit circle write points as \(e^{i\theta}\),
+\(0\le\theta<2\pi\), and define
+\[
+  A_n
+  =
+  S^1\setminus
+  \{e^{i\theta}:0<\theta<1/n\}.
+\]
+Each \(A_n\) is a closed arc and hence is homeomorphic to a closed interval;
+in particular it is simply connected.  Moreover,
+\[
+  A_1\subset A_2\subset\cdots
+\]
+and
+\[
+  \bigcup_{n=1}^{\infty}A_n=S^1.
+\]
+But
+\[
+  \pi_1(S^1)\cong\mathbb Z,
+\]
+so the union is not simply connected.
+
+The failure occurs because the sets \(A_n\) are not open: compactness of
+\(S^1\) cannot be used to force the image of a loop into one member of this
+non-open increasing cover.
+\end{solution}
+
+
+\begin{exercise}[A Cauchy formula with three holes;
+Greene--Krantz Exercise 12]
+Let
+\[
+  f(z)
+  =
+  \frac{1}{(z+1)(z-2)(z+3i)}.
+\]
+Write a Cauchy integral formula for \(f(z)\), for \(|z|<5\), in which part
+of the integration takes place over the circle
+\[
+  |\zeta|=5.
+\]
+\end{exercise}
+
+\begin{solution}
+The function has singularities at
+\[
+  -1,\qquad 2,\qquad -3i,
+\]
+all lying inside the circle \(|\zeta|=5\).
+
+Fix
+\[
+  z\in D(0,5)\setminus\{-1,2,-3i\}.
+\]
+Choose \(\varepsilon>0\) so small that the three closed discs
+\[
+  \overline{D(-1,\varepsilon)},
+  \qquad
+  \overline{D(2,\varepsilon)},
+  \qquad
+  \overline{D(-3i,\varepsilon)}
+\]
+are mutually disjoint, lie in \(D(0,5)\), and do not contain \(z\).
+
+Set
+\[
+  \Omega_\varepsilon
+  =
+  D(0,5)
+  \setminus
+  \left(
+    \overline{D(-1,\varepsilon)}
+    \cup
+    \overline{D(2,\varepsilon)}
+    \cup
+    \overline{D(-3i,\varepsilon)}
+  \right).
+\]
+The function \(f\) is holomorphic on a neighborhood of
+\(\Omega_\varepsilon\).
+
+Orient the outer boundary counterclockwise and each inner boundary
+clockwise.  The multiply connected Cauchy formula gives
+\[
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{\partial\Omega_\varepsilon}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+\]
+Thus, if all displayed circles below are positively oriented,
+\[
+  \boxed{
+  \begin{aligned}
+  f(z)
+  &=
+  \frac{1}{2\pi i}
+  \int_{|\zeta|=5}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  \\
+  &\quad
+  -
+  \frac{1}{2\pi i}
+  \int_{|\zeta+1|=\varepsilon}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  \\
+  &\quad
+  -
+  \frac{1}{2\pi i}
+  \int_{|\zeta-2|=\varepsilon}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  \\
+  &\quad
+  -
+  \frac{1}{2\pi i}
+  \int_{|\zeta+3i|=\varepsilon}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+  \end{aligned}
+  }
+\]
+The three subtraction terms are exactly the corrections forced by the three
+holes containing the poles.
+\end{solution}
+
+
+\begin{exercise}[Why boundedness is necessary;
+Greene--Krantz Exercise 19]
+Show that a domain may have more than one unbounded connected component in
+its complement if the domain itself is unbounded.
+\end{exercise}
+
+\begin{solution}
+Consider the vertical strip
+\[
+  U
+  =
+  \{z\in\mathbb C:|\operatorname{Re}z|<1\}.
+\]
+It is open, connected, and unbounded.
+
+Its complement is
+\[
+  \mathbb C\setminus U
+  =
+  \{\operatorname{Re}z\le-1\}
+  \cup
+  \{\operatorname{Re}z\ge1\}.
+\]
+These are two disjoint connected closed half-planes, and both are unbounded.
+
+Thus
+\[
+  \mathbb C\setminus U
+\]
+has two unbounded connected components.  This shows precisely why the
+boundedness assumption in the complement arguments of
+\cref{sec:simple-connectivity-complement} cannot simply be omitted.
+\end{solution}
+
+
+\begin{exercise}[Free and based null-homotopy;
+Greene--Krantz Exercise 23]
+Let \(U\subset\mathbb C\) be a domain and let
+\[
+  \gamma:[0,1]\to U
+\]
+be closed.
+
+Suppose there exists a continuous map
+\[
+  H:[0,1]^2\to U
+\]
+such that
+\[
+  H(0,t)=\gamma(t),
+\]
+\[
+  H(1,t)=Q
+\]
+for some \(Q\in U\), and
+\[
+  H(s,0)=H(s,1)
+\]
+for every \(s\).  Thus \(\gamma\) is freely homotopic to a constant, but the
+base point is allowed to move during the homotopy.
+
+Prove that \(\gamma\) is homotopic to a constant with its original base
+point fixed.
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  P=\gamma(0)
+\]
+and define the path traced by the moving base point:
+\[
+  r(s)=H(s,0)=H(s,1),
+  \qquad
+  0\le s\le1.
+\]
+Then
+\[
+  r(0)=P,
+  \qquad
+  r(1)=Q.
+\]
+
+For each \(s\), let
+\[
+  r_s(u)=r(su),
+  \qquad
+  0\le u\le1.
+\]
+Thus \(r_s\) runs from \(P\) to \(r(s)\).
+
+Consider the based loop
+\[
+  \Gamma_s
+  =
+  r_s*H_s*r_s^{-1},
+  \qquad
+  H_s(t)=H(s,t).
+\]
+The dependence on \(s\) is continuous, so these loops form a homotopy
+through loops based at \(P\).
+
+At \(s=0\), the paths \(r_0\) and \(r_0^{-1}\) are constant, hence
+\[
+  \Gamma_0
+\]
+is merely a reparametrization of \(\gamma\).
+
+At \(s=1\),
+\[
+  H_1(t)=Q,
+\]
+and therefore
+\[
+  \Gamma_1
+  \simeq
+  r*r^{-1}.
+\]
+But
+\[
+  r*r^{-1}
+\]
+is null-homotopic at \(P\), by the inverse construction in
+\cref{thm:fundamental-group}.
+
+Hence
+\[
+  \gamma\simeq_P e_P.
+\]
+Thus free null-homotopy and based null-homotopy are equivalent for a closed
+curve in a domain.
+\end{solution}
+
+
+\begin{exercise}[The fundamental group of the annulus;
+Greene--Krantz Exercises 27--29]
+Let
+\[
+  A_{R_1,R_2}
+  =
+  \{z\in\mathbb C:R_1<|z|<R_2\},
+  \qquad
+  0<R_1<R_2.
+\]
+Prove that
+\[
+  \boxed{
+  \pi_1(A_{R_1,R_2})\cong\mathbb Z.
+  }
+\]
+
+Your proof should include the following steps:
+\begin{enumerate}
+  \item deform the annulus onto a circle;
+  \item classify loops in the circle by their continuous angle lift;
+  \item show that the winding number gives a complete homotopy invariant.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Choose
+\[
+  r_0\in(R_1,R_2).
+\]
+
+\medskip
+\noindent
+\textbf{Step 1: deform the annulus onto the circle.}
+
+Define
+\[
+  R_s(z)
+  =
+  \left(
+    (1-s)+s\frac{r_0}{|z|}
+  \right)z,
+  \qquad
+  0\le s\le1.
+\]
+Its modulus is
+\[
+  |R_s(z)|
+  =
+  (1-s)|z|+sr_0,
+\]
+which lies in \((R_1,R_2)\).  Thus \(R_s\) maps the annulus into itself.
+
+Moreover,
+\[
+  R_0(z)=z,
+\qquad
+  R_1(z)=r_0\frac{z}{|z|},
+\]
+and \(R_s(z)=z\) whenever \(|z|=r_0\).  Hence \(R_s\) is a strong
+deformation retraction of \(A_{R_1,R_2}\) onto
+\[
+  S_{r_0}
+  =
+  \{z:|z|=r_0\}.
+\]
+Therefore
+\[
+  \pi_1(A_{R_1,R_2})
+  \cong
+  \pi_1(S_{r_0})
+  \cong
+  \pi_1(S^1).
+\]
+
+\medskip
+\noindent
+\textbf{Step 2: lift the angle of a curve in \(S^1\).}
+
+Let
+\[
+  \gamma:[0,1]\to S^1,
+  \qquad
+  \gamma(0)=1.
+\]
+There exists a unique continuous function
+\[
+  A_\gamma:[0,1]\to\mathbb R
+\]
+such that
+\[
+  A_\gamma(0)=0
+\]
+and
+\[
+  \gamma(t)
+  =
+  e^{2\pi iA_\gamma(t)}.
+\]
+
+For existence, use uniform continuity of \(\gamma\) to subdivide
+\([0,1]\) so finely that the image of each subinterval lies in an arc of
+\(S^1\) of length less than \(\pi\).  On each such arc there is a continuous
+choice of argument.  Starting from \(A_\gamma(0)=0\), adjust successive
+branches by integers so that they agree at common endpoints.
+
+For uniqueness, if \(A\) and \(B\) are two such lifts, then
+\[
+  A(t)-B(t)\in\mathbb Z
+\]
+for every \(t\).  The difference is continuous and integer-valued, hence
+constant.  Since it is \(0\) at \(t=0\), it vanishes identically.
+
+If \(\gamma\) is closed, then
+\[
+  e^{2\pi iA_\gamma(1)}
+  =
+  1,
+\]
+so
+\[
+  A_\gamma(1)\in\mathbb Z.
+\]
+Define
+\[
+  n(\gamma)=A_\gamma(1).
+\]
+
+\medskip
+\noindent
+\textbf{Step 3: winding number classifies the homotopy class.}
+
+Suppose \(\gamma_1,\gamma_2\) are closed loops based at \(1\), with lifts
+\(A_1,A_2\).
+
+If
+\[
+  n(\gamma_1)=n(\gamma_2),
+\]
+then
+\[
+  H(s,t)
+  =
+  \exp
+  \left(
+    2\pi i
+    \bigl[
+      (1-s)A_1(t)+sA_2(t)
+    \bigr]
+  \right)
+\]
+defines a homotopy between them.  Indeed,
+\[
+  H(s,0)=1,
+\]
+and because
+\[
+  A_1(1)=A_2(1)\in\mathbb Z,
+\]
+we also have
+\[
+  H(s,1)=1.
+\]
+
+Conversely, winding number is invariant under homotopy, so homotopic loops
+must have equal \(n(\gamma)\).
+
+Thus
+\[
+  [\gamma]
+  \longmapsto
+  n(\gamma)
+\]
+is injective.  It is surjective because
+\[
+  \gamma_m(t)=e^{2\pi imt}
+\]
+has
+\[
+  n(\gamma_m)=m.
+\]
+
+Finally,
+\[
+  n(\gamma*\mu)
+  =
+  n(\gamma)+n(\mu),
+\]
+so the correspondence is a group isomorphism:
+\[
+  \pi_1(S^1)\cong\mathbb Z.
+\]
+Hence
+\[
+  \boxed{
+  \pi_1(A_{R_1,R_2})\cong\mathbb Z.
+  }
+\]
+\end{solution}
+
+
+\begin{exercise}[Periods and global primitives;
+Greene--Krantz Exercise 31]
+Let
+\[
+  U
+  =
+  \mathbb D
+  \setminus
+  \left\{
+    -\frac12,\frac12
+  \right\},
+\]
+and let \(f\in\mathcal O(U)\).
+
+Prove that there exists \(F\in\mathcal O(U)\) satisfying
+\[
+  F'=f
+\]
+if and only if
+\[
+  \int_{|\zeta-1/2|=1/4}f(\zeta)\,d\zeta=0
+\]
+and
+\[
+  \int_{|\zeta+1/2|=1/4}f(\zeta)\,d\zeta=0.
+\]
+The circles are positively oriented.
+\end{exercise}
+
+\begin{solution}
+If \(F'=f\), then the fundamental theorem for contour integrals gives
+\[
+  \int_\gamma f(z)\,dz=0
+\]
+for every closed curve \(\gamma\subset U\).  The two stated integrals
+therefore vanish.
+
+Conversely, suppose both stated periods vanish.  Fix a base point
+\(P\in U\).  Attach each of the two small circles to \(P\) by a path in
+\(U\), traversing that path out and back.  This gives based loops
+\[
+  \sigma_+,\qquad \sigma_-
+\]
+such that
+\[
+  \operatorname{Ind}_{\sigma_+}\left(\frac12\right)=1,
+  \qquad
+  \operatorname{Ind}_{\sigma_+}\left(-\frac12\right)=0,
+\]
+and
+\[
+  \operatorname{Ind}_{\sigma_-}\left(-\frac12\right)=1,
+  \qquad
+  \operatorname{Ind}_{\sigma_-}\left(\frac12\right)=0.
+\]
+The connecting paths contribute zero because they are traversed in opposite
+directions, so
+\[
+  \int_{\sigma_+}f\,dz
+  =
+  \int_{|\zeta-1/2|=1/4}f(\zeta)\,d\zeta
+  =
+  0,
+\]
+and similarly
+\[
+  \int_{\sigma_-}f\,dz=0.
+\]
+
+Let \(\gamma\) be any closed curve based at \(P\), and put
+\[
+  n_\pm
+  =
+  \operatorname{Ind}_\gamma
+  \left(
+    \pm\frac12
+  \right).
+\]
+Form
+\[
+  \Gamma
+  =
+  \gamma
+  *
+  \sigma_+^{-n_+}
+  *
+  \sigma_-^{-n_-},
+\]
+where negative powers denote repetitions of the inverse loop.
+
+Then
+\[
+  \operatorname{Ind}_\Gamma
+  \left(\frac12\right)
+  =
+  0
+\]
+and
+\[
+  \operatorname{Ind}_\Gamma
+  \left(-\frac12\right)
+  =
+  0.
+\]
+For every point in the exterior component
+\[
+  \mathbb C\setminus\overline{\mathbb D},
+\]
+the index is also zero.  Hence \(\Gamma\) is homologous to zero in \(U\).
+
+By the multiply connected Cauchy theorem,
+\[
+  \int_\Gamma f(z)\,dz=0.
+\]
+But
+\[
+  \int_\Gamma f\,dz
+  =
+  \int_\gamma f\,dz
+  -
+  n_+\int_{\sigma_+}f\,dz
+  -
+  n_-\int_{\sigma_-}f\,dz
+  =
+  \int_\gamma f\,dz.
+\]
+Thus every closed integral of \(f\) vanishes.
+
+Consequently
+\[
+  F(z)
+  =
+  \int_P^z f(\zeta)\,d\zeta
+\]
+is path independent and defines a holomorphic function on \(U\) satisfying
+\[
+  F'=f.
+\]
+\end{solution}
+
+
+\begin{exercise}[Holomorphic functions modulo derivatives;
+Greene--Krantz Exercise 32(a)--(c)]
+Let \(U\subset\mathbb C\) be a domain.  For
+\[
+  f_1,f_2\in\mathcal O(U),
+\]
+define
+\[
+  f_1\sim f_2
+\]
+if there exists \(F\in\mathcal O(U)\) such that
+\[
+  F'=f_1-f_2.
+\]
+
+\begin{enumerate}
+  \item Prove that \(\sim\) is an equivalence relation.
+  \item Prove that the equivalence classes form a complex vector space under
+  \[
+    [f]+[g]=[f+g],
+    \qquad
+    \alpha[f]=[\alpha f].
+  \]
+  \item For
+  \[
+    U
+    =
+    \mathbb D
+    \setminus
+    \left\{
+      -\frac12,\frac12
+    \right\},
+  \]
+  prove that this vector space has dimension \(2\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For reflexivity,
+\[
+  f-f=0
+\]
+is the derivative of a constant.  If \(f_1\sim f_2\), say
+\[
+  F'=f_1-f_2,
+\]
+then
+\[
+  (-F)'=f_2-f_1,
+\]
+so \(f_2\sim f_1\).  Finally, if
+\[
+  F'=f_1-f_2
+\]
+and
+\[
+  G'=f_2-f_3,
+\]
+then
+\[
+  (F+G)'=f_1-f_3.
+\]
+Thus \(\sim\) is an equivalence relation.
+
+To check that the vector-space operations are well defined, suppose
+\[
+  f_1-f_2=F',
+  \qquad
+  g_1-g_2=G'.
+\]
+Then
+\[
+  (f_1+g_1)-(f_2+g_2)
+  =
+  (F+G)',
+\]
+so
+\[
+  [f_1+g_1]=[f_2+g_2].
+\]
+Similarly,
+\[
+  \alpha f_1-\alpha f_2
+  =
+  (\alpha F)'.
+\]
+All vector-space axioms are inherited from \(\mathcal O(U)\).
+
+Now take
+\[
+  U
+  =
+  \mathbb D
+  \setminus
+  \left\{
+    -\frac12,\frac12
+  \right\}.
+\]
+Let
+\[
+  C_+
+  =
+  \left\{
+    |\zeta-\tfrac12|=\tfrac14
+  \right\},
+  \qquad
+  C_-
+  =
+  \left\{
+    |\zeta+\tfrac12|=\tfrac14
+  \right\}.
+\]
+Define
+\[
+  T:\mathcal O(U)/{\sim}\to\mathbb C^2
+\]
+by
+\[
+  T([f])
+  =
+  \left(
+    \frac{1}{2\pi i}\int_{C_+}f(\zeta)\,d\zeta,
+    \frac{1}{2\pi i}\int_{C_-}f(\zeta)\,d\zeta
+  \right).
+\]
+If \(f_1\sim f_2\), then \(f_1-f_2\) has a primitive and hence has zero
+period over both circles.  Thus \(T\) is well defined.
+
+Exercise 31 shows that
+\[
+  T([f])=(0,0)
+\]
+if and only if \(f\) has a global primitive, that is,
+\[
+  [f]=[0].
+\]
+Hence \(T\) is injective.
+
+Now define
+\[
+  f_+(z)=\frac1{z-\frac12},
+  \qquad
+  f_-(z)=\frac1{z+\frac12}.
+\]
+Then
+\[
+  T([f_+])=(1,0),
+  \qquad
+  T([f_-])=(0,1).
+\]
+Hence \(T\) is surjective.
+
+Therefore
+\[
+  \mathcal O(U)/{\sim}
+  \cong
+  \mathbb C^2,
+\]
+and so
+\[
+  \boxed{
+  \dim_{\mathbb C}
+  \bigl(
+    \mathcal O(U)/{\sim}
+  \bigr)
+  =2.
+  }
+\]
+
+The omitted part of the original exercise replaces the two punctures by a
+general finitely connected domain and uses Runge's theorem; it belongs
+naturally to the next chapter.
+\end{solution}
+
+
+\begin{exercise}[Harmonic functions modulo global harmonic conjugates;
+Greene--Krantz Exercise 33]
+Let \(U\subset\mathbb C\) be a domain.  For real-valued harmonic functions
+\(h_1,h_2\) on \(U\), define
+\[
+  h_1\sim h_2
+\]
+if \(h_1-h_2\) possesses a global harmonic conjugate on \(U\).
+
+\begin{enumerate}
+  \item Prove that \(\sim\) is an equivalence relation.
+  \item Show that the equivalence classes form a real vector space.
+  \item If
+  \[
+    U
+    =
+    \mathbb D\setminus\{z_1,\ldots,z_k\},
+  \]
+  prove that this vector space has dimension \(k\), with basis represented by
+  \[
+    u_j(z)=\log|z-z_j|,
+    \qquad
+    j=1,\ldots,k.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+If \(h\) has a harmonic conjugate, then so do \(-h\) and every real scalar
+multiple of \(h\).  Sums of real parts of holomorphic functions are again
+real parts of holomorphic functions.  It follows immediately that \(\sim\)
+is reflexive, symmetric, and transitive, and that
+\[
+  [h_1]+[h_2]=[h_1+h_2],
+  \qquad
+  a[h]=[ah],
+  \quad a\in\mathbb R,
+\]
+are well defined.  Thus the quotient is a real vector space.
+
+Now let
+\[
+  U
+  =
+  \mathbb D\setminus\{z_1,\ldots,z_k\}.
+\]
+Each
+\[
+  u_j(z)=\log|z-z_j|
+\]
+is harmonic on \(U\).
+
+We first prove linear independence.  Suppose
+\[
+  u
+  =
+  \sum_{j=1}^k a_j\log|z-z_j|
+\]
+has a global harmonic conjugate.  Then there exists
+\[
+  F\in\mathcal O(U)
+\]
+with
+\[
+  \operatorname{Re}F=u.
+\]
+Hence
+\[
+  F'
+  =
+  u_x-iu_y
+  =
+  \sum_{j=1}^k
+  \frac{a_j}{z-z_j}.
+\]
+Let \(C_m\) be a small positively oriented circle enclosing \(z_m\) and no
+other puncture.  Since \(F'\) has the primitive \(F\),
+\[
+  0
+  =
+  \int_{C_m}F'(z)\,dz
+  =
+  2\pi i\,a_m.
+\]
+Thus
+\[
+  a_m=0
+\]
+for every \(m\).  Therefore the classes
+\[
+  [u_1],\ldots,[u_k]
+\]
+are linearly independent.
+
+For spanning, let \(h\) be any real-valued harmonic function on \(U\).
+The function
+\[
+  g(z)
+  =
+  h_x(z)-ih_y(z)
+  =
+  2\frac{\partial h}{\partial z}
+\]
+is holomorphic.
+
+For a small positively oriented circle \(C_j\) around \(z_j\), the real part
+of
+\[
+  \int_{C_j}g(z)\,dz
+\]
+is
+\[
+  \int_{C_j}
+  (h_x\,dx+h_y\,dy)
+  =
+  \int_{C_j}dh
+  =
+  0.
+\]
+Hence the period is purely imaginary.  Define
+\[
+  a_j
+  =
+  \frac{1}{2\pi i}
+  \int_{C_j}g(z)\,dz
+  \in\mathbb R.
+\]
+
+Set
+\[
+  q(z)
+  =
+  g(z)
+  -
+  \sum_{j=1}^k
+  \frac{a_j}{z-z_j}.
+\]
+By construction,
+\[
+  \int_{C_j}q(z)\,dz=0
+  \qquad
+  (j=1,\ldots,k).
+\]
+The same period argument as in Exercise 31 shows that \(q\) has a global
+holomorphic primitive \(F\) on \(U\).
+
+Now
+\[
+  \frac{d}{dz}
+  \left[
+    F(z)
+  \right]
+  =
+  h_x-ih_y
+  -
+  \sum_{j=1}^k\frac{a_j}{z-z_j}.
+\]
+Taking real parts gives
+\[
+  h
+  -
+  \sum_{j=1}^k
+  a_j\log|z-z_j|
+  =
+  \operatorname{Re}F+C
+\]
+for some real constant \(C\).  The right-hand side possesses a global
+harmonic conjugate.
+
+Thus
+\[
+  [h]
+  =
+  \sum_{j=1}^k a_j[u_j].
+\]
+Therefore
+\[
+  [u_1],\ldots,[u_k]
+\]
+form a basis and
+\[
+  \boxed{
+  \dim_{\mathbb R}=k.
+  }
+\]
+\end{solution}
+
+
+\begin{exercise}[A direct homotopy proof of Cauchy's theorem;
+Greene--Krantz Exercise 37]
+Let
+\[
+  H:[0,1]^2\to U
+\]
+be a continuous homotopy through closed curves:
+\[
+  H(s,0)=H(s,1)
+  \qquad
+  (0\le s\le1).
+\]
+Write
+\[
+  \gamma_s(t)=H(s,t).
+\]
+If
+\[
+  f\in\mathcal O(U),
+\]
+prove directly that
+\[
+  \boxed{
+  \int_{\gamma_0}f(z)\,dz
+  =
+  \int_{\gamma_1}f(z)\,dz.
+  }
+\]
+In particular, deduce the homotopy version of Cauchy's theorem when
+\(\gamma_1\) is constant.
+\end{exercise}
+
+\begin{solution}
+The compact set
+\[
+  K=H([0,1]^2)
+\]
+is contained in \(U\).  Cover \(K\) by open discs compactly contained in
+\(U\).  By the Lebesgue covering lemma and uniform continuity of \(H\),
+choose \(N\) sufficiently large that for every
+\[
+  0\le j,k\le N-1,
+\]
+the image
+\[
+  H\left(
+    \left[\frac jN,\frac{j+1}{N}\right]
+    \times
+    \left[\frac kN,\frac{k+1}{N}\right]
+  \right)
+\]
+is contained in one such disc.
+
+Let
+\[
+  Q_{jk}
+  =
+  \left[\frac jN,\frac{j+1}{N}\right]
+  \times
+  \left[\frac kN,\frac{k+1}{N}\right].
+\]
+Since \(f\) has a holomorphic primitive on the disc containing
+\(H(Q_{jk})\),
+\[
+  \int_{H(\partial Q_{jk})}f(z)\,dz=0,
+\]
+where \(\partial Q_{jk}\) carries the counterclockwise orientation.
+
+Sum this identity over all \(j,k\).  Every interior edge occurs twice, once
+with each orientation, and therefore cancels.  Only the four outer sides of
+the square \([0,1]^2\) remain.
+
+Consequently,
+\[
+  \int_{H(\partial[0,1]^2)}f(z)\,dz=0.
+\]
+
+Along the two horizontal sides we obtain, with the induced boundary
+orientations,
+\[
+  \int_{\gamma_0}f(z)\,dz
+  -
+  \int_{\gamma_1}f(z)\,dz.
+\]
+The two vertical sides are the curves
+\[
+  s\longmapsto H(s,0)
+\]
+and
+\[
+  s\longmapsto H(s,1).
+\]
+These are the same curve traversed in opposite directions because
+\[
+  H(s,0)=H(s,1).
+\]
+Their integrals therefore cancel.
+
+Hence
+\[
+  0
+  =
+  \int_{\gamma_0}f(z)\,dz
+  -
+  \int_{\gamma_1}f(z)\,dz,
+\]
+and thus
+\[
+  \boxed{
+  \int_{\gamma_0}f(z)\,dz
+  =
+  \int_{\gamma_1}f(z)\,dz.
+  }
+\]
+
+If \(\gamma_1\) is constant, then
+\[
+  \int_{\gamma_1}f(z)\,dz=0,
+\]
+so
+\[
+  \int_{\gamma_0}f(z)\,dz=0.
+\]
+This gives a direct proof of the homotopy version of Cauchy's theorem,
+independent of the stronger homological theorem.
+\end{solution}

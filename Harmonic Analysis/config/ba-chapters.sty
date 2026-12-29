@@ -1,0 +1,130 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-chapters}[2026/12/26 Course cover and chapter openers]
+\RequirePackage{config/ba-cover}
+\RequirePackage{config/ba-assets}
+\RequirePackage{xparse}
+\RequirePackage{tikz}
+\RequirePackage{eso-pic}
+\RequirePackage{needspace}
+
+\newcommand{\BA@SmallCaps}[1]{{\sffamily\bfseries #1}}
+
+\newlength{\BAChapterImageHeight}
+\setlength{\BAChapterImageHeight}{88mm}
+
+
+\newlength{\BAChapterReserve}
+\setlength{\BAChapterReserve}{66mm}
+
+% -----------------------------------------------------------------------------
+
+\renewcommand{\maketitle}{%
+  \clearpage\hypersetup{pageanchor=false}%
+  \BA@CourseCover
+  \hypersetup{pageanchor=true}\pagenumbering{roman}%
+}
+\newif\ifBAC@appendix
+\renewcommand*{\theHchapter}{\arabic{chapter}}
+\apptocmd{\appendix}{\BAC@appendixtrue\renewcommand*{\theHchapter}{appendix.\Alph{chapter}}}{}{}
+\newcommand{\BA@ChapterNumberTag}{%
+  \ifBAC@appendix APPENDIX\else\BA@chapterlabel\fi\space\thechapter
+}
+\newcommand{\BA@ResetChapterLevelCounters}{%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \setcounter{equation}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+  \@ifundefined{c@theorem}{}{\setcounter{theorem}{0}}%
+}
+
+% -----------------------------------------------------------------------------
+\NewDocumentCommand{\BA@ChapterVisualStart}{s m}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \BA@PutTopBandImage{\BA@chapterimage}{\BAChapterImageHeight}{1.00}
+    \fill[BAThemeWhite,opacity=0.10]
+      (current page.north west) rectangle ([yshift=-\BAChapterImageHeight]current page.north east);
+    \fill[BAThemeDark,opacity=0.20]
+      (current page.north west) rectangle ([yshift=-\BAChapterImageHeight]current page.north east);
+    \draw[BAThemeAccent,line width=1.8pt]
+      ([yshift=-\BAChapterImageHeight]current page.north west) --
+      ([yshift=-\BAChapterImageHeight]current page.north east);
+  \end{tikzpicture}%
+
+  \vspace*{\BAChapterReserve}
+  \noindent
+  \begin{tikzpicture}
+    \node[anchor=north west,inner sep=0pt] (box) at (0,0) {%
+      \begin{minipage}{\textwidth}
+      \colorlet{BAChapterEdge}{SKPink}%
+      \raggedright
+      \begin{tcolorbox}[
+        enhanced,
+        colback=BAThemeWhite,
+        colframe=BAThemeAccent,
+        boxrule=0.7pt,
+        arc=2.5mm,
+        left=4mm,
+        right=4mm,
+        top=2.2mm,
+        bottom=2.4mm,
+        borderline west={2.2pt}{0pt}{BAChapterEdge},
+        drop fuzzy shadow=BAThemeSecondary!12
+      ]
+      \raggedright
+      \IfBooleanF{#1}{%
+        {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\textcolor{BAThemeTitle}{\BA@ChapterNumberTag}}
+        \par\vspace{1.5mm}%
+      }%
+      {\sffamily\bfseries\fontsize{23}{28}\selectfont\color{BAThemeDark}%
+        \BA@FitLine{\linewidth}{#2}\par}
+      \IfBooleanF{#1}{%
+        \vspace{2.2mm}
+        {\sffamily\fontsize{9.5}{12}\selectfont\textcolor{BAThemeInk}{\BA@chaptermission}}%
+      }%
+      \end{tcolorbox}
+      \end{minipage}%
+    };
+  \end{tikzpicture}
+  \par\vspace{3mm}%
+}
+
+
+\let\BA@OldChapter\chapter
+\RenewDocumentCommand{\chapter}{s o m}{%
+  \IfBooleanTF{#1}{%
+    % A starred heading with a banner gets a top-level contents entry.
+    % Ordinary \chapter* headings keep the base class layout.
+    \IfNoValueTF{#2}{\BA@OldChapter*{#3}}{%
+      \clearpage\thispagestyle{plain}\global\@topnum\z@
+      \BAChapterSetup{image={#2}}%
+      \BA@ResetChapterLevelCounters
+      \phantomsection
+      \NR@gettitle{#3}\def\@currentlabel{#3}%
+      % No counter belongs to a starred heading. Clear the preceding section
+      % so the label hook keeps the title instead of recomputing section C.0.
+      \let\@currentcounter\@empty
+      \def\cref@currentlabel{[chapter][][]#3}%
+      \addcontentsline{toc}{chapter}{#3}%
+      \markboth{#3}{#3}%
+      \BA@ChapterVisualStart*{#3}%
+      \@afterheading
+    }%
+  }{%
+    \clearpage\thispagestyle{plain}\global\@topnum\z@
+    \refstepcounter{chapter}%
+    \BA@ResetChapterLevelCounters
+    \IfNoValueTF{#2}{\BAC@ChapterEntry{#3}}{\BAC@ChapterEntry{#2}}%
+    \addtocontents{lof}{\protect\addvspace{10\p@}}%
+    \addtocontents{lot}{\protect\addvspace{10\p@}}%
+    \BA@ChapterVisualStart{#3}%
+    \@afterheading
+  }%
+}
+\newcommand{\BAC@ChapterEntry}[1]{%
+  \NR@gettitle{#1}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+  \chaptermark{#1}%
+}
+\endinput

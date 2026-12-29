@@ -1,0 +1,4585 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch2.jpg},
+  student = {Kisaki},
+  quote = {Existence, uniqueness, and comparison reveal the analytic structure behind first-order equations.},
+  mission = {Develop the fundamental theory of first-order differential equations through contraction mappings, existence and uniqueness, continuation, Peano's theorem, holomorphic solutions, and differential inequalities.},
+  label = {CHAPTER}
+}
+
+\chapter[Theory of First Order Differential Equations]{Theory of First Order \mbox{Differential Equations}}
+\label{ch:theory-first-order-equations}
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Prove all things.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Kisaki},
+  school = {Shanhaijing},
+  role = {First-Order Theory Guide},
+  focus = {fixed-point methods, existence and uniqueness, continuation, compactness, holomorphic solutions, and comparison principles},
+  advice = {Separate the assumptions needed for existence, uniqueness, and comparison; they encode genuinely different mechanisms.},
+  duty = {Track the hypotheses of every theorem, the mechanism of each existence proof, and the obstruction to continuation at maximal endpoints.},
+  image = {assets/character/Kisaki.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {FIRST-ORDER THEORY ROUTE},
+  objective = {Build the analytic theory of first-order initial value problems, moving from contraction-based uniqueness to compactness-based existence and finally to comparison methods for organizing nonunique solution families.},
+  prerequisites = {The first-order equations of Chapter~\ref{ch:first-order-integrable-cases}, elementary real analysis, basic metric and normed-space language, and standard facts on continuous and holomorphic functions.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Extract the functional-analytic tools needed for ODEs: Banach spaces, weighted maximum norms, Lipschitz operators, contractions, and successive approximation.}
+    \BACheckpoint{02}{Establish the Picard--Lindelöf theory, including local existence and uniqueness, continuation, maximal solutions, and singular initial value problems.}
+    \BACheckpoint{03}{Prove Peano's existence theorem by approximation and compactness, and distinguish existence mechanisms from uniqueness mechanisms.}
+    \BACheckpoint{04}{Extend the initial value theory to complex differential equations and derive local holomorphic and power-series solutions.}
+    \BACheckpoint{05}{Develop upper and lower solutions, maximal and minimal integrals, weak and strong comparison principles, and the separatrix viewpoint.}
+  },
+  output = {A rigorous first-order existence theory organized around three complementary mechanisms: contraction for uniqueness, compactness for existence, and order for comparison and extremal solutions.}
+}
+
+\section{Tools from Functional Analysis}
+\label{sec:tools-functional-analysis}
+
+Functional analysis enters the theory of differential equations through a
+simple but powerful idea: an initial value problem can often be reformulated
+as an operator equation
+\[
+u=Tu
+\]
+in a suitable space of functions.  The principal tool of this section is the
+contraction principle.  We therefore recall only the functional-analytic
+notions needed for this purpose.
+
+\subsection{Banach Spaces and Weighted Maximum Norms}
+
+Let \(X\) be a real or complex vector space.  A \emph{norm} on \(X\) is a
+function \(x\mapsto \|x\|\) satisfying
+\[
+\|x\|\ge 0,
+\qquad
+\|x\|=0 \iff x=0,
+\qquad
+\|\lambda x\|=|\lambda|\,\|x\|,
+\qquad
+\|x+y\|\le \|x\|+\|y\|.
+\]
+In particular,
+\[
+\bigl|\|x\|-\|y\|\bigr|
+\le
+\|x-y\|.
+\]
+A sequence \((x_n)\subset X\) is \emph{Cauchy} if
+\[
+\|x_n-x_m\|\longrightarrow 0
+\qquad
+(n,m\to\infty).
+\]
+A normed space in which every Cauchy sequence converges is called a
+\emph{Banach space}.
+
+The principal function space used for first-order differential equations is
+\[
+C(K)
+=
+\{u:K\to\mathbb{K}:u\text{ continuous}\},
+\qquad
+\mathbb{K}=\mathbb{R}\ \text{or}\ \mathbb{C},
+\]
+where \(K\) is compact, equipped with the maximum norm
+\[
+\|u\|_\infty
+=
+\max_{x\in K}|u(x)|.
+\]
+
+\begin{proposition}[Completeness of \(C(K)\)]
+\label{prop:ode:Ck-banach}
+The space \(C(K)\), equipped with the maximum norm, is a Banach space.
+Convergence in \(\|\cdot\|_\infty\) is precisely uniform convergence.
+\end{proposition}
+
+\begin{proof}
+If \((u_n)\) is Cauchy in the maximum norm, then it is uniformly Cauchy.
+Hence \(u_n\) converges uniformly to some function \(u\), and the uniform
+limit theorem gives \(u\in C(K)\).  Moreover,
+\[
+\|u_n-u\|_\infty\longrightarrow 0.
+\]
+Thus \(C(K)\) is complete.
+\end{proof}
+
+For differential equations it is often useful to change the norm without
+changing the underlying function space.  Let \(p:K\to(0,\infty)\) satisfy
+\[
+0<\alpha\le p(x)\le\beta<\infty
+\qquad (x\in K),
+\]
+and define the weighted maximum norm
+\[
+\|u\|_p
+=
+\max_{x\in K}|u(x)|p(x).
+\]
+Then
+\[
+\alpha\|u\|_\infty
+\le
+\|u\|_p
+\le
+\beta\|u\|_\infty.
+\]
+Hence \(\|\cdot\|_p\) and \(\|\cdot\|_\infty\) are equivalent; in particular,
+they determine the same convergent sequences and \(C(K)\) remains complete
+under \(\|\cdot\|_p\).
+
+The same observation applies to the corresponding spaces of bounded
+holomorphic functions with a positive bounded weight; this form will be used
+later for differential equations in the complex domain.
+
+\begin{remark}[Why the weight matters]
+\label{rem:weighted-norm-purpose}
+Equivalent norms preserve the topology of the function space, but they need
+not give the same operator norm.  Thus a suitable weight can turn an operator
+which is not contractive in the ordinary maximum norm into a contraction.
+This elementary device will be decisive in the existence theorem of the next
+section.
+\end{remark}
+
+
+\subsection{Lipschitz Operators and Integral Operators}
+
+Let \(E\) and \(F\) be normed spaces and let \(D\subset E\).  An operator
+\(T:D\to F\) satisfies a \emph{Lipschitz condition} on \(D\) if there exists
+\(q\ge0\) such that
+\[
+\|Tx-Ty\|
+\le
+q\|x-y\|
+\qquad
+(x,y\in D).
+\]
+Every Lipschitz operator is continuous.
+
+If \(T:E\to F\) is linear, its least Lipschitz constant is its
+\emph{operator norm},
+\[
+\|T\|
+=
+\sup_{\|x\|\le1}\|Tx\|,
+\]
+and
+\[
+\|Tx\|\le\|T\|\,\|x\|.
+\]
+
+The model operator for initial value problems is a Volterra integral
+operator.  Let
+\[
+J=[a,b],
+\qquad
+(Vf)(x)=\int_a^x f(t)\,dt.
+\]
+With the maximum norm,
+\[
+|(Vf)(x)|
+\le
+(x-a)\|f\|_\infty,
+\]
+and therefore
+\[
+\|Vf\|_\infty
+\le
+(b-a)\|f\|_\infty.
+\]
+Taking \(f\equiv1\) shows that
+\[
+\|V\|_\infty=b-a.
+\]
+
+Now equip \(C(J)\) with the weighted norm
+\[
+\|f\|_w
+=
+\max_{x\in J}|f(x)|e^{-x}.
+\]
+Since
+\[
+|f(t)|
+\le
+e^t\|f\|_w,
+\]
+we obtain
+\[
+e^{-x}|(Vf)(x)|
+\le
+\|f\|_w
+e^{-x}\int_a^x e^t\,dt
+=
+\bigl(1-e^{a-x}\bigr)\|f\|_w.
+\]
+Consequently,
+\[
+\|V\|_w
+=
+1-e^{a-b}
+<1.
+\]
+
+Thus the same Volterra operator, which has norm \(b-a\) in the ordinary
+maximum norm, is automatically contractive in this weighted norm.
+
+
+\subsection{Contractive Mappings and Successive Approximation}
+
+Let \(B\) be a Banach space and \(D\subset B\).  A mapping \(T:D\to B\)
+is called a \emph{contraction} if
+\[
+\|Tx-Ty\|
+\le
+q\|x-y\|,
+\qquad
+0\le q<1,
+\]
+for all \(x,y\in D\).
+
+A fixed point of \(T\) is an element \(x\in D\) satisfying
+\[
+x=Tx.
+\]
+Starting from \(x_0\in D\), the iteration
+\[
+x_{n+1}=Tx_n,
+\qquad
+n=0,1,2,\ldots,
+\]
+is called the \emph{method of successive approximations}.
+
+\begin{theorem}[Contraction Principle]
+\label{thm:contraction-principle}
+Let \(D\) be a nonempty closed subset of a Banach space \(B\), and let
+\(T:D\to B\) satisfy
+\[
+T(D)\subset D
+\]
+and
+\[
+\|Tx-Ty\|
+\le
+q\|x-y\|,
+\qquad
+x,y\in D,
+\qquad
+0\le q<1.
+\]
+Then \(T\) has exactly one fixed point \(x^\ast\in D\).
+
+For every \(x_0\in D\), the successive approximations
+\[
+x_{n+1}=Tx_n
+\]
+converge to \(x^\ast\), and
+\[
+\|x_n-x^\ast\|
+\le
+\frac{1}{1-q}\|x_{n+1}-x_n\|
+\le
+\frac{q^n}{1-q}\|x_1-x_0\|.
+\]
+\end{theorem}
+
+\begin{proof}
+Since \(T(D)\subset D\), the entire sequence \((x_n)\) remains in \(D\).
+The contraction estimate gives inductively
+\begin{equation}
+\|x_{n+1}-x_n\|
+=
+\|Tx_n-Tx_{n-1}\|
+\le
+q^n\|x_1-x_0\|.
+\label{eq:successive-difference}
+\end{equation}
+
+A second estimate will be useful.  For arbitrary \(x,y\in D\),
+\[
+x-y
+=
+(x-Tx)+(Tx-Ty)+(Ty-y),
+\]
+hence
+\[
+\|x-y\|
+\le
+\|x-Tx\|+q\|x-y\|+\|y-Ty\|.
+\]
+Therefore
+\begin{equation}
+\boxed{
+\|x-y\|
+\le
+\frac{1}{1-q}
+\bigl(
+\|x-Tx\|+\|y-Ty\|
+\bigr).
+}
+\label{eq:defect-inequality}
+\end{equation}
+This is the \emph{defect inequality}.
+
+Applying \eqref{eq:defect-inequality} to \(x_{n+p}\) and \(x_n\), and then
+using \eqref{eq:successive-difference}, yields
+\[
+\begin{aligned}
+\|x_{n+p}-x_n\|
+&\le
+\frac{1}{1-q}
+\left(
+\|x_{n+p+1}-x_{n+p}\|
++
+\|x_{n+1}-x_n\|
+\right)
+\\
+&\le
+\frac{q^n(1+q^p)}{1-q}
+\|x_1-x_0\|.
+\end{aligned}
+\]
+Thus \((x_n)\) is Cauchy.  Since \(B\) is complete and \(D\) is closed,
+there exists \(x^\ast\in D\) such that \(x_n\to x^\ast\).  The contraction
+\(T\) is continuous, so
+\[
+Tx^\ast
+=
+\lim_{n\to\infty}Tx_n
+=
+\lim_{n\to\infty}x_{n+1}
+=
+x^\ast.
+\]
+Hence \(x^\ast\) is a fixed point.
+
+If \(x^\ast\) and \(y^\ast\) are fixed points, then
+\[
+\|x^\ast-y^\ast\|
+\le
+q\|x^\ast-y^\ast\|,
+\]
+and \(q<1\) implies \(x^\ast=y^\ast\).  Finally, setting
+\(y=x^\ast\) in \eqref{eq:defect-inequality} gives
+\[
+\|x_n-x^\ast\|
+\le
+\frac{1}{1-q}\|x_n-Tx_n\|
+=
+\frac{1}{1-q}\|x_{n+1}-x_n\|,
+\]
+and \eqref{eq:successive-difference} gives the stated estimate.
+\end{proof}
+
+\begin{remark}[Defect and error]
+\label{rem:defect-error}
+For any \(x\in D\), the quantity
+\[
+x-Tx
+\]
+measures the defect of \(x\) from being a fixed point.  Once the contraction
+constant \(q\) is known, \eqref{eq:defect-inequality} gives the a posteriori
+estimate
+\[
+\|x-x^\ast\|
+\le
+\frac{1}{1-q}\|x-Tx\|.
+\]
+Thus the contraction principle gives not only existence and uniqueness, but
+also quantitative control of successive approximation.
+\end{remark}
+
+In the scalar case \(D=[a,b]\subset\mathbb{R}\), if \(T\in C^1(D)\),
+\(T(D)\subset D\), and
+\[
+|T'(x)|\le q<1
+\qquad (x\in D),
+\]
+then the mean value theorem shows that \(T\) is a contraction.  The equation
+\(x=T(x)\) therefore has a unique solution, and the iteration
+\(x_{n+1}=T(x_n)\) converges to it from every \(x_0\in D\).
+
+
+\subsection{Exercises}
+
+\begin{exercise}[Weighted spaces]
+\label{ex:weighted-banach-space}
+Let \(M\subset\mathbb{R}^n\) be arbitrary and let
+\(p:M\to(0,\infty)\) be continuous.  Define
+\[
+C(M;p)
+=
+\left\{
+f\in C(M):
+\|f\|_p
+:=
+\sup_{x\in M}|f(x)|p(x)
+<\infty
+\right\}.
+\]
+
+\begin{enumerate}
+  \item Show that \(C(M;p)\) is a real or complex Banach space.
+
+  \item Let \(L=C([0,1])\) and
+  \[
+  \|f\|
+  =
+  \max_{0\le x\le1}x^2|f(x)|.
+  \]
+  Show that this is a norm on \(L\), but that \(L\) is not complete
+  with respect to this norm.
+
+  \item If \(\phi,\psi:M\to\mathbb{R}\) satisfy
+  \(\phi(x)\le\psi(x)\), show that
+  \[
+  \mathcal D
+  =
+  \left\{
+  f\in C(M;p):
+  \phi(x)\le f(x)\le\psi(x)
+  \text{ for every }x\in M
+  \right\}
+  \]
+  is closed in \(C(M;p)\).
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For (1), a Cauchy sequence in \(\|\cdot\|_p\) is uniformly Cauchy on every
+neighborhood on which \(p\) has a positive lower bound.  This gives a locally
+uniform, hence continuous, limit; then pass to the limit in the Cauchy
+estimate itself.
+
+For (2), use
+\[
+f_n(x)
+=
+\begin{cases}
+n, & 0\le x\le 1/n,\\[1mm]
+1/x, & 1/n\le x\le1.
+\end{cases}
+\]
+The functions \(x^2f_n(x)\) converge uniformly, while a norm limit in
+\(C([0,1])\) would have to agree with \(1/x\) on \((0,1]\).
+
+For (3), norm convergence implies pointwise convergence because
+\(p(x)>0\) at every fixed \(x\); pass the two pointwise inequalities to the
+limit.
+\end{proofidea}
+
+
+\begin{exercise}[The norm of a Volterra operator]
+\label{ex:volterra-weighted-norms}
+Let \(J=[0,a]\), and define
+\[
+\|f\|_0=\max_J|f(x)|,
+\qquad
+\|f\|_1=\max_J |f(x)|e^{-ax},
+\qquad
+\|f\|_2=\max_J |f(x)|e^{-x^2}.
+\]
+For
+\[
+(Tf)(x)
+=
+\int_0^x t f(t)\,dt,
+\]
+determine the corresponding operator norms
+\[
+\|T\|_0,
+\qquad
+\|T\|_1,
+\qquad
+\|T\|_2.
+\]
+
+Then show that
+\[
+y(x)
+=
+\frac12x^2+\int_0^x t\,y(t)\,dt
+\]
+has exactly one solution on \(J\), and recover it both as an initial value
+problem and by successive approximation beginning with \(y_0=0\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For a weighted maximum norm
+\[
+\|f\|_w=\max_J w(x)|f(x)|,
+\]
+positivity of the kernel gives
+\[
+\|T\|_w
+=
+\max_{0\le x\le a}
+w(x)\int_0^x\frac{t}{w(t)}\,dt.
+\]
+Apply this formula with
+\[
+w(x)=1,\qquad e^{-ax},\qquad e^{-x^2}.
+\]
+The last weight immediately produces a contraction.
+
+For the integral equation, differentiate to obtain
+\[
+y'=x+xy,
+\qquad
+y(0)=0.
+\]
+For the iterative construction, observe that repeated application of \(T\)
+generates the successive terms of the exponential series in \(x^2/2\).
+\end{proofidea}
+
+
+\begin{exercise}[Completeness of \(C^1(J)\)]
+\label{ex:C1-completeness}
+Let \(J=[a,b]\).  On \(C^1(J)\) consider
+\[
+\|f\|_0=\max_J|f|,
+\qquad
+\|f\|_{C^1}
+=
+\|f\|_0+\|f'\|_0.
+\]
+Show that \(C^1(J)\) is a Banach space with respect to
+\(\|\cdot\|_{C^1}\), but is not complete with respect to
+\(\|\cdot\|_0\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If \((f_n)\) is Cauchy in \(\|\cdot\|_{C^1}\), then
+\(f_n\to f\) and \(f_n'\to g\) uniformly.  Pass to the limit in
+\[
+f_n(x)-f_n(a)
+=
+\int_a^x f_n'(t)\,dt
+\]
+to conclude that \(f\in C^1(J)\) and \(f'=g\).
+
+For the maximum norm, choose an interior point \(c\in(a,b)\) and approximate
+the nondifferentiable function \(|x-c|\) uniformly by \(C^1\)-functions, for
+example
+\[
+f_n(x)=\sqrt{(x-c)^2+\frac1n}.
+\]
+\end{proofidea}
+
+\section{An Existence and Uniqueness Theorem}
+\label{sec:existence-uniqueness-first-order}
+
+We now turn from explicitly integrable equations to the general initial value
+problem
+\begin{equation}
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta.
+  \label{eq:ivp-first-order-general}
+\end{equation}
+The central point is that the differential equation can be rewritten as a fixed
+point problem for a Volterra integral operator.  The contraction principle from
+Section~\ref{sec:tools-functional-analysis} then yields existence and uniqueness
+under a Lipschitz hypothesis.
+
+Throughout this section all functions are real-valued unless otherwise stated.
+
+
+\subsection{Integral Formulation and Picard--Lindelöf Theory}
+
+We begin with the case in which the right-hand side is defined in a whole
+strip.  Let
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  S=J\times\mathbb{R},
+  \qquad
+  a>0,
+\]
+and suppose that
+\[
+  f\in C(S)
+\]
+satisfies the Lipschitz condition
+\begin{equation}
+  |f(x,y)-f(x,z)|
+  \le
+  L|y-z|,
+  \qquad
+  (x,y),(x,z)\in S.
+  \label{eq:lipschitz-y-strip}
+\end{equation}
+
+\begin{theorem}[Existence and uniqueness on a strip]
+\label{thm:picard-lindelof-strip}
+Under the assumptions above, the initial value problem
+\eqref{eq:ivp-first-order-general} has exactly one solution on \(J\).
+\end{theorem}
+
+\begin{proof}
+The initial value problem is first converted into an integral equation.
+
+If \(y\) solves \eqref{eq:ivp-first-order-general}, then
+\(x\mapsto f(x,y(x))\) is continuous, and the fundamental theorem of calculus
+gives
+\begin{equation}
+  y(x)
+  =
+  \eta+\int_\xi^x f(t,y(t))\,dt.
+  \label{eq:picard-integral-equation}
+\end{equation}
+Conversely, if \(y\in C(J)\) satisfies
+\eqref{eq:picard-integral-equation}, then its right-hand side is continuously
+differentiable; hence
+\[
+  y'(x)=f(x,y(x)),
+  \qquad
+  y(\xi)=\eta.
+\]
+Thus the differential and integral formulations are equivalent.
+
+Define \(T:C(J)\to C(J)\) by
+\begin{equation}
+  (Ty)(x)
+  :=
+  \eta+\int_\xi^x f(t,y(t))\,dt.
+  \label{eq:picard-operator}
+\end{equation}
+Solutions are precisely the fixed points of \(T\).
+
+With the ordinary maximum norm,
+\[
+\begin{aligned}
+  |(Ty)(x)-(Tz)(x)|
+  &\le
+  \int_\xi^x
+  |f(t,y(t))-f(t,z(t))|\,dt
+  \\
+  &\le
+  L(x-\xi)\|y-z\|_\infty,
+\end{aligned}
+\]
+and therefore
+\[
+  \|Ty-Tz\|_\infty
+  \le
+  La\|y-z\|_\infty.
+\]
+This gives a contraction only when \(La<1\).
+
+To avoid this restriction, equip \(C(J)\) with the equivalent weighted norm
+\[
+  \|y\|_\alpha
+  :=
+  \max_{\xi\le x\le\xi+a}
+  |y(x)|e^{-\alpha(x-\xi)},
+  \qquad
+  \alpha>0.
+\]
+Then
+\[
+  |y(t)-z(t)|
+  \le
+  e^{\alpha(t-\xi)}
+  \|y-z\|_\alpha,
+\]
+and hence
+\[
+\begin{aligned}
+  e^{-\alpha(x-\xi)}
+  |(Ty)(x)-(Tz)(x)|
+  &\le
+  L\|y-z\|_\alpha
+  e^{-\alpha(x-\xi)}
+  \int_\xi^x e^{\alpha(t-\xi)}\,dt
+  \\
+  &=
+  \frac{L}{\alpha}
+  \bigl(1-e^{-\alpha(x-\xi)}\bigr)
+  \|y-z\|_\alpha
+  \\
+  &\le
+  \frac{L}{\alpha}\|y-z\|_\alpha.
+\end{aligned}
+\]
+Choosing \(\alpha>L\), for instance \(\alpha=2L\) when \(L>0\),
+makes \(T\) a contraction.  Since \(C(J)\) is complete in the equivalent
+weighted norm, the contraction principle gives a unique fixed point.
+\end{proof}
+
+The proof also yields the classical \emph{Picard iterates}
+\begin{equation}
+  y_{n+1}(x)
+  =
+  \eta+
+  \int_\xi^x f(t,y_n(t))\,dt,
+  \qquad
+  n=0,1,2,\ldots,
+  \label{eq:picard-iteration}
+\end{equation}
+which converge uniformly on \(J\) to the unique solution for every initial
+choice \(y_0\in C(J)\).
+
+A natural starting function when no additional information is available is
+\(y_0\equiv\eta\).
+
+\begin{remark}
+The use of the weighted norm is structural rather than cosmetic.  In the
+ordinary maximum norm the contraction constant grows with the length of the
+interval; the exponential weight absorbs this growth and proves existence on
+the entire strip interval in one step.
+\end{remark}
+
+A convenient sufficient condition for \eqref{eq:lipschitz-y-strip} is
+\[
+  f_y\in C(S),
+  \qquad
+  |f_y(x,y)|\le L
+  \quad\text{in }S,
+\]
+since the mean value theorem then gives the required Lipschitz estimate.
+
+The same theorem holds on a left interval
+\[
+  J_-=[\xi-a,\xi].
+\]
+One may either repeat the argument using the weight
+\(e^{-\alpha|x-\xi|}\), or reflect the independent variable about
+\(x=\xi\).
+
+
+\subsection{Local Existence in a Rectangle}
+
+The global strip assumption is unnecessarily strong for a local initial value
+problem.  Let
+\[
+  R
+  =
+  \{
+    (x,y):
+    \xi\le x\le\xi+a,\,
+    |y-\eta|\le b
+  \},
+  \qquad
+  a,b>0,
+\]
+and assume that
+\[
+  f\in C(R)
+\]
+satisfies a Lipschitz condition in \(y\) on \(R\).  Set
+\[
+  A:=\max_R |f|.
+\]
+
+\begin{theorem}[Local rectangle theorem]
+\label{thm:local-rectangle}
+The initial value problem
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta
+\]
+has exactly one solution at least on
+\[
+  [\xi,\xi+\alpha],
+  \qquad
+  \alpha
+  =
+  \min\left\{
+    a,\frac{b}{A}
+  \right\},
+\]
+with the convention \(b/A=\infty\) when \(A=0\).
+
+The analogous statement holds on a rectangle lying to the left of
+\((\xi,\eta)\).
+\end{theorem}
+
+\begin{proof}
+Following Walter, extend \(f\) from \(R\) to the whole strip
+\[
+  S=[\xi,\xi+a]\times\mathbb{R}
+\]
+by freezing its values at the horizontal sides:
+\[
+  \widetilde f(x,y)
+  :=
+  \begin{cases}
+    f(x,\eta-b), & y<\eta-b,\\
+    f(x,y),      & |y-\eta|\le b,\\
+    f(x,\eta+b), & y>\eta+b.
+  \end{cases}
+\]
+The extension is continuous and satisfies the same Lipschitz condition in
+\(y\).  By Theorem~\ref{thm:picard-lindelof-strip}, the extended problem has
+a unique solution.
+
+As long as this solution remains in \(R\), it also solves the original
+problem.  Since
+\[
+  |y'|
+  =
+  |\widetilde f(x,y)|
+  \le A
+\]
+whenever the solution lies in \(R\),
+\[
+  |y(x)-\eta|
+  \le
+  A|x-\xi|.
+\]
+Thus
+\[
+  |x-\xi|
+  \le
+  \frac{b}{A}
+  \quad\Longrightarrow\quad
+  |y(x)-\eta|\le b,
+\]
+and the solution cannot leave \(R\) before
+\[
+  x=\xi+\min\left\{a,\frac bA\right\}.
+\]
+Uniqueness follows from uniqueness for the extended problem.
+\end{proof}
+
+The same theorem can be proved without extending \(f\).  One works directly
+in the closed subset
+\[
+  \mathcal D
+  =
+  \left\{
+    u\in C([\xi,\xi+\alpha]):
+    |u(x)-\eta|\le b
+  \right\},
+\]
+shows that the Picard operator maps \(\mathcal D\) into itself, and applies the
+contraction principle there.
+
+
+\subsection{Local Lipschitz Conditions and Local Solvability}
+
+The preceding theorem only requires a Lipschitz estimate near the initial
+point.
+
+\begin{definition}
+Let \(D\subset\mathbb{R}^2\).  A function \(f:D\to\mathbb{R}\) is
+\emph{locally Lipschitz continuous with respect to \(y\)} if for every
+\((x_0,y_0)\in D\) there exist a neighborhood \(U\) of \((x_0,y_0)\) and
+a constant \(L\ge0\) such that
+\[
+  |f(x,y)-f(x,z)|
+  \le
+  L|y-z|
+\]
+whenever \((x,y),(x,z)\in U\cap D\).
+\end{definition}
+
+If \(D\) is open and \(f_y\in C(D)\), then \(f\) is locally Lipschitz in
+\(y\).  Indeed, on a sufficiently small closed ball
+\[
+  \overline{B((x_0,y_0),r)}\subset D
+\]
+the derivative \(f_y\) is bounded, and the mean value theorem applies in the
+vertical variable.
+
+\begin{theorem}[Local Picard--Lindelöf theorem]
+\label{thm:local-picard-lindelof}
+Let \(D\subset\mathbb{R}^2\) be open.  Suppose
+\[
+  f\in C(D)
+\]
+and \(f\) is locally Lipschitz continuous with respect to \(y\).
+Then for every
+\[
+  (\xi,\eta)\in D
+\]
+the initial value problem
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta
+\]
+has a unique solution in some neighborhood of \(\xi\).
+\end{theorem}
+
+\begin{proof}
+Choose a sufficiently small rectangle about \((\xi,\eta)\) whose closure is
+contained in \(D\).  On this compact rectangle, \(f\) satisfies a Lipschitz
+condition in \(y\).  Theorem~\ref{thm:local-rectangle} applies to the right
+and to the left of \(\xi\).
+\end{proof}
+
+The distinction between global and local Lipschitz continuity is essential.
+For example,
+\[
+  f(x,y)=y^2
+\]
+is locally Lipschitz on \(\mathbb{R}^2\), since
+\[
+  |y^2-z^2|
+  =
+  |y+z|\,|y-z|,
+\]
+but it is not globally Lipschitz in \(y\) on the whole plane.
+
+
+\subsection{Continuation of Local Solutions}
+
+Local uniqueness allows compatible solutions to be glued together.
+
+\begin{lemma}[Gluing of compatible solutions]
+\label{lem:gluing-solutions}
+Let \(\{\phi_\alpha\}_{\alpha\in A}\) be solutions of the same initial value
+problem, with \(\phi_\alpha\) defined on an interval \(J_\alpha\) containing
+\(\xi\).  Suppose
+\[
+  \phi_\alpha=\phi_\beta
+  \qquad
+  \text{on }J_\alpha\cap J_\beta
+\]
+for every \(\alpha,\beta\in A\).  Then there exists a unique solution
+\(\phi\) on
+\[
+  J=\bigcup_{\alpha\in A}J_\alpha
+\]
+such that
+\[
+  \phi|_{J_\alpha}=\phi_\alpha
+  \qquad
+  (\alpha\in A).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(x\in J\), choose \(\alpha\) with \(x\in J_\alpha\) and set
+\[
+  \phi(x):=\phi_\alpha(x).
+\]
+The compatibility hypothesis makes this definition independent of the choice
+of \(\alpha\).  Every \(x\in J\) lies in some interval on which \(\phi\)
+coincides with a genuine solution, hence \(\phi\) itself solves the
+differential equation.
+\end{proof}
+
+We next isolate the mechanism that permits continuation through a finite
+endpoint.
+
+\begin{lemma}[Extension lemma]
+\label{lem:extension-first-order}
+Let \(D\subset\mathbb{R}^2\) and \(f\in C(D)\).
+
+\begin{enumerate}
+  \item Suppose \(\phi\) solves
+  \[
+    y'=f(x,y)
+  \]
+  on \([\xi,b)\), where \(b<\infty\), and suppose its graph is contained in
+  a compact set
+  \[
+    K\subset D.
+  \]
+  Then \(\phi\) extends continuously to \(x=b\), and the extended function
+  solves the differential equation on \([\xi,b]\).
+
+  \item If \(\phi\) is a solution on \([\xi,b]\), \(\psi\) is a solution on
+  \([b,c]\), and
+  \[
+    \phi(b)=\psi(b),
+  \]
+  then
+  \[
+    u(x)
+    =
+    \begin{cases}
+      \phi(x), & \xi\le x\le b,\\
+      \psi(x), & b<x\le c,
+    \end{cases}
+  \]
+  is a solution on \([\xi,c]\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), continuity of \(f\) on the compact set \(K\) gives
+\[
+  |f|\le C
+  \quad\text{on }K.
+\]
+Hence
+\[
+  |\phi'(x)|\le C,
+\]
+so \(\phi\) is Lipschitz, hence uniformly continuous, on \([\xi,b)\).
+Therefore
+\[
+  \beta:=\lim_{x\uparrow b}\phi(x)
+\]
+exists.  Since the graph remains in the compact subset \(K\subset D\),
+\[
+  (b,\beta)\in K\subset D.
+\]
+Define \(\phi(b)=\beta\).  From
+\[
+  \phi(x)
+  =
+  \phi(\xi)+
+  \int_\xi^x f(t,\phi(t))\,dt
+\]
+and continuity of the integrand, the same identity holds at \(x=b\).
+Consequently the extended function is differentiable from the left at \(b\)
+and
+\[
+  \phi'(b)=f(b,\phi(b)).
+\]
+
+For (2), the left and right derivatives at \(b\) both equal
+\[
+  f(b,\phi(b))
+  =
+  f(b,\psi(b)),
+\]
+so the pasted function is differentiable at \(b\) and satisfies the
+differential equation throughout \([\xi,c]\).
+\end{proof}
+
+
+\subsection{Maximal Solutions and the Boundary Alternative}
+
+We can now pass from local solutions to the unique maximal continuation.
+
+\begin{theorem}[Maximal existence and uniqueness]
+\label{thm:maximal-solution-first-order}
+Let \(D\subset\mathbb{R}^2\) be open, and suppose
+\[
+  f\in C(D)
+\]
+is locally Lipschitz continuous with respect to \(y\).  Then for every
+\[
+  (\xi,\eta)\in D
+\]
+there exists a unique nonextendable solution \(\phi\) of
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta.
+\]
+Every other solution of the same initial value problem is a restriction of
+\(\phi\).
+
+Moreover, toward each endpoint of its interval of existence, the graph of
+\(\phi\) comes arbitrarily close to the boundary of \(D\), in the sense that it
+cannot eventually remain in any compact subset of \(D\).
+\end{theorem}
+
+\begin{proof}
+We first prove uniqueness on overlaps.
+
+Let \(\phi\) and \(\psi\) be two solutions defined on a common interval
+containing \(\xi\).  Suppose, for contradiction, that they separate somewhere
+to the right of \(\xi\).  Let \(x_0\) be the first point at which separation can
+occur.  Then
+\[
+  \phi(x_0)=\psi(x_0).
+\]
+Local uniqueness at
+\[
+  (x_0,\phi(x_0))
+\]
+implies that the two solutions agree in a right neighborhood of \(x_0\),
+contradicting the definition of \(x_0\).  The argument to the left is identical.
+Thus any two solutions coincide on their common interval of existence.
+
+The preceding gluing lemma can therefore be applied to the collection of all
+solutions through \((\xi,\eta)\).  Their union produces a solution \(\phi\)
+on the union of all their intervals, and by construction \(\phi\) cannot be
+extended.
+
+It remains to characterize the endpoints.  Suppose, for example, that the
+right-hand part of the graph of \(\phi\) were contained in some compact
+set
+\[
+  K\Subset D.
+\]
+If the right endpoint of the interval of existence is \(b<\infty\), then
+Lemma~\ref{lem:extension-first-order} extends \(\phi\) to \(x=b\).
+Since
+\[
+  (b,\phi(b))\in D,
+\]
+the local existence theorem produces a solution starting from this point.
+The second part of the extension lemma then extends \(\phi\) beyond \(b\),
+contradicting maximality.
+
+Hence a nonextendable solution cannot remain in a compact subset of \(D\)
+as a finite endpoint is approached.
+\end{proof}
+
+More explicitly, suppose the maximal solution is defined to the right on
+\[
+  [\xi,\beta),
+  \qquad
+  \beta\le\infty.
+\]
+Then one of the following alternatives occurs:
+
+\begin{enumerate}
+  \item \(\beta=\infty\);
+  \item \(\beta<\infty\) and the solution becomes unbounded as
+  \(x\uparrow\beta\);
+  \item \(\beta<\infty\) and
+  \[
+    \operatorname{dist}\bigl((x,\phi(x)),\partial D\bigr)
+    \longrightarrow 0
+  \]
+  along a sequence \(x\uparrow\beta\).
+\end{enumerate}
+
+In particular, if
+\[
+  D=\mathbb{R}^2
+\]
+and \(\beta<\infty\), then a maximal solution must become unbounded toward
+that endpoint.
+
+\begin{remark}
+Here \emph{maximal solution} means maximal with respect to extension of its
+interval of definition.  Later, in the theory of differential inequalities,
+\emph{maximal integral} will mean a solution maximal with respect to the
+pointwise order.  The two notions are logically distinct.
+\end{remark}
+
+
+\subsection{Exercises}
+
+\begin{exercise}[Volterra integral equations]
+\label{ex:volterra-unique-general}
+Let \(g\in C([0,a])\), and suppose
+\[
+  k(x,t,z)
+\]
+is continuous for
+\[
+  0\le t\le x\le a,
+  \qquad
+  z\in\mathbb{R},
+\]
+and satisfies
+\[
+  |k(x,t,z)-k(x,t,w)|
+  \le
+  L|z-w|.
+\]
+Show that
+\[
+  u(x)
+  =
+  g(x)
+  +
+  \int_0^x k(x,t,u(t))\,dt
+\]
+has exactly one continuous solution on \([0,a]\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Define the associated Volterra operator on \(C([0,a])\).  With an
+exponentially weighted maximum norm, estimate the difference of two images
+exactly as in the proof of Theorem~\ref{thm:picard-lindelof-strip}; choose the
+weight large enough to make the operator contractive.
+\end{proofidea}
+
+
+\begin{exercise}[Compact sets and local Lipschitz continuity]
+\label{ex:local-to-uniform-lipschitz}
+Assume that \(f\) is locally Lipschitz continuous in \(y\) on an open set
+\(D\subset\mathbb{R}^2\).  Let \(K\Subset D\) be compact.  Show that there
+exists \(L_K>0\) such that
+\[
+  |f(x,y)-f(x,z)|
+  \le
+  L_K|y-z|
+\]
+whenever the vertical segment joining \((x,y)\) and \((x,z)\) lies in \(K\).
+
+Deduce the corresponding estimate for two continuous functions whose graphs
+lie in a common compact subset of \(D\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Cover \(K\) by finitely many neighborhoods on which local Lipschitz
+estimates hold, and take the maximum of the resulting constants.  For longer
+vertical segments, subdivide into finitely many pieces contained in such
+neighborhoods and telescope.
+\end{proofidea}
+
+
+\begin{exercise}[Finite maximal endpoints]
+\label{ex:maximal-endpoint-boundary}
+Let \(f\in C(D)\), where \(D\subset\mathbb{R}^2\) is open, and let
+\(\phi\) be a maximal solution on \([\xi,\beta)\) with \(\beta<\infty\).
+Assume that \(\phi\) comes arbitrarily close to the boundary of \(D\).
+Show that at least one of the following occurs:
+\[
+  |\phi(x)|\longrightarrow\infty
+  \quad\text{along a sequence }x\uparrow\beta,
+\]
+or
+\[
+  \operatorname{dist}\bigl((x,\phi(x)),\partial D\bigr)
+  \longrightarrow0
+  \quad\text{along a sequence }x\uparrow\beta.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If neither phenomenon occurs, a tail of the graph is bounded and remains a
+positive distance from \(\partial D\).  Its closure is then a compact subset
+of \(D\), contradicting the boundary alternative.
+\end{proofidea}
+
+
+\begin{exercise}[Rosenblatt's condition]
+\label{ex:rosenblatt-condition}
+Let \(J=[0,a]\), let \(f\in C(J\times\mathbb{R})\), and suppose
+\[
+  |f(x,y)-f(x,z)|
+  \le
+  \frac{q}{x}|y-z|,
+  \qquad
+  0<x\le a,
+  \qquad
+  q<1.
+\]
+Show that
+\[
+  y'=f(x,y),
+  \qquad
+  y(0)=\eta,
+\]
+has exactly one solution on \(J\), and that it is obtained by successive
+approximations.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write \(y=\eta+u\) and work in the space of continuous functions satisfying
+\(u(0)=0\), equipped with
+\[
+  \|u\|
+  =
+  \sup_{0<x\le a}\frac{|u(x)|}{x}.
+\]
+The Picard operator becomes a contraction with constant \(q\).
+\end{proofidea}
+
+
+
+\pdfbookmark[1]{Supplement: Singular Initial Value Problems}{ode.supplement.2.1}
+\section*{Supplement: Singular Initial Value Problems}
+\phantomsection
+\label{sec:supp-singular-initial-value-problems}
+
+We now consider the singular second-order initial value problem
+\begin{equation}
+  y''+\frac{a}{x}y'
+  =
+  f(x,y),
+  \qquad
+  0<x\le b,
+  \qquad
+  y(0)=\eta,
+  \qquad
+  y'(0)=0,
+  \qquad
+  a>0.
+  \label{eq:singular-ivp}
+\end{equation}
+Although the coefficient \(a/x\) is singular at \(x=0\), the regularity
+condition \(y'(0)=0\) removes the singularity from the admissible solution
+class.  The correct formulation is again a Volterra integral equation.
+
+
+\subsection{The Operators \(L_a\) and \(I_a\)}
+
+Let
+\[
+  J=[0,b],
+  \qquad
+  J_0=(0,b],
+\]
+and define
+\[
+  L_a y
+  :=
+  y''+\frac{a}{x}y'
+  =
+  x^{-a}(x^ay')',
+  \qquad
+  x>0.
+\]
+
+For \(f\in C(J)\), define
+\begin{equation}
+  (I_af)(x)
+  :=
+  \int_0^x
+  s^{-a}
+  \left(
+    \int_0^s t^a f(t)\,dt
+  \right)ds.
+  \label{eq:Ia-definition}
+\end{equation}
+
+\begin{lemma}[Inversion of the singular operator]
+\label{lem:singular-operator-inversion}
+Let
+\[
+  y\in C(J)\cap C^2(J_0),
+\]
+suppose \(y'\) is bounded on \(J_0\), and let \(f\in C(J)\).  If
+\[
+  L_a y=f
+  \quad\text{in }J_0,
+  \qquad
+  y(0)=\eta,
+\]
+then
+\[
+  y\in C^2(J),
+  \qquad
+  y'(0)=0,
+\]
+and
+\[
+  \lim_{x\downarrow0}\frac{y'(x)}{x}
+  =
+  y''(0)
+  =
+  \frac{f(0)}{a+1}.
+\]
+Moreover,
+\begin{equation}
+  y(x)
+  =
+  \eta+(I_af)(x).
+  \label{eq:singular-integral-representation}
+\end{equation}
+
+Conversely, the function defined by
+\eqref{eq:singular-integral-representation} belongs to \(C^2(J)\),
+satisfies \(y'(0)=0\), and solves \(L_ay=f\) on \(J_0\).
+\end{lemma}
+
+\begin{proof}
+Since
+\[
+  (x^ay')'
+  =
+  x^af(x),
+\]
+integration gives
+\begin{equation}
+  x^ay'(x)
+  =
+  \int_0^x t^a f(t)\,dt.
+  \label{eq:singular-first-integration}
+\end{equation}
+There is no integration constant: because \(a>0\) and \(y'\) is bounded,
+\[
+  x^ay'(x)\longrightarrow0
+  \qquad
+  (x\downarrow0).
+\]
+
+Hence
+\[
+  y'(x)
+  =
+  x^{-a}\int_0^x t^a f(t)\,dt.
+\]
+With \(t=x\tau\),
+\[
+  \frac{y'(x)}{x}
+  =
+  \int_0^1
+  \tau^a f(x\tau)\,d\tau.
+\]
+Since \(f(x\tau)\to f(0)\) uniformly for \(0\le\tau\le1\),
+\[
+  \frac{y'(x)}{x}
+  \longrightarrow
+  f(0)\int_0^1\tau^a\,d\tau
+  =
+  \frac{f(0)}{a+1}.
+\]
+In particular,
+\[
+  y'(x)\longrightarrow0,
+\]
+so \(y'(0)=0\).  Moreover,
+\[
+  y''(x)
+  =
+  f(x)-\frac{a}{x}y'(x)
+  \longrightarrow
+  f(0)-\frac{a}{a+1}f(0)
+  =
+  \frac{f(0)}{a+1}.
+\]
+Thus \(y\in C^2(J)\) and
+\[
+  y''(0)=\frac{f(0)}{a+1}.
+\]
+
+Integrating the formula for \(y'\) once more yields
+\[
+  y(x)
+  =
+  \eta+
+  \int_0^x
+  s^{-a}
+  \int_0^s t^a f(t)\,dt\,ds
+  =
+  \eta+(I_af)(x).
+\]
+Conversely, differentiation of this identity gives
+\eqref{eq:singular-first-integration}; differentiating once more recovers
+\(L_ay=f\), while the preceding endpoint calculation gives the stated
+regularity at \(x=0\).
+\end{proof}
+
+By reversing the order of integration,
+\[
+  (I_af)(x)
+  =
+  \int_0^x k_a(x,t)f(t)\,dt,
+\]
+where
+\begin{equation}
+  k_a(x,t)
+  :=
+  t^a\int_t^x s^{-a}\,ds,
+  \qquad
+  0\le t\le x\le b.
+  \label{eq:singular-kernel}
+\end{equation}
+Since \(a>0\),
+\[
+  0\le
+  \left(\frac{t}{s}\right)^a
+  \le1
+  \qquad
+  (t\le s),
+\]
+and therefore
+\begin{equation}
+  0\le k_a(x,t)\le x-t.
+  \label{eq:singular-kernel-bound}
+\end{equation}
+In particular \(k_a\) extends continuously to the closed triangle
+\[
+  0\le t\le x\le b.
+\]
+
+
+\subsection{Existence and Uniqueness}
+
+We can now apply the Volterra theory from the preceding section.
+
+\begin{theorem}[Singular initial value problem]
+\label{thm:singular-ivp-existence}
+Let
+\[
+  f\in C(J\times\mathbb{R})
+\]
+and suppose that
+\[
+  |f(x,y)-f(x,z)|
+  \le
+  L|y-z|
+\]
+for all \(x\in J\) and \(y,z\in\mathbb{R}\).  Then, for every
+\(a>0\) and \(\eta\in\mathbb{R}\), the singular initial value problem
+\[
+  L_a y=f(x,y),
+  \qquad
+  y(0)=\eta,
+  \qquad
+  y'(0)=0
+\]
+has exactly one solution
+\[
+  y\in C^2(J).
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:singular-operator-inversion}, the problem is equivalent to
+\begin{equation}
+  y(x)
+  =
+  \eta+
+  I_a\bigl(f(\,\cdot\,,y(\,\cdot\,))\bigr)(x),
+  \label{eq:singular-volterra}
+\end{equation}
+or, using \eqref{eq:singular-kernel},
+\[
+  y(x)
+  =
+  \eta+
+  \int_0^x
+  k_a(x,t)f(t,y(t))\,dt.
+\]
+The kernel \(k_a\) is continuous on
+\[
+  0\le t\le x\le b
+\]
+and, by \eqref{eq:singular-kernel-bound},
+\[
+  0\le k_a(x,t)\le x-t.
+\]
+Hence this is a Volterra integral equation whose nonlinear term is Lipschitz
+in \(y\).  Exercise~\ref{ex:volterra-unique-general}, equivalently the
+contraction argument used there, gives a unique continuous solution.  The
+regularity statement in Lemma~\ref{lem:singular-operator-inversion} then
+upgrades it to a unique \(C^2(J)\)-solution of the differential equation.
+\end{proof}
+
+
+\subsection{Radial Elliptic Equations}
+
+The singular operator \(L_a\) arises naturally from the Laplacian of a radial
+function.  Let
+\[
+  x=(x_1,\ldots,x_n)\in\mathbb{R}^n,
+  \qquad
+  r=|x|,
+  \qquad
+  n\ge2,
+\]
+and suppose
+\[
+  u(x)=y(r).
+\]
+For \(r>0\),
+\[
+  \Delta u(x)
+  =
+  y''(r)
+  +
+  \frac{n-1}{r}y'(r).
+\]
+Thus the radial equation
+\[
+  \Delta u=f(r,u)
+\]
+reduces to
+\begin{equation}
+  y''
+  +
+  \frac{n-1}{r}y'
+  =
+  f(r,y),
+  \qquad
+  y'(0)=0,
+  \label{eq:radial-elliptic-reduction}
+\end{equation}
+which is precisely the preceding singular problem with
+\[
+  a=n-1.
+\]
+
+The only point requiring care is regularity at the origin.
+
+\begin{lemma}[Regularity of radial functions]
+\label{lem:radial-C2}
+Let \(B_b\subset\mathbb{R}^n\) be the closed ball of radius \(b\), and let
+\[
+  u(x)=y(|x|).
+\]
+Then
+\[
+  u\in C^2(B_b)
+\]
+if and only if
+\[
+  y\in C^2([0,b]),
+  \qquad
+  y'(0)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+If \(u\in C^2(B_b)\), then
+\[
+  t\longmapsto u(t,0,\ldots,0)=y(|t|)
+\]
+is an even \(C^2\)-function; hence \(y\in C^2([0,b])\) and \(y'(0)=0\).
+
+Conversely, suppose \(y\in C^2([0,b])\) and \(y'(0)=0\).  For \(x\ne0\),
+\[
+  \partial_i u
+  =
+  y'(r)\frac{x_i}{r},
+\]
+and
+\[
+  \partial_{ij}u
+  =
+  \frac{y'(r)}{r}\delta_{ij}
+  +
+  \frac{x_ix_j}{r^2}
+  \left(
+    y''(r)-\frac{y'(r)}{r}
+  \right).
+\]
+Since
+\[
+  \frac{y'(r)}{r}
+  =
+  \frac{y'(r)-y'(0)}{r}
+  \longrightarrow
+  y''(0),
+\]
+we have
+\[
+  y''(r)-\frac{y'(r)}{r}
+  \longrightarrow0.
+\]
+Therefore
+\[
+  \partial_i u(x)\longrightarrow0
+\]
+and
+\[
+  \partial_{ij}u(x)
+  \longrightarrow
+  \delta_{ij}y''(0)
+  \qquad
+  (x\to0).
+\]
+Defining
+\[
+  \partial_i u(0)=0,
+  \qquad
+  \partial_{ij}u(0)=\delta_{ij}y''(0)
+\]
+gives continuous first and second derivatives on \(B_b\).
+\end{proof}
+
+We obtain immediately the radial elliptic version of the singular existence
+theorem.
+
+\begin{theorem}[Radial elliptic initial value problem]
+\label{thm:radial-elliptic-existence}
+Let
+\[
+  J=[0,b],
+\]
+and suppose that
+\[
+  f:J\times\mathbb{R}\to\mathbb{R}
+\]
+is continuous and Lipschitz continuous in its second variable.  Then for every
+\(u_0\in\mathbb{R}\), the problem
+\[
+  \Delta u=f(|x|,u)
+  \quad\text{in }B_b,
+  \qquad
+  u(0)=u_0,
+\]
+has exactly one rotationally symmetric solution
+\[
+  u\in C^2(B_b).
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  u(x)=y(|x|).
+\]
+Equation \eqref{eq:radial-elliptic-reduction} is the singular initial value
+problem of Theorem~\ref{thm:singular-ivp-existence} with
+\[
+  a=n-1,
+  \qquad
+  \eta=u_0.
+\]
+It has a unique solution \(y\in C^2([0,b])\) satisfying \(y'(0)=0\).
+Lemma~\ref{lem:radial-C2} then gives
+\[
+  u(x)=y(|x|)\in C^2(B_b),
+\]
+and uniqueness follows from uniqueness of the radial profile.
+\end{proof}
+
+\begin{remark}
+The coefficient \((n-1)/r\) is singular only at the level of the radial
+coordinate equation.  For a genuinely \(C^2\) radial function on
+\(\mathbb{R}^n\), the symmetry condition
+\[
+  y'(0)=0
+\]
+is exactly what removes this apparent singularity.  This observation will
+reappear when radial elliptic problems are connected with singular
+Sturm--Liouville equations.
+\end{remark}
+
+
+\subsection{Exercises}
+
+\begin{exercise}[The singular Volterra kernel]
+\label{ex:singular-kernel}
+Starting from
+\[
+  (I_af)(x)
+  =
+  \int_0^x
+  s^{-a}\int_0^s t^af(t)\,dt\,ds,
+\]
+derive
+\[
+  (I_af)(x)
+  =
+  \int_0^x k_a(x,t)f(t)\,dt,
+  \qquad
+  k_a(x,t)
+  =
+  t^a\int_t^x s^{-a}\,ds.
+\]
+Prove directly that
+\[
+  0\le k_a(x,t)\le x-t
+\]
+for \(0\le t\le x\le b\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Reverse the order of integration in the triangular region
+\(0\le t\le s\le x\).  Then write
+\[
+  k_a(x,t)
+  =
+  \int_t^x
+  \left(\frac{t}{s}\right)^a ds
+\]
+and use \(a>0\) and \(t\le s\).
+\end{proofidea}
+
+
+\begin{exercise}[Radial regularity at the origin]
+\label{ex:radial-origin-regularity}
+Let
+\[
+  u(x)=y(|x|),
+  \qquad
+  x\in\mathbb{R}^n.
+\]
+Assume \(y\in C^2([0,b])\) and \(y'(0)=0\).  Show that
+\[
+  \nabla u(0)=0,
+  \qquad
+  D^2u(0)=y''(0)I_n,
+\]
+and hence
+\[
+  \Delta u(0)=ny''(0).
+\]
+Use this to verify directly that if
+\[
+  y''+\frac{n-1}{r}y'=f(r,y),
+\]
+then
+\[
+  ny''(0)=f(0,y(0)).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use the formulas from Lemma~\ref{lem:radial-C2} and the limit
+\[
+  \frac{y'(r)}{r}\to y''(0).
+\]
+The singular equation then gives
+\[
+  y''(0)
+  =
+  \frac{f(0,y(0))}{n},
+\]
+which is exactly the value required by the ordinary Laplacian at the origin.
+\end{proofidea}
+
+\section{The Peano Existence Theorem}
+\label{sec:peano-existence-theorem}
+
+The Lipschitz hypothesis in the preceding section serves two distinct
+purposes: it provides existence through the contraction principle and, at the
+same time, forces uniqueness.  Peano's theorem shows that the first conclusion
+survives under continuity alone.
+
+Throughout this section,
+\[
+  y'=f(x,y)
+\]
+denotes a real first-order differential equation on a domain
+\(D\subset\mathbb{R}^2\).
+
+\begin{theorem}[Peano existence theorem]
+\label{thm:peano-global}
+Let \(f\in C(D)\), where \(D\subset\mathbb{R}^2\) is open.  Then through
+every point
+\[
+  (\xi,\eta)\in D
+\]
+there passes at least one solution of
+\[
+  y'=f(x,y).
+\]
+Moreover, every solution admits extensions to the right and to the left which
+come arbitrarily close to the boundary of \(D\), in the sense introduced in
+Theorem~\ref{thm:maximal-solution-first-order}.
+\end{theorem}
+
+No uniqueness assertion is possible under continuity alone.  The proof
+therefore cannot select a solution by contraction; instead, it constructs a
+family of approximate solutions and extracts a convergent subsequence.
+
+
+\subsection{Equicontinuity and the Compactness Principle}
+
+We recall only the compactness facts required for the existence proof.
+
+\begin{definition}
+A family \(\mathcal F\subset C(J)\), where \(J=[a,b]\), is
+\emph{equicontinuous} if for every \(\varepsilon>0\) there exists
+\(\delta>0\), independent of \(u\in\mathcal F\), such that
+\[
+  |x-s|<\delta
+  \quad\Longrightarrow\quad
+  |u(x)-u(s)|<\varepsilon
+\]
+for all \(x,s\in J\).
+
+If every \(u\in\mathcal F\) satisfies
+\[
+  |u(x)-u(s)|
+  \le
+  L|x-s|
+\]
+with the same constant \(L\), then \(\mathcal F\) is equicontinuous.
+\end{definition}
+
+The following elementary observation is useful when passing from convergence
+on a dense set to uniform convergence.
+
+\begin{lemma}
+\label{lem:equicontinuity-dense-uniform}
+Let \(J=[a,b]\), let \(A\subset J\) be dense, and let
+\((u_n)\subset C(J)\) be equicontinuous.  If \(u_n(x)\) converges for every
+\(x\in A\), then \(u_n\) converges uniformly on \(J\).  In particular, its
+limit is continuous.
+\end{lemma}
+
+\begin{proof}
+Fix \(\varepsilon>0\).  By equicontinuity, choose \(\delta>0\) such that
+\[
+  |x-s|<\delta
+  \quad\Longrightarrow\quad
+  |u_n(x)-u_n(s)|<\varepsilon
+\]
+for every \(n\).
+
+Partition \(J\) into finitely many subintervals of length less than
+\(\delta\), and choose one point
+\[
+  x_j\in A
+\]
+in each subinterval.  Since \(u_n(x_j)\) converges for every \(j\), there
+exists \(N\) such that
+\[
+  |u_m(x_j)-u_n(x_j)|<\varepsilon
+\]
+for all \(m,n\ge N\) and every chosen \(x_j\).
+
+For arbitrary \(x\in J\), choose \(x_j\) in the same subinterval.  Then
+\[
+\begin{aligned}
+  |u_m(x)-u_n(x)|
+  &\le
+  |u_m(x)-u_m(x_j)|
+  +
+  |u_m(x_j)-u_n(x_j)|
+  \\
+  &\qquad
+  +
+  |u_n(x_j)-u_n(x)|
+  \\
+  &<3\varepsilon.
+\end{aligned}
+\]
+Thus \((u_n)\) is uniformly Cauchy.
+\end{proof}
+
+The compactness theorem underlying Peano's argument is the following standard
+form of Ascoli--Arzelà.
+
+\begin{theorem}[Ascoli--Arzelà]
+\label{thm:ascoli-arzela-ode}
+Every uniformly bounded and equicontinuous sequence in \(C(J)\) has a
+subsequence which converges uniformly on \(J\).
+\end{theorem}
+
+We shall use this theorem as a compactness tool; its general proof belongs to
+the background real analysis rather than to the ODE theory developed here.
+
+
+\subsection{Approximate Solutions and Local Existence}
+
+We first prove the theorem when the right-hand side is bounded on a complete
+strip.
+
+\begin{theorem}[Peano theorem on a bounded strip]
+\label{thm:peano-bounded-strip}
+Let
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  a>0,
+\]
+and suppose that
+\[
+  f\in C(J\times\mathbb{R}),
+  \qquad
+  |f(x,y)|\le M
+\]
+throughout the strip.  Then for every \(\eta\in\mathbb{R}\) there exists at
+least one solution
+\[
+  y\in C^1(J)
+\]
+of
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta.
+\]
+\end{theorem}
+
+\begin{proof}
+As in the Lipschitz case, it is enough to obtain a continuous solution of the
+integral equation
+\begin{equation}
+  y(x)
+  =
+  \eta+
+  \int_\xi^x f(t,y(t))\,dt.
+  \label{eq:peano-integral-equation}
+\end{equation}
+
+For \(h>0\), extend the desired initial value to the short interval preceding
+\(\xi\) by setting
+\[
+  z_h(x)=\eta
+  \qquad
+  (\xi-h\le x\le\xi),
+\]
+and define \(z_h\) successively on \(J\) by
+\begin{equation}
+  z_h(x)
+  =
+  \eta+
+  \int_\xi^x
+  f\bigl(t,z_h(t-h)\bigr)\,dt.
+  \label{eq:peano-delayed-approximation}
+\end{equation}
+This formula is unambiguous.  On
+\([\xi,\xi+h]\) the delayed argument lies in
+\([\xi-h,\xi]\), where \(z_h\) is already known; the same argument then
+determines \(z_h\) successively on intervals of length \(h\).
+
+Since \(|f|\le M\),
+\[
+  |z_h(x)-z_h(s)|
+  \le
+  M|x-s|,
+  \qquad
+  x,s\in J.
+\]
+Thus the family \(\{z_h\}\) is equicontinuous.  Moreover,
+\[
+  |z_h(x)|
+  \le
+  |\eta|+Ma,
+\]
+so it is uniformly bounded.
+
+Take
+\[
+  h_n=\frac1n.
+\]
+By Theorem~\ref{thm:ascoli-arzela-ode}, a subsequence, again denoted
+\((z_{h_n})\), converges uniformly on \(J\) to some
+\[
+  y\in C(J).
+\]
+
+It remains to identify the limit.  Since every \(z_{h_n}\) has Lipschitz
+constant at most \(M\),
+\[
+\begin{aligned}
+  |z_{h_n}(t-h_n)-y(t)|
+  &\le
+  |z_{h_n}(t-h_n)-z_{h_n}(t)|
+  +
+  |z_{h_n}(t)-y(t)|
+  \\
+  &\le
+  Mh_n+
+  \|z_{h_n}-y\|_\infty,
+\end{aligned}
+\]
+and hence
+\[
+  z_{h_n}(t-h_n)\longrightarrow y(t)
+\]
+uniformly in \(t\).
+
+All arguments
+\[
+  \bigl(t,z_{h_n}(t-h_n)\bigr)
+\]
+remain in the compact rectangle
+\[
+  J\times
+  [-|\eta|-Ma-1,\ |\eta|+Ma+1]
+\]
+for sufficiently large \(n\).  Continuity of \(f\) therefore implies uniform
+continuity on this rectangle, so
+\[
+  f\bigl(t,z_{h_n}(t-h_n)\bigr)
+  \longrightarrow
+  f(t,y(t))
+\]
+uniformly on \(J\).
+
+Passing to the limit in
+\eqref{eq:peano-delayed-approximation} gives
+\[
+  y(x)
+  =
+  \eta+
+  \int_\xi^x f(t,y(t))\,dt.
+\]
+Thus \(y\) satisfies \eqref{eq:peano-integral-equation}, and consequently
+\(y\in C^1(J)\) with
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta.
+\]
+\end{proof}
+
+The same argument applies on an interval to the left of \(\xi\).  As in the
+Lipschitz theory, the strip result immediately yields a local rectangle
+version.
+
+\begin{theorem}[Peano rectangle theorem]
+\label{thm:peano-rectangle}
+Suppose
+\[
+  f\in C(R),
+\]
+where
+\[
+  R
+  =
+  \{
+    (x,y):
+    \xi\le x\le\xi+a,\;
+    |y-\eta|\le b
+  \}.
+\]
+Set
+\[
+  M:=\max_R|f|,
+  \qquad
+  \alpha
+  :=
+  \min\left\{
+    a,\frac{b}{M}
+  \right\},
+\]
+with the usual convention when \(M=0\).  Then
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta
+\]
+has at least one solution on
+\[
+  [\xi,\xi+\alpha].
+\]
+The analogous statement holds to the left of \(\xi\).
+\end{theorem}
+
+\begin{proof}
+Extend \(f\) continuously from \(R\) to the whole strip by freezing its values
+on the horizontal sides, exactly as in the proof of
+Theorem~\ref{thm:local-rectangle}.  The extended function remains bounded
+by \(M\), so Theorem~\ref{thm:peano-bounded-strip} gives a solution.
+
+Since
+\[
+  |y'|\le M,
+\]
+we have
+\[
+  |y(x)-\eta|
+  \le
+  M|x-\xi|,
+\]
+and therefore the solution remains inside \(R\) for
+\[
+  |x-\xi|\le\alpha.
+\]
+On this interval it solves the original equation.
+\end{proof}
+
+\begin{remark}
+The difference from Picard--Lindelöf is now visible at the level of the proof.
+The compactness argument produces a convergent \emph{subsequence} of
+approximations.  It gives no canonical rule for selecting that subsequence and
+no reason for the entire family of approximations to converge.
+\end{remark}
+
+
+\subsection{Continuation without Uniqueness}
+
+The local existence part of Theorem~\ref{thm:peano-global} is now proved.
+Its continuation statement requires a new argument because two extensions
+through the same endpoint need not coincide.
+
+The following is the essential intermediate fact.
+
+\begin{lemma}[Continuation beyond a compact set]
+\label{lem:peano-compact-continuation}
+Let \(A\Subset D\) be compact, and suppose \(\phi\) is a solution of
+\[
+  y'=f(x,y)
+\]
+on
+\[
+  [\xi,b),
+  \qquad
+  b<\infty,
+\]
+whose graph is contained in \(A\).  Then \(\phi\) possesses a right extension
+whose graph is not entirely contained in \(A\).
+\end{lemma}
+
+\begin{proof}
+Choose \(\rho>0\) such that the closed \(2\rho\)-neighborhood
+\[
+  A_{2\rho}
+  :=
+  \{
+    p\in\mathbb{R}^2:
+    \operatorname{dist}(p,A)\le2\rho
+  \}
+\]
+is a compact subset of \(D\).  Since \(f\) is continuous,
+\[
+  |f|\le C
+  \qquad
+  \text{on }A_{2\rho}
+\]
+for some \(C>0\).
+
+For every
+\[
+  (x_0,y_0)\in A
+\]
+the rectangle
+\[
+  R(x_0,y_0)
+  =
+  \{
+    x_0\le x\le x_0+\rho,\;
+    |y-y_0|\le\rho
+  \}
+\]
+is contained in \(A_{2\rho}\).  By
+Lemma~\ref{lem:extension-first-order}, \(\phi\) first extends continuously to
+\(x=b\).  Theorem~\ref{thm:peano-rectangle}, applied at
+\[
+  (b,\phi(b)),
+\]
+then produces an extension over an interval of length at least
+\[
+  \delta
+  :=
+  \min\left\{
+    \rho,\frac{\rho}{C}
+  \right\}>0.
+\]
+
+If the enlarged graph still lies in \(A\), repeat the construction at the new
+right endpoint.  As long as the graph remains in \(A\), every continuation
+step has length at least \(\delta\).  Hence after finitely many steps the
+solution must leave \(A\).
+\end{proof}
+
+We can now complete the proof of Peano's theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:peano-global}]
+Local existence follows from Theorem~\ref{thm:peano-rectangle}.  It remains
+to establish continuation; we consider only the right-hand direction.
+
+Choose compact sets
+\[
+  K_1\subset K_2\subset\cdots\Subset D
+\]
+such that every compact subset of \(D\) is contained in some \(K_n\).  For
+example, one may take
+\[
+  K_n
+  =
+  \left\{
+    p\in D:
+    |p|\le n,\;
+    \operatorname{dist}
+    \bigl(p,\mathbb{R}^2\setminus D\bigr)
+    \ge\frac1n
+  \right\},
+\]
+omitting empty members if necessary.
+
+Start with any local solution \(\phi_1\) through \((\xi,\eta)\).  If its graph
+already leaves \(K_1\), retain it.  Otherwise
+Lemma~\ref{lem:peano-compact-continuation} gives an extension whose graph
+leaves \(K_1\).  Having constructed \(\phi_n\), extend it in the same way
+until the graph leaves \(K_{n+1}\).  Thus
+\[
+  \phi_{n+1}
+  \quad\text{extends}\quad
+  \phi_n.
+\]
+
+Let the corresponding right endpoints be \(b_n\).  Since the solutions are
+nested, their union defines a solution
+\[
+  \phi
+\]
+on
+\[
+  [\xi,\beta),
+  \qquad
+  \beta=\sup_n b_n,
+\]
+and \(\phi\) extends the original solution.
+
+By construction, the graph of \(\phi\) is not contained in any \(K_n\).
+Since every compact subset of \(D\) lies in some \(K_n\), the graph cannot
+eventually remain in a compact subset of \(D\).  Thus the extension comes
+arbitrarily close to the boundary of \(D\) in the sense of
+Theorem~\ref{thm:maximal-solution-first-order}.
+
+The left-hand continuation is analogous.
+\end{proof}
+
+The essential distinction from the locally Lipschitz case is therefore:
+
+\[
+  \text{local uniqueness}
+  \quad\Longrightarrow\quad
+  \text{one maximal continuation},
+\]
+whereas under continuity alone one obtains
+\[
+  \text{local existence}
+  \quad\Longrightarrow\quad
+  \text{at least one boundary-reaching continuation}.
+\]
+
+
+\subsection{Euler--Cauchy Polygons and Approximation}
+
+Walter's delayed functions are convenient for the proof, but the most
+elementary approximation procedure is the Euler--Cauchy polygon method.
+
+Fix a step size \(h>0\), and set
+\[
+  x_k=\xi+kh.
+\]
+Starting from
+\[
+  (x_0,y_0)=(\xi,\eta),
+\]
+define successively
+\[
+  y_{k+1}
+  =
+  y_k+
+  h f(x_k,y_k).
+\]
+On each interval \([x_k,x_{k+1}]\), let
+\begin{equation}
+  u_h(x)
+  =
+  y_k+
+  (x-x_k)f(x_k,y_k).
+  \label{eq:euler-cauchy-polygon}
+\end{equation}
+Thus every side of the polygon has the slope prescribed by the differential
+equation at its left endpoint.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=stealth]
+
+  \draw[->] (-0.35,0) -- (5.0,0) node[right] {$x$};
+  \draw[->] (0,-0.75) -- (0,2.75) node[above] {$y$};
+
+  \coordinate (P0) at (0,1.15);
+  \coordinate (P1) at (1.15,1.62);
+  \coordinate (P2) at (2.20,2.02);
+  \coordinate (P3) at (3.25,1.20);
+  \coordinate (P4) at (4.20,-0.48);
+
+  \draw[thick]
+    (P0)--(P1)--(P2)--(P3)--(P4);
+
+  \draw[densely dotted] (1.15,0)--(P1);
+  \draw[densely dotted] (2.20,0)--(P2);
+  \draw[densely dotted] (3.25,0)--(P3);
+  \draw[densely dotted] (4.20,0)--(P4);
+
+  \fill (P0) circle (1.3pt);
+  \fill (P1) circle (1.3pt);
+  \fill (P2) circle (1.3pt);
+  \fill (P3) circle (1.3pt);
+  \fill (P4) circle (1.3pt);
+
+  \node[left] at (P0) {$\eta=y_0$};
+  \node[above left] at (P1) {$y_1$};
+  \node[above] at (P2) {$y_2$};
+  \node[above right] at (P3) {$y_3$};
+  \node[below] at (P4) {$y_4$};
+
+  \node[below left] at (0,0) {$\xi=x_0$};
+  \node[below] at (1.15,0) {$x_1$};
+  \node[below] at (2.20,0) {$x_2$};
+  \node[below] at (3.25,0) {$x_3$};
+  \node[above right] at (4.20,0) {$x_4$};
+
+\end{tikzpicture}
+\caption{Euler--Cauchy polygonal approximation.  On each mesh interval the
+slope is frozen at the left endpoint.}
+\label{fig:euler-cauchy-polygon}
+\end{figure}
+
+The construction is numerically explicit, but proving convergence requires the
+same type of compactness and limit-identification argument as above.  Thus
+Euler polygons provide a convenient approximation family, not by themselves a
+uniqueness or convergence theorem.
+
+There is an important contrast with the Lipschitz case.
+
+\begin{example}[Successive approximations need not converge]
+\label{ex:picard-divergence-nonlipschitz}
+Consider
+\[
+  y'
+  =
+  2x-2\sqrt{y_+},
+  \qquad
+  y(0)=0,
+  \qquad
+  y_+:=\max\{y,0\}.
+\]
+Starting Picard iteration with
+\[
+  y_0=0
+\]
+gives
+\[
+  y_1=x^2,
+  \qquad
+  y_2=0,
+\]
+and hence
+\[
+  y_{2n}=0,
+  \qquad
+  y_{2n+1}=x^2.
+\]
+The sequence therefore does not converge.
+
+Nevertheless the solution to the right is unique; this will follow later from
+the monotonicity-based uniqueness theorem in
+Section~\ref{sec:upper-lower-solutions}.
+\end{example}
+
+Thus failure of the Lipschitz condition affects not only uniqueness: even when
+the solution happens to be unique for another reason, the Picard iteration
+itself need not converge.
+
+
+\subsection{Compact Operators and Delay Equations}
+
+The compactness argument above admits a concise functional-analytic
+formulation.
+
+\begin{definition}
+Let \(B\) be a normed space.
+
+A set \(M\subset B\) is \emph{relatively compact} if its closure is compact.
+An operator
+\[
+  T:D\to B
+\]
+is called \emph{compact on \(D\)} if \(T(D)\) is relatively compact.
+
+The equation
+\[
+  x=Tx
+\]
+is called \emph{approximately solvable in \(D\)} if for every
+\(\varepsilon>0\) there exists \(x\in D\) such that
+\[
+  \|x-Tx\|<\varepsilon.
+\]
+\end{definition}
+
+\begin{theorem}[Fixed point from approximate solutions]
+\label{thm:compact-approximate-fixed-point}
+Let \(D\) be a closed subset of a normed space \(B\), and let
+\[
+  T:D\to B
+\]
+be continuous and compact.  If
+\[
+  x=Tx
+\]
+is approximately solvable in \(D\), then it has a genuine solution in \(D\).
+\end{theorem}
+
+\begin{proof}
+Choose \(x_n\in D\) such that
+\[
+  \|x_n-Tx_n\|\longrightarrow0.
+\]
+Since \(T(D)\) is relatively compact, a subsequence of \(Tx_n\) converges,
+say
+\[
+  Tx_n\longrightarrow x.
+\]
+Then
+\[
+  x_n
+  =
+  Tx_n+(x_n-Tx_n)
+  \longrightarrow x.
+\]
+Because \(D\) is closed, \(x\in D\).  Continuity of \(T\) gives
+\[
+  Tx_n\longrightarrow Tx,
+\]
+whereas \(Tx_n\to x\); hence
+\[
+  Tx=x.
+\]
+\end{proof}
+
+For \(J\) compact, the Ascoli--Arzelà theorem says precisely that every
+bounded equicontinuous subset of \(C(J)\) is relatively compact.  Hence the
+Peano operator
+\[
+  (Tu)(x)
+  =
+  \eta+
+  \int_\xi^x f(t,u(t))\,dt
+\]
+is compact when \(f\) is bounded: its image is uniformly bounded and has the
+common Lipschitz constant \(M\).  The delayed functions
+\eqref{eq:peano-delayed-approximation} provide approximate fixed points.
+Theorem~\ref{thm:compact-approximate-fixed-point} therefore gives another
+form of the Peano argument.
+
+A deeper result packages the approximation step as well.
+
+\begin{theorem}[Schauder fixed point theorem]
+\label{thm:schauder-fixed-point-ode}
+Let \(D\) be a nonempty closed convex subset of a Banach space \(B\).  If
+\[
+  T:D\to D
+\]
+is continuous and compact, then \(T\) has a fixed point.
+\end{theorem}
+
+The theorem is used here only as an interface from functional analysis; its
+proof is not part of the present ODE development.  Applied to the Peano
+integral operator, it gives the bounded-strip existence theorem directly.
+
+\begin{remark}[Other existence mechanisms]
+Walter records two further viewpoints.
+
+First, ordering all extensions of an initial solution by inclusion and applying
+Zorn's lemma gives a nonextendable solution; the boundary argument then
+proceeds as in the continuation theory above.
+
+Second, Peano existence can be made constructive by modifying \(f\) locally
+to
+\[
+  f_h(\bar x,\bar y)
+  =
+  \max
+  \left\{
+    f(x,y):
+    \bar x\le x\le\bar x+h,\;
+    \bar y-3Mh\le y\le\bar y+Mh
+  \right\}
+\]
+and comparing Euler polygons with step sizes \(h\) and \(h/2\).  For
+\(h=2^{-n}\) one obtains a monotone sequence of polygons whose limit is a
+solution.  Walter notes that the solution selected by this construction is the
+maximal integral introduced in Section~\ref{sec:upper-lower-solutions}.
+\end{remark}
+
+The delayed approximations used in
+Theorem~\ref{thm:peano-bounded-strip} also point naturally to a related class
+of equations.
+
+\begin{definition}
+Let
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  0\le\tau(x)\le b.
+\]
+An equation of the form
+\[
+  y'(x)
+  =
+  f\bigl(x,y(x-\tau(x))\bigr)
+\]
+is called a \emph{delay differential equation}.  Since the right-hand side
+may depend on values before \(\xi\), an initial history
+\[
+  y(x)=\phi(x),
+  \qquad
+  \xi-b\le x\le\xi,
+\]
+must be prescribed.
+\end{definition}
+
+\begin{theorem}[Elementary delay equations]
+\label{thm:delay-differential-equation}
+Let
+\[
+  f\in C(J\times\mathbb{R}),
+  \qquad
+  \tau\in C(J),
+  \qquad
+  0\le\tau(x)\le b.
+\]
+Consider
+\[
+  y'(x)
+  =
+  f\bigl(x,y(x-\tau(x))\bigr)
+\]
+with a prescribed continuous history on \([\xi-b,\xi]\).
+
+\begin{enumerate}
+  \item If
+  \[
+    \tau(x)>0
+    \qquad (x\in J),
+  \]
+  then there exists exactly one solution.
+
+  \item If \(f\) satisfies
+  \[
+    |f(x,y)-f(x,z)|
+    \le
+    L|y-z|,
+  \]
+  then there exists exactly one solution, and it is obtained by successive
+  approximation.
+
+  \item If \(f\) is bounded on \(J\times\mathbb{R}\), then at least one
+  solution exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), compactness of \(J\) and positivity of \(\tau\) give
+\[
+  \tau(x)\ge\tau_0>0.
+\]
+Hence the equation can be solved successively on intervals of length at most
+\(\tau_0\): on each new interval the delayed value is already determined by
+the preceding part of the solution.
+
+Part (2) is the Picard--Lindelöf argument applied to the corresponding
+integral operator.  Part (3) follows by the same approximation and compactness
+argument as Theorem~\ref{thm:peano-bounded-strip}.
+\end{proof}
+
+Notice that the functions \(z_h\) used in the Peano proof are themselves
+solutions of a delay equation with constant delay
+\[
+  \tau(x)=h
+\]
+and constant initial history
+\[
+  \phi\equiv\eta.
+\]
+
+
+\subsection{Exercises}
+
+\begin{exercise}[A nonlinear Volterra equation]
+\label{ex:peano-volterra-growth}
+Let \(g\in C([0,a])\), and suppose
+\[
+  k(x,t,z)
+\]
+is continuous for
+\[
+  0\le t\le x\le a,
+  \qquad
+  z\in\mathbb{R},
+\]
+and satisfies
+\[
+  |k(x,t,z)|
+  \le
+  L(1+|z|).
+\]
+Show that
+\[
+  y(x)
+  =
+  g(x)+
+  \int_0^x k(x,t,y(t))\,dt
+\]
+has at least one continuous solution on \([0,a]\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Let
+\[
+  C=\max_{[0,a]}|g|
+\]
+and let \(\rho\) solve
+\[
+  \rho'=L(1+\rho),
+  \qquad
+  \rho(0)=C.
+\]
+Consider the closed convex set
+\[
+  \mathcal D
+  =
+  \{
+    u\in C([0,a]):
+    |u(x)|\le\rho(x)
+  \}.
+\]
+The growth estimate gives \(T(\mathcal D)\subset\mathcal D\).  Show that the
+Volterra operator is continuous and that its image is bounded and
+equicontinuous, then apply
+Theorem~\ref{thm:schauder-fixed-point-ode}.
+\end{proofidea}
+
+
+\begin{exercise}[A singular equation without uniqueness assumptions]
+\label{ex:peano-singular-radial}
+Let \(a>0\) and suppose
+\[
+  f\in C([0,b]\times\mathbb{R}),
+  \qquad
+  |f(x,y)|
+  \le
+  L(1+|y|).
+\]
+Show that
+\[
+  L_a y=f(x,y),
+  \qquad
+  y(0)=\eta,
+  \qquad
+  y'(0)=0,
+\]
+with \(L_a\) as in
+the \hyperref[sec:supp-singular-initial-value-problems]{supplement on singular initial value problems}, possesses at least one
+solution.
+
+Deduce the corresponding existence statement for rotationally symmetric
+solutions of
+\[
+  \Delta u=f(|x|,u).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use the Volterra representation
+\[
+  y
+  =
+  \eta+
+  I_a(f(\,\cdot\,,y))
+\]
+from the singular IVP supplement.  The kernel bound there reduces the problem
+to the preceding Schauder argument.  No Lipschitz estimate is required, so the
+conclusion is existence rather than uniqueness.
+\end{proofidea}
+
+
+\begin{exercise}[Failure of Picard iteration]
+\label{ex:peano-picard-failure}
+For
+\[
+  y'
+  =
+  2x-2\sqrt{y_+},
+  \qquad
+  y(0)=0,
+\]
+start the Picard iteration with
+\[
+  y_0(x)=\alpha x^2,
+  \qquad
+  \alpha>0.
+\]
+Show that
+\[
+  y_n(x)=\alpha_nx^2
+\]
+for a scalar recursion
+\[
+  \alpha_{n+1}=\Phi(\alpha_n).
+\]
+Determine \(\Phi\), find its unique fixed point, and identify the corresponding
+solution.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Substitution gives
+\[
+  2x-2\sqrt{\alpha x^2}
+  =
+  2(1-\sqrt{\alpha})x
+\]
+for \(x\ge0\).  Integrate once to obtain
+\[
+  \Phi(\alpha)=1-\sqrt{\alpha}
+\]
+on the relevant range.  Solve
+\[
+  \alpha=1-\sqrt{\alpha}
+\]
+and analyze the resulting scalar iteration.  The case \(\alpha_0=0\) reduces
+to the two-cycle displayed in
+Example~\ref{ex:picard-divergence-nonlipschitz}.
+\end{proofidea}
+
+
+\begin{exercise}[A linear delay equation]
+\label{ex:linear-delay-equation}
+Let \(a>0\) and consider
+\[
+  y'(x)=y(x-a),
+  \qquad
+  x>a,
+\]
+with history
+\[
+  y(x)=1,
+  \qquad
+  0\le x\le a.
+\]
+Show that the solution has the representation
+\[
+  y(x)
+  =
+  \sum_{k=0}^{\infty}
+  c_k (x-ka)_+^k,
+  \qquad
+  s_+:=\max\{s,0\},
+\]
+determine the coefficients \(c_k\), and show that, as \(a\downarrow0\), the
+solution converges uniformly on compact intervals to the solution of
+\[
+  y'=y,
+  \qquad
+  y(0)=1.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use the method of steps.  On each interval
+\([ka,(k+1)a]\), the right-hand side is already known from the preceding
+interval.  Repeated integration yields
+\[
+  c_k=\frac1{k!}.
+\]
+For fixed bounded \(x\), the resulting truncated delayed exponential converges
+to
+\[
+  \sum_{k=0}^{\infty}\frac{x^k}{k!}=e^x
+\]
+as \(a\downarrow0\); control the finitely shifted terms uniformly on the chosen
+compact interval.
+\end{proofidea}
+
+\section{Complex Differential Equations. Power Series Expansions}
+\label{sec:complex-differential-equations}
+
+We now allow both the independent and dependent variables to be complex.
+Thus
+\[
+  z,w\in\mathbb{C},
+\]
+and we consider differential equations
+\begin{equation}
+  w'=f(z,w).
+  \label{eq:complex-first-order-equation}
+\end{equation}
+The existence theory developed in the real case carries over with remarkably
+little change.  The essential new point is that the solution is holomorphic,
+and therefore automatically possesses a convergent local power-series
+expansion.
+
+
+\subsection{Complex-Analytic Preliminaries}
+
+We recall only the facts from complex analysis needed below.
+
+Let \(G\subset\mathbb{C}\) be a domain.  We write
+\[
+  H(G)
+\]
+for the complex vector space of holomorphic functions on \(G\).  If
+\(h\in H(G)\), then \(h\) has derivatives of all orders and admits a locally
+convergent power-series expansion.
+
+Likewise, if
+\[
+  D\subset\mathbb{C}^2
+\]
+is a domain and \(f\in H(D)\), then the partial derivatives
+\[
+  f_z,
+  \qquad
+  f_w
+\]
+are holomorphic.  If
+\[
+  g(z)=f\bigl(h_1(z),h_2(z)\bigr),
+\]
+then
+\[
+  g'(z)
+  =
+  f_z\bigl(h_1(z),h_2(z)\bigr)h_1'(z)
+  +
+  f_w\bigl(h_1(z),h_2(z)\bigr)h_2'(z).
+\]
+
+If \(C\) is a piecewise smooth curve parametrized by
+\[
+  \zeta=\gamma(t),
+  \qquad
+  a\le t\le b,
+\]
+then
+\[
+  \int_C h(\zeta)\,d\zeta
+  =
+  \int_a^b
+  h(\gamma(t))\gamma'(t)\,dt,
+\]
+and
+\begin{equation}
+  \left|
+    \int_C h(\zeta)\,d\zeta
+  \right|
+  \le
+  \max_{\zeta\in C}|h(\zeta)|\,\ell(C),
+  \label{eq:complex-path-integral-estimate}
+\end{equation}
+where \(\ell(C)\) denotes the length of \(C\).
+
+On a simply connected domain, every holomorphic function possesses a
+primitive.  Consequently,
+\begin{equation}
+  h(z)
+  =
+  h(z_0)+
+  \int_{z_0}^{z}h'(\zeta)\,d\zeta,
+  \label{eq:complex-fundamental-theorem}
+\end{equation}
+where the integral is independent of the path.
+
+There is no real mean value theorem in the complex plane, but the estimate
+needed for differential equations survives.
+
+\begin{lemma}[Complex mean-value estimate]
+\label{lem:complex-mean-value-estimate}
+Suppose the line segment joining \(z_0\) to \(z\) lies in \(G\), and
+\[
+  |h'(\zeta)|\le L
+\]
+on this segment.  Then
+\[
+  |h(z)-h(z_0)|
+  \le
+  L|z-z_0|.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:complex-fundamental-theorem} along the straight segment
+joining \(z_0\) and \(z\), whose length is \(|z-z_0|\), and use
+\eqref{eq:complex-path-integral-estimate}.
+\end{proof}
+
+In particular, boundedness of \(f_w\) on a polydisc gives a Lipschitz
+condition in the second variable:
+\begin{equation}
+  |f(z,w_1)-f(z,w_2)|
+  \le
+  L|w_1-w_2|.
+  \label{eq:complex-lipschitz}
+\end{equation}
+
+
+\subsection{Existence and Uniqueness in the Complex Domain}
+
+Let
+\[
+  (z_0,w_0)\in\mathbb{C}^2,
+\]
+and consider the initial value problem
+\begin{equation}
+  w'=f(z,w),
+  \qquad
+  w(z_0)=w_0.
+  \label{eq:complex-ivp}
+\end{equation}
+
+\begin{theorem}[Holomorphic existence and uniqueness]
+\label{thm:complex-existence-uniqueness}
+Let \(f\in H(D)\), where \(D\subset\mathbb{C}^2\) is a domain containing
+the closed polydisc
+\[
+  P
+  =
+  \left\{
+    (z,w):
+    |z-z_0|\le a,\;
+    |w-w_0|\le b
+  \right\},
+  \qquad
+  a,b>0.
+\]
+Assume
+\[
+  |f(z,w)|\le M
+  \qquad
+  \text{on }P.
+\]
+Then \eqref{eq:complex-ivp} possesses a holomorphic solution in the disk
+\[
+  K_\alpha
+  :=
+  \{z:|z-z_0|<\alpha\},
+  \qquad
+  \alpha
+  =
+  \min\left\{
+    a,\frac{b}{M}
+  \right\},
+\]
+with the usual convention if \(M=0\).
+
+If \(v\) and \(w\) are two holomorphic solutions of
+\eqref{eq:complex-first-order-equation} in a domain \(G\) containing \(z_0\),
+their graphs lie in \(D\), and
+\[
+  v(z_0)=w(z_0),
+\]
+then
+\[
+  v=w
+  \qquad
+  \text{in }G.
+\]
+\end{theorem}
+
+\begin{proof}
+Since \(f_w\) is continuous on the compact set \(P\), there exists
+\(L\ge0\) such that
+\[
+  |f_w(z,w)|\le L
+  \qquad
+  \text{on }P.
+\]
+Lemma~\ref{lem:complex-mean-value-estimate}, applied in the \(w\)-variable,
+gives
+\begin{equation}
+  |f(z,w_1)-f(z,w_2)|
+  \le
+  L|w_1-w_2|.
+  \label{eq:complex-f-Lipschitz}
+\end{equation}
+
+As in the real case, the differential equation is equivalent in
+\(K_\alpha\) to
+\begin{equation}
+  w(z)
+  =
+  w_0+
+  \int_{z_0}^{z}
+  f(\zeta,w(\zeta))\,d\zeta.
+  \label{eq:complex-integral-equation}
+\end{equation}
+Indeed, if \(w\) is holomorphic and solves the differential equation,
+\eqref{eq:complex-integral-equation} follows from the fundamental theorem.
+Conversely, the right-hand side is holomorphic and differentiation recovers
+\eqref{eq:complex-ivp}.
+
+Let \(B\) be the Banach space of bounded holomorphic functions on
+\(K_\alpha\), equipped with the weighted norm
+\begin{equation}
+  \|u\|_L
+  :=
+  \sup_{z\in K_\alpha}
+  |u(z)|e^{-2L|z-z_0|}.
+  \label{eq:complex-weighted-norm}
+\end{equation}
+When \(L=0\), the argument below is immediate; assume \(L>0\).
+
+Consider the closed subset
+\[
+  \mathcal D
+  =
+  \left\{
+    u\in B:
+    |u(z)-w_0|\le b
+    \text{ for }z\in K_\alpha
+  \right\}.
+\]
+Define
+\begin{equation}
+  (Tu)(z)
+  :=
+  w_0+
+  \int_{z_0}^{z}
+  f(\zeta,u(\zeta))\,d\zeta,
+  \label{eq:complex-picard-operator}
+\end{equation}
+where the integral may be taken along the straight segment from \(z_0\) to
+\(z\).
+
+For \(u\in\mathcal D\),
+\[
+  |(Tu)(z)-w_0|
+  \le
+  M|z-z_0|
+  \le
+  M\alpha
+  \le b,
+\]
+so
+\[
+  T(\mathcal D)\subset\mathcal D.
+\]
+
+It remains to prove contraction.  Put
+\[
+  r=|z-z_0|,
+  \qquad
+  \theta=\frac{z-z_0}{|z-z_0|}
+\]
+when \(z\ne z_0\), and parametrize the straight segment by
+\[
+  \zeta(t)=z_0+t\theta,
+  \qquad
+  0\le t\le r.
+\]
+Using \eqref{eq:complex-f-Lipschitz},
+\[
+\begin{aligned}
+  |(Tu)(z)-(Tv)(z)|
+  &\le
+  L\int_0^r
+  |u(\zeta(t))-v(\zeta(t))|\,dt
+  \\
+  &\le
+  L\|u-v\|_L
+  \int_0^r e^{2Lt}\,dt
+  \\
+  &=
+  \frac12
+  \bigl(e^{2Lr}-1\bigr)
+  \|u-v\|_L.
+\end{aligned}
+\]
+Multiplying by \(e^{-2Lr}\) gives
+\[
+  e^{-2Lr}|(Tu)(z)-(Tv)(z)|
+  \le
+  \frac12
+  \bigl(1-e^{-2Lr}\bigr)
+  \|u-v\|_L,
+\]
+and hence
+\[
+  \|Tu-Tv\|_L
+  \le
+  \frac12\|u-v\|_L.
+\]
+Thus \(T\) is a contraction on \(\mathcal D\), and
+Theorem~\ref{thm:contraction-principle} yields a unique fixed point
+\[
+  w\in\mathcal D.
+\]
+By \eqref{eq:complex-integral-equation}, this fixed point is the desired
+holomorphic solution.
+
+For uniqueness in an arbitrary domain \(G\), let \(v\) and \(w\) be two
+solutions with the same value at \(z_0\).  The local result just proved shows
+that
+\[
+  v=w
+\]
+in a neighborhood of \(z_0\).  Since both functions are holomorphic and
+\(G\) is connected, the identity theorem gives
+\[
+  v=w
+  \qquad
+  \text{throughout }G.
+\]
+\end{proof}
+
+The proof also gives successive approximations
+\begin{equation}
+  w_{n+1}(z)
+  =
+  w_0+
+  \int_{z_0}^{z}
+  f(\zeta,w_n(\zeta))\,d\zeta,
+  \qquad
+  w_0(z)\equiv w_0,
+  \label{eq:complex-picard-iteration}
+\end{equation}
+which converge uniformly in \(K_\alpha\) to the unique solution.
+
+\begin{remark}
+The proof is the complex analogue of
+Theorem~\ref{thm:picard-lindelof-strip}.  The essential additions are only
+that the iteration takes place in a Banach space of bounded holomorphic
+functions and that path integration replaces ordinary integration.  The
+weighted-norm mechanism itself is unchanged.
+\end{remark}
+
+
+\subsection{Power-Series Expansions}
+
+Since the solution supplied by
+Theorem~\ref{thm:complex-existence-uniqueness} is holomorphic, it has an
+expansion
+\begin{equation}
+  w(z)
+  =
+  w_0+
+  \sum_{n=1}^{\infty}
+  a_n(z-z_0)^n
+  \label{eq:complex-solution-power-series}
+\end{equation}
+in a neighborhood of \(z_0\).  Walter gives two natural procedures for
+determining the coefficients.
+
+\paragraph{Method 1: repeated differentiation.}
+Starting from
+\[
+  w'=f(z,w),
+\]
+differentiate successively.  Along the solution,
+\[
+  w''
+  =
+  f_z+f_w f,
+\]
+and further differentiation gives
+\[
+  w'''
+  =
+  \frac{d}{dz}
+  \bigl(f_z+f_wf\bigr),
+\]
+with the chain rule used at each stage.  Evaluating at
+\[
+  (z,w)=(z_0,w_0)
+\]
+determines
+\[
+  a_n
+  =
+  \frac{w^{(n)}(z_0)}{n!}.
+\]
+This method is convenient when only the first few coefficients are required.
+
+\paragraph{Method 2: power-series ansatz.}
+Suppose
+\[
+  f(z,w)
+  =
+  \sum_{j,k=0}^{\infty}
+  c_{jk}
+  (z-z_0)^j(w-w_0)^k.
+\]
+Substituting
+\[
+  w-w_0
+  =
+  \sum_{n=1}^{\infty}
+  a_n(z-z_0)^n
+\]
+into \(w'=f(z,w)\) yields
+\begin{equation}
+  \sum_{n=0}^{\infty}
+  (n+1)a_{n+1}(z-z_0)^n
+  =
+  \sum_{j,k=0}^{\infty}
+  c_{jk}(z-z_0)^j
+  \left(
+    \sum_{n=1}^{\infty}
+    a_n(z-z_0)^n
+  \right)^k.
+  \label{eq:complex-power-series-recursion-general}
+\end{equation}
+Equating coefficients determines
+\[
+  a_1,a_2,\ldots
+\]
+recursively.
+
+The same ansatz applies to real differential equations whenever the
+right-hand side is real analytic.
+
+\begin{example}[Johann Bernoulli's Riccati equation]
+\label{ex:bernoulli-riccati-power-series}
+Consider
+\begin{equation}
+  y'=x^2+y^2,
+  \qquad
+  y(0)=1.
+  \label{eq:bernoulli-riccati}
+\end{equation}
+Set
+\[
+  y(x)
+  =
+  \sum_{n=0}^{\infty}a_nx^n,
+  \qquad
+  a_0=1.
+\]
+Then
+\[
+  y'
+  =
+  \sum_{n=0}^{\infty}(n+1)a_{n+1}x^n
+\]
+and
+\[
+  y^2
+  =
+  \sum_{n=0}^{\infty}
+  \left(
+    \sum_{k=0}^{n}a_ka_{n-k}
+  \right)x^n.
+\]
+Therefore
+\begin{equation}
+  (n+1)a_{n+1}
+  =
+  \sum_{k=0}^{n}a_ka_{n-k}
+  +
+  \delta_{n2},
+  \qquad
+  n\ge0,
+  \label{eq:bernoulli-riccati-recursion}
+\end{equation}
+where \(\delta_{n2}\) is the Kronecker symbol.
+
+The first coefficients are
+\[
+  a_0=1,
+  \qquad
+  a_1=1,
+  \qquad
+  a_2=1,
+  \qquad
+  a_3=\frac43,
+  \qquad
+  a_4=\frac76,
+\]
+so
+\begin{equation}
+  y(x)
+  =
+  1+x+x^2+\frac43x^3+\frac76x^4+\cdots.
+  \label{eq:bernoulli-riccati-series}
+\end{equation}
+
+All coefficients are positive.  In fact,
+\[
+  a_n\ge1
+  \qquad
+  (n\ge0).
+\]
+Indeed, if this holds up to index \(n\), then
+\[
+  (n+1)a_{n+1}
+  \ge
+  \sum_{k=0}^{n}1
+  =
+  n+1.
+\]
+Thus, wherever the series representation is valid and \(x>0\),
+\[
+  y(x)
+  \ge
+  1+x+x^2+\cdots.
+\]
+
+The same finite-time obstruction follows directly from the differential
+equation.  Since \(y(0)=1\) and
+\[
+  y'=x^2+y^2>0
+  \qquad
+  (x>0),
+\]
+we have \(y(x)>0\), and
+\[
+  \left(\frac1y\right)'
+  =
+  -\frac{y'}{y^2}
+  =
+  -1-\frac{x^2}{y^2}
+  \le-1.
+\]
+Hence
+\[
+  \frac1{y(x)}
+  \le
+  1-x.
+\]
+A finite positive solution therefore cannot persist beyond \(x=1\).
+Sharper bounds will follow from the comparison theory of
+Section~\ref{sec:upper-lower-solutions}.
+\end{example}
+
+This example illustrates an important point: a power series is not merely a
+formal computational device.  Its coefficient structure can already reveal
+qualitative information about the solution.
+
+
+\subsection{Growth Estimates}
+
+Complex solutions can be estimated by comparison with a real scalar
+differential inequality.  This is the first indication that the order methods of
+the next section also control genuinely complex equations.
+
+\begin{theorem}[Growth estimate for complex solutions]
+\label{thm:complex-growth-estimate}
+Let \(G\subset\mathbb{C}\) be convex and let \(w\in H(G)\) satisfy
+\[
+  w'(z)=f(z,w(z)),
+  \qquad
+  w(z_0)=w_0.
+\]
+Suppose
+\begin{equation}
+  |f(z,w)|
+  \le
+  h\bigl(|z-z_0|,|w-w_0|\bigr),
+  \label{eq:complex-growth-majorant}
+\end{equation}
+where \(h(t,s)\) is real-valued, continuous, and locally Lipschitz continuous
+in \(s\).
+
+If \(\phi\) is differentiable and satisfies
+\begin{equation}
+  \phi'(t)
+  \ge
+  h(t,\phi(t)),
+  \qquad
+  \phi(0)\ge0,
+  \label{eq:complex-growth-supersolution}
+\end{equation}
+then
+\begin{equation}
+  |w(z)-w_0|
+  \le
+  \phi(|z-z_0|)
+  \label{eq:complex-growth-conclusion}
+\end{equation}
+for every \(z\in G\) for which the quantities above are defined.
+\end{theorem}
+
+The proof uses the comparison theorem of the next section.  For a fixed
+direction \(e^{i\theta}\), set
+\[
+  v(t)
+  =
+  \left|
+    w(z_0+te^{i\theta})-w_0
+  \right|.
+\]
+Along the radial segment,
+\[
+  D^+v(t)
+  \le
+  h(t,v(t)),
+\]
+while \(\phi\) is an upper solution by
+\eqref{eq:complex-growth-supersolution}.  The comparison principle then gives
+\[
+  v(t)\le\phi(t).
+\]
+We shall justify this argument after developing differential inequalities in
+Section~\ref{sec:upper-lower-solutions}.
+
+
+\subsection{Exercises}
+
+\begin{exercise}[Power series from repeated differentiation]
+\label{ex:complex-series-expansion-one}
+Determine the terms through degree four in the power-series expansion at
+\(x=0\) of the solution of
+\[
+  y'
+  =
+  e^x+x\cos y,
+  \qquad
+  y(0)=0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set
+\[
+  y(x)
+  =
+  a_1x+a_2x^2+a_3x^3+a_4x^4+\cdots,
+\]
+and use
+\[
+  e^x
+  =
+  1+x+\frac{x^2}{2}+\frac{x^3}{6}+\cdots,
+  \qquad
+  \cos y
+  =
+  1-\frac{y^2}{2}+\cdots.
+\]
+Comparison of coefficients gives successively
+\[
+  a_1=1,
+  \qquad
+  a_2=1,
+  \qquad
+  a_3=\frac16,
+  \qquad
+  a_4=-\frac1{12}.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Coefficient comparison and finite existence]
+\label{ex:complex-series-expansion-two}
+Let
+\[
+  y'=x^3+y^3,
+  \qquad
+  y(0)=1,
+\]
+and write
+\[
+  y(x)=\sum_{k=0}^{\infty}a_kx^k.
+\]
+Let
+\[
+  u'=u^3,
+  \qquad
+  u(0)=1,
+\]
+with
+\[
+  u(x)=\sum_{k=0}^{\infty}b_kx^k.
+\]
+
+Determine the corresponding coefficient recursions and show that
+\[
+  a_k\ge b_k
+  \qquad
+  (k\ge0).
+\]
+Use this comparison to obtain an upper bound for the right endpoint of the
+maximal interval of existence of \(y\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The second equation is explicitly solvable:
+\[
+  u(x)=\frac{1}{\sqrt{1-2x}},
+\]
+so its right maximal endpoint is \(x=1/2\).  Comparison of the two coefficient
+recursions, using the additional positive \(x^3\)-term in the first equation,
+gives
+\[
+  a_k\ge b_k.
+\]
+Hence, for \(0<x<1/2\),
+\[
+  y(x)\ge u(x),
+\]
+and \(u(x)\to\infty\) as \(x\uparrow1/2\).  Therefore the solution \(y\)
+cannot remain finite beyond \(x=1/2\).
+\end{proofidea}
+
+\section{Upper and Lower Solutions. Maximal and Minimal Integrals}
+\label{sec:upper-lower-solutions}
+
+The existence theorems of the preceding sections answer the question whether
+solutions exist.  Differential inequalities provide a different kind of
+information: they allow one to compare solutions without determining them
+explicitly.
+
+Throughout this section all functions are real-valued, and we write
+\begin{equation}
+  Py
+  :=
+  y'-f(x,y)
+  \label{eq:defect-operator}
+\end{equation}
+for the \emph{defect} of a differentiable function \(y\) relative to the
+differential equation
+\begin{equation}
+  y'=f(x,y).
+  \label{eq:scalar-comparison-equation}
+\end{equation}
+Thus \(Py=0\) precisely when \(y\) is a solution.
+
+
+\subsection{First Contact and Strict Differential Inequalities}
+
+The elementary mechanism behind comparison is that two ordered curves cannot
+exchange their order without first touching.
+
+\begin{lemma}[First-contact lemma]
+\label{lem:first-contact}
+Let \(\phi,\psi\) be differentiable on a right interval
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  a>0.
+\]
+Suppose
+\[
+  \phi(x)<\psi(x)
+\]
+for \(x>\xi\) sufficiently close to \(\xi\).  Then either
+\[
+  \phi(x)<\psi(x)
+  \qquad
+  \text{for all }x\in(\xi,\xi+a],
+\]
+or there exists a first point \(x_0\in(\xi,\xi+a]\) such that
+\[
+  \phi(x)<\psi(x)
+  \quad
+  (\xi<x<x_0),
+  \qquad
+  \phi(x_0)=\psi(x_0),
+\]
+and necessarily
+\[
+  \phi'(x_0)\ge\psi'(x_0).
+\]
+\end{lemma}
+
+\begin{proof}
+If the strict inequality does not persist, let \(x_0\) be the first point of
+contact.  For \(h>0\) sufficiently small,
+\[
+  \phi(x_0-h)-\phi(x_0)
+  <
+  \psi(x_0-h)-\psi(x_0).
+\]
+Dividing by \(-h<0\) gives
+\[
+  \frac{\phi(x_0)-\phi(x_0-h)}{h}
+  \ge
+  \frac{\psi(x_0)-\psi(x_0-h)}{h}.
+\]
+Passing to the limit \(h\downarrow0\) yields the derivative inequality.
+\end{proof}
+
+The differentiability assumption can be weakened.  Walter formulates the
+same first-contact principle for continuous functions by replacing the
+ordinary derivatives at the contact point with the corresponding one-sided
+upper and lower Dini derivatives.  This extension will be useful when absolute
+values or other nonsmooth comparison quantities occur.
+
+The defect notation turns the preceding observation directly into a
+comparison theorem.
+
+\begin{theorem}[Strict comparison]
+\label{thm:strict-comparison}
+Let \(\phi,\psi\) be differentiable on \(J=[\xi,\xi+a]\).  Assume that
+\[
+  \phi(x)<\psi(x)
+\]
+for \(x>\xi\) sufficiently close to \(\xi\), and that
+\begin{equation}
+  P\phi<P\psi
+  \qquad
+  \text{in }(\xi,\xi+a].
+  \label{eq:strict-defect-comparison}
+\end{equation}
+Then
+\[
+  \phi(x)<\psi(x)
+  \qquad
+  (\xi<x\le\xi+a).
+\]
+No continuity or Lipschitz assumption on \(f\) is required.
+\end{theorem}
+
+\begin{proof}
+Suppose that \(x_0\) is a first point of contact.  Since
+\[
+  \phi(x_0)=\psi(x_0),
+\]
+the values of \(f\) agree there:
+\[
+  f(x_0,\phi(x_0))
+  =
+  f(x_0,\psi(x_0)).
+\]
+Consequently,
+\[
+  P\phi(x_0)<P\psi(x_0)
+\]
+implies
+\[
+  \phi'(x_0)<\psi'(x_0),
+\]
+contradicting Lemma~\ref{lem:first-contact}.
+\end{proof}
+
+\begin{remark}
+Comparison to the left of \(\xi\) is obtained by reflecting
+\[
+  x\longmapsto 2\xi-x.
+\]
+The reflection reverses the sign of the defect, and hence reverses the
+differential inequalities.  This apparently minor point is important whenever
+solutions are compared backward in time.
+\end{remark}
+
+
+\subsection{Upper and Lower Solutions}
+
+Consider the initial value problem
+\begin{equation}
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta,
+  \label{eq:comparison-ivp}
+\end{equation}
+on a right interval \(J=[\xi,\xi+a]\).
+
+\begin{definition}[Strict lower and upper solutions]
+\label{def:strict-upper-lower-solutions}
+A differentiable function \(v\) is a \emph{strict lower solution} of
+\eqref{eq:comparison-ivp} if
+\[
+  v(\xi)\le\eta,
+  \qquad
+  v'(x)<f(x,v(x))
+  \quad
+  (\xi<x\le\xi+a).
+\]
+A differentiable function \(w\) is a \emph{strict upper solution} if
+\[
+  w(\xi)\ge\eta,
+  \qquad
+  w'(x)>f(x,w(x))
+  \quad
+  (\xi<x\le\xi+a).
+\]
+Equivalently,
+\[
+  Pv<0,
+  \qquad
+  Pw>0.
+\]
+\end{definition}
+
+\begin{theorem}[Enclosure by strict lower and upper solutions]
+\label{thm:strict-upper-lower-enclosure}
+Let \(y\) solve \eqref{eq:comparison-ivp}.  If \(v\) is a strict lower
+solution and \(w\) a strict upper solution, then
+\[
+  v(x)<y(x)<w(x)
+  \qquad
+  (\xi<x\le\xi+a).
+\]
+\end{theorem}
+
+\begin{proof}
+For the first inequality,
+\[
+  Pv<0=Py.
+\]
+If \(v(\xi)<y(\xi)\), the required initial strict ordering is immediate.  If
+\(v(\xi)=y(\xi)\), then
+\[
+  v'(\xi)<f(\xi,v(\xi))
+  =
+  y'(\xi),
+\]
+so \(v<y\) immediately to the right of \(\xi\).  Theorem
+\ref{thm:strict-comparison} then gives \(v<y\) throughout the interval.
+The proof of \(y<w\) is identical.
+\end{proof}
+
+On an interval to the left of the initial point, the roles of the
+differential inequalities are reversed:
+\[
+  v'>f(x,v)
+  \quad\text{for a lower solution},
+  \qquad
+  w'<f(x,w)
+  \quad\text{for an upper solution}.
+\]
+
+A useful way to construct barriers is to replace \(f\) by simpler functions
+\(f_1,f_2\) satisfying
+\[
+  f_1(x,y)<f(x,y)<f_2(x,y),
+\]
+and to solve
+\[
+  v'=f_1(x,v),
+  \qquad
+  w'=f_2(x,w).
+\]
+The comparison theorem then converts explicit information about \(v,w\) into
+information about the unknown solution.
+
+\begin{example}[Bounding the Bernoulli--Riccati solution]
+\label{ex:comparison-bernoulli-riccati}
+Return to
+\begin{equation}
+  y'=x^2+y^2,
+  \qquad
+  y(0)=1.
+  \label{eq:comparison-riccati}
+\end{equation}
+For \(x>0\),
+\[
+  y^2<x^2+y^2,
+\]
+so the solution
+\[
+  v'=v^2,
+  \qquad
+  v(0)=1,
+\]
+namely
+\[
+  v(x)=\frac{1}{1-x},
+\]
+is a strict lower solution.
+
+As long as \(0\le x<1\),
+\[
+  x^2+y^2<1+y^2.
+\]
+Hence the solution
+\[
+  w'=1+w^2,
+  \qquad
+  w(0)=1,
+\]
+given by
+\[
+  w(x)
+  =
+  \tan\left(x+\frac{\pi}{4}\right),
+\]
+is an upper solution.  Consequently,
+\begin{equation}
+  \frac{1}{1-x}
+  <
+  y(x)
+  <
+  \tan\left(x+\frac{\pi}{4}\right)
+  \label{eq:riccati-comparison-bounds}
+\end{equation}
+on the common interval of existence.
+
+If
+\[
+  [0,b)
+\]
+is the maximal interval of existence to the right, the two barriers imply
+\[
+  \frac{\pi}{4}
+  \le b\le1.
+\]
+Thus the location of the finite-time singularity can be estimated without
+solving the Riccati equation.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.0cm]
+  \draw[->] (-0.2,0) -- (5.2,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,4.2) node[above] {$y$};
+
+  \coordinate (A) at (0,0.7);
+
+  \draw[thick,dashed]
+    (A) .. controls (1.2,0.85) and (3.0,1.25) .. (4.8,1.65)
+    node[right] {$v$};
+
+  \draw[thick]
+    (A) .. controls (1.2,1.05) and (3.0,1.75) .. (4.8,2.55)
+    node[right] {$y$};
+
+  \draw[thick,dash dot]
+    (A) .. controls (1.2,1.30) and (3.0,2.35) .. (4.8,3.55)
+    node[right] {$w$};
+
+  \fill (A) circle (1.4pt);
+  \node[left] at (A) {$\eta$};
+  \node[below left] at (0,0) {$\xi$};
+
+  \node at (3.05,3.48) {$v<y<w$};
+\end{tikzpicture}
+\caption{A lower and an upper solution confine every solution of the initial
+value problem between them.}
+\label{fig:upper-lower-comparison}
+\end{figure}
+
+
+\subsection{Maximal and Minimal Integrals}
+
+Peano's theorem gives existence when \(f\) is merely continuous, but not
+uniqueness.  The scalar order structure nevertheless singles out two
+distinguished solutions.
+
+\begin{theorem}[Maximal and minimal solutions]
+\label{thm:maximal-minimal-solutions}
+Let \(D\subset\mathbb{R}^2\) be a domain and let
+\[
+  f\in C(D).
+\]
+For every \((\xi,\eta)\in D\), the initial value problem
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta,
+\]
+possesses a minimal solution \(y_*\) and a maximal solution \(y^*\), each
+continued as far as possible toward the boundary of \(D\), such that every
+other solution \(y\) satisfies
+\begin{equation}
+  y_*(x)\le y(x)\le y^*(x)
+  \label{eq:extremal-solution-order}
+\end{equation}
+whenever the functions involved are simultaneously defined.
+\end{theorem}
+
+\begin{proof}
+We first work on
+\[
+  J=[\xi,\xi+a]
+\]
+and assume that \(f\) is continuous and bounded on the strip
+\(J\times\mathbb{R}\).
+
+For \(n\ge1\), choose a solution \(w_n\) of
+\begin{equation}
+  w_n'
+  =
+  f(x,w_n)+\frac1n,
+  \qquad
+  w_n(\xi)
+  =
+  \eta+\frac1n.
+  \label{eq:maximal-perturbed-solutions}
+\end{equation}
+Such solutions exist on \(J\), since the right-hand sides are bounded.
+
+Relative to the original equation,
+\[
+  Pw_n=\frac1n.
+\]
+If \(y\) is any solution of the original initial value problem, then
+\[
+  Py=0<Pw_n,
+  \qquad
+  y(\xi)<w_n(\xi),
+\]
+and hence
+\[
+  y<w_n.
+\]
+Moreover,
+\[
+  Pw_{n+1}
+  =
+  \frac1{n+1}
+  <
+  \frac1n
+  =
+  Pw_n,
+\]
+and
+\[
+  w_{n+1}(\xi)<w_n(\xi).
+\]
+Therefore,
+\begin{equation}
+  y(x)
+  \le
+  w_{n+1}(x)
+  \le
+  w_n(x)
+  \qquad
+  (x\in J).
+  \label{eq:monotone-maximal-approximation}
+\end{equation}
+
+The sequence \((w_n)\) is uniformly bounded on \(J\).  Furthermore,
+boundedness of \(f\) gives a common bound for \(w_n'\), so \((w_n)\) is
+equicontinuous.  Hence the pointwise limit
+\[
+  y^*(x)
+  :=
+  \lim_{n\to\infty}w_n(x)
+\]
+is uniform on \(J\).
+
+The integral equation corresponding to
+\eqref{eq:maximal-perturbed-solutions} is
+\[
+  w_n(x)
+  =
+  \eta+\frac1n
+  +
+  \int_\xi^x
+  \left(
+    f(t,w_n(t))+\frac1n
+  \right)\,dt.
+\]
+Passing to the limit gives
+\[
+  y^*(x)
+  =
+  \eta+
+  \int_\xi^x
+  f(t,y^*(t))\,dt.
+\]
+Thus \(y^*\) is a solution of the original initial value problem.  From
+\eqref{eq:monotone-maximal-approximation},
+\[
+  y\le y^*
+\]
+for every solution \(y\).
+
+Replacing \(1/n\) by \(-1/n\) and perturbing the initial value downward
+produces, in exactly the same way, a solution \(y_*\) satisfying
+\[
+  y_*\le y
+\]
+for every solution \(y\).
+
+For a general domain \(D\), the construction is localized to compact
+rectangles and combined with the continuation procedure from the Peano
+existence theorem.  At every extension step one chooses the maximal,
+respectively minimal, branch.  The resulting extremal solutions are
+nonextendible and approach the boundary of \(D\) in the sense of the
+continuation theorem.
+\end{proof}
+
+\begin{corollary}[Uniqueness and extremal solutions]
+\label{cor:extremal-uniqueness}
+For a continuous right-hand side,
+\[
+  y_*=y^*
+\]
+if and only if the initial value problem is uniquely solvable.
+\end{corollary}
+
+When uniqueness fails, the two extremal solutions describe the entire range of
+possible values.  More precisely, points lying between their graphs are
+traversed by solutions of the same initial value problem; this follows by
+solving through the intermediate point and applying the extremal property in
+both time directions.
+
+Thus nonuniqueness does not produce an unordered collection of branches:
+in the scalar case it produces an \emph{ordered family} bounded by two
+distinguished extremal solutions.
+
+
+\subsection{Weak Comparison and One-Sided Lipschitz Conditions}
+
+The strict comparison theorem required a strict defect inequality but no
+regularity of \(f\).  If \(f\) is locally Lipschitz continuous in \(y\), the
+strictness can be removed.
+
+\begin{theorem}[Comparison theorem]
+\label{thm:comparison-local-lipschitz}
+Let \(f\) be locally Lipschitz continuous with respect to \(y\).  Suppose
+\(\phi,\psi\) are differentiable on
+\[
+  J=[\xi,\xi+a]
+\]
+and satisfy
+\begin{equation}
+  \phi(\xi)\le\psi(\xi),
+  \qquad
+  P\phi\le P\psi
+  \quad
+  \text{in }J.
+  \label{eq:weak-comparison-assumptions}
+\end{equation}
+Then
+\[
+  \phi(x)\le\psi(x)
+  \qquad
+  (x\in J).
+\]
+
+Moreover, the strict-order structure is rigid: either
+\[
+  \phi<\psi
+\]
+throughout \(J\), or equality persists on an initial interval
+\[
+  [\xi,c]
+\]
+and
+\[
+  \phi<\psi
+\]
+after \(c\), unless the two functions agree everywhere.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  u=\psi-\phi.
+\]
+Since the graphs of \(\phi\) and \(\psi\) over \(J\) lie in a compact subset
+of the domain, there exists \(L>0\) such that
+\[
+  |f(x,y)-f(x,z)|
+  \le
+  L|y-z|
+\]
+between the two graphs.
+
+Assume first that \(u(d)<0\) for some \(d\in J\).  Let \([b,d]\) be a
+maximal interval on which \(u<0\).  There
+\[
+\begin{aligned}
+  u'
+  &=
+  P\psi-P\phi
+  +
+  f(x,\psi)-f(x,\phi)
+  \\
+  &\ge
+  f(x,\psi)-f(x,\phi)
+  \\
+  &\ge
+  Lu,
+\end{aligned}
+\]
+because \(u<0\).  Hence
+\[
+  \bigl(e^{-Lx}u(x)\bigr)'
+  \ge0.
+\]
+It follows that \(e^{-Lx}u(x)\) is increasing on \([b,d]\), which is
+incompatible with \(u(b)\ge0\) and \(u(d)<0\).  Thus
+\[
+  u\ge0
+  \qquad
+  \text{on }J.
+\]
+
+Now suppose that \(u(d)>0\) at some point \(d\).  On every interval to the
+right on which \(u>0\),
+\[
+  u'
+  \ge
+  -Lu,
+\]
+and therefore
+\[
+  \bigl(e^{Lx}u(x)\bigr)'
+  \ge0.
+\]
+Once \(u\) becomes positive it can therefore never return to zero.  This gives
+the asserted alternative between an initial equality interval and subsequent
+strict inequality.
+\end{proof}
+
+This theorem allows the standard non-strict terminology.
+
+\begin{definition}[Lower and upper solutions]
+\label{def:weak-upper-lower-solutions}
+Assume \(f\) is locally Lipschitz continuous in \(y\).  A differentiable
+function \(v\) is a lower solution of \eqref{eq:comparison-ivp} if
+\[
+  v(\xi)\le\eta,
+  \qquad
+  v'\le f(x,v).
+\]
+A differentiable function \(w\) is an upper solution if
+\[
+  w(\xi)\ge\eta,
+  \qquad
+  w'\ge f(x,w).
+\]
+Then every solution \(y\) satisfies
+\begin{equation}
+  v\le y\le w.
+  \label{eq:weak-upper-lower-enclosure}
+\end{equation}
+\end{definition}
+
+Two immediate consequences are worth recording.
+
+\begin{corollary}[Nonintersection of solutions]
+\label{cor:scalar-solutions-do-not-cross}
+Let \(f\) be locally Lipschitz continuous in \(y\), and let \(y,z\) be two
+solutions.  If
+\[
+  y(x_0)<z(x_0),
+\]
+then
+\[
+  y(x)<z(x)
+\]
+throughout their common interval of existence.
+\end{corollary}
+
+In particular, uniqueness follows again from comparison.
+
+The full two-sided Lipschitz condition is stronger than necessary for
+comparison in one time direction.
+
+\begin{theorem}[One-sided Lipschitz comparison]
+\label{thm:one-sided-lipschitz-comparison}
+Suppose that locally
+\begin{equation}
+  f(x,y)-f(x,z)
+  \le
+  L(y-z),
+  \qquad
+  y>z.
+  \label{eq:one-sided-lipschitz}
+\end{equation}
+If
+\[
+  \phi(\xi)\le\psi(\xi),
+  \qquad
+  P\phi\le P\psi,
+\]
+then
+\[
+  \phi\le\psi
+\]
+to the right of \(\xi\).  In particular, the corresponding initial value
+problem is unique to the right.
+\end{theorem}
+
+\begin{proof}
+If \(\phi-\psi\) became positive, then on a maximal interval on which
+\(\phi>\psi\),
+\[
+\begin{aligned}
+  (\phi-\psi)'
+  &=
+  P\phi-P\psi
+  +
+  f(x,\phi)-f(x,\psi)
+  \\
+  &\le
+  L(\phi-\psi).
+\end{aligned}
+\]
+Hence
+\[
+  \left(
+    e^{-Lx}(\phi-\psi)
+  \right)'
+  \le0,
+\]
+which prevents a nonpositive difference from becoming positive.
+\end{proof}
+
+\begin{remark}
+If \(f(x,\cdot)\) is decreasing, then
+\[
+  f(x,y)-f(x,z)\le0
+  \qquad
+  (y>z),
+\]
+so \eqref{eq:one-sided-lipschitz} holds with \(L=0\).  Thus comparison and
+right uniqueness may hold even when \(f\) is not locally Lipschitz in the
+usual two-sided sense.
+\end{remark}
+
+We can now complete the growth estimate announced in
+Section~\ref{sec:complex-differential-equations}.  Let \(w\) solve a complex
+equation and suppose
+\[
+  |f(z,w)|
+  \le
+  h\bigl(|z-z_0|,|w-w_0|\bigr).
+\]
+For a fixed direction \(e^{i\theta}\), set
+\[
+  v(t)
+  =
+  \left|
+    w(z_0+te^{i\theta})-w_0
+  \right|.
+\]
+The upper right Dini derivative satisfies
+\[
+  D^+v(t)
+  \le
+  \left|
+    w'(z_0+te^{i\theta})
+  \right|
+  \le
+  h(t,v(t)).
+\]
+If
+\[
+  \phi'(t)\ge h(t,\phi(t)),
+  \qquad
+  \phi(0)\ge0,
+\]
+the Dini-derivative form of the comparison theorem gives
+\[
+  v(t)\le\phi(t).
+\]
+Hence
+\[
+  |w(z)-w_0|
+  \le
+  \phi(|z-z_0|),
+\]
+which proves Theorem~\ref{thm:complex-growth-estimate}.
+
+
+\subsection{Separatrices as an Application of Comparison}
+
+A particularly instructive application of differential inequalities occurs
+when a single solution separates two classes of solutions with completely
+different long-time behavior.  Such a distinguished solution is called a
+\emph{separatrix}.
+
+Walter's basic example is
+\begin{equation}
+  y'
+  =
+  x-\frac1y,
+  \qquad
+  y>0,
+  \qquad
+  x\ge0.
+  \label{eq:walter-separatrix-example}
+\end{equation}
+
+There exists a positive global solution \(\sigma\) with the following
+properties:
+
+\[
+\begin{array}{ccl}
+  y(0)>\sigma(0)
+  &\Longrightarrow&
+  y \text{ is global and } y(x)\to+\infty,
+  \\[2mm]
+  y(0)=\sigma(0)
+  &\Longrightarrow&
+  y=\sigma,
+  \\[2mm]
+  0<y(0)<\sigma(0)
+  &\Longrightarrow&
+  y \text{ exists only on }[0,b)
+  \text{ and }y(x)\to0
+  \text{ as }x\uparrow b.
+\end{array}
+\]
+
+Thus the graph of \(\sigma\) is the boundary between two qualitatively
+different classes of forward solutions.
+
+The existence mechanism is precisely the one developed above.  Suitable
+upper and lower solutions are constructed on increasingly long intervals.
+Solutions trapped between these barriers are ordered by comparison, and a
+nested limiting construction produces a global branch.  The method is more
+important than the particular formulas for the barriers.
+
+Uniqueness of the bounded global branch illustrates another characteristic
+use of differential inequalities.  Suppose that \(\phi<\psi\) are two bounded
+positive global solutions and set
+\[
+  u=\psi-\phi>0.
+\]
+Then
+\[
+\begin{aligned}
+  u'
+  &=
+  \left(
+    x-\frac1\psi
+  \right)
+  -
+  \left(
+    x-\frac1\phi
+  \right)
+  \\
+  &=
+  \frac{\psi-\phi}{\phi\psi}
+  =
+  \frac{u}{\phi\psi}.
+\end{aligned}
+\]
+If both solutions are bounded above by \(L\), then
+\[
+  u'
+  \ge
+  \frac1{L^2}u,
+\]
+and therefore
+\[
+  u(x)
+  \ge
+  u(0)e^{x/L^2}.
+\]
+This contradicts boundedness.  Hence the bounded global solution is unique.
+
+The same strategy applies to Walter's second model
+\[
+  y'=x^3+y^3:
+\]
+there is a distinguished global solution, while solutions on opposite sides of
+it diverge to \(+\infty\) and \(-\infty\), respectively, in finite forward
+time.  The comparison theorem supplies the order structure, while auxiliary
+upper and lower solutions determine which side of the separatrix a given
+initial value belongs to.
+
+\begin{remark}
+Upper and lower solutions can also be combined with rigorous numerical
+enclosures to obtain certified bounds for a separatrix or for a blow-up time.
+Walter illustrates this using interval computations.  For our purposes the
+analytic point is the important one: numerical information becomes rigorous
+only after it is converted into valid sub- and supersolutions.
+\end{remark}
+
+
+\subsection{Exercises}
+
+\begin{exercise}[A continuous equation with extremal nonunique solutions]
+\label{ex:piecewise-extremal-solutions}
+For \(x\ge0\), define
+\[
+  f(x,y)
+  =
+  \begin{cases}
+    2x,
+      & y\ge x^2,\\[1mm]
+    \dfrac{2y}{x},
+      & |y|<x^2,\quad x>0,\\[2mm]
+    -2x,
+      & y\le -x^2.
+  \end{cases}
+\]
+Show that \(f\) extends continuously to
+\[
+  [0,\infty)\times\mathbb{R}.
+\]
+Determine all solutions of
+\[
+  y'=f(x,y),
+  \qquad
+  y(0)=\eta.
+\]
+For which values of \(\eta\) is the solution unique?  Determine the maximal
+and minimal solutions when uniqueness fails.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For \(x>0\), solve separately in the three regions
+\[
+  y\ge x^2,
+  \qquad
+  |y|<x^2,
+  \qquad
+  y\le-x^2.
+\]
+In the middle region,
+\[
+  y'=\frac{2y}{x}
+\]
+gives
+\[
+  y=Cx^2.
+\]
+For \(\eta=0\), every
+\[
+  y(x)=Cx^2,
+  \qquad
+  -1\le C\le1,
+\]
+is a solution.  Hence
+\[
+  y_*(x)=-x^2,
+  \qquad
+  y^*(x)=x^2.
+\]
+For \(\eta>0\) and \(\eta<0\), the solution lies permanently in the upper
+or lower outer region, respectively, and is uniquely determined.
+\end{proofidea}
+
+
+\begin{exercise}[Comparison and finite-time blow-up]
+\label{ex:comparison-cubic-blowup}
+Consider
+\[
+  y'=x^3+y^3,
+  \qquad
+  y(0)=1.
+\]
+Construct explicitly solvable comparison equations that provide a lower and
+an upper estimate for \(y\), and use them to prove that the right maximal
+interval of existence is finite.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The equation
+\[
+  v'=v^3,
+  \qquad
+  v(0)=1,
+\]
+provides an immediate lower comparison and already forces finite-time
+blow-up.  To obtain an upper barrier, first restrict \(x\) to a bounded
+interval and replace \(x^3\) by a suitable constant.  Solve the resulting
+separable equation and apply
+Theorem~\ref{thm:strict-upper-lower-enclosure}.  Refining the interval and
+the constant improves the enclosure of the blow-up point.
+\end{proofidea}
+
+
+\begin{exercise}[One-sided Lipschitz without ordinary Lipschitz continuity]
+\label{ex:one-sided-not-two-sided}
+Give a continuous decreasing function \(f:\mathbb{R}\to\mathbb{R}\) that is
+not locally Lipschitz at \(0\).  Show nevertheless that the equation
+\[
+  y'=f(y)
+\]
+has uniqueness to the right by
+Theorem~\ref{thm:one-sided-lipschitz-comparison}.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+One may take
+\[
+  f(y)
+  =
+  -\operatorname{sgn}(y)\sqrt{|y|}.
+\]
+It is continuous and decreasing, but its difference quotients are unbounded
+near the origin.  Monotonicity gives
+\[
+  f(y)-f(z)\le0
+  \qquad
+  (y>z),
+\]
+which is the one-sided Lipschitz condition with \(L=0\).
+\end{proofidea}
+
+
+\begin{exercise}[Monotonicity of the distance between solutions]
+\label{ex:monotone-gap-between-solutions}
+Let \(v,w\) be two solutions of
+\[
+  y'=f(x,y)
+\]
+on \(J=[\xi,\xi+a]\), and assume
+\[
+  v(\xi)<w(\xi).
+\]
+Suppose that \(f(x,\cdot)\) is weakly increasing for every \(x\).  Show that
+\[
+  v<w
+\]
+on \(J\) and that
+\[
+  w-v
+\]
+is increasing.
+
+What changes if \(f(x,\cdot)\) is weakly decreasing?
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The comparison theorem prevents the two solutions from crossing.  Hence
+\[
+  v(x)<w(x).
+\]
+If \(f\) is increasing,
+\[
+  (w-v)'
+  =
+  f(x,w)-f(x,v)
+  \ge0.
+\]
+If \(f\) is decreasing, the same calculation gives
+\[
+  (w-v)'\le0.
+\]
+\end{proofidea}

@@ -1,0 +1,105 @@
+% The Part VII group activates the two local interfaces below. The book
+% retains its own chapter counter, hyperref destinations and Part TOC logic.
+\RequirePackage{config/ha-notes}
+\RequirePackage{config/ha-study}
+\makeatletter
+
+% Course badge used in the three hanging lines of a Serika briefing.
+\newcommand{\ADE@haBadge}[1]{%
+  \tikz[baseline=(BAN.base)]{%
+    \node[
+      inner xsep=4.2pt,
+      inner ysep=1.55pt,
+      rounded corners=4.5pt,
+      draw=BAThemePrimary!65,
+      fill=BAThemeWhite,
+      line width=0.32pt,
+      font=\sffamily\scriptsize\bfseries\color{BAThemeSecondary}
+    ] (BAN) {#1};%
+  }%
+}
+
+% As in the approved HA opener. The book supplies the same line-fitting
+% routine under the Serika cover namespace. Keep the unscaled title in the TOCs.
+\NewDocumentCommand{\ADE@haVisual}{s m}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \BA@PutTopBandImage{\BA@chapterimage}{\BAChapterImageHeight}{1.00}
+    \fill[BAThemeWhite,opacity=0.10]
+      (current page.north west) rectangle ([yshift=-\BAChapterImageHeight]current page.north east);
+    \fill[BAThemeDark,opacity=0.20]
+      (current page.north west) rectangle ([yshift=-\BAChapterImageHeight]current page.north east);
+    \draw[BAThemeAccent,line width=1.8pt]
+      ([yshift=-\BAChapterImageHeight]current page.north west) --
+      ([yshift=-\BAChapterImageHeight]current page.north east);
+  \end{tikzpicture}%
+
+  \vspace*{\BAChapterReserve}
+  \noindent
+  \begin{tikzpicture}
+    \node[anchor=north west,inner sep=0pt] (box) at (0,0) {%
+      \begin{minipage}{\textwidth}
+      \colorlet{BAChapterEdge}{SKPink}%
+      \raggedright
+      \begin{tcolorbox}[
+        enhanced,
+        colback=BAThemeWhite,
+        colframe=BAThemeAccent,
+        boxrule=0.7pt,
+        arc=2.5mm,
+        left=4mm,
+        right=4mm,
+        top=2.2mm,
+        bottom=2.4mm,
+        borderline west={2.2pt}{0pt}{BAChapterEdge},
+        drop fuzzy shadow=BAThemeSecondary!12
+      ]
+      \raggedright
+      \IfBooleanF{#1}{%
+        {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\textcolor{BAThemeTitle}{\BA@ChapterNumberTag}}
+        \par\vspace{1.5mm}%
+      }%
+      {\sffamily\bfseries\fontsize{23}{28}\selectfont\color{BAThemeDark}%
+        \SK@FitLine{\linewidth}{#2}\par}
+      \IfBooleanF{#1}{%
+        \vspace{2.2mm}
+        {\sffamily\fontsize{9.5}{12}\selectfont\textcolor{BAThemeInk}{\BA@chaptermission}}%
+      }%
+      \end{tcolorbox}
+      \end{minipage}%
+    };
+  \end{tikzpicture}
+  \par\vspace{3mm}%
+}
+
+% The image option is meaningful only for starred chapters with artwork.
+% An ordinary chapter remains entirely under ba-book's numbering and marks.
+\NewDocumentCommand{\ADE@haChapter}{s o m}{%
+  \IfBooleanTF{#1}{%
+    \IfNoValueTF{#2}{\ADE@bookChapter*{#3}}{%
+      \clearpage\thispagestyle{plain}\global\@topnum\z@
+      \BAChapterSetup{image={#2}}%
+      \BA@ResetChapterLevelCounters
+      \phantomsection
+      \NR@gettitle{#3}\def\@currentlabel{#3}%
+      \let\@currentcounter\@empty
+      \def\cref@currentlabel{[chapter][][]#3}%
+      \addcontentsline{toc}{chapter}{#3}%
+      \markboth{#3}{#3}%
+      \ADE@haVisual*{#3}%
+      \@afterheading
+    }%
+  }{%
+    \IfNoValueTF{#2}{\ADE@bookChapter{#3}}{\ADE@bookChapter[#2]{#3}}%
+  }%
+}
+% Only HAexercise needs a level-two bookmark. Do not deepen the printed TOC.
+\AtBeginEnvironment{HAexercise}{\hypersetup{bookmarksdepth=2}}
+\AfterEndEnvironment{HAexercise}{\hypersetup{bookmarksdepth=1}}
+\newcommand{\ADESerikaSetup}{%
+  \HASamplesfalse
+  \let\BA@CheckpointBadge\ADE@haBadge
+  \let\BA@ChapterVisualStart\ADE@haVisual
+  \let\ADE@bookChapter\chapter
+  \let\chapter\ADE@haChapter
+}
+\makeatother

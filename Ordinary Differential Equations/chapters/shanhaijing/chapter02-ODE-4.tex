@@ -1,0 +1,5711 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch4.jpg},
+  student = {Shun},
+  quote = {Linearity turns evolution into structure.},
+  mission = {Develop the structural theory of linear differential equations through fundamental matrices, variation of constants, matrix exponentials, spectral methods, Floquet theory, and higher-order linear equations.},
+  label = {CHAPTER}
+}
+
+\chapter{Linear Differential Equations}
+\label{ch:linear-differential-equations}
+
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be established in order.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Shun},
+  school = {Shanhaijing},
+  role = {Linear Structure Guide},
+  focus = {linear systems, fundamental matrices, variation of constants, matrix exponentials, spectral structure, Floquet theory, and higher-order linear equations},
+  advice = {Linearity organizes theory globally: separate homogeneous evolution from forcing, encode solutions via fundamental matrices, and let algebra expose structure of constant/periodic systems.},
+  duty = {Track how uniqueness yields evolution operators, Wronskians gauge independence, spectral/Jordan fix constant dynamics, and periodic coefficients give monodromy and Floquet multipliers.},
+  image = {assets/character/Shun.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {LINEAR EVOLUTION ROUTE},
+  objective = {Build a unified theory of linear differential equations in which fundamental matrices encode homogeneous evolution, variation of constants incorporates forcing, matrix functions resolve constant coefficients, and Floquet theory organizes periodic systems.},
+  prerequisites = {The existence, uniqueness, continuation, and dependence theory of Chapters~\ref{ch:theory-first-order-equations} and~\ref{ch:first-order-systems-higher-order-equations}, together with elementary linear algebra, matrix norms, eigenvalues, and basic complex arithmetic.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Establish global initial value theory for linear systems and develop homogeneous solution spaces, fundamental matrices, transition matrices, Wronskians, and Liouville's formula.}   
+    \BACheckpoint{02}{Treat inhomogeneous systems through variation of constants and Duhamel's formula, together with integral estimates, perturbation bounds, and the $L^1$ theory of Carathéodory solutions.}  
+    \BACheckpoint{03}{Analyze constant-coefficient systems through eigenvalues, similarity transformations, Jordan structure, matrix exponentials, and the spectral criteria governing boundedness and stability.}  
+    \BACheckpoint{04}{Develop Floquet theory for periodic linear systems through monodromy matrices, characteristic multipliers and exponents, matrix logarithms, and reduction to constant coefficients.}  
+    \BACheckpoint{05}{Transfer the system theory to linear equations of arbitrary order, including Abel--Liouville identities, reduction of order, characteristic polynomials, real fundamental systems, forced oscillations, resonance, Euler equations, and periodic coefficients.}
+  },
+  output = {A unified linear theory in which evolution, forcing, spectrum, periodicity, and higher-order equations are governed by the same fundamental-matrix framework.}
+}
+
+% ============================================================
+% §14. Linear Systems
+% ============================================================
+
+\section{Linear Systems}
+\label{sec:linear-systems}
+
+The general initial value theory developed in the preceding chapters
+simplifies considerably for linear equations.  The essential reason is that
+the dependence on the unknown vector is global and affine: once the
+coefficients are defined on an interval, no finite boundary in the state
+variables can obstruct continuation.
+
+Throughout this chapter,
+\[
+  \mathbb K=\mathbb R
+  \qquad\text{or}\qquad
+  \mathbb K=\mathbb C,
+\]
+and vectors are regarded as columns in $\mathbb K^n$.
+
+
+% ------------------------------------------------------------
+\subsection{Linear systems and compatible norms}
+% ------------------------------------------------------------
+
+For a matrix
+\[
+  A=(a_{ij})_{i,j=1}^n\in\mathbb K^{n\times n}
+\]
+and a vector $x=(x_1,\dots,x_n)^T\in\mathbb K^n$, we use the usual
+matrix product
+\[
+  (Ax)_i=\sum_{j=1}^n a_{ij}x_j.
+\]
+The identity matrix is denoted by $I$, and $A^T$ denotes the transpose
+of $A$.
+
+Only those elementary facts about matrices which interact directly with
+the differential equation will be needed.
+
+\begin{definition}[Compatible matrix and vector norms]
+Let $|\cdot|$ be a norm on $\mathbb K^n$ and also, by abuse of notation,
+a norm on $\mathbb K^{n\times n}$.  The two norms are called
+\emph{compatible} if
+\[
+  |AB|\leq |A|\,|B|,
+  \qquad
+  |Ax|\leq |A|\,|x|
+\]
+for all matrices $A,B$ and vectors $x$.
+\end{definition}
+
+For example,
+\[
+  |x|_\infty=\max_{1\leq i\leq n}|x_i|,
+  \qquad
+  |A|_1=\sum_{i,j=1}^n |a_{ij}|
+\]
+are compatible, since
+\[
+  |Ax|_\infty
+  \leq
+  |A|_1|x|_\infty
+\]
+and
+\[
+  |AB|_1
+  \leq
+  |A|_1|B|_1.
+\]
+
+The precise choice of compatible norm will rarely matter; in finite
+dimension all norms are equivalent.  What matters is the multiplicative
+control encoded in the two inequalities above.
+
+If the entries of $A(t)$ depend on $t$, differentiation and integration
+are understood componentwise.  Thus
+\[
+  A'(t)=\bigl(a_{ij}'(t)\bigr),
+  \qquad
+  \int_a^b A(t)\,dt
+  =
+  \left(
+    \int_a^b a_{ij}(t)\,dt
+  \right).
+\]
+For every compatible norm,
+\[
+  \left|
+    \int_a^b A(t)\,dt
+  \right|
+  \leq
+  \int_a^b |A(t)|\,dt.
+\]
+
+\begin{lemma}[Differentiation rules for matrix-valued functions]
+\label{lem:matrix-differentiation-rules}
+Suppose $A(t)$, $B(t)$ and $x(t)$ are differentiable.  Then
+\[
+  (AB)'=A'B+AB',
+  \qquad
+  (Ax)'=A'x+Ax'.
+\]
+If
+\[
+  A(t)=\bigl(a_1(t),\dots,a_n(t)\bigr)
+\]
+is written in terms of its column vectors, then
+\[
+  \frac{d}{dt}\det A(t)
+  =
+  \sum_{j=1}^n
+  \det
+  \bigl(
+    a_1(t),\dots,a_{j-1}(t),a_j'(t),
+    a_{j+1}(t),\dots,a_n(t)
+  \bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The first two identities follow immediately from the definitions of
+matrix multiplication and differentiation.  The determinant formula
+follows by differentiating the permutation expansion of $\det A$
+term by term and applying the ordinary product rule.
+\end{proof}
+
+A system of $n$ linear differential equations has the form
+\[
+  \begin{aligned}
+    y_1'
+      &=a_{11}(t)y_1+\cdots+a_{1n}(t)y_n+b_1(t),\\
+      &\hspace{2.8em}\vdots\\
+    y_n'
+      &=a_{n1}(t)y_1+\cdots+a_{nn}(t)y_n+b_n(t),
+  \end{aligned}
+\]
+or, in matrix notation,
+\begin{equation}
+  y'=A(t)y+b(t).
+  \label{eq:general-linear-system}
+\end{equation}
+Here $t$ is real, while $A$, $b$, and $y$ may be real- or complex-valued.
+
+
+% ------------------------------------------------------------
+\subsection{Global linear initial value problems}
+% ------------------------------------------------------------
+
+The local existence theory from Chapter~\ref{ch:first-order-systems-higher-order-equations}
+immediately becomes global on the full coefficient interval.
+
+\begin{theorem}[Existence, uniqueness, and estimation for linear systems]
+\label{thm:linear-system-global-ivp}
+Let $J\subset\mathbb R$ be an interval and suppose
+\[
+  A\in C(J;\mathbb K^{n\times n}),
+  \qquad
+  b\in C(J;\mathbb K^n).
+\]
+For every $\tau\in J$ and $\eta\in\mathbb K^n$, the initial value problem
+\begin{equation}
+  y'=A(t)y+b(t),
+  \qquad
+  y(\tau)=\eta
+  \label{eq:linear-system-ivp}
+\end{equation}
+has a unique solution defined on all of $J$.
+
+If $J'\subset J$ is an interval containing $\tau$ and
+\[
+  |A(t)|\leq L,
+  \qquad
+  |b(t)|\leq \delta,
+  \qquad
+  |\eta|\leq \gamma
+  \qquad (t\in J'),
+\]
+then, for $L>0$,
+\begin{equation}
+  |y(t)|
+  \leq
+  \gamma e^{L|t-\tau|}
+  +
+  \frac{\delta}{L}
+  \bigl(
+    e^{L|t-\tau|}-1
+  \bigr),
+  \qquad t\in J'.
+  \label{eq:linear-system-basic-estimate}
+\end{equation}
+For $L=0$ the second term is interpreted as
+$\delta|t-\tau|$.
+
+Moreover, the solution depends continuously on the coefficient matrix,
+the forcing term, and the initial value on compact subintervals of $J$.
+More precisely, if $J'\Subset J$ contains $\tau$, then for every
+$\varepsilon>0$ there exists $\beta>0$ such that
+\[
+  \sup_{t\in J'}|B(t)-A(t)|<\beta,
+  \qquad
+  \sup_{t\in J'}|c(t)-b(t)|<\beta,
+  \qquad
+  |\xi-\eta|<\beta
+\]
+imply
+\[
+  \sup_{t\in J'}|z(t)-y(t)|<\varepsilon,
+\]
+where
+\[
+  z'=B(t)z+c(t),
+  \qquad
+  z(\tau)=\xi.
+\]
+\end{theorem}
+
+\begin{proof}
+On every compact interval $J'\Subset J$, continuity gives
+\[
+  |A(t)|\leq L,
+  \qquad
+  |b(t)|\leq\delta.
+\]
+For
+\[
+  f(t,y)=A(t)y+b(t)
+\]
+one has the global Lipschitz estimate
+\[
+  |f(t,y)-f(t,z)|
+  =
+  |A(t)(y-z)|
+  \leq
+  L|y-z|.
+\]
+Hence the system theorem of the preceding chapter gives a unique solution
+throughout $J'$.
+
+The standard differential estimate yields
+\[
+  |y(t)|
+  \leq
+  |\eta|
+  +
+  \int_\tau^t
+  \bigl(
+    L|y(s)|+\delta
+  \bigr)\,ds
+\]
+for $t\geq\tau$, and the analogous inequality after reversing the
+integration limits for $t\leq\tau$.  Gronwall's inequality gives
+\eqref{eq:linear-system-basic-estimate}.  Since the same estimate prevents
+the solution from becoming unbounded on any compact subinterval of $J$,
+the continuation theorem extends it throughout $J$.
+
+For continuous dependence, let $u=z-y$.  Then
+\[
+  u'
+  =
+  B(t)u
+  +(B(t)-A(t))y
+  +(c(t)-b(t)).
+\]
+On $J'$ both $y$ and all sufficiently small perturbations of the
+coefficients are uniformly bounded by the preceding estimate.  Applying
+the continuous-dependence estimate from the previous chapter to $u$
+therefore gives
+\[
+  \|u\|_{C(J')}
+  \longrightarrow0
+\]
+as
+\[
+  \|B-A\|_{C(J')}
+  +
+  \|c-b\|_{C(J')}
+  +
+  |\xi-\eta|
+  \longrightarrow0.
+\]
+\end{proof}
+
+\begin{remark}
+The global conclusion is specific to the linear structure.  A general
+nonlinear equation can have a smooth vector field on all of
+$\mathbb R\times\mathbb R^n$ and still possess solutions with finite
+maximal intervals.  Here the linear growth estimate excludes that
+mechanism.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Real and complex linear systems}
+% ------------------------------------------------------------
+
+A complex system can always be represented as a real system of twice the
+dimension.  Let
+\[
+  z'=B(t)z+b(t),
+\]
+where
+\[
+  z=x+iy,
+  \qquad
+  b=c+id,
+  \qquad
+  B=C+iD,
+\]
+with $x,y,c,d$ real-valued and $C,D$ real matrices.  Separating real and
+imaginary parts gives
+\[
+  \begin{aligned}
+    x'&=C(t)x-D(t)y+c(t),\\
+    y'&=D(t)x+C(t)y+d(t).
+  \end{aligned}
+\]
+Thus, with
+\[
+  u=
+  \begin{pmatrix}
+    x\\y
+  \end{pmatrix},
+  \qquad
+  a=
+  \begin{pmatrix}
+    c\\d
+  \end{pmatrix},
+\]
+the system becomes
+\begin{equation}
+  u'
+  =
+  \begin{pmatrix}
+    C(t)&-D(t)\\
+    D(t)& C(t)
+  \end{pmatrix}u
+  +
+  \begin{pmatrix}
+    c(t)\\d(t)
+  \end{pmatrix}.
+  \label{eq:complex-system-realification}
+\end{equation}
+
+Hence every complex system of order $n$ is equivalent to a real system
+of order $2n$ with the special block structure
+\eqref{eq:complex-system-realification}.  We shall nevertheless work
+directly over $\mathbb C$ whenever complex notation exposes the linear
+structure more efficiently.
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Weighted compatible norms]
+Let $c_1,\dots,c_n>0$.  Define
+\[
+  |x|=\sum_{k=1}^n c_k|x_k|
+\]
+and
+\[
+  |A|
+  =
+  \max_{1\leq m\leq n}
+  \frac{1}{c_m}
+  \sum_{k=1}^n c_k|a_{km}|.
+\]
+Show that these norms are compatible.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Estimate
+\[
+  |Ax|
+  =
+  \sum_k c_k
+  \left|
+    \sum_m a_{km}x_m
+  \right|
+\]
+by interchanging the two finite sums.  For the product estimate apply
+the vector estimate column by column.
+\end{proofidea}
+
+
+\begin{exercise}[The operator norm]
+Let $|\cdot|$ be an arbitrary norm on $\mathbb K^n$ and define
+\[
+  \|A\|_{\mathrm{op}}
+  =
+  \max_{|x|\leq1}|Ax|.
+\]
+Show that this is a compatible matrix norm and that it is the smallest
+number $\gamma$ such that
+\[
+  |Ax|\leq\gamma|x|
+  \qquad\text{for all }x.
+\]
+Show further that the weighted matrix norm in the preceding exercise is
+the operator norm generated by the corresponding weighted vector norm.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Homogeneity reduces the estimate to the unit sphere.  For
+$\|AB\|_{\mathrm{op}}$ insert $Bx$ and use the defining inequality twice.
+For the weighted norm choose a coordinate vector with a suitable phase
+or sign to attain the maximizing column.
+\end{proofidea}
+
+
+\begin{exercise}[Euclidean and Frobenius norms]
+For
+\[
+  |x|_2=
+  \left(
+    \sum_{j=1}^n|x_j|^2
+  \right)^{1/2},
+  \qquad
+  |A|_F=
+  \left(
+    \sum_{i,j=1}^n|a_{ij}|^2
+  \right)^{1/2},
+\]
+prove
+\[
+  |Ax|_2\leq |A|_F|x|_2,
+  \qquad
+  |AB|_F\leq |A|_F|B|_F.
+\]
+Explain why $|\cdot|_F$ is generally not the operator norm associated
+with $|\cdot|_2$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Apply Cauchy--Schwarz to each row of $A$ and then sum in the row index.
+For the final assertion compare the two norms on $A=I$.
+\end{proofidea}
+
+
+
+% ============================================================
+% §15. Homogeneous Linear Systems
+% ============================================================
+
+\section{Homogeneous Linear Systems}
+\label{sec:homogeneous-linear-systems}
+
+We now specialize to
+\begin{equation}
+  y'=A(t)y,
+  \qquad
+  A\in C(J;\mathbb K^{n\times n}),
+  \label{eq:homogeneous-linear-system}
+\end{equation}
+on an arbitrary interval $J$.  The uniqueness theorem of
+Section~\ref{sec:linear-systems} transforms the set of solutions into a
+finite-dimensional linear object.
+
+
+% ------------------------------------------------------------
+\subsection{The solution space and the evaluation isomorphism}
+% ------------------------------------------------------------
+
+\begin{theorem}[Solution space of a homogeneous linear system]
+\label{thm:solution-space-linear-system}
+The set
+\[
+  \mathcal S_A
+  =
+  \left\{
+    y\in C^1(J;\mathbb K^n):
+    y'=A(t)y
+  \right\}
+\]
+is an $n$-dimensional vector space over $\mathbb K$.
+
+For every fixed $\tau\in J$, the evaluation map
+\[
+  E_\tau:\mathcal S_A\longrightarrow\mathbb K^n,
+  \qquad
+  E_\tau(y)=y(\tau),
+\]
+is a linear isomorphism.
+\end{theorem}
+
+\begin{proof}
+The superposition principle gives
+\[
+  y_1,y_2\in\mathcal S_A,
+  \quad
+  \alpha,\beta\in\mathbb K
+  \quad\Longrightarrow\quad
+  \alpha y_1+\beta y_2\in\mathcal S_A.
+\]
+Thus $\mathcal S_A$ is a vector space.
+
+For every $\eta\in\mathbb K^n$, the initial value problem
+\[
+  y'=A(t)y,
+  \qquad
+  y(\tau)=\eta
+\]
+has exactly one solution in $J$.  Hence $E_\tau$ is both injective and
+surjective.  Therefore
+\[
+  \mathcal S_A\simeq\mathbb K^n,
+\]
+and in particular $\dim\mathcal S_A=n$.
+\end{proof}
+
+Several fundamental facts are immediate.
+
+\begin{proposition}[Linear independence can be tested at one time]
+\label{prop:linear-independence-one-time}
+Let $y_1,\dots,y_k$ be solutions of
+\eqref{eq:homogeneous-linear-system}.  Then the following are equivalent:
+\begin{enumerate}
+  \item $y_1,\dots,y_k$ are linearly independent as functions;
+  \item for one $\tau\in J$, the vectors
+  $y_1(\tau),\dots,y_k(\tau)$ are linearly independent;
+  \item for every $\tau\in J$, the vectors
+  $y_1(\tau),\dots,y_k(\tau)$ are linearly independent.
+\end{enumerate}
+In particular, if a solution satisfies $y(t_0)=0$ at one point
+$t_0\in J$, then $y\equiv0$ on $J$.
+\end{proposition}
+
+\begin{proof}
+If
+\[
+  c_1y_1(t_0)+\cdots+c_ky_k(t_0)=0,
+\]
+then
+\[
+  y=c_1y_1+\cdots+c_ky_k
+\]
+is a solution with $y(t_0)=0$.  Uniqueness gives $y\equiv0$.
+The equivalence follows.
+\end{proof}
+
+A set of $n$ linearly independent solutions
+\[
+  y_1,\dots,y_n
+\]
+is called a \emph{fundamental system}.  Every solution then has a unique
+representation
+\begin{equation}
+  y=c_1y_1+\cdots+c_ny_n.
+  \label{eq:fundamental-linear-combination}
+\end{equation}
+
+
+% ------------------------------------------------------------
+\subsection{Fundamental matrices and the evolution operator}
+% ------------------------------------------------------------
+
+Place the members of a system of solutions into the columns of a matrix:
+\[
+  Y(t)
+  =
+  \bigl(
+    y_1(t),\dots,y_n(t)
+  \bigr).
+\]
+Then the $n$ equations
+\[
+  y_j'=A(t)y_j
+\]
+are equivalent to the single matrix equation
+\begin{equation}
+  Y'=A(t)Y.
+  \label{eq:matrix-homogeneous-equation}
+\end{equation}
+
+\begin{definition}[Fundamental matrix]
+A solution matrix $Y$ of
+\eqref{eq:matrix-homogeneous-equation} is called a
+\emph{fundamental matrix} if its columns form a fundamental system of
+solutions.
+\end{definition}
+
+\begin{proposition}[Basic structure of fundamental matrices]
+\label{prop:fundamental-matrix-structure}
+Let $Y$ solve
+\[
+  Y'=A(t)Y.
+\]
+Then:
+\begin{enumerate}
+  \item $Y$ is uniquely determined by one matrix value $Y(\tau)=C$;
+  \item $Y$ is fundamental if and only if $Y(\tau)$ is nonsingular at
+  one, and hence every, point $\tau\in J$;
+  \item if $Y$ is fundamental, every solution of
+  \eqref{eq:homogeneous-linear-system} is uniquely of the form
+  \[
+    y(t)=Y(t)c,
+    \qquad c\in\mathbb K^n;
+  \]
+  \item if $C$ is constant, then $Y(t)C$ is again a solution matrix;
+  if both $Y$ and $Y(t)C$ are fundamental, then $C$ is nonsingular;
+  \item any two fundamental matrices differ by right multiplication
+  by a nonsingular constant matrix.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The matrix equation is simply the collection of $n$ independent vector
+initial value problems, one for each column.  The remaining assertions
+follow from Proposition~\ref{prop:linear-independence-one-time} and the
+identity
+\[
+  (YC)'=Y'C=AYC.
+\]
+\end{proof}
+
+For each $\tau\in J$, let $X_\tau(t)$ denote the distinguished
+fundamental matrix determined by
+\begin{equation}
+  X_\tau'=A(t)X_\tau,
+  \qquad
+  X_\tau(\tau)=I.
+  \label{eq:normalized-fundamental-matrix}
+\end{equation}
+Then the solution of
+\[
+  y'=A(t)y,
+  \qquad
+  y(\tau)=\eta
+\]
+is simply
+\[
+  y(t)=X_\tau(t)\eta.
+\]
+
+If $Y$ is any fundamental matrix, uniqueness gives
+\begin{equation}
+  Y(t)
+  =
+  X_\tau(t)Y(\tau).
+  \label{eq:fundamental-matrix-normalized-relation}
+\end{equation}
+
+For later use it is convenient to record this structure with two time
+variables.
+
+\begin{definition}[Transition matrix]
+For $s,t\in J$, define
+\[
+  \Phi(t,s)
+  =
+  X_s(t).
+\]
+Equivalently, for any fundamental matrix $Y$,
+\begin{equation}
+  \Phi(t,s)
+  =
+  Y(t)Y(s)^{-1}.
+  \label{eq:transition-matrix-via-Y}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Evolution identities]
+\label{prop:evolution-identities}
+The transition matrix satisfies
+\[
+  \Phi(s,s)=I,
+\]
+\[
+  \Phi(t,r)\Phi(r,s)=\Phi(t,s),
+\]
+and
+\[
+  \Phi(t,s)^{-1}=\Phi(s,t).
+\]
+Moreover,
+\[
+  y(t)=\Phi(t,s)y(s)
+\]
+for every solution of
+\eqref{eq:homogeneous-linear-system}.
+\end{proposition}
+
+\begin{proof}
+Both
+\[
+  \Phi(t,r)\Phi(r,s)
+  \qquad\text{and}\qquad
+  \Phi(t,s)
+\]
+solve the same matrix equation in $t$ and have the same value $I$ at
+$t=s$ after propagation through $r$.  Uniqueness gives the cocycle
+identity.  The inverse relation follows by taking $r=s$.
+\end{proof}
+
+
+
+
+% ------------------------------------------------------------
+\Needspace{62mm}
+\subsection{Wronskians and Liouville's formula}
+% ------------------------------------------------------------
+
+\begin{definition}[Wronskian of a solution matrix]
+If
+\[
+  Y(t)=\bigl(y_1(t),\dots,y_n(t)\bigr)
+\]
+is a solution matrix, its determinant
+\[
+  W_Y(t)=\det Y(t)
+\]
+is called its \emph{Wronskian}.
+\end{definition}
+
+\begin{theorem}[Liouville's formula]
+\label{thm:liouville-formula-system}
+Let $A\in C(J;\mathbb K^{n\times n})$ and let $Y$ solve
+\[
+  Y'=A(t)Y.
+\]
+Then
+\begin{equation}
+  W_Y'(t)
+  =
+  \operatorname{tr}A(t)\,W_Y(t),
+  \label{eq:wronskian-differential-equation}
+\end{equation}
+where
+\[
+  \operatorname{tr}A
+  =
+  a_{11}+\cdots+a_{nn}.
+\]
+Consequently, for every $\tau,t\in J$,
+\begin{equation}
+  W_Y(t)
+  =
+  W_Y(\tau)
+  \exp
+  \left(
+    \int_\tau^t
+    \operatorname{tr}A(s)\,ds
+  \right).
+  \label{eq:liouville-formula-system}
+\end{equation}
+In particular,
+\begin{equation}
+  \det\Phi(t,\tau)
+  =
+  \exp
+  \left(
+    \int_\tau^t
+    \operatorname{tr}A(s)\,ds
+  \right).
+  \label{eq:det-transition-matrix}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $\tau\in J$ and let $X=X_\tau$ be the normalized fundamental
+matrix,
+\[
+  X(\tau)=I.
+\]
+Write
+\[
+  X=(x_1,\dots,x_n).
+\]
+By Lemma~\ref{lem:matrix-differentiation-rules},
+\[
+  \frac{d}{dt}\det X(t)
+  =
+  \sum_{j=1}^n
+  \det
+  \bigl(
+    x_1,\dots,x_{j-1},x_j',
+    x_{j+1},\dots,x_n
+  \bigr).
+\]
+At $t=\tau$ one has $x_j(\tau)=e_j$ and
+\[
+  x_j'(\tau)=A(\tau)e_j.
+\]
+Hence
+\[
+  \left.
+    \frac{d}{dt}\det X(t)
+  \right|_{t=\tau}
+  =
+  \sum_{j=1}^n a_{jj}(\tau)
+  =
+  \operatorname{tr}A(\tau).
+\]
+
+For an arbitrary solution matrix $Y$, relation
+\eqref{eq:fundamental-matrix-normalized-relation} gives
+\[
+  Y(t)=X_\tau(t)Y(\tau),
+\]
+and therefore
+\[
+  W_Y(t)
+  =
+  \det X_\tau(t)\,W_Y(\tau).
+\]
+Differentiating at $t=\tau$ yields
+\[
+  W_Y'(\tau)
+  =
+  \operatorname{tr}A(\tau)\,W_Y(\tau).
+\]
+Since $\tau$ was arbitrary,
+\eqref{eq:wronskian-differential-equation} holds throughout $J$.
+Solving this scalar linear equation gives
+\eqref{eq:liouville-formula-system}.
+\end{proof}
+
+\begin{corollary}[Wronskian alternative]
+\label{cor:wronskian-alternative}
+The Wronskian of a solution matrix is either identically zero or nowhere
+zero on $J$.  Hence a solution matrix is fundamental if and only if its
+Wronskian is nonzero at one, equivalently every, point of $J$.
+\end{corollary}
+
+\begin{remark}
+Liouville's formula determines the determinant of the evolution without
+solving the system.  In particular, $\operatorname{tr}A$ governs the
+multiplicative change of oriented $n$-dimensional volume under the
+linear flow.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{D'Alembert reduction of order}
+% ------------------------------------------------------------
+
+A closed form for a fundamental matrix is usually unavailable.  A known
+nonzero solution nevertheless lowers the dimension of the problem by one.
+
+Suppose $x(t)$ is a known solution of
+\[
+  x'=A(t)x.
+\]
+Restrict, if necessary, to an interval on which
+\[
+  x_1(t)\neq0.
+\]
+Seek another solution in the form
+\begin{equation}
+  y(t)=\phi(t)x(t)+z(t),
+  \qquad
+  z(t)=
+  \begin{pmatrix}
+    0\\z_2(t)\\ \vdots\\z_n(t)
+  \end{pmatrix}.
+  \label{eq:dalembert-system-ansatz}
+\end{equation}
+Substitution gives
+\[
+  z'=Az-\phi'x.
+\]
+Its first component yields
+\begin{equation}
+  \phi'
+  =
+  \frac{1}{x_1}
+  \sum_{j=2}^n a_{1j}z_j.
+  \label{eq:dalembert-phi}
+\end{equation}
+For $i=2,\dots,n$,
+\[
+  z_i'
+  =
+  \sum_{j=2}^n a_{ij}z_j
+  -
+  \frac{x_i}{x_1}
+  \sum_{j=2}^n a_{1j}z_j,
+\]
+hence
+\begin{equation}
+  z_i'
+  =
+  \sum_{j=2}^n
+  \left(
+    a_{ij}
+    -
+    \frac{x_i}{x_1}a_{1j}
+  \right)z_j,
+  \qquad
+  i=2,\dots,n.
+  \label{eq:dalembert-reduced-system}
+\end{equation}
+Thus the unknown vector
+\[
+  (z_2,\dots,z_n)^T
+\]
+satisfies a homogeneous linear system of order $n-1$.  Once it has been
+solved,
+\begin{equation}
+  \phi(t)
+  =
+  \int
+  \frac{1}{x_1(t)}
+  \sum_{j=2}^n a_{1j}(t)z_j(t)\,dt
+  \label{eq:dalembert-reconstruction}
+\end{equation}
+and \eqref{eq:dalembert-system-ansatz} reconstructs a solution of the
+original system.
+
+If a fundamental system for
+\eqref{eq:dalembert-reduced-system} is known, the resulting $n-1$
+solutions together with $x$ form a fundamental system of the original
+equation.
+
+\begin{example}[Walter's reduction-of-order example]
+Consider, on $J=(0,\infty)$,
+\[
+  y'
+  =
+  A(t)y,
+  \qquad
+  A(t)
+  =
+  \begin{pmatrix}
+    \dfrac1t & -1\\[1mm]
+    \dfrac1{t^2} & \dfrac2t
+  \end{pmatrix}.
+\]
+A known solution is
+\[
+  x(t)
+  =
+  \begin{pmatrix}
+    t^2\\-t
+  \end{pmatrix}.
+\]
+The reduced equation becomes
+\[
+  z'
+  =
+  \left(
+    \frac2t-\frac{t}{t^2}
+  \right)z
+  =
+  \frac1t z,
+\]
+so one may take
+\[
+  z(t)=t.
+\]
+Formula \eqref{eq:dalembert-phi} gives
+\[
+  \phi(t)
+  =
+  \int\frac1{t^2}(-t)\,dt
+  =
+  -\log t.
+\]
+Consequently,
+\[
+  y(t)
+  =
+  -x(t)\log t
+  +
+  \begin{pmatrix}
+    0\\t
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    -t^2\log t\\
+    t+t\log t
+  \end{pmatrix}.
+\]
+Hence
+\[
+  Y(t)
+  =
+  \begin{pmatrix}
+    t^2 & -t^2\log t\\
+    -t & t+t\log t
+  \end{pmatrix},
+  \qquad
+  Y(1)
+  =
+  \begin{pmatrix}
+    1&0\\
+    -1&1
+  \end{pmatrix},
+\]
+is a fundamental matrix.
+
+Adding the second column to the first gives the normalized fundamental
+matrix
+\[
+  X(t)
+  =
+  \begin{pmatrix}
+    t^2(1-\log t) & -t^2\log t\\
+    t\log t & t(1+\log t)
+  \end{pmatrix},
+  \qquad
+  X(1)=I.
+\]
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Transition matrices]
+Let $\Phi(t,s)$ be the transition matrix associated with
+$y'=A(t)y$.  Prove directly from uniqueness that
+\[
+  \Phi(t,r)\Phi(r,s)=\Phi(t,s),
+  \qquad
+  \Phi(t,s)^{-1}=\Phi(s,t),
+\]
+and deduce
+\[
+  \Phi(t,s)=Y(t)Y(s)^{-1}
+\]
+for every fundamental matrix $Y$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Fix the second time variable and regard all expressions as solutions of
+the same matrix initial value problem in the first variable.  Equality at
+one time then propagates by uniqueness.
+\end{proofidea}
+
+
+\begin{exercise}[Trace-free systems]
+Suppose
+\[
+  \operatorname{tr}A(t)=0
+  \qquad (t\in J).
+\]
+Show that every fundamental matrix has constant determinant.  In
+particular, if $X(\tau)=I$, then
+\[
+  \det X(t)=1
+  \qquad (t\in J).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Apply Liouville's formula.  No knowledge of the individual columns of
+$X$ is needed.
+\end{proofidea}
+
+
+\begin{exercise}[The adjoint equation]
+For a complex matrix $C$, let
+\[
+  C^*=\overline C^{\,T}.
+\]
+The equation adjoint to
+\[
+  y'=A(t)y
+\]
+is
+\[
+  z'=-A^*(t)z.
+\]
+Let
+\[
+  Ly=y'-A(t)y,
+  \qquad
+  Mz=z'+A^*(t)z.
+\]
+
+\begin{enumerate}
+  \item If $Y$ is a fundamental matrix for $Ly=0$, show that $Z$ is a
+  fundamental matrix for $Mz=0$ if and only if
+  \[
+    Y^*(t)Z(t)=C
+  \]
+  for some nonsingular constant matrix $C$.
+
+  \item Prove the Lagrange identity
+  \[
+    (Ly,z)+(y,Mz)
+    =
+    \frac{d}{dt}(y,z).
+  \]
+
+  \item If $A=-A^*$ and $Y(\tau)$ is unitary, prove that $Y(t)$ is
+  unitary for every $t\in J$.
+\end{enumerate}
+
+In the real case replace $C^*$ by $C^T$ and ``unitary'' by
+``orthogonal''.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate $Y^*Z$:
+\[
+  (Y^*Z)'
+  =
+  Y^*A^*Z+Y^*Z'.
+\]
+The two terms cancel exactly for the adjoint equation.  Part (b) is the
+same cancellation written for vectors.  For (c), apply part (a) with
+$Z=Y$.
+\end{proofidea}
+
+
+\begin{exercise}[Reduction by a known solution]
+Derive equations
+\eqref{eq:dalembert-phi}--\eqref{eq:dalembert-reduced-system} starting
+from the ansatz
+\[
+  y=\phi x+z,
+  \qquad
+  z_1=0,
+\]
+and prove that if the reduced $(n-1)$-dimensional system has a
+fundamental system, then the reconstructed $n-1$ solutions together with
+$x$ are linearly independent.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If
+\[
+  \lambda x+\sum_{j=1}^{n-1}\lambda_j
+  (\phi_jx+z_j)=0,
+\]
+the first component determines the coefficient multiplying $x$.
+Subtract that multiple of $x$; the remaining relation is a linear
+combination of the reduced solutions $z_j$, which forces all
+$\lambda_j$ to vanish.
+\end{proofidea}
+
+
+
+% ============================================================
+% §16. Inhomogeneous Systems
+% ============================================================
+
+\section{Inhomogeneous Systems}
+\label{sec:inhomogeneous-linear-systems}
+
+Let
+\begin{equation}
+  y'=A(t)y+b(t),
+  \qquad
+  A\in C(J;\mathbb K^{n\times n}),
+  \quad
+  b\in C(J;\mathbb K^n).
+  \label{eq:inhomogeneous-linear-system}
+\end{equation}
+The homogeneous system
+\[
+  x'=A(t)x
+\]
+already determines almost all of the structure.  The forcing term enters
+through one additional integral.
+
+
+% ------------------------------------------------------------
+\subsection{Affine structure of the solution set}
+% ------------------------------------------------------------
+
+\begin{theorem}[Homogeneous plus particular solution]
+\label{thm:affine-solution-space}
+Let $y_p$ be one fixed solution of
+\eqref{eq:inhomogeneous-linear-system}.  Then every solution is uniquely
+of the form
+\[
+  y=y_p+x,
+\]
+where $x$ solves the associated homogeneous equation
+\[
+  x'=A(t)x.
+\]
+Equivalently, the solution set of the inhomogeneous equation is an affine
+translate of the homogeneous solution space.
+\end{theorem}
+
+\begin{proof}
+If $x'=Ax$, then
+\[
+  (y_p+x)'
+  =
+  Ay_p+b+Ax
+  =
+  A(y_p+x)+b.
+\]
+Conversely, if $y_1$ and $y_2$ solve the inhomogeneous equation, then
+\[
+  (y_1-y_2)'
+  =
+  A(t)(y_1-y_2).
+\]
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{Variation of constants and Duhamel's formula}
+% ------------------------------------------------------------
+
+Let $Y(t)$ be a fundamental matrix of the homogeneous system.  Every
+homogeneous solution has the form
+\[
+  Y(t)c.
+\]
+Lagrange's method of variation of constants replaces the constant vector
+$c$ by a function $v(t)$:
+\[
+  z(t)=Y(t)v(t).
+\]
+Then
+\[
+  z'
+  =
+  Y'v+Yv'
+  =
+  AYv+Yv'.
+\]
+Hence $z$ solves
+\[
+  z'=Az+b
+\]
+precisely when
+\begin{equation}
+  Y(t)v'(t)=b(t).
+  \label{eq:variation-constants-vprime}
+\end{equation}
+Since $Y(t)$ is nonsingular,
+\[
+  v'(t)=Y(t)^{-1}b(t),
+\]
+and therefore
+\[
+  v(t)
+  =
+  v(\tau)
+  +
+  \int_\tau^t
+  Y(s)^{-1}b(s)\,ds.
+\]
+
+In particular, the solution satisfying $z(\tau)=0$ is
+\begin{equation}
+  z(t)
+  =
+  Y(t)
+  \int_\tau^t
+  Y(s)^{-1}b(s)\,ds.
+  \label{eq:variation-constants-particular}
+\end{equation}
+
+\begin{theorem}[Variation of constants]
+\label{thm:variation-of-constants-systems}
+Let
+\[
+  X_\tau'=A(t)X_\tau,
+  \qquad
+  X_\tau(\tau)=I.
+\]
+Then the unique solution of
+\[
+  y'=A(t)y+b(t),
+  \qquad
+  y(\tau)=\eta,
+\]
+is
+\begin{equation}
+  y(t)
+  =
+  X_\tau(t)\eta
+  +
+  X_\tau(t)
+  \int_\tau^t
+  X_\tau(s)^{-1}b(s)\,ds.
+  \label{eq:variation-constants-normalized}
+\end{equation}
+Equivalently, in terms of the transition matrix,
+\begin{equation}
+  \boxed{
+  y(t)
+  =
+  \Phi(t,\tau)\eta
+  +
+  \int_\tau^t
+  \Phi(t,s)b(s)\,ds.
+  }
+  \label{eq:duhamel-linear-systems}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first term in
+\eqref{eq:variation-constants-normalized} is the homogeneous solution
+with initial value $\eta$.  The second term is the particular solution
+\eqref{eq:variation-constants-particular} with zero initial value.
+
+Finally,
+\[
+  \Phi(t,s)
+  =
+  X_\tau(t)X_\tau(s)^{-1},
+\]
+so \eqref{eq:variation-constants-normalized} is exactly
+\eqref{eq:duhamel-linear-systems}.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{eq:duhamel-linear-systems} separates the two mechanisms:
+\[
+  \Phi(t,\tau)\eta
+\]
+propagates the initial data, whereas
+\[
+  \int_\tau^t\Phi(t,s)b(s)\,ds
+\]
+adds the contributions of the forcing inserted at all intermediate
+times $s$.
+\end{remark}
+
+
+\begin{example}[Variation of constants for the preceding system]
+Return to the homogeneous system from the preceding section,
+\[
+  A(t)
+  =
+  \begin{pmatrix}
+    \dfrac1t&-1\\[1mm]
+    \dfrac1{t^2}&\dfrac2t
+  \end{pmatrix},
+  \qquad t>0,
+\]
+and consider
+\[
+  y'
+  =
+  A(t)y
+  +
+  \begin{pmatrix}
+    t\\-t^2
+  \end{pmatrix}.
+\]
+The fundamental matrix
+\[
+  Y(t)
+  =
+  \begin{pmatrix}
+    t^2&-t^2\log t\\
+    -t&t+t\log t
+  \end{pmatrix}
+\]
+has determinant $t^3$, hence
+\[
+  Y(t)^{-1}
+  =
+  \frac1{t^3}
+  \begin{pmatrix}
+    t(1+\log t)&t^2\log t\\
+    t&t^2
+  \end{pmatrix}.
+\]
+Therefore
+\[
+  Y(t)^{-1}b(t)
+  =
+  \frac1t
+  \begin{pmatrix}
+    1+\log t-t^2\log t\\
+    1-t^2
+  \end{pmatrix}.
+\]
+Integrating from $1$ to $t$ and multiplying by $Y(t)$ gives the
+particular solution satisfying $z(1)=0$:
+\[
+  z(t)
+  =
+  \frac14
+  \begin{pmatrix}
+    t^2\bigl(t^2-1+2\log t-2(\log t)^2\bigr)\\[1mm]
+    t\bigl(3-3t^2+2\log t+2(\log t)^2\bigr)
+  \end{pmatrix}.
+\]
+The calculation is secondary; the reusable mechanism is the factorization
+\[
+  \text{forcing}
+  \xrightarrow{\,Y^{-1}\,}
+  v'
+  \xrightarrow{\int}
+  v
+  \xrightarrow{\,Y\,}
+  z.
+\]
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{$L^1$ coefficients and Carathéodory solutions}
+% ------------------------------------------------------------
+
+The preceding formulas remain meaningful under the weaker regularity
+natural for Carathé\-odory theory.
+
+Let
+\[
+  J=[\tau,\tau+a]
+\]
+be compact and assume
+\[
+  A\in L^1(J;\mathbb K^{n\times n}),
+  \qquad
+  b\in L^1(J;\mathbb K^n).
+\]
+A Carathéodory solution is an absolutely continuous function
+$y\in AC(J;\mathbb K^n)$ satisfying
+\[
+  y'(t)=A(t)y(t)+b(t)
+\]
+for almost every $t\in J$.
+
+\begin{proposition}[Linear Carathéodory systems]
+\label{prop:linear-carathéodory-representation}
+For every $\eta\in\mathbb K^n$, the problem
+\begin{equation}
+  y'=A(t)y+b(t)
+  \quad\text{a.e. in }J,
+  \qquad
+  y(\tau)=\eta
+  \label{eq:L1-linear-IVP}
+\end{equation}
+has a unique solution in $AC(J;\mathbb K^n)$.
+
+For the homogeneous equation the solution space is again
+$n$-dimensional, fundamental matrices remain nonsingular throughout
+$J$, and the transition matrix $\Phi(t,s)$ is well-defined.
+Moreover,
+\begin{equation}
+  y(t)
+  =
+  \Phi(t,\tau)\eta
+  +
+  \int_\tau^t
+  \Phi(t,s)b(s)\,ds.
+  \label{eq:L1-duhamel}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Existence and uniqueness are the linear case of the Carathéodory initial
+value theorem established in the preceding chapter.
+
+For the homogeneous system, prescribe the $n$ initial values
+$e_1,\dots,e_n$ at $\tau$ and assemble the corresponding solutions as
+columns of $X_\tau$.  If
+\[
+  X_\tau(t_0)c=0
+\]
+for some $t_0\in J$, then
+\[
+  x(t)=X_\tau(t)c
+\]
+is a Carathéodory solution satisfying $x(t_0)=0$.  Uniqueness gives
+$x\equiv0$, whence $c=0$.  Thus $X_\tau(t)$ is nonsingular for every
+$t$.
+
+The product rule for absolutely continuous matrix-valued functions
+holds almost everywhere.  Hence the variation-of-constants calculation
+leading to
+\[
+  v'=Y^{-1}b
+\]
+remains valid a.e.; integration then gives
+\eqref{eq:L1-duhamel}.
+\end{proof}
+
+This closes the regularity gap between the classical formulas and the
+Carathéodory framework: continuity of $A$ and $b$ is not required for
+the representation itself.
+
+
+% ------------------------------------------------------------
+\subsection{Integral estimates, perturbations, and positivity}
+% ------------------------------------------------------------
+
+The $L^1$ formulation is particularly natural for quantitative
+estimates.
+
+Consider
+\begin{equation}
+  y'=A(t)y+b(t),
+  \qquad
+  y(\tau)=\eta,
+  \label{eq:L1-system-y}
+\end{equation}
+and
+\begin{equation}
+  z'=B(t)z+c(t),
+  \qquad
+  z(\tau)=\zeta.
+  \label{eq:L1-system-z}
+\end{equation}
+
+\begin{theorem}[$L^1$ estimation theorem]
+\label{thm:L1-linear-estimation}
+Assume
+\[
+  A,B\in L^1(J;\mathbb K^{n\times n}),
+  \qquad
+  b,c\in L^1(J;\mathbb K^n),
+\]
+and suppose
+\[
+  |A(t)|\leq h(t),
+  \qquad
+  |B(t)|\leq h(t)
+\]
+for almost every $t\in J$, where $h\in L^1(J)$.
+Set
+\[
+  H(t)=\int_\tau^t h(s)\,ds.
+\]
+Then the solutions of
+\eqref{eq:L1-system-y}--\eqref{eq:L1-system-z} satisfy
+\begin{equation}
+  |y(t)|e^{-H(t)}
+  \leq
+  |\eta|
+  +
+  \int_\tau^t
+  e^{-H(s)}|b(s)|\,ds,
+  \label{eq:L1-pointwise-y}
+\end{equation}
+and
+\begin{equation}
+  \begin{aligned}
+  |y(t)-z(t)|e^{-H(t)}
+  \leq{}&
+  |\eta-\zeta|
+  \\
+  &+
+  \int_\tau^t
+  e^{-H(s)}
+  \left(
+    |b(s)-c(s)|
+    +
+    |A(s)-B(s)|\,|y(s)|
+  \right)ds.
+  \end{aligned}
+  \label{eq:L1-pointwise-difference}
+\end{equation}
+
+Consequently,
+\begin{equation}
+  \|y\|_\infty
+  \leq
+  C
+  \left(
+    |\eta|+\|b\|_{L^1}
+  \right),
+  \qquad
+  C=e^{\|h\|_{L^1}},
+  \label{eq:L1-uniform-y}
+\end{equation}
+and
+\begin{equation}
+  \|y-z\|_\infty
+  \leq
+  C_1
+  \left(
+    |\eta-\zeta|
+    +
+    \|b-c\|_{L^1}
+    +
+    \|A-B\|_{L^1}
+  \right),
+  \label{eq:L1-uniform-difference}
+\end{equation}
+where $C_1$ depends only on
+\[
+  |\eta|,
+  \qquad
+  \|h\|_{L^1},
+  \qquad
+  \|b\|_{L^1}.
+\]
+\end{theorem}
+
+\begin{proof}
+For absolutely continuous vector functions,
+\[
+  |y(t)|'
+  \leq
+  |y'(t)|
+\]
+for almost every $t$.  Hence
+\[
+  |y|'
+  \leq
+  |Ay+b|
+  \leq
+  h|y|+|b|.
+\]
+Therefore
+\[
+  \phi(t)=|y(t)|e^{-H(t)}
+\]
+satisfies
+\[
+  \phi'(t)
+  \leq
+  e^{-H(t)}|b(t)|
+\]
+a.e., and integration gives
+\eqref{eq:L1-pointwise-y}.
+
+Let
+\[
+  u=z-y.
+\]
+Then
+\[
+  u'
+  =
+  Bz+c-Ay-b
+  =
+  Bu+(c-b)+(B-A)y.
+\]
+Applying \eqref{eq:L1-pointwise-y} to $u$, with $B$ in place of $A$ and
+\[
+  (c-b)+(B-A)y
+\]
+in place of the forcing, yields
+\eqref{eq:L1-pointwise-difference}.  The uniform estimates follow by
+using
+\[
+  0\leq H(t)\leq\|h\|_{L^1}
+\]
+and then \eqref{eq:L1-uniform-y}.
+\end{proof}
+
+The same linear structure also recovers order preservation for
+Carathéodory systems.
+
+\begin{definition}[Essentially positive matrix]
+A real matrix-valued function
+\[
+  A(t)=(a_{ij}(t))
+\]
+is called \emph{essentially positive} if
+\[
+  a_{ij}(t)\geq0
+  \qquad\text{for }i\neq j
+\]
+for almost every $t$.
+\end{definition}
+
+\begin{theorem}[Positivity theorem]
+\label{thm:linear-positivity-Caratheodory}
+Let
+\[
+  A\in L^1(J;\mathbb R^{n\times n})
+\]
+be essentially positive.  If $u\in AC(J;\mathbb R^n)$ satisfies
+\[
+  u'(t)\geq A(t)u(t)
+  \qquad\text{a.e. in }J,
+\]
+and
+\[
+  u(\tau)\geq0
+\]
+componentwise, then
+\[
+  u(t)\geq0
+  \qquad (t\in J).
+\]
+Moreover, if
+\[
+  u_i(t_1)>0
+\]
+for some component $i$ and $t_1\in J$, then
+\[
+  u_i(t)>0
+  \qquad (t>t_1).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $h\in L^1(J)$ such that
+\[
+  |A(t)|\leq h(t)
+\]
+a.e., where the maximum norm is used, and put
+\[
+  H(t)=\int_\tau^t h(s)\,ds.
+\]
+Set
+\[
+  B(t)=A(t)+h(t)I.
+\]
+Then every entry of $B(t)$ is nonnegative a.e., and
+\[
+  |B(t)|\leq2h(t).
+\]
+
+Define
+\[
+  w(t)=e^{H(t)}u(t).
+\]
+Then
+\[
+  w'
+  =
+  e^{H}
+  \bigl(
+    u'+hu
+  \bigr)
+  \geq
+  B(t)w
+\]
+a.e.  Next let
+\[
+  \sigma(t)
+  =
+  \bigl(
+    \rho(t),\dots,\rho(t)
+  \bigr)^T,
+  \qquad
+  \rho(t)=e^{2nH(t)}.
+\]
+A direct estimate gives
+\[
+  \sigma'\geq B\sigma.
+\]
+For $\varepsilon>0$, put
+\[
+  w_\varepsilon=w+\varepsilon\sigma.
+\]
+Then
+\[
+  w_\varepsilon'
+  \geq
+  Bw_\varepsilon,
+  \qquad
+  w_\varepsilon(\tau)>0.
+\]
+As long as $w_\varepsilon\geq0$, the entrywise nonnegativity of $B$
+gives
+\[
+  w_\varepsilon'\geq0.
+\]
+Hence $w_\varepsilon$ cannot leave the positive cone.  Letting
+$\varepsilon\downarrow0$ yields $w\geq0$, and therefore $u\geq0$.
+
+If $u_i(t_1)>0$, then $w_i(t_1)>0$.  Since $w_i$ is nondecreasing,
+$w_i(t)>0$ for $t>t_1$, and the same is true of $u_i$.
+\end{proof}
+
+The preceding result contains the linear mechanism underlying the
+Carathéodory comparison theorem from Chapter
+\ref{ch:first-order-systems-higher-order-equations}.
+
+\begin{corollary}[Comparison under Carathéodory regularity]
+\label{cor:Caratheodory-comparison-linear-interface}
+Suppose
+\[
+  f:J\times\mathbb R^n\to\mathbb R^n
+\]
+is quasimonotone increasing in $y$ and satisfies, for almost every $t$,
+\[
+  |f(t,y)-f(t,z)|
+  \leq
+  h(t)|y-z|,
+  \qquad
+  h\in L^1(J),
+\]
+with respect to the maximum norm.  Define
+\[
+  Pu=u'-f(t,u).
+\]
+If $v,w\in AC(J;\mathbb R^n)$ satisfy
+\[
+  v(\tau)\leq w(\tau),
+  \qquad
+  Pv\leq Pw
+  \quad\text{a.e. in }J,
+\]
+then
+\[
+  v(t)\leq w(t)
+  \qquad (t\in J).
+\]
+If, for some $i$ and $t_1\in J$,
+\[
+  v_i(t_1)<w_i(t_1),
+\]
+then
+\[
+  v_i(t)<w_i(t)
+  \qquad (t>t_1).
+\]
+\end{corollary}
+
+\begin{proofidea}
+Write
+\[
+  f(t,w)-f(t,v)=A(t)(w-v)
+\]
+by changing the components of $v$ to those of $w$ one at a time.
+Quasimonotonicity makes the off-diagonal coefficients of $A$ nonnegative,
+while the Lipschitz assumption bounds $|A(t)|$ by a multiple of $h(t)$.
+Apply Theorem~\ref{thm:linear-positivity-Caratheodory} to $w-v$.
+\end{proofidea}
+
+
+% ------------------------------------------------------------
+\Needspace{55mm}
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Complex reduction of a planar real system]
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+Consider
+\[
+  x'=a(t)x-b(t)y,
+  \qquad
+  y'=b(t)x+a(t)y.
+\]
+Set
+\[
+  z=x+iy.
+\]
+
+\begin{enumerate}[nosep]
+  \item Reduce the system to one complex linear equation
+  \[
+    z'=c(t)z.
+  \]
+
+  \item Derive a scalar linear equation for
+  \[
+    v(t)=|z(t)|^2=x(t)^2+y(t)^2.
+  \]
+
+  \item Apply the method to
+  \[
+    x'=x\cos t-y\sin t,
+    \qquad
+    y'=x\sin t+y\cos t.
+  \]
+  Determine the normalized fundamental matrix $X(t)$ with $X(0)=I$,
+  compute $\det X(t)$, and determine the period of every solution.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The first two equations combine into
+\[
+  z'=(a+ib)z.
+\]
+Then
+\[
+  (|z|^2)'
+  =
+  z'\overline z+z\overline{z'}
+  =
+  2a(t)|z|^2.
+\]
+For the given system,
+\[
+  a(t)=\cos t,
+  \qquad
+  b(t)=\sin t,
+\]
+so integrate the scalar complex equation first and split the result into
+real and imaginary parts only at the end.
+\end{proofidea}
+
+
+\begin{exercise}[A variable-coefficient inhomogeneous system]
+Determine the general solution of
+\[
+  \begin{aligned}
+    x'
+      &=(3t-1)x-(1-t)y+te^{t^2},\\
+    y'
+      &=-(t+2)x+(t-2)y-e^{t^2}.
+  \end{aligned}
+\]
+The associated homogeneous system has a solution of the form
+\[
+  (x(t),y(t))
+  =
+  (\phi(t),-\phi(t)).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+First determine $\phi$ from the homogeneous system.  Use this known
+solution to obtain a fundamental matrix by the reduction-of-order method
+from Section~\ref{sec:homogeneous-linear-systems}; then apply variation
+of constants to the forcing term.
+\end{proofidea}
+
+
+\begin{exercise}[$L^1$ perturbations]
+Let
+\[
+  y'=Ay+b,
+  \qquad
+  z'=Bz+c
+\]
+on $J=[\tau,\tau+a]$, with
+\[
+  |A|,|B|\leq h\in L^1(J).
+\]
+Assume
+\[
+  A_k\to A,
+  \qquad
+  b_k\to b
+\]
+in $L^1$ and
+\[
+  \eta_k\to\eta.
+\]
+Show that the corresponding solutions satisfy
+\[
+  y_k\to y
+  \qquad\text{uniformly on }J.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use estimate
+\eqref{eq:L1-uniform-difference}.  The constants remain uniform because
+the $L^1$ norms of the coefficient bounds and the forcing terms remain
+bounded along a convergent sequence.
+\end{proofidea}
+
+
+\begin{exercise}[Recovering the comparison theorem]
+Let $f$ satisfy the hypotheses of
+Corollary~\ref{cor:Caratheodory-comparison-linear-interface}.
+Show explicitly that for $y,z\in\mathbb R^n$ one can write
+\[
+  f(t,y)-f(t,z)=A(t)(y-z)
+\]
+with $A(t)$ essentially positive and
+\[
+  |A(t)|\leq C_n h(t).
+\]
+Deduce the comparison theorem from
+Theorem~\ref{thm:linear-positivity-Caratheodory}.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Change one coordinate at a time.  For example, in dimension two,
+\[
+  \begin{aligned}
+  g(t,y_1,y_2)-g(t,z_1,z_2)
+  ={}&
+  \bigl[
+    g(t,y_1,y_2)-g(t,z_1,y_2)
+  \bigr]\\
+  &+
+  \bigl[
+    g(t,z_1,y_2)-g(t,z_1,z_2)
+  \bigr].
+  \end{aligned}
+\]
+Divide each increment by the corresponding coordinate difference,
+taking the coefficient to be zero when that difference vanishes.
+Quasimonotonicity gives the sign of the off-diagonal coefficients and
+the Lipschitz estimate gives their $L^1$ bound.
+\end{proofidea}
+
+% ============================================================
+% §17. Systems with Constant Coefficients
+% ============================================================
+
+\section{Systems with Constant Coefficients}
+\label{sec:systems-constant-coefficients}
+
+We now consider the homogeneous system
+\begin{equation}
+  y'=Ay,
+  \qquad
+  A\in\mathbb C^{n\times n},
+  \label{eq:constant-coefficient-system}
+\end{equation}
+with a constant coefficient matrix.  The general theory of the preceding
+sections guarantees a global $n$-dimensional solution space.  Constancy of
+$A$ adds an algebraic structure: the solutions can be read from the
+spectrum and Jordan structure of the matrix.
+
+
+% ------------------------------------------------------------
+\subsection{Spectral modes}
+% ------------------------------------------------------------
+
+The simplest ansatz is
+\begin{equation}
+  y(t)=ce^{\lambda t},
+  \qquad
+  c\in\mathbb C^n\setminus\{0\}.
+  \label{eq:exponential-eigenvector-ansatz}
+\end{equation}
+Substitution into \eqref{eq:constant-coefficient-system} gives
+\[
+  \lambda ce^{\lambda t}
+  =
+  Ace^{\lambda t},
+\]
+and therefore
+\begin{equation}
+  Ac=\lambda c.
+  \label{eq:eigenvalue-equation-constant-system}
+\end{equation}
+
+\begin{definition}[Spectrum and characteristic polynomial]
+A number $\lambda\in\mathbb C$ is an \emph{eigenvalue} of $A$ if
+\[
+  (A-\lambda I)c=0
+\]
+for some nonzero vector $c$, called an \emph{eigenvector}.
+The set of eigenvalues is the \emph{spectrum}
+\[
+  \sigma(A).
+\]
+The polynomial
+\[
+  P_A(\lambda)
+  =
+  \det(A-\lambda I)
+\]
+is the \emph{characteristic polynomial} of $A$.
+Thus
+\[
+  \lambda\in\sigma(A)
+  \quad\Longleftrightarrow\quad
+  P_A(\lambda)=0.
+\]
+\end{definition}
+
+\begin{theorem}[Exponential solutions]
+\label{thm:constant-system-exponential-solutions}
+The function
+\[
+  y(t)=ce^{\lambda t},
+  \qquad
+  c\neq0,
+\]
+is a solution of \eqref{eq:constant-coefficient-system} if and only if
+$\lambda$ is an eigenvalue of $A$ and $c$ is a corresponding
+eigenvector.
+
+Moreover, solutions
+\[
+  y_j(t)=c_je^{\lambda_jt},
+  \qquad
+  j=1,\dots,p,
+\]
+are linearly independent if and only if the vectors
+$c_1,\dots,c_p$ are linearly independent.  In particular, eigenvectors
+belonging to distinct eigenvalues produce linearly independent solutions.
+\end{theorem}
+
+\begin{proof}
+The first assertion is exactly
+\eqref{eq:eigenvalue-equation-constant-system}.  For the second, evaluate
+the solutions at $t=0$:
+\[
+  y_j(0)=c_j.
+\]
+By Proposition~\ref{prop:linear-independence-one-time}, linear
+independence of the solutions is equivalent to linear independence of
+their initial values.
+\end{proof}
+
+If $A$ possesses $n$ linearly independent eigenvectors
+$c_1,\dots,c_n$, then
+\[
+  Y(t)
+  =
+  \bigl(
+    c_1e^{\lambda_1t},
+    \dots,
+    c_ne^{\lambda_nt}
+  \bigr)
+\]
+is a fundamental matrix.
+
+For a real matrix $A$, nonreal eigenvalues occur in conjugate pairs.
+If
+\[
+  \lambda=\alpha+i\beta,
+  \qquad
+  c=a+ib,
+  \qquad
+  \beta\neq0,
+\]
+then
+\[
+  ce^{\lambda t}
+  =
+  e^{\alpha t}
+  (a+ib)
+  (\cos\beta t+i\sin\beta t).
+\]
+Its real and imaginary parts give the two real solutions
+\begin{align}
+  u(t)
+  &=
+  e^{\alpha t}
+  \bigl(
+    a\cos\beta t-b\sin\beta t
+  \bigr),
+  \label{eq:real-solution-complex-eigenvalue-1}\\
+  v(t)
+  &=
+  e^{\alpha t}
+  \bigl(
+    a\sin\beta t+b\cos\beta t
+  \bigr).
+  \label{eq:real-solution-complex-eigenvalue-2}
+\end{align}
+
+Thus complex spectral information can be used without sacrificing a real
+fundamental system.
+
+
+% ------------------------------------------------------------
+\subsection{Similarity reduction and the diagonalizable case}
+% ------------------------------------------------------------
+
+The preceding construction is best understood as a change of coordinates.
+
+\begin{proposition}[Similarity reduction]
+\label{prop:similarity-reduction-linear-system}
+Let $C$ be a nonsingular constant matrix and set
+\[
+  y=Cz.
+\]
+Then $y$ solves
+\[
+  y'=Ay
+\]
+if and only if $z$ solves
+\begin{equation}
+  z'=Bz,
+  \qquad
+  B=C^{-1}AC.
+  \label{eq:similarity-reduced-system}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $C$ is constant,
+\[
+  Cz'=ACz,
+\]
+and multiplication by $C^{-1}$ gives
+\[
+  z'=C^{-1}ACz.
+\]
+\end{proof}
+
+Suppose now that
+\[
+  c_1,\dots,c_n
+\]
+are linearly independent eigenvectors corresponding to
+$\lambda_1,\dots,\lambda_n$, and set
+\[
+  C=(c_1,\dots,c_n).
+\]
+Then
+\[
+  AC
+  =
+  C
+  \begin{pmatrix}
+    \lambda_1&&0\\
+    &\ddots&\\
+    0&&\lambda_n
+  \end{pmatrix},
+\]
+so
+\[
+  C^{-1}AC
+  =
+  D
+  :=
+  \operatorname{diag}
+  (\lambda_1,\dots,\lambda_n).
+\]
+The transformed equation is therefore
+\[
+  z_j'=\lambda_jz_j,
+  \qquad
+  j=1,\dots,n,
+\]
+and its normalized fundamental matrix is
+\[
+  Z(t)
+  =
+  \operatorname{diag}
+  \bigl(
+    e^{\lambda_1t},\dots,e^{\lambda_nt}
+  \bigr).
+\]
+Transforming back gives
+\[
+  Y(t)=CZ(t).
+\]
+
+\begin{definition}[Algebraic and geometric multiplicity]
+Let $\lambda\in\sigma(A)$.  Its \emph{algebraic multiplicity}
+$m(\lambda)$ is its multiplicity as a zero of $P_A$, while its
+\emph{geometric multiplicity} is
+\[
+  m_g(\lambda)
+  =
+  \dim\ker(A-\lambda I).
+\]
+Always
+\[
+  1\leq m_g(\lambda)\leq m(\lambda).
+\]
+The eigenvalue is called \emph{semisimple} if
+\[
+  m_g(\lambda)=m(\lambda).
+\]
+The matrix $A$ is \emph{diagonalizable} if every eigenvalue is
+semisimple.
+\end{definition}
+
+Thus diagonalizability is exactly the case in which the elementary
+exponential ansatz already produces a complete fundamental system.
+
+
+% ------------------------------------------------------------
+\subsection{Jordan structure and generalized modes}
+% ------------------------------------------------------------
+
+For the general case we use the Jordan normal form from linear algebra.
+There exists a nonsingular complex matrix $C$ such that
+\[
+  C^{-1}AC
+  =
+  J
+  =
+  \operatorname{diag}(J_1,\dots,J_r),
+\]
+where every block has the form
+\begin{equation}
+  J_\lambda
+  =
+  \begin{pmatrix}
+    \lambda&1&&0\\
+    &\lambda&\ddots&\\
+    &&\ddots&1\\
+    0&&&\lambda
+  \end{pmatrix}
+  =
+  \lambda I+N,
+  \qquad
+  N^q=0.
+  \label{eq:jordan-block}
+\end{equation}
+
+For one block the corresponding system is
+\[
+  \begin{aligned}
+    z_1'&=\lambda z_1+z_2,\\
+    z_2'&=\lambda z_2+z_3,\\
+    &\ \vdots\\
+    z_{q-1}'&=\lambda z_{q-1}+z_q,\\
+    z_q'&=\lambda z_q.
+  \end{aligned}
+\]
+Solving upward from the last equation gives the normalized fundamental
+matrix
+\begin{equation}
+  Z_\lambda(t)
+  =
+  e^{\lambda t}
+  \begin{pmatrix}
+    1&t&\dfrac{t^2}{2!}&\cdots&
+    \dfrac{t^{q-1}}{(q-1)!}\\
+    0&1&t&\cdots&\dfrac{t^{q-2}}{(q-2)!}\\
+    \vdots&&\ddots&\ddots&\vdots\\
+    0&&&1&t\\
+    0&\cdots&&0&1
+  \end{pmatrix}.
+  \label{eq:jordan-block-fundamental-matrix}
+\end{equation}
+
+The polynomial factors appearing here are the essential new feature of
+a defective eigenvalue.
+
+\begin{theorem}[General form of the solutions]
+\label{thm:jordan-generalized-solutions}
+Let $\lambda$ be a zero of the characteristic polynomial of algebraic
+multiplicity $k$.  Then there exist $k$ linearly independent solutions
+associated with $\lambda$ of the form
+\begin{equation}
+  y_m(t)=p_m(t)e^{\lambda t},
+  \qquad
+  m=0,\dots,k-1,
+  \label{eq:generalized-exponential-polynomial-solutions}
+\end{equation}
+where $p_m$ is a vector polynomial whose degree is at most $m$.
+Performing this construction for all eigenvalues gives a fundamental
+system.
+
+If $A$ is real, a real fundamental system is obtained by replacing the
+solutions belonging to each nonreal conjugate pair by their real and
+imaginary parts.
+\end{theorem}
+
+\begin{proof}
+Transform $A$ to Jordan form.  Each Jordan block contributes the columns
+of \eqref{eq:jordan-block-fundamental-matrix}; they have exactly the
+form \eqref{eq:generalized-exponential-polynomial-solutions}.  Collecting
+the blocks gives $n$ independent solutions for the transformed system,
+and multiplication by the nonsingular transformation matrix preserves
+linear independence.
+\end{proof}
+
+Equivalently, a Jordan chain
+\[
+  (A-\lambda I)c_0=0,
+  \qquad
+  (A-\lambda I)c_1=c_0,
+  \qquad\dots
+\]
+produces
+\[
+  e^{\lambda t}
+  \left(
+    c_1+t c_0
+  \right),
+  \qquad
+  e^{\lambda t}
+  \left(
+    c_2+t c_1+\frac{t^2}{2}c_0
+  \right),
+\]
+and so on.
+
+\begin{example}[A defective repeated eigenvalue]
+Consider Walter's system
+\[
+  \begin{pmatrix}
+    x\\y
+  \end{pmatrix}'
+  =
+  \begin{pmatrix}
+    1&-1\\
+    4&-3
+  \end{pmatrix}
+  \begin{pmatrix}
+    x\\y
+  \end{pmatrix}.
+\]
+The characteristic polynomial is
+\[
+  P_A(\lambda)
+  =
+  (\lambda+1)^2.
+\]
+Thus $\lambda=-1$ has algebraic multiplicity $2$.  Since
+\[
+  A+I
+  =
+  \begin{pmatrix}
+    2&-1\\
+    4&-2
+  \end{pmatrix}
+\]
+has a one-dimensional kernel,
+\[
+  m_g(-1)=1.
+\]
+One eigenvector is
+\[
+  c=
+  \begin{pmatrix}
+    1\\2
+  \end{pmatrix},
+\]
+and hence
+\[
+  y_1(t)
+  =
+  \begin{pmatrix}
+    1\\2
+  \end{pmatrix}e^{-t}.
+\]
+
+To obtain the second solution, use
+\[
+  y_2(t)
+  =
+  \begin{pmatrix}
+    a+bt\\
+    c+dt
+  \end{pmatrix}e^{-t}.
+\]
+Equating coefficients gives
+\[
+  b=1,\qquad d=2,
+  \qquad
+  a=0,\qquad c=-1,
+\]
+and therefore
+\[
+  y_2(t)
+  =
+  \begin{pmatrix}
+    t\\
+    -1+2t
+  \end{pmatrix}e^{-t}.
+\]
+The factor $t$ records precisely the failure of semisimplicity.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Two-dimensional real systems}
+% ------------------------------------------------------------
+
+Consider
+\begin{equation}
+  y'=Ay,
+  \qquad
+  A\in\mathbb R^{2\times2},
+  \label{eq:real-two-dimensional-linear-system}
+\end{equation}
+and put
+\[
+  S=\operatorname{tr}A,
+  \qquad
+  D=\det A.
+\]
+The characteristic polynomial is
+\[
+  P_A(\lambda)
+  =
+  \lambda^2-S\lambda+D.
+\]
+
+When $D\neq0$, a real nonsingular change of variables reduces the system
+to one of the following normal forms:
+\[
+  R(\lambda,\mu)
+  =
+  \begin{pmatrix}
+    \lambda&0\\
+    0&\mu
+  \end{pmatrix},
+\]
+\[
+  R_a(\lambda)
+  =
+  \begin{pmatrix}
+    \lambda&1\\
+    0&\lambda
+  \end{pmatrix},
+\]
+or
+\[
+  K(\alpha,\omega)
+  =
+  \begin{pmatrix}
+    \alpha&\omega\\
+    -\omega&\alpha
+  \end{pmatrix},
+  \qquad
+  \omega>0.
+\]
+
+The first two correspond to real eigenvalues; the last corresponds to
+the conjugate pair
+\[
+  \alpha\pm i\omega.
+\]
+
+For the rotational form,
+\[
+  K(\alpha,\omega),
+\]
+a fundamental system is
+\[
+  e^{\alpha t}
+  \begin{pmatrix}
+    \cos\omega t\\
+    -\sin\omega t
+  \end{pmatrix},
+  \qquad
+  e^{\alpha t}
+  \begin{pmatrix}
+    \sin\omega t\\
+    \cos\omega t
+  \end{pmatrix}.
+\]
+Thus $\alpha=0$ gives closed elliptical trajectories after a general
+linear change of coordinates, while $\alpha<0$ gives spirals tending to
+the origin.
+
+The qualitative classification can be summarized without reproducing
+the individual phase portraits:
+
+\[
+\begin{array}{c|c|c|c}
+\text{discriminant} & \text{additional condition}
+& \text{type at }0 & \text{forward behavior}
+\\ \hline
+S^2\geq4D
+& D>0,\ S<0
+& \text{stable node}
+& \text{all solutions }\to0
+\\
+S^2\geq4D
+& D>0,\ S>0
+& \text{unstable node}
+& \text{expansion}
+\\
+S^2\geq4D
+& D<0
+& \text{saddle}
+& \text{unstable}
+\\
+S^2<4D
+& S<0
+& \text{stable vortex}
+& \text{spiral decay}
+\\
+S^2<4D
+& S=0
+& \text{center}
+& \text{bounded oscillation}
+\\
+S^2<4D
+& S>0
+& \text{unstable vortex}
+& \text{spiral expansion}
+\end{array}
+\]
+
+The degenerate case $D=0$ is left to the exercises, as in Walter.
+
+
+% ------------------------------------------------------------
+\subsection{Spectral criteria for stability}
+% ------------------------------------------------------------
+
+For the moment we use the linear notion of stability appropriate to a
+homogeneous equation on a half-line.
+
+\begin{definition}[Stability of a homogeneous linear system]
+Consider
+\[
+  y'=A(t)y,
+  \qquad
+  t\geq t_0.
+\]
+The zero solution is called
+\begin{itemize}
+  \item \emph{stable} if every solution is bounded on $[t_0,\infty)$;
+  \item \emph{asymptotically stable} if every solution tends to $0$ as
+  $t\to\infty$;
+  \item \emph{unstable} if some solution is unbounded.
+\end{itemize}
+\end{definition}
+
+For a homogeneous linear system, boundedness of the normalized
+fundamental matrix is equivalent to the usual small-initial-data
+interpretation of stability.
+
+\begin{theorem}[Spectral stability criterion]
+\label{thm:constant-linear-spectral-stability}
+For
+\[
+  y'=Ay,
+  \qquad
+  A\in\mathbb C^{n\times n},
+\]
+the zero solution is:
+
+\begin{enumerate}
+  \item \emph{asymptotically stable} if
+  \[
+    \operatorname{Re}\lambda<0
+    \qquad
+    \text{for every }\lambda\in\sigma(A);
+  \]
+
+  \item \emph{stable} if
+  \[
+    \operatorname{Re}\lambda\leq0
+    \qquad
+    \text{for every }\lambda\in\sigma(A),
+  \]
+  and every eigenvalue satisfying
+  \[
+    \operatorname{Re}\lambda=0
+  \]
+  is semisimple;
+
+  \item \emph{unstable} in all remaining cases.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:jordan-generalized-solutions}, every component of a
+fundamental system is built from terms
+\[
+  p(t)e^{\lambda t},
+\]
+where $p$ is a polynomial determined by the Jordan blocks.
+
+If every real part is negative, exponential decay dominates every
+polynomial factor, so the fundamental matrix tends to zero.
+
+If every real part is nonpositive and every eigenvalue on the imaginary
+axis is semisimple, the corresponding polynomial factors are constant;
+all remaining terms decay exponentially.  Hence the fundamental matrix
+is bounded.
+
+Finally, if some eigenvalue has positive real part, the corresponding
+exponential mode is unbounded.  If
+\[
+  \operatorname{Re}\lambda=0
+\]
+but the eigenvalue is not semisimple, a nontrivial Jordan block produces
+a term
+\[
+  t^q e^{\lambda t},
+  \qquad q\geq1,
+\]
+which is again unbounded.
+\end{proof}
+
+
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[An energy criterion]
+Let $A(t)$ be a continuous complex matrix on $[a,\infty)$ and suppose
+\[
+  \operatorname{Re}(A(t)y,y)
+  \leq
+  \gamma(t)|y|^2
+\]
+for every $y\in\mathbb C^n$, where
+\[
+  h(t)=\int_a^t\gamma(s)\,ds.
+\]
+Show that the zero solution of
+\[
+  y'=A(t)y
+\]
+is stable if $h$ is bounded above, and asymptotically stable if
+\[
+  h(t)\longrightarrow-\infty.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For
+\[
+  \phi(t)=|y(t)|^2=(y(t),y(t)),
+\]
+differentiate to obtain
+\[
+  \phi'
+  =
+  2\operatorname{Re}(Ay,y)
+  \leq
+  2\gamma(t)\phi.
+\]
+Apply the scalar differential inequality to
+$e^{-2h(t)}\phi(t)$.
+\end{proofidea}
+
+
+\begin{exercise}[The degenerate planar case]
+Investigate
+\[
+  y'=Ay,
+  \qquad
+  A\in\mathbb R^{2\times2},
+  \qquad
+  \det A=0.
+\]
+Determine the possible real normal forms and the corresponding qualitative
+behavior.  Apply the result to
+\[
+  x'=2x-4y,
+  \qquad
+  y'=-x+2y.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+One eigenvalue is $0$, while the other is
+$\operatorname{tr}A$.  Separate the diagonalizable and defective cases.
+For the concrete system determine the eigenspace for the zero eigenvalue
+and then reduce by a real similarity transformation.
+\end{proofidea}
+
+
+\begin{exercise}[Jordan chains and solutions]
+Suppose
+\[
+  (A-\lambda I)c_0=0,
+  \qquad
+  (A-\lambda I)c_1=c_0,
+  \qquad
+  (A-\lambda I)c_2=c_1.
+\]
+Verify directly that
+\[
+  y_0(t)=e^{\lambda t}c_0,
+\]
+\[
+  y_1(t)
+  =
+  e^{\lambda t}(c_1+t c_0),
+\]
+and
+\[
+  y_2(t)
+  =
+  e^{\lambda t}
+  \left(
+    c_2+t c_1+\frac{t^2}{2}c_0
+  \right)
+\]
+solve $y'=Ay$ and are linearly independent.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate each expression and repeatedly substitute the Jordan-chain
+relations.  Linear independence can be checked at $t=0$.
+\end{proofidea}
+
+
+\begin{exercise}[A real fundamental system]
+Determine a real fundamental system for
+\[
+  \begin{aligned}
+    x'&=x-y+2z,\\
+    y'&=-x+y+2z,\\
+    z'&=x+y.
+  \end{aligned}
+\]
+Organize the calculation spectrally rather than by eliminating variables.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Compute the characteristic polynomial first.  For a nonreal conjugate
+pair obtain one complex eigenvector and split the resulting exponential
+solution into real and imaginary parts.
+\end{proofidea}
+
+
+
+% ============================================================
+% §18. Matrix Functions. Inhomogeneous Systems
+% ============================================================
+
+\section{Matrix Functions. Inhomogeneous Systems}
+\label{sec:matrix-functions-inhomogeneous-systems}
+
+The preceding section constructed the solutions of $y'=Ay$ from the
+spectral structure of $A$.  We now obtain the normalized fundamental
+matrix directly, without first computing eigenvalues, by extending power
+series from scalars to matrices.
+
+
+% ------------------------------------------------------------
+\subsection{Power series of matrices}
+% ------------------------------------------------------------
+
+If
+\[
+  p(z)=c_0+c_1z+\cdots+c_kz^k
+\]
+is a polynomial and $B\in\mathbb C^{n\times n}$, define
+\[
+  p(B)
+  =
+  c_0I+c_1B+\cdots+c_kB^k.
+\]
+For $B=At$,
+\[
+  \frac{d}{dt}p(At)
+  =
+  A\,p'(At).
+\]
+
+This extends to convergent power series.
+
+\begin{proposition}[Matrix power series]
+\label{prop:matrix-power-series}
+Let
+\[
+  f(z)=\sum_{k=0}^\infty c_kz^k
+\]
+have radius of convergence $R>0$.  For every matrix $B$ satisfying
+\[
+  |B|<R,
+\]
+the series
+\[
+  f(B)
+  :=
+  \sum_{k=0}^\infty c_kB^k
+\]
+converges absolutely.
+
+For a fixed matrix $A$, the series
+\[
+  f(At)
+  =
+  \sum_{k=0}^\infty c_kA^kt^k
+\]
+converges uniformly on compact subintervals of
+\[
+  |t|<\frac{R}{|A|},
+\]
+and it may be differentiated term by term:
+\begin{equation}
+  \frac{d}{dt}f(At)
+  =
+  A f'(At).
+  \label{eq:matrix-power-series-derivative}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compatibility of the norm gives
+\[
+  |B^k|\leq |B|^k.
+\]
+Hence
+\[
+  \sum_{k=0}^\infty |c_kB^k|
+  \leq
+  \sum_{k=0}^\infty |c_k||B|^k,
+\]
+and the scalar series converges whenever $|B|<R$.
+The assertions concerning uniform convergence and differentiation follow
+from the corresponding scalar power-series results applied componentwise.
+\end{proof}
+
+
+% ------------------------------------------------------------
+\subsection{The matrix exponential}
+% ------------------------------------------------------------
+
+\begin{definition}[Matrix exponential]
+For every square complex matrix $B$, define
+\begin{equation}
+  e^B
+  :=
+  \sum_{k=0}^\infty\frac{B^k}{k!}.
+  \label{eq:matrix-exponential-definition}
+\end{equation}
+The series converges absolutely for every $B$.
+\end{definition}
+
+By
+\eqref{eq:matrix-power-series-derivative},
+\begin{equation}
+  \frac{d}{dt}e^{tA}
+  =
+  Ae^{tA},
+  \qquad
+  e^{0A}=I.
+  \label{eq:matrix-exponential-ivp}
+\end{equation}
+Thus uniqueness immediately gives the normalized fundamental matrix.
+
+\begin{theorem}[Exponential representation]
+\label{thm:constant-fundamental-matrix-exponential}
+For the constant system
+\[
+  y'=Ay,
+\]
+the normalized fundamental matrix at $t=0$ is
+\[
+  X(t)=e^{tA}.
+\]
+Consequently,
+\[
+  \Phi(t,s)
+  =
+  e^{(t-s)A}.
+\]
+\end{theorem}
+
+The same series also appears directly from Picard iteration of
+\[
+  X(t)
+  =
+  I+\int_0^t AX(s)\,ds.
+\]
+Indeed,
+\[
+  X_0(t)=I,
+\qquad
+  X_{m+1}(t)
+  =
+  I+\int_0^t AX_m(s)\,ds
+\]
+gives
+\[
+  X_m(t)
+  =
+  I+tA+\frac{t^2A^2}{2!}
+  +\cdots+
+  \frac{t^mA^m}{m!}.
+\]
+
+\begin{lemma}[Elementary identities for the exponential]
+\label{lem:matrix-exponential-identities}
+Let $B,C$ be square matrices.
+
+\begin{enumerate}
+  \item If
+  \[
+    BC=CB,
+  \]
+  then
+  \begin{equation}
+    e^{B+C}=e^Be^C.
+    \label{eq:matrix-exponential-addition}
+  \end{equation}
+
+  \item If $S$ is nonsingular, then
+  \begin{equation}
+    e^{S^{-1}BS}
+    =
+    S^{-1}e^BS.
+    \label{eq:matrix-exponential-similarity}
+  \end{equation}
+
+  \item If
+  \[
+    D=\operatorname{diag}
+    (\lambda_1,\dots,\lambda_n),
+  \]
+  then
+  \[
+    e^D
+    =
+    \operatorname{diag}
+    (e^{\lambda_1},\dots,e^{\lambda_n}).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Under the commutativity assumption the absolutely convergent series may
+be multiplied termwise, and the binomial theorem gives
+\[
+  e^Be^C
+  =
+  \sum_{m=0}^\infty
+  \frac{(B+C)^m}{m!}.
+\]
+For the similarity identity, induction gives
+\[
+  (S^{-1}BS)^k
+  =
+  S^{-1}B^kS,
+\]
+and summation yields
+\eqref{eq:matrix-exponential-similarity}.  The diagonal case follows
+componentwise.
+\end{proof}
+
+\begin{corollary}
+\label{cor:matrix-exponential-group}
+For every square matrix $A$,
+\[
+  (e^A)^{-1}=e^{-A},
+\]
+and for all $s,t\in\mathbb R$,
+\[
+  e^{(s+t)A}
+  =
+  e^{sA}e^{tA},
+\]
+\[
+  \frac{d}{dt}e^{tA}
+  =
+  Ae^{tA}
+  =
+  e^{tA}A.
+\]
+\end{corollary}
+
+The addition formula can alternatively be obtained directly from
+uniqueness: when $BC=CB$, both
+\[
+  e^{t(B+C)}
+\quad\text{and}\quad
+  e^{tB}e^{tC}
+\]
+solve the same matrix initial value problem.
+
+
+% ------------------------------------------------------------
+\subsection{Jordan blocks and the exponential}
+% ------------------------------------------------------------
+
+The matrix exponential reproduces exactly the generalized modes of
+Section~\ref{sec:systems-constant-coefficients}.
+
+Let
+\[
+  J=\lambda I+N,
+  \qquad
+  N^r=0.
+\]
+Since $\lambda I$ commutes with $N$,
+\[
+  e^{tJ}
+  =
+  e^{\lambda t}e^{tN}.
+\]
+Nilpotence terminates the second series:
+\begin{equation}
+  e^{tJ}
+  =
+  e^{\lambda t}
+  \left(
+    I+tN+\frac{t^2}{2!}N^2
+    +\cdots+
+    \frac{t^{r-1}}{(r-1)!}N^{r-1}
+  \right).
+  \label{eq:exponential-jordan-block}
+\end{equation}
+For the standard Jordan block this is precisely
+\eqref{eq:jordan-block-fundamental-matrix}.
+
+Hence if
+\[
+  A=CJC^{-1},
+\]
+then
+\begin{equation}
+  e^{tA}
+  =
+  Ce^{tJ}C^{-1}.
+  \label{eq:matrix-exponential-jordan-reduction}
+\end{equation}
+
+This shows that the spectral/Jordan construction of §17 and the
+power-series construction of §18 are two descriptions of the same
+fundamental matrix.
+
+
+% ------------------------------------------------------------
+\subsection{Constant-coefficient inhomogeneous systems}
+% ------------------------------------------------------------
+
+Applying variation of constants to
+\[
+  y'=Ay+b(t)
+\]
+and using
+\[
+  \Phi(t,s)=e^{(t-s)A}
+\]
+gives the canonical representation.
+
+\begin{theorem}[Constant-coefficient Duhamel formula]
+\label{thm:constant-coefficient-duhamel}
+The initial value problem
+\[
+  y'=Ay+b(t),
+  \qquad
+  y(\tau)=\eta,
+\]
+has the solution
+\begin{equation}
+  \boxed{
+  y(t)
+  =
+  e^{(t-\tau)A}\eta
+  +
+  \int_\tau^t
+  e^{(t-s)A}b(s)\,ds.
+  }
+  \label{eq:constant-coefficient-duhamel}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+This is Theorem~\ref{thm:variation-of-constants-systems} with
+\[
+  \Phi(t,s)=e^{(t-s)A}.
+\]
+\end{proof}
+
+Formula \eqref{eq:constant-coefficient-duhamel} is the finite-dimensional
+form of Duhamel's principle and will be the natural starting point for
+forced constant-coefficient equations of higher order.
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Matrix sine and cosine]
+Define
+\[
+  \cos A
+  =
+  \sum_{k=0}^\infty
+  \frac{(-1)^kA^{2k}}{(2k)!},
+\]
+\[
+  \sin A
+  =
+  \sum_{k=0}^\infty
+  \frac{(-1)^kA^{2k+1}}{(2k+1)!}.
+\]
+
+\begin{enumerate}
+  \item Prove the Euler identities
+  \[
+    e^{iA}=\cos A+i\sin A,
+  \]
+  \[
+    \cos A=\frac12(e^{iA}+e^{-iA}),
+  \qquad
+    \sin A=\frac1{2i}(e^{iA}-e^{-iA}).
+  \]
+
+  \item If $AB=BA$, prove
+  \[
+    \cos(A+B)
+    =
+    \cos A\cos B-\sin A\sin B,
+  \]
+  \[
+    \sin(A+B)
+    =
+    \sin A\cos B+\cos A\sin B.
+  \]
+
+  \item Show that
+  \[
+    Y(t)=\cos(At)
+  \]
+  is characterized by
+  \[
+    Y''+A^2Y=0,
+    \qquad
+    Y(0)=I,
+    \qquad
+    Y'(0)=0,
+  \]
+  while
+  \[
+    Y(t)=\sin(At)
+  \]
+  satisfies
+  \[
+    Y''+A^2Y=0,
+    \qquad
+    Y(0)=0,
+    \qquad
+    Y'(0)=A.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Separate even and odd powers in the exponential series.  The addition
+formulas follow from
+\[
+  e^{i(A+B)}
+  =
+  e^{iA}e^{iB}
+\]
+when $A$ and $B$ commute.  The differential equations follow by
+termwise differentiation.
+\end{proofidea}
+
+
+\begin{exercise}[A general power-series identity]
+Suppose
+\[
+  f(s)g(t)=h(s+t)
+\]
+for scalar power series inside their respective disks of convergence.
+Show that whenever $AB=BA$ and the three matrix power series converge,
+\[
+  f(A)g(B)=h(A+B).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Absolute convergence permits multiplication and regrouping of the
+matrix series.  Commutativity allows the same coefficient identities as
+in the scalar Cauchy product.
+\end{proofidea}
+
+
+\begin{exercise}[Polynomial--exponential forcing]
+Let $p(t)$ be a vector polynomial.
+
+\begin{enumerate}
+  \item If $\alpha\notin\sigma(A)$, prove that
+  \[
+    y'=Ay+p(t)e^{\alpha t}
+  \]
+  has a unique particular solution
+  \[
+    y=q(t)e^{\alpha t}
+  \]
+  with $q$ a vector polynomial satisfying
+  \[
+    \deg q=\deg p.
+  \]
+
+  \item If $A$, $\alpha$, and $p$ are real and
+  $i\alpha\notin\sigma(A)$, prove that
+  \[
+    y'=Ay+p(t)\cos\alpha t
+  \]
+  has a unique particular solution
+  \[
+    y
+    =
+    q_1(t)\cos\alpha t
+    +
+    q_2(t)\sin\alpha t,
+  \]
+  where
+  \[
+    \max\{\deg q_1,\deg q_2\}=\deg p.
+  \]
+
+  \item If $\alpha\in\sigma(A)$, show that a solution of
+  polynomial--exponential form still exists, but polynomial degree may
+  increase.  Relate the maximal possible increase to the Jordan blocks
+  belonging to $\alpha$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  y=e^{\alpha t}q(t).
+\]
+The equation becomes
+\[
+  q'
+  =
+  (A-\alpha I)q+p.
+\]
+When $A-\alpha I$ is invertible, compare polynomial coefficients from
+highest degree downward.  In the resonant case transform to Jordan form;
+the nilpotent part requires successive integrations and therefore creates
+additional powers of $t$.
+\end{proofidea}
+
+
+
+% ============================================================
+% Supplement: Floquet Theory
+% ============================================================
+
+\pdfbookmark[1]{Supplement: Floquet Theory}{ode.supplement.4.1}
+\section*{Supplement: Floquet Theory}
+\phantomsection
+\label{sec:supplement-floquet-theory}
+
+Linear systems with periodic coefficients occupy an intermediate position
+between general variable-coefficient systems and constant-coefficient
+systems.  Floquet theory shows that their nonperiodic evolution can be
+isolated in a constant matrix exponential.
+
+
+% ------------------------------------------------------------
+\subsection{Periodic systems and the monodromy matrix}
+% ------------------------------------------------------------
+
+Let $\omega>0$ and suppose
+\[
+  A(t+\omega)=A(t),
+  \qquad
+  A\in C(\mathbb R;\mathbb K^{n\times n}).
+\]
+Consider
+\begin{equation}
+  y'=A(t)y.
+  \label{eq:floquet-periodic-system}
+\end{equation}
+Every solution is defined on all of $\mathbb R$.
+
+If $y$ is a solution, then
+\[
+  t\longmapsto y(t+\omega)
+\]
+is again a solution.  Let
+\[
+  X'=A(t)X,
+  \qquad
+  X(0)=I.
+\]
+Then $X(t+\omega)$ and $X(t)X(\omega)$ solve the same matrix
+initial value problem, and therefore
+\begin{equation}
+  X(t+\omega)
+  =
+  X(t)C,
+  \qquad
+  C:=X(\omega).
+  \label{eq:floquet-monodromy-identity}
+\end{equation}
+
+\begin{definition}[Monodromy matrix and Floquet multipliers]
+The matrix
+\[
+  C=X(\omega)
+\]
+is called the \emph{monodromy matrix} associated with the base point
+$0$.  Its eigenvalues
+\[
+  \rho_1,\dots,\rho_n
+\]
+are the \emph{characteristic multipliers}, or \emph{Floquet
+multipliers}.
+\end{definition}
+
+Since $X(\omega)$ is nonsingular,
+\[
+  \rho_j\neq0.
+\]
+A number $\mu_j\in\mathbb C$ satisfying
+\begin{equation}
+  \rho_j=e^{\mu_j\omega}
+  \label{eq:floquet-exponent-definition}
+\end{equation}
+is called a \emph{characteristic exponent}, or \emph{Floquet exponent}.
+It is determined only modulo
+\[
+  \frac{2\pi i}{\omega}\mathbb Z,
+\]
+whereas $\operatorname{Re}\mu_j$ is uniquely determined.
+
+The transition-matrix formulation also shows that the choice of base
+point does not affect the multipliers.
+
+\begin{proposition}[Change of base point]
+\label{prop:floquet-base-point-similarity}
+For $s\in\mathbb R$, define
+\[
+  C_s=\Phi(s+\omega,s).
+\]
+Then
+\[
+  C_s
+  =
+  \Phi(s,0)C\Phi(s,0)^{-1}.
+\]
+Hence all monodromy matrices obtained from different base points are
+similar and have the same Floquet multipliers.
+\end{proposition}
+
+\begin{proof}
+Using periodicity and the cocycle identity,
+\[
+  \Phi(s+\omega,0)
+  =
+  \Phi(s,0)C.
+\]
+On the other hand,
+\[
+  \Phi(s+\omega,0)
+  =
+  \Phi(s+\omega,s)\Phi(s,0)
+  =
+  C_s\Phi(s,0).
+\]
+Comparison gives the result.
+\end{proof}
+
+Liouville's formula provides one immediate invariant:
+\begin{equation}
+  \det C
+  =
+  \exp
+  \left(
+    \int_0^\omega
+    \operatorname{tr}A(s)\,ds
+  \right).
+  \label{eq:floquet-determinant-monodromy}
+\end{equation}
+Thus the product of all Floquet multipliers, counted with algebraic
+multiplicity, is determined by the mean trace over one period.
+
+\begin{theorem}[Quasiperiodic Floquet solutions]
+\label{thm:floquet-multiplier-solutions}
+There exists a nontrivial solution satisfying
+\begin{equation}
+  y(t+\omega)=\rho\,y(t)
+  \label{eq:floquet-quasiperiodic-solution}
+\end{equation}
+if and only if $\rho$ is an eigenvalue of the monodromy matrix $C$.
+
+More precisely, if
+\[
+  Cc=\rho c,
+\]
+then
+\[
+  y(t)=X(t)c
+\]
+satisfies \eqref{eq:floquet-quasiperiodic-solution}.  Conversely, every
+nontrivial solution satisfying
+\eqref{eq:floquet-quasiperiodic-solution} arises in this way.
+\end{theorem}
+
+\begin{proof}
+If $y(t)=X(t)c$, then
+\[
+  y(t+\omega)
+  =
+  X(t+\omega)c
+  =
+  X(t)Cc.
+\]
+Thus $Cc=\rho c$ implies
+\[
+  y(t+\omega)=\rho y(t).
+\]
+Conversely, evaluating the latter relation at $t=0$ gives
+\[
+  Cy(0)=\rho y(0).
+\]
+Since a nontrivial solution cannot have zero initial value, $y(0)$ is an
+eigenvector of $C$.
+\end{proof}
+
+In particular, a nontrivial $\omega$-periodic solution exists precisely
+when
+\[
+  1\in\sigma(C).
+\]
+
+
+% ------------------------------------------------------------
+\subsection{Matrix logarithms and Floquet representation}
+% ------------------------------------------------------------
+
+Walter invokes here the fact that every nonsingular complex matrix has
+a logarithm.  Since this fact is the only missing algebraic step in the
+Floquet reduction, we record the required version explicitly.
+
+\begin{lemma}[A logarithm of a nonsingular matrix]
+\label{lem:matrix-logarithm-floquet}
+Let
+\[
+  C\in GL(n,\mathbb C).
+\]
+Then there exists $B\in\mathbb C^{n\times n}$ such that
+\begin{equation}
+  e^{\omega B}=C.
+  \label{eq:matrix-logarithm-floquet}
+\end{equation}
+In general $B$ need not be real even when $C$ is real, and it is not
+unique.
+\end{lemma}
+
+\begin{proof}
+Reduce $C$ to Jordan form.  It suffices to treat a block
+\[
+  J=\rho I+F,
+  \qquad
+  \rho\neq0,
+\]
+where $F$ is nilpotent.  Write
+\[
+  J
+  =
+  \rho(I+N),
+  \qquad
+  N=\rho^{-1}F.
+\]
+Choose one scalar logarithm $\ell$ of $\rho$:
+\[
+  e^\ell=\rho.
+\]
+Since $N^r=0$ for some $r$,
+\[
+  L
+  :=
+  \log(I+N)
+  =
+  \sum_{k=1}^{r-1}
+  \frac{(-1)^{k+1}}{k}N^k
+\]
+is a finite polynomial in $N$, and
+\[
+  e^L=I+N.
+\]
+Hence
+\[
+  B_J
+  =
+  \frac1\omega
+  \bigl(
+    \ell I+L
+  \bigr)
+\]
+satisfies
+\[
+  e^{\omega B_J}
+  =
+  J.
+\]
+Assembling the blocks and transforming back yields a matrix $B$ with
+\eqref{eq:matrix-logarithm-floquet}.
+\end{proof}
+
+\begin{theorem}[Floquet theorem]
+\label{thm:floquet-representation}
+Let $X$ be the normalized fundamental matrix of
+\eqref{eq:floquet-periodic-system},
+\[
+  X(0)=I.
+\]
+There exist a constant matrix $B\in\mathbb C^{n\times n}$ and a
+nonsingular $\omega$-periodic matrix
+\[
+  Q\in C^1(\mathbb R;\mathbb C^{n\times n})
+\]
+such that
+\begin{equation}
+  \boxed{
+  X(t)=Q(t)e^{tB}.
+  }
+  \label{eq:floquet-representation}
+\end{equation}
+Moreover,
+\[
+  Q(0)=I,
+  \qquad
+  e^{\omega B}=C=X(\omega).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $B$ according to
+Lemma~\ref{lem:matrix-logarithm-floquet}, so that
+\[
+  C=e^{\omega B}.
+\]
+Define
+\[
+  Q(t)=X(t)e^{-tB}.
+\]
+Then $Q(0)=I$ and $Q(t)$ is nonsingular.  Using
+\eqref{eq:floquet-monodromy-identity},
+\[
+  \begin{aligned}
+  Q(t+\omega)
+  &=
+  X(t+\omega)e^{-(t+\omega)B}\\
+  &=
+  X(t)Ce^{-tB}e^{-\omega B}\\
+  &=
+  X(t)e^{-tB}\\
+  &=
+  Q(t).
+  \end{aligned}
+\]
+Hence $Q$ is $\omega$-periodic, and
+\[
+  X(t)=Q(t)e^{tB}.
+\]
+\end{proof}
+
+Thus the periodic system is, up to an invertible periodic change of
+coordinates, a constant-coefficient system.
+
+
+% ------------------------------------------------------------
+\subsection{Floquet modes and stability}
+% ------------------------------------------------------------
+
+Set
+\[
+  y(t)=Q(t)z(t).
+\]
+Differentiating
+\[
+  X(t)=Q(t)e^{tB}
+\]
+and using $X'=AX$ gives
+\begin{equation}
+  Q'(t)+Q(t)B
+  =
+  A(t)Q(t).
+  \label{eq:floquet-Q-identity}
+\end{equation}
+Consequently,
+\[
+  y'=A(t)y
+\]
+is transformed exactly into
+\[
+  z'=Bz.
+\]
+
+The Jordan theory of §17 therefore applies to $B$.  A Jordan block
+associated with a characteristic exponent $\mu$ produces solutions of
+the form
+\begin{equation}
+  y(t)
+  =
+  Q(t)p(t)e^{\mu t},
+  \label{eq:floquet-generalized-mode}
+\end{equation}
+where $p$ is a vector polynomial.  Equivalently,
+\[
+  Q(t)p(t)
+  =
+  c_0(t)+t c_1(t)+\cdots+t^m c_m(t)
+\]
+with $\omega$-periodic coefficient functions $c_j$.
+
+The exponential growth is therefore measured by
+\[
+  \operatorname{Re}\mu
+  =
+  \frac1\omega\log|\rho|.
+\]
+
+Because $Q$ and $Q^{-1}$ are continuous and periodic, there exist
+constants $m,M>0$ such that
+\[
+  m|v|
+  \leq
+  |Q(t)v|
+  \leq
+  M|v|
+\]
+uniformly in $t$.  Hence stability properties are exactly those of the
+constant system $z'=Bz$.
+
+\begin{theorem}[Floquet stability criterion]
+\label{thm:floquet-stability}
+For the periodic homogeneous system
+\[
+  y'=A(t)y,
+  \qquad
+  A(t+\omega)=A(t),
+\]
+the zero solution is
+
+\begin{enumerate}
+  \item asymptotically stable if
+  \[
+    |\rho|<1
+    \qquad
+    \text{for every }\rho\in\sigma(C);
+  \]
+
+  \item stable if
+  \[
+    |\rho|\leq1
+    \qquad
+    \text{for every }\rho\in\sigma(C),
+  \]
+  and every multiplier with $|\rho|=1$ is semisimple;
+
+  \item unstable in all other cases.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use the Floquet representation
+\[
+  y=Qz
+\]
+and apply
+Theorem~\ref{thm:constant-linear-spectral-stability}
+to $z'=Bz$.  The relation
+\[
+  \rho=e^{\mu\omega}
+\]
+gives
+\[
+  |\rho|<1
+  \Longleftrightarrow
+  \operatorname{Re}\mu<0,
+\]
+and similarly for equality and strict inequality in the opposite
+direction.  The Jordan blocks of the chosen logarithm can be taken
+blockwise from those of the monodromy matrix, so semisimplicity on the
+unit circle is exactly the condition excluding polynomial growth.
+\end{proof}
+
+\begin{remark}
+Characteristic exponents are not unique:
+\[
+  \mu
+  \longmapsto
+  \mu+\frac{2\pi ik}{\omega},
+  \qquad
+  k\in\mathbb Z.
+\]
+The extra factor
+\[
+  e^{2\pi ikt/\omega}
+\]
+is itself $\omega$-periodic and is absorbed into $Q(t)$.  Thus neither
+the growth rate nor the Floquet structure depends on the chosen branch.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsection{Periodic inhomogeneous systems}
+% ------------------------------------------------------------
+
+Consider now
+\begin{equation}
+  y'=A(t)y+b(t),
+  \qquad
+  A(t+\omega)=A(t),
+  \qquad
+  b(t+\omega)=b(t).
+  \label{eq:floquet-inhomogeneous-periodic-system}
+\end{equation}
+Use the same change of variables
+\[
+  y(t)=Q(t)z(t).
+\]
+Then
+\[
+  y'
+  =
+  Q'z+Qz',
+\]
+while
+\[
+  Ay+b
+  =
+  AQz+b.
+\]
+Using
+\eqref{eq:floquet-Q-identity},
+\[
+  AQ=Q'+QB,
+\]
+we obtain
+\[
+  Qz'
+  =
+  QBz+b,
+\]
+and therefore
+\begin{equation}
+  z'
+  =
+  Bz+c(t),
+  \qquad
+  c(t)=Q(t)^{-1}b(t).
+  \label{eq:floquet-inhomogeneous-reduction}
+\end{equation}
+Since $Q^{-1}$ and $b$ are $\omega$-periodic, so is $c$.
+
+\begin{theorem}[Floquet reduction of the inhomogeneous system]
+\label{thm:floquet-inhomogeneous-reduction}
+Solutions of
+\eqref{eq:floquet-inhomogeneous-periodic-system} and
+\eqref{eq:floquet-inhomogeneous-reduction} are in one-to-one
+correspondence under
+\[
+  y(t)=Q(t)z(t).
+\]
+In particular, the periodically forced variable-coefficient system is
+reduced to a constant-coefficient system with periodic forcing.
+\end{theorem}
+
+\begin{proof}
+The preceding calculation proves one direction, and multiplication by
+$Q^{-1}$ gives the converse.
+\end{proof}
+
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Monodromy at different base points]
+Let
+\[
+  C_s=\Phi(s+\omega,s).
+\]
+Prove directly from the cocycle identity and periodicity that
+\[
+  C_s
+  =
+  \Phi(s,r)C_r\Phi(s,r)^{-1}.
+\]
+Deduce that Floquet multipliers are intrinsic to the periodic system and
+not to the chosen initial time.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  \Phi(s+\omega,r)
+\]
+in two ways, first through $s$ and then through $r+\omega$, using
+\[
+  \Phi(t+\omega,s+\omega)=\Phi(t,s).
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Periodic and subharmonic solutions]
+Let $C$ be the monodromy matrix.
+
+\begin{enumerate}
+  \item Show that a nonzero $\omega$-periodic solution exists if and
+  only if
+  \[
+    1\in\sigma(C).
+  \]
+
+  \item Show that a solution satisfying
+  \[
+    y(t+k\omega)=y(t)
+  \]
+  exists if and only if some Floquet multiplier satisfies
+  \[
+    \rho^k=1.
+  \]
+
+  \item If $k$ is the smallest positive integer for which
+  $\rho^k=1$, explain why the corresponding Floquet solution has no
+  smaller period of the form $j\omega$, $1\leq j<k$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Iterate
+\[
+  X(t+\omega)=X(t)C
+\]
+to obtain
+\[
+  X(t+k\omega)=X(t)C^k.
+\]
+Then apply the result to an eigenvector of $C$.
+\end{proofidea}
+
+
+\begin{exercise}[A periodic forced system]
+Consider
+\[
+  y'=A(t)y+b(t),
+\]
+where both $A$ and $b$ are $\omega$-periodic, and let $C$ be the
+monodromy matrix of the homogeneous equation.
+
+Show that if
+\[
+  1\notin\sigma(C),
+\]
+then the inhomogeneous system has exactly one $\omega$-periodic solution.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Variation of constants gives
+\[
+  y(\omega)
+  =
+  C y(0)
+  +
+  \int_0^\omega
+  \Phi(\omega,s)b(s)\,ds.
+\]
+Periodicity requires
+\[
+  y(\omega)=y(0),
+\]
+hence
+\[
+  (I-C)y(0)
+  =
+  \int_0^\omega
+  \Phi(\omega,s)b(s)\,ds.
+\]
+If $1\notin\sigma(C)$, the matrix $I-C$ is invertible and uniquely
+determines the initial value.  Periodicity on all of $\mathbb R$ then
+follows from uniqueness and periodicity of the coefficients.
+\end{proofidea}
+
+% ============================================================
+% §19. Linear Differential Equations of Order n
+% ============================================================
+
+\section{Linear Differential Equations of Order \texorpdfstring{$n$}{n}}
+\label{sec:linear-equations-order-n}
+
+The theory of linear systems immediately yields the corresponding theory
+for scalar linear differential equations of arbitrary order.  The point of
+this section is therefore not to repeat the system theory, but to identify
+the scalar structures---Wronskians, reduction of order, and variation of
+constants---that arise from it.
+
+Let
+\begin{equation}
+  Lu
+  :=
+  u^{(n)}
+  +a_{n-1}(t)u^{(n-1)}
+  +\cdots
+  +a_1(t)u'
+  +a_0(t)u
+  =
+  b(t),
+  \label{eq:nth-order-linear-equation}
+\end{equation}
+where the coefficients are real- or complex-valued and continuous on an
+interval $J$.
+
+
+% ------------------------------------------------------------
+\subsection{Higher-order equations as first-order systems}
+% ------------------------------------------------------------
+
+Set
+\[
+  y_1=u,
+  \qquad
+  y_2=u',
+  \qquad
+  \dots,
+  \qquad
+  y_n=u^{(n-1)}.
+\]
+Then \eqref{eq:nth-order-linear-equation} is equivalent to
+\begin{equation}
+  y'=A(t)y+\beta(t),
+  \label{eq:nth-order-linear-companion-system}
+\end{equation}
+with
+\[
+  A(t)
+  =
+  \begin{pmatrix}
+    0&1&0&\cdots&0\\
+    0&0&1&\cdots&0\\
+    \vdots&&\ddots&\ddots&\vdots\\
+    0&0&\cdots&0&1\\
+    -a_0(t)&-a_1(t)&\cdots&-a_{n-2}(t)&-a_{n-1}(t)
+  \end{pmatrix},
+\]
+and
+\[
+  \beta(t)
+  =
+  \begin{pmatrix}
+    0\\
+    \vdots\\
+    0\\
+    b(t)
+  \end{pmatrix}.
+\]
+
+Thus all basic initial value results follow directly from
+Section~\ref{sec:linear-systems}.
+
+\begin{theorem}[Initial value problem for a linear equation of order $n$]
+\label{thm:nth-order-linear-ivp}
+Suppose
+\[
+  a_0,\dots,a_{n-1},b\in C(J;\mathbb K),
+  \qquad
+  \tau\in J.
+\]
+For arbitrary initial data
+\[
+  u^{(j)}(\tau)=\eta_j,
+  \qquad
+  j=0,\dots,n-1,
+\]
+the problem
+\[
+  Lu=b
+\]
+has exactly one solution on all of $J$.
+
+On every compact subinterval of $J$, the solution depends continuously
+on the coefficients, the forcing term, and the initial data.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:linear-system-global-ivp} to the companion system
+\eqref{eq:nth-order-linear-companion-system}.
+\end{proof}
+
+For the homogeneous equation
+\begin{equation}
+  Lu=0,
+  \label{eq:nth-order-homogeneous}
+\end{equation}
+the solution space is therefore $n$-dimensional.  A collection
+\[
+  u_1,\dots,u_n
+\]
+of linearly independent solutions is called a \emph{fundamental system},
+and every solution has a unique representation
+\[
+  u=c_1u_1+\cdots+c_nu_n.
+\]
+
+For each $\tau\in J$ there is a distinguished fundamental system
+$u_1,\dots,u_n$ satisfying
+\begin{equation}
+  u_j^{(i-1)}(\tau)=\delta_{ij},
+  \qquad
+  i,j=1,\dots,n.
+  \label{eq:normalized-scalar-fundamental-system}
+\end{equation}
+
+
+% ------------------------------------------------------------
+\subsection{Fundamental systems and the Wronskian}
+% ------------------------------------------------------------
+
+\begin{definition}[Wronskian]
+For functions $u_1,\dots,u_n\in C^{n-1}(J)$, define
+\begin{equation}
+  W(u_1,\dots,u_n)(t)
+  :=
+  \det
+  \begin{pmatrix}
+    u_1(t)&\cdots&u_n(t)\\
+    u_1'(t)&\cdots&u_n'(t)\\
+    \vdots&&\vdots\\
+    u_1^{(n-1)}(t)&\cdots&u_n^{(n-1)}(t)
+  \end{pmatrix}.
+  \label{eq:nth-order-wronskian}
+\end{equation}
+\end{definition}
+
+The matrix in \eqref{eq:nth-order-wronskian} is precisely the solution
+matrix of the companion system associated with
+$u_1,\dots,u_n$.  Since
+\[
+  \operatorname{tr}A(t)
+  =
+  -a_{n-1}(t),
+\]
+Liouville's formula immediately yields Abel's identity.
+
+\begin{theorem}[Abel--Liouville formula]
+\label{thm:abel-liouville}
+Let $u_1,\dots,u_n$ be solutions of
+\[
+  Lu=0.
+\]
+Then their Wronskian satisfies
+\begin{equation}
+  W'(t)
+  =
+  -a_{n-1}(t)W(t).
+  \label{eq:abel-wronskian-equation}
+\end{equation}
+Consequently,
+\begin{equation}
+  \boxed{
+  W(t)
+  =
+  W(\tau)
+  \exp
+  \left(
+    -\int_\tau^t a_{n-1}(s)\,ds
+  \right).
+  }
+  \label{eq:abel-liouville-formula}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:liouville-formula-system} to the companion matrix.
+\end{proof}
+
+\begin{corollary}
+\label{cor:nth-order-wronskian-alternative}
+For solutions of the same homogeneous linear equation, the Wronskian is
+either identically zero or nowhere zero.  Hence
+\[
+  u_1,\dots,u_n
+\]
+form a fundamental system if and only if
+\[
+  W(u_1,\dots,u_n)(t_0)\neq0
+\]
+at one, equivalently every, point $t_0\in J$.
+\end{corollary}
+
+In particular, the normalized system
+\eqref{eq:normalized-scalar-fundamental-system} satisfies
+\[
+  W(\tau)=1
+\]
+and therefore
+\[
+  W(t)
+  =
+  \exp
+  \left(
+    -\int_\tau^t a_{n-1}(s)\,ds
+  \right).
+\]
+
+
+% ------------------------------------------------------------
+\subsection{D'Alembert reduction of order}
+% ------------------------------------------------------------
+
+The system reduction from §15 can be transferred directly to a scalar
+equation, but it is more useful to preserve the scalar form.
+
+Suppose
+\[
+  v(t)
+\]
+is a known nontrivial solution of
+\[
+  Lv=0.
+\]
+Restrict to an interval on which
+\[
+  v(t)\neq0
+\]
+and seek another solution in the form
+\begin{equation}
+  u(t)=v(t)w(t).
+  \label{eq:dalembert-scalar-ansatz}
+\end{equation}
+
+For convenience put
+\[
+  a_n(t)\equiv1.
+\]
+Leibniz' rule gives
+\[
+  (vw)^{(i)}
+  =
+  \sum_{j=0}^i
+  \binom{i}{j}
+  v^{(i-j)}w^{(j)},
+\]
+and hence
+\[
+  L(vw)
+  =
+  \sum_{i=0}^n
+  a_i
+  \sum_{j=0}^i
+  \binom{i}{j}
+  v^{(i-j)}w^{(j)}.
+\]
+The terms containing $w$ alone form
+\[
+  wLv=0.
+\]
+Thus
+\begin{equation}
+  L(vw)
+  =
+  \sum_{j=1}^n
+  \left[
+    \sum_{i=j}^n
+    \binom{i}{j}
+    a_i(t)v^{(i-j)}(t)
+  \right]
+  w^{(j)}.
+  \label{eq:dalembert-general-reduction}
+\end{equation}
+
+Since no undifferentiated $w$ occurs, setting
+\[
+  p=w'
+\]
+reduces the problem to a homogeneous linear differential equation of
+order $n-1$ for $p$.
+
+\begin{proposition}[Reduction of order]
+\label{prop:nth-order-dalembert-reduction}
+Suppose $v$ is a nonvanishing solution of $Lv=0$ on an interval $J_0$.
+If
+\[
+  p_1,\dots,p_{n-1}
+\]
+form a fundamental system of the reduced equation obtained from
+\eqref{eq:dalembert-general-reduction}, and
+\[
+  w_j' = p_j,
+\]
+then
+\[
+  v,\quad
+  vw_1,\quad\dots,\quad vw_{n-1}
+\]
+form a fundamental system of $Lu=0$ on $J_0$.
+\end{proposition}
+
+\begin{proof}
+Suppose
+\[
+  c_0v+c_1vw_1+\cdots+c_{n-1}vw_{n-1}=0.
+\]
+Divide by $v$ and differentiate:
+\[
+  c_1p_1+\cdots+c_{n-1}p_{n-1}=0.
+\]
+The linear independence of $p_1,\dots,p_{n-1}$ gives
+\[
+  c_1=\cdots=c_{n-1}=0,
+\]
+and then $c_0=0$.
+\end{proof}
+
+For second-order equations the formula becomes particularly simple.
+
+\begin{corollary}[Second-order reduction formula]
+\label{cor:second-order-reduction-formula}
+Suppose
+\[
+  u''+a_1(t)u'+a_0(t)u=0
+\]
+has a nonvanishing solution $v$.  A second linearly independent solution
+is
+\begin{equation}
+  u_2(t)
+  =
+  v(t)
+  \int^t
+  \frac{
+    \exp\!\left(-\int^s a_1(r)\,dr\right)
+  }{v(s)^2}\,ds.
+  \label{eq:second-order-reduction-formula}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For $u=vw$,
+\[
+  v w''
+  +
+  \bigl(
+    2v'+a_1v
+  \bigr)w'
+  =0.
+\]
+Thus
+\[
+  p=w'
+\]
+satisfies
+\[
+  p'
+  +
+  \left(
+    a_1+2\frac{v'}v
+  \right)p
+  =0,
+\]
+which integrates to
+\[
+  p(t)
+  =
+  C
+  \frac{
+    e^{-\int^t a_1(s)\,ds}
+  }{v(t)^2}.
+\]
+\end{proof}
+
+\begin{example}[Reduction without an elementary final integral]
+Consider
+\[
+  u''-(\cos t)u'+(\sin t)u=0.
+\]
+A direct calculation shows that
+\[
+  v(t)=e^{\sin t}
+\]
+is a solution.  Since
+\[
+  a_1(t)=-\cos t,
+\]
+formula \eqref{eq:second-order-reduction-formula} gives
+\[
+  u_2(t)
+  =
+  e^{\sin t}
+  \int^t e^{-\sin s}\,ds.
+\]
+The integral need not be elementary: reduction of order is a structural
+procedure, not a promise of elementary closed form.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsection{Variation of constants}
+% ------------------------------------------------------------
+
+For the inhomogeneous equation
+\[
+  Lw=b(t),
+\]
+the difference of any two solutions satisfies the homogeneous equation.
+Hence every solution has the form
+\[
+  w=w_p+u,
+\]
+where $w_p$ is one particular solution and $Lu=0$.
+
+Let
+\[
+  u_1,\dots,u_n
+\]
+be a fundamental system of $Lu=0$.  We seek a particular solution
+through
+\begin{equation}
+  w(t)
+  =
+  \sum_{j=1}^n c_j(t)u_j(t).
+  \label{eq:nth-order-variation-ansatz}
+\end{equation}
+Rather than recomputing the method, we transfer
+Theorem~\ref{thm:variation-of-constants-systems}
+through the companion system.
+
+Let
+\[
+  Y(t)
+  =
+  \begin{pmatrix}
+    u_1&\cdots&u_n\\
+    u_1'&\cdots&u_n'\\
+    \vdots&&\vdots\\
+    u_1^{(n-1)}&\cdots&u_n^{(n-1)}
+  \end{pmatrix}
+\]
+and
+\[
+  W(t)=\det Y(t).
+\]
+Then the vector $c'=(c_1',\dots,c_n')^T$ is determined by
+\begin{equation}
+  Y(t)c'(t)
+  =
+  \begin{pmatrix}
+    0\\
+    \vdots\\
+    0\\
+    b(t)
+  \end{pmatrix}.
+  \label{eq:nth-order-variation-system}
+\end{equation}
+
+For $i=1,\dots,n$, let
+\[
+  W_i(t)
+\]
+denote the $(n-1)\times(n-1)$ minor obtained from the Wronskian matrix by
+deleting its last row and its $i$th column.  Cramer's rule gives
+\begin{equation}
+  c_i'(t)
+  =
+  (-1)^{n+i}
+  \frac{W_i(t)}{W(t)}\,b(t).
+  \label{eq:nth-order-variation-coefficients}
+\end{equation}
+
+\begin{theorem}[Variation of constants for an $n$th-order equation]
+\label{thm:nth-order-variation-constants}
+A particular solution of
+\[
+  Lw=b(t)
+\]
+with vanishing initial data at $t=\tau$ is
+\begin{equation}
+  \boxed{
+  w_p(t)
+  =
+  \sum_{i=1}^n
+  (-1)^{n+i}u_i(t)
+  \int_\tau^t
+  \frac{W_i(s)}{W(s)}b(s)\,ds.
+  }
+  \label{eq:nth-order-variation-formula}
+\end{equation}
+\end{theorem}
+
+For $n=2$ this reduces to the familiar formula.
+
+\begin{corollary}[Second-order variation of constants]
+\label{cor:second-order-variation-constants}
+Let $u_1,u_2$ be a fundamental system for
+\[
+  u''+a_1(t)u'+a_0(t)u=0
+\]
+with
+\[
+  W=u_1u_2'-u_1'u_2.
+\]
+Then
+\begin{equation}
+  \begin{aligned}
+  w_p(t)
+  ={}&
+  -u_1(t)
+  \int_\tau^t
+  \frac{u_2(s)b(s)}{W(s)}\,ds\\
+  &+
+  u_2(t)
+  \int_\tau^t
+  \frac{u_1(s)b(s)}{W(s)}\,ds
+  \end{aligned}
+  \label{eq:second-order-variation-constants}
+\end{equation}
+is a particular solution of
+\[
+  Lw=b.
+\]
+\end{corollary}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Normalized fundamental systems]
+Let $u_1,\dots,u_n$ be the solutions of $Lu=0$ determined by
+\[
+  u_j^{(i-1)}(\tau)=\delta_{ij}.
+\]
+Show directly that
+\[
+  W(\tau)=1
+\]
+and recover
+\[
+  W(t)
+  =
+  \exp
+  \left(
+    -\int_\tau^t a_{n-1}(s)\,ds
+  \right).
+\]
+Explain why no explicit knowledge of the individual $u_j$ is required.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The initial Wronskian matrix is $I$.  Apply
+Theorem~\ref{thm:abel-liouville}; the entire determinant evolution is
+controlled only by the coefficient of $u^{(n-1)}$.
+\end{proofidea}
+
+
+\begin{exercise}[Reduction of order]
+Suppose $v$ is a nonvanishing solution of
+\[
+  u''+a_1(t)u'+a_0(t)u=0.
+\]
+Derive \eqref{eq:second-order-reduction-formula} directly, and verify that
+the Wronskian of $v$ and the resulting second solution is
+\[
+  C\exp
+  \left(
+    -\int^t a_1(s)\,ds
+  \right),
+  \qquad C\neq0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set $u=vw$ and solve the first-order equation for $w'$.  The Wronskian
+simplifies to
+\[
+  W(v,vw)=v^2w'.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Cramer's rule and variation of constants]
+Starting from
+\[
+  Yc'=e_n b,
+\]
+derive
+\[
+  c_i'
+  =
+  (-1)^{n+i}\frac{W_i}{W}b
+\]
+and hence formula \eqref{eq:nth-order-variation-formula}.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Replace the $i$th column of $Y$ by $e_nb$ and expand the resulting
+determinant along that column.  The only nonzero entry lies in the last
+row.
+\end{proofidea}
+
+
+
+% ============================================================
+% §20. Linear Equations of Order n with Constant Coefficients
+% ============================================================
+
+\section{Linear Equations of Order \texorpdfstring{$n$}{n} with Constant Coefficients}
+\label{sec:nth-order-constant-coefficients}
+
+We now assume that
+\begin{equation}
+  Lu
+  :=
+  u^{(n)}
+  +a_{n-1}u^{(n-1)}
+  +\cdots
+  +a_1u'
+  +a_0u
+  =
+  0,
+  \label{eq:nth-order-constant-homogeneous}
+\end{equation}
+where
+\[
+  a_0,\dots,a_{n-1}
+\]
+are constants.
+
+For the associated companion matrix, the characteristic determinant
+differs only by the harmless factor $(-1)^n$ from the scalar polynomial
+\begin{equation}
+  p(\lambda)
+  =
+  \lambda^n
+  +a_{n-1}\lambda^{n-1}
+  +\cdots
+  +a_1\lambda
+  +a_0.
+  \label{eq:nth-order-characteristic-polynomial}
+\end{equation}
+
+
+% ------------------------------------------------------------
+\subsection{Characteristic roots and exponential-polynomial solutions}
+% ------------------------------------------------------------
+
+The exponential ansatz gives
+\begin{equation}
+  L(e^{\lambda t})
+  =
+  p(\lambda)e^{\lambda t}.
+  \label{eq:scalar-characteristic-identity}
+\end{equation}
+
+\begin{theorem}[Characteristic roots with multiplicity]
+\label{thm:nth-order-constant-characteristic}
+Let $\lambda_0$ be a zero of
+$p$ of multiplicity $k$.  Then
+\begin{equation}
+  e^{\lambda_0t},
+  \quad
+  te^{\lambda_0t},
+  \quad
+  \dots,
+  \quad
+  t^{k-1}e^{\lambda_0t}
+  \label{eq:multiple-characteristic-root-solutions}
+\end{equation}
+are linearly independent solutions of
+\eqref{eq:nth-order-constant-homogeneous}.
+
+Taking all zeros of $p$, counted according to multiplicity, produces
+$n$ linearly independent solutions and hence a fundamental system.
+\end{theorem}
+
+\begin{proof}
+Identity \eqref{eq:scalar-characteristic-identity} shows immediately that
+$e^{\lambda_0t}$ is a solution when
+\[
+  p(\lambda_0)=0.
+\]
+
+Walter's elementary argument for a multiple root uses $\lambda$ itself as
+a parameter.  Since
+\[
+  \frac{\partial^q}{\partial\lambda^q}
+  e^{\lambda t}
+  =
+  t^qe^{\lambda t},
+\]
+and differentiation in $t$ commutes with differentiation in $\lambda$,
+\[
+  L\left(t^qe^{\lambda t}\right)
+  =
+  \frac{\partial^q}{\partial\lambda^q}
+  \left(
+    p(\lambda)e^{\lambda t}
+  \right).
+\]
+If $\lambda_0$ has multiplicity $k$, then
+\[
+  p(\lambda_0)
+  =
+  p'(\lambda_0)
+  =
+  \cdots
+  =
+  p^{(k-1)}(\lambda_0)
+  =
+  0.
+\]
+The product rule therefore yields
+\[
+  L\left(t^qe^{\lambda_0t}\right)=0,
+  \qquad
+  q=0,\dots,k-1.
+\]
+
+It remains to prove independence.  More generally, suppose
+\begin{equation}
+  \sum_{j=1}^m
+  p_j(t)e^{\lambda_jt}
+  \equiv0,
+  \label{eq:exp-polynomial-independence}
+\end{equation}
+where $\lambda_1,\dots,\lambda_m$ are distinct and the $p_j$ are
+polynomials.  We argue by induction on $m$.
+
+Multiply by $e^{-\lambda_mt}$:
+\[
+  \sum_{j=1}^{m-1}
+  p_j(t)e^{(\lambda_j-\lambda_m)t}
+  +
+  p_m(t)
+  =
+  0.
+\]
+Differentiate sufficiently many times to annihilate $p_m$.  For
+$\mu\neq0$,
+\[
+  \frac{d}{dt}
+  \bigl(
+    r(t)e^{\mu t}
+  \bigr)
+  =
+  \bigl(
+    r'(t)+\mu r(t)
+  \bigr)e^{\mu t},
+\]
+and the polynomial $r'+\mu r$ is nonzero and has the same degree as
+$r$ whenever $r\neq0$.  The induction hypothesis therefore forces all
+remaining polynomials to vanish.  Equation
+\eqref{eq:exp-polynomial-independence} then gives $p_m=0$.
+\end{proof}
+
+For real coefficients, nonreal roots occur in conjugate pairs.
+
+\begin{corollary}[Real fundamental systems]
+\label{cor:real-characteristic-root-solutions}
+Suppose
+\[
+  \lambda=\mu+i\nu,
+  \qquad
+  \nu\neq0,
+\]
+is a characteristic root of multiplicity $k$.  The corresponding complex
+solutions may be replaced by the $2k$ real solutions
+\[
+  t^q e^{\mu t}\cos\nu t,
+  \qquad
+  t^q e^{\mu t}\sin\nu t,
+  \qquad
+  q=0,\dots,k-1.
+\]
+Together with the solutions belonging to the real characteristic roots,
+these form a real fundamental system.
+\end{corollary}
+
+Thus the calculation of a constant-coefficient scalar equation is reduced
+entirely to the characteristic polynomial; repeated examples with
+different numerical roots add no new mechanism.
+
+
+% ------------------------------------------------------------
+\subsection{Second-order equations and damped oscillations}
+% ------------------------------------------------------------
+
+Consider
+\begin{equation}
+  u''+2au'+bu=0,
+  \qquad
+  a,b\in\mathbb R.
+  \label{eq:damped-second-order-equation}
+\end{equation}
+The characteristic equation is
+\[
+  \lambda^2+2a\lambda+b=0,
+\]
+with roots
+\[
+  \lambda_\pm
+  =
+  -a\pm\sqrt{a^2-b}.
+\]
+
+For
+\[
+  a>0,
+  \qquad
+  b>0,
+\]
+three cases occur.
+
+\medskip
+
+\noindent
+\textbf{Overdamping: $a^2>b$.}
+The roots are distinct and negative:
+\[
+  \lambda_\pm=-a\pm\sqrt{a^2-b}.
+\]
+A fundamental system is
+\[
+  e^{\lambda_+t},
+  \qquad
+  e^{\lambda_-t}.
+\]
+The corresponding planar system has a stable node.
+
+\medskip
+
+\noindent
+\textbf{Critical damping: $a^2=b$.}
+There is one double root
+\[
+  \lambda=-a,
+\]
+and a fundamental system is
+\[
+  e^{-at},
+  \qquad
+  te^{-at}.
+\]
+The origin is again a stable node, now of defective type.
+
+\medskip
+
+\noindent
+\textbf{Damped oscillation: $a^2<b$.}
+Put
+\[
+  \omega_0=\sqrt{b-a^2}.
+\]
+A real fundamental system is
+\[
+  e^{-at}\cos\omega_0t,
+  \qquad
+  e^{-at}\sin\omega_0t.
+\]
+The planar system has a stable vortex.
+
+In the mechanical equation
+\[
+  ms''+\beta s'+ks=0,
+  \qquad
+  m>0,\quad \beta>0,\quad k>0,
+\]
+one has
+\[
+  2a=\frac{\beta}{m},
+  \qquad
+  b=\frac{k}{m}.
+\]
+Hence the three regimes correspond respectively to
+\[
+  \beta^2>4km,
+  \qquad
+  \beta^2=4km,
+  \qquad
+  \beta^2<4km.
+\]
+
+The phase-plane classification has already been developed in
+Section~\ref{sec:systems-constant-coefficients}; here it is simply the
+scalar second-order manifestation of the same spectral alternatives.
+
+
+% ------------------------------------------------------------
+\subsection{Forced oscillations and resonance}
+% ------------------------------------------------------------
+
+Consider
+\begin{equation}
+  u''+2au'+bu
+  =
+  c\cos\sigma t,
+  \label{eq:forced-linear-oscillator}
+\end{equation}
+where
+\[
+  a,b,c,\sigma\in\mathbb R,
+  \qquad
+  \sigma\geq0.
+\]
+
+Rather than varying constants explicitly, complex notation gives the
+particular solution almost immediately.  Consider
+\[
+  U''+2aU'+bU
+  =
+  ce^{i\sigma t}
+\]
+and make the ansatz
+\[
+  U(t)=Ae^{i\sigma t}.
+\]
+Then
+\[
+  \bigl(
+    b-\sigma^2+2ai\sigma
+  \bigr)A=c.
+\]
+Provided
+\begin{equation}
+  b-\sigma^2+2ai\sigma\neq0,
+  \label{eq:nonresonance-oscillator}
+\end{equation}
+we obtain
+\begin{equation}
+  A
+  =
+  \frac{c}{
+    b-\sigma^2+2ai\sigma
+  },
+  \label{eq:forced-oscillator-amplitude}
+\end{equation}
+and
+\[
+  u_p=\operatorname{Re}(Ae^{i\sigma t})
+\]
+is a real particular solution.
+
+The exceptional case occurs precisely when
+\[
+  a=0,
+  \qquad
+  b=\sigma^2.
+\]
+Then
+\begin{equation}
+  u''+\sigma^2u
+  =
+  c\cos\sigma t
+  \label{eq:resonant-oscillator}
+\end{equation}
+is resonantly forced, and
+\begin{equation}
+  u_p(t)
+  =
+  \frac{c}{2\sigma}\,
+  t\sin\sigma t
+  \qquad
+  (\sigma>0)
+  \label{eq:resonant-particular-solution}
+\end{equation}
+has linearly growing amplitude.
+
+Thus the polynomial factor created by resonance is the inhomogeneous
+counterpart of the polynomial factors produced by multiple roots in the
+homogeneous problem.
+
+If $a>0$, the resonant denominator cannot vanish for $\sigma>0$.
+The forced response remains bounded, although its amplitude becomes
+large as the damping tends to zero.
+
+
+% ------------------------------------------------------------
+\subsection{Euler equations}
+% ------------------------------------------------------------
+
+An Euler differential equation has the form
+\begin{equation}
+  a_nx^ny^{(n)}
+  +
+  a_{n-1}x^{n-1}y^{(n-1)}
+  +\cdots+
+  a_1xy'
+  +
+  a_0y
+  =
+  0,
+  \label{eq:euler-equation-general}
+\end{equation}
+where the $a_j$ are constants and $a_n\neq0$.
+
+It is enough to work on $x>0$.  Set
+\begin{equation}
+  x=e^t,
+  \qquad
+  y(x)=u(\log x).
+  \label{eq:euler-log-substitution}
+\end{equation}
+Then \eqref{eq:euler-equation-general} becomes a differential equation
+with constant coefficients in $u$.
+
+There is an even quicker way to calculate its characteristic polynomial.
+For
+\[
+  y(x)=x^\lambda
+\]
+one has
+\[
+  x^j\frac{d^j}{dx^j}x^\lambda
+  =
+  \lambda(\lambda-1)\cdots(\lambda-j+1)x^\lambda.
+\]
+Therefore
+\begin{equation}
+  L(x^\lambda)
+  =
+  E(\lambda)x^\lambda,
+  \label{eq:euler-indicial-identity}
+\end{equation}
+where
+\begin{equation}
+  E(\lambda)
+  =
+  \sum_{j=0}^n
+  a_j
+  \lambda(\lambda-1)\cdots(\lambda-j+1),
+  \label{eq:euler-characteristic-polynomial}
+\end{equation}
+with the $j=0$ factor interpreted as $1$.
+
+The zeros of $E$ are exactly the characteristic roots of the
+constant-coefficient equation obtained from
+\eqref{eq:euler-log-substitution}.  Consequently, a root
+$\lambda=\mu+i\nu$ gives solutions built from
+\[
+  x^\mu\cos(\nu\log x),
+  \qquad
+  x^\mu\sin(\nu\log x),
+\]
+with powers of $\log x$ appearing when the root is multiple.
+
+\begin{example}[Euler equation]
+Consider
+\[
+  x^2y''-3xy'+7y=0,
+  \qquad x>0.
+\]
+Since
+\[
+  L(x^\lambda)
+  =
+  \bigl[
+    \lambda(\lambda-1)-3\lambda+7
+  \bigr]x^\lambda,
+\]
+the characteristic equation is
+\[
+  \lambda^2-4\lambda+7=0,
+\]
+with roots
+\[
+  \lambda=2\pm i\sqrt3.
+\]
+Hence a real fundamental system is
+\[
+  y_1(x)
+  =
+  x^2\cos(\sqrt3\log x),
+\]
+\[
+  y_2(x)
+  =
+  x^2\sin(\sqrt3\log x).
+\]
+\end{example}
+
+\begin{tcolorbox5}
+Multiplicity in time becomes multiplicity in logarithmic scale.
+\end{tcolorbox5}
+
+
+% ------------------------------------------------------------
+\subsection{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Multiplicity without Jordan form]
+Let $\lambda_0$ be a root of multiplicity $k$ of the characteristic
+polynomial $p$.  Starting only from
+\[
+  L(e^{\lambda t})
+  =
+  p(\lambda)e^{\lambda t},
+\]
+prove that
+\[
+  t^qe^{\lambda_0t},
+  \qquad
+  q=0,\dots,k-1,
+\]
+are solutions, without referring to the Jordan normal form.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate the identity with respect to $\lambda$ exactly $q$ times
+and then set $\lambda=\lambda_0$.  All derivatives of $p$ of order
+strictly below $k$ vanish there.
+\end{proofidea}
+
+
+\begin{exercise}[Coupled pendulums]
+Two pendulums of equal mass $m$ and equal length $\ell$ are coupled by a
+spring.  Their linearized equations are
+\[
+  m x''
+  =
+  -\alpha x-k(x-y),
+\]
+\[
+  m y''
+  =
+  -\alpha y-k(y-x),
+  \qquad
+  \alpha=\frac{mg}{\ell}.
+\]
+Find a fundamental system by introducing the symmetric and antisymmetric
+coordinates
+\[
+  p=x+y,
+  \qquad
+  q=x-y.
+\]
+Describe the motion if
+\[
+  x(0)=0,
+  \qquad
+  x'(0)=1,
+  \qquad
+  y(0)=0,
+  \qquad
+  y'(0)=0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Adding and subtracting the two equations diagonalizes the system
+physically:
+\[
+  p''+\frac{\alpha}{m}p=0,
+\]
+while
+\[
+  q''
+  +
+  \frac{\alpha+2k}{m}q
+  =
+  0.
+\]
+Recover $x$ and $y$ from
+\[
+  x=\frac{p+q}{2},
+  \qquad
+  y=\frac{p-q}{2}.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Amplitude near resonance]
+Let
+\[
+  u''+2au'+\omega^2u
+  =
+  c\cos\omega t,
+  \qquad
+  c>0,
+  \qquad
+  0\leq a<\omega.
+\]
+Determine all real solutions and calculate
+\[
+  \limsup_{t\to\infty}|u(t)|.
+\]
+Treat $a=0$ separately, and describe what happens to the bounded forced
+amplitude as
+\[
+  a\downarrow0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $a>0$, use
+\eqref{eq:forced-oscillator-amplitude} with
+$b=\omega^2$ and $\sigma=\omega$.  The homogeneous part decays, so the
+limsup is the amplitude of the forced periodic term.  For $a=0$, use
+\eqref{eq:resonant-particular-solution}; the amplitude grows linearly.
+\end{proofidea}
+
+
+\begin{exercise}[Euler equations and multiple roots]
+Consider
+\[
+  x^3y'''
+  -3x^2y''
+  +6xy'
+  -6y
+  =
+  0,
+  \qquad x>0.
+\]
+Determine the polynomial $E(\lambda)$ in
+\[
+  L(x^\lambda)=E(\lambda)x^\lambda
+\]
+and construct a real fundamental system.  Make explicit how repeated
+roots would generate powers of $\log x$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use
+\[
+  x^jy^{(j)}
+  \quad\text{on}\quad
+  y=x^\lambda
+\]
+rather than first carrying out the substitution $x=e^t$.  A root of
+multiplicity $k$ corresponds, after $t=\log x$, to
+\[
+  (\log x)^q x^\lambda,
+  \qquad
+  q=0,\dots,k-1.
+\]
+\end{proofidea}
+
+
+
+% ============================================================
+% Supplement: Linear Differential Equations with Periodic
+% Coefficients
+% ============================================================
+
+\pdfbookmark[1]{Supplement: Linear Differential Equations with Periodic Coefficients}{ode.supplement.4.2}
+\section*{Supplement: Linear Differential Equations\\with Periodic Coefficients}
+\phantomsection
+\label{sec:supplement-periodic-linear-equations}
+
+The \hyperref[sec:supplement-floquet-theory]{Floquet theory} developed earlier
+becomes especially transparent for second-order scalar equations.  The
+entire stability problem can then be expressed through the trace and
+determinant of a $2\times2$ monodromy matrix.
+
+
+% ------------------------------------------------------------
+\subsection*{Second-order periodic equations}
+% ------------------------------------------------------------
+
+Consider
+\begin{equation}
+  u''
+  +2a(t)u'
+  +b(t)u
+  =
+  0,
+  \label{eq:second-order-periodic-equation}
+\end{equation}
+where $a,b$ are real-valued, continuous, and $\omega$-periodic.
+
+With
+\[
+  y=
+  \begin{pmatrix}
+    u\\u'
+  \end{pmatrix},
+\]
+the equation is equivalent to
+\begin{equation}
+  y'
+  =
+  A(t)y,
+  \qquad
+  A(t)
+  =
+  \begin{pmatrix}
+    0&1\\
+    -b(t)&-2a(t)
+  \end{pmatrix}.
+  \label{eq:second-order-periodic-system}
+\end{equation}
+
+Let $u,v$ be the normalized fundamental solutions
+\[
+  u(0)=1,
+  \qquad
+  u'(0)=0,
+\]
+\[
+  v(0)=0,
+  \qquad
+  v'(0)=1.
+\]
+Then
+\[
+  X(t)
+  =
+  \begin{pmatrix}
+    u(t)&v(t)\\
+    u'(t)&v'(t)
+  \end{pmatrix},
+  \qquad
+  X(0)=I,
+\]
+and the monodromy matrix is
+\[
+  C=X(\omega).
+\]
+
+Its characteristic polynomial is
+\[
+  \rho^2
+  -
+  (\operatorname{tr}C)\rho
+  +
+  \det C.
+\]
+Liouville's formula gives
+\begin{equation}
+  \det C
+  =
+  \exp
+  \left(
+    -2\int_0^\omega a(s)\,ds
+  \right).
+  \label{eq:periodic-second-order-detC}
+\end{equation}
+
+Introduce
+\begin{equation}
+  \gamma:=\det C>0,
+  \qquad
+  2\alpha:=\operatorname{tr}C
+  =
+  u(\omega)+v'(\omega).
+  \label{eq:periodic-alpha-gamma}
+\end{equation}
+The Floquet multipliers are therefore
+\begin{equation}
+  \rho_{1,2}
+  =
+  \alpha
+  \pm
+  \sqrt{\alpha^2-\gamma}.
+  \label{eq:periodic-second-order-multipliers}
+\end{equation}
+
+Thus, once one period has been propagated, the long-time behavior is
+essentially reduced to the two real numbers
+\[
+  \alpha,
+  \qquad
+  \gamma.
+\]
+
+If
+\[
+  \alpha^2\neq\gamma,
+\]
+the two multipliers are distinct and there is a fundamental system
+\[
+  u_j(t)=p_j(t)e^{\mu_jt},
+  \qquad
+  j=1,2,
+\]
+where the $p_j$ are $\omega$-periodic and
+\[
+  e^{\mu_j\omega}=\rho_j.
+\]
+
+If
+\[
+  \alpha^2=\gamma
+\]
+and the repeated multiplier is semisimple, then
+\[
+  C=\alpha I
+\]
+and one obtains
+\[
+  u_1(t)=p_1(t)e^{\mu t},
+  \qquad
+  u_2(t)=p_2(t)e^{\mu t}.
+\]
+Every solution satisfies
+\[
+  u(t+\omega)=\alpha u(t).
+\]
+
+If the repeated multiplier is not semisimple, the Jordan structure
+produces
+\[
+  u_1(t)=p_1(t)e^{\mu t},
+\]
+\[
+  u_2(t)
+  =
+  \bigl(
+    p_2(t)+t\,p_1(t)
+  \bigr)e^{\mu t},
+\]
+after a suitable normalization of the fundamental system.
+
+The stability criterion is exactly the Floquet criterion:
+\[
+  |\rho_j|<1
+  \quad(j=1,2)
+\]
+gives asymptotic stability, while stability without decay requires
+\[
+  |\rho_j|\leq1
+\]
+and semisimplicity of every multiplier on the unit circle.
+
+
+% ------------------------------------------------------------
+\subsection*{Hill's equation}
+% ------------------------------------------------------------
+
+If
+\[
+  a(t)\equiv0,
+\]
+equation \eqref{eq:second-order-periodic-equation} becomes
+\begin{equation}
+  u''+b(t)u=0,
+  \qquad
+  b(t+\omega)=b(t),
+  \label{eq:hill-equation}
+\end{equation}
+the \emph{Hill equation}.
+
+Now
+\[
+  \operatorname{tr}A(t)=0,
+\]
+so
+\begin{equation}
+  \det C=1.
+  \label{eq:hill-monodromy-determinant}
+\end{equation}
+Hence
+\[
+  \rho_1\rho_2=1,
+\]
+and, with
+\[
+  \alpha=\frac12\operatorname{tr}C,
+\]
+\begin{equation}
+  \rho_{1,2}
+  =
+  \alpha
+  \pm
+  \sqrt{\alpha^2-1}.
+  \label{eq:hill-multipliers}
+\end{equation}
+
+The stability alternatives are therefore particularly sharp.
+
+\begin{theorem}[Stability alternatives for Hill's equation]
+\label{thm:hill-stability-alternatives}
+For \eqref{eq:hill-equation}:
+
+\begin{enumerate}
+  \item If
+  \[
+    |\alpha|>1,
+  \]
+  one multiplier has modulus greater than $1$, and the zero solution is
+  unstable.
+
+  \item If
+  \[
+    |\alpha|<1,
+  \]
+  the multipliers are a nonreal conjugate pair of modulus $1$.  The zero
+  solution is stable but not asymptotically stable.
+
+  \item If
+  \[
+    |\alpha|=1,
+  \]
+  then
+  \[
+    \rho_1=\rho_2=1
+  \]
+  or
+  \[
+    \rho_1=\rho_2=-1.
+  \]
+  The zero solution is stable precisely when this repeated multiplier is
+  semisimple; otherwise it is unstable.
+\end{enumerate}
+\end{theorem}
+
+In the semisimple boundary case,
+\[
+  \alpha=1
+  \quad\Longrightarrow\quad
+  C=I,
+\]
+so every solution is $\omega$-periodic.  If
+\[
+  \alpha=-1,
+\]
+then
+\[
+  C=-I,
+\]
+and every solution is $2\omega$-periodic.
+
+This identifies the boundary
+\[
+  |\alpha|=1
+\]
+as the point where semisimplicity, rather than the multiplier modulus
+alone, decides stability.
+
+
+% ------------------------------------------------------------
+\subsection*{Symmetry, Mathieu's equation, and stability criteria}
+% ------------------------------------------------------------
+
+Suppose additionally that $b(t)$ is even.  For the normalized fundamental
+solutions,
+\[
+  u(t)=u(-t),
+  \qquad
+  v(t)=-v(-t).
+\]
+Using
+\[
+  X(-\omega)=X(\omega)^{-1},
+\]
+one obtains
+\begin{equation}
+  u(\omega)=v'(\omega).
+  \label{eq:even-hill-symmetry}
+\end{equation}
+Consequently,
+\[
+  \alpha
+  =
+  \frac12
+  \bigl(
+    u(\omega)+v'(\omega)
+  \bigr)
+  =
+  u(\omega).
+\]
+Except for the boundary cases
+\[
+  \alpha=\pm1,
+\]
+the stability behavior is therefore determined by a single solution
+value after one period.
+
+A classical family is Mathieu's equation
+\begin{equation}
+  u''
+  +
+  \bigl(
+    \delta+\varepsilon\cos2t
+  \bigr)u
+  =
+  0,
+  \label{eq:mathieu-equation}
+\end{equation}
+whose coefficient has period $\pi$.  The regions of the parameter plane
+in which the zero solution is stable form the familiar \emph{stability
+map}.  The point of the example here is not to develop Mathieu theory,
+but to illustrate how periodic coefficients turn stability into a
+monodromy problem.
+
+Walter also records two classical criteria for Hill's equation:
+
+\begin{proposition}[Two Hill-equation criteria]
+\label{prop:hill-simple-criteria}
+For
+\[
+  u''+b(t)u=0
+\]
+with continuous $\omega$-periodic $b$:
+
+\begin{enumerate}
+  \item if
+  \[
+    b(t)\leq0
+    \qquad\text{for all }t,
+  \]
+  then the equation is unstable;
+
+  \item if
+  \[
+    b(t)>0
+  \]
+  and
+  \[
+    \int_0^\omega b(t)\,dt
+    \leq
+    \frac4\omega,
+  \]
+  then the equation is stable.
+\end{enumerate}
+\end{proposition}
+
+For the first assertion there is an elementary argument.  Let
+\[
+  u(0)=1,
+  \qquad
+  u'(0)=1.
+\]
+As long as $u>0$,
+\[
+  u''
+  =
+  -b(t)u
+  \geq0.
+\]
+Thus $u'$ is increasing and
+\[
+  u(t)\geq1+t,
+\]
+so the solution is unbounded.
+
+The second assertion is the classical Lyapunov stability criterion; we
+record it here as Walter does, without developing its separate proof.
+
+
+% ------------------------------------------------------------
+\subsection*{Exercises}
+% ------------------------------------------------------------
+
+\begin{exercise}[Even Hill coefficients]
+Assume $b(t)$ is even and $\omega$-periodic.  For the normalized
+fundamental solutions
+\[
+  u(0)=1,\quad u'(0)=0,
+  \qquad
+  v(0)=0,\quad v'(0)=1,
+\]
+prove
+\[
+  u(t)=u(-t),
+  \qquad
+  v(t)=-v(-t),
+\]
+and deduce
+\[
+  u(\omega)=v'(\omega).
+\]
+Hence show that
+\[
+  \alpha=u(\omega).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Uniqueness applied after the substitution $t\mapsto-t$ gives the parity
+of $u$ and $v$.  Combine this with
+\[
+  X(-\omega)=X(\omega)^{-1}
+\]
+and
+\[
+  \det X(\omega)=1.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Constant coefficients viewed through Floquet theory]
+Treat
+\[
+  u''+u=0
+\]
+and
+\[
+  u''-u=0
+\]
+as equations with arbitrary period $\omega>0$.
+
+For each equation:
+
+\begin{enumerate}
+  \item calculate the normalized fundamental matrix $X(t)$;
+  \item determine
+  \[
+    C=X(\omega),
+    \qquad
+    \alpha=\frac12\operatorname{tr}C;
+  \]
+  \item calculate the Floquet multipliers;
+  \item recover the stability classification from
+  Theorem~\ref{thm:hill-stability-alternatives}.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $u''+u=0$, use
+\[
+  X(t)
+  =
+  \begin{pmatrix}
+    \cos t&\sin t\\
+    -\sin t&\cos t
+  \end{pmatrix},
+\]
+so
+\[
+  \alpha=\cos\omega.
+\]
+For $u''-u=0$, use the corresponding hyperbolic fundamental matrix and
+obtain
+\[
+  \alpha=\cosh\omega>1.
+\]
+\end{proofidea}

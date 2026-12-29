@@ -1,0 +1,77 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ha-notes}[2026/12/26 Lecture notes helpers]
+\newif\ifHASamples
+\HASamplestrue
+
+% The two-digit artwork ID is independent of the running chapter counter.
+\NewDocumentCommand{\HAChapter}{m m m}{%
+  \BAChapterSetup{image={\SerikaBand{#1}},student={Kuromi Serika},
+                  label={SERIKA MISSION},mission={#3}}%
+  \chapter{#2}%
+}
+\NewDocumentCommand{\HABriefing}{m m}{%
+  \BAChapterBriefing{%
+    name={Kuromi Serika},school={Abydos},image={assets/character/serika-smile.png},
+    role={After-school study partner},#1%
+  }{dossier={SERIKA DOSSIER},title={ANALYSIS ROUTE},#2}%
+}
+% Preserve the original hanging indent for two-digit route markers only.
+\newcommand{\HA@RoutePoint}[2]{%
+  \par\noindent
+  \hangindent=2.15em\relax
+  \makebox[\hangindent][l]{\BA@CheckpointBadge{#1}}%
+  {\sffamily\small\color{BAThemeInk}#2}\par
+}
+\NewDocumentCommand{\HARoute}{m m m}{%
+  \raggedright
+  \HA@RoutePoint{01}{#1}\vspace{1.6mm}%
+  \HA@RoutePoint{02}{#2}\vspace{1.6mm}%
+  \HA@RoutePoint{03}{#3}%
+}
+% All sample paragraphs live separately from the user's editable lectures.
+\newcommand{\HASample}[1]{\ifHASamples\input{samples/#1}\fi}
+
+% Keep the reference on the title strip, separate from Serika's briefing.
+\newcommand{\HABookSource}[1]{%
+  Javier Duoandikoetxea, \textit{Fourier Analysis}\hfill
+  GSM~29\enspace\textcolor{SKRose}{/}\enspace pp.~#1%
+}
+
+% Unwritten sections appear in the global contents and bookmarks only.
+% The printed book page (#1) stays in the source.
+% Put the anchors together at the start of the chapter briefing.
+\NewDocumentCommand{\HASection}{m m m}{%
+  \refstepcounter{section}%
+  \NR@gettitle{#2}\label{sec:#3}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}%
+}
+
+% The course exercises use the same boxes as the lecture examples. Their
+% handout numbers stay fixed when the theorem sequence in a chapter changes.
+\newcounter{HAexercise}
+\providecommand*{\theHHAexercise}{\arabic{HAexercise}}
+\crefname{HAexercise}{exercise}{exercises}
+\Crefname{HAexercise}{Exercise}{Exercises}
+
+\newenvironment{HAexercises}{%
+  \setlength{\emergencystretch}{2em}%
+  \allowdisplaybreaks[1]%
+  \tcbset{ba solution box/.append style={lines before break=4}}%
+}{\par}
+\NewDocumentEnvironment{HAexercise}{m m}{%
+  \renewcommand*{\theHAexercise}{#1}%
+  \begin{tcolorbox}[
+    ba exercise box,unbreakable,ba number=HAexercise,
+    title={\BAThmTitle{Exercise}{\theHAexercise}{#2}},
+    phantom={\raisebox{\baselineskip}[0pt][0pt]{%
+      \pdfbookmark[2]{#1\space #2}{fa.problem.#1}}}]%
+  \def\@currentlabelname{#2}\label{fa:ex:#1}\ignorespaces
+}{\end{tcolorbox}}
+
+% Keep the four groups in the PDF outline without extending the two-page ToC.
+\newcommand{\HAExerciseGroup}[2]{%
+  \par\Needspace{10\baselineskip}%
+  \section*{#2}\pdfbookmark[1]{#2}{fa.group.#1}\markright{#2}}
+\newcommand{\HAExercisePart}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+\endinput

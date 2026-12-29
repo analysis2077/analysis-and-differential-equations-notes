@@ -1,0 +1,10104 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch6.jpg},
+  student = {Hare},
+  quote = {Integration turns local quantities into global accumulation.},
+  mission = {Develop the Riemann integral, connect it with differentiation, and extend it to applications and improper integrals.},
+  label = {CHAPTER}
+}
+
+\chapter{Integration}
+\label{ch:ma:integration}
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Gather up the fragments that remain, that nothing be lost.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Hare},
+  school = {Millennium},
+  role = {Integral Structure Analyst},
+  focus = {Riemann integrability, integral structure, the Newton--Leibniz formula, applications, and improper integrals},
+  advice = {View the integral first as a limit of additive local contributions; computation comes only after existence and structure are understood.},
+  duty = {Trace how Riemann sums produce a rigorous integral, how integration inverts differentiation, and how local densities determine global quantities.},
+  image = {assets/character/Hare.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {INTEGRAL ROUTE},
+  objective = {Build a rigorous theory of integration from Riemann sums to the fundamental theorem and improper integrals.},
+  prerequisites = {Limits, continuity, compactness on intervals, differentiation, primitives, and elementary properties of real functions.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Define the Riemann integral and characterize the principal classes of integrable functions.}
+    \BACheckpoint{02}{Establish linearity, interval additivity, monotonicity, estimates, and mean-value theorems.}
+    \BACheckpoint{03}{Connect integration with primitives through the Newton--Leibniz formula, integration by parts, and change of variables.}
+    \BACheckpoint{04}{Derive geometric and physical quantities from additive local densities.}
+    \BACheckpoint{05}{Extend integration to improper integrals and develop the main convergence criteria.}
+  },
+  output = {A rigorous integral calculus linking local accumulation, global quantities, differentiation, and convergence.}
+}
+
+\section{Definition of the Integral and Description of the Set of Integrable Functions}
+\label{sec:riemann-integral-integrable-functions}
+
+
+\subsection{The Problem and Introductory Considerations}
+\label{subsec:integral-introductory-considerations}
+
+Suppose that a point moves along the real line.  Let $s(t)$ denote its position at
+time $t$ and
+\[
+  v(t)=s'(t)
+\]
+its velocity.  If the initial position $s(t_0)$ is known and the velocity is known
+during the time interval $[t_0,t]$, the natural problem is to recover $s(t)$.
+
+Over a short interval $[t_{i-1},t_i]$, continuity of the velocity suggests the
+approximation
+\[
+  s(t_i)-s(t_{i-1})
+  \approx
+  v(\tau_i)\Delta t_i,
+  \qquad
+  \tau_i\in[t_{i-1},t_i],
+\]
+where
+\[
+  \Delta t_i:=t_i-t_{i-1}.
+\]
+Thus, for a partition
+\[
+  t_0<t_1<\cdots<t_n=t,
+\]
+we expect
+\[
+  s(t)-s(t_0)
+  \approx
+  \sum_{i=1}^{n}v(\tau_i)\Delta t_i.
+\]
+As the largest interval in the partition tends to zero, this approximation should
+become exact:
+\[
+  s(t)-s(t_0)
+  =
+  \lim_{\lambda\to0}
+  \sum_{i=1}^{n}v(\tau_i)\Delta t_i.
+\]
+This is the form in which the Newton--Leibniz formula first appears: a global
+increment is recovered by summing sufficiently small local contributions.
+
+The same sums arise in geometry.  Consider, for example, the area below the
+parabola
+\[
+  y=x^2,
+  \qquad
+  0\leq x\leq1.
+\]
+For a partition
+\[
+  0=x_0<x_1<\cdots<x_n=1,
+\]
+rectangles based on the intervals $[x_{i-1},x_i]$ and having heights
+$x_{i-1}^2$ give
+\[
+  A
+  \approx
+  \sum_{i=1}^{n}x_{i-1}^{2}\Delta x_i,
+  \qquad
+  \Delta x_i:=x_i-x_{i-1}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1.15cm,y=1.15cm]
+    \draw[->,thick] (-0.15,0) -- (4.55,0) node[right] {$x$};
+    \draw[->,thick] (0,0) -- (0,2.75) node[above] {$y$};
+
+    \draw[BAThemePrimary,thick,domain=0:4,smooth,variable=\x]
+      plot ({\x},{0.15*\x*\x});
+
+    \foreach \a/\b in {0/0.8,0.8/1.6,1.6/2.4,2.4/3.2,3.2/4}{
+      \pgfmathsetmacro{\h}{0.15*\a*\a}
+      \draw[BAThemeSecondary,thick]
+        (\a,0) rectangle (\b,\h);
+    }
+
+    \node[below] at (0,0) {$0$};
+    \node[below] at (4,0) {$1$};
+    \node[above left,BAThemePrimary] at (3.5,1.95) {$y=x^2$};
+  \end{tikzpicture}
+  \caption{Approximating the area under a curve by sums of rectangle areas.}
+  \label{fig:riemann-parabola}
+\end{figure}
+
+Writing $f(x)=x^2$ and choosing $\xi_i=x_{i-1}$, the expression becomes
+\[
+  \sum_{i=1}^{n}f(\xi_i)\Delta x_i.
+\]
+Thus both displacement and area lead to the same analytic object.  The geometric
+or physical interpretation may change, but the limiting process does not.
+
+For the present example a primitive is
+\[
+  F(x)=\frac{x^3}{3},
+\]
+and therefore the anticipated relation gives
+\[
+  A=F(1)-F(0)=\frac13.
+\]
+Archimedes obtained the same value by a direct exhaustion argument.
+
+\begin{observation}[The analytic problem behind integration]
+The essential question is not initially how to compute an integral, but whether
+the sums
+\[
+  \sum_{i=1}^{n}f(\xi_i)\Delta x_i
+\]
+approach a number that is independent of the particular partition and the
+particular choice of the points $\xi_i$.  The theory of the Riemann integral
+begins by making precisely this statement rigorous.
+\end{observation}
+
+
+\subsection{Definition of the Riemann Integral}
+\label{subsec:definition-riemann-integral}
+
+\subsubsection*{Partitions}
+
+\begin{definition}[Partition and mesh]
+\label{def:partition-mesh}
+Let $a<b$.  A \emph{partition} $P$ of the closed interval $[a,b]$ is a finite
+ordered set
+\[
+  P=\{x_0,x_1,\ldots,x_n\},
+  \qquad
+  a=x_0<x_1<\cdots<x_n=b.
+\]
+Its subintervals are
+\[
+  \Delta_i:=[x_{i-1},x_i],
+  \qquad
+  \Delta x_i:=x_i-x_{i-1},
+  \qquad
+  i=1,\ldots,n.
+\]
+The number
+\[
+  \lambda(P):=
+  \max_{1\leq i\leq n}\Delta x_i
+\]
+is called the \emph{mesh} of the partition.
+\end{definition}
+
+\begin{definition}[Tagged partition]
+\label{def:tagged-partition}
+A \emph{tagged partition} $(P,\xi)$ of $[a,b]$ consists of a partition
+\[
+  P=\{x_0,\ldots,x_n\}
+\]
+together with points
+\[
+  \xi_i\in[x_{i-1},x_i],
+  \qquad
+  i=1,\ldots,n.
+\]
+We write
+\[
+  \xi=(\xi_1,\ldots,\xi_n).
+\]
+\end{definition}
+
+
+\subsubsection*{The base of fine partitions}
+
+Let $\mathscr P$ denote the set of all tagged partitions of $[a,b]$.  For
+$d>0$, define
+\[
+  B_d
+  :=
+  \bigl\{
+    (P,\xi)\in\mathscr P
+    \,\big|\,
+    \lambda(P)<d
+  \bigr\}.
+\]
+Then $B_d\neq\varnothing$ for every $d>0$: one may simply divide $[a,b]$ into
+sufficiently many equal subintervals.  Moreover,
+\[
+  B_{d_1}\cap B_{d_2}
+  =
+  B_{\min\{d_1,d_2\}}.
+\]
+Hence
+\[
+  \mathcal B:=\{B_d\mid d>0\}
+\]
+is a base in $\mathscr P$ in the sense introduced in the theory of limits.
+
+\begin{observation}[The meaning of $\lambda(P)\to0$]
+The notation
+\[
+  \lambda(P)\to0
+\]
+does not prescribe a particular sequence of partitions.  It denotes a limit over
+the base $\mathcal B$: eventually the partition must belong to every prescribed
+class $B_d$ of sufficiently fine tagged partitions.
+\end{observation}
+
+
+\subsubsection*{Riemann sums}
+
+\begin{definition}[Riemann sum]
+\label{def:riemann-sum}
+Let $f:[a,b]\to\mathbb R$ and let $(P,\xi)$ be a tagged partition of
+$[a,b]$.  The corresponding \emph{Riemann sum} is
+\[
+  \sigma(f;P,\xi)
+  :=
+  \sum_{i=1}^{n}f(\xi_i)\Delta x_i.
+\]
+\end{definition}
+
+For a fixed function $f$, the Riemann sum may therefore be viewed as a function
+\[
+  \Phi:\mathscr P\to\mathbb R,
+  \qquad
+  \Phi(P,\xi):=\sigma(f;P,\xi).
+\]
+Integration is the problem of taking the limit of this function over the base of
+fine partitions.
+
+
+\subsubsection*{The integral}
+
+\begin{definition}[Riemann integral]
+\label{def:riemann-integral}
+Let $f:[a,b]\to\mathbb R$.  A number $I\in\mathbb R$ is called the
+\emph{Riemann integral} of $f$ over $[a,b]$ if for every $\varepsilon>0$ there
+exists $\delta>0$ such that
+\[
+  \left|
+    \sum_{i=1}^{n}f(\xi_i)\Delta x_i-I
+  \right|
+  <\varepsilon
+\]
+for every tagged partition $(P,\xi)$ satisfying
+\[
+  \lambda(P)<\delta.
+\]
+In this case we write
+\[
+  I
+  =
+  \int_a^b f(x)\,dx
+  :=
+  \lim_{\lambda(P)\to0}
+  \sum_{i=1}^{n}f(\xi_i)\Delta x_i.
+\]
+\end{definition}
+
+The numbers $a$ and $b$ are the lower and upper limits of integration, $f$ is
+the integrand, and $x$ is the variable of integration.
+
+\begin{definition}[Riemann-integrable function]
+\label{def:riemann-integrable}
+A function $f:[a,b]\to\mathbb R$ is \emph{Riemann integrable} on $[a,b]$ if
+the limit in \cref{def:riemann-integral} exists.  The set of all such functions
+will be denoted
+\[
+  R[a,b].
+\]
+\end{definition}
+
+Until another notion of integration is introduced, the words \emph{integral} and
+\emph{integrable} will mean Riemann integral and Riemann integrable.
+
+
+\subsection{The Set of Integrable Functions}
+\label{subsec:set-integrable-functions}
+
+The integral is a limit over the base $\lambda(P)\to0$.  Consequently the
+Cauchy criterion for limits gives an intrinsic criterion for its existence.
+
+\begin{proposition}[Cauchy criterion for Riemann sums]
+\label{prop:cauchy-riemann-sums}
+A function $f:[a,b]\to\mathbb R$ is Riemann integrable if and only if for every
+$\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  \left|
+    \sigma(f;P',\xi')
+    -
+    \sigma(f;P'',\xi'')
+  \right|
+  <\varepsilon
+\]
+whenever
+\[
+  \lambda(P')<\delta,
+  \qquad
+  \lambda(P'')<\delta.
+\]
+\end{proposition}
+
+This formulation will be used first to obtain a necessary condition and then to
+construct useful sufficient conditions for integrability.
+
+
+\subsubsection*{A necessary condition}
+
+\begin{proposition}[Integrability implies boundedness]
+\label{prop:riemann-integrable-bounded}
+If
+\[
+  f\in R[a,b],
+\]
+then $f$ is bounded on $[a,b]$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $f$ is unbounded on $[a,b]$.  Fix an arbitrary partition
+\[
+  P=\{x_0,\ldots,x_n\}.
+\]
+Since $P$ has only finitely many subintervals, $f$ must be unbounded on at
+least one of them, say $\Delta_k=[x_{k-1},x_k]$; otherwise $f$ would be bounded
+on the finite union $[a,b]$.
+
+Keep all tags except $\xi_k$ fixed.  Since $f$ is unbounded on $\Delta_k$ and
+$\Delta x_k>0$, by changing $\xi_k$ we can make
+\[
+  f(\xi_k)\Delta x_k
+\]
+arbitrarily large in absolute value.  Hence two Riemann sums based on the same
+partition $P$ can be made arbitrarily far apart.
+
+This remains true for arbitrarily fine partitions.  Therefore the Cauchy
+condition in \cref{prop:cauchy-riemann-sums} cannot hold, and $f$ cannot be
+Riemann integrable.
+\end{proof}
+
+Boundedness is thus necessary, but it is not sufficient.  The obstruction is the
+oscillation that remains inside arbitrarily small subintervals.
+
+
+\subsubsection*{Refinement and oscillation}
+
+\begin{definition}[Refinement]
+\label{def:partition-refinement}
+A partition $\widetilde P$ of $[a,b]$ is a \emph{refinement} of a partition
+$P$ if every point of $P$ also belongs to $\widetilde P$.
+\end{definition}
+
+If
+\[
+  P' ,P''
+\]
+are two partitions, then
+\[
+  \widetilde P:=P'\cup P''
+\]
+is a common refinement of both.
+
+When $\widetilde P$ refines $P$, write the subdivision of
+\[
+  \Delta_i=[x_{i-1},x_i]
+\]
+in the form
+\[
+  x_{i-1}=x_{i0}<x_{i1}<\cdots<x_{in_i}=x_i,
+\]
+and put
+\[
+  \Delta x_{ij}:=x_{ij}-x_{i,j-1}.
+\]
+Then
+\[
+  \Delta x_i
+  =
+  \sum_{j=1}^{n_i}\Delta x_{ij}.
+\]
+
+\begin{definition}[Oscillation]
+\label{def:function-oscillation-ch6}
+Let $f$ be bounded on a nonempty set $E\subseteq\mathbb R$.  Its
+\emph{oscillation} on $E$ is
+\[
+  \omega(f;E)
+  :=
+  \sup_{x,y\in E}|f(x)-f(y)|.
+\]
+\end{definition}
+
+
+\begin{proposition}[Oscillation criterion: sufficient form]
+\label{prop:oscillation-sufficient}
+Let $f:[a,b]\to\mathbb R$ be bounded.  Suppose that for every
+$\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  \sum_{i=1}^{n}
+  \omega(f;\Delta_i)\Delta x_i
+  <\varepsilon
+\]
+for every partition $P$ satisfying $\lambda(P)<\delta$.  Then
+\[
+  f\in R[a,b].
+\]
+\end{proposition}
+
+\begin{proof}
+Let $P$ be a partition and let $\widetilde P$ be a refinement.  Choose tags
+$\xi_i\in\Delta_i$ for $P$ and
+\[
+  \widetilde\xi_{ij}\in
+  [x_{i,j-1},x_{ij}]
+  \subseteq\Delta_i
+\]
+for $\widetilde P$.  Since
+\[
+  \Delta x_i
+  =
+  \sum_{j=1}^{n_i}\Delta x_{ij},
+\]
+we obtain
+\begin{align*}
+  \left|
+    \sigma(f;\widetilde P,\widetilde\xi)
+    -
+    \sigma(f;P,\xi)
+  \right|
+  &=
+  \left|
+    \sum_{i=1}^{n}\sum_{j=1}^{n_i}
+    \bigl(
+      f(\widetilde\xi_{ij})-f(\xi_i)
+    \bigr)
+    \Delta x_{ij}
+  \right|                                                     \\
+  &\leq
+  \sum_{i=1}^{n}\sum_{j=1}^{n_i}
+  \left|
+    f(\widetilde\xi_{ij})-f(\xi_i)
+  \right|
+  \Delta x_{ij}                                               \\
+  &\leq
+  \sum_{i=1}^{n}\sum_{j=1}^{n_i}
+  \omega(f;\Delta_i)\Delta x_{ij}                             \\
+  &=
+  \sum_{i=1}^{n}
+  \omega(f;\Delta_i)\Delta x_i.
+\end{align*}
+
+Now let $\varepsilon>0$.  By hypothesis choose $\delta>0$ so that the final
+sum is less than $\varepsilon/2$ whenever $\lambda(P)<\delta$.
+
+Take arbitrary tagged partitions
+\[
+  (P',\xi'),
+  \qquad
+  (P'',\xi'')
+\]
+with
+\[
+  \lambda(P')<\delta,
+  \qquad
+  \lambda(P'')<\delta,
+\]
+and let
+\[
+  \widetilde P=P'\cup P''
+\]
+be their common refinement.  Choose any system of tags $\widetilde\xi$ on
+$\widetilde P$.  The estimate just proved gives
+\[
+  \left|
+    \sigma(f;\widetilde P,\widetilde\xi)
+    -
+    \sigma(f;P',\xi')
+  \right|
+  <\frac{\varepsilon}{2},
+\]
+and similarly
+\[
+  \left|
+    \sigma(f;\widetilde P,\widetilde\xi)
+    -
+    \sigma(f;P'',\xi'')
+  \right|
+  <\frac{\varepsilon}{2}.
+\]
+Hence
+\[
+  \left|
+    \sigma(f;P',\xi')
+    -
+    \sigma(f;P'',\xi'')
+  \right|
+  <\varepsilon.
+\]
+The Cauchy criterion now shows that the Riemann sums have a limit.
+\end{proof}
+
+
+\begin{corollary}[Continuous functions are integrable]
+\label{cor:continuous-riemann-integrable}
+If
+\[
+  f\in C[a,b],
+\]
+then
+\[
+  f\in R[a,b].
+\]
+\end{corollary}
+
+\begin{proof}
+A continuous function on the compact interval $[a,b]$ is bounded and uniformly
+continuous.  Given $\varepsilon>0$, choose $\delta>0$ so that
+\[
+  |x-y|<\delta
+  \quad\Longrightarrow\quad
+  |f(x)-f(y)|
+  <
+  \frac{\varepsilon}{b-a}.
+\]
+If $\lambda(P)<\delta$, then
+\[
+  \omega(f;\Delta_i)
+  <
+  \frac{\varepsilon}{b-a}
+\]
+for every partition interval $\Delta_i$.  Consequently
+\[
+  \sum_{i=1}^{n}\omega(f;\Delta_i)\Delta x_i
+  <
+  \frac{\varepsilon}{b-a}
+  \sum_{i=1}^{n}\Delta x_i
+  =
+  \varepsilon.
+\]
+Apply \cref{prop:oscillation-sufficient}.
+\end{proof}
+
+
+\begin{corollary}[Finitely many discontinuities]
+\label{cor:finitely-many-discontinuities-integrable}
+Let $f:[a,b]\to\mathbb R$ be bounded and continuous except at finitely many
+points.  Then
+\[
+  f\in R[a,b].
+\]
+\end{corollary}
+
+\begin{proof}
+Let the discontinuities be
+\[
+  c_1,\ldots,c_k
+\]
+and let
+\[
+  C:=\omega(f;[a,b]).
+\]
+If $C=0$, the function is constant and there is nothing to prove.  Assume
+$C>0$.
+
+Given $\varepsilon>0$, choose disjoint or overlapping neighborhoods
+$U_j$ of the points $c_j$ so small that the sum of their lengths is less than
+\[
+  \frac{\varepsilon}{4C}.
+\]
+The complement
+\[
+  K:=[a,b]\setminus\bigcup_{j=1}^{k}U_j
+\]
+is a finite union of compact intervals on each of which $f$ is continuous.
+Hence $f$ is uniformly continuous on each of these finitely many intervals.
+We may therefore choose $\delta_1>0$ such that
+\[
+  \omega(f;\Delta)
+  <
+  \frac{\varepsilon}{2(b-a)}
+\]
+whenever $\Delta\subseteq K$ and $|\Delta|<\delta_1$.
+
+Choose also $\delta_2>0$ so small that
+\[
+  2k\delta_2
+  <
+  \frac{\varepsilon}{4C},
+\]
+and put
+\[
+  \delta:=\min\{\delta_1,\delta_2\}.
+\]
+For any partition with $\lambda(P)<\delta$, split the partition intervals into
+two classes.
+
+If $\Delta_i$ does not meet any $U_j$, then
+\[
+  \omega(f;\Delta_i)
+  <
+  \frac{\varepsilon}{2(b-a)}.
+\]
+The total contribution of these intervals is therefore less than
+\[
+  \frac{\varepsilon}{2(b-a)}
+  \sum_i\Delta x_i
+  \leq
+  \frac{\varepsilon}{2}.
+\]
+
+The remaining intervals meet the union of the neighborhoods $U_j$.  Their total
+length is at most the total length of the $U_j$, together with at most two
+partition intervals of length less than $\delta$ at each boundary.  Thus their
+total length is less than
+\[
+  \frac{\varepsilon}{4C}+2k\delta
+  <
+  \frac{\varepsilon}{2C}.
+\]
+Since their oscillations do not exceed $C$, their total contribution is less
+than $\varepsilon/2$.
+
+Hence
+\[
+  \sum_i\omega(f;\Delta_i)\Delta x_i<\varepsilon,
+\]
+and \cref{prop:oscillation-sufficient} applies.
+\end{proof}
+
+
+\begin{corollary}[Monotone functions are integrable]
+\label{cor:monotone-riemann-integrable}
+Every monotone real-valued function on a closed interval is Riemann integrable.
+\end{corollary}
+
+\begin{proof}
+Assume first that $f$ is nondecreasing.  Then for every partition interval
+\[
+  \Delta_i=[x_{i-1},x_i]
+\]
+we have
+\[
+  \omega(f;\Delta_i)=f(x_i)-f(x_{i-1}).
+\]
+Therefore
+\begin{align*}
+  \sum_{i=1}^{n}\omega(f;\Delta_i)\Delta x_i
+  &\leq
+  \lambda(P)
+  \sum_{i=1}^{n}
+  \bigl(f(x_i)-f(x_{i-1})\bigr)\\
+  &=
+  \lambda(P)\bigl(f(b)-f(a)\bigr).
+\end{align*}
+The right-hand side tends to zero as $\lambda(P)\to0$.  The nonincreasing case
+is identical after taking absolute values.
+\end{proof}
+
+A monotone function need not have only finitely many discontinuities.  For
+example, the function on $[0,1]$ defined by
+\[
+  f(x)=
+  \begin{cases}
+    1-\dfrac{1}{2^{n-1}},
+      &
+      1-\dfrac{1}{2^{n-1}}
+      \leq x<
+      1-\dfrac{1}{2^n},
+      \quad n\in\mathbb N,
+      \\[1.2ex]
+    1,&x=1,
+  \end{cases}
+\]
+is nondecreasing and has a discontinuity at every point
+\[
+  1-\frac1{2^n},
+  \qquad
+  n\in\mathbb N.
+\]
+
+\begin{remark}[Real, complex, and vector-valued functions]
+The definition of a Riemann sum, the Cauchy argument, and the oscillation
+estimate do not essentially depend on the values being real numbers.  With the
+absolute value replaced by a norm, the same constructions extend to
+finite-dimensional vector-valued functions.  The monotonicity argument, however,
+uses the order structure of $\mathbb R$ and has no direct vector-valued analogue.
+
+The Darboux sums introduced next are likewise specific to real-valued
+functions.
+\end{remark}
+
+
+\subsubsection*{Lower and upper Darboux sums}
+
+Let $f:[a,b]\to\mathbb R$ be bounded and let
+\[
+  P=\{x_0,\ldots,x_n\}.
+\]
+For each partition interval $\Delta_i$, put
+\[
+  m_i:=\inf_{x\in\Delta_i}f(x),
+  \qquad
+  M_i:=\sup_{x\in\Delta_i}f(x).
+\]
+
+\begin{definition}[Lower and upper Darboux sums]
+\label{def:darboux-sums}
+The quantities
+\[
+  s(f;P)
+  :=
+  \sum_{i=1}^{n}m_i\Delta x_i,
+  \qquad
+  S(f;P)
+  :=
+  \sum_{i=1}^{n}M_i\Delta x_i
+\]
+are called the \emph{lower} and \emph{upper Darboux sums} of $f$
+corresponding to the partition $P$.
+\end{definition}
+
+For every choice of tags,
+\begin{equation}
+  s(f;P)
+  \leq
+  \sigma(f;P,\xi)
+  \leq
+  S(f;P).
+  \label{eq:darboux-riemann-bounds}
+\end{equation}
+
+\begin{lemma}[Darboux sums as extremal Riemann sums]
+\label{lem:darboux-extremal-riemann}
+For every fixed partition $P$,
+\[
+  s(f;P)
+  =
+  \inf_{\xi}\sigma(f;P,\xi),
+  \qquad
+  S(f;P)
+  =
+  \sup_{\xi}\sigma(f;P,\xi).
+\]
+\end{lemma}
+
+\begin{proof}
+We prove the statement for the upper sum.  Inequality~\eqref{eq:darboux-riemann-bounds} already gives
+\[
+  \sigma(f;P,\xi)\leq S(f;P)
+\]
+for every choice of tags.
+
+Conversely, let $\varepsilon>0$.  By the definition of the supremum $M_i$,
+for every $i$ one can choose $\xi_i\in\Delta_i$ such that
+\[
+  M_i
+  <
+  f(\xi_i)+\frac{\varepsilon}{b-a}.
+\]
+Therefore
+\begin{align*}
+  S(f;P)
+  &=
+  \sum_{i=1}^{n}M_i\Delta x_i\\
+  &<
+  \sum_{i=1}^{n}
+  \left(
+    f(\xi_i)+\frac{\varepsilon}{b-a}
+  \right)\Delta x_i\\
+  &=
+  \sigma(f;P,\xi)+\varepsilon.
+\end{align*}
+Hence $S(f;P)$ is the least upper bound of the Riemann sums with the fixed
+partition $P$.  The lower-sum statement is proved similarly.
+\end{proof}
+
+
+\begin{proposition}[Integrability through Darboux sums]
+\label{prop:integrability-darboux-limits}
+A bounded function $f:[a,b]\to\mathbb R$ is Riemann integrable if and only if
+the limits
+\[
+  \lim_{\lambda(P)\to0}s(f;P),
+  \qquad
+  \lim_{\lambda(P)\to0}S(f;P)
+\]
+exist and are equal.  In that case their common value is
+\[
+  \int_a^b f(x)\,dx.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose first that
+\[
+  \lim_{\lambda(P)\to0}s(f;P)
+  =
+  \lim_{\lambda(P)\to0}S(f;P)
+  =
+  I.
+\]
+By~\eqref{eq:darboux-riemann-bounds},
+\[
+  s(f;P)
+  \leq
+  \sigma(f;P,\xi)
+  \leq
+  S(f;P),
+\]
+so the squeeze theorem gives
+\[
+  \lim_{\lambda(P)\to0}\sigma(f;P,\xi)=I.
+\]
+Thus $f$ is Riemann integrable.
+
+Conversely, suppose
+\[
+  f\in R[a,b],
+  \qquad
+  I:=\int_a^b f(x)\,dx.
+\]
+Let $\varepsilon>0$.  For sufficiently small $\lambda(P)$,
+\[
+  |\sigma(f;P,\xi)-I|
+  <
+  \frac{\varepsilon}{2}
+\]
+for every choice of tags.
+
+By \cref{lem:darboux-extremal-riemann}, tags can be chosen so that
+\[
+  S(f;P)
+  <
+  \sigma(f;P,\xi)+\frac{\varepsilon}{2}.
+\]
+Hence
+\[
+  S(f;P)<I+\varepsilon.
+\]
+On the other hand, since every Riemann sum is bounded above by $S(f;P)$,
+\[
+  S(f;P)>I-\frac{\varepsilon}{2}.
+\]
+Thus
+\[
+  S(f;P)\to I.
+\]
+The argument for the lower sums is identical.
+\end{proof}
+
+
+\begin{theorem}[Oscillation criterion for Riemann integrability]
+\label{thm:oscillation-riemann-criterion}
+A function $f:[a,b]\to\mathbb R$ is Riemann integrable if and only if it is
+bounded and
+\[
+  \lim_{\lambda(P)\to0}
+  \sum_{i=1}^{n}
+  \omega(f;\Delta_i)\Delta x_i
+  =
+  0.
+\]
+\end{theorem}
+
+\begin{proof}
+The sufficiency was proved in
+\cref{prop:oscillation-sufficient}.  For necessity, observe that
+\[
+  \omega(f;\Delta_i)=M_i-m_i,
+\]
+and hence
+\begin{align*}
+  \sum_{i=1}^{n}\omega(f;\Delta_i)\Delta x_i
+  &=
+  \sum_{i=1}^{n}(M_i-m_i)\Delta x_i\\
+  &=
+  S(f;P)-s(f;P).
+\end{align*}
+If $f$ is integrable, both Darboux sums tend to the same integral by
+\cref{prop:integrability-darboux-limits}; therefore their difference tends to
+zero.
+\end{proof}
+
+
+\subsubsection*{The Darboux theorem}
+
+The preceding criterion can be sharpened into a formulation that does not require
+all sufficiently fine partitions at the outset.
+
+\begin{lemma}[Monotonicity under refinement]
+\label{lem:darboux-refinement}
+If $\widetilde P$ is a refinement of $P$, then
+\[
+  s(f;P)
+  \leq
+  s(f;\widetilde P)
+  \leq
+  S(f;\widetilde P)
+  \leq
+  S(f;P).
+\]
+\end{lemma}
+
+\begin{proof}
+It is enough to consider the insertion of one new partition point.  Suppose
+$\Delta=[u,v]$ is divided at $c\in(u,v)$ into
+\[
+  \Delta'=[u,c],
+  \qquad
+  \Delta''=[c,v].
+\]
+If
+\[
+  m=\inf_\Delta f,
+  \qquad
+  m'=\inf_{\Delta'}f,
+  \qquad
+  m''=\inf_{\Delta''}f,
+\]
+then
+\[
+  m'\geq m,
+  \qquad
+  m''\geq m,
+\]
+and therefore
+\[
+  m'(c-u)+m''(v-c)
+  \geq
+  m(v-u).
+\]
+Thus the lower sum cannot decrease.
+
+Similarly, the suprema over the smaller intervals do not exceed the supremum
+over $\Delta$, so the upper sum cannot increase.  Repeating the argument for
+each new point proves the result.
+\end{proof}
+
+
+\begin{lemma}[Refinement estimate]
+\label{lem:darboux-refinement-estimate}
+Let $\widetilde P$ refine $P$, and suppose that the new points of
+$\widetilde P$ occur only in the partition intervals
+\[
+  \Delta_{i_1},\ldots,\Delta_{i_k}
+\]
+of $P$.  Then
+\[
+  0
+  \leq
+  S(f;P)-S(f;\widetilde P)
+  \leq
+  \omega(f;[a,b])
+  \sum_{r=1}^{k}\Delta x_{i_r},
+\]
+and
+\[
+  0
+  \leq
+  s(f;\widetilde P)-s(f;P)
+  \leq
+  \omega(f;[a,b])
+  \sum_{r=1}^{k}\Delta x_{i_r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Intervals of $P$ that contain no new partition point contribute exactly the same
+amount to the two sums.
+
+Consider one interval $\Delta_i$ that is subdivided.  Its contribution to the
+upper sum can decrease by at most
+\[
+  (M_i-m_i)\Delta x_i
+  =
+  \omega(f;\Delta_i)\Delta x_i
+  \leq
+  \omega(f;[a,b])\Delta x_i.
+\]
+Summing over the affected intervals gives the first estimate.  The argument for
+the lower sums is identical.
+\end{proof}
+
+
+\begin{definition}[Lower and upper Darboux integrals]
+\label{def:lower-upper-darboux-integral}
+For a bounded function $f:[a,b]\to\mathbb R$, define
+\[
+  \underline I(f)
+  :=
+  \sup_P s(f;P),
+  \qquad
+  \overline I(f)
+  :=
+  \inf_P S(f;P),
+\]
+where the supremum and infimum are taken over all partitions of $[a,b]$.
+\end{definition}
+
+For arbitrary partitions $P_1$ and $P_2$, their common refinement
+$P_1\cup P_2$ gives
+\[
+  s(f;P_1)
+  \leq
+  s(f;P_1\cup P_2)
+  \leq
+  S(f;P_1\cup P_2)
+  \leq
+  S(f;P_2).
+\]
+Consequently
+\[
+  \underline I(f)\leq\overline I(f).
+\]
+
+\begin{theorem}[Darboux theorem]
+\label{thm:darboux}
+For every bounded function $f:[a,b]\to\mathbb R$,
+\[
+  \underline I(f)
+  =
+  \lim_{\lambda(P)\to0}s(f;P),
+  \qquad
+  \overline I(f)
+  =
+  \lim_{\lambda(P)\to0}S(f;P).
+\]
+\end{theorem}
+
+\begin{proof}
+We prove the statement for the lower sums.
+
+Let $\varepsilon>0$.  By the definition of $\underline I(f)$ there exists a
+partition
+\[
+  P_0=\{y_0,\ldots,y_m\}
+\]
+such that
+\[
+  s(f;P_0)>
+  \underline I(f)-\frac{\varepsilon}{2}.
+\]
+Let
+\[
+  \Omega:=\omega(f;[a,b]).
+\]
+If $\Omega=0$, the function is constant and the result is immediate.  Assume
+$\Omega>0$.
+
+Take an arbitrary partition $P$ and form the common refinement
+\[
+  \widetilde P=P\cup P_0.
+\]
+At most $m-1$ intervals of $P$ contain new interior points from $P_0$, and each
+has length at most $\lambda(P)$.  Hence
+\[
+  s(f;\widetilde P)-s(f;P)
+  \leq
+  \Omega(m-1)\lambda(P)
+\]
+by \cref{lem:darboux-refinement-estimate}.
+
+Choose $\delta>0$ so small that
+\[
+  \Omega(m-1)\delta<\frac{\varepsilon}{2}.
+\]
+Whenever $\lambda(P)<\delta$,
+\begin{align*}
+  s(f;P)
+  &>
+  s(f;\widetilde P)-\frac{\varepsilon}{2}\\
+  &\geq
+  s(f;P_0)-\frac{\varepsilon}{2}\\
+  &>
+  \underline I(f)-\varepsilon.
+\end{align*}
+By definition,
+\[
+  s(f;P)\leq\underline I(f).
+\]
+Therefore
+\[
+  \left|
+    s(f;P)-\underline I(f)
+  \right|
+  <\varepsilon
+\]
+for every sufficiently fine partition $P$, proving the first limit.
+
+The proof for upper sums is the same, beginning with a partition $P_0$ for
+which
+\[
+  S(f;P_0)
+  <
+  \overline I(f)+\frac{\varepsilon}{2}.
+\]
+\end{proof}
+
+
+\begin{corollary}[Darboux criterion]
+\label{cor:darboux-criterion}
+For a bounded function $f:[a,b]\to\mathbb R$, the following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f\in R[a,b]$;
+  \item
+  \[
+    \underline I(f)=\overline I(f);
+  \]
+  \item for every $\varepsilon>0$ there exists a partition $P$ such that
+  \[
+    S(f;P)-s(f;P)<\varepsilon.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:darboux,prop:integrability-darboux-limits}, the first two
+conditions are equivalent.
+
+If $f$ is integrable, the oscillation criterion gives
+\[
+  S(f;P)-s(f;P)
+  =
+  \sum_i\omega(f;\Delta_i)\Delta x_i
+  <\varepsilon
+\]
+for every sufficiently fine partition.
+
+Conversely, if for every $\varepsilon>0$ there exists $P$ with
+\[
+  S(f;P)-s(f;P)<\varepsilon,
+\]
+then
+\[
+  0
+  \leq
+  \overline I(f)-\underline I(f)
+  \leq
+  S(f;P)-s(f;P)
+  <\varepsilon.
+\]
+Thus
+\[
+  \underline I(f)=\overline I(f),
+\]
+and $f$ is integrable.
+\end{proof}
+
+
+\subsubsection*{The algebra of integrable functions}
+
+\begin{proposition}[Elementary operations in $R[a,b]$]
+\label{prop:riemann-integrable-algebra}
+Let
+\[
+  f,g\in R[a,b].
+\]
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f+g\in R[a,b]$;
+  \item $\alpha f\in R[a,b]$ for every $\alpha\in\mathbb R$;
+  \item $|f|\in R[a,b]$;
+  \item if $[c,d]\subseteq[a,b]$, then
+  \[
+    f|_{[c,d]}\in R[c,d];
+  \]
+  \item $fg\in R[a,b]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first two assertions, the corresponding Riemann sums satisfy
+\[
+  \sigma(f+g;P,\xi)
+  =
+  \sigma(f;P,\xi)+\sigma(g;P,\xi),
+\]
+and
+\[
+  \sigma(\alpha f;P,\xi)
+  =
+  \alpha\,\sigma(f;P,\xi).
+\]
+Passing to the limit proves integrability.
+
+For the absolute value, the reverse triangle inequality gives
+\[
+  \bigl||f(x)|-|f(y)|\bigr|
+  \leq
+  |f(x)-f(y)|,
+\]
+hence
+\[
+  \omega(|f|;E)\leq\omega(f;E).
+\]
+The oscillation criterion therefore implies
+\[
+  |f|\in R[a,b].
+\]
+
+Now let $[c,d]\subseteq[a,b]$ and let $\pi$ be a partition of $[c,d]$.
+Extend it to a partition $P$ of $[a,b]$ in such a way that
+\[
+  \lambda(P)\leq\lambda(\pi).
+\]
+Then
+\[
+  \sum_{\pi}
+  \omega(f|_{[c,d]};\Delta_i)\Delta x_i
+  \leq
+  \sum_P
+  \omega(f;\Delta_i)\Delta x_i.
+\]
+As $\lambda(\pi)\to0$, the right-hand side tends to zero.  Hence
+$f|_{[c,d]}$ is integrable.
+
+It remains to prove closure under products.  First suppose $f\in R[a,b]$.
+Since $f$ is bounded, choose $C>0$ such that
+\[
+  |f(x)|\leq C
+  \qquad
+  (x\in[a,b]).
+\]
+For $x,y\in[a,b]$,
+\begin{align*}
+  |f(x)^2-f(y)^2|
+  &=
+  |f(x)+f(y)|\,|f(x)-f(y)|\\
+  &\leq
+  2C|f(x)-f(y)|.
+\end{align*}
+Thus
+\[
+  \omega(f^2;E)
+  \leq
+  2C\,\omega(f;E),
+\]
+and the oscillation criterion gives
+\[
+  f^2\in R[a,b].
+\]
+
+Finally,
+\[
+  fg
+  =
+  \frac14
+  \bigl(
+    (f+g)^2-(f-g)^2
+  \bigr),
+\]
+so the already proved parts imply
+\[
+  fg\in R[a,b].
+\]
+\end{proof}
+
+The first two properties show that $R[a,b]$ is a vector subspace of the vector
+space of all real-valued functions on $[a,b]$.
+
+\begin{corollary}[Maximum and minimum]
+\label{cor:max-min-integrable}
+If $f,g\in R[a,b]$, then
+\[
+  \max\{f,g\},
+  \qquad
+  \min\{f,g\}
+\]
+belong to $R[a,b]$.
+\end{corollary}
+
+\begin{proof}
+Use the identities
+\[
+  \max\{f,g\}
+  =
+  \frac{f+g+|f-g|}{2},
+  \qquad
+  \min\{f,g\}
+  =
+  \frac{f+g-|f-g|}{2},
+\]
+and apply \cref{prop:riemann-integrable-algebra}.
+\end{proof}
+
+
+\subsubsection*{Lebesgue's criterion for Riemann integrability}
+
+The preceding criteria describe integrability through partitions.  There is also
+an intrinsic description in terms of the set of discontinuities.
+
+\begin{definition}[Set of measure zero]
+\label{def:measure-zero}
+A set $E\subseteq\mathbb R$ is said to have \emph{Lebesgue measure zero} if,
+for every $\varepsilon>0$, there exists an at most countable family of intervals
+$\{I_k\}$ such that
+\[
+  E\subseteq\bigcup_k I_k
+\]
+and
+\[
+  \sum_k |I_k|<\varepsilon.
+\]
+\end{definition}
+
+Only the notion of a null set is needed here; no general theory of Lebesgue
+measure or Lebesgue integration is being introduced.
+
+\begin{lemma}[Elementary properties of null sets]
+\label{lem:null-set-properties}
+The following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every singleton, and hence every finite set, has measure zero.
+  \item A finite or countable union of sets of measure zero has measure zero.
+  \item Every subset of a set of measure zero has measure zero.
+  \item A nondegenerate closed interval $[a,b]$, $a<b$, does not have measure
+  zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a singleton $\{x\}$ and any $\varepsilon>0$, choose an interval containing
+$x$ whose length is less than $\varepsilon$.
+
+For the second statement, write
+\[
+  E=\bigcup_{n=1}^{\infty}E_n
+\]
+with every $E_n$ of measure zero.  Given $\varepsilon>0$, cover $E_n$ by
+intervals whose total length is less than
+\[
+  \frac{\varepsilon}{2^n}.
+\]
+The union of all these interval families is countable and covers $E$, while its
+total length is less than
+\[
+  \sum_{n=1}^{\infty}\frac{\varepsilon}{2^n}
+  =
+  \varepsilon.
+\]
+The third assertion follows immediately from the definition.
+
+For the last assertion, suppose $[a,b]$ were a set of measure zero.  After
+enlarging the covering intervals slightly if necessary, we may take an open
+interval cover with total length less than $b-a$.  Compactness of $[a,b]$
+provides a finite subcover.
+
+We claim that every finite family of open intervals covering $[a,b]$ has total
+length at least $b-a$.  This follows by induction on the number of intervals.
+For one interval the assertion is immediate.  Suppose it is known for at most
+$n$ intervals and consider a cover by $n+1$ intervals.  Choose an interval
+$(\alpha,\beta)$ containing $a$.  If $\beta>b$, its length already exceeds
+$b-a$.  Otherwise $a<\beta\leq b$, and the remaining intervals cover
+$[\beta,b]$.  By the induction hypothesis their total length is at least
+$b-\beta$.  Consequently the total length is greater than
+\[
+  (\beta-a)+(b-\beta)=b-a,
+\]
+a contradiction.
+\end{proof}
+
+In particular, every countable subset of $\mathbb R$ has measure zero.  Thus
+$\mathbb Q$ is a null set even though every interval contains infinitely many
+rational numbers.
+
+\begin{definition}[Almost everywhere]
+\label{def:almost-everywhere}
+A property is said to hold \emph{almost everywhere} on a set $X\subseteq\mathbb
+R$ if it fails only on a subset of $X$ having measure zero.
+\end{definition}
+
+
+\begin{theorem}[Lebesgue criterion for Riemann integrability]
+\label{thm:lebesgue-riemann-criterion}
+A function $f:[a,b]\to\mathbb R$ is Riemann integrable if and only if
+\[
+  f\text{ is bounded on }[a,b]
+\]
+and
+\[
+  f\text{ is continuous almost everywhere on }[a,b].
+\]
+Equivalently,
+\[
+  f\in R[a,b]
+  \quad\Longleftrightarrow\quad
+  f\text{ is bounded and continuous a.e.}
+\]
+\end{theorem}
+
+The complete proof is postponed to the selected problems below, in accordance
+with the development of the source.  Its mechanism is already visible in the
+oscillation criterion.
+
+At a continuity point, the oscillation of $f$ on sufficiently small intervals is
+small.  Near a discontinuity this need not be true, but boundedness keeps the
+oscillation uniformly bounded.  Hence the total contribution
+\[
+  \sum_i\omega(f;\Delta_i)\Delta x_i
+\]
+can still be small provided the intervals containing the discontinuities have
+sufficiently small total length.  The condition that this can be done is exactly
+the measure-zero condition.
+
+
+\begin{example}[Dirichlet function]
+\label{ex:dirichlet-riemann-integral}
+Define
+\[
+  D(x):=
+  \begin{cases}
+    1,&x\in\mathbb Q,\\
+    0,&x\in\mathbb R\setminus\mathbb Q.
+  \end{cases}
+\]
+On $[0,1]$ the function is not Riemann integrable.
+
+Indeed, every nondegenerate partition interval contains both rational and
+irrational points.  For any partition $P$, tags may therefore be chosen entirely
+rational, giving
+\[
+  \sigma(D;P,\xi)=1,
+\]
+or entirely irrational, giving
+\[
+  \sigma(D;P,\xi)=0.
+\]
+Thus the Riemann sums cannot have a common limit as $\lambda(P)\to0$.
+
+Equivalently, $D$ is discontinuous at every point of $[0,1]$, and the entire
+interval is not a set of measure zero.
+\end{example}
+
+
+\begin{example}[Riemann's function]
+\label{ex:thomae-riemann-integrable}
+Define
+\[
+  R(x):=
+  \begin{cases}
+    \dfrac1q,
+      &x=\dfrac pq\in\mathbb Q\setminus\{0\},
+       \ \gcd(p,q)=1,\ q>0,\\[1.2ex]
+    0,&x\notin\mathbb Q\text{ or }x=0.
+  \end{cases}
+\]
+As established earlier, $R$ is continuous at every irrational point and at
+$x=0$, and discontinuous at every nonzero rational point.  Its set of
+discontinuities is therefore countable and has measure zero.
+
+Consequently
+\[
+  R\in R[a,b]
+\]
+for every closed bounded interval $[a,b]$, although every nondegenerate interval
+contains points of discontinuity.
+\end{example}
+
+
+\begin{example}[Composition of integrable functions]
+\label{ex:composition-riemann-integrable}
+Suppose
+\[
+  f\in R[a,b],
+  \qquad
+  f([a,b])\subseteq[c,d],
+\]
+and
+\[
+  g\in C[c,d].
+\]
+At every point at which $f$ is continuous, the composition $g\circ f$ is also
+continuous.  Hence, by the Lebesgue criterion,
+\[
+  g\circ f\in R[a,b].
+\]
+
+Continuity of the outer function cannot be replaced merely by its
+integrability.  Define
+\[
+  g(y):=
+  \begin{cases}
+    0,&y=0,\\
+    1,&y\neq0.
+  \end{cases}
+\]
+The function $g$ has only one discontinuity and is therefore Riemann integrable
+on every bounded interval.
+
+Now take the Riemann function $R$ from
+\cref{ex:thomae-riemann-integrable} on $[1,2]$.  Since
+\[
+  R(x)>0
+  \quad\Longleftrightarrow\quad
+  x\in\mathbb Q,
+\]
+we have
+\[
+  (g\circ R)(x)
+  =
+  D(x).
+\]
+Thus two Riemann-integrable functions may have a composition that is not
+Riemann integrable.
+\end{example}
+
+
+\begin{remark}[Finite-dimensional vector-valued integration]
+Let
+\[
+  F=(f_1,\ldots,f_m):[a,b]\to\mathbb R^m.
+\]
+The Riemann sum is defined componentwise:
+\[
+  \sigma(F;P,\xi)
+  =
+  \sum_iF(\xi_i)\Delta x_i
+  =
+  \left(
+    \sigma(f_1;P,\xi),\ldots,
+    \sigma(f_m;P,\xi)
+  \right).
+\]
+Hence $F$ is Riemann integrable exactly when each coordinate function is, and
+\[
+  \int_a^bF(t)\,dt
+  =
+  \left(
+    \int_a^bf_1(t)\,dt,\ldots,
+    \int_a^bf_m(t)\,dt
+  \right).
+\]
+The same observation applies to complex-valued functions after identifying
+$\mathbb C$ with $\mathbb R^2$.
+
+Thus, if $r(t)$ is the position vector of a moving point and $v(t)$ its
+velocity, the relation
+\[
+  r(t)-r(0)
+  =
+  \int_0^t v(\tau)\,d\tau
+\]
+is interpreted componentwise.
+\end{remark}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:riemann-integral-selected-problems}
+
+Several exercises from the source have already been incorporated into the main
+text.  In particular, the Darboux theorem and Darboux criterion were promoted to
+the main development, while closure under $\max$ and $\min$ was recorded as a
+corollary.  We retain two problems that substantially extend the theory.
+
+
+\begin{exercise}[Cantor sets and Riemann integrability]
+\label{ex:cantor-null-riemann}
+Let $C\subseteq[0,1]$ be the standard middle-third Cantor set.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Prove that $C$ has measure zero, although it is uncountable.  Then
+  describe a modification of the construction that produces a Cantor-type set
+  that does not have measure zero.
+
+  \item Let $K\subseteq[0,1]$ be a Cantor set and define
+  \[
+    \chi_K(x):=
+    \begin{cases}
+      1,&x\in K,\\
+      0,&x\notin K.
+    \end{cases}
+  \]
+  Show that $\chi_K$ is Riemann integrable if and only if $K$ has measure zero.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textbf{(a)}
+At the $n$th stage of the construction of the middle-third Cantor set, the set
+$C$ is contained in $2^n$ closed intervals, each of length $3^{-n}$.
+Their total length is
+\[
+  2^n3^{-n}
+  =
+  \left(\frac23\right)^n.
+\]
+Given $\varepsilon>0$, choose $n$ so large that
+\[
+  \left(\frac23\right)^n<\varepsilon.
+\]
+These finitely many intervals cover $C$, so $C$ has measure zero.
+
+The fact that $C$ is uncountable therefore shows that countability is sufficient
+but not necessary for a set to have measure zero.
+
+To obtain a Cantor-type set of positive size, begin with $[0,1]$ and remove
+successively:
+\[
+  \frac14
+\]
+from the middle of the original interval,
+\[
+  \frac1{16}
+\]
+from the middle of each of the two remaining intervals,
+\[
+  \frac1{64}
+\]
+from the middle of each of the four intervals at the next stage, and so on.
+The total length removed is
+\[
+  \frac14
+  +
+  2\frac1{16}
+  +
+  4\frac1{64}
+  +\cdots
+  =
+  \sum_{n=1}^{\infty}\frac1{2^{n+1}}
+  =
+  \frac12.
+\]
+Let $K$ denote the remaining closed set.
+
+Suppose that $K$ had measure zero.  For any $\varepsilon<1/2$, cover $K$ by
+intervals whose total length is less than $\varepsilon$.  Together with all the
+open intervals removed in the construction, whose total length is $1/2$, these
+intervals would cover $[0,1]$ with total length less than
+\[
+  \frac12+\varepsilon<1.
+\]
+This contradicts \cref{lem:null-set-properties}, according to which a covering
+of $[0,1]$ must have total length at least $1$.  Hence $K$ is not a set of
+measure zero.  This is the classical Smith--Volterra--Cantor type construction.
+
+\medskip
+\noindent
+\textbf{(b)}
+A Cantor set is closed and has empty interior.  If $x\notin K$, closedness gives
+a neighborhood of $x$ disjoint from $K$, so $\chi_K$ is locally constant and
+hence continuous at $x$.
+
+If $x\in K$, every neighborhood of $x$ contains a point of $K$ and, because
+$K$ has empty interior, also a point outside $K$.  Thus every neighborhood
+contains values $0$ and $1$, so $\chi_K$ is discontinuous at $x$.
+
+Therefore the set of discontinuities of $\chi_K$ is exactly $K$.  Since
+$\chi_K$ is bounded, the Lebesgue criterion gives
+\[
+  \chi_K\in R[0,1]
+  \quad\Longleftrightarrow\quad
+  K\text{ has measure zero}.
+\]
+\end{solution}
+
+
+\begin{exercise}[From oscillation to the Lebesgue criterion]
+\label{ex:prove-lebesgue-riemann-criterion}
+Let $f:[a,b]\to\mathbb R$ be bounded.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Verify directly, without using the Lebesgue criterion, that the Riemann
+  function in \cref{ex:thomae-riemann-integrable} is Riemann integrable.
+
+  \item Prove that $f\in R[a,b]$ if and only if for every $\eta>0$ and
+  $\rho>0$ there exists a partition $P$ such that the sum of the lengths of
+  those partition intervals satisfying
+  \[
+    \omega(f;\Delta_i)>\eta
+  \]
+  is less than $\rho$.
+
+  \item For $x\in[a,b]$, define the oscillation of $f$ at $x$ by
+  \[
+    \omega(f;x)
+    :=
+    \inf_{\delta>0}
+    \omega\bigl(
+      f;(x-\delta,x+\delta)\cap[a,b]
+    \bigr).
+  \]
+  Prove the du Bois-Reymond criterion:
+  \[
+    f\in R[a,b]
+  \]
+  if and only if, for every $\eta>0$ and $\rho>0$, the set
+  \[
+    E_\eta
+    :=
+    \{x\in[a,b]\mid\omega(f;x)>\eta\}
+  \]
+  can be covered by finitely many open intervals whose total length is less
+  than $\rho$.
+
+  \item Deduce the Lebesgue criterion for Riemann integrability.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textbf{(a)}
+Fix a bounded interval $[a,b]$ and let $R$ be the Riemann function.  Given
+$\varepsilon>0$, choose $N$ so large that
+\[
+  \frac{b-a}{N}<\frac{\varepsilon}{2}.
+\]
+There are only finitely many rational numbers
+\[
+  \frac pq\in[a,b]
+\]
+in lowest terms with $q\leq N$.  Cover this finite set by finitely many open
+intervals whose total length is less than $\varepsilon/2$.
+
+Choose a partition containing all endpoints of these intervals.  On every
+partition interval lying outside this finite covering, every nonzero value of
+$R$ has denominator larger than $N$, and therefore
+\[
+  \omega(R;\Delta_i)\leq\frac1N.
+\]
+On the intervals inside the covering we use only
+\[
+  \omega(R;\Delta_i)\leq1.
+\]
+Hence
+\[
+  \sum_i\omega(R;\Delta_i)\Delta x_i
+  <
+  \frac1N(b-a)+\frac{\varepsilon}{2}
+  <
+  \varepsilon.
+\]
+The Darboux criterion proves that $R$ is Riemann integrable.
+
+\medskip
+\noindent
+\textbf{(b)}
+Assume first that $f$ is integrable.  Given $\eta,\rho>0$, use
+\cref{thm:oscillation-riemann-criterion} to choose a partition $P$ such that
+\[
+  \sum_i\omega(f;\Delta_i)\Delta x_i
+  <
+  \eta\rho.
+\]
+Let $\mathcal J$ be the set of indices for which
+\[
+  \omega(f;\Delta_i)>\eta.
+\]
+Then
+\[
+  \eta\sum_{i\in\mathcal J}\Delta x_i
+  <
+  \sum_{i\in\mathcal J}
+  \omega(f;\Delta_i)\Delta x_i
+  <
+  \eta\rho,
+\]
+so
+\[
+  \sum_{i\in\mathcal J}\Delta x_i<\rho.
+\]
+
+Conversely, suppose the stated condition holds.  Put
+\[
+  \Omega:=\omega(f;[a,b]).
+\]
+If $\Omega=0$, the function is constant.  Otherwise, given
+$\varepsilon>0$, choose
+\[
+  \eta:=\frac{\varepsilon}{2(b-a)},
+  \qquad
+  \rho:=\frac{\varepsilon}{2\Omega}.
+\]
+Take a partition for which the intervals having oscillation larger than $\eta$
+have total length less than $\rho$.  Splitting the oscillation sum into good and
+bad intervals gives
+\begin{align*}
+  \sum_i\omega(f;\Delta_i)\Delta x_i
+  &=
+  \sum_{\mathrm{good}}
+  \omega(f;\Delta_i)\Delta x_i
+  +
+  \sum_{\mathrm{bad}}
+  \omega(f;\Delta_i)\Delta x_i\\
+  &\leq
+  \eta(b-a)+\Omega\rho\\
+  &=
+  \varepsilon.
+\end{align*}
+The Darboux criterion therefore yields $f\in R[a,b]$.
+
+\medskip
+\noindent
+\textbf{(c)}
+First suppose $f\in R[a,b]$.  By part~(b), for given $\eta,\rho>0$ choose a
+partition such that the intervals satisfying
+\[
+  \omega(f;\Delta_i)>\eta
+\]
+have total length less than $\rho/2$.
+
+If $x$ lies in the interior of an interval $\Delta_i$ with
+\[
+  \omega(f;\Delta_i)\leq\eta,
+\]
+then
+\[
+  \omega(f;x)\leq\eta.
+\]
+Hence $E_\eta$ is contained in the union of the bad partition intervals together
+with finitely many partition points.  Enlarge the bad intervals slightly and
+cover the remaining finitely many partition points by intervals of arbitrarily
+small total length.  The resulting finite open cover of $E_\eta$ may be chosen
+to have total length less than $\rho$.
+
+Conversely, suppose the finite-cover condition holds.  Fix $\eta,\rho>0$.
+Apply the hypothesis with $\eta/2$ to obtain a finite union $G$ of open intervals
+such that
+\[
+  E_{\eta/2}\subseteq G,
+  \qquad
+  |G|<\frac{\rho}{2}.
+\]
+For every
+\[
+  x\in K:=[a,b]\setminus G
+\]
+we have
+\[
+  \omega(f;x)\leq\frac{\eta}{2}.
+\]
+Therefore there exists an open neighborhood $U_x$ of $x$ such that
+\[
+  \omega(f;U_x\cap[a,b])<\eta.
+\]
+The compact set $K$ is covered by finitely many such neighborhoods.
+
+Choose a partition containing the endpoints of the finitely many intervals
+forming $G$, and refine the complementary compact intervals sufficiently so
+that every resulting partition interval outside $G$ lies inside one of the
+neighborhoods $U_x$.  On each such interval,
+\[
+  \omega(f;\Delta_i)<\eta.
+\]
+Thus every interval with oscillation larger than $\eta$ lies inside $G$, and
+their total length is less than $\rho$.  Part~(b) now gives
+\[
+  f\in R[a,b].
+\]
+
+\medskip
+\noindent
+\textbf{(d)}
+We first record the elementary fact
+\begin{equation}
+  f\text{ is continuous at }x
+  \quad\Longleftrightarrow\quad
+  \omega(f;x)=0.
+  \label{eq:continuity-zero-oscillation}
+\end{equation}
+
+Suppose $f\in R[a,b]$.  For $n\in\mathbb N$, define
+\[
+  F_n
+  :=
+  \left\{
+    x\in[a,b]
+    \,\middle|\,
+    \omega(f;x)\geq\frac1n
+  \right\}.
+\]
+Each $F_n$ has measure zero.  Indeed,
+\[
+  F_n
+  \subseteq
+  \left\{
+    x:
+    \omega(f;x)>\frac1{2n}
+  \right\},
+\]
+and the du Bois-Reymond criterion allows the latter set to be covered by
+finitely many intervals of arbitrarily small total length.
+
+By~\eqref{eq:continuity-zero-oscillation}, the set $D$ of discontinuities of $f$ is
+\[
+  D
+  =
+  \bigcup_{n=1}^{\infty}F_n.
+\]
+A countable union of null sets is null, so $f$ is continuous almost everywhere.
+Boundedness was already proved in
+\cref{prop:riemann-integrable-bounded}.
+
+Conversely, suppose $f$ is bounded and its discontinuity set $D$ has measure
+zero.  Fix $\eta,\rho>0$.  The set
+\[
+  E_\eta
+  =
+  \{x:\omega(f;x)>\eta\}
+\]
+is contained in $D$.
+
+It is convenient to consider the larger set
+\[
+  F_\eta
+  :=
+  \{x:\omega(f;x)\geq\eta\}.
+\]
+This set is closed.  Indeed, if $x_n\in F_\eta$ and $x_n\to x$, then every
+neighborhood of $x$ contains $x_n$ for all sufficiently large $n$, and hence
+has oscillation at least $\eta$.  Therefore
+\[
+  \omega(f;x)\geq\eta.
+\]
+Thus $F_\eta$ is compact.
+
+Since
+\[
+  F_\eta\subseteq D
+\]
+and $D$ has measure zero, $F_\eta$ can be covered by a countable family of open
+intervals whose total length is less than $\rho$.  Compactness gives a finite
+subcover, still with total length less than $\rho$.  In particular this finite
+family covers $E_\eta$.
+
+The du Bois-Reymond criterion from part~(c) now implies
+\[
+  f\in R[a,b].
+\]
+This proves the Lebesgue criterion.
+\end{solution}
+
+\section{Linearity, Additivity and Monotonicity of the Integral}
+\label{sec:linearity-additivity-monotonicity-integral}
+
+
+\subsection{The Integral as a Linear Function on the Space $R[a,b]$}
+\label{subsec:integral-linear-functional}
+
+The first structural property of the integral follows directly from the
+corresponding algebraic property of Riemann sums.
+
+\begin{theorem}[Linearity of the integral]
+\label{thm:linearity-integral}
+Let
+\[
+  f,g\in R[a,b],
+  \qquad
+  \alpha,\beta\in\mathbb R.
+\]
+Then
+\[
+  \alpha f+\beta g\in R[a,b],
+\]
+and
+\[
+  \int_a^b
+  \bigl(\alpha f+\beta g\bigr)(x)\,dx
+  =
+  \alpha\int_a^b f(x)\,dx
+  +
+  \beta\int_a^b g(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+For every tagged partition $(P,\xi)$ of $[a,b]$,
+\begin{align*}
+  \sigma(\alpha f+\beta g;P,\xi)
+  &=
+  \sum_{i=1}^{n}
+  \bigl(
+    \alpha f(\xi_i)+\beta g(\xi_i)
+  \bigr)\Delta x_i
+  \\
+  &=
+  \alpha
+  \sum_{i=1}^{n}
+  f(\xi_i)\Delta x_i
+  +
+  \beta
+  \sum_{i=1}^{n}
+  g(\xi_i)\Delta x_i
+  \\
+  &=
+  \alpha\,\sigma(f;P,\xi)
+  +
+  \beta\,\sigma(g;P,\xi).
+\end{align*}
+As $\lambda(P)\to0$, the two Riemann sums on the right converge to the
+corresponding integrals.  Hence the Riemann sum on the left also has a limit,
+and
+\[
+  \int_a^b(\alpha f+\beta g)(x)\,dx
+  =
+  \alpha\int_a^b f(x)\,dx
+  +
+  \beta\int_a^b g(x)\,dx.
+\]
+\end{proof}
+
+Since $R[a,b]$ is a real vector space, the mapping
+\[
+  I:R[a,b]\to\mathbb R,
+  \qquad
+  I(f):=\int_a^b f(x)\,dx,
+\]
+is therefore linear.
+
+\begin{observation}[The integral as a functional]
+A function whose arguments are themselves functions is usually called a
+\emph{functional}.  Thus integration defines a linear functional
+\[
+  I(f)=\int_a^b f(x)\,dx
+\]
+on the vector space $R[a,b]$.
+
+This viewpoint separates two kinds of structure that will repeatedly occur:
+the integral is linear with respect to the \emph{integrand}, while it is
+additive with respect to the \emph{interval of integration}.
+\end{observation}
+
+
+\subsection{The Integral as an Additive Function of the Interval of Integration}
+\label{subsec:integral-additive-interval}
+
+The value
+\[
+  I(f;[a,b])
+  :=
+  \int_a^b f(x)\,dx
+\]
+depends not only on the function $f$, but also on the interval over which it is
+integrated.  We now study this second dependence.
+
+\begin{lemma}[Additivity over adjacent intervals]
+\label{lem:integral-adjacent-additivity}
+Let
+\[
+  a<b<c
+\]
+and suppose
+\[
+  f\in R[a,c].
+\]
+Then
+\[
+  f|_{[a,b]}\in R[a,b],
+  \qquad
+  f|_{[b,c]}\in R[b,c],
+\]
+and
+\[
+  \int_a^c f(x)\,dx
+  =
+  \int_a^b f(x)\,dx
+  +
+  \int_b^c f(x)\,dx.
+\]
+\end{lemma}
+
+\begin{proof}
+The integrability of the two restrictions follows from
+\cref{prop:riemann-integrable-algebra}.
+
+In computing the integral over $[a,c]$, restrict attention to partitions
+containing the point $b$.  Such a tagged partition $(P,\xi)$ splits into tagged
+partitions
+\[
+  (P',\xi')
+  \quad\text{of }[a,b],
+  \qquad
+  (P'',\xi'')
+  \quad\text{of }[b,c],
+\]
+and the corresponding Riemann sums satisfy
+\[
+  \sigma(f;P,\xi)
+  =
+  \sigma(f;P',\xi')
+  +
+  \sigma(f;P'',\xi'').
+\]
+Moreover,
+\[
+  \lambda(P')\leq\lambda(P),
+  \qquad
+  \lambda(P'')\leq\lambda(P).
+\]
+Consequently, as $\lambda(P)\to0$, the three Riemann sums converge to their
+respective integrals, yielding
+\[
+  \int_a^c f(x)\,dx
+  =
+  \int_a^b f(x)\,dx
+  +
+  \int_b^c f(x)\,dx.
+\]
+\end{proof}
+
+
+Until now the integral has been defined with $a<b$.  The form of the Riemann
+sum suggests the natural extension to oriented intervals.
+
+\begin{definition}[Orientation of the integral]
+\label{def:oriented-integral}
+If $a>b$, define
+\[
+  \int_a^b f(x)\,dx
+  :=
+  -\int_b^a f(x)\,dx.
+\]
+For equal endpoints, define
+\[
+  \int_a^a f(x)\,dx:=0.
+\]
+\end{definition}
+
+Thus reversing the orientation of an interval reverses the sign of its
+integral.
+
+\begin{theorem}[Additivity for oriented intervals]
+\label{thm:oriented-integral-additivity}
+Let $a,b,c\in\mathbb R$, and suppose that $f$ is integrable on
+\[
+  [\min\{a,b,c\},\max\{a,b,c\}].
+\]
+Then
+\[
+  \int_a^b f(x)\,dx
+  +
+  \int_b^c f(x)\,dx
+  +
+  \int_c^a f(x)\,dx
+  =
+  0.
+\]
+Equivalently,
+\[
+  \int_a^c f(x)\,dx
+  =
+  \int_a^b f(x)\,dx
+  +
+  \int_b^c f(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+The formula is symmetric in the three points, so we may suppose without loss
+of generality that
+\[
+  a=\min\{a,b,c\}.
+\]
+
+If
+\[
+  a<b<c,
+\]
+then \cref{lem:integral-adjacent-additivity} gives
+\[
+  \int_a^b f(x)\,dx
+  +
+  \int_b^c f(x)\,dx
+  -
+  \int_a^c f(x)\,dx
+  =
+  0.
+\]
+Since
+\[
+  -\int_a^c f(x)\,dx
+  =
+  \int_c^a f(x)\,dx,
+\]
+the required identity follows.
+
+If instead
+\[
+  a<c<b,
+\]
+then
+\[
+  \int_a^c f(x)\,dx
+  +
+  \int_c^b f(x)\,dx
+  -
+  \int_a^b f(x)\,dx
+  =
+  0.
+\]
+Using
+\[
+  \int_b^c f=-\int_c^b f,
+  \qquad
+  \int_b^a f=-\int_a^b f,
+\]
+we obtain the same oriented identity.
+
+Finally, if two of $a,b,c$ coincide, the result follows immediately from
+\[
+  \int_a^a f=0
+\]
+and reversal of orientation.
+\end{proof}
+
+
+\begin{definition}[Additive oriented interval function]
+\label{def:additive-oriented-interval-function}
+Let $[A,B]$ be a fixed interval.  Suppose that a number
+\[
+  I(\alpha,\beta)
+\]
+is assigned to every ordered pair
+\[
+  \alpha,\beta\in[A,B]
+\]
+and that
+\[
+  I(\alpha,\gamma)
+  =
+  I(\alpha,\beta)+I(\beta,\gamma)
+\]
+for all $\alpha,\beta,\gamma\in[A,B]$.
+
+Then $I$ is called an \emph{additive oriented interval function}.
+\end{definition}
+
+If $f\in R[A,B]$ and
+\[
+  I(\alpha,\beta)
+  :=
+  \int_\alpha^\beta f(x)\,dx,
+\]
+then \cref{thm:oriented-integral-additivity} gives
+\[
+  I(\alpha,\gamma)
+  =
+  I(\alpha,\beta)+I(\beta,\gamma).
+\]
+Thus integration produces an additive function of the oriented interval.
+
+\begin{observation}[Two independent structures]
+The two principal algebraic properties obtained so far may be written as
+\[
+  I(\alpha f+\beta g;[a,b])
+  =
+  \alpha I(f;[a,b])
+  +
+  \beta I(g;[a,b]),
+\]
+and
+\[
+  I(f;[a,c])
+  =
+  I(f;[a,b])
+  +
+  I(f;[b,c]).
+\]
+The first is linearity in the integrand; the second is additivity in the
+interval.  The applications of integration in
+\cref{sec:linearity-additivity-monotonicity-integral} and later sections rely
+on both structures.
+\end{observation}
+
+
+\subsection{Estimation of the Integral, Monotonicity, and Mean-Value Theorems}
+\label{subsec:integral-estimates-monotonicity-mean-value}
+
+
+\subsubsection*{A general estimate}
+
+We begin with an estimate that remains meaningful even for complex- or
+vector-valued functions once the absolute value is replaced by the appropriate
+norm.
+
+\begin{theorem}[Basic estimate for the integral]
+\label{thm:basic-integral-estimate}
+Let
+\[
+  a\leq b,
+  \qquad
+  f\in R[a,b].
+\]
+Then
+\[
+  \left|
+    \int_a^b f(x)\,dx
+  \right|
+  \leq
+  \int_a^b |f(x)|\,dx.
+\]
+If
+\[
+  |f(x)|\leq C
+  \qquad
+  (x\in[a,b]),
+\]
+then
+\[
+  \int_a^b|f(x)|\,dx
+  \leq
+  C(b-a).
+\]
+Consequently,
+\[
+  \left|
+    \int_a^b f(x)\,dx
+  \right|
+  \leq
+  C(b-a).
+\]
+\end{theorem}
+
+\begin{proof}
+The case $a=b$ is immediate, so suppose $a<b$.  We already know from
+\cref{prop:riemann-integrable-algebra} that
+\[
+  |f|\in R[a,b].
+\]
+
+For every tagged partition $(P,\xi)$,
+\begin{align*}
+  \left|
+    \sum_{i=1}^{n}f(\xi_i)\Delta x_i
+  \right|
+  &\leq
+  \sum_{i=1}^{n}|f(\xi_i)|\Delta x_i
+  \\
+  &\leq
+  C\sum_{i=1}^{n}\Delta x_i
+  \\
+  &=
+  C(b-a).
+\end{align*}
+Passing to the limit as $\lambda(P)\to0$ gives
+\[
+  \left|
+    \int_a^b f(x)\,dx
+  \right|
+  \leq
+  \int_a^b|f(x)|\,dx
+  \leq
+  C(b-a).
+\]
+\end{proof}
+
+
+\subsubsection*{Monotonicity and the first mean-value theorem}
+
+The following results depend essentially on the order structure of
+$\mathbb R$.
+
+\begin{theorem}[Monotonicity of the integral]
+\label{thm:integral-monotonicity}
+Let
+\[
+  a\leq b,
+  \qquad
+  f_1,f_2\in R[a,b],
+\]
+and suppose
+\[
+  f_1(x)\leq f_2(x)
+  \qquad
+  (x\in[a,b]).
+\]
+Then
+\[
+  \int_a^b f_1(x)\,dx
+  \leq
+  \int_a^b f_2(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+For $a=b$ the assertion is trivial.  If $a<b$, then for every tagged
+partition,
+\[
+  \sum_{i=1}^{n}f_1(\xi_i)\Delta x_i
+  \leq
+  \sum_{i=1}^{n}f_2(\xi_i)\Delta x_i,
+\]
+because every $\Delta x_i$ is positive.  Passing to the limit gives the desired
+inequality.
+\end{proof}
+
+
+\begin{corollary}[Bounds by the extremal values]
+\label{cor:integral-bounds-extrema}
+Let
+\[
+  a\leq b,
+  \qquad
+  f\in R[a,b],
+\]
+and suppose
+\[
+  m\leq f(x)\leq M
+  \qquad
+  (x\in[a,b]).
+\]
+Then
+\[
+  m(b-a)
+  \leq
+  \int_a^b f(x)\,dx
+  \leq
+  M(b-a).
+\]
+In particular,
+\[
+  f(x)\geq0
+  \quad\Longrightarrow\quad
+  \int_a^b f(x)\,dx\geq0.
+\]
+\end{corollary}
+
+\begin{proof}
+Integrate the inequalities
+\[
+  m\leq f(x)\leq M
+\]
+and apply \cref{thm:integral-monotonicity,thm:linearity-integral}.
+\end{proof}
+
+
+\begin{corollary}[Mean value of an integrable function]
+\label{cor:integral-average-value}
+Let
+\[
+  f\in R[a,b],
+  \qquad
+  m:=\inf_{x\in[a,b]}f(x),
+  \qquad
+  M:=\sup_{x\in[a,b]}f(x).
+\]
+Then there exists
+\[
+  \mu\in[m,M]
+\]
+such that
+\[
+  \int_a^b f(x)\,dx
+  =
+  \mu(b-a).
+\]
+\end{corollary}
+
+\begin{proof}
+If $a=b$, the identity is immediate.  For $a\neq b$, define
+\[
+  \mu
+  :=
+  \frac{1}{b-a}
+  \int_a^b f(x)\,dx.
+\]
+If $a<b$, \cref{cor:integral-bounds-extrema} gives
+\[
+  m\leq\mu\leq M.
+\]
+When $b<a$, both sides of the required identity change sign when the limits are
+interchanged, so the same conclusion follows.
+\end{proof}
+
+
+\begin{corollary}[Mean-value formula for continuous functions]
+\label{cor:continuous-integral-mean-value}
+If
+\[
+  f\in C[a,b],
+\]
+then there exists $\xi\in[a,b]$ such that
+\[
+  \int_a^b f(x)\,dx
+  =
+  f(\xi)(b-a).
+\]
+\end{corollary}
+
+\begin{proof}
+For a continuous function on a compact interval,
+\[
+  m=\min_{x\in[a,b]}f(x),
+  \qquad
+  M=\max_{x\in[a,b]}f(x).
+\]
+By \cref{cor:integral-average-value},
+\[
+  \int_a^b f(x)\,dx
+  =
+  \mu(b-a)
+\]
+for some $\mu\in[m,M]$.  The intermediate-value theorem gives a point
+$\xi\in[a,b]$ such that
+\[
+  f(\xi)=\mu.
+\]
+\end{proof}
+
+
+The preceding statement is often called the first mean-value theorem for
+integrals.  We reserve that name for the following weighted form.
+
+\begin{theorem}[First mean-value theorem for the integral]
+\label{thm:first-integral-mean-value}
+Let
+\[
+  f,g\in R[a,b],
+\]
+and set
+\[
+  m:=\inf_{x\in[a,b]}f(x),
+  \qquad
+  M:=\sup_{x\in[a,b]}f(x).
+\]
+If $g$ does not change sign on $[a,b]$, then
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  \mu
+  \int_a^b g(x)\,dx
+\]
+for some
+\[
+  \mu\in[m,M].
+\]
+
+If, in addition,
+\[
+  f\in C[a,b],
+\]
+then there exists $\xi\in[a,b]$ such that
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  f(\xi)
+  \int_a^b g(x)\,dx.
+\]
+\end{theorem}
+
+\begin{proof}
+Changing the order of integration reverses both sides simultaneously, so we
+may assume $a<b$.  Replacing $g$ by $-g$ if necessary also changes both sides
+simultaneously.  Hence it is enough to consider
+\[
+  g(x)\geq0.
+\]
+
+Since
+\[
+  m\leq f(x)\leq M,
+\]
+we obtain
+\[
+  mg(x)
+  \leq
+  f(x)g(x)
+  \leq
+  Mg(x).
+\]
+All three functions are integrable.  Therefore
+\[
+  m\int_a^b g(x)\,dx
+  \leq
+  \int_a^b f(x)g(x)\,dx
+  \leq
+  M\int_a^b g(x)\,dx.
+\]
+
+If
+\[
+  \int_a^b g(x)\,dx=0,
+\]
+the middle integral must also vanish, and the required equality holds for any
+$\mu\in[m,M]$.
+
+If
+\[
+  \int_a^b g(x)\,dx>0,
+\]
+define
+\[
+  \mu
+  :=
+  \frac{
+    \displaystyle\int_a^b f(x)g(x)\,dx
+  }{
+    \displaystyle\int_a^b g(x)\,dx
+  }.
+\]
+The preceding inequalities give
+\[
+  m\leq\mu\leq M.
+\]
+
+Finally, if $f$ is continuous, its range on $[a,b]$ is the entire interval
+$[m,M]$.  Hence there exists $\xi\in[a,b]$ such that
+\[
+  f(\xi)=\mu,
+\]
+which yields
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  f(\xi)\int_a^b g(x)\,dx.
+\]
+\end{proof}
+
+
+The unweighted formula
+\[
+  \int_a^b f(x)\,dx
+  =
+  \mu(b-a)
+\]
+is recovered by taking
+\[
+  g(x)\equiv1.
+\]
+
+
+\begin{corollary}[Strict positivity from a positive continuity point]
+\label{cor:strict-positive-integral}
+Let
+\[
+  a<b,
+  \qquad
+  f\in R[a,b],
+  \qquad
+  f(x)\geq0.
+\]
+If $f$ is continuous at some $x_0\in[a,b]$ and
+\[
+  f(x_0)>0,
+\]
+then
+\[
+  \int_a^b f(x)\,dx>0.
+\]
+\end{corollary}
+
+\begin{proof}
+By continuity at $x_0$, there exists a nondegenerate interval
+\[
+  J\subseteq[a,b]
+\]
+containing $x_0$ as an interior or endpoint point such that
+\[
+  f(x)>\frac12f(x_0)
+  \qquad
+  (x\in J).
+\]
+Hence
+\[
+  \int_a^b f(x)\,dx
+  \geq
+  \int_J f(x)\,dx
+  \geq
+  \frac12f(x_0)|J|
+  >0.
+\]
+\end{proof}
+
+
+\begin{corollary}[A nonnegative function with zero integral]
+\label{cor:nonnegative-zero-integral-ae}
+Let
+\[
+  f\in R[a,b],
+  \qquad
+  f(x)\geq0.
+\]
+If
+\[
+  \int_a^b f(x)\,dx=0,
+\]
+then
+\[
+  f(x)=0
+\]
+almost everywhere on $[a,b]$.
+\end{corollary}
+
+\begin{proof}
+By the Lebesgue criterion,
+\cref{thm:lebesgue-riemann-criterion}, the function $f$ is continuous almost
+everywhere.
+
+If $x_0$ is a point of continuity and $f(x_0)>0$, then
+\cref{cor:strict-positive-integral} would give
+\[
+  \int_a^b f(x)\,dx>0,
+\]
+contrary to the hypothesis.  Thus
+\[
+  f(x)=0
+\]
+at every point of continuity of $f$.  The exceptional set is contained in the
+set of discontinuities, which has measure zero.
+\end{proof}
+
+
+The preceding mean-value theorem can also be sharpened so that the mean-value
+point is genuinely interior.
+
+\begin{corollary}[Interior mean-value point]
+\label{cor:interior-integral-mean-value}
+Let $a<b$ and
+\[
+  f\in R[a,b].
+\]
+Set
+\[
+  m:=\inf_{x\in(a,b)}f(x),
+  \qquad
+  M:=\sup_{x\in(a,b)}f(x).
+\]
+Then
+\[
+  \int_a^b f(x)\,dx
+  =
+  \mu(b-a)
+\]
+for some $\mu\in[m,M]$.
+
+If, in addition,
+\[
+  f\in C[a,b],
+\]
+then there exists
+\[
+  \xi\in(a,b)
+\]
+such that
+\[
+  \int_a^b f(x)\,dx
+  =
+  f(\xi)(b-a).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose the tags of every Riemann sum strictly inside the partition intervals.
+Then
+\[
+  m\leq f(\xi_i)\leq M,
+\]
+and hence
+\[
+  m(b-a)
+  \leq
+  \sum_{i=1}^{n}f(\xi_i)\Delta x_i
+  \leq
+  M(b-a).
+\]
+Passing to the limit yields
+\[
+  m(b-a)
+  \leq
+  \int_a^b f(x)\,dx
+  \leq
+  M(b-a).
+\]
+Thus the first assertion follows.
+
+Now suppose $f$ is continuous and let
+\[
+  \mu
+  :=
+  \frac1{b-a}\int_a^b f(x)\,dx.
+\]
+If
+\[
+  m<\mu<M,
+\]
+the definition of infimum and supremum provides points
+$x_1,x_2\in(a,b)$ for which
+\[
+  f(x_1)<\mu<f(x_2),
+\]
+and the intermediate-value theorem yields
+\[
+  f(\xi)=\mu
+\]
+for some $\xi$ between $x_1$ and $x_2$.
+
+If $\mu=m$, then $f(x)\geq m$ on $(a,b)$.  Were
+\[
+  f(x)>m
+\]
+at every interior point, the nonnegative continuous function $f-m$ would be
+positive at some continuity point and
+\cref{cor:strict-positive-integral} would imply
+\[
+  \int_a^b(f(x)-m)\,dx>0,
+\]
+contradicting
+\[
+  \int_a^b f(x)\,dx=m(b-a).
+\]
+Hence $f(\xi)=m$ for some $\xi\in(a,b)$.  The case $\mu=M$ is analogous.
+\end{proof}
+
+
+\subsubsection*{The second mean-value theorem}
+
+The second mean-value theorem has a different character.  Instead of extracting
+the factor $f$ from the integral, it uses monotonicity of one factor to retain
+the other under an integral over a suitable subinterval.
+
+Its proof is based on a discrete transformation that will later reappear in the
+study of convergence.
+
+\begin{lemma}[Abel transformation]
+\label{lem:abel-transformation}
+Let
+\[
+  A_k:=\sum_{i=1}^{k}a_i,
+  \qquad
+  A_0:=0.
+\]
+Then
+\[
+  \sum_{i=1}^{n}a_i b_i
+  =
+  A_n b_n
+  +
+  \sum_{i=1}^{n-1}
+  A_i(b_i-b_{i+1}).
+\]
+\end{lemma}
+
+\begin{proof}
+Since
+\[
+  a_i=A_i-A_{i-1},
+\]
+we have
+\begin{align*}
+  \sum_{i=1}^{n}a_i b_i
+  &=
+  \sum_{i=1}^{n}(A_i-A_{i-1})b_i
+  \\
+  &=
+  \sum_{i=1}^{n}A_i b_i
+  -
+  \sum_{i=1}^{n}A_{i-1}b_i
+  \\
+  &=
+  \sum_{i=1}^{n}A_i b_i
+  -
+  \sum_{i=0}^{n-1}A_i b_{i+1}
+  \\
+  &=
+  A_n b_n-A_0b_1
+  +
+  \sum_{i=1}^{n-1}A_i(b_i-b_{i+1}).
+\end{align*}
+Since $A_0=0$, the stated formula follows.
+\end{proof}
+
+
+\begin{lemma}[Abel estimate]
+\label{lem:abel-estimate}
+Suppose
+\[
+  m\leq A_k\leq M,
+  \qquad
+  k=1,\ldots,n,
+\]
+and
+\[
+  b_1\geq b_2\geq\cdots\geq b_n\geq0.
+\]
+Then
+\[
+  mb_1
+  \leq
+  \sum_{i=1}^{n}a_i b_i
+  \leq
+  Mb_1.
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:abel-transformation},
+\[
+  \sum_{i=1}^{n}a_i b_i
+  =
+  A_n b_n
+  +
+  \sum_{i=1}^{n-1}
+  A_i(b_i-b_{i+1}).
+\]
+Since
+\[
+  b_n\geq0,
+  \qquad
+  b_i-b_{i+1}\geq0,
+\]
+we obtain
+\begin{align*}
+  \sum_{i=1}^{n}a_i b_i
+  &\leq
+  Mb_n
+  +
+  M\sum_{i=1}^{n-1}(b_i-b_{i+1})
+  \\
+  &=
+  Mb_n+M(b_1-b_n)
+  \\
+  &=
+  Mb_1.
+\end{align*}
+Replacing $M$ by the lower bound $m$ gives
+\[
+  \sum_{i=1}^{n}a_i b_i
+  \geq
+  mb_n
+  +
+  m\sum_{i=1}^{n-1}(b_i-b_{i+1})
+  =
+  mb_1.
+\]
+\end{proof}
+
+
+The next lemma gives the regularity needed to pass from the discrete Abel
+estimate to an integral statement.
+
+\begin{lemma}[Continuity of an integral with variable upper limit]
+\label{lem:variable-upper-limit-continuous}
+Let
+\[
+  f\in R[a,b].
+\]
+Then
+\[
+  F(x):=\int_a^x f(t)\,dt,
+  \qquad
+  x\in[a,b],
+\]
+is well defined and belongs to $C[a,b]$.
+
+More precisely, if
+\[
+  |f(t)|\leq C
+  \qquad
+  (t\in[a,b]),
+\]
+then
+\[
+  |F(x+h)-F(x)|
+  \leq
+  C|h|
+\]
+whenever
+\[
+  x,x+h\in[a,b].
+\]
+\end{lemma}
+
+\begin{proof}
+The restriction of $f$ to every closed subinterval is integrable by
+\cref{prop:riemann-integrable-algebra}, so $F$ is well defined.
+
+Since an integrable function is bounded, choose $C$ such that
+\[
+  |f(t)|\leq C
+  \qquad
+  (t\in[a,b]).
+\]
+By additivity,
+\[
+  F(x+h)-F(x)
+  =
+  \int_x^{x+h}f(t)\,dt.
+\]
+Hence \cref{thm:basic-integral-estimate} gives
+\[
+  |F(x+h)-F(x)|
+  =
+  \left|
+    \int_x^{x+h}f(t)\,dt
+  \right|
+  \leq
+  C|h|.
+\]
+Therefore
+\[
+  F(x+h)\to F(x)
+  \qquad
+  (h\to0),
+\]
+and $F$ is continuous on $[a,b]$.
+\end{proof}
+
+\begin{remark}
+The estimate
+\[
+  |F(x)-F(y)|
+  \leq
+  C|x-y|
+\]
+is stronger than continuity: it shows that $F$ is Lipschitz continuous.  At
+this stage only continuity is needed; differentiability of $F$ will be studied
+in the next section.
+\end{remark}
+
+
+We now establish the special form from which the second mean-value theorem
+follows.
+
+\begin{lemma}[Bonnet's lemma]
+\label{lem:bonnet}
+Let
+\[
+  f,g\in R[a,b],
+\]
+and suppose that $g$ is nonnegative and nonincreasing on $[a,b]$.  Then there
+exists
+\[
+  \xi\in[a,b]
+\]
+such that
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  g(a)\int_a^\xi f(x)\,dx.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  P=\{a=x_0<x_1<\cdots<x_n=b\}
+\]
+be a partition of $[a,b]$.  By additivity of the integral,
+\begin{align*}
+  \int_a^b f(x)g(x)\,dx
+  &=
+  \sum_{i=1}^{n}
+  \int_{x_{i-1}}^{x_i}f(x)g(x)\,dx
+  \\
+  &=
+  \sum_{i=1}^{n}
+  g(x_{i-1})
+  \int_{x_{i-1}}^{x_i}f(x)\,dx
+  \\
+  &\quad+
+  \sum_{i=1}^{n}
+  \int_{x_{i-1}}^{x_i}
+  \bigl(g(x)-g(x_{i-1})\bigr)f(x)\,dx.
+\end{align*}
+
+Since $f$ is integrable, it is bounded.  Let
+\[
+  |f(x)|\leq C.
+\]
+The absolute value of the second sum is bounded by
+\begin{align*}
+  &C
+  \sum_{i=1}^{n}
+  \int_{x_{i-1}}^{x_i}
+  |g(x)-g(x_{i-1})|\,dx
+  \\
+  &\qquad\leq
+  C
+  \sum_{i=1}^{n}
+  \omega(g;\Delta_i)\Delta x_i.
+\end{align*}
+Since $g\in R[a,b]$, the oscillation criterion gives
+\[
+  \sum_{i=1}^{n}
+  \omega(g;\Delta_i)\Delta x_i
+  \longrightarrow0
+  \qquad
+  \text{as }\lambda(P)\to0.
+\]
+Consequently,
+\begin{equation}
+  \int_a^b f(x)g(x)\,dx
+  =
+  \lim_{\lambda(P)\to0}
+  \sum_{i=1}^{n}
+  g(x_{i-1})
+  \int_{x_{i-1}}^{x_i}f(x)\,dx.
+  \label{eq:weighted-integral-partition-limit}
+\end{equation}
+
+Set
+\[
+  F(x):=\int_a^x f(t)\,dt.
+\]
+By \cref{lem:variable-upper-limit-continuous},
+\[
+  F\in C[a,b].
+\]
+Hence the numbers
+\[
+  m:=\min_{x\in[a,b]}F(x),
+  \qquad
+  M:=\max_{x\in[a,b]}F(x)
+\]
+exist.
+
+Since
+\[
+  \int_{x_{i-1}}^{x_i}f(x)\,dx
+  =
+  F(x_i)-F(x_{i-1}),
+\]
+the sum in~\eqref{eq:weighted-integral-partition-limit} becomes
+\[
+  \sum_{i=1}^{n}
+  \bigl(F(x_i)-F(x_{i-1})\bigr)g(x_{i-1}).
+\]
+Set
+\[
+  a_i:=F(x_i)-F(x_{i-1}),
+  \qquad
+  b_i:=g(x_{i-1}).
+\]
+Then
+\[
+  A_k
+  :=
+  \sum_{i=1}^{k}a_i
+  =
+  F(x_k)-F(a)
+  =
+  F(x_k),
+\]
+because
+\[
+  F(a)=0.
+\]
+Therefore
+\[
+  m\leq A_k\leq M.
+\]
+Moreover,
+\[
+  b_1\geq b_2\geq\cdots\geq b_n\geq0
+\]
+because $g$ is nonnegative and nonincreasing.
+
+By \cref{lem:abel-estimate},
+\[
+  mg(a)
+  \leq
+  \sum_{i=1}^{n}
+  \bigl(F(x_i)-F(x_{i-1})\bigr)g(x_{i-1})
+  \leq
+  Mg(a).
+\]
+Passing to the limit in~\eqref{eq:weighted-integral-partition-limit}, we obtain
+\[
+  mg(a)
+  \leq
+  \int_a^b f(x)g(x)\,dx
+  \leq
+  Mg(a).
+\]
+
+If
+\[
+  g(a)=0,
+\]
+then $g\equiv0$ on $[a,b]$, and the required equality is immediate.
+
+Suppose now that $g(a)>0$.  Define
+\[
+  \mu
+  :=
+  \frac1{g(a)}
+  \int_a^b f(x)g(x)\,dx.
+\]
+Then
+\[
+  m\leq\mu\leq M.
+\]
+Since $F$ is continuous, the intermediate-value theorem gives
+\[
+  \xi\in[a,b]
+\]
+such that
+\[
+  F(\xi)=\mu.
+\]
+Therefore
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  g(a)F(\xi)
+  =
+  g(a)\int_a^\xi f(x)\,dx.
+\]
+\end{proof}
+
+
+\begin{theorem}[Second mean-value theorem for the integral]
+\label{thm:second-integral-mean-value}
+Let
+\[
+  f,g\in R[a,b],
+\]
+and suppose that $g$ is monotone on $[a,b]$.  Then there exists
+\[
+  \xi\in[a,b]
+\]
+such that
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  g(a)\int_a^\xi f(x)\,dx
+  +
+  g(b)\int_\xi^b f(x)\,dx.
+\]
+This identity is also called \emph{Bonnet's formula}.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $g$ is nondecreasing.  Define
+\[
+  G(x):=g(b)-g(x).
+\]
+Then $G$ is nonnegative, nonincreasing, and integrable.  By
+\cref{lem:bonnet}, there exists $\xi\in[a,b]$ such that
+\[
+  \int_a^b f(x)G(x)\,dx
+  =
+  G(a)\int_a^\xi f(x)\,dx.
+\]
+The left-hand side is
+\[
+  g(b)\int_a^b f(x)\,dx
+  -
+  \int_a^b f(x)g(x)\,dx,
+\]
+while
+\[
+  G(a)\int_a^\xi f(x)\,dx
+  =
+  \bigl(g(b)-g(a)\bigr)
+  \int_a^\xi f(x)\,dx.
+\]
+Thus
+\begin{align*}
+  \int_a^b f(x)g(x)\,dx
+  &=
+  g(b)
+  \left(
+    \int_a^b f(x)\,dx
+    -
+    \int_a^\xi f(x)\,dx
+  \right)
+  +
+  g(a)\int_a^\xi f(x)\,dx
+  \\
+  &=
+  g(a)\int_a^\xi f(x)\,dx
+  +
+  g(b)\int_\xi^b f(x)\,dx.
+\end{align*}
+
+If $g$ is nonincreasing, define instead
+\[
+  G(x):=g(x)-g(b).
+\]
+Again $G$ is nonnegative and nonincreasing.  Applying
+\cref{lem:bonnet} gives
+\[
+  \int_a^b f(x)\bigl(g(x)-g(b)\bigr)\,dx
+  =
+  \bigl(g(a)-g(b)\bigr)
+  \int_a^\xi f(x)\,dx.
+\]
+Rearranging and using additivity once more yields exactly
+\[
+  \int_a^b f(x)g(x)\,dx
+  =
+  g(a)\int_a^\xi f(x)\,dx
+  +
+  g(b)\int_\xi^b f(x)\,dx.
+\]
+\end{proof}
+
+
+\begin{observation}[The two mean-value theorems]
+The two integral mean-value theorems have different forms.
+
+If $g$ has constant sign, the first theorem extracts a value of $f$:
+\[
+  \int_a^b fg
+  =
+  f(\xi)\int_a^b g.
+\]
+
+If $g$ is monotone, the second theorem instead keeps $f$ under the integral:
+\[
+  \int_a^b fg
+  =
+  g(a)\int_a^\xi f
+  +
+  g(b)\int_\xi^b f.
+\]
+
+The second form is particularly effective when cancellation in the integral of
+$f$ is more important than pointwise control of $f$.  This will become crucial
+for convergence tests for improper integrals.
+\end{observation}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:integral-properties-selected-problems}
+
+The first two exercises of the source have been incorporated into the main
+development as
+\cref{cor:strict-positive-integral,cor:nonnegative-zero-integral-ae,cor:interior-integral-mean-value}.
+We retain below two problems that extend the principal estimates of the
+section.
+
+
+\begin{exercise}[Recovering the maximum from integral powers]
+\label{ex:integral-powers-maximum}
+Let
+\[
+  f\in C[a,b],
+  \qquad
+  f(x)\geq0,
+\]
+and put
+\[
+  M:=\max_{x\in[a,b]}f(x).
+\]
+Prove that
+\[
+  \lim_{n\to\infty}
+  \left(
+    \int_a^b f(x)^n\,dx
+  \right)^{1/n}
+  =
+  M.
+\]
+\end{exercise}
+
+\begin{solution}
+If $M=0$, then $f\equiv0$ and the result is immediate.  Suppose $M>0$.
+
+Since
+\[
+  0\leq f(x)\leq M,
+\]
+we have
+\[
+  0
+  \leq
+  \int_a^b f(x)^n\,dx
+  \leq
+  M^n(b-a).
+\]
+Hence
+\[
+  \left(
+    \int_a^b f(x)^n\,dx
+  \right)^{1/n}
+  \leq
+  M(b-a)^{1/n},
+\]
+and therefore
+\[
+  \limsup_{n\to\infty}
+  \left(
+    \int_a^b f(x)^n\,dx
+  \right)^{1/n}
+  \leq
+  M.
+\]
+
+For the converse estimate, let $\varepsilon>0$.  Choose
+$x_0\in[a,b]$ such that
+\[
+  f(x_0)=M.
+\]
+By continuity, there exists a nondegenerate interval
+\[
+  J\subseteq[a,b]
+\]
+of length $\ell>0$ such that
+\[
+  f(x)>M-\varepsilon
+  \qquad
+  (x\in J).
+\]
+Thus
+\[
+  \int_a^b f(x)^n\,dx
+  \geq
+  \int_J f(x)^n\,dx
+  \geq
+  \ell(M-\varepsilon)^n.
+\]
+Taking $n$th roots gives
+\[
+  \left(
+    \int_a^b f(x)^n\,dx
+  \right)^{1/n}
+  \geq
+  (M-\varepsilon)\ell^{1/n}.
+\]
+Hence
+\[
+  \liminf_{n\to\infty}
+  \left(
+    \int_a^b f(x)^n\,dx
+  \right)^{1/n}
+  \geq
+  M-\varepsilon.
+\]
+Since $\varepsilon>0$ is arbitrary,
+\[
+  \liminf_{n\to\infty}
+  \left(
+    \int_a^b f(x)^n\,dx
+  \right)^{1/n}
+  \geq
+  M.
+\]
+Combining the upper and lower estimates proves the result.
+\end{solution}
+
+
+\begin{exercise}[Hölder, Minkowski, and Jensen inequalities]
+\label{ex:integral-holder-minkowski-jensen}
+Let $f,g\in R[a,b]$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+    |f|^p\in R[a,b]
+  \]
+  for every $p>0$.
+
+  \item Let
+  \[
+    p>1,
+    \qquad
+    q>1,
+    \qquad
+    \frac1p+\frac1q=1.
+  \]
+  Starting from Hölder's inequality for finite sums, prove
+  \[
+    \left|
+      \int_a^b f(x)g(x)\,dx
+    \right|
+    \leq
+    \left(
+      \int_a^b|f(x)|^p\,dx
+    \right)^{1/p}
+    \left(
+      \int_a^b|g(x)|^q\,dx
+    \right)^{1/q}.
+  \]
+
+  \item Starting from Minkowski's inequality for finite sums, prove that for
+  $p\geq1$,
+  \[
+    \left(
+      \int_a^b|f(x)+g(x)|^p\,dx
+    \right)^{1/p}
+    \leq
+    \left(
+      \int_a^b|f(x)|^p\,dx
+    \right)^{1/p}
+    +
+    \left(
+      \int_a^b|g(x)|^p\,dx
+    \right)^{1/p}.
+  \]
+
+  For $0<p<1$, determine the corresponding reverse statement.
+
+  \item Let $\Phi:\mathbb R\to\mathbb R$ be continuous and convex, and let
+  $\varphi:\mathbb R\to\mathbb R$ be continuous.  Prove Jensen's inequality
+  \[
+    \Phi\left(
+      \frac1c\int_0^c\varphi(t)\,dt
+    \right)
+    \leq
+    \frac1c
+    \int_0^c
+    \Phi(\varphi(t))\,dt,
+    \qquad
+    c\neq0.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textbf{(a)}
+Since $f$ is Riemann integrable, it is bounded.  The function
+\[
+  h(t):=|t|^p
+\]
+is continuous on $\mathbb R$.  By the composition result of
+\cref{ex:composition-riemann-integrable},
+\[
+  h\circ f=|f|^p
+\]
+is Riemann integrable.
+
+If one adopts the convention $|f|^0\equiv1$, the case $p=0$ appearing in the
+source is immediate.
+
+\medskip
+\noindent
+\textbf{(b)}
+Let $(P,\xi)$ be a tagged partition of $[a,b]$.  Apply the finite Hölder
+inequality to
+\[
+  A_i:=|f(\xi_i)|(\Delta x_i)^{1/p},
+  \qquad
+  B_i:=|g(\xi_i)|(\Delta x_i)^{1/q}.
+\]
+Since
+\[
+  \frac1p+\frac1q=1,
+\]
+we have
+\[
+  A_iB_i
+  =
+  |f(\xi_i)g(\xi_i)|\Delta x_i.
+\]
+Therefore
+\begin{align*}
+  \sum_{i=1}^{n}
+  |f(\xi_i)g(\xi_i)|\Delta x_i
+  &\leq
+  \left(
+    \sum_{i=1}^{n}
+    |f(\xi_i)|^p\Delta x_i
+  \right)^{1/p}
+  \\
+  &\qquad\cdot
+  \left(
+    \sum_{i=1}^{n}
+    |g(\xi_i)|^q\Delta x_i
+  \right)^{1/q}.
+\end{align*}
+Moreover,
+\[
+  \left|
+    \sum_{i=1}^{n}
+    f(\xi_i)g(\xi_i)\Delta x_i
+  \right|
+  \leq
+  \sum_{i=1}^{n}
+  |f(\xi_i)g(\xi_i)|\Delta x_i.
+\]
+Letting $\lambda(P)\to0$, and using part~(a), gives
+\[
+  \left|
+    \int_a^b f(x)g(x)\,dx
+  \right|
+  \leq
+  \left(
+    \int_a^b|f(x)|^p\,dx
+  \right)^{1/p}
+  \left(
+    \int_a^b|g(x)|^q\,dx
+  \right)^{1/q}.
+\]
+
+For
+\[
+  p=q=2
+\]
+this becomes the Cauchy--Bunyakovsky inequality
+\[
+  \left|
+    \int_a^b f(x)g(x)\,dx
+  \right|^2
+  \leq
+  \left(
+    \int_a^b|f(x)|^2\,dx
+  \right)
+  \left(
+    \int_a^b|g(x)|^2\,dx
+  \right).
+\]
+
+\medskip
+\noindent
+\textbf{(c)}
+For $p\geq1$, apply the finite Minkowski inequality to
+\[
+  A_i:=f(\xi_i)(\Delta x_i)^{1/p},
+  \qquad
+  B_i:=g(\xi_i)(\Delta x_i)^{1/p}.
+\]
+Then
+\begin{align*}
+  &
+  \left(
+    \sum_{i=1}^{n}
+    |f(\xi_i)+g(\xi_i)|^p\Delta x_i
+  \right)^{1/p}
+  \\
+  &\qquad\leq
+  \left(
+    \sum_{i=1}^{n}
+    |f(\xi_i)|^p\Delta x_i
+  \right)^{1/p}
+  +
+  \left(
+    \sum_{i=1}^{n}
+    |g(\xi_i)|^p\Delta x_i
+  \right)^{1/p}.
+\end{align*}
+Passing to the limit gives
+\[
+  \left(
+    \int_a^b|f+g|^p
+  \right)^{1/p}
+  \leq
+  \left(
+    \int_a^b|f|^p
+  \right)^{1/p}
+  +
+  \left(
+    \int_a^b|g|^p
+  \right)^{1/p}.
+\]
+
+For $0<p<1$, a qualification is necessary.  The literal reverse inequality
+cannot hold for arbitrary signed functions: taking
+\[
+  g=-f\not\equiv0
+\]
+would make its left-hand side zero while the right-hand side is positive.
+
+For nonnegative functions, however, the reverse inequality does hold.  Set
+\[
+  A:=
+  \left(
+    \int_a^b f^p
+  \right)^{1/p},
+  \qquad
+  B:=
+  \left(
+    \int_a^b g^p
+  \right)^{1/p}.
+\]
+The result is immediate if $A=0$ or $B=0$.  Otherwise put
+\[
+  \lambda:=\frac{A}{A+B}.
+\]
+Since $0<p<1$, the function $t\mapsto t^p$ is concave on $[0,\infty)$.
+Therefore
+\[
+  \left(
+    \lambda\frac{f}{A}
+    +(1-\lambda)\frac{g}{B}
+  \right)^p
+  \geq
+  \lambda\left(\frac{f}{A}\right)^p
+  +(1-\lambda)\left(\frac{g}{B}\right)^p.
+\]
+But
+\[
+  \lambda\frac{f}{A}
+  +(1-\lambda)\frac{g}{B}
+  =
+  \frac{f+g}{A+B}.
+\]
+Integrating gives
+\[
+  \frac1{(A+B)^p}
+  \int_a^b(f+g)^p\,dx
+  \geq
+  \lambda+(1-\lambda)
+  =
+  1.
+\]
+Hence
+\[
+  \left(
+    \int_a^b(f+g)^p\,dx
+  \right)^{1/p}
+  \geq
+  A+B.
+\]
+Thus the reverse Minkowski inequality is valid for nonnegative functions, or
+more generally when $f$ and $g$ have the same sign pointwise.
+
+\medskip
+\noindent
+\textbf{(d)}
+Assume first that $c>0$.  Let
+\[
+  P=\{0=t_0<t_1<\cdots<t_n=c\}
+\]
+be a partition and choose tags $\xi_i\in[t_{i-1},t_i]$.  Put
+\[
+  \alpha_i:=\frac{\Delta t_i}{c}.
+\]
+Then
+\[
+  \alpha_i\geq0,
+  \qquad
+  \sum_{i=1}^{n}\alpha_i=1.
+\]
+The finite Jensen inequality gives
+\[
+  \Phi\left(
+    \sum_{i=1}^{n}\alpha_i\varphi(\xi_i)
+  \right)
+  \leq
+  \sum_{i=1}^{n}
+  \alpha_i\Phi(\varphi(\xi_i)).
+\]
+Equivalently,
+\[
+  \Phi\left(
+    \frac1c
+    \sum_{i=1}^{n}
+    \varphi(\xi_i)\Delta t_i
+  \right)
+  \leq
+  \frac1c
+  \sum_{i=1}^{n}
+  \Phi(\varphi(\xi_i))\Delta t_i.
+\]
+Since both $\varphi$ and $\Phi\circ\varphi$ are continuous, their Riemann sums
+converge.  Letting $\lambda(P)\to0$ and using continuity of $\Phi$, we obtain
+\[
+  \Phi\left(
+    \frac1c\int_0^c\varphi(t)\,dt
+  \right)
+  \leq
+  \frac1c
+  \int_0^c\Phi(\varphi(t))\,dt.
+\]
+
+If $c<0$, then
+\[
+  \frac1c\int_0^c\varphi(t)\,dt
+  =
+  \frac1{-c}\int_c^0\varphi(t)\,dt,
+\]
+and the same argument applied to the positively oriented interval $[c,0]$
+gives the result.
+\end{solution}
+
+\section{The Integral and the Derivative}
+\label{sec:integral-and-derivative}
+
+The integral and the derivative were introduced from apparently different
+problems.  Differentiation describes the local rate of change of a function,
+whereas integration accumulates local contributions over an interval.  We now
+establish the fundamental fact that, under appropriate hypotheses, these two
+operations invert one another.
+
+
+\subsection{The Integral and the Primitive}
+\label{subsec:integral-and-primitive}
+
+Let
+\[
+  f\in R[a,b].
+\]
+For $x\in[a,b]$, define
+\begin{equation}
+  F(x)
+  :=
+  \int_a^x f(t)\,dt.
+  \label{eq:variable-upper-limit-integral}
+\end{equation}
+Since the restriction of an integrable function to a closed subinterval remains
+integrable, the function $F$ is well defined on the whole interval $[a,b]$.
+
+If
+\[
+  |f(t)|\leq C
+  \qquad
+  (t\in[a,b]),
+\]
+then by additivity and the basic estimate for the integral,
+\begin{align*}
+  |F(x+h)-F(x)|
+  &=
+  \left|
+    \int_x^{x+h}f(t)\,dt
+  \right|
+  \\
+  &\leq
+  C|h|,
+\end{align*}
+whenever $x,x+h\in[a,b]$.
+
+Thus
+\[
+  F\in C[a,b].
+\]
+In fact, $F$ is Lipschitz continuous.  The decisive point is that much more is
+true at every point where the integrand itself is continuous.
+
+\begin{lemma}[Differentiation of an integral with variable upper limit]
+\label{lem:derivative-variable-upper-limit}
+Let
+\[
+  f\in R[a,b],
+\]
+and let
+\[
+  F(x)=\int_a^x f(t)\,dt.
+\]
+If $f$ is continuous at $x\in[a,b]$, then $F$ is differentiable at $x$ and
+\[
+  F'(x)=f(x),
+\]
+where derivatives at the endpoints are understood in the corresponding
+one-sided sense.
+\end{lemma}
+
+\begin{proof}
+Let $x,x+h\in[a,b]$.  Since $f$ is continuous at $x$, write
+\[
+  f(t)=f(x)+\Delta(t),
+\]
+where
+\[
+  \Delta(t):=f(t)-f(x)
+  \longrightarrow0
+  \qquad
+  (t\to x).
+\]
+Let $I_h$ denote the closed interval with endpoints $x$ and $x+h$, and put
+\[
+  M(h):=\sup_{t\in I_h}|\Delta(t)|.
+\]
+Continuity at $x$ gives
+\[
+  M(h)\longrightarrow0
+  \qquad
+  (h\to0).
+\]
+
+By additivity of the integral,
+\begin{align*}
+  F(x+h)-F(x)
+  &=
+  \int_x^{x+h}f(t)\,dt
+  \\
+  &=
+  \int_x^{x+h}
+  \bigl(f(x)+\Delta(t)\bigr)\,dt
+  \\
+  &=
+  f(x)h+\int_x^{x+h}\Delta(t)\,dt.
+\end{align*}
+Write
+\[
+  \int_x^{x+h}\Delta(t)\,dt
+  =
+  \alpha(h)h.
+\]
+The basic integral estimate gives
+\[
+  |\alpha(h)|\,|h|
+  =
+  \left|
+    \int_x^{x+h}\Delta(t)\,dt
+  \right|
+  \leq
+  M(h)|h|,
+\]
+and therefore
+\[
+  |\alpha(h)|\leq M(h)\longrightarrow0.
+\]
+Hence
+\[
+  F(x+h)-F(x)
+  =
+  f(x)h+\alpha(h)h,
+  \qquad
+  \alpha(h)\to0.
+\]
+This is precisely the differentiability relation, with
+\[
+  F'(x)=f(x).
+\]
+\end{proof}
+
+
+\begin{theorem}[Existence and form of primitives]
+\label{thm:continuous-function-has-primitive}
+Every continuous function
+\[
+  f:[a,b]\to\mathbb R
+\]
+has a primitive on $[a,b]$.  Moreover, every primitive of $f$ has the form
+\begin{equation}
+  F(x)
+  =
+  \int_a^x f(t)\,dt+C,
+  \label{eq:all-primitives-integral-form}
+\end{equation}
+where $C$ is constant.
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  f\in C[a,b],
+\]
+we have
+\[
+  f\in R[a,b].
+\]
+By \cref{lem:derivative-variable-upper-limit},
+\[
+  F_0(x):=\int_a^x f(t)\,dt
+\]
+satisfies
+\[
+  F_0'(x)=f(x)
+\]
+throughout the interval.  Thus $F_0$ is a primitive.
+
+If $F$ is any other primitive, then
+\[
+  (F-F_0)'=0.
+\]
+The mean-value theorem therefore implies that
+\[
+  F-F_0=C
+\]
+on $[a,b]$, which gives \eqref{eq:all-primitives-integral-form}.
+\end{proof}
+
+
+For later applications it is convenient to admit functions having finitely many
+points at which the ordinary derivative relation may fail.
+
+\begin{definition}[Generalized primitive]
+\label{def:generalized-primitive}
+Let $f$ be defined on an interval $I\subseteq\mathbb R$.  A continuous function
+\[
+  F:I\to\mathbb R
+\]
+is called a \emph{generalized primitive} of $f$ if
+\[
+  F'(x)=f(x)
+\]
+at every point of $I$ except possibly at finitely many points.
+\end{definition}
+
+When no ambiguity is possible, we shall simply call such a function a primitive.
+
+\begin{theorem}[Primitive for a function with finitely many discontinuities]
+\label{thm:finite-discontinuities-generalized-primitive}
+Let
+\[
+  f:[a,b]\to\mathbb R
+\]
+be bounded and suppose that $f$ has only finitely many points of
+discontinuity.  Then $f$ has a generalized primitive, and every generalized
+primitive has the form
+\[
+  F(x)
+  =
+  \int_a^x f(t)\,dt+C.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{cor:finitely-many-discontinuities-integrable},
+\[
+  f\in R[a,b].
+\]
+Hence
+\[
+  F_0(x):=\int_a^x f(t)\,dt
+\]
+is continuous.  By
+\cref{lem:derivative-variable-upper-limit},
+\[
+  F_0'(x)=f(x)
+\]
+at every point where $f$ is continuous.  Since only finitely many points are
+excluded, $F_0$ is a generalized primitive.
+
+Let $F$ be another generalized primitive.  The difference
+\[
+  H:=F-F_0
+\]
+is continuous on $[a,b]$ and satisfies
+\[
+  H'(x)=0
+\]
+away from the finite set of exceptional points.
+
+These exceptional points divide $[a,b]$ into finitely many intervals.  On each
+such interval the mean-value theorem shows that $H$ is constant.  Continuity
+of $H$ at the common endpoints forces the neighboring constants to coincide.
+Thus
+\[
+  H\equiv C
+\]
+on all of $[a,b]$.
+\end{proof}
+
+
+\begin{observation}[Local continuity is enough]
+The function
+\[
+  F(x)=\int_a^x f(t)\,dt
+\]
+is continuous whenever $f$ is merely Riemann integrable.  To obtain
+\[
+  F'(x)=f(x),
+\]
+continuity of $f$ is needed only at the particular point $x$ under
+consideration.  Thus the derivative of an accumulated quantity recovers its
+local density wherever that density behaves continuously.
+\end{observation}
+
+
+\subsection{The Newton--Leibniz Formula}
+\label{subsec:newton-leibniz-formula}
+
+The preceding result immediately identifies the definite integral with the
+increment of any primitive.
+
+\begin{theorem}[Newton--Leibniz formula]
+\label{thm:newton-leibniz}
+Let
+\[
+  f:[a,b]\to\mathbb R
+\]
+be bounded and have only finitely many points of discontinuity.  Then
+\[
+  f\in R[a,b],
+\]
+and for every generalized primitive $F$ of $f$,
+\begin{equation}
+  \int_a^b f(x)\,dx
+  =
+  F(b)-F(a).
+  \label{eq:newton-leibniz}
+\end{equation}
+Equivalently,
+\[
+  \int_a^b f(x)\,dx
+  =
+  \left.F(x)\right|_a^b.
+\]
+\end{theorem}
+
+\begin{proof}
+By
+\cref{thm:finite-discontinuities-generalized-primitive},
+every generalized primitive has the form
+\[
+  F(x)
+  =
+  \int_a^x f(t)\,dt+C.
+\]
+Setting $x=a$ gives
+\[
+  F(a)=C,
+\]
+and therefore
+\[
+  F(x)
+  =
+  \int_a^x f(t)\,dt+F(a).
+\]
+Taking $x=b$ yields
+\[
+  \int_a^b f(t)\,dt
+  =
+  F(b)-F(a).
+\]
+The variable of integration is immaterial, so this is exactly
+\eqref{eq:newton-leibniz}.
+\end{proof}
+
+Since both sides reverse sign when the limits are interchanged,
+\cref{thm:newton-leibniz} remains valid for arbitrary relative positions of
+$a$ and $b$.
+
+\begin{corollary}[Fundamental theorem for continuous functions]
+\label{cor:fundamental-theorem-continuous}
+If
+\[
+  f\in C[a,b],
+\]
+then
+\[
+  \frac{d}{dx}
+  \int_a^x f(t)\,dt
+  =
+  f(x),
+\]
+and if $F'=f$, then
+\[
+  \int_a^b f(x)\,dx
+  =
+  F(b)-F(a).
+\]
+\end{corollary}
+
+\begin{observation}[The real role of the fundamental theorem]
+In elementary calculations the Newton--Leibniz formula is often viewed mainly
+as a device for evaluating definite integrals from known primitives.  Its
+structural significance is deeper: it identifies differentiation and integration
+as inverse processes and connects local variation with global accumulation.
+
+Its higher-dimensional descendant is the generalized
+Newton--Leibniz--Stokes formula.
+\end{observation}
+
+
+\subsection{Integration by Parts and Taylor's Formula}
+\label{subsec:integration-by-parts-taylor}
+
+The Newton--Leibniz formula turns identities for derivatives into identities for
+integrals.  Applying this principle to the product rule gives integration by
+parts.
+
+\begin{proposition}[Integration by parts]
+\label{prop:definite-integration-by-parts}
+Let
+\[
+  u,v\in C^1[a,b].
+\]
+Then
+\begin{equation}
+  \int_a^b u(x)v'(x)\,dx
+  =
+  \left.u(x)v(x)\right|_a^b
+  -
+  \int_a^b v(x)u'(x)\,dx.
+  \label{eq:definite-integration-by-parts}
+\end{equation}
+In differential notation,
+\[
+  \int_a^b u\,dv
+  =
+  \left.uv\right|_a^b
+  -
+  \int_a^b v\,du.
+\]
+\end{proposition}
+
+\begin{proof}
+The product rule gives
+\[
+  (uv)'
+  =
+  u'v+uv'.
+\]
+All three functions are continuous and hence integrable.  By linearity and the
+Newton--Leibniz formula,
+\[
+  \left.uv\right|_a^b
+  =
+  \int_a^b u'v\,dx
+  +
+  \int_a^b uv'\,dx.
+\]
+Rearranging yields
+\eqref{eq:definite-integration-by-parts}.
+\end{proof}
+
+
+One important use of integration by parts is to recover Taylor's formula in a
+form in which the remainder itself is an integral.
+
+Suppose that $f$ has continuous derivatives through order $n$ on the closed
+interval with endpoints $a$ and $x$.  By Newton--Leibniz,
+\[
+  f(x)-f(a)
+  =
+  \int_a^x f'(t)\,dt.
+\]
+Since
+\[
+  1=-\frac{d}{dt}(x-t),
+\]
+integration by parts gives
+\begin{align*}
+  f(x)-f(a)
+  &=
+  -\int_a^x f'(t)(x-t)'\,dt
+  \\
+  &=
+  f'(a)(x-a)
+  +
+  \int_a^x f''(t)(x-t)\,dt.
+\end{align*}
+Applying integration by parts repeatedly,
+\begin{align*}
+  f(x)
+  &=
+  f(a)
+  +
+  f'(a)(x-a)
+  +
+  \frac{f''(a)}{2!}(x-a)^2
+  +\cdots
+  \\
+  &\qquad
+  +
+  \frac{f^{(n-1)}(a)}{(n-1)!}(x-a)^{n-1}
+  +
+  r_{n-1}(a;x),
+\end{align*}
+where
+\begin{equation}
+  r_{n-1}(a;x)
+  =
+  \frac{1}{(n-1)!}
+  \int_a^x
+  f^{(n)}(t)(x-t)^{n-1}\,dt.
+  \label{eq:taylor-integral-remainder}
+\end{equation}
+
+\begin{theorem}[Taylor formula with integral remainder]
+\label{thm:taylor-integral-remainder}
+Suppose that
+\[
+  f\in C^n(I),
+\]
+where $I$ is the closed interval with endpoints $a$ and $x$.  Then
+\[
+  f(x)
+  =
+  \sum_{k=0}^{n-1}
+  \frac{f^{(k)}(a)}{k!}(x-a)^k
+  +
+  r_{n-1}(a;x),
+\]
+where
+\[
+  r_{n-1}(a;x)
+  =
+  \frac{1}{(n-1)!}
+  \int_a^x
+  f^{(n)}(t)(x-t)^{n-1}\,dt.
+\]
+\end{theorem}
+
+
+The integral representation immediately returns the familiar Lagrange
+remainder.
+
+\begin{corollary}[Lagrange form of the remainder]
+\label{cor:taylor-lagrange-from-integral}
+Under the hypotheses of
+\cref{thm:taylor-integral-remainder}, there exists a point $\xi$ strictly
+between $a$ and $x$ such that
+\[
+  r_{n-1}(a;x)
+  =
+  \frac{f^{(n)}(\xi)}{n!}(x-a)^n.
+\]
+\end{corollary}
+
+\begin{proof}
+The function
+\[
+  (x-t)^{n-1}
+\]
+does not change sign on the interval with endpoints $a$ and $x$.  By the first
+mean-value theorem for integrals,
+\begin{align*}
+  r_{n-1}(a;x)
+  &=
+  \frac{f^{(n)}(\xi)}{(n-1)!}
+  \int_a^x(x-t)^{n-1}\,dt
+  \\
+  &=
+  \frac{f^{(n)}(\xi)}{(n-1)!}
+  \frac{(x-a)^n}{n}
+  \\
+  &=
+  \frac{f^{(n)}(\xi)}{n!}(x-a)^n.
+\end{align*}
+The interior version of the mean-value theorem allows $\xi$ to be chosen
+strictly between the endpoints.
+\end{proof}
+
+
+More generally, for
+\[
+  1\leq k\leq n,
+\]
+write
+\[
+  (x-t)^{n-1}
+  =
+  (x-t)^{n-k}(x-t)^{k-1}.
+\]
+Applying the first mean-value theorem to
+\[
+  f^{(n)}(t)(x-t)^{n-k}
+\]
+with weight $(x-t)^{k-1}$ yields
+\[
+  r_{n-1}(a;x)
+  =
+  \frac{
+    f^{(n)}(\xi)
+  }{
+    k(n-1)!
+  }
+  (x-\xi)^{n-k}(x-a)^k.
+\]
+The case $k=n$ is the Lagrange form, while $k=1$ gives the Cauchy form
+\[
+  r_{n-1}(a;x)
+  =
+  \frac{
+    f^{(n)}(\xi)
+  }{
+    (n-1)!
+  }
+  (x-\xi)^{n-1}(x-a).
+\]
+
+\begin{observation}[Taylor's theorem through integration]
+The integral remainder
+\[
+  r_{n-1}(a;x)
+  =
+  \frac{1}{(n-1)!}
+  \int_a^x
+  f^{(n)}(t)(x-t)^{n-1}\,dt
+\]
+contains more information than any single pointwise remainder formula.  The
+Lagrange and Cauchy forms arise from it by applying a mean-value theorem, while
+the integral form itself remains useful for estimates and asymptotic arguments.
+\end{observation}
+
+
+\subsection{Change of Variable in an Integral}
+\label{subsec:change-variable-integral}
+
+The formula for change of variable plays in integration essentially the same
+role that the chain rule plays in differentiation.  The Newton--Leibniz formula
+first gives it under particularly regular hypotheses.
+
+\begin{proposition}[Change of variable for continuous integrands]
+\label{prop:change-variable-continuous}
+Let
+\[
+  \varphi\in C^1[\alpha,\beta],
+\]
+with
+\[
+  \varphi([\alpha,\beta])\subseteq[a,b],
+  \qquad
+  \varphi(\alpha)=a,
+  \qquad
+  \varphi(\beta)=b.
+\]
+If
+\[
+  f\in C[a,b],
+\]
+then
+\[
+  t\longmapsto
+  f(\varphi(t))\varphi'(t)
+\]
+is continuous on $[\alpha,\beta]$, and
+\begin{equation}
+  \int_a^b f(x)\,dx
+  =
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt.
+  \label{eq:change-variable-continuous}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $F$ be a primitive of $f$.  By the chain rule,
+\[
+  \frac{d}{dt}F(\varphi(t))
+  =
+  f(\varphi(t))\varphi'(t).
+\]
+The Newton--Leibniz formula therefore gives
+\begin{align*}
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt
+  &=
+  F(\varphi(\beta))-F(\varphi(\alpha))
+  \\
+  &=
+  F(b)-F(a)
+  \\
+  &=
+  \int_a^b f(x)\,dx.
+\end{align*}
+\end{proof}
+
+
+The differential notation
+\[
+  x=\varphi(t),
+  \qquad
+  dx=\varphi'(t)\,dt
+\]
+therefore reproduces the correct transformed integrand automatically.  The
+formula, however, remains valid for a substantially larger class of
+integrands, and that fact should not be hidden behind the existence of a
+primitive.
+
+\begin{theorem}[Change of variable for Riemann integrals]
+\label{thm:change-variable-riemann}
+Let
+\[
+  \varphi:[\alpha,\beta]\to[a,b]
+\]
+be continuously differentiable and strictly monotone, with the endpoints
+corresponding to endpoints:
+\[
+  \{\varphi(\alpha),\varphi(\beta)\}
+  =
+  \{a,b\}.
+\]
+If
+\[
+  f\in R[a,b],
+\]
+then
+\[
+  t\longmapsto
+  f(\varphi(t))\varphi'(t)
+\]
+is Riemann integrable on $[\alpha,\beta]$, and
+\begin{equation}
+  \int_{\varphi(\alpha)}^{\varphi(\beta)}
+  f(x)\,dx
+  =
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt.
+  \label{eq:change-variable-riemann}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first assume that $\varphi$ is strictly increasing, so that
+\[
+  \varphi(\alpha)=a,
+  \qquad
+  \varphi(\beta)=b.
+\]
+
+Let
+\[
+  P_t:
+  \alpha=t_0<t_1<\cdots<t_n=\beta
+\]
+be a partition of $[\alpha,\beta]$.  Its image
+\[
+  P_x:=\varphi(P_t)
+\]
+is the partition
+\[
+  a=x_0<x_1<\cdots<x_n=b,
+  \qquad
+  x_i:=\varphi(t_i).
+\]
+Since $\varphi$ is uniformly continuous on $[\alpha,\beta]$,
+\[
+  \lambda(P_t)\to0
+  \quad\Longrightarrow\quad
+  \lambda(P_x)\to0.
+\]
+
+Choose arbitrary tags
+\[
+  \tau_i\in[t_{i-1},t_i]
+\]
+and set
+\[
+  \xi_i:=\varphi(\tau_i).
+\]
+Then $\xi_i\in[x_{i-1},x_i]$.  By the mean-value theorem, there is a point
+\[
+  \widetilde\tau_i\in(t_{i-1},t_i)
+\]
+such that
+\[
+  x_i-x_{i-1}
+  =
+  \varphi'(\widetilde\tau_i)\Delta t_i.
+\]
+Hence
+\begin{align*}
+  \sigma(f;P_x,\xi)
+  &=
+  \sum_{i=1}^{n}
+  f(\xi_i)\Delta x_i
+  \\
+  &=
+  \sum_{i=1}^{n}
+  f(\varphi(\tau_i))
+  \varphi'(\widetilde\tau_i)\Delta t_i
+  \\
+  &=
+  \sum_{i=1}^{n}
+  f(\varphi(\tau_i))
+  \varphi'(\tau_i)\Delta t_i
+  +
+  E(P_t),
+\end{align*}
+where
+\[
+  E(P_t)
+  :=
+  \sum_{i=1}^{n}
+  f(\varphi(\tau_i))
+  \bigl(
+    \varphi'(\widetilde\tau_i)-\varphi'(\tau_i)
+  \bigr)\Delta t_i.
+\]
+
+Since $f\in R[a,b]$, it is bounded.  Let
+\[
+  |f(x)|\leq C.
+\]
+Then
+\begin{align*}
+  |E(P_t)|
+  &\leq
+  C
+  \sum_{i=1}^{n}
+  \left|
+    \varphi'(\widetilde\tau_i)-\varphi'(\tau_i)
+  \right|\Delta t_i
+  \\
+  &\leq
+  C
+  \sum_{i=1}^{n}
+  \omega(\varphi';[t_{i-1},t_i])\Delta t_i.
+\end{align*}
+Because
+\[
+  \varphi'\in C[\alpha,\beta],
+\]
+the last sum tends to zero as $\lambda(P_t)\to0$.  Therefore
+\[
+  E(P_t)\to0.
+\]
+
+We have shown that
+\[
+  \sigma(f;P_x,\xi)
+  =
+  \sum_{i=1}^{n}
+  f(\varphi(\tau_i))
+  \varphi'(\tau_i)\Delta t_i
+  +
+  o(1).
+\]
+As $\lambda(P_t)\to0$, we also have $\lambda(P_x)\to0$, and therefore
+\[
+  \sigma(f;P_x,\xi)
+  \longrightarrow
+  \int_a^b f(x)\,dx.
+\]
+It follows that
+\[
+  \sum_{i=1}^{n}
+  f(\varphi(\tau_i))
+  \varphi'(\tau_i)\Delta t_i
+\]
+has the same limit.
+
+Because $\varphi$ is strictly monotone, an arbitrary choice of tags
+$\tau_i$ corresponds bijectively to tags
+\[
+  \xi_i=\varphi(\tau_i)
+\]
+of the image partition.  Consequently the last sums are arbitrary Riemann sums
+for
+\[
+  f(\varphi(t))\varphi'(t).
+\]
+Thus this function is Riemann integrable and
+\[
+  \int_a^b f(x)\,dx
+  =
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt.
+\]
+
+If $\varphi$ is strictly decreasing, define
+\[
+  \psi(s)
+  :=
+  \varphi(\alpha+\beta-s).
+\]
+Then $\psi$ is strictly increasing and
+\[
+  \psi(\alpha)=a,
+  \qquad
+  \psi(\beta)=b.
+\]
+Applying the increasing case to $\psi$ and then reversing the parameter gives
+\[
+  \int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx
+  =
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt.
+\]
+This proves the formula in both orientations.
+\end{proof}
+
+\begin{observation}[Why the second proof matters]
+For continuous $f$, the change-of-variable formula followed quickly from the
+chain rule and the Newton--Leibniz formula.  The direct Riemann-sum proof shows
+more: the substitution theorem is fundamentally a statement about how small
+intervals transform under
+\[
+  x=\varphi(t),
+\]
+with
+\[
+  \Delta x
+  =
+  \varphi'(\widetilde t)\Delta t.
+\]
+No primitive of $f$ is required.
+\end{observation}
+
+
+\subsection{Some Examples}
+\label{subsec:integral-derivative-examples}
+
+
+\begin{example}[A semicircle integral]
+\label{ex:semicircle-integral}
+Consider
+\[
+  \int_{-1}^{1}\sqrt{1-x^2}\,dx.
+\]
+Set
+\[
+  x=\sin t,
+  \qquad
+  -\frac{\pi}{2}\leq t\leq\frac{\pi}{2}.
+\]
+Then
+\[
+  dx=\cos t\,dt,
+\]
+and $\cos t\geq0$ on this interval.  Hence
+\begin{align*}
+  \int_{-1}^{1}\sqrt{1-x^2}\,dx
+  &=
+  \int_{-\pi/2}^{\pi/2}
+  \sqrt{1-\sin^2t}\cos t\,dt
+  \\
+  &=
+  \int_{-\pi/2}^{\pi/2}\cos^2t\,dt
+  \\
+  &=
+  \frac12
+  \int_{-\pi/2}^{\pi/2}
+  (1+\cos2t)\,dt
+  \\
+  &=
+  \frac{\pi}{2}.
+\end{align*}
+
+One could instead first find the primitive
+\[
+  \frac12x\sqrt{1-x^2}
+  +
+  \frac12\arcsin x,
+\]
+but the substitution avoids this more cumbersome expression.
+\end{example}
+
+
+\begin{example}[Elementary trigonometric orthogonality]
+\label{ex:elementary-trigonometric-orthogonality}
+For $m,n\in\mathbb N$,
+\[
+  \int_{-\pi}^{\pi}
+  \sin(mx)\cos(nx)\,dx
+  =
+  0,
+\]
+and
+\[
+  \int_{-\pi}^{\pi}\sin^2(mx)\,dx
+  =
+  \int_{-\pi}^{\pi}\cos^2(nx)\,dx
+  =
+  \pi.
+\]
+
+Indeed, if $m\neq n$, then
+\begin{align*}
+  \sin(mx)\cos(nx)
+  &=
+  \frac12
+  \bigl(
+    \sin((m+n)x)
+    +
+    \sin((m-n)x)
+  \bigr),
+\end{align*}
+and both terms integrate to zero over $[-\pi,\pi]$.  If $m=n$, then
+\[
+  \sin(mx)\cos(mx)
+  =
+  \frac12\sin(2mx),
+\]
+so the same conclusion holds.
+
+Further,
+\[
+  \sin^2(mx)
+  =
+  \frac12(1-\cos2mx),
+\]
+and therefore
+\[
+  \int_{-\pi}^{\pi}\sin^2(mx)\,dx
+  =
+  \pi.
+\]
+Similarly,
+\[
+  \cos^2(nx)
+  =
+  \frac12(1+\cos2nx),
+\]
+which gives
+\[
+  \int_{-\pi}^{\pi}\cos^2(nx)\,dx
+  =
+  \pi.
+\]
+\end{example}
+
+
+\begin{example}[Even and odd integrands]
+\label{ex:even-odd-integrals}
+Let
+\[
+  f\in R[-a,a].
+\]
+If $f$ is even, then
+\[
+  \int_{-a}^{a}f(x)\,dx
+  =
+  2\int_0^a f(x)\,dx.
+\]
+If $f$ is odd, then
+\[
+  \int_{-a}^{a}f(x)\,dx
+  =
+  0.
+\]
+
+Indeed,
+\begin{align*}
+  \int_{-a}^{a}f(x)\,dx
+  &=
+  \int_{-a}^{0}f(x)\,dx
+  +
+  \int_0^a f(x)\,dx.
+\end{align*}
+In the first integral set $x=-t$.  Then
+\[
+  \int_{-a}^{0}f(x)\,dx
+  =
+  \int_0^a f(-t)\,dt.
+\]
+The two formulas follow immediately from
+\[
+  f(-t)=f(t)
+\]
+or
+\[
+  f(-t)=-f(t).
+\]
+\end{example}
+
+
+\begin{example}[Integral over one period]
+\label{ex:periodic-integral-one-period}
+Let $f:\mathbb R\to\mathbb R$ have period $T>0$ and suppose that $f$ is
+Riemann integrable on every bounded interval.  Then
+\[
+  \int_a^{a+T}f(x)\,dx
+\]
+is independent of $a$.
+
+Indeed, using additivity,
+\begin{align*}
+  \int_a^{a+T}f(x)\,dx
+  &=
+  \int_a^0 f(x)\,dx
+  +
+  \int_0^T f(x)\,dx
+  +
+  \int_T^{a+T}f(x)\,dx.
+\end{align*}
+In the last term set
+\[
+  x=t+T.
+\]
+Periodicity gives
+\[
+  f(t+T)=f(t),
+\]
+and hence
+\[
+  \int_T^{a+T}f(x)\,dx
+  =
+  \int_0^a f(t)\,dt.
+\]
+The first and last terms cancel, leaving
+\[
+  \int_a^{a+T}f(x)\,dx
+  =
+  \int_0^T f(x)\,dx.
+\]
+\end{example}
+
+
+\begin{example}[Approximating a definite integral by Taylor's formula]
+\label{ex:fresnel-integral-approximation}
+Consider
+\[
+  \int_0^1\sin(x^2)\,dx.
+\]
+The primitive of $\sin(x^2)$ is not an elementary function, so direct use of
+Newton--Leibniz does not provide an elementary evaluation.
+
+On $[-1,1]$,
+\[
+  \sin x
+  =
+  x-\frac{x^3}{3!}+\frac{x^5}{5!}
+  +
+  r(x),
+\]
+where, with the estimate used earlier for Taylor's formula,
+\[
+  |r(x)|<10^{-3}.
+\]
+Set
+\[
+  P(x):=
+  x-\frac{x^3}{3!}+\frac{x^5}{5!}.
+\]
+For $0\leq x\leq1$,
+\[
+  |\sin(x^2)-P(x^2)|<10^{-3}.
+\]
+Hence
+\begin{align*}
+  \left|
+    \int_0^1\sin(x^2)\,dx
+    -
+    \int_0^1P(x^2)\,dx
+  \right|
+  &<
+  10^{-3}.
+\end{align*}
+But
+\begin{align*}
+  \int_0^1P(x^2)\,dx
+  &=
+  \int_0^1
+  \left(
+    x^2-\frac{x^6}{3!}+\frac{x^{10}}{5!}
+  \right)\,dx
+  \\
+  &=
+  \frac13-\frac{1}{3!\,7}+\frac{1}{5!\,11}
+  \\
+  &=
+  0.310\ldots.
+\end{align*}
+Thus, in particular,
+\[
+  \int_0^1\sin(x^2)\,dx
+  =
+  0.31\pm10^{-2}.
+\]
+
+The point is methodological: a definite integral may be approximated directly
+even when no elementary primitive is available.
+\end{example}
+
+
+\begin{example}[Integral averaging]
+\label{ex:integral-averaging}
+Let $f:\mathbb R\to\mathbb R$ be Riemann integrable on every bounded interval.
+For $\delta>0$, define
+\begin{equation}
+  F_\delta(x)
+  :=
+  \frac{1}{2\delta}
+  \int_{x-\delta}^{x+\delta}f(t)\,dt.
+  \label{eq:integral-average}
+\end{equation}
+Thus $F_\delta(x)$ is the integral average of $f$ over the
+$\delta$-neighborhood of $x$.
+
+We first show that $F_\delta$ is continuous.  Fix $x$ and take $|h|<\delta$.
+If
+\[
+  |f(t)|\leq C
+\]
+in a neighborhood containing the relevant intervals, then
+\begin{align*}
+  |F_\delta(x+h)-F_\delta(x)|
+  &=
+  \frac1{2\delta}
+  \left|
+    \int_{x+\delta}^{x+\delta+h}f(t)\,dt
+    +
+    \int_{x-\delta+h}^{x-\delta}f(t)\,dt
+  \right|
+  \\
+  &\leq
+  \frac{C}{\delta}|h|.
+\end{align*}
+Hence
+\[
+  F_\delta\in C(\mathbb R).
+\]
+
+If, in addition,
+\[
+  f\in C(\mathbb R),
+\]
+then
+\[
+  F_\delta(x)
+  =
+  \frac1{2\delta}
+  \left(
+    \int_a^{x+\delta}f(t)\,dt
+    -
+    \int_a^{x-\delta}f(t)\,dt
+  \right),
+\]
+and
+\cref{lem:derivative-variable-upper-limit} together with the chain rule gives
+\[
+  F_\delta'(x)
+  =
+  \frac{
+    f(x+\delta)-f(x-\delta)
+  }{
+    2\delta
+  }.
+\]
+Thus
+\[
+  F_\delta\in C^1(\mathbb R).
+\]
+
+After the change of variable
+\[
+  t=x+u,
+\]
+formula \eqref{eq:integral-average} becomes
+\[
+  F_\delta(x)
+  =
+  \frac1{2\delta}
+  \int_{-\delta}^{\delta}f(x+u)\,du.
+\]
+If $f$ is continuous, the first mean-value theorem yields some
+$|\tau|\leq\delta$ such that
+\[
+  F_\delta(x)=f(x+\tau).
+\]
+Consequently,
+\[
+  F_\delta(x)\longrightarrow f(x)
+  \qquad
+  (\delta\to0^+).
+\]
+\end{example}
+
+
+The convergence in the last example is stronger on compact intervals.
+
+\begin{corollary}[Uniform convergence of local averages]
+\label{cor:integral-averages-uniform}
+Let
+\[
+  f\in C(\mathbb R).
+\]
+For every compact interval $[a,b]$,
+\[
+  F_\delta\to f
+\]
+uniformly on $[a,b]$ as $\delta\to0^+$.
+\end{corollary}
+
+\begin{proof}
+Fix $\varepsilon>0$.  The function $f$ is uniformly continuous on, for
+example,
+\[
+  [a-1,b+1].
+\]
+Hence there exists $\delta_0\in(0,1)$ such that
+\[
+  |u|<\delta_0
+  \quad\Longrightarrow\quad
+  |f(x+u)-f(x)|<\varepsilon
+\]
+for every $x\in[a,b]$.
+
+For $0<\delta<\delta_0$,
+\begin{align*}
+  |F_\delta(x)-f(x)|
+  &=
+  \left|
+    \frac1{2\delta}
+    \int_{-\delta}^{\delta}
+    \bigl(f(x+u)-f(x)\bigr)\,du
+  \right|
+  \\
+  &\leq
+  \frac1{2\delta}
+  \int_{-\delta}^{\delta}
+  |f(x+u)-f(x)|\,du
+  \\
+  &<
+  \varepsilon,
+\end{align*}
+uniformly for $x\in[a,b]$.
+\end{proof}
+
+\begin{observation}[A first appearance of smoothing]
+The passage
+\[
+  f
+  \longmapsto
+  F_\delta
+  =
+  \frac1{2\delta}
+  \int_{-\delta}^{\delta}f(\,\cdot+u\,)\,du
+\]
+replaces a function by local averages.  Even an integrable $f$ produces a
+continuous $F_\delta$, while a continuous $f$ produces a continuously
+differentiable average.  This simple procedure is an elementary prototype of
+the smoothing methods used throughout later analysis.
+\end{observation}
+
+
+\begin{example}[Limits obtained from Riemann sums]
+\label{ex:limits-as-riemann-sums}
+The definition of the integral also evaluates many limits of finite sums.
+
+First,
+\begin{align*}
+  \sum_{k=n+1}^{2n}\frac{n}{k^2}
+  &=
+  \frac1n
+  \sum_{j=1}^{n}
+  \frac{1}{
+    \left(1+\frac{j}{n}\right)^2
+  }.
+\end{align*}
+This is a Riemann sum for
+\[
+  \int_0^1\frac{dx}{(1+x)^2},
+\]
+so
+\[
+  \lim_{n\to\infty}
+  \sum_{k=n+1}^{2n}\frac{n}{k^2}
+  =
+  \frac12.
+\]
+
+Similarly, for $\alpha\geq0$,
+\[
+  \frac{
+    1^\alpha+2^\alpha+\cdots+n^\alpha
+  }{
+    n^{\alpha+1}
+  }
+  =
+  \frac1n
+  \sum_{k=1}^{n}
+  \left(\frac{k}{n}\right)^\alpha.
+\]
+Hence
+\[
+  \lim_{n\to\infty}
+  \frac{
+    1^\alpha+\cdots+n^\alpha
+  }{
+    n^{\alpha+1}
+  }
+  =
+  \int_0^1x^\alpha\,dx
+  =
+  \frac1{\alpha+1}.
+\]
+\end{example}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:integral-derivative-selected-problems}
+
+The elementary Riemann-sum limits from the source have been incorporated into
+\cref{ex:limits-as-riemann-sums}, and the compact-uniform convergence of local
+averages has been incorporated into
+\cref{cor:integral-averages-uniform}.  We retain two problems that connect the
+main theory with broader analytic ideas.
+
+
+\begin{exercise}[Primitive of a periodic function]
+\label{ex:periodic-function-primitive}
+Let
+\[
+  f:\mathbb R\to\mathbb R
+\]
+be periodic with period $T>0$ and Riemann integrable on every bounded interval.
+For fixed $a\in\mathbb R$, define
+\[
+  F(x):=\int_a^x f(t)\,dt.
+\]
+Show that $F$ can be represented in the form
+\[
+  F(x)=cx+p(x),
+\]
+where $c$ is constant and $p$ is periodic with period $T$.
+
+Determine $c$ explicitly.
+\end{exercise}
+
+\begin{solution}
+By
+\cref{ex:periodic-integral-one-period}, the number
+\[
+  A
+  :=
+  \int_x^{x+T}f(t)\,dt
+\]
+is independent of $x$ and equals
+\[
+  A=\int_0^T f(t)\,dt.
+\]
+Consequently,
+\begin{align*}
+  F(x+T)-F(x)
+  &=
+  \int_x^{x+T}f(t)\,dt
+  \\
+  &=
+  A.
+\end{align*}
+
+Set
+\[
+  c:=\frac{A}{T}
+  =
+  \frac1T
+  \int_0^T f(t)\,dt
+\]
+and define
+\[
+  p(x):=F(x)-cx.
+\]
+Then
+\begin{align*}
+  p(x+T)-p(x)
+  &=
+  F(x+T)-F(x)-cT
+  \\
+  &=
+  A-A
+  \\
+  &=
+  0.
+\end{align*}
+Thus
+\[
+  p(x+T)=p(x),
+\]
+so $p$ is periodic and
+\[
+  F(x)=cx+p(x).
+\]
+
+The coefficient $c$ is precisely the average value of $f$ over one period.
+In particular,
+\[
+  \int_0^T f(t)\,dt=0
+\]
+if and only if the primitive $F$ itself is periodic.
+\end{solution}
+
+
+\begin{exercise}[Interpolation and numerical quadrature]
+\label{ex:interpolation-quadrature}
+Let
+\[
+  a<b,
+\]
+and let
+\[
+  \xi_1,\ldots,\xi_m\in[a,b]
+\]
+be distinct nodes.  The Lagrange interpolation polynomial of degree at most
+$m-1$ is
+\[
+  L_{m-1}(x)
+  :=
+  \sum_{j=1}^{m}
+  f(\xi_j)
+  \prod_{\substack{1\leq i\leq m\\i\neq j}}
+  \frac{x-\xi_i}{\xi_j-\xi_i}.
+\]
+If $f\in C^m[a,b]$, recall that
+\[
+  f(x)-L_{m-1}(x)
+  =
+  \frac{f^{(m)}(\zeta_x)}{m!}
+  \omega_m(x),
+\]
+where
+\[
+  \omega_m(x)
+  :=
+  \prod_{i=1}^{m}(x-\xi_i),
+  \qquad
+  \zeta_x\in(a,b).
+\]
+
+Write
+\[
+  \xi_j
+  =
+  \frac{a+b}{2}
+  +
+  \frac{b-a}{2}\theta_j,
+  \qquad
+  -1\leq\theta_j\leq1.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+    \int_a^b L_{m-1}(x)\,dx
+    =
+    \frac{b-a}{2}
+    \sum_{j=1}^{m}c_j f(\xi_j),
+  \]
+  where
+  \[
+    c_j
+    :=
+    \int_{-1}^{1}
+    \prod_{\substack{1\leq i\leq m\\i\neq j}}
+    \frac{t-\theta_i}{\theta_j-\theta_i}\,dt.
+  \]
+
+  Deduce the midpoint, trapezoidal, and Simpson formulas.
+
+  \item If
+  \[
+    M_m
+    :=
+    \max_{x\in[a,b]}|f^{(m)}(x)|,
+  \]
+  show that the interpolation quadrature error satisfies
+  \[
+    |R_m|
+    \leq
+    \frac{M_m}{m!}
+    \int_a^b|\omega_m(x)|\,dx.
+  \]
+
+  \item Determine the highest degree of polynomial for which the midpoint,
+  trapezoidal, and Simpson formulas are exact.
+
+  \item Prove the one-panel error formulas
+  \[
+    R_{\mathrm M}
+    =
+    \frac{f''(\xi_{\mathrm M})}{24}(b-a)^3,
+  \]
+  \[
+    R_{\mathrm T}
+    =
+    -\frac{f''(\xi_{\mathrm T})}{12}(b-a)^3,
+  \]
+  and
+  \[
+    R_{\mathrm S}
+    =
+    -\frac{f^{(4)}(\xi_{\mathrm S})}{2880}(b-a)^5
+  \]
+  for suitable points in $[a,b]$.
+
+  \item Let
+  \[
+    h:=\frac{b-a}{n},
+    \qquad
+    x_k:=a+kh,
+    \qquad
+    y_k:=f(x_k).
+  \]
+  Derive the composite left-rectangle, trapezoidal, and Simpson formulas and
+  their remainder forms
+  \[
+    R_{\mathrm L}
+    =
+    \frac{f'(\xi)}{2}(b-a)h,
+  \]
+  \[
+    R_{\mathrm T}
+    =
+    -\frac{f''(\xi)}{12}(b-a)h^2,
+  \]
+  and, when $n$ is even,
+  \[
+    R_{\mathrm S}
+    =
+    -\frac{f^{(4)}(\xi)}{180}(b-a)h^4.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textbf{(a)}
+Make the affine change of variable
+\[
+  x
+  =
+  \frac{a+b}{2}
+  +
+  \frac{b-a}{2}t.
+\]
+Then
+\[
+  dx=\frac{b-a}{2}\,dt,
+\]
+and
+\[
+  \frac{x-\xi_i}{\xi_j-\xi_i}
+  =
+  \frac{t-\theta_i}{\theta_j-\theta_i}.
+\]
+Therefore
+\begin{align*}
+  \int_a^bL_{m-1}(x)\,dx
+  &=
+  \frac{b-a}{2}
+  \int_{-1}^{1}
+  \sum_{j=1}^{m}
+  f(\xi_j)
+  \prod_{i\neq j}
+  \frac{t-\theta_i}{\theta_j-\theta_i}
+  \,dt
+  \\
+  &=
+  \frac{b-a}{2}
+  \sum_{j=1}^{m}
+  c_j f(\xi_j).
+\end{align*}
+
+For $m=1$, choose
+\[
+  \theta_1=0,
+  \qquad
+  \xi_1=\frac{a+b}{2}.
+\]
+Then
+\[
+  c_1=2,
+\]
+so
+\[
+  \boxed{
+  \int_a^b f(x)\,dx
+  \approx
+  (b-a)
+  f\left(\frac{a+b}{2}\right)
+  }.
+\]
+This is the midpoint rectangle rule.
+
+For $m=2$, choose
+\[
+  \theta_1=-1,
+  \qquad
+  \theta_2=1.
+\]
+The two Lagrange basis polynomials on $[-1,1]$ are
+\[
+  \ell_1(t)=\frac{1-t}{2},
+  \qquad
+  \ell_2(t)=\frac{1+t}{2},
+\]
+and
+\[
+  \int_{-1}^{1}\ell_1(t)\,dt
+  =
+  \int_{-1}^{1}\ell_2(t)\,dt
+  =
+  1.
+\]
+Hence
+\[
+  \boxed{
+  \int_a^b f(x)\,dx
+  \approx
+  \frac{b-a}{2}\bigl(f(a)+f(b)\bigr)
+  }.
+\]
+
+For $m=3$, choose
+\[
+  \theta_1=-1,
+  \qquad
+  \theta_2=0,
+  \qquad
+  \theta_3=1.
+\]
+The corresponding weights are
+\[
+  c_1=\frac13,
+  \qquad
+  c_2=\frac43,
+  \qquad
+  c_3=\frac13.
+\]
+Therefore
+\[
+  \boxed{
+  \int_a^b f(x)\,dx
+  \approx
+  \frac{b-a}{6}
+  \left[
+    f(a)
+    +
+    4f\left(\frac{a+b}{2}\right)
+    +
+    f(b)
+  \right]
+  }.
+\]
+This is Simpson's rule.
+
+\medskip
+\noindent
+\textbf{(b)}
+Writing
+\[
+  \int_a^b f(x)\,dx
+  =
+  \int_a^bL_{m-1}(x)\,dx
+  +
+  R_m,
+\]
+we obtain
+\[
+  R_m
+  =
+  \int_a^b
+  \frac{
+    f^{(m)}(\zeta_x)
+  }{
+    m!
+  }
+  \omega_m(x)\,dx.
+\]
+Hence
+\begin{align*}
+  |R_m|
+  &\leq
+  \frac1{m!}
+  \int_a^b
+  |f^{(m)}(\zeta_x)|
+  |\omega_m(x)|\,dx
+  \\
+  &\leq
+  \frac{M_m}{m!}
+  \int_a^b|\omega_m(x)|\,dx.
+\end{align*}
+
+\medskip
+\noindent
+\textbf{(c)}
+After translating and scaling the interval it suffices to test monomials on a
+symmetric interval.
+
+The midpoint rule is exact for constants and linear functions:
+\[
+  \int_a^b(Ax+B)\,dx
+  =
+  (b-a)
+  \left(
+    A\frac{a+b}{2}+B
+  \right).
+\]
+It fails in general for quadratics.  Its degree of exactness is therefore
+\[
+  1.
+\]
+
+The trapezoidal rule is also exact for every affine function and fails in
+general for $x^2$, so its degree of exactness is
+\[
+  1.
+\]
+
+Simpson's rule is exact for
+\[
+  1,\quad x,\quad x^2,\quad x^3,
+\]
+and therefore for every polynomial of degree at most $3$.  It fails in
+general for $x^4$.  Its degree of exactness is therefore
+\[
+  3.
+\]
+
+\medskip
+\noindent
+\textbf{(d)}
+Let
+\[
+  c:=\frac{a+b}{2},
+  \qquad
+  h:=\frac{b-a}{2}.
+\]
+
+For the midpoint rule, Taylor's formula about $c$ gives
+\[
+  f(c+t)
+  =
+  f(c)+f'(c)t+\frac12f''(\eta_t)t^2.
+\]
+Integrating from $-h$ to $h$, the odd term vanishes, and the mean-value
+theorem for integrals gives some $\xi_{\mathrm M}\in[a,b]$ such that
+\begin{align*}
+  \int_a^b f(x)\,dx
+  -
+  (b-a)f(c)
+  &=
+  \frac12
+  f''(\xi_{\mathrm M})
+  \int_{-h}^{h}t^2\,dt
+  \\
+  &=
+  \frac{f''(\xi_{\mathrm M})}{3}h^3
+  \\
+  &=
+  \frac{f''(\xi_{\mathrm M})}{24}(b-a)^3.
+\end{align*}
+
+For the trapezoidal rule, let $L$ be the linear interpolant through
+$(a,f(a))$ and $(b,f(b))$.  The interpolation remainder is
+\[
+  f(x)-L(x)
+  =
+  \frac{f''(\zeta_x)}{2}
+  (x-a)(x-b).
+\]
+Since
+\[
+  (x-a)(x-b)\leq0
+\]
+on $[a,b]$, the mean-value theorem yields
+\begin{align*}
+  R_{\mathrm T}
+  &=
+  \frac{f''(\xi_{\mathrm T})}{2}
+  \int_a^b
+  (x-a)(x-b)\,dx
+  \\
+  &=
+  -\frac{f''(\xi_{\mathrm T})}{12}(b-a)^3.
+\end{align*}
+
+For Simpson's rule, denote its error functional by
+\[
+  E(f)
+  :=
+  \int_a^b f(x)\,dx
+  -
+  \frac{b-a}{6}
+  \left[
+    f(a)+4f(c)+f(b)
+  \right].
+\]
+Since $E$ vanishes on all polynomials of degree at most $3$, the standard
+fourth-order interpolation remainder argument gives
+\[
+  E(f)
+  =
+  -\frac{f^{(4)}(\xi_{\mathrm S})}{2880}(b-a)^5
+\]
+for some
+\[
+  \xi_{\mathrm S}\in[a,b].
+\]
+
+\begin{remark}[The rectangular-rule formula in the source]
+After choosing the midpoint node
+\[
+  \xi_1=\frac{a+b}{2},
+\]
+the source prints a one-panel rectangular remainder proportional to
+$f'(\xi_1)(b-a)^2$.  That formula is incompatible with the midpoint rule:
+for a linear function the midpoint rule is exact, whereas $f'$ need not vanish.
+The consistent midpoint remainder is therefore the second-derivative formula
+proved above.
+
+Later in the same exercise the source uses the term ``rectangular rule'' for
+the \emph{left-endpoint} composite rule; its first-derivative remainder is
+correct and is retained below.
+\end{remark}
+
+\medskip
+\noindent
+\textbf{(e)}
+On every subinterval
+\[
+  [x_k,x_{k+1}],
+\]
+the left-rectangle formula gives
+\[
+  \int_{x_k}^{x_{k+1}}f(x)\,dx
+  =
+  hf(x_k)
+  +
+  \frac12f'(\xi_k)h^2
+\]
+for some
+\[
+  \xi_k\in[x_k,x_{k+1}].
+\]
+Summing over $k=0,\ldots,n-1$,
+\[
+  \int_a^b f(x)\,dx
+  =
+  h(y_0+\cdots+y_{n-1})
+  +
+  \frac{h^2}{2}
+  \sum_{k=0}^{n-1}f'(\xi_k).
+\]
+Since $f'$ is continuous, its average over the finitely many values
+$f'(\xi_k)$ equals $f'(\xi)$ for some $\xi\in[a,b]$.  Therefore
+\[
+  \boxed{
+  \int_a^b f(x)\,dx
+  =
+  h(y_0+\cdots+y_{n-1})
+  +
+  \frac{f'(\xi)}{2}(b-a)h
+  }.
+\]
+
+Applying the one-panel trapezoidal formula to each interval gives
+\[
+  \int_{x_k}^{x_{k+1}}f(x)\,dx
+  =
+  \frac h2(y_k+y_{k+1})
+  -
+  \frac{f''(\xi_k)}{12}h^3.
+\]
+Summing,
+\[
+  \boxed{
+  \int_a^b f(x)\,dx
+  =
+  \frac h2
+  \left[
+    (y_0+y_n)
+    +
+    2(y_1+\cdots+y_{n-1})
+  \right]
+  -
+  \frac{f''(\xi)}{12}(b-a)h^2
+  }.
+\]
+
+Finally assume that $n$ is even.  Apply Simpson's rule to each double interval
+\[
+  [x_{2j},x_{2j+2}],
+\]
+whose width is $2h$.  The local remainder is
+\[
+  -\frac{f^{(4)}(\xi_j)}{2880}(2h)^5
+  =
+  -\frac{f^{(4)}(\xi_j)}{90}h^5.
+\]
+Summing over $n/2$ double intervals gives
+\[
+  \boxed{
+  \begin{aligned}
+  \int_a^b f(x)\,dx
+  &=
+  \frac h3
+  \Bigl[
+    (y_0+y_n)
+    +
+    4(y_1+y_3+\cdots+y_{n-1})
+    \\
+  &\qquad\qquad
+    +
+    2(y_2+y_4+\cdots+y_{n-2})
+  \Bigr]
+  -
+  \frac{f^{(4)}(\xi)}{180}(b-a)h^4.
+  \end{aligned}
+  }
+\]
+This completes the derivation of the three composite quadrature formulas.
+\end{solution}
+
+\section{Some Applications of Integration}
+\label{sec:applications-of-integration}
+
+The applications considered in this section are quite different in appearance:
+length, area, volume, work, and energy belong to geometry and mechanics rather
+than to the formal theory of integration.  Nevertheless, the same analytic
+mechanism lies behind all of them.
+
+A quantity is first regarded as an additive function of an interval.  If its
+contribution over a sufficiently small interval is controlled by a local density,
+then the total quantity is forced to be the integral of that density.  We begin by
+isolating this principle.
+
+
+\subsection{Additive Interval Functions and the Integral}
+\label{subsec:additive-interval-functions}
+
+Recall that an \emph{additive oriented interval function} on $[a,b]$ assigns a
+number
+\[
+  I(\alpha,\beta)
+\]
+to each ordered pair
+\[
+  \alpha,\beta\in[a,b]
+\]
+such that
+\begin{equation}
+  I(\alpha,\gamma)
+  =
+  I(\alpha,\beta)+I(\beta,\gamma)
+  \label{eq:additive-interval-function}
+\end{equation}
+for all
+\[
+  \alpha,\beta,\gamma\in[a,b].
+\]
+
+Taking $\alpha=\beta=\gamma$ gives
+\[
+  I(\alpha,\alpha)=0,
+\]
+while setting $\gamma=\alpha$ gives
+\[
+  I(\alpha,\beta)
+  =
+  -I(\beta,\alpha).
+\]
+Thus the order of the endpoints records the orientation of the interval.
+
+Fix $a\in[a,b]$ and define
+\[
+  F(x):=I(a,x).
+\]
+Then additivity gives
+\[
+  I(a,\beta)
+  =
+  I(a,\alpha)+I(\alpha,\beta),
+\]
+hence
+\begin{equation}
+  I(\alpha,\beta)
+  =
+  F(\beta)-F(\alpha).
+  \label{eq:additive-interval-increment}
+\end{equation}
+
+Conversely, every function
+\[
+  F:[a,b]\to\mathbb R
+\]
+generates an additive oriented interval function by
+\[
+  I(\alpha,\beta):=F(\beta)-F(\alpha).
+\]
+
+\begin{example}[The integral as an additive interval function]
+\label{ex:integral-additive-interval-function}
+If
+\[
+  f\in R[a,b],
+\]
+then
+\[
+  F(x):=\int_a^x f(t)\,dt
+\]
+generates the additive interval function
+\[
+  I(\alpha,\beta)
+  =
+  F(\beta)-F(\alpha)
+  =
+  \int_\alpha^\beta f(t)\,dt.
+\]
+In this example $F$ is continuous on $[a,b]$.
+\end{example}
+
+
+Not every additive quantity can be represented by an ordinary Riemann integral.
+
+\begin{example}[A concentrated mass]
+\label{ex:point-mass-additive-function}
+Consider a weightless string identified with $[0,1]$ and attach a bead of unit
+mass at
+\[
+  x=\frac12.
+\]
+Let $F(x)$ denote the mass contained in $[0,x]$.  Then
+\[
+  F(x)
+  =
+  \begin{cases}
+    0,
+      &0\leq x<\frac12,
+      \\[1mm]
+    1,
+      &\frac12\leq x\leq1.
+  \end{cases}
+\]
+The associated additive function
+\[
+  I(\alpha,\beta)
+  :=
+  F(\beta)-F(\alpha)
+\]
+gives, for $\alpha<\beta$, the mass contained in $(\alpha,\beta]$.
+
+This additive quantity cannot have a representation
+\[
+  I(\alpha,\beta)
+  =
+  \int_\alpha^\beta \rho(x)\,dx
+\]
+with
+\[
+  \rho\in R[0,1].
+\]
+Indeed, such a representation would imply
+\[
+  F(x)
+  =
+  \int_0^x\rho(t)\,dt+F(0),
+\]
+and the right-hand side is continuous, whereas $F$ has a jump at $x=1/2$.
+\end{example}
+
+\begin{observation}[Additivity alone is not enough]
+The preceding example already points beyond the ordinary Riemann integral.
+A point mass is additive, but its ``density'' would have to vanish away from one
+point while concentrating the entire mass at that point.  Such objects will later
+lead naturally to broader notions of integration and generalized densities.
+\end{observation}
+
+
+The following proposition is the central device of the entire section.
+
+\begin{proposition}[Integral representation from a local density]
+\label{prop:additive-density-integral}
+Let $I(\alpha,\beta)$ be an additive oriented interval function on $[a,b]$.
+Suppose that there exists
+\[
+  f\in R[a,b]
+\]
+such that, whenever
+\[
+  a\leq\alpha\leq\beta\leq b,
+\]
+one has
+\begin{equation}
+  \inf_{x\in[\alpha,\beta]}f(x)\,(\beta-\alpha)
+  \leq
+  I(\alpha,\beta)
+  \leq
+  \sup_{x\in[\alpha,\beta]}f(x)\,(\beta-\alpha).
+  \label{eq:additive-density-local-bounds}
+\end{equation}
+Then
+\begin{equation}
+  I(a,b)
+  =
+  \int_a^b f(x)\,dx.
+  \label{eq:additive-density-integral}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  P:
+  a=x_0<x_1<\cdots<x_n=b
+\]
+be a partition of $[a,b]$, and put
+\[
+  m_i
+  :=
+  \inf_{x\in[x_{i-1},x_i]}f(x),
+  \qquad
+  M_i
+  :=
+  \sup_{x\in[x_{i-1},x_i]}f(x).
+\]
+By hypothesis,
+\[
+  m_i\Delta x_i
+  \leq
+  I(x_{i-1},x_i)
+  \leq
+  M_i\Delta x_i.
+\]
+Summing and using additivity,
+\[
+  \sum_{i=1}^{n}m_i\Delta x_i
+  \leq
+  I(a,b)
+  \leq
+  \sum_{i=1}^{n}M_i\Delta x_i.
+\]
+The extreme members are precisely the lower and upper Darboux sums:
+\[
+  s(f;P)
+  \leq
+  I(a,b)
+  \leq
+  S(f;P).
+\]
+Since $f\in R[a,b]$,
+\[
+  s(f;P),S(f;P)
+  \longrightarrow
+  \int_a^b f(x)\,dx
+\]
+as $\lambda(P)\to0$.  The squeeze theorem therefore gives
+\[
+  I(a,b)
+  =
+  \int_a^b f(x)\,dx.
+\]
+\end{proof}
+
+\begin{observation}[The common pattern]
+In the applications below the symbols change, but the argument does not:
+\[
+  \boxed{
+  \text{additivity}
+  +
+  \text{local density bounds}
+  \Longrightarrow
+  \text{integration}.
+  }
+\]
+For arc length the density is speed; for area it is height; for a solid of
+revolution it is cross-sectional area; for work it is instantaneous power.
+\end{observation}
+
+
+\subsection{Arc Length}
+\label{subsec:arc-length}
+
+Suppose a particle moves in $\mathbb R^3$ according to
+\[
+  \mathbf r(t)
+  =
+  \bigl(x(t),y(t),z(t)\bigr).
+\]
+We now turn the intuitive notion of the length of the trajectory into an analytic
+quantity.
+
+\begin{definition}[Path, support, and curve]
+\label{def:path-support-curve}
+A \emph{path} in $\mathbb R^3$ is a continuous mapping
+\[
+  \Gamma:I\to\mathbb R^3,
+  \qquad
+  \Gamma(t)
+  =
+  \bigl(x(t),y(t),z(t)\bigr),
+\]
+where $I\subseteq\mathbb R$ is an interval.
+
+If $I=[a,b]$, the points
+\[
+  \Gamma(a)
+  \qquad\text{and}\qquad
+  \Gamma(b)
+\]
+are called respectively the \emph{initial} and \emph{terminal} points.
+
+The path is \emph{closed} if
+\[
+  \Gamma(a)=\Gamma(b).
+\]
+
+The image
+\[
+  \Gamma(I)
+\]
+is called the \emph{support} of the path.
+
+A path is \emph{simple} if it is injective.  Its support is then called a
+\emph{curve}.  A closed path
+\[
+  \Gamma:[a,b]\to\mathbb R^3
+\]
+is called a \emph{simple closed path} if its restriction to $[a,b)$ is
+injective.
+\end{definition}
+
+The distinction between a path and its support is essential.  A path contains
+information about \emph{how} a point moves through its image, whereas the curve
+is only the geometric set traced out.
+
+\begin{definition}[Smooth and piecewise smooth paths]
+\label{def:smooth-piecewise-smooth-path}
+In this section a path
+\[
+  \Gamma(t)
+  =
+  \bigl(x(t),y(t),z(t)\bigr)
+\]
+is called \emph{smooth} if
+\[
+  x,y,z\in C^1.
+\]
+
+A path
+\[
+  \Gamma:[a,b]\to\mathbb R^3
+\]
+is \emph{piecewise smooth} if there exists a partition
+\[
+  a=t_0<t_1<\cdots<t_m=b
+\]
+such that every restriction
+\[
+  \Gamma|_{[t_{j-1},t_j]}
+\]
+is smooth.
+\end{definition}
+
+
+For a smooth path, the velocity is
+\[
+  \mathbf v(t)
+  =
+  \Gamma'(t)
+  =
+  \bigl(x'(t),y'(t),z'(t)\bigr),
+\]
+and its speed is
+\[
+  \lVert\mathbf v(t)\rVert
+  =
+  \sqrt{
+    x'(t)^2+y'(t)^2+z'(t)^2
+  }.
+\]
+
+If $\ell[\alpha,\beta]$ denotes the length traversed during
+$\alpha\leq t\leq\beta$, the natural requirements are
+\[
+  \ell[\alpha,\gamma]
+  =
+  \ell[\alpha,\beta]
+  +
+  \ell[\beta,\gamma]
+\]
+and, locally,
+\[
+  \inf_{t\in[\alpha,\beta]}
+  \lVert\mathbf v(t)\rVert
+  (\beta-\alpha)
+  \leq
+  \ell[\alpha,\beta]
+  \leq
+  \sup_{t\in[\alpha,\beta]}
+  \lVert\mathbf v(t)\rVert
+  (\beta-\alpha).
+\]
+Thus
+\cref{prop:additive-density-integral}
+leads directly to the following definition.
+
+\begin{definition}[Length of a smooth path]
+\label{def:length-smooth-path}
+Let
+\[
+  \Gamma:[a,b]\to\mathbb R^3
+\]
+be smooth.  Its length is
+\begin{equation}
+  \ell(\Gamma)
+  :=
+  \int_a^b
+  \lVert\Gamma'(t)\rVert\,dt
+  =
+  \int_a^b
+  \sqrt{
+    x'(t)^2+y'(t)^2+z'(t)^2
+  }\,dt.
+  \label{eq:arc-length-space}
+\end{equation}
+\end{definition}
+
+For a plane path
+\[
+  \Gamma(t)=(x(t),y(t)),
+\]
+this becomes
+\begin{equation}
+  \ell(\Gamma)
+  =
+  \int_a^b
+  \sqrt{x'(t)^2+y'(t)^2}\,dt.
+  \label{eq:arc-length-plane}
+\end{equation}
+
+If the curve is the graph
+\[
+  y=f(x),
+  \qquad
+  a\leq x\leq b,
+\]
+with $f\in C^1[a,b]$, we may take
+\[
+  \Gamma(x)=(x,f(x)),
+\]
+and obtain
+\begin{equation}
+  \ell
+  =
+  \int_a^b
+  \sqrt{1+f'(x)^2}\,dx.
+  \label{eq:arc-length-graph}
+\end{equation}
+
+
+\begin{example}[A circle and a logical warning]
+\label{ex:circle-length-parametric}
+Consider
+\[
+  x(t)=R\cos(2\pi t),
+  \qquad
+  y(t)=R\sin(2\pi t),
+  \qquad
+  0\leq t\leq1.
+\]
+Then
+\[
+  x'(t)=-2\pi R\sin(2\pi t),
+  \qquad
+  y'(t)=2\pi R\cos(2\pi t),
+\]
+so
+\[
+  \sqrt{x'(t)^2+y'(t)^2}
+  =
+  2\pi R.
+\]
+Consequently,
+\[
+  \ell
+  =
+  \int_0^1 2\pi R\,dt
+  =
+  2\pi R.
+\]
+
+There is, however, a logical subtlety.  In an elementary geometric construction,
+$\sin\theta$ and $\cos\theta$ are themselves introduced through rotation by an
+angle $\theta$, while the magnitude of the angle is measured by arc length on the
+unit circle.  Thus using trigonometric functions to \emph{derive} the circumference
+of a circle may conceal a circular definition.
+
+The difficulty is one of foundations rather than computation, and can be avoided
+by defining the relevant quantities in a different order.
+\end{example}
+
+
+\begin{example}[The semicircle and the first appearance of an improper integral]
+\label{ex:semicircle-arc-length}
+Consider the upper semicircle
+\[
+  y=\sqrt{1-x^2},
+  \qquad
+  -1\leq x\leq1.
+\]
+Formally,
+\[
+  y'(x)
+  =
+  -\frac{x}{\sqrt{1-x^2}},
+\]
+and
+\[
+  \sqrt{1+y'(x)^2}
+  =
+  \frac1{\sqrt{1-x^2}}.
+\]
+Thus one is led to
+\[
+  \int_{-1}^{1}
+  \frac{dx}{\sqrt{1-x^2}}.
+\]
+But the integrand is unbounded at $x=\pm1$, so this is not an ordinary Riemann
+integral in the sense developed so far.
+
+For $\delta>0$, however,
+\[
+  \ell_\delta
+  :=
+  \int_{-1+\delta}^{1-\delta}
+  \frac{dx}{\sqrt{1-x^2}}
+\]
+is an ordinary Riemann integral.  Integration by parts gives
+\[
+  \int
+  \frac{dx}{\sqrt{1-x^2}}
+  =
+  2\int\sqrt{1-x^2}\,dx
+  -
+  x\sqrt{1-x^2}.
+\]
+Hence
+\[
+  \lim_{\delta\to0^+}\ell_\delta
+  =
+  2\int_{-1}^{1}\sqrt{1-x^2}\,dx.
+\]
+If the length of the unit semicircle is denoted by $\pi$, then
+\begin{equation}
+  \pi
+  =
+  2\int_{-1}^{1}\sqrt{1-x^2}\,dx.
+  \label{eq:pi-semicircle-area-integral}
+\end{equation}
+The integral on the right is an ordinary Riemann integral.
+
+The limiting interpretation on the left is precisely the kind of extension of
+the integral that will be formalized in the next section.
+\end{example}
+
+\begin{observation}[Arc length and trigonometric functions]
+The same geometric viewpoint permits one to define inverse trigonometric
+functions through arc length; for example, in the limiting sense just described,
+\[
+  \arccos x
+  =
+  \int_x^1
+  \frac{dt}{\sqrt{1-t^2}}.
+\]
+The cosine function may then be recovered as the inverse of this function on the
+appropriate interval.  This illustrates that the familiar trigonometric functions
+and the geometry of the circle are logically intertwined.
+\end{observation}
+
+
+We must still verify that the number in
+\eqref{eq:arc-length-space}
+belongs to the curve itself and does not depend on the chosen parameter.
+
+\begin{definition}[Admissible change of parameter]
+\label{def:admissible-change-parameter}
+Let
+\[
+  \Gamma:[a,b]\to\mathbb R^3
+\]
+be a smooth path.  A smooth path
+\[
+  \widetilde\Gamma:[\alpha,\beta]\to\mathbb R^3
+\]
+is obtained from $\Gamma$ by an \emph{admissible change of parameter} if there
+exists a smooth mapping
+\[
+  T:[\alpha,\beta]\to[a,b]
+\]
+such that
+\[
+  T(\alpha)=a,
+  \qquad
+  T(\beta)=b,
+  \qquad
+  T'(\tau)>0,
+\]
+and
+\[
+  \widetilde\Gamma
+  =
+  \Gamma\circ T.
+\]
+\end{definition}
+
+\begin{proposition}[Invariance of arc length under reparametrization]
+\label{prop:arc-length-reparametrization}
+If $\widetilde\Gamma$ is obtained from $\Gamma$ by an admissible change of
+parameter, then
+\[
+  \ell(\widetilde\Gamma)
+  =
+  \ell(\Gamma).
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  t=T(\tau).
+\]
+By the chain rule,
+\[
+  \widetilde\Gamma'(\tau)
+  =
+  \Gamma'(T(\tau))T'(\tau).
+\]
+Since $T'(\tau)>0$,
+\[
+  \lVert\widetilde\Gamma'(\tau)\rVert
+  =
+  \lVert\Gamma'(T(\tau))\rVert T'(\tau).
+\]
+Therefore, by change of variable,
+\begin{align*}
+  \ell(\widetilde\Gamma)
+  &=
+  \int_\alpha^\beta
+  \lVert\widetilde\Gamma'(\tau)\rVert\,d\tau
+  \\
+  &=
+  \int_\alpha^\beta
+  \lVert\Gamma'(T(\tau))\rVert
+  T'(\tau)\,d\tau
+  \\
+  &=
+  \int_a^b
+  \lVert\Gamma'(t)\rVert\,dt
+  \\
+  &=
+  \ell(\Gamma).
+\end{align*}
+\end{proof}
+
+Thus, within the class of admissible parametrizations, it is legitimate to speak
+of the length of the curve itself.
+
+For a piecewise smooth path, its length is defined as the sum of the lengths of
+its smooth pieces.  Additivity immediately shows that this definition is
+independent of the particular finite subdivision into smooth pieces.
+
+
+\begin{example}[Length of an ellipse]
+\label{ex:ellipse-arc-length}
+Consider the ellipse
+\[
+  \frac{x^2}{a^2}
+  +
+  \frac{y^2}{b^2}
+  =
+  1,
+  \qquad
+  a\geq b>0.
+\]
+Using
+\[
+  x=a\sin\psi,
+  \qquad
+  y=b\cos\psi,
+  \qquad
+  0\leq\psi\leq2\pi,
+\]
+we obtain
+\begin{align*}
+  \ell
+  &=
+  \int_0^{2\pi}
+  \sqrt{
+    a^2\cos^2\psi
+    +
+    b^2\sin^2\psi
+  }\,d\psi
+  \\
+  &=
+  4a
+  \int_0^{\pi/2}
+  \sqrt{
+    1-k^2\sin^2\psi
+  }\,d\psi,
+\end{align*}
+where
+\[
+  k^2
+  :=
+  1-\frac{b^2}{a^2}.
+\]
+
+The function
+\[
+  E(k,\varphi)
+  :=
+  \int_0^\varphi
+  \sqrt{1-k^2\sin^2\psi}\,d\psi
+\]
+is called an \emph{elliptic integral of the second kind}.  Its value
+\[
+  E(k)
+  :=
+  E\left(k,\frac{\pi}{2}\right)
+\]
+is the corresponding \emph{complete elliptic integral}.  Hence
+\[
+  \boxed{
+  \ell=4aE(k).
+  }
+\]
+In general this quantity cannot be expressed by elementary functions.
+\end{example}
+
+
+\subsection{The Area of a Curvilinear Trapezoid}
+\label{subsec:area-curvilinear-trapezoid}
+
+Let
+\[
+  f\in R[a,b],
+  \qquad
+  f(x)\geq0.
+\]
+Consider the region bounded by the graph
+\[
+  y=f(x),
+\]
+the $x$-axis, and the vertical lines through $a$ and $b$.
+
+Let
+\[
+  S(\alpha,\beta)
+\]
+denote the area of the corresponding portion above
+$[\alpha,\beta]\subseteq[a,b]$.
+
+Area is additive:
+\[
+  S(\alpha,\gamma)
+  =
+  S(\alpha,\beta)
+  +
+  S(\beta,\gamma).
+\]
+Moreover, comparison with inscribed and circumscribed rectangles gives
+\[
+  \inf_{x\in[\alpha,\beta]}f(x)(\beta-\alpha)
+  \leq
+  S(\alpha,\beta)
+  \leq
+  \sup_{x\in[\alpha,\beta]}f(x)(\beta-\alpha).
+\]
+Hence
+\cref{prop:additive-density-integral}
+implies
+
+\begin{proposition}[Area under a graph]
+\label{prop:ma:area-under-graph}
+If
+\[
+  f\in R[a,b],
+  \qquad
+  f\geq0,
+\]
+then the area below the graph of $f$ and above $[a,b]$ is
+\begin{equation}
+  S
+  =
+  \int_a^b f(x)\,dx.
+  \label{eq:ma:area-under-graph}
+\end{equation}
+\end{proposition}
+
+
+\begin{example}[Area of an ellipse]
+\label{ex:ellipse-area}
+For the ellipse
+\[
+  \frac{x^2}{a^2}
+  +
+  \frac{y^2}{b^2}
+  =
+  1,
+\]
+the upper half is
+\[
+  y
+  =
+  b\sqrt{1-\frac{x^2}{a^2}}.
+\]
+By symmetry,
+\begin{align*}
+  S
+  &=
+  4b
+  \int_0^a
+  \sqrt{1-\frac{x^2}{a^2}}\,dx.
+\end{align*}
+Set
+\[
+  x=a\sin t,
+  \qquad
+  0\leq t\leq\frac{\pi}{2}.
+\]
+Then
+\begin{align*}
+  S
+  &=
+  4ab
+  \int_0^{\pi/2}
+  \cos^2t\,dt
+  \\
+  &=
+  2ab
+  \int_0^{\pi/2}
+  (1+\cos2t)\,dt
+  \\
+  &=
+  \pi ab.
+\end{align*}
+Thus
+\[
+  \boxed{S=\pi ab}.
+\]
+For $a=b=R$ this reduces to
+\[
+  S=\pi R^2.
+\]
+\end{example}
+
+\begin{remark}[Signed area]
+If $f$ changes sign, the integral
+\[
+  \int_a^b f(x)\,dx
+\]
+is no longer the ordinary geometric area of the region between the graph and the
+$x$-axis.  It is the \emph{algebraic} or signed area: portions above the axis enter
+with positive sign and portions below with negative sign.
+
+The geometric area is instead
+\[
+  \int_a^b |f(x)|\,dx
+\]
+whenever the region is described by a single graph.
+\end{remark}
+
+
+\subsection{Volume of a Solid of Revolution}
+\label{subsec:volume-solid-revolution}
+
+Suppose now that
+\[
+  f\in R[a,b],
+  \qquad
+  f\geq0,
+\]
+and rotate the curvilinear trapezoid beneath $y=f(x)$ about the $x$-axis.
+
+Let
+\[
+  V(\alpha,\beta)
+\]
+denote the volume generated by the part lying above
+$[\alpha,\beta]$.
+
+Volume is additive, and comparison with cylinders gives
+\begin{align*}
+  \pi
+  \left(
+    \inf_{x\in[\alpha,\beta]}f(x)
+  \right)^2
+  (\beta-\alpha)
+  &\leq
+  V(\alpha,\beta)
+  \\
+  &\leq
+  \pi
+  \left(
+    \sup_{x\in[\alpha,\beta]}f(x)
+  \right)^2
+  (\beta-\alpha).
+\end{align*}
+The local density is therefore the cross-sectional area
+\[
+  \pi f(x)^2.
+\]
+
+\begin{proposition}[Volume of a solid of revolution]
+\label{prop:volume-solid-revolution}
+The volume obtained by rotating the region
+\[
+  0\leq y\leq f(x),
+  \qquad
+  a\leq x\leq b,
+\]
+about the $x$-axis is
+\begin{equation}
+  V
+  =
+  \pi
+  \int_a^b f(x)^2\,dx.
+  \label{eq:volume-solid-revolution}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply
+\cref{prop:additive-density-integral}
+to the additive interval function $V(\alpha,\beta)$ and the integrable function
+\[
+  x\longmapsto\pi f(x)^2.
+\]
+\end{proof}
+
+
+\begin{example}[Volume of a ball]
+\label{ex:volume-ball}
+Rotate the semicircle
+\[
+  y=\sqrt{R^2-x^2},
+  \qquad
+  -R\leq x\leq R,
+\]
+about the $x$-axis.  The resulting solid is a ball of radius $R$.  Thus
+\begin{align*}
+  V
+  &=
+  \pi
+  \int_{-R}^{R}
+  (R^2-x^2)\,dx
+  \\
+  &=
+  \pi
+  \left[
+    R^2x-\frac{x^3}{3}
+  \right]_{-R}^{R}
+  \\
+  &=
+  \frac43\pi R^3.
+\end{align*}
+Hence
+\[
+  \boxed{
+  V=\frac43\pi R^3.
+  }
+\]
+\end{example}
+
+\begin{observation}[Geometry reduced to local densities]
+The formulas
+\[
+  S=\int_a^b f(x)\,dx,
+  \qquad
+  V=\pi\int_a^b f(x)^2\,dx
+\]
+are not unrelated recipes.  They arise from the same principle: identify the
+appropriate infinitesimal density and recover the additive global quantity by
+integration.
+
+A systematic theory of area and volume in higher dimensions will require
+additional work and will be developed later.
+\end{observation}
+
+
+\subsection{Work and Energy}
+\label{subsec:work-and-energy}
+
+For a constant force $\mathbf F$ and a displacement $\mathbf s$, the work
+performed by the force is
+\[
+  A
+  =
+  \langle\mathbf F,\mathbf s\rangle.
+\]
+If force and velocity vary along a trajectory, the corresponding local density
+with respect to time is
+\[
+  \langle
+    \mathbf F(\mathbf r(t)),
+    \mathbf r'(t)
+  \rangle.
+\]
+The same additive principle therefore leads to
+\begin{equation}
+  A
+  =
+  \int_a^b
+  \left\langle
+    \mathbf F(\mathbf r(t)),
+    \mathbf r'(t)
+  \right\rangle
+  dt,
+  \label{eq:work-along-path}
+\end{equation}
+provided the integrand is Riemann integrable.
+
+
+\begin{example}[Work near the surface of the Earth]
+\label{ex:near-earth-gravitational-work}
+Near the surface of the Earth, the magnitude of gravitational acceleration may
+be regarded as constant.  The work required to raise a body of mass $m$ from
+height $h_1$ to height $h_2$ is therefore
+\[
+  A
+  =
+  mg(h_2-h_1).
+\]
+This approximation ignores the variation of the gravitational force with
+distance from the center of the Earth.  The exact calculation will be given
+below.
+\end{example}
+
+
+\begin{example}[Elastic force and potential energy]
+\label{ex:spring-potential-energy}
+Suppose one endpoint of an ideal spring is fixed at the origin and the other is
+held at position $x$.  Hooke's law says that the external force required to hold
+the spring is
+\[
+  F_{\mathrm{ext}}(x)=kx.
+\]
+The work required to move the free endpoint from $a$ to $b$ is
+\begin{align*}
+  A(a,b)
+  &=
+  \int_a^b kx\,dx
+  \\
+  &=
+  \left.
+  \frac{kx^2}{2}
+  \right|_a^b.
+\end{align*}
+Thus the function
+\[
+  U(x)
+  :=
+  \frac{kx^2}{2}
+\]
+measures the stored potential energy of the spring.
+
+The force exerted \emph{by} the spring is
+\[
+  F(x)=-kx=-U'(x).
+\]
+A particle of mass $m$ attached to the spring therefore satisfies
+\[
+  m\ddot x=-kx.
+\]
+Along every solution,
+\begin{equation}
+  E
+  =
+  \frac12m\dot x^2
+  +
+  \frac12kx^2
+  \label{eq:spring-total-energy}
+\end{equation}
+is constant.
+\end{example}
+
+
+The preceding computation is not peculiar to Hooke's law.
+
+\begin{proposition}[Energy integral for a one-dimensional conservative equation]
+\label{prop:one-dimensional-energy-integral}
+Suppose
+\[
+  \ddot s=f(s),
+\]
+and let $U$ satisfy
+\[
+  U'(s)=-f(s).
+\]
+Then every solution satisfies
+\begin{equation}
+  \frac12\dot s^2+U(s)=E,
+  \label{eq:one-dimensional-energy}
+\end{equation}
+where $E$ is constant.
+\end{proposition}
+
+\begin{proof}
+Differentiate the left-hand side:
+\begin{align*}
+  \frac{d}{dt}
+  \left(
+    \frac12\dot s^2+U(s)
+  \right)
+  &=
+  \dot s\ddot s
+  +
+  U'(s)\dot s
+  \\
+  &=
+  \dot s
+  \bigl(
+    \ddot s-f(s)
+  \bigr)
+  \\
+  &=
+  0.
+\end{align*}
+\end{proof}
+
+Whenever
+\[
+  E-U(s)>0,
+\]
+equation
+\eqref{eq:one-dimensional-energy}
+gives
+\[
+  \dot s
+  =
+  \pm
+  \sqrt{2(E-U(s))}.
+\]
+Consequently,
+\[
+  \frac{dt}{ds}
+  =
+  \pm
+  \frac1{\sqrt{2(E-U(s))}},
+\]
+and hence
+\begin{equation}
+  t
+  =
+  C
+  \pm
+  \int
+  \frac{ds}{
+    \sqrt{2(E-U(s))}
+  }.
+  \label{eq:energy-quadrature}
+\end{equation}
+
+Thus conservation of energy reduces the second-order differential equation to a
+single integration.  The price is that the solution is initially obtained in the
+inverse form $t=t(s)$.
+
+
+\begin{observation}[Potential energy and stability]
+\label{obs:potential-energy-stability}
+For a one-dimensional conservative force
+\[
+  F(x)=-U'(x),
+\]
+an equilibrium point $x_0$ satisfies
+\[
+  U'(x_0)=0.
+\]
+A strict local minimum of $U$ corresponds to a stable equilibrium in the usual
+mechanical sense: sufficiently small energies above $U(x_0)$ confine the motion
+to a neighborhood of $x_0$.
+
+Replacing $F$ by $-F$ replaces the potential $U$ by $-U$ up to an additive
+constant, so minima and maxima exchange their roles.
+\end{observation}
+
+
+\begin{example}[Motion on a frictionless track]
+\label{ex:frictionless-track-energy}
+Suppose a particle of mass $m$ moves under gravity along a smooth frictionless
+track.  Let $s$ be arc length along the track and let $h(s)$ be the height of the
+corresponding point.
+
+If $F(s)$ is the tangential component of gravity, then
+\[
+  m\ddot s=F(s),
+\]
+and the potential energy satisfies
+\[
+  U'(s)=-F(s).
+\]
+Up to an additive constant,
+\[
+  U(s)=mgh(s).
+\]
+Hence
+\begin{equation}
+  \frac12m\dot s^2+mgh(s)=E.
+  \label{eq:track-energy}
+\end{equation}
+
+Suppose
+\[
+  s(0)=s_0,
+  \qquad
+  \dot s(0)=0,
+  \qquad
+  h(s_0)=h_0.
+\]
+Then
+\[
+  E=mgh_0,
+\]
+and therefore
+\[
+  \dot s^2
+  =
+  2g\bigl(h_0-h(s)\bigr).
+\]
+On a portion of the motion where $s$ increases,
+\begin{equation}
+  t
+  =
+  \int_{s_0}^{s}
+  \frac{d\sigma}{
+    \sqrt{
+      2g\bigl(h_0-h(\sigma)\bigr)
+    }
+  }.
+  \label{eq:track-time-integral}
+\end{equation}
+\end{example}
+
+
+\begin{example}[The mathematical pendulum]
+\label{ex:pendulum-elliptic-integral}
+Consider a pendulum of length $R$.  Let $\varphi$ be the angular displacement
+from the downward vertical position, and suppose that the pendulum is released
+from rest at
+\[
+  \varphi=-\varphi_0.
+\]
+Since
+\[
+  s=R\varphi,
+\]
+the equation of motion is
+\begin{equation}
+  R\ddot\varphi
+  =
+  -g\sin\varphi.
+  \label{eq:pendulum-equation}
+\end{equation}
+
+Equivalently, conservation of energy gives
+\[
+  \frac12mR^2\dot\varphi^2
+  +
+  mgR(1-\cos\varphi)
+  =
+  mgR(1-\cos\varphi_0).
+\]
+Therefore
+\[
+  \dot\varphi^2
+  =
+  \frac{2g}{R}
+  \bigl(
+    \cos\varphi-\cos\varphi_0
+  \bigr).
+\]
+Using
+\[
+  \cos\varphi-\cos\varphi_0
+  =
+  2
+  \left(
+    \sin^2\frac{\varphi_0}{2}
+    -
+    \sin^2\frac{\varphi}{2}
+  \right),
+\]
+we obtain
+\begin{equation}
+  t
+  =
+  \frac12
+  \sqrt{\frac{R}{g}}
+  \int_{-\varphi_0}^{\varphi}
+  \frac{d\psi}{
+    \sqrt{
+      \sin^2(\varphi_0/2)
+      -
+      \sin^2(\psi/2)
+    }
+  }.
+  \label{eq:pendulum-time-integral}
+\end{equation}
+
+For a half-period,
+\[
+  \frac{T}{2}
+  =
+  \frac12
+  \sqrt{\frac{R}{g}}
+  \int_{-\varphi_0}^{\varphi_0}
+  \frac{d\psi}{
+    \sqrt{
+      \sin^2(\varphi_0/2)
+      -
+      \sin^2(\psi/2)
+    }
+  }.
+\]
+Set
+\[
+  \frac{
+    \sin(\psi/2)
+  }{
+    \sin(\varphi_0/2)
+  }
+  =
+  \sin\theta
+\]
+and define
+\[
+  k
+  :=
+  \sin\frac{\varphi_0}{2}.
+\]
+Then
+\begin{equation}
+  T
+  =
+  4
+  \sqrt{\frac{R}{g}}
+  \int_0^{\pi/2}
+  \frac{d\theta}{
+    \sqrt{1-k^2\sin^2\theta}
+  }.
+  \label{eq:pendulum-period-elliptic}
+\end{equation}
+
+The integral
+\[
+  F(k,\varphi)
+  :=
+  \int_0^\varphi
+  \frac{d\theta}{
+    \sqrt{1-k^2\sin^2\theta}
+  }
+\]
+is an \emph{elliptic integral of the first kind}.  Its complete form is
+\[
+  K(k)
+  :=
+  F\left(k,\frac{\pi}{2}\right).
+\]
+Thus
+\begin{equation}
+  \boxed{
+  T
+  =
+  4
+  \sqrt{\frac{R}{g}}
+  K(k).
+  }
+  \label{eq:pendulum-period-complete-elliptic}
+\end{equation}
+
+If the amplitude $\varphi_0$ is small, then
+\[
+  k=\sin\frac{\varphi_0}{2}\approx0
+\]
+and
+\[
+  K(0)
+  =
+  \int_0^{\pi/2}d\theta
+  =
+  \frac{\pi}{2}.
+\]
+Hence
+\begin{equation}
+  T
+  \approx
+  2\pi
+  \sqrt{\frac{R}{g}},
+  \label{eq:small-pendulum-period}
+\end{equation}
+which is the familiar small-oscillation formula.
+\end{example}
+
+\begin{observation}[Why improper integrals are unavoidable]
+The integrands in
+\eqref{eq:track-time-integral}
+and
+\eqref{eq:pendulum-time-integral}
+become unbounded at turning points, exactly as the arc-length integrand for the
+semicircle became unbounded at its endpoints.
+
+Thus two independent geometric and mechanical problems have now forced the
+same question: how should an integral be defined when the integrand is unbounded,
+or when the interval itself is unbounded?  This is the subject of the next section.
+\end{observation}
+
+
+\begin{example}[Newtonian gravity]
+\label{ex:newtonian-gravity-work}
+Let
+\[
+  \mathbf r(t)
+  =
+  \bigl(x(t),y(t),z(t)\bigr)
+\]
+describe the motion of a body of mass $m$ outside the Earth, whose mass is $M$.
+Taking the Earth's center as the origin, the gravitational force is
+\[
+  \mathbf F_g(\mathbf r)
+  =
+  -GMm
+  \frac{\mathbf r}{\lVert\mathbf r\rVert^3}.
+\]
+The work done by gravity between times $a$ and $b$ is
+\begin{align*}
+  W_g
+  &=
+  \int_a^b
+  \left\langle
+    \mathbf F_g(\mathbf r(t)),
+    \mathbf r'(t)
+  \right\rangle
+  dt
+  \\
+  &=
+  -GMm
+  \int_a^b
+  \frac{
+    \langle\mathbf r(t),\mathbf r'(t)\rangle
+  }{
+    \lVert\mathbf r(t)\rVert^3
+  }\,dt.
+\end{align*}
+Since
+\[
+  \frac{d}{dt}
+  \frac1{\lVert\mathbf r(t)\rVert}
+  =
+  -
+  \frac{
+    \langle\mathbf r(t),\mathbf r'(t)\rangle
+  }{
+    \lVert\mathbf r(t)\rVert^3
+  },
+\]
+we find
+\begin{equation}
+  W_g
+  =
+  GMm
+  \left(
+    \frac1{\lVert\mathbf r(b)\rVert}
+    -
+    \frac1{\lVert\mathbf r(a)\rVert}
+  \right).
+  \label{eq:newtonian-gravity-work}
+\end{equation}
+
+Thus the work depends only on the initial and final distances from the Earth's
+center, not on the particular path.
+
+The work required \emph{against} gravity to move the body from radius $r_0$ to
+a larger radius $r_1$ is
+\begin{equation}
+  A_{r_0,r_1}
+  =
+  GMm
+  \left(
+    \frac1{r_0}-\frac1{r_1}
+  \right).
+  \label{eq:work-against-gravity}
+\end{equation}
+If
+\[
+  \Phi(r):=\frac{GM}{r},
+\]
+then
+\[
+  A_{r_0,r_1}
+  =
+  m\bigl(\Phi(r_0)-\Phi(r_1)\bigr).
+\]
+The function $\Phi$ is the Newtonian potential in the convention used here.
+
+If $R$ is the radius of the Earth, then
+\[
+  g=\frac{GM}{R^2},
+\]
+so
+\[
+  \Phi(r)
+  =
+  \frac{gR^2}{r}.
+\]
+Consequently the work required to move a mass $m$ from the Earth's surface to
+infinite distance is
+\begin{align*}
+  A_{\mathrm{esc}}
+  &=
+  \lim_{r\to+\infty}
+  GMm
+  \left(
+    \frac1R-\frac1r
+  \right)
+  \\
+  &=
+  \frac{GMm}{R}
+  \\
+  &=
+  mgR.
+\end{align*}
+\end{example}
+
+
+The preceding calculation also determines the escape velocity.
+
+\begin{corollary}[Escape velocity]
+\label{cor:escape-velocity}
+Ignoring atmospheric resistance and the rotation of the Earth, the minimum
+speed required at the Earth's surface to escape its gravitational field is
+\[
+  \boxed{
+  v_{\mathrm{esc}}
+  =
+  \sqrt{2gR}.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+At the threshold of escape, the body reaches infinite distance with limiting
+speed zero.  Its initial kinetic energy must therefore equal the work
+\[
+  mgR
+\]
+required to escape:
+\[
+  \frac12mv_{\mathrm{esc}}^2
+  =
+  mgR.
+\]
+Cancelling $m$ gives
+\[
+  v_{\mathrm{esc}}
+  =
+  \sqrt{2gR}.
+\]
+\end{proof}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:applications-integration-selected-problems}
+
+The original exercises on the relation between force and potential, escape
+velocity, and the small-amplitude pendulum have been incorporated into the main
+text.  We retain two problems whose solutions extend the section in different
+directions: the first develops the geometry of a parametrized curve, while the
+second extracts a fundamental inequality from the geometry of area.
+
+
+\begin{exercise}[The cycloid]
+\label{ex:cycloid-rolling-wheel}
+A wheel of radius $r$ rolls without slipping along a horizontal line with
+constant velocity $v$.  At time $t=0$, the marked point $A$ is the uppermost
+point of the wheel and has coordinates
+\[
+  A=(0,2r).
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Find the motion
+  \[
+    t\longmapsto(x(t),y(t))
+  \]
+  of $A$.
+
+  \item Find its velocity and speed.
+
+  \item Show that the trajectory is a cycloid.
+
+  \item Find the length of one period, equivalently one arch, of the cycloid.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Since the wheel rolls without slipping, its angular velocity has magnitude
+\[
+  \omega=\frac vr.
+\]
+Put
+\[
+  \theta:=\frac{vt}{r}.
+\]
+The center of the wheel is
+\[
+  C(t)=(vt,r)=(r\theta,r).
+\]
+The wheel rotates clockwise through the angle $\theta$.  Since the marked point
+starts at the top, its position relative to the center is
+\[
+  \bigl(r\sin\theta,r\cos\theta\bigr).
+\]
+Therefore
+\begin{equation}
+  x(t)
+  =
+  vt+r\sin\frac{vt}{r},
+  \qquad
+  y(t)
+  =
+  r+r\cos\frac{vt}{r}.
+  \label{eq:cycloid-motion-time}
+\end{equation}
+
+Equivalently,
+\begin{equation}
+  x
+  =
+  r(\theta+\sin\theta),
+  \qquad
+  y
+  =
+  r(1+\cos\theta).
+  \label{eq:cycloid-parametrization-shifted}
+\end{equation}
+
+Differentiating,
+\[
+  x'(t)
+  =
+  v
+  \left(
+    1+\cos\frac{vt}{r}
+  \right),
+\]
+and
+\[
+  y'(t)
+  =
+  -v
+  \sin\frac{vt}{r}.
+\]
+Thus
+\begin{align*}
+  \lVert\mathbf v(t)\rVert
+  &=
+  v
+  \sqrt{
+    \left(1+\cos\theta\right)^2
+    +
+    \sin^2\theta
+  }
+  \\
+  &=
+  v\sqrt{2+2\cos\theta}
+  \\
+  &=
+  2v
+  \left|
+    \cos\frac{\theta}{2}
+  \right|.
+\end{align*}
+
+At
+\[
+  \theta=\pi+2k\pi
+\]
+the point is instantaneously at rest and lies on the horizontal line:
+\[
+  y=0.
+\]
+These are the cusps of the trajectory.
+
+To compare
+\eqref{eq:cycloid-parametrization-shifted}
+with the standard form, put
+\[
+  \theta=\pi+u.
+\]
+After translating the $x$-coordinate by $\pi r$, one obtains
+\[
+  X=r(u-\sin u),
+  \qquad
+  Y=r(1-\cos u),
+\]
+which is the standard parametrization of a cycloid.
+
+One complete rolling period corresponds to
+\[
+  0\leq\theta\leq2\pi,
+\]
+or
+\[
+  0\leq t\leq\frac{2\pi r}{v}.
+\]
+Hence
+\begin{align*}
+  \ell
+  &=
+  \int_0^{2\pi r/v}
+  \lVert\mathbf v(t)\rVert\,dt
+  \\
+  &=
+  2v
+  \int_0^{2\pi r/v}
+  \left|
+    \cos\frac{vt}{2r}
+  \right|dt.
+\end{align*}
+Using
+\[
+  \theta=\frac{vt}{r},
+  \qquad
+  dt=\frac rv\,d\theta,
+\]
+we obtain
+\begin{align*}
+  \ell
+  &=
+  2r
+  \int_0^{2\pi}
+  \left|
+    \cos\frac{\theta}{2}
+  \right|d\theta
+  \\
+  &=
+  4r
+  \int_0^\pi|\cos u|\,du
+  \\
+  &=
+  8r.
+\end{align*}
+Therefore the length of one arch of the cycloid is
+\[
+  \boxed{\ell=8r}.
+\]
+\end{solution}
+
+
+\begin{exercise}[Young's inequality from areas]
+\label{ex:young-inequality-area}
+Let
+\[
+  y=f(x),
+  \qquad
+  x=g(y)
+\]
+be mutually inverse continuous increasing functions on $[0,\infty)$ satisfying
+\[
+  f(0)=g(0)=0.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Prove that for $x,y\geq0$,
+  \begin{equation}
+    xy
+    \leq
+    \int_0^x f(t)\,dt
+    +
+    \int_0^y g(s)\,ds.
+    \label{eq:young-integral-form}
+  \end{equation}
+
+  \item Let
+  \[
+    p,q>1,
+    \qquad
+    \frac1p+\frac1q=1.
+  \]
+  Deduce Young's inequality
+  \begin{equation}
+    xy
+    \leq
+    \frac{x^p}{p}
+    +
+    \frac{y^q}{q},
+    \qquad
+    x,y\geq0.
+    \label{eq:young-conjugate-exponents}
+  \end{equation}
+
+  \item Determine when equality holds.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+The graphs
+\[
+  y=f(x)
+  \qquad\text{and}\qquad
+  x=g(y)
+\]
+describe the same curve, viewed with the coordinate roles interchanged.
+
+Let
+\[
+  a:=g(y),
+\]
+so that
+\[
+  f(a)=y.
+\]
+The rectangle
+\[
+  [0,a]\times[0,y]
+\]
+is divided by the graph into the two regions whose areas are
+\[
+  \int_0^a f(t)\,dt
+\]
+and
+\[
+  \int_0^y g(s)\,ds.
+\]
+Consequently,
+\begin{equation}
+  ay
+  =
+  \int_0^a f(t)\,dt
+  +
+  \int_0^y g(s)\,ds.
+  \label{eq:inverse-functions-area-identity}
+\end{equation}
+
+For fixed $y$, define
+\[
+  H(x)
+  :=
+  \int_0^x f(t)\,dt
+  +
+  \int_0^y g(s)\,ds
+  -
+  xy.
+\]
+Then
+\[
+  H'(x)=f(x)-y.
+\]
+Since $f$ is increasing,
+\[
+  H'(x)\leq0
+  \quad\text{for }x\leq a,
+\]
+and
+\[
+  H'(x)\geq0
+  \quad\text{for }x\geq a.
+\]
+Thus $H$ attains its minimum at $x=a$.  By
+\eqref{eq:inverse-functions-area-identity},
+\[
+  H(a)=0.
+\]
+Therefore
+\[
+  H(x)\geq0,
+\]
+which proves
+\[
+  xy
+  \leq
+  \int_0^x f(t)\,dt
+  +
+  \int_0^y g(s)\,ds.
+\]
+
+For part~(b), take
+\[
+  f(t)=t^{p-1}.
+\]
+Its inverse is
+\[
+  g(s)
+  =
+  s^{1/(p-1)}.
+\]
+Since
+\[
+  \frac1p+\frac1q=1,
+\]
+we have
+\[
+  q=\frac{p}{p-1},
+  \qquad
+  q-1=\frac1{p-1}.
+\]
+Hence
+\[
+  g(s)=s^{q-1}.
+\]
+Substituting into
+\eqref{eq:young-integral-form},
+\begin{align*}
+  xy
+  &\leq
+  \int_0^x t^{p-1}\,dt
+  +
+  \int_0^y s^{q-1}\,ds
+  \\
+  &=
+  \frac{x^p}{p}
+  +
+  \frac{y^q}{q}.
+\end{align*}
+
+Equality in the integral form occurs precisely when
+\[
+  x=g(y),
+\]
+or equivalently
+\[
+  y=f(x).
+\]
+For the power functions this becomes
+\[
+  y=x^{p-1}.
+\]
+Equivalently,
+\[
+  x^p=y^q.
+\]
+Thus equality in Young's inequality holds exactly when
+\[
+  \boxed{x^p=y^q}.
+\]
+\end{solution}
+
+\section{Improper Integrals}
+\label{sec:improper-integrals}
+
+In the preceding section, two quite natural problems forced us beyond the
+ordinary Riemann integral.  The arc-length integral for a semicircle contains an
+integrand that becomes unbounded at the endpoints, while the time integral for
+a pendulum becomes unbounded at a turning point.  In both cases, however, the
+quantity of interest can still be approached by ordinary integrals over smaller
+closed intervals.
+
+This suggests a general principle: an improper integral is not a new kind of
+Riemann sum.  It is a \emph{limit of proper Riemann integrals}.  The convergence
+problem is therefore a problem about limits.
+
+
+\subsection{Definition, Examples, and Basic Properties}
+\label{subsec:improper-definition-properties}
+
+We begin with the simplest kind of impropriety: an infinite interval.
+
+\begin{definition}[Improper integral over an infinite interval]
+\label{def:improper-infinite-interval}
+Let
+\[
+  f:[a,\infty)\to\mathbb R
+\]
+be Riemann integrable on every closed interval
+\[
+  [a,b]\subset[a,\infty).
+\]
+If the finite limit
+\[
+  \lim_{b\to+\infty}
+  \int_a^b f(x)\,dx
+\]
+exists, we define
+\begin{equation}
+  \int_a^\infty f(x)\,dx
+  :=
+  \lim_{b\to+\infty}
+  \int_a^b f(x)\,dx.
+  \label{eq:improper-infinite-definition}
+\end{equation}
+The integral is then said to \emph{converge}.  If this limit does not exist as a
+finite real number, the improper integral is said to \emph{diverge}.
+\end{definition}
+
+\begin{example}[The basic integral at infinity]
+\label{ex:p-integral-infinity}
+Consider
+\[
+  \int_1^\infty\frac{dx}{x^\alpha}.
+\]
+For $b>1$ and $\alpha\neq1$,
+\[
+  \int_1^b x^{-\alpha}\,dx
+  =
+  \frac{b^{1-\alpha}-1}{1-\alpha},
+\]
+whereas for $\alpha=1$,
+\[
+  \int_1^b\frac{dx}{x}
+  =
+  \ln b.
+\]
+
+If $\alpha>1$, then
+\[
+  b^{1-\alpha}\to0,
+\]
+and hence
+\[
+  \int_1^\infty\frac{dx}{x^\alpha}
+  =
+  \frac{1}{\alpha-1}.
+\]
+If $\alpha=1$, the logarithm tends to $+\infty$, while if $\alpha<1$,
+\[
+  b^{1-\alpha}\to+\infty.
+\]
+Thus
+\begin{equation}
+  \boxed{
+  \int_1^\infty\frac{dx}{x^\alpha}
+  \text{ converges if and only if }\alpha>1.
+  }
+  \label{eq:p-integral-infinity-criterion}
+\end{equation}
+\end{example}
+
+
+The second possibility is that the interval is finite but the integrand becomes
+unbounded near one of its endpoints.
+
+\begin{definition}[Improper integral at a finite endpoint]
+\label{def:improper-finite-endpoint}
+Suppose
+\[
+  f:[a,B)\to\mathbb R
+\]
+is Riemann integrable on every closed interval
+\[
+  [a,b]\subset[a,B).
+\]
+If the finite limit exists, define
+\begin{equation}
+  \int_a^B f(x)\,dx
+  :=
+  \lim_{b\to B^-}
+  \int_a^b f(x)\,dx.
+  \label{eq:improper-right-endpoint}
+\end{equation}
+
+Similarly, if
+\[
+  f:(A,b]\to\mathbb R
+\]
+is Riemann integrable on every compact subinterval, define
+\begin{equation}
+  \int_A^b f(x)\,dx
+  :=
+  \lim_{a\to A^+}
+  \int_a^b f(x)\,dx
+  \label{eq:improper-left-endpoint}
+\end{equation}
+whenever the limit exists.
+
+Finally,
+\[
+  \int_{-\infty}^b f(x)\,dx
+  :=
+  \lim_{a\to-\infty}
+  \int_a^b f(x)\,dx
+\]
+whenever this limit exists.
+\end{definition}
+
+
+\begin{example}[The basic integral near a singular endpoint]
+\label{ex:p-integral-origin}
+Consider
+\[
+  \int_0^1\frac{dx}{x^\alpha}.
+\]
+For $0<a<1$ and $\alpha\neq1$,
+\[
+  \int_a^1x^{-\alpha}\,dx
+  =
+  \frac{1-a^{1-\alpha}}{1-\alpha},
+\]
+whereas
+\[
+  \int_a^1\frac{dx}{x}
+  =
+  -\ln a.
+\]
+Consequently,
+\begin{equation}
+  \boxed{
+  \int_0^1\frac{dx}{x^\alpha}
+  \text{ converges if and only if }\alpha<1,
+  }
+  \label{eq:p-integral-origin-criterion}
+\end{equation}
+and in that case
+\[
+  \int_0^1\frac{dx}{x^\alpha}
+  =
+  \frac{1}{1-\alpha}.
+\]
+\end{example}
+
+
+\begin{example}[An improper exponential integral]
+\label{ex:negative-infinity-exponential}
+We have
+\begin{align*}
+  \int_{-\infty}^{0}e^x\,dx
+  &=
+  \lim_{a\to-\infty}
+  \int_a^0e^x\,dx
+  \\
+  &=
+  \lim_{a\to-\infty}
+  \bigl(1-e^a\bigr)
+  \\
+  &=
+  1.
+\end{align*}
+\end{example}
+
+
+The two definitions above have exactly the same analytic form.  We shall
+therefore treat them simultaneously.
+
+\begin{definition}[Unified form of an improper integral]
+\label{def:unified-improper-integral}
+Let
+\[
+  \omega\in\mathbb R\cup\{+\infty\},
+\]
+and let
+\[
+  f:[a,\omega)\to\mathbb R
+\]
+be Riemann integrable on every closed interval
+\[
+  [a,b]\subset[a,\omega).
+\]
+We define
+\begin{equation}
+  \int_a^\omega f(x)\,dx
+  :=
+  \lim_{\substack{b\to\omega\\ b<\omega}}
+  \int_a^b f(x)\,dx,
+  \label{eq:unified-improper-integral}
+\end{equation}
+provided the limit exists as a finite real number.
+\end{definition}
+
+The point $\omega$ will be called the \emph{singular endpoint} of the integral.
+It may represent an actual finite point where the integrand ceases to be bounded,
+or the point $+\infty$.
+
+\begin{observation}[Improper integration is an iterated limiting process]
+The ordinary Riemann integral
+\[
+  \int_a^b f(x)\,dx
+\]
+is itself defined as a limit of Riemann sums.  The improper integral
+\[
+  \int_a^\omega f(x)\,dx
+\]
+takes a second limit, this time with respect to the endpoint $b$:
+\[
+  \int_a^\omega f
+  =
+  \lim_{b\to\omega}
+  \left(
+    \lim_{\lambda(P)\to0}
+    \sigma(f;P,\xi)
+  \right).
+\]
+Keeping these two limiting processes conceptually distinct will become important
+later when parameters and multiple integrals are considered.
+\end{observation}
+
+
+The ordinary algebraic properties of the integral survive this extension.
+
+\begin{proposition}[Basic properties of improper integrals]
+\label{prop:basic-properties-improper-integrals}
+Let $f$ and $g$ be defined on $[a,\omega)$ and Riemann integrable on every
+compact subinterval.  Suppose that
+\[
+  \int_a^\omega f(x)\,dx,
+  \qquad
+  \int_a^\omega g(x)\,dx
+\]
+both converge.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $\omega<\infty$ and $f\in R[a,\omega]$, then the proper and improper
+  interpretations agree:
+  \[
+    \int_a^\omega f(x)\,dx
+    =
+    \lim_{b\to\omega^-}
+    \int_a^b f(x)\,dx.
+  \]
+
+  \item For any $\lambda_1,\lambda_2\in\mathbb R$,
+  \[
+    \int_a^\omega
+    \bigl(
+      \lambda_1f+\lambda_2g
+    \bigr)(x)\,dx
+    =
+    \lambda_1
+    \int_a^\omega f(x)\,dx
+    +
+    \lambda_2
+    \int_a^\omega g(x)\,dx.
+  \]
+
+  \item For every $c\in[a,\omega)$,
+  \begin{equation}
+    \int_a^\omega f(x)\,dx
+    =
+    \int_a^c f(x)\,dx
+    +
+    \int_c^\omega f(x)\,dx.
+    \label{eq:improper-additivity}
+  \end{equation}
+
+  \item Let
+  \[
+    \varphi:[\alpha,\gamma)\to[a,\omega)
+  \]
+  be a $C^1$ strictly increasing mapping such that
+  \[
+    \varphi(\alpha)=a,
+    \qquad
+    \varphi(t)\to\omega
+    \quad\text{as }t\to\gamma^-.
+  \]
+  Then
+  \begin{equation}
+    \int_a^\omega f(x)\,dx
+    =
+    \int_\alpha^\gamma
+    f(\varphi(t))\varphi'(t)\,dt.
+    \label{eq:improper-change-variable}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(i), put
+\[
+  F(b):=\int_a^b f(x)\,dx.
+\]
+Since $f\in R[a,\omega]$, the function $F$ is continuous at $\omega$.  Hence
+\[
+  \lim_{b\to\omega^-}F(b)
+  =
+  F(\omega)
+  =
+  \int_a^\omega f(x)\,dx.
+\]
+
+For part~(ii), for every $b<\omega$ the linearity of the proper integral gives
+\[
+  \int_a^b(\lambda_1f+\lambda_2g)(x)\,dx
+  =
+  \lambda_1\int_a^b f(x)\,dx
+  +
+  \lambda_2\int_a^b g(x)\,dx.
+\]
+Passing to the limit as $b\to\omega$ proves the assertion.
+
+For part~(iii), if $b>c$, then
+\[
+  \int_a^b f(x)\,dx
+  =
+  \int_a^c f(x)\,dx
+  +
+  \int_c^b f(x)\,dx.
+\]
+Letting $b\to\omega$ gives
+\eqref{eq:improper-additivity}.
+
+Finally, if $b=\varphi(\beta)$, the ordinary change-of-variable formula gives
+\[
+  \int_a^b f(x)\,dx
+  =
+  \int_\alpha^\beta
+  f(\varphi(t))\varphi'(t)\,dt.
+\]
+As $\beta\to\gamma^-$, one has
+\[
+  \varphi(\beta)\to\omega.
+\]
+Passing to the limit on both sides yields
+\eqref{eq:improper-change-variable}.
+\end{proof}
+
+
+\begin{remark}[Integration by parts]
+\label{rem:improper-integration-by-parts}
+Suppose
+\[
+  f,g\in C^1([a,\omega))
+\]
+and the finite limit
+\[
+  \lim_{x\to\omega}f(x)g(x)
+\]
+exists.  Then the two improper integrals
+\[
+  \int_a^\omega f(x)g'(x)\,dx,
+  \qquad
+  \int_a^\omega f'(x)g(x)\,dx
+\]
+either both converge or both diverge.  If they converge, then
+\begin{equation}
+  \int_a^\omega f(x)g'(x)\,dx
+  =
+  \left.
+    f(x)g(x)
+  \right|_a^\omega
+  -
+  \int_a^\omega f'(x)g(x)\,dx,
+  \label{eq:improper-integration-by-parts}
+\end{equation}
+where
+\[
+  \left.
+    f(x)g(x)
+  \right|_a^\omega
+  :=
+  \lim_{x\to\omega}f(x)g(x)-f(a)g(a).
+\]
+
+Indeed, this follows by applying integration by parts on $[a,b]$ and then letting
+$b\to\omega$.
+\end{remark}
+
+
+\begin{observation}[Convergence ignores a finite initial piece]
+\label{obs:improper-tail-principle}
+By additivity, for any fixed $c\in[a,\omega)$,
+\[
+  \int_a^\omega f(x)\,dx
+  \quad\text{and}\quad
+  \int_c^\omega f(x)\,dx
+\]
+either both converge or both diverge.
+
+Thus the convergence of an improper integral is a property of its behavior near
+the singular endpoint.  Altering the integrand on a fixed compact initial interval
+cannot affect convergence.
+\end{observation}
+
+This observation allows us to abbreviate the two basic model tests as
+\[
+  \int^\infty\frac{dx}{x^\alpha}
+  \quad\text{converges exactly when}\quad
+  \alpha>1,
+\]
+and
+\[
+  \int_{0^+}\frac{dx}{x^\alpha}
+  \quad\text{converges exactly when}\quad
+  \alpha<1.
+\]
+After translating the variable, the latter criterion becomes
+\begin{equation}
+  \int_{x_0^+}
+  \frac{dx}{(x-x_0)^\alpha}
+  \quad\text{converges exactly when}\quad
+  \alpha<1.
+  \label{eq:translated-local-p-integral}
+\end{equation}
+
+
+\subsection{Convergence of an Improper Integral}
+\label{subsec:improper-convergence}
+
+The definition reduces the convergence question to the existence of the limit of
+the function
+\[
+  F(b)
+  :=
+  \int_a^b f(x)\,dx.
+\]
+Consequently, the usual criteria for limits immediately produce criteria for
+improper integrals.
+
+
+\subsubsection*{The Cauchy criterion}
+
+\begin{proposition}[Cauchy criterion for an improper integral]
+\label{prop:cauchy-improper-integral}
+Let
+\[
+  f:[a,\omega)\to\mathbb R
+\]
+be Riemann integrable on every compact subinterval.  Then
+\[
+  \int_a^\omega f(x)\,dx
+\]
+converges if and only if for every $\varepsilon>0$ there exists
+$B\in[a,\omega)$ such that
+\begin{equation}
+  \left|
+    \int_{b_1}^{b_2}f(x)\,dx
+  \right|
+  <\varepsilon
+  \label{eq:cauchy-improper-integral}
+\end{equation}
+whenever
+\[
+  B<b_1<\omega,
+  \qquad
+  B<b_2<\omega.
+\]
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  F(b):=\int_a^b f(x)\,dx.
+\]
+For any $b_1,b_2<\omega$,
+\[
+  F(b_2)-F(b_1)
+  =
+  \int_{b_1}^{b_2}f(x)\,dx.
+\]
+Thus condition
+\eqref{eq:cauchy-improper-integral}
+is exactly the Cauchy criterion for the existence of the finite limit
+\[
+  \lim_{b\to\omega}F(b).
+\]
+By the definition of the improper integral, this is equivalent to convergence of
+\[
+  \int_a^\omega f(x)\,dx.
+\]
+\end{proof}
+
+\begin{observation}[The tail must become negligible]
+The Cauchy criterion says that convergence is equivalent to the following
+principle:
+\[
+  \boxed{
+  \text{all sufficiently remote pieces of the integral must be arbitrarily small}.
+  }
+\]
+This is the exact analogue of the Cauchy criterion for an infinite series.
+\end{observation}
+
+
+\subsubsection*{Absolute convergence and comparison}
+
+\begin{definition}[Absolute convergence]
+\label{def:absolute-convergence-improper}
+The improper integral
+\[
+  \int_a^\omega f(x)\,dx
+\]
+is said to \emph{converge absolutely} if
+\[
+  \int_a^\omega |f(x)|\,dx
+\]
+converges.
+\end{definition}
+
+\begin{proposition}[Absolute convergence implies convergence]
+\label{prop:absolute-implies-improper}
+If
+\[
+  \int_a^\omega |f(x)|\,dx
+\]
+converges, then
+\[
+  \int_a^\omega f(x)\,dx
+\]
+converges.
+\end{proposition}
+
+\begin{proof}
+For $b_1,b_2<\omega$,
+\[
+  \left|
+    \int_{b_1}^{b_2}f(x)\,dx
+  \right|
+  \leq
+  \int_{\min\{b_1,b_2\}}^{\max\{b_1,b_2\}}
+  |f(x)|\,dx.
+\]
+Since the integral of $|f|$ converges, its tails satisfy the Cauchy criterion.
+Hence the tails of the integral of $f$ also satisfy the Cauchy criterion.
+By
+\cref{prop:cauchy-improper-integral},
+the integral of $f$ converges.
+\end{proof}
+
+
+For nonnegative functions, convergence has an especially simple description.
+
+\begin{proposition}[Criterion for a nonnegative integrand]
+\label{prop:nonnegative-improper-bounded}
+Suppose
+\[
+  f(x)\geq0
+  \qquad(a\leq x<\omega).
+\]
+Then
+\[
+  \int_a^\omega f(x)\,dx
+\]
+converges if and only if the function
+\[
+  F(b)
+  :=
+  \int_a^b f(x)\,dx
+\]
+is bounded above on $[a,\omega)$.
+\end{proposition}
+
+\begin{proof}
+Since $f\geq0$, the function $F$ is nondecreasing.  A nondecreasing real-valued
+function has a finite limit at the right endpoint precisely when it is bounded
+above.  But
+\[
+  \lim_{b\to\omega}F(b)
+\]
+is exactly the improper integral in question.
+\end{proof}
+
+
+This proposition immediately connects improper integrals with infinite series.
+
+\begin{corollary}[Integral test for series]
+\label{cor:integral-test-series}
+Let
+\[
+  f:[1,\infty)\to[0,\infty)
+\]
+be nonincreasing and Riemann integrable on every closed interval $[1,b]$.
+Then
+\[
+  \sum_{n=1}^{\infty}f(n)
+\]
+and
+\[
+  \int_1^\infty f(x)\,dx
+\]
+either both converge or both diverge.
+\end{corollary}
+
+\begin{proof}
+For every $n\in\mathbb N$, monotonicity gives
+\[
+  f(n+1)
+  \leq
+  f(x)
+  \leq
+  f(n)
+  \qquad
+  (n\leq x\leq n+1).
+\]
+Hence
+\[
+  f(n+1)
+  \leq
+  \int_n^{n+1}f(x)\,dx
+  \leq
+  f(n).
+\]
+Summing from $n=1$ to $k$ yields
+\[
+  \sum_{n=1}^{k}f(n+1)
+  \leq
+  \int_1^{k+1}f(x)\,dx
+  \leq
+  \sum_{n=1}^{k}f(n).
+\]
+If
+\[
+  s_k:=\sum_{n=1}^{k}f(n),
+  \qquad
+  F(b):=\int_1^b f(x)\,dx,
+\]
+this becomes
+\[
+  s_{k+1}-f(1)
+  \leq
+  F(k+1)
+  \leq
+  s_k.
+\]
+
+Both $s_k$ and $F(b)$ are nondecreasing.  Thus one is bounded precisely when
+the other is bounded, and
+\cref{prop:nonnegative-improper-bounded}
+completes the proof.
+\end{proof}
+
+In particular,
+\[
+  \sum_{n=1}^\infty\frac1{n^\alpha}
+\]
+converges exactly when $\alpha>1$, in agreement with
+\cref{ex:p-integral-infinity}.
+
+
+\begin{theorem}[Comparison theorem]
+\label{thm:comparison-improper-integrals}
+Let $f$ and $g$ be locally Riemann integrable on $[a,\omega)$ and suppose
+\[
+  0\leq f(x)\leq g(x)
+  \qquad
+  (a\leq x<\omega).
+\]
+Then:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item if
+  \[
+    \int_a^\omega g(x)\,dx
+  \]
+  converges, then
+  \[
+    \int_a^\omega f(x)\,dx
+  \]
+  converges and
+  \[
+    \int_a^\omega f(x)\,dx
+    \leq
+    \int_a^\omega g(x)\,dx;
+  \]
+
+  \item if
+  \[
+    \int_a^\omega f(x)\,dx
+  \]
+  diverges, then
+  \[
+    \int_a^\omega g(x)\,dx
+  \]
+  diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $b<\omega$ define
+\[
+  F(b):=\int_a^b f(x)\,dx,
+  \qquad
+  G(b):=\int_a^b g(x)\,dx.
+\]
+Then
+\[
+  0\leq F(b)\leq G(b).
+\]
+
+If the integral of $g$ converges, then $G$ is bounded.  Hence $F$ is bounded,
+and
+\cref{prop:nonnegative-improper-bounded}
+shows that the integral of $f$ converges.  Passing to the limit in
+\[
+  F(b)\leq G(b)
+\]
+gives the asserted inequality.
+
+Part~(ii) is the contrapositive of part~(i).
+\end{proof}
+
+
+\begin{corollary}[Comparison by order and asymptotic equivalence]
+\label{cor:asymptotic-comparison-improper}
+Suppose $f,g\geq0$ near the singular endpoint $\omega$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If there exist constants $c_1,c_2>0$ such that
+  \[
+    c_1f(x)
+    \leq
+    g(x)
+    \leq
+    c_2f(x)
+  \]
+  sufficiently near $\omega$, then
+  \[
+    \int_a^\omega f(x)\,dx
+    \quad\text{and}\quad
+    \int_a^\omega g(x)\,dx
+  \]
+  either both converge or both diverge.
+
+  \item In particular, if
+  \[
+    f(x)\sim g(x)
+    \qquad(x\to\omega),
+  \]
+  then the two integrals have the same convergence behavior.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For part~(i), apply the comparison theorem twice and use
+\cref{obs:improper-tail-principle}
+to discard the initial compact portion of the interval.
+
+For part~(ii), from
+\[
+  \frac{f(x)}{g(x)}\to1
+\]
+we may choose a neighborhood of $\omega$ on which, for example,
+\[
+  \frac12g(x)
+  \leq
+  f(x)
+  \leq
+  \frac32g(x).
+\]
+Part~(i) then applies.
+\end{proof}
+
+
+\begin{example}[Some standard comparisons]
+\label{ex:standard-improper-comparisons}
+The comparison theorem and its asymptotic form quickly settle many integrals.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Since
+  \[
+    \frac{\sqrt{x}}{\sqrt{1+x^4}}
+    \sim
+    \frac1{x^{3/2}}
+    \qquad(x\to+\infty),
+  \]
+  and
+  \[
+    \int_1^\infty\frac{dx}{x^{3/2}}
+  \]
+  converges, so does
+  \[
+    \int_1^\infty
+    \frac{\sqrt{x}}{\sqrt{1+x^4}}\,dx.
+  \]
+
+  \item Since
+  \[
+    \left|
+      \frac{\cos x}{x^2}
+    \right|
+    \leq
+    \frac1{x^2},
+  \]
+  the integral
+  \[
+    \int_1^\infty\frac{\cos x}{x^2}\,dx
+  \]
+  converges absolutely.
+
+  \item For $x>1$,
+  \[
+    e^{-x^2}<e^{-x},
+  \]
+  and therefore
+  \[
+    0<
+    \int_1^\infty e^{-x^2}\,dx
+    <
+    \int_1^\infty e^{-x}\,dx
+    =
+    \frac1e.
+  \]
+
+  \item Since
+  \[
+    \ln x<x
+    \qquad(x>1),
+  \]
+  one has
+  \[
+    \frac1{\ln x}
+    >
+    \frac1x
+  \]
+  for sufficiently large $x$.  Hence
+  \[
+    \int_2^\infty\frac{dx}{\ln x}
+  \]
+  diverges.
+\end{enumerate}
+\end{example}
+
+
+The same method treats singularities at finite endpoints.
+
+\begin{example}[Euler's logarithmic integral]
+\label{ex:log-sine-improper}
+Consider
+\[
+  \int_0^{\pi/2}\ln(\sin x)\,dx.
+\]
+The only difficulty occurs at $x=0$.  Since
+\[
+  \sin x\sim x,
+\]
+we have
+\[
+  \ln(\sin x)
+  =
+  \ln x
+  +
+  \ln\frac{\sin x}{x},
+\]
+where
+\[
+  \ln\frac{\sin x}{x}\to0.
+\]
+Thus
+\[
+  |\ln(\sin x)|
+  \sim
+  |\ln x|.
+\]
+Moreover,
+\[
+  \sqrt{x}\,|\ln x|\to0
+  \qquad(x\to0^+),
+\]
+so eventually
+\[
+  |\ln(\sin x)|
+  \leq
+  \frac1{\sqrt{x}}.
+\]
+Since
+\[
+  \int_0^1\frac{dx}{\sqrt{x}}
+\]
+converges, the original integral converges.
+\end{example}
+
+
+\begin{example}[An elliptic integral]
+\label{ex:elliptic-improper-convergence}
+For
+\[
+  0\leq k^2<1,
+\]
+consider
+\[
+  \int_0^1
+  \frac{dx}{
+    \sqrt{
+      (1-x^2)(1-k^2x^2)
+    }
+  }.
+\]
+As $x\to1^-$,
+\[
+  1-x^2
+  \sim
+  2(1-x),
+\]
+while
+\[
+  1-k^2x^2
+  \to
+  1-k^2>0.
+\]
+Therefore
+\[
+  \frac1{
+    \sqrt{(1-x^2)(1-k^2x^2)}
+  }
+  \sim
+  \frac1{
+    \sqrt{2(1-k^2)}
+  }
+  \frac1{\sqrt{1-x}}.
+\]
+Since the model singularity
+\[
+  (1-x)^{-1/2}
+\]
+is integrable, the elliptic integral converges.
+\end{example}
+
+
+\begin{example}[A turning-point singularity]
+\label{ex:turning-point-improper-convergence}
+Let
+\[
+  0<\varphi<\pi.
+\]
+Then
+\[
+  \int_0^\varphi
+  \frac{d\theta}{
+    \sqrt{\cos\theta-\cos\varphi}
+  }
+\]
+is improper at $\theta=\varphi$.
+
+Using
+\[
+  \cos\theta-\cos\varphi
+  =
+  2
+  \sin\frac{\varphi+\theta}{2}
+  \sin\frac{\varphi-\theta}{2},
+\]
+we find
+\[
+  \cos\theta-\cos\varphi
+  \sim
+  \sin\varphi\,(\varphi-\theta)
+  \qquad(\theta\to\varphi^-).
+\]
+Hence
+\[
+  \frac1{\sqrt{\cos\theta-\cos\varphi}}
+  \sim
+  \frac1{\sqrt{\sin\varphi}}
+  \frac1{\sqrt{\varphi-\theta}},
+\]
+and the integral converges.
+\end{example}
+
+
+\begin{example}[Returning to the mathematical pendulum]
+\label{ex:pendulum-improper-convergence}
+For a pendulum of length $L$ released from rest at angular displacement
+\[
+  0<\varphi_0<\pi,
+\]
+the period obtained in the preceding section can be written
+\begin{equation}
+  T
+  =
+  2
+  \sqrt{\frac{L}{g}}
+  \int_0^{\varphi_0}
+  \frac{d\psi}{
+    \sqrt{
+      \sin^2(\varphi_0/2)
+      -
+      \sin^2(\psi/2)
+    }
+  }.
+  \label{eq:pendulum-period-improper}
+\end{equation}
+
+At the upper endpoint,
+\begin{align*}
+  &
+  \sin^2\frac{\varphi_0}{2}
+  -
+  \sin^2\frac{\psi}{2}
+  \\
+  &\qquad\sim
+  \frac12
+  \sin\varphi_0
+  (\varphi_0-\psi),
+  \qquad
+  \psi\to\varphi_0^-.
+\end{align*}
+Thus the integrand has the form
+\[
+  \frac{C+o(1)}{\sqrt{\varphi_0-\psi}},
+\]
+so the improper integral converges.
+
+After the substitution
+\[
+  \sin\frac{\psi}{2}
+  =
+  \sin\frac{\varphi_0}{2}\sin\theta,
+\]
+the period becomes
+\[
+  T
+  =
+  4\sqrt{\frac{L}{g}}
+  \int_0^{\pi/2}
+  \frac{d\theta}{
+    \sqrt{
+      1-k^2\sin^2\theta
+    }
+  },
+  \qquad
+  k:=\sin\frac{\varphi_0}{2}.
+\]
+As
+\[
+  \varphi_0\to\pi^-,
+  \qquad
+  k\to1^-,
+\]
+the integral tends without bound.  Thus
+\[
+  \boxed{
+  T\to+\infty
+  \qquad
+  \text{as }\varphi_0\to\pi^-.
+  }
+\]
+The pendulum therefore takes arbitrarily long to complete an oscillation as its
+initial position approaches the unstable upper equilibrium.
+\end{example}
+
+
+\subsubsection*{Conditional convergence}
+
+Absolute convergence is sufficient for convergence, but it is not necessary.
+
+\begin{definition}[Conditional convergence]
+\label{def:conditional-convergence-improper}
+An improper integral is said to \emph{converge conditionally} if it converges but
+does not converge absolutely.
+\end{definition}
+
+
+\begin{example}[The Dirichlet integral as a conditionally convergent integral]
+\label{ex:sinx-over-x-conditional}
+Consider
+\[
+  \int_{\pi/2}^\infty\frac{\sin x}{x}\,dx.
+\]
+Integration by parts on $[\pi/2,b]$ gives
+\begin{align*}
+  \int_{\pi/2}^b\frac{\sin x}{x}\,dx
+  &=
+  \left.
+    -\frac{\cos x}{x}
+  \right|_{\pi/2}^{b}
+  -
+  \int_{\pi/2}^b\frac{\cos x}{x^2}\,dx
+  \\
+  &=
+  -\frac{\cos b}{b}
+  -
+  \int_{\pi/2}^b\frac{\cos x}{x^2}\,dx.
+\end{align*}
+The boundary term tends to zero, and
+\[
+  \int_{\pi/2}^\infty
+  \frac{\cos x}{x^2}\,dx
+\]
+converges absolutely.  Hence
+\[
+  \int_{\pi/2}^\infty\frac{\sin x}{x}\,dx
+\]
+converges.
+
+It does not converge absolutely.  Indeed,
+\[
+  |\sin x|
+  \geq
+  \sin^2x,
+\]
+so
+\begin{align*}
+  \int_{\pi/2}^b
+  \frac{|\sin x|}{x}\,dx
+  &\geq
+  \int_{\pi/2}^b
+  \frac{\sin^2x}{x}\,dx
+  \\
+  &=
+  \frac12
+  \int_{\pi/2}^b\frac{dx}{x}
+  -
+  \frac12
+  \int_{\pi/2}^b
+  \frac{\cos2x}{x}\,dx.
+\end{align*}
+The second integral on the right converges.  Indeed, another integration by parts
+gives
+\[
+  \int_{\pi/2}^b\frac{\cos2x}{x}\,dx
+  =
+  \left.
+    \frac{\sin2x}{2x}
+  \right|_{\pi/2}^{b}
+  +
+  \frac12
+  \int_{\pi/2}^b
+  \frac{\sin2x}{x^2}\,dx,
+\]
+and the last integral converges absolutely.
+
+On the other hand,
+\[
+  \int_{\pi/2}^b\frac{dx}{x}
+  \to+\infty.
+\]
+Therefore
+\[
+  \int_{\pi/2}^\infty
+  \frac{|\sin x|}{x}\,dx
+  =
+  +\infty.
+\]
+Hence
+\[
+  \boxed{
+  \int_{\pi/2}^\infty\frac{\sin x}{x}\,dx
+  \text{ converges conditionally}.
+  }
+\]
+\end{example}
+
+
+The mechanism behind the preceding example is sufficiently important to deserve
+a general formulation.
+
+\begin{proposition}[Abel--Dirichlet test for improper integrals]
+\label{prop:abel-dirichlet-improper}
+Let $f$ and $g$ be locally Riemann integrable on $[a,\omega)$, and suppose
+that $g$ is monotone.  Then
+\[
+  \int_a^\omega f(x)g(x)\,dx
+\]
+converges if either of the following pairs of conditions holds:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    \int_a^\omega f(x)\,dx
+    \quad\text{converges},
+  \]
+  and $g$ is bounded on $[a,\omega)$;
+
+  \item the function
+  \[
+    F(b)
+    :=
+    \int_a^b f(x)\,dx
+  \]
+  is bounded on $[a,\omega)$, and
+  \[
+    g(x)\to0
+    \qquad(x\to\omega).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  a<b_1<b_2<\omega.
+\]
+By the second mean-value theorem for integrals, there exists a point
+\[
+  \xi\in[b_1,b_2]
+\]
+such that
+\begin{equation}
+  \int_{b_1}^{b_2}f(x)g(x)\,dx
+  =
+  g(b_1)
+  \int_{b_1}^{\xi}f(x)\,dx
+  +
+  g(b_2)
+  \int_{\xi}^{b_2}f(x)\,dx.
+  \label{eq:abel-dirichlet-mean-value}
+\end{equation}
+
+Assume first that condition~(i) holds.  Since $g$ is bounded, choose
+$M>0$ such that
+\[
+  |g(x)|\leq M
+  \qquad(a\leq x<\omega).
+\]
+By the Cauchy criterion for the convergent integral of $f$, for every
+$\varepsilon>0$ there exists $B<\omega$ such that every integral of $f$ over
+an interval contained beyond $B$ has absolute value less than
+\[
+  \frac{\varepsilon}{2M},
+\]
+with the case $M=0$ being trivial.
+
+Hence, whenever $b_1,b_2>B$, relation
+\eqref{eq:abel-dirichlet-mean-value}
+gives
+\begin{align*}
+  \left|
+    \int_{b_1}^{b_2}fg
+  \right|
+  &\leq
+  |g(b_1)|
+  \left|
+    \int_{b_1}^{\xi}f
+  \right|
+  +
+  |g(b_2)|
+  \left|
+    \int_{\xi}^{b_2}f
+  \right|
+  \\
+  &<
+  M\frac{\varepsilon}{2M}
+  +
+  M\frac{\varepsilon}{2M}
+  \\
+  &=
+  \varepsilon.
+\end{align*}
+Thus the integral of $fg$ satisfies the Cauchy criterion.
+
+Now assume condition~(ii).  Let
+\[
+  |F(b)|\leq K
+  \qquad(a\leq b<\omega).
+\]
+Then for any $u,v<\omega$,
+\[
+  \left|
+    \int_u^v f(x)\,dx
+  \right|
+  =
+  |F(v)-F(u)|
+  \leq
+  2K.
+\]
+Since $g(x)\to0$, for every $\varepsilon>0$ there exists $B<\omega$ such that
+\[
+  |g(x)|
+  <
+  \frac{\varepsilon}{4K}
+\]
+for $x>B$, again with the case $K=0$ trivial.
+
+Therefore, if $b_1,b_2>B$, then
+\begin{align*}
+  \left|
+    \int_{b_1}^{b_2}fg
+  \right|
+  &\leq
+  2K|g(b_1)|
+  +
+  2K|g(b_2)|
+  \\
+  &<
+  \varepsilon.
+\end{align*}
+The Cauchy criterion again proves convergence.
+\end{proof}
+
+
+\begin{example}[Oscillation versus decay]
+\label{ex:sin-cos-alpha-improper}
+Consider
+\[
+  I_\alpha
+  :=
+  \int_1^\infty
+  \frac{\sin x}{x^\alpha}\,dx,
+  \qquad
+  J_\alpha
+  :=
+  \int_1^\infty
+  \frac{\cos x}{x^\alpha}\,dx.
+\]
+Then
+\begin{equation}
+  \boxed{
+  I_\alpha,\ J_\alpha
+  \text{ converge exactly for }\alpha>0,
+  }
+  \label{eq:oscillatory-alpha-convergence}
+\end{equation}
+and
+\begin{equation}
+  \boxed{
+  I_\alpha,\ J_\alpha
+  \text{ converge absolutely exactly for }\alpha>1.
+  }
+  \label{eq:oscillatory-alpha-absolute}
+\end{equation}
+
+Indeed, the primitives
+\[
+  \int_1^b\sin x\,dx
+  =
+  \cos1-\cos b,
+\]
+and
+\[
+  \int_1^b\cos x\,dx
+  =
+  \sin b-\sin1
+\]
+are bounded.  If $\alpha>0$, then
+\[
+  x^{-\alpha}\downarrow0,
+\]
+so the Abel--Dirichlet test gives convergence.
+
+If $\alpha\leq0$, convergence fails.  For example, on the intervals
+\[
+  \left[
+    2\pi n+\frac{\pi}{6},
+    2\pi n+\frac{5\pi}{6}
+  \right]
+\]
+one has
+\[
+  \sin x\geq\frac12.
+\]
+Thus the integrals over these intervals fail to tend to zero when
+$\alpha\leq0$, contradicting the Cauchy criterion.  The cosine integral is
+treated similarly by using intervals on which $\cos x$ is uniformly positive.
+
+For absolute convergence, if $\alpha>1$, then
+\[
+  \frac{|\sin x|}{x^\alpha}
+  \leq
+  \frac1{x^\alpha},
+  \qquad
+  \frac{|\cos x|}{x^\alpha}
+  \leq
+  \frac1{x^\alpha},
+\]
+and comparison proves absolute convergence.
+
+If $0<\alpha\leq1$, then
+\[
+  |\sin x|\geq\sin^2x,
+\]
+so
+\[
+  \int_1^b
+  \frac{|\sin x|}{x^\alpha}\,dx
+  \geq
+  \frac12
+  \int_1^b\frac{dx}{x^\alpha}
+  -
+  \frac12
+  \int_1^b
+  \frac{\cos2x}{x^\alpha}\,dx.
+\]
+The second integral converges by the Abel--Dirichlet test, whereas the first
+diverges for $\alpha\leq1$.  Hence the absolute integral diverges.  The cosine
+case follows in the same way from
+\[
+  |\cos x|\geq\cos^2x.
+\]
+\end{example}
+
+\begin{observation}[The role of cancellation]
+For nonnegative integrands, convergence is essentially a question of decay.
+For sign-changing integrands, oscillation can produce additional cancellation.
+The integral
+\[
+  \int_1^\infty\frac{\sin x}{x}\,dx
+\]
+is the canonical example: the factor $1/x$ is too large to give absolute
+convergence, but it decreases slowly enough for successive positive and negative
+oscillations to cancel.
+
+This distinction between absolute and conditional convergence is exactly
+parallel to the corresponding distinction for infinite series.
+\end{observation}
+
+
+\subsection{Improper Integrals with More Than One Singularity}
+\label{subsec:improper-multiple-singularities}
+
+So far the improper integral has had only one singular endpoint.  The remaining
+possibilities are reduced to this case by splitting the interval.
+
+\begin{definition}[Two singular endpoints]
+\label{def:two-singular-endpoints}
+Let
+\[
+  -\infty\leq\omega_1<\omega_2\leq+\infty,
+\]
+and suppose that $f$ is locally Riemann integrable on
+$(\omega_1,\omega_2)$.  Choose any
+\[
+  c\in(\omega_1,\omega_2).
+\]
+We define
+\begin{equation}
+  \int_{\omega_1}^{\omega_2}f(x)\,dx
+  :=
+  \int_{\omega_1}^{c}f(x)\,dx
+  +
+  \int_c^{\omega_2}f(x)\,dx
+  \label{eq:two-singular-endpoints}
+\end{equation}
+provided \emph{both} improper integrals on the right converge.
+\end{definition}
+
+By additivity, the definition is independent of the choice of $c$.
+
+\begin{example}[The semicircle integral revisited]
+\label{ex:semicircle-improper-pi}
+Both endpoints of
+\[
+  \int_{-1}^{1}
+  \frac{dx}{\sqrt{1-x^2}}
+\]
+are singular.  Splitting at $0$,
+\begin{align*}
+  \int_{-1}^{1}
+  \frac{dx}{\sqrt{1-x^2}}
+  &=
+  \int_{-1}^{0}
+  \frac{dx}{\sqrt{1-x^2}}
+  +
+  \int_{0}^{1}
+  \frac{dx}{\sqrt{1-x^2}}
+  \\
+  &=
+  \left.
+    \arcsin x
+  \right|_{-1}^{0}
+  +
+  \left.
+    \arcsin x
+  \right|_{0}^{1}
+  \\
+  &=
+  \pi.
+\end{align*}
+Thus the limiting interpretation anticipated in the preceding section is now
+fully justified.
+\end{example}
+
+
+\begin{example}[The Gaussian integral]
+\label{ex:gaussian-improper-convergence}
+The integral
+\[
+  \int_{-\infty}^{\infty}e^{-x^2}\,dx
+\]
+is defined by
+\[
+  \int_{-\infty}^{0}e^{-x^2}\,dx
+  +
+  \int_{0}^{\infty}e^{-x^2}\,dx.
+\]
+Both terms converge by comparison with exponential decay.  Hence the Gaussian,
+or Euler--Poisson, integral converges.
+
+Its celebrated value
+\[
+  \int_{-\infty}^{\infty}e^{-x^2}\,dx
+  =
+  \sqrt{\pi}
+\]
+will be obtained later, when the required machinery for multiple and
+parameter-dependent integrals is available.
+\end{example}
+
+
+\begin{example}[A function that fails at one end for every exponent]
+\label{ex:p-integral-zero-infinity}
+Consider
+\[
+  \int_0^\infty\frac{dx}{x^\alpha}.
+\]
+Near $0$, convergence requires
+\[
+  \alpha<1,
+\]
+whereas at infinity it requires
+\[
+  \alpha>1.
+\]
+No real $\alpha$ satisfies both conditions.  Therefore
+\[
+  \boxed{
+  \int_0^\infty\frac{dx}{x^\alpha}
+  \text{ diverges for every }\alpha\in\mathbb R.
+  }
+\]
+\end{example}
+
+
+\begin{example}[An oscillatory integral with two singular regimes]
+\label{ex:sin-alpha-zero-infinity}
+Consider
+\[
+  \int_0^\infty
+  \frac{\sin x}{x^\alpha}\,dx.
+\]
+Split the integral at $1$:
+\[
+  \int_0^\infty
+  \frac{\sin x}{x^\alpha}\,dx
+  =
+  \int_0^1
+  \frac{\sin x}{x^\alpha}\,dx
+  +
+  \int_1^\infty
+  \frac{\sin x}{x^\alpha}\,dx.
+\]
+
+As $x\to0^+$,
+\[
+  \frac{\sin x}{x^\alpha}
+  \sim
+  \frac{x}{x^\alpha}
+  =
+  \frac1{x^{\alpha-1}}.
+\]
+The first integral therefore converges precisely when
+\[
+  \alpha-1<1,
+\]
+that is,
+\[
+  \alpha<2.
+\]
+By
+\cref{ex:sin-cos-alpha-improper},
+the second integral converges precisely when
+\[
+  \alpha>0.
+\]
+Consequently,
+\begin{equation}
+  \boxed{
+  \int_0^\infty
+  \frac{\sin x}{x^\alpha}\,dx
+  \text{ converges exactly for }
+  0<\alpha<2.
+  }
+  \label{eq:sin-alpha-whole-halfline}
+\end{equation}
+
+Moreover, the integral is absolutely convergent exactly when
+\[
+  1<\alpha<2,
+\]
+and conditionally convergent when
+\[
+  0<\alpha\leq1.
+\]
+\end{example}
+
+
+An interior singularity is treated in the same way.
+
+\begin{definition}[An interior singularity]
+\label{def:interior-singularity-improper}
+Suppose $f$ is locally Riemann integrable on
+\[
+  [a,b]\setminus\{\omega\},
+  \qquad
+  a<\omega<b.
+\]
+We define
+\begin{equation}
+  \int_a^b f(x)\,dx
+  :=
+  \int_a^\omega f(x)\,dx
+  +
+  \int_\omega^b f(x)\,dx
+  \label{eq:interior-singularity-definition}
+\end{equation}
+provided the two improper integrals on the right converge separately.
+\end{definition}
+
+
+\begin{example}[An integrable interior singularity]
+\label{ex:sqrt-absolute-x-singularity}
+We have
+\begin{align*}
+  \int_{-1}^{1}\frac{dx}{\sqrt{|x|}}
+  &=
+  \int_{-1}^{0}\frac{dx}{\sqrt{-x}}
+  +
+  \int_0^1\frac{dx}{\sqrt{x}}
+  \\
+  &=
+  2+2
+  \\
+  &=
+  4.
+\end{align*}
+Both sides of the singularity converge separately.
+\end{example}
+
+
+\begin{example}[Cancellation does not define an ordinary improper integral]
+\label{ex:one-over-x-improper-divergence}
+The expression
+\[
+  \int_{-1}^{1}\frac{dx}{x}
+\]
+is \emph{not} defined as an ordinary improper integral.  Indeed,
+\[
+  \int_{-1}^{0}\frac{dx}{x}
+  =
+  -\infty,
+  \qquad
+  \int_0^1\frac{dx}{x}
+  =
+  +\infty,
+\]
+so the two integrals required by
+\cref{def:interior-singularity-improper}
+do not converge.
+
+The formal cancellation
+\[
+  -\infty+\infty
+\]
+has no meaning in the definition of an improper integral.
+\end{example}
+
+
+There is, however, another useful convention in which symmetric cancellation is
+deliberately preserved.
+
+\begin{definition}[Cauchy principal value at an interior singularity]
+\label{def:cauchy-principal-value-interior}
+Let
+\[
+  a<\omega<b.
+\]
+If the following limit exists as a finite number, define
+\begin{equation}
+  \operatorname{PV}
+  \int_a^b f(x)\,dx
+  :=
+  \lim_{\delta\to0^+}
+  \left(
+    \int_a^{\omega-\delta}f(x)\,dx
+    +
+    \int_{\omega+\delta}^{b}f(x)\,dx
+  \right).
+  \label{eq:principal-value-interior}
+\end{equation}
+It is called the \emph{Cauchy principal value} of the integral.
+\end{definition}
+
+
+\begin{example}[Principal value of $1/x$]
+\label{ex:pv-one-over-x}
+Although
+\[
+  \int_{-1}^{1}\frac{dx}{x}
+\]
+does not exist as an improper integral,
+\begin{align*}
+  \operatorname{PV}
+  \int_{-1}^{1}\frac{dx}{x}
+  &=
+  \lim_{\delta\to0^+}
+  \left(
+    \int_{-1}^{-\delta}\frac{dx}{x}
+    +
+    \int_{\delta}^{1}\frac{dx}{x}
+  \right)
+  \\
+  &=
+  \lim_{\delta\to0^+}
+  \bigl(
+    \ln\delta-\ln\delta
+  \bigr)
+  \\
+  &=
+  0.
+\end{align*}
+\end{example}
+
+
+\begin{definition}[Principal value on the whole real line]
+\label{def:principal-value-whole-line}
+If the limit exists, define
+\begin{equation}
+  \operatorname{PV}
+  \int_{-\infty}^{\infty}f(x)\,dx
+  :=
+  \lim_{R\to+\infty}
+  \int_{-R}^{R}f(x)\,dx.
+  \label{eq:principal-value-whole-line}
+\end{equation}
+\end{definition}
+
+
+\begin{example}[A principal value without improper convergence]
+\label{ex:pv-x-whole-line}
+For every $R>0$,
+\[
+  \int_{-R}^{R}x\,dx=0.
+\]
+Hence
+\[
+  \operatorname{PV}
+  \int_{-\infty}^{\infty}x\,dx
+  =
+  0.
+\]
+Neither of the ordinary improper integrals
+\[
+  \int_{-\infty}^{0}x\,dx,
+  \qquad
+  \int_0^\infty x\,dx
+\]
+converges.
+\end{example}
+
+
+\begin{observation}[Principal value is not ordinary convergence]
+\label{obs:pv-not-improper}
+The symbols
+\[
+  \int_a^b f(x)\,dx
+  \qquad\text{and}\qquad
+  \operatorname{PV}\int_a^b f(x)\,dx
+\]
+encode different limiting procedures.
+
+For an ordinary improper integral, the contributions from the different
+singular regions must converge independently.  A principal value links those
+regions together and permits cancellation between them.
+
+Thus
+\[
+  \operatorname{PV}\int f
+\]
+may exist even when
+\[
+  \int f
+\]
+does not.  The letters $\operatorname{PV}$ are therefore mathematically
+essential, not decorative notation.
+\end{observation}
+
+
+If an interval contains finitely many singular points, it is divided into
+finitely many subintervals, each containing only one singular endpoint.
+The ordinary improper integral is then defined as the sum of the corresponding
+improper integrals, provided every one of them converges.  Additivity shows that
+the result does not depend on the auxiliary nonsingular partition points.
+
+
+\begin{example}[The logarithmic integral]
+\label{ex:logarithmic-integral-li}
+The logarithmic integral is described by
+\[
+  \operatorname{li}(x)
+  =
+  \int_0^x\frac{dt}{\ln t},
+  \qquad
+  0<x<1.
+\]
+Here the apparent difficulty at $t=0$ is removable in the limiting sense because
+\[
+  \frac1{\ln t}\to0
+  \qquad(t\to0^+).
+\]
+
+For $x>1$, however, the integrand has a genuine interior singularity at
+\[
+  t=1.
+\]
+The ordinary improper integral does not converge there.  One therefore defines
+\begin{equation}
+  \operatorname{li}(x)
+  :=
+  \operatorname{PV}
+  \int_0^x\frac{dt}{\ln t},
+  \qquad
+  x>1.
+  \label{eq:logarithmic-integral-pv}
+\end{equation}
+\end{example}
+
+
+\begin{observation}[A hierarchy of convergence]
+The examples of this section separate three notions that should never be
+confused:
+\[
+  \boxed{
+  \text{absolute convergence}
+  \Longrightarrow
+  \text{ordinary convergence}
+  \Longrightarrow
+  \text{existence of a principal value}
+  }
+\]
+whenever the corresponding principal-value procedure is applicable.
+
+Neither implication is reversible in general.  For example,
+\[
+  \int_1^\infty\frac{\sin x}{x}\,dx
+\]
+converges but not absolutely, while
+\[
+  \operatorname{PV}
+  \int_{-1}^{1}\frac{dx}{x}
+\]
+exists although the ordinary improper integral does not.
+\end{observation}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:improper-selected-problems}
+
+Several exercises from the original problem set have already been absorbed into
+the main text.  In particular, the convergence and absolute convergence of
+\[
+  \int_1^\infty\frac{\sin x}{x^\alpha}\,dx,
+  \qquad
+  \int_1^\infty\frac{\cos x}{x^\alpha}\,dx
+\]
+were used to develop the Abel--Dirichlet test.  We retain below two problems
+that extend the theory in useful directions.
+
+
+\begin{exercise}[Sine and cosine integrals]
+\label{ex:sine-cosine-integrals-selected}
+Define
+\[
+  \operatorname{Si}(x)
+  :=
+  \int_0^x\frac{\sin t}{t}\,dt,
+\]
+where the integrand is continuously extended to $t=0$ by the value $1$.
+
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=1pt]
+  \item Show that $\operatorname{Si}$ is defined on all of $\mathbb R$, is odd,
+  and has a finite limit as $x\to+\infty$.
+
+  \item Define
+  \[
+    \operatorname{si}(x)
+    :=
+    -
+    \int_x^\infty\frac{\sin t}{t}\,dt.
+  \]
+  Show that $\operatorname{si}$ is defined on all of $\mathbb R$ and differs
+  from $\operatorname{Si}$ only by a constant.
+
+  \item For $x>0$, define
+  \[
+    \operatorname{Ci}(x)
+    :=
+    -
+    \int_x^\infty\frac{\cos t}{t}\,dt.
+  \]
+  Show that for large $x$,
+  \[
+    \operatorname{Ci}(x)
+    \approx
+    \frac{\sin x}{x},
+  \]
+  and find a region in which the absolute error of this approximation is less
+  than $10^{-4}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\jot}{1pt}
+The function
+\[
+  h(t)
+  :=
+  \begin{cases}
+    \dfrac{\sin t}{t},
+      &t\neq0,
+      \\[2mm]
+    1,
+      &t=0,
+  \end{cases}
+\]
+is continuous on $\mathbb R$.  Hence
+\[
+  \operatorname{Si}(x)
+  =
+  \int_0^x h(t)\,dt
+\]
+is defined for every finite $x$.
+
+Since $h$ is even,
+\begin{align*}
+  \operatorname{Si}(-x)
+  &=
+  \int_0^{-x}h(t)\,dt
+  \\
+  &=
+  -
+  \int_{-x}^{0}h(t)\,dt
+  \\
+  &=
+  -
+  \int_0^x h(t)\,dt
+  \\
+  &=
+  -\operatorname{Si}(x).
+\end{align*}
+Thus $\operatorname{Si}$ is odd.
+
+Moreover,
+\[
+  \int_0^\infty\frac{\sin t}{t}\,dt
+\]
+converges: the portion near $0$ is proper after the continuous extension, while
+the tail converges by
+\cref{prop:abel-dirichlet-improper}.
+Therefore the finite limit
+\[
+  L
+  :=
+  \lim_{x\to+\infty}\operatorname{Si}(x)
+  =
+  \int_0^\infty\frac{\sin t}{t}\,dt
+\]
+exists.
+
+For part~(b), for every $x\in\mathbb R$ the tail integral
+\[
+  \int_x^\infty\frac{\sin t}{t}\,dt
+\]
+converges.  Splitting at $0$ gives
+\begin{align*}
+  \operatorname{si}(x)
+  &=
+  -
+  \int_x^\infty\frac{\sin t}{t}\,dt
+  \\
+  &=
+  \int_0^x\frac{\sin t}{t}\,dt
+  -
+  \int_0^\infty\frac{\sin t}{t}\,dt
+  \\
+  &=
+  \operatorname{Si}(x)-L.
+\end{align*}
+Hence $\operatorname{si}$ and $\operatorname{Si}$ differ by the constant $-L$.
+
+For part~(c), integration by parts gives
+\begin{align*}
+  \int_x^\infty\frac{\cos t}{t}\,dt
+  &=
+  \left.
+    \frac{\sin t}{t}
+  \right|_x^\infty
+  +
+  \int_x^\infty\frac{\sin t}{t^2}\,dt
+  \\
+  &=
+  -\frac{\sin x}{x}
+  +
+  \int_x^\infty\frac{\sin t}{t^2}\,dt.
+\end{align*}
+Therefore
+\begin{equation}
+  \operatorname{Ci}(x)
+  =
+  \frac{\sin x}{x}
+  -
+  \int_x^\infty\frac{\sin t}{t^2}\,dt.
+  \label{eq:ci-first-asymptotic}
+\end{equation}
+Thus
+\[
+  \frac{\sin x}{x}
+\]
+is the leading term.
+
+To obtain a useful error estimate, integrate the remainder once more:
+\begin{align*}
+  \int_x^\infty\frac{\sin t}{t^2}\,dt
+  &=
+  \left.
+    -\frac{\cos t}{t^2}
+  \right|_x^\infty
+  -
+  2
+  \int_x^\infty
+  \frac{\cos t}{t^3}\,dt
+  \\
+  &=
+  \frac{\cos x}{x^2}
+  -
+  2
+  \int_x^\infty
+  \frac{\cos t}{t^3}\,dt.
+\end{align*}
+Hence
+\begin{align*}
+  \left|
+    \operatorname{Ci}(x)
+    -
+    \frac{\sin x}{x}
+  \right|
+  &\leq
+  \frac1{x^2}
+  +
+  2
+  \int_x^\infty\frac{dt}{t^3}
+  \\
+  &=
+  \frac2{x^2}.
+\end{align*}
+It is therefore sufficient that
+\[
+  \frac2{x^2}<10^{-4}.
+\]
+Equivalently,
+\[
+  x>100\sqrt2.
+\]
+Thus, for example,
+\[
+  \boxed{
+  x>100\sqrt2
+  }
+\]
+guarantees an absolute error smaller than $10^{-4}$.
+\end{solution}
+
+
+\begin{exercise}[The tautochrone property of the cycloid]
+\label{ex:cycloid-tautochrone-selected}
+A particle moves without friction under gravity along a smooth plane curve
+\[
+  x=x(\theta),
+  \qquad
+  y=y(\theta).
+\]
+At time $t=0$ it is released from rest at
+\[
+  \theta=\theta_0,
+  \qquad
+  y_0:=y(\theta_0).
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that, on every monotone portion of the motion,
+  \begin{equation}
+    t
+    =
+    \pm
+    \int_{\theta_0}^{\theta}
+    \sqrt{
+      \frac{
+        x'(u)^2+y'(u)^2
+      }{
+        2g\bigl(y_0-y(u)\bigr)
+      }
+    }\,du.
+    \label{eq:general-track-time-improper}
+  \end{equation}
+  Show also that the improper integral necessarily converges near
+  $\theta_0$ if
+  \[
+    y'(\theta_0)\neq0.
+  \]
+
+  \item Consider the cycloidal well
+  \begin{equation}
+    x
+    =
+    R(\theta+\pi+\sin\theta),
+    \qquad
+    y
+    =
+    -R(1+\cos\theta),
+    \qquad
+    |\theta|\leq\pi.
+    \label{eq:cycloidal-well}
+  \end{equation}
+  Prove that the period of oscillation is independent of the level from which
+  the particle is released and equals
+  \[
+    \boxed{
+    T
+    =
+    4\pi\sqrt{\frac{R}{g}}.
+    }
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Conservation of mechanical energy gives
+\[
+  \frac12mv^2+mgy
+  =
+  mgy_0,
+\]
+because the particle is released from rest.  Hence
+\begin{equation}
+  v^2
+  =
+  2g(y_0-y).
+  \label{eq:track-energy-speed}
+\end{equation}
+
+On the other hand, since
+\[
+  x=x(\theta(t)),
+  \qquad
+  y=y(\theta(t)),
+\]
+the speed is
+\begin{align*}
+  v
+  &=
+  \sqrt{
+    \dot x^2+\dot y^2
+  }
+  \\
+  &=
+  \sqrt{
+    x'(\theta)^2+y'(\theta)^2
+  }\,
+  |\dot\theta|.
+\end{align*}
+Combining this with
+\eqref{eq:track-energy-speed},
+we obtain
+\[
+  |\dot\theta|
+  =
+  \sqrt{
+    \frac{
+      2g(y_0-y(\theta))
+    }{
+      x'(\theta)^2+y'(\theta)^2
+    }
+  }.
+\]
+Thus, on an interval on which $\theta$ is monotone,
+\[
+  \frac{dt}{d\theta}
+  =
+  \pm
+  \sqrt{
+    \frac{
+      x'(\theta)^2+y'(\theta)^2
+    }{
+      2g(y_0-y(\theta))
+    }
+  },
+\]
+where the sign is chosen according to whether $t$ and $\theta$ increase in the
+same or opposite directions.  Integration yields
+\eqref{eq:general-track-time-improper}.
+
+We now examine the initial endpoint.  If
+\[
+  y'(\theta_0)\neq0,
+\]
+then
+\[
+  y(\theta)
+  =
+  y_0
+  +
+  y'(\theta_0)(\theta-\theta_0)
+  +
+  o(|\theta-\theta_0|).
+\]
+Along the direction in which the particle begins to descend,
+\[
+  y_0-y(\theta)
+  \sim
+  C_1|\theta-\theta_0|
+\]
+for some $C_1>0$.  At the same time,
+\[
+  x'(\theta)^2+y'(\theta)^2
+  \to
+  x'(\theta_0)^2+y'(\theta_0)^2>0.
+\]
+Consequently the integrand in
+\eqref{eq:general-track-time-improper}
+has the asymptotic form
+\[
+  \frac{C_2}{
+    \sqrt{|\theta-\theta_0|}
+  },
+\]
+which is integrable.  Thus the improper integral converges at the release point.
+
+For part~(b), assume for definiteness that
+\[
+  0<\theta_0<\pi
+\]
+and that the particle is released on the right-hand side of the well.  By
+symmetry, the time required to travel from $\theta_0$ to the lowest point
+$\theta=0$ is one quarter of the full period.
+
+For the cycloid,
+\[
+  x'(\theta)
+  =
+  R(1+\cos\theta),
+  \qquad
+  y'(\theta)
+  =
+  R\sin\theta.
+\]
+Therefore
+\begin{align*}
+  x'(\theta)^2+y'(\theta)^2
+  &=
+  R^2
+  \bigl(
+    (1+\cos\theta)^2+\sin^2\theta
+  \bigr)
+  \\
+  &=
+  2R^2(1+\cos\theta)
+  \\
+  &=
+  4R^2\cos^2\frac{\theta}{2}.
+\end{align*}
+For $|\theta|\leq\pi$,
+\[
+  \sqrt{
+    x'(\theta)^2+y'(\theta)^2
+  }
+  =
+  2R\cos\frac{\theta}{2}.
+\]
+
+The release height is
+\[
+  y_0
+  =
+  -R(1+\cos\theta_0),
+\]
+so
+\begin{align*}
+  y_0-y(\theta)
+  &=
+  R(\cos\theta-\cos\theta_0)
+  \\
+  &=
+  2R
+  \left(
+    \sin^2\frac{\theta_0}{2}
+    -
+    \sin^2\frac{\theta}{2}
+  \right).
+\end{align*}
+Hence the time $\tau$ required to travel from $\theta_0$ to the bottom is
+\begin{align*}
+  \tau
+  &=
+  \sqrt{\frac{R}{g}}
+  \int_0^{\theta_0}
+  \frac{
+    \cos(\theta/2)\,d\theta
+  }{
+    \sqrt{
+      \sin^2(\theta_0/2)
+      -
+      \sin^2(\theta/2)
+    }
+  }.
+\end{align*}
+
+Set
+\[
+  k
+  :=
+  \sin\frac{\theta_0}{2},
+  \qquad
+  u
+  :=
+  \frac{
+    \sin(\theta/2)
+  }{k}.
+\]
+Then
+\[
+  du
+  =
+  \frac{
+    \cos(\theta/2)
+  }{2k}\,d\theta,
+\]
+and
+\[
+  \sqrt{
+    k^2-\sin^2\frac{\theta}{2}
+  }
+  =
+  k\sqrt{1-u^2}.
+\]
+Therefore
+\begin{align*}
+  \tau
+  &=
+  2
+  \sqrt{\frac{R}{g}}
+  \int_0^1
+  \frac{du}{\sqrt{1-u^2}}
+  \\
+  &=
+  2
+  \sqrt{\frac{R}{g}}
+  \left.
+    \arcsin u
+  \right|_0^1
+  \\
+  &=
+  \pi\sqrt{\frac{R}{g}}.
+\end{align*}
+
+The remarkable point is that $\theta_0$ has disappeared completely.  Since
+$\tau$ is one quarter of the period,
+\[
+  T=4\tau,
+\]
+and hence
+\[
+  \boxed{
+  T
+  =
+  4\pi\sqrt{\frac{R}{g}}.
+  }
+\]
+
+Thus every nontrivial oscillation in the cycloidal well has the same period,
+independently of the height from which the particle is released.  This is the
+\emph{tautochrone property} of the cycloid.
+\end{solution}

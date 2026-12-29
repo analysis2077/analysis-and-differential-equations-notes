@@ -1,0 +1,107 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-themes}[2026/12/27 Abydos palette and local assets]
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+\definecolor{BAAbydosPrimary}{HTML}{D4A24A}
+\definecolor{BAAbydosSecondary}{HTML}{2D8BB8}
+\definecolor{BAAbydosAccent}{HTML}{79D3F2}
+\definecolor{BAAbydosSoft}{HTML}{FFF8E7}
+\definecolor{BAAbydosSoftAlt}{HTML}{EDF9FC}
+\definecolor{BAAbydosDark}{HTML}{4A3417}
+\definecolor{BAAbydosTitle}{HTML}{9A6A22}
+\definecolor{BAAbydosLine}{HTML}{E9C77F}
+\definecolor{BAAbydosBox}{HTML}{FFFBF0}
+\definecolor{BAAbydosMuted}{HTML}{6C6252}
+\definecolor{BAAbydosTOCBlue}{HTML}{247DA4}
+\csdef{BA@ApplyTheme@abydos}{%
+  \def\BA@ThemeId{abydos}%
+  \def\BA@ThemeName{Abydos}%
+  \def\BA@ThemeDisplayName{Abydos High School}%
+  \def\BA@ThemeLogoPath{assets/school-logos/abydos/abydos-logo-primary-transparent.png}%
+  \def\BA@ThemeLogoLightPath{assets/school-logos/abydos/abydos-logo-primary-transparent.png}%
+  \def\BA@ThemeCoverImage{assets/cg/abydos/cover.jpg}%
+  \def\BA@ThemeChapterDefaultImage{assets/cg/abydos/chapter/abydos-chapter-default.jpg}%
+  \def\BA@ThemeGridImage{assets/cg/abydos/chapter/abydos-chapter-default.jpg}%
+  \colorlet{BAThemePrimary}{BAAbydosPrimary}%
+  \colorlet{BAThemeSecondary}{BAAbydosSecondary}%
+  \colorlet{BAThemeAccent}{BAAbydosAccent}%
+  \colorlet{BAThemeSoft}{BAAbydosSoft}%
+  \colorlet{BAThemeSoftAlt}{BAAbydosSoftAlt}%
+  \colorlet{BAThemeDark}{BAAbydosDark}%
+  \colorlet{BAThemeTitle}{BAAbydosTitle}%
+  \colorlet{BAThemeLine}{BAAbydosLine}%
+  \colorlet{BAThemeBoxBack}{BAAbydosBox}%
+  \colorlet{BAThemeInk}{BAInk}%
+  \colorlet{BAThemeMuted}{BAAbydosMuted}%
+  \colorlet{BAThemeWhite}{BAWhite}%
+  \colorlet{BAThemeTOCTitle}{BAAbydosTOCBlue}%
+  \colorlet{BAThemeTOCText}{BAAbydosTOCBlue}%
+  \colorlet{BAThemeTOCAccent}{BAAbydosPrimary}%
+  \colorlet{BAThemeTOCLine}{BAAbydosAccent}%
+}
+\def\BARegisteredThemes{abydos}
+\NewDocumentCommand{\BATheme}{m}{%
+  \ifstrequal{#1}{abydos}{}{\PackageWarning{ba-course}{This standalone project uses Abydos}}%
+  \csuse{BA@ApplyTheme@abydos}%
+  \colorlet{BASignature}{BAThemePrimary}%
+  \colorlet{BAComplement}{BAThemeAccent}%
+  \colorlet{BASoftRule}{BAThemeLine!44!white}%
+}
+\NewDocumentCommand{\BAChapterTheme}{m}{\BATheme{#1}}
+\NewDocumentCommand{\BAThemeReset}{}{\BATheme{abydos}}
+\newcommand{\BA@DrawVectorThemeLogo}[1]{%
+  \begin{tikzpicture}[x=1pt,y=1pt,baseline=-3pt]
+    \draw[#1,line width=1.05pt] (8,8) circle [radius=6.4];
+    \draw[#1,line width=0.42pt,opacity=0.62] (8,8) circle [radius=9.1];
+    \fill[#1,opacity=0.85] (8,8) circle [radius=1.25];
+    \draw[#1,line width=0.55pt,opacity=0.72] (3.3,2.4) -- (12.7,13.6);
+    \draw[#1,line width=0.55pt,opacity=0.72] (12.9,2.8) -- (3.1,13.2);
+    \node[anchor=west,font=\sffamily\bfseries\fontsize{8}{8}\selectfont,text=#1]
+      at (20,10.0) {\BA@ThemeName};
+    \node[anchor=west,font=\sffamily\fontsize{3.8}{3.8}\selectfont,text=#1]
+      at (20.5,5.0) {MATHEMATICAL ARCHIVE};
+    \draw[#1,line width=0.35pt,opacity=0.72] (20,3.2) -- (75,3.2);
+  \end{tikzpicture}%
+}
+
+\NewDocumentCommand{\BAThemeLogo}{O{32mm}}{%
+  \IfFileExists{\BA@ThemeLogoPath}{%
+    \includegraphics[width=#1]{\BA@ThemeLogoPath}%
+  }{%
+    \resizebox{#1}{!}{\BA@DrawVectorThemeLogo{BAThemeDark}}%
+  }%
+}
+
+\NewDocumentCommand{\BAThemeLogoLight}{O{36mm}}{%
+  \IfFileExists{\BA@ThemeLogoLightPath}{%
+    \includegraphics[width=#1]{\BA@ThemeLogoLightPath}%
+  }{%
+    \resizebox{#1}{!}{\BA@DrawVectorThemeLogo{BAWhite}}%
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Shared archive-corner decoration: three fading primary-colour dots at the
+% frame's north-east corner.  The three shapes keep the historical metrics of
+% the card families that use them: theorem boxes, archive UI cards, and the
+% dossier/preface/part-intro/reading-guide family.
+% -----------------------------------------------------------------------------
+\newcommand{\BA@ArchiveDotsTheorem}{%
+  \fill[BAThemePrimary!55!white] ([xshift=-3.8mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+  \fill[BAThemePrimary!35!white] ([xshift=-6.2mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+  \fill[BAThemePrimary!20!white] ([xshift=-8.6mm,yshift=-1.7mm]frame.north east) circle (0.75pt);%
+}
+\newcommand{\BA@ArchiveDotsCard}{%
+  \fill[BAThemePrimary!60!white] ([xshift=-3.6mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+  \fill[BAThemePrimary!38!white] ([xshift=-5.9mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+  \fill[BAThemePrimary!22!white] ([xshift=-8.2mm,yshift=-1.7mm]frame.north east) circle (0.68pt);%
+}
+\newcommand{\BA@ArchiveDotsDossier}{%
+  \fill[BAThemePrimary!60!white] ([xshift=-3.8mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+  \fill[BAThemePrimary!38!white] ([xshift=-6.2mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+  \fill[BAThemePrimary!22!white] ([xshift=-8.6mm,yshift=-1.75mm]frame.north east) circle (0.70pt);%
+}
+
+\BATheme{abydos}
+
+\endinput

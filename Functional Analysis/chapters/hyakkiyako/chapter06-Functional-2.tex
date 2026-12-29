@@ -1,0 +1,3071 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch2.jpg},
+  student = {Chise},
+  quote = {A bounded operator carries linear structure continuously from one space to another, while the dual records what continuous linear observation can detect.},
+  mission = {Develop bounded linear operators and their norms, construct operator and dual spaces, and establish the elementary duality framework needed for Hahn--Banach theory and later operator analysis.},
+  label = {CHAPTER}
+}
+
+\chapter[Bounded Linear Operators and Dual Spaces]{Bounded Linear Operators\\and Dual Spaces}
+\label{ch:bounded-linear-operators-dual-spaces}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+By wisdom a house is built,\\and by understanding it is established.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Chise},
+  school = {Hyakkiyako},
+  role = {Operator and Duality Guide},
+  focus = {Bounded operators, operator norms, dual spaces, biduality, and transpose operators},
+  advice = {Follow map-preserved and functional-detectable properties: boundedness makes algebraic maps analytic; duality reveals structure via continuous linear functionals.},
+  duty = {Construct operator-theoretic and duality language for Hahn–Banach, weak topologies, bounded inverse theorems, and compact/unbounded operator theory.},
+  image = {assets/character/Chise.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {OPERATOR AND DUALITY ROUTE},
+  objective = {Pass from the geometry of Banach spaces to the continuous linear maps and functionals that connect and probe them.},
+  prerequisites = {Normed and Banach spaces, subspaces and quotients, convergence, completeness, and elementary linear algebra.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Introduce linear operators together with their domains, kernels, ranges, and the distinction between bounded and unbounded behavior.}
+    \BACheckpoint{02}{Develop bounded linear operators, operator norms, and the Banach space of bounded operators.}
+    \BACheckpoint{03}{Construct dual spaces and the canonical map into the bidual, keeping track of what can be proved before Hahn--Banach.}
+    \BACheckpoint{04}{Introduce transpose operators and prepare the duality machinery for the Hahn--Banach and weak-topology theories.}
+  },
+  output = {A precise working language for continuous linear operators and duality, ready for Hahn--Banach extension, separation, weak convergence, and the major structural theorems of Banach-space theory.}
+}
+
+% ============================================================
+% Chapter 2, Section 2.1
+% Primary: Bressan, Chapter 2, Section 2.2
+% Supplementary: Conway, Chapter III, Section 2
+% Treatment: Full
+% ============================================================
+
+\section{Linear Operators: Domain, Kernel, and Range}
+\label{sec:linear-operators-domain-kernel-range}
+
+Let $X$ and $Y$ be normed spaces over the same scalar field
+$\mathbb K$, where $\mathbb K=\mathbb R$ or $\mathbb C$.
+The passage from finite-dimensional linear algebra to functional analysis
+begins with a small but fundamental change of viewpoint: a linear operator
+need not be defined on the whole ambient space.
+
+This distinction is largely invisible for matrices, but it becomes essential
+for differential operators and, later, for generators of evolution equations.
+
+\begin{definition}[Linear operator]
+Let $D\subset X$ be a linear subspace. A map
+\[
+    T:D\longrightarrow Y
+\]
+is called a \emph{linear operator} if
+\[
+    T(\alpha x+\beta y)
+    =
+    \alpha Tx+\beta Ty
+\]
+for every $x,y\in D$ and every $\alpha,\beta\in\mathbb K$.
+
+The subspace $D$ is called the \emph{domain} of $T$ and is denoted by
+\[
+    \operatorname{Dom}(T).
+\]
+The \emph{range} of $T$ is
+\[
+    \operatorname{Ran}(T)
+    :=
+    \{Tx:x\in\operatorname{Dom}(T)\}
+    \subset Y,
+\]
+while the \emph{kernel} or \emph{null space} is
+\[
+    \ker T
+    :=
+    \{x\in\operatorname{Dom}(T):Tx=0\}.
+\]
+\end{definition}
+
+When $\operatorname{Dom}(T)=X$, we simply write
+\[
+    T:X\longrightarrow Y.
+\]
+If the domain is a proper subspace, it will always be displayed explicitly
+whenever there is any possibility of ambiguity.
+
+\begin{proposition}[Kernel, range, and injectivity]
+\label{prop:kernel-range-basic}
+Let
+\[
+    T:\operatorname{Dom}(T)\subset X\longrightarrow Y
+\]
+be linear. Then $\ker T$ is a linear subspace of
+$\operatorname{Dom}(T)$ and $\operatorname{Ran}(T)$ is a linear
+subspace of $Y$. Moreover,
+\[
+    T\text{ is injective}
+    \quad\Longleftrightarrow\quad
+    \ker T=\{0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $x,y\in\ker T$ and $\alpha,\beta\in\mathbb K$, then
+\[
+    T(\alpha x+\beta y)
+    =
+    \alpha Tx+\beta Ty
+    =
+    0,
+\]
+so $\ker T$ is a subspace. Similarly, if
+$u=Tx$ and $v=Ty$ belong to $\operatorname{Ran}(T)$, then
+\[
+    \alpha u+\beta v
+    =
+    T(\alpha x+\beta y)
+    \in\operatorname{Ran}(T).
+\]
+
+If $T$ is injective, the relation $Tx=0=T0$ implies $x=0$.
+Conversely, if $\ker T=\{0\}$ and $Tx=Ty$, then
+\[
+    T(x-y)=0,
+\]
+hence $x-y=0$.
+\end{proof}
+
+The algebraic objects $\ker T$ and $\operatorname{Ran}(T)$ already encode
+two basic questions:
+\[
+    \ker T=\{0\}
+    \quad\Longleftrightarrow\quad
+    \text{uniqueness},
+\]
+and
+\[
+    \operatorname{Ran}(T)=Y
+    \quad\Longleftrightarrow\quad
+    \text{solvability for every right-hand side}.
+\]
+Much of linear functional analysis can be viewed as determining when these
+finite-dimensional principles survive in infinite-dimensional spaces.
+
+
+\begin{example}[A diagonal operator and its natural domain]
+\label{ex:diagonal-natural-domain}
+Let $1\leq p\leq\infty$ and let
+$(\lambda_n)_{n\geq1}$ be a sequence of scalars. Consider formally
+\[
+    T(x_1,x_2,\ldots)
+    =
+    (\lambda_1x_1,\lambda_2x_2,\ldots).
+\]
+The natural domain of this operator on $\ell^p$ is
+\[
+    \operatorname{Dom}(T)
+    =
+    \left\{
+        x=(x_n)\in\ell^p:
+        (\lambda_nx_n)\in\ell^p
+    \right\}.
+\]
+It is immediate from the definition that $\operatorname{Dom}(T)$ is a
+linear subspace of $\ell^p$.
+
+If $(\lambda_n)$ is bounded, then
+\[
+    |\lambda_nx_n|
+    \leq
+    \sup_k|\lambda_k|\,|x_n|,
+\]
+and hence $\operatorname{Dom}(T)=\ell^p$.
+
+If $(\lambda_n)$ is unbounded, the natural domain is in general a proper
+subspace of $\ell^p$. The precise boundedness criterion and the norm of
+this operator will be established in \cref{sec:boundedness-continuity-operator-norm}.
+\end{example}
+
+
+\begin{example}[Differentiation]
+\label{ex:differentiation-natural-domain}
+Let
+\[
+    I=(0,\pi),
+    \qquad
+    X=BC(I),
+\]
+where $BC(I)$ denotes the space of bounded continuous scalar-valued
+functions on $I$, equipped with the supremum norm. Define
+\[
+    Df=f'
+\]
+on the natural domain
+\[
+    \operatorname{Dom}(D)
+    =
+    \left\{
+        f\in BC(I):
+        f\in C^1(I),\;
+        f'\in BC(I)
+    \right\}.
+\]
+Then
+\[
+    D:\operatorname{Dom}(D)\subset BC(I)\longrightarrow BC(I)
+\]
+is linear.
+
+The domain is proper. For example,
+\[
+    f(x)=\left|x-\frac{\pi}{2}\right|
+\]
+belongs to $BC(I)$ but is not differentiable at $x=\pi/2$.
+
+Thus the domain is not merely bookkeeping: it records the regularity
+required for the expression $f'$ to make sense as an element of the
+target space.
+\end{example}
+
+
+\begin{remark}[The domain is part of the operator]
+\label{rem:domain-part-of-operator}
+Two operators given by the same formula but equipped with different
+domains are, in general, different operators. This distinction will become
+essential once differential operators are treated as unbounded operators.
+For the bounded-operator theory developed immediately below, however,
+the default domain will be the entire space $X$.
+\end{remark}
+
+
+\begin{exercise}[Natural domain of a diagonal operator]
+\label{ex:diagonal-domain-proper}
+Let $1\leq p\leq\infty$ and suppose that
+$(\lambda_n)$ is unbounded. For
+\[
+    Tx=(\lambda_nx_n),
+    \qquad
+    \operatorname{Dom}(T)
+    =
+    \{x\in\ell^p:(\lambda_nx_n)\in\ell^p\},
+\]
+prove that $\operatorname{Dom}(T)$ is a proper subspace of $\ell^p$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose a subsequence $(n_j)$ along which $|\lambda_{n_j}|$ grows very
+rapidly. For $p<\infty$, prescribe $x_{n_j}$ so that
+$(x_{n_j})\in\ell^p$ but $\lambda_{n_j}x_{n_j}$ does not belong to
+$\ell^p$. For $p=\infty$, use a bounded sequence whose entries along the
+chosen subsequence do not compensate for the growth of $\lambda_{n_j}$.
+\end{proofidea}
+
+
+\begin{exercise}[Kernel and range of differentiation]
+\label{ex:differentiation-kernel-range}
+For the differentiation operator in \cref{ex:differentiation-natural-domain},
+determine $\ker D$ and $\operatorname{Ran}(D)$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The equation $Df=0$ determines the kernel immediately. For the range,
+start with $g\in BC(I)$ and construct a primitive
+\[
+    f(x)=\int_{x_0}^{x}g(t)\,dt
+\]
+for some fixed $x_0\in I$. Since $I$ is bounded and $g$ is bounded,
+check that $f\in BC(I)$ and that $f'=g$.
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.2
+% Primary: Bressan, Chapter 2, Section 2.2
+% Supplementary: Folland, Section 5.1;
+%                Conway, Chapter III, Section 2
+% Treatment: Full
+% ============================================================
+
+\section{Boundedness, Continuity, and the Operator Norm}
+\label{sec:boundedness-continuity-operator-norm}
+
+We now restrict attention to linear operators defined on the whole space,
+\[
+    T:X\longrightarrow Y.
+\]
+For nonlinear mappings, continuity is a local property and may vary from
+point to point. For a linear map the situation is much more rigid: continuity
+at a single point is equivalent to a uniform estimate on the entire space.
+
+\begin{definition}[Bounded linear operator and operator norm]
+\label{def:bounded-linear-operator}
+A linear operator
+\[
+    T:X\longrightarrow Y
+\]
+is called \emph{bounded} if
+\[
+    \sup_{\|x\|_X\leq1}\|Tx\|_Y<\infty.
+\]
+Its \emph{operator norm} is defined by
+\[
+    \|T\|
+    :=
+    \sup_{\|x\|_X\leq1}\|Tx\|_Y.
+\]
+\end{definition}
+
+The terminology ``bounded'' refers to the image of the unit ball:
+\[
+    T(B_X)
+    \subset
+    \|T\|\,B_Y.
+\]
+By linearity, this single estimate determines the behavior of $T$ at every
+scale.
+
+\Needspace{18\baselineskip}
+\begin{proposition}[Equivalent formulas for the operator norm]
+\label{prop:operator-norm-formulas}
+Let $T:X\to Y$ be a bounded linear operator and assume $X\neq\{0\}$.
+Then
+\[
+\begin{aligned}
+    \|T\|
+    &=
+    \sup_{\|x\|_X\leq1}\|Tx\|_Y                                      \\
+    &=
+    \sup_{\|x\|_X=1}\|Tx\|_Y                                         \\
+    &=
+    \sup_{x\neq0}
+    \frac{\|Tx\|_Y}{\|x\|_X}                                        \\
+    &=
+    \inf\left\{
+        C\geq0:
+        \|Tx\|_Y\leq C\|x\|_X
+        \text{ for every }x\in X
+    \right\}.
+\end{aligned}
+\]
+In particular,
+\[
+    \boxed{
+    \|Tx\|_Y\leq\|T\|\,\|x\|_X
+    \qquad\text{for every }x\in X.
+    }
+\]
+\end{proposition}
+
+\begin{proof}
+For $x\neq0$,
+\[
+    Tx
+    =
+    \|x\|_X
+    T\left(\frac{x}{\|x\|_X}\right),
+\]
+and hence
+\[
+    \|Tx\|_Y
+    \leq
+    \|T\|\,\|x\|_X.
+\]
+Therefore
+\[
+    \sup_{x\neq0}
+    \frac{\|Tx\|_Y}{\|x\|_X}
+    \leq
+    \|T\|.
+\]
+The reverse inequality follows by restricting the supremum to vectors of
+norm one.
+
+Finally, a constant $C$ satisfies
+\[
+    \|Tx\|_Y\leq C\|x\|_X
+\]
+for every $x$ if and only if
+\[
+    \|Tx\|_Y\leq C
+    \qquad
+    \text{whenever }\|x\|_X\leq1.
+\]
+Taking the least such $C$ yields the last formula.
+\end{proof}
+
+
+The operator norm is therefore the optimal constant in the global linear
+estimate
+\[
+    \|Tx\|_Y\leq C\|x\|_X.
+\]
+This estimate is the basic mechanism connecting algebraic linearity with
+the topology induced by the norms.
+
+\begin{theorem}[Boundedness and continuity]
+\label{thm:bounded-iff-continuous}
+Let $X$ and $Y$ be normed spaces and let
+\[
+    T:X\longrightarrow Y
+\]
+be linear. The following statements are equivalent:
+\begin{enumerate}
+    \item $T$ is bounded;
+    \item $T$ is continuous at $0$;
+    \item $T$ is continuous on $X$.
+\end{enumerate}
+If these conditions hold, then
+\[
+    \|Tx-Ty\|_Y
+    \leq
+    \|T\|\,\|x-y\|_X
+    \qquad
+    \text{for all }x,y\in X.
+\]
+Thus every bounded linear operator is globally Lipschitz continuous.
+\end{theorem}
+
+\begin{proof}
+Clearly, continuity on $X$ implies continuity at $0$.
+
+Assume that $T$ is continuous at $0$. Taking the unit ball in $Y$ as a
+neighborhood of the origin, there exists $\delta>0$ such that
+\[
+    \|z\|_X\leq\delta
+    \quad\Longrightarrow\quad
+    \|Tz\|_Y\leq1.
+\]
+If $\|x\|_X\leq1$, then $\|\delta x\|_X\leq\delta$, and therefore
+\[
+    \delta\|Tx\|_Y
+    =
+    \|T(\delta x)\|_Y
+    \leq1.
+\]
+Hence
+\[
+    \|T\|
+    \leq
+    \frac1\delta,
+\]
+so $T$ is bounded.
+
+Conversely, assume that $T$ is bounded. By linearity and
+\cref{prop:operator-norm-formulas},
+\[
+\begin{aligned}
+    \|Tx-Ty\|_Y
+    &=
+    \|T(x-y)\|_Y  \\
+    &\leq
+    \|T\|\,\|x-y\|_X.
+\end{aligned}
+\]
+Thus $T$ is Lipschitz continuous, hence continuous everywhere.
+\end{proof}
+
+
+\begin{corollary}[The kernel of a bounded operator is closed]
+\label{cor:kernel-bounded-operator-closed}
+Let $T:X\to Y$ be bounded and linear. Then
+\[
+    \ker T
+\]
+is a closed linear subspace of $X$.
+\end{corollary}
+
+\begin{proof}
+Since $T$ is continuous,
+\[
+    \ker T=T^{-1}(\{0\}),
+\]
+and $\{0\}$ is closed in $Y$.
+\end{proof}
+
+
+\begin{example}[Differentiation is unbounded in the supremum norm]
+\label{ex:differentiation-unbounded}
+Return to the differentiation operator
+\[
+    Df=f',
+    \qquad
+    \operatorname{Dom}(D)\subset BC((0,\pi))
+\]
+from \cref{ex:differentiation-natural-domain}.
+Consider
+\[
+    f_n(x)=\sin(nx).
+\]
+Then
+\[
+    \|f_n\|_\infty=1,
+\]
+whereas
+\[
+    Df_n(x)=n\cos(nx)
+\]
+and hence
+\[
+    \|Df_n\|_\infty=n.
+\]
+Consequently there is no constant $C$ satisfying
+\[
+    \|Df\|_\infty
+    \leq
+    C\|f\|_\infty
+    \qquad
+    \text{for every }f\in\operatorname{Dom}(D).
+\]
+
+Thus differentiation is an unbounded operator with respect to the
+supremum norm. This is one of the basic reasons why differential operators
+cannot, in general, be treated merely as bounded maps on a single Banach
+space.
+\end{example}
+
+
+\begin{remark}[The norm depends on both spaces]
+\label{rem:operator-norm-domain-codomain}
+Boundedness is not a property of an algebraic formula alone. It depends
+on the norms chosen on the domain and codomain.
+
+For instance, differentiation is unbounded when both the input and output
+are measured only in the supremum norm, but the map
+\[
+    D:(C^1([a,b]),\|\cdot\|_{C^1})
+    \longrightarrow
+    (C([a,b]),\|\cdot\|_\infty),
+\]
+with
+\[
+    \|f\|_{C^1}
+    =
+    \|f\|_\infty+\|f'\|_\infty,
+\]
+is bounded.
+\end{remark}
+
+
+The preceding theorem identifies bounded linear maps as the natural
+continuous morphisms between normed spaces. It is important, however, not
+to import finite-dimensional conclusions too quickly. Even if
+\[
+    T:X\longrightarrow Y
+\]
+is bounded and bijective, continuity of the inverse
+\[
+    T^{-1}:Y\longrightarrow X
+\]
+does not follow from the elementary arguments above. For Banach spaces,
+this will be a consequence of the Open Mapping Theorem developed later.
+
+
+\begin{exercise}[Norm of a diagonal operator]
+\label{ex:diagonal-operator-norm}
+Let $1\leq p\leq\infty$ and let
+$(\lambda_n)\in\ell^\infty$. Define
+\[
+    T:\ell^p\longrightarrow\ell^p,
+    \qquad
+    T(x_n)=(\lambda_nx_n).
+\]
+Prove that $T$ is bounded and
+\[
+    \|T\|
+    =
+    \sup_{n\geq1}|\lambda_n|.
+\]
+Show also that if $(\lambda_n)$ is unbounded, then no finite constant
+$C$ can satisfy
+\[
+    \|Tx\|_p\leq C\|x\|_p
+\]
+on the natural domain of $T$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For the upper estimate, set
+\[
+    M=\sup_n|\lambda_n|
+\]
+and estimate each coordinate by $M|x_n|$. For the reverse inequality,
+test $T$ on the standard unit vectors $e_n$:
+\[
+    \|Te_n\|_p=|\lambda_n|.
+\]
+Taking the supremum over $n$ gives the exact operator norm. The same test
+immediately detects unboundedness when $(\lambda_n)$ is unbounded.
+\end{proofidea}
+
+
+\begin{exercise}[A sequential criterion for continuity]
+\label{ex:sequential-boundedness-criterion}
+Let $T:X\to Y$ be linear. Assume that for every sequence
+$x_n\to0$ in $X$, the sequence $(Tx_n)$ is bounded in $Y$.
+Prove that $T$ is continuous.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Argue by contradiction. If $T$ were not continuous, then by
+\cref{thm:bounded-iff-continuous} it would be unbounded. For every $n$
+one can therefore choose a unit vector $u_n$ for which $\|Tu_n\|_Y$
+is arbitrarily large. Rescale $u_n$ by a factor tending to zero so that
+the resulting sequence converges to $0$, while its image under $T$
+becomes unbounded.
+\end{proofidea}
+
+
+\begin{exercise}[Changing the norm changes boundedness]
+\label{ex:differentiation-changing-norm}
+On $C^1([0,1])$, consider the two norms
+\[
+    \|f\|_0=\|f\|_\infty,
+    \qquad
+    \|f\|_1=\|f\|_\infty+\|f'\|_\infty.
+\]
+Let
+\[
+    Df=f'.
+\]
+Show that
+\[
+    D:(C^1([0,1]),\|\cdot\|_1)
+      \longrightarrow
+      (C([0,1]),\|\cdot\|_\infty)
+\]
+is bounded, while no estimate of the form
+\[
+    \|Df\|_\infty\leq C\|f\|_0
+\]
+can hold for every $f\in C^1([0,1])$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The first assertion follows directly from the definition of
+$\|\cdot\|_1$. For the second, use rapidly oscillating functions such as
+\[
+    f_n(x)=\sin(nx),
+\]
+whose supremum norms remain uniformly bounded while the norms of their
+derivatives grow linearly in $n$.
+\end{proofidea}
+
+% ============================================================
+% Chapter 2, Section 2.3
+% Primary: Bressan, Chapter 2, Section 2.2
+% Supplementary: Conway, Chapter III, Section 2
+% Treatment: Full; examples expanded
+% ============================================================
+
+\section{Spaces of Bounded Operators and Standard Examples}
+\label{sec:spaces-bounded-operators-examples}
+
+The bounded operators between two normed spaces themselves form a
+normed linear space. This simple observation is fundamental: operators
+may therefore be added, approximated, and studied by the same convergence
+methods used for vectors.
+
+Throughout this section, $X,Y,Z$ denote normed spaces over
+$\mathbb K=\mathbb R$ or $\mathbb C$.
+
+\begin{definition}[Space of bounded linear operators]
+The vector space of all bounded linear operators from $X$ into $Y$ is
+denoted by
+\[
+    \mathcal L(X,Y).
+\]
+It is equipped with the operator norm
+\[
+    \|T\|_{\mathcal L(X,Y)}
+    :=
+    \sup_{\|x\|_X\leq1}\|Tx\|_Y.
+\]
+When no ambiguity is possible, we simply write $\|T\|$.
+
+If $X=Y$, we use the abbreviation
+\[
+    \mathcal L(X):=\mathcal L(X,X).
+\]
+\end{definition}
+
+Bressan uses the notation $B(X;Y)$ for the same space. We shall use
+$\mathcal L(X,Y)$ throughout the remainder of these notes.
+
+
+\begin{theorem}[The space of bounded linear operators]
+\label{thm:bounded-operator-space-banach}
+Let $X$ and $Y$ be normed spaces. Then
+\[
+    \mathcal L(X,Y)
+\]
+is a normed vector space under the operator norm. If $Y$ is a Banach
+space, then $\mathcal L(X,Y)$ is a Banach space.
+\end{theorem}
+
+\begin{proof}
+For $S,T\in\mathcal L(X,Y)$ and $\alpha,\beta\in\mathbb K$, define
+\[
+    (\alpha S+\beta T)x
+    =
+    \alpha Sx+\beta Tx.
+\]
+The resulting operator is linear and bounded, since
+\[
+    \|(\alpha S+\beta T)x\|_Y
+    \leq
+    \bigl(
+        |\alpha|\|S\|
+        +
+        |\beta|\|T\|
+    \bigr)\|x\|_X.
+\]
+Thus $\mathcal L(X,Y)$ is a vector space. The positivity and homogeneity
+of the operator norm are immediate, while
+\[
+    \|(S+T)x\|_Y
+    \leq
+    \|Sx\|_Y+\|Tx\|_Y
+    \leq
+    (\|S\|+\|T\|)\|x\|_X
+\]
+gives
+\[
+    \|S+T\|
+    \leq
+    \|S\|+\|T\|.
+\]
+Hence the operator norm is indeed a norm.
+
+Assume now that $Y$ is Banach and let $(T_n)$ be a Cauchy sequence in
+$\mathcal L(X,Y)$. For every fixed $x\in X$,
+\[
+    \|T_nx-T_mx\|_Y
+    \leq
+    \|T_n-T_m\|\,\|x\|_X,
+\]
+so $(T_nx)$ is a Cauchy sequence in $Y$. We may therefore define
+\[
+    Tx:=\lim_{n\to\infty}T_nx,
+    \qquad x\in X.
+\]
+Passing to the limit in
+\[
+    T_n(\alpha x+\beta y)
+    =
+    \alpha T_nx+\beta T_ny
+\]
+shows that $T$ is linear.
+
+Since $(T_n)$ is Cauchy in operator norm, it is bounded in that norm:
+there exists $M<\infty$ such that
+\[
+    \|T_n\|\leq M
+    \qquad\text{for all }n.
+\]
+Hence
+\[
+    \|Tx\|_Y
+    =
+    \lim_{n\to\infty}\|T_nx\|_Y
+    \leq
+    M\|x\|_X,
+\]
+and therefore $T\in\mathcal L(X,Y)$.
+
+It remains to verify convergence in operator norm. Given $\varepsilon>0$,
+choose $N$ such that
+\[
+    \|T_n-T_m\|<\varepsilon
+    \qquad
+    \text{whenever }m,n\geq N.
+\]
+Fix $n\geq N$. For every $x\in X$ with $\|x\|_X\leq1$, letting
+$m\to\infty$ yields
+\[
+    \|(T_n-T)x\|_Y
+    =
+    \lim_{m\to\infty}
+    \|(T_n-T_m)x\|_Y
+    \leq
+    \varepsilon.
+\]
+Taking the supremum over the unit ball gives
+\[
+    \|T_n-T\|\leq\varepsilon.
+\]
+Thus $T_n\to T$ in $\mathcal L(X,Y)$, proving completeness.
+\end{proof}
+
+
+\begin{proposition}[Composition of bounded operators]
+\label{prop:composition-bounded-operators}
+Let
+\[
+    T\in\mathcal L(X,Y),
+    \qquad
+    S\in\mathcal L(Y,Z).
+\]
+Then
+\[
+    S\circ T\in\mathcal L(X,Z)
+\]
+and
+\[
+    \|S\circ T\|
+    \leq
+    \|S\|\,\|T\|.
+\]
+In particular, if $X$ is Banach, then $\mathcal L(X)$ is a Banach algebra
+under composition.
+\end{proposition}
+
+\begin{proof}
+For every $x\in X$,
+\[
+    \|S(Tx)\|_Z
+    \leq
+    \|S\|\,\|Tx\|_Y
+    \leq
+    \|S\|\,\|T\|\,\|x\|_X.
+\]
+Taking the supremum over $\|x\|_X\leq1$ gives the required estimate.
+\end{proof}
+
+If $X\neq\{0\}$, the identity operator $I_X$ satisfies
+\[
+    \|I_X\|=1.
+\]
+Unlike multiplication of scalars, composition in $\mathcal L(X)$ is
+generally not commutative.
+
+
+\begin{example}[Translations on $L^p(\mathbb R)$]
+\label{ex:translation-Lp}
+Let $1\leq p\leq\infty$ and fix $a\in\mathbb R$. Define
+\[
+    \tau_a:L^p(\mathbb R)\longrightarrow L^p(\mathbb R),
+    \qquad
+    (\tau_af)(x)=f(x-a).
+\]
+Translation invariance of Lebesgue measure gives
+\[
+    \|\tau_af\|_{L^p}
+    =
+    \|f\|_{L^p}.
+\]
+Hence $\tau_a$ is an isometry and
+\[
+    \|\tau_a\|=1.
+\]
+Moreover,
+\[
+    \tau_a^{-1}=\tau_{-a},
+\]
+so every $\tau_a$ is bijective, and
+\[
+    \tau_a\tau_b=\tau_{a+b}.
+\]
+Thus translations provide a first elementary family of bounded operators
+with an algebraic composition law.
+\end{example}
+
+
+\begin{example}[Right and left shifts on $\ell^p$]
+\label{ex:right-left-shifts}
+Let $1\leq p\leq\infty$. Define
+\[
+    S_+(x_1,x_2,x_3,\ldots)
+    =
+    (0,x_1,x_2,x_3,\ldots)
+\]
+and
+\[
+    S_-(x_1,x_2,x_3,\ldots)
+    =
+    (x_2,x_3,x_4,\ldots).
+\]
+Then
+\[
+    \|S_+x\|_p=\|x\|_p,
+\]
+while
+\[
+    \|S_-x\|_p\leq\|x\|_p.
+\]
+Testing $S_-$ on sequences whose first coordinate is zero gives
+\[
+    \|S_+\|=\|S_-\|=1.
+\]
+
+The operator $S_+$ is injective but not surjective, because every vector
+in its range has first coordinate zero. On the other hand, $S_-$ is
+surjective but not injective, since
+\[
+    \ker S_-
+    =
+    \{(x_1,0,0,\ldots):x_1\in\mathbb K\}.
+\]
+Moreover,
+\[
+    S_-S_+=I,
+\]
+whereas
+\[
+    S_+S_-\neq I.
+\]
+These operators provide a basic infinite-dimensional example showing that
+one-sided invertibility need not imply invertibility.
+\end{example}
+
+
+\begin{example}[Multiplication operators]
+\label{ex:multiplication-operator}
+Let $\Omega\subset\mathbb R^n$ be measurable,
+$1\leq p\leq\infty$, and let
+\[
+    g\in L^\infty(\Omega).
+\]
+Define
+\[
+    M_g:L^p(\Omega)\longrightarrow L^p(\Omega),
+    \qquad
+    M_gf=gf.
+\]
+Then
+\[
+    \|M_gf\|_{L^p}
+    \leq
+    \|g\|_{L^\infty}\|f\|_{L^p},
+\]
+so
+\[
+    \|M_g\|
+    \leq
+    \|g\|_{L^\infty}.
+\]
+
+In fact,
+\[
+    \boxed{\|M_g\|=\|g\|_{L^\infty}.}
+\]
+
+To prove the reverse inequality, set
+\[
+    M=\|g\|_{L^\infty}.
+\]
+If $M=0$ there is nothing to prove. Otherwise, for every
+$\varepsilon>0$ the set
+\[
+    E_\varepsilon
+    :=
+    \{x\in\Omega:|g(x)|>M-\varepsilon\}
+\]
+has positive measure.
+
+For $1\leq p<\infty$, choose a measurable
+$A\subset E_\varepsilon$ such that
+\[
+    0<|A|<\infty
+\]
+and set
+\[
+    f_A
+    =
+    |A|^{-1/p}\mathbf 1_A.
+\]
+Then $\|f_A\|_p=1$ and
+\[
+\begin{aligned}
+    \|M_gf_A\|_p^p
+    &=
+    \frac{1}{|A|}
+    \int_A|g(x)|^p\,dx                 \\
+    &\geq
+    (M-\varepsilon)^p.
+\end{aligned}
+\]
+Hence
+\[
+    \|M_g\|\geq M-\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$ gives $\|M_g\|\geq M$.
+
+For $p=\infty$, taking
+$f=\mathbf 1_{E_\varepsilon}$ yields the same conclusion.
+\end{example}
+
+
+\begin{example}[The Volterra integral operator]
+\label{ex:volterra-C}
+Let $a<b$ and define
+\[
+    V:C([a,b])\longrightarrow C([a,b]),
+    \qquad
+    (Vf)(x)
+    =
+    \int_a^x f(t)\,dt.
+\]
+Then
+\[
+\begin{aligned}
+    |(Vf)(x)|
+    &\leq
+    \int_a^x|f(t)|\,dt                 \\
+    &\leq
+    (b-a)\|f\|_\infty,
+\end{aligned}
+\]
+and therefore
+\[
+    \|Vf\|_\infty
+    \leq
+    (b-a)\|f\|_\infty.
+\]
+Thus
+\[
+    \|V\|\leq b-a.
+\]
+Taking $f\equiv1$ gives
+\[
+    (Vf)(b)=b-a,
+\]
+so
+\[
+    \boxed{\|V\|=b-a.}
+\]
+
+Notice also that every $Vf$ is continuously differentiable and satisfies
+\[
+    (Vf)(a)=0,
+    \qquad
+    (Vf)'=f.
+\]
+This elementary operator will later reappear as a model example in
+compact-operator theory.
+\end{example}
+
+
+The examples above exhibit four recurring operator mechanisms:
+translation, shifting coordinates, pointwise multiplication, and integration.
+They will serve as concrete testing grounds when abstract questions about
+invertibility, compactness, adjoints, and spectra are introduced later.
+
+
+\begin{exercise}[One-sided inverses]
+\label{ex:shift-one-sided-inverses}
+For the shift operators in \cref{ex:right-left-shifts}, verify directly that
+\[
+    S_-S_+=I
+\]
+but
+\[
+    S_+S_-\neq I.
+\]
+Show more precisely that
+\[
+    (I-S_+S_-)x
+    =
+    (x_1,0,0,\ldots).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Compute the two compositions coordinate by coordinate. The second
+composition removes the first coordinate and then inserts a zero in its
+place; hence the defect from the identity is exactly the projection onto
+the first coordinate.
+\end{proofidea}
+
+
+\begin{exercise}[When multiplication is unbounded]
+\label{ex:multiplication-unbounded}
+Let $1\leq p\leq\infty$ and let $g:\Omega\to\mathbb K$ be measurable.
+Assume that
+\[
+    g\notin L^\infty(\Omega).
+\]
+Show that multiplication by $g$ cannot define a bounded operator
+$L^p(\Omega)\to L^p(\Omega)$.
+
+For $1\leq p<\infty$, show in addition that the natural domain
+\[
+    \operatorname{Dom}(M_g)
+    =
+    \{f\in L^p(\Omega):gf\in L^p(\Omega)\}
+\]
+is a proper subspace of $L^p(\Omega)$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For each large $N$, use a measurable set on which $|g|>N$ and test
+multiplication on a normalized characteristic function supported there.
+This gives unit vectors $f_N$ for which
+\[
+    \|M_gf_N\|_p\geq N.
+\]
+For the domain statement, choose disjoint level sets of $g$ and construct
+a function whose $L^p$ mass decreases sufficiently fast while multiplication
+by $g$ destroys summability.
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.4
+% Primary: Bressan, Chapter 2, first part of Section 2.7
+% Supplementary: Conway, Chapter III, Section 5;
+%                Folland, Section 5.2
+% Treatment: Full, stopping before weak convergence
+% ============================================================
+
+\section{Dual Spaces and Dual Norms}
+\label{sec:dual-spaces-dual-norms}
+
+Bounded scalar-valued linear operators play a distinguished role in
+functional analysis. They provide linear measurements of vectors and form
+the basic language through which separation, weak convergence, and
+duality will later be formulated.
+
+\begin{definition}[Continuous linear functional and dual space]
+\label{def:dual-space}
+Let $X$ be a normed space over $\mathbb K$. A bounded linear map
+\[
+    \varphi:X\longrightarrow\mathbb K
+\]
+is called a \emph{continuous linear functional} on $X$.
+
+The set of all continuous linear functionals on $X$ is called the
+\emph{dual space} of $X$ and is denoted by
+\[
+    X^*.
+\]
+Equivalently,
+\[
+    X^*=\mathcal L(X,\mathbb K).
+\]
+\end{definition}
+
+Unless explicitly stated otherwise, the word ``dual'' will always mean
+the \emph{continuous dual}; the much larger algebraic dual will not play a
+role in these notes.
+
+
+\begin{definition}[Dual norm]
+\label{def:dual-norm}
+For $\varphi\in X^*$, its \emph{dual norm} is
+\[
+    \|\varphi\|_{X^*}
+    :=
+    \sup_{\|x\|_X\leq1}
+    |\varphi(x)|.
+\]
+Equivalently,
+\[
+    \|\varphi\|_{X^*}
+    =
+    \sup_{x\neq0}
+    \frac{|\varphi(x)|}{\|x\|_X}.
+\]
+Thus
+\[
+    |\varphi(x)|
+    \leq
+    \|\varphi\|_{X^*}\|x\|_X
+    \qquad
+    \text{for every }x\in X.
+\]
+\end{definition}
+
+
+\begin{corollary}[The dual space is Banach]
+\label{cor:dual-space-banach}
+For every normed space $X$, the dual space $X^*$ equipped with the dual
+norm is a Banach space.
+\end{corollary}
+
+\begin{proof}
+Since
+\[
+    X^*=\mathcal L(X,\mathbb K)
+\]
+and the scalar field $\mathbb K$ is complete, the conclusion follows
+immediately from
+\cref{thm:bounded-operator-space-banach}.
+\end{proof}
+
+
+\begin{remark}[Completeness of $X$ is not required]
+\label{rem:dual-always-complete}
+The completeness of $X^*$ depends only on the completeness of the
+codomain $\mathbb K$. Thus a normed space may be incomplete while its
+continuous dual is nevertheless Banach.
+\end{remark}
+
+
+\begin{example}[Coordinate functionals]
+\label{ex:coordinate-functionals}
+For $1\leq p\leq\infty$ and $n\geq1$, define
+\[
+    e_n^*:\ell^p\longrightarrow\mathbb K,
+    \qquad
+    e_n^*(x)=x_n.
+\]
+Since
+\[
+    |x_n|\leq\|x\|_p,
+\]
+we have
+\[
+    \|e_n^*\|\leq1.
+\]
+Testing on the standard vector
+\[
+    e_n=(0,\ldots,0,1,0,\ldots)
+\]
+gives equality:
+\[
+    \boxed{\|e_n^*\|=1.}
+\]
+Thus individual coordinates are continuous linear observations on every
+$\ell^p$ space.
+\end{example}
+
+
+\begin{example}[Dual norm in finite-dimensional $\ell^p$ spaces]
+\label{ex:finite-dimensional-dual-norm}
+Let
+\[
+    1\leq p\leq\infty
+\]
+and let $q$ be the conjugate exponent,
+\[
+    \frac1p+\frac1q=1,
+\]
+with the usual conventions $q=\infty$ when $p=1$ and $q=1$ when
+$p=\infty$.
+
+Given
+\[
+    a=(a_1,\ldots,a_n)\in\mathbb K^n,
+\]
+define
+\[
+    \varphi_a(x)
+    =
+    \sum_{j=1}^n a_jx_j.
+\]
+If $\mathbb K^n$ is equipped with the $\ell^p$ norm, then
+\[
+    \boxed{
+    \|\varphi_a\|
+    =
+    \|a\|_q.
+    }
+\]
+
+Indeed, H\"older's inequality gives
+\[
+    |\varphi_a(x)|
+    \leq
+    \|a\|_q\|x\|_p,
+\]
+so
+\[
+    \|\varphi_a\|\leq\|a\|_q.
+\]
+
+For $1<p<\infty$ and $a\neq0$, define
+\[
+    x_j
+    =
+    \frac{\overline{a_j}|a_j|^{q-2}}
+    {\|a\|_q^{q/p}},
+\]
+with $x_j=0$ when $a_j=0$. Then
+\[
+    \|x\|_p=1
+\]
+and
+\[
+    \varphi_a(x)=\|a\|_q.
+\]
+Hence equality holds.
+
+For $p=1$, choose an index $k$ such that
+\[
+    |a_k|=\max_j|a_j|,
+\]
+and test on the corresponding coordinate vector with the appropriate
+phase. For $p=\infty$, choose
+\[
+    x_j=
+    \begin{cases}
+        \overline{a_j}/|a_j|,
+        &a_j\neq0,\\
+        0,
+        &a_j=0.
+    \end{cases}
+\]
+These choices yield the two endpoint identities as well.
+\end{example}
+
+
+\begin{example}[Evaluation functionals on $C(K)$]
+\label{ex:evaluation-functional}
+Let $K$ be a compact Hausdorff space and equip $C(K)$ with the supremum
+norm. For every $x_0\in K$, define
+\[
+    \delta_{x_0}:C(K)\longrightarrow\mathbb K,
+    \qquad
+    \delta_{x_0}(f)=f(x_0).
+\]
+Then
+\[
+    |\delta_{x_0}(f)|
+    \leq
+    \|f\|_\infty,
+\]
+so
+\[
+    \|\delta_{x_0}\|\leq1.
+\]
+Testing on the constant function $f\equiv1$ gives
+\[
+    \boxed{\|\delta_{x_0}\|=1.}
+\]
+
+The notation $\delta_{x_0}$ anticipates the connection between dual
+spaces of continuous functions and measures, but no measure
+representation theorem is needed here.
+\end{example}
+
+
+\begin{example}[Integral functionals]
+\label{ex:integral-functional-Lp}
+Let $(\Omega,\mu)$ be a measure space, let
+\[
+    1\leq p\leq\infty,
+    \qquad
+    \frac1p+\frac1q=1,
+\]
+and let $g\in L^q(\Omega)$. Define
+\[
+    \varphi_g(f)
+    :=
+    \int_\Omega f(x)g(x)\,d\mu(x).
+\]
+By H\"older's inequality,
+\[
+    |\varphi_g(f)|
+    \leq
+    \|f\|_p\|g\|_q.
+\]
+Therefore
+\[
+    \varphi_g\in(L^p)^*
+\]
+and
+\[
+    \|\varphi_g\|
+    \leq
+    \|g\|_q.
+\]
+
+For $1<p<\infty$ and $g\neq0$, the standard equality case in H\"older's
+inequality gives
+\[
+    \|\varphi_g\|=\|g\|_q.
+\]
+The corresponding endpoint statements, and the question of whether
+\emph{every} functional on $L^p$ arises in this way, belong to the
+systematic duality theory of $L^p$ spaces.
+\end{example}
+
+
+At this stage, $X^*$ should be viewed simply as another Banach space whose
+points are bounded linear measurements on $X$. What these measurements
+can detect is a deeper question. In particular, statements asserting the
+existence of sufficiently many continuous functionals require the
+Hahn--Banach theorem and will be established in the next chapter.
+
+For this reason we do not yet develop weak convergence, weak-star
+convergence, or reflexivity, although Bressan proceeds directly to these
+topics after introducing the dual space.
+
+
+\begin{exercise}[Distance between evaluation functionals]
+\label{ex:distance-evaluation-functionals}
+Let $a<b$ and let $s,t\in[a,b]$ with $s\neq t$. On
+\[
+    X=C([a,b])
+\]
+consider the evaluation functionals $\delta_s,\delta_t\in X^*$.
+Show that
+\[
+    \|\delta_s-\delta_t\|_{X^*}=2.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The upper bound follows from
+\[
+    |f(s)-f(t)|
+    \leq
+    2\|f\|_\infty.
+\]
+For the reverse inequality, construct a continuous function satisfying
+\[
+    \|f\|_\infty=1,
+    \qquad
+    f(s)=1,
+    \qquad
+    f(t)=-1.
+\]
+A piecewise linear function suffices.
+\end{proofidea}
+
+
+\begin{exercise}[The dual of a completion]
+\label{ex:dual-of-completion}
+Let $X$ be a normed space and let $\widehat X$ denote its completion.
+Prove that every
+\[
+    \varphi\in X^*
+\]
+has a unique continuous linear extension
+\[
+    \widehat\varphi\in(\widehat X)^*
+\]
+such that
+\[
+    \|\widehat\varphi\|
+    =
+    \|\varphi\|.
+\]
+Deduce that restriction induces an isometric isomorphism
+\[
+    (\widehat X)^*
+    \simeq
+    X^*.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $\widehat x\in\widehat X$, choose a sequence $x_n\in X$ with
+$x_n\to\widehat x$ and define
+\[
+    \widehat\varphi(\widehat x)
+    :=
+    \lim_{n\to\infty}\varphi(x_n).
+\]
+The estimate
+\[
+    |\varphi(x_n)-\varphi(y_n)|
+    \leq
+    \|\varphi\|\,\|x_n-y_n\|
+\]
+shows that the limit exists and is independent of the approximating
+sequence. Use density of $X$ in $\widehat X$ to prove uniqueness and the
+equality of norms.
+\end{proofidea}
+
+% ============================================================
+% Chapter 2, Section 2.5
+% Primary: Bressan, Chapter 2, first part of Section 2.7
+% Supplementary: Conway, foundational duality notation
+% Treatment: Short bridge
+%
+% Important dependency:
+% Hahn--Banach has NOT yet been proved in the present notes.
+% Hence we define the canonical map J_X : X -> X^{**} and prove
+% only ||J_X x|| <= ||x||.  Isometry/injectivity is deferred.
+% ============================================================
+
+\section{The Canonical Map into the Bidual and Duality Notation}
+\label{sec:canonical-map-bidual}
+
+The dual space $X^*$ is itself a Banach space, so one may take its dual
+once again.
+
+\begin{definition}[Bidual and duality pairing]
+\label{def:bidual-duality-pairing}
+Let $X$ be a normed space. Its \emph{bidual} is
+\[
+    X^{**}:=(X^*)^*.
+\]
+
+For $x\in X$ and $x^*\in X^*$, we write
+\[
+    \langle x^*,x\rangle
+    :=
+    x^*(x).
+\]
+This notation is called the \emph{duality pairing} between $X^*$ and $X$.
+\end{definition}
+
+The pairing contains no additional structure: it is simply evaluation of a
+continuous linear functional at a vector. Its usefulness comes from allowing
+vectors and functionals to be treated symmetrically in later duality arguments.
+
+
+\begin{definition}[Canonical map into the bidual]
+\label{def:canonical-map-bidual}
+For every $x\in X$, define a functional
+\[
+    J_Xx:X^*\longrightarrow\mathbb K
+\]
+by
+\[
+    (J_Xx)(x^*)
+    :=
+    \langle x^*,x\rangle
+    =
+    x^*(x).
+\]
+The map
+\[
+    J_X:X\longrightarrow X^{**},
+    \qquad
+    x\longmapsto J_Xx,
+\]
+is called the \emph{canonical map into the bidual}.
+\end{definition}
+
+
+\begin{proposition}[Elementary properties of the canonical map]
+\label{prop:canonical-map-basic}
+Let $X$ be a normed space. Then $J_X:X\to X^{**}$ is linear and bounded,
+with
+\[
+    \|J_X\|\leq1.
+\]
+More precisely,
+\[
+    \boxed{
+    \|J_Xx\|_{X^{**}}
+    \leq
+    \|x\|_X
+    \qquad
+    \text{for every }x\in X.
+    }
+\]
+\end{proposition}
+
+\begin{proof}
+For $x\in X$ and $x^*\in X^*$,
+\[
+    |(J_Xx)(x^*)|
+    =
+    |x^*(x)|
+    \leq
+    \|x^*\|_{X^*}\|x\|_X.
+\]
+Thus $J_Xx$ is a bounded linear functional on $X^*$ and
+\[
+\begin{aligned}
+    \|J_Xx\|_{X^{**}}
+    &=
+    \sup_{\|x^*\|_{X^*}\leq1}
+    |\langle x^*,x\rangle|          \\
+    &\leq
+    \|x\|_X.
+\end{aligned}
+\]
+
+Finally, for $\alpha,\beta\in\mathbb K$ and $x,y\in X$,
+\[
+\begin{aligned}
+    J_X(\alpha x+\beta y)(x^*)
+    &=
+    x^*(\alpha x+\beta y)            \\
+    &=
+    \alpha x^*(x)+\beta x^*(y)       \\
+    &=
+    \bigl(\alpha J_Xx+\beta J_Xy\bigr)(x^*),
+\end{aligned}
+\]
+for every $x^*\in X^*$, proving linearity.
+\end{proof}
+
+
+At this point one should resist a tempting conclusion. From
+\[
+    \|J_Xx\|_{X^{**}}\leq\|x\|_X
+\]
+alone it does not yet follow that $J_X$ is injective, nor that it preserves
+the norm. Both facts require the existence of sufficiently many continuous
+linear functionals on $X$.
+
+\begin{remark}[What Hahn--Banach will add]
+\label{rem:canonical-map-before-hahn-banach}
+The Hahn--Banach theorem will imply that for every $x\in X$,
+\[
+    \sup_{\|x^*\|\leq1}|x^*(x)|
+    =
+    \|x\|.
+\]
+Consequently,
+\[
+    \|J_Xx\|=\|x\|,
+\]
+so that $J_X$ becomes an isometric embedding
+\[
+    X\hookrightarrow X^{**}.
+\]
+This stronger statement is deliberately postponed to
+\cref{ch:hahn-banach-convex-duality}.
+\end{remark}
+
+
+For the moment, the essential point is simply that every vector $x\in X$
+acts naturally as a continuous linear functional on $X^*$ through
+evaluation:
+\[
+    x^*
+    \longmapsto
+    \langle x^*,x\rangle.
+\]
+This observation is the first step toward weak and weak-star topologies,
+but those topologies will not be introduced until the appropriate duality
+theorems are available.
+
+
+\begin{exercise}[The canonical map in finite dimensions]
+\label{ex:canonical-map-finite-dimensional}
+Let
+\[
+    X=(\mathbb K^n,\|\cdot\|_p),
+    \qquad
+    1\leq p\leq\infty,
+\]
+and let $q$ be the conjugate exponent. Using
+\cref{ex:finite-dimensional-dual-norm}, prove directly that
+\[
+    \|J_Xx\|_{X^{**}}
+    =
+    \|x\|_p
+\]
+for every $x\in X$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The upper bound is
+\cref{prop:canonical-map-basic}. For the reverse inequality, use the
+explicit description of norm-one functionals on finite-dimensional
+$\ell^p$ spaces. For $1<p<\infty$, choose the usual equality case in
+H\"older's inequality; treat $p=1$ and $p=\infty$ separately by choosing
+an appropriate coordinate or phase vector.
+\end{proofidea}
+
+
+\begin{exercise}[Completeness and an isometric canonical map]
+\label{ex:canonical-map-completeness}
+Suppose that for a normed space $X$ one already knows that
+\[
+    \|J_Xx\|=\|x\|
+    \qquad
+    \text{for every }x\in X.
+\]
+Prove that $J_X(X)$ is closed in $X^{**}$ if and only if $X$ is Banach.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+An isometry preserves Cauchy sequences and convergence. Since $X^{**}$ is
+Banach, the image of a complete metric space under an isometry is closed.
+Conversely, a closed subspace of the Banach space $X^{**}$ is complete,
+so completeness of $J_X(X)$ transfers back to $X$.
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.6
+% Primary: selected material from Bressan, Section 4.4
+% Supplementary: Conway, bounded adjoint/transpose basics
+% Treatment: Short bridge
+%
+% Important dependency:
+% We prove only ||T^*|| <= ||T||.
+% Equality and annihilator/kernel-range identities requiring
+% Hahn--Banach separation are deferred.
+% ============================================================
+
+\section{Transpose of a Bounded Operator}
+\label{sec:transpose-bounded-operator}
+
+The dual construction is functorial: every bounded operator
+\[
+    T:X\longrightarrow Y
+\]
+naturally induces an operator in the opposite direction between the dual
+spaces.
+
+\begin{definition}[Transpose of a bounded operator]
+\label{def:transpose-bounded-operator}
+Let $X$ and $Y$ be normed spaces and let
+\[
+    T\in\mathcal L(X,Y).
+\]
+The \emph{transpose} of $T$, also called its \emph{Banach adjoint}, is the
+operator
+\[
+    T^*:Y^*\longrightarrow X^*
+\]
+defined by
+\[
+    T^*y^*
+    :=
+    y^*\circ T.
+\]
+Equivalently,
+\[
+    \boxed{
+    \langle T^*y^*,x\rangle
+    =
+    \langle y^*,Tx\rangle
+    }
+\]
+for every $x\in X$ and $y^*\in Y^*$.
+\end{definition}
+
+
+\begin{proposition}[Boundedness of the transpose]
+\label{prop:transpose-bounded}
+For every $T\in\mathcal L(X,Y)$,
+\[
+    T^*\in\mathcal L(Y^*,X^*)
+\]
+and
+\[
+    \boxed{
+    \|T^*\|
+    \leq
+    \|T\|.
+    }
+\]
+\end{proposition}
+
+\begin{proof}
+For $y^*\in Y^*$ and $x\in X$,
+\[
+\begin{aligned}
+    |\langle T^*y^*,x\rangle|
+    &=
+    |\langle y^*,Tx\rangle|              \\
+    &\leq
+    \|y^*\|_{Y^*}\|Tx\|_Y                \\
+    &\leq
+    \|y^*\|_{Y^*}\|T\|\,\|x\|_X.
+\end{aligned}
+\]
+Hence
+\[
+    \|T^*y^*\|_{X^*}
+    \leq
+    \|T\|\|y^*\|_{Y^*}.
+\]
+Taking the supremum over $\|y^*\|\leq1$ yields
+\[
+    \|T^*\|\leq\|T\|.
+\]
+Linearity follows immediately from the definition.
+\end{proof}
+
+
+\begin{proposition}[Algebra of transpose operators]
+\label{prop:transpose-algebra}
+Let
+\[
+    T_1,T_2\in\mathcal L(X,Y),
+    \qquad
+    S\in\mathcal L(Y,Z),
+\]
+and $\alpha,\beta\in\mathbb K$. Then
+\[
+    (\alpha T_1+\beta T_2)^*
+    =
+    \alpha T_1^*+\beta T_2^*,
+\]
+\[
+    (S\circ T_1)^*
+    =
+    T_1^*\circ S^*,
+\]
+and
+\[
+    I_X^*=I_{X^*}.
+\]
+\end{proposition}
+
+\begin{proof}
+For $y^*\in Y^*$ and $x\in X$,
+\[
+\begin{aligned}
+    \langle(\alpha T_1+\beta T_2)^*y^*,x\rangle
+    &=
+    \langle y^*,\alpha T_1x+\beta T_2x\rangle \\
+    &=
+    \alpha\langle T_1^*y^*,x\rangle
+    +
+    \beta\langle T_2^*y^*,x\rangle.
+\end{aligned}
+\]
+Hence the first identity follows.
+
+Similarly, for $z^*\in Z^*$,
+\[
+\begin{aligned}
+    \langle(S\circ T_1)^*z^*,x\rangle
+    &=
+    \langle z^*,S(T_1x)\rangle             \\
+    &=
+    \langle S^*z^*,T_1x\rangle             \\
+    &=
+    \langle T_1^*S^*z^*,x\rangle.
+\end{aligned}
+\]
+Thus
+\[
+    (S\circ T_1)^*=T_1^*S^*.
+\]
+The identity formula is immediate.
+\end{proof}
+
+
+Taking the transpose twice gives
+\[
+    T^{**}:X^{**}\longrightarrow Y^{**}.
+\]
+The canonical maps introduced in the previous section are compatible with
+this operation.
+
+\begin{proposition}[Naturality of the canonical map]
+\label{prop:canonical-map-naturality}
+Let $T\in\mathcal L(X,Y)$. Then
+\[
+    \boxed{
+    T^{**}\circ J_X
+    =
+    J_Y\circ T.
+    }
+\]
+That is, the canonical maps are compatible with bounded linear operators.
+\end{proposition}
+
+\begin{proof}
+Let $x\in X$ and $y^*\in Y^*$. Then
+\[
+\begin{aligned}
+    \bigl(T^{**}J_Xx\bigr)(y^*)
+    &=
+    (J_Xx)(T^*y^*)                       \\
+    &=
+    \langle T^*y^*,x\rangle              \\
+    &=
+    \langle y^*,Tx\rangle                \\
+    &=
+    (J_YTx)(y^*).
+\end{aligned}
+\]
+Since this holds for every $y^*\in Y^*$, the two elements of $Y^{**}$
+coincide.
+\end{proof}
+
+
+\begin{example}[Finite-dimensional transpose]
+\label{ex:matrix-transpose-banach}
+Let
+\[
+    T:\mathbb K^n\longrightarrow\mathbb K^m
+\]
+be represented in the standard bases by the matrix
+\[
+    A=(a_{ij})_{1\leq i\leq m,\;1\leq j\leq n}.
+\]
+Identifying linear functionals with row-coordinate vectors, the operator
+\[
+    T^*:(\mathbb K^m)^*
+    \longrightarrow
+    (\mathbb K^n)^*
+\]
+is represented by the ordinary transpose matrix
+\[
+    A^{\mathsf T}.
+\]
+
+Indeed, if $y^*$ has coordinate vector $b=(b_1,\ldots,b_m)$, then
+\[
+\begin{aligned}
+    (T^*y^*)(x)
+    &=
+    y^*(Ax)                                      \\
+    &=
+    \sum_{i=1}^m b_i
+    \sum_{j=1}^n a_{ij}x_j                       \\
+    &=
+    \sum_{j=1}^n
+    \left(
+        \sum_{i=1}^m a_{ij}b_i
+    \right)x_j.
+\end{aligned}
+\]
+Thus the coefficient vector of $T^*y^*$ is $A^{\mathsf T}b$.
+\end{example}
+
+
+\begin{remark}[Transpose versus Hilbert-space adjoint]
+\label{rem:transpose-vs-hilbert-adjoint}
+The construction above uses only Banach-space duality. In complex Hilbert
+spaces, the Hilbert-space adjoint is obtained after identifying the Hilbert
+space with its dual through the Riesz representation theorem; under the
+usual inner-product convention this introduces complex conjugation.
+Accordingly, matrix transpose and conjugate transpose should not be
+confused. The Hilbert-space formulation will be developed later.
+\end{remark}
+
+
+Bressan proves the stronger formula
+\[
+    \|T^*\|=\|T\|
+\]
+and relates kernels and ranges of $T$ and $T^*$ through annihilators.
+Those statements require the full separating power of the dual space.
+They will therefore be recovered after Hahn--Banach rather than assumed
+here.
+
+
+\begin{exercise}[Transpose and inverses]
+\label{ex:transpose-inverse}
+Suppose
+\[
+    T:X\longrightarrow Y
+\]
+is bounded and bijective and that
+\[
+    T^{-1}:Y\longrightarrow X
+\]
+is also bounded. Prove that $T^*$ is bijective and
+\[
+    (T^*)^{-1}
+    =
+    (T^{-1})^*.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Transpose the identities
+\[
+    T^{-1}T=I_X,
+    \qquad
+    TT^{-1}=I_Y.
+\]
+Remember that transposition reverses the order of composition.
+\end{proofidea}
+
+
+\begin{exercise}[Stability under operator-norm convergence]
+\label{ex:transpose-operator-norm-convergence}
+Let $T_n,T\in\mathcal L(X,Y)$ and assume
+\[
+    \|T_n-T\|\longrightarrow0.
+\]
+Prove that
+\[
+    \|T_n^*-T^*\|\longrightarrow0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use linearity of the transpose and
+\cref{prop:transpose-bounded}:
+\[
+    \|T_n^*-T^*\|
+    =
+    \|(T_n-T)^*\|
+    \leq
+    \|T_n-T\|.
+\]
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 2, Section 2.7
+% Primary problem source:
+%   selected Bressan Chapter 2, Section 2.8
+%   selected bounded-adjoint ideas from Bressan Section 4.6
+% Supplementary:
+%   standard operator-theoretic exercises where needed
+%
+% Chapter-level problems:
+% substantial problems with complete solutions.
+% ============================================================
+
+\section{Exercise}
+\label{sec:bounded-operators-dual-spaces-problems}
+
+The problems below consolidate the main mechanisms of this chapter:
+operator-norm estimates, invertibility, kernels and ranges, quotient
+duality, explicit dual norms, and transpose operators. Unlike the short
+section exercises, complete solutions are included.
+
+
+% ------------------------------------------------------------
+% Problem 1
+% ------------------------------------------------------------
+
+\begin{problem}[Neumann series and small perturbations]
+\label{prob:neumann-series}
+Let $X$ be a Banach space and let
+\[
+    T\in\mathcal L(X)
+\]
+satisfy
+\[
+    \|T\|<1.
+\]
+
+\begin{enumerate}
+    \item Prove that the series
+    \[
+        \sum_{k=0}^{\infty}T^k
+    \]
+    converges in $\mathcal L(X)$.
+
+    \item Prove that $I-T$ is invertible and
+    \[
+        (I-T)^{-1}
+        =
+        \sum_{k=0}^{\infty}T^k.
+    \]
+
+    \item Show that
+    \[
+        \|(I-T)^{-1}\|
+        \leq
+        \frac{1}{1-\|T\|}.
+    \]
+
+    \item Deduce that if $A\in\mathcal L(X)$ is invertible with bounded
+    inverse and
+    \[
+        \|A^{-1}B\|<1,
+    \]
+    then $A-B$ is invertible.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Since
+\[
+    \|T^k\|
+    \leq
+    \|T\|^k,
+\]
+the numerical series
+\[
+    \sum_{k=0}^{\infty}\|T\|^k
+\]
+converges. Because $X$ is Banach,
+\cref{thm:bounded-operator-space-banach} implies that
+$\mathcal L(X)$ is Banach. Therefore
+\[
+    \sum_{k=0}^{\infty}T^k
+\]
+converges in operator norm to some $S\in\mathcal L(X)$.
+
+Let
+\[
+    S_N=\sum_{k=0}^N T^k.
+\]
+The finite geometric-series identity gives
+\[
+    (I-T)S_N
+    =
+    I-T^{N+1},
+\]
+and similarly
+\[
+    S_N(I-T)
+    =
+    I-T^{N+1}.
+\]
+Since
+\[
+    \|T^{N+1}\|
+    \leq
+    \|T\|^{N+1}
+    \longrightarrow0,
+\]
+passing to the limit in operator norm yields
+\[
+    (I-T)S=I,
+    \qquad
+    S(I-T)=I.
+\]
+Hence
+\[
+    S=(I-T)^{-1}.
+\]
+
+Furthermore,
+\[
+\begin{aligned}
+    \|(I-T)^{-1}\|
+    &=
+    \left\|
+        \sum_{k=0}^{\infty}T^k
+    \right\|                                      \\
+    &\leq
+    \sum_{k=0}^{\infty}\|T\|^k                    \\
+    &=
+    \frac{1}{1-\|T\|}.
+\end{aligned}
+\]
+
+Finally,
+\[
+    A-B
+    =
+    A(I-A^{-1}B).
+\]
+Since $\|A^{-1}B\|<1$, the preceding result shows that
+$I-A^{-1}B$ is invertible. Therefore
+\[
+    (A-B)^{-1}
+    =
+    (I-A^{-1}B)^{-1}A^{-1}.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 2
+% ------------------------------------------------------------
+
+\begin{problem}[Rank-one operators and their transposes]
+\label{prob:rank-one-transpose}
+Let $X,Y$ be normed spaces, let
+\[
+    \varphi\in X^*,
+    \qquad
+    y_0\in Y,
+\]
+and define
+\[
+    R:X\longrightarrow Y,
+    \qquad
+    Rx=\varphi(x)y_0.
+\]
+
+\begin{enumerate}
+    \item Prove that $R$ is bounded and
+    \[
+        \|R\|
+        =
+        \|\varphi\|\,\|y_0\|.
+    \]
+
+    \item Assuming $\varphi\neq0$ and $y_0\neq0$, determine
+    $\ker R$ and $\operatorname{Ran}(R)$.
+
+    \item Compute the transpose
+    \[
+        R^*:Y^*\longrightarrow X^*.
+    \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For every $x\in X$,
+\[
+    \|Rx\|
+    =
+    |\varphi(x)|\,\|y_0\|
+    \leq
+    \|\varphi\|\,\|y_0\|\,\|x\|.
+\]
+Hence
+\[
+    \|R\|
+    \leq
+    \|\varphi\|\,\|y_0\|.
+\]
+
+If either $\varphi=0$ or $y_0=0$, equality is immediate. Otherwise, for
+every $\varepsilon>0$, by the definition of $\|\varphi\|$ there exists
+$x_\varepsilon$ with
+\[
+    \|x_\varepsilon\|\leq1,
+    \qquad
+    |\varphi(x_\varepsilon)|
+    >
+    \|\varphi\|-\varepsilon.
+\]
+Therefore
+\[
+    \|R\|
+    \geq
+    \|Rx_\varepsilon\|
+    >
+    (\|\varphi\|-\varepsilon)\|y_0\|.
+\]
+Letting $\varepsilon\downarrow0$ gives
+\[
+    \|R\|
+    =
+    \|\varphi\|\,\|y_0\|.
+\]
+
+If $\varphi\neq0$ and $y_0\neq0$, then
+\[
+    Rx=0
+    \quad\Longleftrightarrow\quad
+    \varphi(x)=0,
+\]
+so
+\[
+    \ker R=\ker\varphi.
+\]
+Moreover,
+\[
+    \operatorname{Ran}(R)
+    =
+    \operatorname{span}\{y_0\}.
+\]
+
+Finally, for $y^*\in Y^*$,
+\[
+\begin{aligned}
+    (R^*y^*)(x)
+    &=
+    y^*(Rx)                                      \\
+    &=
+    y^*(\varphi(x)y_0)                           \\
+    &=
+    \varphi(x)y^*(y_0).
+\end{aligned}
+\]
+Hence
+\[
+    \boxed{
+    R^*y^*
+    =
+    y^*(y_0)\varphi.
+    }
+\]
+Thus the transpose of a rank-one operator again has rank at most one.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 3
+% ------------------------------------------------------------
+
+\begin{problem}[Dual of a quotient space]
+\label{prob:dual-quotient-space}
+Let $X$ be a normed space and let $M\subset X$ be a closed linear
+subspace. Let
+\[
+    Q:X\longrightarrow X/M,
+    \qquad
+    Qx=x+M
+\]
+be the quotient map.
+
+Prove that
+\[
+    Q^*:(X/M)^*\longrightarrow X^*,
+    \qquad
+    Q^*\psi=\psi\circ Q,
+\]
+is an isometric linear bijection from $(X/M)^*$ onto
+\[
+    \left\{
+        \varphi\in X^*:
+        \varphi(m)=0
+        \text{ for every }m\in M
+    \right\}.
+\]
+\end{problem}
+
+\begin{solution}
+If $\psi\in(X/M)^*$, then
+\[
+    Q^*\psi=\psi\circ Q
+\]
+is a continuous linear functional on $X$. Moreover, for $m\in M$,
+\[
+    (Q^*\psi)(m)
+    =
+    \psi(m+M)
+    =
+    \psi(M)
+    =
+    0.
+\]
+Thus the range of $Q^*$ is contained in the indicated subspace.
+
+Since
+\[
+    \|Qx\|_{X/M}
+    \leq
+    \|x\|_X,
+\]
+we obtain
+\[
+    \|Q^*\psi\|
+    \leq
+    \|\psi\|.
+\]
+
+For the reverse inequality, let $\xi=x+M\in X/M$. Given
+$\varepsilon>0$, by the definition of the quotient norm there exists
+$m\in M$ such that
+\[
+    \|x+m\|_X
+    \leq
+    \|\xi\|_{X/M}+\varepsilon.
+\]
+Since
+\[
+    Q(x+m)=\xi,
+\]
+we have
+\[
+\begin{aligned}
+    |\psi(\xi)|
+    &=
+    |(Q^*\psi)(x+m)|                              \\
+    &\leq
+    \|Q^*\psi\|
+    \bigl(
+        \|\xi\|_{X/M}+\varepsilon
+    \bigr).
+\end{aligned}
+\]
+Letting $\varepsilon\downarrow0$ and taking the supremum over
+$\|\xi\|\leq1$ gives
+\[
+    \|\psi\|
+    \leq
+    \|Q^*\psi\|.
+\]
+Therefore
+\[
+    \|Q^*\psi\|
+    =
+    \|\psi\|.
+\]
+
+It remains to prove surjectivity onto the stated subspace. Let
+$\varphi\in X^*$ satisfy
+\[
+    \varphi|_M=0.
+\]
+Define
+\[
+    \psi:X/M\longrightarrow\mathbb K
+\]
+by
+\[
+    \psi(x+M)
+    :=
+    \varphi(x).
+\]
+This is well defined: if $x+M=y+M$, then $x-y\in M$, and hence
+\[
+    \varphi(x)-\varphi(y)
+    =
+    \varphi(x-y)
+    =
+    0.
+\]
+
+Furthermore, for every $m\in M$,
+\[
+    |\psi(x+M)|
+    =
+    |\varphi(x+m)|
+    \leq
+    \|\varphi\|\,\|x+m\|.
+\]
+Taking the infimum over $m\in M$ gives
+\[
+    |\psi(x+M)|
+    \leq
+    \|\varphi\|
+    \|x+M\|_{X/M}.
+\]
+Thus $\psi\in(X/M)^*$ and
+\[
+    Q^*\psi=\varphi.
+\]
+
+Therefore $Q^*$ is an isometric linear bijection onto precisely the
+continuous functionals on $X$ that vanish on $M$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 4
+% Source type: Bressan Section 4.6, averaging operator
+% ------------------------------------------------------------
+
+\begin{problem}[An averaging operator on $C([0,1])$]
+\label{prob:averaging-operator}
+Let
+\[
+    X=C([0,1])
+\]
+with the supremum norm, and define
+\[
+    (Af)(0)=f(0),
+\]
+while for $t>0$,
+\[
+    (Af)(t)
+    =
+    \frac1t\int_0^t f(s)\,ds.
+\]
+
+\begin{enumerate}
+    \item Prove that $A:X\to X$ is a bounded linear operator and compute
+    $\|A\|$.
+
+    \item Prove that $A$ is injective.
+
+    \item Prove that $A$ is not surjective.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Linearity is immediate. For $t>0$,
+\[
+\begin{aligned}
+    |(Af)(t)|
+    &\leq
+    \frac1t
+    \int_0^t|f(s)|\,ds                \\
+    &\leq
+    \|f\|_\infty.
+\end{aligned}
+\]
+The same estimate holds at $t=0$. Hence
+\[
+    \|Af\|_\infty
+    \leq
+    \|f\|_\infty,
+\]
+so
+\[
+    \|A\|\leq1.
+\]
+
+We must also check continuity at the origin. Since $f$ is continuous,
+\[
+\begin{aligned}
+    |(Af)(t)-f(0)|
+    &\leq
+    \frac1t
+    \int_0^t|f(s)-f(0)|\,ds           \\
+    &\leq
+    \sup_{0\leq s\leq t}
+    |f(s)-f(0)|
+    \longrightarrow0.
+\end{aligned}
+\]
+Thus $Af\in C([0,1])$.
+
+Taking $f\equiv1$ gives $Af\equiv1$, hence
+\[
+    \boxed{\|A\|=1.}
+\]
+
+Suppose now that $Af=0$. For $t>0$,
+\[
+    \int_0^t f(s)\,ds=0.
+\]
+Define
+\[
+    F(t)=\int_0^t f(s)\,ds.
+\]
+Then $F\equiv0$, and by the fundamental theorem of calculus,
+\[
+    f(t)=F'(t)=0.
+\]
+Hence $A$ is injective.
+
+To show that $A$ is not onto, consider
+\[
+    g(t)
+    =
+    \left|t-\frac12\right|.
+\]
+If $Af=g$, then for $t>0$,
+\[
+    tg(t)
+    =
+    \int_0^t f(s)\,ds.
+\]
+The right-hand side is continuously differentiable. Consequently,
+$tg(t)$ would have to be differentiable at $t=1/2$. But
+\[
+    t\left|t-\frac12\right|
+\]
+has different left and right derivatives at $1/2$. This contradiction shows
+that $g\notin\operatorname{Ran}(A)$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 5
+% Source: adapted from Bressan Chapter 2, Problem 30
+% ------------------------------------------------------------
+
+\begin{problem}[A dual norm whose supremum is not attained]
+\label{prob:dual-norm-not-attained}
+Let
+\[
+    X
+    =
+    \{f\in C([0,1]):f(0)=0\}
+\]
+with the supremum norm. Define
+\[
+    \Lambda:X\longrightarrow\mathbb R,
+    \qquad
+    \Lambda f
+    =
+    \int_0^1f(x)\,dx.
+\]
+
+\begin{enumerate}
+    \item Prove that $X$ is a Banach space.
+    \item Prove that $\Lambda\in X^*$ and compute $\|\Lambda\|$.
+    \item Determine whether the supremum
+    \[
+        \|\Lambda\|
+        =
+        \sup_{\|f\|_\infty\leq1}
+        |\Lambda f|
+    \]
+    is attained.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+The evaluation functional
+\[
+    \delta_0:C([0,1])\longrightarrow\mathbb R,
+    \qquad
+    \delta_0(f)=f(0),
+\]
+is continuous. Hence
+\[
+    X=\ker\delta_0
+\]
+is closed in the Banach space $C([0,1])$. Therefore $X$ is Banach.
+
+For $f\in X$,
+\[
+    |\Lambda f|
+    \leq
+    \int_0^1|f(x)|\,dx
+    \leq
+    \|f\|_\infty.
+\]
+Thus
+\[
+    \|\Lambda\|\leq1.
+\]
+
+For $n\geq1$, define
+\[
+    f_n(x)
+    =
+    \min\{nx,1\}.
+\]
+Then
+\[
+    f_n\in X,
+    \qquad
+    \|f_n\|_\infty=1,
+\]
+and
+\[
+\begin{aligned}
+    \Lambda f_n
+    &=
+    \int_0^{1/n}nx\,dx
+    +
+    \int_{1/n}^1 1\,dx             \\
+    &=
+    \frac{1}{2n}
+    +
+    1-\frac1n                      \\
+    &=
+    1-\frac{1}{2n}.
+\end{aligned}
+\]
+Therefore
+\[
+    \boxed{\|\Lambda\|=1.}
+\]
+
+Suppose the norm were attained. Then there would exist $f\in X$ with
+\[
+    \|f\|_\infty\leq1,
+    \qquad
+    \left|
+        \int_0^1f(x)\,dx
+    \right|
+    =
+    1.
+\]
+Since
+\[
+    \left|
+        \int_0^1f
+    \right|
+    \leq
+    \int_0^1|f|
+    \leq1,
+\]
+equality forces $|f(x)|=1$ almost everywhere and a constant sign almost
+everywhere. By continuity, this implies
+\[
+    f\equiv1
+    \qquad\text{or}\qquad
+    f\equiv-1,
+\]
+contradicting $f(0)=0$.
+
+Hence the supremum defining the dual norm is not attained.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 6
+% Source: Bressan Chapter 2, Problem 12, expanded
+% ------------------------------------------------------------
+
+\begin{problem}[Real and complex linear functionals]
+\label{prob:real-complex-functionals}
+Let $X$ be a complex normed space and let
+\[
+    \Phi:X\longrightarrow\mathbb C
+\]
+be a continuous complex-linear functional. Define
+\[
+    \varphi(x)
+    :=
+    \operatorname{Re}\Phi(x).
+\]
+
+Regard $X$ as a real normed space.
+
+\begin{enumerate}
+    \item Prove that $\varphi$ is a continuous real-linear functional.
+
+    \item Show that $\Phi$ is completely determined by $\varphi$ through
+    \[
+        \boxed{
+        \Phi(x)
+        =
+        \varphi(x)-i\varphi(ix).
+        }
+    \]
+
+    \item Prove that
+    \[
+        \|\varphi\|
+        =
+        \|\Phi\|.
+    \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For $a,b\in\mathbb R$ and $x,y\in X$,
+\[
+\begin{aligned}
+    \varphi(ax+by)
+    &=
+    \operatorname{Re}
+    \bigl(
+        a\Phi(x)+b\Phi(y)
+    \bigr)                              \\
+    &=
+    a\varphi(x)+b\varphi(y).
+\end{aligned}
+\]
+Thus $\varphi$ is real-linear. Moreover,
+\[
+    |\varphi(x)|
+    \leq
+    |\Phi(x)|
+    \leq
+    \|\Phi\|\,\|x\|,
+\]
+so $\varphi$ is continuous and
+\[
+    \|\varphi\|
+    \leq
+    \|\Phi\|.
+\]
+
+Write
+\[
+    \Phi(x)=a+ib.
+\]
+Since $\Phi(ix)=i\Phi(x)=ia-b$, we have
+\[
+    \varphi(x)=a,
+    \qquad
+    \varphi(ix)=-b.
+\]
+Therefore
+\[
+    \varphi(x)-i\varphi(ix)
+    =
+    a+ib
+    =
+    \Phi(x).
+\]
+
+It remains to prove equality of norms. Fix $x\neq0$. If $\Phi(x)=0$ there
+is nothing to prove. Otherwise choose $\theta\in\mathbb R$ such that
+\[
+    e^{-i\theta}\Phi(x)
+    =
+    |\Phi(x)|.
+\]
+By complex linearity,
+\[
+    \Phi(e^{-i\theta}x)
+    =
+    |\Phi(x)|.
+\]
+Hence
+\[
+\begin{aligned}
+    |\Phi(x)|
+    &=
+    \varphi(e^{-i\theta}x)             \\
+    &\leq
+    \|\varphi\|\,
+    \|e^{-i\theta}x\|                  \\
+    &=
+    \|\varphi\|\,\|x\|.
+\end{aligned}
+\]
+Taking the supremum over $\|x\|\leq1$ gives
+\[
+    \|\Phi\|
+    \leq
+    \|\varphi\|.
+\]
+Together with the opposite inequality,
+\[
+    \boxed{
+    \|\Phi\|=\|\varphi\|.
+    }
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 7
+% Source type: Bressan Chapter 2, composition-operator problem
+% ------------------------------------------------------------
+
+\begin{problem}[Composition operators on $L^p(\mathbb R)$]
+\label{prob:composition-operator-Lp}
+Let
+\[
+    \phi:\mathbb R\longrightarrow\mathbb R
+\]
+be an increasing $C^1$-diffeomorphism and assume
+\[
+    m
+    :=
+    \inf_{x\in\mathbb R}\phi'(x)
+    >
+    0.
+\]
+Define
+\[
+    C_\phi f
+    :=
+    f\circ\phi.
+\]
+
+\begin{enumerate}
+    \item Let $1\leq p<\infty$. Prove that
+    \[
+        C_\phi:L^p(\mathbb R)\longrightarrow L^p(\mathbb R)
+    \]
+    is bounded and
+    \[
+        \|C_\phi\|
+        =
+        m^{-1/p}.
+    \]
+
+    \item Prove that
+    \[
+        C_\phi:L^\infty(\mathbb R)\longrightarrow L^\infty(\mathbb R)
+    \]
+    is an isometry.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Let $1\leq p<\infty$. By the change of variables
+\[
+    y=\phi(x),
+\]
+we obtain
+\[
+\begin{aligned}
+    \|C_\phi f\|_p^p
+    &=
+    \int_{\mathbb R}
+    |f(\phi(x))|^p\,dx                         \\
+    &=
+    \int_{\mathbb R}
+    |f(y)|^p
+    (\phi^{-1})'(y)\,dy.
+\end{aligned}
+\]
+Since
+\[
+    (\phi^{-1})'(y)
+    =
+    \frac{1}{\phi'(\phi^{-1}(y))}
+    \leq
+    \frac1m,
+\]
+we have
+\[
+    \|C_\phi f\|_p^p
+    \leq
+    \frac1m
+    \|f\|_p^p.
+\]
+Thus
+\[
+    \|C_\phi\|
+    \leq
+    m^{-1/p}.
+\]
+
+To prove the reverse inequality, note that
+\[
+    \sup_y(\phi^{-1})'(y)
+    =
+    \frac1m.
+\]
+For every $\varepsilon>0$, there exists a measurable set $E$ of positive
+finite measure such that
+\[
+    (\phi^{-1})'(y)
+    >
+    \frac1m-\varepsilon
+\]
+on $E$. Set
+\[
+    f
+    =
+    |E|^{-1/p}\mathbf 1_E.
+\]
+Then $\|f\|_p=1$ and
+\[
+\begin{aligned}
+    \|C_\phi f\|_p^p
+    &=
+    \frac1{|E|}
+    \int_E(\phi^{-1})'(y)\,dy                \\
+    &>
+    \frac1m-\varepsilon.
+\end{aligned}
+\]
+Letting $\varepsilon\downarrow0$ gives
+\[
+    \boxed{
+    \|C_\phi\|
+    =
+    m^{-1/p}.
+    }
+\]
+
+For $p=\infty$, because $\phi$ is a bijection of $\mathbb R$ onto itself,
+composition merely reparametrizes the values of $f$. Moreover, both
+$\phi$ and $\phi^{-1}$ are locally Lipschitz and preserve null sets in the
+relevant direction. Hence
+\[
+    \|f\circ\phi\|_\infty
+    =
+    \|f\|_\infty.
+\]
+Therefore
+\[
+    \boxed{\|C_\phi\|=1}
+\]
+on $L^\infty(\mathbb R)$.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Problem 8
+% Integral operator + transpose
+% ------------------------------------------------------------
+
+\begin{problem}[Transpose of the Volterra operator]
+\label{prob:volterra-transpose}
+Work over the real scalar field and let
+\[
+    X=L^2(0,1).
+\]
+Define
+\[
+    V:X\longrightarrow X,
+    \qquad
+    (Vf)(x)
+    =
+    \int_0^x f(t)\,dt.
+\]
+
+Using the standard identification
+\[
+    X^*\simeq L^2(0,1),
+    \qquad
+    \langle g,f\rangle
+    =
+    \int_0^1g(x)f(x)\,dx,
+\]
+answer the following.
+
+\begin{enumerate}
+    \item Prove directly that $V$ is bounded.
+
+    \item Compute the transpose $V^*$ explicitly.
+
+    \item Prove that both $V$ and $V^*$ are injective.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For $f\in L^2(0,1)$, the Cauchy--Schwarz inequality gives
+\[
+\begin{aligned}
+    |(Vf)(x)|^2
+    &=
+    \left|
+        \int_0^x f(t)\,dt
+    \right|^2                                      \\
+    &\leq
+    x\int_0^x|f(t)|^2\,dt                          \\
+    &\leq
+    x\|f\|_2^2.
+\end{aligned}
+\]
+Therefore
+\[
+\begin{aligned}
+    \|Vf\|_2^2
+    &\leq
+    \int_0^1x\,dx\,\|f\|_2^2                       \\
+    &=
+    \frac12\|f\|_2^2.
+\end{aligned}
+\]
+Hence
+\[
+    \|V\|
+    \leq
+    \frac1{\sqrt2}.
+\]
+
+Let $f,g\in L^2(0,1)$. By Fubini's theorem,
+\[
+\begin{aligned}
+    \langle g,Vf\rangle
+    &=
+    \int_0^1
+    g(x)
+    \left(
+        \int_0^x f(t)\,dt
+    \right)dx                                      \\
+    &=
+    \int_0^1
+    f(t)
+    \left(
+        \int_t^1g(x)\,dx
+    \right)dt.
+\end{aligned}
+\]
+Thus
+\[
+    \boxed{
+    (V^*g)(t)
+    =
+    \int_t^1g(x)\,dx.
+    }
+\]
+
+If $Vf=0$ almost everywhere, the function
+\[
+    F(x)
+    =
+    \int_0^x f(t)\,dt
+\]
+has an absolutely continuous representative and vanishes almost
+everywhere. Since it is continuous, it vanishes everywhere. Hence
+\[
+    f=F'=0
+\]
+almost everywhere, and $V$ is injective.
+
+Similarly, if $V^*g=0$ almost everywhere, then
+\[
+    G(t)
+    =
+    \int_t^1g(x)\,dx
+\]
+is absolutely continuous and, being zero almost everywhere, is zero
+everywhere. Therefore
+\[
+    g=-G'=0
+\]
+almost everywhere. Hence $V^*$ is injective.
+\end{solution}
+
+
+\bigskip
+
+The first two chapters have now established the basic language that
+Brezis assumes from the outset:
+\[
+\boxed{
+\text{Banach spaces}
+\;\longrightarrow\;
+\text{bounded operators}
+\;\longrightarrow\;
+\text{dual spaces}
+\;\longrightarrow\;
+\text{transpose operators}.
+}
+\]
+What is still missing is the theorem that guarantees that continuous
+linear functionals are sufficiently abundant to detect the geometry of a
+normed space. That missing mechanism is precisely the Hahn--Banach
+theorem, which begins the next chapter.

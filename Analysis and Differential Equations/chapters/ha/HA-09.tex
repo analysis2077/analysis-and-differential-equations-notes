@@ -1,0 +1,2612 @@
+\HAChapter{09}{The \texorpdfstring{$T1$}{T1} Theorem}{\HABookSource{195--216}}
+\label{ch:t1-theorem}
+
+\HABriefing{
+  focus={Weak boundedness, Carleson measures and almost orthogonality.},
+  advice={Sensei, $1$ lies outside $L^2(\mathbb R^n)$. How can we give meaning to $T1$?},
+  duty={Test $T1$ against a smooth, compactly supported function of mean zero.}
+}{
+  objective={Decide when an operator associated with a standard kernel extends to a bounded operator on $L^2$.},
+  prerequisites={BMO, singular integral kernels and the adjoint operator $T^*$.},
+  route={\HARoute
+    {Check weak boundedness on scaled test functions.}
+    {Use paraproducts to reduce to $T1=T^*1=0$.}
+    {Sum across scales by Cotlar's lemma.}},
+  output={\textbf{Theorem~\ref{th:c9-t1}.} For an operator with a standard kernel, $L^2$ boundedness is equivalent to the weak boundedness property together with $T1,T^*1\in\mathrm{BMO}$.}
+}
+
+\clearpage
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\TNlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\TNR}{\mathbb R}
+\newcommand{\TNS}{\mathcal S}
+\newcommand{\TNind}{\mathbf{1}}
+\newcommand{\TNbmo}{\mathrm{BMO}}
+\newcommand{\TNtest}{\mathcal D_0}
+\newcommand{\TNnorm}[1]{\lVert#1\rVert_{2\to 2}}
+\newcommand{\TNsupp}{\operatorname{supp}}
+\newcommand{\TNpv}{\operatorname{p.v.}}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 195
+\section{Cotlar's lemma}\label{sec:cotlar}
+
+In Definition~\ref{def:c5-czo} we asked for two things. Away from the
+support of the input, the operator had to be given by integration
+against a standard kernel. On all of $L^2$ we required a norm estimate.
+For a convolution the second requirement reduces, by Plancherel, to
+the boundedness of a multiplier. How can we verify it if simultaneous
+translations of the input and output change the kernel?
+
+\HAIdea{Square the norm of a sum before estimating it}
+For $S=\sum_{j\in F}T_j$ and a finite index set $F$, expand at a
+fixed $u$:
+\[
+ \begin{aligned}
+ \|Su\|^2
+ &=\sum_{i,j\in F}\langle T_j u,T_i u\rangle
+   =\sum_{i,j\in F}\langle T_i^*T_j u,u\rangle,\\
+ \|S^*u\|^2
+ &=\sum_{i,j\in F}\langle T_i T_j^* u,u\rangle .
+ \end{aligned}
+\]
+If $T_j=P_j$ are orthogonal projections onto mutually orthogonal
+subspaces, only diagonal terms survive. In this case
+\[
+ \|Su\|^2=\sum_{j\in F}\|P_j u\|^2
+   =\|u\|^2-\|u-Su\|^2\le\|u\|^2 .
+\]
+The triangle inequality would have given $\|S\|\le |F|$.
+For pieces at lengths $2^j$, exact zeros are rare. The question
+is how much decay in the separation $|i-j|$ can replace them.
+
+
+\TNlead{Can one of the two products be omitted?}
+Let $(e_j)$ be the usual orthonormal basis of $\ell^2(\mathbb Z)$,
+and set $U_j u=\langle u,e_j\rangle e_0$. Then
+$U_j^*v=\langle v,e_0\rangle e_j$. For $i\ne j$,
+\[
+ U_iU_j^*v=0,\qquad U_i^*U_j u=\langle u,e_j\rangle e_i.
+\]
+The second product has norm one. For a finite set $F$ of $m$
+indices, take $u=m^{-1/2}\sum_{j\in F}e_j$. This is a unit vector,
+but $\sum_{j\in F}U_j u=\sqrt m\,e_0$. Replacing the $U_j$ by
+their adjoints interchanges the products and preserves the norm
+of the finite sum. Both conditions below have a job to do.
+\HARemark{Check the three possible outcomes in a small matrix}
+In $\mathbb C^3$ let the three outputs be the individual coordinates
+retained in place, all sent to the first axis, or three copies of the
+entire input. The sums of the respective operators are
+\[
+ \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&1&1\\0&0&0\\0&0&0\end{pmatrix},\qquad
+ \begin{pmatrix}3&0&0\\0&3&0\\0&0&3\end{pmatrix}.
+\]
+Each summand has norm one. The three sums have norms $1,\sqrt3,3$.
+For the middle matrix use
+$|x_1+x_2+x_3|^2\le3\sum |x_i|^2$ with equality at
+$(1,1,1)/\sqrt3$. Uniform bounds on single terms leave all three
+possibilities open.
+
+\begin{lemma}[Cotlar]\label{lem:c9-cotlar}
+Let $T_j$, $j\in\mathbb Z$, be bounded operators on a Hilbert space
+$\mathcal H$. Suppose there are nonnegative numbers $a(d)$ with
+\[
+ \|T_iT_j^*\|+\|T_i^*T_j\|\le a(i-j),\qquad
+ A=\sum_{d\in\mathbb Z}a(d)^{1/2}<\infty .
+\]
+Then $\big\|\sum_{j\in F}T_j\big\|\le A$ for every finite
+$F\subset\mathbb Z$.
+\end{lemma}
+\begin{proof}
+Write $S=\sum_{j\in F}T_j$. The identity
+$\|S\|^2=\|SS^*\|$ follows by bounding $\|S^*u\|^2$ by
+$\|SS^*\|\|u\|^2$ and using $\|S^*\|=\|S\|$ for the opposite
+inequality. Since $SS^*$ is self-adjoint, repetition gives
+$\|(SS^*)^k\|=\|S\|^{2k}$ for $k=1,2,4,8,\ldots$.
+
+Fix $j_1,\ldots,j_{2k}\in F$. In the expansion of $(SS^*)^k$
+consider the term
+\[
+ U=T_{j_1}T_{j_2}^*\cdots T_{j_{2k-1}}T_{j_{2k}}^* .
+\]
+We can pair the factors starting either with the first or with the
+second one. This gives
+\[
+ \|U\|\le\prod_{r=1}^{k}a(j_{2r-1}-j_{2r}),\qquad
+ \|U\|\le a(0)\prod_{r=1}^{k-1}a(j_{2r}-j_{2r+1}).
+\]
+In the second estimate the two unpaired factors each cost at most
+$a(0)^{1/2}$ by the hypothesis with equal indices. Taking the geometric
+mean leaves a product over \emph{all} neighbouring indices,
+\[
+ \|U\|\le a(0)^{1/2}\prod_{r=1}^{2k-1}a(j_r-j_{r+1})^{1/2}.
+\]
+\input{figures/learn09-pair}
+For example, if $k=2$, $b_d=\sqrt{a(d)}$ and $j_1=i$ is fixed,
+the actual summation is
+\[
+ \sum_{j\in F} b_{i-j}
+  \sum_{l\in F} b_{j-l}
+    \underbrace{\sum_{m\in F} b_{l-m}}_{\le A}
+ \le A\sum_{j\in F} b_{i-j}\underbrace{\sum_{l\in F}b_{j-l}}_{\le A}
+ \le A^3.
+\]
+
+For fixed $j_{2k-1}$ the sum of the last factor over $j_{2k}$ is at
+most $A$. Continue in reverse order through $j_2$. Only $j_1$
+is free, so
+\[
+ \|S\|^{2k}\le a(0)^{1/2}|F| A^{2k-1}\le |F|A^{2k}.
+\]
+Taking $2k$-th roots and letting $k$ tend to infinity through powers
+of two removes the factor depending on $F$.
+\end{proof}
+
+\HARemark{Fix the set before sending the power to infinity}
+If $|F|=256$, the extra factor is $256^{1/(2k)}=2^{4/k}$.
+\[
+ \begin{array}{c|ccccc}
+ k&1&2&4&8&16\\\hline
+ |F|^{1/(2k)}&16&4&2&\sqrt2&2^{1/4}
+ \end{array}
+\]
+It tends to one along powers of two for each fixed $F$. Taking a
+supremum over all finite $F$ at any entry of the table would give
+infinity. Take the limit first. The resulting bound $A$ is the
+same for every $F$.
+
+\TNlead{In what sense does the infinite sum exist?}
+For each $u\in\mathcal H$, the sums $\sum_{j\in F}T_j u$ have a limit
+in $\mathcal H$ as the finite sets increase to $\mathbb Z$, independently
+of the order. Here is a proof which also identifies a useful dense
+class. Put
+\[
+ V=\overline{\operatorname{span}}\{T_i^*v:i\in\mathbb Z,\ v\in\mathcal H\}.
+\]
+If $u\perp V$, then $\langle T_ju,v\rangle=\langle u,T_j^*v\rangle=0$
+for every $v$, so $T_ju=0$. For $u=T_i^*v$ the other product gives
+\[
+ \sum_j\|T_ju\|\le \|v\|\sum_j a(j-i)
+ \le \|v\|\left(\sum_j\sqrt{a(j-i)}\right)^2=A^2\|v\|.
+\]
+Thus there is absolute convergence on the algebraic span plus $V^\perp$.
+Given $u$, take $w$ in this dense subspace with
+$\|u-w\|<\varepsilon/(1+A)$. Choose a finite $F_0$ with
+$\sum_{j\notin F_0}\|T_jw\|<\varepsilon$. For any finite $F$ disjoint
+from $F_0$,
+\[
+ \left\|\sum_{j\in F}T_ju\right\|
+ \le A\|u-w\|+\sum_{j\notin F_0}\|T_jw\|<2\varepsilon .
+\]
+This proves the Cauchy criterion and the limit operator has norm at
+most $A$.
+
+For the coordinate projections on $\ell^2(\mathbb Z)$ one may take
+$a(d)=2\TNind_{\{0\}}(d)$. Write $S_N=\sum_{|j|\le N}P_j$. The order
+of the quantifiers can be read directly from
+\[
+ \|(I-S_N)u\|^2=\sum_{|j|>N}|u_j|^2\to0
+ \quad\text{for fixed }u,\qquad
+ \|(I-S_N)e_{N+1}\|=1 .
+\]
+The moving unit vector prevents norm convergence. Compare
+Exercise~\ref{fa:ex:5.11}.
+
+
+\begin{example}[Dyadic pieces of the Hilbert transform]\label{ex:c9-hilbert}
+On the real line let
+\[
+ k_j(t)=\frac{\TNind_{\{2^j<|t|\le2^{j+1}\}}}{t},\qquad
+ T_j f=k_j*f .
+\]
+These operators satisfy the hypotheses of Lemma~\ref{lem:c9-cotlar}
+with $a(d)=C2^{-|d|}$.
+\end{example}
+
+Indeed $|T_j f|\le 2^{-j}\int_{|t|\le2^{j+1}}|f(\,\cdot-t)|\,dt
+\le 4Mf$ with the centred maximal operator. Theorem~\ref{th:c2-hl-maximal}
+bounds each term on $L^2$. Real oddness gives $T_j^*=-T_j$.
+Convolutions commute, so take $i\le j$. Young's inequality reduces
+both estimates to one for $\|k_i*k_j\|_1$.
+
+To see the gain, translate the larger annulus by $h$. The set on which
+the segment from $x$ to $x-h$ crosses any of the four endpoints
+has length at most $4|h|$. Here the absolute difference of the two
+kernel values is at most $2\cdot2^{-j}$. Outside this set the difference
+vanishes or it is bounded by $|h|2^{-2j}$ on a set of length at most
+$2^{j+1}$, by differentiation of $1/x$. Consequently
+$\|k_j(\cdot-h)-k_j\|_1\le C2^{-j}|h|$. Since $\int k_i=0$,
+\begin{align*}
+ \|k_i*k_j\|_1
+ &\le\int |k_i(h)|\,\|k_j(\cdot-h)-k_j\|_1\,dh\\
+ &\le C2^{-j}\int_{2^i<|h|\le2^{i+1}}dh\le C2^{i-j}.
+\end{align*}
+The square roots of these bounds are summable in the difference of
+the indices.
+
+\HARemark{Sum the square roots of the scale bounds}
+For $a(d)=C2^{-|d|}$ put $q=2^{-1/2}$. The two tails contribute
+equally, so the constant in the lemma is
+\[
+ A=\sqrt C\left(1+2\sum_{d\ge1}q^d\right)
+   =\sqrt C\left(1+\frac{2}{\sqrt2-1}\right)
+   =(3+2\sqrt2)\sqrt C .
+\]
+The square root matters for slower decay. If instead
+$a(d)=(1+|d|)^{-2}$, the sum of $a$ converges but the sum in the
+lemma is harmonic. This test alone would give no bound.
+
+To pass from complete annuli to the integral over
+$\varepsilon<|t|<R$, at most two edge pieces are needed. Each
+lies in one dyadic annulus and costs at most
+\[
+ \int_{a<|t|<2a}\frac{dt}{|t|}=2\log 2 .
+\]
+Their convolution norms are bounded by their $L^1$ norms, so
+truncations are uniformly bounded.
+
+For a smooth compactly supported input, the symmetric dyadic sums
+converge pointwise to $\pi Hf$ with the normalization of
+Chapter~\ref{ch:hilbert-transform}. Their strong $L^2$ limit must
+agree by passage to an a.e. convergent subsequence. Density now
+identifies the operator on $L^2$, without a Fourier transform.
+
+
+% Textbook, p. 197
+\section{Carleson measures}\label{sec:carleson-measures}
+
+\HAIdea{Count how many times one average is charged}
+For the normalized ball averages of $f=\TNind_{B(0,1)}$, take
+$|x|<1/2$ and $0<t<1/2$. Then $B(x,t)\subset B(0,1)$ and
+\[
+ \frac1{|B(x,t)|}\int_{B(x,t)}f=1,\qquad
+ \int_\varepsilon^{1/2} 1^p\,\frac{dt}{t}
+   =\log\frac{1}{2\varepsilon}\longrightarrow\infty .
+\]
+Every dyadic slab $(2^{-k-1},2^{-k})$ costs $\log 2$ in the vertical
+variable. This divergence occurs over a set of $x$ of positive
+measure, even if the indicator is replaced by a smooth compactly
+supported function equal to one on the ball. Which other measures
+on $(x,t)$ permit integration of the averages?
+
+
+\begin{definition}[Carleson measure]\label{def:c9-carleson}
+Write $\TNR^{n+1}_+=\{(x,t):x\in\TNR^n,\ t>0\}$ and
+$R_Q=Q\times(0,\ell(Q))$ for the box over a cube of side $\ell(Q)$.
+A positive Borel measure $\nu$ on the upper half-space is a
+\emph{Carleson measure} if
+\[
+ \|\nu\|_{\mathcal C}=\sup_Q\frac{\nu(R_Q)}{|Q|}<\infty .
+\]
+We call this supremum the Carleson constant.
+\end{definition}
+
+A measure may charge a face of a box. We may use open cubes in the
+definition since even the closed sides and the top of a box in the
+upper half-space lie inside the box over $(1+\varepsilon)Q$, for all
+$\varepsilon>0$. The bound for the larger box gives the same estimate
+as $\varepsilon$ decreases to zero.
+
+\HARemark{Test a horizontal line, then a single point}
+For $\nu=dx\,\delta_h(dt)$, $h>0$, and $s=\ell(Q)$,
+\[
+ \frac{\nu(R_Q)}{|Q|}=
+ \begin{cases}0&s\le h,\\1&s>h.\end{cases}
+ \qquad\Longrightarrow\qquad \|\nu\|_{\mathcal C}=1.
+\]
+If instead all the mass $m$ sits at $(x_0,h)$, a box must contain
+$x_0$ in its base and have $s>h$. Thus
+\[
+ \|m\delta_{(x_0,h)}\|_{\mathcal C}
+ =\sup_{s>h}\frac{m}{s^n}=\frac{m}{h^n}.
+\]
+The supremum is approached by cubes centered at $x_0$ as
+$s\downarrow h$. In the plane, lowering a point from height $1$ to
+height $1/4$ quadruples its cost if its mass stays fixed.
+
+In the upper half-plane consider $d\nu=dr\,d\theta$ in polar coordinates,
+or $d\nu=dx\,dt/\sqrt{x^2+t^2}$. If a box has base $I$ of length $s$
+and $\operatorname{dist}(0,I)\ge s$, its mass is at most $s^2/s=s$.
+Otherwise it lies inside an upper half-disc of radius $3s$ and has
+mass at most $3\pi s$. The singularity at the origin is consistent
+with precisely the one-dimensional scaling of the base.
+
+For an open set $E\subset\TNR^n$ define its \emph{tent} by
+\[
+ \widehat E=\{(x,t):B(x,t)\subset E\}
+   =\{(x,t):0<t\le\operatorname{dist}(x,E^c)\}.
+\]
+Here $B(x,t)$ is open and distance to the empty set is infinite.
+A large value at $(x,t)$ can affect all the boundary points in
+$B(x,t)$. How much mass can sit above $E$ if these entire balls must
+fit into $E$?
+
+\input{figures/ch09-tent}
+
+In Figure~\ref{fig:c9-tent}, knowing that $x$ belongs to a short
+interval puts no restriction on $t$ by itself. A point of the
+complement in its parent gives the missing upper bound.
+
+\begin{lemma}[From boxes to tents]\label{lem:c9-tent}
+For a Carleson measure $\nu$ and an open set $E$,
+\[
+ \nu(\widehat E)\le C_n \|\nu\|_{\mathcal C}|E|.
+\]
+Conversely, testing $\nu(\widehat B)\le D |B|$ just on balls implies
+$\|\nu\|_{\mathcal C}\le C_nD$.
+\end{lemma}
+\begin{proof}
+Assume $0<|E|<\infty$, the other cases being immediate. Apply the
+dyadic selection in Theorem~\ref{th:c2-cz} to $\TNind_E$ at height
+$1/2$. Its maximal half-open cubes $Q_j$ are disjoint and satisfy
+$\sum_j|Q_j|\le2|E|$. They cover \emph{every} point of $E$. Indeed a
+sufficiently small dyadic cube containing the point lies in $E$ by
+openness, and a sufficiently large ancestor has average at most $1/2$.
+Almost everywhere coverage would be insufficient for an arbitrary
+$\nu$.
+
+If $(x,t)\in\widehat E$ and $x\in Q_j$, the dyadic parent of $Q_j$
+contains a point $z$ outside $E$, by maximality. It follows that
+\[
+ t\le|x-z|\le 2\sqrt n\,\ell(Q_j),\qquad
+ \widehat E\subset\bigcup_j R_{4\sqrt n\,Q_j}.
+\]
+Apply the box bound and sum. Conversely $R_Q$ is contained in
+the tent over the ball of radius $(1+\sqrt n)\ell(Q)$ centred at
+the centre of $Q$, since $|x-c_Q|+t$ is smaller than this radius
+throughout $R_Q$. Its base volume is at most $C_n|Q|$.
+\end{proof}
+
+For a function $u$ on $\TNR^n$ put $u_t(x)=t^{-n}u(x/t)$. We first
+use kernels which take averages and then kernels whose averages vanish.
+
+\begin{theorem}[Carleson embedding]\label{th:c9-embedding}
+Let $\phi$ be a nonzero, nonnegative, bounded integrable function,
+radial and nonincreasing in the radius. Let $1<p<\infty$. A positive
+Borel measure $\nu$ is Carleson if and only if
+\begin{equation}\label{eq:c9-embed}
+ \int_{\TNR^{n+1}_+}|\phi_t*f(x)|^p\,d\nu(x,t)
+       \le D_p\|f\|_p^p\qquad(f\in L^p(\TNR^n)).
+\end{equation}
+The least $D_p$ is comparable to $\|\nu\|_{\mathcal C}$ with constants
+depending on $n,p,\phi$. Thus one exponent in this interval suffices
+to obtain every exponent in it.
+\end{theorem}
+\begin{proof}
+Since $\phi\in L^{p'}$, translation and dilation are continuous on
+the kernels in $L^{p'}$ for $t>0$. This follows first for continuous
+functions of compact support and then by approximation locally in
+$t$. Hölder's inequality makes $(y,t)\mapsto\phi_t*f(y)$ continuous.
+Consider the nontangential maximal function
+\[
+ N_\phi f(x)=\sup_{|x-y|<t}|\phi_t*f(y)|.
+\]
+Writing $\phi(u)=\Phi(|u|)$, put
+$G(u)=\Phi(\max\{|u|-1,0\})$ with the bounded value at zero given
+by the supremum. This radial decreasing function is integrable since
+for $|u|\ge2$ it is bounded by $\Phi(|u|/2)$. For $|x-y|<t$,
+$\phi_t(y-z)\le G_t(x-z)$ by the triangle inequality. Consequently
+$N_\phi f\le\|G\|_1 Mf$ by Proposition~\ref{prop:c2-radial}.
+
+The set $E_\lambda=\{x:N_\phi f(x)>\lambda\}$ is the union of the
+open balls $B(y,t)$ for which $|\phi_t*f(y)|>\lambda$. Each such
+ball is contained in that union, giving the inclusion
+\[
+ \{(y,t):|\phi_t*f(y)|>\lambda\}\subset\widehat E_\lambda .
+\]
+For a Carleson measure the mass of the set on the left is therefore
+at most $C_n\|\nu\|_{\mathcal C}|E_\lambda|$. Integrating in layers
+as in Proposition~\ref{prop:c2-layer}, we get
+\begin{align*}
+ \int|\phi_t*f(y)|^p\,d\nu(y,t)
+ &\le C_n\|\nu\|_{\mathcal C}
+     \int_0^\infty p\lambda^{p-1}|E_\lambda|\,d\lambda\\
+ &= C_n\|\nu\|_{\mathcal C}\|N_\phi f\|_p^p
+ \le C_{n,p,\phi}\|\nu\|_{\mathcal C}\|f\|_p^p ,
+\end{align*}
+by Theorem~\ref{th:c2-hl-maximal}. The restriction $p>1$ enters
+precisely at the last step.
+
+Conversely take $f=\TNind_B$ for a ball $B$. For $(y,t)\in\widehat B$,
+positivity and the inclusion $B(y,t)\subset B$ give
+\[
+ \phi_t*\TNind_B(y)\ge\int_{B(y,t)}\phi_t(y-z)\,dz
+ =\int_{B(0,1)}\phi(u)\,du=m>0 .
+\]
+Indeed, a radial nonincreasing nonnegative function with zero mass
+there would vanish almost everywhere. Now
+$m^p\nu(\widehat B)\le D_p|B|$, and Lemma~\ref{lem:c9-tent} applies.
+\end{proof}
+
+In particular the theorem applies to the Poisson kernel
+$\phi(u)=c_n(1+|u|^2)^{-(n+1)/2}$. The estimate concerns integration
+over the whole upper half-space. A separate bound at each height
+would give no control on how the mass accumulates close to $t=0$.
+\HARemark{Where the strong endpoint fails}
+Put mass $2^{-kn}$ at $(0,2^{-k})$ for each integer $k\ge1$.
+A box of side $s$ can only collect masses with $2^{-k}<s$.
+Let $K$ be the first such positive index. Then
+\[
+ \nu(R_Q)\le\sum_{k=K}^{\infty}2^{-kn}
+     =\frac{2^{-Kn}}{1-2^{-n}}\le\frac{s^n}{1-2^{-n}} .
+\]
+\input{figures/learn09-points}
+
+Take the normalized ball kernel and an input of mass one:
+\[
+ \begin{aligned}
+ \phi(z)&=\frac{\TNind_{B(0,1)}(z)}{|B(0,1)|},\\
+ f_m(z)&=\frac{\TNind_{B(0,2^{-m})}(z)}{|B(0,2^{-m})|}
+        =2^{mn}\phi(2^m z).
+ \end{aligned}
+\]
+
+For $1\le k\le m$ the averaging ball contains the entire input and
+\[
+ 2^{-kn}(\phi_{2^{-k}}*f_m)(0)
+    =\frac{2^{-kn}}{|B(0,2^{-k})|}
+    =\frac1{|B(0,1)|}.
+\]
+The $L^1(\nu)$ integral is at least $m/|B(0,1)|$, whereas
+$\|f_m\|_1=1$. On the other hand the level-set argument above still
+gives
+$\nu\{|\phi_t*f|>\lambda\}\le C\|\nu\|_{\mathcal C}\|f\|_1/\lambda$
+by the weak maximal estimate. Thus one can retain a weak conclusion
+at this endpoint.
+
+\HARemark{Repeat the same test with a power}
+For $p>1$ the same $f_m$ has norm raised to the $p$th power equal
+to $|B(0,1)|^{1-p}2^{mn(p-1)}$. Write $v_n=|B(0,1)|$. The first
+$m$ point masses now give
+\[
+ \frac{\sum_{k=1}^m 2^{-kn}(2^{kn}/v_n)^p}{\|f_m\|_p^p}
+   =\frac1{v_n}\sum_{j=0}^{m-1}2^{-jn(p-1)}
+   \le\frac{1}{v_n(1-2^{-n(p-1)})}.
+\]
+At the remaining heights the averaging ball is contained in the
+input ball. The remaining quotient is
+\[
+ \frac{(2^{mn}/v_n)^p}{\|f_m\|_p^p}
+       \sum_{k>m}2^{-kn}
+ =\frac{2^{-n}}{v_n(1-2^{-n})}.
+\]
+This one family already detects the change from adding $m$ identical
+terms at $p=1$ to a bounded geometric sum at each fixed $p>1$.
+
+\begin{theorem}[A measure generated by mean oscillation]\label{th:c9-bmo}
+
+Let $b\in\TNbmo(\TNR^n)$ and $\psi\in\TNS(\TNR^n)$ with
+$\int\psi=0$. Then
+\[
+ d\nu_b(x,t)=|\psi_t*b(x)|^2\,dx\,\frac{dt}{t}
+ \quad\text{satisfies}\quad
+ \|\nu_b\|_{\mathcal C}\le C_{n,\psi}\|b\|_*^2 ,
+\]
+where $\|b\|_*$ denotes the mean oscillation seminorm in
+\eqref{def:c6-bmo}.
+\end{theorem}
+\begin{proof}
+\emph{A square integral.}
+Cancellation and $|e^{-2\pi iu\cdot\xi}-1|\le 2\pi |u||\xi|$ imply
+$|\widehat\psi(\xi)|\le C|\xi|$. At infinity use rapid decrease.
+For $\xi\ne0$ substitute $s=t|\xi|$ to obtain
+\[
+ \int_0^\infty|\widehat\psi(t\xi)|^2\,\frac{dt}{t}
+ \le C\left(\int_0^1 s^2\,\frac{ds}{s}
+       +\int_1^\infty s^{-2}\,\frac{ds}{s}\right)<\infty.
+\]
+At zero the integrand vanishes. For $h\in L^2$, Plancherel at a
+fixed $t$ and then Tonelli on the nonnegative integrand give
+\[
+ \begin{aligned}
+ \int_0^\infty\|\psi_t*h\|_2^2\,\frac{dt}{t}
+ &=\int_0^\infty\int |\widehat h(\xi)|^2|\widehat\psi(t\xi)|^2
+                    \,d\xi\,\frac{dt}{t}\\
+ &=\int |\widehat h(\xi)|^2
+       \underbrace{\int_0^\infty|\widehat\psi(t\xi)|^2\,\frac{dt}{t}}_
+       {\le C(1/2+1/2)}\,d\xi .
+ \end{aligned}
+\]
+Thus
+
+\begin{equation}\label{eq:c9-square}
+ \int_0^\infty\int_{\TNR^n}|\psi_t*h(x)|^2\,dx\,\frac{dt}{t}
+       \le C_\psi\|h\|_2^2,\qquad h\in L^2 .
+\end{equation}
+
+\emph{The local part.}
+Fix $Q$ of side $s$, put $Q_0=4Q$ and $Q_k=2^kQ_0$ for $k\ge0$.
+Since the kernel annihilates constants we can replace $b$ by
+\[
+ h_0+h_\infty=(b-b_{Q_0})\TNind_{Q_0}
+                  +(b-b_{Q_0})\TNind_{Q_0^c}.
+\]
+By Corollary~\ref{cor:c6-moments},
+$\|h_0\|_2^2\le C|Q_0|\|b\|_*^2$. Thus even the integral over the
+whole upper half-space in \eqref{eq:c9-square} is at most
+$C|Q|\|b\|_*^2$ for this input.
+
+\emph{The tail.}
+When $x\in Q$ and $y\in Q_{k+1}\setminus Q_k$, $|x-y|\ge c2^ks$.
+Hence $|\psi_t(x-y)|\le Ct/(2^ks)^{n+1}$.
+To compare $b$ on this annulus with the original average, observe
+\[
+ |b_{Q_i}-b_{Q_{i+1}}|
+ \le\frac1{|Q_i|}\int_{Q_{i+1}}|b-b_{Q_{i+1}}|
+ \le 2^n\|b\|_* .
+\]
+Telescoping and adding the oscillation on the last cube gives
+$\int_{Q_{k+1}}|b-b_{Q_0}|\le C(k+2)|Q_{k+1}|\|b\|_*$. We obtain
+\[
+ |\psi_t*h_\infty(x)|
+ \le C\sum_{k\ge0}(k+2)\frac{t}{2^ks}\|b\|_*
+ \le C\frac{t}{s}\|b\|_* .
+\]
+This also proves absolute convergence of the convolution, for any
+fixed $(x,t)$ by using a cube about $x$. The factor $t/s$ makes
+$\int_0^s (t/s)^2\,dt/t=1/2$. Integrating in $x\in Q$ and using
+$|u+v|^2\le2|u|^2+2|v|^2$ to combine the two parts proves the box bound.
+\end{proof}
+
+\HARemark{Verify the square integral on one explicit wave}
+Take $b(x)=e^{2\pi i x\cdot\xi_0}$ with $\xi_0\ne0$. This bounded
+input need not lie in $L^2$ globally. Yet for a cube of side $s$
+the normalized box mass is particularly transparent:
+\[
+ \begin{aligned}
+ (\psi_t*b)(x)&=e^{2\pi i x\cdot\xi_0}\widehat\psi(t\xi_0),\\
+ \frac1{|Q|}\int_0^s\int_Q|\psi_t*b|^2\,dx\,\frac{dt}{t}
+ &=\int_0^s|\widehat\psi(t\xi_0)|^2\,\frac{dt}{t}.
+ \end{aligned}
+\]
+Take $\psi=-\Delta(e^{-\pi|x|^2})/(4\pi^2)$, so
+$\widehat\psi(\xi)=|\xi|^2 e^{-\pi|\xi|^2}$. It has integral zero.
+With $r=t|\xi_0|$ and $u=2\pi r^2$ the last quantity is
+\[
+ \int_0^{s|\xi_0|} r^3e^{-2\pi r^2}\,dr
+ =\frac1{8\pi^2}\int_0^{2\pi s^2|\xi_0|^2}u e^{-u}\,du
+ \le \frac1{8\pi^2}.
+\]
+The constant is approached as $s\to\infty$. A Gaussian of integral
+one in place of $\psi$ would give an integrand comparable to $dt/t$
+near zero and infinite mass on every box.
+
+\TNlead{What can be recovered from the boxes?}
+There is a qualification to the converse mentioned on textbook
+p.~201. Even for nonzero radial $\psi$ as above, the function $b(x)=x_1$
+gives $\psi_t*b=0$ by the vanishing mass and first moments. Its mean
+oscillation on cubes about zero grows linearly with the side length.
+A converse requires both a kernel detecting the relevant frequencies
+and a condition excluding this growth. Exercise~\ref{fa:ex:6.13}
+specifies a weighted integrability condition for the radial case.
+
+Here is the mechanism in the special case $b\in L^2$ and $\psi$ real,
+radial, nonzero and smooth with support in the unit ball and mean
+zero. For every $\xi\ne0$ the integral in the proof of
+\eqref{eq:c9-square} equals the same number
+\begin{equation}\label{eq:c9-normal}
+ d_\psi=\int_0^\infty|\widehat\psi(te_1)|^2\,\frac{dt}{t}>0.
+\end{equation}
+Indeed use a rotation and a change of scale. Positivity follows from
+continuity, radial symmetry and injectivity of the Fourier transform.
+Consequently for $g\in L^2$, Plancherel and Cauchy--Schwarz give
+\begin{equation}\label{eq:c9-polar}
+ d_\psi\int b\,\overline g
+ =\int_0^\infty\int (\psi_t*b)(x)\,\overline{(\psi_t*g)(x)}
+       \,dx\,\frac{dt}{t}.
+\end{equation}
+Suppose $\|\nu_b\|_{\mathcal C}=D<\infty$. Take $g$ supported on a
+cube $Q$ of side $s$, with integral zero and $|g|\le|Q|^{-1}$.
+For $0<t\le s$ the convolution with $g$ is supported in $3Q$.
+By Cauchy--Schwarz, the corresponding portion on the right is at
+most $(D|3Q|)^{1/2}C_\psi\|g\|_2\le C D^{1/2}$.
+For $2^ks<t\le2^{k+1}s$, $k\ge0$, subtract $\psi_t(x-c_Q)$ inside
+that convolution. Its absolute value is at most $Cst^{-n-1}$ since
+$\|g\|_1\le1$, and its support lies in $2^{k+3}Q$. The bound on this
+part of the pairing is thus
+\[
+ C \big(D(2^ks)^n\big)^{1/2}
+      (2^ks)^{n/2}s(2^ks)^{-n-1}\le C D^{1/2}2^{-k}.
+\]
+Sum in $k$. To read off the oscillation, take
+$u=(b-b_Q)/|b-b_Q|$ where defined and zero at the zeros, and put
+$g=(u-u_Q)\TNind_Q/(2|Q|)$. The pairing with $b$ is then half its
+mean oscillation on $Q$, proving $\|b\|_*\le C_\psi D^{1/2}$ in this
+case.
+\TNlead{Removing the global square-integrability assumption.}
+For this same compactly supported radial kernel one can prove the
+converse assuming only
+\[
+ \int_{\TNR^n}\frac{|b(y)|}{(1+|y|)^{n+1}}\,dy<\infty .
+\]
+Here is a way to reproduce $b$ against an atom without taking a
+Fourier transform of $b$ or first assuming that it is in BMO.
+Set $H=\psi*\psi$ and
+\[
+ L(x)=\int_1^\infty t^{-n} H(x/t)\,\frac{dt}{t}.
+\]
+This is smooth by differentiation under the integral. It also has
+compact support. In fact $H$ is radial, supported in the ball of
+radius two and of integral zero, so for $|x|>2$ the substitution
+$u=|x|/t$ gives
+\[
+ L(x)=|x|^{-n}\int_0^{|x|}H(ue_1)u^{n-1}\,du=0.
+\]
+Radial symmetry is what permits us to use the vanishing integral
+on each ray.
+
+For $0<\varepsilon<R$, changing scale in the definition of $L$
+gives the exact identity
+\[
+ \int_\varepsilon^R\psi_t*\psi_t\,\frac{dt}{t}
+        =L_\varepsilon-L_R .
+\]
+To compute the mass take Fourier transforms at a fixed nonzero
+$\xi$. The right side becomes
+$\widehat L(\varepsilon\xi)-\widehat L(R\xi)$, tending to $\int L$
+by continuity and Riemann--Lebesgue. The left side tends to $d_\psi$
+by \eqref{eq:c9-normal}, since $\psi$ is real and even. Thus
+$\int L=d_\psi$. Taking $\xi=0$ before the limit would give only
+$0=0$.
+
+Take the same bounded atom $g$ as above. On the finite height range
+all integrations in the pairing are absolutely convergent, since
+$g$ has bounded support, the kernels have bounded supports and sizes
+there, and $b$ is locally integrable. By Fubini and symmetry the
+truncated right side of \eqref{eq:c9-polar} is
+\[
+ \int b(y)\,\overline{(L_\varepsilon*g)(y)-(L_R*g)(y)}\,dy .
+\]
+For $0<\varepsilon<1$ the first convolution is bounded by
+$\|L\|_1\|g\|_\infty$, has support in a fixed bounded set and tends
+to $d_\psi g$ at Lebesgue points. Dominated convergence handles it.
+For $R\ge1$, cancellation gives the different estimate
+\[
+ |L_R*g(y)|
+ \le \|\nabla L\|_\infty R^{-n-1}
+                      \int|z-c_Q||g(z)|\,dz
+ \le C_g R^{-n-1}.
+\]
+It vanishes outside $|y|\le C_g'R$, hence is dominated by a fixed
+multiple of $(1+|y|)^{-n-1}$ and tends to zero pointwise.
+The assumed weighted integral handles this end. The previous box
+estimates bound the absolute integral of the product on the entire
+upper half-space, since they used only the Carleson bound and the
+atom conditions. This proves \eqref{eq:c9-polar} for these tests
+and hence the same BMO estimate. In particular the example $x_1$
+above is excluded exactly where a boundary term could survive.
+
+\begin{corollary}\label{cor:c9-embedding}
+For $\phi$ as in Theorem~\ref{th:c9-embedding}, $\psi$ as in
+Theorem~\ref{th:c9-bmo}, $1<p<\infty$ and $b\in\TNbmo$,
+\[
+ \int_0^\infty\int_{\TNR^n}
+    |\phi_t*f(x)|^p\,|\psi_t*b(x)|^2\,dx\,\frac{dt}{t}
+       \le C_{n,p,\phi,\psi}\|b\|_*^2\|f\|_p^p .
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:c9-embed} with $d\nu=|\psi_t*b|^2\,dx\,dt/t$ and
+insert the Carleson constant from Theorem~\ref{th:c9-bmo}.
+\end{proof}
+
+For $p=2$ this says that the product of an average of $f$ and a
+difference of averages of $b$ is square integrable in $dx\,dt/t$.
+We shall pair it with a third factor, a difference of averages of
+$g$, to build an operator whose value on constants we can prescribe.
+
+% Textbook, p. 201
+\section{Statement and applications of the \texorpdfstring{$T1$}{T1} theorem}\label{sec:t1-applications}
+
+\subsection{How to apply an operator to the constant one}
+
+The initial data are the pairings of a continuous linear operator
+$T:\TNS(\TNR^n)\to\TNS'(\TNR^n)$ with Schwartz functions. Write
+$\langle Tf,g\rangle=(Tf)(\overline g)$, linear in $f$ and conjugate
+linear in $g$. We use continuity of this form on
+$\TNS\times\TNS$. Separate continuity suffices by uniform boundedness
+on the Fréchet space $\TNS$. A standard kernel $K$ with exponent
+$0<\delta\le1$ and constant $D$ in \eqref{eq:c5-standard} is
+\emph{associated with} $T$ if
+\begin{equation}\label{eq:c9-off}
+ \langle Tf,g\rangle=\iint K(x,y)f(y)\overline{g(x)}\,dy\,dx
+\end{equation}
+for $f,g\in C_c^\infty$ with disjoint supports. These supports are a
+positive distance apart. The adjoint form
+$\langle T^*f,g\rangle=\overline{\langle Tg,f\rangle}$ has kernel
+$\overline{K(y,x)}$. In the bilinear convention, with no conjugation
+on the second test, the corresponding transpose
+$T^\top f=\overline{T^*(\overline f)}$ has kernel $K(y,x)$.
+
+\HAIdea{Apply the constant only against a cancelling test}
+For intuition truncate the input $1$ smoothly so that it is
+identically one on the ball of radius $R$ and zero outside the ball
+of radius $2R$. A direct size estimate on a single outer shell allows
+a fixed error independent of $R$:
+\[
+ \int_{R<|y|<2R}|y|^{-n}\,dy
+   =|\mathbb S^{n-1}|\log 2 .
+\]
+Instead compare outputs at $x$ and $c$ with $|x-c|<r<R/2$.
+The kernel change now costs
+\[
+ \int_{R<|y-c|<2R}\frac{|x-c|^\delta}{|y-c|^{n+\delta}}\,dy
+ \le \frac{|\mathbb S^{n-1}|(1-2^{-\delta})}{\delta}
+         (r/R)^\delta .
+\]
+These costs sum geometrically on doubling $R$. A mean-zero output
+test performs the subtraction without requiring a value of the
+distribution at $c$. Accordingly, take
+
+\[
+ \TNtest=\{g\in C_c^\infty(\TNR^n):\textstyle\int g=0\}.
+\]
+Let $g\in\TNtest$ be supported in $B(c,r)$, and let
+$\chi\in C_c^\infty$ be one on $B(c,2r)$, zero outside $B(c,3r)$
+and between zero and one. For bounded smooth $f$ put
+\begin{equation}\label{eq:c9-constant}
+\begin{aligned}
+ \langle Tf,g\rangle
+  ={}&\langle T(\chi f),g\rangle\\
+     &+\iint [K(x,y)-K(c,y)](1-\chi(y)) f(y)
+                            \overline{g(x)}\,dy\,dx .
+\end{aligned}
+\end{equation}
+The first term uses the initial operator. For the second one the
+kernel difference has the bound
+$D|x-c|^\delta |y-c|^{-n-\delta}$ when $|y-c|\ge2r$. In particular,
+for every $R\ge2r$ the absolute integral on $|y-c|\ge R$ is at most
+\begin{equation}\label{eq:c9-tail}
+ C_{n,\delta}D\|f\|_\infty\|g\|_1(r/R)^\delta .
+\end{equation}
+This follows by integrating $\rho^{-1-\delta}$ from $R$ to infinity.
+The unmodified size estimate would have produced $\rho^{-1}$.
+
+\HARemark{Verify cutoff independence with the signs exposed}
+Keep the same $c,r$ and replace $\chi$ by $\widetilde\chi$.
+Set $h=(\widetilde\chi-\chi)f$. Its support is separated from that
+of $g$. The change in the first term of \eqref{eq:c9-constant} is
+$\langle Th,g\rangle$. The change in the integral is
+\[
+ \begin{aligned}
+ &-\iint [K(x,y)-K(c,y)] h(y)\overline{g(x)}\,dy\,dx\\
+ &\qquad=-\langle Th,g\rangle+
+       \left(\int K(c,y)h(y)\,dy\right)
+       \overline{\int g(x)\,dx}=-\langle Th,g\rangle.
+ \end{aligned}
+\]
+All integrals here are over separated compact sets. The potentially
+divergent expression $\int K(c,y)f(y)\,dy$ was never formed.
+\input{figures/learn09-shell}
+
+To check that the answer is independent of all the choices, fix
+$\eta\in C_c^\infty$ equal to one on the unit ball,
+$0\le\eta\le1$, and write $\eta_L(y)=\eta(y/L)$. For large $L$,
+$\eta_L$ is one on the support of $\chi$. Applying \eqref{eq:c9-off}
+to $(1-\chi)\eta_L f$ and $g$, we may subtract $K(c,y)$ inside the
+integral because $\int g=0$. By \eqref{eq:c9-tail} or dominated
+convergence,
+\begin{equation}\label{eq:c9-cutoff}
+ \langle Tf,g\rangle
+       =\lim_{L\to\infty}\langle T(\eta_L f),g\rangle .
+\end{equation}
+The left side of this identity was defined without reference to
+$\eta_L$, and the right side without reference to $c,r,\chi$.
+The same proof works for any uniformly bounded smooth compact
+cutoffs eventually equal to one on every compact set. If $f$ is
+Schwartz the specific cutoffs $\eta_L f$ tend to $f$ in $\TNS$,
+which also proves agreement with the original pairing.
+
+Set $f=1$ in \eqref{eq:c9-constant}. The statement $T1\in\TNbmo$
+means that some $b\in\TNbmo$ represents the functional:
+\[
+ \langle T1,g\rangle=\int b\,\overline g\qquad (g\in\TNtest).
+\]
+To see the ambiguity, fix $\theta\in C_c^\infty$ of integral one.
+If a distribution $D$ annihilates $\TNtest$, split an arbitrary test
+$u$ into
+\[
+ u=\underbrace{u-\theta\int u}_{\text{integral zero}}
+       +\theta\int u,\qquad D(u)=D(\theta)\int u.
+\]
+Thus $D$ is a constant distribution. Two representatives of $T1$
+differ by a constant. In particular $T1=0$ means vanishing on
+$\TNtest$. Apply the same definition to $T^*$ with the adjoint form.
+By Theorem~\ref{th:c6-duality}, the condition on $T1$ is equivalent to
+
+\[
+ |\langle T1,g\rangle|\le C\|g\|_{H^1_{\mathrm{at}}}\qquad(g\in\TNtest).
+\]
+In one direction use the pairing with $b$. For the converse, why
+do these smooth tests suffice? Take an atom $a$ on $Q$ and a smooth
+mollifier $\rho_t$ supported on $B(0,t)$. Then
+$a_t=\rho_t*a$ is smooth, still has integral zero, and is supported
+on $3Q$ for $t<\ell(Q)$. By the $L^2$ approximate identity and
+\eqref{eq:c6-l2atom},
+\[
+ \|a_t-a\|_{H^1_{\mathrm{at}}}
+       \le C_n |3Q|^{1/2}\|a_t-a\|_2\longrightarrow 0.
+\]
+Finite atomic sums are dense by \eqref{eq:c6-series}. Approximating
+each term shows that $\TNtest$ itself is dense. The displayed bound
+therefore extends $g\mapsto\overline{\langle T1,g\rangle}$ uniquely
+to a continuous linear functional on $H^1_{\mathrm{at}}$. By duality
+it equals $g\mapsto\int g\,\overline b$ on the original tests.
+Conjugating again gives precisely the required representative.
+
+\subsection{The test at a single scale}
+
+\begin{definition}[Weak boundedness]\label{def:c9-wbp}
+A bounded family $\mathcal B$ in $C_c^\infty$ has its supports in
+one compact set and a uniform supremum bound for each derivative,
+including order zero. Put $u_{x,R}(y)=u((y-x)/R)$. The operator has
+the \emph{weak boundedness property} (WBP) if for each such family
+some $W_{\mathcal B}<\infty$ satisfies
+\[
+ |\langle T u_{x,R},v_{x,R}\rangle|
+      \le W_{\mathcal B}R^n
+ \quad (u,v\in\mathcal B,\ x\in\TNR^n,\ R>0).
+\]
+\end{definition}
+
+\HARemark{Track the missing power of the radius}
+These dilations carry no prefactor. Substitution $y=x+Rz$ gives
+\[
+ \|u_{x,R}\|_p=R^{n/p}\|u\|_p,\qquad
+ \|v_{x,R}\|_{p'}=R^{n/p'}\|v\|_{p'}.
+\]
+Thus $L^p$ boundedness gives the weak boundedness property (WBP)
+by Hölder, since $n/p+n/p'=n$. Taking adjoints preserves the WBP.
+On the line differentiation has off-diagonal kernel zero and both
+constant tests vanish. Take a real nonconstant test $u$ and $v=u'$.
+Direct substitution gives
+\[
+ \begin{aligned}
+ \langle (u_{0,R})',v_{0,R}\rangle
+ &=\int R^{-1}u'(y/R)\overline{u'(y/R)}\,dy\\
+ &= R^{-1}R\int |u'(z)|^2\,dz=\|u'\|_2^2.
+ \end{aligned}
+\]
+After division by the required $R$ the answer diverges. For example,
+taking $R=1,1/2,1/4$ gives multiples $1,2,4$ of the same positive
+number. Only overlapping tests can detect this obstruction.
+
+
+\TNlead{The diagonal can also contain multiplication.}
+Suppose $m$ is locally integrable and defines a tempered distribution,
+and $Tf=mf$. The associated kernel off the diagonal is again zero.
+For a fixed nonzero smooth bump $u$ supported in the unit ball,
+the WBP applied with $v=u$ gives
+\[
+ \left|\int m(x+Rz)|u(z)|^2\,dz\right|
+ =R^{-n}|\langle T u_{x,R},u_{x,R}\rangle|\le W_{\{u\}} .
+\]
+At every Lebesgue point $x$ the integral tends to $m(x)\|u\|_2^2$.
+Indeed the error is bounded by $\|u\|_\infty^2$ times the integral
+of $|m(x+Rz)-m(x)|$ over the unit ball. Thus even this one test
+forces $m\in L^\infty$. The converse follows by Cauchy--Schwarz.
+For instance $m(x)=\log|x|$ passes both BMO tests on constants
+by Section~\ref{sec:bmo}, but fails the WBP.
+\HARemark{How a logarithm passes two tests and fails the third}
+For the last example on the line, take $x=0$ and
+$\|u\|_2=1$ with $u$ smooth and supported in $(-1,1)$. Calculate
+the normalized test itself:
+\[
+ \begin{aligned}
+ R^{-1}\langle m u_{0,R},u_{0,R}\rangle
+   &=\int\log|Rz|\,|u(z)|^2\,dz\\
+   &=\log R+\underbrace{\int\log|z|\,|u(z)|^2\,dz}_{\text{finite, independent of }R}.
+ \end{aligned}
+\]
+Taking $R=e^{-k}$ makes this $-k$ plus a fixed number. Subtracting
+a mean on each interval would remove $\log R$. The WBP measures
+the entire expression, which is why BMO alone does not imply it.
+
+\TNlead{Antisymmetry.}
+Suppose $K(y,x)=-K(x,y)$. There is a particular associated operator
+obtained by deleting $|x-y|\le\varepsilon$ in \eqref{eq:c9-off}
+and letting $\varepsilon\downarrow0$. In the truncated double
+integral interchange $x,y$ and average the two expressions to get
+the limit
+\begin{equation}\label{eq:c9-anti}
+ \langle Tf,g\rangle
+ =\frac12\iint K(x,y)
+    [f(y)\overline{g(x)}-f(x)\overline{g(y)}]\,dy\,dx .
+\end{equation}
+For $|x-y|\le1$ write the bracket as
+$(f(y)-f(x))\overline{g(x)}+f(x)(\overline{g(x)}-\overline{g(y)})$.
+Its absolute value is at most
+$|x-y|(\|\nabla f\|_\infty |g(x)|+\|\nabla g\|_\infty |f(x)|)$.
+The radial integral of $|x-y|^{1-n}$ is finite near zero, and on
+$|x-y|>1$ we use $D\|f\|_1\|g\|_1$ for each term. These bounds
+prove absolute convergence after subtraction, justify the limit by
+dominated convergence, and give continuity in the Schwartz topology.
+
+Under the changes $x=z+Ru$, $y=z+Rv$ the form on two scaled tests
+equals $R^n$ times the form on the original tests with kernel
+$R^n K(z+Ru,z+Rv)$. Its size constant is again $D$, so the estimates
+just proved give $W_{\mathcal B}\le C_{\mathcal B}D$. Also
+$T^\top=-T$, whence $T^*1=-\overline{T1}$ by real cutoffs in
+\eqref{eq:c9-cutoff}. The choice of realization in \eqref{eq:c9-anti}
+is important. The zero kernel gives the zero operator by this
+procedure, whereas differentiation was associated with the same
+kernel away from the diagonal.
+
+\begin{theorem}[David--Journé, the $T1$ theorem]\label{th:c9-t1}
+Let $T:\TNS\to\TNS'$ be continuous and associated with a standard
+kernel. It extends to a bounded operator on $L^2(\TNR^n)$ if and
+only if
+\[
+ T1\in\TNbmo,\qquad T^*1\in\TNbmo,\qquad
+ T\ \text{has the WBP}.
+\]
+\end{theorem}
+
+\begin{proof}[Necessity]
+Suppose $\TNnorm{T}=N$. We have seen the WBP. For clarity we verify
+the local estimate underlying Theorem~\ref{th:c6-bmo} in the present
+cutoff convention. Take bounded smooth $f$ and a ball $B=B(c,r)$.
+On $B$, formula \eqref{eq:c9-constant} is represented modulo constants by
+\[
+ b_B^{\,\mathrm{loc}}(x)=T(\chi f)(x)+
+  \int [K(x,y)-K(c,y)](1-\chi(y)) f(y)\,dy .
+\]
+For the first term use the $L^2$ bound, and for the second use
+the radial integral in \eqref{eq:c9-tail}:
+\[
+ \begin{aligned}
+ \frac1{|B|}\int_B |T(\chi f)|
+ &\le |B|^{-1/2}N |3B|^{1/2}\|f\|_\infty
+  =3^{n/2}N\|f\|_\infty,\\
+ \left|b_B^{\,\mathrm{loc}}(x)-T(\chi f)(x)\right|
+ &\le C_n D\|f\|_\infty r^\delta
+             \int_{2r}^\infty \rho^{-1-\delta}d\rho\\
+ &=C_n D\|f\|_\infty\,2^{-\delta}/\delta
+       \quad\text{for a.e. }x\in B .
+ \end{aligned}
+\]
+Use increasing balls exhausting the space. On a smaller ball the
+zero-mean test argument shows that any two local representatives
+differ by a constant. Adjust each new representative to agree with
+its predecessor there. The resulting function agrees up to a constant
+with $b_B^{\,\mathrm{loc}}$ on any ball $B$ by testing inside a larger
+member of the exhaustion.
+
+For a cube $Q$, enclose it in a ball $B$ with $|B|\le C_n|Q|$.
+Subtracting the constant of agreement and applying
+Proposition~\ref{prop:c6-constant} gives
+\[
+ \omega_Q(Tf)\le \frac2{|Q|}\int_Q |b_B^{\,\mathrm{loc}}|
+ \le \frac{2|B|}{|Q|}\frac1{|B|}\int_B |b_B^{\,\mathrm{loc}}| .
+\]
+Taking the supremum yields
+
+\begin{equation}\label{eq:c9-endpoint}
+ \|Tf\|_*\le C_{n,\delta}(N+D)\|f\|_\infty .
+\end{equation}
+This construction also works for arbitrary bounded $f$ once $T$ is
+bounded on $L^2$. Indeed for compactly supported $L^2$ inputs the
+off-support formula follows by smoothing inside a fixed neighbourhood
+separated from the output test. There is convergence in $L^2$ on
+the operator side and in $L^1$ on the bounded input support, where
+the kernel is uniformly bounded for separated tests. This proves
+\eqref{eq:c5-off} there and justifies changing cutoffs for bounded
+measurable $f$. Take $f=1$ and repeat with $T^*$.
+\end{proof}
+
+The proof of sufficiency occupies Section~\ref{sec:t1-proof}. It
+will give a linear bound in $D$, the two BMO seminorms and a WBP
+constant for a fixed family of bumps. We record the consequences
+first.
+
+\begin{corollary}[Antisymmetric kernels]\label{cor:c9-anti}
+For the operator \eqref{eq:c9-anti} associated with an antisymmetric
+standard kernel, $L^2$ boundedness is equivalent to $T1\in\TNbmo$.
+In that case
+$\TNnorm{T}\le C_{n,\delta}(D+\|T1\|_*)$.
+\end{corollary}
+\begin{proof}
+Use $W_{\mathcal B}\le C_{\mathcal B}D$ and
+$\|T^*1\|_*=\|T1\|_*$ in Theorem~\ref{th:c9-t1} and its quantitative
+estimate \eqref{eq:c9-final} below.
+\end{proof}
+
+\subsection{Commutators and the Cauchy integral}
+
+\begin{example}[Calderón commutators]\label{ex:c9-commutators}
+Let $A:\TNR\to\TNR$ be Lipschitz, $L=\|A'\|_\infty$. For an integer
+$k\ge0$ put
+\[
+ q(x,y)=\frac{A(x)-A(y)}{x-y},\qquad
+ K_k(x,y)=\frac{q(x,y)^k}{x-y}\qquad(x\ne y).
+\]
+Let $T_k$ denote the operator \eqref{eq:c9-anti} for $K_k$. Thus
+$T_0=\pi H$, and $T_1$ has kernel $(A(x)-A(y))/(x-y)^2$.
+\end{example}
+
+Here $T_1$ with a subscript denotes the first commutator, whereas
+$T_k1$ denotes the $k$-th operator applied to a constant. Absolute
+continuity on intervals gives $|q|\le L$. As checked in
+Section~\ref{sec:generalized-cz-operators},
+$|q(x,y)-q(x,z)|\le2L|y-z|/|x-y|$. The power difference costs at
+most $kL^{k-1}$ times this for $k\ge1$. Combining with the difference
+of the reciprocals, and using symmetry of $q$ to exchange the variables,
+we get \eqref{eq:c5-standard} with
+\begin{equation}\label{eq:c9-kernel-k}
+ \delta=1,\qquad D_k\le C(k+1)L^k .
+\end{equation}
+We use $L^0=1$ throughout. The factor $k+1$ will cause no difficulty.
+A factorial bound on the operator norms would be too large for the
+application to the Cauchy integral.
+
+\HARemark{Which slope occurs in the kernel?}
+For $A(t)=|t|$ and $x>0$ write the first kernel as a secant slope
+times $(x-y)^{-1}$. If $y=-s<0$, the slope is
+\[
+ \frac{A(x)-A(-s)}{x+s}=\frac{x-s}{x+s}
+ =\frac{x}{x+s}(+1)+\frac{s}{x+s}(-1).
+\]
+It averages the slopes on the two sides in proportion to the
+horizontal distances. At $x=2$, moving $s$ through $1,2,4$ produces
+$1/3,0,-1/3$, respectively. The denominator $x+s$ stays positive.
+\input{figures/learn09-corner}
+
+\TNlead{A graph with a corner.}
+The choice $A(x)=|x|$ makes it possible to compute the first
+constant test by hand. For $0<x<R$ integrate $K_1(x,y)$ on
+$(-R,R)$ in principal value. For $y>0$ the kernel is $1/(x-y)$.
+Writing $y=-s$ on the other half gives
+\[
+ \begin{aligned}
+ \TNpv\int_0^R\frac{dy}{x-y}
+    &=\log x-\log(R-x),\\
+ \int_0^R\frac{x-s}{(x+s)^2}\,ds
+    &=\int_0^R\left(\frac{2x}{(x+s)^2}-\frac1{x+s}\right)\,ds\\
+    &=2-\frac{2x}{x+R}+\log x-\log(x+R).
+ \end{aligned}
+\]
+The sum is even in $x$ by reflection. On any fixed bounded interval
+it equals
+\[
+ 2\log|x|-2\log R+2-\log(1-x^2/R^2)-\frac{2|x|}{R+|x|}
+\]
+for $0<|x|<R$. To read this identity as a statement about pairings,
+take a smooth test $g$ of mean zero supported in $[-L,L]$ and
+$R>2L$. First fix $R$. Where $|x|>2\varepsilon$ and $|x|\le L$,
+symmetric deletion stays on one half-line and the deleted principal
+value is zero. The remaining central strip costs at most
+\[
+ \|g\|_\infty
+ \int_{|x|\le 2\varepsilon}\int_{\varepsilon<|h|<2R}
+          \frac{dh\,dx}{|h|}
+ =8\|g\|_\infty\varepsilon\log(2R/\varepsilon)\to0 .
+\]
+The integral of $|\log|x||$ over the same strip also tends to zero:
+for $2\varepsilon<1$ it equals
+$4\varepsilon(1-\log(2\varepsilon))$. This identifies the pairing
+for fixed $R$.
+
+Next let $R$ grow. For $|x|\le L$, the elementary estimate
+$0\le-\log(1-u)\le 2u$ for $0\le u\le1/2$ gives
+\[
+ \left|-\log(1-x^2/R^2)-\frac{2|x|}{R+|x|}\right|
+ \le 2L^2/R^2+2L/R .
+\]
+Smoothing the cutoff outside $[-R,R]$ costs $O_g(R^{-1})$ by
+\eqref{eq:c9-tail}, applied with exponent one. The constant part
+contributes $(2-2\log R)\overline{\int g}=0$. The limiting identity
+is therefore
+\[
+ \langle T_1 1,g\rangle=2\int\log|x|\,\overline{g(x)}\,dx.
+\]
+This gives $T_1 1=2\log|x|$ modulo constants, as in the formula
+for $\pi H(\operatorname{sgn})$ in Example~\ref{ex:c6-sign}.
+
+\begin{corollary}\label{cor:c9-commutators}
+There are absolute constants $C_0,C_1$ such that
+$\TNnorm{T_k}\le C_0 C_1^k L^k$ for $k\ge0$. These
+Calderón--Zygmund operators are given on $L^2$ almost everywhere by
+\[
+ T_k f(x)=\lim_{\varepsilon\downarrow0}
+   \int_{|x-y|>\varepsilon}K_k(x,y) f(y)\,dy .
+\]
+\end{corollary}
+\begin{proof}
+We prove both conclusions by induction. The base case follows from
+Chapter~\ref{ch:hilbert-transform}, in particular
+Theorem~\ref{th:c3-pv}. If $L=0$ all higher kernels vanish.
+Suppose $L>0$ and write $N_k=\TNnorm{T_k}$. We already know
+$N_k<\infty$ and the principal value formula at order $k$.
+
+\emph{The identity on constants.}
+For $y\ne x$, differentiation in $y$ gives almost everywhere
+\[
+ \frac{1}{k+1}\partial_y\big(q(x,y)^{k+1}\big)
+     =K_{k+1}(x,y)-K_k(x,y)A'(y).
+\]
+This is an identity of locally absolutely continuous primitives on
+each side of $x$. Multiply by a smooth compact cutoff $\chi(y)$ and
+integrate on $|y-x|>\varepsilon$. Writing $T_{j,\varepsilon}$ for
+the deleted integral of order $j$, we find
+\begin{align}
+ T_{k+1,\varepsilon}\chi(x)
+   ={}&T_{k,\varepsilon}(A'\chi)(x)
+       -\frac{1}{k+1}\int_{|x-y|>\varepsilon}
+                 q(x,y)^{k+1}\chi'(y)\,dy \notag\\
+      &+\frac{q(x,x-\varepsilon)^{k+1}\chi(x-\varepsilon)
+           -q(x,x+\varepsilon)^{k+1}\chi(x+\varepsilon)}{k+1}.
+ \label{eq:c9-jump}
+\end{align}
+At each differentiability point of $A$ the numerator of the
+boundary term tends to zero because
+\[
+ q(x,x\pm\varepsilon)^{k+1}\chi(x\pm\varepsilon)
+ \longrightarrow A'(x)^{k+1}\chi(x)
+\]
+for both choices of sign. The boundary term has modulus at most
+$2L^{k+1}\|\chi\|_\infty/(k+1)$. The integral involving $\chi'$ is
+absolutely dominated by $L^{k+1}\|\chi'\|_1/(k+1)$.
+
+The first term on the right converges a.e. by induction. Its maximal
+truncation is in $L^2$ by Theorem~\ref{th:c5-maximal} for $T_k$
+applied to $A'\chi$. Pair with a compact smooth $g$: the first
+majorant is integrable against $|g|$ by Cauchy--Schwarz and the
+constant bounds cost only a multiple of $\|g\|_1$. Dominated
+convergence applies. The distributional limit on the left is
+\eqref{eq:c9-anti}, even though boundedness at order $k+1$ is
+still to be proved.
+
+
+Now take $g\in\TNtest$ supported in $(-r,r)$ and $\chi(y)=\eta(y/R)$
+with $\eta$ one on $[-1,1]$ and zero outside $[-2,2]$, $R>2r$.
+Inside the $\chi'$ integral subtract $q(0,y)^{k+1}$ when pairing
+with $g$. On the support of $\chi'$,
+\[
+ \frac{|q(x,y)^{k+1}-q(0,y)^{k+1}|}{k+1}
+       \le L^k|q(x,y)-q(0,y)|\le C L^{k+1}r/R .
+\]
+Since $\|\chi'\|_1=\|\eta'\|_1$, this error tends to zero.
+By \eqref{eq:c9-cutoff} on the left and the bounded-input construction
+in \eqref{eq:c9-endpoint} on the right, we have proved
+\begin{equation}\label{eq:c9-k-induction}
+ T_{k+1}1=T_k(A')\quad\text{modulo constants}.
+\end{equation}
+In particular the right side is meaningful even when $A'$ is
+merely bounded and measurable. Applying the original distributional
+operator directly to such a function would have been unjustified.
+
+\emph{The norm.}
+By \eqref{eq:c9-endpoint} and Corollary~\ref{cor:c9-anti},
+\[
+ \|T_{k+1}1\|_*\le C L(N_k+D_k),\qquad
+ N_{k+1}\le C\big(D_{k+1}+L(N_k+D_k)\big).
+\]
+The exponents of smoothness in \eqref{eq:c9-kernel-k} are fixed.
+Hence $u_k=N_k/L^k$ satisfies $u_{k+1}\le B(u_k+k+2)$ with $B$
+independent of $k,A$. Take $C_0\ge\max\{\pi,2\}$ and
+$C_1\ge\max\{2,2B\}$. Since $k+2\le2^{k+1}$,
+$u_k\le C_0 C_1^k$ implies $u_{k+1}\le C_0 C_1^{k+1}$.
+This proves the required estimate and gives an operator as in
+Definition~\ref{def:c5-czo} by the off-support approximation above.
+
+\emph{The pointwise formula needed for the next step.}
+Fix $f\in C_c^\infty$ and a smooth compact cutoff equal to one
+near its support. Split the input in the integral as
+\[
+ f(y)=f(x)\chi(y)+r_x(y),\qquad r_x(x)=0 .
+\]
+The first term has a limit for almost every $x$ by \eqref{eq:c9-jump}.
+For fixed $x$, the second has $|r_x(y)|\le C_x|y-x|$ near $x$ by
+smoothness. This cancels the singularity in the size estimate.
+Thus $T_{k+1,\varepsilon}f$ has a limit a.e., and the maximal bound
+of Theorem~\ref{th:c5-maximal} at order $k+1$ permits dominated
+convergence in $L^2$. Equation~\eqref{eq:c9-anti} identifies the limit.
+
+To remove smoothness, write $S=T_{k+1}$ and let $S_\natural$ be
+its maximal truncation. For $f\in L^2$ and smooth compact $h$,
+\[
+ \begin{aligned}
+ D(f)&=\limsup_{\varepsilon\downarrow0}|S_\varepsilon f-Sf|\\
+ &\le S_\natural(f-h)+D(h)+|S(f-h)|\quad\text{a.e.},\\
+ \|D(f)\|_2&\le
+ \big(\|S_\natural\|_{2\to2}+\|S\|_{2\to2}\big)\|f-h\|_2 .
+ \end{aligned}
+\]
+Here $D(h)=0$ a.e. Take a sequence $h\to f$ in $L^2$. The left
+side is independent of the approximants, hence zero. This completes
+the induction.
+
+\end{proof}
+
+\begin{corollary}[Small slopes]\label{cor:c9-graph}
+There is an absolute $\varepsilon_0>0$ such that if
+$\|A'\|_\infty<\varepsilon_0$, the operator defined by
+\eqref{eq:c9-anti} with kernel
+\[
+ K_A(x,y)=\frac{1}{x-y+i(A(x)-A(y))}
+\]
+is a Calderón--Zygmund operator on the line.
+\end{corollary}
+\begin{proof}
+The denominator has modulus at least $|x-y|$, and changing $y$ to
+$z$ changes it by at most $(1+L)|y-z|$. Thus the standard estimates
+hold with exponent one. For $L<1$, expanding $(1+iq)^{-1}$ gives
+\[
+ K_A(x,y)=\sum_{k=0}^\infty(-i)^k K_k(x,y).
+\]
+The partial sums are bounded by $(1-L)^{-1}|x-y|^{-1}$. This
+majorant multiplied by the absolute value of the subtracted bracket
+in \eqref{eq:c9-anti} is integrable. Consequently the series
+represents the desired form on Schwartz inputs. By
+Corollary~\ref{cor:c9-commutators} it also converges in operator
+norm if $C_1 L<1$. Taking $\varepsilon_0=\min(1,C_1^{-1})$
+proves the result.
+\end{proof}
+
+This resolves the issue of summing the separated kernel expansion in
+Section~\ref{sec:generalized-cz-operators}. The factor $1+iA'(y)$
+from parametrizing the curve acts by bounded multiplication. We return
+to arbitrary slopes in Section~\ref{sec:t1-theorem-notes}.
+
+% Textbook, p. 205
+\section{Proof of the \texorpdfstring{$T1$}{T1} theorem}\label{sec:t1-proof}
+
+We prove sufficiency. Suppose first that
+\begin{equation}\label{eq:c9-cancel}
+ T1=T^*1=0
+\end{equation}
+on $\TNtest$ and that $T$ has the WBP. We shall smooth the two
+arguments of the form at comparable scales. When one of the arguments
+is a difference of smoothings, its integral is zero. This gives extra
+decay for separated supports. To compare \emph{different} scales we
+will need the two cancellations in \eqref{eq:c9-cancel}.
+\HAIdea{Separate the three estimates}
+For a family of pieces $B_j$ we will use three different kinds
+of smallness. In each row, keep one variable fixed and vary the
+other.
+\[
+ \begin{array}{l|l|l}
+ \text{comparison}&\text{small quantity}&\text{source}\\ \hline
+ |x-y|\lesssim 2^j&\text{volume of a bump }2^{jn}&\text{WBP}\\
+ |x-y|\gg 2^j&(2^j/|x-y|)^\delta&\text{one zero mean}\\
+ j\ll k&2^{-\delta(k-j)/2}&\text{cancellation of the pieces}
+ \end{array}
+\]
+The first row records a volume factor, which is small at fine
+scales and offsets one of two normalizations. The second permits
+integration in space. Only the third permits summation in scale.
+
+
+\subsection{A finite identity and its limit}
+
+Fix a real radial $\phi\in C_c^\infty(B(0,1))$ with $\int\phi=1$.
+For $j\in\mathbb Z$ set
+\[
+ S_j f=\phi_{2^j}*f,\qquad
+ \Delta_j=S_j-S_{j+1},\qquad
+ \psi=\phi-\phi_2 .
+\]
+Thus $\Delta_j f=\psi_{2^j}*f$, $\int\psi=0$, and $\psi$ is
+supported in $B(0,2)$. Here a larger index means a coarser smoothing.
+We take the difference towards the coarser index so that
+$S_j-\Delta_j=S_{j+1}$. The kernels are real and even, hence the
+smoothing operators are self-adjoint. For now a symbol such as
+$S_jT\Delta_j$ denotes a form,
+\[
+ \langle S_jT\Delta_j f,g\rangle
+        =\langle T(\Delta_j f),S_j g\rangle .
+\]
+On test functions this uses only the original domain of $T$.
+
+\HARemark{Do three scales on paper}
+Write $A_j=S_jTS_j$ as a form. No operators have been commuted
+in the following expansion:
+\[
+ \begin{aligned}
+ A_j-A_{j+1}
+ &=S_jTS_j-(S_j-\Delta_j)T(S_j-\Delta_j)\\
+ &=S_jT\Delta_j+\Delta_jTS_j-\Delta_jT\Delta_j.
+ \end{aligned}
+\]
+Now add the three rows for $j=-1,0,1$:
+\[
+ \begin{array}{r|rrrr}
+     &A_{-1}&A_0&A_1&A_2\\\hline
+ -1 & 1 &-1 &0&0\\
+  0 & 0 &1 &-1&0\\
+  1 & 0 &0 &1&-1\\\hline
+ \text{sum}&1 &0&0&-1
+ \end{array}
+ \qquad\Longrightarrow\qquad R_1=A_{-1}-A_2 .
+\]
+Although there are only three differences, the last scale is $2^2$.
+For the general sum the final smoothing radius is $2^{N+1}$.
+
+\TNlead{A check using the identity operator.}
+Take $Tf=f$. Its associated kernel vanishes off the diagonal, yet
+$\langle Tf,g\rangle$ can be nonzero. The symbol of $S_j$ is
+$s_j=\widehat\phi(2^j\xi)$, so the expression that will occur at
+scale $j$ has symbol
+\[
+ 2s_j(s_j-s_{j+1})-(s_j-s_{j+1})^2=s_j^2-s_{j+1}^2.
+\]
+Summing leaves $s_{-N}^2-s_{N+1}^2$, which tends to one at every
+nonzero frequency by continuity at zero and Riemann--Lebesgue.
+At zero every difference vanishes. This is consistent with the
+constant test, since $1$ itself represents zero modulo constants.
+For a general $T$ there need be no symbol and $T$ need not commute
+with $S_j$. We keep the two mixed products in their original order.
+\begin{lemma}[Recovery of the form]\label{lem:c9-recovery}
+Let
+\[
+ R_N=\sum_{j=-N}^{N}
+     \big(S_jT\Delta_j+\Delta_jTS_j-\Delta_j T\Delta_j\big).
+\]
+For $f,g\in C_c^\infty$,
+$\lim_{N\to\infty}\langle R_Nf,g\rangle=\langle Tf,g\rangle$.
+\end{lemma}
+\begin{proof}
+Expanding $(S_j-\Delta_j)T(S_j-\Delta_j)$ shows that one summand
+is $S_jTS_j-S_{j+1}TS_{j+1}$. Thus
+\begin{equation}\label{eq:c9-telescope}
+ R_N=S_{-N}TS_{-N}-S_{N+1}TS_{N+1}.
+\end{equation}
+For the fine scale, $S_{-N}f\to f$ in $\TNS$. Indeed the supports
+lie in a fixed compact set, and after any differentiation the
+difference is bounded in supremum norm by
+\[
+ 2^{-N}\|\nabla\partial^\alpha f\|_\infty\int |u\phi(u)|\,du
+\]
+using the unit mass. The same holds for $g$. Continuity of the form
+gives the desired limit for the first term.
+
+On the coarse side the supports expand, so we use the WBP after
+rescaling them. For $R=2^{N+1}$ put
+\[
+ F_R(u)=R^n S_{N+1}f(Ru)=\int\phi(u-v/R)f(v)\,dv ,
+\]
+and define $G_R$ from $g$ in the same way. For $R\ge1$ the supports
+lie in a common compact set and
+$\|\partial^\alpha F_R\|_\infty\le\|\partial^\alpha\phi\|_\infty
+\|f\|_1$, with the analogous bound for $G_R$. These functions form
+a bounded family of tests. Since
+$S_{N+1}f=R^{-n}F_R(\cdot/R)$ and likewise for $g$, the WBP yields
+\[
+ |\langle T S_{N+1}f,S_{N+1}g\rangle|
+     \le R^{-2n}C_{f,g} R^n\longrightarrow 0 .
+\]
+Here $C_{f,g}$ may depend on the two tests. It disappears in the
+limit and will play no part in the operator norm estimate.
+\end{proof}
+
+We have obtained convergence of scalar pairings on compact tests.
+A bound $|\langle R_N f,g\rangle|\le C\|f\|_2\|g\|_2$ independent
+of $N,f,g$ will therefore suffice. A separate estimate of that
+size for each term of the sum would leave a factor $2N+1$.
+To remove it, we prepare to use Lemma~\ref{lem:c9-cotlar}.
+
+\subsection{Kernel estimates at one scale}
+
+All three families in $R_N$ can be treated at once. Choose
+\[
+ (u,v)\in\{(\phi,\psi),(\psi,\phi),(\psi,\psi)\}.
+\]
+Write $u_j^x(w)=2^{-jn}u(2^{-j}(w-x))$ and similarly $v_j^y$.
+Put $U_j f=u_{2^j}*f$, $V_j f=v_{2^j}*f$ and $B_j=U_jTV_j$.
+For $f,g\in C_c^\infty$ we claim
+\begin{equation}\label{eq:c9-block}
+ \langle B_j f,g\rangle
+  =\iint K_j(x,y) f(y)\overline{g(x)}\,dy\,dx,\qquad
+ K_j(x,y)=\langle Tv_j^y,u_j^x\rangle .
+\end{equation}
+To derive this kernel formula, partition the support regions of
+$f,g$ by small cells $E_i,F_l$ with sample points $y_i,x_l$. The
+input and output smoothings are approximated by
+\[
+ V_j f\simeq\sum_i v_j^{y_i} f(y_i)|E_i|,\qquad
+ U_j g\simeq\sum_l u_j^{x_l} g(x_l)|F_l| .
+\]
+Here $\simeq$ denotes approximation by Riemann sums. At fixed $j$
+all the functions have support in one compact set. The error for
+a derivative of order $\beta$ in the first sum is at most
+\[
+ \sum_i |E_i|\sup_{y\in E_i}
+  \|\partial^\beta v_j^y f(y)
+       -\partial^\beta v_j^{y_i} f(y_i)\|_\infty .
+\]
+It tends to zero by uniform continuity, and the same argument works
+for the second sum. The form is continuous in this test topology.
+Before taking limits its value on the sums is exactly
+\[
+ \sum_{i,l}\langle T v_j^{y_i},u_j^{x_l}\rangle
+        f(y_i)\overline{g(x_l)}|E_i||F_l|.
+\]
+This converges to \eqref{eq:c9-block} even where the bumps overlap.
+In particular no claim about the original kernel on the diagonal
+was used. Difference quotients of translated bumps converge in the
+same topology. For instance
+\[
+ \partial_{x_d}K_j(x,y)
+ =-2^{-j}\langle T v_j^y,(\partial_d u)_j^x\rangle .
+\]
+Each derivative therefore supplies one inverse length.
+
+
+Let $\mathcal B_0$ consist of $\phi,\psi$, their first derivatives
+and all translates of these functions through vectors of length at
+most $12$. This is a fixed bounded family. We use
+\[
+ A_0=D+W_{\mathcal B_0},\qquad
+ p(h)=(1+|h|)^{-n-\delta},\qquad p_j(h)=2^{-jn}p(2^{-j}h).
+\]
+Throughout this part, constants multiplying $A_0$ may depend on
+$n,\delta$ and the choice of the fixed bump $\phi$.
+
+\HARemark{Test the two length regimes numerically}
+Set $n=1$, $\delta=1$ and $j=-2$. The comparison function becomes
+$p_{-2}(h)=4(1+4|h|)^{-2}$. At the center and at distances of
+one and three scale lengths its values are
+\[
+ p_{-2}(0)=4,\qquad p_{-2}(1/4)=1,\qquad p_{-2}(3/4)=1/4 .
+\]
+For arbitrary $j$ in this example, elementary integration gives
+\[
+ \int_{\mathbb R}p_j(h)\,dh
+ =2\int_0^\infty\frac{du}{(1+u)^2}=2,\quad
+ \int_{|h|>L\,2^j} p_j(h)\,dh=\frac{2}{1+L}
+ \quad(L>0).
+\]
+Thus the tail outside $L$ scale lengths is a fraction $1/(1+L)$
+at every scale. Compare two dilations of the same majorant.
+\input{figures/learn09-peaks}
+
+\begin{lemma}\label{lem:c9-block}
+Under \eqref{eq:c9-cancel} the kernel in \eqref{eq:c9-block} satisfies
+\begin{align*}
+ |K_j(x,y)| &\le C A_0 p_j(x-y),\\
+ |K_j(x,y)-K_j(w,y)|
+ &\le C A_0\min(1,2^{-j}|x-w|)
+                  [p_j(x-y)+p_j(w-y)] .
+\end{align*}
+The corresponding difference estimate holds in the second variable.
+Moreover, for every fixed value of the other variable,
+\[
+ \int K_j(x,y)\,dy=0,\qquad \int K_j(x,y)\,dx=0 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Overlapping bumps.}
+Put $r=2^j$. For $|x-y|\le 12r$, use $y$ as common centre.
+The rescaled output bump is $u(\cdot-(x-y)/r)$, which belongs to
+$\mathcal B_0$. Each bump carries a factor $r^{-n}$ and WBP returns
+$r^n$. It follows that
+\[
+ |K_j(x,y)|\le W_{\mathcal B_0}r^{-n}\le C A_0 p_j(x-y).
+\]
+This is the only region where the size proof uses the WBP.
+For example, when $n=2$ and $r=1/4$, the two normalizations contribute
+$16^2$, the WBP contributes $(1/4)^2$, and $16$ remains. The
+pointwise estimate grows with resolution. The integral of this
+bound over $|x-y|\le12r$ stays controlled since
+\[
+ \int_{|x-y|\le12r}r^{-n}\,dy=12^n|B(0,1)|.
+\]
+
+
+\emph{Separated bumps.}
+Write $d=|x-y|>12r$. The supports are contained in $B(x,2r)$ and
+$B(y,2r)$, respectively. By \eqref{eq:c9-off},
+\[
+ K_j(x,y)=\iint u_j^x(s)K(s,t)v_j^y(t)\,dt\,ds .
+\]
+If $\int v=0$, subtract $K(s,y)$. Since
+$|t-y|\le 2r$ and $|s-y|\ge d-2r$, the second-variable estimate in
+\eqref{eq:c5-standard} bounds the difference by $CDr^\delta d^{-n-\delta}$.
+If $\int v=1$, then $\int u=0$. Subtract $K(x,t)$ instead and use
+$|s-x|\le 2r$, $|x-t|\ge d-2r$. In each case the $L^1$ norms of the
+bumps are independent of $j$, so
+\[
+ |K_j(x,y)|\le C D r^\delta d^{-n-\delta}
+        \le C D p_j(x-y).
+\]
+
+In particular the tail estimate has the same scale as the bound
+for overlap. To see this without suppressing a power of $r$, write
+\[
+ p_j(x-y)=r^{-n}(1+d/r)^{-n-\delta}
+          =\frac{r^\delta}{(r+d)^{n+\delta}}.
+\]
+For $d>12r$ the ratio $(r+d)/d$ is less than $13/12$. The gain
+over the original kernel size is $(r/d)^\delta$. Its integral at
+infinity is finite at every fixed scale and is uniform in that scale,
+since $r^\delta\int_{12r}^\infty s^{-1-\delta}\,ds=12^{-\delta}/\delta$.
+\emph{Differences.}
+Differentiation with respect to $x_i$ replaces $u_j^x$ by
+$-r^{-1}(\partial_i u)_j^x$. Derivatives are again supported in
+the same ball and have integral zero, so both size arguments apply
+after factoring out $r^{-1}$. The same holds for $y_i$, giving
+\[
+ |\nabla_x K_j(x,y)|+|\nabla_y K_j(x,y)|
+       \le C A_0 r^{-1}p_j(x-y).
+\]
+For $|x-w|\le r$, each $z$ on the segment from $x$ to $w$ satisfies
+$1+|x-y|/r\le2(1+|z-y|/r)$. Thus $p_j(z-y)\le C p_j(x-y)$
+along the segment, giving the asserted gain by integration of the
+derivative. For $|x-w|>r$ apply the size bound at the two endpoints.
+This argument in $y$ proves the second difference bound as well.
+
+\emph{Integrating in the input variable.}
+The size estimate is integrable since $\delta>0$. For fixed $x,j$,
+integrate first over $|y|\le R$. As in \eqref{eq:c9-block},
+\[
+ \int_{|y|\le R}K_j(x,y)\,dy=\langle Th_R,u_j^x\rangle,
+ \qquad h_R=v_r*\TNind_{B(0,R)} .
+\]
+The function $h_R$ is smooth, is bounded by $\|v\|_1$, equals
+$\int v$ on $B(0,R-2r)$ and vanishes outside $B(0,R+2r)$.
+There are two possibilities.
+
+If $\int v=0$, the support of $h_R$ is confined to an annulus of
+volume at most $C rR^{n-1}$ for $R>4r$. For $R>4|x|+16r$
+this annulus is separated from the support of $u_j^x$ by at least
+$R/2$. The size estimate for $K$ in \eqref{eq:c9-off} bounds the
+pairing by $C D R^{-n}rR^{n-1}$, which tends to zero. This
+cancellation comes from the input bump alone.
+
+If $\int v=1$, the functions $h_R$ are admissible cutoffs in
+\eqref{eq:c9-cutoff}, and $u_j^x$ has mean zero. Hence
+$\langle Th_R,u_j^x\rangle\to\langle T1,u_j^x\rangle=0$.
+More explicitly, the difference is bounded by $CD(r/R)^\delta$
+for large $R$ by \eqref{eq:c9-tail}. Now let $R\to\infty$
+in the absolutely convergent kernel integral.
+
+\emph{Integrating in the output variable.}
+The kernel of the adjoint form $V_j T^* U_j$ is
+$\overline{K_j(y,x)}$. The preceding argument applies to $T^*$ with
+$u,v$ interchanged. It uses the annulus bound when $\int u=0$ and
+$T^*1=0$ when $\int u=1$. Conjugating the result gives the other
+identity.
+\end{proof}
+
+For $S_jT\Delta_j$, the row integral vanishes by the annulus
+argument, and the column integral uses $T^*1=0$. For $\Delta_jTS_j$
+the roles are reversed. For $\Delta_j T\Delta_j$ both integrals
+vanish by the annulus argument. This accounts for the two tests
+in the theorem and shows exactly where they enter the proof.
+
+\TNlead{What if one of the subtractions were unavailable?}
+Let $K_j$ denote the smoothed kernel as before but take $T$ to
+be multiplication by $m=\TNind_{(0,\infty)}$ on the line. For
+$B_j=\Delta_j T S_j$ one obtains, with $r=2^j$,
+\[
+ K_j(x,y)=\int_0^\infty\psi_r(x-z)\phi_r(z-y)\,dz,\qquad
+ \int K_j(x,y)\,dy=\int_{-\infty}^{x/r}\psi(u)\,du .
+\]
+Here Fubini is legitimate since the two bumps have compact support.
+The cumulative integral cannot vanish identically, because its
+derivative is $\psi\ne0$. But $\int K_j(x,y)\,dx=0$ for each $y$
+by $\int\psi=0$. Even for this bounded operator the two cancellations
+play different roles. It is the BMO class of $T1=m$ that the later
+correction must remove.
+\subsection{Interaction of two scales}
+
+We first recall why a kernel $P(x,y)$ with
+$\sup_x\int |P(x,y)|\,dy\le a$ and $\sup_y\int |P(x,y)|\,dx\le b$
+defines a bounded operator on $L^2$. By Cauchy--Schwarz with measure
+$|P(x,y)|\,dy$ and then Tonelli,
+\begin{equation}\label{eq:c9-schur}
+ \int\left|\int P(x,y)f(y)\,dy\right|^2dx
+    \le a\iint |P(x,y)||f(y)|^2\,dy\,dx\le ab\|f\|_2^2 .
+\end{equation}
+This is Schur's test. Since $\|p_j\|_1=\|p\|_1<\infty$,
+Lemma~\ref{lem:c9-block} gives a genuine $L^2$ operator $B_j$ for
+each $j$. In particular it is now legitimate to multiply these
+operators and take Hilbert space adjoints.
+
+\HARemark{The two integrals in Schur's test play different roles}
+Take counting measure and the matrix $P$ with two rows displayed
+below. Row sums are bounded by $a=3$ and column sums by $b=2$:
+\[
+ P=\begin{pmatrix}1&-2&0\\0&0&2\end{pmatrix},\qquad
+ \begin{aligned}
+ |z_1-2z_2|^2 &\le 3(|z_1|^2+2|z_2|^2),\\
+ |2z_3|^2 &\le 3(2|z_3|^2).
+ \end{aligned}
+\]
+Add the rows and bound every input coefficient by $3\cdot2$.
+The same two operations in \eqref{eq:c9-schur} are Cauchy--Schwarz
+at fixed $x$ and integration in $x$. With only the first operation,
+a single input coordinate could be charged by many rows.
+
+\begin{lemma}[Decay between scales]\label{lem:c9-products}
+For each of the three families $B_j$ above, the kernels $P_{j,k}$
+of $B_j B_k^*$ and of $B_j^*B_k$ satisfy, with $\alpha=\delta/2$,
+\[
+ \sup_x\int |P_{j,k}(x,y)|\,dy
+ +\sup_y\int |P_{j,k}(x,y)|\,dx
+     \le C A_0^2\,2^{-\alpha |j-k|}.
+\]
+\end{lemma}
+\begin{proof}
+Consider $B_j B_k^*$ with $j\le k$. Its kernel is
+\[
+ P_{j,k}(x,y)=\int K_j(x,z)\overline{K_k(y,z)}\,dz .
+\]
+Indeed this integral is absolutely convergent by the size bounds,
+and for bounded compact inputs the convolution of the two integrable
+majorants justifies the iterated integration. By cancellation in $z$
+we can replace $K_k(y,z)$ under the conjugate by
+$K_k(y,z)-K_k(y,x)$. The narrow kernel $K_j(x,z)$ puts most of the
+mass close to $x$. On that region the wide kernel has moved through
+only a fraction of its scale. Lemma~\ref{lem:c9-block} gives
+\begin{align}
+ |P_{j,k}(x,y)|
+ &\le C A_0^2\int q_{j,k}(x-z)
+                  [p_k(z-y)+p_k(x-y)]\,dz,\label{eq:c9-interaction}\\
+ q_{j,k}(h)&=p_j(h)\min(1,2^{-k}|h|).\notag
+\end{align}
+We need a gain in $\|q_{j,k}\|_1$. Using
+$\min(1,s)\le s^\alpha$ for $s\ge0$ and $0<\alpha<\delta$, substitute
+$h=2^ju$ to obtain
+\begin{equation}\label{eq:c9-moment}
+ \|q_{j,k}\|_1\le
+ 2^{-\alpha(k-j)}\int_{\TNR^n}|u|^\alpha(1+|u|)^{-n-\delta}\,du
+ \le C_{n,\delta}2^{-\alpha(k-j)}
+\end{equation}
+for $\alpha=\delta/2$. At infinity the radial exponent is
+$\alpha-\delta-1<-1$.
+
+For fixed $x$ integrate \eqref{eq:c9-interaction} first in $y$.
+The two terms cost $2\|p\|_1\|q_{j,k}\|_1$. For fixed $y$, in the
+term containing $p_k(z-y)$ integrate first in $x$ and then in $z$.
+In the term containing $p_k(x-y)$ integrate first in $z$ and then
+in $x$. Both terms give $\|p\|_1\|q_{j,k}\|_1$ by translation
+invariance. This proves both bounds.
+
+Equivalently, since the functions $p_k$ and $q_{j,k}$ are even,
+put $w=x-y$ and $h=x-z$ to write the entire majorant as
+\[
+ C A_0^2\big[(q_{j,k}*p_k)(w)+\|q_{j,k}\|_1p_k(w)\big].
+\]
+Write $H(x-y)$ for this majorant. Translation in either variable
+gives
+\[
+ \int H(x-y)\,dy=\|H\|_1=\int H(x-y)\,dx.
+\]
+Only the majorant needs to depend on $x-y$. For $j>k$ use
+$(B_j B_k^*)^*=B_k B_j^*$, which interchanges rows and columns.
+
+Finally, replacing each $B_j$ by $B_j^*$ replaces $K_j(x,y)$ by
+$\overline{K_j(y,x)}$. This uses the other cancellation in
+Lemma~\ref{lem:c9-block} and the difference in the other variable.
+The numerical bounds are unchanged.
+
+\end{proof}
+
+\TNlead{Write out the adjoint product.}
+For clarity, when $j\le k$ the other kernel is
+\[
+ \begin{aligned}
+ \int \overline{K_j(z,x)}K_k(z,y)\,dz
+    &=\int\overline{K_j(z,x)}[K_k(z,y)-K_k(x,y)]\,dz .
+ \end{aligned}
+\]
+Here the subtracted term multiplies the \emph{column} integral of
+$K_j$. The bound on the bracket is
+$CA_0\min(1,2^{-k}|z-x|)[p_k(z-y)+p_k(x-y)]$. Thus the identical
+$q_{j,k}$ appears, with no complex conjugation left after taking
+absolute values.
+\TNlead{Why give up part of the exponent?}
+For $j<k$ set $m=k-j$ and divide the radial integral defining
+$\|q_{j,k}\|_1$ at $2^j$ and $2^k$. In units of $2^j$ the middle
+region contributes an amount comparable to
+$2^{-m}\int_1^{2^m}\rho^{-\delta}\,d\rho$. When $\delta=1$ each
+doubling of the radius has the same cost. Figure~\ref{fig:c9-scales}
+shows where this occurs.
+
+\input{figures/ch09-scales}
+
+For $\delta<1$ this middle contribution is at most
+$C_\delta 2^{-\delta m}$. At $\delta=1$ it is comparable to
+$m2^{-m}$. The smaller exponent in \eqref{eq:c9-moment} covers
+both cases and still has summable square roots.
+
+For the full integral put $u=2^{-j}h$ and use polar coordinates.
+Writing $r=|u|$, one has up to dimensional factors
+\[
+ \begin{aligned}
+ \|q_{j,k}\|_1
+ &\asymp
+  2^{-m}\int_0^1 r^n\,dr
+   +2^{-m}\int_1^{2^m}r^{-\delta}\,dr
+   +\int_{2^m}^\infty r^{-1-\delta}\,dr\\
+ &=\frac{2^{-m}}{n+1}
+   +2^{-m}
+    \begin{cases}
+    (2^{m(1-\delta)}-1)/(1-\delta),&0<\delta<1,\\
+    m\log 2,&\delta=1
+    \end{cases}
+   +\frac{2^{-\delta m}}{\delta}.
+ \end{aligned}
+\]
+In particular the middle term divided by $2^{-m}$ is unbounded
+when $\delta=1$. No fixed constant can repair the loss if one
+estimates this positive majorant with the full exponent.
+\HARemark{From the logarithmic loss to a convergent series}
+At $\delta=1$, the loss $m2^{-m}$ is still dominated by
+$C2^{-m/2}$. Indeed for $q=2^{-1/2}$,
+\[
+ m2^{-m/2}\le\sum_{l\ge1}l q^l=\frac{q}{(1-q)^2}.
+\]
+For general $\delta$ the reduced exponent $\alpha=\delta/2$
+in the product estimate will be halved once more by Cotlar.
+For fixed $j$ the sum needed is exactly
+\[
+ \sum_{k\in\mathbb Z}(2^{-\alpha|j-k|})^{1/2}
+ =1+\frac{2}{2^{\delta/4}-1}.
+\]
+It is independent of $j$. The constant deteriorates as
+$\delta\downarrow0$, as one would expect from the loss of spatial
+regularity.
+
+\TNlead{Summing and extending.}
+By \eqref{eq:c9-schur} and Lemma~\ref{lem:c9-products},
+\[
+ \TNnorm{B_j B_k^*}+\TNnorm{B_j^* B_k}
+     \le C A_0^2\,2^{-\alpha|j-k|}.
+\]
+Apply Lemma~\ref{lem:c9-cotlar} separately to each family.
+The square root costs $C A_0\,2^{-\alpha|j-k|/2}$, so the three
+sums together satisfy $\TNnorm{R_N}\le C_{n,\delta} A_0$, uniformly
+in $N$. For $f,g\in C_c^\infty$, Lemma~\ref{lem:c9-recovery} gives
+\[
+ |\langle Tf,g\rangle|\le C_{n,\delta} A_0\|f\|_2\|g\|_2 .
+\]
+For fixed $f$ extend the functional in $g$ by density. Hilbert
+space representation gives a unique $u_f\in L^2$ with
+\[
+ \langle Tf,g\rangle=\langle u_f,g\rangle,\qquad
+ \|u_f\|_2=\sup_{\|g\|_2\le1}|\langle u_f,g\rangle|
+           \le C A_0\|f\|_2.
+\]
+Uniqueness implies $u_{\lambda f+h}=\lambda u_f+u_h$. The bound
+on differences extends the assignment to all $L^2$ inputs.
+
+For $f,g\in\TNS$, multiply each by $\eta(\cdot/m)$, a smooth cutoff
+equal to one on the ball of radius $m$ and zero outside twice that
+ball. The resulting $f_m,g_m$ tend to $f,g$ in $\TNS$ and in $L^2$.
+To check the first convergence, for fixed $a\ge0,\beta$, expand
+$\partial^\beta[(1-\eta(\cdot/m))f]$ by the product rule. A term
+with $l$ derivatives on the cutoff is bounded after weighting by
+\[
+ C_\beta m^{-l}
+ \sup_{|x|\ge m}(1+|x|)^a|\partial^{\beta'}f(x)|
+ \le \frac{C_{\beta,f,a}}{1+m}\qquad(m\ge1)
+\]
+for some $|\beta'|\le|\beta|$. The two continuous forms agree
+on $f_m,g_m$ and hence on $f,g$. This finishes the cancellation case.
+
+
+\subsection{Prescribing the two constant terms}
+
+It remains to arrange \eqref{eq:c9-cancel}. Multiplication by a
+function $b$ sends $1$ to $b$, but may be unbounded on $L^2$ for
+$b\in\TNbmo$. Its adjoint also contributes an unwanted constant
+test. The next construction places a mean-zero factor on the
+output side and uses an average on the input side.
+
+\TNlead{A finite model for the correction.}
+On the line, for each dyadic interval $I$ let $I_l,I_r$ be its
+two children and set $h_I=|I|^{-1/2}(\TNind_{I_l}-\TNind_{I_r})$.
+These functions are orthonormal. For distinct intervals the supports
+are disjoint or the larger function is constant on the support of
+the smaller one, whose integral vanishes. For a finite family
+$\mathcal F$ consider
+\[
+ \Pi f=\sum_{I\in\mathcal F}b_I^{\,h} f_I h_I,\qquad
+ b_I^{\,h}=\langle b,h_I\rangle,\quad f_I=|I|^{-1}\int_I f.
+\]
+\HARemark{Calculate the two coefficients on four quarters}
+Use $I=[0,1)$ and $J=[0,1/2)$ only. On the four quarter intervals
+let $b$ take values $(3,1,0,0)$ and $f$ take values $(2,0,1,1)$.
+Then
+\[
+ \begin{aligned}
+ f_I&=(2+0+1+1)/4=1,& f_J&=(2+0)/2=1,\\
+ b_I^{\,h}&=(3+1-0-0)/4=1,&
+ b_J^{\,h}&=\sqrt2(3-1)/4=1/\sqrt2 .
+ \end{aligned}
+\]
+Hence $\Pi f=h_I+h_J/\sqrt2$, with successive values
+$(2,0,-1,-1)$. As a check,
+\[
+ \int\Pi f=\tfrac14(2+0-1-1)=0,\qquad
+ \|\Pi f\|_2^2=\tfrac14(4+0+1+1)=1+\tfrac12 .
+\]
+\input{figures/learn09-haar}
+Notice that $b_I=1$ is the average of $b$ whereas $b_I^{\,h}=1$
+happens to be the same number here. Add $5$ to $b$: the former
+becomes $6$ and the latter stays $1$.
+
+The finite formula makes sense on $1$, giving
+$\Pi1=\sum_I b_I^{\,h}h_I$, while
+$\int\Pi f=0$ gives $\Pi^*1=0$. The use of two different kinds
+of coefficient is essential. For a dyadic interval $J$,
+\[
+ \sum_{\substack{I\in\mathcal F\\ I\subset J}}|b_I^{\,h}|^2
+ \le\int_J|b-b_J|^2\le C\|b\|_*^2|J|.
+\]
+The first inequality is Bessel's inequality for $(b-b_J)\TNind_J$
+and the second is Corollary~\ref{cor:c6-moments}. For $s>0$ choose
+the maximal members $J$ of $\mathcal F$ satisfying $|f_J|>s$.
+They are disjoint, and every interval in the sum with $|f_I|>s$
+lies in one of them. Each satisfies $J\subset\{M_d f>s\}$. Hence
+\[
+ \begin{aligned}
+ \|\Pi f\|_2^2
+ &=\int_0^\infty 2s
+       \sum_{\substack{I\in\mathcal F\\ |f_I|>s}}
+                         |b_I^{\,h}|^2\,ds\\
+ &\le C\|b\|_*^2\int_0^\infty 2s\,|\{M_d f>s\}|\,ds
+ \le C'\|b\|_*^2\|f\|_2^2 .
+ \end{aligned}
+\]
+The bound has no dependence on $\mathcal F$. This example explains
+how a local square estimate can replace pointwise boundedness of
+$b$. The jumps of the $h_I$ would be a problem for kernel regularity.
+For the actual construction we use smooth differences at a continuum
+of scales.
+\begin{lemma}[Paraproduct]\label{lem:c9-paraproduct}
+For every $b\in\TNbmo$ there is a Calderón--Zygmund operator $L_b$
+such that
+\[
+ L_b1=b,\qquad L_b^*1=0 .
+\]
+Its $L^2$ norm and its standard kernel constant with exponent one
+are bounded by $C_n\|b\|_*$.
+\end{lemma}
+
+Assuming the lemma, choose $b_1,b_2\in\TNbmo$ representing $T1,T^*1$.
+Put
+\[
+ T^\circ=T-L_{b_1}-L_{b_2}^* .
+\]
+To check both tests, evaluate each term on one in the indicated
+order. The entries are BMO classes.
+\[
+ \begin{array}{c|cccc}
+          &T&L_{b_1}& L_{b_2}^*&T^\circ\\ \hline
+ U1       &b_1&b_1&0&b_1-b_1-0=0\\
+ U^*1     &b_2&0&b_2&b_2-0-b_2=0
+ \end{array}
+\]
+Each correction satisfies WBP by $L^2$ boundedness. Its kernel
+bound with exponent one implies the required bound for exponent
+$\delta$ by taking $s=|x-w|/|x-y|\le1/2$ in $s\le s^\delta$.
+Thus $T^\circ$ satisfies the cancellation case just proved.
+Adding back the two bounded operators gives
+
+\begin{equation}\label{eq:c9-final}
+ \TNnorm{T}\le C_{n,\delta}
+   \big(D+W_{\mathcal B_0}+\|b_1\|_*+\|b_2\|_*\big).
+\end{equation}
+The family $\mathcal B_0$ is fixed once $\phi$ is fixed in each
+dimension. The full WBP was used to take the coarse limit in
+Lemma~\ref{lem:c9-recovery}. Only the displayed constant for this
+particular family remains in \eqref{eq:c9-final}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:c9-paraproduct}]
+\emph{A finite range of scales.}
+Choose fresh real radial functions $\phi,\psi\in C_c^\infty(B(0,1))$
+with $\phi$ nonnegative, decreasing in the radius and of mass one,
+$\psi\ne0$ and $\int\psi=0$. For example take a smooth decreasing
+bump of mass one supported in $B(0,1/2)$ and subtract its double
+dilate to get $\psi$. Let $c=d_\psi^{-1}$ as in
+\eqref{eq:c9-normal}. For $0<a<A<\infty$ consider
+\begin{equation}\label{eq:c9-para}
+ L_{a,A} f=c\int_a^A \psi_t*
+          \big((\psi_t*b)(\phi_t*f)\big)\,\frac{dt}{t}.
+\end{equation}
+For $Q$ the cube about $z$ of side $2t$, cancellation gives
+\[
+ |(\psi_t*b)(z)|\le t^{-n}\|\psi\|_\infty
+             \int_Q|b(y)-b_Q|\,dy\le C\|b\|_* .
+\]
+This is uniform over both variables and shows that changing $b$
+by a constant leaves every operator unchanged. For a finite interval
+of scales, Young's inequality now bounds the integrand as an $L^2$
+operator by $C\|b\|_*$. We can first read \eqref{eq:c9-para} by
+pairing with $g\in L^2$. Evenness and reality of $\psi$ give
+\begin{equation}\label{eq:c9-form}
+ \langle L_{a,A}f,g\rangle
+  = c\int_a^A\int (\psi_t*b)(z)(\phi_t*f)(z)
+                 \overline{(\psi_t*g)(z)}\,dz\,\frac{dt}{t}.
+\end{equation}
+
+\emph{The kernel.}
+For smooth compact inputs the integral kernel at height $t$, without
+the factor $c$, is
+\[
+ P_t(x,y)=\int\psi_t(x-z)(\psi_t*b)(z)\phi_t(z-y)\,dz .
+\]
+Both distance constraints $|x-z|\le t$ and $|z-y|\le t$ must hold,
+so $P_t$ vanishes for $2t<|x-y|$. The volume in $z$ is at most
+$C_nt^n$. Each bump costs $Ct^{-n}$ and a derivative in $x$ or
+$y$ costs another $t^{-1}$. Thus
+\[
+ |P_t(x,y)|+t\big(|\nabla_x P_t(x,y)|+|\nabla_y P_t(x,y)|\big)
+ \le C\|b\|_*\,t^{-n}\TNind_{\{2t\ge |x-y|\}} .
+\]
+Integrating $cP_t\,dt/t$ over the finite range, or over all $t>0$
+for $x\ne y$, gives a size bound
+$C\|b\|_* |x-y|^{-n}$ and gradient bounds
+$C\|b\|_* |x-y|^{-n-1}$. Indeed the two radial integrals start at
+$|x-y|/2$ and the differentiated majorant is locally uniform off the
+diagonal. Integrating along segments of length at most $|x-y|/2$
+gives the two standard difference estimates. All constants are
+independent of $a,A$.
+
+For example, putting $d=|x-y|>0$, the mass estimate simply uses
+\[
+ \int_{d/2}^\infty t^{-n}\frac{dt}{t}
+      =\frac{2^n}{n}d^{-n}.
+\]
+If $|x-w|\le d/2$, every point on the segment from $x$ to $w$
+is at distance at least $d/2$ from $y$. Thus the derivative integral
+can start at the \emph{fixed} height $d/4$ on the whole segment.
+After the mean value estimate its cost, apart from $C\|b\|_*$, is
+\[
+ |x-w|\int_{d/4}^\infty t^{-n-1}\frac{dt}{t}
+     =\frac{4^{n+1}}{n+1}|x-w|d^{-n-1}.
+\]
+This justifies differentiation without moving an endpoint.
+
+\emph{Convergence of the forms.}
+We must avoid the factor $\log(A/a)$ which integration of the
+single-scale norm bound would introduce. Cauchy--Schwarz for
+$dz\,dt/t$ on the entire upper half-space bounds the integral of
+the absolute value in \eqref{eq:c9-form}, including $c$, by
+\begin{align*}
+ &c\left(\int_0^\infty\!\int |\psi_t*b|^2|\phi_t*f|^2
+                  \,dz\,\frac{dt}{t}\right)^{1/2}
+   \left(\int_0^\infty\!\int|\psi_t*g|^2
+                  \,dz\,\frac{dt}{t}\right)^{1/2}\\
+ &\hspace{30mm}\le C\|b\|_*\|f\|_2\|g\|_2
+\end{align*}
+by Corollary~\ref{cor:c9-embedding} and \eqref{eq:c9-square}.
+We obtain an absolutely convergent scalar integral for each pair of
+$L^2$ functions. It defines a bounded operator $L_b$ by Hilbert
+space duality, and $L_{a,A}\to L_b$ in the weak operator topology
+as $a\downarrow0$, $A\uparrow\infty$. For disjoint compact supports
+the absolute kernel bound just proved permits Fubini and dominated
+convergence. Hence the integrated kernel is indeed associated with
+$L_b$, with the off-support formula for $L^2$ inputs following by
+the same separated-support approximation as in the necessity proof.
+
+\emph{Testing the limit on constants.}
+Fix $g\in\TNtest$ supported in $B(0,r)$ and use the cutoffs
+$\eta_R$ of \eqref{eq:c9-cutoff}. For fixed $a,A$ and $R>r+2A$,
+$\phi_t*\eta_R=1$ wherever $\psi_t*g$ is supported and
+$\psi_t*\eta_R=0$ wherever $\phi_t*g$ is supported, for $a\le t\le A$.
+Thus \eqref{eq:c9-form} gives
+\begin{align}
+ \langle L_{a,A}1,g\rangle
+    &=c\int_a^A\langle b,\psi_t*\psi_t*g\rangle\,\frac{dt}{t},
+       \label{eq:c9-finite-test}\\
+ \langle L_{a,A}^*1,g\rangle&=0 .\notag
+\end{align}
+In the first line we moved the convolution through the integral on
+a bounded set, where $b$ is locally integrable. In the second we
+used $\langle L_{a,A}^*\eta_R,g\rangle=
+\overline{\langle L_{a,A} g,\eta_R\rangle}$.
+
+Weak operator convergence by itself says nothing about testing on
+$1$. For any $R>2r$, \eqref{eq:c9-tail} and the uniform kernel
+bounds instead give
+\[
+ |\langle L_{a,A}1,g\rangle-\langle L_{a,A}\eta_R,g\rangle|
+       \le C\|b\|_*\|g\|_1\,r/R .
+\]
+The same bound holds for $L_b$ and for both adjoints. First choose
+$R$ so large that these errors are small independently of $a,A$.
+With this $R$ fixed, $\eta_R\in L^2$, so we may now take the weak
+operator limit. This proves that both left sides in
+\eqref{eq:c9-finite-test} and the line following it converge to the
+corresponding tests for $L_b$. In particular $L_b^*1=0$.
+
+The order of limits can also be read from the single inequality
+\[
+ \begin{aligned}
+ |\langle (L_{a,A}-L_b)1,g\rangle|
+ &\le 2C\|b\|_*\|g\|_1\,r/R\\
+ &\quad+|\langle (L_{a,A}-L_b)\eta_R,g\rangle|.
+ \end{aligned}
+\]
+Keep $R$ fixed in the last term and take the upper limit as
+$a\downarrow0$, $A\uparrow\infty$. Only the first term survives.
+Now let $R$ tend to infinity. Using $R>r+2A$ throughout this passage
+would have made the test depend on the limiting operator index,
+which weak convergence does not allow.
+\emph{Reproducing a mean-zero test.}
+It remains to justify
+\begin{equation}\label{eq:c9-reproduce}
+ c\int_0^\infty\psi_t*\psi_t*g\,\frac{dt}{t}=g
+          \quad\text{in }H^1_{\mathrm{at}} .
+\end{equation}
+The topology matters since the result must be paired with $b$.
+Write $w=\psi*\psi$, so the integrand is $h_t=w_t*g$.
+It has mean zero, support in $B(0,r+2t)$ and for $0<t\le1$
+\[
+ |h_t(x)|=\left|\int w(u)[g(x-tu)-g(x)]\,du\right|
+       \le t\|\nabla g\|_\infty\int |u w(u)|\,du .
+\]
+For $t\ge1$ use the cancellation of $g$ instead,
+\[
+ |h_t(x)|=\left|\int [w_t(x-y)-w_t(x)]g(y)\,dy\right|
+       \le t^{-n-1}\|\nabla w\|_\infty\int |y g(y)|\,dy .
+\]
+A bounded mean-zero function supported on a cube $Q$ has atomic
+$H^1_{\mathrm{at}}$ norm at most $|Q|$ times its supremum norm, by dividing
+through by that quantity in Definition~\ref{def:c6-atom}. Enclose
+the support above in a cube of side $2r+4t$. The resulting estimate
+\[
+ \|h_t\|_{H^1_{\mathrm{at}}}\le C_g\min(t,t^{-1})
+\]
+is integrable in $dt/t$. On each compact subinterval of $(0,\infty)$
+the functions $h_t$ have a common compact support and vary continuously
+in supremum norm. The same atom estimate applied to their differences
+gives continuity in $H^1_{\mathrm{at}}$. Hence the finite integrals exist as
+limits of Riemann sums in $H^1_{\mathrm{at}}$ and are Cauchy there as the endpoints
+recede.
+
+In particular, for $a<1<A$ the total contribution of the two
+discarded tails in atomic norm is bounded by
+\[
+ C_g\left(\int_0^a t\,\frac{dt}{t}
+               +\int_A^\infty \frac1t\,\frac{dt}{t}\right)
+      =C_g(a+A^{-1}).
+\]
+Both vanish independently. Pairing against $b$ costs at most an
+additional multiple of $\|b\|_*$ by Theorem~\ref{th:c6-duality}.
+To identify the limit, the Fourier multiplier of the finite integral
+including $c$ is
+\[
+ c\int_a^A\widehat\psi(t\xi)^2\,\frac{dt}{t}
+ =c\int_a^A|\widehat\psi(t\xi)|^2\,\frac{dt}{t},
+\]
+since $\psi$ is real and even. By \eqref{eq:c9-normal} this lies
+between zero and one and tends to one for each $\xi\ne0$. Plancherel
+and dominated convergence give $L^2$ convergence to $g$. The
+$H^1_{\mathrm{at}}$ limit also holds in $L^1$ by the atomic bound, so the two
+limits agree as distributions. This proves \eqref{eq:c9-reproduce}.
+Pairing with $b$ by Theorem~\ref{th:c6-duality} in
+\eqref{eq:c9-finite-test} now gives
+$\langle L_b1,g\rangle=\langle b,g\rangle$ for every $g\in\TNtest$.
+\end{proof}
+
+This proves Lemma~\ref{lem:c9-paraproduct}, and the reduction to
+$T^\circ$ completes the proof of Theorem~\ref{th:c9-t1}. In particular
+all constants used in the commutator induction came from estimates
+on actual bounded operators, or from the WBP and kernel bounds on
+the original forms.
+
+
+% Textbook, p. 212
+\section{Notes and further results}\label{sec:t1-theorem-notes}
+
+\subsection{References and a test using only \texorpdfstring{$L^2$}{L2}}
+
+The self-adjoint case of Lemma~\ref{lem:c9-cotlar} goes back to
+Cotlar (1955). The general lemma, due independently to Cotlar and
+Stein, appeared in work of Knapp and Stein (1971). The introduction
+of Carleson measures grew out of Carleson's work on interpolation
+and the corona problem (1958, 1962). The connection with mean
+oscillation comes from Fefferman and Stein, \emph{Acta Math.} 129
+(1972), 137--193.
+
+The argument in Section~\ref{sec:t1-proof} follows the method of
+David and Journé, \emph{Ann. of Math.} 120 (1984), 371--397,
+with the elaboration in David's thesis. Coifman and Meyer, who
+introduced paraproducts, gave a shorter proof in 1986. For a
+wavelet approach see Meyer and Coifman, \emph{Wavelets,
+Calderón--Zygmund and Multilinear Operators} (1997). Christ's
+\emph{Lectures on Singular Integral Operators} (CBMS 77, 1990)
+develops related applications.
+
+\HAIdea{Recover the two tests from a single scale of input}
+A bump of radius $R$ has $L^2$ norm proportional to $R^{n/2}$.
+If $Tu_{x,R}$ obeys the same scaling, we can spend this power of $R$
+in either of two ways:
+\[
+ \begin{array}{c|c|c}
+ \text{desired estimate} &\text{factor from the second test}&
+ \text{resulting scale}\\\hline
+ \text{WBP}&\|v_{x,R}\|_2=R^{n/2}\|v\|_2 & R^{n}\\
+ \text{local mean}&|B(x,R)|^{-1/2}& R^0
+ \end{array}
+\]
+The second line controls only the local part of the constant test.
+The difference estimate for the kernel is still needed at infinity.
+
+\TNlead{Stein's restricted boundedness criterion.}
+
+The hypotheses in Theorem~\ref{th:c9-t1} can be expressed using
+only $L^2$ estimates for particular inputs. For every bounded family
+of tests as in Definition~\ref{def:c9-wbp}, require
+\begin{equation}\label{eq:c9-restricted}
+ \|Tu_{x,R}\|_2+\|T^*u_{x,R}\|_2\le C_{\mathcal B}R^{n/2}
+       \qquad(u\in\mathcal B,\ x\in\TNR^n,\ R>0).
+\end{equation}
+Both distributions must be represented by $L^2$ functions.
+Necessity follows by scaling for every bounded operator on $L^2$.
+Conversely, write $B=B(c,r)$ and take $\chi$ in
+\eqref{eq:c9-constant} to be one fixed bump, translated and dilated
+with $B$. The two Cauchy--Schwarz estimates are
+\[
+ \begin{aligned}
+ |\langle Tu_{x,R},v_{x,R}\rangle|
+ &\le C_{\mathcal B} R^{n/2} R^{n/2}\|v\|_2,\\
+ \frac{1}{|B|}\int_B |T\chi|
+ &\le |B|^{-1/2}\|T\chi\|_2
+ \le \frac{C r^{n/2}}{|B(0,1)|^{1/2} r^{n/2}}.
+ \end{aligned}
+\]
+The first is the WBP. In the second, adding the far part of
+\eqref{eq:c9-constant} costs a bounded amount on $B$ by
+\eqref{eq:c9-tail} with $R=2r$. Local representatives glue modulo
+constants just as in the necessity proof. This gives
+$T1\in\TNbmo$. Repeat with the second half of \eqref{eq:c9-restricted}
+for $T^*1$ and apply Theorem~\ref{th:c9-t1}.
+
+
+\TNlead{A restricted test on an explicit operator.}
+Let $m$ be bounded and Lipschitz on the line and set $Tf=mHf-H(mf)$.
+For its norm and its kernel we obtain
+\[
+ \|Tf\|_2\le\|m\|_\infty\|Hf\|_2+\|H(mf)\|_2
+       \le2\|m\|_\infty\|f\|_2,\qquad
+ K(x,y)=\frac{m(x)-m(y)}{\pi(x-y)} .
+\]
+The restricted estimates follow, including the adjoint estimate.
+Check the kernel separately. Take $m(x)=\sin x$, $x=0$, $w=\pi/2$
+and $y=2\pi j$, $j\ge1$. For any $\delta>0$,
+\[
+ \frac{|K(w,y)-K(0,y)|}{|w|^\delta |y|^{-1-\delta}}
+ =\frac{|y|^{1+\delta}}{\pi |w|^\delta |y-w|}
+ \ge\frac{(4j)^\delta}{\pi}\longrightarrow\infty.
+\]
+The numerator of the kernel has a uniform Lipschitz bound, yet at
+large separation the standard difference estimate fails. Compare
+$T_1$ in Example~\ref{ex:c9-commutators}, whose denominator contains
+a second power of $x-y$.
+
+\subsection{Calderón commutators and the Cauchy integral}
+
+Calderón established $L^2$ boundedness of the first commutator
+in 1965 and the small-slope theorem in 1977. Coifman and Meyer
+obtained bounds for higher commutators in 1978 with growth of
+factorial order. The difference between controlling every fixed
+order and producing a convergent series is visible in
+Corollary~\ref{cor:c9-graph}. A bound of order $k!L^k$ gives no
+positive radius by comparison, whereas a bound $C_0(C_1L)^k$ does.
+
+\TNlead{The full graph theorem (quoted).}
+Coifman, McIntosh and Meyer proved in \emph{Ann. of Math.} 116
+(1982), 361--387, that the Cauchy singular integral on a Lipschitz
+graph is bounded on $L^2$ for \emph{every} finite Lipschitz constant.
+Write $\gamma(x)=x+iA(x)$ and $b=1+iA'$. The arc length measure
+and the complex differential have separate roles:
+\[
+ d\ell=|b(x)|\,dx,\qquad d\gamma=b(x)\,dx,\qquad
+ 1\le |b(x)|\le\sqrt{1+L^2}\quad\text{a.e.}
+\]
+Thus, if $u$ lives on the graph and $v=u\circ\gamma$,
+\[
+ \|v\|_{L^2(dx)}^2
+ \le \|u\|_{L^2(d\ell)}^2
+ \le \sqrt{1+L^2}\,\|v\|_{L^2(dx)}^2 .
+\]
+The complex differential supplies multiplication by $b$, bounded
+and invertible on $L^2$. Up to the conventional scalar factor the
+boundedness question is therefore equivalent to that for $K_A$ on
+the line, with constants depending on $L$.
+
+
+David and, independently, Murai developed ways of enlarging the
+range of slopes starting from a small-slope estimate. Other routes
+include the work of Coifman, Jones and Semmes (1989) and the geometric
+proof of Melnikov and Verdera (1995). In the setting of rectifiable
+curves discussed in David's 1984 theorem, the geometric condition
+for boundedness is an upper bound on the amount of arc length in
+every disc,
+\[
+ \operatorname{length}\big(\Gamma\cap B(z,r)\big)\le C r .
+\]
+This is the upper regularity condition for Ahlfors--David curves.
+For graphs the projection of the disc onto the real axis has length
+$2r$, so the preceding density estimate gives the bound with
+$C=2(1+L^2)^{1/2}$. The general geometric characterization is an
+external result. In the last subsection we explain the significance
+of the factor $1+iA'$ for another proof on graphs.
+
+\subsection{The bilinear Hilbert transform}
+
+For Schwartz functions on the line define
+\[
+ H_a(f,g)(x)=\lim_{\varepsilon\downarrow0}
+     \int_{|t|>\varepsilon} f(x-t)g(x+at)\,\frac{dt}{t},
+         \qquad a\in\TNR .
+\]
+\HARemark{Identify the first-order zero}
+For $|t|\le1$ split the increment into two differences, keeping the
+other factor fixed in each:
+\[
+ \begin{aligned}
+ f(x-t)g(x+at)-f(x)g(x)
+ &= [f(x-t)-f(x)]g(x+at)\\
+ &\quad+f(x)[g(x+at)-g(x)] .
+ \end{aligned}
+\]
+After division by $|t|$ the absolute value is at most
+$\|f'\|_\infty\|g\|_\infty+|a|\|f\|_\infty\|g'\|_\infty$.
+The deleted constant integrates to zero on the symmetric truncation.
+At infinity the absolute integral is at most $\|f\|_1\|g\|_\infty$
+on $|t|>1$. No factor $1/\pi$ is included. Substitution gives two
+linear cases,
+\[
+ H_0(f,g)=\pi(Hf)g,\qquad H_{-1}(f,g)=\pi H(fg).
+\]
+
+
+To see why Calderón considered this family, use absolute continuity
+on the segment joining $x-t$ to $x$ to write
+\[
+ q(x,x-t)=\frac{A(x)-A(x-t)}{t}
+              =\int_0^1 A'(x-st)\,ds .
+\]
+Consequently, at a fixed truncation and for a compact smooth $f$,
+Fubini gives
+\[
+ T_{1,\varepsilon}f(x)
+ =\int_0^1\int_{|t|>\varepsilon}
+          f(x-t)A'(x-st)\,\frac{dt}{t}\,ds .
+\]
+For smooth $A$ with bounded derivative and fixed $x$, the estimate
+\[
+ |f(x-t)A'(x-st)-f(x)A'(x)|\le C_x |t|
+     \quad(|t|\le1,\ 0\le s\le1)
+\]
+follows by bounding $A''$ locally. Symmetry removes the constant.
+On the outer part use decay of $f$ and boundedness of $A'$.
+Thus the principal value satisfies
+\[
+ T_1f(x)=\int_0^1 H_{-s}(f,A')(x)\,ds,\qquad
+ \|T_1 f\|_2\le\int_0^1\|H_{-s}(f,A')\|_2\,ds .
+\]
+By Minkowski, a uniform $L^2\times L^\infty\to L^2$ bound for
+$-1<a<0$ would imply the first commutator estimate. To pass from
+smooth $A$ to Lipschitz $A$, mollify it. The mollifications keep its
+Lipschitz bound and converge locally uniformly. In \eqref{eq:c9-anti}
+the subtracted bracket allows dominated convergence to pass the
+uniform estimate to the limiting form.
+
+
+At $a=1$ the two arguments move in opposite directions. The problem
+of an $L^2\times L^2\to L^1$ estimate in this case was resolved by
+Lacey and Thiele in their papers in \emph{Ann. of Math.} 146 (1997),
+693--724, and 149 (1999), 475--496. We cite the following part of
+their result.
+
+\begin{theorem}[Lacey--Thiele, quoted]\label{th:c9-bilinear}
+For a fixed $a\in\TNR\setminus\{0,-1\}$, let
+$1<p_1,p_2<\infty$, $p_3>2/3$ and
+$1/p_3=1/p_1+1/p_2$. Then
+\[
+ \|H_a(f,g)\|_{p_3}\le C_{a,p_1,p_2}\|f\|_{p_1}\|g\|_{p_2}.
+\]
+For $p_3<1$ the left side denotes the $L^{p_3}$ quasi-norm.
+\end{theorem}
+
+There are two qualifications. First check the degenerate parameters.
+At $a=0$ apply Hölder with exponents $p_1/p_3$ and $p_2/p_3$.
+Their reciprocals sum to one even when $p_3<1$:
+\[
+ \int |H_0(f,g)|^{p_3}
+ \le \pi^{p_3}\|Hf\|_{p_1}^{p_3}\|g\|_{p_2}^{p_3}.
+\]
+Apply Theorem~\ref{th:c3-riesz}. At $a=-1$ this linear theorem
+applies to the product only for $p_3>1$. To check failure take
+$f=g$ smooth, nonnegative, supported on $[-R,R]$ and nonzero.
+For $x>2R$,
+\[
+ \left|\pi H(f^2)(x)-\frac{\|f\|_2^2}{x}\right|
+ \le \int\frac{|y|f(y)^2}{x|x-y|}\,dy
+ \le\frac{2R\|f\|_2^2}{x^2}.
+\]
+The leading term forces divergence for $p_3\le1$. This explains
+the restriction on $a$ when reading the statement on textbook p.~214.
+
+
+Second, a fixed-parameter estimate with $p_2<\infty$ supplies neither
+the desired $L^\infty$ input nor uniformity as the parameter varies.
+At the time of publication the textbook recorded an announcement by
+Grafakos and Li on uniform estimates, in particular for
+$2<p_1,p_2<\infty$ and $1<p_3<2$ and in further ranges separated
+from the degeneracy at $-1$. We have not used any such uniform
+estimate in the proof of Corollary~\ref{cor:c9-commutators}.
+
+\TNlead{The line in frequency space.}
+For a direct description on Schwartz inputs, truncate first to
+$\varepsilon<|t|<R$ and insert Fourier inversion for each input.
+Fubini applies because both Fourier transforms are integrable and
+the deleted measure has finite total variation. The result is
+\[
+ \iint \widehat f(\xi)\widehat g(\eta)e^{2\pi ix(\xi+\eta)}
+               m_{\varepsilon,R}(\xi-a\eta)\,d\xi\,d\eta,\qquad
+ m_{\varepsilon,R}(s)=-2i\int_\varepsilon^R
+                           \sin(2\pi ts)\,\frac{dt}{t}.
+\]
+For $s\ne0$, substitute $u=2\pi t|s|$. On $0<u<1$ use
+$|\sin u|\le u$. On intervals in $u\ge1$, integration by parts
+bounds the absolute value of the integral by
+$2+\int_1^\infty u^{-2}du$. At $s=0$ it is zero. Thus the multipliers
+are uniformly bounded and tend to $-i\pi\operatorname{sgn}s$ by
+the sine integral in Chapter~\ref{ch:hilbert-transform}. Dominated
+convergence gives
+\[
+ H_a(f,g)(x)=-i\pi\iint
+       \operatorname{sgn}(\xi-a\eta)\widehat f(\xi)\widehat g(\eta)
+          e^{2\pi ix(\xi+\eta)}\,d\xi\,d\eta .
+\]
+If the two Fourier supports are intervals whose product lies
+strictly on the side $\xi>a\eta$, the answer is just $-i\pi fg$.
+At $a=-1$ the sign depends only on the output frequency $\xi+\eta$.
+At $a=0$ it depends only on the first input. In all other cases the
+line of discontinuity cuts across these two families of level sets.
+A uniform pointwise bound on this multiplier supplies no bilinear
+Plancherel identity for the output.
+\HARemark{Two packets at the same output frequency}
+Set $a=1$. Choose a Schwartz function $h$ with Fourier support in
+$[-1/4,1/4]$, and write $h_c(x)=e^{2\pi i cx}h(x)$. On the support
+of $\widehat h_3(\xi)\widehat h_1(\eta)$ we have
+$\xi-\eta\ge (3-1/4)-(1+1/4)=3/2$. Swapping the two inputs
+reverses the sign. The products are the same but the outputs are
+\[
+ \begin{aligned}
+ H_1(h_3,h_1)(x)&=-i\pi e^{2\pi i4x}h(x)^2,\\
+ H_1(h_1,h_3)(x)&=+i\pi e^{2\pi i4x}h(x)^2 .
+ \end{aligned}
+\]
+\input{figures/learn09-frequency}
+This also checks $H_1(f,g)=-H_1(g,f)$, which follows directly
+by substituting $-t$ for $t$ before the truncations are removed.
+In particular $H_1(f,f)=0$ on Schwartz inputs.
+
+\subsection{The \texorpdfstring{$Tb$}{Tb} theorem}
+
+The Cauchy kernel suggests a different question. For a general
+Lipschitz graph the constant one gives an integral that is hard
+to compute. With $b(y)=\gamma'(y)=1+iA'(y)$, however, the integrand
+$b(y)/(\gamma(x)-\gamma(y))$ is a logarithmic derivative in $y$.
+Also $\operatorname{Re} b=1$. Can a function like this take the
+place of the constant one?
+
+We describe the quoted theorem using the \emph{bilinear} pairing
+$[Tf,g]=\langle Tf,\overline g\rangle$ and the transpose $T^\top$.
+This convention matters when $b$ is complex. In the sesquilinear
+notation the transpose test $T^\top b_2$ corresponds to
+$\overline{T^*\overline{b_2}}$.
+
+For $0<\mu<1$ let $C_c^\mu$ consist of compactly supported functions
+with
+\[
+ [u]_\mu=\sup_{x\ne y}\frac{|u(x)-u(y)|}{|x-y|^\mu}<\infty .
+\]
+Write $M_bu=bu$ and $bC_c^\mu=\{bu:u\in C_c^\mu\}$. A function
+$b\in L^\infty$ is \emph{para-accretive} if there is $\sigma>0$
+such that every $B(x,r)$ contains a ball $B'=B(y,\rho)$ with
+$\rho\ge\sigma r$ and $|b_{B'}|\ge\sigma$. A uniform positive
+lower bound on $\operatorname{Re} b$ suffices, since one may take
+the original ball. The condition also implies $|b(x)|\ge\sigma$
+at almost every $x$. Indeed, at a Lebesgue point,
+\[
+ |b_{B'}-b(x)|\le \frac{\sigma^{-n}}{|B(x,r)|}
+             \int_{B(x,r)} |b(z)-b(x)|\,dz\longrightarrow0 .
+\]
+Thus multiplication by $b$ and by $1/b$ is bounded on $L^2$.
+
+\HARemark{Large averages on a subinterval}
+On the line take $b=\operatorname{sgn}x$. The whole interval
+$(-r,r)$ has average zero. Nevertheless every interval of length
+$2r$ contains a subinterval of length $r/2$ on one side of zero:
+one of the two intersections with the half-lines has length at
+least $r$. On that subinterval
+\[
+ \rho=r/4,\qquad |b_{B'}|=1,\qquad
+ \sigma=1/4\ \text{works for all centers and radii}.
+\]
+This function is para-accretive even though its real part changes
+sign. Multiplication also changes the cancellation condition.
+For a nonzero even nonnegative smooth bump $v$ centered at zero,
+\[
+ \int v>0,\qquad
+ \int bv=\int_0^\infty v(x)\,dx-\int_{-\infty}^0v(x)\,dx=0.
+\]
+So $bv$ can test a class modulo constants even though $v$ cannot.
+
+For rough $b_1,b_2$ the initial data must allow the pairings
+$[T(b_1u),b_2v]$ for $u,v\in C_c^\mu$. The adapted WBP is the
+estimate
+\[
+ |[T(b_1u_{x,R}),b_2 v_{x,R}]|\le C R^n
+\]
+for normalized tests supported before dilation in the unit ball
+with supremum norms and Hölder seminorms at most one. This is the
+WBP for the form $M_{b_2}TM_{b_1}$. For the constant test choose
+$\int b_2v=0$. We ask for a BMO representative $B$ satisfying
+\[
+ \lim_{R\to\infty}[T(b_1\eta_R),b_2v]=\int B\,b_2v .
+\]
+On the tail subtract the kernel at a fixed centre exactly as in
+\eqref{eq:c9-constant}. For $T^\top b_2$ interchange the two
+weights. This formulation keeps the nonsmooth factors in the domain
+from the outset.
+
+
+\begin{theorem}[David--Journé--Semmes, quoted]\label{th:c9-tb}
+Let $b_1,b_2$ be para-accretive and let
+\[
+ T:b_1 C_c^\mu(\TNR^n)\longrightarrow
+                  \big(b_2 C_c^\mu(\TNR^n)\big)'
+\]
+be a continuous form associated with a standard kernel on separated
+supports. It extends boundedly to $L^2$ if and only if
+$Tb_1,T^\top b_2\in\TNbmo$ and $M_{b_2}TM_{b_1}$ has the WBP.
+\end{theorem}
+
+McIntosh and Meyer (1985) had treated the case of a common bounded
+$b$ with $\operatorname{Re} b\ge c>0$ and two vanishing tests.
+The more general theorem is due to David, Journé and Semmes,
+\emph{Rev. Mat. Iberoamericana} 1 (4) (1985), 1--56. The use
+of Hölder tests allows versions on spaces of homogeneous type,
+as introduced in Section~\ref{sec:singular-integrals-ii-notes}.
+For other formulations see Christ, \emph{Colloq. Math.} 60/61
+(1990), 601--628, and the monograph of Meyer cited above.
+
+\TNlead{Checking the graph tests.}
+We give the application conditional on this quoted theorem. Take
+$b_1=b_2=b=1+iA'$ and $T$ with kernel $K_A$. On the adapted tests
+define the antisymmetric form by
+\[
+ [T(bu),bv]=\frac12\iint K_A(x,y)b(x)b(y)
+                  [u(y)v(x)-u(x)v(y)]\,dy\,dx .
+\]
+On a fixed ball the bracket is $O(|x-y|^\mu)$ for normalized
+tests. Thus the singularity is at worst $|x-y|^{\mu-1}$, which is
+integrable. Rescaling as for \eqref{eq:c9-anti} preserves the
+bound on the two factors $b$, and gives $C_{\mu,L}R$ in the adapted
+WBP. Antisymmetry gives $T^\top=-T$ on these tests.
+
+To verify $Tb=0$, fix $v$ supported in $(-r,r)$ with $\int bv=0$.
+For $R>2r$ one may use a sharp input cutoff to $[-R,R]$ in computing
+the limit. Indeed, compared with a smooth cutoff which is one there
+and vanishes beyond $2R$, the difference involves only separated
+points. Subtraction of $K_A(0,y)$ against $b(x)v(x)$ costs
+$C_L(r/R)\|bv\|_1$ by the kernel regularity. For fixed $x$ set
+\[
+ F_x(y)=\log|x-y|+\operatorname{Log}(1+i q(x,y)).
+\]
+The second logarithm uses the continuous branch in the right half-plane.
+On each side of $x$ this function is locally absolutely continuous
+and $F_x'(y)=-b(y)K_A(x,y)$ almost everywhere. Thus the inner
+integral over $[-R,R]$ with $|x-y|>\varepsilon$, for small
+$\varepsilon$, equals
+\[
+ F_x(-R)-F_x(R)+F_x(x+\varepsilon)-F_x(x-\varepsilon).
+\]
+The two near terms contain the same $\log\varepsilon$.
+At differentiability points their difference tends to zero, since
+both remaining logarithms tend to $\operatorname{Log}(1+iA'(x))$.
+They are bounded uniformly in terms of $L$, allowing dominated
+convergence against $bv$.
+
+For the two distant terms let $\zeta=\pm R$. The mean-zero condition
+and the difference estimate for $q$ give
+\[
+ \begin{aligned}
+ \left|\int F_x(\zeta)b(x)v(x)\,dx\right|
+ &=\left|\int [F_x(\zeta)-F_0(\zeta)]b(x)v(x)\,dx\right|\\
+ &\le C_L (r/R)\|bv\|_1 .
+ \end{aligned}
+\]
+Indeed $|\log|x-\zeta|-\log R|\le2r/R$ and the derivative of the
+complex logarithm on $\operatorname{Re}z=1$ has modulus at most one.
+Letting $R\to\infty$ gives $Tb=0$ on the adapted tests. Antisymmetry
+gives $T^\top b=0$ as well. Theorem~\ref{th:c9-tb} now gives the
+$L^2$ bound with no restriction on the slope.
+
+
+\TNlead{Does the extension agree with the original graph integral?}
+For $b=1+iA'$ a smooth input $f$ need not equal $bu$ with $u$
+Hölder. For example, take $A(x)=|x|$ and a smooth function $f$ with
+$f(0)=1$. The quotient has limits
+\[
+ \lim_{x\uparrow0}\frac{f(x)}{b(x)}=\frac{1+i}{2},
+ \qquad
+ \lim_{x\downarrow0}\frac{f(x)}{b(x)}=\frac{1-i}{2}.
+\]
+No change at zero makes this quotient continuous.
+
+Denote the bounded extension by $S$ and the integral with $K_A$
+deleted for $|x-y|\le\varepsilon$ by $S_\varepsilon$.
+First take $L^2$ functions $f,g$ supported on separated compact sets.
+Enlarge these sets to bounded open neighborhoods $U,V$ still at
+distance $d>0$. Mollify $f/b$ and $g/b$ inside them to obtain
+$u_j,v_j$. Since $1/b$ is bounded,
+\[
+ \begin{aligned}
+ F_j&=bu_j,\quad
+ \|F_j-f\|_2\le\|b\|_\infty\|u_j-f/b\|_2\to0,\\
+ \|F_j-f\|_1&\le |U|^{1/2}\|F_j-f\|_2\to0 ,
+ \end{aligned}
+\]
+and likewise $G_j=bv_j\to g$ in both norms. The operator pairing
+converges by $L^2$ boundedness. The kernel pairing converges because
+$|K_A(x,y)|\le C/d$ on $V\times U$ and
+\[
+ \iint|F_j(y)G_j(x)-f(y)g(x)|\,dx\,dy
+ \le\|F_j-f\|_1\|G_j\|_1+\|f\|_1\|G_j-g\|_1 .
+\]
+Thus $S$ has off-support kernel $K_A$ by testing against all such $g$.
+
+
+Now Theorem~\ref{th:c5-maximal} applies to $S$ and gives
+$\sup_{\varepsilon>0}\|S_\varepsilon\|_{2\to2}<\infty$.
+On adapted tests the deleted forms converge to $[S(bu),bv]$ by
+antisymmetrization and the integrable bound $C|x-y|^{\mu-1}$
+near the diagonal. These tests are dense in $L^2$ since multiplication
+by $b$ is invertible there. If $F=bu$ and $G=bv$ approximate
+$f$ and $g$, the uniform error estimate is
+\[
+ \begin{aligned}
+ |[S_\varepsilon f,g]-[S_\varepsilon F,G]|
+ &\le C\|f-F\|_2\|g\|_2+C\|F\|_2\|g-G\|_2 .
+ \end{aligned}
+\]
+The same bound holds for $S$. Apply it before sending
+$\varepsilon$ to zero, then improve the approximations. This proves
+convergence of the deleted pairings on all $L^2$ inputs. In
+particular for smooth compactly supported inputs their limit is also
+the antisymmetric form \eqref{eq:c9-anti}, converted to the bilinear
+convention. Thus we have identified the same operator on smooth
+inputs, without silently discarding a term on the diagonal. This
+argument gives convergence of pairings. Pointwise convergence of
+principal values is a separate question.
+\TNlead{What the three hypotheses control.}
+A useful diagnostic is to identify the input and output of each
+estimate in the cancellation proof. Here $r=2^j$ and $d=|x-y|$:
+\[
+ \begin{array}{l|l}
+ \text{information available}&\text{conclusion used next}\\\hline
+ \text{WBP at scale }r&r^{-2n}O(r^n)=O(r^{-n})\\
+ \text{kernel regularity and one mean zero}
+     &O(d^{-n}(r/d)^\delta)\quad(d>12r)\\
+ T^\circ1=(T^\circ)^*1=0
+     &\int K_j(x,y)\,dx=\int K_j(x,y)\,dy=0\\
+ \text{two scales and Schur's test}
+     &O(2^{-\delta|j-k|/2})\text{ for products}\\
+ \text{Cotlar's lemma}
+     &\sum_{m\in\mathbb Z}2^{-\delta |m|/4}<\infty .
+ \end{array}
+\]
+For a general $T$ the two BMO tests supply the paraproducts which
+reduce it to $T^\circ$. The kernel alone could not detect a derivative
+on the diagonal. The $T1$ criterion has been proved in this chapter.
+The bilinear estimate and the more general $Tb$ criterion are quoted
+with the hypotheses used in their applications.
+
+\endgroup

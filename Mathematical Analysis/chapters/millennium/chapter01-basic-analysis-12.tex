@@ -1,0 +1,5545 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch12.jpg},
+  student = {Aris},
+  quote = {Integration along curves and surfaces turns local geometric data into global quantities.},
+  mission = {Develop line and surface integration from work and flux to the fundamental integral formulas of Green, Gauss, and Stokes.},
+  label = {CHAPTER}
+}
+
+\chapter{Line and Surface Integrals}
+\label{ch:line-surface-integrals}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The path of the just is as the shining light.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Aris},
+  school = {Millennium},
+  role = {Integral Geometry Analyst},
+  focus = {Line integrals, surface integrals, work, flux, volume elements, integrals of first and second kind, and the Green--Gauss--Stokes formulas},
+  advice = {Parametrize only what is necessary: first identify the geometric quantity being accumulated, then choose coordinates or an integral theorem that makes the computation simplest.},
+  duty = {Turn the geometric and differential-form language of the preceding chapter into an effective theory of integration over oriented curves and surfaces.},
+  image = {assets/character/Aris.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {INTEGRATION ON GEOMETRIC OBJECTS},
+  objective = {Develop a rigorous and computationally effective theory of integration along curves and across surfaces, culminating in the fundamental boundary formulas of multivariable analysis.},
+  prerequisites = {Multiple integrals, change of variables, smooth curves and surfaces, orientation and induced boundary orientation, surface area, differential forms, exterior differentiation, and pullbacks.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Construct integrals of differential forms over oriented curves and surfaces from the basic problems of work and flux, and establish their invariance under orientation-preserving reparametrization.}
+    \BACheckpoint{02}{Introduce the volume element and develop integrals of first and second kind, deriving the practical formulas for arc length, surface area, mass, work, circulation, and flux.}
+    \BACheckpoint{03}{Establish Green's theorem, the Gauss--Ostrogradskii formula, and Stokes' theorem, and unify them through the general formula $\displaystyle \int_M d\omega=\int_{\partial M}\omega$.}
+  },
+  output = {A rigorous computational framework for line and surface integrals together with the fundamental principle relating integration over a region to integration over its oriented boundary.}
+}
+
+\section{The Integral of a Differential Form}
+\label{sec:integral-differential-form}
+
+The theory developed in the preceding chapter provides two ingredients that
+have so far remained largely separate.  A smooth surface has tangent spaces,
+orientations, and local parametrizations, while a differential form assigns an
+alternating multilinear quantity to tangent vectors.  The natural next question
+is therefore whether these local quantities can be accumulated over curves and
+surfaces.
+
+Two classical physical problems reveal exactly what the resulting integral
+should mean.  The first is the work performed by a force field along a trajectory;
+the second is the flux of a moving medium across an oriented surface.  Both
+problems lead to the same construction: pull the differential form back to a
+parameter domain and integrate there by means of the ordinary Riemann integral.
+
+
+% ============================================================
+\subsection{Work Along a Curve}
+\label{subsec:work-along-curve}
+% ============================================================
+
+Let
+\[
+F:G\longrightarrow\mathbb{R}^n
+\]
+be a continuous force field on a domain
+\(G\subseteq\mathbb{R}^n\), and let
+\[
+\gamma:[a,b]\longrightarrow G,
+\qquad
+t\longmapsto x(t)
+\]
+be a smooth path followed by a unit test particle.
+
+For a constant force \(F\), the work associated with a displacement
+\(\xi\in\mathbb{R}^n\) is
+\[
+\langle F,\xi\rangle.
+\]
+For a varying force field and a curved trajectory we proceed locally.
+
+Take a partition
+\[
+a=t_0<t_1<\cdots<t_m=b
+\]
+and put
+\[
+x_i=x(t_i),
+\qquad
+\Delta t_i=t_{i+1}-t_i,
+\qquad
+\Delta x_i=x(t_{i+1})-x(t_i).
+\]
+Since \(x\) is differentiable,
+\[
+\Delta x_i
+=
+\dot{x}(t_i)\Delta t_i
++
+o(\Delta t_i).
+\]
+When the partition is sufficiently fine, the force field varies only slightly
+on the corresponding short piece of the trajectory, and hence
+\[
+\Delta A_i
+\approx
+\left\langle
+F(x_i),\Delta x_i
+\right\rangle
+\approx
+\left\langle
+F(x(t_i)),\dot{x}(t_i)
+\right\rangle
+\Delta t_i.
+\]
+Summing over the pieces suggests
+\[
+A
+\approx
+\sum_{i=0}^{m-1}
+\left\langle
+F(x(t_i)),\dot{x}(t_i)
+\right\rangle
+\Delta t_i.
+\]
+Passing to the limit gives the familiar expression
+\[
+\boxed{
+A
+=
+\int_a^b
+\left\langle
+F(x(t)),\dot{x}(t)
+\right\rangle\,dt.
+}
+\]
+
+This formula has a natural interpretation in terms of differential forms.
+Write
+\[
+F=(F^1,\ldots,F^n)
+\]
+in Cartesian coordinates and associate with \(F\) the \(1\)-form
+\[
+\omega_F
+=
+F^1\,dx^1+\cdots+F^n\,dx^n.
+\]
+Then
+\[
+\gamma^*\omega_F
+=
+\sum_{j=1}^n
+F^j(\gamma(t))
+\frac{dx^j}{dt}\,dt
+=
+\left\langle
+F(\gamma(t)),\dot{\gamma}(t)
+\right\rangle dt.
+\]
+Thus the work is written simply as
+\[
+\boxed{
+A=\int_\gamma\omega_F.
+}
+\]
+
+\begin{definition}[Line integral of a \(1\)-form]
+\label{def:line-integral-one-form}
+Let
+\[
+\omega
+=
+\sum_{j=1}^n
+P_j(x)\,dx^j
+\]
+be a continuous \(1\)-form on a domain \(G\subseteq\mathbb{R}^n\), and let
+\[
+\gamma:[a,b]\to G
+\]
+be a piecewise-smooth oriented path.  Its integral along \(\gamma\) is
+defined by
+\[
+\int_\gamma\omega
+:=
+\int_a^b\gamma^*\omega.
+\]
+Equivalently,
+\[
+\boxed{
+\int_\gamma\omega
+=
+\int_a^b
+\sum_{j=1}^n
+P_j(\gamma(t))\gamma_j'(t)\,dt.
+}
+\]
+\end{definition}
+
+The formula shows that the symbol
+\[
+P_1\,dx^1+\cdots+P_n\,dx^n
+\]
+is not merely formal notation.  Along the curve \(x=\gamma(t)\), each
+differential is replaced by
+\[
+dx^j=\gamma_j'(t)\,dt,
+\]
+which is precisely the pullback operation introduced in the preceding
+chapter.
+
+\begin{remark}[What is being integrated?]
+\label{rem:what-is-integrated-line}
+The integral is attached to an \emph{oriented geometric path}, not to a
+particular choice of parameter.  The parameter \(t\) is only the coordinate
+used to reduce the line integral to an ordinary one-dimensional integral.
+This distinction becomes essential when we discuss reparametrization below.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsubsection{A basic angular form}
+% ------------------------------------------------------------
+
+The following example is elementary computationally, but its geometric content
+will reappear several times later.
+
+\begin{example}[A form detecting motion around the origin]
+\label{ex:angular-form-two-curves}
+On
+\[
+\mathbb{R}^2\setminus\{0\}
+\]
+consider
+\[
+\omega
+=
+-\frac{y}{x^2+y^2}\,dx
++
+\frac{x}{x^2+y^2}\,dy.
+\]
+
+First take the positively oriented unit circle
+\[
+\gamma_1(t)
+=
+(\cos t,\sin t),
+\qquad
+0\le t\le 2\pi.
+\]
+Since
+\[
+dx=-\sin t\,dt,
+\qquad
+dy=\cos t\,dt,
+\]
+we obtain
+\begin{align*}
+\int_{\gamma_1}\omega
+&=
+\int_0^{2\pi}
+\left[
+-\frac{\sin t}{\cos^2t+\sin^2t}(-\sin t)
++
+\frac{\cos t}{\cos^2t+\sin^2t}\cos t
+\right]dt
+\\
+&=
+\int_0^{2\pi}
+\left(\sin^2t+\cos^2t\right)dt
+\\
+&=
+2\pi.
+\end{align*}
+
+Now take
+\[
+\gamma_2(t)
+=
+(2+\cos t,\sin t),
+\qquad
+0\le t\le2\pi.
+\]
+Then
+\[
+dx=-\sin t\,dt,
+\qquad
+dy=\cos t\,dt,
+\]
+and therefore
+\begin{align*}
+\int_{\gamma_2}\omega
+&=
+\int_0^{2\pi}
+\frac{
+\sin^2t+(2+\cos t)\cos t
+}{
+(2+\cos t)^2+\sin^2t
+}\,dt
+\\
+&=
+\int_0^{2\pi}
+\frac{1+2\cos t}{5+4\cos t}\,dt.
+\end{align*}
+Split the interval at \(\pi\).  In the second integral set
+\[
+u=2\pi-t.
+\]
+Since
+\[
+\cos(2\pi-u)=\cos u,
+\]
+the two contributions cancel, and hence
+\[
+\boxed{
+\int_{\gamma_2}\omega=0.
+}
+\]
+
+Thus
+\[
+\int_{\gamma_1}\omega=2\pi,
+\qquad
+\int_{\gamma_2}\omega=0.
+\]
+The two closed curves differ geometrically in one crucial respect:
+\(\gamma_1\) surrounds the singular point \(0\), whereas \(\gamma_2\) does
+not.  The significance of this fact will become clearer in the study of
+potential fields and of the fundamental integral formulas.
+\end{example}
+
+
+% ------------------------------------------------------------
+\subsubsection{Central force fields}
+% ------------------------------------------------------------
+
+\begin{example}[Work in a central field]
+\label{ex:central-field-work}
+Let
+\[
+r=(x,y,z),
+\qquad
+\rho=|r|=\sqrt{x^2+y^2+z^2},
+\]
+and consider on
+\(\mathbb{R}^3\setminus\{0\}\) the central field
+\[
+F(r)=f(\rho)\,r.
+\]
+Its work form is
+\[
+\omega_F
+=
+f(\rho)
+\left(
+x\,dx+y\,dy+z\,dz
+\right).
+\]
+Since
+\[
+d(\rho^2)
+=
+d(x^2+y^2+z^2)
+=
+2x\,dx+2y\,dy+2z\,dz,
+\]
+we have
+\[
+\omega_F
+=
+\frac12
+f(\rho)\,d(\rho^2).
+\]
+
+Let
+\[
+\gamma:[0,1]\to\mathbb{R}^3\setminus\{0\}
+\]
+join points whose distances from the origin are
+\[
+\rho_0=\rho(\gamma(0)),
+\qquad
+\rho_1=\rho(\gamma(1)).
+\]
+Setting
+\[
+u=\rho^2,
+\]
+we find
+\begin{align*}
+\int_\gamma\omega_F
+&=
+\frac12
+\int_\gamma
+f(\rho)\,d(\rho^2)
+\\
+&=
+\frac12
+\int_{\rho_0^2}^{\rho_1^2}
+f(\sqrt{u})\,du.
+\end{align*}
+Consequently
+\[
+\boxed{
+\int_\gamma\omega_F
+=
+\Phi(\rho_0,\rho_1),
+}
+\]
+where the right-hand side depends only on the distances of the two endpoints
+from the center.
+
+For the inverse-square radial field
+\[
+F(r)=\frac{r}{|r|^3},
+\]
+we obtain
+\begin{align*}
+\int_\gamma\omega_F
+&=
+\frac12
+\int_{\rho_0^2}^{\rho_1^2}
+u^{-3/2}\,du
+\\
+&=
+\frac1{\rho_0}-\frac1{\rho_1}.
+\end{align*}
+Thus the work is independent of the particular path.
+\end{example}
+
+The preceding computation already suggests a general phenomenon: if a work
+form is the differential of a scalar function, its integral depends only on the
+endpoints.  We record this fact now, although its systematic interpretation in
+terms of potential fields will be postponed.
+
+\begin{proposition}[Integral of an exact \(1\)-form]
+\label{prop:integral-exact-one-form}
+Let \(f\in C^1(G)\), and let
+\[
+\gamma:[a,b]\to G
+\]
+be a piecewise-smooth path with
+\[
+p_0=\gamma(a),
+\qquad
+p_1=\gamma(b).
+\]
+Then
+\[
+\boxed{
+\int_\gamma df
+=
+f(p_1)-f(p_0).
+}
+\]
+\end{proposition}
+
+\begin{proof}
+By the chain rule,
+\[
+\gamma^*(df)
+=
+d(f\circ\gamma)
+=
+\frac{d}{dt}
+f(\gamma(t))\,dt.
+\]
+Therefore the one-dimensional Newton--Leibniz formula gives
+\[
+\int_\gamma df
+=
+\int_a^b
+\frac{d}{dt}f(\gamma(t))\,dt
+=
+f(\gamma(b))-f(\gamma(a)).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Closed paths]
+\label{cor:exact-form-closed-path}
+If \(\gamma\) is closed, then
+\[
+\int_\gamma df=0.
+\]
+\end{corollary}
+
+
+% ============================================================
+\subsection{Flux Across an Oriented Surface}
+\label{subsec:flux-oriented-surface}
+% ============================================================
+
+The second basic problem leading to an integral of a differential form is the
+flux of a moving medium.
+
+Suppose that a liquid or gas moves steadily in a domain
+\(G\subseteq\mathbb{R}^3\) with velocity field
+\[
+V:G\to\mathbb{R}^3.
+\]
+Let \(S\subseteq G\) be a smooth oriented surface.  We ask for the amount of
+fluid crossing \(S\) per unit time in the direction specified by its
+orientation.
+
+To see the local geometry, first suppose that the velocity field is constant.
+Let a small oriented parallelogram be spanned by vectors
+\(\xi_1,\xi_2\).  During one unit of time, the fluid crossing this
+parallelogram sweeps out a parallelepiped with edge vectors
+\[
+V,\xi_1,\xi_2.
+\]
+Its oriented volume is the scalar triple product
+\[
+\det(V,\xi_1,\xi_2).
+\]
+Thus the elementary flux is
+\[
+\Delta\Phi
+\approx
+\det(V,\xi_1,\xi_2).
+\]
+
+This local expression is alternating in the tangent vectors
+\(\xi_1,\xi_2\).  It therefore defines a \(2\)-form.
+
+\begin{definition}[Flux form]
+\label{def:flux-form-ch12}
+For a vector field
+\[
+V=(V^1,V^2,V^3)
+\]
+on a domain in \(\mathbb{R}^3\), its associated flux \(2\)-form is
+\[
+\boxed{
+\omega_V
+=
+V^1\,dx^2\wedge dx^3
++
+V^2\,dx^3\wedge dx^1
++
+V^3\,dx^1\wedge dx^2.
+}
+\]
+Equivalently,
+\[
+(\omega_V)_x(\xi_1,\xi_2)
+=
+\det\bigl(V(x),\xi_1,\xi_2\bigr).
+\]
+\end{definition}
+
+Now suppose that the entire surface is represented by a smooth
+parametrization
+\[
+\varphi:D\subseteq\mathbb{R}^2\longrightarrow S,
+\qquad
+(t^1,t^2)\longmapsto\varphi(t^1,t^2).
+\]
+For a small rectangle in the parameter domain with side vectors
+\(\tau_1,\tau_2\), the corresponding tangent vectors are approximately
+\[
+\xi_1
+=
+d\varphi_t(\tau_1),
+\qquad
+\xi_2
+=
+d\varphi_t(\tau_2).
+\]
+Hence its elementary flux is
+\[
+\Delta\Phi
+\approx
+(\omega_V)_{\varphi(t)}
+\bigl(
+d\varphi_t(\tau_1),
+d\varphi_t(\tau_2)
+\bigr).
+\]
+By the definition of pullback,
+\[
+(\omega_V)_{\varphi(t)}
+\bigl(
+d\varphi_t(\tau_1),
+d\varphi_t(\tau_2)
+\bigr)
+=
+(\varphi^*\omega_V)_t(\tau_1,\tau_2).
+\]
+
+Thus the flux problem has been transferred completely to the parameter
+domain.
+
+Since every \(2\)-form on \(D\subseteq\mathbb{R}^2\) can be written as
+\[
+\varphi^*\omega_V
+=
+g(t^1,t^2)\,dt^1\wedge dt^2,
+\]
+its integral must reduce to
+\[
+\int_D
+g(t^1,t^2)\,dt^1dt^2.
+\]
+
+Substituting
+\[
+x=\varphi(t)
+\]
+directly into the flux form gives
+\begin{align*}
+\varphi^*\omega_V
+&=
+V^1(\varphi(t))
+\frac{\partial(\varphi^2,\varphi^3)}
+     {\partial(t^1,t^2)}
+\,dt^1\wedge dt^2
+\\
+&\quad+
+V^2(\varphi(t))
+\frac{\partial(\varphi^3,\varphi^1)}
+     {\partial(t^1,t^2)}
+\,dt^1\wedge dt^2
+\\
+&\quad+
+V^3(\varphi(t))
+\frac{\partial(\varphi^1,\varphi^2)}
+     {\partial(t^1,t^2)}
+\,dt^1\wedge dt^2.
+\end{align*}
+
+Equivalently,
+\[
+\varphi^*\omega_V
+=
+\det
+\begin{pmatrix}
+V^1(\varphi(t))
+&
+V^2(\varphi(t))
+&
+V^3(\varphi(t))
+\\[0.4em]
+\dfrac{\partial\varphi^1}{\partial t^1}
+&
+\dfrac{\partial\varphi^2}{\partial t^1}
+&
+\dfrac{\partial\varphi^3}{\partial t^1}
+\\[0.8em]
+\dfrac{\partial\varphi^1}{\partial t^2}
+&
+\dfrac{\partial\varphi^2}{\partial t^2}
+&
+\dfrac{\partial\varphi^3}{\partial t^2}
+\end{pmatrix}
+dt^1\wedge dt^2.
+\]
+
+We therefore obtain the basic computational formula.
+
+\begin{proposition}[Flux through a parametrized surface]
+\label{prop:flux-parametrized-surface}
+Let
+\[
+\varphi:D\subseteq\mathbb{R}^2\to S\subseteq\mathbb{R}^3
+\]
+be a smooth parametrization agreeing with the orientation of \(S\), and let
+\(V\) be a continuous vector field.  Then
+\[
+\boxed{
+\int_S\omega_V
+=
+\int_D
+\det
+\begin{pmatrix}
+V^1(\varphi)
+&
+V^2(\varphi)
+&
+V^3(\varphi)
+\\
+\varphi^1_{t^1}
+&
+\varphi^2_{t^1}
+&
+\varphi^3_{t^1}
+\\
+\varphi^1_{t^2}
+&
+\varphi^2_{t^2}
+&
+\varphi^3_{t^2}
+\end{pmatrix}
+dt^1dt^2.
+}
+\]
+In the usual vector notation this is
+\[
+\boxed{
+\int_S\omega_V
+=
+\int_D
+V(\varphi(t))
+\cdot
+\left(
+\frac{\partial\varphi}{\partial t^1}
+\times
+\frac{\partial\varphi}{\partial t^2}
+\right)
+dt^1dt^2.
+}
+\]
+If the parametrization induces the opposite orientation, the right-hand side
+must be multiplied by \(-1\).
+\end{proposition}
+
+\begin{remark}[The role of orientation]
+\label{rem:flux-orientation}
+Flux is an oriented quantity.  Reversing the normal direction changes
+``outflow'' into ``inflow'', and consequently changes the sign of the flux.
+The sign appearing in the preceding formula is therefore geometric rather than
+an algebraic inconvenience.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsubsection{Two flux computations on a sphere}
+% ------------------------------------------------------------
+
+\begin{example}[A constant flow through a sphere]
+\label{ex:constant-field-sphere-flux}
+Let
+\[
+V=(1,0,0)
+\]
+and let
+\[
+S_R
+=
+\left\{
+(x,y,z)\in\mathbb{R}^3:
+x^2+y^2+z^2=R^2
+\right\}.
+\]
+Apart from a set of surface area zero, the sphere may be parametrized by
+\[
+\varphi(\theta,\psi)
+=
+\bigl(
+R\cos\psi\cos\theta,
+R\cos\psi\sin\theta,
+R\sin\psi
+\bigr),
+\]
+where
+\[
+0<\theta<2\pi,
+\qquad
+-\frac{\pi}{2}<\psi<\frac{\pi}{2}.
+\]
+Substitution into the flux formula gives an integrand containing a factor
+\(\cos\theta\), and hence
+\[
+\int_{S_R}\omega_V
+=
+R^2
+\int_{-\pi/2}^{\pi/2}
+\cos^2\psi\,d\psi
+\int_0^{2\pi}
+\cos\theta\,d\theta
+=
+0.
+\]
+Thus
+\[
+\boxed{
+\int_{S_R}\omega_V=0.
+}
+\]
+
+This agrees with the physical interpretation.  A uniform incompressible flow
+enters a closed sphere through one side and leaves through the other, so its
+net flux is zero.
+\end{example}
+
+\begin{example}[Orientation changes the sign]
+\label{ex:radial-field-sphere-inward}
+Let
+\[
+V(x,y,z)=(x,y,z)
+\]
+and let \(S_R\) again be the sphere
+\[
+x^2+y^2+z^2=R^2.
+\]
+Using the same parametrization as above gives
+\[
+V(\varphi)
+=
+\bigl(
+R\cos\psi\cos\theta,
+R\cos\psi\sin\theta,
+R\sin\psi
+\bigr).
+\]
+A direct determinant computation yields
+\[
+\det
+\begin{pmatrix}
+V(\varphi)
+\\
+\varphi_\theta
+\\
+\varphi_\psi
+\end{pmatrix}
+=
+R^3\cos\psi.
+\]
+Consequently,
+\[
+\int_0^{2\pi}
+\int_{-\pi/2}^{\pi/2}
+R^3\cos\psi\,d\psi\,d\theta
+=
+4\pi R^3.
+\]
+
+The chosen parametrization induces the outward orientation.  Therefore the
+outward flux is
+\[
+4\pi R^3.
+\]
+If the sphere is instead oriented by the inward normal, then
+\[
+\boxed{
+\int_{S_R}^{\mathrm{inward}}\omega_V
+=
+-4\pi R^3.
+}
+\]
+
+The result is transparent geometrically: on the sphere,
+\[
+|V|=R
+\]
+and \(V\) is everywhere normal to the surface and directed outward.
+\end{example}
+
+
+% ============================================================
+\subsection{Integration of a \(k\)-Form over an Oriented Surface}
+\label{subsec:integral-k-form-oriented-surface}
+% ============================================================
+
+The work and flux problems lead to the same general construction.
+
+Let \(S\subseteq\mathbb{R}^n\) be a smooth \(k\)-dimensional surface
+represented by a standard chart
+\[
+\varphi:I\to S,
+\]
+where
+\[
+I
+=
+[a_1,b_1]\times\cdots\times[a_k,b_k]
+\subseteq\mathbb{R}^k,
+\]
+and let \(\omega\) be a continuous \(k\)-form on \(S\).
+
+Partition each coordinate interval and thereby partition \(I\) into small
+\(k\)-dimensional rectangles \(I_\alpha\).  Choose in each \(I_\alpha\) a
+vertex \(t_\alpha\), and let
+\[
+\tau_\alpha^1,\ldots,\tau_\alpha^k
+\]
+be the ordered edge vectors of \(I_\alpha\) issuing from that vertex in the
+positive coordinate directions.
+
+Their images under the differential of the parametrization are tangent vectors
+\[
+\xi_\alpha^j
+=
+d\varphi_{t_\alpha}
+(\tau_\alpha^j),
+\qquad
+j=1,\ldots,k.
+\]
+The natural Riemann sum is therefore
+\[
+\sum_\alpha
+\omega_{\varphi(t_\alpha)}
+\left(
+\xi_\alpha^1,\ldots,\xi_\alpha^k
+\right).
+\]
+Since
+\[
+\omega_{\varphi(t_\alpha)}
+\left(
+d\varphi_{t_\alpha}\tau_\alpha^1,
+\ldots,
+d\varphi_{t_\alpha}\tau_\alpha^k
+\right)
+=
+(\varphi^*\omega)_{t_\alpha}
+\left(
+\tau_\alpha^1,\ldots,\tau_\alpha^k
+\right),
+\]
+this is exactly the Riemann sum associated with the pullback
+\(\varphi^*\omega\).
+
+\begin{definition}[Integral over a parametrized \(k\)-surface]
+\label{def:integral-form-parametrized-surface}
+Let
+\[
+\varphi:I\to S\subseteq\mathbb{R}^n
+\]
+be a smooth parametrization of a \(k\)-dimensional surface, and let
+\(\omega\) be a continuous \(k\)-form on \(S\).  The integral of
+\(\omega\) over the parametrized surface is
+\[
+\boxed{
+\int_S\omega
+:=
+\lim_{\lambda(P)\to0}
+\sum_\alpha
+\omega_{\varphi(t_\alpha)}
+\left(
+\xi_\alpha^1,\ldots,\xi_\alpha^k
+\right),
+}
+\]
+provided the limit exists.
+\end{definition}
+
+For the elementary \(k\)-form
+\[
+f(t)\,
+dt^1\wedge\cdots\wedge dt^k
+\]
+on a domain \(D\subseteq\mathbb{R}^k\), the definition reduces to the
+ordinary multiple integral:
+\[
+\boxed{
+\int_D
+f(t)\,
+dt^1\wedge\cdots\wedge dt^k
+=
+\int_D
+f(t)\,
+dt^1\cdots dt^k.
+}
+\]
+Consequently the preceding definition admits the much more useful form
+\[
+\boxed{
+\int_{S=\varphi(D)}\omega
+=
+\int_D\varphi^*\omega,
+}
+\]
+provided the parametrization agrees with the chosen orientation.
+
+This identity is the central computational principle of the entire theory.
+
+\begin{remark}[Pull back first, integrate second]
+\label{rem:pullback-first-integrate-second}
+The formula
+\[
+\int_S\omega=\int_D\varphi^*\omega
+\]
+should be read as an algorithm:
+
+\begin{enumerate}
+  \item choose a convenient parametrization
+  \[
+  \varphi:D\to S;
+  \]
+
+  \item substitute the parametrization into the form and compute
+  \[
+  \varphi^*\omega;
+  \]
+
+  \item write
+  \[
+  \varphi^*\omega
+  =
+  f(t)\,dt^1\wedge\cdots\wedge dt^k;
+  \]
+
+  \item evaluate the ordinary multiple integral
+  \[
+  \int_Df(t)\,dt^1\cdots dt^k;
+  \]
+
+  \item check whether the chosen parametrization agrees with the required
+  orientation.
+\end{enumerate}
+
+Thus the geometric integral is ultimately reduced to an ordinary Riemann
+integral on a Euclidean parameter domain.
+\end{remark}
+
+
+% ============================================================
+\subsection{Independence of Parametrization}
+\label{subsec:independence-parametrization-integral}
+% ============================================================
+
+A geometric definition is useful only if its value does not depend on the
+coordinates used to compute it.  We now verify this point.
+
+We begin with the simplest case.
+
+Let
+\[
+D_x,D_t\subseteq\mathbb{R}^k
+\]
+be domains and let
+\[
+h:D_t\to D_x
+\]
+be a diffeomorphism.  Consider the top-degree form
+\[
+\alpha
+=
+f(x)\,dx^1\wedge\cdots\wedge dx^k.
+\]
+Its pullback is
+\[
+h^*\alpha
+=
+f(h(t))
+\det Dh(t)\,
+dt^1\wedge\cdots\wedge dt^k.
+\]
+
+If \(h\) preserves orientation, then
+\[
+\det Dh(t)>0
+\]
+and the change-of-variables formula gives
+\begin{align*}
+\int_{D_t}h^*\alpha
+&=
+\int_{D_t}
+f(h(t))
+\det Dh(t)\,dt
+\\
+&=
+\int_{D_x}f(x)\,dx
+\\
+&=
+\int_{D_x}\alpha.
+\end{align*}
+
+If \(h\) reverses orientation, then
+\[
+\det Dh(t)<0,
+\]
+while the ordinary change-of-variables formula contains
+\[
+|\det Dh(t)|.
+\]
+Therefore
+\[
+\int_{D_t}h^*\alpha
+=
+-\int_{D_x}\alpha.
+\]
+
+The same argument settles the general case.
+
+\begin{theorem}[Invariance under orientation-preserving reparametrization]
+\label{thm:integral-reparametrization-invariance}
+Let \(S\subseteq\mathbb{R}^n\) be a smooth \(k\)-dimensional surface, and let
+\[
+\varphi:D\to S,
+\qquad
+\widetilde{\varphi}:\widetilde D\to S
+\]
+be two smooth parametrizations of the same part of \(S\).  Let \(\omega\)
+be a continuous \(k\)-form on \(S\).
+
+If the two parametrizations induce the same orientation, then
+\[
+\boxed{
+\int_D\varphi^*\omega
+=
+\int_{\widetilde D}\widetilde{\varphi}^*\omega.
+}
+\]
+
+If they induce opposite orientations, then
+\[
+\boxed{
+\int_D\varphi^*\omega
+=
+-
+\int_{\widetilde D}\widetilde{\varphi}^*\omega.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+The transition map
+\[
+h
+=
+\varphi^{-1}\circ\widetilde{\varphi}
+:
+\widetilde D\to D
+\]
+is a diffeomorphism, and
+\[
+\widetilde{\varphi}
+=
+\varphi\circ h.
+\]
+By functoriality of the pullback,
+\[
+\widetilde{\varphi}^*\omega
+=
+h^*(\varphi^*\omega).
+\]
+
+Since \(\varphi^*\omega\) is a \(k\)-form on \(D\subseteq\mathbb{R}^k\),
+it has the form
+\[
+\varphi^*\omega
+=
+f(x)\,dx^1\wedge\cdots\wedge dx^k.
+\]
+Hence
+\[
+\widetilde{\varphi}^*\omega
+=
+f(h(t))
+\det Dh(t)\,
+dt^1\wedge\cdots\wedge dt^k.
+\]
+
+If the two parametrizations have the same orientation,
+\[
+\det Dh(t)>0,
+\]
+and the change-of-variables theorem yields
+\[
+\int_{\widetilde D}
+\widetilde{\varphi}^*\omega
+=
+\int_D\varphi^*\omega.
+\]
+
+If the orientations are opposite, then
+\[
+\det Dh(t)<0,
+\]
+and the same change-of-variables formula gives the additional factor
+\(-1\).
+\end{proof}
+
+This result allows us to formulate the integral intrinsically.
+
+\begin{definition}[Integral of a form over an oriented smooth surface]
+\label{def:integral-form-oriented-surface}
+Let \(S\subseteq\mathbb{R}^n\) be a smooth oriented \(k\)-dimensional
+surface, let
+\[
+\varphi:D\to S
+\]
+be a parametrization, and let \(\omega\) be a continuous \(k\)-form on
+\(S\).  Define
+\[
+\boxed{
+\int_S\omega
+=
+\begin{cases}
+\displaystyle
+\int_D\varphi^*\omega,
+&
+\text{if \(\varphi\) agrees with the orientation of \(S\),}
+\\[1.2em]
+\displaystyle
+-\int_D\varphi^*\omega,
+&
+\text{if \(\varphi\) induces the opposite orientation.}
+\end{cases}
+}
+\]
+\end{definition}
+
+\begin{corollary}[Reversal of orientation]
+\label{cor:orientation-reversal-integral}
+If \(-S\) denotes the same surface with the opposite orientation, then
+\[
+\boxed{
+\int_{-S}\omega
+=
+-\int_S\omega.
+}
+\]
+\end{corollary}
+
+
+% ============================================================
+\subsection{Piecewise-Smooth Surfaces}
+\label{subsec:piecewise-smooth-form-integral}
+% ============================================================
+
+Most surfaces encountered in applications cannot be covered conveniently by a
+single chart.  The integral is therefore extended by additivity.
+
+Suppose that
+\[
+S=\bigcup_{\alpha}S_\alpha,
+\]
+where each \(S_\alpha\) is a smooth parametrizable oriented \(k\)-surface and
+distinct pieces intersect only in subsets of dimension less than \(k\).
+The orientations of the pieces are required to agree with the orientation of
+\(S\).
+
+\begin{definition}[Integral over a piecewise-smooth surface]
+\label{def:integral-piecewise-smooth-surface}
+Let \(S\) be an oriented piecewise-smooth \(k\)-dimensional surface and
+\(\omega\) a \(k\)-form defined wherever \(S\) possesses a tangent space.
+If
+\[
+S=\bigcup_\alpha S_\alpha
+\]
+is an admissible decomposition into smooth parametrized pieces, define
+\[
+\boxed{
+\int_S\omega
+:=
+\sum_\alpha
+\int_{S_\alpha}\omega.
+}
+\]
+\end{definition}
+
+\begin{proposition}[Independence of the decomposition]
+\label{prop:integral-independent-decomposition}
+The value of
+\[
+\int_S\omega
+\]
+does not depend on the particular admissible decomposition of \(S\) into
+smooth pieces.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+S=\bigcup_\alpha S_\alpha
+=
+\bigcup_\beta \widetilde S_\beta
+\]
+be two admissible decompositions.  Superimposing them produces the common
+refinement
+\[
+S_{\alpha\beta}
+=
+S_\alpha\cap\widetilde S_\beta.
+\]
+Subsets of dimension smaller than \(k\) do not contribute to the
+\(k\)-dimensional integral.  By additivity of the ordinary multiple integral,
+\[
+\int_{S_\alpha}\omega
+=
+\sum_\beta
+\int_{S_{\alpha\beta}}\omega.
+\]
+Summing over \(\alpha\) gives
+\[
+\sum_\alpha\int_{S_\alpha}\omega
+=
+\sum_{\alpha,\beta}
+\int_{S_{\alpha\beta}}\omega.
+\]
+Performing the same refinement starting from
+\(\{\widetilde S_\beta\}\) gives the identical sum.  Hence the two
+decompositions determine the same integral.
+\end{proof}
+
+
+% ============================================================
+\subsection{Curves, Reparametrization, and Orientation}
+\label{subsec:curve-reparametrization-orientation}
+% ============================================================
+
+For \(k=1\), the general invariance theorem becomes especially transparent.
+
+\begin{proposition}[Reparametrization of a line integral]
+\label{prop:line-integral-reparametrization}
+Let
+\[
+\gamma:[a,b]\to G
+\]
+be a smooth path and let
+\[
+h:[c,d]\to[a,b]
+\]
+be a smooth diffeomorphism.  Put
+\[
+\widetilde\gamma
+=
+\gamma\circ h.
+\]
+
+If \(h\) is increasing, then
+\[
+\int_{\widetilde\gamma}\omega
+=
+\int_\gamma\omega.
+\]
+If \(h\) is decreasing, then
+\[
+\int_{\widetilde\gamma}\omega
+=
+-\int_\gamma\omega.
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+\gamma^*\omega=f(t)\,dt.
+\]
+Then
+\[
+\widetilde\gamma^*\omega
+=
+h^*(\gamma^*\omega)
+=
+f(h(s))h'(s)\,ds.
+\]
+Hence
+\[
+\int_{\widetilde\gamma}\omega
+=
+\int_c^d
+f(h(s))h'(s)\,ds.
+\]
+If \(h\) is increasing,
+\[
+h(c)=a,
+\qquad
+h(d)=b,
+\]
+and ordinary substitution gives
+\[
+\int_c^d
+f(h(s))h'(s)\,ds
+=
+\int_a^b f(t)\,dt.
+\]
+If \(h\) is decreasing,
+\[
+h(c)=b,
+\qquad
+h(d)=a,
+\]
+so instead
+\[
+\int_c^d
+f(h(s))h'(s)\,ds
+=
+\int_b^a f(t)\,dt
+=
+-\int_a^b f(t)\,dt.
+\]
+\end{proof}
+
+If \(-\gamma\) denotes the path \(\gamma\) traversed in the opposite
+direction, this gives
+\[
+\boxed{
+\int_{-\gamma}\omega
+=
+-\int_\gamma\omega.
+}
+\]
+
+\begin{remark}[Geometry versus parametrization]
+\label{rem:geometry-versus-parametrization}
+Changing the speed with which a path is traversed does not change a line
+integral.  Changing the direction does.
+
+Thus a \(1\)-form naturally integrates over an \emph{oriented} curve.
+The corresponding statement in higher dimensions is exactly the orientation
+dependence established above for \(k\)-forms on \(k\)-surfaces.
+\end{remark}
+
+
+% ============================================================
+\subsection{Some Interpretations and Computational Consequences}
+\label{subsec:interpretations-form-integral}
+% ============================================================
+
+The definition
+\[
+\int_S\omega=\int_D\varphi^*\omega
+\]
+contains both the abstract geometric meaning and the practical computational
+rule.  Several useful consequences are worth isolating before proceeding to
+the next section.
+
+
+% ------------------------------------------------------------
+\subsubsection{Work in thermodynamic state space}
+% ------------------------------------------------------------
+
+A simple example from thermodynamics illustrates that a differential form may
+describe a physically meaningful quantity even when the underlying ``path''
+is not a trajectory in ordinary space.
+
+For a quasi-static process, let
+\[
+V
+\]
+denote volume and
+\[
+P
+\]
+pressure.  The state of the system may be represented by a point in the
+\((V,P)\)-plane.
+
+When the volume changes by \(dV\), the infinitesimal mechanical work performed
+by the gas is
+\[
+\delta A=P\,dV.
+\]
+Thus, for a path \(\gamma\) in the state plane,
+\[
+\boxed{
+A=\int_\gamma P\,dV.
+}
+\]
+
+\begin{example}[The same endpoints, different work]
+\label{ex:thermodynamic-path-dependence}
+Suppose the gas passes from
+\[
+(V_0,P_0)
+\quad\text{to}\quad
+(V_1,P_1).
+\]
+
+Along the path consisting first of the isobar
+\[
+P=P_0
+\]
+and then of the isochore
+\[
+V=V_1,
+\]
+we obtain
+\[
+A_1
+=
+P_0(V_1-V_0).
+\]
+
+If the order is reversed, first moving along
+\[
+V=V_0
+\]
+and then along
+\[
+P=P_1,
+\]
+then
+\[
+A_2
+=
+P_1(V_1-V_0).
+\]
+
+Thus, in general,
+\[
+A_1\ne A_2.
+\]
+
+For one mole of an ideal gas,
+\[
+PV=RT.
+\]
+If the transition is isothermal and
+\[
+P_0V_0=P_1V_1=RT,
+\]
+then
+\[
+P=\frac{RT}{V}
+\]
+and
+\begin{align*}
+A
+&=
+\int_{V_0}^{V_1}
+\frac{RT}{V}\,dV
+\\
+&=
+RT\log\frac{V_1}{V_0}.
+\end{align*}
+
+Hence the integral of \(P\,dV\) depends in general on the path through the
+state space, not merely on its endpoints.
+\end{example}
+
+\begin{remark}[Why \(dU\) behaves differently]
+The contrast with
+\[
+\int_\gamma dU
+=
+U(\gamma(b))-U(\gamma(a))
+\]
+is fundamental.  The form \(dU\) is exact, whereas \(P\,dV\) need not be.
+The distinction between path-dependent and path-independent integrals will
+later be formulated systematically in the language of potential fields and
+exact differential forms.
+\end{remark}
+
+
+% ------------------------------------------------------------
+\subsubsection{A differential-form view of separation of variables}
+% ------------------------------------------------------------
+
+\begin{remark}[Why separation of variables works]
+\label{rem:separation-variables-forms}
+Consider the differential equation
+\[
+\frac{dy}{dx}
+=
+\frac{f(x)}{g(y)},
+\]
+at points where the displayed expression is meaningful.  Writing it as
+\[
+g(y)\,dy=f(x)\,dx
+\]
+is not an algebraic manipulation of infinitesimals.  It has a precise
+differential-form interpretation.
+
+A solution curve
+\[
+\gamma:x\longmapsto(x,y(x))
+\]
+satisfies
+\[
+\gamma^*
+\bigl(
+g(y)\,dy-f(x)\,dx
+\bigr)
+=
+0.
+\]
+If
+\[
+F'(x)=f(x),
+\qquad
+G'(y)=g(y),
+\]
+then
+\[
+g(y)\,dy-f(x)\,dx
+=
+d\bigl(G(y)-F(x)\bigr).
+\]
+Therefore, along every solution curve,
+\[
+d\bigl(G(y)-F(x)\bigr)=0,
+\]
+and hence
+\[
+\boxed{
+G(y)-F(x)=C.
+}
+\]
+
+Thus the usual method of separation of variables is an application of the
+fact that an exact \(1\)-form has constant primitive along curves on which the
+form vanishes.
+\end{remark}
+
+
+% ============================================================
+\subsection{A Practical Calculation Protocol}
+\label{subsec:calculation-protocol-form-integrals}
+% ============================================================
+
+The notation of differential forms makes the geometric structure concise, but
+the actual computations should remain systematic.
+
+\begin{observation}[Calculation protocol]
+\label{obs:form-integral-calculation-protocol}
+For the integrals considered in this section, the following sequence is usually
+the most reliable.
+
+\begin{enumerate}
+  \item \textbf{Identify the geometric object.}
+
+  Determine whether the integral is over an oriented curve, an oriented
+  surface, or a higher-dimensional parametrized surface.
+
+  \item \textbf{Check the orientation.}
+
+  For curves this means the direction of traversal; for surfaces it means the
+  orientation induced by the ordered tangent frame or by a chosen normal.
+
+  \item \textbf{Choose a parametrization.}
+
+  Write
+  \[
+  \varphi:D\to S
+  \]
+  so that the parameter domain \(D\) is as simple as possible.
+
+  \item \textbf{Pull the form back.}
+
+  Compute
+  \[
+  \varphi^*\omega
+  \]
+  by substituting the coordinate functions and their differentials.
+
+  \item \textbf{Reduce to an ordinary integral.}
+
+  If
+  \[
+  \varphi^*\omega
+  =
+  f(t)\,dt^1\wedge\cdots\wedge dt^k,
+  \]
+  then compute
+  \[
+  \int_Df(t)\,dt^1\cdots dt^k.
+  \]
+
+  \item \textbf{Correct the sign if necessary.}
+
+  If the parametrization induces the opposite orientation from the one
+  prescribed on \(S\), multiply the result by \(-1\).
+\end{enumerate}
+\end{observation}
+
+For the two most common cases this becomes
+\[
+\boxed{
+\int_\gamma
+\sum_{j=1}^nP_j\,dx^j
+=
+\int_a^b
+\sum_{j=1}^n
+P_j(\gamma(t))
+\gamma_j'(t)\,dt
+}
+\]
+and
+\[
+\boxed{
+\int_S\omega_V
+=
+\int_D
+V(\varphi)
+\cdot
+(\varphi_{t^1}\times\varphi_{t^2})
+\,dt^1dt^2,
+}
+\]
+with the sign determined by orientation.
+
+
+\section{The Volume Element. Integrals of First and Second Kind}
+\label{sec:volume-element-first-second-kind}
+
+
+The integral introduced in the preceding section depends essentially on
+orientation.  Reversing the orientation of the surface changes the sign of
+the integral of a differential form.
+
+Many geometric and physical quantities behave differently.  The length of a
+curve, the area of a surface, and the mass of a material sheet should not
+change merely because we reverse an orientation.  The purpose of the present
+section is to reconcile these apparently different types of integration.
+
+The key object is the \emph{volume element} induced on a surface by the
+Euclidean metric.  Once this element is understood, the usual scalar line and
+surface integrals become ordinary integrals of differential forms of a special
+type.
+
+
+% ============================================================
+\subsection{Mass and the Surface Element}
+\label{subsec:mass-surface-element}
+% ============================================================
+
+Let \(S\subseteq\mathbb{R}^n\) be a material lamina and suppose that
+\[
+\rho:S\to[0,\infty)
+\]
+is its surface density.
+
+If \(S_i\) is a sufficiently small portion of \(S\), if
+\[
+x_i\in S_i,
+\]
+and if \(\Delta\sigma_i\) denotes its area, then continuity of the density
+suggests
+\[
+\Delta m_i
+\approx
+\rho(x_i)\Delta\sigma_i.
+\]
+Summing over a fine partition of the surface gives
+\[
+m
+\approx
+\sum_i
+\rho(x_i)\Delta\sigma_i.
+\]
+Passing to the limit leads naturally to
+\[
+\boxed{
+m=\int_S\rho\,d\sigma.
+}
+\]
+
+This formula has the expected physical meaning:
+\[
+\text{mass}
+=
+\text{density}\times\text{area},
+\]
+with the product accumulated over the entire surface.
+
+There is, however, an immediate conceptual difficulty.  The mass \(m\) is
+independent of orientation, whereas the integral of a differential form over
+a surface changes sign when the orientation is reversed.  The resolution lies
+in the surface element \(d\sigma\): it is itself associated with the chosen
+orientation and changes sign together with it when interpreted as a
+differential form.
+
+The final scalar integral
+\[
+\int_S\rho\,d\sigma
+\]
+will therefore remain independent of orientation.
+
+
+% ============================================================
+\subsection{Area as the Integral of a Form}
+\label{subsec:area-as-form-integral}
+% ============================================================
+
+Let
+\[
+\varphi:D\subseteq\mathbb{R}^k
+\longrightarrow
+S\subseteq\mathbb{R}^n
+\]
+be a smooth parametrization of a \(k\)-dimensional surface.
+
+Recall from the theory of surface area that the metric coefficients induced
+by the parametrization are
+\[
+g_{ij}(t)
+=
+\left\langle
+\frac{\partial\varphi}{\partial t^i}(t),
+\frac{\partial\varphi}{\partial t^j}(t)
+\right\rangle,
+\qquad
+1\le i,j\le k.
+\]
+The matrix
+\[
+G(t)
+=
+\bigl(g_{ij}(t)\bigr)
+\]
+is the Gram matrix of the tangent vectors
+\[
+\varphi_{t^1},
+\ldots,
+\varphi_{t^k}.
+\]
+
+The area formula derived earlier is
+\[
+\operatorname{Vol}_k(S)
+=
+\int_D
+\sqrt{\det G(t)}
+\,dt^1\cdots dt^k.
+\]
+
+Comparing this with the definition
+\[
+\int_S\omega
+=
+\int_D\varphi^*\omega
+\]
+from the preceding section suggests that the area should itself be the
+integral of a distinguished \(k\)-form \(\Omega\) satisfying
+\[
+\boxed{
+\varphi^*\Omega
+=
+\sqrt{\det G(t)}
+\,dt^1\wedge\cdots\wedge dt^k
+}
+\]
+whenever \(\varphi\) agrees with the chosen orientation of \(S\).
+
+This distinguished form is the volume element of the surface.
+
+
+% ============================================================
+\subsection{The Euclidean Volume Element}
+\label{subsec:euclidean-volume-element}
+% ============================================================
+
+We first define the volume element in an oriented Euclidean vector space.
+
+\begin{definition}[Volume element of an oriented Euclidean space]
+\label{def:volume-element-euclidean-space}
+Let \(E\) be an oriented \(k\)-dimensional Euclidean vector space.
+The \emph{volume element} on \(E\) is the alternating \(k\)-form
+\(\Omega_E\) satisfying
+\[
+\boxed{
+\Omega_E(e_1,\ldots,e_k)=1
+}
+\]
+for every positively oriented orthonormal basis
+\[
+(e_1,\ldots,e_k)
+\]
+of \(E\).
+\end{definition}
+
+The definition is independent of the choice of positively oriented
+orthonormal basis.
+
+\begin{proposition}[Uniqueness of the Euclidean volume element]
+\label{prop:uniqueness-euclidean-volume-element}
+If
+\[
+(e_1,\ldots,e_k)
+\qquad\text{and}\qquad
+(\widetilde e_1,\ldots,\widetilde e_k)
+\]
+are positively oriented orthonormal bases of \(E\), then
+\[
+\Omega_E(e_1,\ldots,e_k)
+=
+\Omega_E(\widetilde e_1,\ldots,\widetilde e_k).
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(Q\) be the transition matrix between the two bases.  Since both bases
+are orthonormal,
+\[
+Q^{\mathsf T}Q=I,
+\]
+so \(Q\) is orthogonal.  Since the orientations agree,
+\[
+\det Q=1.
+\]
+By alternation and multilinearity,
+\[
+\Omega_E(\widetilde e_1,\ldots,\widetilde e_k)
+=
+\det Q\,
+\Omega_E(e_1,\ldots,e_k)
+=
+\Omega_E(e_1,\ldots,e_k).
+\]
+\end{proof}
+
+If
+\[
+(e_1,\ldots,e_k)
+\]
+is a positively oriented orthonormal basis and
+\[
+x^1,\ldots,x^k
+\]
+are its Cartesian coordinate functions, then
+\[
+\boxed{
+\Omega_E
+=
+dx^1\wedge\cdots\wedge dx^k.
+}
+\]
+
+For arbitrary vectors
+\[
+\xi_1,\ldots,\xi_k\in E,
+\]
+we therefore have
+\[
+\Omega_E(\xi_1,\ldots,\xi_k)
+=
+\det
+\begin{pmatrix}
+\xi_1^1 & \cdots & \xi_k^1\\
+\vdots & \ddots & \vdots\\
+\xi_1^k & \cdots & \xi_k^k
+\end{pmatrix}.
+\]
+Thus \(\Omega_E\) measures the \emph{oriented volume} of the parallelepiped
+spanned by the ordered vectors
+\[
+\xi_1,\ldots,\xi_k.
+\]
+
+
+% ============================================================
+\subsection{The Induced Volume Element on a Surface}
+\label{subsec:induced-volume-element}
+% ============================================================
+
+Let \(S\subseteq\mathbb{R}^n\) be a smooth oriented \(k\)-dimensional
+surface.
+
+For every \(x\in S\), the tangent space
+\[
+T_xS
+\]
+inherits two structures:
+
+\begin{itemize}
+  \item an orientation from the orientation of \(S\);
+  \item an inner product from the Euclidean inner product of
+  \(\mathbb{R}^n\).
+\end{itemize}
+
+Consequently each tangent space possesses its own Euclidean volume element.
+
+\begin{definition}[Volume element on a surface]
+\label{def:surface-volume-element}
+Let \(S\subseteq\mathbb{R}^n\) be a smooth oriented \(k\)-dimensional
+surface.  The family of volume elements
+\[
+\Omega_x
+\in
+\Lambda^k(T_xS)^*,
+\qquad
+x\in S,
+\]
+determined by the induced Euclidean metric and the chosen orientation is
+called the \emph{volume element} of \(S\).
+
+We denote this differential \(k\)-form by
+\[
+\Omega.
+\]
+\end{definition}
+
+If
+\[
+\xi_1,\ldots,\xi_k
+\]
+form a positively oriented basis of \(T_xS\), then their oriented volume is
+positive and
+\[
+\boxed{
+\Omega_x(\xi_1,\ldots,\xi_k)
+=
+\sqrt{
+\det
+\bigl(
+\langle\xi_i,\xi_j\rangle
+\bigr)_{i,j=1}^k
+}.
+}
+\]
+
+\begin{proof}
+The determinant
+\[
+\det
+\bigl(
+\langle\xi_i,\xi_j\rangle
+\bigr)
+\]
+is the Gram determinant of the vectors
+\[
+\xi_1,\ldots,\xi_k.
+\]
+Its square root equals the ordinary \(k\)-dimensional volume of the
+parallelepiped spanned by them.
+
+Since the ordered frame is positively oriented, the value of the oriented
+volume element is positive.  Hence it equals precisely this positive square
+root.
+\end{proof}
+
+\begin{remark}[Orientation is essential for \(\Omega\)]
+\label{rem:volume-element-orientation}
+The form \(\Omega\) itself depends on orientation.  If the orientation of
+\(S\) is reversed, then
+\[
+\Omega\longmapsto-\Omega.
+\]
+
+This does not mean that the geometric area changes.  When an oriented
+surface integral is used to represent area, both the orientation of the
+integration domain and the corresponding volume form change simultaneously,
+so the resulting positive area remains unchanged.
+\end{remark}
+
+
+% ============================================================
+\subsection{Area and the Volume Element}
+\label{subsec:area-volume-element}
+% ============================================================
+
+\begin{definition}[Area of an oriented smooth surface]
+\label{def:area-by-volume-element}
+The \(k\)-dimensional area, or volume, of an oriented smooth
+\(k\)-surface \(S\) is
+\[
+\boxed{
+\operatorname{Vol}_k(S)
+=
+\int_S\Omega.
+}
+\]
+\end{definition}
+
+Let
+\[
+\varphi:D\to S
+\]
+be an orientation-preserving parametrization.  Put
+\[
+g_{ij}
+=
+\left\langle
+\varphi_{t^i},
+\varphi_{t^j}
+\right\rangle.
+\]
+Then
+\[
+\Omega
+\bigl(
+\varphi_{t^1},
+\ldots,
+\varphi_{t^k}
+\bigr)
+=
+\sqrt{\det(g_{ij})}.
+\]
+Therefore
+\[
+\boxed{
+\varphi^*\Omega
+=
+\sqrt{\det(g_{ij})}
+\,dt^1\wedge\cdots\wedge dt^k.
+}
+\]
+Consequently,
+\[
+\boxed{
+\operatorname{Vol}_k(S)
+=
+\int_D
+\sqrt{\det(g_{ij})}
+\,dt^1\cdots dt^k.
+}
+\]
+
+Thus the differential-form definition recovers exactly the surface-area
+formula derived geometrically in the preceding chapter.
+
+For a piecewise-smooth surface
+\[
+S=\bigcup_\alpha S_\alpha,
+\]
+possibly non-orientable, its \(k\)-dimensional area is defined by
+\[
+\operatorname{Vol}_k(S)
+=
+\sum_\alpha
+\operatorname{Vol}_k(S_\alpha),
+\]
+where the pieces intersect only in lower-dimensional sets.
+
+This allows us, for example, to speak of the area of a Möbius strip even
+though no global orientation and therefore no global volume form exists on
+it.
+
+
+% ============================================================
+\subsection{The Arc-Length Element}
+\label{subsec:arc-length-element}
+% ============================================================
+
+The case \(k=1\) gives the usual arc-length element.
+
+Let
+\[
+\gamma:[a,b]\to\mathbb{R}^n
+\]
+be a regular smooth curve.  The Gram matrix consists of the single entry
+\[
+g_{11}(t)
+=
+\langle\gamma'(t),\gamma'(t)\rangle
+=
+|\gamma'(t)|^2.
+\]
+Hence
+\[
+\sqrt{\det G(t)}
+=
+|\gamma'(t)|.
+\]
+
+Therefore
+\[
+\boxed{
+ds
+=
+|\gamma'(t)|\,dt.
+}
+\]
+
+In particular,
+\[
+\boxed{
+L(\gamma)
+=
+\int_\gamma ds
+=
+\int_a^b|\gamma'(t)|\,dt.
+}
+\]
+
+More generally, for a scalar function \(f\) defined on the curve,
+\[
+\boxed{
+\int_\gamma f\,ds
+=
+\int_a^b
+f(\gamma(t))
+|\gamma'(t)|\,dt.
+}
+\]
+
+Unlike the integral of a \(1\)-form
+\[
+\int_\gamma\omega,
+\]
+this integral does not change when the direction in which the curve is
+traversed is reversed.
+
+
+% ============================================================
+\subsection{The Area Element of a Surface in \(\mathbb{R}^3\)}
+\label{subsec:surface-area-element-r3}
+% ============================================================
+
+Let
+\[
+r:D\subseteq\mathbb{R}^2\to S\subseteq\mathbb{R}^3,
+\qquad
+(u,v)\longmapsto r(u,v)
+\]
+be a regular parametrization.
+
+The Gram matrix is
+\[
+G
+=
+\begin{pmatrix}
+\langle r_u,r_u\rangle
+&
+\langle r_u,r_v\rangle
+\\
+\langle r_v,r_u\rangle
+&
+\langle r_v,r_v\rangle
+\end{pmatrix}.
+\]
+Therefore
+\[
+\det G
+=
+|r_u|^2|r_v|^2
+-
+\langle r_u,r_v\rangle^2.
+\]
+By the elementary identity for the cross product,
+\[
+|r_u\times r_v|^2
+=
+|r_u|^2|r_v|^2
+-
+\langle r_u,r_v\rangle^2.
+\]
+Hence
+\[
+\boxed{
+dS
+=
+|r_u\times r_v|\,du\,dv.
+}
+\]
+
+Thus for a scalar function \(f\) on \(S\),
+\[
+\boxed{
+\int_S f\,dS
+=
+\int_D
+f(r(u,v))
+|r_u\times r_v|
+\,du\,dv.
+}
+\]
+
+This is the principal computational formula for surface integrals of scalar
+functions.
+
+
+% ------------------------------------------------------------
+\subsubsection{Graphs}
+% ------------------------------------------------------------
+
+Suppose
+\[
+S
+=
+\left\{
+(x,y,z):
+z=f(x,y),
+\ (x,y)\in D
+\right\}.
+\]
+Use the parametrization
+\[
+r(x,y)
+=
+(x,y,f(x,y)).
+\]
+Then
+\[
+r_x
+=
+(1,0,f_x),
+\qquad
+r_y
+=
+(0,1,f_y),
+\]
+so
+\[
+r_x\times r_y
+=
+(-f_x,-f_y,1).
+\]
+Consequently
+\[
+|r_x\times r_y|
+=
+\sqrt{
+1+f_x^2+f_y^2
+}.
+\]
+
+Therefore
+\[
+\boxed{
+dS
+=
+\sqrt{
+1+f_x^2+f_y^2
+}\,dx\,dy
+}
+\]
+and
+\[
+\boxed{
+\int_S\rho\,dS
+=
+\int_D
+\rho(x,y,f(x,y))
+\sqrt{
+1+f_x^2+f_y^2
+}
+\,dx\,dy.
+}
+\]
+
+\begin{observation}[The first computational distinction]
+\label{obs:surface-integral-first-kind-computation}
+For a parametrized surface, two superficially similar expressions behave very
+differently:
+\[
+\int_S f\,dS
+\qquad\text{and}\qquad
+\int_S\omega.
+\]
+
+For the first,
+\[
+dS
+=
+|r_u\times r_v|\,du\,dv
+\]
+contains an absolute magnitude and is insensitive to orientation.
+
+For the second, the oriented tangent frame itself is retained, so changing
+orientation changes the sign.
+
+This is the computational origin of the traditional distinction between
+integrals of first and second kind.
+\end{observation}
+
+
+% ============================================================
+\subsection{The Volume Element on a Hypersurface}
+\label{subsec:volume-element-hypersurface}
+% ============================================================
+
+We now return to the invariant description.
+
+Let \(S\) be a smooth hypersurface in an oriented Euclidean space
+\(\mathbb{R}^n\).  Suppose that \(S\) is oriented by a continuous unit normal
+field
+\[
+\eta(x)
+=
+\bigl(
+\eta^1(x),\ldots,\eta^n(x)
+\bigr).
+\]
+
+Let
+\[
+\mathcal V
+=
+dx^1\wedge\cdots\wedge dx^n
+\]
+be the standard \(n\)-dimensional volume form in the ambient space.
+
+If
+\[
+\xi_1,\ldots,\xi_{n-1}
+\]
+is a positively oriented tangent frame on \(S\), then by the convention
+relating the orientation of the hypersurface to its normal,
+\[
+(\eta,\xi_1,\ldots,\xi_{n-1})
+\]
+is positively oriented in \(\mathbb{R}^n\).
+
+Since \(|\eta|=1\),
+\[
+\mathcal V
+(\eta,\xi_1,\ldots,\xi_{n-1})
+\]
+is precisely the oriented \((n-1)\)-dimensional volume of the tangent
+parallelepiped.
+
+Thus
+\[
+\boxed{
+\Omega(\xi_1,\ldots,\xi_{n-1})
+=
+\mathcal V
+(\eta,\xi_1,\ldots,\xi_{n-1}).
+}
+\]
+
+Equivalently, in the language of contraction,
+\[
+\boxed{
+\Omega
+=
+\iota_\eta\mathcal V
+\big|_S.
+}
+\]
+
+Expanding the determinant along the first row gives the Cartesian expression
+\[
+\boxed{
+\Omega
+=
+\sum_{i=1}^n
+(-1)^{i-1}
+\eta^i
+\,dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^n.
+}
+\]
+Here the hat indicates omission of the corresponding factor.
+
+For each \(i\),
+\[
+\boxed{
+\eta^i\Omega
+=
+(-1)^{i-1}
+dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^n
+}
+\]
+when the forms are restricted to tangent vectors of \(S\).
+
+Geometrically, these identities express the oriented areas of projections
+onto the coordinate hyperplanes.
+
+
+% ============================================================
+\subsection{The Cartesian Formula in \(\mathbb{R}^3\)}
+\label{subsec:cartesian-volume-element-r3}
+% ============================================================
+
+For a surface \(S\subseteq\mathbb{R}^3\), let
+\[
+n
+=
+(n_1,n_2,n_3)
+\]
+be the chosen unit normal.  Then
+\[
+\boxed{
+dS
+=
+n_1\,dy\wedge dz
++
+n_2\,dz\wedge dx
++
+n_3\,dx\wedge dy.
+}
+\]
+
+Equivalently,
+\[
+\boxed{
+n_1\,dS=dy\wedge dz,
+}
+\]
+\[
+\boxed{
+n_2\,dS=dz\wedge dx,
+}
+\]
+and
+\[
+\boxed{
+n_3\,dS=dx\wedge dy,
+}
+\]
+where the coordinate \(2\)-forms are understood after restriction to the
+surface.
+
+If
+\[
+n
+=
+(\cos\alpha_1,\cos\alpha_2,\cos\alpha_3),
+\]
+then
+\[
+dS
+=
+\cos\alpha_1\,dy\wedge dz
++
+\cos\alpha_2\,dz\wedge dx
++
+\cos\alpha_3\,dx\wedge dy.
+\]
+
+\begin{remark}[The notation \(dS\)]
+\label{rem:dS-not-differential}
+The symbol \(dS\), like \(ds\), is conventional notation for a volume
+element.  It should not be interpreted as the exterior differential of some
+function \(S\).
+
+The notation is nevertheless extremely convenient and will be used
+throughout the remainder of the chapter.
+\end{remark}
+
+
+% ============================================================
+\subsection{Integrals of the First Kind}
+\label{subsec:integrals-first-kind}
+% ============================================================
+
+We can now give the precise meaning of the mass integral introduced at the
+beginning of the section.
+
+\begin{definition}[Integral of the first kind]
+\label{def:surface-integral-first-kind}
+Let \(S\) be a smooth \(k\)-dimensional surface and let
+\[
+\rho:S\to\mathbb{R}
+\]
+be continuous.  Choose an orientation of \(S\) and let \(\Omega\) be the
+corresponding volume element.
+
+The integral
+\[
+\boxed{
+\int_S\rho\,dS
+:=
+\int_S\rho\,\Omega
+}
+\]
+is called an \emph{integral of the first kind}.
+\end{definition}
+
+Although the right-hand side is written as an integral of a differential
+form, the resulting quantity is independent of orientation.
+
+Indeed, after reversing the orientation,
+\[
+S\longmapsto -S
+\]
+and simultaneously
+\[
+\Omega\longmapsto-\Omega.
+\]
+Hence
+\[
+\int_{-S}\rho(-\Omega)
+=
+\int_S\rho\Omega.
+\]
+
+For a parametrization
+\[
+\varphi:D\subseteq\mathbb{R}^k\to S
+\]
+we obtain the practical formula
+\[
+\boxed{
+\int_S\rho\,dS
+=
+\int_D
+\rho(\varphi(t))
+\sqrt{\det(g_{ij}(t))}
+\,dt^1\cdots dt^k.
+}
+\]
+
+No orientation check is required in this formula.
+
+\begin{definition}[First-kind integral on a piecewise-smooth surface]
+\label{def:first-kind-piecewise-smooth}
+Let
+\[
+S=\bigcup_\alpha S_\alpha
+\]
+be a piecewise-smooth \(k\)-surface, possibly non-orientable, decomposed into
+smooth parametrized pieces with lower-dimensional intersections.
+
+Define
+\[
+\boxed{
+\int_S\rho\,dS
+=
+\sum_\alpha
+\int_{S_\alpha}\rho\,dS.
+}
+\]
+\end{definition}
+
+Thus first-kind integrals are meaningful even on non-orientable surfaces.
+
+
+% ============================================================
+\subsection{Integrals of the Second Kind}
+\label{subsec:integrals-second-kind}
+% ============================================================
+
+The integrals studied in the preceding section are traditionally distinguished
+from the preceding scalar integrals.
+
+\begin{definition}[Integral of the second kind]
+\label{def:integral-second-kind}
+An integral
+\[
+\int_S\omega
+\]
+of a \(k\)-form over an oriented \(k\)-dimensional surface is traditionally
+called an \emph{integral of the second kind}.
+\end{definition}
+
+Thus
+
+\[
+\text{first kind}
+\quad\Longleftrightarrow\quad
+\int_S\rho\,dS,
+\]
+where orientation does not affect the value, whereas
+\[
+\text{second kind}
+\quad\Longleftrightarrow\quad
+\int_S\omega,
+\]
+where
+\[
+\int_{-S}\omega
+=
+-\int_S\omega.
+\]
+
+The distinction is useful computationally, but from the viewpoint of
+differential forms it is less fundamental than it first appears.
+
+\begin{proposition}[Every top-degree form is a scalar multiple of the volume element]
+\label{prop:top-form-multiple-volume-element}
+Let \(S\) be an oriented \(k\)-dimensional smooth surface and let
+\(\omega\) be a \(k\)-form on \(S\).  Then there exists a unique scalar
+function \(\rho\) such that
+\[
+\boxed{
+\omega=\rho\,\Omega.
+}
+\]
+Consequently,
+\[
+\boxed{
+\int_S\omega
+=
+\int_S\rho\,\Omega.
+}
+\]
+\end{proposition}
+
+\begin{proof}
+For each \(x\in S\), the vector space
+\[
+\Lambda^k(T_xS)^*
+\]
+is one-dimensional.  Since the volume element
+\[
+\Omega_x
+\]
+is nonzero, every \(k\)-form at \(x\) is a unique scalar multiple of it:
+\[
+\omega_x
+=
+\rho(x)\Omega_x.
+\]
+Doing this pointwise defines the required scalar function \(\rho\).
+\end{proof}
+
+\begin{remark}[One underlying theory]
+\label{rem:one-underlying-integration-theory}
+The terminology ``first kind'' and ``second kind'' is therefore somewhat
+artificial.
+
+Coordinate-independent integration is fundamentally integration of
+top-degree differential forms.  A first-kind integral is simply a case in
+which the form is written relative to the geometrically distinguished volume
+element.
+
+The distinction remains useful because the two forms of notation emphasize
+different geometric information.
+\end{remark}
+
+
+% ============================================================
+\subsection{Work as an Integral of the First Kind}
+\label{subsec:work-first-kind}
+% ============================================================
+
+Let
+\[
+\gamma:[a,b]\to\mathbb{R}^n
+\]
+be a regular oriented curve and let
+\[
+e
+=
+\frac{\gamma'}{|\gamma'|}
+\]
+be its unit tangent vector in the positive direction.
+
+Since
+\[
+d\mathbf r
+=
+\gamma'(t)\,dt
+=
+e\,ds,
+\]
+the work of a vector field \(F\) can be written as
+\[
+\int_\gamma
+F\cdot d\mathbf r
+=
+\int_\gamma
+\langle F,e\rangle\,ds.
+\]
+
+Thus
+\[
+\boxed{
+A
+=
+\int_\gamma
+\langle F,e\rangle\,ds.
+}
+\]
+
+The scalar quantity
+\[
+\langle F,e\rangle
+\]
+is the tangential component of the force.
+
+The orientation information has not disappeared: it is now contained in the
+unit tangent \(e\).  Reversing the orientation changes
+\[
+e\longmapsto-e
+\]
+while leaving \(ds\) unchanged, and therefore changes the sign of the work.
+
+
+% ============================================================
+\subsection{Flux as an Integral of the First Kind}
+\label{subsec:flux-first-kind}
+% ============================================================
+
+Let \(S\subseteq\mathbb{R}^3\) be a smooth surface oriented by a unit normal
+field \(n\), and let \(V\) be a vector field.
+
+The flux form from the preceding section satisfies
+\[
+\omega_V
+=
+(V\cdot n)\,dS
+\]
+on tangent vectors to \(S\).  Hence
+\[
+\boxed{
+\int_S\omega_V
+=
+\int_S
+\langle V,n\rangle\,dS.
+}
+\]
+
+Thus the flux is
+\[
+\boxed{
+\Phi
+=
+\int_S
+V\cdot n\,dS.
+}
+\]
+
+The scalar quantity
+\[
+V\cdot n
+\]
+is the normal component of the velocity field.
+
+Again, all orientation information is carried by the normal vector:
+\[
+n\longmapsto-n
+\]
+changes the sign of the flux, whereas \(dS\) itself remains the ordinary
+positive area element in the computational formula.
+
+
+% ============================================================
+\subsection{Vector Elements of Length and Area}
+\label{subsec:vector-elements-length-area}
+% ============================================================
+
+It is often convenient to combine magnitude and orientation into a vector
+element.
+
+For an oriented curve define
+\[
+\boxed{
+d\mathbf s
+:=
+e\,ds.
+}
+\]
+Then
+\[
+d\mathbf s=d\mathbf r
+\]
+along the curve and
+\[
+\boxed{
+A
+=
+\int_\gamma
+F\cdot d\mathbf s.
+}
+\]
+
+For an oriented surface define
+\[
+\boxed{
+d\mathbf S
+:=
+n\,dS.
+}
+\]
+Then the flux takes the compact form
+\[
+\boxed{
+\Phi
+=
+\int_S
+V\cdot d\mathbf S.
+}
+\]
+
+These notations are particularly transparent physically:
+
+\[
+d\mathbf s
+=
+\text{oriented infinitesimal displacement},
+\]
+whereas
+\[
+d\mathbf S
+=
+\text{oriented infinitesimal area}.
+\]
+
+
+% ============================================================
+\subsection{Two Physical Integral Laws}
+\label{subsec:physical-integral-laws}
+% ============================================================
+
+The distinction between circulation and flux appears naturally in classical
+field theory.
+
+If \(E\) denotes an electric field and \(B\) a time-dependent magnetic field,
+Faraday's law has the integral form
+\[
+\boxed{
+\oint_{\Gamma}
+E\cdot d\mathbf s
+=
+-
+\frac{\partial}{\partial t}
+\int_S
+B\cdot d\mathbf S,
+}
+\]
+where
+\[
+\partial S=\Gamma
+\]
+with compatible orientations.
+
+The line integral on the left is the circulation of the electric field, while
+the surface integral on the right is the magnetic flux.
+
+Similarly, in the static form considered here, Ampère's law may be written
+schematically as
+\[
+\boxed{
+\oint_{\Gamma}
+B\cdot d\mathbf s
+=
+\frac{1}{\varepsilon_0c^2}
+\int_S
+j\cdot d\mathbf S,
+}
+\]
+where \(j\) is the electric-current density.
+
+\begin{remark}[Why these formulas belong here]
+\label{rem:faraday-ampere-here}
+The purpose of these examples is not to develop electrodynamics.  They show
+that circulation along a boundary curve and flux across a spanning surface
+are natural physical quantities.
+
+The next section will reveal the mathematical mechanism connecting precisely
+such boundary and interior integrals.
+\end{remark}
+
+
+% ============================================================
+\subsection{Basic Estimates for Integrals of the First Kind}
+\label{subsec:first-kind-estimates}
+% ============================================================
+
+The standard estimates for ordinary integrals extend immediately to
+first-kind line and surface integrals.
+
+\begin{proposition}[Basic estimate]
+\label{prop:first-kind-basic-estimate}
+Let \(S\) be a piecewise-smooth \(k\)-dimensional surface and let \(f\) be
+integrable on \(S\).  Then
+\[
+\boxed{
+\left|
+\int_Sf\,dS
+\right|
+\le
+\int_S|f|\,dS.
+}
+\]
+
+If
+\[
+|f(x)|\le M
+\qquad
+\text{for all }x\in S,
+\]
+then
+\[
+\boxed{
+\left|
+\int_Sf\,dS
+\right|
+\le
+M\,\operatorname{Vol}_k(S).
+}
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a parametrization
+\[
+\varphi:D\to S.
+\]
+Then
+\[
+\int_Sf\,dS
+=
+\int_D
+f(\varphi(t))
+\sqrt{\det G(t)}\,dt.
+\]
+Since
+\[
+\sqrt{\det G(t)}\ge0,
+\]
+the ordinary integral inequality gives
+\begin{align*}
+\left|
+\int_Sf\,dS
+\right|
+&\le
+\int_D
+|f(\varphi(t))|
+\sqrt{\det G(t)}\,dt
+\\
+&=
+\int_S|f|\,dS.
+\end{align*}
+If \(|f|\le M\), then
+\[
+\int_S|f|\,dS
+\le
+M\int_SdS
+=
+M\,\operatorname{Vol}_k(S).
+\]
+\end{proof}
+
+For a curve of length \(L\), this reduces to
+\[
+\boxed{
+\left|
+\int_\gamma f\,ds
+\right|
+\le
+ML.
+}
+\]
+
+
+% ============================================================
+\subsection{Mass, Center of Mass, and Moments}
+\label{subsec:mass-center-moments}
+% ============================================================
+
+First-kind integrals provide the natural language for mass distributions.
+
+Let \(S\subseteq\mathbb{R}^n\) carry density
+\[
+\rho:S\to[0,\infty).
+\]
+Its total mass is
+\[
+\boxed{
+m
+=
+\int_S\rho\,dS.
+}
+\]
+
+For a material curve
+\[
+\gamma\subseteq\mathbb{R}^3,
+\]
+the center of mass
+\[
+\bar x
+=
+(\bar x^1,\bar x^2,\bar x^3)
+\]
+is characterized by
+\[
+\boxed{
+\bar x^i
+\int_\gamma\rho\,ds
+=
+\int_\gamma
+x^i\rho\,ds,
+\qquad
+i=1,2,3.
+}
+\]
+Therefore
+\[
+\boxed{
+\bar x^i
+=
+\frac{
+\displaystyle\int_\gamma x^i\rho\,ds
+}{
+\displaystyle\int_\gamma\rho\,ds
+}.
+}
+\]
+
+Exactly the same reasoning gives the surface formula
+\[
+\boxed{
+\bar x^i
+=
+\frac{
+\displaystyle\int_Sx^i\rho\,dS
+}{
+\displaystyle\int_S\rho\,dS
+},
+\qquad
+i=1,\ldots,n.
+}
+\]
+
+If \(L\) is an axis in \(\mathbb{R}^3\), the moment of inertia of a mass
+distribution on \(S\) about \(L\) is
+\[
+\boxed{
+I_L
+=
+\int_S
+r_L(x)^2
+\rho(x)\,dS,
+}
+\]
+where
+\[
+r_L(x)
+=
+\operatorname{dist}(x,L).
+\]
+
+For example, about the \(z\)-axis,
+\[
+\boxed{
+I_z
+=
+\int_S
+(x^2+y^2)\rho\,dS.
+}
+\]
+
+
+% ============================================================
+\subsection{Examples}
+\label{subsec:first-kind-examples}
+% ============================================================
+
+\begin{example}[Mass of a helical wire]
+\label{ex:mass-helical-wire}
+Consider one turn of the helix
+\[
+\gamma(t)
+=
+(a\cos t,a\sin t,bt),
+\qquad
+0\le t\le2\pi,
+\]
+with constant linear density \(\rho_0\).
+
+We have
+\[
+\gamma'(t)
+=
+(-a\sin t,a\cos t,b),
+\]
+so
+\[
+|\gamma'(t)|
+=
+\sqrt{a^2+b^2}.
+\]
+Hence
+\[
+ds
+=
+\sqrt{a^2+b^2}\,dt.
+\]
+
+Therefore
+\begin{align*}
+m
+&=
+\int_\gamma\rho_0\,ds
+\\
+&=
+\rho_0
+\int_0^{2\pi}
+\sqrt{a^2+b^2}\,dt
+\\
+&=
+2\pi\rho_0\sqrt{a^2+b^2}.
+\end{align*}
+Thus
+\[
+\boxed{
+m
+=
+2\pi\rho_0\sqrt{a^2+b^2}.
+}
+\]
+\end{example}
+
+
+\begin{example}[Center of mass of a homogeneous hemisphere]
+\label{ex:center-mass-hemisphere}
+Let
+\[
+S
+=
+\left\{
+(x,y,z):
+x^2+y^2+z^2=R^2,
+\ z\ge0
+\right\}
+\]
+be the upper hemisphere with uniform surface density.
+
+By rotational symmetry about the \(z\)-axis,
+\[
+\bar x=\bar y=0.
+\]
+It remains only to compute \(\bar z\).
+
+Use spherical coordinates
+\[
+r(\theta,\varphi)
+=
+\bigl(
+R\sin\varphi\cos\theta,
+R\sin\varphi\sin\theta,
+R\cos\varphi
+\bigr),
+\]
+where
+\[
+0\le\theta\le2\pi,
+\qquad
+0\le\varphi\le\frac{\pi}{2}.
+\]
+The area element is
+\[
+dS
+=
+R^2\sin\varphi\,d\varphi\,d\theta.
+\]
+
+The total area is
+\[
+\operatorname{Area}(S)
+=
+2\pi R^2.
+\]
+Hence, for constant density, the density cancels from the quotient and
+\begin{align*}
+\bar z
+&=
+\frac{
+\displaystyle
+\int_S z\,dS
+}{
+\displaystyle
+\int_SdS
+}
+\\
+&=
+\frac{
+\displaystyle
+\int_0^{2\pi}
+\int_0^{\pi/2}
+R\cos\varphi
+\,
+R^2\sin\varphi
+\,d\varphi\,d\theta
+}{
+2\pi R^2
+}
+\\
+&=
+\frac{
+2\pi R^3
+\displaystyle
+\int_0^{\pi/2}
+\cos\varphi\sin\varphi\,d\varphi
+}{
+2\pi R^2
+}
+\\
+&=
+\frac{
+2\pi R^3\cdot\frac12
+}{
+2\pi R^2
+}
+\\
+&=
+\frac{R}{2}.
+\end{align*}
+
+Therefore the center of mass of the hemispherical \emph{surface} is
+\[
+\boxed{
+\left(
+0,0,\frac{R}{2}
+\right).
+}
+\]
+
+Notice that this is the center of mass of the surface, not of the solid
+hemisphere; the two answers are different.
+\end{example}
+
+
+\begin{example}[Flux through a graph]
+\label{ex:flux-through-graph}
+Let
+\[
+S
+=
+\left\{
+(x,y,z):
+z=f(x,y),
+\ (x,y)\in D
+\right\}
+\]
+be oriented upward, and let
+\[
+V=(P,Q,R)
+\]
+be a vector field.
+
+The upward-oriented vector area element is
+\[
+d\mathbf S
+=
+(-f_x,-f_y,1)\,dx\,dy.
+\]
+Hence
+\[
+\boxed{
+\int_S
+V\cdot n\,dS
+=
+\int_D
+\left[
+-Pf_x-Qf_y+R
+\right]_{z=f(x,y)}
+dx\,dy.
+}
+\]
+
+This form is often more convenient computationally than first normalizing the
+normal vector.  Indeed,
+\[
+n
+=
+\frac{(-f_x,-f_y,1)}
+{\sqrt{1+f_x^2+f_y^2}},
+\]
+while
+\[
+dS
+=
+\sqrt{1+f_x^2+f_y^2}\,dx\,dy,
+\]
+so the normalization factors cancel.
+\end{example}
+
+
+% ============================================================
+\subsection{A Practical Dictionary}
+\label{subsec:first-second-kind-dictionary}
+% ============================================================
+
+\begin{observation}[The four standard integrals]
+\label{obs:four-standard-geometric-integrals}
+In ordinary three-dimensional computations, the theory developed so far
+reduces most frequently to four standard forms.
+
+\medskip
+
+\noindent
+\textbf{Scalar integral along a curve:}
+\[
+\boxed{
+\int_\gamma f\,ds
+=
+\int_a^b
+f(\gamma(t))
+|\gamma'(t)|\,dt.
+}
+\]
+
+\noindent
+\textbf{Work or circulation along an oriented curve:}
+\[
+\boxed{
+\int_\gamma
+F\cdot d\mathbf r
+=
+\int_a^b
+F(\gamma(t))
+\cdot\gamma'(t)\,dt.
+}
+\]
+
+\noindent
+\textbf{Scalar integral over a surface:}
+\[
+\boxed{
+\int_Sf\,dS
+=
+\int_D
+f(r(u,v))
+|r_u\times r_v|
+\,du\,dv.
+}
+\]
+
+\noindent
+\textbf{Flux through an oriented surface:}
+\[
+\boxed{
+\int_S
+F\cdot n\,dS
+=
+\int_D
+F(r(u,v))
+\cdot
+(r_u\times r_v)
+\,du\,dv,
+}
+\]
+provided \(r_u\times r_v\) gives the prescribed orientation.
+
+\medskip
+
+The absolute value in
+\[
+|r_u\times r_v|
+\]
+is the quickest visual indication of an orientation-independent
+first-kind integral.  The oriented vector
+\[
+r_u\times r_v
+\]
+is the corresponding indication of a second-kind integral.
+\end{observation}
+
+\section{The Fundamental Integral Formulas of Analysis}
+\label{sec:fundamental-integral-formulas}
+
+The preceding sections developed the local theory of integration on curves and
+surfaces.  A differential form is evaluated on tangent vectors, pulled back to
+a parameter domain, and integrated there by means of an ordinary multiple
+integral.
+
+We now arrive at a much deeper phenomenon.  Under suitable hypotheses, the
+integral of a differential form over the boundary of a geometric object is
+determined by the exterior derivative of that form in the interior.
+
+In one dimension this principle is already familiar:
+\[
+\int_a^b f'(x)\,dx
+=
+f(b)-f(a).
+\]
+The formulas of Green, Gauss--Ostrogradskii, and Stokes are its
+higher-dimensional counterparts.  Their final common form is
+\[
+\boxed{
+\int_M d\omega
+=
+\int_{\partial M}\omega.
+}
+\]
+
+The power of these formulas is both theoretical and computational.  They allow
+an integral over a complicated boundary to be replaced by an integral over its
+interior, or conversely, whenever the latter is easier to evaluate.
+
+
+% ============================================================
+\subsection{Green's Theorem}
+\label{subsec:green-theorem}
+% ============================================================
+
+Let \(D\subseteq\mathbb{R}^2\) be a compact plane domain whose boundary is
+piecewise smooth.  The standard orientation of the plane is determined by
+the ordered basis
+\[
+(e_x,e_y).
+\]
+The induced positive orientation on
+\[
+\partial D
+\]
+is the counterclockwise orientation: as the boundary is traversed positively,
+the domain remains locally on the left.
+
+Let
+\[
+\omega
+=
+P(x,y)\,dx
++
+Q(x,y)\,dy
+\]
+be a smooth \(1\)-form on a neighborhood of \(D\).  Its exterior derivative is
+\[
+d\omega
+=
+dP\wedge dx+dQ\wedge dy.
+\]
+Since
+\[
+dP
+=
+P_x\,dx+P_y\,dy,
+\qquad
+dQ
+=
+Q_x\,dx+Q_y\,dy,
+\]
+we obtain
+\[
+d\omega
+=
+P_y\,dy\wedge dx
++
+Q_x\,dx\wedge dy
+=
+(Q_x-P_y)\,dx\wedge dy.
+\]
+
+This is precisely the integrand appearing in Green's theorem.
+
+\begin{theorem}[Green's theorem]
+\label{thm:green}
+Let \(D\subseteq\mathbb{R}^2\) be a compact domain admitting a finite
+decomposition into elementary domains with piecewise-smooth boundaries.
+Suppose that
+\[
+P,Q\in C^1
+\]
+on a neighborhood of \(D\).  Then
+\[
+\boxed{
+\int_{\partial D}
+P\,dx+Q\,dy
+=
+\iint_D
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)
+dx\,dy,
+}
+\]
+where \(\partial D\) carries the orientation induced by the standard
+orientation of \(D\).
+
+Equivalently,
+\[
+\boxed{
+\int_{\partial D}\omega
+=
+\int_D d\omega.
+}
+\]
+\end{theorem}
+
+
+% ------------------------------------------------------------
+\subsubsection{Proof on an elementary domain}
+% ------------------------------------------------------------
+
+\begin{proof}
+We first establish separately the two identities
+\[
+-\iint_D
+P_y\,dx\,dy
+=
+\int_{\partial D}P\,dx
+\]
+and
+\[
+\iint_D
+Q_x\,dx\,dy
+=
+\int_{\partial D}Q\,dy.
+\]
+
+Suppose first that \(D\) is \(y\)-simple:
+\[
+D
+=
+\left\{
+(x,y):
+a\le x\le b,\quad
+\varphi_1(x)\le y\le\varphi_2(x)
+\right\}.
+\]
+By Fubini's theorem and the Newton--Leibniz formula,
+\begin{align*}
+-\iint_D P_y\,dx\,dy
+&=
+-\int_a^b
+\left[
+\int_{\varphi_1(x)}^{\varphi_2(x)}
+P_y(x,y)\,dy
+\right]dx
+\\
+&=
+-\int_a^b
+\left[
+P(x,\varphi_2(x))
+-
+P(x,\varphi_1(x))
+\right]dx
+\\
+&=
+\int_a^b
+P(x,\varphi_1(x))\,dx
+-
+\int_a^b
+P(x,\varphi_2(x))\,dx.
+\end{align*}
+
+The lower boundary is traversed from left to right in the positive
+orientation, while the upper boundary is traversed from right to left.
+The two vertical pieces contribute nothing to
+\[
+P\,dx,
+\]
+because \(dx=0\) there.  Hence
+\[
+-\iint_D P_y\,dx\,dy
+=
+\int_{\partial D}P\,dx.
+\]
+
+Similarly, suppose that \(D\) is \(x\)-simple:
+\[
+D
+=
+\left\{
+(x,y):
+c\le y\le d,\quad
+\psi_1(y)\le x\le\psi_2(y)
+\right\}.
+\]
+Then
+\begin{align*}
+\iint_D Q_x\,dx\,dy
+&=
+\int_c^d
+\left[
+\int_{\psi_1(y)}^{\psi_2(y)}
+Q_x(x,y)\,dx
+\right]dy
+\\
+&=
+\int_c^d
+\left[
+Q(\psi_2(y),y)
+-
+Q(\psi_1(y),y)
+\right]dy
+\\
+&=
+\int_{\partial D}Q\,dy.
+\end{align*}
+
+For a domain that is simultaneously of these two elementary types, adding the
+two identities gives
+\[
+\int_{\partial D}
+P\,dx+Q\,dy
+=
+\iint_D
+(Q_x-P_y)\,dx\,dy.
+\]
+
+Finally, let \(D\) be decomposed into finitely many such elementary domains.
+Applying the formula on each piece and summing, every internal boundary is
+traversed twice with opposite orientations.  Its two line integrals therefore
+cancel.  Only the integral over the exterior boundary \(\partial D\) remains.
+This proves the theorem for the stated class of domains.
+\end{proof}
+
+\begin{remark}[Why internal boundaries disappear]
+\label{rem:internal-boundary-cancellation-green}
+The cancellation of internal boundaries is one of the central mechanisms
+behind all the integral formulas of this section.
+
+If two neighboring oriented pieces share an edge \(C\), then the orientation
+induced on \(C\) by one piece is the reverse of that induced by the other.
+Hence
+\[
+\int_C\omega+\int_{-C}\omega=0.
+\]
+
+The same phenomenon will reappear for surfaces and in arbitrary dimension.
+\end{remark}
+
+
+% ============================================================
+\subsection{Area from a Boundary Integral}
+\label{subsec:green-area-formula}
+% ============================================================
+
+Green's theorem immediately converts area into a line integral.
+
+Take
+\[
+P=-\frac{y}{2},
+\qquad
+Q=\frac{x}{2}.
+\]
+Then
+\[
+Q_x-P_y
+=
+\frac12+\frac12
+=
+1.
+\]
+Therefore
+\[
+\operatorname{Area}(D)
+=
+\iint_D1\,dx\,dy
+=
+\frac12
+\int_{\partial D}
+(x\,dy-y\,dx).
+\]
+
+\begin{corollary}[Area formulas]
+\label{cor:green-area-formulas}
+For a positively oriented piecewise-smooth boundary,
+\[
+\boxed{
+\operatorname{Area}(D)
+=
+\frac12
+\int_{\partial D}
+(x\,dy-y\,dx).
+}
+\]
+Equivalently,
+\[
+\boxed{
+\operatorname{Area}(D)
+=
+\int_{\partial D}x\,dy
+=
+-\int_{\partial D}y\,dx.
+}
+\]
+\end{corollary}
+
+\begin{example}[Area of an ellipse]
+\label{ex:green-area-ellipse}
+Let
+\[
+D
+=
+\left\{
+(x,y):
+\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1
+\right\}.
+\]
+Its positively oriented boundary is
+\[
+\gamma(t)
+=
+(a\cos t,b\sin t),
+\qquad
+0\le t\le2\pi.
+\]
+Hence
+\[
+dx=-a\sin t\,dt,
+\qquad
+dy=b\cos t\,dt.
+\]
+Using the symmetric area formula,
+\begin{align*}
+\operatorname{Area}(D)
+&=
+\frac12
+\int_0^{2\pi}
+\left(
+a\cos t\cdot b\cos t
+-
+b\sin t\cdot(-a\sin t)
+\right)dt
+\\
+&=
+\frac{ab}{2}
+\int_0^{2\pi}
+\left(
+\cos^2t+\sin^2t
+\right)dt
+\\
+&=
+\pi ab.
+\end{align*}
+Thus
+\[
+\boxed{
+\operatorname{Area}(D)=\pi ab.
+}
+\]
+\end{example}
+
+
+% ============================================================
+\subsection{A Topological Consequence of Green's Theorem}
+\label{subsec:green-brouwer}
+% ============================================================
+
+The following application is not needed for computation, but it reveals that
+Green's theorem already contains information of a topological nature.
+
+\begin{proposition}[Smooth Brouwer fixed-point theorem in the disk]
+\label{prop:brouwer-disk-smooth}
+Every smooth mapping
+\[
+f:B\to B
+\]
+of the closed unit disk
+\[
+B
+=
+\left\{
+(x,y):
+x^2+y^2\le1
+\right\}
+\]
+into itself has a fixed point.
+\end{proposition}
+
+\begin{proof}
+Suppose, to the contrary, that
+\[
+f(x)\ne x
+\qquad
+\text{for every }x\in B.
+\]
+For each \(x\), draw the ray beginning at \(f(x)\) and passing through \(x\).
+It meets the boundary circle at a unique point.  This construction gives a
+smooth mapping
+\[
+\varphi:B\to\partial B
+\]
+whose restriction to \(\partial B\) is the identity.
+
+On
+\[
+\mathbb{R}^2\setminus\{0\}
+\]
+consider the angular form
+\[
+\omega
+=
+\frac{-y\,dx+x\,dy}{x^2+y^2}.
+\]
+A direct computation gives
+\[
+d\omega=0.
+\]
+Since \(\varphi(B)\subseteq\partial B\subseteq\mathbb{R}^2\setminus\{0\}\),
+the pullback \(\varphi^*\omega\) is defined on \(B\), and
+\[
+d(\varphi^*\omega)
+=
+\varphi^*(d\omega)
+=
+0.
+\]
+Green's theorem therefore gives
+\[
+\int_{\partial B}\varphi^*\omega
+=
+\int_Bd(\varphi^*\omega)
+=
+0.
+\]
+But
+\[
+\varphi|_{\partial B}
+=
+\operatorname{id}_{\partial B},
+\]
+so
+\[
+\int_{\partial B}\varphi^*\omega
+=
+\int_{\partial B}\omega.
+\]
+As computed earlier,
+\[
+\int_{\partial B}\omega=2\pi.
+\]
+This contradiction proves that \(f\) must possess a fixed point.
+\end{proof}
+
+\begin{remark}
+The full Brouwer fixed-point theorem applies to every continuous self-map of a
+closed ball in any finite dimension.  The argument above records only the
+smooth two-dimensional form naturally accessible from the present theory.
+The higher-dimensional smooth version will follow from the general Stokes
+formula.
+\end{remark}
+
+
+% ============================================================
+\subsection{The Gauss--Ostrogradskii Formula}
+\label{subsec:gauss-ostrogradskii}
+% ============================================================
+
+Green's theorem relates a line integral around a plane boundary to a double
+integral over its interior.  The corresponding three-dimensional formula
+relates a surface integral over the boundary of a solid to a triple integral
+over the solid.
+
+Let
+\[
+\omega
+=
+P\,dy\wedge dz
++
+Q\,dz\wedge dx
++
+R\,dx\wedge dy.
+\]
+Then
+\begin{align*}
+d\omega
+&=
+dP\wedge dy\wedge dz
++
+dQ\wedge dz\wedge dx
++
+dR\wedge dx\wedge dy
+\\
+&=
+P_x\,dx\wedge dy\wedge dz
++
+Q_y\,dy\wedge dz\wedge dx
++
+R_z\,dz\wedge dx\wedge dy
+\\
+&=
+(P_x+Q_y+R_z)
+\,dx\wedge dy\wedge dz.
+\end{align*}
+
+\begin{theorem}[Gauss--Ostrogradskii formula]
+\label{thm:gauss-ostrogradskii}
+Let \(D\subseteq\mathbb{R}^3\) be a compact domain admitting the standard
+finite decompositions into elementary domains, and let its piecewise-smooth
+boundary \(\partial D\) be oriented by the outward normal.  If
+\[
+P,Q,R\in C^1
+\]
+on a neighborhood of \(D\), then
+\[
+\boxed{
+\iiint_D
+(P_x+Q_y+R_z)
+\,dx\,dy\,dz
+=
+\iint_{\partial D}
+P\,dy\wedge dz
++
+Q\,dz\wedge dx
++
+R\,dx\wedge dy.
+}
+\]
+Equivalently,
+\[
+\boxed{
+\int_Dd\omega
+=
+\int_{\partial D}\omega.
+}
+\]
+\end{theorem}
+
+
+% ------------------------------------------------------------
+\subsubsection{Proof}
+% ------------------------------------------------------------
+
+\begin{proof}
+We prove first the term involving \(R_z\).
+
+Suppose
+\[
+D_z
+=
+\left\{
+(x,y,z):
+(x,y)\in G,\quad
+\varphi_1(x,y)\le z\le\varphi_2(x,y)
+\right\}.
+\]
+By Fubini's theorem and Newton--Leibniz,
+\begin{align*}
+\iiint_{D_z}
+R_z\,dx\,dy\,dz
+&=
+\iint_G
+\left[
+\int_{\varphi_1(x,y)}^{\varphi_2(x,y)}
+R_z(x,y,z)\,dz
+\right]
+dx\,dy
+\\
+&=
+\iint_G
+\left[
+R(x,y,\varphi_2(x,y))
+-
+R(x,y,\varphi_1(x,y))
+\right]
+dx\,dy.
+\end{align*}
+
+On the upper cap the outward orientation agrees with the positive
+\(dx\wedge dy\) orientation, whereas on the lower cap it is opposite.
+On the lateral surface,
+\[
+dx\wedge dy=0,
+\]
+because one tangent direction is vertical.  Therefore
+\[
+\iiint_{D_z}
+R_z\,dx\,dy\,dz
+=
+\iint_{\partial D_z}
+R\,dx\wedge dy.
+\]
+
+By decomposing a suitable domain into finitely many such \(z\)-simple pieces,
+the internal surface integrals cancel and we obtain
+\[
+\iiint_D
+R_z\,dx\,dy\,dz
+=
+\iint_{\partial D}
+R\,dx\wedge dy.
+\]
+
+Analogously,
+\[
+\iiint_D
+P_x\,dx\,dy\,dz
+=
+\iint_{\partial D}
+P\,dy\wedge dz
+\]
+and
+\[
+\iiint_D
+Q_y\,dx\,dy\,dz
+=
+\iint_{\partial D}
+Q\,dz\wedge dx.
+\]
+Adding the three identities yields the required formula.
+\end{proof}
+
+
+% ============================================================
+\subsection{Flux Form of the Gauss--Ostrogradskii Formula}
+\label{subsec:gauss-flux-form}
+% ============================================================
+
+Let
+\[
+F=(P,Q,R).
+\]
+Recall that the corresponding flux form is
+\[
+\omega_F
+=
+P\,dy\wedge dz
++
+Q\,dz\wedge dx
++
+R\,dx\wedge dy.
+\]
+On an oriented surface,
+\[
+\omega_F
+=
+(F\cdot n)\,dS.
+\]
+
+Thus the theorem can be written
+\[
+\boxed{
+\int_{\partial D}
+F\cdot n\,dS
+=
+\iiint_D
+(P_x+Q_y+R_z)\,dV.
+}
+\]
+
+The quantity
+\[
+P_x+Q_y+R_z
+\]
+will later be denoted
+\[
+\operatorname{div}F.
+\]
+With this notation,
+\[
+\boxed{
+\int_{\partial D}
+F\cdot n\,dS
+=
+\iiint_D
+\operatorname{div}F\,dV.
+}
+\]
+
+\begin{observation}[Why Gauss is computationally powerful]
+\label{obs:gauss-computational}
+When the surface is closed, direct parametrization may require several surface
+pieces.  The Gauss--Ostrogradskii formula replaces all of them by a single
+triple integral.
+
+For example, if
+\[
+F(x,y,z)=(x,y,z)
+\]
+and
+\[
+D=B_R(0),
+\]
+then
+\[
+\operatorname{div}F=3.
+\]
+Therefore
+\[
+\int_{\partial B_R}
+F\cdot n\,dS
+=
+3\operatorname{Vol}(B_R)
+=
+3\cdot\frac{4\pi R^3}{3}
+=
+\boxed{4\pi R^3}.
+\]
+
+This reproduces the sphere computation from Section~13.1 without
+parametrizing the sphere.
+\end{observation}
+
+
+% ============================================================
+\subsection{Archimedes' Principle}
+\label{subsec:archimedes-gauss}
+% ============================================================
+
+The following classical application is particularly suited to the
+Gauss--Ostrogradskii formula.
+
+\begin{example}[Archimedes' principle]
+\label{ex:archimedes-principle}
+Let a body occupy a domain
+\[
+D\subseteq\mathbb{R}^3
+\]
+and be completely immersed in a homogeneous liquid of density \(\rho\).
+
+Choose coordinates so that the \(xy\)-plane is the free surface of the liquid
+and the positive \(z\)-axis points upward.  If \(z\) denotes signed vertical
+position, hydrostatic pressure produces on the boundary
+\[
+S=\partial D
+\]
+a resultant force of the form
+\[
+F
+=
+\rho g
+\int_S
+z\,n\,dS,
+\]
+up to the sign convention used for depth.
+
+Using
+\[
+n\,dS
+=
+e_x\,dy\wedge dz
++
+e_y\,dz\wedge dx
++
+e_z\,dx\wedge dy,
+\]
+we obtain
+\begin{align*}
+F
+&=
+\rho g\,e_x
+\int_Sz\,dy\wedge dz
++
+\rho g\,e_y
+\int_Sz\,dz\wedge dx
+\\
+&\qquad+
+\rho g\,e_z
+\int_Sz\,dx\wedge dy.
+\end{align*}
+
+Apply the Gauss--Ostrogradskii formula separately:
+\[
+d(z\,dy\wedge dz)=0,
+\]
+\[
+d(z\,dz\wedge dx)=0,
+\]
+while
+\[
+d(z\,dx\wedge dy)
+=
+dz\wedge dx\wedge dy
+=
+dx\wedge dy\wedge dz.
+\]
+Therefore
+\[
+F
+=
+\rho g\,e_z
+\iiint_D
+dV.
+\]
+If
+\[
+V=\operatorname{Vol}(D),
+\]
+then
+\[
+\boxed{
+F=\rho gV\,e_z.
+}
+\]
+
+Thus the buoyant force equals the weight of the displaced liquid and is
+directed vertically upward.
+\end{example}
+
+
+% ============================================================
+\subsection{Volume from the Boundary}
+\label{subsec:volume-from-boundary}
+% ============================================================
+
+Another immediate consequence gives useful geometric formulas for volume.
+
+\begin{corollary}[Boundary formulas for volume]
+\label{cor:volume-boundary-formulas}
+Let \(D\subseteq\mathbb{R}^3\) be bounded by an outward-oriented
+piecewise-smooth surface.  Then
+\[
+\boxed{
+\operatorname{Vol}(D)
+=
+\frac13
+\int_{\partial D}
+\left(
+x\,dy\wedge dz
++
+y\,dz\wedge dx
++
+z\,dx\wedge dy
+\right).
+}
+\]
+Moreover,
+\[
+\boxed{
+\operatorname{Vol}(D)
+=
+\int_{\partial D}
+x\,dy\wedge dz
+}
+\]
+and cyclically
+\[
+\boxed{
+\operatorname{Vol}(D)
+=
+\int_{\partial D}
+y\,dz\wedge dx
+=
+\int_{\partial D}
+z\,dx\wedge dy.
+}
+\]
+\end{corollary}
+
+\begin{proof}
+For
+\[
+\omega
+=
+\frac13
+\left(
+x\,dy\wedge dz
++
+y\,dz\wedge dx
++
+z\,dx\wedge dy
+\right)
+\]
+we have
+\[
+d\omega
+=
+dx\wedge dy\wedge dz.
+\]
+Hence
+\[
+\int_{\partial D}\omega
+=
+\int_Dd\omega
+=
+\operatorname{Vol}(D).
+\]
+
+The remaining formulas follow similarly from
+\[
+d(x\,dy\wedge dz)
+=
+dx\wedge dy\wedge dz
+\]
+and its cyclic analogues.
+\end{proof}
+
+
+% ============================================================
+\subsection{Stokes' Formula in \(\mathbb{R}^3\)}
+\label{subsec:stokes-r3}
+% ============================================================
+
+We now return from the boundary of a three-dimensional domain to the boundary
+of an oriented two-dimensional surface.
+
+Let
+\[
+S\subseteq\mathbb{R}^3
+\]
+be an oriented compact piecewise-smooth surface with piecewise-smooth boundary
+\[
+\partial S.
+\]
+Its boundary is always given the induced orientation established in the
+preceding chapter.
+
+Let
+\[
+\omega
+=
+P\,dx+Q\,dy+R\,dz.
+\]
+A direct calculation gives
+\begin{align*}
+d\omega
+&=
+dP\wedge dx
++
+dQ\wedge dy
++
+dR\wedge dz
+\\
+&=
+(R_y-Q_z)\,dy\wedge dz
+\\
+&\quad+
+(P_z-R_x)\,dz\wedge dx
+\\
+&\quad+
+(Q_x-P_y)\,dx\wedge dy.
+\end{align*}
+
+\begin{theorem}[Stokes' formula in \(\mathbb{R}^3\)]
+\label{thm:stokes-r3}
+Let \(S\) be an oriented compact piecewise-smooth surface contained in a
+domain on which
+\[
+\omega=P\,dx+Q\,dy+R\,dz
+\]
+is smooth.  Then
+\[
+\boxed{
+\int_{\partial S}
+P\,dx+Q\,dy+R\,dz
+=
+\int_S d\omega.
+}
+\]
+Explicitly,
+\[
+\boxed{
+\begin{aligned}
+\int_{\partial S}
+P\,dx+Q\,dy+R\,dz
+&=
+\int_S
+(R_y-Q_z)\,dy\wedge dz
+\\
+&\quad+
+\int_S
+(P_z-R_x)\,dz\wedge dx
+\\
+&\quad+
+\int_S
+(Q_x-P_y)\,dx\wedge dy.
+\end{aligned}
+}
+\]
+\end{theorem}
+
+
+% ------------------------------------------------------------
+\subsubsection{Proof by pullback}
+% ------------------------------------------------------------
+
+\begin{proof}
+We first suppose that \(S\) is represented by one orientation-preserving
+parametrization
+\[
+\varphi:D\subseteq\mathbb{R}^2\to S,
+\]
+where \(D\) is a plane domain to which Green's theorem applies.
+
+The induced orientation conventions imply
+\[
+\int_{\partial S}\omega
+=
+\int_{\partial D}\varphi^*\omega.
+\]
+Green's theorem gives
+\[
+\int_{\partial D}\varphi^*\omega
+=
+\int_Dd(\varphi^*\omega).
+\]
+Exterior differentiation commutes with pullback:
+\[
+d(\varphi^*\omega)
+=
+\varphi^*(d\omega).
+\]
+Hence
+\[
+\int_Dd(\varphi^*\omega)
+=
+\int_D\varphi^*(d\omega)
+=
+\int_Sd\omega.
+\]
+Therefore
+\[
+\int_{\partial S}\omega
+=
+\int_Sd\omega.
+\]
+
+If \(S\) is piecewise smooth, decompose it into finitely many parametrized
+pieces and apply the preceding argument to each one.  Integrals over internal
+boundary curves occur twice with opposite orientations and cancel.  The
+remaining boundary is exactly \(\partial S\).
+\end{proof}
+
+\begin{observation}[The proof in one line]
+\label{obs:stokes-proof-chain}
+The essential argument is the chain
+\[
+\boxed{
+\int_{\partial S}\omega
+=
+\int_{\partial D}\varphi^*\omega
+=
+\int_Dd(\varphi^*\omega)
+=
+\int_D\varphi^*(d\omega)
+=
+\int_Sd\omega.
+}
+\]
+
+Thus classical Stokes is Green's theorem transported from the parameter
+domain onto the surface.
+\end{observation}
+
+
+% ============================================================
+\subsection{Vector Form of Stokes' Theorem}
+\label{subsec:vector-stokes}
+% ============================================================
+
+For
+\[
+F=(P,Q,R)
+\]
+the coefficients of \(d\omega\) form the vector
+\[
+\left(
+R_y-Q_z,\,
+P_z-R_x,\,
+Q_x-P_y
+\right).
+\]
+In the next chapter this vector will be denoted
+\[
+\nabla\times F
+\]
+and called the curl of \(F\).
+
+Thus Stokes' formula becomes
+\[
+\boxed{
+\oint_{\partial S}
+F\cdot d\mathbf r
+=
+\int_S
+(\nabla\times F)\cdot n\,dS.
+}
+\]
+
+It states that the circulation of a field around the boundary of a surface is
+determined by the accumulated local rotation of the field across the surface.
+
+\begin{remark}[Choosing the spanning surface]
+\label{rem:choose-stokes-surface}
+The boundary curve is fixed, but the spanning surface is often not.
+
+If
+\[
+\partial S_1
+=
+\partial S_2
+=
+C
+\]
+with compatible orientations and the hypotheses of Stokes' theorem are
+satisfied, then
+\[
+\int_{S_1}d\omega
+=
+\int_C\omega
+=
+\int_{S_2}d\omega.
+\]
+
+In computation one should therefore choose the surface whose geometry makes
+the integral simplest.
+\end{remark}
+
+\begin{example}[Replacing a spatial curve by a planar disk]
+\label{ex:stokes-planar-disk}
+Let \(C\) be the intersection of
+\[
+x^2+y^2=1
+\]
+with the plane
+\[
+x+y+z=1,
+\]
+oriented as the boundary of the graph
+\[
+z=1-x-y
+\]
+over the unit disk
+\[
+D=\{x^2+y^2\le1\}.
+\]
+Compute
+\[
+\int_C
+(-y\,dx+x\,dy).
+\]
+
+Set
+\[
+\omega
+=
+-y\,dx+x\,dy.
+\]
+Then
+\[
+d\omega
+=
+-dy\wedge dx+dx\wedge dy
+=
+2\,dx\wedge dy.
+\]
+By Stokes' theorem,
+\[
+\int_C\omega
+=
+\int_Sd\omega.
+\]
+Since \(S\) is a graph over \(D\),
+\[
+\int_Sdx\wedge dy
+=
+\iint_Ddx\,dy.
+\]
+Therefore
+\[
+\int_C\omega
+=
+2\iint_Ddx\,dy
+=
+2\pi.
+\]
+Hence
+\[
+\boxed{
+\int_C(-y\,dx+x\,dy)=2\pi.
+}
+\]
+
+No parametrization of the spatial boundary curve was required.
+\end{example}
+
+
+% ============================================================
+\subsection{The General Stokes Formula}
+\label{subsec:general-stokes}
+% ============================================================
+
+The preceding formulas all have exactly the same structure.  Differential
+forms allow that common structure to be stated in arbitrary dimension.
+
+\begin{theorem}[General Stokes formula]
+\label{thm:general-stokes}
+Let \(M\subseteq\mathbb{R}^n\) be a compact oriented
+\(k\)-dimensional piecewise-smooth surface with boundary, and let
+\(\omega\) be a smooth \((k-1)\)-form defined on a neighborhood of \(M\).
+Then
+\[
+\boxed{
+\int_Md\omega
+=
+\int_{\partial M}\omega,
+}
+\]
+where \(\partial M\) carries the orientation induced by the orientation of
+\(M\).
+\end{theorem}
+
+
+% ------------------------------------------------------------
+\subsubsection{The formula on a \(k\)-dimensional interval}
+% ------------------------------------------------------------
+
+\begin{proof}
+We begin with the standard \(k\)-dimensional cube
+\[
+I^k=[0,1]^k
+\subseteq\mathbb{R}^k,
+\]
+oriented by
+\[
+dx^1\wedge\cdots\wedge dx^k.
+\]
+
+By linearity, it is enough to consider one term of a general
+\((k-1)\)-form.  Fix \(i\in\{1,\ldots,k\}\) and set
+\[
+\omega
+=
+(-1)^{i-1}
+f(x)
+\,dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^k.
+\]
+The hat indicates omission.
+
+Only the derivative with respect to \(x^i\) survives in \(d\omega\).
+Indeed,
+\begin{align*}
+d\omega
+&=
+(-1)^{i-1}
+df\wedge
+dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^k
+\\
+&=
+(-1)^{i-1}
+f_{x^i}
+dx^i\wedge
+dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^k
+\\
+&=
+f_{x^i}
+\,dx^1\wedge\cdots\wedge dx^k.
+\end{align*}
+
+Hence, by Fubini's theorem,
+\begin{align*}
+\int_{I^k}d\omega
+&=
+\int_{[0,1]^{k-1}}
+\left[
+\int_0^1
+\frac{\partial f}{\partial x^i}
+\,dx^i
+\right]
+dx^1\cdots\widehat{dx^i}\cdots dx^k
+\\
+&=
+\int_{[0,1]^{k-1}}
+\left[
+f(x^1,\ldots,1,\ldots,x^k)
+\right.
+\\
+&\hspace{8em}\left.
+-
+f(x^1,\ldots,0,\ldots,x^k)
+\right]
+dx^1\cdots\widehat{dx^i}\cdots dx^k.
+\end{align*}
+
+Let
+\[
+\Gamma_{i,1}
+=
+\{x\in I^k:x^i=1\},
+\qquad
+\Gamma_{i,0}
+=
+\{x\in I^k:x^i=0\}.
+\]
+
+On \(\Gamma_{i,1}\), the outward normal is \(e_i\).  The induced orientation
+differs from the natural coordinate orientation
+\[
+(e_1,\ldots,\widehat{e_i},\ldots,e_k)
+\]
+by the sign
+\[
+(-1)^{i-1}.
+\]
+On \(\Gamma_{i,0}\), the outward normal is \(-e_i\), and the corresponding
+sign is
+\[
+(-1)^i.
+\]
+
+Consequently the two terms obtained from Newton--Leibniz are precisely
+\[
+\int_{\Gamma_{i,1}}\omega
++
+\int_{\Gamma_{i,0}}\omega.
+\]
+
+On every other face of \(I^k\), one of the differentials
+\[
+dx^1,\ldots,\widehat{dx^i},\ldots,dx^k
+\]
+vanishes on tangent vectors to that face.  Hence the restriction of
+\(\omega\) to those faces is zero.
+
+Therefore
+\[
+\int_{I^k}d\omega
+=
+\int_{\partial I^k}\omega.
+\]
+
+By linearity, the same result holds for every smooth \((k-1)\)-form on
+\(I^k\).
+
+Now let
+\[
+\varphi:I^k\to M_\alpha
+\]
+be an orientation-preserving parametrization of one smooth piece of \(M\).
+Applying the cube formula to \(\varphi^*\omega\),
+\[
+\int_{I^k}d(\varphi^*\omega)
+=
+\int_{\partial I^k}\varphi^*\omega.
+\]
+Since
+\[
+d(\varphi^*\omega)
+=
+\varphi^*(d\omega),
+\]
+we obtain
+\[
+\int_{M_\alpha}d\omega
+=
+\int_{\partial M_\alpha}\omega.
+\]
+
+Finally, decompose \(M\) into finitely many such parametrized pieces.
+Summing the formulas, every internal \((k-1)\)-dimensional face appears twice
+with opposite induced orientations and cancels.  The only remaining faces form
+\(\partial M\).  Hence
+\[
+\boxed{
+\int_Md\omega
+=
+\int_{\partial M}\omega.
+}
+\]
+\end{proof}
+
+
+% ============================================================
+\subsection{Newton--Leibniz as the One-Dimensional Case}
+\label{subsec:newton-leibniz-stokes}
+% ============================================================
+
+The general formula also explains the ordinary fundamental theorem of calculus.
+
+Let
+\[
+M=[a,b]
+\]
+with its standard orientation and regard a smooth function \(f\) as a
+\(0\)-form.  Then
+\[
+df=f'(x)\,dx.
+\]
+The oriented boundary is
+\[
+\partial[a,b]
+=
+\{b\}-\{a\}.
+\]
+Therefore Stokes' formula gives
+\[
+\int_a^b f'(x)\,dx
+=
+\int_{\partial[a,b]}f
+=
+f(b)-f(a).
+\]
+
+Thus
+\[
+\boxed{
+\text{Newton--Leibniz}
+\quad=\quad
+\text{Stokes in dimension }1.
+}
+\]
+
+
+% ============================================================
+\subsection{The Unity of the Fundamental Integral Formulas}
+\label{subsec:unity-integral-formulas}
+% ============================================================
+
+The formulas established above are not independent coincidences.  They are
+manifestations of a single relation.
+
+\begin{observation}[One boundary principle]
+\label{obs:one-boundary-principle}
+The fundamental identity
+\[
+\boxed{
+\int_Md\omega
+=
+\int_{\partial M}\omega
+}
+\]
+contains the classical formulas as follows.
+
+\medskip
+
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+Dimension & Form & Result\\
+\hline
+\(1\)
+&
+\(f\)
+&
+Newton--Leibniz
+\\[0.3em]
+\(2\)
+&
+\(P\,dx+Q\,dy\)
+&
+Green
+\\[0.3em]
+\(3\), \(M=D\)
+&
+\(P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy\)
+&
+Gauss--Ostrogradskii
+\\[0.3em]
+\(3\), \(\dim M=2\)
+&
+\(P\,dx+Q\,dy+R\,dz\)
+&
+classical Stokes
+\\[0.3em]
+\(k\)
+&
+\((k-1)\)-form \(\omega\)
+&
+general Stokes
+\\
+\hline
+\end{tabular}
+\end{center}
+
+The theorem therefore says, in every dimension:
+
+\[
+\boxed{
+\begin{gathered}
+\text{integral of a derivative over the interior}\\
+= \text{integral of the original quantity over the boundary}.
+\end{gathered}
+}
+\]
+\end{observation}
+
+\begin{remark}[Where the theorem ultimately comes from]
+The proof of the general Stokes formula uses no mysterious new integration
+machinery.  At its core are only
+
+\[
+\text{Newton--Leibniz},
+\qquad
+\text{Fubini},
+\qquad
+\text{orientation},
+\qquad
+\text{pullback},
+\]
+together with the cancellation of internal boundaries.
+
+What changes with dimension is the geometric language, not the basic analytic
+principle.
+\end{remark}
+
+
+% ============================================================
+\subsection{A Higher-Dimensional Glimpse of Brouwer's Theorem}
+\label{subsec:general-stokes-brouwer}
+% ============================================================
+
+The topological application seen after Green's theorem persists in arbitrary
+dimension.
+
+\begin{remark}[Smooth Brouwer theorem in any dimension]
+\label{rem:brouwer-general-stokes}
+Let
+\[
+B
+=
+\{x\in\mathbb{R}^m:|x|\le1\}.
+\]
+Suppose a smooth map
+\[
+f:B\to B
+\]
+had no fixed point.  As in the planar case, one could construct a smooth
+retraction
+\[
+\varphi:B\to\partial B
+\]
+satisfying
+\[
+\varphi|_{\partial B}
+=
+\operatorname{id}.
+\]
+
+On
+\[
+\mathbb{R}^m\setminus\{0\}
+\]
+consider the \((m-1)\)-form
+\[
+\omega
+=
+\frac{
+\displaystyle
+\sum_{i=1}^m
+(-1)^{i-1}x^i
+\,dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^m
+}{
+|x|^m
+}.
+\]
+This is the flux form of the radial field
+\[
+\frac{x}{|x|^m}.
+\]
+One verifies that
+\[
+d\omega=0
+\qquad
+\text{on }\mathbb{R}^m\setminus\{0\},
+\]
+while
+\[
+\int_{\partial B}\omega
+=
+\operatorname{Area}(\partial B)
+\ne0.
+\]
+
+On the other hand,
+\begin{align*}
+\int_{\partial B}\omega
+&=
+\int_{\partial B}\varphi^*\omega
+\\
+&=
+\int_Bd(\varphi^*\omega)
+\\
+&=
+\int_B\varphi^*(d\omega)
+\\
+&=
+0,
+\end{align*}
+a contradiction.
+
+Thus every smooth self-map of a closed ball has a fixed point.
+\end{remark}
+
+
+% ============================================================
+\subsection{Choosing the Right Integral Formula}
+\label{subsec:choosing-integral-formula}
+% ============================================================
+
+For computation, the important question is usually not whether a theorem can
+be applied, but whether applying it simplifies the problem.
+
+\begin{observation}[A practical decision rule]
+\label{obs:integral-theorem-decision-rule}
+The following guide covers the most common situations.
+
+\medskip
+
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.50\textwidth}}
+\hline
+Problem & Natural method\\
+\hline
+
+Closed plane line integral
+&
+Try Green's theorem.
+\\[0.4em]
+
+Flux through a closed surface
+&
+Try the Gauss--Ostrogradskii formula.
+\\[0.4em]
+
+Circulation around a closed spatial curve
+&
+Try Stokes' theorem.
+\\[0.4em]
+
+A simple parametrization is already available
+&
+Direct integration may be shorter.
+\\[0.4em]
+
+Boundary complicated, interior simple
+&
+Move from the boundary to the interior.
+\\[0.4em]
+
+Interior complicated, boundary simple
+&
+Use the same formula in the reverse direction.
+\\
+\hline
+\end{tabular}
+\end{center}
+
+The guiding principle is:
+
+\[
+\boxed{
+\text{choose the side of Stokes' formula with the simpler geometry.}
+}
+\]
+\end{observation}
+
+Before applying any of the formulas, one should check three points:
+
+\begin{enumerate}
+  \item the required smoothness assumptions;
+  \item whether the relevant form is defined throughout the region of
+  integration;
+  \item the compatibility of the orientations.
+\end{enumerate}
+
+The second point is particularly important in the presence of singularities.
+The next exercise provides the standard example.
+
+
+% ============================================================
+\subsection{Selected Problems and Exercises}
+\label{subsec:fundamental-integral-selected-exercises}
+% ============================================================
+
+Many of the computational consequences of Green's, Gauss', and Stokes'
+formulas have already been incorporated into the main text.  We retain two
+problems that expose especially important structures which will recur later in
+analysis.
+
+
+\begin{exercise}[The inverse-square field and a singularity]
+\label{ex:inverse-square-gauss-integral}
+Let
+\[
+F(x)
+=
+\frac{x}{|x|^3},
+\qquad
+x\in\mathbb{R}^3\setminus\{0\}.
+\]
+Let \(S\) be a smooth closed surface oriented outward.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+  \operatorname{div}F=0
+  \]
+  away from the origin.
+
+  \item If the domain bounded by \(S\) does not contain the origin, prove that
+  \[
+  \int_SF\cdot n\,dS=0.
+  \]
+
+  \item If \(S\) encloses the origin, prove that
+  \[
+  \boxed{
+  \int_SF\cdot n\,dS=4\pi.
+  }
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Write
+\[
+r
+=
+|x|
+=
+\sqrt{x^2+y^2+z^2}.
+\]
+Then
+\[
+F
+=
+\left(
+\frac{x}{r^3},
+\frac{y}{r^3},
+\frac{z}{r^3}
+\right).
+\]
+For \(r\ne0\),
+\[
+\frac{\partial}{\partial x}
+\left(
+\frac{x}{r^3}
+\right)
+=
+\frac1{r^3}
+-
+\frac{3x^2}{r^5},
+\]
+and similarly
+\[
+\frac{\partial}{\partial y}
+\left(
+\frac{y}{r^3}
+\right)
+=
+\frac1{r^3}
+-
+\frac{3y^2}{r^5},
+\]
+\[
+\frac{\partial}{\partial z}
+\left(
+\frac{z}{r^3}
+\right)
+=
+\frac1{r^3}
+-
+\frac{3z^2}{r^5}.
+\]
+Adding,
+\begin{align*}
+\operatorname{div}F
+&=
+\frac3{r^3}
+-
+\frac{3(x^2+y^2+z^2)}{r^5}
+\\
+&=
+0.
+\end{align*}
+
+If the domain \(D\) bounded by \(S\) does not contain the origin, \(F\) is
+smooth on a neighborhood of \(D\).  The Gauss--Ostrogradskii formula therefore
+gives
+\[
+\int_SF\cdot n\,dS
+=
+\iiint_D
+\operatorname{div}F\,dV
+=
+0.
+\]
+
+Now suppose that \(S\) encloses the origin.  We cannot apply Gauss directly
+to the whole enclosed domain, because \(F\) is not defined at \(0\).
+
+Choose a small sphere
+\[
+S_\varepsilon
+=
+\{|x|=\varepsilon\}
+\]
+contained inside \(S\), and let \(D_\varepsilon\) be the region between
+\(S\) and \(S_\varepsilon\).  The field is smooth on
+\(D_\varepsilon\), so
+\[
+\int_{\partial D_\varepsilon}
+F\cdot n\,dS
+=
+0.
+\]
+
+The outward orientation of \(D_\varepsilon\) agrees with the outward
+orientation on \(S\), but on the inner sphere it points toward the origin.
+Thus
+\[
+\int_SF\cdot n\,dS
+-
+\int_{S_\varepsilon}
+F\cdot n_\varepsilon\,dS
+=
+0,
+\]
+where \(n_\varepsilon\) denotes the radial outward normal of the small sphere.
+
+On \(S_\varepsilon\),
+\[
+F
+=
+\frac{n_\varepsilon}{\varepsilon^2}.
+\]
+Therefore
+\[
+F\cdot n_\varepsilon
+=
+\frac1{\varepsilon^2}.
+\]
+Hence
+\begin{align*}
+\int_{S_\varepsilon}
+F\cdot n_\varepsilon\,dS
+&=
+\frac1{\varepsilon^2}
+\operatorname{Area}(S_\varepsilon)
+\\
+&=
+\frac1{\varepsilon^2}
+\cdot4\pi\varepsilon^2
+\\
+&=
+4\pi.
+\end{align*}
+Consequently
+\[
+\boxed{
+\int_SF\cdot n\,dS=4\pi.
+}
+\]
+
+The value is independent of the shape of \(S\); what matters is whether the
+surface surrounds the singularity.
+\end{solution}
+
+\begin{remark}[A warning about singularities]
+\label{rem:gauss-singularity-warning}
+The equality
+\[
+\operatorname{div}F=0
+\qquad
+\text{for }x\ne0
+\]
+does \emph{not} imply zero flux through a surface enclosing the origin,
+because the hypotheses of the Gauss--Ostrogradskii theorem fail at the
+singular point.
+
+This is one of the most common conceptual errors in applications of the
+integral formulas.
+\end{remark}
+
+
+\begin{exercise}[Integration by parts in several variables]
+\label{ex:multivariable-integration-by-parts}
+Let \(D\subseteq\mathbb{R}^m\) be a bounded domain with smooth or
+piecewise-smooth boundary \(\partial D\), oriented by the outward unit normal
+\[
+n=(n_1,\ldots,n_m).
+\]
+Let \(f,g\) be smooth functions on a neighborhood of \(D\).
+
+Prove that
+\[
+\boxed{
+\int_D
+\frac{\partial f}{\partial x^i}
+\,dV
+=
+\int_{\partial D}
+f\,n_i\,dS
+}
+\]
+and then deduce
+\[
+\boxed{
+\int_D
+\frac{\partial f}{\partial x^i}
+g\,dV
+=
+\int_{\partial D}
+fg\,n_i\,dS
+-
+\int_D
+f
+\frac{\partial g}{\partial x^i}
+\,dV.
+}
+\]
+\end{exercise}
+
+\begin{solution}
+Consider the \((m-1)\)-form
+\[
+\omega
+=
+(-1)^{i-1}
+f\,
+dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^m.
+\]
+Its exterior derivative is
+\[
+d\omega
+=
+\frac{\partial f}{\partial x^i}
+\,dx^1\wedge\cdots\wedge dx^m.
+\]
+Therefore the general Stokes formula gives
+\[
+\int_D
+\frac{\partial f}{\partial x^i}
+\,dV
+=
+\int_{\partial D}\omega.
+\]
+
+From the Cartesian expression for the volume element on a hypersurface,
+\[
+(-1)^{i-1}
+dx^1\wedge\cdots
+\wedge\widehat{dx^i}
+\wedge\cdots\wedge dx^m
+=
+n_i\,dS
+\]
+on \(\partial D\).  Hence
+\[
+\boxed{
+\int_D
+\frac{\partial f}{\partial x^i}
+\,dV
+=
+\int_{\partial D}
+f\,n_i\,dS.
+}
+\]
+
+Apply this identity to the product
+\[
+fg.
+\]
+Since
+\[
+\frac{\partial(fg)}{\partial x^i}
+=
+\frac{\partial f}{\partial x^i}g
++
+f\frac{\partial g}{\partial x^i},
+\]
+we obtain
+\[
+\int_D
+\left[
+\frac{\partial f}{\partial x^i}g
++
+f\frac{\partial g}{\partial x^i}
+\right]
+dV
+=
+\int_{\partial D}
+fg\,n_i\,dS.
+\]
+Rearranging,
+\[
+\boxed{
+\int_D
+\frac{\partial f}{\partial x^i}g\,dV
+=
+\int_{\partial D}
+fg\,n_i\,dS
+-
+\int_D
+f\frac{\partial g}{\partial x^i}\,dV.
+}
+\]
+\end{solution}
+
+\begin{remark}[Why the last formula matters]
+\label{rem:multivariable-ibp-perspective}
+The identity
+\[
+\int_D
+(\partial_i f)g\,dV
+=
+\int_{\partial D}
+fg\,n_i\,dS
+-
+\int_D
+f(\partial_i g)\,dV
+\]
+is the multidimensional counterpart of the one-variable formula
+\[
+\int_a^b f'g
+=
+[fg]_a^b
+-
+\int_a^bfg'.
+\]
+
+This apparently elementary consequence of Stokes' theorem will later become
+one of the basic tools of partial differential equations: it is the mechanism
+by which derivatives are transferred from one function to another and is the
+starting point for weak formulations and weak derivatives.
+\end{remark}
+
+
+% ============================================================
+\subsection{Section Summary}
+\label{subsec:fundamental-integral-summary}
+% ============================================================
+
+\begin{observation}[Fundamental formulas at a glance]
+\label{obs:fundamental-formulas-glance}
+
+\textbf{Green:}
+\[
+\boxed{
+\oint_{\partial D}
+P\,dx+Q\,dy
+=
+\iint_D
+(Q_x-P_y)\,dx\,dy.
+}
+\]
+
+\textbf{Gauss--Ostrogradskii:}
+\[
+\boxed{
+\iint_{\partial D}
+F\cdot n\,dS
+=
+\iiint_D
+\operatorname{div}F\,dV.
+}
+\]
+
+\textbf{Stokes in \(\mathbb{R}^3\):}
+\[
+\boxed{
+\oint_{\partial S}
+F\cdot d\mathbf r
+=
+\iint_S
+(\nabla\times F)\cdot n\,dS.
+}
+\]
+
+\textbf{General Stokes:}
+\[
+\boxed{
+\int_Md\omega
+=
+\int_{\partial M}\omega.
+}
+\]
+
+The first three formulas should be mastered as computational tools.  The last
+formula explains why they exist at all.
+\end{observation}
+
+\begin{remark}[Chapter perspective]
+\label{rem:line-surface-integrals-chapter-perspective}
+The development of line and surface integration can now be summarized in a
+single chain:
+\[
+\boxed{
+\text{local geometric quantity}
+\longrightarrow
+\text{differential form}
+\longrightarrow
+\text{pullback}
+\longrightarrow
+\text{multiple integral}.
+}
+\]
+
+The present section adds the global principle
+\[
+\boxed{
+\text{interior derivative}
+\longleftrightarrow
+\text{boundary integral}.
+}
+\]
+
+Thus work, circulation, flux, mass, area, Green's theorem,
+Gauss--Ostrogradskii, and Stokes' theorem are no longer isolated formulas.
+They form one coherent theory of integration on oriented geometric objects.
+
+The next chapter translates this theory into the language of vector fields
+and the differential operators
+\[
+\operatorname{grad},
+\qquad
+\operatorname{curl},
+\qquad
+\operatorname{div},
+\]
+where the same integral identities become the basic formulas of classical
+field theory.
+\end{remark}

@@ -1,0 +1,3154 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-5.jpg},
+  student = {Iroha},
+  quote = {Harmonic functions are rigid because every interior value is constrained by its surroundings.},
+  mission = {Develop the classical theory of Laplace and Poisson equations through fundamental solutions, mean value properties, maximum principles, Green functions, and the Dirichlet problem.},
+  label = {CHAPTER}
+}
+
+\chapter{Laplace and Poisson Equations}
+\label{ch:laplace-poisson-equations}
+
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be done decently and in order.
+\end{tcolorbox4}
+
+
+\BAChapterBriefing{
+  name = {Iroha},
+  school = {Gehenna},
+  role = {Elliptic Analysis Officer},
+  focus = {Harmonic functions, maximum principles, Green functions, and boundary value problems},
+  advice = {Do not search for an explicit solution too early; first determine what the equation forces every solution to satisfy.},
+  duty = {Use averaging, comparison, and representation formulas to control harmonic functions and solve classical elliptic boundary value problems.},
+  image = {assets/character/Iroha.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {ELLIPTIC POTENTIAL THEORY},
+  objective = {Build the classical theory of Laplace and Poisson equations and understand how ellipticity produces rigidity, comparison, representation, and solvability.},
+  prerequisites = {The classification of second-order equations from Chapter~\ref{ch:classification-second-order-pde}, together with Green's identities, convolution, and basic multivariable analysis.},
+  route = {\raggedright\BACheckpoint{01}{Derive the fundamental solution and mean value structure of harmonic functions.}\BACheckpoint{02}{Use maximum principles and Green functions to obtain uniqueness and representation formulas.}\BACheckpoint{03}{Establish classical existence through Perron's method and Newtonian potentials, with a brief bridge to weak formulations.}},
+  output = {A classical potential-theoretic framework for elliptic PDE that leads naturally toward the weak and variational methods of modern PDE.}
+}
+
+\section{Laplace and Poisson Equations}
+\label{sec:laplace-poisson-equations}
+
+The Laplace operator
+\[
+\Delta u
+=
+\sum_{i=1}^{n}\frac{\partial^2u}{\partial x_i^2}
+\]
+is the basic model of a second-order elliptic operator.  Its principal
+matrix is the identity, and hence its principal quadratic form is
+\[
+\sum_{i=1}^{n}\xi_i^2=|\xi|^2>0,
+\qquad
+\xi\neq0.
+\]
+The classification developed in the previous chapter therefore places
+the Laplace equation at the center of elliptic theory.
+
+More generally, a second-order linear operator has the form
+\[
+Lu
+=
+\sum_{i,j=1}^{n}a_{ij}(x)D_{ij}u
++
+\sum_{i=1}^{n}b_i(x)D_i u
++
+c(x)u,
+\]
+where the symmetric matrix
+\[
+A(x)=(a_{ij}(x))
+\]
+contains the principal coefficients.  Uniform ellipticity means that
+there exists a constant $\lambda>0$ such that
+\[
+\sum_{i,j=1}^{n}a_{ij}(x)\xi_i\xi_j
+\ge
+\lambda|\xi|^2
+\qquad
+\text{for every }x\in\Omega,
+\ \xi\in\mathbb R^n.
+\]
+For the Laplacian, $A=I$.  Thus the potential theory developed in this
+chapter is not an isolated special calculation: it is the constant-
+coefficient prototype for much of the general theory of elliptic PDE.
+
+The two equations studied in this chapter are
+\[
+\Delta u=0
+\]
+and
+\[
+-\Delta u=f.
+\]
+The first is the \emph{Laplace equation}, while the second is the
+\emph{Poisson equation}.  We use the sign convention $-\Delta$ for the
+Poisson equation because, under homogeneous Dirichlet conditions,
+\[
+\int_\Omega u(-\Delta u)\,dx
+=
+\int_\Omega|\nabla u|^2\,dx\ge0.
+\]
+This positivity will reappear in the variational viewpoint at the end
+of the chapter.
+
+\begin{definition}[Harmonic functions]
+Let $\Omega\subset\mathbb{R}^n$ be open. A function
+$u\in C^2(\Omega)$ is called \emph{harmonic} in $\Omega$ if
+\[
+\Delta u=0
+\qquad\text{in }\Omega.
+\]
+It is called \emph{subharmonic} if $\Delta u\ge0$ and
+\emph{superharmonic} if $\Delta u\le0$.
+\end{definition}
+
+A simple physical interpretation comes from a conservation law.
+Suppose that $u$ describes an equilibrium potential and that the
+associated flux has the constitutive form
+\[
+F=-a\nabla u,
+\qquad a>0.
+\]
+For every smooth region $V\Subset\Omega$, conservation gives
+\[
+\int_{\partial V}F\cdot\nu\,dS=0.
+\]
+By the divergence theorem,
+\[
+\int_V\operatorname{div}F\,dx=0.
+\]
+Since $V$ is arbitrary,
+\[
+\operatorname{div}F=0.
+\]
+If the medium is homogeneous and isotropic, $a$ is constant and hence
+\[
+\Delta u=0.
+\]
+
+For example, Fourier's law for steady heat conduction is
+\[
+q=-k\nabla T,
+\]
+where $T$ is the temperature and $k>0$ is the thermal conductivity.
+The absence of internal heat sources gives
+\[
+\operatorname{div}q=0,
+\]
+and therefore
+\[
+\Delta T=0.
+\]
+The same structure occurs for electrostatic potential, diffusion in
+equilibrium, and several other potential fields.  If sources are
+present, the conservation law instead leads to a Poisson equation.
+
+If the conductivity is anisotropic, the scalar coefficient is replaced
+by a positive definite matrix $A(x)$ and the equilibrium equation
+becomes
+\[
+\operatorname{div}(A(x)\nabla u)=0.
+\]
+The Laplacian is therefore the isotropic model of a much broader
+elliptic class.
+
+\begin{observation}[Elliptic equilibrium]
+The Laplace equation contains no distinguished time direction.  Its
+solutions describe equilibrium rather than propagation.  Information
+is therefore controlled globally by boundary values, in sharp contrast
+with the evolution mechanisms of the heat and wave equations.
+\end{observation}
+
+The principal boundary-value problem is the Dirichlet problem
+\begin{equation}
+\label{eq:poisson-dirichlet-problem}
+\begin{cases}
+-\Delta u=f & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega.
+\end{cases}
+\end{equation}
+Three questions govern the theory:
+\[
+\text{existence},
+\qquad
+\text{uniqueness},
+\qquad
+\text{regularity}.
+\]
+The remarkable feature of elliptic equations is that these questions
+can often be answered without explicitly solving the equation.  Mean
+value formulas, maximum principles, comparison, and representation
+formulas will provide the basic tools.
+
+A useful division of labor already appears here.  Maximum principles
+will give uniqueness and comparison; Green functions and Poisson
+kernels will yield representation formulas; Perron's method will give a
+classical existence theory for harmonic boundary data; and Newtonian
+potentials will recover the inhomogeneous equation.  These methods form
+the classical potential-theoretic route to elliptic PDE.
+
+
+\section{Fundamental Solutions and Harmonic Functions}
+\label{sec:fundamental-solutions-harmonic-functions}
+
+The classical theory begins with the rotational symmetry of the
+Laplacian.  Radial solutions produce a singular function from which
+both the Poisson equation and the representation theory of harmonic
+functions can be developed.
+
+\subsection{Fundamental Solution and Mean Value Structure}
+\label{subsec:fundamental-solution-mean-value}
+
+Let
+\[
+u(x)=v(r),
+\qquad
+r=|x|.
+\]
+For $x\neq0$,
+\[
+\frac{\partial r}{\partial x_i}
+=
+\frac{x_i}{r},
+\]
+so
+\[
+D_i u
+=
+v'(r)\frac{x_i}{r}.
+\]
+Differentiating once more,
+\[
+D_{ii}u
+=
+v''(r)\frac{x_i^2}{r^2}
++
+v'(r)\left(
+\frac1r-
+\frac{x_i^2}{r^3}
+\right).
+\]
+Summing over $i$ and using
+\[
+\sum_{i=1}^{n}x_i^2=r^2
+\]
+gives the radial Laplacian
+\begin{equation}
+\label{eq:radial-laplacian}
+\Delta u
+=
+v''(r)+\frac{n-1}{r}v'(r).
+\end{equation}
+Hence a radial harmonic function satisfies
+\[
+v''+\frac{n-1}{r}v'=0,
+\]
+or equivalently
+\[
+\bigl(r^{n-1}v'(r)\bigr)'=0.
+\]
+Therefore
+\[
+v(r)=
+\begin{cases}
+a\log r+b, & n=2,\\[1mm]
+ar^{2-n}+b, & n\ge3.
+\end{cases}
+\]
+
+Let $\omega_n=|B_1(0)|$, so that
+\[
+|\partial B_r|=n\omega_n r^{n-1}.
+\]
+The constants in the following definition are chosen to normalize the
+flux through every sphere surrounding the singularity.
+
+\begin{definition}[Fundamental solution of $-\Delta$]
+The fundamental solution of $-\Delta$ in $\mathbb{R}^n$ is
+\[
+\Phi(x)=
+\begin{cases}
+-\dfrac{1}{2\pi}\log|x|,
+& n=2,\\[3mm]
+\dfrac{1}{n(n-2)\omega_n}|x|^{2-n},
+& n\ge3.
+\end{cases}
+\]
+\end{definition}
+
+Clearly,
+\[
+\Delta\Phi=0
+\qquad\text{in }\mathbb{R}^n\setminus\{0\}.
+\]
+For every $r>0$,
+\[
+\frac{\partial\Phi}{\partial\nu}
+=
+-\frac{1}{n\omega_n r^{n-1}}
+\qquad\text{on }\partial B_r,
+\]
+and therefore
+\begin{equation}
+\label{eq:fundamental-flux}
+-\int_{\partial B_r}
+\frac{\partial\Phi}{\partial\nu}\,dS
+=1.
+\end{equation}
+The singularity is exactly strong enough to produce a nonzero flux,
+even though $\Phi$ is harmonic at every point away from the origin.
+
+Direct differentiation also gives
+\begin{equation}
+\label{eq:fundamental-derivative-estimates}
+|D\Phi(x)|
+\le
+\frac{C}{|x|^{n-1}},
+\qquad
+|D^2\Phi(x)|
+\le
+\frac{C}{|x|^n},
+\qquad x\neq0.
+\end{equation}
+The elementary polar-coordinate criterion
+\[
+\int_{B_1}|x|^{-\beta}\,dx<\infty
+\quad\Longleftrightarrow\quad
+\beta<n
+\]
+shows that $\Phi$ and $D\Phi$ are locally integrable, whereas $D^2\Phi$
+has the borderline singularity $|x|^{-n}$.  This distinction will be
+responsible for the regularity assumptions in the Newtonian-potential
+theory.
+
+\begin{remark}[Distributional interpretation]
+The identity encoded by \eqref{eq:fundamental-flux} is written formally as
+\[
+-\Delta\Phi=\delta_0.
+\]
+A precise distributional interpretation will be developed later.  For
+the present chapter, punctured-domain integration by parts contains all
+that is needed.
+\end{remark}
+
+The singular solution already produces solutions of the Poisson
+equation by convolution.
+
+\begin{theorem}[Fundamental solution representation]
+\label{thm:fundamental-solution-poisson}
+Let $f\in C_c^2(\mathbb{R}^n)$ and define
+\[
+u(x)
+=
+(\Phi*f)(x)
+=
+\int_{\mathbb{R}^n}\Phi(x-y)f(y)\,dy.
+\]
+Then $u\in C^2(\mathbb{R}^n)$ and
+\[
+-\Delta u=f
+\qquad\text{in }\mathbb{R}^n.
+\]
+\end{theorem}
+
+\begin{proof}
+After the change of variables $y\mapsto x-y$,
+\[
+u(x)
+=
+\int_{\mathbb R^n}\Phi(y)f(x-y)\,dy.
+\]
+Since $f$ is smooth and compactly supported, differentiation falls on
+$f$ and is justified by the local integrability of $\Phi$.  Hence
+\[
+\Delta u(x)
+=
+\int_{\mathbb R^n}\Phi(y)\Delta f(x-y)\,dy.
+\]
+Fix $x$ and remove a ball around the singularity.  Write
+\[
+\Delta u(x)=I_\varepsilon+J_\varepsilon,
+\]
+where
+\[
+I_\varepsilon
+=
+\int_{B_\varepsilon(0)}
+\Phi(y)\Delta f(x-y)\,dy
+\]
+and
+\[
+J_\varepsilon
+=
+\int_{\mathbb R^n\setminus B_\varepsilon(0)}
+\Phi(y)\Delta f(x-y)\,dy.
+\]
+Since $\Delta f$ is bounded,
+\[
+|I_\varepsilon|
+\le
+C\int_{B_\varepsilon}|\Phi(y)|\,dy.
+\]
+Using the explicit form of $\Phi$,
+\[
+|I_\varepsilon|
+\le
+\begin{cases}
+C\varepsilon^2|\log\varepsilon|,&n=2,\\
+C\varepsilon^2,&n\ge3,
+\end{cases}
+\]
+so
+\[
+I_\varepsilon\longrightarrow0.
+\]
+
+For $J_\varepsilon$, integrate by parts on
+$\mathbb R^n\setminus B_\varepsilon$.  The support of $f(x-\cdot)$ is
+compact, so there is no boundary contribution at infinity.  Because
+\[
+\nabla_y f(x-y)=-\nabla f(x-y),
+\]
+we obtain
+\[
+J_\varepsilon
+=
+-\int_{\mathbb R^n\setminus B_\varepsilon}
+\nabla\Phi(y)\cdot\nabla f(x-y)\,dy
+-
+\int_{\partial B_\varepsilon}
+\Phi(y)\frac{\partial}{\partial\nu}
+ f(x-y)\,dS_y.
+\]
+The second boundary term tends to zero.  Indeed,
+\[
+\left|
+\int_{\partial B_\varepsilon}
+\Phi(y)\frac{\partial}{\partial\nu}f(x-y)\,dS_y
+\right|
+\le
+\begin{cases}
+C\varepsilon|\log\varepsilon|,&n=2,\\
+C\varepsilon,&n\ge3.
+\end{cases}
+\]
+Integrating the remaining volume term once more gives
+\[
+-\int_{\mathbb R^n\setminus B_\varepsilon}
+\nabla\Phi\cdot\nabla f(x-y)\,dy
+=
+\int_{\mathbb R^n\setminus B_\varepsilon}
+(\Delta\Phi)(y)f(x-y)\,dy
++
+\int_{\partial B_\varepsilon}
+\frac{\partial\Phi}{\partial\nu}(y)f(x-y)\,dS_y.
+\]
+Since $\Delta\Phi=0$ away from the origin,
+\[
+J_\varepsilon
+=
+\int_{\partial B_\varepsilon}
+\frac{\partial\Phi}{\partial\nu}(y)f(x-y)\,dS_y
++o(1).
+\]
+By the flux normalization,
+\[
+\frac{\partial\Phi}{\partial\nu}
+=
+-\frac1{|\partial B_\varepsilon|}
+\qquad\text{on }\partial B_\varepsilon,
+\]
+so
+\[
+J_\varepsilon
+=
+-\frac1{|\partial B_\varepsilon|}
+\int_{\partial B_\varepsilon}
+f(x-y)\,dS_y
++o(1).
+\]
+The spherical average converges to $f(x)$ as $\varepsilon\to0$.
+Consequently
+\[
+\Delta u(x)=-f(x).
+\]
+Since the same argument is valid at every $x$, the theorem follows.
+\end{proof}
+
+\begin{observation}[What the singularity does]
+Away from the origin, $\Phi$ is harmonic and would contribute nothing
+to $\Delta(\Phi*f)$.  The entire forcing term $f(x)$ is created by the
+normalized flux through an arbitrarily small sphere around the
+singularity.  This is the classical content of the symbolic identity
+$-\Delta\Phi=\delta_0$.
+\end{observation}
+
+The same spherical geometry produces the fundamental averaging
+property of harmonic functions.  For $B_r(y)\Subset\Omega$, define
+\[
+M_u(y,r)
+=
+\frac{1}{|\partial B_r|}
+\int_{\partial B_r(y)}u\,dS.
+\]
+Using the parametrization $x=y+r\theta$, $|\theta|=1$,
+\[
+M_u(y,r)
+=
+\frac1{n\omega_n}
+\int_{\partial B_1(0)}u(y+r\theta)\,dS_\theta.
+\]
+Differentiating in $r$ gives
+\[
+\frac{\partial}{\partial r}M_u(y,r)
+=
+\frac1{n\omega_n}
+\int_{\partial B_1}
+\nabla u(y+r\theta)\cdot\theta\,dS_\theta.
+\]
+Returning to $\partial B_r(y)$,
+\[
+\frac{\partial}{\partial r}M_u(y,r)
+=
+\frac1{n\omega_n r^{n-1}}
+\int_{\partial B_r(y)}
+\frac{\partial u}{\partial\nu}\,dS.
+\]
+The divergence theorem therefore yields
+\begin{equation}
+\label{eq:spherical-mean-derivative}
+\frac{\partial}{\partial r}M_u(y,r)
+=
+\frac{1}{n\omega_n r^{n-1}}
+\int_{B_r(y)}\Delta u(x)\,dx.
+\end{equation}
+This identity is the differential form of the mean value principle.
+
+\begin{theorem}[Mean value inequalities and formula]
+\label{thm:mean-value-formula}
+Let $u\in C^2(\Omega)$ and $B_R(y)\Subset\Omega$.
+
+If $u$ is subharmonic, then
+\[
+u(y)
+\le
+\frac{1}{|\partial B_R|}
+\int_{\partial B_R(y)}u\,dS
+\]
+and
+\[
+u(y)
+\le
+\frac{1}{|B_R|}
+\int_{B_R(y)}u\,dx.
+\]
+If $u$ is superharmonic, both inequalities are reversed.  In
+particular, if $u$ is harmonic, then
+\begin{equation}
+\label{eq:mean-value-formula}
+u(y)
+=
+\frac{1}{|\partial B_R|}
+\int_{\partial B_R(y)}u\,dS
+=
+\frac{1}{|B_R|}
+\int_{B_R(y)}u\,dx.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Assume first that $\Delta u\ge0$.  By
+\eqref{eq:spherical-mean-derivative},
+\[
+\frac{\partial}{\partial r}M_u(y,r)\ge0,
+\]
+so the spherical mean is nondecreasing in $r$.  Since $u$ is
+continuous,
+\[
+\lim_{r\downarrow0}M_u(y,r)=u(y).
+\]
+Therefore
+\[
+u(y)\le M_u(y,R)
+=
+\frac1{|\partial B_R|}
+\int_{\partial B_R(y)}u\,dS.
+\]
+This proves the spherical inequality.
+
+The same inequality holds for every $0<r<R$:
+\[
+|\partial B_r|u(y)
+\le
+\int_{\partial B_r(y)}u\,dS.
+\]
+Integrating in $r$ from $0$ to $R$ and using polar coordinates about
+$y$ gives
+\[
+|B_R|u(y)
+\le
+\int_0^R
+\int_{\partial B_r(y)}u\,dS\,dr
+=
+\int_{B_R(y)}u(x)\,dx.
+\]
+Thus the ball inequality follows.
+
+If $u$ is superharmonic, apply the preceding argument to $-u$.  If
+$u$ is harmonic, then both $u$ and $-u$ are subharmonic, so each
+inequality holds in both directions and therefore becomes an equality.
+\end{proof}
+
+\begin{proposition}[Converse mean value property]
+\label{prop:converse-mvp-c2}
+Suppose $u\in C^2(\Omega)$ satisfies
+\[
+u(y)
+=
+\frac{1}{|\partial B_r|}
+\int_{\partial B_r(y)}u\,dS
+\]
+for every ball $B_r(y)\Subset\Omega$. Then $u$ is harmonic.
+\end{proposition}
+
+\begin{proof}
+For fixed $y$, the spherical mean is constant in $r$.  Hence
+\eqref{eq:spherical-mean-derivative} gives
+\[
+\int_{B_r(y)}\Delta u\,dx=0
+\]
+for every sufficiently small $r$.  Dividing by $|B_r|$ and letting
+$r\downarrow0$ yields
+\[
+\Delta u(y)=0
+\]
+by continuity of $\Delta u$.  Since $y$ is arbitrary, $u$ is harmonic.
+\end{proof}
+
+The mean value property contains more regularity than is visible in
+its definition.  A continuous function satisfying it is automatically
+smooth.
+
+\begin{theorem}[Regularity from the mean value property]
+\label{thm:mvp-mollifier-regularity}
+Let $u\in C(\Omega)$ satisfy the spherical mean value property on every
+ball compactly contained in $\Omega$. Then
+\[
+u\in C^\infty(\Omega).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\rho\in C_c^\infty(B_1(0))$ be a nonnegative radial mollifier with
+unit mass, and let
+\[
+\rho_\varepsilon(z)
+=
+\varepsilon^{-n}\rho(z/\varepsilon).
+\]
+For
+\[
+\Omega_\varepsilon
+=
+\{x\in\Omega:\operatorname{dist}(x,\partial\Omega)>\varepsilon\},
+\]
+define
+\[
+u_\varepsilon(x)
+=
+(\rho_\varepsilon*u)(x),
+\qquad x\in\Omega_\varepsilon.
+\]
+The function $u_\varepsilon$ is smooth.  Since $\rho$ is radial, write
+$\rho(z)=\rho_0(|z|)$.  Polar coordinates centered at $x$ give
+\begin{align*}
+u_\varepsilon(x)
+&=
+\int_{B_\varepsilon(x)}
+\rho_\varepsilon(x-y)u(y)\,dy\\
+&=
+\int_0^\varepsilon
+\rho_\varepsilon(r)
+\left(
+\int_{\partial B_r(x)}u(y)\,dS_y
+\right)dr.
+\end{align*}
+By the spherical mean value property,
+\[
+\int_{\partial B_r(x)}u(y)\,dS_y
+=
+|\partial B_r|u(x),
+\]
+and hence
+\[
+u_\varepsilon(x)
+=
+u(x)
+\int_0^\varepsilon
+\rho_\varepsilon(r)|\partial B_r|\,dr
+=
+u(x)
+\int_{B_\varepsilon(0)}\rho_\varepsilon(z)\,dz
+=
+u(x).
+\]
+Thus $u=u_\varepsilon$ on $\Omega_\varepsilon$.  Since
+$u_\varepsilon\in C^\infty$ and every point of $\Omega$ belongs to
+some $\Omega_\varepsilon$, the function $u$ is smooth throughout
+$\Omega$.
+\end{proof}
+
+\begin{observation}[Rigidity by averaging]
+A harmonic function cannot choose its value independently at a point:
+every sufficiently small sphere surrounding that point already
+determines it.  The same averaging identity also forces smoothness,
+showing that harmonicity is substantially more rigid than the original
+$C^2$ definition suggests.
+\end{observation}
+
+
+\subsection{Maximum Principles and Rigidity}
+\label{subsec:maximum-principles-rigidity}
+
+The mean value formula immediately controls the extrema of harmonic
+and subharmonic functions.  These principles are among the most useful
+features of second-order elliptic equations.
+
+\begin{theorem}[Strong maximum principle]
+\label{thm:strong-maximum-principle-laplace}
+Let $\Omega$ be connected and let $u\in C^2(\Omega)$ be subharmonic.
+If $u$ attains its supremum at an interior point, then $u$ is constant
+in $\Omega$.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+M=\sup_\Omega u,
+\qquad
+E=\{x\in\Omega:u(x)=M\}.
+\]
+By hypothesis, $E$ is nonempty, and continuity of $u$ makes it closed
+relative to $\Omega$.  Let $z\in E$ and choose $B_r(z)\Subset\Omega$.
+The mean value inequality gives
+\[
+M=u(z)
+\le
+\frac{1}{|B_r|}\int_{B_r(z)}u\,dx
+\le M.
+\]
+Hence
+\[
+\int_{B_r(z)}(M-u)\,dx=0.
+\]
+The integrand is nonnegative and continuous, so it vanishes throughout
+the ball.  Thus
+\[
+u\equiv M
+\qquad\text{on }B_r(z),
+\]
+which shows that $E$ is open.  Since $\Omega$ is connected and $E$ is
+nonempty, open, and closed in $\Omega$, one has $E=\Omega$.
+\end{proof}
+
+Applying the theorem to $-u$ gives the corresponding minimum
+principle.
+
+\begin{corollary}[Weak maximum and minimum principles]
+\label{cor:weak-maximum-principle-laplace}
+Let $\Omega$ be bounded and
+$u\in C^2(\Omega)\cap C(\overline{\Omega})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\Delta u\ge0$, then
+\[
+\max_{\overline{\Omega}}u
+=
+\max_{\partial\Omega}u.
+\]
+\item If $\Delta u\le0$, then
+\[
+\min_{\overline{\Omega}}u
+=
+\min_{\partial\Omega}u.
+\]
+\item If $\Delta u=0$, then
+\[
+\min_{\partial\Omega}u
+\le
+u(x)
+\le
+\max_{\partial\Omega}u,
+\qquad x\in\Omega.
+\]
+\end{enumerate}
+\end{corollary}
+
+The maximum principle immediately yields comparison.
+
+\begin{corollary}[Comparison principle]
+\label{cor:laplace-comparison-principle}
+Suppose
+\[
+\Delta u\ge\Delta v
+\qquad\text{in }\Omega
+\]
+and
+\[
+u\le v
+\qquad\text{on }\partial\Omega.
+\]
+Then
+\[
+u\le v
+\qquad\text{in }\Omega.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the weak maximum principle to $u-v$.
+\end{proof}
+
+\begin{theorem}[Uniqueness for the Dirichlet problem]
+\label{thm:poisson-dirichlet-uniqueness}
+The problem
+\[
+\begin{cases}
+-\Delta u=f & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega
+\end{cases}
+\]
+has at most one solution in
+$C^2(\Omega)\cap C(\overline{\Omega})$.
+\end{theorem}
+
+\begin{proof}
+If $u_1$ and $u_2$ are solutions, then
+\[
+w=u_1-u_2
+\]
+satisfies
+\[
+\Delta w=0
+\qquad\text{in }\Omega,
+\qquad
+w=0
+\qquad\text{on }\partial\Omega.
+\]
+The maximum and minimum principles give
+\[
+0\le w\le0,
+\]
+so $w\equiv0$.
+\end{proof}
+
+The local mechanism behind the maximum principle survives for much
+more general elliptic operators.
+
+\begin{proposition}[Pointwise elliptic maximum test]
+\label{prop:elliptic-pointwise-max-test}
+Let
+\[
+Lu
+=
+\sum_{i,j=1}^{n}a_{ij}(x)D_{ij}u
++
+\sum_{i=1}^{n}b_i(x)D_i u
++
+c(x)u,
+\]
+where $A(x)=(a_{ij}(x))$ is symmetric and positive semidefinite.  If
+$u\in C^2(\Omega)$ attains a local maximum at $x_0\in\Omega$, then
+\[
+Lu(x_0)\le c(x_0)u(x_0).
+\]
+\end{proposition}
+
+\begin{proof}
+At an interior maximum,
+\[
+Du(x_0)=0
+\]
+and the Hessian $D^2u(x_0)$ is negative semidefinite.  Since $A(x_0)$
+is positive semidefinite,
+\[
+\operatorname{tr}\bigl(A(x_0)D^2u(x_0)\bigr)
+=
+\sum_{i,j=1}^{n}a_{ij}(x_0)D_{ij}u(x_0)
+\le0.
+\]
+The first-order part vanishes because $Du(x_0)=0$, and the stated
+inequality follows.
+\end{proof}
+
+This proposition is only a pointwise statement, but it explains why
+the sign of the principal quadratic form controls maximum principles.
+Global strong maximum principles for variable-coefficient operators
+require additional hypotheses and belong to the general elliptic
+theory.
+
+Maximum principles also give estimates, not merely uniqueness.  A
+simple model estimate already shows the pattern of an a priori bound.
+
+\begin{proposition}[$L^\infty$ estimate on a ball]
+\label{prop:poisson-linfty-ball}
+Suppose
+\[
+-\Delta u=f
+\qquad\text{in }B_R(0),
+\qquad
+u=g
+\qquad\text{on }\partial B_R(0),
+\]
+with $u\in C^2(B_R)\cap C(\overline{B_R})$. Then
+\[
+\|u\|_{L^\infty(B_R)}
+\le
+\|g\|_{L^\infty(\partial B_R)}
++
+\frac{R^2}{2n}\|f\|_{L^\infty(B_R)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+M=\|f\|_{L^\infty(B_R)},
+\qquad
+G=\|g\|_{L^\infty(\partial B_R)},
+\]
+and define
+\[
+w(x)
+=
+G+\frac{M}{2n}(R^2-|x|^2).
+\]
+Since
+\[
+-\Delta w=M\ge f=-\Delta u
+\]
+and $u\le G=w$ on the boundary, the comparison principle gives
+\[
+u\le w
+\qquad\text{in }B_R.
+\]
+Applying the same argument to $-u$ yields
+\[
+-u\le w.
+\]
+Therefore
+\[
+|u(x)|
+\le
+G+\frac{M}{2n}(R^2-|x|^2)
+\le
+G+\frac{MR^2}{2n}.
+\]
+\end{proof}
+
+\begin{observation}[A priori control]
+The estimate bounds the unknown solution only in terms of the data and
+the geometry of the domain.  Such inequalities, rather than explicit
+formulas, become the main currency of general PDE theory.
+\end{observation}
+
+Maximum principles depend on the domain as well as the equation.  For
+example,
+\[
+u(x)=x_n
+\]
+is harmonic in the upper half-space and vanishes on its boundary, but
+is unbounded above.  Thus a bounded-domain maximum principle cannot be
+transferred to an unbounded domain without additional control at
+infinity.
+
+Harmonic functions enjoy much stronger interior regularity than their
+definition initially suggests.  The mean value formula yields
+quantitative estimates on every derivative.
+
+\begin{theorem}[Interior derivative estimates]
+\label{thm:harmonic-derivative-estimates}
+Let $u$ be harmonic in $\Omega$ and
+$B_r(x_0)\Subset\Omega$. If $|\alpha|=k\ge1$, then
+\[
+|D^\alpha u(x_0)|
+\le
+\frac{C_n^{k+1}k^k}{r^{n+k}}
+\|u\|_{L^1(B_r(x_0))},
+\]
+where $C_n$ depends only on the dimension.  In particular, harmonic
+functions are real analytic in the interior.
+\end{theorem}
+
+\begin{proof}
+We first establish a first-derivative estimate.  Let $v$ be harmonic in
+$B_\rho(x)$ and suppose $B_\rho(x)\Subset\Omega$.  The derivative
+$D_i v$ is harmonic, and the ball mean value formula gives
+\[
+D_i v(x)
+=
+\frac1{|B_{\rho/2}|}
+\int_{B_{\rho/2}(x)}D_i v(y)\,dy.
+\]
+By the divergence theorem,
+\[
+\int_{B_{\rho/2}(x)}D_i v\,dy
+=
+\int_{\partial B_{\rho/2}(x)}v\nu_i\,dS.
+\]
+Hence
+\[
+|D_i v(x)|
+\le
+\frac{|\partial B_{\rho/2}|}{|B_{\rho/2}|}
+\|v\|_{L^\infty(B_{\rho/2}(x))}
+=
+\frac{2n}{\rho}
+\|v\|_{L^\infty(B_{\rho/2}(x))}.
+\]
+Thus, after changing the dimensional constant,
+\begin{equation}
+\label{eq:first-derivative-sup-estimate}
+|Dv(x)|
+\le
+\frac{C_n}{\rho}
+\|v\|_{L^\infty(B_\rho(x))}.
+\end{equation}
+
+Now fix $k\ge1$ and introduce nested balls
+\[
+B_{r_j}(x_0),
+\qquad
+r_j
+=
+\frac r2+\frac{k-j}{2k}r,
+\qquad
+j=0,\ldots,k.
+\]
+Thus $r_0=r$ and $r_k=r/2$, while
+\[
+r_{j-1}-r_j=\frac{r}{2k}.
+\]
+Since every derivative of a harmonic function is harmonic, applying
+\eqref{eq:first-derivative-sup-estimate} successively gives
+\[
+\|D^j u\|_{L^\infty(B_{r_j})}
+\le
+\left(\frac{C_n k}{r}\right)^j
+\|u\|_{L^\infty(B_r)}.
+\]
+In particular,
+\[
+|D^\alpha u(x_0)|
+\le
+\left(\frac{C_n k}{r}\right)^k
+\|u\|_{L^\infty(B_{r/2}(x_0))},
+\qquad |\alpha|=k,
+\]
+after another harmless adjustment of $C_n$.
+
+It remains to replace the supremum by an $L^1$ norm.  If
+$x\in B_{r/2}(x_0)$, then $B_{r/2}(x)\subset B_r(x_0)$, and the mean
+value formula gives
+\[
+|u(x)|
+\le
+\frac1{|B_{r/2}|}
+\int_{B_{r/2}(x)}|u(y)|\,dy
+\le
+\frac{C_n}{r^n}
+\|u\|_{L^1(B_r(x_0))}.
+\]
+Combining the two estimates proves the asserted bound.
+
+To see analyticity, consider the Taylor series at $x_0$.  For
+$|\alpha|=k$, the derivative estimate has the form
+\[
+|D^\alpha u(x_0)|
+\le
+C r^{-n}
+\left(\frac{C_n k}{r}\right)^k
+\|u\|_{L^1(B_r)}.
+\]
+Since
+\[
+\sum_{|\alpha|=k}\frac{|h^\alpha|}{\alpha!}
+=
+\frac{(|h_1|+\cdots+|h_n|)^k}{k!}
+\le
+\frac{(\sqrt n|h|)^k}{k!}
+\]
+and $k^k/k!\le C e^k\sqrt{k}$, the Taylor series converges absolutely
+for $|h|$ sufficiently small compared with $r$.  Taylor's theorem and
+the same derivative bounds force its remainder to vanish, so the series
+represents $u$ near $x_0$.
+\end{proof}
+
+One immediate consequence is the classical Liouville theorem.
+
+\begin{theorem}[Liouville's theorem]
+\label{thm:liouville-harmonic}
+Every bounded harmonic function on $\mathbb{R}^n$ is constant.
+\end{theorem}
+
+\begin{proof}
+For every $r>0$, the first-derivative estimate gives
+\[
+|\nabla u(x_0)|
+\le
+\frac{C_n}{r}\|u\|_{L^\infty(\mathbb R^n)}.
+\]
+Letting $r\to\infty$ yields $\nabla u(x_0)=0$. Since $x_0$ is
+arbitrary, $u$ is constant.
+\end{proof}
+
+Combined with the fundamental solution, this gives a whole-space
+representation.
+
+\begin{corollary}[Bounded whole-space solutions]
+Let $n\ge3$, $f\in C_c^2(\mathbb{R}^n)$, and let $u$ be a bounded
+solution of
+\[
+-\Delta u=f
+\qquad\text{in }\mathbb{R}^n.
+\]
+Then
+\[
+u(x)
+=
+\int_{\mathbb{R}^n}\Phi(x-y)f(y)\,dy+C
+\]
+for some constant $C$.
+\end{corollary}
+
+\begin{proof}
+The Newtonian convolution
+\[
+\widetilde u=\Phi*f
+\]
+is a solution of $-\Delta\widetilde u=f$.  When $n\ge3$,
+\[
+\Phi(x)\longrightarrow0
+\qquad\text{as }|x|\to\infty,
+\]
+and compact support of $f$ implies that $\widetilde u$ is bounded.
+Therefore $u-\widetilde u$ is bounded and harmonic on $\mathbb R^n$.
+Liouville's theorem makes it constant.
+\end{proof}
+
+Positive harmonic functions satisfy an even stronger interior
+comparison principle.
+
+\begin{theorem}[Harnack inequality]
+\label{thm:harnack-harmonic}
+Let $V\Subset\Omega$ be connected and let $u\ge0$ be harmonic in
+$\Omega$. Then there exists $C>0$, depending only on the interior
+geometry of $V$ in $\Omega$ and on $n$, such that
+\[
+\sup_Vu
+\le
+C\inf_Vu.
+\]
+Equivalently,
+\[
+C^{-1}u(y)
+\le
+u(x)
+\le
+Cu(y),
+\qquad
+x,y\in V.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+r=\operatorname{dist}(V,\partial\Omega)>0.
+\]
+If $x,y\in V$ and $|x-y|\le r/4$, then
+\[
+B_{r/4}(y)\subset B_{r/2}(x)\Subset\Omega.
+\]
+Using the mean value formula and $u\ge0$,
+\begin{align*}
+u(x)
+&=
+\frac1{|B_{r/2}|}
+\int_{B_{r/2}(x)}u(z)\,dz\\
+&\ge
+\frac1{|B_{r/2}|}
+\int_{B_{r/4}(y)}u(z)\,dz\\
+&=
+2^{-n}u(y).
+\end{align*}
+Interchanging $x$ and $y$ yields
+\[
+2^{-n}u(y)\le u(x)\le2^n u(y)
+\]
+whenever $|x-y|\le r/4$.
+
+Because $V$ is compact and connected, finitely many overlapping balls
+of radius $r/4$ connect any two points of $V$.  Iterating the local
+comparison along such a chain gives
+\[
+C^{-1}u(y)\le u(x)\le Cu(y),
+\]
+with $C$ depending only on the number of balls required, and hence only
+on $V$, $\Omega$, and $n$.
+\end{proof}
+
+At the boundary, maximum principles can also control normal
+derivatives.  We record the ball version used later as the prototype
+of Hopf's boundary point lemma.
+
+\begin{lemma}[Hopf lemma for a ball]
+\label{lem:hopf-ball}
+Let
+\[
+u\in C^2(B_R(x_0))\cap C(\overline{B_R(x_0)})
+\]
+be harmonic and suppose $x^\ast\in\partial B_R(x_0)$ is a strict
+minimum point:
+\[
+u(x)>u(x^\ast),
+\qquad
+x\in B_R(x_0).
+\]
+If the outward normal derivative exists at $x^\ast$, then
+\[
+\frac{\partial u}{\partial\nu}(x^\ast)<0.
+\]
+More precisely, the ball estimate yields
+\[
+-\frac{\partial u}{\partial\nu}(x^\ast)
+\ge
+2^{1-n}
+\frac{u(x_0)-u(x^\ast)}{R}
+>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+v=u-u(x^\ast).
+\]
+Then $v$ is nonnegative and harmonic in $B_R(x_0)$, with
+\[
+v(x_0)>0.
+\]
+Let $\rho=|x-x_0|<R$.  The ball form of Harnack's comparison gives
+\[
+v(x)
+\ge
+\frac{R^{n-2}(R^2-\rho^2)}{(R+\rho)^n}
+v(x_0).
+\]
+Since $R^2-\rho^2=(R-\rho)(R+\rho)$,
+\[
+\frac{v(x)}{R-\rho}
+\ge
+\frac{R^{n-2}}{(R+\rho)^{n-1}}v(x_0)
+\ge
+2^{1-n}\frac{v(x_0)}{R}.
+\]
+Let $\nu$ denote the outward unit normal at $x^\ast$ and take
+\[
+x=x^\ast-t\nu,
+\qquad 0<t<R.
+\]
+Then $|x-x_0|=R-t$, so $R-\rho=t$. Hence
+\[
+\frac{u(x^\ast-t\nu)-u(x^\ast)}{t}
+\ge
+2^{1-n}
+\frac{u(x_0)-u(x^\ast)}{R}.
+\]
+With the one-sided outward derivative written as
+\[
+\frac{\partial u}{\partial\nu}(x^\ast)
+=
+\lim_{t\downarrow0}
+\frac{u(x^\ast)-u(x^\ast-t\nu)}{t},
+\]
+letting $t\downarrow0$ proves the assertion.
+\end{proof}
+
+
+\subsection{Green Functions and Poisson Kernels}
+\label{subsec:green-functions-poisson-kernels}
+
+Maximum principles give qualitative control.  To obtain explicit
+representations, we return to Green's second identity.  Consider
+\begin{equation}
+\label{eq:dirichlet-green-problem}
+\begin{cases}
+-\Delta u=f & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega.
+\end{cases}
+\end{equation}
+Fix $x\in\Omega$ and choose $\varepsilon>0$ so that
+$B_\varepsilon(x)\Subset\Omega$.  Set
+\[
+\Omega_\varepsilon
+=
+\Omega\setminus\overline{B_\varepsilon(x)}.
+\]
+The function $y\mapsto\Phi(y-x)$ is harmonic on $\Omega_\varepsilon$.
+Green's second identity gives
+\begin{align*}
+&\int_{\Omega_\varepsilon}
+\left[
+\Phi(y-x)\Delta u(y)
+-u(y)\Delta_y\Phi(y-x)
+\right]dy\\
+&\qquad=
+\int_{\partial\Omega_\varepsilon}
+\left[
+\Phi(y-x)\frac{\partial u}{\partial\nu}(y)
+-u(y)\frac{\partial\Phi}{\partial\nu_y}(y-x)
+\right]dS_y.
+\end{align*}
+Since $\Delta_y\Phi(y-x)=0$ on $\Omega_\varepsilon$ and
+$\Delta u=-f$,
+\[
+-\int_{\Omega_\varepsilon}\Phi(y-x)f(y)\,dy
+=
+\int_{\partial\Omega_\varepsilon}
+\left[
+\Phi\frac{\partial u}{\partial\nu}
+-u\frac{\partial\Phi}{\partial\nu_y}
+\right]dS_y.
+\]
+
+On the inner sphere, the outward normal of $\Omega_\varepsilon$ points
+toward $x$ and is the negative of the outward normal of
+$B_\varepsilon(x)$.  Consequently
+\[
+\frac{\partial\Phi}{\partial\nu_{\Omega_\varepsilon}}
+=
+\frac1{|\partial B_\varepsilon|}
+\qquad\text{on }\partial B_\varepsilon(x).
+\]
+Moreover,
+\[
+\left|
+\int_{\partial B_\varepsilon(x)}
+\Phi(y-x)\frac{\partial u}{\partial\nu}
+\,dS_y
+\right|
+\longrightarrow0,
+\]
+whereas
+\[
+\int_{\partial B_\varepsilon(x)}
+u(y)
+\frac{\partial\Phi}{\partial\nu_{\Omega_\varepsilon}}(y-x)
+\,dS_y
+=
+\frac1{|\partial B_\varepsilon|}
+\int_{\partial B_\varepsilon(x)}u(y)\,dS_y
+\longrightarrow u(x).
+\]
+The volume integral converges because $\Phi$ is locally integrable.
+Passing to the limit therefore gives
+\begin{equation}
+\label{eq:pre-green-representation}
+\begin{aligned}
+u(x)
+={}&
+\int_\Omega
+\Phi(x-y)f(y)\,dy\\
+&-
+\int_{\partial\Omega}
+g(y)
+\frac{\partial\Phi}{\partial\nu_y}(x-y)\,dS_y
++
+\int_{\partial\Omega}
+\Phi(x-y)
+\frac{\partial u}{\partial\nu}(y)\,dS_y.
+\end{aligned}
+\end{equation}
+This is already a representation formula, but it contains the unknown
+normal derivative $\partial_\nu u$.
+
+For each fixed $x\in\Omega$, suppose that $h_x$ is harmonic in
+$\Omega$ and satisfies
+\[
+h_x(y)=\Phi(x-y)
+\qquad
+\text{on }\partial\Omega.
+\]
+
+\begin{definition}[Green function]
+The Dirichlet Green function for $-\Delta$ in $\Omega$ is
+\[
+G(x,y)
+=
+\Phi(x-y)-h_x(y).
+\]
+Thus, formally,
+\[
+\begin{cases}
+-\Delta_yG(x,y)=\delta_x & \text{in }\Omega,\\
+G(x,y)=0 & \text{on }\partial\Omega.
+\end{cases}
+\]
+\end{definition}
+
+\begin{theorem}[Green representation formula]
+\label{thm:green-representation}
+Whenever the above Green function exists, a classical solution of
+\eqref{eq:dirichlet-green-problem} satisfies
+\begin{equation}
+\label{eq:green-representation}
+u(x)
+=
+\int_\Omega
+G(x,y)f(y)\,dy
+-
+\int_{\partial\Omega}
+g(y)
+\frac{\partial G}{\partial\nu_y}(x,y)\,dS_y.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Green's second identity to $u$ and $h_x$ in $\Omega$.  Since
+$\Delta h_x=0$ and $\Delta u=-f$,
+\[
+-\int_\Omega h_x(y)f(y)\,dy
+=
+\int_{\partial\Omega}
+\left[
+h_x\frac{\partial u}{\partial\nu}
+-u\frac{\partial h_x}{\partial\nu}
+\right]dS.
+\]
+On the boundary, $h_x=\Phi(x-\cdot)$ and $u=g$, so
+\[
+\int_{\partial\Omega}
+\Phi(x-y)\frac{\partial u}{\partial\nu}(y)\,dS_y
+=
+-\int_\Omega h_x(y)f(y)\,dy
++
+\int_{\partial\Omega}
+g(y)\frac{\partial h_x}{\partial\nu}(y)\,dS_y.
+\]
+Substitute this identity into
+\eqref{eq:pre-green-representation}.  The volume terms combine as
+\[
+\Phi(x-y)-h_x(y)=G(x,y),
+\]
+while the boundary terms combine as
+\[
+\frac{\partial\Phi}{\partial\nu_y}(x-y)
+-
+\frac{\partial h_x}{\partial\nu_y}(y)
+=
+\frac{\partial G}{\partial\nu_y}(x,y).
+\]
+This yields \eqref{eq:green-representation}.
+\end{proof}
+
+For harmonic functions, define the Poisson kernel
+\[
+P_\Omega(x,y)
+=
+-\frac{\partial G}{\partial\nu_y}(x,y).
+\]
+Then the representation formula reduces to
+\[
+u(x)
+=
+\int_{\partial\Omega}
+P_\Omega(x,y)g(y)\,dS_y.
+\]
+Thus the Green function solves the inhomogeneous problem, while its
+normal derivative transports boundary values into the interior.
+
+\begin{proposition}[Symmetry of the Green function]
+\label{prop:green-symmetry}
+Whenever the Dirichlet Green function exists,
+\[
+G(x,y)=G(y,x),
+\qquad x\neq y.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix distinct $x,y\in\Omega$ and set
+\[
+v(z)=G(x,z),
+\qquad
+w(z)=G(y,z).
+\]
+For small $\varepsilon>0$, apply Green's second identity on
+\[
+D_\varepsilon
+=
+\Omega\setminus
+\bigl(\overline{B_\varepsilon(x)}\cup
+\overline{B_\varepsilon(y)}\bigr).
+\]
+Both $v$ and $w$ are harmonic on $D_\varepsilon$, so the volume
+integral is zero.  The contribution from $\partial\Omega$ vanishes
+because $v=w=0$ there.  Hence only the two small spheres remain.
+
+Near $x$, the function $v$ has the same singularity as
+$\Phi(z-x)$, while $w$ is smooth.  Exactly as in the derivation of
+\eqref{eq:pre-green-representation}, the contribution from
+$\partial B_\varepsilon(x)$ tends to $-w(x)$.  Similarly, the
+contribution from $\partial B_\varepsilon(y)$ tends to $v(y)$.
+Therefore
+\[
+0=v(y)-w(x)
+=
+G(x,y)-G(y,x),
+\]
+which proves the symmetry.
+\end{proof}
+
+For general domains, constructing $G$ may be as difficult as solving
+the original boundary-value problem.  Two geometries, however, permit
+an explicit construction.
+
+\paragraph{The upper half-space.}
+Let
+\[
+\mathbb{R}^n_+
+=
+\{x=(x',x_n)\in\mathbb{R}^n:x_n>0\}
+\]
+and reflect
+\[
+x=(x',x_n)
+\qquad\text{to}\qquad
+x^\ast=(x',-x_n).
+\]
+If $y\in\partial\mathbb R^n_+$, then
+\[
+|x-y|=|x^\ast-y|.
+\]
+The image singularity $x^\ast$ lies outside the domain, so
+\[
+G(x,y)
+=
+\Phi(x-y)-\Phi(x^\ast-y)
+\]
+is harmonic in $y$ away from $y=x$ and vanishes on the boundary.
+Differentiating in the boundary normal gives
+\[
+-\frac{\partial G}{\partial\nu_y}(x,y)
+=
+\frac{2x_n}{n\omega_n|x-y|^n}.
+\]
+
+\begin{definition}[Poisson kernel of the half-space]
+For $x\in\mathbb{R}^n_+$ and
+$y\in\partial\mathbb{R}^n_+$, define
+\[
+P(x,y)
+=
+\frac{2x_n}{n\omega_n|x-y|^n}.
+\]
+\end{definition}
+
+The kernel is positive.  Scaling $y'=x'+x_n z$ gives
+\[
+\int_{\mathbb R^{n-1}}P((x',x_n),(y',0))\,dy'
+=
+\frac{2}{n\omega_n}
+\int_{\mathbb R^{n-1}}
+\frac{dz}{(1+|z|^2)^{n/2}}
+=1.
+\]
+The last normalization can also be read from the fact that the
+constant boundary function $g\equiv1$ has the harmonic extension
+$u\equiv1$.
+
+\begin{theorem}[Poisson formula for the half-space]
+\label{thm:poisson-half-space}
+Let $g\in C_b(\mathbb{R}^{n-1})$ and define
+\[
+u(x',x_n)
+=
+\frac{2x_n}{n\omega_n}
+\int_{\mathbb{R}^{n-1}}
+\frac{g(y')}
+{\bigl(|x'-y'|^2+x_n^2\bigr)^{n/2}}
+\,dy'.
+\]
+Then
+\[
+u\in C^\infty(\mathbb{R}^n_+),
+\qquad
+\Delta u=0,
+\]
+and
+\[
+u(x',x_n)\longrightarrow g(x'_0)
+\]
+whenever $(x',x_n)\to(x'_0,0)$ from inside
+$\mathbb{R}^n_+$.
+\end{theorem}
+
+\begin{proof}
+For $x_n>0$, the kernel and all of its $x$-derivatives are smooth in
+$x$ and decay sufficiently rapidly in $y'$.  Since $g$ is bounded,
+differentiation under the integral is justified on compact subsets of
+$\mathbb R^n_+$.  Because
+\[
+\Delta_xP(x,y)=0,
+\]
+one obtains $\Delta u=0$.
+
+It remains to verify the boundary values.  Using the unit-mass
+property,
+\[
+u(x)-g(x'_0)
+=
+\int_{\mathbb R^{n-1}}
+P(x,(y',0))\bigl(g(y')-g(x'_0)\bigr)\,dy'.
+\]
+Given $\varepsilon>0$, choose $\delta>0$ so that
+\[
+|g(y')-g(x'_0)|<\varepsilon
+\qquad\text{when }|y'-x'_0|<\delta.
+\]
+Split the integral into this neighborhood and its complement.  The
+near part satisfies
+\[
+|I_{\mathrm{near}}|
+\le
+\varepsilon
+\int P\,dy'
+\le\varepsilon.
+\]
+If $x$ is sufficiently close to $(x'_0,0)$ and
+$|y'-x'_0|\ge\delta$, then
+\[
+|x-y|\ge\frac12|y'-x'_0|.
+\]
+Thus
+\begin{align*}
+|I_{\mathrm{far}}|
+&\le
+C x_n\|g\|_\infty
+\int_{|y'-x'_0|\ge\delta}
+\frac{dy'}{|y'-x'_0|^n}\\
+&\le
+C_\delta x_n\|g\|_\infty
+\longrightarrow0.
+\end{align*}
+Hence
+\[
+\limsup_{x\to(x'_0,0)}|u(x)-g(x'_0)|\le\varepsilon.
+\]
+Since $\varepsilon$ is arbitrary, the boundary convergence follows.
+\end{proof}
+
+\paragraph{The ball.}
+For the unit ball, reflection is replaced by inversion.  If
+$x\in B_1(0)\setminus\{0\}$, define the Kelvin point
+\[
+x^\ast=\frac{x}{|x|^2}.
+\]
+Then $x^\ast$ lies outside the closed unit ball.  For $|y|=1$,
+\[
+|x|\,|y-x^\ast|=|x-y|.
+\]
+Consequently the harmonic corrector
+\[
+h_x(y)=\Phi\bigl(|x|(y-x^\ast)\bigr)
+\]
+has the same boundary values as $\Phi(y-x)$.  Hence
+\[
+G(x,y)
+=
+\Phi(x-y)-\Phi\bigl(|x|(y-x^\ast)\bigr)
+\]
+is the Green function of the unit ball.  Differentiating in the
+boundary normal gives
+\[
+-\frac{\partial G}{\partial\nu_y}(x,y)
+=
+\frac{1-|x|^2}{n\omega_n|x-y|^n},
+\qquad |y|=1.
+\]
+Scaling from $B_1$ to $B_R$ yields the Poisson kernel
+\[
+P_R(x,y)
+=
+\frac{R^2-|x|^2}
+{n\omega_nR|x-y|^n},
+\qquad
+x\in B_R(0),
+\quad
+y\in\partial B_R(0).
+\]
+It is positive and satisfies
+\[
+\int_{\partial B_R}P_R(x,y)\,dS_y=1.
+\]
+
+\begin{theorem}[Poisson formula for a ball]
+\label{thm:poisson-ball}
+Let $g\in C(\partial B_R(0))$. Then
+\begin{equation}
+\label{eq:poisson-formula-ball}
+u(x)
+=
+\frac{R^2-|x|^2}{n\omega_nR}
+\int_{\partial B_R(0)}
+\frac{g(y)}{|x-y|^n}\,dS_y
+\end{equation}
+is harmonic in $B_R(0)$ and satisfies
+\[
+\lim_{\substack{x\to x_0\\x\in B_R(0)}}u(x)
+=
+g(x_0)
+\qquad
+\text{for every }x_0\in\partial B_R(0).
+\]
+Hence the Dirichlet problem for the ball has a unique solution for
+every continuous boundary datum.
+\end{theorem}
+
+\begin{proof}
+Smoothness and harmonicity in the interior follow by differentiating
+the Poisson integral.  For the boundary limit, write
+\[
+u(x)-g(x_0)
+=
+\int_{\partial B_R}
+P_R(x,y)\bigl(g(y)-g(x_0)\bigr)\,dS_y.
+\]
+Uniform continuity of $g$ controls the integral over a small spherical
+neighborhood of $x_0$, while on its complement $|x-y|$ stays uniformly
+away from zero and the factor $R^2-|x|^2$ tends to zero as
+$x\to x_0$.  Thus the same near--far decomposition used for the
+half-space proves the boundary convergence.  Uniqueness follows from
+the maximum principle.
+\end{proof}
+
+The Poisson formula also removes the differentiability assumption in
+the converse mean value theorem.
+
+\begin{theorem}[Mean value property characterizes harmonicity]
+\label{thm:continuous-mvp-harmonic}
+Let $u\in C(\Omega)$. Suppose that for every
+$B_r(x)\Subset\Omega$,
+\[
+u(x)
+=
+\frac{1}{|B_r|}
+\int_{B_r(x)}u(y)\,dy.
+\]
+Then $u$ is harmonic in $\Omega$. In particular,
+\[
+u\in C^\infty(\Omega).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $B_r(x_0)\Subset\Omega$ and let $v$ be the harmonic function in
+$B_r(x_0)$ given by the Poisson formula with boundary values
+\[
+v=u
+\qquad\text{on }\partial B_r(x_0).
+\]
+The function $v$ satisfies the mean value property.  The assumed ball
+mean value property for $u$ implies the corresponding weak maximum
+principle: if a continuous function satisfying the property attained a
+strict positive maximum in the interior, averaging over a sufficiently
+small ball would force the same maximum throughout that ball, and the
+open--closed argument would propagate it.  Apply this principle to
+$u-v$ and to $v-u$.  Since both vanish on the boundary,
+\[
+u-v\le0,
+\qquad
+v-u\le0
+\]
+in the ball.  Hence $u=v$ on $B_r(x_0)$.  Since the ball was arbitrary,
+$u$ is locally harmonic throughout $\Omega$.
+\end{proof}
+
+\begin{remark}[The classical elliptic picture]
+The results of this section form the basic chain
+\[
+\begin{gathered}
+\text{fundamental solution}
+\longrightarrow
+\text{mean value property}
+\longrightarrow
+\text{maximum principle}
+\\
+\longrightarrow
+\text{Green function}
+\longrightarrow
+\text{Poisson kernel}.
+\end{gathered}
+\]
+The next question is no longer uniqueness or local rigidity, but
+existence on a general domain.  Perron's method answers this question
+without requiring an explicit Green function.
+\end{remark}
+
+
+\section{The Dirichlet Problem and Perron's Method}
+\label{sec:dirichlet-perron}
+
+The maximum principle gives uniqueness for the Dirichlet problem, but
+it does not by itself produce a solution.  Perron's method constructs
+a harmonic function by taking the largest admissible subharmonic
+function below the prescribed boundary data.  Its central idea is
+order-theoretic rather than explicit: improve subharmonic candidates
+locally until their supremum becomes harmonic.
+
+\subsection{Perron Families and Harmonic Lifting}
+\label{subsec:perron-family}
+
+For the existence argument it is useful to define subharmonicity
+without assuming second derivatives.
+
+\begin{definition}[Subharmonic function]
+Let $\Omega\subset\mathbb{R}^n$ be open. A function
+$u\in C(\Omega)$ is called \emph{subharmonic} if, whenever
+$B\Subset\Omega$ is a ball and $h\in C(\overline B)$ is harmonic in
+$B$ with
+\[
+u\le h
+\qquad\text{on }\partial B,
+\]
+then
+\[
+u\le h
+\qquad\text{in }B.
+\]
+A function is \emph{superharmonic} if its negative is subharmonic.
+\end{definition}
+
+For $C^2$ functions this definition agrees with
+\[
+\Delta u\ge0.
+\]
+Indeed, the classical maximum principle shows that $\Delta u\ge0$
+implies the comparison property.  Conversely, if the comparison
+property held while $\Delta u(x_0)<0$ at some point, a small quadratic
+perturbation in a ball around $x_0$ would contradict comparison.  Thus
+the new definition extends the classical one while requiring only
+continuity.
+
+\begin{proposition}[Basic properties]
+\label{prop:perron-basic-properties}
+Let $\Omega$ be a domain.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $u$ is subharmonic and $v$ is superharmonic with
+\[
+u\le v
+\qquad\text{on }\partial\Omega,
+\]
+then
+\[
+u\le v
+\qquad\text{in }\Omega.
+\]
+If equality occurs at an interior point, then either the functions
+coincide or the comparison is strict elsewhere.
+
+\item The maximum of finitely many subharmonic functions is
+subharmonic.
+
+\item If $u$ is subharmonic and $B\Subset\Omega$ is a ball, let
+$\widetilde u$ be the harmonic function in $B$ with boundary values
+$u|_{\partial B}$.  Define
+\[
+U(x)
+=
+\begin{cases}
+\widetilde u(x),&x\in B,\\
+u(x),&x\in\Omega\setminus B.
+\end{cases}
+\]
+Then $U$ is subharmonic in $\Omega$ and $U\ge u$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For \textup{(i)}, the function $u-v$ is subharmonic in the comparison
+sense.  If it had a positive interior maximum, comparison with the
+harmonic constant equal to that maximum on a suitable ball would
+contradict the defining property.  Equivalently, one may approximate
+by the $C^2$ case and invoke the strong maximum principle.
+
+For \textup{(ii)}, let
+\[
+w=\max\{u_1,u_2\}.
+\]
+If $h$ is harmonic in a ball and $w\le h$ on the boundary, then both
+$u_1\le h$ and $u_2\le h$ there.  Subharmonicity gives the same
+inequalities in the ball, hence $w\le h$.  Induction gives the finite
+case.
+
+For \textup{(iii)}, comparison between $u$ and its harmonic extension
+$\widetilde u$ gives
+\[
+u\le\widetilde u
+\qquad\text{in }B,
+\]
+so $U\ge u$.  Inside $B$ the function $U$ is harmonic, while outside
+$\overline B$ it agrees with the subharmonic function $u$.  At points
+of $\partial B$ the two pieces agree continuously.  Applying the
+defining comparison property separately on the components cut by
+$\partial B$ and then patching the inequalities shows that every
+harmonic majorant on the boundary of a test ball also majorizes $U$
+inside.  Thus $U$ is subharmonic.
+\end{proof}
+
+The operation in part \textup{(iii)} is called \emph{harmonic
+lifting}.  It raises a subharmonic function as much as possible inside
+a ball while leaving it unchanged outside.
+
+We shall use one compactness fact for harmonic functions.  It is a
+direct consequence of the derivative estimates already proved.
+
+\begin{proposition}[Compactness of bounded harmonic families]
+\label{prop:harmonic-compactness}
+Let $B$ be a ball and let $\{h_j\}$ be harmonic in $B$ with
+\[
+|h_j|\le M
+\qquad\text{in }B.
+\]
+Then every smaller ball $B'\Subset B$ contains a subsequence converging
+uniformly on $B'$ to a harmonic function.  By a diagonal argument one
+may choose a subsequence converging locally uniformly in $B$.
+\end{proposition}
+
+\begin{proof}
+For every $B'\Subset B$, the interior derivative estimates give
+uniform bounds on $Dh_j$ on $B'$.  Thus the family is uniformly bounded
+and equicontinuous there.  The Arzel\`a--Ascoli theorem yields a
+uniformly convergent subsequence.  The same estimates apply to all
+higher derivatives on still smaller balls, so the limit is smooth and
+harmonic.  Exhausting $B$ by compactly contained balls and taking a
+diagonal subsequence gives local uniform convergence throughout $B$.
+\end{proof}
+
+Let now $\Omega$ be bounded and let
+\[
+g\in C(\partial\Omega).
+\]
+
+\begin{definition}[Perron family]
+A subharmonic function $v\in C(\overline\Omega)$ satisfying
+\[
+v\le g
+\qquad\text{on }\partial\Omega
+\]
+is called a \emph{subfunction relative to $g$}.  Denote the family of
+all such functions by $\mathcal S_g$.
+\end{definition}
+
+The family is nonempty because every constant
+\[
+c\le m:=\min_{\partial\Omega}g
+\]
+belongs to $\mathcal S_g$.  Moreover, the maximum principle gives
+\[
+v(x)\le M:=\max_{\partial\Omega}g,
+\qquad
+v\in\mathcal S_g.
+\]
+Hence the Perron envelope
+\begin{equation}
+\label{eq:perron-envelope}
+u(x)
+=
+\sup_{v\in\mathcal S_g}v(x)
+\end{equation}
+is well-defined and satisfies
+\[
+m\le u\le M.
+\]
+
+\begin{theorem}[Perron's theorem]
+\label{thm:perron-harmonic}
+The function defined by \eqref{eq:perron-envelope} is harmonic in
+$\Omega$.
+\end{theorem}
+
+\begin{proof}
+Fix a ball $B\Subset\Omega$.  We first show how to approximate the
+envelope simultaneously at a prescribed sequence of points.
+
+Let $x_1,x_2,\ldots\in B$.  For every $k$, the definition of the
+supremum provides functions $v_{j,k}\in\mathcal S_g$ such that
+\[
+v_{j,k}(x_k)\longrightarrow u(x_k)
+\qquad\text{as }j\to\infty.
+\]
+For each $j$, set
+\[
+w_j
+=
+\max\{m,v_{j,1},\ldots,v_{j,j}\}.
+\]
+Finite maxima preserve subharmonicity, so $w_j\in\mathcal S_g$, and
+\[
+m\le w_j\le u\le M.
+\]
+By passing to a suitable diagonal choice of the $v_{j,k}$ if
+necessary, we may arrange that for every fixed $k$,
+\[
+w_j(x_k)\longrightarrow u(x_k).
+\]
+
+Let $W_j$ be the harmonic lifting of $w_j$ in $B$.  Then
+$W_j\in\mathcal S_g$ and
+\[
+w_j\le W_j\le u
+\qquad\text{in }B.
+\]
+In particular,
+\[
+m\le W_j\le M.
+\]
+By Proposition~\ref{prop:harmonic-compactness}, a subsequence converges
+locally uniformly in $B$ to a harmonic function $W$.  At every fixed
+$x_k$,
+\[
+w_j(x_k)\le W_j(x_k)\le u(x_k),
+\]
+and therefore
+\[
+W(x_k)=u(x_k).
+\]
+
+We now prove continuity of $u$.  Let $x_k\to x$ be an arbitrary
+sequence in $B$, and include $x$ itself as $x_1$.  Apply the preceding
+construction to this particular sequence.  The resulting harmonic
+limit $W$ satisfies
+\[
+W(x_k)=u(x_k)
+\qquad\text{for every }k,
+\]
+and also $W(x)=u(x)$.  Since $W$ is continuous,
+\[
+u(x_k)=W(x_k)\longrightarrow W(x)=u(x).
+\]
+Thus $u$ is continuous in $B$.
+
+Finally, choose the original sequence $\{x_k\}$ to be dense in $B$.
+The construction gives a harmonic function $W$ satisfying
+\[
+W(x_k)=u(x_k)
+\]
+on a dense subset.  Since both $W$ and $u$ are continuous, they agree
+throughout $B$.  Hence $u$ is harmonic in $B$.  Because $B\Subset
+\Omega$ was arbitrary, $u$ is harmonic in all of $\Omega$.
+\end{proof}
+
+\begin{remark}
+Perron's theorem separates two issues that are often mixed together.
+The supremum construction automatically produces a harmonic function
+in the interior.  It does not yet guarantee that this function tends
+to the prescribed value $g$ at every boundary point.  Boundary
+behavior is a geometric problem and is controlled by barriers.
+\end{remark}
+
+
+\subsection{Barriers and Regular Boundary Points}
+\label{subsec:barriers-regular-boundary}
+
+\begin{definition}[Barrier]
+Let $\xi\in\partial\Omega$. A function
+$w\in C(\overline\Omega)$ is called a \emph{barrier at $\xi$} if
+\[
+w(\xi)=0,
+\qquad
+w(x)<0
+\quad\text{for }x\in\overline\Omega\setminus\{\xi\},
+\]
+and $w$ is subharmonic in $\Omega$.
+\end{definition}
+
+A boundary point admitting a barrier is called \emph{regular}.  The
+domain $\Omega$ is called \emph{regular} if every boundary point is
+regular.  The concept is local.
+
+\begin{proposition}[Local barriers are sufficient]
+\label{prop:local-barrier-global}
+Suppose $w$ is a barrier at $\xi$ relative to $\Omega\cap N$, where
+$N$ is a neighborhood of $\xi$.  Then one can construct a barrier at
+$\xi$ for the whole domain $\Omega$.
+\end{proposition}
+
+\begin{proof}
+Choose a ball $B$ centered near $\xi$ with
+\[
+\xi\in B,
+\qquad
+\overline B\subset N.
+\]
+Because $w<0$ away from $\xi$, the compact set
+\[
+\overline{(\Omega\cap N)\setminus B}
+\]
+has
+\[
+m:=\sup w<0.
+\]
+Define
+\[
+\widetilde w(x)
+=
+\begin{cases}
+\max\{w(x),m\},&x\in\Omega\cap B,\\
+m,&x\in\Omega\setminus B.
+\end{cases}
+\]
+The maximum of the subharmonic function $w$ and the harmonic constant
+$m$ is subharmonic, and the two pieces agree continuously across the
+patching region.  Hence $\widetilde w$ is subharmonic in $\Omega$.
+Moreover,
+\[
+\widetilde w(\xi)=0,
+\qquad
+\widetilde w<0
+\quad\text{on }\overline\Omega\setminus\{\xi\}.
+\]
+Thus $\widetilde w$ is a global barrier.
+\end{proof}
+
+\begin{theorem}[Boundary convergence at regular points]
+\label{thm:perron-boundary-convergence}
+Let $u$ be the Perron solution corresponding to
+$g\in C(\partial\Omega)$. If $\xi\in\partial\Omega$ is regular, then
+\[
+\lim_{\substack{x\to\xi\\x\in\Omega}}
+u(x)
+=
+g(\xi).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $w$ be a barrier at $\xi$ and put
+\[
+M=\max_{\partial\Omega}|g|.
+\]
+Given $\varepsilon>0$, continuity of $g$ gives $\delta>0$ such that
+\[
+|g(x)-g(\xi)|<\varepsilon
+\qquad
+\text{if }x\in\partial\Omega,
+\ |x-\xi|<\delta.
+\]
+Since $w<0$ away from $\xi$, compactness of
+$\partial\Omega\setminus B_\delta(\xi)$ allows us to choose $K>0$ so
+large that
+\[
+-Kw\ge2M
+\qquad
+\text{on }\partial\Omega\setminus B_\delta(\xi).
+\]
+Consider
+\[
+\underline v(x)
+=
+g(\xi)-\varepsilon+Kw(x)
+\]
+and
+\[
+\overline v(x)
+=
+g(\xi)+\varepsilon-Kw(x).
+\]
+Near $\xi$, continuity of $g$ gives
+\[
+\underline v\le g\le\overline v
+\qquad\text{on }\partial\Omega\cap B_\delta(\xi),
+\]
+while away from $\xi$ the choice of $K$ gives the same inequalities.
+Thus $\underline v$ is a subfunction and $\overline v$ is a
+superfunction relative to $g$.  By the definition of the Perron
+envelope and comparison,
+\[
+\underline v(x)
+\le
+u(x)
+\le
+\overline v(x).
+\]
+Hence
+\[
+|u(x)-g(\xi)|
+\le
+\varepsilon-Kw(x).
+\]
+As $x\to\xi$, one has $w(x)\to0$, so
+\[
+\limsup_{x\to\xi}|u(x)-g(\xi)|\le\varepsilon.
+\]
+Since $\varepsilon$ is arbitrary, the desired convergence follows.
+\end{proof}
+
+Combining interior harmonicity, boundary convergence, and uniqueness
+gives the classical existence theorem.
+
+\begin{theorem}[Dirichlet problem on a regular domain]
+\label{thm:dirichlet-regular-domain}
+Let $\Omega$ be a bounded regular domain and
+$g\in C(\partial\Omega)$. Then there exists a unique function
+\[
+u\in C(\overline\Omega)\cap C^\infty(\Omega)
+\]
+such that
+\[
+\begin{cases}
+\Delta u=0 & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega.
+\end{cases}
+\]
+Conversely, if this Dirichlet problem is solvable for every
+$g\in C(\partial\Omega)$, then every boundary point is regular.
+\end{theorem}
+
+\begin{proof}
+The forward statement is the combination of Perron's theorem,
+Theorem~\ref{thm:perron-boundary-convergence}, and uniqueness from the
+maximum principle.
+
+For the converse, fix $\xi\in\partial\Omega$ and prescribe
+\[
+g(x)=-|x-\xi|
+\qquad\text{on }\partial\Omega.
+\]
+By assumption there is a harmonic solution $w\in C(\overline\Omega)$.
+The boundary data satisfy $g\le0$ and vanish only at $\xi$.  The strong
+maximum principle gives
+\[
+w<0
+\qquad\text{in }\Omega,
+\]
+while continuity yields $w(\xi)=0$.  Thus $w$ is a barrier at $\xi$.
+Since $\xi$ was arbitrary, the domain is regular.
+\end{proof}
+
+A simple geometric condition guarantees regularity and makes the
+barrier completely explicit.
+
+\begin{proposition}[Exterior sphere condition]
+\label{prop:exterior-sphere-regularity}
+Let $\xi\in\partial\Omega$. Suppose there is a ball $B_R(z)$ contained
+in the exterior of $\Omega$ such that
+\[
+\overline{B_R(z)}\cap\overline\Omega=\{\xi\}.
+\]
+Then $\xi$ is regular. Consequently, every bounded domain satisfying an
+exterior sphere condition is regular.
+\end{proposition}
+
+\begin{proof}
+The singular point $z$ lies outside $\Omega$, so the function
+\[
+w(x)
+=
+\Phi(x-z)-\Phi(\xi-z)
+\]
+is harmonic in $\Omega$.  Since $|\xi-z|=R$ and every other
+$x\in\overline\Omega$ satisfies $|x-z|>R$, the explicit fundamental
+solution gives
+\[
+w(\xi)=0,
+\qquad
+w(x)<0
+\quad\text{for }x\neq\xi.
+\]
+Indeed, for $n\ge3$ the function $r^{2-n}$ is strictly decreasing, and
+for $n=2$ the function $-\log r$ is strictly decreasing.  Hence $w$ is
+a barrier at $\xi$.
+\end{proof}
+
+\begin{observation}[Geometry enters existence]
+Perron's construction produces harmonicity using only comparison.
+Boundary geometry enters only when one asks whether the interior
+solution actually assumes the prescribed boundary values.  The chain
+is
+\[
+\text{exterior geometry}
+\longrightarrow
+\text{barrier}
+\longrightarrow
+\text{regular point}
+\longrightarrow
+\text{Dirichlet solvability}.
+\]
+\end{observation}
+
+
+\section{The Poisson Equation and Newtonian Potential}
+\label{sec:poisson-newtonian-potential}
+
+We now return to the inhomogeneous equation
+\begin{equation}
+\label{eq:poisson-general-dirichlet}
+\begin{cases}
+-\Delta u=f & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega.
+\end{cases}
+\end{equation}
+Since the harmonic Dirichlet problem has already been treated, the
+remaining task is to construct one particular solution of
+\[
+-\Delta u=f.
+\]
+The fundamental solution suggests a natural candidate, but its
+singularity makes differentiability a nontrivial issue.
+
+\subsection{Newtonian Potential and Classical Solvability}
+\label{subsec:newtonian-potential}
+
+Let $\Omega\subset\mathbb{R}^n$ be bounded and let $\Phi$ be the
+fundamental solution of $-\Delta$.
+
+\begin{definition}[Newtonian potential]
+For an integrable function $f$ on $\Omega$, define
+\[
+Nf(x)
+=
+\int_\Omega
+\Phi(x-y)f(y)\,dy,
+\qquad x\in\mathbb R^n.
+\]
+The function $Nf$ is called the \emph{Newtonian potential} of $f$.
+\end{definition}
+
+The singularity of $\Phi$ is locally integrable, so $Nf$ is
+well-defined for bounded $f$.  The first derivative is also locally
+integrable because
+\[
+|D\Phi(z)|\lesssim|z|^{1-n}.
+\]
+The difficulty appears at the second derivative:
+\[
+|D^2\Phi(z)|\lesssim|z|^{-n},
+\]
+which is not locally integrable.  Thus the formal expression
+\[
+D^2Nf(x)
+=
+\int_\Omega D^2\Phi(x-y)f(y)\,dy
+\]
+is generally meaningless without cancellation.
+
+We first justify the first derivative carefully.
+
+\begin{proposition}[First derivatives of the Newtonian potential]
+\label{prop:newtonian-first-derivative}
+Let $f$ be bounded and integrable in a bounded domain $\Omega$. Then
+\[
+Nf\in C^1(\mathbb{R}^n)
+\]
+and
+\[
+\frac{\partial Nf}{\partial x_i}(x)
+=
+\int_\Omega
+\frac{\partial\Phi}{\partial x_i}(x-y)f(y)\,dy.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose a smooth function $h:[0,\infty)\to[0,1]$ satisfying
+\[
+h(t)=0\quad(t\le1),
+\qquad
+h(t)=1\quad(t\ge2),
+\qquad
+|h'(t)|\le C.
+\]
+Set
+\[
+h_\varepsilon(z)=h(|z|/\varepsilon)
+\]
+and regularize the potential by
+\[
+N_\varepsilon f(x)
+=
+\int_\Omega
+\Phi(x-y)h_\varepsilon(x-y)f(y)\,dy.
+\]
+The singularity has been removed, so $N_\varepsilon f$ is
+continuously differentiable and
+\[
+D_iN_\varepsilon f(x)
+=
+\int_\Omega
+D_i\bigl(\Phi h_\varepsilon\bigr)(x-y)f(y)\,dy.
+\]
+Define
+\[
+w_i(x)
+=
+\int_\Omega D_i\Phi(x-y)f(y)\,dy.
+\]
+This integral is absolutely convergent because $D_i\Phi$ is locally
+integrable.  The difference between $w_i$ and $D_iN_\varepsilon f$ is
+supported where $|x-y|\le2\varepsilon$.  Hence
+\begin{align*}
+|w_i(x)-D_iN_\varepsilon f(x)|
+&\le
+\|f\|_\infty
+\int_{|z|\le2\varepsilon}
+\left(
+|D_i\Phi(z)|
++
+|\Phi(z)||Dh_\varepsilon(z)|
+\right)dz\\
+&\le
+\|f\|_\infty
+\int_{|z|\le2\varepsilon}
+\left(
+|D\Phi(z)|
++
+\frac{C}{\varepsilon}|\Phi(z)|
+\right)dz.
+\end{align*}
+For $n\ge3$ the right-hand side is bounded by $C\varepsilon$, while
+for $n=2$ it is bounded by
+\[
+C\varepsilon(1+|\log\varepsilon|).
+\]
+Thus
+\[
+D_iN_\varepsilon f\longrightarrow w_i
+\]
+uniformly in $x$.
+
+Similarly,
+\[
+|N_\varepsilon f(x)-Nf(x)|
+\le
+\|f\|_\infty
+\int_{|z|\le2\varepsilon}|\Phi(z)|\,dz
+\longrightarrow0
+\]
+uniformly.  A standard theorem on uniform convergence of differentiable
+functions and their derivatives now gives
+\[
+D_iNf=w_i.
+\]
+Finally, continuity of $w_i$ follows by the same cutoff argument, or by
+splitting the integral into a small ball around the singularity and its
+complement.  Therefore $Nf\in C^1(\mathbb R^n)$.
+\end{proof}
+
+Before looking for the optimal regularity assumption on $f$, we record
+a removable-singularity principle.  It will also supply a concrete
+counterexample showing that continuity of $f$ is not sufficient.
+
+\begin{proposition}[Removable singularity]
+\label{prop:harmonic-removable-singularity}
+Let $x_0\in\Omega$ and suppose $u$ is harmonic in
+$\Omega\setminus\{x_0\}$. If
+\[
+u(x)
+=
+o\!\left(\Phi(x-x_0)\right)
+\qquad
+\text{as }x\to x_0,
+\]
+then $u$ can be defined at $x_0$ so as to become harmonic in
+$\Omega$.
+\end{proposition}
+
+\begin{proof}
+Choose $R>0$ so that
+\[
+\overline{B_R(x_0)}\subset\Omega.
+\]
+Let $v$ be the harmonic function in $B_R(x_0)$ whose boundary values
+agree with $u$ on $\partial B_R(x_0)$; the Poisson formula gives such a
+$v$.  Set
+\[
+w=u-v.
+\]
+Then $w$ is harmonic in the punctured ball and
+\[
+w=0
+\qquad\text{on }\partial B_R(x_0).
+\]
+We show that $w\equiv0$.
+
+Assume first $n\ge3$.  For $\varepsilon>0$ define
+\[
+z_\pm(x)
+=
+\varepsilon|x-x_0|^{2-n}\pm w(x).
+\]
+These functions are harmonic in
+$B_R(x_0)\setminus\{x_0\}$.  On the outer sphere,
+\[
+z_\pm=\varepsilon R^{2-n}>0.
+\]
+Since $v$ is bounded near $x_0$ and
+$u=o(|x-x_0|^{2-n})$, one also has
+\[
+w=o(|x-x_0|^{2-n}).
+\]
+Therefore, for sufficiently small $\rho>0$,
+\[
+z_\pm>0
+\qquad\text{on }\partial B_\rho(x_0).
+\]
+The minimum principle on the annulus
+$B_R(x_0)\setminus\overline{B_\rho(x_0)}$ gives
+\[
+z_\pm\ge0.
+\]
+Fix $x\neq x_0$ and choose $\rho<|x-x_0|$.  Then
+\[
+|w(x)|
+\le
+\varepsilon|x-x_0|^{2-n}.
+\]
+Since $\varepsilon>0$ is arbitrary, $w(x)=0$.  Hence $u=v$ in the
+punctured ball.
+
+When $n=2$, the same proof uses a positive multiple of
+$-\log|x-x_0|$ in place of $|x-x_0|^{2-n}$.  Thus $u$ agrees near
+$x_0$ with the harmonic function $v$.  Defining
+\[
+u(x_0)=v(x_0)
+\]
+removes the singularity.
+\end{proof}
+
+\begin{example}[Continuous data need not give a classical solution]
+\label{ex:continuous-data-not-enough}
+Consider a disk $B_R(0)\subset\mathbb R^2$ with $0<R<1$ and set
+\[
+u(x_1,x_2)
+=
+(x_1^2-x_2^2)\sqrt{-\log|x|},
+\qquad x\neq0,
+\]
+with $u(0)=0$.  In polar coordinates,
+\[
+u(r,\theta)
+=
+r^2\cos(2\theta)\sqrt{-\log r}.
+\]
+A direct calculation gives
+\[
+\Delta u(r,\theta)
+=
+-\cos(2\theta)
+\left(
+\frac{2}{\sqrt{-\log r}}
++
+\frac{1}{4(-\log r)^{3/2}}
+\right)
+=:f(r,\theta).
+\]
+The bracket tends to zero as $r\downarrow0$, so defining $f(0)=0$
+makes $f$ continuous on the disk.  Nevertheless $u\notin C^2$ at the
+origin: along the $x_1$-axis,
+\[
+u(x_1,0)=x_1^2\sqrt{-\log|x_1|},
+\]
+and its second derivative is unbounded as $x_1\to0$.
+
+Suppose there were another function $v\in C^2(B_R)$ satisfying
+\[
+\Delta v=f.
+\]
+Then
+\[
+w=u-v
+\]
+would be harmonic in $B_R\setminus\{0\}$.  Both $u$ and $v$ are
+bounded near the origin, so
+\[
+w(x)=o(-\log|x|)=o(\Phi(x)).
+\]
+The removable-singularity proposition would extend $w$ harmonically
+through the origin.  Then $u=v+w$ would belong to $C^2(B_R)$, a
+contradiction.  Thus continuity of $f$ alone does not guarantee a
+classical solution of the Poisson equation.
+\end{example}
+
+If the data possess one classical derivative, the Newtonian potential
+is twice differentiable.  We give a local proof that avoids imposing
+unnecessary boundary regularity on $\Omega$.
+
+\begin{theorem}[Newtonian potential for $C^1$ data]
+\label{thm:newtonian-c1}
+Let $f\in C^1(\Omega)$ be bounded and integrable on the bounded domain
+$\Omega$. Then
+\[
+Nf\in C^2(\Omega)
+\]
+and
+\[
+-\Delta Nf=f
+\qquad\text{in }\Omega.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $x_0\in\Omega$.  Choose a cutoff
+$\eta\in C_c^\infty(\Omega)$ satisfying
+\[
+\eta\equiv1
+\]
+in a neighborhood of $x_0$.  Split
+\[
+f=f_1+f_2,
+\qquad
+f_1=\eta f,
+\qquad
+f_2=(1-\eta)f.
+\]
+The support of $f_2$ stays a positive distance from $x_0$, so
+\[
+Nf_2(x)
+=
+\int_\Omega\Phi(x-y)f_2(y)\,dy
+\]
+is smooth near $x_0$.
+
+Extend $f_1$ by zero to $\mathbb R^n$.  Since $f_1\in C_c^1(\mathbb
+R^n)$, changing variables gives
+\[
+Nf_1(x)
+=
+\int_{\mathbb R^n}\Phi(y)f_1(x-y)\,dy.
+\]
+Hence
+\[
+D_iNf_1
+=
+\Phi*D_i f_1.
+\]
+The function $D_i f_1$ is bounded and compactly supported, so
+Proposition~\ref{prop:newtonian-first-derivative} applied to
+$D_i f_1$ shows that $D_iNf_1$ is continuously differentiable.
+Therefore $Nf_1\in C^2$, and hence $Nf\in C^2$ near $x_0$.  Since
+$x_0$ was arbitrary,
+\[
+Nf\in C^2(\Omega).
+\]
+
+It remains to identify the Laplacian.  Let
+$\psi\in C_c^2(\Omega)$.  Green's identity, Fubini's theorem, and the
+fundamental-solution representation give
+\begin{align*}
+\int_\Omega (\Delta Nf)(x)\psi(x)\,dx
+&=
+\int_\Omega Nf(x)\Delta\psi(x)\,dx\\
+&=
+\int_\Omega f(y)
+\left(
+\int_\Omega\Phi(x-y)\Delta\psi(x)\,dx
+\right)dy\\
+&=
+-\int_\Omega f(y)\psi(y)\,dy.
+\end{align*}
+Thus
+\[
+\int_\Omega(\Delta Nf+f)\psi\,dx=0
+\qquad
+\text{for every }\psi\in C_c^2(\Omega).
+\]
+Since $\Delta Nf+f$ is continuous, it must vanish pointwise.  Hence
+\[
+-\Delta Nf=f.
+\]
+\end{proof}
+
+The $C^1$ assumption is stronger than necessary, while the preceding
+example shows that ordinary continuity is too weak.  The correct
+intermediate condition is Hölder continuity.
+
+
+\Needspace{10\baselineskip}
+\subsection{Hölder Continuity and the Singular Kernel}
+\label{subsec:holder-newtonian}
+
+\begin{definition}[Hölder continuity]
+Let $0<\alpha\le1$. A function $f:\Omega\to\mathbb{R}$ is
+\emph{Hölder continuous of exponent $\alpha$} if
+\[
+[f]_{0,\alpha;\Omega}
+:=
+\sup_{\substack{x,y\in\Omega\\x\neq y}}
+\frac{|f(x)-f(y)|}{|x-y|^\alpha}
+<\infty.
+\]
+We write
+\[
+C^{0,\alpha}(\Omega)
+=
+\{f\in C(\Omega):[f]_{0,\alpha;\Omega}<\infty\}
+\]
+and use the norm
+\[
+\|f\|_{0,\alpha;\Omega}
+=
+\|f\|_{L^\infty(\Omega)}
++
+[f]_{0,\alpha;\Omega}.
+\]
+For $\alpha=1$ this is the Lipschitz condition.
+\end{definition}
+
+A function is \emph{locally Hölder continuous} if it belongs to
+$C^{0,\alpha}(K)$ on every compact subset $K\Subset\Omega$.  More
+generally,
+\[
+C^{k,\alpha}(\Omega)
+\]
+consists of $C^k$ functions whose derivatives of order $k$ are Hölder
+continuous of exponent $\alpha$.
+
+The role of this condition follows directly from the singularity of
+the fundamental solution. Formally,
+\[
+D_{ij}Nf(x)
+=
+\int_\Omega
+D_{ij}\Phi(x-y)f(y)\,dy,
+\]
+but
+\[
+|D_{ij}\Phi(x-y)|
+\lesssim
+|x-y|^{-n}.
+\]
+Subtracting the constant value $f(x)$ produces the cancellation
+\[
+D_{ij}\Phi(x-y)\bigl(f(y)-f(x)\bigr).
+\]
+If $f\in C^{0,\alpha}_{\mathrm{loc}}(\Omega)$, then
+\[
+|f(y)-f(x)|
+\le
+C|x-y|^\alpha,
+\]
+and therefore
+\begin{equation}
+\label{eq:holder-kernel-cancellation}
+\left|
+D_{ij}\Phi(x-y)\bigl(f(y)-f(x)\bigr)
+\right|
+\le
+\frac{C}{|x-y|^{n-\alpha}}.
+\end{equation}
+Since $\alpha>0$,
+\[
+\int_{B_r(0)}|z|^{-n+\alpha}\,dz
+=
+C\int_0^r\rho^{\alpha-1}\,d\rho
+<\infty.
+\]
+Thus an arbitrarily small positive Hölder exponent removes the
+borderline divergence.
+
+\begin{observation}[Why Hölder continuity appears]
+The second derivative of the fundamental solution has exactly the
+non-integrable singularity $|x-y|^{-n}$.  Hölder continuity contributes
+the factor $|x-y|^\alpha$, changing it into
+\[
+|x-y|^{-n+\alpha},
+\]
+which is locally integrable.  The regularity assumption is therefore
+matched directly to the singular kernel.
+\end{observation}
+
+To state the second-derivative formula locally, fix $x$ and choose
+$R>0$ with $B_R(x)\Subset\Omega$.  After separating the smooth
+contribution from outside the ball, the singular part has the form
+\begin{align}
+D_{ij}Nf(x)
+={}&
+\int_{B_R(x)}
+D_{ij}\Phi(x-y)
+\bigl(f(y)-f(x)\bigr)\,dy
+\nonumber\\
+&-
+f(x)
+\int_{\partial B_R(x)}
+D_i\Phi(x-y)\nu_j(y)\,dS_y
++
+H_{ij}(x),
+\label{eq:newtonian-second-derivative}
+\end{align}
+where $H_{ij}$ is smooth near $x$.  The first integral is now
+absolutely convergent by \eqref{eq:holder-kernel-cancellation}.
+
+\begin{theorem}[Newtonian potential for Hölder data]
+\label{thm:newtonian-holder}
+Let $\Omega$ be bounded and let $f$ be bounded and locally Hölder
+continuous of exponent $\alpha\in(0,1]$. Then
+\[
+Nf\in C^2(\Omega)
+\]
+and
+\[
+-\Delta Nf=f
+\qquad\text{in }\Omega.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a compact set $K\Subset\Omega$ and choose $r>0$ so small that
+\[
+\operatorname{dist}(K,\partial\Omega)>4r.
+\]
+All constants below may depend on $K$ and $r$, but not on the
+regularization parameter.
+
+As in Proposition~\ref{prop:newtonian-first-derivative}, choose a
+cutoff $h_\varepsilon(z)=h(|z|/\varepsilon)$ that vanishes for
+$|z|\le\varepsilon$ and equals one for $|z|\ge2\varepsilon$.  Let
+\[
+w_i(x)
+=
+D_iNf(x)
+=
+\int_\Omega D_i\Phi(x-y)f(y)\,dy
+\]
+and define
+\[
+w_{i,\varepsilon}(x)
+=
+\int_\Omega
+D_i\Phi(x-y)h_\varepsilon(x-y)f(y)\,dy.
+\]
+The first-derivative proposition gives
+\[
+w_{i,\varepsilon}\longrightarrow w_i
+\]
+uniformly on $K$.
+
+For $x\in K$, differentiate $w_{i,\varepsilon}$.  In a ball
+$B_{2r}(x)$, subtract $f(x)$ from the data; outside that ball the
+kernel is smooth.  The singular part of the derivative is therefore
+controlled by
+\[
+D_j\bigl(D_i\Phi(z)h_\varepsilon(z)\bigr)
+\bigl(f(x-z)-f(x)\bigr).
+\]
+The Hölder estimate gives
+\[
+|f(x-z)-f(x)|
+\le
+[f]_{0,\alpha;K_{2r}}|z|^\alpha.
+\]
+Using
+\[
+|D^2\Phi(z)|\le C|z|^{-n},
+\qquad
+|D\Phi(z)||Dh_\varepsilon(z)|
+\le
+C\varepsilon^{-1}|z|^{1-n}
+\]
+on the annulus $\varepsilon\le|z|\le2\varepsilon$, one obtains
+\begin{align*}
+&\int_{|z|\le2\varepsilon}
+\left|
+D_j\bigl(D_i\Phi(z)(1-h_\varepsilon(z))\bigr)
+\right|
+|f(x-z)-f(x)|\,dz\\
+&\qquad\le
+C[f]_{0,\alpha;K_{2r}}
+\int_0^{2\varepsilon}\rho^{\alpha-1}\,d\rho\\
+&\qquad\le
+C\varepsilon^\alpha[f]_{0,\alpha;K_{2r}}.
+\end{align*}
+Thus the derivatives $D_jw_{i,\varepsilon}$ converge uniformly on
+$K$.  Their limit is precisely the expression obtained by the
+cancellation formula \eqref{eq:newtonian-second-derivative}.  Since
+$w_{i,\varepsilon}\to w_i$ uniformly as well, the standard uniform
+convergence theorem for derivatives yields
+\[
+w_i\in C^1(K).
+\]
+Hence $Nf\in C^2(K)$, and because $K\Subset\Omega$ was arbitrary,
+\[
+Nf\in C^2(\Omega).
+\]
+
+It remains to compute the Laplacian.  Summing the diagonal terms in
+\eqref{eq:newtonian-second-derivative}, the singular integral
+containing $f(y)-f(x)$ disappears because
+\[
+\Delta\Phi=0
+\qquad\text{for }y\neq x.
+\]
+The smooth exterior contribution cancels for the same reason.  The
+only remaining term is the normalized flux through the small sphere:
+\[
+\Delta Nf(x)
+=
+f(x)
+\int_{\partial B_R(x)}
+\frac{\partial\Phi}{\partial\nu_y}(x-y)\,dS_y
+=
+-f(x).
+\]
+Therefore
+\[
+-\Delta Nf=f.
+\]
+\end{proof}
+
+We can now combine the Newtonian potential with the harmonic Dirichlet
+problem.
+
+\begin{theorem}[Classical solvability of the Poisson problem]
+\label{thm:poisson-classical-solvability}
+Let $\Omega$ be a bounded regular domain. Assume that $f$ is bounded
+and locally Hölder continuous in $\Omega$, and
+\[
+g\in C(\partial\Omega).
+\]
+Then there exists a unique classical solution
+\[
+u\in C^2(\Omega)\cap C(\overline\Omega)
+\]
+of
+\[
+\begin{cases}
+-\Delta u=f & \text{in }\Omega,\\
+u=g & \text{on }\partial\Omega.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+v=Nf.
+\]
+By Theorem~\ref{thm:newtonian-holder},
+\[
+-\Delta v=f.
+\]
+The function $v$ is continuous up to the boundary because the
+fundamental solution is locally integrable and $f$ is bounded.  It
+remains to solve
+\[
+\begin{cases}
+\Delta w=0 & \text{in }\Omega,\\
+w=g-v & \text{on }\partial\Omega.
+\end{cases}
+\]
+Since $\Omega$ is regular, the harmonic Dirichlet problem has a unique
+solution $w\in C(\overline\Omega)\cap C^\infty(\Omega)$.  Then
+\[
+u=v+w
+\]
+solves the Poisson problem.  Uniqueness follows from the maximum
+principle applied to the difference of two solutions.
+\end{proof}
+
+\begin{remark}[Toward Schauder theory]
+The mechanism above is the local model for the classical regularity
+theory of general uniformly elliptic equations.  In that setting,
+Hölder control of the coefficients and the data leads to interior
+estimates of the schematic form
+\[
+\|u\|_{C^{2,\alpha}(\Omega')}
+\le
+C\left(
+\|u\|_{L^\infty(\Omega)}
++
+\|f\|_{C^{0,\alpha}(\Omega)}
+\right),
+\qquad
+\Omega'\Subset\Omega.
+\]
+Boundary and global estimates require additional regularity of
+$\partial\Omega$.  The systematic development of these estimates is
+Schauder theory and belongs to advanced elliptic PDE.
+\end{remark}
+
+
+\section{Hilbert Space Method: A First Glimpse}
+\label{sec:hilbert-space-first-glimpse}
+
+The classical theory developed so far relies on smooth solutions,
+maximum principles, and explicit representation formulas.  A different
+approach begins by asking for less regular solutions and interpreting
+the equation through integral identities.
+
+Consider the homogeneous Dirichlet problem
+\begin{equation}
+\label{eq:poisson-homogeneous-dirichlet-weak}
+\begin{cases}
+-\Delta u=f & \text{in }\Omega,\\
+u=0 & \text{on }\partial\Omega.
+\end{cases}
+\end{equation}
+Associated with this equation is the energy functional
+\begin{equation}
+\label{eq:dirichlet-energy-functional}
+E(v)
+=
+\frac12\int_\Omega |\nabla v|^2\,dx
+-
+\int_\Omega fv\,dx.
+\end{equation}
+Formally, an equilibrium state should minimize this energy.
+
+Suppose for the moment that $u$ is a sufficiently smooth minimizer.
+For any function $\varphi$ vanishing on $\partial\Omega$, consider
+\[
+E(u+t\varphi).
+\]
+At $t=0$,
+\[
+\frac{d}{dt}E(u+t\varphi)\Big|_{t=0}=0,
+\]
+and therefore
+\begin{equation}
+\label{eq:poisson-weak-formulation-preview}
+\int_\Omega
+\nabla u\cdot\nabla\varphi\,dx
+=
+\int_\Omega
+f\varphi\,dx.
+\end{equation}
+
+The same identity follows directly from
+\eqref{eq:poisson-homogeneous-dirichlet-weak}. Indeed, multiplying by
+$\varphi$ and integrating by parts gives
+\[
+-\int_\Omega(\Delta u)\varphi\,dx
+=
+\int_\Omega\nabla u\cdot\nabla\varphi\,dx,
+\]
+because $\varphi=0$ on the boundary.
+
+\begin{definition}[Weak formulation: preliminary version]
+A function $u$ is formally called a \emph{weak solution} of
+\eqref{eq:poisson-homogeneous-dirichlet-weak} if
+\[
+\int_\Omega
+\nabla u\cdot\nabla\varphi\,dx
+=
+\int_\Omega
+f\varphi\,dx
+\]
+for every admissible test function $\varphi$ vanishing on
+$\partial\Omega$.
+\end{definition}
+
+Thus every classical solution is automatically a weak solution.
+Conversely, if a weak solution happens to belong to $C^2(\Omega)$,
+then
+\[
+\int_\Omega
+(-\Delta u-f)\varphi\,dx
+=
+0
+\]
+for all smooth compactly supported $\varphi$. Hence
+\[
+-\Delta u=f
+\]
+in the classical sense.
+
+\begin{observation}[The change of viewpoint]
+The differential equation
+\[
+-\Delta u=f
+\]
+has been replaced by the integral identity
+\[
+\int_\Omega\nabla u\cdot\nabla\varphi
+=
+\int_\Omega f\varphi.
+\]
+Only first derivatives now appear.  This permits a much larger class
+of admissible functions than the classical requirement
+$u\in C^2(\Omega)$.
+\end{observation}
+
+The natural quantity suggested by the energy is
+\[
+\|v\|
+=
+\left(
+\int_\Omega|\nabla v|^2\,dx
+\right)^{1/2}.
+\]
+The space of smooth functions vanishing on the boundary is not complete
+with respect to this norm. Its completion leads to the Sobolev space
+\[
+H_0^1(\Omega),
+\]
+whose elements possess first derivatives in a weak sense rather than
+necessarily in the classical sense.
+
+In this setting the weak problem takes the abstract form
+\[
+a(u,\varphi)=L(\varphi),
+\qquad
+\varphi\in H_0^1(\Omega),
+\]
+where
+\[
+a(u,\varphi)
+=
+\int_\Omega\nabla u\cdot\nabla\varphi\,dx,
+\qquad
+L(\varphi)
+=
+\int_\Omega f\varphi\,dx.
+\]
+The existence and uniqueness problem is therefore transformed into a
+problem about a bilinear form and a linear functional on a Hilbert
+space.
+
+\begin{remark}[Forward view]
+To make this argument rigorous one needs weak derivatives, Sobolev
+spaces, the Poincaré inequality, and Hilbert-space existence theorems
+such as the Lax--Milgram theorem.  These tools will not be developed
+here.  They provide the systematic variational theory of elliptic
+equations and form one of the principal entrances to modern PDE.
+\end{remark}
+
+\begin{observation}[Classical versus variational methods]
+The classical theory of this chapter constructs and controls solutions
+through
+\[
+\text{mean values},\quad
+\text{maximum principles},\quad
+\text{Green functions},\quad
+\text{potentials}.
+\]
+The variational viewpoint instead begins with
+\[
+\text{energy}
+\longrightarrow
+\text{weak formulation}
+\longrightarrow
+\text{Hilbert space}.
+\]
+The two approaches describe the same model equation from very
+different levels of regularity.
+\end{observation}

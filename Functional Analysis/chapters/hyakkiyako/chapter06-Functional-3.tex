@@ -1,0 +1,5231 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch3.png},
+  student = {Nagusa},
+  quote = {A linear functional can reveal geometry far beyond the subspace on which it was first defined.},
+  mission = {Develop the Hahn--Banach extension and separation theorems, derive their duality consequences, and introduce conjugate convex functions and Fenchel duality.},
+  label = {CHAPTER}
+}
+
+\chapter[The Hahn--Banach Theorems and Conjugate Convex Functions]{The Hahn--Banach Theorems\\and Conjugate Convex Functions}
+\label{ch:hahn-banach-convex-duality}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+In your presence is fullness of joy.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Nagusa},
+  school = {Hyakkiyako},
+  role = {Separation and Duality Guide},
+  focus = {Hahn--Banach extension, convex separation, biduality, annihilators, and convex conjugacy},
+  advice = {Follow the separating functional: extension produces dual information, and separation turns that information into geometry and convex duality.},
+  duty = {Establish the Hahn--Banach machinery that underlies duality, weak topology, convex analysis, and later operator theory.},
+  image = {assets/character/Nagusa.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {SEPARATION AND DUALITY ROUTE},
+  objective = {Pass from extension of linear functionals to geometric separation, orthogonality relations, and conjugate convex functions.},
+  prerequisites = {Normed and Banach spaces, bounded linear functionals, dual spaces, operator norms, and canonical bidual embeddings.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Prove the analytic Hahn--Banach theorem and derive norm-preserving extensions and dual norm formulas.}
+    \BACheckpoint{02}{Convert extension into geometric separation through Minkowski functionals and convex sets.}
+    \BACheckpoint{03}{Apply separation to biduality, annihilators, and orthogonality relations.}
+    \BACheckpoint{04}{Develop convex conjugates, Fenchel--Moreau duality, and the Fenchel--Rockafellar theorem.}
+  },
+  output = {A unified extension--separation--duality framework for weak topologies, convex analysis, variational methods, and the structural theory of Banach spaces.}
+}
+
+% ============================================================
+% Chapter 3, Section 3.1
+% Primary: Brezis, Chapter 1, Section 1.1
+% Secondary cross-check: Bressan, Sec. 2.5; Conway, Ch. III, Sec. 6
+% Local exercises: Brezis Ex. 1.1 (selected), 1.2(3), 1.3
+% Comments audited: Brezis Remarks 1--3
+% ============================================================
+
+\section[The Analytic Form of the Hahn--Banach Theorem: Extension of Linear Functionals]{The Analytic Form of the Hahn--Banach Theorem:\\Extension of Linear Functionals}
+\label{sec:analytic-hahn-banach}
+
+Throughout this section all vector spaces are over $\mathbb R$.
+The Hahn--Banach theorem begins in a purely algebraic setting:
+no norm, topology, or completeness is initially required. Its purpose is to
+extend a linear functional from a subspace while preserving a one-sided
+domination condition.
+
+\begin{theorem}[Helly--Hahn--Banach, analytic form]
+\label{thm:analytic-hahn-banach}
+Let $E$ be a vector space and let $p:E\to\mathbb R$ satisfy
+\[
+  p(\lambda x)=\lambda p(x)
+  \qquad
+  \forall x\in E,\ \forall \lambda>0,
+\]
+and
+\[
+  p(x+y)\le p(x)+p(y)
+  \qquad
+  \forall x,y\in E.
+\]
+Let $G\subset E$ be a linear subspace and let
+$g:G\to\mathbb R$ be linear with
+\[
+  g(x)\le p(x)
+  \qquad
+  \forall x\in G.
+\]
+Then there exists a linear functional $f:E\to\mathbb R$ such that
+\[
+  f|_G=g
+\]
+and
+\[
+  f(x)\le p(x)
+  \qquad
+  \forall x\in E.
+\]
+\end{theorem}
+
+A function satisfying the two assumptions on $p$ is usually called
+\emph{sublinear}. The proof is based on Zorn's lemma. We recall only the
+order-theoretic language that will actually be used.
+
+Let $(P,\preceq)$ be a partially ordered set. A subset $Q\subset P$ is
+\emph{totally ordered} if, for every $a,b\in Q$, either $a\preceq b$ or
+$b\preceq a$. An element $c\in P$ is an \emph{upper bound} of $Q$ if
+$a\preceq c$ for every $a\in Q$. An element $m\in P$ is \emph{maximal} if
+\[
+  m\preceq x \quad\Longrightarrow\quad x=m.
+\]
+Thus a maximal element need not be an upper bound for the whole set.
+
+The ordered set $P$ is called \emph{inductive} if every totally ordered
+subset of $P$ admits an upper bound in $P$.
+
+\begin{lemma}[Zorn's lemma]
+\label{lem:zorn}
+Every nonempty inductive partially ordered set has a maximal element.
+\end{lemma}
+
+We shall use Zorn's lemma without proof; it is equivalent, in the usual
+axiomatic setting, to the axiom of choice.
+
+\begin{remark}[The role of Zorn's lemma]
+\label{rem:zorn-role}
+Zorn's lemma is a standard existence tool in analysis. Among its consequences
+are the existence of Hamel bases and, consequently, of nontrivial algebraic
+linear functionals on arbitrary nonzero vector spaces. What matters here is
+not the set-theoretic proof of Zorn's lemma, but the ability to recognize and
+construct the correct inductive ordered set.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:analytic-hahn-banach}]
+Consider the collection
+\[
+  \mathcal P
+  =
+  \left\{
+    h:D(h)\to\mathbb R
+    \ \middle|\
+    \begin{array}{l}
+      D(h)\subset E \text{ is a linear subspace},\\
+      G\subset D(h),\quad h \text{ is linear},\\
+      h|_G=g,\quad h(x)\le p(x)\ \forall x\in D(h)
+    \end{array}
+  \right\}.
+\]
+We order $\mathcal P$ by extension:
+\[
+  h_1\preceq h_2
+  \quad\Longleftrightarrow\quad
+  D(h_1)\subset D(h_2)
+  \ \text{and}\ 
+  h_2|_{D(h_1)}=h_1.
+\]
+Since $g\in\mathcal P$, the set $\mathcal P$ is nonempty.
+
+\medskip
+
+\noindent\emph{Step 1: construction of a maximal admissible extension.}
+Let $\{h_i\}_{i\in I}\subset\mathcal P$ be totally ordered. Define
+\[
+  D(h)=\bigcup_{i\in I}D(h_i),
+\]
+and, if $x\in D(h_i)$, set
+\[
+  h(x)=h_i(x).
+\]
+This is well defined. Indeed, if
+$x\in D(h_i)\cap D(h_j)$, total ordering allows us to assume
+$h_i\preceq h_j$, and hence $h_j=h_i$ on $D(h_i)$.
+
+The same ordering argument shows that $D(h)$ is a linear subspace:
+if $x\in D(h_i)$ and $y\in D(h_j)$, one of the two domains contains the
+other, and therefore contains both $x$ and $y$. It follows immediately that
+$h$ is linear, extends every $h_i$, extends $g$, and satisfies
+\[
+  h(x)\le p(x)
+  \qquad
+  \forall x\in D(h).
+\]
+Thus $h\in\mathcal P$ and is an upper bound of the chain. Hence
+$\mathcal P$ is inductive.
+
+By Zorn's lemma there exists a maximal element
+$f\in\mathcal P$.
+
+\medskip
+
+\noindent\emph{Step 2: a maximal extension must be defined on all of $E$.}
+Suppose, to the contrary, that
+\[
+  D(f)\neq E.
+\]
+Choose $x_0\in E\setminus D(f)$. Since
+$x_0\notin D(f)$,
+\[
+  D(f)+\mathbb R x_0
+  =
+  D(f)\oplus\mathbb R x_0.
+\]
+For $\alpha\in\mathbb R$ define
+\[
+  h(x+t x_0)=f(x)+t\alpha,
+  \qquad
+  x\in D(f),\quad t\in\mathbb R.
+\]
+The representation $x+t x_0$ is unique, so $h$ is a well-defined linear
+extension of $f$.
+
+We seek $\alpha$ for which
+\[
+  f(x)+t\alpha
+  \le
+  p(x+t x_0)
+  \qquad
+  \forall x\in D(f),\ \forall t\in\mathbb R.
+\]
+For $t>0$, positive homogeneity reduces this inequality to the case
+$t=1$; for $t<0$, writing $t=-s$ with $s>0$ reduces it to the case
+$t=-1$. Hence it suffices to require
+\[
+  f(x)+\alpha\le p(x+x_0),
+  \qquad
+  f(x)-\alpha\le p(x-x_0),
+  \qquad
+  \forall x\in D(f).
+\]
+Equivalently,
+\[
+  \sup_{y\in D(f)}
+  \bigl\{f(y)-p(y-x_0)\bigr\}
+  \le
+  \alpha
+  \le
+  \inf_{x\in D(f)}
+  \bigl\{p(x+x_0)-f(x)\bigr\}.
+\]
+Such an $\alpha$ exists. Indeed, for arbitrary
+$x,y\in D(f)$,
+\[
+  f(x)+f(y)
+  =
+  f(x+y)
+  \le
+  p(x+y)
+  \le
+  p(x+x_0)+p(y-x_0),
+\]
+and therefore
+\[
+  f(y)-p(y-x_0)
+  \le
+  p(x+x_0)-f(x).
+\]
+Taking the supremum in $y$ and the infimum in $x$ gives the desired
+compatibility of the two bounds.
+
+With this choice of $\alpha$, the map $h$ belongs to $\mathcal P$ and
+strictly extends $f$, contradicting the maximality of $f$. Therefore
+$D(f)=E$, and the proof is complete.
+\end{proof}
+
+We now return to normed spaces. Let $E$ be a normed vector space and
+denote its continuous dual by $E^*$. Recall that
+\[
+  \|f\|_{E^*}
+  =
+  \sup_{\|x\|\le1}
+  |\langle f,x\rangle|
+  =
+  \sup_{\|x\|\le1}
+  \langle f,x\rangle,
+\]
+where
+\[
+  \langle f,x\rangle=f(x).
+\]
+As established in Chapter~\ref{ch:bounded-linear-operators-dual-spaces},
+$E^*$ is a Banach space even when $E$ itself is not complete.
+
+\begin{corollary}[Norm-preserving Hahn--Banach extension]
+\label{cor:hahn-banach-norm-extension}
+Let $G\subset E$ be a linear subspace and let
+$g\in G^*$. Then there exists $f\in E^*$ such that
+\[
+  f|_G=g
+\]
+and
+\[
+  \|f\|_{E^*}
+  =
+  \|g\|_{G^*}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:analytic-hahn-banach} with
+\[
+  p(x)=\|g\|_{G^*}\|x\|.
+\]
+The resulting extension satisfies
+\[
+  f(x)\le \|g\|_{G^*}\|x\|.
+\]
+Applying the same inequality to $-x$ gives
+\[
+  |f(x)|
+  \le
+  \|g\|_{G^*}\|x\|,
+\]
+hence
+\[
+  \|f\|_{E^*}\le \|g\|_{G^*}.
+\]
+Since $f$ extends $g$,
+\[
+  \|g\|_{G^*}\le \|f\|_{E^*},
+\]
+and equality follows.
+\end{proof}
+
+The first important consequence is that every vector admits a continuous
+linear functional which exactly detects its norm.
+
+\begin{corollary}[Norming functional]
+\label{cor:norming-functional}
+For every $x_0\in E$ there exists $f_0\in E^*$ such that
+\[
+  \|f_0\|_{E^*}=\|x_0\|
+\]
+and
+\[
+  \langle f_0,x_0\rangle=\|x_0\|^2.
+\]
+\end{corollary}
+
+\begin{proof}
+The case $x_0=0$ is immediate. Assume $x_0\neq0$ and set
+\[
+  G=\mathbb R x_0.
+\]
+Define
+\[
+  g(t x_0)=t\|x_0\|^2.
+\]
+Then
+\[
+  \|g\|_{G^*}=\|x_0\|.
+\]
+Corollary~\ref{cor:hahn-banach-norm-extension} gives an extension
+$f_0\in E^*$ with the asserted properties.
+\end{proof}
+
+\begin{remark}[The duality map]
+\label{rem:duality-map}
+The functional in Corollary~\ref{cor:norming-functional} need not be
+unique. Following Brezis, for $x\in E$ define
+\[
+  F(x)
+  =
+  \left\{
+    f\in E^*:
+    \|f\|_{E^*}=\|x\|,
+    \quad
+    \langle f,x\rangle=\|x\|^2
+  \right\}.
+\]
+Thus
+\[
+  F:E\rightrightarrows E^*
+\]
+is, in general, a multivalued map, called the \emph{duality map}.
+Corollary~\ref{cor:norming-functional} says precisely that
+\[
+  F(x)\neq\varnothing
+  \qquad
+  \forall x\in E.
+\]
+
+If $E^*$ is strictly convex, then $F(x)$ consists of a single point.
+Here a normed space $X$ is strictly convex when
+\[
+  \|tu+(1-t)v\|<1
+\]
+whenever
+\[
+  \|u\|=\|v\|=1,\qquad u\neq v,\qquad 0<t<1.
+\]
+This applies, in particular, to Hilbert spaces and to the standard
+$L^p$ setting with $1<p<\infty$. The finer properties of $F$ will reappear
+later in connection with convexity and uniformly convex spaces.
+\end{remark}
+
+Hahn--Banach also yields the converse formula to the definition of the
+dual norm: continuous linear functionals completely recover the norm of a
+vector.
+
+\begin{corollary}[Dual representation of the norm]
+\label{cor:dual-representation-norm}
+For every $x\in E$,
+\[
+  \boxed{
+  \|x\|
+  =
+  \sup_{\substack{f\in E^*\\ \|f\|_{E^*}\le1}}
+  |\langle f,x\rangle|
+  =
+  \max_{\substack{f\in E^*\\ \|f\|_{E^*}\le1}}
+  |\langle f,x\rangle|
+  }.
+\]
+\end{corollary}
+
+\begin{proof}
+The estimate
+\[
+  |\langle f,x\rangle|
+  \le
+  \|f\|_{E^*}\|x\|
+\]
+immediately gives
+\[
+  \sup_{\|f\|_{E^*}\le1}
+  |\langle f,x\rangle|
+  \le
+  \|x\|.
+\]
+Assume $x\neq0$. By
+Corollary~\ref{cor:norming-functional}, choose $f_0\in E^*$ such that
+\[
+  \|f_0\|_{E^*}=\|x\|,
+  \qquad
+  \langle f_0,x\rangle=\|x\|^2.
+\]
+Set
+\[
+  f_1=\frac{f_0}{\|x\|}.
+\]
+Then
+\[
+  \|f_1\|_{E^*}=1,
+  \qquad
+  \langle f_1,x\rangle=\|x\|,
+\]
+which proves both equality and attainment.
+\end{proof}
+
+\begin{remark}[Supremum versus maximum]
+\label{rem:dual-norm-attainment}
+The definition
+\[
+  \|f\|_{E^*}
+  =
+  \sup_{\|x\|\le1}
+  |\langle f,x\rangle|
+\]
+and Corollary~\ref{cor:dual-representation-norm} should not be confused.
+For a general normed space, the first supremum need not be attained:
+there may be no unit vector $x$ with
+\[
+  |\langle f,x\rangle|=\|f\|_{E^*}.
+\]
+By contrast, for each fixed $x\in E$, Hahn--Banach produces a functional
+of norm one at which
+\[
+  \|x\|
+  =
+  |\langle f,x\rangle|
+\]
+is attained.
+
+Later, reflexivity will provide a sufficient condition for every
+$f\in E^*$ to attain its norm on the closed unit ball. The converse is the
+deep theorem of R.\ C.\ James: a Banach space in which every continuous
+linear functional attains its norm is reflexive.
+\end{remark}
+
+Thus the analytic Hahn--Banach theorem gives much more than an extension
+principle: it guarantees that the continuous dual contains enough
+functionals to detect every vector exactly. In the next section this
+analytic information will be converted into geometric separation of
+convex sets.
+
+
+\begin{exercise}[Selected properties of the duality map]
+\label{ex:duality-map-properties}
+Let $F:E\rightrightarrows E^*$ be the duality map.
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    F(x)
+    =
+    \left\{
+      f\in E^*:
+      \|f\|_{E^*}\le\|x\|,
+      \quad
+      \langle f,x\rangle=\|x\|^2
+    \right\},
+  \]
+  and deduce that $F(x)$ is nonempty, closed, and convex.
+
+  \item Prove the characterization
+  \[
+    F(x)
+    =
+    \left\{
+      f\in E^*:
+      \frac12\|y\|^2-\frac12\|x\|^2
+      \ge
+      \langle f,y-x\rangle
+      \quad
+      \forall y\in E
+    \right\}.
+  \]
+
+  \item If $f\in F(x)$ and $g\in F(y)$, prove that
+  \[
+    \langle f-g,x-y\rangle
+    \ge
+    \bigl(\|x\|-\|y\|\bigr)^2.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For the first part, combine
+\[
+  \langle f,x\rangle
+  \le
+  \|f\|\,\|x\|
+\]
+with the prescribed equality
+$\langle f,x\rangle=\|x\|^2$.
+Closedness and convexity then follow directly from the displayed
+description.
+
+For the second part, use
+\[
+  \langle f,y\rangle
+  \le
+  \|x\|\,\|y\|
+  \le
+  \frac12\|x\|^2+\frac12\|y\|^2
+\]
+when $f\in F(x)$; conversely, test the inequality along scalar multiples
+of $x$ and then along arbitrary directions.
+
+For the last part, expand
+$\langle f-g,x-y\rangle$ and estimate the two cross terms by the duality
+inequality.
+\end{proofidea}
+
+
+\begin{exercise}[Duality map on finite-dimensional $\ell^p$]
+\label{ex:finite-dimensional-duality-map}
+Let $E=\mathbb R^n$ with
+\[
+  \|x\|_p
+  =
+  \left(
+    \sum_{i=1}^n |x_i|^p
+  \right)^{1/p},
+  \qquad
+  1<p<\infty.
+\]
+Writing a functional as
+\[
+  \langle f,x\rangle
+  =
+  \sum_{i=1}^n f_i x_i,
+\]
+determine the dual norm of $f$ and determine $F(x)$ explicitly.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Let $q$ be the conjugate exponent,
+\[
+  \frac1p+\frac1q=1.
+\]
+Hölder's inequality gives the upper estimate for the dual norm, and its
+equality case gives the reverse inequality. Hence the dual norm is the
+$\ell^q$ norm.
+
+For $x\neq0$, equality in Hölder forces the norming functional to have
+coefficients proportional to
+\[
+  |x_i|^{p-2}x_i.
+\]
+Choose the proportionality constant so that simultaneously
+\[
+  \|f\|_q=\|x\|_p,
+  \qquad
+  \langle f,x\rangle=\|x\|_p^2.
+\]
+The case $x=0$ is immediate. For $1<p<\infty$ the resulting duality map
+is single-valued.
+\end{proofidea}
+
+
+\begin{exercise}[A dual norm whose supremum is not attained]
+\label{ex:dual-norm-not-attained}
+Let
+\[
+  E
+  =
+  \{u\in C([0,1];\mathbb R):u(0)=0\},
+\]
+equipped with
+\[
+  \|u\|_\infty
+  =
+  \max_{t\in[0,1]}|u(t)|.
+\]
+Define
+\[
+  f(u)
+  =
+  \int_0^1 u(t)\,dt.
+\]
+
+\begin{enumerate}
+  \item Show that $f\in E^*$ and compute $\|f\|_{E^*}$.
+  \item Decide whether there exists $u\in E$ satisfying
+  \[
+    \|u\|_\infty=1,
+    \qquad
+    f(u)=\|f\|_{E^*}.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The estimate
+\[
+  |f(u)|
+  \le
+  \int_0^1 |u(t)|\,dt
+  \le
+  \|u\|_\infty
+\]
+gives one inequality for $\|f\|$. For the reverse inequality, construct
+continuous functions which start from $0$ at $t=0$, rise rapidly to $1$,
+and remain equal to $1$ on most of $[0,1]$; their integrals approach $1$.
+
+If the supremum were attained, equality in the preceding integral
+estimate would force a continuous maximizer to equal $1$ throughout the
+interval, contradicting the condition $u(0)=0$.
+\end{proofidea}
+
+% ============================================================
+% Chapter 3, Section 3.2
+% Primary: Brezis, Chapter 1, Section 1.2
+% Secondary cross-check: Bressan, Sec. 2.6; Conway, Ch. IV, Sec. 3
+% Local exercises: Brezis Ex. 1.6, 1.7, 1.8(1)
+% Comments audited: Brezis Remarks 4--5
+% ============================================================
+
+\section[The Geometric Forms of the Hahn--Banach Theorem: Separation of Convex Sets]{The Geometric Forms of the Hahn--Banach Theorem:\\Separation of Convex Sets}
+\label{sec:geometric-hahn-banach}
+
+The analytic Hahn--Banach theorem extends linear functionals under a
+sublinear constraint. Its geometric forms turn this extension principle
+into a separation theorem: disjoint convex sets can, under appropriate
+topological assumptions, be distinguished by continuous linear
+functionals.
+
+Throughout this section, $E$ denotes a normed vector space.
+
+\begin{definition}[Affine hyperplane]
+\label{def:affine-hyperplane}
+An \emph{affine hyperplane} in $E$ is a set of the form
+\[
+  H
+  =
+  \{x\in E:f(x)=\alpha\},
+\]
+where $f:E\to\mathbb R$ is a nonzero linear functional and
+$\alpha\in\mathbb R$.
+
+We write
+\[
+  H=[f=\alpha]
+\]
+and call $f=\alpha$ an equation of $H$.
+At this stage $f$ is not assumed to be continuous.
+\end{definition}
+
+The topology of a hyperplane is completely determined by the continuity
+of the functional defining it.
+
+\begin{proposition}[Closed hyperplanes]
+\label{prop:closed-hyperplane-continuous-functional}
+Let
+\[
+  H=[f=\alpha]
+\]
+be an affine hyperplane in $E$. Then
+\[
+  H \text{ is closed}
+  \quad\Longleftrightarrow\quad
+  f \text{ is continuous}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $f$ is continuous, then
+\[
+  H=f^{-1}(\{\alpha\})
+\]
+is closed.
+
+Conversely, assume that $H$ is closed. Since $f\not\equiv0$,
+$H\neq E$, so $H^c$ is a nonempty open set. Choose
+$x_0\in H^c$ and, after replacing $(f,\alpha)$ by $(-f,-\alpha)$ if
+necessary, assume that
+\[
+  f(x_0)<\alpha.
+\]
+There exists $r>0$ such that
+\[
+  B(x_0,r)\subset H^c.
+\]
+We claim that
+\[
+  f(x)<\alpha
+  \qquad
+  \forall x\in B(x_0,r).
+\]
+Indeed, if some $x_1\in B(x_0,r)$ satisfied $f(x_1)>\alpha$, then the
+segment
+\[
+  x_t=(1-t)x_0+t x_1,
+  \qquad 0\le t\le1,
+\]
+would lie in the convex ball $B(x_0,r)$. Since
+\[
+  f(x_0)<\alpha<f(x_1),
+\]
+there would exist $t\in(0,1)$ such that $f(x_t)=\alpha$, contradicting
+$B(x_0,r)\cap H=\varnothing$.
+
+Hence, for every $z\in B(0,1)$,
+\[
+  f(x_0\pm rz)<\alpha.
+\]
+Therefore
+\[
+  \pm r f(z)<\alpha-f(x_0),
+\]
+and thus
+\[
+  |f(z)|
+  \le
+  \frac{\alpha-f(x_0)}{r}
+  \qquad
+  \forall z\in B(0,1).
+\]
+It follows that $f$ is bounded on the unit ball and therefore continuous.
+\end{proof}
+
+\begin{definition}[Separation]
+\label{def:separation-convex-sets}
+Let $A,B\subset E$. A hyperplane
+\[
+  H=[f=\alpha]
+\]
+\emph{separates} $A$ and $B$ if
+\[
+  f(x)\le\alpha
+  \qquad
+  \forall x\in A,
+\]
+and
+\[
+  f(y)\ge\alpha
+  \qquad
+  \forall y\in B.
+\]
+
+It \emph{strictly separates} $A$ and $B$ if there exists
+$\varepsilon>0$ such that
+\[
+  f(x)\le\alpha-\varepsilon
+  \qquad
+  \forall x\in A,
+\]
+and
+\[
+  f(y)\ge\alpha+\varepsilon
+  \qquad
+  \forall y\in B.
+\]
+\end{definition}
+
+Thus separation places the two sets in opposite closed half-spaces,
+whereas strict separation leaves a positive gap between them.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (-2.3,0) ellipse (1.05 and 0.72);
+  \draw[thick] ( 2.3,0) ellipse (1.05 and 0.72);
+  \draw[thick] (0,-1.55) -- (0,1.55);
+
+  \node at (-2.3,0) {$A$};
+  \node at ( 2.3,0) {$B$};
+  \node[above] at (0,1.55) {$H$};
+\end{tikzpicture}
+\caption{Two convex sets separated by a hyperplane.}
+\label{fig:convex-separation}
+\end{figure}
+
+Recall that $C\subset E$ is convex if
+\[
+  tx+(1-t)y\in C
+  \qquad
+  \forall x,y\in C,\quad
+  \forall t\in[0,1].
+\]
+
+We can now state the first geometric form of Hahn--Banach.
+
+\begin{theorem}[Hahn--Banach, first geometric form]
+\label{thm:hahn-banach-first-geometric}
+Let $A,B\subset E$ be two nonempty convex sets such that
+\[
+  A\cap B=\varnothing.
+\]
+Assume that one of the two sets is open. Then there exists a closed
+hyperplane separating $A$ and $B$.
+\end{theorem}
+
+The passage from the analytic theorem to geometric separation is carried
+out through the gauge of an open convex set.
+
+\begin{lemma}[Gauge of an open convex set]
+\label{lem:gauge-open-convex-set}
+Let $C\subset E$ be an open convex set with $0\in C$. For $x\in E$ define
+\[
+  p(x)
+  =
+  \inf
+  \left\{
+    \lambda>0:
+    \lambda^{-1}x\in C
+  \right\}.
+\]
+Then:
+\[
+  p(\lambda x)=\lambda p(x)
+  \qquad
+  \forall x\in E,\quad \forall\lambda>0,
+\]
+\[
+  p(x+y)\le p(x)+p(y)
+  \qquad
+  \forall x,y\in E,
+\]
+there exists $M>0$ such that
+\[
+  0\le p(x)\le M\|x\|
+  \qquad
+  \forall x\in E,
+\]
+and
+\[
+  \boxed{
+  C=\{x\in E:p(x)<1\}.
+  }
+\]
+The function $p$ is called the \emph{gauge} or
+\emph{Minkowski functional} of $C$.
+\end{lemma}
+
+\begin{proof}
+Positive homogeneity follows directly from the definition.
+
+Since $C$ is open and $0\in C$, there exists $r>0$ such that
+\[
+  B(0,r)\subset C.
+\]
+For $x\neq0$,
+\[
+  \frac{r}{\|x\|}x\in C,
+\]
+and therefore
+\[
+  p(x)\le\frac{\|x\|}{r}.
+\]
+Thus
+\[
+  0\le p(x)\le M\|x\|,
+  \qquad
+  M=\frac1r.
+\]
+
+We next identify $C$. If $x\in C$, openness implies that
+\[
+  (1+\varepsilon)x\in C
+\]
+for sufficiently small $\varepsilon>0$. Hence
+\[
+  p(x)\le\frac1{1+\varepsilon}<1.
+\]
+Conversely, if $p(x)<1$, there exists $\lambda\in(0,1)$ such that
+\[
+  \lambda^{-1}x\in C.
+\]
+Since $0\in C$ and $C$ is convex,
+\[
+  x
+  =
+  \lambda(\lambda^{-1}x)+(1-\lambda)0
+  \in C.
+\]
+Therefore
+\[
+  C=\{p<1\}.
+\]
+
+It remains to prove subadditivity. Let $x,y\in E$ and
+$\varepsilon>0$. Positive homogeneity and the preceding characterization
+give
+\[
+  \frac{x}{p(x)+\varepsilon}\in C,
+  \qquad
+  \frac{y}{p(y)+\varepsilon}\in C.
+\]
+By convexity,
+\[
+  t\frac{x}{p(x)+\varepsilon}
+  +(1-t)\frac{y}{p(y)+\varepsilon}
+  \in C
+  \qquad
+  \forall t\in[0,1].
+\]
+Choose
+\[
+  t
+  =
+  \frac{p(x)+\varepsilon}
+       {p(x)+p(y)+2\varepsilon}.
+\]
+Then
+\[
+  \frac{x+y}{p(x)+p(y)+2\varepsilon}
+  \in C,
+\]
+so
+\[
+  p(x+y)
+  <
+  p(x)+p(y)+2\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$ yields
+\[
+  p(x+y)\le p(x)+p(y).
+\]
+\end{proof}
+
+The gauge converts the geometry of $C$ into precisely the sublinear
+functional required by the analytic Hahn--Banach theorem.
+
+\begin{lemma}[Separation of a point and an open convex set]
+\label{lem:point-open-convex-separation}
+Let $C\subset E$ be a nonempty open convex set and let
+$x_0\notin C$. Then there exists $f\in E^*$ such that
+\[
+  \langle f,x\rangle
+  <
+  \langle f,x_0\rangle
+  \qquad
+  \forall x\in C.
+\]
+In particular,
+\[
+  [f=\langle f,x_0\rangle]
+\]
+separates $C$ and $\{x_0\}$.
+\end{lemma}
+
+\begin{proof}
+After a translation we may assume that $0\in C$. Let $p$ be the gauge
+of $C$. Since $x_0\notin C$,
+\[
+  p(x_0)\ge1.
+\]
+
+Consider
+\[
+  G=\mathbb R x_0
+\]
+and define
+\[
+  g(tx_0)=t,
+  \qquad t\in\mathbb R.
+\]
+We verify that
+\[
+  g(z)\le p(z)
+  \qquad
+  \forall z\in G.
+\]
+If $t>0$, then
+\[
+  g(tx_0)=t
+  \le
+  t p(x_0)
+  =
+  p(tx_0).
+\]
+If $t\le0$, then
+\[
+  g(tx_0)=t\le0\le p(tx_0).
+\]
+
+By Theorem~\ref{thm:analytic-hahn-banach}, there exists a linear
+functional $f:E\to\mathbb R$ extending $g$ such that
+\[
+  f(x)\le p(x)
+  \qquad
+  \forall x\in E.
+\]
+In particular,
+\[
+  f(x_0)=1.
+\]
+Moreover, by Lemma~\ref{lem:gauge-open-convex-set},
+\[
+  f(x)\le M\|x\|,
+  \qquad
+  -f(x)=f(-x)\le M\|x\|,
+\]
+so $f\in E^*$.
+
+Finally, if $x\in C$, then
+\[
+  f(x)\le p(x)<1=f(x_0),
+\]
+which proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hahn-banach-first-geometric}]
+By symmetry we may assume that $A$ is open. Set
+\[
+  C=A-B
+  =
+  \{x-y:x\in A,\ y\in B\}.
+\]
+The set $C$ is convex. It is also open, since
+\[
+  C
+  =
+  \bigcup_{y\in B}(A-y),
+\]
+and each translate $A-y$ is open. Furthermore,
+\[
+  0\notin C,
+\]
+because $0=x-y$ with $x\in A$ and $y\in B$ would imply
+$x=y\in A\cap B$.
+
+Applying
+Lemma~\ref{lem:point-open-convex-separation} to $C$ and the point $0$,
+we obtain some $f\in E^*$ such that
+\[
+  f(z)<0
+  \qquad
+  \forall z\in C.
+\]
+Equivalently,
+\[
+  f(x)<f(y)
+  \qquad
+  \forall x\in A,\quad
+  \forall y\in B.
+\]
+Consequently,
+\[
+  \sup_{x\in A}f(x)
+  \le
+  \inf_{y\in B}f(y).
+\]
+Choose $\alpha\in\mathbb R$ satisfying
+\[
+  \sup_{x\in A}f(x)
+  \le
+  \alpha
+  \le
+  \inf_{y\in B}f(y).
+\]
+Then the closed hyperplane
+\[
+  H=[f=\alpha]
+\]
+separates $A$ and $B$.
+\end{proof}
+
+The first geometric form gives non-strict separation when one set is
+open. Closedness and compactness allow a positive separation gap.
+
+\begin{theorem}[Hahn--Banach, second geometric form]
+\label{thm:hahn-banach-second-geometric}
+Let $A,B\subset E$ be two nonempty convex sets such that
+\[
+  A\cap B=\varnothing.
+\]
+Assume that $A$ is closed and $B$ is compact. Then there exists a closed
+hyperplane that strictly separates $A$ and $B$.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  C=A-B.
+\]
+The set $C$ is convex and $0\notin C$. We first verify the point at which
+compactness is essential: $C$ is closed.
+
+Indeed, let
+\[
+  z_n=x_n-y_n\longrightarrow z,
+  \qquad
+  x_n\in A,\quad y_n\in B.
+\]
+Since $B$ is compact, after passing to a subsequence,
+\[
+  y_n\longrightarrow y\in B.
+\]
+Hence
+\[
+  x_n=z_n+y_n\longrightarrow z+y.
+\]
+Since $A$ is closed,
+\[
+  z+y\in A,
+\]
+and therefore
+\[
+  z=(z+y)-y\in A-B=C.
+\]
+Thus $C$ is closed.
+
+Since $0\notin C$, there exists $r>0$ such that
+\[
+  B(0,r)\cap C=\varnothing.
+\]
+Apply Theorem~\ref{thm:hahn-banach-first-geometric} to the convex sets
+$C$ and $B(0,r)$. Since the latter is open, there exists a closed
+hyperplane which separates them. After choosing the orientation of its
+defining functional appropriately, we obtain $f\in E^*$,
+$f\not\equiv0$, such that
+\[
+  f(x-y)\le f(rz)
+\]
+for every
+\[
+  x\in A,\qquad y\in B,\qquad z\in B(0,1).
+\]
+Taking the infimum over $z\in B(0,1)$ gives
+\[
+  f(x-y)
+  \le
+  -r\|f\|_{E^*},
+\]
+hence
+\[
+  f(x)+r\|f\|_{E^*}
+  \le
+  f(y)
+  \qquad
+  \forall x\in A,\quad
+  \forall y\in B.
+\]
+Set
+\[
+  \varepsilon
+  =
+  \frac{r}{2}\|f\|_{E^*}>0.
+\]
+Then
+\[
+  f(x)+\varepsilon
+  \le
+  f(y)-\varepsilon
+  \qquad
+  \forall x\in A,\quad
+  \forall y\in B.
+\]
+Choose $\alpha$ such that
+\[
+  \sup_{x\in A}f(x)+\varepsilon
+  \le
+  \alpha
+  \le
+  \inf_{y\in B}f(y)-\varepsilon.
+\]
+It follows that
+\[
+  f(x)\le\alpha-\varepsilon
+  \qquad
+  \forall x\in A,
+\]
+and
+\[
+  f(y)\ge\alpha+\varepsilon
+  \qquad
+  \forall y\in B.
+\]
+Thus $[f=\alpha]$ strictly separates $A$ and $B$.
+\end{proof}
+
+\begin{remark}[Why the hypotheses matter]
+\label{rem:separation-hypotheses}
+In an infinite-dimensional normed space, two disjoint convex sets need
+not admit separation by a closed hyperplane without additional
+assumptions; this may fail even when both sets are closed. Brezis'
+\hyperref[prob:closed-convex-no-separation]{Exercise~1.14} provides such an example.
+
+The finite-dimensional situation is stronger: any two nonempty disjoint
+convex sets can be separated by a hyperplane, without assuming openness,
+closedness, or compactness. This is the content of \hyperref[prob:finite-dimensional-separation]{Exercise~1.9} and will
+be retained among the chapter problems.
+\end{remark}
+
+We conclude with one of the most frequently used consequences of
+geometric Hahn--Banach.
+
+\begin{corollary}[A functional annihilating a nondense subspace]
+\label{cor:annihilator-nondense-subspace}
+Let $F\subset E$ be a linear subspace such that
+\[
+  \overline F\neq E.
+\]
+Then there exists $f\in E^*$, $f\neq0$, such that
+\[
+  \langle f,x\rangle=0
+  \qquad
+  \forall x\in F.
+\]
+\end{corollary}
+
+\begin{proof}
+Choose
+\[
+  x_0\in E\setminus\overline F.
+\]
+The set $\overline F$ is a closed linear subspace, while $\{x_0\}$ is
+compact. By Theorem~\ref{thm:hahn-banach-second-geometric}, there exist
+$f\in E^*$ and $\alpha\in\mathbb R$ such that
+\[
+  \langle f,x\rangle
+  <
+  \alpha
+  <
+  \langle f,x_0\rangle
+  \qquad
+  \forall x\in\overline F.
+\]
+For $x\in F$ and every $\lambda\in\mathbb R$,
+\[
+  \lambda\langle f,x\rangle
+  =
+  \langle f,\lambda x\rangle
+  <
+  \alpha.
+\]
+Since this holds for all $\lambda\in\mathbb R$, necessarily
+\[
+  \langle f,x\rangle=0.
+\]
+Moreover, taking $x=0$ shows that $\alpha>0$, so
+\[
+  \langle f,x_0\rangle>\alpha>0;
+\]
+hence $f\neq0$.
+\end{proof}
+
+\begin{remark}[The density criterion]
+\label{rem:hahn-banach-density-criterion}
+Corollary~\ref{cor:annihilator-nondense-subspace} yields the useful
+criterion
+\[
+  \boxed{
+  \overline F=E
+  \quad\Longleftrightarrow\quad
+  \left[
+    f\in E^*,\ 
+    f|_F=0
+    \Longrightarrow
+    f=0
+  \right].
+  }
+\]
+Thus density can often be proved without constructing approximating
+sequences: it is enough to show that no nonzero continuous linear
+functional can vanish on the proposed dense subspace. The annihilator
+notation for this principle will be introduced in the next section.
+\end{remark}
+
+
+\begin{exercise}[Hyperplanes are closed or dense]
+\label{ex:hyperplane-closed-or-dense}
+Let $H\subset E$ be a hyperplane, and let $V\subset E$ be an affine
+subspace containing $H$.
+
+\begin{enumerate}
+  \item Prove that either
+  \[
+    V=H
+    \qquad\text{or}\qquad
+    V=E.
+  \]
+
+  \item Deduce that every hyperplane in $E$ is either closed or dense.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose $x_0\in H$ and translate:
+\[
+  H_0=H-x_0.
+\]
+Then $H_0$ is a linear subspace of codimension one. Since $V-x_0$ is a
+linear subspace containing $H_0$, any additional direction outside
+$H_0$ already spans all of $E$ together with $H_0$.
+
+For the second part, apply the first part to the affine subspace
+$\overline H$. If $H$ is not closed, then
+\[
+  H\subsetneq\overline H,
+\]
+so necessarily $\overline H=E$.
+\end{proofidea}
+
+
+\begin{exercise}[Interior and closure of a convex set]
+\label{ex:convex-interior-closure}
+Let $C\subset E$ be convex.
+
+\begin{enumerate}
+  \item Prove that $\overline C$ and $\operatorname{Int}C$ are convex.
+
+  \item If
+  \[
+    x\in C,
+    \qquad
+    y\in\operatorname{Int}C,
+  \]
+  prove that
+  \[
+    tx+(1-t)y\in\operatorname{Int}C
+    \qquad
+    \forall t\in(0,1).
+  \]
+
+  \item Deduce that, whenever $\operatorname{Int}C\neq\varnothing$,
+  \[
+    \boxed{
+    \overline C
+    =
+    \overline{\operatorname{Int}C}.
+    }
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Convexity of $\overline C$ follows by approximating two points of
+$\overline C$ with sequences in $C$. For the interior, if
+\[
+  B(x,r)\subset C,
+  \qquad
+  B(y,r)\subset C,
+\]
+then convexity shows that a ball around
+$tx+(1-t)y$ remains inside $C$.
+
+For the second part, take $r>0$ with
+$B(y,r)\subset C$ and observe that
+\[
+  tx+(1-t)B(y,r)\subset C.
+\]
+This contains the ball
+\[
+  B\bigl(tx+(1-t)y,(1-t)r\bigr).
+\]
+
+Finally fix $y_0\in\operatorname{Int}C$. For every $x\in C$, the points
+\[
+  \left(1-\frac1n\right)x+\frac1n y_0
+\]
+belong to $\operatorname{Int}C$ and converge to $x$. Hence
+$C\subset\overline{\operatorname{Int}C}$, and taking closures gives the
+result.
+\end{proofidea}
+
+
+\begin{exercise}[When a gauge is an equivalent norm]
+\label{ex:gauge-equivalent-norm}
+Let $C\subset E$ be open and convex with $0\in C$, and let $p$ be its
+gauge. Assume in addition that
+\[
+  -C=C
+\]
+and that $C$ is bounded. Prove that $p$ is a norm on $E$ equivalent to
+the original norm $\|\cdot\|$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Openness at the origin gives some $r>0$ such that
+\[
+  B(0,r)\subset C,
+\]
+and hence
+\[
+  p(x)\le\frac1r\|x\|.
+\]
+Boundedness gives some $R>0$ such that
+\[
+  C\subset B(0,R).
+\]
+If $\lambda^{-1}x\in C$, then
+\[
+  \frac{\|x\|}{\lambda}<R,
+\]
+which yields
+\[
+  p(x)\ge\frac1R\|x\|.
+\]
+Thus
+\[
+  \frac1R\|x\|
+  \le
+  p(x)
+  \le
+  \frac1r\|x\|.
+\]
+
+The gauge lemma already gives positive homogeneity and the triangle
+inequality. Symmetry of $C$ gives
+\[
+  p(-x)=p(x),
+\]
+hence absolute homogeneity, while the lower estimate implies
+$p(x)=0$ only for $x=0$. Therefore $p$ is an equivalent norm.
+\end{proofidea}
+
+% ============================================================
+% Chapter 3, Section 3.3
+% Primary: Brezis, Chapter 1, Section 1.3
+% Secondary cross-check: Conway, Chapters III--IV
+% Local exercises: Brezis Ex. 1.15, 1.16
+% Comments audited: Brezis Remark 6
+% ============================================================
+
+\section{The Bidual and Orthogonality Relations}
+\label{sec:bidual-orthogonality}
+
+Let $E$ be a normed vector space. Recall that its continuous dual $E^*$
+is equipped with the norm
+\[
+  \|f\|_{E^*}
+  =
+  \sup_{\|x\|_E\le1}
+  |\langle f,x\rangle|,
+  \qquad
+  f\in E^*,
+\]
+and that the bidual
+\[
+  E^{**}=(E^*)^*
+\]
+is equipped with
+\[
+  \|\xi\|_{E^{**}}
+  =
+  \sup_{\|f\|_{E^*}\le1}
+  |\langle \xi,f\rangle|,
+  \qquad
+  \xi\in E^{**}.
+\]
+
+The canonical map
+\[
+  J_E:E\longrightarrow E^{**}
+\]
+was introduced in
+Chapter~\ref{ch:bounded-linear-operators-dual-spaces}. For $x\in E$,
+$J_Ex$ is the functional on $E^*$ defined by
+\[
+  \langle J_Ex,f\rangle_{E^{**},E^*}
+  =
+  \langle f,x\rangle_{E^*,E}
+  \qquad
+  \forall f\in E^*.
+\]
+It is immediate that $J_E$ is linear. The Hahn--Banach theorem now
+completes the picture by showing that this canonical embedding preserves
+the norm exactly.
+
+\begin{proposition}[The canonical embedding is isometric]
+\label{prop:canonical-bidual-isometry}
+For every $x\in E$,
+\[
+  \|J_Ex\|_{E^{**}}
+  =
+  \|x\|_E.
+\]
+Consequently,
+\[
+  J_E:E\longrightarrow E^{**}
+\]
+is an isometric linear injection.
+\end{proposition}
+
+\begin{proof}
+By the definition of the bidual norm and
+Corollary~\ref{cor:dual-representation-norm},
+\[
+  \|J_Ex\|_{E^{**}}
+  =
+  \sup_{\|f\|_{E^*}\le1}
+  |\langle J_Ex,f\rangle|
+  =
+  \sup_{\|f\|_{E^*}\le1}
+  |\langle f,x\rangle|
+  =
+  \|x\|_E.
+\]
+In particular, $J_Ex=0$ implies $x=0$, so $J_E$ is injective.
+\end{proof}
+
+It is therefore natural to identify $E$ with the subspace
+\[
+  J_E(E)\subset E^{**}.
+\]
+The canonical embedding need not be surjective.
+
+\begin{definition}[Reflexive space]
+\label{def:reflexive-space-preview}
+A normed vector space $E$ is called \emph{reflexive} if the canonical
+embedding
+\[
+  J_E:E\longrightarrow E^{**}
+\]
+is surjective.
+\end{definition}
+
+The systematic study of reflexive spaces will be postponed until
+Chapter~\ref{ch:weak-topologies-reflexivity}. Here the bidual is used
+only to clarify the orthogonality relations produced by Hahn--Banach.
+
+\begin{remark}[Canonical embedding versus duality map]
+\label{rem:canonical-embedding-vs-duality-map}
+The map
+\[
+  J_E:E\to E^{**}
+\]
+should not be confused with the duality map
+\[
+  F:E\rightrightarrows E^*
+\]
+introduced in Remark~\ref{rem:duality-map}. The canonical embedding is
+linear, single-valued, and uniquely determined by the duality pairing,
+whereas the duality map is generally nonlinear and multivalued.
+\end{remark}
+
+We now introduce the annihilator notation that will recur throughout
+functional analysis.
+
+\begin{definition}[Annihilators]
+\label{def:annihilators}
+Let $M\subset E$ be a linear subspace. Its \emph{annihilator} is
+\[
+  M^\perp
+  =
+  \left\{
+    f\in E^*:
+    \langle f,x\rangle=0
+    \quad
+    \forall x\in M
+  \right\}.
+\]
+
+If $N\subset E^*$ is a linear subspace, define
+\[
+  N^\perp
+  =
+  \left\{
+    x\in E:
+    \langle f,x\rangle=0
+    \quad
+    \forall f\in N
+  \right\}.
+\]
+\end{definition}
+
+Notice carefully that, with this convention,
+\[
+  N^\perp\subset E,
+\]
+rather than $N^\perp\subset E^{**}$. Both $M^\perp$ and $N^\perp$ are
+closed linear subspaces of $E^*$ and $E$, respectively, since they are
+intersections of kernels of continuous linear functionals.
+
+The geometric Hahn--Banach theorem gives the fundamental
+double-annihilator relations.
+
+\begin{proposition}[Orthogonality relations]
+\label{prop:double-annihilator}
+Let $M\subset E$ be a linear subspace. Then
+\[
+  \boxed{
+  (M^\perp)^\perp
+  =
+  \overline M^{\,\|\cdot\|_E}.
+  }
+\]
+
+Let $N\subset E^*$ be a linear subspace. Then
+\[
+  \boxed{
+  (N^\perp)^\perp
+  \supset
+  \overline N^{\,\|\cdot\|_{E^*}}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+The inclusion
+\[
+  M\subset(M^\perp)^\perp
+\]
+is immediate from the definitions. Since $(M^\perp)^\perp$ is closed,
+\[
+  \overline M\subset(M^\perp)^\perp.
+\]
+
+For the converse, suppose that
+\[
+  x_0\notin\overline M.
+\]
+The set $\overline M$ is a closed convex subset of $E$, while
+$\{x_0\}$ is compact. By the second geometric form of Hahn--Banach,
+Theorem~\ref{thm:hahn-banach-second-geometric}, there exist
+$f\in E^*$ and $\alpha\in\mathbb R$ such that
+\[
+  \langle f,x\rangle
+  <
+  \alpha
+  <
+  \langle f,x_0\rangle
+  \qquad
+  \forall x\in\overline M.
+\]
+Since $\overline M$ is a linear subspace, for every
+$x\in\overline M$ and every $\lambda\in\mathbb R$,
+\[
+  \lambda\langle f,x\rangle
+  =
+  \langle f,\lambda x\rangle
+  <
+  \alpha.
+\]
+Thus
+\[
+  \langle f,x\rangle=0
+  \qquad
+  \forall x\in\overline M,
+\]
+whereas
+\[
+  \langle f,x_0\rangle>0.
+\]
+Hence
+\[
+  f\in M^\perp
+  \qquad\text{but}\qquad
+  x_0\notin(M^\perp)^\perp.
+\]
+Therefore
+\[
+  (M^\perp)^\perp\subset\overline M,
+\]
+and equality follows.
+
+For the second assertion,
+\[
+  N\subset(N^\perp)^\perp
+\]
+follows directly from the definitions. Since $(N^\perp)^\perp$ is a
+closed linear subspace of $E^*$,
+\[
+  \overline N^{\,\|\cdot\|_{E^*}}
+  \subset
+  (N^\perp)^\perp.
+\]
+\end{proof}
+
+The asymmetry between the two statements is essential. It records
+precisely the fact that $E$ need not exhaust its bidual.
+
+\begin{remark}[Where the reverse inclusion breaks down]
+\label{rem:double-annihilator-reflexivity}
+It is instructive to attempt to prove
+\[
+  (N^\perp)^\perp
+  \subset
+  \overline N.
+\]
+Suppose that
+\[
+  f_0\in(N^\perp)^\perp,
+  \qquad
+  f_0\notin\overline N.
+\]
+Applying Hahn--Banach in the normed space $E^*$ separates
+$f_0$ from $\overline N$. The separating functional now belongs to
+\[
+  (E^*)^*=E^{**};
+\]
+thus there exists $\xi\in E^{**}$ such that
+\[
+  \langle\xi,f\rangle=0
+  \qquad
+  \forall f\in N,
+\]
+while
+\[
+  \langle\xi,f_0\rangle\neq0.
+\]
+
+To contradict $f_0\in(N^\perp)^\perp$, however, we would need
+\[
+  \xi=J_Ex_0
+\]
+for some $x_0\in E$. Only then would
+\[
+  \langle\xi,f\rangle
+  =
+  \langle f,x_0\rangle=0
+  \qquad
+  \forall f\in N
+\]
+imply $x_0\in N^\perp$.
+
+Therefore, if $E$ is reflexive, the missing step is restored and
+\[
+  \boxed{
+  (N^\perp)^\perp
+  =
+  \overline N^{\,\|\cdot\|_{E^*}}.
+  }
+\]
+Without reflexivity the equality may fail, as
+Exercise~\ref{ex:c0-double-annihilator} shows.
+\end{remark}
+
+There is a more precise interpretation of the preceding phenomenon.
+Although its proof belongs to the theory of weak topologies, it is useful
+to record the statement now:
+\[
+  \boxed{
+  (N^\perp)^\perp
+  =
+  \overline N^{\,\sigma(E^*,E)}.
+  }
+\]
+Thus the double annihilator of a subspace of $E^*$ is its closure for the
+weak-$*$ topology $\sigma(E^*,E)$, rather than necessarily its norm
+closure. This identity will be established after weak and weak-$*$
+topologies have been introduced.
+
+The orthogonality relations therefore provide the first indication that
+the bidual is not merely a formal iteration of the dual construction:
+the size of $J_E(E)$ inside $E^{**}$ directly controls which separation
+arguments on $E^*$ can still be represented by vectors of $E$.
+
+
+\begin{exercise}[Polar and bipolar of a convex set]
+\label{ex:polar-bipolar-convex-set}
+Let $C\subset E$ be a convex set with $0\in C$. Define its polar by
+\[
+  C^\circ
+  =
+  \left\{
+    f\in E^*:
+    \langle f,x\rangle\le1
+    \quad
+    \forall x\in C
+  \right\}
+\]
+and its bipolar by
+\[
+  C^{\circ\circ}
+  =
+  \left\{
+    x\in E:
+    \langle f,x\rangle\le1
+    \quad
+    \forall f\in C^\circ
+  \right\}.
+\]
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    C^{\circ\circ}=\overline C.
+  \]
+
+  \item If $C$ is a linear subspace, determine $C^\circ$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The inclusion
+\[
+  \overline C\subset C^{\circ\circ}
+\]
+follows immediately from the definition and continuity of every
+$f\in E^*$.
+
+For the converse, take
+\[
+  x_0\notin\overline C.
+\]
+Apply the geometric Hahn--Banach theorem to the closed convex set
+$\overline C$ and the point $x_0$. After multiplying the separating
+functional by a suitable positive constant, obtain
+\[
+  \langle f,x\rangle\le1
+  \quad
+  \forall x\in C,
+  \qquad
+  \langle f,x_0\rangle>1.
+\]
+Thus $f\in C^\circ$ but $x_0\notin C^{\circ\circ}$.
+
+If $C$ is a linear subspace, then $\lambda x\in C$ for every
+$\lambda\in\mathbb R$. The inequality
+\[
+  \lambda\langle f,x\rangle\le1
+  \qquad
+  \forall\lambda\in\mathbb R
+\]
+forces $\langle f,x\rangle=0$. Hence
+\[
+  C^\circ=C^\perp.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Failure of the dual double-annihilator identity]
+\label{ex:c0-double-annihilator}
+Let
+\[
+  E=\ell^1,
+  \qquad
+  E^*=\ell^\infty,
+\]
+with the canonical pairing
+\[
+  \langle f,x\rangle
+  =
+  \sum_{n=1}^\infty f_nx_n.
+\]
+Consider the closed subspace
+\[
+  N=c_0\subset\ell^\infty.
+\]
+
+Determine
+\[
+  N^\perp
+  =
+  \left\{
+    x\in\ell^1:
+    \langle f,x\rangle=0
+    \quad
+    \forall f\in c_0
+  \right\}
+\]
+and
+\[
+  (N^\perp)^\perp
+  =
+  \left\{
+    f\in\ell^\infty:
+    \langle f,x\rangle=0
+    \quad
+    \forall x\in N^\perp
+  \right\}.
+\]
+Deduce that
+\[
+  (N^\perp)^\perp\neq N.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For each $k\ge1$, the coordinate vector
+\[
+  e_k=(0,\ldots,0,1,0,\ldots)
+\]
+belongs to $c_0$. Hence, if $x\in N^\perp$,
+\[
+  0
+  =
+  \langle e_k,x\rangle
+  =
+  x_k
+  \qquad
+  \forall k.
+\]
+Therefore
+\[
+  N^\perp=\{0\}.
+\]
+It follows immediately that
+\[
+  (N^\perp)^\perp
+  =
+  \ell^\infty.
+\]
+Since
+\[
+  c_0\subsetneq\ell^\infty,
+\]
+the second double-annihilator relation can indeed be strict, even though
+$N=c_0$ is norm closed.
+\end{proofidea}
+
+% ============================================================
+% Chapter 3, Section 3.4
+% Primary: Brezis, Chapter 1, Section 1.4
+% Secondary reference: standard convex-analysis terminology only
+% Local exercises: selected Brezis Ex. 1.18, 1.19, 1.22
+% Reserved for chapter problems: Brezis Ex. 1.21, 1.23, 1.24
+% Comments audited: Brezis Remarks 7--8
+% ============================================================
+
+\section[A Quick Introduction to the Theory of Conjugate Convex Functions]{A Quick Introduction to the Theory\\of Conjugate Convex Functions}
+\label{sec:conjugate-convex-functions}
+
+We now use geometric Hahn--Banach in a different direction. Instead of
+separating subsets of $E$, we shall separate subsets of the product space
+$E\times\mathbb R$, in particular epigraphs of convex functions. This
+leads naturally to the theory of conjugate functions and convex duality.
+
+We allow functions to take the value $+\infty$. Thus, unless otherwise
+specified,
+\[
+  \varphi:E\longrightarrow(-\infty,+\infty],
+\]
+and we set
+\[
+  D(\varphi)
+  =
+  \{x\in E:\varphi(x)<+\infty\}.
+\]
+The value $+\infty$ is useful for encoding constraints; the value
+$-\infty$ will not be allowed.
+
+\begin{definition}[Epigraph]
+\label{def:epigraph}
+The \emph{epigraph} of $\varphi$ is
+\[
+  \operatorname{epi}\varphi
+  =
+  \{(x,\lambda)\in E\times\mathbb R:
+    \varphi(x)\le\lambda\}.
+\]
+\end{definition}
+
+We first recall the elementary topological notion that will make epigraph
+separation possible.
+
+\begin{definition}[Lower semicontinuity]
+\label{def:lower-semicontinuity}
+Let $E$ be a topological space. A function
+\[
+  \varphi:E\to(-\infty,+\infty]
+\]
+is \emph{lower semicontinuous}, abbreviated l.s.c., if for every
+$\lambda\in\mathbb R$ the sublevel set
+\[
+  [\varphi\le\lambda]
+  =
+  \{x\in E:\varphi(x)\le\lambda\}
+\]
+is closed.
+\end{definition}
+
+We shall repeatedly use the following standard facts.
+
+\begin{enumerate}
+  \item $\varphi$ is l.s.c. if and only if
+  \[
+    \operatorname{epi}\varphi
+  \]
+  is closed in $E\times\mathbb R$.
+
+  \item $\varphi$ is l.s.c. if and only if, for every $x\in E$ and
+  every $\varepsilon>0$, there exists a neighborhood $V$ of $x$ such that
+  \[
+    \varphi(y)\ge\varphi(x)-\varepsilon
+    \qquad
+    \forall y\in V.
+  \]
+  In particular,
+  \[
+    x_n\to x
+    \quad\Longrightarrow\quad
+    \varphi(x)
+    \le
+    \liminf_{n\to\infty}\varphi(x_n).
+  \]
+  In metric spaces the sequential condition is also sufficient for lower
+  semicontinuity.
+
+  \item If $\varphi_1$ and $\varphi_2$ are l.s.c., then
+  $\varphi_1+\varphi_2$ is l.s.c.
+
+  \item If $(\varphi_i)_{i\in I}$ is a family of l.s.c. functions, then
+  \[
+    \varphi(x)=\sup_{i\in I}\varphi_i(x)
+  \]
+  is l.s.c.
+
+  \item If $E$ is compact and $\varphi$ is l.s.c., then
+  \[
+    \inf_E\varphi
+  \]
+  is attained.
+\end{enumerate}
+
+We next recall the corresponding algebraic notion.
+
+\begin{definition}[Convex function]
+\label{def:convex-function}
+Let $E$ be a vector space. A function
+\[
+  \varphi:E\to(-\infty,+\infty]
+\]
+is \emph{convex} if
+\[
+  \varphi(tx+(1-t)y)
+  \le
+  t\varphi(x)+(1-t)\varphi(y)
+\]
+for every $x,y\in E$ and every $t\in(0,1)$.
+\end{definition}
+
+The following elementary properties will be used without further
+comment:
+\begin{enumerate}
+  \item $\varphi$ is convex if and only if
+  $\operatorname{epi}\varphi$ is convex in $E\times\mathbb R$;
+
+  \item if $\varphi$ is convex, every sublevel set
+  $[\varphi\le\lambda]$ is convex, although the converse need not hold;
+
+  \item sums of convex functions are convex;
+
+  \item arbitrary pointwise suprema of convex functions are convex.
+\end{enumerate}
+
+From now on $E$ is a normed vector space.
+
+\begin{definition}[Conjugate function]
+\label{def:convex-conjugate}
+Let
+\[
+  \varphi:E\to(-\infty,+\infty]
+\]
+satisfy
+\[
+  \varphi\not\equiv+\infty.
+\]
+Its \emph{conjugate function} is
+\[
+  \varphi^*:E^*\to(-\infty,+\infty]
+\]
+defined by
+\[
+  \boxed{
+  \varphi^*(f)
+  =
+  \sup_{x\in E}
+  \bigl\{
+    \langle f,x\rangle-\varphi(x)
+  \bigr\}.
+  }
+\]
+\end{definition}
+
+For each fixed $x\in E$, the map
+\[
+  f\longmapsto
+  \langle f,x\rangle-\varphi(x)
+\]
+is affine and continuous on $E^*$. Hence, as a supremum of continuous
+affine functions,
+\[
+  \varphi^*
+\]
+is convex and lower semicontinuous.
+
+\begin{remark}[Fenchel--Young inequality]
+\label{rem:fenchel-young}
+The definition immediately gives
+\[
+  \boxed{
+  \langle f,x\rangle
+  \le
+  \varphi(x)+\varphi^*(f)
+  }
+  \qquad
+  \forall x\in E,\quad
+  \forall f\in E^*.
+\]
+This is often called the \emph{Fenchel--Young inequality}.
+
+The classical Young inequality
+\[
+  ab
+  \le
+  \frac1p a^p+\frac1{p'}b^{p'},
+  \qquad
+  a,b\ge0,
+\]
+where
+\[
+  1<p<\infty,
+  \qquad
+  \frac1p+\frac1{p'}=1,
+\]
+is recovered by taking
+\[
+  \varphi(t)=\frac1p|t|^p,
+  \qquad
+  \varphi^*(s)=\frac1{p'}|s|^{p'}.
+\]
+\end{remark}
+
+The next proposition shows that a convex l.s.c. function always admits
+a continuous affine minorant.
+
+\begin{proposition}[Continuous affine minorant]
+\label{prop:convex-affine-minorant}
+Let
+\[
+  \varphi:E\to(-\infty,+\infty]
+\]
+be convex, lower semicontinuous, and
+$\varphi\not\equiv+\infty$. Then
+\[
+  \varphi^*\not\equiv+\infty.
+\]
+Equivalently, there exist $g\in E^*$ and $c\in\mathbb R$ such that
+\[
+  \varphi(x)\ge\langle g,x\rangle+c
+  \qquad
+  \forall x\in E.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose
+\[
+  x_0\in D(\varphi)
+\]
+and
+\[
+  \lambda_0<\varphi(x_0).
+\]
+Since $\varphi$ is convex and l.s.c.,
+\[
+  A=\operatorname{epi}\varphi
+\]
+is a closed convex subset of $E\times\mathbb R$. The point
+\[
+  B=\{(x_0,\lambda_0)\}
+\]
+is compact and disjoint from $A$.
+
+By the second geometric form of Hahn--Banach,
+Theorem~\ref{thm:hahn-banach-second-geometric}, there exists a closed
+hyperplane in $E\times\mathbb R$ strictly separating $A$ and $B$.
+
+Every continuous linear functional on $E\times\mathbb R$ has the form
+\[
+  \ell(x,\lambda)
+  =
+  \langle f,x\rangle+k\lambda
+\]
+for some $f\in E^*$ and $k\in\mathbb R$. After choosing the orientation
+appropriately, there exists $\alpha\in\mathbb R$ such that
+\[
+  \langle f,x\rangle+k\lambda>\alpha
+  \qquad
+  \forall (x,\lambda)\in\operatorname{epi}\varphi,
+\]
+whereas
+\[
+  \langle f,x_0\rangle+k\lambda_0<\alpha.
+\]
+In particular,
+\[
+  \langle f,x\rangle+k\varphi(x)>\alpha
+  \qquad
+  \forall x\in D(\varphi),
+\]
+and, taking $x=x_0$,
+\[
+  \langle f,x_0\rangle+k\varphi(x_0)
+  >
+  \alpha
+  >
+  \langle f,x_0\rangle+k\lambda_0.
+\]
+Since
+\[
+  \lambda_0<\varphi(x_0),
+\]
+we conclude that
+\[
+  k>0.
+\]
+Consequently,
+\[
+  \left\langle-\frac{f}{k},x\right\rangle-\varphi(x)
+  <
+  -\frac{\alpha}{k}
+  \qquad
+  \forall x\in D(\varphi),
+\]
+and therefore
+\[
+  \varphi^*\left(-\frac{f}{k}\right)
+  <+\infty.
+\]
+Thus $\varphi^*$ is not identically $+\infty$.
+
+Finally, the Fenchel--Young inequality applied to
+\[
+  g=-\frac{f}{k}
+\]
+gives
+\[
+  \varphi(x)
+  \ge
+  \langle g,x\rangle-\varphi^*(g),
+\]
+which is the desired continuous affine lower bound.
+\end{proof}
+
+The geometric content of this proof is worth keeping visible.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+  \draw[->] (-2.15,0) -- (2.25,0) node[right] {$E$};
+  \draw[->] (0,-0.7) -- (0,3.25) node[above] {$\mathbb R$};
+
+  \fill[gray!10]
+    (-1.7,3.0) -- (-1.7,2.10)
+    plot[domain=-1.7:1.7,samples=80]
+      (\x,{0.45*\x*\x+0.8})
+    -- (1.7,3.0) -- cycle;
+
+  \draw[thick,domain=-1.7:1.7,samples=80]
+    plot (\x,{0.45*\x*\x+0.8});
+
+  \node at (-0.95,2.55) {$A=\operatorname{epi}\varphi$};
+
+  \draw[thick]
+    (-1.75,-0.725) -- (1.75,1.725);
+  \node[right] at (1.75,1.725) {$H$};
+
+  \fill (1.05,0.25) circle (1.5pt);
+  \node[above right] at (1.05,0.25)
+    {$B=\{(x_0,\lambda_0)\}$};
+
+  \draw[dashed] (1.05,0) -- (1.05,0.25);
+  \node[below] at (1.05,0) {$x_0$};
+\end{tikzpicture}
+\caption{A closed epigraph separated from a point lying below it.}
+\label{fig:epigraph-separation}
+\end{figure}
+
+We now iterate the conjugation operation. Strictly speaking,
+$(\varphi^*)^*$ is defined on $E^{**}$. As in Brezis, we restrict it to
+the canonical copy of $E$ in $E^{**}$ and write
+\[
+  \boxed{
+  \varphi^{**}(x)
+  =
+  \sup_{f\in E^*}
+  \bigl\{
+    \langle f,x\rangle-\varphi^*(f)
+  \bigr\},
+  \qquad x\in E.
+  }
+\]
+
+The fundamental result says that convex lower semicontinuous functions
+are exactly recovered by this double conjugation.
+
+\begin{theorem}[Fenchel--Moreau]
+\label{thm:fenchel-moreau}
+Let
+\[
+  \varphi:E\to(-\infty,+\infty]
+\]
+be convex, lower semicontinuous, and
+\[
+  \varphi\not\equiv+\infty.
+\]
+Then
+\[
+  \boxed{
+  \varphi^{**}=\varphi.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+We proceed in two steps.
+
+\medskip
+
+\noindent\emph{Step 1: the case $\varphi\ge0$.}
+The Fenchel--Young inequality immediately gives
+\[
+  \varphi^{**}(x)\le\varphi(x)
+  \qquad
+  \forall x\in E.
+\]
+Suppose, by contradiction, that for some $x_0\in E$,
+\[
+  \varphi^{**}(x_0)<\varphi(x_0).
+\]
+Under this strict inequality $\varphi^{**}(x_0)$ is finite, even if
+$\varphi(x_0)=+\infty$.
+
+Apply the second geometric Hahn--Banach theorem in $E\times\mathbb R$
+to
+\[
+  A=\operatorname{epi}\varphi
+\]
+and
+\[
+  B=\{(x_0,\varphi^{**}(x_0))\}.
+\]
+There exist $f\in E^*$, $k\in\mathbb R$, and
+$\alpha\in\mathbb R$ such that
+\[
+  \langle f,x\rangle+k\lambda>\alpha
+  \qquad
+  \forall (x,\lambda)\in\operatorname{epi}\varphi,
+\]
+and
+\[
+  \langle f,x_0\rangle
+  +
+  k\varphi^{**}(x_0)
+  <
+  \alpha.
+\]
+Fixing $x\in D(\varphi)$ and letting $\lambda\to+\infty$ in the first
+inequality yields
+\[
+  k\ge0.
+\]
+
+Unlike the proof of
+Proposition~\ref{prop:convex-affine-minorant}, we cannot conclude that
+$k>0$: the separating hyperplane may be vertical. This is precisely where
+the assumption $\varphi\ge0$ is used.
+
+Let $\varepsilon>0$. Since $\varphi\ge0$,
+\[
+  \langle f,x\rangle
+  +(k+\varepsilon)\varphi(x)
+  \ge
+  \alpha
+  \qquad
+  \forall x\in D(\varphi).
+\]
+Therefore
+\[
+  \left\langle
+    -\frac{f}{k+\varepsilon},x
+  \right\rangle
+  -
+  \varphi(x)
+  \le
+  -\frac{\alpha}{k+\varepsilon},
+\]
+and hence
+\[
+  \varphi^*
+  \left(
+    -\frac{f}{k+\varepsilon}
+  \right)
+  \le
+  -\frac{\alpha}{k+\varepsilon}.
+\]
+By the definition of the biconjugate,
+\begin{align*}
+  \varphi^{**}(x_0)
+  &\ge
+  \left\langle
+    -\frac{f}{k+\varepsilon},x_0
+  \right\rangle
+  -
+  \varphi^*
+  \left(
+    -\frac{f}{k+\varepsilon}
+  \right)
+  \\
+  &\ge
+  -\frac{\langle f,x_0\rangle}{k+\varepsilon}
+  +
+  \frac{\alpha}{k+\varepsilon}.
+\end{align*}
+Thus
+\[
+  \langle f,x_0\rangle
+  +(k+\varepsilon)\varphi^{**}(x_0)
+  \ge
+  \alpha
+  \qquad
+  \forall\varepsilon>0.
+\]
+Letting $\varepsilon\downarrow0$ gives
+\[
+  \langle f,x_0\rangle
+  +k\varphi^{**}(x_0)
+  \ge
+  \alpha,
+\]
+contradicting the strict separation inequality. Hence
+\[
+  \varphi^{**}=\varphi
+\]
+whenever $\varphi\ge0$.
+
+\medskip
+
+\noindent\emph{Step 2: the general case.}
+By Proposition~\ref{prop:convex-affine-minorant},
+\[
+  D(\varphi^*)\neq\varnothing.
+\]
+Choose
+\[
+  f_0\in D(\varphi^*)
+\]
+and define
+\[
+  \widetilde\varphi(x)
+  =
+  \varphi(x)
+  -
+  \langle f_0,x\rangle
+  +
+  \varphi^*(f_0).
+\]
+By Fenchel--Young,
+\[
+  \widetilde\varphi(x)\ge0.
+\]
+Moreover, $\widetilde\varphi$ is convex, lower semicontinuous, and not
+identically $+\infty$. Step 1 therefore gives
+\[
+  \widetilde\varphi^{**}
+  =
+  \widetilde\varphi.
+\]
+
+A direct computation yields
+\[
+  \widetilde\varphi^*(f)
+  =
+  \varphi^*(f+f_0)
+  -
+  \varphi^*(f_0),
+\]
+and hence
+\[
+  \widetilde\varphi^{**}(x)
+  =
+  \varphi^{**}(x)
+  -
+  \langle f_0,x\rangle
+  +
+  \varphi^*(f_0).
+\]
+Comparing this expression with the definition of
+$\widetilde\varphi$ gives
+\[
+  \varphi^{**}(x)=\varphi(x)
+  \qquad
+  \forall x\in E.
+\]
+\end{proof}
+
+The theorem immediately recovers several results encountered earlier.
+
+\begin{example}[The norm]
+\label{ex:norm-conjugate}
+Let
+\[
+  \varphi(x)=\|x\|.
+\]
+Then
+\[
+  \varphi^*(f)
+  =
+  \begin{cases}
+    0,
+      & \|f\|_{E^*}\le1,\\[2mm]
+    +\infty,
+      & \|f\|_{E^*}>1.
+  \end{cases}
+\]
+Indeed, if $\|f\|\le1$, then
+\[
+  \langle f,x\rangle-\|x\|
+  \le0,
+\]
+and equality is obtained at $x=0$. If $\|f\|>1$, choose $x$ such that
+\[
+  \langle f,x\rangle>\|x\|
+\]
+and replace $x$ by $tx$ with $t\to+\infty$.
+
+Consequently,
+\[
+  \varphi^{**}(x)
+  =
+  \sup_{\|f\|_{E^*}\le1}
+  \langle f,x\rangle.
+\]
+Fenchel--Moreau therefore gives again
+\[
+  \boxed{
+  \|x\|
+  =
+  \sup_{\|f\|_{E^*}\le1}
+  \langle f,x\rangle,
+  }
+\]
+recovering the dual representation of the norm.
+\end{example}
+
+\begin{example}[Indicator and support functions]
+\label{ex:indicator-support-function}
+Let $K\subset E$ be nonempty and define its \emph{indicator function} by
+\[
+  I_K(x)
+  =
+  \begin{cases}
+    0,
+      & x\in K,\\
+    +\infty,
+      & x\notin K.
+  \end{cases}
+\]
+This should not be confused with the characteristic function of a set.
+
+The function $I_K$ is convex if and only if $K$ is convex, and it is
+lower semicontinuous if and only if $K$ is closed. Its conjugate is
+\[
+  (I_K)^*(f)
+  =
+  \sup_{x\in K}\langle f,x\rangle,
+\]
+the \emph{support function} of $K$.
+
+If $K=M$ is a linear subspace, then
+\[
+  (I_M)^*
+  =
+  I_{M^\perp}.
+\]
+Indeed, the supremum is $0$ when $f\in M^\perp$, while it is
+$+\infty$ otherwise. Consequently,
+\[
+  (I_M)^{**}
+  =
+  I_{(M^\perp)^\perp}.
+\]
+If $M$ is closed, Fenchel--Moreau gives
+\[
+  I_M
+  =
+  I_{(M^\perp)^\perp},
+\]
+and therefore once again
+\[
+  (M^\perp)^\perp=M.
+\]
+Thus the Fenchel--Moreau theorem may be viewed as a nonlinear analogue
+of the orthogonality relation from
+Proposition~\ref{prop:double-annihilator}.
+\end{example}
+
+We conclude the section with a duality theorem for sums of convex
+functions. Its hypothesis at one point of the common domain is the
+constraint qualification that prevents a duality gap.
+
+\begin{theorem}[Fenchel--Rockafellar]
+\label{thm:fenchel-rockafellar}
+Let
+\[
+  \varphi,\psi:E\to(-\infty,+\infty]
+\]
+be convex functions. Assume that there exists
+\[
+  x_0\in D(\varphi)\cap D(\psi)
+\]
+such that $\varphi$ is continuous at $x_0$. Then
+\[
+  \boxed{
+  \inf_{x\in E}
+  \{\varphi(x)+\psi(x)\}
+  =
+  \max_{f\in E^*}
+  \{-\varphi^*(-f)-\psi^*(f)\}.
+  }
+\]
+Equivalently,
+\[
+  \inf_{x\in E}
+  \{\varphi(x)+\psi(x)\}
+  =
+  -
+  \min_{f\in E^*}
+  \{\varphi^*(-f)+\psi^*(f)\}.
+\]
+\end{theorem}
+
+The proof uses the following elementary convexity fact.
+
+\begin{lemma}[Interior of a convex set]
+\label{lem:interior-convex-set}
+Let $C\subset E$ be convex. Then
+\[
+  \operatorname{Int}C
+\]
+is convex. If
+\[
+  \operatorname{Int}C\neq\varnothing,
+\]
+then
+\[
+  \boxed{
+  \overline{\operatorname{Int}C}
+  =
+  \overline C.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Convexity of $\operatorname{Int}C$ follows by combining small balls
+contained in $C$. If $y\in\operatorname{Int}C$ and $x\in C$, then
+\[
+  tx+(1-t)y\in\operatorname{Int}C
+  \qquad
+  \forall t\in(0,1).
+\]
+Letting $t\uparrow1$ shows that every point of $C$ belongs to
+$\overline{\operatorname{Int}C}$, and the equality of closures follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fenchel-rockafellar}]
+Set
+\[
+  a
+  =
+  \inf_{x\in E}
+  \{\varphi(x)+\psi(x)\}
+\]
+and
+\[
+  b
+  =
+  \sup_{f\in E^*}
+  \{-\varphi^*(-f)-\psi^*(f)\}.
+\]
+Fenchel--Young gives
+\[
+  -\varphi^*(-f)-\psi^*(f)
+  \le
+  \varphi(x)+\psi(x)
+\]
+for every $x\in E$ and $f\in E^*$, hence
+\[
+  b\le a.
+\]
+
+Since $x_0\in D(\varphi)\cap D(\psi)$,
+\[
+  a<+\infty.
+\]
+If $a=-\infty$, the conclusion is immediate. We therefore assume
+\[
+  a\in\mathbb R.
+\]
+
+Let
+\[
+  C=\operatorname{epi}\varphi,
+  \qquad
+  A=\operatorname{Int}C,
+\]
+and define
+\[
+  B
+  =
+  \left\{
+    (x,\lambda)\in E\times\mathbb R:
+    \lambda\le a-\psi(x)
+  \right\}.
+\]
+Both $A$ and $B$ are convex. Moreover, $A\neq\varnothing$: since
+$\varphi$ is continuous and finite at $x_0$, the epigraph contains a
+neighborhood of some point strictly above
+$(x_0,\varphi(x_0))$.
+
+The set $B$ is also nonempty because $x_0\in D(\psi)$. Finally,
+\[
+  A\cap B=\varnothing.
+\]
+Indeed, if $(x,\lambda)\in A$, then necessarily
+\[
+  \lambda>\varphi(x),
+\]
+whereas the definition of $a$ gives
+\[
+  a-\psi(x)\le\varphi(x).
+\]
+Thus $(x,\lambda)$ cannot belong to $B$.
+
+By the first geometric Hahn--Banach theorem,
+Theorem~\ref{thm:hahn-banach-first-geometric}, there exists a closed
+hyperplane separating $A$ and $B$. Since separation inequalities are
+preserved under closure, and
+Lemma~\ref{lem:interior-convex-set} gives
+\[
+  C\subset\overline A,
+\]
+the same hyperplane separates $C$ and $B$.
+
+Hence there exist $f\in E^*$, $k\in\mathbb R$, and
+$\alpha\in\mathbb R$ such that
+\[
+  \langle f,x\rangle+k\lambda
+  \ge
+  \alpha
+  \qquad
+  \forall(x,\lambda)\in C,
+\]
+and
+\[
+  \langle f,x\rangle+k\lambda
+  \le
+  \alpha
+  \qquad
+  \forall(x,\lambda)\in B.
+\]
+
+Choosing $x=x_0$ in the first inequality and letting
+$\lambda\to+\infty$ yields
+\[
+  k\ge0.
+\]
+We claim that in fact
+\[
+  k>0.
+\]
+
+Suppose, by contradiction, that $k=0$. Since the separating functional
+is nonzero, we must have
+\[
+  f\neq0.
+\]
+The separation inequalities imply
+\[
+  \langle f,x\rangle\ge\alpha
+  \qquad
+  \forall x\in D(\varphi),
+\]
+and
+\[
+  \langle f,x\rangle\le\alpha
+  \qquad
+  \forall x\in D(\psi).
+\]
+Because $\varphi$ is continuous at $x_0$, there exists
+$\varepsilon_0>0$ such that
+\[
+  B(x_0,\varepsilon_0)\subset D(\varphi).
+\]
+Therefore
+\[
+  \langle f,x_0+\varepsilon_0z\rangle
+  \ge
+  \alpha
+  \qquad
+  \forall z\in B(0,1).
+\]
+Taking the infimum over $z$ gives
+\[
+  \langle f,x_0\rangle
+  -
+  \varepsilon_0\|f\|
+  \ge
+  \alpha.
+\]
+On the other hand, $x_0\in D(\psi)$, so
+\[
+  \langle f,x_0\rangle\le\alpha.
+\]
+Hence
+\[
+  \varepsilon_0\|f\|\le0,
+\]
+contradicting $f\neq0$. Thus $k>0$.
+
+Using the first separation inequality with
+$\lambda=\varphi(x)$ gives
+\[
+  \left\langle-\frac fk,x\right\rangle-\varphi(x)
+  \le
+  -\frac{\alpha}{k},
+\]
+and therefore
+\[
+  \varphi^*\left(-\frac fk\right)
+  \le
+  -\frac{\alpha}{k}.
+\]
+Similarly, using
+\[
+  \lambda=a-\psi(x)
+\]
+in the second separation inequality yields
+\[
+  \psi^*\left(\frac fk\right)
+  \le
+  \frac{\alpha}{k}-a.
+\]
+Consequently,
+\[
+  -\varphi^*\left(-\frac fk\right)
+  -
+  \psi^*\left(\frac fk\right)
+  \ge
+  a.
+\]
+By definition of $b$,
+\[
+  a\le b.
+\]
+Together with $b\le a$, this gives
+\[
+  a=b.
+\]
+Moreover, the value is attained at
+\[
+  \frac fk\in E^*,
+\]
+which proves the asserted maximum.
+\end{proof}
+
+The theorem immediately yields useful dual formulas for approximation
+and constrained minimization.
+
+\begin{example}[Distance to a convex set]
+\label{ex:distance-convex-duality}
+Let $K\subset E$ be nonempty and convex. For $x_0\in E$,
+\[
+  \boxed{
+  \operatorname{dist}(x_0,K)
+  =
+  \max_{\substack{f\in E^*\\\|f\|\le1}}
+  \left\{
+    \langle f,x_0\rangle-(I_K)^*(f)
+  \right\}.
+  }
+\]
+Indeed,
+\[
+  \operatorname{dist}(x_0,K)
+  =
+  \inf_{x\in E}
+  \bigl\{
+    \|x-x_0\|+I_K(x)
+  \bigr\}.
+\]
+Apply Theorem~\ref{thm:fenchel-rockafellar} with
+\[
+  \varphi(x)=\|x-x_0\|,
+  \qquad
+  \psi=I_K.
+\]
+The first function is convex and continuous everywhere, and
+\[
+  \varphi^*(f)
+  =
+  \langle f,x_0\rangle
+  +
+  \begin{cases}
+    0,
+      & \|f\|\le1,\\
+    +\infty,
+      & \|f\|>1.
+  \end{cases}
+\]
+The stated formula follows after replacing $f$ by $-f$.
+
+If $K=M$ is a linear subspace, then
+\[
+  (I_M)^*=I_{M^\perp},
+\]
+and hence
+\[
+  \boxed{
+  \operatorname{dist}(x_0,M)
+  =
+  \max_{\substack{f\in M^\perp\\\|f\|\le1}}
+  \langle f,x_0\rangle.
+  }
+\]
+\end{example}
+
+\begin{remark}[Primal and dual attainment]
+\label{rem:primal-dual-attainment}
+The distance formula can remain useful even when the primal infimum
+\[
+  \inf_{x\in K}\|x-x_0\|
+\]
+is not attained. Fenchel--Rockafellar produces a maximizer for the dual
+problem under its qualification hypothesis even though a minimizer of the
+original problem need not exist.
+
+This distinction between a \emph{primal problem} and its
+\emph{dual problem} is one of the central structural ideas of convex
+analysis and variational methods.
+\end{remark}
+
+\begin{example}[Minimization over a linear subspace]
+\label{ex:convex-minimization-subspace}
+Let
+\[
+  \varphi:E\to\mathbb R
+\]
+be convex and continuous, and let $M\subset E$ be a linear subspace.
+Then
+\[
+  \boxed{
+  \inf_{x\in M}\varphi(x)
+  =
+  -
+  \min_{f\in M^\perp}\varphi^*(f).
+  }
+\]
+Indeed, apply Theorem~\ref{thm:fenchel-rockafellar} to
+$\varphi$ and $I_M$. Since
+\[
+  (I_M)^*=I_{M^\perp},
+\]
+we obtain
+\[
+  \inf_{x\in M}\varphi(x)
+  =
+  \max_{f\in M^\perp}
+  \{-\varphi^*(-f)\}.
+\]
+Because $M^\perp$ is a linear subspace, replacing $f$ by $-f$ gives the
+displayed formula.
+\end{example}
+
+The progression of this section can therefore be summarized as
+\[
+\begin{gathered}
+  \text{separation of epigraphs}
+  \Longrightarrow
+  \text{affine minorants}
+\\[2pt]
+{}\Longrightarrow
+  \text{biconjugation}
+  \Longrightarrow
+  \text{duality of minimization problems}.\end{gathered}
+\]
+No additional machinery beyond the geometric Hahn--Banach theorem is
+needed for these basic convex-duality principles.
+
+
+\begin{exercise}[Selected one-dimensional conjugates]
+\label{ex:selected-conjugates}
+For each of the following convex l.s.c. functions
+\[
+  \varphi:\mathbb R\to(-\infty,+\infty],
+\]
+determine $\varphi^*$.
+
+\begin{enumerate}
+  \item
+  \[
+    \varphi(x)=ax+b,
+    \qquad
+    a,b\in\mathbb R.
+  \]
+
+  \item
+  \[
+    \varphi(x)
+    =
+    \begin{cases}
+      0,
+        & |x|\le1,\\
+      +\infty,
+        & |x|>1.
+    \end{cases}
+  \]
+
+  \item
+  \[
+    \varphi(x)=\frac1p|x|^p,
+    \qquad
+    1<p<\infty.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use directly
+\[
+  \varphi^*(s)
+  =
+  \sup_{x\in\mathbb R}\{sx-\varphi(x)\}.
+\]
+
+For the affine function, the coefficient of $x$ is $s-a$: unless
+$s=a$ the supremum is $+\infty$, while for $s=a$ only the constant
+$-b$ remains.
+
+For the indicator of $[-1,1]$, the problem becomes
+\[
+  \sup_{|x|\le1}sx.
+\]
+
+For the power function, maximize
+\[
+  sx-\frac1p|x|^p.
+\]
+The critical-point relation is
+\[
+  |x|^{p-2}x=s.
+\]
+Writing $p'$ for the conjugate exponent leads to
+\[
+  \varphi^*(s)=\frac1{p'}|s|^{p'}.
+\]
+This is the convex-duality form of Young's inequality.
+\end{proofidea}
+
+
+\begin{exercise}[Order reversal and radial conjugates]
+\label{ex:conjugate-order-radial}
+Let $E$ be a normed vector space.
+
+\begin{enumerate}
+  \item Let
+  \[
+    \varphi,\psi:E\to(-\infty,+\infty]
+  \]
+  satisfy
+  \[
+    \varphi\le\psi.
+  \]
+  Prove that
+  \[
+    \psi^*\le\varphi^*.
+  \]
+
+  \item Let
+  \[
+    F:\mathbb R\to(-\infty,+\infty]
+  \]
+  be convex and l.s.c., with
+  \[
+    F(0)=0,
+    \qquad
+    F(t)\ge0
+    \quad
+    \forall t\in\mathbb R.
+  \]
+  Define
+  \[
+    \varphi(x)=F(\|x\|).
+  \]
+  Prove that $\varphi$ is convex and l.s.c. and that
+  \[
+    \boxed{
+    \varphi^*(f)
+    =
+    F^*(\|f\|_{E^*})
+    }
+    \qquad
+    \forall f\in E^*.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The first assertion follows immediately from
+\[
+  \langle f,x\rangle-\psi(x)
+  \le
+  \langle f,x\rangle-\varphi(x)
+\]
+before taking the supremum over $x$.
+
+For the second part, convexity of $F$ together with
+$F(0)=0$ and $F\ge0$ implies that $F$ is nondecreasing on
+$[0,\infty)$. Combine this with
+\[
+  \|tx+(1-t)y\|
+  \le
+  t\|x\|+(1-t)\|y\|.
+\]
+For the conjugate, use
+\[
+  \langle f,x\rangle
+  \le
+  \|f\|\,\|x\|
+\]
+for one inequality. For the reverse inequality, use the dual norm
+definition to choose unit vectors on which
+$\langle f,x\rangle$ approaches $\|f\|$, and then optimize over the
+radial variable $\|x\|$.
+\end{proofidea}
+
+
+\begin{exercise}[The distance function and its conjugate]
+\label{ex:distance-function-conjugate}
+Let $A\subset E$ be nonempty and closed, and define
+\[
+  \varphi(x)
+  =
+  \operatorname{dist}(x,A)
+  =
+  \inf_{a\in A}\|x-a\|.
+\]
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    |\varphi(x)-\varphi(y)|
+    \le
+    \|x-y\|
+    \qquad
+    \forall x,y\in E.
+  \]
+
+  \item If $A$ is convex, prove that $\varphi$ is convex.
+
+  \item Conversely, if $\varphi$ is convex, prove that $A$ is convex.
+
+  \item Without assuming that $A$ is convex, prove that
+  \[
+    \boxed{
+    \varphi^*
+    =
+    (I_A)^*
+    +
+    I_{B_{E^*}},
+    }
+  \]
+  where
+  \[
+    B_{E^*}
+    =
+    \{f\in E^*:\|f\|\le1\}.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For the Lipschitz estimate, compare $\|x-a\|$ and $\|y-a\|$ for the
+same $a\in A$ and then take infima.
+
+If $A$ is convex, choose points of $A$ that are nearly optimal for
+$x$ and $y$, take their corresponding convex combination, and use the
+triangle inequality. Conversely,
+\[
+  A=\{x:\varphi(x)=0\};
+\]
+since $\varphi\ge0$, convexity of $\varphi$ makes this zero sublevel set
+convex.
+
+For the conjugate, write
+\[
+  -\operatorname{dist}(x,A)
+  =
+  \sup_{a\in A}
+  \{-\|x-a\|\}
+\]
+and then set
+\[
+  y=x-a.
+\]
+This reduces the calculation to
+\[
+  \sup_{a\in A}\langle f,a\rangle
+  +
+  \sup_{y\in E}
+  \{\langle f,y\rangle-\|y\|\}.
+\]
+The first term is $(I_A)^*(f)$; the second is $0$ for
+$\|f\|\le1$ and $+\infty$ otherwise.
+\end{proofidea}
+
+% ============================================================
+% Chapter 3, Comments
+% Primary: Brezis, Comments on Chapter 1
+% Treatment: strongly compressed
+% ============================================================
+
+\section{Comments on Chapter 3}
+\label{sec:comments-hahn-banach-convex-duality}
+
+The Hahn--Banach theorem reaches considerably beyond the normed-space
+framework used in this chapter. Its first geometric form remains valid in
+general topological vector spaces, while the second geometric form extends
+to locally convex spaces. This broader setting is fundamental in
+distribution theory, where the natural test-function spaces are typically
+locally convex rather than Banach spaces.
+
+One important consequence of geometric separation is the
+Krein--Milman theorem. Recall that an element $x$ of a convex set $K$ is
+an \emph{extreme point} if
+\[
+  x=(1-t)x_0+tx_1,
+  \qquad
+  0<t<1,\quad x_0,x_1\in K,
+\]
+implies
+\[
+  x_0=x_1=x.
+\]
+
+\begin{theorem}[Krein--Milman]
+\label{thm:krein-milman-comment}
+Let $K$ be a compact convex subset of a normed vector space. Then
+\[
+  \boxed{
+  K
+  =
+  \overline{\operatorname{conv}}
+  \bigl(\operatorname{Ext}K\bigr),
+  }
+\]
+where $\operatorname{Ext}K$ denotes the set of extreme points of $K$.
+\end{theorem}
+
+The second geometric Hahn--Banach theorem is one of the principal
+ingredients in its proof. We postpone the proof to the selected problems,
+where the extreme-point argument can be developed without interrupting
+the present chapter.
+
+Hahn--Banach also appears unexpectedly in PDE. The analytic form enters
+the Mal\-grange--Ehrenpreis theorem on fundamental solutions for
+constant-coefficient differential operators, and related separation
+arguments occur in constructions of Green functions. A more subtle
+example is the equation
+\[
+  \operatorname{div}u=f:
+\]
+Hahn--Banach can yield an $L^\infty$ solution for suitable
+$f\in L^N$, although the resulting choice of $u$ need not depend linearly
+on $f$. This illustrates an important feature of the Zorn-lemma proof:
+existence of extensions does not automatically provide a canonical or
+linearly parameterized choice.
+
+The convex-duality material of
+Section~\ref{sec:conjugate-convex-functions} is likewise only an entry
+point. Fenchel conjugacy and duality principles lead naturally to
+optimization, mechanics, variational problems, monotone operators,
+nonlinear semigroups, Hamiltonian systems, large-deviation theory, and
+PDE. In these notes we retain only the portion needed for the later
+functional-analytic and variational theory.
+
+\begin{remark}[Scalar extension versus operator extension]
+\label{rem:operator-valued-hahn-banach}
+Hahn--Banach is fundamentally a theorem for \emph{scalar-valued}
+functionals. Let $E$ and $F$ be Banach spaces, let $G\subset E$ be a
+closed subspace, and let
+\[
+  S:G\to F
+\]
+be bounded and linear. In general there need not exist a bounded linear
+extension
+\[
+  T:E\to F,
+  \qquad
+  T|_G=S,
+\]
+even when $E$ and $F$ are reflexive.
+
+There are important special cases. Such an extension exists if
+\[
+  \dim F<\infty,
+\]
+since one may extend each scalar component by Hahn--Banach. It also
+exists when $G$ admits a topological complement in $E$: if
+\[
+  E=G\oplus H
+\]
+with bounded projection $P_G:E\to G$, then
+\[
+  T=S\circ P_G
+\]
+extends $S$. In particular, this applies to finite-dimensional and
+finite-codimensional subspaces, and to closed subspaces of Hilbert
+spaces.
+
+Even when an extension exists, one should not expect in general to
+preserve the operator norm,
+\[
+  \|T\|=\|S\|.
+\]
+Thus the exact norm-preserving phenomenon of scalar Hahn--Banach is
+exceptional in the operator-valued setting.
+\end{remark}
+
+The central message of the chapter is therefore not merely that linear
+functionals can be extended. Rather,
+\[
+  \boxed{
+  \text{extension}
+  \;\Longrightarrow\;
+  \text{separation}
+  \;\Longrightarrow\;
+  \text{duality},
+  }
+\]
+and this mechanism will reappear throughout weak topology, operator
+theory, variational methods, and PDE.
+
+% ============================================================
+% Chapter 3: Selected Chapter Problems
+% Primary source: Brezis, Exercises for Chapter 1
+% Selected: 1.5(1--2), 1.9, 1.14, 1.17, 1.21,
+%           1.23, 1.24, 1.27
+% Treatment: complete graduate-level solutions
+% ============================================================
+
+\section{Exercises}
+\label{sec:chapter3-exercises}
+
+The problems below develop several consequences and limitations of the
+Hahn--Banach theorem that are best understood through complete arguments.
+They emphasize construction, separation phenomena, convex duality, and
+the distinction between scalar-valued and operator-valued extension.
+
+
+% ============================================================
+% Problem 1
+% Brezis Exercise 1.5, parts 1--2
+% ============================================================
+
+\begin{problem}[Hamel bases and discontinuous linear functionals]
+\label{prob:hamel-discontinuous-functional}
+Let $E$ be an infinite-dimensional normed vector space.
+
+\begin{enumerate}
+  \item Prove, using Zorn's lemma, that $E$ possesses an algebraic
+  basis $(e_i)_{i\in I}$ satisfying
+  \[
+    \|e_i\|=1
+    \qquad
+    \forall i\in I.
+  \]
+
+  \item Construct a linear functional
+  \[
+    f:E\to\mathbb R
+  \]
+  which is not continuous.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Let
+\[
+  S_E=\{x\in E:\|x\|=1\}
+\]
+and consider the collection
+\[
+  \mathcal P
+  =
+  \left\{
+    A\subset S_E:
+    A \text{ is linearly independent}
+  \right\},
+\]
+ordered by inclusion.
+
+The set $\mathcal P$ is nonempty. Let
+$\{A_\gamma\}_{\gamma\in\Gamma}$ be a totally ordered subset of
+$\mathcal P$ and set
+\[
+  A=\bigcup_{\gamma\in\Gamma}A_\gamma.
+\]
+Then $A$ is linearly independent. Indeed, every finite subset of $A$
+is contained in one member of the chain, hence is linearly independent.
+Thus $A\in\mathcal P$ and is an upper bound of the chain.
+
+By Zorn's lemma, $\mathcal P$ contains a maximal element
+\[
+  \{e_i\}_{i\in I}.
+\]
+We claim that it spans $E$. Otherwise there would exist
+\[
+  x_0\notin
+  \operatorname{span}\{e_i:i\in I\}.
+\]
+After replacing $x_0$ by $x_0/\|x_0\|$, we may assume
+$\|x_0\|=1$. Then
+\[
+  \{e_i:i\in I\}\cup\{x_0\}
+\]
+is still linearly independent, contradicting maximality. Hence
+$(e_i)_{i\in I}$ is a Hamel basis of $E$.
+
+Since $E$ is infinite-dimensional, the index set $I$ is infinite.
+Choose distinct indices
+\[
+  i_1,i_2,\ldots\in I.
+\]
+Define $f$ first on the basis by
+\[
+  f(e_{i_n})=n,
+  \qquad
+  n\ge1,
+\]
+and
+\[
+  f(e_i)=0
+  \qquad
+  i\notin\{i_n:n\ge1\}.
+\]
+Every $x\in E$ has a unique finite representation
+\[
+  x=\sum_{i\in J}x_i e_i,
+\]
+so we may define
+\[
+  f(x)=\sum_{i\in J}x_i f(e_i).
+\]
+This gives a well-defined linear functional on all of $E$.
+
+However,
+\[
+  \|e_{i_n}\|=1
+  \qquad\text{and}\qquad
+  |f(e_{i_n})|=n.
+\]
+Thus $f$ is unbounded on the unit sphere. Hence $f$ is not continuous.
+\end{solution}
+
+\begin{remark}
+The remaining part of Brezis' Exercise 1.5 shows that if $E$ is a
+Banach space, no Hamel basis of $E$ can be countable. Its natural proof
+uses the Baire category theorem and will be reconsidered after that
+theorem has been established in the next chapter.
+\end{remark}
+
+
+% ============================================================
+% Problem 2
+% Brezis Exercise 1.9
+% ============================================================
+
+\begin{problem}[Hahn--Banach separation in finite dimensions]
+\label{prob:finite-dimensional-separation}
+Let $E$ be a finite-dimensional normed vector space and let
+$C\subset E$ be nonempty and convex with
+\[
+  0\notin C.
+\]
+
+\begin{enumerate}
+  \item Choose a countable dense subset
+  $(x_n)_{n\ge1}$ of $C$ and define
+  \[
+    C_n
+    =
+    \operatorname{conv}\{x_1,\ldots,x_n\}.
+  \]
+  Show that each $C_n$ is compact and that
+  \[
+    \bigcup_{n\ge1}C_n
+  \]
+  is dense in $C$.
+
+  \item Prove that there exists $f_n\in E^*$ such that
+  \[
+    \|f_n\|=1,
+    \qquad
+    \langle f_n,x\rangle\ge0
+    \quad
+    \forall x\in C_n.
+  \]
+
+  \item Deduce that there exists $f\in E^*$ satisfying
+  \[
+    \|f\|=1,
+    \qquad
+    \langle f,x\rangle\ge0
+    \quad
+    \forall x\in C.
+  \]
+  Hence obtain a hyperplane separating $C$ and $\{0\}$.
+
+  \item Prove that any two nonempty disjoint convex subsets of a
+  finite-dimensional normed space can be separated by a hyperplane,
+  without any openness, closedness, or compactness assumption.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Since $E$ is finite-dimensional, it is separable and second countable;
+hence every subset of $E$, with the induced metric, is separable. We may
+therefore choose a countable dense subset
+\[
+  \{x_n:n\ge1\}\subset C.
+\]
+
+Each $C_n$ is the image of the compact simplex
+\[
+  \Delta_n
+  =
+  \left\{
+    (t_1,\ldots,t_n):
+    t_i\ge0,\quad
+    \sum_{i=1}^n t_i=1
+  \right\}
+\]
+under the continuous map
+\[
+  (t_1,\ldots,t_n)
+  \longmapsto
+  \sum_{i=1}^n t_i x_i.
+\]
+Hence $C_n$ is compact. Since $C$ is convex,
+\[
+  C_n\subset C,
+\]
+and since every $x_n$ belongs to $\bigcup_m C_m$, the latter set contains
+a dense subset of $C$. Thus
+\[
+  \overline{\bigcup_{n\ge1}C_n}
+  \supset C.
+\]
+
+Because
+\[
+  0\notin C_n,
+\]
+the compact convex set $C_n$ and the point $\{0\}$ are disjoint.
+The second geometric Hahn--Banach theorem gives a nonzero functional
+$g_n\in E^*$ which strictly separates them. After changing sign if
+necessary,
+\[
+  \langle g_n,x\rangle>0
+  \qquad
+  \forall x\in C_n.
+\]
+Set
+\[
+  f_n=\frac{g_n}{\|g_n\|}.
+\]
+Then
+\[
+  \|f_n\|=1,
+  \qquad
+  \langle f_n,x\rangle\ge0
+  \quad
+  \forall x\in C_n.
+\]
+
+Now $E^*$ is finite-dimensional. Its unit sphere is therefore compact,
+so after passing to a subsequence,
+\[
+  f_{n_k}\longrightarrow f
+  \qquad
+  \text{in }E^*.
+\]
+Since
+\[
+  \|f_{n_k}\|=1,
+\]
+we obtain
+\[
+  \|f\|=1.
+\]
+
+Fix $m\ge1$. For all sufficiently large $k$,
+\[
+  n_k\ge m,
+\]
+and hence
+\[
+  x_m\in C_{n_k}.
+\]
+Therefore
+\[
+  \langle f_{n_k},x_m\rangle\ge0.
+\]
+Passing to the limit gives
+\[
+  \langle f,x_m\rangle\ge0.
+\]
+Since $(x_m)$ is dense in $C$ and $f$ is continuous,
+\[
+  \langle f,x\rangle\ge0
+  \qquad
+  \forall x\in C.
+\]
+Thus
+\[
+  H=[f=0]
+\]
+separates $C$ and $\{0\}$.
+
+Finally let $A,B\subset E$ be nonempty, convex, and disjoint. Set
+\[
+  C=A-B.
+\]
+Then $C$ is convex and
+\[
+  0\notin C.
+\]
+By the preceding result there exists $f\in E^*$, $f\neq0$, such that
+\[
+  \langle f,a-b\rangle\ge0
+  \qquad
+  \forall a\in A,\quad b\in B.
+\]
+Hence
+\[
+  \langle f,a\rangle
+  \ge
+  \langle f,b\rangle
+  \qquad
+  \forall a\in A,\quad b\in B.
+\]
+Therefore
+\[
+  \sup_{b\in B}\langle f,b\rangle
+  \le
+  \inf_{a\in A}\langle f,a\rangle.
+\]
+Choose $\alpha$ between these two quantities. Then
+\[
+  [f=\alpha]
+\]
+separates $A$ and $B$.
+\end{solution}
+
+
+% ============================================================
+% Problem 3
+% Brezis Exercise 1.14
+% ============================================================
+
+\begin{problem}[Failure of closed-set separation in infinite dimensions]
+\label{prob:closed-convex-no-separation}
+Let
+\[
+  E=\ell^1
+\]
+and define
+\[
+  X
+  =
+  \left\{
+    x=(x_n)\in\ell^1:
+    x_{2n}=0
+    \quad
+    \forall n\ge1
+  \right\},
+\]
+and
+\[
+  Y
+  =
+  \left\{
+    y=(y_n)\in\ell^1:
+    y_{2n}=2^{-n}y_{2n-1}
+    \quad
+    \forall n\ge1
+  \right\}.
+\]
+
+\begin{enumerate}
+  \item Prove that $X$ and $Y$ are closed linear subspaces and that
+  \[
+    X+Y\neq E.
+  \]
+
+  \item Let $c\in E$ be defined by
+  \[
+    c_{2n-1}=0,
+    \qquad
+    c_{2n}=2^{-n}.
+  \]
+  Show directly that
+  \[
+    c\notin X+Y.
+  \]
+
+  \item Set
+  \[
+    Z=X-c.
+  \]
+  Prove that $Y$ and $Z$ are disjoint closed convex sets, but that
+  no closed hyperplane separates them.
+
+  \item Show that the same phenomenon occurs in
+  \[
+    \ell^p,\qquad 1<p<\infty,
+  \]
+  and in $c_0$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Linearity of $X$ and $Y$ is immediate. To prove closedness, let
+$x^{(k)}\to x$ in $\ell^1$ with $x^{(k)}\in X$. Norm convergence implies
+coordinatewise convergence, so
+\[
+  x_{2n}
+  =
+  \lim_{k\to\infty}x^{(k)}_{2n}
+  =
+  0.
+\]
+Hence $x\in X$.
+
+Likewise, if $y^{(k)}\to y$ in $\ell^1$ with $y^{(k)}\in Y$, then
+for every $n$,
+\[
+  y^{(k)}_{2n}
+  =
+  2^{-n}y^{(k)}_{2n-1}.
+\]
+Passing to the limit gives
+\[
+  y_{2n}
+  =
+  2^{-n}y_{2n-1},
+\]
+so $y\in Y$. Thus $Y$ is closed.
+
+The sequence $c$ satisfies
+\[
+  \|c\|_{\ell^1}
+  =
+  \sum_{n=1}^\infty 2^{-n}
+  <\infty,
+\]
+hence $c\in E$.
+
+Suppose that
+\[
+  c=x+y
+\]
+with $x\in X$ and $y\in Y$. Since $x_{2n}=0$,
+\[
+  y_{2n}=c_{2n}=2^{-n}.
+\]
+The defining relation of $Y$ then gives
+\[
+  y_{2n-1}
+  =
+  2^n y_{2n}
+  =
+  1
+  \qquad
+  \forall n.
+\]
+This contradicts $y\in\ell^1$. Hence
+\[
+  c\notin X+Y,
+\]
+and consequently
+\[
+  X+Y\neq E.
+\]
+
+Now set
+\[
+  Z=X-c.
+\]
+Since $X$ is a closed linear subspace, $Z$ is a closed affine, hence
+convex, subset of $E$. If
+\[
+  y\in Y\cap Z,
+\]
+then
+\[
+  y=x-c
+\]
+for some $x\in X$, so
+\[
+  c=x-y\in X+Y,
+\]
+a contradiction. Thus
+\[
+  Y\cap Z=\varnothing.
+\]
+
+We next prove that no closed hyperplane can separate them. First observe
+that
+\[
+  c_{00}
+  \subset X+Y,
+\]
+where $c_{00}$ denotes the finitely supported sequences. Indeed, let
+$u$ have finite support. Define $y$ by
+\[
+  y_{2n}=u_{2n},
+  \qquad
+  y_{2n-1}=2^n u_{2n},
+\]
+and set
+\[
+  x=u-y.
+\]
+Only finitely many coordinates are involved, so $x,y\in\ell^1$;
+moreover,
+\[
+  x_{2n}=0,
+  \qquad
+  y_{2n}=2^{-n}y_{2n-1}.
+\]
+Thus
+\[
+  u=x+y\in X+Y.
+\]
+Since $c_{00}$ is dense in $\ell^1$,
+\[
+  \overline{X+Y}=E.
+\]
+
+Suppose now that a closed hyperplane
+\[
+  H=[f=\alpha],
+  \qquad
+  f\in E^*,\quad f\neq0,
+\]
+separates $Y$ and $Z$. Replacing $f$ by $-f$ if necessary, we may assume
+\[
+  \langle f,y\rangle
+  \le
+  \alpha
+  \le
+  \langle f,x-c\rangle
+\]
+for all $y\in Y$ and $x\in X$.
+
+Since $Y$ is a linear subspace,
+\[
+  \lambda\langle f,y\rangle\le\alpha
+  \qquad
+  \forall\lambda\in\mathbb R
+\]
+forces
+\[
+  f|_Y=0.
+\]
+Similarly,
+\[
+  \lambda\langle f,x\rangle-\langle f,c\rangle
+  \ge
+  \alpha
+  \qquad
+  \forall\lambda\in\mathbb R
+\]
+forces
+\[
+  f|_X=0.
+\]
+Hence $f$ vanishes on $X+Y$, and therefore by continuity on its closure:
+\[
+  f=0
+  \qquad\text{on }E.
+\]
+This contradicts the definition of a hyperplane. Thus no closed
+hyperplane separates $Y$ and $Z$.
+
+The same construction works in $\ell^p$, $1<p<\infty$, and in $c_0$.
+Indeed,
+\[
+  (2^{-n})_{n\ge1}
+\]
+belongs to every $\ell^p$ and tends to zero. The same argument shows that
+$c\notin X+Y$, because a hypothetical decomposition would again force
+\[
+  y_{2n-1}=1
+  \qquad
+  \forall n,
+\]
+which belongs neither to $\ell^p$ nor to $c_0$. On the other hand,
+$c_{00}\subset X+Y$ remains valid, and $c_{00}$ is dense in all these
+spaces. Thus $X+Y$ is dense but proper, and the same separation failure
+follows.
+\end{solution}
+
+
+% ============================================================
+% Problem 4
+% Brezis Exercise 1.17
+% ============================================================
+
+\begin{problem}[Distance to a hyperplane]
+\label{prob:distance-hyperplane}
+Let $E$ be a normed vector space, let
+$f\in E^*$ be nonzero, and set
+\[
+  M=\ker f=[f=0].
+\]
+
+\begin{enumerate}
+  \item Determine $M^\perp$.
+
+  \item Prove that
+  \[
+    \boxed{
+    \operatorname{dist}(x,M)
+    =
+    \frac{|\langle f,x\rangle|}{\|f\|}
+    }
+    \qquad
+    \forall x\in E.
+  \]
+
+  \item Let
+  \[
+    E
+    =
+    \{u\in C([0,1];\mathbb R):u(0)=0\}
+  \]
+  with the supremum norm, and define
+  \[
+    \langle f,u\rangle
+    =
+    \int_0^1u(t)\,dt.
+  \]
+  Prove that
+  \[
+    \operatorname{dist}(u,M)
+    =
+    \left|
+      \int_0^1u(t)\,dt
+    \right|.
+  \]
+  Show that for every $u\notin M$ the infimum defining this distance
+  is not attained.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Clearly
+\[
+  \operatorname{span}\{f\}
+  \subset M^\perp.
+\]
+Conversely, let $g\in M^\perp$. Choose $x_0\in E$ such that
+\[
+  f(x_0)=1.
+\]
+For every $x\in E$,
+\[
+  x-f(x)x_0\in M.
+\]
+Hence
+\[
+  g(x-f(x)x_0)=0,
+\]
+and therefore
+\[
+  g(x)=g(x_0)f(x).
+\]
+Thus
+\[
+  M^\perp=\operatorname{span}\{f\}.
+\]
+
+Now let $y\in M$. Since $f(y)=0$,
+\[
+  |\langle f,x\rangle|
+  =
+  |\langle f,x-y\rangle|
+  \le
+  \|f\|\,\|x-y\|.
+\]
+Taking the infimum over $y\in M$ gives
+\[
+  \operatorname{dist}(x,M)
+  \ge
+  \frac{|\langle f,x\rangle|}{\|f\|}.
+\]
+
+For the reverse inequality, let $\varepsilon>0$. By the definition of
+$\|f\|$, choose $z_\varepsilon\in E$ such that
+\[
+  \|z_\varepsilon\|=1,
+  \qquad
+  |f(z_\varepsilon)|>\|f\|-\varepsilon.
+\]
+If $f(x)=0$, there is nothing to prove. Otherwise define
+\[
+  y_\varepsilon
+  =
+  x-\frac{f(x)}{f(z_\varepsilon)}z_\varepsilon.
+\]
+Then
+\[
+  f(y_\varepsilon)=0,
+\]
+so $y_\varepsilon\in M$, and
+\[
+  \|x-y_\varepsilon\|
+  =
+  \frac{|f(x)|}{|f(z_\varepsilon)|}
+  <
+  \frac{|f(x)|}{\|f\|-\varepsilon}.
+\]
+Letting $\varepsilon\downarrow0$ gives
+\[
+  \operatorname{dist}(x,M)
+  \le
+  \frac{|f(x)|}{\|f\|}.
+\]
+The formula follows.
+
+In the concrete space of continuous functions,
+\[
+  |f(u)|
+  \le
+  \int_0^1|u(t)|\,dt
+  \le
+  \|u\|_\infty,
+\]
+so
+\[
+  \|f\|\le1.
+\]
+For $\varepsilon>0$, choose a continuous function $u_\varepsilon$
+which rises linearly from $0$ to $1$ on $[0,\varepsilon]$ and equals
+$1$ on $[\varepsilon,1]$. Then
+\[
+  \|u_\varepsilon\|_\infty=1,
+\]
+while
+\[
+  \int_0^1u_\varepsilon(t)\,dt
+  =
+  1-\frac{\varepsilon}{2}.
+\]
+Therefore
+\[
+  \|f\|=1.
+\]
+The distance formula becomes
+\[
+  \operatorname{dist}(u,M)
+  =
+  \left|
+    \int_0^1u(t)\,dt
+  \right|.
+\]
+
+Assume now that $u\notin M$ and that the distance is attained at some
+$v\in M$. Set
+\[
+  w=u-v.
+\]
+Then
+\[
+  f(w)=f(u)\neq0
+\]
+and
+\[
+  \|w\|_\infty
+  =
+  \operatorname{dist}(u,M)
+  =
+  |f(u)|
+  =
+  |f(w)|.
+\]
+Thus
+\[
+  \left|\int_0^1w(t)\,dt\right|
+  =
+  \|w\|_\infty.
+\]
+But
+\[
+  \left|\int_0^1w\right|
+  \le
+  \int_0^1|w|
+  \le
+  \|w\|_\infty.
+\]
+Equality therefore holds throughout. In particular,
+\[
+  |w(t)|=\|w\|_\infty
+\]
+for almost every $t$. Since $w$ is continuous, the same equality holds
+for every $t\in[0,1]$. Yet
+\[
+  w(0)=0,
+\]
+because both $u$ and $v$ vanish at $0$. Hence
+\[
+  \|w\|_\infty=0,
+\]
+contradicting $f(w)\neq0$.
+
+Therefore the distance to $M$ is never attained for
+\[
+  u\in E\setminus M.
+\]
+\end{solution}
+
+
+% ============================================================
+% Problem 5
+% Brezis Exercise 1.21
+% ============================================================
+
+\begin{problem}[A duality gap when the qualification fails]
+\label{prob:fenchel-rockafellar-gap}
+Let
+\[
+  E=E^*=\mathbb R^2
+\]
+with the usual pairing and define
+\[
+  C
+  =
+  \{(x_1,x_2):x_1\ge0,\ x_2\ge0\}.
+\]
+Set
+\[
+  \varphi(x)
+  =
+  \begin{cases}
+    -\sqrt{x_1x_2},
+      & x\in C,\\
+    +\infty,
+      & x\notin C.
+  \end{cases}
+\]
+
+\begin{enumerate}
+  \item Prove that $\varphi$ is convex and lower semicontinuous.
+
+  \item Compute $\varphi^*$.
+
+  \item Let
+  \[
+    D=\{(x_1,x_2):x_1=0\},
+    \qquad
+    \psi=I_D.
+  \]
+  Compute
+  \[
+    \inf_{x\in E}
+    \{\varphi(x)+\psi(x)\}
+  \]
+  and
+  \[
+    \sup_{f\in E^*}
+    \{-\varphi^*(-f)-\psi^*(f)\}.
+  \]
+
+  \item Explain why this does not contradict the
+  Fenchel--Rockafellar theorem.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+The geometric mean
+\[
+  (x_1,x_2)\longmapsto\sqrt{x_1x_2}
+\]
+is concave on $C$. Indeed, for $x,y\in C$ and $0<t<1$,
+Cauchy--Schwarz gives
+\[
+  \sqrt{
+    (tx_1+(1-t)y_1)
+    (tx_2+(1-t)y_2)
+  }
+  \ge
+  t\sqrt{x_1x_2}
+  +(1-t)\sqrt{y_1y_2}.
+\]
+Hence
+\[
+  -\sqrt{x_1x_2}
+\]
+is convex on $C$, and extending it by $+\infty$ outside the convex set
+$C$ preserves convexity.
+
+Since $C$ is closed and the finite part of $\varphi$ is continuous on
+$C$, the extended-valued function $\varphi$ is lower semicontinuous.
+
+For $f=(f_1,f_2)$,
+\[
+  \varphi^*(f)
+  =
+  \sup_{x_1,x_2\ge0}
+  \left\{
+    f_1x_1+f_2x_2+\sqrt{x_1x_2}
+  \right\}.
+\]
+Write
+\[
+  x_1=a^2,
+  \qquad
+  x_2=b^2,
+  \qquad
+  a,b\ge0.
+\]
+Then the expression becomes
+\[
+  f_1a^2+f_2b^2+ab.
+\]
+It is homogeneous of degree two in $(a,b)$, so the supremum is either
+$0$ or $+\infty$.
+
+For the expression to be nonpositive for every $a,b\ge0$, necessarily
+\[
+  f_1\le0,
+  \qquad
+  f_2\le0.
+\]
+Set
+\[
+  A=-f_1,
+  \qquad
+  B=-f_2.
+\]
+The required inequality becomes
+\[
+  Aa^2+Bb^2\ge ab
+  \qquad
+  \forall a,b\ge0.
+\]
+By the arithmetic--geometric mean inequality,
+\[
+  Aa^2+Bb^2
+  \ge
+  2\sqrt{AB}\,ab.
+\]
+Thus the condition holds exactly when
+\[
+  2\sqrt{AB}\ge1,
+\]
+that is,
+\[
+  4f_1f_2\ge1.
+\]
+Consequently,
+\[
+  \boxed{
+  \varphi^*(f)
+  =
+  \begin{cases}
+    0,
+      & f_1\le0,\ f_2\le0,\ 4f_1f_2\ge1,\\
+    +\infty,
+      & \text{otherwise}.
+  \end{cases}
+  }
+\]
+
+Since $\psi=I_D$, its conjugate is the support function of the linear
+subspace $D$. Therefore
+\[
+  \psi^*(f)
+  =
+  \begin{cases}
+    0,
+      & f\in D^\perp,\\
+    +\infty,
+      & f\notin D^\perp.
+  \end{cases}
+\]
+Here
+\[
+  D^\perp
+  =
+  \{(f_1,f_2):f_2=0\}.
+\]
+
+For the primal problem, finiteness requires
+\[
+  x\in C\cap D,
+\]
+so $x_1=0$ and $x_2\ge0$. On this set,
+\[
+  \varphi(x)=0.
+\]
+Hence
+\[
+  \boxed{
+  \inf_{x\in E}
+  \{\varphi(x)+\psi(x)\}
+  =0.
+  }
+\]
+
+For the dual problem, $\psi^*(f)<\infty$ requires
+\[
+  f_2=0.
+\]
+But then
+\[
+  -f=(-f_1,0)
+\]
+never belongs to the effective domain of $\varphi^*$, because
+\[
+  4(-f_1)\cdot0=0<1.
+\]
+Thus
+\[
+  \varphi^*(-f)=+\infty
+\]
+for every $f$ with $\psi^*(f)<\infty$. Therefore
+\[
+  \boxed{
+  \sup_{f\in E^*}
+  \{-\varphi^*(-f)-\psi^*(f)\}
+  =
+  -\infty.
+  }
+\]
+
+There is therefore a genuine duality gap:
+\[
+  0\neq-\infty.
+\]
+
+This does not contradict
+Theorem~\ref{thm:fenchel-rockafellar}. Its qualification hypothesis
+requires the existence of
+\[
+  x_0\in D(\varphi)\cap D(\psi)
+\]
+at which $\varphi$ is continuous as an extended-valued function on
+$E$. But
+\[
+  D(\varphi)\cap D(\psi)
+  =
+  \{(0,x_2):x_2\ge0\},
+\]
+and every neighborhood of any such point contains points with
+$x_1<0$, where
+\[
+  \varphi=+\infty.
+\]
+Hence $\varphi$ is continuous at no point of the common domain.
+The qualification condition fails exactly where strong duality breaks.
+\end{solution}
+
+
+% ============================================================
+% Problem 6
+% Brezis Exercise 1.23
+% ============================================================
+
+\begin{problem}[Inf-convolution]
+\label{prob:inf-convolution}
+Let
+\[
+  \varphi,\psi:E\to(-\infty,+\infty]
+\]
+and define their \emph{inf-convolution} by
+\[
+  (\varphi\nabla\psi)(x)
+  =
+  \inf_{y\in E}
+  \{\varphi(x-y)+\psi(y)\}.
+\]
+
+\begin{enumerate}
+  \item Assume
+  \[
+    D(\varphi^*)\cap D(\psi^*)\neq\varnothing.
+  \]
+  Prove that $\varphi\nabla\psi$ never takes the value $-\infty$ and
+  that
+  \[
+    \boxed{
+    (\varphi\nabla\psi)^*
+    =
+    \varphi^*+\psi^*.
+    }
+  \]
+
+  \item Assume
+  \[
+    D(\varphi)\cap D(\psi)\neq\varnothing.
+  \]
+  Prove that
+  \[
+    (\varphi+\psi)^*
+    \le
+    \varphi^*\nabla\psi^*.
+  \]
+
+  \item Suppose $\varphi$ and $\psi$ are convex and that there exists
+  \[
+    x_0\in D(\varphi)\cap D(\psi)
+  \]
+  at which $\varphi$ is continuous. Prove that
+  \[
+    \boxed{
+    (\varphi+\psi)^*
+    =
+    \varphi^*\nabla\psi^*.
+    }
+  \]
+
+  \item If $\varphi,\psi$ are convex, l.s.c., proper, and have
+  intersecting domains, prove
+  \[
+    \boxed{
+    (\varphi^*\nabla\psi^*)^*
+    =
+    \varphi+\psi
+    }
+  \]
+  on the canonical copy of $E$ in $E^{**}$.
+
+  \item Define the strict epigraph
+  \[
+    \operatorname{epist}\varphi
+    =
+    \{(x,\lambda)\in E\times\mathbb R:
+      \varphi(x)<\lambda\}.
+  \]
+  Prove that $\varphi$ is convex if and only if
+  $\operatorname{epist}\varphi$ is convex.
+
+  \item Under the assumption in part $1$, prove
+  \[
+    \operatorname{epist}(\varphi\nabla\psi)
+    =
+    \operatorname{epist}\varphi
+    +
+    \operatorname{epist}\psi.
+  \]
+
+  \item Deduce that if $\varphi$ and $\psi$ are convex and
+  \[
+    D(\varphi^*)\cap D(\psi^*)\neq\varnothing,
+  \]
+  then $\varphi\nabla\psi$ is convex.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Choose
+\[
+  f_0\in D(\varphi^*)\cap D(\psi^*).
+\]
+Fenchel--Young gives
+\[
+  \varphi(x-y)
+  \ge
+  \langle f_0,x-y\rangle-\varphi^*(f_0)
+\]
+and
+\[
+  \psi(y)
+  \ge
+  \langle f_0,y\rangle-\psi^*(f_0).
+\]
+Adding,
+\[
+  \varphi(x-y)+\psi(y)
+  \ge
+  \langle f_0,x\rangle
+  -
+  \varphi^*(f_0)-\psi^*(f_0).
+\]
+The right-hand side is finite and independent of $y$. Therefore
+\[
+  (\varphi\nabla\psi)(x)>-\infty.
+\]
+
+Now
+\begin{align*}
+  (\varphi\nabla\psi)^*(f)
+  &=
+  \sup_{x\in E}
+  \left\{
+    \langle f,x\rangle
+    -
+    \inf_{y\in E}
+    [\varphi(x-y)+\psi(y)]
+  \right\}
+  \\
+  &=
+  \sup_{x,y\in E}
+  \{
+    \langle f,x\rangle
+    -
+    \varphi(x-y)-\psi(y)
+  \}.
+\end{align*}
+Set
+\[
+  z=x-y.
+\]
+Then $x=z+y$, and therefore
+\begin{align*}
+  (\varphi\nabla\psi)^*(f)
+  &=
+  \sup_{z,y\in E}
+  \{
+    \langle f,z\rangle-\varphi(z)
+    +
+    \langle f,y\rangle-\psi(y)
+  \}
+  \\
+  &=
+  \varphi^*(f)+\psi^*(f).
+\end{align*}
+
+For the second assertion, let $f,g\in E^*$. For every $x\in E$,
+Fenchel--Young gives
+\[
+  \langle f-g,x\rangle-\varphi(x)
+  \le
+  \varphi^*(f-g),
+\]
+and
+\[
+  \langle g,x\rangle-\psi(x)
+  \le
+  \psi^*(g).
+\]
+Hence
+\[
+  \langle f,x\rangle-\varphi(x)-\psi(x)
+  \le
+  \varphi^*(f-g)+\psi^*(g).
+\]
+Taking the supremum over $x$ yields
+\[
+  (\varphi+\psi)^*(f)
+  \le
+  \varphi^*(f-g)+\psi^*(g).
+\]
+Since $g$ is arbitrary,
+\[
+  (\varphi+\psi)^*(f)
+  \le
+  \inf_{g\in E^*}
+  \{\varphi^*(f-g)+\psi^*(g)\},
+\]
+which is precisely
+\[
+  (\varphi+\psi)^*
+  \le
+  \varphi^*\nabla\psi^*.
+\]
+
+Assume now the qualification hypothesis in part $3$. Fix $f\in E^*$ and
+define
+\[
+  \Phi(x)
+  =
+  \varphi(x)-\langle f,x\rangle.
+\]
+The function $\Phi$ is convex and continuous at $x_0$. Applying
+Fenchel--Rockafellar to $\Phi$ and $\psi$ gives
+\[
+  \inf_x
+  \{
+    \varphi(x)+\psi(x)-\langle f,x\rangle
+  \}
+  =
+  \max_{g\in E^*}
+  \{
+    -\Phi^*(-g)-\psi^*(g)
+  \}.
+\]
+The left-hand side equals
+\[
+  -(\varphi+\psi)^*(f),
+\]
+while
+\[
+  \Phi^*(-g)
+  =
+  \varphi^*(f-g).
+\]
+Thus
+\[
+  -(\varphi+\psi)^*(f)
+  =
+  \max_g
+  \{
+    -\varphi^*(f-g)-\psi^*(g)
+  \}.
+\]
+Multiplying by $-1$,
+\[
+  (\varphi+\psi)^*(f)
+  =
+  \min_g
+  \{
+    \varphi^*(f-g)+\psi^*(g)
+  \}.
+\]
+Hence
+\[
+  (\varphi+\psi)^*
+  =
+  \varphi^*\nabla\psi^*.
+\]
+
+For part $4$, apply part $1$ to the functions
+$\varphi^*$ and $\psi^*$. Since
+\[
+  D(\varphi)\cap D(\psi)\neq\varnothing
+\]
+and Fenchel--Moreau gives
+\[
+  \varphi^{**}=\varphi,
+  \qquad
+  \psi^{**}=\psi,
+\]
+we obtain
+\[
+  (\varphi^*\nabla\psi^*)^*
+  =
+  \varphi^{**}+\psi^{**}
+  =
+  \varphi+\psi.
+\]
+
+We next consider strict epigraphs. Suppose $\varphi$ is convex and
+\[
+  (x,\lambda),(y,\mu)
+  \in
+  \operatorname{epist}\varphi.
+\]
+Then
+\[
+  \varphi(x)<\lambda,
+  \qquad
+  \varphi(y)<\mu.
+\]
+For $0<t<1$,
+\[
+  \varphi(tx+(1-t)y)
+  \le
+  t\varphi(x)+(1-t)\varphi(y)
+  <
+  t\lambda+(1-t)\mu.
+\]
+Hence $\operatorname{epist}\varphi$ is convex.
+
+Conversely, suppose $\operatorname{epist}\varphi$ is convex. For
+$\varepsilon>0$,
+\[
+  (x,\varphi(x)+\varepsilon),
+  \quad
+  (y,\varphi(y)+\varepsilon)
+  \in
+  \operatorname{epist}\varphi
+\]
+whenever the values are finite. Convexity gives
+\[
+  \varphi(tx+(1-t)y)
+  <
+  t\varphi(x)+(1-t)\varphi(y)+\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$ yields convexity of $\varphi$.
+Cases involving $+\infty$ are immediate.
+
+We now prove the epigraph identity. Suppose first that
+\[
+  (x,\lambda)
+  =
+  (x_1,\lambda_1)+(x_2,\lambda_2),
+\]
+where
+\[
+  \varphi(x_1)<\lambda_1,
+  \qquad
+  \psi(x_2)<\lambda_2.
+\]
+Then
+\[
+  (\varphi\nabla\psi)(x)
+  \le
+  \varphi(x_1)+\psi(x_2)
+  <
+  \lambda_1+\lambda_2
+  =
+  \lambda.
+\]
+Thus
+\[
+  (x,\lambda)
+  \in
+  \operatorname{epist}(\varphi\nabla\psi).
+\]
+
+Conversely, suppose
+\[
+  (\varphi\nabla\psi)(x)<\lambda.
+\]
+Since part $1$ guarantees that the infimum is not $-\infty$, there exists
+$y\in E$ such that
+\[
+  \varphi(x-y)+\psi(y)<\lambda.
+\]
+Set
+\[
+  \delta
+  =
+  \lambda-\varphi(x-y)-\psi(y)>0,
+\]
+and define
+\[
+  \lambda_1
+  =
+  \varphi(x-y)+\frac{\delta}{2},
+  \qquad
+  \lambda_2
+  =
+  \psi(y)+\frac{\delta}{2}.
+\]
+Then
+\[
+  (x-y,\lambda_1)\in\operatorname{epist}\varphi,
+\]
+\[
+  (y,\lambda_2)\in\operatorname{epist}\psi,
+\]
+and their sum is $(x,\lambda)$. Hence
+\[
+  \operatorname{epist}(\varphi\nabla\psi)
+  =
+  \operatorname{epist}\varphi
+  +
+  \operatorname{epist}\psi.
+\]
+
+Finally, if $\varphi$ and $\psi$ are convex, their strict epigraphs are
+convex. The Minkowski sum of two convex sets is convex. Therefore
+\[
+  \operatorname{epist}(\varphi\nabla\psi)
+\]
+is convex, and part $5$ implies that
+\[
+  \varphi\nabla\psi
+\]
+is convex.
+\end{solution}
+
+
+% ============================================================
+% Problem 7
+% Brezis Exercise 1.24
+% ============================================================
+
+\begin{problem}[Regularization by inf-convolution]
+\label{prob:regularization-inf-convolution}
+Let
+\[
+  \varphi:E\to(-\infty,+\infty]
+\]
+be proper, convex, and lower semicontinuous. Define
+\[
+  \varphi_n(x)
+  =
+  \inf_{y\in E}
+  \{
+    n\|x-y\|+\varphi(y)
+  \}.
+\]
+
+Prove that, after discarding finitely many indices if necessary:
+
+\begin{enumerate}
+  \item $\varphi_n$ is finite everywhere;
+
+  \item $\varphi_n$ is convex and
+  \[
+    |\varphi_n(x_1)-\varphi_n(x_2)|
+    \le
+    n\|x_1-x_2\|;
+  \]
+
+  \item
+  \[
+    \boxed{
+    \varphi_n^*
+    =
+    \varphi^*
+    +
+    I_{nB_{E^*}},
+    }
+  \]
+  where
+  \[
+    nB_{E^*}
+    =
+    \{f\in E^*:\|f\|\le n\};
+  \]
+
+  \item
+  \[
+    \varphi_n\le\varphi,
+    \qquad
+    \varphi_n(x)\le\varphi_{n+1}(x);
+  \]
+
+  \item for every $x\in D(\varphi)$,
+  \[
+    \varphi_n(x)\uparrow\varphi(x);
+  \]
+
+  \item for every $x\notin D(\varphi)$,
+  \[
+    \varphi_n(x)\uparrow+\infty.
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+By Proposition~\ref{prop:convex-affine-minorant}, there exists
+$f_0\in E^*$ such that
+\[
+  \varphi^*(f_0)<\infty.
+\]
+Fenchel--Young gives the affine lower bound
+\[
+  \varphi(y)
+  \ge
+  \langle f_0,y\rangle-\varphi^*(f_0).
+\]
+Choose an integer $N$ satisfying
+\[
+  N>\|f_0\|.
+\]
+For $n\ge N$,
+\begin{align*}
+  n\|x-y\|+\varphi(y)
+  &\ge
+  n\|x-y\|
+  +
+  \langle f_0,y\rangle
+  -
+  \varphi^*(f_0)
+  \\
+  &=
+  \langle f_0,x\rangle
+  -
+  \varphi^*(f_0)
+  +
+  n\|x-y\|
+  -
+  \langle f_0,x-y\rangle
+  \\
+  &\ge
+  \langle f_0,x\rangle
+  -
+  \varphi^*(f_0)
+  +
+  (n-\|f_0\|)\|x-y\|.
+\end{align*}
+Hence $\varphi_n(x)>-\infty$.
+
+Since $\varphi$ is proper, choose $y_0\in D(\varphi)$. Then
+\[
+  \varphi_n(x)
+  \le
+  n\|x-y_0\|+\varphi(y_0)
+  <+\infty.
+\]
+Thus $\varphi_n$ is finite everywhere.
+
+Let
+\[
+  h_n(x)=n\|x\|.
+\]
+Then
+\[
+  \varphi_n=h_n\nabla\varphi.
+\]
+Both $h_n$ and $\varphi$ are convex, and
+\[
+  D(h_n^*)\cap D(\varphi^*)\neq\varnothing
+\]
+for $n\ge N$, since $f_0$ belongs to both domains. By
+Problem~\ref{prob:inf-convolution},
+$\varphi_n$ is convex.
+
+For the Lipschitz estimate,
+\[
+  \|x_1-y\|
+  \le
+  \|x_1-x_2\|+\|x_2-y\|,
+\]
+so
+\[
+  n\|x_1-y\|+\varphi(y)
+  \le
+  n\|x_1-x_2\|
+  +
+  n\|x_2-y\|+\varphi(y).
+\]
+Taking the infimum over $y$ gives
+\[
+  \varphi_n(x_1)
+  \le
+  \varphi_n(x_2)+n\|x_1-x_2\|.
+\]
+Interchanging $x_1$ and $x_2$ yields
+\[
+  |\varphi_n(x_1)-\varphi_n(x_2)|
+  \le
+  n\|x_1-x_2\|.
+\]
+In particular, $\varphi_n$ is continuous.
+
+The conjugate of $h_n$ is
+\[
+  h_n^*(f)
+  =
+  \begin{cases}
+    0,
+      & \|f\|\le n,\\
+    +\infty,
+      & \|f\|>n.
+  \end{cases}
+\]
+Hence
+\[
+  h_n^*=I_{nB_{E^*}}.
+\]
+Using the conjugacy formula for inf-convolution,
+\[
+  \varphi_n^*
+  =
+  h_n^*+\varphi^*
+  =
+  \varphi^*+I_{nB_{E^*}}.
+\]
+
+Choosing $y=x$ in the definition gives
+\[
+  \varphi_n(x)
+  \le
+  \varphi(x).
+\]
+Moreover,
+\[
+  n\|x-y\|+\varphi(y)
+  \le
+  (n+1)\|x-y\|+\varphi(y),
+\]
+and therefore
+\[
+  \varphi_n(x)\le\varphi_{n+1}(x).
+\]
+
+Now fix $x\in D(\varphi)$. Choose $y_n\in E$ satisfying
+\[
+  \varphi_n(x)
+  \le
+  n\|x-y_n\|+\varphi(y_n)
+  \le
+  \varphi_n(x)+\frac1n.
+\]
+Since $\varphi_n(x)\le\varphi(x)$,
+\[
+  n\|x-y_n\|+\varphi(y_n)
+  \le
+  \varphi(x)+\frac1n.
+\]
+Using the affine lower bound for $\varphi(y_n)$ gives
+\[
+  (n-\|f_0\|)\|x-y_n\|
+  \le
+  \varphi(x)
+  -
+  \langle f_0,x\rangle
+  +
+  \varphi^*(f_0)
+  +
+  \frac1n.
+\]
+Thus
+\[
+  y_n\to x.
+\]
+
+Also,
+\[
+  \varphi(y_n)
+  \le
+  n\|x-y_n\|+\varphi(y_n)
+  \le
+  \varphi(x)+\frac1n,
+\]
+so
+\[
+  \limsup_{n\to\infty}\varphi(y_n)
+  \le
+  \varphi(x).
+\]
+Lower semicontinuity and $y_n\to x$ imply
+\[
+  \varphi(x)
+  \le
+  \liminf_{n\to\infty}\varphi(y_n).
+\]
+Therefore
+\[
+  \varphi(y_n)\to\varphi(x).
+\]
+
+From
+\[
+  n\|x-y_n\|+\varphi(y_n)
+  \le
+  \varphi_n(x)+\frac1n
+\]
+we obtain
+\[
+  \varphi_n(x)
+  \ge
+  \varphi(y_n)-\frac1n.
+\]
+Consequently,
+\[
+  \liminf_{n\to\infty}\varphi_n(x)
+  \ge
+  \varphi(x).
+\]
+Together with $\varphi_n(x)\le\varphi(x)$,
+\[
+  \varphi_n(x)\to\varphi(x).
+\]
+
+Finally let $x\notin D(\varphi)$. Since $(\varphi_n(x))$ is
+nondecreasing, suppose for contradiction that
+\[
+  \varphi_n(x)\le L
+\]
+for all sufficiently large $n$. Choose $y_n$ as above. Then
+\[
+  n\|x-y_n\|+\varphi(y_n)
+  \le
+  L+1.
+\]
+The affine lower bound gives
+\[
+  (n-\|f_0\|)\|x-y_n\|
+  \le
+  L+1
+  -
+  \langle f_0,x\rangle
+  +
+  \varphi^*(f_0),
+\]
+and hence
+\[
+  y_n\to x.
+\]
+Moreover,
+\[
+  \varphi(y_n)\le L+1.
+\]
+Lower semicontinuity therefore yields
+\[
+  \varphi(x)
+  \le
+  \liminf_{n\to\infty}\varphi(y_n)
+  \le
+  L+1<\infty,
+\]
+contradicting $x\notin D(\varphi)$.
+
+Thus
+\[
+  \varphi_n(x)\uparrow+\infty
+  \qquad
+  \text{for }x\notin D(\varphi).
+\]
+\end{solution}
+
+
+% ============================================================
+% Problem 8
+% Brezis Exercise 1.27
+% ============================================================
+
+\begin{problem}[Why Hahn--Banach does not extend arbitrary operators]
+\label{prob:operator-extension-failure}
+Let $E$ be a Banach space and let $G\subset E$ be a closed subspace
+which admits no topological complement. Set
+\[
+  F=G
+\]
+and consider the identity operator
+\[
+  T:G\to G,
+  \qquad
+  T(x)=x.
+\]
+Prove that there is no bounded linear operator
+\[
+  \widetilde T:E\to G
+\]
+such that
+\[
+  \widetilde T|_G=T.
+\]
+\end{problem}
+
+\begin{solution}
+Suppose, to the contrary, that such an extension exists.
+
+Since
+\[
+  \widetilde T(E)\subset G
+\]
+and $\widetilde T$ is the identity on $G$, for every $x\in E$,
+\[
+  \widetilde T(\widetilde T x)
+  =
+  \widetilde T x.
+\]
+Thus
+\[
+  \widetilde T^2=\widetilde T.
+\]
+Hence $\widetilde T$ is a bounded projection of $E$ onto $G$.
+
+Let
+\[
+  H=\ker\widetilde T.
+\]
+Since $\widetilde T$ is continuous, $H$ is closed. For every $x\in E$,
+\[
+  x
+  =
+  \widetilde T x
+  +
+  (x-\widetilde T x),
+\]
+where
+\[
+  \widetilde T x\in G
+\]
+and
+\[
+  \widetilde T(x-\widetilde T x)
+  =
+  \widetilde T x-\widetilde T^2x
+  =
+  0,
+\]
+so
+\[
+  x-\widetilde T x\in H.
+\]
+Therefore
+\[
+  E=G+H.
+\]
+If $z\in G\cap H$, then
+\[
+  \widetilde T z=z
+\]
+because $z\in G$, while
+\[
+  \widetilde Tz=0
+\]
+because $z\in H$. Hence $z=0$, and
+\[
+  E=G\oplus H.
+\]
+
+Thus $G$ possesses the closed topological complement
+\[
+  H=\ker\widetilde T,
+\]
+contradicting the hypothesis.
+
+Therefore the identity on $G$ cannot be extended to a bounded linear
+map from $E$ into $G$.
+
+This shows precisely why the scalar Hahn--Banach theorem cannot be
+replaced by a general Banach-valued extension theorem: an operator-valued
+extension would, in this example, automatically manufacture a bounded
+projection onto a subspace which is known not to be complemented.
+\end{solution}

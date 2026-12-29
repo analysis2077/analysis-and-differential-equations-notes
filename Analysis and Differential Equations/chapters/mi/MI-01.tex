@@ -1,0 +1,3787 @@
+\BAChapterSetup{
+  theme = abydos,
+  image = {assets/cg/abydos/chapter/M-ch1.jpg},
+  student = {Hoshino},
+  quote = {A measure gives size only after the measurable sets have been chosen.},
+  mission = {Develop the foundations of measure theory from $\sigma$-algebras and abstract measures to outer measures, extension theorems, and Lebesgue measure on the real line.},
+  label = {CHAPTER}
+}
+
+\chapter{Measures}
+\label{ch:measures}
+
+
+\begin{tcolorbox7}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+All things are determined \mbox{by measure, number, and weight.}
+\end{tcolorbox7}
+
+
+\BAChapterBriefing{
+  name = {Hoshino},
+  school = {Abydos},
+  role = {Measure Theory Guide},
+  focus = {$\sigma$-algebras, measures, outer measures, extension, completion, and Borel measures},
+  advice = {Always track both the set function and the collection of sets on which it is defined.},
+  duty = {Distinguish generators, measurable sets, premeasures, outer measures, and completed measures throughout every construction.},
+  image = {assets/character/Hoshino.png}
+}{
+  dossier = {ABYDOS DOSSIER},
+  title = {MEASURE CONSTRUCTION ROUTE},
+  objective = {Build abstract measures from measurable structures and elementary set functions, culminating in the construction and regularity of Lebesgue measure on $\mathbb{R}$.},
+  prerequisites = {Elementary set theory, countability, basic topology of $\mathbb{R}$, and familiarity with limits and series of nonnegative numbers.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Introduce $\sigma$-algebras, generated structures, Borel sets, and product $\sigma$-algebras.}
+    \BACheckpoint{02}{Define measures and establish monotonicity, subadditivity, continuity, null sets, and completion.}
+    \BACheckpoint{03}{Construct outer measures and characterize measurable sets through the Carath\'eodory criterion.}
+    \BACheckpoint{04}{Extend premeasures to measures and identify the role of $\sigma$-finiteness in uniqueness.}
+    \BACheckpoint{05}{Construct Borel and Lebesgue--Stieltjes measures on $\mathbb{R}$ and derive the fundamental properties of Lebesgue measure.}
+  },
+  output = {A rigorous measure-construction framework supporting Lebesgue integration, product measures, differentiation of measures, $L^p$ spaces, and Radon measures.}
+}
+
+% ============================================================
+% Chapter 1: Measures
+% Sections 1.1--1.2
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 1, §§1.1--1.2.
+%
+% Treatment:
+%   §1.1  Full but concise.
+%   §1.2  Expanded around generated and product sigma-algebras.
+%
+% Exercise policy:
+%   Folland Exercise 2 is absorbed into the proof of the
+%   generator proposition.
+% ============================================================
+
+
+\section{Introduction}
+\label{sec:measures-introduction}
+
+One of the classical problems of geometry is to assign a consistent notion
+of length, area, or volume to subsets of Euclidean space.  Ideally, for
+\(E\subset \mathbb{R}^n\), one would like a set function
+\[
+    \mu:\mathcal P(\mathbb{R}^n)\longrightarrow [0,\infty]
+\]
+with the following properties:
+\begin{enumerate}
+    \item if \(E_1,E_2,\ldots\) are pairwise disjoint, then
+    \[
+        \mu\left(\bigcup_{j=1}^{\infty}E_j\right)
+        =
+        \sum_{j=1}^{\infty}\mu(E_j);
+    \]
+    \item if \(E\) and \(F\) are congruent, then
+    \[
+        \mu(E)=\mu(F);
+    \]
+    \item for the unit cube
+    \[
+        Q=\left\{
+        x\in\mathbb{R}^n:
+        0\le x_j<1,\quad j=1,\ldots,n
+        \right\},
+    \]
+    one has
+    \[
+        \mu(Q)=1.
+    \]
+\end{enumerate}
+
+These requirements cannot hold simultaneously on all subsets of
+\(\mathbb{R}^n\).  It is enough to see the obstruction in dimension one.
+
+Define an equivalence relation on \([0,1)\) by
+\[
+    x\sim y
+    \quad\Longleftrightarrow\quad
+    x-y\in\mathbb{Q}.
+\]
+Using the axiom of choice, select a set \(N\subset[0,1)\) containing
+exactly one representative from each equivalence class.  Let
+\[
+    R=\mathbb{Q}\cap[0,1).
+\]
+For \(r\in R\), define
+\[
+    N_r
+    =
+    \{x+r:x\in N\cap[0,1-r)\}
+    \cup
+    \{x+r-1:x\in N\cap[1-r,1)\}.
+\]
+Thus \(N_r\) is obtained by translating \(N\) by \(r\) modulo \(1\).
+
+The sets \(N_r\), \(r\in R\), are pairwise disjoint and
+\[
+    [0,1)=\bigsqcup_{r\in R}N_r.
+\]
+Indeed, every \(x\in[0,1)\) is equivalent modulo \(\mathbb Q\) to a
+unique point of \(N\), and hence belongs to exactly one \(N_r\).
+
+If \(\mu\) satisfied the three properties above, finite additivity and
+translation invariance would give
+\[
+\begin{aligned}
+    \mu(N)
+    &=
+    \mu\bigl(N\cap[0,1-r)\bigr)
+    +
+    \mu\bigl(N\cap[1-r,1)\bigr)
+    \\
+    &=
+    \mu(N_r)
+\end{aligned}
+\]
+for every \(r\in R\).  Since \(R\) is countable,
+\[
+    1
+    =
+    \mu([0,1))
+    =
+    \sum_{r\in R}\mu(N_r)
+    =
+    \sum_{r\in R}\mu(N),
+\]
+but the last sum is either \(0\) or \(+\infty\), a contradiction.
+
+Weakening countable additivity to finite additivity does not resolve
+the problem in higher dimensions.  The Banach--Tarski theorem asserts
+that if \(n\ge3\) and \(U,V\subset\mathbb{R}^n\) are bounded nonempty
+open sets, then there exist \(k\in\mathbb N\) and sets
+\[
+    E_1,\ldots,E_k,
+    \qquad
+    F_1,\ldots,F_k
+\]
+such that
+\[
+    U=\bigsqcup_{j=1}^k E_j,
+    \qquad
+    V=\bigsqcup_{j=1}^k F_j,
+\]
+and \(E_j\) is congruent to \(F_j\) for every \(j\).  Hence even finite
+additivity and invariance under rigid motions are incompatible with a
+positive finite notion of volume defined on all subsets.
+
+\begin{tcolorbox7}[
+  height=32mm,
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The remedy is not to abandon countable additivity, but to restrict the
+collection of sets \mbox{on which a measure is defined.}
+\end{tcolorbox7}
+
+We therefore begin measure theory on an abstract set \(X\), first
+specifying a distinguished family of subsets on which the desired set
+functions will be defined.
+
+
+% ============================================================
+
+
+\Needspace{14\baselineskip}
+\section{\texorpdfstring{$\sigma$-Algebras}{Sigma-Algebras}}
+\label{sec:sigma-algebras}
+
+Let \(X\) be a nonempty set.
+
+\begin{definition}[Algebras and \(\sigma\)-algebras]
+An \emph{algebra of sets} on \(X\) is a nonempty collection
+\(\mathcal A\subset\mathcal P(X)\) such that
+\begin{enumerate}
+    \item if \(E,F\in\mathcal A\), then \(E\cup F\in\mathcal A\);
+    \item if \(E\in\mathcal A\), then \(E^c\in\mathcal A\).
+\end{enumerate}
+A \emph{\(\sigma\)-algebra} on \(X\) is an algebra
+\(\mathcal M\) that is closed under countable unions:
+\[
+    E_j\in\mathcal M
+    \quad (j\in\mathbb N)
+    \quad\Longrightarrow\quad
+    \bigcup_{j=1}^{\infty}E_j\in\mathcal M.
+\]
+\end{definition}
+
+By De Morgan's laws, algebras are closed under finite intersections,
+and \(\sigma\)-algebras are closed under countable intersections.
+Moreover,
+\[
+    \varnothing\in\mathcal A,
+    \qquad
+    X\in\mathcal A
+\]
+for every algebra \(\mathcal A\).
+
+It is often enough to check closure under countable \emph{disjoint}
+unions.  Indeed, given \(E_1,E_2,\ldots\), define
+\[
+    F_1=E_1,
+    \qquad
+    F_k
+    =
+    E_k\setminus\bigcup_{j=1}^{k-1}E_j,
+    \qquad k\ge2.
+\]
+Then the \(F_k\)'s are pairwise disjoint and
+\[
+    \bigcup_{k=1}^{\infty}F_k
+    =
+    \bigcup_{k=1}^{\infty}E_k.
+\]
+This disjointification procedure will be used repeatedly.
+
+The extreme examples are
+\[
+    \mathcal P(X)
+    \qquad\text{and}\qquad
+    \{\varnothing,X\}.
+\]
+If \(X\) is uncountable, another useful example is
+\[
+    \mathcal M
+    =
+    \left\{
+        E\subset X:
+        E\text{ is countable or }E^c\text{ is countable}
+    \right\},
+\]
+the \emph{countable--co-countable \(\sigma\)-algebra}.  Indeed, if
+\(\{E_j\}\subset\mathcal M\), then either every \(E_j\) is countable,
+in which case \(\bigcup_jE_j\) is countable, or some \(E_j\) is
+co-countable, in which case \(\bigcup_jE_j\) is co-countable.
+
+\begin{definition}[Generated \(\sigma\)-algebra]
+Let \(\mathcal E\subset\mathcal P(X)\).  The intersection of all
+\(\sigma\)-algebras on \(X\) containing \(\mathcal E\) is denoted by
+\[
+    \mathcal M(\mathcal E)
+\]
+and is called the \emph{\(\sigma\)-algebra generated by \(\mathcal E\)}.
+It is the smallest \(\sigma\)-algebra containing \(\mathcal E\).
+\end{definition}
+
+\begin{lemma}
+\label{lem:generated-sigma-monotonicity}
+If
+\[
+    \mathcal E\subset\mathcal M(\mathcal F),
+\]
+then
+\[
+    \mathcal M(\mathcal E)\subset\mathcal M(\mathcal F).
+\]
+\end{lemma}
+
+\begin{proof}
+The collection \(\mathcal M(\mathcal F)\) is a \(\sigma\)-algebra
+containing \(\mathcal E\).  By minimality of
+\(\mathcal M(\mathcal E)\),
+\[
+    \mathcal M(\mathcal E)\subset\mathcal M(\mathcal F).
+\]
+\end{proof}
+
+\begin{definition}[Borel \(\sigma\)-algebra]
+If \(X\) is a topological space, the \(\sigma\)-algebra generated by
+the open subsets of \(X\) is called the \emph{Borel
+\(\sigma\)-algebra} and is denoted by
+\[
+    \mathcal B_X.
+\]
+Its elements are called \emph{Borel sets}.
+\end{definition}
+
+Thus \(\mathcal B_X\) contains all open and closed sets, as well as all
+sets obtained from them by countably many unions and intersections.
+Standard terminology includes
+\[
+    G_\delta
+        =\text{countable intersection of open sets},
+\]
+\[
+    F_\sigma
+        =\text{countable union of closed sets},
+\]
+and similarly \(G_{\delta\sigma}\), \(F_{\sigma\delta}\), and higher
+finite alternations of countable unions and intersections.
+
+For \(X=\mathbb R\), the Borel \(\sigma\)-algebra admits several useful
+systems of generators.
+
+\begin{proposition}
+\label{prop:borel-real-generators}
+The Borel \(\sigma\)-algebra \(\mathcal B_{\mathbb R}\) is generated
+by each of the following families:
+\begin{enumerate}
+    \item the open intervals
+    \[
+        \mathcal E_1
+        =
+        \{(a,b):a<b\};
+    \]
+
+    \item the closed intervals
+    \[
+        \mathcal E_2
+        =
+        \{[a,b]:a<b\};
+    \]
+
+    \item either family of half-open intervals
+    \[
+        \mathcal E_3
+        =
+        \{(a,b]:a<b\},
+        \qquad
+        \mathcal E_4
+        =
+        \{[a,b):a<b\};
+    \]
+
+    \item either family of open rays
+    \[
+        \mathcal E_5
+        =
+        \{(a,\infty):a\in\mathbb R\},
+        \qquad
+        \mathcal E_6
+        =
+        \{(-\infty,a):a\in\mathbb R\};
+    \]
+
+    \item either family of closed rays
+    \[
+        \mathcal E_7
+        =
+        \{[a,\infty):a\in\mathbb R\},
+        \qquad
+        \mathcal E_8
+        =
+        \{(-\infty,a]:a\in\mathbb R\}.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every member of every \(\mathcal E_j\) is Borel, hence
+\[
+    \mathcal M(\mathcal E_j)
+    \subset
+    \mathcal B_{\mathbb R}.
+\]
+Since every open set in \(\mathbb R\) is a countable union of open
+intervals,
+\[
+    \mathcal B_{\mathbb R}
+    =
+    \mathcal M(\mathcal E_1).
+\]
+It therefore suffices, by
+Lemma~\ref{lem:generated-sigma-monotonicity}, to recover every open
+interval from each of the other generating families.
+
+For \(a<b\), choosing \(N\) sufficiently large,
+\[
+    (a,b)
+    =
+    \bigcup_{n=N}^{\infty}
+    \left[a+\frac1n,b-\frac1n\right],
+\]
+so
+\[
+    \mathcal E_1\subset\mathcal M(\mathcal E_2).
+\]
+Similarly,
+\[
+    (a,b)
+    =
+    \bigcup_{n=N}^{\infty}
+    \left(a,b-\frac1n\right]
+\]
+and
+\[
+    (a,b)
+    =
+    \bigcup_{n=N}^{\infty}
+    \left[a+\frac1n,b\right),
+\]
+which treat \(\mathcal E_3\) and \(\mathcal E_4\).
+
+For right open rays,
+\[
+    [b,\infty)
+    =
+    \bigcap_{n=1}^{\infty}
+    \left(b-\frac1n,\infty\right),
+\]
+and hence
+\[
+    (a,b)
+    =
+    (a,\infty)\setminus[b,\infty).
+\]
+Thus
+\[
+    \mathcal E_1\subset\mathcal M(\mathcal E_5).
+\]
+The left-ray case follows analogously from
+\[
+    (-\infty,a]
+    =
+    \bigcap_{n=1}^{\infty}
+    \left(-\infty,a+\frac1n\right).
+\]
+
+Finally,
+\[
+    (a,\infty)
+    =
+    \bigcup_{n=1}^{\infty}
+    \left[a+\frac1n,\infty\right),
+\]
+and
+\[
+    (-\infty,a)
+    =
+    \bigcup_{n=1}^{\infty}
+    \left(-\infty,a-\frac1n\right],
+\]
+so the closed-ray families generate the corresponding open rays.
+Therefore
+\[
+    \mathcal M(\mathcal E_j)=\mathcal B_{\mathbb R},
+    \qquad
+    j=1,\ldots,8.
+\]
+\end{proof}
+
+We next introduce the measurable structure on Cartesian products.
+
+Let \(\{X_\alpha\}_{\alpha\in A}\) be a family of nonempty sets and
+\[
+    X=\prod_{\alpha\in A}X_\alpha.
+\]
+For each \(\alpha\in A\), let
+\[
+    \pi_\alpha:X\longrightarrow X_\alpha
+\]
+be the coordinate projection.  If \(\mathcal M_\alpha\) is a
+\(\sigma\)-algebra on \(X_\alpha\), define the
+\emph{product \(\sigma\)-algebra}
+\[
+    \bigotimes_{\alpha\in A}\mathcal M_\alpha
+\]
+to be the \(\sigma\)-algebra generated by the cylinder sets
+\[
+    \pi_\alpha^{-1}(E_\alpha),
+    \qquad
+    E_\alpha\in\mathcal M_\alpha.
+\]
+For finitely many factors we also write
+\[
+    \mathcal M_1\otimes\cdots\otimes\mathcal M_n.
+\]
+
+\begin{tcolorbox7}[
+  height=32mm,
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The product $\sigma$-algebra is generated by coordinate information;
+it is not obtained by declaring arbitrary subsets of the product
+measurable.
+\end{tcolorbox7}
+
+For countable products, measurable rectangles give an equivalent
+description.
+
+\begin{proposition}
+\label{prop:countable-product-sigma-rectangles}
+If \(A\) is countable, then
+\[
+    \bigotimes_{\alpha\in A}\mathcal M_\alpha
+\]
+is generated by the measurable rectangles
+\[
+    \prod_{\alpha\in A}E_\alpha,
+    \qquad
+    E_\alpha\in\mathcal M_\alpha.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(E_\alpha\in\mathcal M_\alpha\),
+\[
+    \pi_\alpha^{-1}(E_\alpha)
+    =
+    \prod_{\beta\in A}F_\beta,
+\]
+where
+\[
+    F_\alpha=E_\alpha,
+    \qquad
+    F_\beta=X_\beta\quad(\beta\ne\alpha).
+\]
+Thus every cylinder is a measurable rectangle.
+
+Conversely, because \(A\) is countable,
+\[
+    \prod_{\alpha\in A}E_\alpha
+    =
+    \bigcap_{\alpha\in A}\pi_\alpha^{-1}(E_\alpha),
+\]
+which belongs to the product \(\sigma\)-algebra.  Hence the two
+families generate the same \(\sigma\)-algebra.
+\end{proof}
+
+The preceding result can be sharpened when each factor
+\(\sigma\)-algebra is itself generated by a smaller family.
+
+\begin{proposition}
+\label{prop:product-sigma-from-generators}
+Suppose
+\[
+    \mathcal M_\alpha=\mathcal M(\mathcal E_\alpha),
+    \qquad
+    \alpha\in A.
+\]
+Then
+\[
+    \bigotimes_{\alpha\in A}\mathcal M_\alpha
+\]
+is generated by
+\[
+    \mathcal F_1
+    =
+    \left\{
+        \pi_\alpha^{-1}(E):
+        E\in\mathcal E_\alpha,\ \alpha\in A
+    \right\}.
+\]
+If \(A\) is countable and
+\[
+    X_\alpha\in\mathcal E_\alpha
+    \qquad
+    \text{for every }\alpha,
+\]
+then the same product \(\sigma\)-algebra is generated by
+\[
+    \mathcal F_2
+    =
+    \left\{
+        \prod_{\alpha\in A}E_\alpha:
+        E_\alpha\in\mathcal E_\alpha
+    \right\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Clearly
+\[
+    \mathcal M(\mathcal F_1)
+    \subset
+    \bigotimes_{\alpha\in A}\mathcal M_\alpha.
+\]
+Fix \(\alpha\).  The collection
+\[
+    \left\{
+        E\subset X_\alpha:
+        \pi_\alpha^{-1}(E)\in\mathcal M(\mathcal F_1)
+    \right\}
+\]
+is a \(\sigma\)-algebra on \(X_\alpha\) containing
+\(\mathcal E_\alpha\).  It therefore contains
+\(\mathcal M_\alpha\).  Hence every cylinder
+\(\pi_\alpha^{-1}(E)\), \(E\in\mathcal M_\alpha\), belongs to
+\(\mathcal M(\mathcal F_1)\), proving
+\[
+    \bigotimes_{\alpha\in A}\mathcal M_\alpha
+    =
+    \mathcal M(\mathcal F_1).
+\]
+
+If \(A\) is countable and \(X_\alpha\in\mathcal E_\alpha\), each
+generator in \(\mathcal F_1\) is a rectangle from \(\mathcal F_2\),
+while every rectangle in \(\mathcal F_2\) is a countable intersection
+of members of \(\mathcal F_1\).  Therefore
+\[
+    \mathcal M(\mathcal F_1)
+    =
+    \mathcal M(\mathcal F_2).
+\]
+\end{proof}
+
+The product Borel structure is closely related to the product
+topology, but the relation requires a countability hypothesis for the
+reverse inclusion.
+
+\begin{proposition}
+\label{prop:product-borel-sigma}
+Let \(X_1,\ldots,X_n\) be metric spaces and
+\[
+    X=\prod_{j=1}^nX_j
+\]
+with the product topology.  Then
+\[
+    \bigotimes_{j=1}^n\mathcal B_{X_j}
+    \subset
+    \mathcal B_X.
+\]
+If every \(X_j\) is separable, then
+\[
+    \bigotimes_{j=1}^n\mathcal B_{X_j}
+    =
+    \mathcal B_X.
+\]
+\end{proposition}
+
+\begin{proof}
+For every open \(U\subset X_j\),
+\[
+    \pi_j^{-1}(U)
+\]
+is open in \(X\).  Since \(\mathcal B_{X_j}\) is generated by the open
+subsets of \(X_j\), Proposition~\ref{prop:product-sigma-from-generators}
+gives
+\[
+    \bigotimes_{j=1}^n\mathcal B_{X_j}
+    \subset
+    \mathcal B_X.
+\]
+
+Suppose now that each \(X_j\) is separable.  Choose a countable dense
+set \(D_j\subset X_j\).  The balls with centers in \(D_j\) and
+positive rational radii form a countable base \(\mathcal C_j\) for
+\(X_j\).  Hence the finite products
+\[
+    U_1\times\cdots\times U_n,
+    \qquad
+    U_j\in\mathcal C_j,
+\]
+form a countable base for \(X\).
+
+Each such basic open set belongs to
+\[
+    \bigotimes_{j=1}^n\mathcal B_{X_j},
+\]
+and every open subset of \(X\) is a union of members of this
+countable base, hence a countable union of measurable rectangles.
+Therefore every open subset of \(X\) belongs to the product
+\(\sigma\)-algebra, so
+\[
+    \mathcal B_X
+    \subset
+    \bigotimes_{j=1}^n\mathcal B_{X_j}.
+\]
+\end{proof}
+
+\begin{corollary}
+\label{cor:borel-rn-product}
+For every \(n\in\mathbb N\),
+\[
+    \mathcal B_{\mathbb R^n}
+    =
+    \bigotimes_{j=1}^n\mathcal B_{\mathbb R}.
+\]
+\end{corollary}
+
+We conclude with a set-theoretic device that will be used in the
+construction of Borel measures on \(\mathbb R\).
+
+\begin{definition}[Elementary family]
+A collection \(\mathcal E\subset\mathcal P(X)\) is called an
+\emph{elementary family} if
+\begin{enumerate}
+    \item \(\varnothing\in\mathcal E\);
+    \item if \(E,F\in\mathcal E\), then
+    \[
+        E\cap F\in\mathcal E;
+    \]
+    \item if \(E\in\mathcal E\), then \(E^c\) is a finite disjoint
+    union of members of \(\mathcal E\).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+\label{prop:elementary-family-algebra}
+If \(\mathcal E\) is an elementary family, then the collection
+\[
+    \mathcal A
+    =
+    \left\{
+        \bigsqcup_{j=1}^nE_j:
+        n\in\mathbb N,\ E_j\in\mathcal E
+    \right\}
+\]
+of finite disjoint unions of members of \(\mathcal E\) is an algebra.
+\end{proposition}
+
+\begin{proof}
+We first note that if \(E,F\in\mathcal E\) and
+\[
+    F^c=\bigsqcup_{j=1}^m C_j,
+    \qquad C_j\in\mathcal E,
+\]
+then
+\[
+    E\setminus F
+    =
+    E\cap F^c
+    =
+    \bigsqcup_{j=1}^m(E\cap C_j),
+\]
+so \(E\setminus F\in\mathcal A\).  Consequently
+\[
+    E\cup F
+    =
+    (E\setminus F)\sqcup F
+\]
+also belongs to \(\mathcal A\).  By induction, every finite union of
+members of \(\mathcal E\) can therefore be rewritten as a finite
+disjoint union of members of \(\mathcal E\).
+
+It follows immediately that \(\mathcal A\) is closed under finite
+unions.  To prove closure under complements, let
+\[
+    A=\bigsqcup_{m=1}^nA_m,
+    \qquad
+    A_m\in\mathcal E,
+\]
+and write
+\[
+    A_m^c
+    =
+    \bigsqcup_{j=1}^{J_m}B_m^j,
+    \qquad
+    B_m^j\in\mathcal E.
+\]
+Then
+\[
+\begin{aligned}
+    A^c
+    &=
+    \bigcap_{m=1}^n A_m^c
+    \\
+    &=
+    \bigcup_{\substack{
+        1\le j_m\le J_m\\
+        1\le m\le n
+    }}
+    \left(
+        B_1^{j_1}\cap\cdots\cap B_n^{j_n}
+    \right).
+\end{aligned}
+\]
+The displayed union is finite and disjoint, and every intersection
+belongs to \(\mathcal E\).  Hence \(A^c\in\mathcal A\), completing the
+proof.
+\end{proof}
+
+
+\Needspace{10\baselineskip}
+\medskip
+\noindent\textbf{Exercises.}
+
+\begin{exercise}[Rings and \(\sigma\)-rings]
+A family \(\mathcal R\subset\mathcal P(X)\) is called a \emph{ring}
+if it is closed under finite unions and set differences, and a
+\emph{\(\sigma\)-ring} if it is also closed under countable unions.
+
+\begin{enumerate}
+    \item Show that rings are closed under finite intersections and
+    \(\sigma\)-rings under countable intersections.
+
+    \item Show that a ring \(\mathcal R\) is an algebra if and only if
+    \(X\in\mathcal R\).  Obtain the analogous statement for
+    \(\sigma\)-rings.
+
+    \item If \(\mathcal R\) is a \(\sigma\)-ring, show that
+    \[
+        \{E\subset X:E\in\mathcal R\text{ or }E^c\in\mathcal R\}
+    \]
+    is a \(\sigma\)-algebra.
+
+    \item If \(\mathcal R\) is a \(\sigma\)-ring, show that
+    \[
+        \left\{
+            E\subset X:
+            E\cap F\in\mathcal R
+            \text{ for every }F\in\mathcal R
+        \right\}
+    \]
+    is a \(\sigma\)-algebra.
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+Use
+\[
+    E\cap F=E\setminus(E\setminus F)
+\]
+for the first part.  For the later parts, verify the
+\(\sigma\)-algebra axioms directly and use the fact that
+\(\mathcal R\) is already closed under countable unions and
+differences.
+\end{exercise}
+
+
+\begin{exercise}[Infinite \(\sigma\)-algebras]
+Let \(\mathcal M\) be an infinite \(\sigma\)-algebra.
+
+\begin{enumerate}
+    \item Show that \(\mathcal M\) contains an infinite sequence of
+    pairwise disjoint nonempty sets.
+
+    \item Deduce that
+    \[
+        \operatorname{card}(\mathcal M)\ge\mathfrak c.
+    \]
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+Produce disjoint pieces either by repeatedly splitting measurable
+sets or from a strictly nested infinite sequence.  Once
+\(\{E_n\}_{n=1}^{\infty}\) is obtained, compare
+\(\mathcal P(\mathbb N)\) with the sets
+\[
+    \bigcup_{n\in A}E_n,
+    \qquad
+    A\subset\mathbb N.
+\]
+\end{exercise}
+
+
+\begin{exercise}[Countable dependence of generated
+\(\sigma\)-algebras]
+Let
+\[
+    \mathcal M=\mathcal M(\mathcal E).
+\]
+Show that every \(E\in\mathcal M\) belongs to
+\(\mathcal M(\mathcal F)\) for some countable subfamily
+\[
+    \mathcal F\subset\mathcal E.
+\]
+Equivalently,
+\[
+    \mathcal M(\mathcal E)
+    =
+    \bigcup_{\substack{
+        \mathcal F\subset\mathcal E\\
+        \mathcal F\text{ countable}
+    }}
+    \mathcal M(\mathcal F).
+\]
+
+\smallskip
+\noindent\textit{Hint.}
+Let the right-hand side be \(\mathcal N\).  Show directly that
+\(\mathcal N\) is a \(\sigma\)-algebra.  For a countable family
+\(E_j\in\mathcal M(\mathcal F_j)\), observe that
+\[
+    \bigcup_{j=1}^{\infty}\mathcal F_j
+\]
+is still countable.
+\end{exercise}
+
+% ============================================================
+% Chapter 1: Measures
+% Section 1.3
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 1, §1.3.
+%
+% Treatment:
+%   Full.
+%   Theorem 1.9 is made proof-complete by absorbing the
+%   verification left to Folland Exercise 6.
+% ============================================================
+
+
+\Needspace{13\baselineskip}
+\section{Measures}
+\label{sec:measures-basic-theory}
+
+Let \(X\) be a set equipped with a \(\sigma\)-algebra \(\mathcal M\).
+
+\begin{definition}[Measure]
+A \emph{measure} on \((X,\mathcal M)\) is a function
+\[
+    \mu:\mathcal M\longrightarrow[0,\infty]
+\]
+such that
+\[
+    \mu(\varnothing)=0
+\]
+and, whenever \(\{E_j\}_{j=1}^{\infty}\subset\mathcal M\) is pairwise
+disjoint,
+\[
+    \mu\left(\bigsqcup_{j=1}^{\infty}E_j\right)
+    =
+    \sum_{j=1}^{\infty}\mu(E_j).
+\]
+The second property is called \emph{countable additivity}.
+\end{definition}
+
+Taking \(E_j=\varnothing\) for \(j>n\), countable additivity implies
+finite additivity:
+\[
+    \mu\left(\bigsqcup_{j=1}^{n}E_j\right)
+    =
+    \sum_{j=1}^{n}\mu(E_j).
+\]
+A set function satisfying \(\mu(\varnothing)=0\) and finite
+additivity, but not necessarily countable additivity, is called a
+\emph{finitely additive measure}.
+
+The pair \((X,\mathcal M)\) is called a \emph{measurable space}, and
+the members of \(\mathcal M\) are called \emph{measurable sets}.  If
+\(\mu\) is a measure on \((X,\mathcal M)\), the triple
+\[
+    (X,\mathcal M,\mu)
+\]
+is called a \emph{measure space}.
+
+\begin{definition}[Finiteness conditions]
+Let \((X,\mathcal M,\mu)\) be a measure space.
+\begin{enumerate}
+    \item The measure \(\mu\) is \emph{finite} if
+    \[
+        \mu(X)<\infty.
+    \]
+
+    \item The measure \(\mu\) is \emph{\(\sigma\)-finite} if
+    \[
+        X=\bigcup_{j=1}^{\infty}E_j
+    \]
+    for measurable sets \(E_j\) satisfying
+    \[
+        \mu(E_j)<\infty.
+    \]
+
+    \item A measurable set \(E\) is \emph{\(\sigma\)-finite for
+    \(\mu\)} if
+    \[
+        E=\bigcup_{j=1}^{\infty}E_j,
+        \qquad
+        \mu(E_j)<\infty.
+    \]
+
+    \item The measure \(\mu\) is \emph{semifinite} if, whenever
+    \(E\in\mathcal M\) and \(\mu(E)=\infty\), there exists
+    \(F\in\mathcal M\) such that
+    \[
+        F\subset E,
+        \qquad
+        0<\mu(F)<\infty.
+    \]
+\end{enumerate}
+\end{definition}
+
+Every \(\sigma\)-finite measure is semifinite; the converse need not
+hold.  In most applications below the relevant measures will be
+\(\sigma\)-finite.
+
+We record several standard examples.
+
+\begin{example}[Weighted counting measures]
+Let \(X\) be any nonempty set and let
+\[
+    f:X\longrightarrow[0,\infty].
+\]
+On \(\mathcal P(X)\), define
+\[
+    \mu(E)=\sum_{x\in E}f(x),
+\]
+where the sum is understood as the supremum of its finite subsums.
+Then \(\mu\) is a measure.
+
+If \(f\equiv1\), then
+\[
+    \mu(E)=\operatorname{card}(E)
+\]
+for finite \(E\), while \(\mu(E)=\infty\) for infinite \(E\); this is
+the \emph{counting measure}.
+
+If \(x_0\in X\) and
+\[
+    f(x)=
+    \begin{cases}
+        1,&x=x_0,\\
+        0,&x\ne x_0,
+    \end{cases}
+\]
+then
+\[
+    \delta_{x_0}(E)
+    =
+    \begin{cases}
+        1,&x_0\in E,\\
+        0,&x_0\notin E,
+    \end{cases}
+\]
+is the \emph{point mass} or \emph{Dirac measure} at \(x_0\).
+\end{example}
+
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+For a general weighted counting measure, semifiniteness is equivalent
+to
+\[
+    f(x)<\infty
+    \qquad
+    \text{for every }x\in X,
+\]
+and \(\sigma\)-finiteness further requires
+\[
+    \{x\in X:f(x)>0\}
+\]
+to be countable.
+\par\endgroup
+
+\begin{example}[A measure on the countable--co-countable
+\(\sigma\)-algebra]
+Let \(X\) be uncountable and let
+\[
+    \mathcal M
+    =
+    \{E\subset X:
+      E\text{ is countable or }E^c\text{ is countable}\}.
+\]
+Define
+\[
+    \mu(E)
+    =
+    \begin{cases}
+        0,&E\text{ is countable},\\
+        1,&E\text{ is co-countable}.
+    \end{cases}
+\]
+Then \(\mu\) is a measure on \((X,\mathcal M)\).
+\end{example}
+
+\begin{example}[Finite additivity is not enough]
+Let \(X\) be infinite and set \(\mathcal M=\mathcal P(X)\).  Define
+\[
+    \mu(E)
+    =
+    \begin{cases}
+        0,&E\text{ is finite},\\
+        \infty,&E\text{ is infinite}.
+    \end{cases}
+\]
+Then \(\mu\) is finitely additive but is not a measure.  Indeed, if
+\(\{x_j\}_{j=1}^{\infty}\) are distinct, then
+\[
+    \mu(\{x_j\})=0
+\]
+for every \(j\), whereas
+\[
+    \mu\left(\bigcup_{j=1}^{\infty}\{x_j\}\right)=\infty.
+\]
+\end{example}
+
+
+\begin{theorem}[Basic properties of measures]
+\label{thm:basic-properties-measures}
+Let \((X,\mathcal M,\mu)\) be a measure space.
+
+\begin{enumerate}
+    \item \textbf{Monotonicity.}
+    If \(E,F\in\mathcal M\) and \(E\subset F\), then
+    \[
+        \mu(E)\le\mu(F).
+    \]
+
+    \item \textbf{Countable subadditivity.}
+    If \(\{E_j\}_{j=1}^{\infty}\subset\mathcal M\), then
+    \[
+        \mu\left(\bigcup_{j=1}^{\infty}E_j\right)
+        \le
+        \sum_{j=1}^{\infty}\mu(E_j).
+    \]
+
+    \item \textbf{Continuity from below.}
+    If
+    \[
+        E_1\subset E_2\subset\cdots,
+    \]
+    then
+    \[
+        \mu\left(\bigcup_{j=1}^{\infty}E_j\right)
+        =
+        \lim_{j\to\infty}\mu(E_j).
+    \]
+
+    \item \textbf{Continuity from above.}
+    If
+    \[
+        E_1\supset E_2\supset\cdots
+    \]
+    and
+    \[
+        \mu(E_1)<\infty,
+    \]
+    then
+    \[
+        \mu\left(\bigcap_{j=1}^{\infty}E_j\right)
+        =
+        \lim_{j\to\infty}\mu(E_j).
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If \(E\subset F\), then
+\[
+    F=E\sqcup(F\setminus E),
+\]
+so finite additivity gives
+\[
+    \mu(F)
+    =
+    \mu(E)+\mu(F\setminus E)
+    \ge\mu(E).
+\]
+This proves monotonicity.
+
+For subadditivity, define
+\[
+    F_1=E_1,
+    \qquad
+    F_k
+    =
+    E_k\setminus\bigcup_{j=1}^{k-1}E_j,
+    \qquad k\ge2.
+\]
+Then the \(F_k\)'s are pairwise disjoint,
+\[
+    F_k\subset E_k,
+\]
+and
+\[
+    \bigcup_{k=1}^{\infty}F_k
+    =
+    \bigcup_{k=1}^{\infty}E_k.
+\]
+Hence
+\[
+\begin{aligned}
+    \mu\left(\bigcup_{k=1}^{\infty}E_k\right)
+    &=
+    \sum_{k=1}^{\infty}\mu(F_k)
+    \\
+    &\le
+    \sum_{k=1}^{\infty}\mu(E_k).
+\end{aligned}
+\]
+
+Suppose next that
+\[
+    E_1\subset E_2\subset\cdots.
+\]
+Set \(E_0=\varnothing\) and
+\[
+    F_j=E_j\setminus E_{j-1}.
+\]
+The sets \(F_j\) are pairwise disjoint and
+\[
+    \bigcup_{j=1}^{\infty}E_j
+    =
+    \bigsqcup_{j=1}^{\infty}F_j.
+\]
+Moreover,
+\[
+    E_n=\bigsqcup_{j=1}^{n}F_j,
+\]
+so
+\[
+    \mu(E_n)=\sum_{j=1}^{n}\mu(F_j).
+\]
+Therefore
+\[
+\begin{aligned}
+    \mu\left(\bigcup_{j=1}^{\infty}E_j\right)
+    &=
+    \sum_{j=1}^{\infty}\mu(F_j)
+    \\
+    &=
+    \lim_{n\to\infty}
+    \sum_{j=1}^{n}\mu(F_j)
+    =
+    \lim_{n\to\infty}\mu(E_n).
+\end{aligned}
+\]
+
+Finally, suppose
+\[
+    E_1\supset E_2\supset\cdots,
+    \qquad
+    \mu(E_1)<\infty,
+\]
+and set
+\[
+    F_j=E_1\setminus E_j.
+\]
+Then \(F_j\uparrow\), and
+\[
+    \bigcup_{j=1}^{\infty}F_j
+    =
+    E_1\setminus\bigcap_{j=1}^{\infty}E_j.
+\]
+By continuity from below,
+\[
+    \mu\left(
+        E_1\setminus\bigcap_{j=1}^{\infty}E_j
+    \right)
+    =
+    \lim_{j\to\infty}\mu(E_1\setminus E_j).
+\]
+Since \(\mu(E_1)<\infty\),
+\[
+    \mu(E_1\setminus E_j)
+    =
+    \mu(E_1)-\mu(E_j),
+\]
+and similarly
+\[
+    \mu\left(
+        E_1\setminus\bigcap_{j=1}^{\infty}E_j
+    \right)
+    =
+    \mu(E_1)
+    -
+    \mu\left(\bigcap_{j=1}^{\infty}E_j\right).
+\]
+Cancellation of the finite quantity \(\mu(E_1)\) yields
+\[
+    \mu\left(\bigcap_{j=1}^{\infty}E_j\right)
+    =
+    \lim_{j\to\infty}\mu(E_j).
+\]
+\end{proof}
+
+\begin{remark}
+The finiteness assumption in continuity from above is essential.  For
+example, on \(\mathbb N\) with counting measure, let
+\[
+    E_j=\{j,j+1,j+2,\ldots\}.
+\]
+Then
+\[
+    E_j\downarrow\varnothing,
+    \qquad
+    \mu(E_j)=\infty
+\]
+for every \(j\), so
+\[
+    \lim_{j\to\infty}\mu(E_j)
+    \ne
+    \mu\left(\bigcap_{j=1}^{\infty}E_j\right).
+\]
+It is enough, more generally, that \(\mu(E_j)<\infty\) for some
+\(j\), since the finitely many preceding terms may then be discarded.
+\end{remark}
+
+
+\begin{definition}[Null sets and almost everywhere]
+A measurable set \(N\in\mathcal M\) is called a \emph{null set} if
+\[
+    \mu(N)=0.
+\]
+A statement concerning points \(x\in X\) is said to hold
+\emph{\(\mu\)-almost everywhere}, abbreviated \emph{\(\mu\)-a.e.},
+if it fails only on a subset of a \(\mu\)-null set.
+\end{definition}
+
+By countable subadditivity, every countable union of null sets is
+null.
+
+If \(F\subset N\) and \(N\in\mathcal M\) is null, then monotonicity
+gives
+\[
+    \mu(F)=0
+\]
+provided \(F\in\mathcal M\).  In general, however, an arbitrary subset
+of a measurable null set need not itself belong to \(\mathcal M\).
+
+\begin{definition}[Complete measure]
+A measure \(\mu\) on \((X,\mathcal M)\) is called \emph{complete} if
+every subset of every \(\mu\)-null set belongs to \(\mathcal M\).
+\end{definition}
+
+Every measure space has a canonical completion.
+
+\begin{theorem}[Completion of a measure]
+\label{thm:completion-measure}
+Let \((X,\mathcal M,\mu)\) be a measure space, and let
+\[
+    \mathcal N
+    =
+    \{N\in\mathcal M:\mu(N)=0\}.
+\]
+Define
+\[
+    \overline{\mathcal M}
+    =
+    \left\{
+        E\cup F:
+        E\in\mathcal M,\;
+        F\subset N
+        \text{ for some }N\in\mathcal N
+    \right\}.
+\]
+Then \(\overline{\mathcal M}\) is a \(\sigma\)-algebra containing
+\(\mathcal M\), and
+\[
+    \overline{\mu}(E\cup F)=\mu(E)
+\]
+defines a unique complete measure on
+\(\overline{\mathcal M}\) extending \(\mu\).
+\end{theorem}
+
+\begin{proof}
+We first verify that \(\overline{\mathcal M}\) is a
+\(\sigma\)-algebra.
+
+Since \(\mathcal M\subset\overline{\mathcal M}\), both
+\(\varnothing\) and \(X\) belong to \(\overline{\mathcal M}\).
+Suppose
+\[
+    A_j=E_j\cup F_j\in\overline{\mathcal M},
+\]
+where
+\[
+    E_j\in\mathcal M,
+    \qquad
+    F_j\subset N_j,
+    \qquad
+    N_j\in\mathcal N.
+\]
+Then
+\[
+    \bigcup_{j=1}^{\infty}A_j
+    =
+    \left(\bigcup_{j=1}^{\infty}E_j\right)
+    \cup
+    \left(\bigcup_{j=1}^{\infty}F_j\right),
+\]
+and
+\[
+    \bigcup_{j=1}^{\infty}F_j
+    \subset
+    \bigcup_{j=1}^{\infty}N_j.
+\]
+By countable subadditivity,
+\[
+    \mu\left(\bigcup_{j=1}^{\infty}N_j\right)=0,
+\]
+so
+\[
+    \bigcup_{j=1}^{\infty}A_j\in\overline{\mathcal M}.
+\]
+
+Now let
+\[
+    A=E\cup F\in\overline{\mathcal M},
+    \qquad
+    F\subset N\in\mathcal N.
+\]
+Replacing \(F\) by \(F\setminus E\) and \(N\) by
+\(N\setminus E\), we may assume
+\[
+    E\cap N=\varnothing.
+\]
+Then
+\[
+    A^c
+    =
+    (E\cup N)^c\cup(N\setminus F).
+\]
+Here
+\[
+    (E\cup N)^c\in\mathcal M,
+    \qquad
+    N\setminus F\subset N,
+\]
+so
+\[
+    A^c\in\overline{\mathcal M}.
+\]
+Thus \(\overline{\mathcal M}\) is a \(\sigma\)-algebra.
+
+We next show that
+\[
+    \overline{\mu}(E\cup F)=\mu(E)
+\]
+is well defined.  Suppose
+\[
+    E_1\cup F_1=E_2\cup F_2,
+\]
+where
+\[
+    E_j\in\mathcal M,
+    \qquad
+    F_j\subset N_j\in\mathcal N.
+\]
+Then
+\[
+    E_1\subset E_2\cup N_2,
+\]
+and hence
+\[
+    \mu(E_1)
+    \le
+    \mu(E_2\cup N_2)
+    \le
+    \mu(E_2)+\mu(N_2)
+    =
+    \mu(E_2).
+\]
+Interchanging the indices gives the reverse inequality, so
+\[
+    \mu(E_1)=\mu(E_2).
+\]
+
+To verify countable additivity, let
+\[
+    A_j=E_j\cup F_j
+\]
+be pairwise disjoint members of \(\overline{\mathcal M}\), with
+\[
+    E_j\in\mathcal M,
+    \qquad
+    F_j\subset N_j\in\mathcal N.
+\]
+Since \(E_j\subset A_j\), the sets \(E_j\) are pairwise disjoint.
+Moreover,
+\[
+    \bigcup_{j=1}^{\infty}A_j
+    =
+    \left(\bigcup_{j=1}^{\infty}E_j\right)
+    \cup
+    \left(\bigcup_{j=1}^{\infty}F_j\right),
+\]
+where
+\[
+    \bigcup_{j=1}^{\infty}F_j
+    \subset
+    \bigcup_{j=1}^{\infty}N_j
+\]
+and the latter is a measurable null set.  Therefore
+\[
+\begin{aligned}
+    \overline{\mu}
+    \left(
+        \bigsqcup_{j=1}^{\infty}A_j
+    \right)
+    &=
+    \mu\left(
+        \bigsqcup_{j=1}^{\infty}E_j
+    \right)
+    \\
+    &=
+    \sum_{j=1}^{\infty}\mu(E_j)
+    =
+    \sum_{j=1}^{\infty}\overline{\mu}(A_j).
+\end{aligned}
+\]
+Thus \(\overline{\mu}\) is a measure, and clearly
+\[
+    \overline{\mu}|_{\mathcal M}=\mu.
+\]
+
+It remains to prove completeness.  Suppose
+\[
+    A=E\cup F\in\overline{\mathcal M},
+    \qquad
+    \overline{\mu}(A)=0.
+\]
+Then
+\[
+    \mu(E)=0,
+\]
+and if \(F\subset N\in\mathcal N\), then
+\[
+    A\subset E\cup N,
+\]
+where \(E\cup N\in\mathcal M\) is null.  Hence every subset
+\(B\subset A\) is contained in a measurable null set, so
+\[
+    B\in\overline{\mathcal M}
+\]
+and
+\[
+    \overline{\mu}(B)=0.
+\]
+Thus \(\overline{\mu}\) is complete.
+
+Finally, let \(\nu\) be any complete measure on
+\(\overline{\mathcal M}\) extending \(\mu\).  If
+\[
+    A=E\cup F,
+    \qquad
+    F\subset N\in\mathcal N,
+\]
+then
+\[
+    \nu(N)=\mu(N)=0.
+\]
+Completeness gives
+\[
+    \nu(F)=0,
+\]
+and therefore
+\[
+    \nu(A)=\nu(E)=\mu(E)=\overline{\mu}(A).
+\]
+Hence the complete extension is unique.
+\end{proof}
+
+The measure \(\overline{\mu}\) is called the \emph{completion of
+\(\mu\)}, and \(\overline{\mathcal M}\) is called the
+\emph{completion of \(\mathcal M\) with respect to \(\mu\)}.
+
+\begin{remark}
+Completion changes the measurable structure rather than the values
+already assigned by \(\mu\):
+\[
+    \mathcal M\subset\overline{\mathcal M},
+    \qquad
+    \overline{\mu}|_{\mathcal M}=\mu.
+\]
+Its purpose is precisely to make every subset of a null set
+measurable.  Consequently, statements made ``almost everywhere''
+become insensitive to arbitrary modifications on null sets once the
+measure space has been completed.
+\end{remark}
+
+
+\Needspace{10\baselineskip}
+\medskip
+\noindent\textbf{Exercises.}
+
+\begin{exercise}[Finite additivity and continuity]
+Let \(\mu:\mathcal M\to[0,\infty]\) be finitely additive and satisfy
+\(\mu(\varnothing)=0\).
+
+\begin{enumerate}
+    \item Suppose that whenever
+    \[
+        E_1\subset E_2\subset\cdots,
+    \]
+    one has
+    \[
+        \mu\left(\bigcup_{j=1}^{\infty}E_j\right)
+        =
+        \lim_{j\to\infty}\mu(E_j).
+    \]
+    Show that \(\mu\) is a measure.
+
+    \item Suppose that \(\mu(X)<\infty\).  Show that \(\mu\) is a
+    measure if and only if, whenever
+    \[
+        E_1\supset E_2\supset\cdots,
+    \]
+    one has
+    \[
+        \mu\left(\bigcap_{j=1}^{\infty}E_j\right)
+        =
+        \lim_{j\to\infty}\mu(E_j).
+    \]
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+For a disjoint sequence \(\{E_j\}\), apply continuity from below to
+the partial unions
+\[
+    F_n=\bigcup_{j=1}^{n}E_j.
+\]
+For the second part, use complements and the identity
+\[
+    \mu(E^c)=\mu(X)-\mu(E).
+\]
+\end{exercise}
+
+
+\begin{exercise}[The metric of measurable sets modulo null sets]
+Let \((X,\mathcal M,\mu)\) be a finite measure space and define the
+symmetric difference
+\[
+    E\triangle F=(E\setminus F)\cup(F\setminus E).
+\]
+
+\begin{enumerate}
+    \item Show that
+    \[
+        \mu(E\triangle F)=0
+        \quad\Longrightarrow\quad
+        \mu(E)=\mu(F).
+    \]
+
+    \item Define
+    \[
+        E\sim F
+        \quad\Longleftrightarrow\quad
+        \mu(E\triangle F)=0.
+    \]
+    Show that \(\sim\) is an equivalence relation on \(\mathcal M\).
+
+    \item Set
+    \[
+        \rho(E,F)=\mu(E\triangle F).
+    \]
+    Prove
+    \[
+        \rho(E,G)
+        \le
+        \rho(E,F)+\rho(F,G),
+    \]
+    and deduce that \(\rho\) defines a metric on the quotient
+    \[
+        \mathcal M/\!\sim.
+    \]
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+Use
+\[
+    E\triangle G
+    \subset
+    (E\triangle F)\cup(F\triangle G).
+\]
+The only failure of \(\rho\) to be a metric on \(\mathcal M\) itself
+is that distinct sets may differ by a null set.
+\end{exercise}
+
+
+\begin{exercise}[\(\sigma\)-finite measures are semifinite]
+Show that every \(\sigma\)-finite measure is semifinite.
+
+\smallskip
+\noindent\textit{Hint.}
+Write
+\[
+    X=\bigcup_{j=1}^{\infty}X_j,
+    \qquad
+    \mu(X_j)<\infty.
+\]
+If \(E\in\mathcal M\) satisfies \(\mu(E)=\infty\), consider the sets
+\[
+    E\cap X_j.
+\]
+Use countable subadditivity to show that at least one of them has
+strictly positive measure.
+\end{exercise}
+
+% ============================================================
+% Chapter 1: Measures
+% Section 1.4
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 1, §1.4.
+%
+% Treatment:
+%   Strongly expanded around the construction mechanism
+%
+%       premeasure -> outer measure
+%       -> Caratheodory measurable sets -> measure.
+%
+%   Long proofs are structured by mathematical tasks.
+%   Routine set manipulations remain compressed.
+% ============================================================
+
+
+\section{Outer Measures}
+\label{sec:outer-measures}
+
+We now address the basic existence problem of measure theory: starting
+from a notion of size defined on a relatively simple family of sets,
+how can one construct a genuine measure on a substantially larger
+\(\sigma\)-algebra?
+
+The key intermediate object is an outer measure.  Unlike a measure,
+an outer measure is defined on \emph{every} subset of \(X\), but only
+subadditivity is required.
+
+\begin{definition}[Outer measure]
+Let \(X\) be a nonempty set.  An \emph{outer measure} on \(X\) is a
+function
+\[
+    \mu^*:\mathcal P(X)\longrightarrow[0,\infty]
+\]
+such that
+\begin{enumerate}
+    \item
+    \[
+        \mu^*(\varnothing)=0;
+    \]
+
+    \item if \(A\subset B\), then
+    \[
+        \mu^*(A)\le\mu^*(B);
+    \]
+
+    \item for every sequence \(\{A_j\}_{j=1}^{\infty}\subset
+    \mathcal P(X)\),
+    \[
+        \mu^*\left(\bigcup_{j=1}^{\infty}A_j\right)
+        \le
+        \sum_{j=1}^{\infty}\mu^*(A_j).
+    \]
+\end{enumerate}
+\end{definition}
+
+The most important outer measures arise by covering arbitrary sets by
+simpler sets whose sizes are already known.
+
+\begin{proposition}[Outer measure induced by coverings]
+\label{prop:outer-measure-from-coverings}
+Let
+\[
+    \mathcal E\subset\mathcal P(X),
+    \qquad
+    \varnothing,X\in\mathcal E,
+\]
+and let
+\[
+    \rho:\mathcal E\longrightarrow[0,\infty]
+\]
+satisfy
+\[
+    \rho(\varnothing)=0.
+\]
+For \(A\subset X\), define
+\[
+    \mu^*(A)
+    =
+    \inf
+    \left\{
+        \sum_{j=1}^{\infty}\rho(E_j):
+        E_j\in\mathcal E,\;
+        A\subset\bigcup_{j=1}^{\infty}E_j
+    \right\}.
+\]
+Then \(\mu^*\) is an outer measure on \(X\).
+\end{proposition}
+
+\begin{proof}
+Since \(X\in\mathcal E\), every subset of \(X\) admits a countable
+cover by members of \(\mathcal E\), so the definition is meaningful.
+
+Taking \(E_j=\varnothing\) for every \(j\) gives
+\[
+    \mu^*(\varnothing)=0.
+\]
+If \(A\subset B\), every admissible cover of \(B\) is also an
+admissible cover of \(A\); hence
+\[
+    \mu^*(A)\le\mu^*(B).
+\]
+
+It remains to prove countable subadditivity.  Let
+\[
+    A=\bigcup_{j=1}^{\infty}A_j.
+\]
+If \(\mu^*(A_j)=\infty\) for some \(j\), there is nothing to prove.
+Otherwise, fix \(\varepsilon>0\).  For every \(j\), choose
+\(\{E_k^j\}_{k=1}^{\infty}\subset\mathcal E\) such that
+\[
+    A_j\subset\bigcup_{k=1}^{\infty}E_k^j
+\]
+and
+\[
+    \sum_{k=1}^{\infty}\rho(E_k^j)
+    <
+    \mu^*(A_j)+\varepsilon 2^{-j}.
+\]
+Then
+\[
+    A
+    \subset
+    \bigcup_{j,k=1}^{\infty}E_k^j,
+\]
+so
+\[
+\begin{aligned}
+    \mu^*(A)
+    &\le
+    \sum_{j=1}^{\infty}
+    \sum_{k=1}^{\infty}\rho(E_k^j)
+    \\
+    &<
+    \sum_{j=1}^{\infty}\mu^*(A_j)
+    +
+    \varepsilon.
+\end{aligned}
+\]
+Since \(\varepsilon>0\) is arbitrary,
+\[
+    \mu^*\left(\bigcup_{j=1}^{\infty}A_j\right)
+    \le
+    \sum_{j=1}^{\infty}\mu^*(A_j).
+\]
+\end{proof}
+
+The preceding construction assigns an outer size to every subset of
+\(X\).  The next question is to determine on which sets this outer
+size becomes genuinely additive.
+
+\begin{definition}[Carath\'eodory measurability]
+Let \(\mu^*\) be an outer measure on \(X\).  A set \(A\subset X\) is
+called \emph{\(\mu^*\)-measurable} if
+\[
+    \mu^*(E)
+    =
+    \mu^*(E\cap A)
+    +
+    \mu^*(E\cap A^c)
+\]
+for every \(E\subset X\).
+\end{definition}
+
+By countable subadditivity,
+\[
+    \mu^*(E)
+    \le
+    \mu^*(E\cap A)+\mu^*(E\cap A^c)
+\]
+always holds.  Thus the content of the Carath\'eodory condition is the
+reverse inequality.
+
+\begin{tcolorbox7}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+A Carath\'eodory measurable set is one across which the outer measure
+splits additively.
+\end{tcolorbox7}
+
+The fundamental fact is that these sets automatically form the
+correct domain for a measure.
+
+\begin{theorem}[Carath\'eodory's theorem]
+\label{thm:caratheodory}
+Let \(\mu^*\) be an outer measure on \(X\), and let
+\[
+    \mathcal M_{\mu^*}
+    =
+    \left\{
+        A\subset X:
+        A\text{ is }\mu^*\text{-measurable}
+    \right\}.
+\]
+Then \(\mathcal M_{\mu^*}\) is a \(\sigma\)-algebra, and
+\[
+    \mu
+    =
+    \mu^*\big|_{\mathcal M_{\mu^*}}
+\]
+is a complete measure.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1. Algebra structure.}
+The definition is symmetric in \(A\) and \(A^c\), so
+\[
+    A\in\mathcal M_{\mu^*}
+    \quad\Longrightarrow\quad
+    A^c\in\mathcal M_{\mu^*}.
+\]
+Also \(\varnothing\in\mathcal M_{\mu^*}\).
+
+Let \(A,B\in\mathcal M_{\mu^*}\).  For every \(E\subset X\),
+measurability of \(A\), followed by measurability of \(B\), gives
+\[
+\begin{aligned}
+    \mu^*(E)
+    &=
+    \mu^*(E\cap A)+\mu^*(E\cap A^c)
+    \\
+    &=
+    \mu^*(E\cap A\cap B)
+    +
+    \mu^*(E\cap A\cap B^c)
+    \\
+    &\qquad
+    +
+    \mu^*(E\cap A^c\cap B)
+    +
+    \mu^*(E\cap A^c\cap B^c).
+\end{aligned}
+\]
+The first three terms dominate
+\[
+    \mu^*(E\cap(A\cup B))
+\]
+by subadditivity, while
+\[
+    E\cap A^c\cap B^c
+    =
+    E\cap(A\cup B)^c.
+\]
+Hence
+\[
+    \mu^*(E)
+    \ge
+    \mu^*(E\cap(A\cup B))
+    +
+    \mu^*(E\cap(A\cup B)^c).
+\]
+The reverse inequality follows from subadditivity, so
+\[
+    A\cup B\in\mathcal M_{\mu^*}.
+\]
+Thus \(\mathcal M_{\mu^*}\) is an algebra.
+
+\medskip
+
+\noindent
+\textbf{Step 2. Finite additivity on measurable sets.}
+Suppose
+\[
+    A,B\in\mathcal M_{\mu^*},
+    \qquad
+    A\cap B=\varnothing.
+\]
+Applying the measurability of \(A\) to \(A\cup B\),
+\[
+\begin{aligned}
+    \mu^*(A\cup B)
+    &=
+    \mu^*((A\cup B)\cap A)
+    +
+    \mu^*((A\cup B)\cap A^c)
+    \\
+    &=
+    \mu^*(A)+\mu^*(B).
+\end{aligned}
+\]
+By induction, \(\mu^*\) is finitely additive on pairwise disjoint
+members of \(\mathcal M_{\mu^*}\).
+
+\medskip
+
+\noindent
+\textbf{Step 3. Closure under countable disjoint unions.}
+Let \(\{A_j\}_{j=1}^{\infty}\subset\mathcal M_{\mu^*}\) be pairwise
+disjoint, and define
+\[
+    B_n=\bigcup_{j=1}^{n}A_j,
+    \qquad
+    B=\bigcup_{j=1}^{\infty}A_j.
+\]
+Since \(\mathcal M_{\mu^*}\) is an algebra,
+\[
+    B_n\in\mathcal M_{\mu^*}.
+\]
+Repeated application of the Carath\'eodory condition gives, for every
+\(E\subset X\),
+\[
+    \mu^*(E\cap B_n)
+    =
+    \sum_{j=1}^{n}\mu^*(E\cap A_j).
+\]
+Since \(B^c\subset B_n^c\),
+\[
+\begin{aligned}
+    \mu^*(E)
+    &=
+    \mu^*(E\cap B_n)
+    +
+    \mu^*(E\cap B_n^c)
+    \\
+    &\ge
+    \sum_{j=1}^{n}\mu^*(E\cap A_j)
+    +
+    \mu^*(E\cap B^c).
+\end{aligned}
+\]
+Letting \(n\to\infty\),
+\[
+    \mu^*(E)
+    \ge
+    \sum_{j=1}^{\infty}\mu^*(E\cap A_j)
+    +
+    \mu^*(E\cap B^c).
+\]
+By subadditivity,
+\[
+    \mu^*(E\cap B)
+    \le
+    \sum_{j=1}^{\infty}\mu^*(E\cap A_j),
+\]
+and therefore
+\[
+    \mu^*(E)
+    \ge
+    \mu^*(E\cap B)
+    +
+    \mu^*(E\cap B^c).
+\]
+The reverse inequality is automatic, so \(B\) is
+\(\mu^*\)-measurable.
+
+Every countable union can be disjointified, hence
+\(\mathcal M_{\mu^*}\) is a \(\sigma\)-algebra.
+
+Moreover, taking \(E=B\) in the preceding argument yields
+\[
+    \mu^*(B)
+    \ge
+    \sum_{j=1}^{\infty}\mu^*(A_j),
+\]
+while subadditivity gives the reverse inequality.  Thus
+\[
+    \mu^*\left(\bigsqcup_{j=1}^{\infty}A_j\right)
+    =
+    \sum_{j=1}^{\infty}\mu^*(A_j).
+\]
+Hence
+\[
+    \mu=\mu^*|_{\mathcal M_{\mu^*}}
+\]
+is a measure.
+
+\medskip
+
+\noindent
+\textbf{Step 4. Completeness.}
+Let
+\[
+    N\in\mathcal M_{\mu^*},
+    \qquad
+    \mu^*(N)=0,
+\]
+and let \(A\subset N\).  By monotonicity,
+\[
+    \mu^*(A)=0.
+\]
+For every \(E\subset X\),
+\[
+    \mu^*(E\cap A)=0,
+\]
+and therefore
+\[
+\begin{aligned}
+    \mu^*(E)
+    &\le
+    \mu^*(E\cap A)
+    +
+    \mu^*(E\cap A^c)
+    \\
+    &=
+    \mu^*(E\cap A^c)
+    \le
+    \mu^*(E).
+\end{aligned}
+\]
+Thus equality holds, so \(A\in\mathcal M_{\mu^*}\).  Hence
+\(\mu\) is complete.
+\end{proof}
+
+Carath\'eodory's theorem solves one half of the construction problem:
+once an outer measure is available, a complete measure is obtained
+automatically.  It remains to produce the outer measure from data on
+a manageable algebra of sets.
+
+\begin{definition}[Premeasure]
+Let \(\mathcal A\) be an algebra of subsets of \(X\).  A function
+\[
+    \mu_0:\mathcal A\longrightarrow[0,\infty]
+\]
+is called a \emph{premeasure} if
+\[
+    \mu_0(\varnothing)=0
+\]
+and, whenever \(\{A_j\}_{j=1}^{\infty}\subset\mathcal A\) is pairwise
+disjoint and
+\[
+    \bigcup_{j=1}^{\infty}A_j\in\mathcal A,
+\]
+one has
+\[
+    \mu_0\left(\bigsqcup_{j=1}^{\infty}A_j\right)
+    =
+    \sum_{j=1}^{\infty}\mu_0(A_j).
+\]
+\end{definition}
+
+In particular, every premeasure is finitely additive.  Finiteness and
+\(\sigma\)-finiteness for premeasures are defined exactly as for
+measures.
+
+Given a premeasure
+\[
+    \mu_0:\mathcal A\to[0,\infty],
+\]
+Proposition~\ref{prop:outer-measure-from-coverings} produces the outer
+measure
+\begin{equation}
+\label{eq:outer-measure-induced-by-premeasure}
+    \mu^*(E)
+    =
+    \inf
+    \left\{
+        \sum_{j=1}^{\infty}\mu_0(A_j):
+        A_j\in\mathcal A,\;
+        E\subset\bigcup_{j=1}^{\infty}A_j
+    \right\}.
+\end{equation}
+
+The next proposition shows that this construction preserves the
+original data.
+
+\begin{proposition}
+\label{prop:premeasure-induced-outer-measure}
+Let \(\mathcal A\) be an algebra, let \(\mu_0\) be a premeasure on
+\(\mathcal A\), and let \(\mu^*\) be defined by
+\eqref{eq:outer-measure-induced-by-premeasure}.  Then:
+\begin{enumerate}
+    \item
+    \[
+        \mu^*|_{\mathcal A}=\mu_0;
+    \]
+
+    \item every member of \(\mathcal A\) is
+    \(\mu^*\)-measurable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(E\in\mathcal A\).  Covering \(E\) by \(E\) itself gives
+\[
+    \mu^*(E)\le\mu_0(E).
+\]
+
+Conversely, suppose
+\[
+    E\subset\bigcup_{j=1}^{\infty}A_j,
+    \qquad
+    A_j\in\mathcal A.
+\]
+Define
+\[
+    B_1=E\cap A_1
+\]
+and, for \(n\ge2\),
+\[
+    B_n
+    =
+    E\cap
+    \left(
+        A_n\setminus\bigcup_{j=1}^{n-1}A_j
+    \right).
+\]
+Then the \(B_n\)'s are pairwise disjoint members of \(\mathcal A\),
+and
+\[
+    E=\bigsqcup_{n=1}^{\infty}B_n.
+\]
+Since \(B_n\subset A_n\),
+\[
+\begin{aligned}
+    \mu_0(E)
+    &=
+    \sum_{n=1}^{\infty}\mu_0(B_n)
+    \\
+    &\le
+    \sum_{n=1}^{\infty}\mu_0(A_n).
+\end{aligned}
+\]
+Taking the infimum over all covers gives
+\[
+    \mu_0(E)\le\mu^*(E).
+\]
+Thus
+\[
+    \mu^*(E)=\mu_0(E).
+\]
+
+For the second assertion, fix \(A\in\mathcal A\) and \(E\subset X\).
+By subadditivity,
+\[
+    \mu^*(E)
+    \le
+    \mu^*(E\cap A)+\mu^*(E\cap A^c),
+\]
+so only the reverse inequality remains.
+
+If \(\mu^*(E)=\infty\), there is nothing to prove.  Suppose
+\(\mu^*(E)<\infty\), and let \(\varepsilon>0\).  Choose
+\(\{B_j\}_{j=1}^{\infty}\subset\mathcal A\) such that
+\[
+    E\subset\bigcup_{j=1}^{\infty}B_j
+\]
+and
+\[
+    \sum_{j=1}^{\infty}\mu_0(B_j)
+    <
+    \mu^*(E)+\varepsilon.
+\]
+Since \(A,A^c\in\mathcal A\), finite additivity gives
+\[
+    \mu_0(B_j)
+    =
+    \mu_0(B_j\cap A)
+    +
+    \mu_0(B_j\cap A^c).
+\]
+Therefore
+\[
+\begin{aligned}
+    \mu^*(E)+\varepsilon
+    &>
+    \sum_{j=1}^{\infty}\mu_0(B_j)
+    \\
+    &=
+    \sum_{j=1}^{\infty}\mu_0(B_j\cap A)
+    +
+    \sum_{j=1}^{\infty}\mu_0(B_j\cap A^c)
+    \\
+    &\ge
+    \mu^*(E\cap A)
+    +
+    \mu^*(E\cap A^c).
+\end{aligned}
+\]
+Letting \(\varepsilon\downarrow0\) proves that \(A\) is
+\(\mu^*\)-measurable.
+\end{proof}
+
+We can now assemble the construction.
+
+\begin{theorem}[Extension theorem]
+\label{thm:premeasure-extension}
+Let \(\mathcal A\subset\mathcal P(X)\) be an algebra, let
+\(\mu_0\) be a premeasure on \(\mathcal A\), and let
+\[
+    \mathcal M=\mathcal M(\mathcal A)
+\]
+be the \(\sigma\)-algebra generated by \(\mathcal A\).  Let
+\(\mu^*\) be the outer measure defined by
+\eqref{eq:outer-measure-induced-by-premeasure}.  Then
+\[
+    \mu
+    =
+    \mu^*|_{\mathcal M}
+\]
+is a measure on \(\mathcal M\) extending \(\mu_0\).
+
+If \(\nu\) is any measure on \(\mathcal M\) extending \(\mu_0\), then
+\[
+    \nu(E)\le\mu(E)
+    \qquad
+    \text{for every }E\in\mathcal M,
+\]
+and equality holds whenever
+\[
+    \mu(E)<\infty.
+\]
+In particular, if \(\mu_0\) is \(\sigma\)-finite, then \(\mu\) is the
+unique measure on \(\mathcal M\) extending \(\mu_0\).
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:premeasure-induced-outer-measure},
+\[
+    \mathcal A\subset\mathcal M_{\mu^*}.
+\]
+Since \(\mathcal M_{\mu^*}\) is a \(\sigma\)-algebra,
+\[
+    \mathcal M(\mathcal A)
+    \subset
+    \mathcal M_{\mu^*}.
+\]
+Therefore Carath\'eodory's theorem shows that
+\[
+    \mu=\mu^*|_{\mathcal M}
+\]
+is a measure.  Moreover,
+\[
+    \mu|_{\mathcal A}
+    =
+    \mu^*|_{\mathcal A}
+    =
+    \mu_0,
+\]
+so \(\mu\) extends \(\mu_0\).
+
+Now let \(\nu\) be another measure on \(\mathcal M\) extending
+\(\mu_0\).  If \(E\in\mathcal M\) and
+\[
+    E\subset\bigcup_{j=1}^{\infty}A_j,
+    \qquad
+    A_j\in\mathcal A,
+\]
+then
+\[
+\begin{aligned}
+    \nu(E)
+    &\le
+    \nu\left(\bigcup_{j=1}^{\infty}A_j\right)
+    \\
+    &\le
+    \sum_{j=1}^{\infty}\nu(A_j)
+    =
+    \sum_{j=1}^{\infty}\mu_0(A_j).
+\end{aligned}
+\]
+Taking the infimum over all such covers yields
+\[
+    \nu(E)\le\mu^*(E)=\mu(E).
+\]
+
+Suppose now that
+\[
+    \mu(E)<\infty.
+\]
+Fix \(\varepsilon>0\).  By the definition of \(\mu^*\), choose
+\(A_j\in\mathcal A\) such that
+\[
+    E\subset A:=\bigcup_{j=1}^{\infty}A_j
+\]
+and
+\[
+    \sum_{j=1}^{\infty}\mu_0(A_j)
+    <
+    \mu(E)+\varepsilon.
+\]
+For
+\[
+    C_n=\bigcup_{j=1}^{n}A_j,
+\]
+we have \(C_n\in\mathcal A\), and hence
+\[
+    \nu(C_n)=\mu_0(C_n)=\mu(C_n).
+\]
+Since \(C_n\uparrow A\), continuity from below gives
+\[
+    \nu(A)
+    =
+    \lim_{n\to\infty}\nu(C_n)
+    =
+    \lim_{n\to\infty}\mu(C_n)
+    =
+    \mu(A).
+\]
+Furthermore,
+\[
+    \mu(A)
+    \le
+    \sum_{j=1}^{\infty}\mu_0(A_j)
+    <
+    \mu(E)+\varepsilon.
+\]
+Since \(E\subset A\) and \(\mu(E)<\infty\),
+\[
+    \mu(A\setminus E)
+    =
+    \mu(A)-\mu(E)
+    <
+    \varepsilon.
+\]
+Using the already established inequality \(\nu\le\mu\),
+\[
+\begin{aligned}
+    \mu(E)
+    &\le
+    \mu(A)
+    =
+    \nu(A)
+    \\
+    &=
+    \nu(E)+\nu(A\setminus E)
+    \\
+    &\le
+    \nu(E)+\mu(A\setminus E)
+    <
+    \nu(E)+\varepsilon.
+\end{aligned}
+\]
+Since \(\varepsilon>0\) is arbitrary,
+\[
+    \mu(E)\le\nu(E).
+\]
+Together with \(\nu(E)\le\mu(E)\), this proves
+\[
+    \mu(E)=\nu(E)
+\]
+whenever \(\mu(E)<\infty\).
+
+Finally, suppose that \(\mu_0\) is \(\sigma\)-finite.  Choose
+\(A_j\in\mathcal A\) such that
+\[
+    X=\bigcup_{j=1}^{\infty}A_j,
+    \qquad
+    \mu_0(A_j)<\infty.
+\]
+After disjointification we may assume the \(A_j\)'s are pairwise
+disjoint.  For every \(E\in\mathcal M\),
+\[
+    \mu(E\cap A_j)
+    \le
+    \mu(A_j)
+    =
+    \mu_0(A_j)
+    <
+    \infty,
+\]
+so the preceding argument gives
+\[
+    \mu(E\cap A_j)=\nu(E\cap A_j).
+\]
+Hence
+\[
+\begin{aligned}
+    \mu(E)
+    &=
+    \sum_{j=1}^{\infty}\mu(E\cap A_j)
+    \\
+    &=
+    \sum_{j=1}^{\infty}\nu(E\cap A_j)
+    =
+    \nu(E).
+\end{aligned}
+\]
+Thus the extension is unique.
+\end{proof}
+
+\begin{tcolorbox7}[
+  height=43mm,
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The construction has three distinct stages:
+\[
+    \mu_0:\mathcal A\to[0,\infty]
+    \enspace\Longrightarrow\enspace
+    \mu^*:\mathcal P(X)\to[0,\infty]
+    \enspace\Longrightarrow\enspace
+    \mu=\mu^*|_{\mathcal M(\mathcal A)}.
+\]
+The domain changes at every stage.
+\end{tcolorbox7}
+
+\begin{remark}
+Carath\'eodory's theorem actually produces a complete measure on the
+larger \(\sigma\)-algebra
+\[
+    \mathcal M_{\mu^*},
+\]
+whereas the extension theorem restricts this measure to
+\[
+    \mathcal M(\mathcal A)
+    \subset
+    \mathcal M_{\mu^*}.
+\]
+Thus existence does not require
+\[
+    \mathcal M(\mathcal A)=\mathcal M_{\mu^*}.
+\]
+In particular, the measure obtained on
+\(\mathcal M(\mathcal A)\) need not itself be complete.
+\end{remark}
+
+\begin{remark}
+The extension theorem separates two issues.  The outer-measure
+construction and Carath\'eodory's theorem provide \emph{existence};
+\(\sigma\)-finiteness supplies the global \emph{uniqueness}
+mechanism.  Without an appropriate finiteness hypothesis, distinct
+extensions may agree on the generating algebra.
+\end{remark}
+
+
+\Needspace{10\baselineskip}
+\medskip
+\noindent\textbf{Exercises.}
+
+\begin{exercise}[Additivity across measurable pieces]
+Let \(\mu^*\) be an outer measure on \(X\), and let
+\(\{A_j\}_{j=1}^{\infty}\) be pairwise disjoint
+\(\mu^*\)-measurable sets.  Show that for every \(E\subset X\),
+\[
+    \mu^*\left(
+        E\cap\bigcup_{j=1}^{\infty}A_j
+    \right)
+    =
+    \sum_{j=1}^{\infty}\mu^*(E\cap A_j).
+\]
+
+\smallskip
+\noindent\textit{Hint.}
+Apply the Carath\'eodory condition successively to the finite unions
+\[
+    B_n=\bigcup_{j=1}^{n}A_j
+\]
+and then compare the resulting lower bound with countable
+subadditivity.
+\end{exercise}
+
+
+\begin{exercise}[Approximation from the generating algebra]
+Let \(\mathcal A\) be an algebra, let
+\[
+    \mathcal A_\sigma
+    =
+    \left\{
+        \bigcup_{j=1}^{\infty}A_j:
+        A_j\in\mathcal A
+    \right\},
+\]
+and let \(\mathcal A_{\sigma\delta}\) denote the collection of
+countable intersections of members of \(\mathcal A_\sigma\).
+Suppose that \(\mu_0\) is a premeasure on \(\mathcal A\), and let
+\(\mu^*\) be the induced outer measure.
+
+\begin{enumerate}
+    \item Show that for every \(E\subset X\) and every
+    \(\varepsilon>0\), there exists \(A\in\mathcal A_\sigma\) such
+    that
+    \[
+        E\subset A
+    \]
+    and
+    \[
+        \mu^*(A)\le\mu^*(E)+\varepsilon.
+    \]
+
+    \item Suppose \(\mu^*(E)<\infty\).  Show that \(E\) is
+    \(\mu^*\)-measurable if and only if there exists
+    \(B\in\mathcal A_{\sigma\delta}\) such that
+    \[
+        E\subset B
+    \]
+    and
+    \[
+        \mu^*(B\setminus E)=0.
+    \]
+
+    \item If \(\mu_0\) is \(\sigma\)-finite, show that the assumption
+    \(\mu^*(E)<\infty\) in the preceding part can be removed.
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+For the first part, choose a nearly minimizing cover in the
+definition of \(\mu^*(E)\).  For the second, apply the first part with
+errors tending to zero and intersect the resulting supersets.  In the
+\(\sigma\)-finite case, first localize to sets of finite measure.
+\end{exercise}
+
+
+\begin{exercise}[Failure of uniqueness without
+\(\sigma\)-finiteness]
+Let \(\mathcal A\) be the collection of finite unions of sets of the
+form
+\[
+    (a,b]\cap\mathbb Q,
+    \qquad
+    -\infty<a<b<\infty.
+\]
+
+\begin{enumerate}
+    \item Show that \(\mathcal A\) is an algebra on \(\mathbb Q\).
+
+    \item Show that
+    \[
+        \mathcal M(\mathcal A)=\mathcal P(\mathbb Q).
+    \]
+
+    \item Define
+    \[
+        \mu_0(\varnothing)=0,
+        \qquad
+        \mu_0(A)=\infty
+        \quad\text{for }A\ne\varnothing.
+    \]
+    Show that \(\mu_0\) is a premeasure on \(\mathcal A\), but that
+    there is more than one measure on \(\mathcal P(\mathbb Q)\)
+    extending \(\mu_0\).
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+For the second part, first show that every singleton
+\(\{q\}\subset\mathbb Q\) belongs to
+\(\mathcal M(\mathcal A)\), and use countability of \(\mathbb Q\).
+For the final part, compare counting measure with the measure that is
+\(0\) on the empty set and \(+\infty\) on every nonempty set.
+\end{exercise}
+
+% ============================================================
+% Chapter 1: Measures
+% Section 1.5
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 1, §1.5.
+%
+% Treatment:
+%   Full.
+%   Exercise 25 is absorbed into the proof of Theorem 1.19.
+%   Exercise 26 is absorbed as the proof of Proposition 1.20.
+%
+% Source note:
+%   In the scanned copy, the converse formula in Theorem 1.16
+%   contains an apparent sign typo for x<0.  We use the
+%   mathematically correct expression -\mu((x,0]).
+% ============================================================
+
+
+\section{Borel Measures on the Real Line}
+\label{sec:borel-measures-real-line}
+
+We now apply the extension machinery of the preceding section to
+construct measures on \(\mathbb R\).  The basic idea is to prescribe
+the measure of an interval by the increment of an increasing
+function.
+
+Suppose first that \(\mu\) is a finite Borel measure on \(\mathbb R\)
+and define
+\[
+    F(x)=\mu((-\infty,x]).
+\]
+Then \(F\) is increasing, and continuity from above shows that \(F\)
+is right continuous.  Moreover, for \(a<b\),
+\[
+    \mu((a,b])=F(b)-F(a).
+\]
+We shall reverse this procedure and construct a measure from an
+increasing right-continuous function.
+
+A set of the form
+\[
+    (a,b],\qquad (a,\infty),\qquad \varnothing,
+\]
+with
+\[
+    -\infty\le a<b<\infty,
+\]
+will be called an \emph{\(h\)-interval}.  Intersections of
+\(h\)-intervals are again \(h\)-intervals, and the complement of an
+\(h\)-interval is either an \(h\)-interval or a disjoint union of two
+\(h\)-intervals.  Hence, by
+Proposition~\ref{prop:elementary-family-algebra}, the collection
+\[
+    \mathcal A
+\]
+of finite disjoint unions of \(h\)-intervals is an algebra.  Since
+the half-open intervals generate the Borel \(\sigma\)-algebra,
+\[
+    \mathcal M(\mathcal A)=\mathcal B_{\mathbb R}.
+\]
+
+For an increasing function \(F:\mathbb R\to\mathbb R\), we use the
+extended limits
+\[
+    F(-\infty)=\lim_{x\to-\infty}F(x),
+    \qquad
+    F(\infty)=\lim_{x\to\infty}F(x)
+\]
+when an unbounded \(h\)-interval occurs.
+
+\begin{proposition}
+\label{prop:stieltjes-premeasure}
+Let
+\[
+    F:\mathbb R\longrightarrow\mathbb R
+\]
+be increasing and right continuous.  If
+\[
+    (a_j,b_j],
+    \qquad
+    j=1,\ldots,n,
+\]
+are pairwise disjoint \(h\)-intervals, define
+\[
+    \mu_0\left(
+        \bigsqcup_{j=1}^{n}(a_j,b_j]
+    \right)
+    =
+    \sum_{j=1}^{n}\bigl[F(b_j)-F(a_j)\bigr],
+\]
+and set
+\[
+    \mu_0(\varnothing)=0.
+\]
+Then \(\mu_0\) is a premeasure on \(\mathcal A\).
+\end{proposition}
+
+\begin{proof}
+We first verify that \(\mu_0\) is well defined.  Suppose an
+\(h\)-interval \(I=(a,b]\) is written as a finite disjoint union
+\[
+    I=\bigsqcup_{j=1}^{n}(a_j,b_j].
+\]
+After relabeling,
+\[
+    a=a_1<b_1=a_2<\cdots<b_{n-1}=a_n<b_n=b,
+\]
+and therefore
+\[
+    \sum_{j=1}^{n}
+    \bigl[F(b_j)-F(a_j)\bigr]
+    =
+    F(b)-F(a).
+\]
+More generally, if
+\[
+    \bigsqcup_{i=1}^{n}I_i
+    =
+    \bigsqcup_{j=1}^{m}J_j,
+\]
+then the nonempty intersections \(I_i\cap J_j\) form finite
+disjoint refinements of both decompositions.  Hence
+\[
+\begin{aligned}
+    \sum_{i=1}^{n}\mu_0(I_i)
+    &=
+    \sum_{i,j}\mu_0(I_i\cap J_j)
+    \\
+    &=
+    \sum_{j=1}^{m}\mu_0(J_j).
+\end{aligned}
+\]
+Thus \(\mu_0\) is well defined, and finite additivity follows from
+its construction.
+
+It remains to prove countable additivity.  Suppose
+\(\{I_j\}_{j=1}^{\infty}\) are pairwise disjoint \(h\)-intervals and
+\[
+    I=\bigsqcup_{j=1}^{\infty}I_j\in\mathcal A.
+\]
+Since \(I\) is a finite union of \(h\)-intervals, the sequence may be
+partitioned into finitely many subsequences, each of whose union is
+one \(h\)-interval.  It therefore suffices to consider the case that
+\(I=(a,b]\) itself is an \(h\)-interval.
+
+Finite additivity gives
+\[
+\begin{aligned}
+    \mu_0(I)
+    &=
+    \mu_0\left(
+        \bigsqcup_{j=1}^{n}I_j
+    \right)
+    +
+    \mu_0\left(
+        I\setminus\bigsqcup_{j=1}^{n}I_j
+    \right)
+    \\
+    &\ge
+    \sum_{j=1}^{n}\mu_0(I_j),
+\end{aligned}
+\]
+and hence
+\[
+    \mu_0(I)
+    \ge
+    \sum_{j=1}^{\infty}\mu_0(I_j).
+\]
+
+For the reverse inequality, suppose first that \(a,b\in\mathbb R\),
+and fix \(\varepsilon>0\).  By right continuity of \(F\), choose
+\(\delta>0\) such that
+\[
+    F(a+\delta)-F(a)<\varepsilon.
+\]
+Writing
+\[
+    I_j=(a_j,b_j],
+\]
+choose \(\delta_j>0\) so that
+\[
+    F(b_j+\delta_j)-F(b_j)
+    <
+    \varepsilon 2^{-j}.
+\]
+The open intervals
+\[
+    (a_j,b_j+\delta_j)
+\]
+cover the compact interval \([a+\delta,b]\), and hence admit a finite
+subcover.  After discarding redundant intervals and relabeling, we
+may assume that
+\[
+    (a_1,b_1+\delta_1),\ldots,
+    (a_N,b_N+\delta_N)
+\]
+cover \([a+\delta,b]\) in their natural left-to-right order, so that
+\[
+    b_j+\delta_j>a_{j+1},
+    \qquad
+    j=1,\ldots,N-1.
+\]
+Consequently,
+\[
+\begin{aligned}
+    \mu_0(I)
+    &=F(b)-F(a)
+    \\
+    &<
+    F(b)-F(a+\delta)+\varepsilon
+    \\
+    &\le
+    F(b_N+\delta_N)-F(a_1)+\varepsilon
+    \\
+    &=
+    F(b_N+\delta_N)-F(a_N)
+    +
+    \sum_{j=1}^{N-1}
+        \bigl[F(a_{j+1})-F(a_j)\bigr]
+    +\varepsilon
+    \\
+    &\le
+    \sum_{j=1}^{N}
+        \bigl[F(b_j+\delta_j)-F(a_j)\bigr]
+    +\varepsilon
+    \\
+    &<
+    \sum_{j=1}^{\infty}\mu_0(I_j)
+    +2\varepsilon.
+\end{aligned}
+\]
+Letting \(\varepsilon\downarrow0\) gives the reverse inequality when
+both endpoints are finite.
+
+If \(a=-\infty\), apply the preceding argument on \([-M,b]\) and let
+\(M\to\infty\).  The case \(b=\infty\) is analogous.  Hence
+\[
+    \mu_0(I)
+    =
+    \sum_{j=1}^{\infty}\mu_0(I_j),
+\]
+so \(\mu_0\) is a premeasure.
+\end{proof}
+
+The extension theorem now yields the fundamental correspondence
+between increasing functions and locally finite Borel measures on
+\(\mathbb R\).
+
+\begin{theorem}[Borel measures generated by increasing functions]
+\label{thm:borel-measure-increasing-function}
+Let
+\[
+    F:\mathbb R\longrightarrow\mathbb R
+\]
+be increasing and right continuous.  Then there exists a unique
+Borel measure \(\mu_F\) on \(\mathbb R\) such that
+\[
+    \boxed{
+    \mu_F((a,b])=F(b)-F(a)
+    }
+\]
+for every \(a<b\).
+
+If \(G\) is another increasing right-continuous function, then
+\[
+    \mu_F=\mu_G
+\]
+if and only if \(F-G\) is constant.
+
+Conversely, suppose that \(\mu\) is a Borel measure on \(\mathbb R\)
+that is finite on every bounded Borel set.  Define
+\[
+    F(x)
+    =
+    \begin{cases}
+        \mu((0,x]), & x>0,\\[1mm]
+        0, & x=0,\\[1mm]
+        -\mu((x,0]), & x<0.
+    \end{cases}
+\]
+Then \(F\) is increasing and right continuous, and
+\[
+    \mu=\mu_F.
+\]
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:stieltjes-premeasure}, \(F\) induces a
+premeasure on \(\mathcal A\).  Since
+\[
+    \mathbb R
+    =
+    \bigcup_{j=1}^{\infty}(-j,j],
+\]
+and each such interval has finite premeasure, this premeasure is
+\(\sigma\)-finite.  The extension theorem therefore produces a
+unique Borel measure \(\mu_F\).
+
+Two increasing right-continuous functions \(F\) and \(G\) induce the
+same premeasure precisely when
+\[
+    F(b)-F(a)=G(b)-G(a)
+\]
+for every \(a<b\), which is equivalent to \(F-G\) being constant.
+Uniqueness of the extension proves the second assertion.
+
+Conversely, let \(\mu\) and \(F\) be as in the statement.
+Monotonicity of \(\mu\) gives monotonicity of \(F\).  Right
+continuity follows from continuity from above on the positive side
+and continuity from below on the negative side; the boundedness
+hypothesis guarantees the finiteness needed in the former argument.
+Moreover, for every \(a<b\),
+\[
+    \mu((a,b])=F(b)-F(a).
+\]
+Thus \(\mu\) and \(\mu_F\) agree on \(\mathcal A\), and the uniqueness
+part of the extension theorem gives
+\[
+    \mu=\mu_F
+\]
+on \(\mathcal B_{\mathbb R}\).
+\end{proof}
+
+\begin{remark}
+There are two related measures associated with \(F\).  The extension
+theorem first gives the Borel measure
+\[
+    \mu_F:\mathcal B_{\mathbb R}\to[0,\infty].
+\]
+The outer-measure construction gives a complete extension
+\[
+    \overline{\mu}_F
+\]
+whose domain contains \(\mathcal B_{\mathbb R}\); this completion is
+the \emph{Lebesgue--Stieltjes measure associated with \(F\)}.  We
+shall usually denote the completed measure again by \(\mu_F\) when
+no ambiguity can arise.
+\end{remark}
+
+If \(\mu\) is a finite Borel measure, one may instead use the usual
+distribution function
+\[
+    x\longmapsto\mu((-\infty,x]).
+\]
+It differs from the normalized function in
+Theorem~\ref{thm:borel-measure-increasing-function} only by the
+constant \(\mu((-\infty,0])\).  One could equally develop the theory
+using intervals \([a,b)\) and left-continuous functions.
+
+We next record the regularity properties of Lebesgue--Stieltjes
+measures.  Fix such a complete measure \(\mu\), associated with an
+increasing right-continuous function \(F\), and denote its domain by
+\[
+    \mathcal M_\mu.
+\]
+For \(E\in\mathcal M_\mu\), the inducing outer measure gives
+\[
+\begin{aligned}
+    \mu(E)
+    &=
+    \inf\left\{
+        \sum_{j=1}^{\infty}
+        [F(b_j)-F(a_j)]:
+        E\subset\bigcup_{j=1}^{\infty}(a_j,b_j]
+    \right\}
+    \\
+    &=
+    \inf\left\{
+        \sum_{j=1}^{\infty}\mu((a_j,b_j]):
+        E\subset\bigcup_{j=1}^{\infty}(a_j,b_j]
+    \right\}.
+\end{aligned}
+\]
+
+The half-open intervals in this formula may be replaced by open
+intervals.
+
+\begin{lemma}
+\label{lem:open-interval-cover-outer-measure}
+For every \(E\in\mathcal M_\mu\),
+\[
+    \mu(E)
+    =
+    \inf
+    \left\{
+        \sum_{j=1}^{\infty}\mu((a_j,b_j)):
+        E\subset\bigcup_{j=1}^{\infty}(a_j,b_j)
+    \right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let the quantity on the right be \(\nu(E)\).  If
+\[
+    E\subset\bigcup_{j=1}^{\infty}(a_j,b_j),
+\]
+decompose each open interval into countably many disjoint
+\(h\)-intervals.  Countable additivity then gives an admissible
+\(h\)-interval cover with the same total measure.  Hence
+\[
+    \mu(E)\le\nu(E).
+\]
+
+Conversely, fix \(\varepsilon>0\) and choose \(h\)-intervals
+\((a_j,b_j]\) such that
+\[
+    E\subset\bigcup_{j=1}^{\infty}(a_j,b_j],
+    \qquad
+    \sum_{j=1}^{\infty}\mu((a_j,b_j])
+    \le
+    \mu(E)+\varepsilon.
+\]
+By right continuity of \(F\), choose \(\delta_j>0\) so that
+\[
+    F(b_j+\delta_j)-F(b_j)
+    <
+    \varepsilon2^{-j}.
+\]
+Then
+\[
+    E\subset
+    \bigcup_{j=1}^{\infty}(a_j,b_j+\delta_j),
+\]
+and
+\[
+\begin{aligned}
+    \sum_{j=1}^{\infty}
+    \mu((a_j,b_j+\delta_j))
+    &\le
+    \sum_{j=1}^{\infty}
+    \mu((a_j,b_j])
+    +\varepsilon
+    \\
+    &\le
+    \mu(E)+2\varepsilon.
+\end{aligned}
+\]
+Thus \(\nu(E)\le\mu(E)\), and the result follows.
+\end{proof}
+
+\begin{theorem}[Regularity of Lebesgue--Stieltjes measures]
+\label{thm:lebesgue-stieltjes-regularity}
+For every \(E\in\mathcal M_\mu\),
+\[
+    \boxed{
+    \mu(E)
+    =
+    \inf\{\mu(U):E\subset U,\ U\text{ open}\}
+    =
+    \sup\{\mu(K):K\subset E,\ K\text{ compact}\}.
+    }
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:open-interval-cover-outer-measure}, for every
+\(\varepsilon>0\) there exist open intervals \((a_j,b_j)\) such that
+\[
+    E\subset\bigcup_{j=1}^{\infty}(a_j,b_j),
+    \qquad
+    \sum_{j=1}^{\infty}\mu((a_j,b_j))
+    \le
+    \mu(E)+\varepsilon.
+\]
+Setting
+\[
+    U=\bigcup_{j=1}^{\infty}(a_j,b_j),
+\]
+we obtain
+\[
+    E\subset U,
+    \qquad
+    \mu(U)\le\mu(E)+\varepsilon.
+\]
+Monotonicity gives the reverse inequality for every open
+\(U\supset E\), proving outer regularity.
+
+For inner regularity, suppose first that \(E\) is bounded.  If \(E\)
+is closed, then \(E\) is compact.  Otherwise, outer regularity applied
+to the measurable set
+\[
+    \overline E\setminus E
+\]
+gives an open set \(U\supset\overline E\setminus E\) such that
+\[
+    \mu(U)
+    \le
+    \mu(\overline E\setminus E)+\varepsilon.
+\]
+Let
+\[
+    K=\overline E\setminus U.
+\]
+Then \(K\) is compact and \(K\subset E\).  Since \(\overline E\) is
+bounded and hence has finite measure,
+\[
+\begin{aligned}
+    \mu(K)
+    &=
+    \mu(E)-\mu(E\cap U)
+    \\
+    &=
+    \mu(E)-[\mu(U)-\mu(U\setminus E)]
+    \\
+    &\ge
+    \mu(E)-\mu(U)+\mu(\overline E\setminus E)
+    \\
+    &\ge
+    \mu(E)-\varepsilon.
+\end{aligned}
+\]
+
+For a general \(E\), partition it into bounded measurable pieces
+\[
+    E_j=E\cap(j,j+1],
+    \qquad
+    j\in\mathbb Z.
+\]
+Choose compact sets \(K_j\subset E_j\) so that the total approximation
+error over \(j\in\mathbb Z\) is summable, for instance
+\[
+    \mu(E_j)-\mu(K_j)
+    <
+    \varepsilon\,2^{-|j|-2}.
+\]
+Then
+\[
+    H_n=\bigcup_{j=-n}^{n}K_j
+\]
+is compact, \(H_n\subset E\), and
+\[
+    \mu(H_n)
+    \ge
+    \mu\left(\bigcup_{j=-n}^{n}E_j\right)-\varepsilon.
+\]
+Since
+\[
+    \bigcup_{j=-n}^{n}E_j\uparrow E,
+\]
+continuity from below completes the proof.
+\end{proof}
+
+\begin{remark}
+The preceding proof uses only outer approximation by open sets,
+finite-measure localization, and compact exhaustion.  This is the
+one-dimensional prototype of the regularity theory that will later
+be formulated abstractly for Radon measures.
+\end{remark}
+
+The regularity theorem also gives a simple description of completed
+measurable sets modulo null sets.
+
+\begin{theorem}
+\label{thm:measurable-gdelta-fsigma}
+For \(E\subset\mathbb R\), the following are equivalent:
+\begin{enumerate}
+    \item
+    \[
+        E\in\mathcal M_\mu;
+    \]
+
+    \item there exist a \(G_\delta\) set \(V\) and a null set \(N_1\)
+    such that
+    \[
+        E=V\setminus N_1;
+    \]
+
+    \item there exist an \(F_\sigma\) set \(H\) and a null set \(N_2\)
+    such that
+    \[
+        E=H\cup N_2.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The implications \((2)\Rightarrow(1)\) and \((3)\Rightarrow(1)\) are
+immediate from completeness.
+
+Suppose first that
+\[
+    E\in\mathcal M_\mu,
+    \qquad
+    \mu(E)<\infty.
+\]
+For every \(j\in\mathbb N\), regularity gives an open set \(U_j\supset
+E\) and a compact set \(K_j\subset E\) such that
+\[
+    \mu(U_j)-2^{-j}
+    \le
+    \mu(E)
+    \le
+    \mu(K_j)+2^{-j}.
+\]
+Set
+\[
+    V=\bigcap_{j=1}^{\infty}U_j,
+    \qquad
+    H=\bigcup_{j=1}^{\infty}K_j.
+\]
+Then
+\[
+    H\subset E\subset V,
+\]
+\(V\) is \(G_\delta\), \(H\) is \(F_\sigma\), and
+\[
+    \mu(V\setminus E)=\mu(E\setminus H)=0.
+\]
+Thus
+\[
+    E=V\setminus(V\setminus E)
+      =H\cup(E\setminus H).
+\]
+
+For the general case, set
+\[
+    E_n=E\cap[-n,n].
+\]
+Each \(E_n\) has finite measure.  Choose open \(U_n\supset E_n\) such
+that
+\[
+    \mu(U_n\setminus E_n)<2^{-n}.
+\]
+Define
+\[
+    V
+    =
+    \bigcap_{k=1}^{\infty}
+    \bigcup_{n=k}^{\infty}U_n.
+\]
+Then \(V\) is a \(G_\delta\) set and \(E\subset V\), since every
+\(x\in E\) belongs to \(E_n\), hence to \(U_n\), for all sufficiently
+large \(n\).  Moreover,
+\[
+    V\setminus E
+    \subset
+    \bigcap_{k=1}^{\infty}
+    \bigcup_{n=k}^{\infty}(U_n\setminus E_n),
+\]
+and therefore
+\[
+    \mu(V\setminus E)
+    \le
+    \inf_{k}
+    \sum_{n=k}^{\infty}2^{-n}
+    =
+    0.
+\]
+Thus \(E=V\setminus N_1\) with \(N_1=V\setminus E\) null.
+
+Applying this result to \(E^c\) and taking complements gives the
+\(F_\sigma\) representation in (3).
+\end{proof}
+
+The preceding theorem says that measurable sets become topologically
+simple once null sets are ignored.  A finite-measure set admits an
+even more concrete approximation.
+
+\begin{proposition}
+\label{prop:finite-union-open-interval-approximation}
+Let \(E\in\mathcal M_\mu\) and suppose
+\[
+    \mu(E)<\infty.
+\]
+Then for every \(\varepsilon>0\) there exists a finite union \(A\) of
+open intervals such that
+\[
+    \mu(E\triangle A)<\varepsilon.
+\]
+\end{proposition}
+
+\begin{proof}
+By regularity, choose a compact set \(K\subset E\) and an open set
+\(U\supset E\) such that
+\[
+    \mu(E\setminus K)<\frac{\varepsilon}{2},
+    \qquad
+    \mu(U\setminus E)<\frac{\varepsilon}{2}.
+\]
+Write \(U\) as a union of open intervals.  Compactness of \(K\)
+provides finitely many of them whose union \(A\) satisfies
+\[
+    K\subset A\subset U.
+\]
+Hence
+\[
+    E\triangle A
+    \subset
+    (E\setminus K)\cup(U\setminus E),
+\]
+and therefore
+\[
+    \mu(E\triangle A)<\varepsilon.
+\]
+\end{proof}
+
+We now specialize to the most important example.
+
+\begin{definition}[Lebesgue measure]
+The complete Lebesgue--Stieltjes measure associated with
+\[
+    F(x)=x
+\]
+is called \emph{Lebesgue measure} on \(\mathbb R\) and is denoted by
+\(m\).  Its domain
+\[
+    \mathcal L
+\]
+is the \(\sigma\)-algebra of \emph{Lebesgue measurable sets}.
+\end{definition}
+
+Thus
+\[
+    m((a,b])=b-a.
+\]
+The restriction of \(m\) to \(\mathcal B_{\mathbb R}\) will also be
+called Lebesgue measure.
+
+The two basic geometric symmetries of Lebesgue measure are
+translation invariance and homogeneous scaling.  For \(E\subset
+\mathbb R\) and \(s,r\in\mathbb R\), write
+\[
+    E+s=\{x+s:x\in E\},
+    \qquad
+    rE=\{rx:x\in E\}.
+\]
+
+\Needspace{11\baselineskip}
+\begin{theorem}
+\label{thm:lebesgue-translation-dilation}
+If \(E\in\mathcal L\), then
+\[
+    E+s\in\mathcal L,
+    \qquad
+    rE\in\mathcal L
+\]
+for every \(s,r\in\mathbb R\).  Moreover,
+\[
+    m(E+s)=m(E),
+    \qquad
+    m(rE)=|r|\,m(E),
+\]
+with the usual convention \(0\cdot\infty=0\).
+\end{theorem}
+
+\begin{proof}
+Open intervals, and hence \(\mathcal B_{\mathbb R}\), are preserved
+under translations and nonzero dilations.  For \(E\in\mathcal
+B_{\mathbb R}\), define
+\[
+    m_s(E)=m(E+s),
+    \qquad
+    m^r(E)=m(rE).
+\]
+The measures \(m_s\) and \(m^r\) agree respectively with \(m\) and
+\(|r|m\) on finite unions of intervals.  By uniqueness in the
+extension theorem,
+\[
+    m(E+s)=m(E),
+    \qquad
+    m(rE)=|r|m(E)
+\]
+for Borel \(E\).
+
+In particular, Borel null sets are carried to Borel null sets.
+Every Lebesgue measurable set is the union of a Borel set and a
+subset of a Borel null set, so translations and dilations preserve
+\(\mathcal L\), and the same formulas hold on the completion.  The
+case \(r=0\) is immediate.
+\end{proof}
+
+Lebesgue measure and topology measure different notions of size.
+Every singleton has measure zero, and hence every countable subset of
+\(\mathbb R\) has measure zero.  In particular,
+\[
+    m(\mathbb Q)=0.
+\]
+On the other hand, enumerate
+\[
+    \mathbb Q\cap[0,1]=\{r_j\}_{j=1}^{\infty}
+\]
+and, for \(\varepsilon>0\), let \(I_j\) be the interval centered at
+\(r_j\) of length \(\varepsilon2^{-j}\).  Then
+\[
+    U=(0,1)\cap\bigcup_{j=1}^{\infty}I_j
+\]
+is open and dense in \([0,1]\), while
+\[
+    m(U)\le\varepsilon.
+\]
+Consequently,
+\[
+    K=[0,1]\setminus U
+\]
+is closed and nowhere dense, but
+\[
+    m(K)\ge1-\varepsilon.
+\]
+Thus topological largeness and measure-theoretic largeness need not
+coincide.
+
+Lebesgue null sets need not be countable.  The canonical example is
+the Cantor set.
+
+Every \(x\in[0,1]\) admits a ternary expansion
+\[
+    x=\sum_{j=1}^{\infty}a_j3^{-j},
+    \qquad
+    a_j\in\{0,1,2\},
+\]
+with the usual ambiguity at ternary endpoints.  Choosing the
+expansion that eventually uses \(2\)'s when two representations are
+available, the \emph{Cantor set} \(C\) consists precisely of those
+points for which
+\[
+    a_j\ne1
+    \qquad
+    \text{for every }j.
+\]
+Equivalently, \(C\) is obtained from \([0,1]\) by successively
+removing the open middle thirds.
+
+\begin{proposition}[The Cantor set]
+\label{prop:cantor-set}
+Let \(C\) be the Cantor set.  Then:
+\begin{enumerate}
+    \item \(C\) is compact, nowhere dense, and totally disconnected;
+    moreover, \(C\) has no isolated points;
+
+    \item
+    \[
+        m(C)=0;
+    \]
+
+    \item
+    \[
+        \operatorname{card}(C)=\mathfrak c.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The topological assertions in (1) are left as an exercise.
+
+At the \(j\)-th stage of the construction, \(2^j\) intervals of
+length \(3^{-(j+1)}\) have been removed.  Hence
+\[
+\begin{aligned}
+    m(C)
+    &=
+    1-\sum_{j=0}^{\infty}\frac{2^j}{3^{j+1}}
+    \\
+    &=
+    1-\frac13\frac{1}{1-\frac23}
+    =
+    0.
+\end{aligned}
+\]
+
+For \(x\in C\), write
+\[
+    x=\sum_{j=1}^{\infty}a_j3^{-j},
+    \qquad
+    a_j\in\{0,2\},
+\]
+and define
+\[
+    f(x)
+    =
+    \sum_{j=1}^{\infty}b_j2^{-j},
+    \qquad
+    b_j=\frac{a_j}{2}.
+\]
+Every binary expansion occurs in this way, so \(f\) maps \(C\) onto
+\([0,1]\).  Therefore
+\[
+    \operatorname{card}(C)\ge\mathfrak c.
+\]
+Since \(C\subset\mathbb R\), the reverse inequality is immediate.
+\end{proof}
+
+The map in the preceding proof extends naturally to all of \([0,1]\)
+by declaring it constant on each complementary interval of \(C\).
+The resulting increasing continuous function
+\[
+    f:[0,1]\longrightarrow[0,1]
+\]
+is called the \emph{Cantor function} or
+\emph{Cantor--Lebesgue function}.  It is constant on every component
+of \([0,1]\setminus C\) while still mapping \([0,1]\) onto itself.
+
+The construction also admits a useful generalization.  Let
+\[
+    0<\alpha_j<1.
+\]
+Starting from \(K_0=[0,1]\), construct \(K_j\) from \(K_{j-1}\) by
+removing from each component interval its open middle
+\(\alpha_j\)-fraction.  The limiting set
+\[
+    K=\bigcap_{j=0}^{\infty}K_j
+\]
+is a \emph{generalized Cantor set}, and
+\[
+    m(K_j)
+    =
+    (1-\alpha_j)m(K_{j-1}).
+\]
+Hence
+\[
+    \boxed{
+    m(K)
+    =
+    \prod_{j=1}^{\infty}(1-\alpha_j).
+    }
+\]
+For the ordinary Cantor set, \(\alpha_j=\frac13\), so the product
+vanishes.  If \(\alpha_j\to0\) sufficiently rapidly, however, the
+product can be positive.  Thus there exist compact nowhere dense
+sets of positive Lebesgue measure.
+
+\begin{remark}
+The inclusions
+\[
+    \mathcal B_{\mathbb R}
+    \subset
+    \mathcal L
+    \subset
+    \mathcal P(\mathbb R)
+\]
+are both proper.  The first follows, for example, from completeness:
+every subset of the null Cantor set is Lebesgue measurable, whereas
+there are more such subsets than Borel sets.  The second is the
+nonmeasurability phenomenon encountered in
+Section~\ref{sec:measures-introduction}.
+\end{remark}
+
+
+\Needspace{10\baselineskip}
+\medskip
+\noindent\textbf{Exercises.}
+
+\begin{exercise}[Intervals and atoms of a Lebesgue--Stieltjes measure]
+Let \(F\) be increasing and right continuous, and let \(\mu_F\) be
+its associated Lebesgue--Stieltjes measure.  Write
+\[
+    F(a-)=\lim_{x\uparrow a}F(x).
+\]
+Show that
+\[
+    \mu_F(\{a\})
+    =
+    F(a)-F(a-),
+\]
+and compute
+\[
+    \mu_F([a,b)),
+    \qquad
+    \mu_F([a,b]),
+    \qquad
+    \mu_F((a,b)).
+\]
+
+\smallskip
+\noindent\textit{Hint.}
+Use continuity of measures on monotone sequences of half-open
+intervals, together with
+\[
+    \mu_F((a,b])=F(b)-F(a).
+\]
+In particular, the jump of \(F\) at \(a\) is exactly the mass of the
+atom \(\{a\}\).
+\end{exercise}
+
+
+\Needspace{18\baselineskip}
+\begin{exercise}[Positive measure and nonmeasurable subsets]
+Let \(E\in\mathcal L\).
+
+\begin{enumerate}
+    \item Let \(N\subset[0,1]\) be the nonmeasurable representative
+    set constructed in Section~\ref{sec:measures-introduction}.  Show
+    that if
+    \[
+        E\subset N,
+    \]
+    then
+    \[
+        m(E)=0.
+    \]
+
+    \item Show that if
+    \[
+        m(E)>0,
+    \]
+    then \(E\) contains a non-Lebesgue-measurable subset.
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+It suffices to treat \(E\subset[0,1]\).  Using the rational
+translations \(N_r\) from Section~\ref{sec:measures-introduction},
+write
+\[
+    E=\bigsqcup_{r\in R}(E\cap N_r).
+\]
+If every piece were measurable, translation invariance would force a
+contradiction.
+\end{exercise}
+
+
+\begin{exercise}[A positive-measure set has interior in its
+difference set]
+Let \(E\in\mathcal L\) with
+\[
+    m(E)>0.
+\]
+
+\begin{enumerate}
+    \item Show that for every \(\alpha<1\) there exists an open
+    interval \(I\) such that
+    \[
+        m(E\cap I)>\alpha\,m(I).
+    \]
+
+    \item Deduce that
+    \[
+        E-E
+        =
+        \{x-y:x,y\in E\}
+    \]
+    contains an open interval centered at \(0\).
+\end{enumerate}
+
+\smallskip
+\noindent\textit{Hint.}
+For the first part, approximate a finite-measure portion of \(E\) by
+a finite union of intervals using
+Proposition~\ref{prop:finite-union-open-interval-approximation}.
+For the second, choose \(\alpha>\frac34\).  If
+\[
+    |h|<\frac12m(I),
+\]
+compare \(E\cap I\) with its translate \(E\cap I+h\); their measures
+are too large for them to be disjoint.
+\end{exercise}
+
+% ============================================================
+% Chapter 1: Measures
+% Section 1.6
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 1, §1.6.
+%
+% Treatment:
+%   Highly compressed.
+%   Proposition 1.23 is retained as the only substantial
+%   mathematical result.
+% ============================================================
+
+
+\Needspace{10\baselineskip}
+\section{Notes and References}
+\label{sec:measures-notes-references}
+
+The development of measure theory is closely tied to the search for
+a satisfactory theory of integration.  The nonmeasurable sets
+encountered in Section~\ref{sec:measures-introduction} reflect a
+genuine limitation rather than a defect of the construction:
+translation invariance, geometric normalization, and additivity
+cannot simultaneously be imposed on all subsets of Euclidean space.
+The Banach--Tarski phenomenon gives an even stronger obstruction in
+dimensions \(n\ge3\).
+
+\begingroup
+\emergencystretch=1em
+The definition
+\[
+    \mathcal M(\mathcal E)
+    =
+    \bigcap
+    \left\{
+        \mathcal M:
+        \mathcal M\text{ is a }\sigma\text{-algebra and }
+        \mathcal E\subset\mathcal M
+    \right\}
+\]
+is intrinsically nonconstructive.  Repeatedly taking complements and
+countable unions through finitely many stages need not generate the
+whole \(\sigma\)-algebra.  The correct construction proceeds through
+the countable ordinals.
+\par\endgroup
+
+Let \(\Omega\) denote the set of countable ordinals.  Starting from a
+family \(\mathcal E\subset\mathcal P(X)\), define recursively
+collections \(\mathcal E_\alpha\), \(\alpha\in\Omega\), by taking at
+each successor stage the countable unions and complements of sets
+constructed previously, and at each limit stage the union of all
+earlier collections.
+
+\begin{proposition}
+\label{prop:generated-sigma-transfinite}
+With the notation above,
+\[
+    \boxed{
+    \mathcal M(\mathcal E)
+    =
+    \bigcup_{\alpha\in\Omega}\mathcal E_\alpha.
+    }
+\]
+\end{proposition}
+
+\begin{proof}
+Transfinite induction gives
+\[
+    \mathcal E_\alpha\subset\mathcal M(\mathcal E)
+    \qquad
+    (\alpha\in\Omega),
+\]
+so
+\[
+    \bigcup_{\alpha\in\Omega}\mathcal E_\alpha
+    \subset
+    \mathcal M(\mathcal E).
+\]
+
+Conversely, let
+\[
+    \mathcal N
+    =
+    \bigcup_{\alpha\in\Omega}\mathcal E_\alpha.
+\]
+Every countable family of ordinals in \(\Omega\) has a countable
+supremum.  Hence, if \(E_j\in\mathcal N\), all the \(E_j\)'s occur
+before some common countable stage, and therefore both
+\[
+    \bigcup_{j=1}^{\infty}E_j
+    \qquad\text{and}\qquad
+    E_1^c
+\]
+belong to a later \(\mathcal E_\alpha\).  Thus \(\mathcal N\) is a
+\(\sigma\)-algebra containing \(\mathcal E\), so
+\[
+    \mathcal M(\mathcal E)\subset\mathcal N.
+\]
+\end{proof}
+
+\Needspace{14\baselineskip}
+Some authors formulate measure theory on \(\sigma\)-rings rather than
+\(\sigma\)-algebras.  This avoids forcing the whole underlying space
+to be measurable, but for the applications developed here the
+\(\sigma\)-algebra formulation is more convenient.
+
+The outer-measure construction and the measurability criterion used
+in Section~\ref{sec:outer-measures} are due to Carath\'eodory and form
+the standard modern route from elementary set functions to measures.
+The extension theorem has closely related historical formulations due
+to Fr\'echet, Hahn, Carath\'eodory, and Hopf.
+
+Lebesgue's original construction of measure on \(\mathbb R\) was
+based directly on countable coverings by intervals.  The
+Carath\'eodory criterion subsequently provided the cleaner abstract
+formulation used here.  Although Lebesgue measure can be extended
+beyond the usual Lebesgue \(\sigma\)-algebra while preserving some of
+its geometric properties, no extension to all subsets of
+\(\mathbb R\) can retain the full combination of properties demanded
+at the beginning of the chapter.
+

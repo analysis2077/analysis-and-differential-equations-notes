@@ -1,0 +1,87 @@
+% Course artwork, title and colophon. A4, all coordinates in millimetres.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{config/ba-cover}[2026/12/27 Standalone course cover]
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\newsavebox{\BA@titlebox}
+\newcommand{\BA@FitLine}[2]{%
+  \sbox{\BA@titlebox}{#2}%
+  \ifdim\wd\BA@titlebox>#1\relax
+    \resizebox{#1}{!}{\usebox{\BA@titlebox}}%
+  \else\usebox{\BA@titlebox}\fi
+}
+
+\newcommand{\BA@Motif}{%
+  \begin{scope}[line join=round,line cap=round]
+    \colorlet{A}{BASignature}\colorlet{B}{BAComplement}
+    \colorlet{C}{BAThemeSecondary}\colorlet{Line}{BASoftRule}
+    \draw[A,line width=.88pt] (0,1)..controls(10,-3.6)and(18,-2)..(28,1) .. controls(40,5)and(51,-2)..(60,-1);
+    \draw[C,line width=.74pt] (0,3)..controls(10,-1)and(15,0)..(26,2.5) .. controls(39,5.5)and(51,0)..(60,1.5);
+    \draw[A,line width=.83pt] (26.2,0) arc[start angle=180,end angle=360,radius=3.8];
+    \foreach \a in {208,238,268,298,328}{\draw[A,line width=.68pt] (30,0)++(\a:4.9)--++(\a:1);}
+    \draw[B,line width=.58pt] (35,0)--(44,0);
+  \end{scope}%
+}
+
+
+% Original vector artwork for the portable edition and missing image slots.
+\newcommand{\BA@VectorField}[1]{%
+  \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+    \shade[top color=BAThemeDark,bottom color=BAThemeDark!52!BASignature]
+      (0,0) rectangle (210,#1);
+    \begin{scope}[shift={(105,#1/2)}]
+      \foreach \r in {19,35,54,75,99,125}{
+        \draw[white,opacity=.13,line width=.42pt] (0,0) circle (\r);
+      }
+      \foreach \a in {0,10,...,350}{
+        \draw[white,opacity=.27,line width=.48pt] (\a:73.8)--(\a:75);
+      }
+      \draw[BAComplement!70!white,line width=1.05pt] (42:54) arc[start angle=42,end angle=101,radius=54];
+      \draw[BASignature!45!white,line width=.9pt] (205:54) arc[start angle=205,end angle=258,radius=54];
+      \foreach \a in {24,100,170,240,330}{\fill[BAComplement!48!white] (\a:54) circle (.72);}
+      \begin{scope}[shift={(-75,0)},scale=2.5]
+        \colorlet{BASignature}{BASignature!35!white}
+        \colorlet{BAComplement}{BAComplement!63!white}
+        \colorlet{BAThemeSecondary}{BAThemeSecondary!35!white}
+        \BA@Motif
+      \end{scope}
+    \end{scope}
+  \end{scope}
+}
+\newcommand{\BA@VectorBand}{\BA@VectorField{88}}
+\newcommand{\BA@CourseCover}{%
+  \clearpage\thispagestyle{empty}%
+  \pdfbookmark[0]{\BA@title}{course.cover}%
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
+    \begin{scope}
+      \clip (current page.north west) rectangle ([yshift=-210mm]current page.north east);
+      \BAIfArtworkTF{%
+        \IfFileExists{\BA@coverimage}
+          {\BA@CropToPageTop{\BA@coverimage}{210mm}{\BACoverPosition}}
+          {\BA@VectorField{210}}%
+      }{\BA@VectorField{210}}%
+      \fill[white,opacity=.06] (current page.north west) rectangle ([yshift=-210mm]current page.north east);
+    \end{scope}
+    \begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+      \fill[white] (0,210) rectangle (210,297);
+      \draw[BASignature,line width=2.2pt] (0,210) -- (163.8,210);
+      \draw[BAComplement,line width=2.2pt] (163.8,210) -- (210,210);
+      \fill[BASignature] (20,228)--(21.5,228)--(23,224)--(21.5,224)--cycle;
+      \fill[BAComplement] (22.9,228)--(24.4,228)--(25.9,224)--(24.4,224)--cycle;
+      \node[anchor=west,text=BAThemeTitle,font=\sffamily\bfseries\fontsize{11}{13}\selectfont]
+        at (29.5,226) {\BA@FitLine{96mm}{\MakeUppercase{\BA@subtitle}}};
+      \begin{scope}[shift={(130,226)}]\BA@Motif\end{scope}
+      \node[anchor=west,text=BAThemeDark,font=\sffamily\bfseries\fontsize{39}{46}\selectfont]
+        at (19.2,245) {\BA@FitLine{171mm}{\BA@title}};
+      \draw[BASoftRule,line width=.65pt] (20,259) -- (190,259);
+      \node[anchor=base west,text=BAThemeDark,font=\sffamily\bfseries\fontsize{13}{16}\selectfont]
+        at (20,272) {\BA@FitLine{137mm}{\BA@author}};
+      \node[anchor=base west,text=BAThemeMuted,font=\sffamily\fontsize{10}{12}\selectfont]
+        at (20,280) {\BA@FitLine{137mm}{\BA@affiliation
+          \ifdefempty{\BA@date}{}{\ifdefempty{\BA@affiliation}{}{\enspace\textcolor{BAThemeTitle}{/}\enspace}\BA@date}}};
+      \node[anchor=east] at (190,274) {\BAThemeLogo[22mm]};
+    \end{scope}
+  \end{tikzpicture}%
+  \null\clearpage
+}
+\endinput

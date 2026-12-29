@@ -1,0 +1,3140 @@
+\HAChapter{04}{Singular Integrals (I)}{\HABookSource{69--90}}
+\label{ch:singular-integrals-i}
+
+\HABriefing{
+  focus={Homogeneous kernels, spherical cancellation and the method of rotations.},
+  advice={Sensei, pair the directions $\theta$ and $-\theta$. What happens to the even part?},
+  duty={Compare $\Omega(\theta)=\theta_1$ with $\Omega(\theta)=\theta_1^2-1/n$.}
+}{
+  objective={Find out when the kernel $K(x)=|x|^{-n}\Omega(x/|x|)$ defines a bounded principal value operator.},
+  prerequisites={Polar coordinates, the Hilbert transform and Fourier multipliers.},
+  route={\HARoute
+    {Check that $\int_{S^{n-1}}\Omega\,d\sigma=0$.}
+    {Average directional Hilbert transforms to recover the odd part.}
+    {Treat even kernels via Riesz transforms.}},
+  output={\textbf{Theorem~\ref{th:c4-homogeneous}.} Suppose $\Omega$ has mean zero on $S^{n-1}$, $\Omega_{\mathrm{odd}}\in L^1$ and $\Omega_{\mathrm{even}}\in L^q$ for some $q>1$. Then the operator is bounded on $L^p(\mathbb R^n)$ for $1<p<\infty$.}
+}
+
+\clearpage
+% Theory. The numbered results correspond to Chapter 4 of the textbook.
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\SIlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\SIr}{\mathbb R}
+\newcommand{\SIs}{\mathcal S}
+\newcommand{\SIv}{\operatorname{p.v.}}
+\newcommand{\SIsgn}{\operatorname{sgn}}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 69
+\section{Definition and examples}\label{sec:singular-integral-examples}
+
+The two halves of the Hilbert kernel contribute opposite logarithms
+when we delete a symmetric interval. In $\SIr^n$ with $n\ge2$ there
+are infinitely many directions to balance. Must they cancel in opposite
+pairs? Consider
+the two functions $u_1$ and $u_1^2-1/n$ on the unit sphere. The first
+changes sign at the antipodal point. The second takes the same value
+there, yet its average is zero since the $n$ coordinate squares have
+equal integrals and sum to one.
+
+Write $S=S^{n-1}$, let $d\sigma$ be surface area, and put
+$\omega_{n-1}=\sigma(S)=n|B(0,1)|$. For $y\ne0$ set $y'=y/|y|$.
+Given $\Omega\in L^1(S)$, define the kernel off the origin and its
+spherical truncations by
+\begin{equation}\label{eq:c4-kernel}
+ K(y)=\frac{\Omega(y')}{|y|^n},\qquad
+ K_\varepsilon=K\mathbf1_{\{|y|>\varepsilon\}},\qquad
+ T_\varepsilon f(x)=\int_{|y|>\varepsilon}K(y)f(x-y)\,dy .
+\end{equation}
+Initially $f\in\SIs(\SIr^n)$. The exponent $n$ puts exactly the same
+mass in each doubling annulus. Indeed, polar coordinates give
+\[
+ \int_{a<|y|<b}K(y)\,dy=\log(b/a)\int_S\Omega\,d\sigma ,
+ \qquad 0<a<b<\infty .
+\]
+For $|K|$ the formula holds with $|\Omega|$. Thus, unless $\Omega=0$
+almost everywhere, ordinary local integrability fails at zero.
+
+\HAIdea{Separate the radial and angular tasks}
+Test the candidate kernel on the simple function
+$\phi(ru)=c+r\,b\cdot u$ for $r<1$, where $c$ is a scalar and
+$b$ is a fixed vector. A cutoff outside the ball plays no role
+in this calculation. On the inner annulus polar coordinates give
+\[
+ \begin{aligned}
+ \int_{\varepsilon<|y|<1} K(y)\phi(y)\,dy
+ &=\int_S\Omega(u)\int_\varepsilon^1
+                  (c+r\, b\cdot u)\,\frac{dr}r\,d\sigma(u)\\
+ &=c\log(1/\varepsilon)\int_S\Omega\,d\sigma
+       +(1-\varepsilon)\int_S\Omega(u)(b\cdot u)\,d\sigma(u).
+ \end{aligned}
+\]
+Only the value $c$ can create a divergent term. Taylor's theorem
+would give similar formulas for a polynomial of any degree, but
+all we need from a test function is a first-order bound on
+$\phi(y)-\phi(0)$. This observation determines the subtraction
+in the next proof.
+
+\begin{proposition}[Spherical cancellation]\label{prop:c4-cancellation}
+The limit of $K_\varepsilon$ in $\SIs'$ exists precisely when
+$\int_S\Omega\,d\sigma=0$. This is also necessary and sufficient for
+$T_\varepsilon f(x)$ to have a finite limit at every $x$ for every
+Schwartz function $f$.
+\end{proposition}
+\begin{proof}
+Write $\phi(y)=\phi(0)+[\phi(y)-\phi(0)]$ inside the unit ball.
+The constant term contributes $\phi(0)\log(1/\varepsilon)\int_S\Omega$.
+The remaining two terms have the limit
+\begin{equation}\label{eq:c4-subtraction}
+ \int_{|y|<1}K(y)\big(\phi(y)-\phi(0)\big)\,dy
+       +\int_{|y|>1}K(y)\phi(y)\,dy .
+\end{equation}
+Their absolute integrals are bounded by
+\[
+ \|\Omega\|_1\left(\|\nabla\phi\|_\infty\int_0^1 dr+
+     \sup_y (1+|y|)|\phi(y)|\int_1^\infty\frac{dr}{r^2}\right).
+\]
+This majorant both permits passage to the limit and gives continuity
+in the Schwartz topology. Choosing $\phi(0)=1$ forces cancellation.
+Under this condition \eqref{eq:c4-subtraction} defines $\SIv K$,
+the \emph{principal value distribution}. Setting $\phi(y)=f(x-y)$
+gives $Tf(x)=(\SIv K)*f(x)$, with convolution understood as testing
+the distribution against this translate of the reflected function.
+Conversely, if $f=1$ on $B(0,2)$, the same logarithm occurs at
+every $x\in B(0,1)$.
+\end{proof}
+
+Compactly supported H\"older data of order $0<\beta\le1$ also suffice.
+The first radial integral becomes $\int_0^1r^{\beta-1}\,dr$. In
+dimension one $S^0$ carries unit masses at $1,-1$ and cancellation
+forces $T=\pi\Omega(1)H$. In higher dimensions both of our initial
+examples occur in potential theory.
+
+\HARemark{Count the positive and negative arcs}
+Write $u=(\cos\theta,\sin\theta)$ in the plane. For the even example
+$\Omega(u)=u_1^2-1/2$ the double-angle formula gives
+$\Omega=\tfrac12\cos(2\theta)$. At $\theta=0,\pi$ the value is $1/2$.
+At $\theta=\pi/2,3\pi/2$ it is $-1/2$. Compute one positive arc,
+\[
+ \int_{-\pi/4}^{\pi/4}\tfrac12\cos(2\theta)\,d\theta
+ =\left[\tfrac14\sin(2\theta)\right]_{-\pi/4}^{\pi/4}=\tfrac12 .
+\]
+Rotation by $\pi/2$ negates the integrand, while rotation by $\pi$
+preserves it. Consequently the four successive arc integrals
+are $1/2,-1/2,1/2,-1/2$. On a doubling annulus each must be
+multiplied by $\log2$.
+
+\input{figures/learn04-signs}
+
+\SIlead{How the shape of a deletion enters.}
+Let $\rho:S\to(0,\infty)$ be measurable and bounded above and below
+by positive constants. Compare deletion of the ball of radius
+$\varepsilon$ with deletion of $0<r<\varepsilon\rho(u)$ on each
+ray. In the second integral minus the first we obtain
+\[
+ \int_S\Omega(u)\int_{\varepsilon\rho(u)}^\varepsilon
+                          \phi(ru)\,\frac{dr}{r}\,d\sigma(u).
+\]
+The limits on the inner integral are oriented. Replacing $\phi(ru)$
+by $\phi(0)$ costs at most
+$\varepsilon\|\nabla\phi\|_\infty\int_S|\Omega||1-\rho|\,d\sigma$.
+The new limit is therefore
+\[
+ \SIv K-\left(\int_S\Omega(u)\log\rho(u)\,d\sigma(u)\right)\delta_0 .
+\]
+If $\Omega$ is odd and $\rho$ even, this correction vanishes.
+For the even example $\Omega(u)=u_1^2-1/n$, $n\ge2$, take
+$\rho(u)=e^{\Omega(u)}$. The shape is still symmetric about zero
+but the coefficient is now $-\int_S\Omega^2\,d\sigma<0$. The
+spherical convention in \eqref{eq:c4-kernel} thus has content even
+among symmetric cutoffs. Convolution turns this change at a single
+point of the kernel into a multiple of the entire input.
+
+\HARemark{Evaluate the correction for one shape}
+Take the same planar profile and $\rho=e^\Omega$.
+The radius at the horizontal axis is $\varepsilon e^{1/2}$.
+At the vertical axis it is $\varepsilon e^{-1/2}$. Using
+$\cos^2(2\theta)=(1+\cos(4\theta))/2$ gives
+\[
+ \begin{aligned}
+ -\int_S\Omega\log\rho\,d\sigma
+ &=-\frac14\int_0^{2\pi}\cos^2(2\theta)\,d\theta\\
+ &=-\frac18\int_0^{2\pi}(1+\cos(4\theta))\,d\theta
+ =-\frac{\pi}{4}.
+ \end{aligned}
+\]
+The horizontal sectors lose positive mass. The vertical sectors
+keep additional negative mass. Both changes have the same sign,
+which agrees with the correction $-(\pi/4)f(x)$ after convolution.
+
+\SIlead{A planar layer.}
+Give a sheet in $\SIr^3$ the smooth compactly supported density
+$f$ on $\SIr^2$. At height $t>0$ its Newtonian potential, up to a
+physical constant, is
+\[
+ U(x,t)=\int_{\SIr^2}\frac{f(y)}{(|x-y|^2+t^2)^{1/2}}\,dy .
+\]
+The denominator stays away from zero locally in $t>0$, so differentiation
+under the integral and \eqref{eq:c1-pkernel} give
+\[
+ \partial_t U=-2\pi P_t*f,\qquad
+ \partial_{x_1}U=-\int_{\SIr^2}
+       \frac{z_1 f(x-z)}{(|z|^2+t^2)^{3/2}}\,dz .
+\]
+The first expression tends to $-2\pi f(x)$. In the second, subtract
+$f(x)$ inside $|z|<1$ by oddness. There the integrand is bounded by
+$\|\nabla f\|_\infty/|z|$, integrable in the plane. Outside, the bound
+$|z|^{-2}|f(x-z)|$ suffices. The boundary value is therefore the
+principal value with $\Omega(u)=-u_1$.
+
+\SIlead{Two derivatives in the plane.}
+For $L(z)=\log(1/|z|)$, the first derivatives $-z_j/|z|^2$ are
+locally integrable. Indeed the boundary term from differentiating
+outside $B(0,\varepsilon)$ is $O(\varepsilon|\log\varepsilon|)$.
+For the second derivative it is worth recording every sign. Set
+$g_j(z)=-z_j/|z|^2$, $D_\varepsilon=\{|z|>\varepsilon\}$.
+For a compactly supported smooth test $\phi$ the definition gives
+\[
+ \begin{aligned}
+ \langle\partial_k g_j,\phi\rangle
+ &=-\lim_{\varepsilon\downarrow0}\int_{D_\varepsilon}g_j\partial_k\phi\\
+ &=\lim_{\varepsilon\downarrow0}
+ \left(\int_{D_\varepsilon}(\partial_k g_j)\phi
+       -\int_{|z|=\varepsilon}g_j\phi\,\nu_k\,d\sigma_\varepsilon\right).
+ \end{aligned}
+\]
+Only the first term uses the ordinary derivative
+$\partial_k g_j=-\delta_{jk}|z|^{-2}+2z_jz_k|z|^{-4}$.
+Its angular average vanishes. Indeed $\int u_ju_k=0$ for $j\ne k$
+by a coordinate reflection, while
+$\int u_1^2=\int u_2^2=\sigma(S^1)/2=\pi$. On the inner boundary
+the three factors from $g_j$, $\nu_k$ and length are
+$-u_j/\varepsilon$, $-u_k$ and $\varepsilon$, respectively.
+This gives
+\[
+ \partial_k\partial_j L
+   =\SIv\,\frac{2z_jz_k-\delta_{jk}|z|^2}{|z|^4}
+       -\pi\delta_{jk}\delta_0 .
+\]
+To see the last term, the outward normal of the punctured region on
+its inner circle is $-u$. The subtracted boundary integral is
+$\int_{S^1}u_ju_k\phi(\varepsilon u)\,d\sigma(u)\to
+\pi\delta_{jk}\phi(0)$. Thus $\partial_1\partial_2(L*f)$ has the
+even angular factor $2u_1u_2$, whereas summing the diagonal entries
+gives $\Delta L=-2\pi\delta_0$. For $\Delta=\sum_j\partial_j^2$
+one solution of $\Delta V=f$ is consequently $V=-(L*f)/(2\pi)$.
+Compare Exercise~\ref{fa:ex:4.10}. Knowing the ordinary kernel at
+every nonzero point would miss the term supported at zero.
+
+% Textbook, p. 70
+\section{The Fourier transform of the kernel}\label{sec:kernel-transform}
+
+Scaling predicts the degree of the symbol. It gives no bound on the
+symbol as we change direction. We first separate these two issues.
+If $h(\lambda x)=\lambda^a h(x)$ for $\lambda>0$, changing variables
+in its pairing with $\phi_\lambda(x)=\lambda^{-n}\phi(x/\lambda)$
+moves the factor $\lambda^a$ outside the integral.
+
+\begin{definition}[Homogeneity]\label{def:c4-degree}
+A distribution $U$ has degree $a$ if
+$\langle U,\phi_\lambda\rangle=\lambda^a\langle U,\phi\rangle$
+for every test function $\phi$ and every $\lambda>0$.
+\end{definition}
+
+\HAIdea{Keep the mass of a rescaled test fixed}
+The normalization of $\phi_\lambda$ matters. To compute it take
+$x=\lambda z$ and keep the differential visible,
+\[
+ \int h(x)\phi_\lambda(x)\,dx
+   =\int h(\lambda z)\lambda^{-n}\phi(z)\lambda^n\,dz
+   =\lambda^a\int h(z)\phi(z)\,dz .
+\]
+This change of variables remains legitimate for an absolutely
+convergent integral with an inner deletion. In the present case
+the integration domain changes as well,
+\[
+ \int_{|x|>\varepsilon}K(x)\phi_\lambda(x)\,dx
+ =\lambda^{-n}\int_{|z|>\varepsilon/\lambda}K(z)\phi(z)\,dz .
+\]
+Let the inner radius tend to zero with $\lambda$ fixed. Thus
+$\SIv K$ has degree $-n$. Since
+$\langle\delta_0,\phi_\lambda\rangle=\lambda^{-n}\phi(0)$,
+$\delta_0$ has the same degree. Homogeneity alone cannot determine
+its coefficient.
+For functions, the same change of scale gives
+$T[f(\lambda\,\cdot)](x)=Tf(\lambda x)$, the starting point of
+Exercise~\ref{fa:ex:4.1}.
+
+\begin{proposition}[Degree after transformation]\label{prop:c4-degree}
+If $U\in\SIs'$ has degree $a$, then $\widehat U$ has degree $-n-a$.
+The inverse transform obeys the same rule.
+\end{proposition}
+\begin{proof}
+By Definition~\ref{def:c1-tempered} the pairing is bilinear. Since
+$\widehat{\phi_\lambda}(\xi)=\widehat\phi(\lambda\xi)$,
+\[
+ \langle\widehat U,\phi_\lambda\rangle
+ =\lambda^{-n}\langle U,(\widehat\phi)_{1/\lambda}\rangle
+ =\lambda^{-n-a}\langle\widehat U,\phi\rangle .
+\]
+Reflection commutes with dilation, which proves the inverse assertion.
+\end{proof}
+
+\HARemark{Test the exponent on a point mass}
+The inverse scaling inside the Fourier transform follows from
+\[
+ \widehat{\phi_\lambda}(\xi)
+ =\int \phi(z)e^{-2\pi i\lambda z\cdot\xi}\,dz
+ =\widehat\phi(\lambda\xi)
+ =\lambda^{-n}(\widehat\phi)_{1/\lambda}(\xi).
+\]
+Taking $U=\delta_0$ gives $a=-n$, so the predicted transformed
+degree is $0$. Directly,
+$\langle\widehat{\delta_0},\phi\rangle=\widehat\phi(0)=\int\phi$.
+Thus the constant multiplier $1$ on the Fourier side records an
+addition concentrated at a single point in space.
+
+\SIlead{A radial calibration.}
+For $0<\operatorname{Re}z<n$ the function $|x|^{-z}$ is locally
+integrable and tempered. The degree suggests the power on the right in
+\begin{equation}\label{eq:c4-power}
+ \mathcal F(|x|^{-z})(\xi)=
+ \pi^{z-n/2}\frac{\Gamma((n-z)/2)}{\Gamma(z/2)}\,|\xi|^{z-n}.
+\end{equation}
+Here and below a positive base raised to a complex power uses the real
+logarithm. We compute the constant in a way that also rules out any
+extra distribution at zero. Substituting $s=\pi t|x|^2$ in the gamma
+integral gives
+\[
+ |x|^{-z}=\frac{\pi^{z/2}}{\Gamma(z/2)}
+       \int_0^\infty t^{z/2-1}e^{-\pi t|x|^2}\,dt .
+\]
+First integrate over a compact subinterval of $(0,\infty)$. By
+Lemma~\ref{lem:c1-gaussian} the transformed integrand becomes
+$t^{(z-n)/2-1}e^{-\pi|\xi|^2/t}$. Now $s=\pi|\xi|^2/t$ gives
+\eqref{eq:c4-power}. In pairings with a Schwartz test, replacing $z$
+in the integrands by $\operatorname{Re}z$ bounds the absolute integrals
+by constants times the pairings of $|x|^{-\operatorname{Re}z}$ and
+$|\xi|^{\operatorname{Re}z-n}$ with the corresponding absolute tests.
+Both are finite, so the calculation holds throughout $\SIs'$.
+
+For reference, the second substitution reverses the integration
+limits. If $b=\pi|\xi|^2>0$, then $t=b/s$ and $dt=-bs^{-2}\,ds$,
+so that
+\[
+ \int_0^\infty t^{(z-n)/2-1}e^{-b/t}\,dt
+   =b^{(z-n)/2}\int_0^\infty s^{(n-z)/2-1}e^{-s}\,ds .
+\]
+The power of $\pi$ is therefore $z/2+(z-n)/2=z-n/2$.
+Writing $c(z)$ for the coefficient in \eqref{eq:c4-power}, one finds
+$c(z)c(n-z)=1$, as required by applying Fourier transformation twice
+to an even function. For $z=n/2$ the coefficient is one. In the
+special case $n=3$, $z=1$, the formula reads
+$\mathcal F(|x|^{-1})=\pi^{-1}|\xi|^{-2}$. Multiplication by
+$-4\pi^2|\xi|^2$ gives the constant $-4\pi$. Thus
+$\Delta(|x|^{-1})=-4\pi\delta_0$, although the ordinary Laplacian
+vanishes at every nonzero point. This is the three-dimensional
+counterpart of the logarithmic calculation above.
+
+\subsection{The equator in frequency space}
+
+For the critical degree $-n$ the radial measure is $dr/r$. At a
+frequency $\xi$ the oscillation along $u$ has speed $2\pi|u\cdot\xi|$.
+Directions nearly perpendicular to $\xi$ can contribute over a long
+range of radii before oscillation takes effect.
+
+\begin{theorem}[The angular multiplier]\label{th:c4-transform}
+Suppose $\Omega\in L^1(S)$ and $\int_S\Omega\,d\sigma=0$.
+The transform of $\SIv K$ is a locally integrable function $m$
+of degree zero. For almost every $e\in S$ and every $\rho>0$ one
+may take
+\begin{equation}\label{eq:c4-multiplier}
+ m(\rho e)=\int_S\Omega(u)
+ \left(\log\frac{1}{|u\cdot e|}-\frac{i\pi}{2}\SIsgn(u\cdot e)\right)
+ \,d\sigma(u).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $0<a<1<b$, the kernel restricted to $a<|y|<b$ is integrable.
+Insert a damping factor $e^{-\delta|y|}$, $\delta>0$. Since constants
+in $u$ integrate to zero against $\Omega$, the transform is
+\[
+ m_{\delta,a,b}(\xi)=\int_S\Omega(u)
+   \int_a^b \big(e^{-(\delta+2\pi i u\cdot\xi)r}-e^{-r}\big)
+                      \frac{dr}{r}\,d\sigma(u).
+\]
+For fixed $\delta$, the inner integrand on $(0,1)$ is bounded by
+$1+\delta+2\pi|\xi|$, using the integral of the derivative along the
+line between the two exponents. On $(1,\infty)$ use
+$(e^{-\delta r}+e^{-r})/r$. Thus as $a\downarrow0$ and $b\uparrow\infty$
+we have convergence both pointwise and against Schwartz tests.
+
+\HARemark{Resolve the complex logarithm along a segment}
+For $\operatorname{Re}w>0$ let $s(v)=1+v(w-1)$, $0\le v\le1$.
+By the fundamental theorem of calculus,
+\[
+ \frac{e^{-wr}-e^{-r}}{r}
+ =-(w-1)\int_0^1 e^{-s(v)r}\,dv .
+\]
+Set $c=\min(1,\operatorname{Re}w)>0$. The absolute double integral
+is at most $|w-1|\int_0^\infty e^{-cr}\,dr=|w-1|/c$. Fubini gives
+\[
+ \begin{aligned}
+ \int_0^\infty\frac{e^{-wr}-e^{-r}}r\,dr
+ &=-(w-1)\int_0^1 \frac{dv}{1+v(w-1)}\\
+ &=-[\log(1+v(w-1))]_{v=0}^{v=1}=-\log w .
+ \end{aligned}
+\]
+The argument lies in $(-\pi/2,\pi/2)$ along this segment. In
+particular for $w=\delta+2\pi i\,u\cdot\xi$ it tends to
+$(\pi/2)\SIsgn(u\cdot\xi)$ as $\delta\downarrow0$ when
+$u\cdot\xi\ne0$. This yields the minus sign in the imaginary part
+of the multiplier. For positive $\delta$ we have
+\[
+ m_\delta(\xi)=-\int_S\Omega(u)\log(\delta+2\pi i u\cdot\xi)\,d\sigma(u).
+\]
+In the original variables the corresponding distribution acts by
+\eqref{eq:c4-subtraction} with the factor $e^{-\delta|y|}$ in both
+integrals. Its limit is $\SIv K$ by the very same majorants.
+
+We still have to pass to the limit in frequency. For $0<\delta<1$,
+$\xi=\rho e$, and $u\cdot e\ne0$, the modulus of the logarithm is at most
+\[
+ C+|\log\rho|+\log\frac1{|u\cdot e|}.
+\]
+Indeed the imaginary part is bounded. The modulus of the input is at least
+$2\pi\rho|u\cdot e|$ and at most $1+2\pi\rho$. In dimension $n\ge2$,
+integration of any function of $s=u\cdot e$ in the variable $e$
+uses the measure
+$\omega_{n-2}(1-s^2)^{(n-3)/2}\,ds$ on $(-1,1)$, as follows by
+slicing the sphere at polar angle $\arccos s$. Its density is bounded
+near zero. Consequently
+\begin{equation}\label{eq:c4-log}
+ \sup_{u\in S}\int_S\left(\log\frac1{|u\cdot e|}\right)^r d\sigma(e)
+ <\infty \qquad (1\le r<\infty),
+\end{equation}
+since $s=e^{-v}$ turns the singularity into the integrable tail
+$v^r e^{-v}$. For $n=1$ the logarithm vanishes.
+
+To verify the slicing factor, rotate so that $u$ is the first
+coordinate vector and write $e=(\cos\theta,\sin\theta\,v)$ with
+$0<\theta<\pi$, $v\in S^{n-2}$. The tangent vector in $\theta$
+has length one. Each of the $n-2$ mutually orthogonal tangential
+directions in $v$ is scaled by $\sin\theta$ and is perpendicular
+to the first vector. Thus
+\[
+ d\sigma(e)=(\sin\theta)^{n-2}\,d\theta\,d\sigma(v),\qquad
+ (\sin\theta)^{n-2}\,d\theta=-(1-s^2)^{(n-3)/2}\,ds
+\]
+for $s=\cos\theta$. In dimension two the two points of $S^0$
+parametrize the upper and lower semicircles. The factor
+$(1-s^2)^{-1/2}$ there is unbounded at $\pm1$ but integrable at
+both ends, where the logarithm stays bounded.
+
+For example, if $|\phi(\rho e)|\le C(1+\rho)^{-n-1}$, the prospective
+majorant in the full integral has integral at most
+\[
+ C_n C\|\Omega\|_1
+    \int_0^\infty \frac{(1+|\log\rho|)\rho^{n-1}}{(1+\rho)^{n+1}}\,d\rho.
+\]
+The bounded angular $L^1$ integral in \eqref{eq:c4-log} was used
+\emph{before} integrating against $\Omega$. The radial integral is
+finite since its integrand has order $\rho^{n-1}|\log\rho|$ at
+zero and $\rho^{-2}\log\rho$ at infinity.
+
+In particular the majorant times $|\Omega(u)|$ and the absolute
+value of a Schwartz test in $\xi$ is integrable in $(u,\xi)$.
+Tonelli also gives angular integrability in $u$ for almost every $e$.
+This order of integration matters for an arbitrary $L^1$ density.
+The limiting real part of $-\log(\delta+2\pi i u\cdot\xi)$ is
+$-\log(2\pi\rho)-\log|u\cdot e|$. The first term drops out by
+cancellation. The limiting imaginary part is
+$-(\pi/2)\SIsgn(u\cdot e)$. Dominated convergence now proves
+\eqref{eq:c4-multiplier} in $\SIs'$ as well as in the asserted directions.
+\end{proof}
+
+Write $\Omega_{\rm e}(u)=(\Omega(u)+\Omega(-u))/2$ and
+$\Omega_{\rm o}=\Omega-\Omega_{\rm e}$. The logarithm is even and
+the sign is odd. Thus the integral of the first against $\Omega_{\rm o}$
+vanishes, as does that of the second against $\Omega_{\rm e}$.
+
+\HARemark{Check the equatorial singularity in dimension three}
+For $n=3$ and $u=e_3$ the variable $s=u\cdot e$ is the height
+of $e$ on the unit sphere. Its surface measure is $2\pi\,ds$.
+The band $|s|<h$ therefore has area $4\pi h$ for $0<h<1$.
+Integrating the logarithm over this band gives
+\[
+ \begin{aligned}
+ \int_{|s|<h}\log(1/|s|)\,d\sigma(e)
+ &=4\pi\int_0^h-\log s\,ds\\
+ &=4\pi h\big(1+\log(1/h)\big).
+ \end{aligned}
+\]
+This tends to zero. The spherical integral of the logarithm stays
+small even where the pointwise value is large. Its essential
+supremum on the same band is infinite. Pairing with $L^q$ for
+$q>1$ uses a finite power of the logarithm.
+
+\begin{corollary}[Bounded symbols]\label{cor:c4-symbol}
+Under the cancellation hypothesis, if $\Omega_{\rm o}\in L^1(S)$
+and $\Omega_{\rm e}\in L^q(S)$ for some $q>1$, then
+\[
+ \|m\|_\infty\le \tfrac{\pi}{2}\|\Omega_{\rm o}\|_1
+                +C_{n,q}\|\Omega_{\rm e}\|_q .
+\]
+Thus $T$ extends boundedly to $L^2$.
+\end{corollary}
+\begin{proof}
+Use H\"older with $q,q'$ and \eqref{eq:c4-log}, interchanging $e$ and
+$u$ by symmetry. For $f\in\SIs$ the transform of $Tf$ is $m\widehat f$.
+Indeed for annular kernels this is the ordinary convolution formula,
+and testing with $\phi$ amounts on the kernel side to testing with
+$\int f(x-y)\phi(x)\,dx$, a Schwartz function of $y$. The limit is
+therefore legitimate. Theorem~\ref{th:c1-plancherel} and density finish
+the proof.
+\end{proof}
+
+The same conclusion holds if
+$\int_S|\Omega_{\rm e}|\log^+|\Omega_{\rm e}|\,d\sigma<\infty$,
+the $L\log L$ condition on this finite measure space. Put
+$B=\tfrac12\log(1/|u\cdot e|)$. Where $A=|\Omega_{\rm e}|>1$,
+use $AB\le A\log A+e^B$ (maximize $AB-A\log A$ in $A$).
+The extra integral of $|u\cdot e|^{-1/2}$ is uniformly finite by
+the same slicing argument. On $A\le1$ use \eqref{eq:c4-log}.
+
+\SIlead{Continuity on the sphere.}
+In the setting of Corollary~\ref{cor:c4-symbol} the same formula
+gives a continuous version of the multiplier off zero. Here the
+equators move with $e$, so one should avoid taking their supremum
+inside a logarithm. Fix $e_0$ and, for $e$ near $e_0$, take a
+rotation $O$ with $Oe_0=e$ and $O\to I$ as $e\to e_0$. One can use
+the rotation in the plane of the two vectors, fixing its orthogonal
+complement. Substituting $u=Ov$ and subtracting at $e_0$ gives
+\[
+ |m(e)-m(e_0)|\le
+ C_{n,q}\|\Omega_{\rm e}\circ O-\Omega_{\rm e}\|_q
+ +\frac\pi2\|\Omega_{\rm o}\circ O-\Omega_{\rm o}\|_1 .
+\]
+Take $q$ finite, reducing it to $2$ if necessary for bounded
+densities. For $h\in L^r(S)$, $1\le r<\infty$, choose a continuous
+$g$ within $\eta$ in $L^r$. Rotation invariance gives
+\[
+ \|h\circ O-h\|_r\le 2\eta+
+       \omega_{n-1}^{1/r}\|g\circ O-g\|_\infty .
+\]
+The last term tends to zero by uniform continuity on the compact
+sphere. Then let $\eta$ tend to zero. In dimension one the function
+is constant on each half-line. This observation will allow us to
+evaluate products of symbols at a prescribed direction.
+
+\SIlead{Why the equator matters.}
+For $n\ge2$ set $s=|u_1|$ and let $g$ be
+$1/(s\log^2(1/s))$ on $0<s<e^{-2}$ and zero elsewhere. Near $s=0$ the sphere has a bounded positive slicing density.
+With $z=\log(1/s)$ the two tests become
+\[
+ \begin{aligned}
+ \int_0^{e^{-2}}\frac{ds}{s\log^2(1/s)}
+   &=\int_2^\infty\frac{dz}{z^2}=\tfrac12,\\
+ \int_0^{e^{-2}}\frac{\log(1/s)}{s\log^2(1/s)}\,ds
+   &=\int_2^\infty\frac{dz}z=\infty.
+ \end{aligned}
+\]
+Thus $g\in L^1(S)$ but $g\log(1/s)$ has divergent integral. Take
+$\Omega=g-\omega_{n-1}^{-1}\int_S g$. The multiplier at a single
+direction would tell us little about its essential supremum. Instead,
+as $e\to(1,0,\dots,0)$, Fatou's lemma applied to the nonnegative
+integrand $g(u)\log(1/|u\cdot e|)$ gives infinite lower limit.
+The subtracted average contributes a finite constant independent of
+$e$. The symbol is therefore essentially unbounded. Compare
+Exercises~\ref{fa:ex:4.2} and~\ref{fa:ex:4.3} for continuity under
+stronger hypotheses and the information carried by the odd part.
+
+% Textbook, p. 73
+\section{The method of rotations}\label{sec:rotations}
+
+A bounded symbol settles the $L^2$ question. To reach other exponents
+we need a way of using one-dimensional bounds without losing control as
+the line changes. Fix $u\in S$. Each $x$ has the unique representation
+$x=z+su$, with $z\perp u$ and $s=x\cdot u$. Write $f_{z,u}(t)=f(z+tu)$.
+The change of coordinates is orthogonal, so $dx=dz\,ds$.
+
+\HAIdea{Rotate the coordinates once for the entire family of lines}
+In two dimensions take $u=(3/5,4/5)$ and
+$w=(-4/5,3/5)$. Write $x=su+aw$. Then
+\[
+ \begin{pmatrix}x_1\\x_2\end{pmatrix}
+   =\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}
+      \begin{pmatrix}s\\a\end{pmatrix},
+ \qquad
+ \det\!\left(\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}\right)
+ =\frac{9+16}{25}=1 .
+\]
+The shift $x-tu=(s-t)u+aw$ changes only $s$. We can hold $a$
+fixed, use the line estimate in $s$, then integrate over $a$.
+The same argument uses $n-1$ fixed coordinates in higher dimensions.
+
+\input{figures/learn04-lines}
+
+If $A$ acts on functions of one variable, write
+$A_uf(z+su)=A(f_{z,u})(s)$. For $1\le p<\infty$ Fubini gives
+$f_{z,u}\in L^p(\SIr)$ for almost every $z$ whenever
+$f\in L^p(\SIr^n)$. With $\|Ag\|_p\le C_p\|g\|_p$ we get
+\begin{equation}\label{eq:c4-lines}
+ \int_{\SIr^n}|A_u f|^p
+  =\int_{u^\perp}\|A(f_{z,u})\|_p^p\,dz
+  \le C_p^p\int_{u^\perp}\|f_{z,u}\|_p^p\,dz=C_p^p\|f\|_p^p .
+\end{equation}
+For $p=\infty$ use essential suprema and Fubini on the exceptional
+sets. We always take jointly measurable versions in $(x,u)$.
+For instance, the centered maximal function and truncated Hilbert
+transform on these lines are
+\[
+ M_u f(x)=\sup_{h>0}\frac{1}{2h}\int_{-h}^h |f(x-tu)|\,dt,\qquad
+ H_{u,\varepsilon}f(x)=\frac1\pi\int_{|t|>\varepsilon}
+                   f(x-tu)\,\frac{dt}{t}.
+\]
+Choose a Borel representative of $f$. Integrals over finite intervals
+away from the singularity are measurable by integration with a parameter.
+Limits and countable suprema preserve measurability. Continuity in a
+positive endpoint, wherever the integrals are absolutely convergent,
+lets us use rational endpoints for suprema. We define the first expression where the limit exists,
+\[
+ H_u f=\lim_{\varepsilon\downarrow0}H_{u,\varepsilon}f,\qquad
+ H_{u,\natural}f=\sup_{\varepsilon>0}|H_{u,\varepsilon}f|.
+\]
+Values on exceptional sets may be assigned by the corresponding
+rational limits, or zero when these fail. For $1<p<\infty$ and each fixed direction
+the bounds and convergence are those of
+Theorems~\ref{th:c2-hl-maximal}, \ref{th:c3-riesz},
+\ref{th:c3-pv} and~\ref{th:c3-maximal} on almost every line.
+
+\HARemark{Changing representatives along a line}
+In $\SIr^2$ let $f$ equal one on the horizontal segment from
+$(0,0)$ to $(1,0)$ and vanish elsewhere. Its $L^p$ norm is zero.
+Along the line $x_2=0$ the horizontal maximal function is one
+on the segment, while all other horizontal lines see the zero
+function. The exceptional line has zero measure in the transverse
+variable. More generally, if $N\subset\SIr^n$ is a Borel null set,
+\[
+ \int_{u^\perp}\big|\{s:z+su\in N\}\big|\,dz
+     =\int_{\SIr^n}\mathbf1_N(x)\,dx=0 .
+\]
+Thus the line calculation respects equivalence classes after
+integration in the transverse variable. Joint measurability allows
+one further application of Fubini when integrating directions.
+
+\begin{proposition}[Averaging directions]\label{prop:c4-rotations}
+Let $1\le p\le\infty$ and suppose $A$ has the bound and measurability
+above. For $\Omega\in L^1(S)$,
+\[
+ \left\|\int_S\Omega(u)A_u f\,d\sigma(u)\right\|_p
+       \le C_p\|\Omega\|_1\|f\|_p .
+\]
+\end{proposition}
+\begin{proof}
+Minkowski's integral inequality bounds the norm, even with absolute
+values inside, by $\int_S|\Omega(u)|\,\|A_u f\|_p\,d\sigma(u)$.
+Use \eqref{eq:c4-lines}. In particular the angular integral converges
+absolutely for almost every $x$. For $p=\infty$, the line bound holds
+for almost every $(x,u)$ by Fubini, so it can be integrated in $u$.
+\end{proof}
+
+\SIlead{A positive kernel with rough angular dependence.}
+Let $v_n=|B(0,1)|$ and put
+\[
+ M^\Omega f(x)=\sup_{R>0}\frac1{v_nR^n}
+    \int_{|y|<R}|\Omega(y')|\,|f(x-y)|\,dy .
+\]
+No cancellation is assumed here. We have taken absolute values on
+both factors before integrating.
+
+\begin{corollary}[Rough maximal function]\label{cor:c4-rough}
+If $\Omega\in L^1(S)$, then
+$\|M^\Omega f\|_p\le 2v_n^{-1}C_p\|\Omega\|_1\|f\|_p$ for
+$1<p\le\infty$, with $C_p$ the one-dimensional centered maximal bound.
+\end{corollary}
+\begin{proof}
+On a single ray,
+\[
+ \int_0^R |f(x-ru)|r^{n-1}\,dr
+  \le R^{n-1}\int_{-R}^R|f(x-ru)|\,dr\le 2R^n M_uf(x).
+\]
+Integrate against $|\Omega|$, divide by $v_nR^n$, then take the
+supremum. Proposition~\ref{prop:c4-rotations} applies since the
+upper bound is independent of $R$.
+\end{proof}
+
+For $\Omega=1$ this gives the centered ball maximal function with
+bound $2nC_p$. The factor $2$ comes from using a centered interval
+to control a single ray. Exercise~\ref{fa:ex:4.11} allows the radial
+profile itself to depend on direction. A supremum over \emph{directions}
+would pose a different problem. Minkowski controls an integral
+over directions here.
+
+It is possible to recover the factor $n C_p$ when $\Omega=1$.
+With the full sphere present, add the radial integral for $u$ to
+that for $-u$ \emph{before} enlarging the interval. Explicitly,
+\[
+ \begin{aligned}
+ \int_{|y|<R}|f(x-y)|\,dy
+ &=\frac12\int_S\int_{-R}^R |f(x-ru)|\,|r|^{n-1}\,dr\,d\sigma(u)\\
+ &\le R^n\int_S M_u f(x)\,d\sigma(u).
+ \end{aligned}
+\]
+After division by $v_nR^n$, take the supremum and use
+$\omega_{n-1}/v_n=n$. For a general density the first equality
+with the same weight on both half-rays would require evenness of
+$|\Omega|$.
+
+\subsection{Pairing opposite rays}
+
+Why should the odd part of $\Omega$ be easier? On a line the measure
+$dr/r$ along each ray is positive. The sign change in the angular
+factor converts it to the odd kernel of Chapter~\ref{ch:hilbert-transform}.
+
+\input{figures/ch04-rotations}
+
+For $0<a<b$ and a Schwartz function, changing $u$ to $-u$ and averaging
+the two resulting expressions, as in Figure~\ref{fig:c4-rotations}, gives
+\begin{align}
+ \int_{a<|y|<b} K(y)f(x-y)\,dy
+   &=\frac12\int_S\Omega(u)\int_a^b
+           [f(x-ru)-f(x+ru)]\,\frac{dr}{r}\,d\sigma(u)\notag\\
+   &=\frac12\int_S\Omega(u)\int_{a<|t|<b}
+                          f(x-tu)\,\frac{dt}{t}\,d\sigma(u).
+ \label{eq:c4-rotation}
+\end{align}
+Here $\Omega(-u)=-\Omega(u)$ is essential. For fixed $x$ the bracket
+is bounded by $2r\|\nabla f\|_\infty$ below radius one. Beyond
+$2|x|+2$ it is bounded by $C_f/r^2$ since $|x\pm ru|\ge r/2$.
+Between the two cutoffs use $2\|f\|_\infty$. These bounds divided by
+$r$ are integrable and independent of $u$, so
+\begin{equation}\label{eq:c4-odd}
+ Tf(x)=\frac{\pi}{2}\int_S\Omega(u)H_uf(x)\,d\sigma(u).
+\end{equation}
+
+\HARemark{Recover the coefficient in dimension one}
+The two points of $S^0$ have weight one each. Write
+$\Omega(1)=a$ and $\Omega(-1)=-a$. Reversal of the parameter in
+the integral gives $H_{-1}f=-H_1f=-Hf$. Hence
+\[
+ \frac{\pi}{2}\sum_{u=\pm1}\Omega(u)H_u f
+   =\frac{\pi}{2}\big(aHf+(-a)(-Hf)\big)
+   =\pi aHf .
+\]
+The two directions encode the same line. Omitting the averaging
+factor $1/2$ would count the line twice.
+
+\begin{corollary}[Odd kernels]\label{cor:c4-odd}
+If $\Omega\in L^1(S)$ is odd, $T$ extends uniquely to each
+$L^p(\SIr^n)$, $1<p<\infty$, with
+$\|Tf\|_p\le(\pi/2)\|H\|_{p\to p}\|\Omega\|_1\|f\|_p$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:c4-rotations} to \eqref{eq:c4-odd} and
+use the density of $\SIs$ in $L^p$. The angular formula itself has
+the same bound for $L^p$ data, so it represents the extension.
+\end{proof}
+
+\SIlead{The multiplier on a single line.}
+For $f\in\SIs$ write $\xi=\eta+\tau u$, $\eta\perp u$.
+In the $(z,s)$ coordinates from \eqref{eq:c4-lines}, transform
+first in $s$ by \eqref{eq:c3-symbol} and then in $z$. The factor
+$-i\SIsgn\tau$ passes unchanged through the second transform,
+giving
+\[
+ \widehat{H_u f}(\xi)=-i\SIsgn(u\cdot\xi)\widehat f(\xi)
+          \qquad\text{in }L^2(\SIr^n).
+\]
+Both partial transforms are isometries by Fubini and one-variable
+Plancherel, applied successively to the coordinates. Their composition
+is the full transform since it is so on Schwartz inputs by Fubini,
+and these inputs are dense. Pairing \eqref{eq:c4-odd} with a test
+$g$ thus gives
+\[
+ \langle Tf,g\rangle=-\frac{i\pi}2
+   \int_{\SIr^n}\widehat f(\xi)\overline{\widehat g(\xi)}
+       \int_S\Omega(u)\SIsgn(u\cdot\xi)\,d\sigma(u)\,d\xi .
+\]
+The absolute integral before the prefactor is bounded by
+$\|\Omega\|_1\|f\|_2\|g\|_2$. This derivation checks the sign and
+the factor $1/2$ against \eqref{eq:c4-multiplier}, with no radial
+logarithm left in the odd case.
+
+For each $f$ the extension gives an equivalence class. To identify it
+with the limit of actual integrals we need care even at large radii.
+A rough angular factor in $L^1$ need not belong to $L^{p'}$.
+
+\begin{corollary}[Maximal truncation of an odd kernel]\label{cor:c4-odd-max}
+Under the assumptions of Corollary~\ref{cor:c4-odd}, for $1<p<\infty$,
+\[
+ T_\natural f=\sup_{\varepsilon>0}|T_\varepsilon f|,\qquad
+ \|T_\natural f\|_p\le C_p\|\Omega\|_1\|f\|_p .
+\]
+For each $f\in L^p$, $T_\varepsilon f\to Tf$ almost everywhere
+and in $L^p$ as $\varepsilon\downarrow0$.
+\end{corollary}
+\begin{proof}
+Fix $a>0$ and a ball $B$ of radius $R$. Applying H\"older in $x$
+first would give $\int_B|f(x-ru)|\,dx\le |B|^{1/p'}\|f\|_p$, whose
+integral against $dr/r$ diverges at infinity for nonzero $f$.
+Instead apply H\"older in $r$ \emph{before} integrating in $x$.
+We obtain
+\[
+ \begin{aligned}
+ \int_B\int_a^\infty |f(x-ru)|\,\frac{dr}{r}\,dx
+ &\le \|r^{-1}\|_{L^{p'}(a,\infty)} |B|^{1/p'}
+       \left(\int_B\int_a^\infty |f(x-ru)|^p\,dr\,dx\right)^{1/p}\\
+ &\le C_p a^{-1/p}|B|^{1/p'}(2R)^{1/p}\|f\|_p .
+ \end{aligned}
+\]
+Indeed each $y$ belongs to $B-ru$ for a set of $r$ of length at most
+$2R$. In detail the substitution $y=x-ru$ and Tonelli give
+\[
+ \int_B\int_a^\infty |f(x-ru)|^p\,dr\,dx
+  =\int_{\SIr^n}|f(y)|^p
+      \left(\int_a^\infty\mathbf1_B(y+ru)\,dr\right)dy .
+\]
+The inner interval lies in the projection of $B-y$ on the line
+spanned by $u$. Its length is bounded by the diameter. Also
+$\int_a^\infty r^{-p'}\,dr=a^{1-p'}/(p'-1)$, with
+$(1-p')/p'=-1/p$. This accounts for both powers in the estimate.
+Integrate this bound against $|\Omega|$ and take the countable
+family $B=B(0,k)$, $a=1/k$. Thus for almost every $x$ all positive
+truncations converge absolutely, depend continuously on the cutoff,
+and agree with the angular integrals from \eqref{eq:c4-rotation}.
+In particular a rational supremum suffices and
+\[
+ T_\natural f(x)\le\frac\pi2\int_S|\Omega(u)|H_{u,\natural}f(x)\,d\sigma(u).
+\]
+Proposition~\ref{prop:c4-rotations} and Theorem~\ref{th:c3-maximal}
+give the norm bound. The convergence principle of
+Theorem~\ref{th:c2-density} now applies with the dense class $\SIs$.
+More explicitly, for $g\in\SIs$ the limsup of $|T_\varepsilon f-Tf|$
+is bounded almost everywhere by $T_\natural(f-g)+|T(f-g)|$.
+Its $L^p$ norm is therefore zero by approximation. Finally
+$T_\natural f+|Tf|\in L^p$ dominates the errors, proving norm convergence.
+\end{proof}
+
+\subsection{The coordinate kernels}
+
+Use the same constant as in the Poisson kernel \eqref{eq:c1-pkernel}.
+The \emph{Riesz transforms} are
+\begin{equation}\label{eq:c4-riesz}
+ R_j f=c_n\left(\SIv\,\frac{y_j}{|y|^{n+1}}\right)*f,\qquad
+ c_n=\frac{\Gamma((n+1)/2)}{\pi^{(n+1)/2}},\qquad
+ \widehat{R_jf}(\xi)=-i\frac{\xi_j}{|\xi|}\widehat f(\xi)
+\end{equation}
+where the multiplier equality is first read in $L^2$.
+For $n=1$ this is exactly $H$ by \eqref{eq:c3-symbol}. When $n>1$,
+integrate by parts outside a ball of radius $\varepsilon$ to get
+\[
+ \partial_j |y|^{1-n}=(1-n)\SIv\,\frac{y_j}{|y|^{n+1}} .
+\]
+The possible boundary integral $\int_S u_j\phi(\varepsilon u)\,d\sigma$
+tends to zero by oddness. Using \eqref{eq:c4-power} with $z=n-1$,
+the constant multiplying $\xi_j/|\xi|$ after transformation is
+\[
+ \frac{c_n}{1-n}\,2\pi i\,
+     \frac{\pi^{(n-1)/2}}{\Gamma((n-1)/2)}=-i ,
+\]
+by $\Gamma(s+1)=s\Gamma(s)$. In the planar example $c_2=1/(2\pi)$, so the boundary
+value of $\partial_{x_1}U$ is $-2\pi R_1f$. For the connection with conjugate
+Poisson kernels see Exercises~\ref{fa:ex:4.6} and~\ref{fa:ex:4.7}.
+
+Squaring the symbols and adding yields
+\begin{equation}\label{eq:c4-square}
+ \sum_{j=1}^n R_j^2=-I .
+\end{equation}
+This holds on $L^2$ by Plancherel and on every $L^p$, $1<p<\infty$,
+by boundedness and density. In composing two extensions we use their
+agreement on $L^2\cap L^p$. Indeed, cut off in space and in size and
+then mollify to approximate simultaneously in both norms. The two
+limits agree by uniqueness of local convergence in measure.
+
+A concrete check in dimension two uses $e=(\cos\beta,\sin\beta)$
+and $u=(\cos\theta,\sin\theta)$. In \eqref{eq:c4-multiplier} the
+odd angular factor of $R_1$ is $c_2\cos\theta$. Substituting
+$s=\theta-\beta$ gives
+\[
+ \begin{aligned}
+ \int_0^{2\pi}\cos\theta\,\SIsgn(\cos(\theta-\beta))\,d\theta
+ &=\cos\beta\int_0^{2\pi}|\cos s|\,ds\\
+ &\quad-\sin\beta\int_0^{2\pi}\sin s\,\SIsgn(\cos s)\,ds\\
+ &=4\cos\beta .
+ \end{aligned}
+\]
+The last integral vanishes by reflection. Multiplying by
+$-i\pi c_2/2$ gives $-i\cos\beta$, as required.
+In any dimension the same symbol also gives
+\[
+ \sum_j\|R_j f\|_2^2
+ =\int_{\SIr^n}\frac{\sum_j|\xi_j|^2}{|\xi|^2}
+            |\widehat f(\xi)|^2\,d\xi=\|f\|_2^2 .
+\]
+Here absolute squares give $+1$, while ordinary squares in
+\eqref{eq:c4-square} give $-1$.
+
+% Textbook, p. 77
+\section{Singular integrals with even kernel}\label{sec:even-kernel}
+
+If $\Omega$ is even, the two terms inside the bracket in
+\eqref{eq:c4-rotation} would have a plus sign. The resulting integral
+on one line diverges logarithmically at points where $f(x)\ne0$.
+The cancellation now takes place between different lines. Identity
+\eqref{eq:c4-square} suggests a way of introducing oddness before
+using rotations. Formally
+\[
+ Tf=-\sum_{j=1}^n R_j(R_jT)f .
+\]
+The symbol of $R_jT$ is odd. What we need for
+Corollary~\ref{cor:c4-odd} is an odd \emph{kernel} with integrable
+angular part. We shall construct it while keeping track of truncations.
+
+\HAIdea{Convert even angular data into odd data}
+First test the algebra in two dimensions on the even multiplier
+$m(\xi)=(\xi_1^2-\xi_2^2)/|\xi|^2$. In polar coordinates on
+the frequency side this is $\cos(2\theta)$. The symbols of the two
+inner operators are
+\[
+ \begin{aligned}
+ (-i\cos\theta)m&=-\tfrac i2(\cos3\theta+\cos\theta),\\
+ (-i\sin\theta)m&=-\tfrac i2(\sin3\theta-\sin\theta).
+ \end{aligned}
+\]
+Each changes sign under $\theta\mapsto\theta+\pi$.
+Multiplying a second time by the corresponding Riesz symbols and
+adding gives $-(\cos^2\theta+\sin^2\theta)m=-m$.
+For general angular data there are two analytic steps. We must
+construct the inner kernels away from the origin, then bound the
+error caused by moving the cutoff through $R_j$.
+
+Fix an even $\Omega$ of mean zero in $L^q(S)$, $1<q<\infty$.
+An $L^\infty$ density also fits by choosing $q=2$. Keep the notation
+of \eqref{eq:c4-kernel}. The truncation is needed at this stage because
+\begin{equation}\label{eq:c4-qnorm}
+ \|K_\varepsilon\|_q^q
+    =\|\Omega\|_q^q\int_\varepsilon^\infty r^{-nq+n-1}\,dr
+    =\frac{\varepsilon^{-n(q-1)}}{n(q-1)}\|\Omega\|_q^q .
+\end{equation}
+Thus $R_jK_\varepsilon$ is defined in $L^q$ even if $q<2$.
+For $f\in C_c^\infty$,
+\begin{equation}\label{eq:c4-commute}
+ R_j(K_\varepsilon*f)=(R_jK_\varepsilon)*f .
+\end{equation}
+Indeed $R_j$ commutes with translations by its integral formula on
+smooth inputs and then by density. The integral of translates of
+$K_\varepsilon$ against $f$ converges in $L^q$, since the translates
+vary continuously in that norm and their norms are constant. Apply the
+bounded operator $R_j$ to finite sums approximating this integral.
+
+\HARemark{What the auxiliary exponent controls}
+Set $n=2$, $q=3/2$ in \eqref{eq:c4-qnorm}. The radial exponent
+is $-2q+1=-2$, so
+\[
+ \|K_\varepsilon\|_{3/2}^{3/2}
+ =\|\Omega\|_{3/2}^{3/2}\int_\varepsilon^\infty r^{-2}\,dr
+ =\varepsilon^{-1}\|\Omega\|_{3/2}^{3/2}.
+\]
+For a fixed cut this is enough to apply $R_j$ on $L^{3/2}$.
+The norm itself grows as $\varepsilon^{-2/3}$. A direct application
+of the operator bound would preserve this growth. To obtain a
+uniform limit away from zero, compare two cutoffs so that only
+one thin region of integration remains.
+
+\begin{lemma}[The transformed kernel off zero]\label{lem:c4-odd-limit}
+There is an odd measurable function $L_j$, homogeneous of degree
+$-n$, such that for every $d>0$ and $0<\varepsilon<d/2$,
+\[
+ \mathop{\rm ess\,sup}_{|x|>d}
+ |R_j K_\varepsilon(x)-L_j(x)|
+ \le C_n d^{-n-1}\varepsilon\|\Omega\|_1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $k_j(x)=c_nx_j/|x|^{n+1}$. For $0<\varepsilon<\nu$ the function
+$K_\varepsilon-K_\nu$ is supported on one annulus. At $|x|>2\nu$ the
+Riesz integral of this difference has no singularity. By
+Corollary~\ref{cor:c4-odd-max} it represents the $L^q$ transform
+there almost everywhere. Its integral against the constant $k_j(x)$
+in place of $k_j(x-y)$ would be zero. Hence
+\[
+ R_jK_\varepsilon(x)-R_jK_\nu(x)
+ =\int_{\varepsilon<|y|\le\nu}
+        \big(k_j(x-y)-k_j(x)\big)K(y)\,dy .
+\]
+On the joining segment $|x-ty|>|x|/2$ for $0\le t\le1$.
+Differentiating $k_j$ gives $|\nabla k_j(w)|\le C_n|w|^{-n-1}$.
+The mean value estimate now yields
+\begin{equation}\label{eq:c4-offzero}
+ |R_jK_\varepsilon(x)-R_jK_\nu(x)|
+ \le C_n |x|^{-n-1}\|\Omega\|_1
+           \int_\varepsilon^\nu r\,\frac{dr}{r}
+ \le C_n |x|^{-n-1}\nu\|\Omega\|_1 .
+\end{equation}
+Only the smooth Riesz kernel was differentiated. More explicitly,
+\[
+ \partial_l k_j(w)=c_n\left(\frac{\delta_{jl}}{|w|^{n+1}}
+            -(n+1)\frac{w_jw_l}{|w|^{n+3}}\right),
+ \quad
+ k_j(x-y)-k_j(x)=-\int_0^1 y\cdot\nabla k_j(x-ty)\,dt .
+\]
+These formulas gain exactly one factor $|y|$, which removes the
+logarithmic divergence in the radial integration. With no subtraction
+the corresponding estimate would involve
+$\int_\varepsilon^\nu dr/r=\log(\nu/\varepsilon)$, which is not small
+uniformly in $\varepsilon<\nu$.
+
+On $|x|>d$, subtract the same $R_jK_{d/4}$ from each term with
+$\varepsilon<d/4$. The resulting functions are Cauchy in $L^\infty$
+by \eqref{eq:c4-offzero}. Adding back the reference function gives a
+measurable limit $F$ locally in $L^q$ off zero. Using $d=1,1/2,\dots$
+gives consistent limits on overlaps. It is the \emph{differences}
+that are bounded here. Passing to the limit at fixed $\nu$ gives
+\[
+ |F(x)-R_jK_\nu(x)|\le C_n|x|^{-n-1}\nu\|\Omega\|_1
+                   \quad\text{for a.e. } |x|>2\nu .
+\]
+Oddness follows from reflection in the integral for the transform
+of an even function.
+
+We also need a representative with exact homogeneity. For each fixed
+$\lambda>0$ dilation in the Riesz transform gives
+\[
+ (R_jK_\varepsilon)(\lambda x)
+    =\lambda^{-n}(R_jK_{\varepsilon/\lambda})(x)
+                   \quad\text{for a.e. }x .
+\]
+This follows by scaling both deletions, or by continuity on $L^q$.
+Pass to the local limit to obtain the corresponding identity for $F$.
+The null set could depend on $\lambda$. Choose a Borel version of $F$
+and apply Fubini in $(x,\lambda)$, then write $x=ru$ and $s=\lambda r$.
+For almost every $u$ we have $s^n F(su)=r^n F(ru)$ for almost every
+pair $(r,s)$.
+
+To spell out this use of null sets, restrict first to
+bounded intervals of positive $r$ and $\lambda$ away from zero.
+At fixed $r$ we have $d\lambda=ds/r$. Thus
+\[
+ dx\,d\lambda=r^{n-1}\,dr\,d\sigma(u)\,\frac{ds}{r}
+              =r^{n-2}\,dr\,ds\,d\sigma(u).
+\]
+Its density is strictly positive. A countable exhaustion therefore
+preserves the assertion for almost every pair in all of
+$(0,\infty)^2$. At each admissible $u$, Fubini now permits choosing
+one $r$ for which the equality holds for almost every $s$. Thus
+$r^nF(ru)$ is essentially constant as a function of $r$.
+To obtain a measurable choice, average in $r$ over an interval of
+length one,
+\[
+ \ell(u)=\int_1^2 r^n F(ru)\,dr .
+\]
+Use zero where this is undefined.
+Local $L^q$ integrability ensures finiteness almost everywhere.
+Replacing $\ell(u)$ by $(\ell(u)-\ell(-u))/2$ changes it only on
+a null set. Put $L_j(ru)=r^{-n}\ell(u)$ for $r>0$.
+This is the desired representative.
+\end{proof}
+
+\begin{lemma}[The cost of moving a truncation]\label{lem:c4-error}
+Put $L_{j,\varepsilon}=L_j\mathbf1_{\{|x|>\varepsilon\}}$ and
+$E_{j,\varepsilon}=R_jK_\varepsilon-L_{j,\varepsilon}$. Then
+\[
+ \|L_j\|_{L^1(S)}+\sup_{\varepsilon>0}
+           \|E_{j,\varepsilon}\|_{L^1(\SIr^n)}
+      \le C_{n,q}\|\Omega\|_q .
+\]
+\end{lemma}
+\begin{proof}
+Evaluate the angular integral on a fixed shell $A=\{1<|x|<2\}$.
+By homogeneity,
+\[
+ (\log 2)\|L_j\|_{L^1(S)}
+   =\int_A |L_j(x)|\,dx
+   \le \int_A|L_j-R_j K_{1/2}|\,dx
+        + |A|^{1/q'}\|R_j K_{1/2}\|_q .
+\]
+The first term is at most $C_n\|\Omega\|_1$ by the preceding proof.
+The second is at most $C_{n,q}\|\Omega\|_q$ by the $L^q$ bound for
+$R_j$ and \eqref{eq:c4-qnorm}. Use finiteness of $\sigma(S)$ for
+the first term as well.
+
+\HARemark{Reduce the error calculation to one scale}
+Since $K_\varepsilon(x)=\varepsilon^{-n}K_1(x/\varepsilon)$
+and $R_j$ commutes with dilations, both terms in $E_{j,\varepsilon}$
+have the same rescaling. Therefore
+\[
+ \begin{aligned}
+ \|E_{j,\varepsilon}\|_1
+ &=\int_{\SIr^n}\varepsilon^{-n}|E_{j,1}(x/\varepsilon)|\,dx\\
+ &=\int_{\SIr^n}|E_{j,1}(z)|\,dz.
+ \end{aligned}
+\]
+This identity holds even before we know the right side is finite.
+On $|z|<2$ split the two terms and use H\"older to get
+\[
+ \int_{|z|<2}|E_{j,1}|
+ \le |B(0,2)|^{1/q'}\|R_j K_1\|_q+(\log 2)\|L_j\|_{L^1(S)} .
+\]
+Indeed the cut on $L_j$ leaves only $1<|z|<2$ there.
+For $|z|>2$ retain the difference. Taking $\nu=1$ and then
+$\varepsilon\downarrow0$ in \eqref{eq:c4-offzero} gives
+\[
+ \int_{|z|>2}|E_{j,1}(z)|\,dz
+ \le C_n\|\Omega\|_1\int_2^\infty r^{-n-1}r^{n-1}\,dr
+ =\tfrac12 C_n\|\Omega\|_1 .
+\]
+The two estimates prove the uniform bound.
+\end{proof}
+
+\input{figures/learn04-error}
+
+\begin{theorem}[Homogeneous singular integrals]\label{th:c4-homogeneous}
+Let $\int_S\Omega\,d\sigma=0$, $\Omega_{\rm o}\in L^1(S)$ and
+$\Omega_{\rm e}\in L^q(S)$ for some $q>1$. For $1<p<\infty$,
+the principal value operator on $\SIs$ has a unique bounded extension
+to $L^p(\SIr^n)$ and
+\[
+ \|Tf\|_p+\sup_{\varepsilon>0}\|T_\varepsilon f\|_p
+ \le C_{n,p,q}(\|\Omega_{\rm o}\|_1+\|\Omega_{\rm e}\|_q)\|f\|_p .
+\]
+The truncations converge in $L^p$ to this extension.
+\end{theorem}
+\begin{proof}
+Corollaries~\ref{cor:c4-odd} and~\ref{cor:c4-odd-max} settle the
+odd part. The even part separately has mean zero. Assume from now on
+that $\Omega$ is even and take $f\in\SIs$. Formula \eqref{eq:c4-commute}
+extends to this $f$ by $L^1$ approximation. Apply \eqref{eq:c4-square}
+in $L^q$ to $K_\varepsilon*f$ to get
+\begin{equation}\label{eq:c4-factor}
+ T_\varepsilon f=-\sum_{j=1}^n R_j\big(
+     L_{j,\varepsilon}*f+E_{j,\varepsilon}*f\big).
+\end{equation}
+Since $L_j$ is odd, Corollary~\ref{cor:c4-odd-max} bounds the first
+convolution in $L^p$ by $C_p\|L_j\|_{L^1(S)}\|f\|_p$ uniformly in
+$\varepsilon$. Young's inequality bounds the second by
+$\|E_{j,\varepsilon}\|_1\|f\|_p$. Both estimates hold in $L^q$ as
+well. The extensions of $R_j$ agree on intersections, so
+Lemma~\ref{lem:c4-error} gives the required uniform $L^p$ bound.
+Fatou and Proposition~\ref{prop:c4-cancellation} give the bound for
+$Tf$. Density gives all the extensions.
+
+To check norm convergence on the dense class, subtract $f(x)$ in
+the missing ball and use
+$\|f(\cdot-y)-f\|_p\le |y|\|\nabla f\|_p$ by integration along a segment.
+Thus
+\[
+ \|Tf-T_\varepsilon f\|_p
+ \le \int_{|y|<\varepsilon}|K(y)|\,|y|\,dy\,\|\nabla f\|_p
+ =\varepsilon\|\Omega\|_1\|\nabla f\|_p .
+\]
+For general $f\in L^p$ approximate by $g\in\SIs$. The two errors
+from $f-g$ have sum at most $C\|f-g\|_p$ uniformly in $\varepsilon$.
+First let $\varepsilon\downarrow0$, then let $\|f-g\|_p\to0$.
+The absolute-tail estimate in Corollary~\ref{cor:c4-odd-max} used
+only $|\Omega|$. At each fixed cutoff it gives convergence of the
+outputs in $L^1$ on every bounded ball whenever $g\to f$ in $L^p$.
+Consequently they represent precisely the extended truncations.
+\end{proof}
+
+\SIlead{Recovering the proposed factorization.}
+We can now identify the limiting inner term without relying only on
+the bound in \eqref{eq:c4-factor}. The function $E_{j,1}$ is odd,
+since $K_1$ is even and the Riesz kernel is odd. It is integrable by
+Lemma~\ref{lem:c4-error}, so $\int E_{j,1}=0$. Scaling and Minkowski
+give, for $1<p<\infty$,
+\[
+ \|E_{j,\varepsilon}*f\|_p
+ \le \int |E_{j,1}(z)|\,
+         \|f(\cdot-\varepsilon z)-f\|_p\,dz
+ \longrightarrow 0 .
+\]
+For each $z$ use translation continuity, with majorant
+$2\|f\|_p|E_{j,1}(z)|$. Write $S_j f$ for the principal value operator
+of the odd kernel $L_j$. Then $L_{j,\varepsilon}*f\to S_j f$ in
+$L^p$ by Corollary~\ref{cor:c4-odd-max}. On the dense test class
+\eqref{eq:c4-commute} reads
+\[
+ R_j T_\varepsilon f=L_{j,\varepsilon}*f+E_{j,\varepsilon}*f .
+\]
+The left side tends to $R_jTf$ by the theorem. This proves
+$R_jT=S_j$ first on the dense class and then by continuity on $L^p$.
+The proposed identity $T=-\sum_jR_j S_j$ now holds between bounded
+operators. An error family can have constant $L^1$ norm and still
+vanish after convolution because of its zero integral.
+
+A supremum of norms appears in this theorem. Moving the supremum
+inside the norm on the left would require more information about the
+errors in \eqref{eq:c4-factor}. For instance, translate a nonnegative
+smooth mass-one kernel supported on the unit ball to all the centers
+$4k e_1$, $k\in\mathbb Z$. The $L^1$ norms are still one. Yet the
+supremum of their convolutions with $\mathbf1_{B(0,2)}$ equals one
+on infinitely many disjoint unit balls.
+Exercise~\ref{fa:ex:4.13} takes up maximal truncations by the methods
+developed later in \S\ref{sec:return-to-singular-integrals}.
+
+% Textbook, p. 80
+\section{An operator algebra}\label{sec:operator-algebra}
+
+For a homogeneous polynomial $P(\xi)=\sum_{|\beta|=k}b_\beta\xi^\beta$
+define $P(D)=\sum_{|\beta|=k}b_\beta\partial^\beta$. The derivative rule
+gives $\widehat{P(D)f}=P(2\pi i\xi)\widehat f$ for $f\in\SIs$. We can
+separate the order of differentiation from the angular dependence. Let
+$\Lambda=(-\Delta)^{1/2}$, so that
+$\widehat{\Lambda f}(\xi)=2\pi|\xi|\widehat f(\xi)$. Then in $L^2$,
+\begin{equation}\label{eq:c4-elliptic}
+ P(D)f=T_m(\Lambda^k f),\qquad m(\xi)=i^k\frac{P(\xi)}{|\xi|^k},
+ \qquad \widehat{T_m g}=m\widehat g .
+\end{equation}
+For instance $\partial_j=-R_j\Lambda$. The multipliers needed for
+higher derivatives are products of the coordinate multipliers, with
+the corresponding signs. But can such a product always be given by
+a single principal value kernel?
+
+\HAIdea{Separate a constant symbol from its angular variation}
+For $T=R_1^2$ the multiplier on the sphere is $-u_1^2$.
+By symmetry
+\[
+ \int_S u_j^2\,d\sigma
+ =\frac1n\int_S\sum_{\ell=1}^n u_\ell^2\,d\sigma
+ =\frac{\omega_{n-1}}n .
+\]
+Thus we can write
+\[
+ -u_1^2=-\frac1n+\left(\frac1n-u_1^2\right).
+\]
+The constant creates the multiple $-f/n$ of the input, while
+the parenthesis has zero integral. For $R_1R_2$ the symbol
+$-u_1u_2$ already integrates to zero by reflecting $u_1$.
+The calculation suggests which products need a correction at
+the origin.
+
+Consider $\sum_jR_j^2$. If each square came from a principal value of
+our kind, their sum would also, whereas \eqref{eq:c4-square} has kernel
+$-\delta_0$. The missing quantity is the spherical average of the
+multiplier. Indeed, integrating \eqref{eq:c4-multiplier} with respect
+to $e$ gives zero. Fubini is justified by \eqref{eq:c4-log}, and
+rotation invariance makes the integral of the bracket independent of $u$.
+
+\begin{theorem}[Smooth multipliers of degree zero]\label{th:c4-smooth}
+Let $m\in C^\infty(\SIr^n\setminus\{0\})$ be homogeneous of degree zero.
+There are unique $a\in\mathbb C$ and $\Omega\in C^\infty(S)$ with
+$\int_S\Omega\,d\sigma=0$ such that, for $f\in\SIs$,
+\[
+ T_m f=af+\left(\SIv\,\frac{\Omega(y')}{|y|^n}\right)*f,
+ \qquad a=\omega_{n-1}^{-1}\int_S m\,d\sigma .
+\]
+In particular $T_m$ is bounded on $L^p$ for $1<p<\infty$.
+\end{theorem}
+
+Subtracting the average reduces existence to the following statement.
+We give the details because the kernel must be identified even at zero.
+
+\begin{lemma}[Inverting the mean-zero part]\label{lem:c4-inverse}
+Under the smoothness and homogeneity assumptions of
+Theorem~\ref{th:c4-smooth}, if $\int_S m\,d\sigma=0$, then
+$\mathcal F^{-1}m=\SIv\,\Omega(y')|y|^{-n}$ for a smooth
+mean-zero function $\Omega$ on $S$.
+\end{lemma}
+\begin{proof}
+\SIlead{Which terms can be concentrated at the origin?}
+We shall twice use the fact that a distribution $V$ of degree $-n$
+supported at zero is $c\delta_0$. Here is a direct argument. Choose
+$\chi\in C_c^\infty$ equal to one near zero. For every compactly
+supported smooth $\phi$,
+\[
+ \langle V,\phi\rangle
+   =\langle V,\chi(\cdot/r)\phi\rangle
+   =\langle V,\chi\,\phi(r\,\cdot)\rangle .
+\]
+The first equality uses the support, the second the degree. As
+$r\downarrow0$ the final test tends to $\phi(0)\chi$ with all
+derivatives on a fixed compact set. This proves the assertion with
+$c=\langle V,\chi\rangle$. For tempered distributions compactly
+supported tests suffice, since truncating a Schwartz test by
+$\chi(\cdot/R)$ gives convergence in $\SIs$ as $R\to\infty$.
+
+For instance the scaling equality above can be checked by setting
+$\psi(x)=\chi(x)\phi(rx)$. Then
+$\chi(x/r)\phi(x)=r^n\psi_r(x)$, so the factor $r^n$ cancels the
+$r^{-n}$ from $V$. For each multi-index $\alpha$ the product rule gives
+\[
+ \partial^\alpha[\chi(x)\phi(rx)]
+ =\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+   (\partial^{\alpha-\beta}\chi)(x)\,r^{|\beta|}
+                                   (\partial^\beta\phi)(rx).
+\]
+Every term differentiating $\phi$ at least once carries a positive
+power of $r$, and all derivatives of $\phi$ are bounded on the
+fixed compact set of evaluation for $0<r<1$. In the remaining term
+$\phi(rx)\to\phi(0)$ uniformly on $\operatorname{supp}\chi$.
+Thus the convergence is in the test function topology used by $V$.
+This argument excludes every possible derivative of a point mass
+without requiring the general structure theorem for distributions
+supported at a point.
+
+\SIlead{Why take exactly $n$ derivatives?}
+Let $U=\mathcal F^{-1}m$. It has degree $-n$ by
+Proposition~\ref{prop:c4-degree}. The ordinary derivative
+$h_j=\partial_{\xi_j}^n m$ off zero also has degree $-n$, since each
+differentiation decreases the degree by one. Its angular factor
+$h_j|_S$ has mean zero. To see this, integrate $h_j$ over
+$1<|\xi|<2$. The divergence theorem gives the difference of
+\[
+ \int_{|\xi|=r}(\partial_{\xi_j}^{n-1}m)(\xi)\,
+                      \frac{\xi_j}{r}\,d\sigma_r(\xi)
+\]
+at radii $2$ and $1$. The factor $r^{1-n}$ from the derivative
+cancels $r^{n-1}$ from surface area. The difference is zero, whereas
+polar integration gives $(\log 2)\int_S h_j\,d\sigma$.
+
+In dimension one the ordinary derivatives are zero away from the
+origin, but the distributional ones can be nonzero. For example
+$\langle(\SIsgn)',\phi\rangle
+=-\int_0^\infty\phi'+\int_{-\infty}^0\phi'=2\phi(0)$.
+In general if $V$ has degree $a$, then
+\[
+ \langle\partial_j V,\phi_\lambda\rangle
+ =-\lambda^{-1}\langle V,(\partial_j\phi)_\lambda\rangle
+ =\lambda^{a-1}\langle\partial_j V,\phi\rangle .
+\]
+This accounts for the change of degree directly, including every
+term that might be supported at the origin.
+
+The distributional derivative $\partial_{\xi_j}^n m$ is homogeneous
+of degree $-n$ as well, by differentiating scaled tests. Away from
+zero it agrees with $h_j$. Subtract $\SIv h_j$ and apply the first
+step. Taking inverse transforms now gives
+\[
+ (-2\pi i x_j)^n U
+    =\mathcal F^{-1}(\SIv h_j)+c_j .
+\]
+The right side is smooth away from zero. In fact
+Theorem~\ref{th:c4-transform} gives its first term by an angular
+integral evaluated at $-x'$. Around any fixed direction $e_0$ choose
+orthogonal maps $O_e$ varying smoothly with $e$ and satisfying
+$O_e e_0=e$. Such maps result from completing $e$ to a frame by
+Gram--Schmidt using the other vectors of a fixed frame at $e_0$.
+
+Changing variables $u=O_e v$ leaves a fixed integrable logarithm
+and sign in $v$. All directional derivatives fall on $h_j(O_e v)$
+and are locally bounded uniformly in $v$. Dominated convergence at
+each order gives smoothness. On $S^0$ this assertion is automatic.
+
+\HARemark{Recover a kernel on overlapping coordinate regions}
+In dimension two call the right sides of the preceding transformed
+identities $G_1,G_2$. We have $-4\pi^2x_j^2U=G_j$. On an open
+set where $x_1\ne0$ we may test against $\phi/x_1^2$ for any
+$\phi$ smooth and compactly supported in that set. This gives
+\[
+ \langle U,\phi\rangle
+ =-\frac1{4\pi^2}\int\frac{G_1(x)}{x_1^2}\phi(x)\,dx.
+\]
+There is no division by zero because $|x_1|$ has a positive
+minimum on the support. On $x_1x_2\ne0$ the formulas from both
+coordinates give the same integrals for every such test, so their
+difference vanishes as a distribution. The continuous difference
+must vanish everywhere on the overlap. The second formula covers
+the vertical axis with the origin removed. This argument requires
+only local division, even though the final kernel is global.
+
+Divide by $(-2\pi i x_j)^n$ on $x_j\ne0$. These regions cover the
+punctured space and the resulting smooth functions agree on overlaps
+because they represent the same distribution. Consequently $U$ there
+is a smooth function of degree $-n$, say $\Omega(x')/|x|^n$.
+
+\SIlead{Removing the last point mass.}
+Every radial Schwartz function $\phi$ satisfies
+$\langle U,\phi\rangle=\langle m,\check\phi\rangle=0$ since
+$\check\phi$ is radial and $m$ has mean zero. First take
+$\phi(x)=\psi(|x|)$ with $\psi$ nonnegative, supported in $(1,2)$
+and nonzero. Then
+\[
+ 0=\langle U,\phi\rangle=\int_1^2\psi(r)\frac{dr}{r}
+                                      \int_S\Omega\,d\sigma .
+\]
+The first factor is positive. We may therefore form the principal
+value of this kernel, which also annihilates every radial test.
+The difference from $U$ has degree $-n$ and is supported at zero,
+so it is $c\delta_0$. Using a radial $\phi$ with $\phi(0)=1$ gives
+$c=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c4-smooth}]
+Apply Lemma~\ref{lem:c4-inverse} to $m-a$ and use
+$\mathcal F^{-1}a=a\delta_0$. The mean of the symbol determines $a$.
+Restriction of the inverse transform off zero then determines
+$\Omega$, since smooth functions agreeing as distributions agree
+everywhere. Theorem~\ref{th:c4-homogeneous} gives the norm bound.
+\end{proof}
+
+\begin{theorem}[Composition and inversion]\label{th:c4-algebra}
+The class of operators in Theorem~\ref{th:c4-smooth} forms a
+commutative algebra with identity. An element $T_m$ is invertible in
+this algebra exactly when $m(e)\ne0$ for every $e\in S$.
+\end{theorem}
+\begin{proof}
+By Plancherel on $L^2$ we have $T_{m_1}T_{m_2}=T_{m_1m_2}$.
+This also holds on $L^p$, $1<p<\infty$, by agreement on the
+intersection and density. Products and sums preserve smoothness and
+degree zero, and the symbol $1$ gives $I$.
+
+If $m$ never vanishes,
+compactness gives $\inf_S|m|>0$ and $1/m$ is again a smooth symbol
+of degree zero. Conversely, if $T_b$ is an inverse, then $bm=1$
+almost everywhere by testing on $L^2$ functions with Fourier transforms
+supported in bounded sets. Continuity makes the identity valid
+everywhere off zero.
+\end{proof}
+
+\HARemark{Compute a product and an inverse on the circle}
+In $\SIr^2$ let $V$ have symbol $\cos(2\theta)$ on $S^1$.
+For example $V=R_2^2-R_1^2$. Its square has multiplier
+\[
+ \cos^2(2\theta)=\tfrac12+\tfrac12\cos(4\theta).
+\]
+The identity term has coefficient $1/2$ even though both original
+symbols had average zero. To compute an inverse consider $2I+V$.
+The reciprocal of its symbol is smooth, since
+$1\le2+\cos(2\theta)\le3$. Its constant part can also be found
+explicitly. Substituting $t=\tan\theta$ on one period gives
+\[
+ \begin{aligned}
+ a&=\frac1\pi\int_{-\pi/2}^{\pi/2}
+                          \frac{d\theta}{2+\cos(2\theta)}\\
+  &=\frac1\pi\int_{-\infty}^{\infty}
+       \frac{dt}{2(1+t^2)+1-t^2}
+    =\frac1\pi\int_{-\infty}^{\infty}\frac{dt}{t^2+3}
+    =\frac1{\sqrt3}.
+ \end{aligned}
+\]
+The reciprocal of the original average would have been $1/2$.
+One has to invert the whole symbol before taking its mean.
+
+\SIlead{An elliptic estimate.}
+In \eqref{eq:c4-elliptic}, invertibility says exactly that
+$P(\xi)\ne0$ for every real $\xi\ne0$, the ellipticity condition.
+For each $|\beta|=k$, the smooth degree-zero multiplier
+$\xi^\beta/P(\xi)$ gives
+\[
+ \|\partial^\beta f\|_p\le C_{P,p}\|P(D)f\|_p,\qquad
+              f\in\SIs,\quad 1<p<\infty .
+\]
+Thus one differential expression controls all derivatives of its
+order. For real coefficients and $n\ge2$, an odd degree would force
+a zero along a path on $S$ from $e$ to $-e$. Hence in this case $k$
+is even and $\Lambda^k=(-\Delta)^{k/2}$. Solving $P(D)f=g$
+requires solving $\Lambda^k f=T_{1/m}g$ on the chosen domain.
+The algebra only inverts the angular factor. It does not address
+the vanishing of $|\xi|^k$ at zero.
+
+\SIlead{A test case for the inverse.}
+In dimension two put $P(D)=\partial_1^2+4\partial_2^2$.
+Its angular factor is $m(\xi)=-(\xi_1^2+4\xi_2^2)/|\xi|^2$.
+On the circle its modulus lies between one and four. For
+$g=P(D)f$ we have
+\[
+ \widehat{\partial_1\partial_2f}(\xi)
+    =\frac{\xi_1\xi_2}{\xi_1^2+4\xi_2^2}\,\widehat g(\xi).
+\]
+Here $(|\xi_1|-2|\xi_2|)^2\ge0$ gives the pointwise upper bound
+$1/4$ for the absolute quotient. Thus Plancherel yields
+$\|\partial_1\partial_2 f\|_2\le\|g\|_2/4$. Other exponents use
+smoothness and homogeneity of the quotient. The constant part of
+$m$ is $-5/2$ since both squared coordinates average to $1/2$.
+Its complementary part is
+$(3/2)(\xi_1^2-\xi_2^2)/|\xi|^2$. These are the two terms of
+Theorem~\ref{th:c4-smooth} on the frequency side.
+
+\input{figures/learn04-elliptic}
+
+\HARemark{Show the factor one quarter is sharp}
+The square $(|\xi_1|-2|\xi_2|)^2$ vanishes on two lines.
+The lines have planar measure zero, so attaining equality there
+alone would leave a question about the operator norm. Fix a point
+$(2,1)$ on one of them. For each $0<\delta<1/4$ continuity gives
+a ball about this point on which the quotient exceeds $1/4-\delta$.
+Choose $\widehat f$ to be any nonzero smooth bump in this ball.
+Then $\widehat g$ has the same support and
+\[
+ \|\partial_1\partial_2 f\|_2^2
+ =\int\!\left|\frac{\xi_1\xi_2}{\xi_1^2+4\xi_2^2}\right|^2
+                 |\widehat g|^2
+ \ge (1/4-\delta)^2\|g\|_2^2 .
+\]
+All inputs used here are Schwartz functions. Taking $\delta$ to
+zero proves sharpness without placing any $L^2$ mass on a line.
+
+If we instead take $P(D)=\partial_1^2-\partial_2^2$, the denominator
+vanishes on the two diagonals. To test the bound, take a nonzero
+smooth Fourier bump supported near $(1,1)$ where
+$|\xi_1^2-\xi_2^2|<\eta$ and $|\xi_1\xi_2|>1/2$. Its inverse
+transform $f_\eta$ is Schwartz. Plancherel gives
+\[
+ \|\partial_1\partial_2 f_\eta\|_2
+ \ge 2\pi^2\|f_\eta\|_2,\qquad
+ \|P(D)f_\eta\|_2\le4\pi^2\eta\|f_\eta\|_2 .
+\]
+Letting $\eta\downarrow0$ rules out the analogous estimate, although
+the exceptional directions themselves have zero surface measure.
+
+% Textbook, p. 83
+\section{Singular integrals with variable kernel}\label{sec:variable-kernel}
+
+Allow the coefficients of $P$ to depend on the observation point $x$.
+For $P(x,D)f=\sum_{|\beta|=k} b_\beta(x)\partial^\beta f(x)$ and
+$f\in\SIs$, inversion of each derivative gives
+\[
+ P(x,D)f(x)=\int_{\SIr^n}P(x,2\pi i\xi)\widehat f(\xi)
+                                     e^{2\pi i x\cdot\xi}\,d\xi .
+\]
+The factorization $P(x,D)f=T(\Lambda^k f)$ now involves the symbol
+$b(x,\xi)=P(x,i\xi)/|\xi|^k$. More generally let
+\begin{equation}\label{eq:c4-variable}
+ Tg(x)=\int_{\SIr^n} b(x,\xi)\widehat g(\xi)e^{2\pi i x\cdot\xi}\,d\xi,
+\end{equation}
+with $b(x,\cdot)$ smooth off zero and homogeneous of degree zero for
+each fixed $x$. For $g\in\SIs$ the integral is absolutely convergent
+at each such point. In the polynomial example the formula also makes
+sense for $g=\Lambda^k f$ because $|\xi|^k\widehat f$ is integrable.
+
+\HAIdea{Distinguish the parameter from the evaluation point}
+Temporarily give the two occurrences of $x$ different names. Put
+\[
+ B_a g(z)=\int b(a,\xi)\widehat g(\xi)e^{2\pi iz\cdot\xi}\,d\xi .
+\]
+For each fixed $a$ we can move $z$ freely, and $B_a$ commutes
+with translations in $z$. The desired output is $B_xg(x)$.
+A bound which integrates in $z$ at fixed $a$ gives information
+on horizontal slices of the two-variable function $(z,a)\mapsto
+B_a g(z)$. The desired expression follows its diagonal. This
+distinction will determine the order of integration in the estimates.
+
+Freeze $x$ and apply Theorem~\ref{th:c4-smooth} in the frequency
+variable. The inverse transform in this variable is the distribution
+\[
+ K(x,z)=a(x)\delta_0(z)+\SIv\,\frac{\Omega(x,z')}{|z|^n},
+ \qquad a(x)=\frac1{\omega_{n-1}}\int_S b(x,u)\,d\sigma(u).
+\]
+Thus $Tg(x)=\langle K(x,\cdot),g(x-\cdot)\rangle$. This argument avoids
+interchanging the integral in \eqref{eq:c4-variable} with the integral
+defining $\widehat g$ when their joint absolute integral may diverge.
+The angular factor has mean zero for each frozen $x$. If the
+$b_\beta$ are bounded measurable functions in the polynomial example,
+the estimate follows at once by writing $T$ as a finite sum of
+fixed multipliers followed by multiplication by $b_\beta$.
+
+\HARemark{Keep the coefficient outside the transform}
+Take $n=2$ and $P(x,D)=\partial_1^2+c(x)\partial_1\partial_2$,
+where $c$ is bounded and measurable. Put $g=\Lambda^2 f=-\Delta f$.
+The two fixed multipliers corresponding to the derivatives are
+$-\xi_1^2/|\xi|^2$ and $-\xi_1\xi_2/|\xi|^2$, so
+\[
+ \begin{aligned}
+ P(x,D)f&=R_1^2g+c(x)R_1R_2g,\\
+ \|P(\cdot,D)f\|_p
+ &\le \big(\|R_1\|_{p\to p}^2+
+      \|c\|_\infty\|R_1\|_{p\to p}\|R_2\|_{p\to p}\big)\|g\|_p .
+ \end{aligned}
+\]
+The coefficient can jump across the line $x_1=0$. It is only
+multiplied into the output, so no derivative of $c$ occurs. Moving
+$c$ inside $R_1R_2$ would replace this expression by a different
+operator.
+
+For general measurable $\Omega$ we can no longer use a finite sum.
+We shall assume joint measurability in $(x,u)$ and angular integrability
+and cancellation for almost every $x$, redefining by zero on an
+exceptional set of $x$ if needed. Extend $\Omega$ homogeneously of
+degree zero in its \emph{second} variable. Absorb the bounded
+multiplication term separately whenever present. We study
+\[
+ T_\varepsilon f(x)=\int_{|y|>\varepsilon}
+          \frac{\Omega(x,y')}{|y|^n}f(x-y)\,dy,\qquad
+ Tf(x)=\lim_{\varepsilon\downarrow0}T_\varepsilon f(x)
+                        \quad(f\in\SIs).
+\]
+The argument at \eqref{eq:c4-subtraction} applies point by point.
+An $L^p$ bound for each frozen operator alone gives no estimate on
+the diagonal where the evaluation point also changes the kernel.
+
+Here is the issue in its simplest form. For each parameter $a\in\SIr^n$
+let $U_a f(z)=f(z-a)$. Each $U_a$ is an isometry on $L^p$. For
+a smooth compactly supported function with $f(0)=1$, however,
+$U_x f(x)=1$ throughout space. The resulting diagonal map is
+unbounded on every finite $L^p$. This family of translations
+illustrates the logical issue with a diagonal argument. Its symbols
+do not satisfy our homogeneity assumption.
+
+In contrast, given bounded measurable $b_1,\ldots,b_n$ and
+$\Omega(x,u)=c_n\sum_j b_j(x)u_j$, truncation shows directly that
+$Tf(x)=\sum_j b_j(x)R_j f(x)$ on smooth inputs. In particular, if
+$\sum_j|b_j(x)|^2\le1$ almost everywhere, then
+\[
+ \int |Tf(x)|^2\,dx\le\int\sum_j|R_j f(x)|^2\,dx=\|f\|_2^2 .
+\]
+Cauchy--Schwarz has produced a common bound at each point, before
+integrating in $x$. We will replace the finite sum by an integral
+of directional transforms.
+
+\begin{theorem}[An integrable angular envelope]\label{th:c4-variable}
+Suppose $\Omega(x,-u)=-\Omega(x,u)$ and
+$|\Omega(x,u)|\le A(u)$ almost everywhere for some $A\in L^1(S)$.
+Then $T$ extends boundedly to $L^p$, $1<p<\infty$, with
+$\|Tf\|_p\le C_p\|A\|_1\|f\|_p$.
+\end{theorem}
+\begin{proof}
+For each admissible $x$ the pairing of rays in \eqref{eq:c4-rotation}
+is valid since the variable $x$ stays fixed. For Schwartz functions,
+\begin{equation}\label{eq:c4-x-rotation}
+ Tf(x)=\frac\pi2\int_S\Omega(x,u)H_u f(x)\,d\sigma(u).
+\end{equation}
+The integrand is majorized in absolute value by $A(u)|H_uf(x)|$.
+Apply Proposition~\ref{prop:c4-rotations} to the absolute directional
+transforms, then use density.
+\end{proof}
+
+Taking $A(u)=\sup_x|\Omega(x,u)|$ when this is measurable gives the
+condition on textbook p.~84. Alternatively one can use the essential
+supremum in $x$. What if we take the supremum \emph{after} integrating
+in $u$? A narrow peak of the angular density could move as $x$ changes.
+To follow this peak we have to estimate all directional transforms
+in a single angular norm.
+
+\begin{theorem}[A uniform angular norm]\label{th:c4-variable-q}
+Assume the same oddness and, for some $1<q<\infty$,
+\[
+ B_q=\mathop{\rm ess\,sup}_{x\in\SIr^n}
+        \left(\int_S|\Omega(x,u)|^q\,d\sigma(u)\right)^{1/q}<\infty .
+\]
+Then $\|Tf\|_p\le C_{n,p,q}B_q\|f\|_p$ for $q'\le p<\infty$.
+\end{theorem}
+\begin{proof}
+At fixed $x$, H\"older with $q$ and $q'$ in
+\eqref{eq:c4-x-rotation} gives
+\begin{equation}\label{eq:c4-mixed}
+ |Tf(x)|\le \frac\pi2 B_q
+       \left(\int_S|H_uf(x)|^{q'}\,d\sigma(u)\right)^{1/q'} .
+\end{equation}
+For $p=q'$ the outer $p$th power removes the root. Fubini and the
+line estimate \eqref{eq:c4-lines} give
+\[
+ \int_{\SIr^n}\int_S |H_u f(x)|^p\,d\sigma(u)\,dx
+    \le \omega_{n-1}\|H\|_{p\to p}^p\|f\|_p^p .
+\]
+
+\HARemark{Locate the equality case in the angular estimate}
+Take $q=3/2$, so $q'=3$. At $p=3$ the two exponents cancel exactly,
+\[
+ \begin{aligned}
+ \|Tf\|_3^3
+ &\le (\pi B_{3/2}/2)^3
+       \int_{\SIr^n}\!\int_S |H_u f(x)|^3\,d\sigma(u)\,dx\\
+ &\le (\pi B_{3/2}/2)^3\,\omega_{n-1}
+                      \|H\|_{3\to3}^3\|f\|_3^3 .
+ \end{aligned}
+\]
+For $p=6$ one can first apply Cauchy--Schwarz to
+$|H_u f(x)|^3$ and $1$ on $S$. This gives
+\[
+ \left(\int_S |H_u f(x)|^3\,d\sigma\right)^2
+   \le\omega_{n-1}\int_S|H_u f(x)|^6\,d\sigma .
+\]
+For $p=2$ a bound in this direction would require control of the
+$L^3$ norm on $S$ by the $L^2$ norm. In dimension $n\ge2$ a cap
+of area $h$ has indicator with norm ratio
+$h^{1/3}/h^{1/2}=h^{-1/6}$. This diverges as the cap shrinks.
+It identifies the limitation of this step of the proof.
+
+For $p>q'$ use
+$\|h\|_{L^{q'}(S)}\le\omega_{n-1}^{1/q'-1/p}\|h\|_{L^p(S)}$
+before the same computation. This proves the asserted bounds on
+$\SIs$ and hence on $L^p$.
+\end{proof}
+
+These arguments also bound $\sup_{\varepsilon>0}|T_\varepsilon f|$
+on smooth inputs. Simply replace $|H_u f|$ by $H_{u,\natural}f$
+in the majorant. For general $f$ the absolute tail estimate from
+Corollary~\ref{cor:c4-odd-max} applies directly with the envelope $A$.
+In the second theorem one needs its mixed-norm form. Indeed
+$G_a(x,u)=\int_a^\infty |f(x-ru)|\,dr/r$ satisfies
+\[
+ \int_B\int_S G_a(x,u)^p\,d\sigma(u)\,dx
+ \le C_p a^{-1}(2R)\omega_{n-1}\|f\|_p^p
+\]
+for a ball $B$ of radius $R$, by the same line-length calculation.
+Since $q'\le p$, H\"older in $u$ gives absolute integrability of the
+weighted tail at almost every $x$. Countably many balls and cutoffs
+again suffice. The maximal estimate and the approximation argument of
+Corollary~\ref{cor:c4-odd-max} now identify the principal value with
+the extension almost everywhere in both theorems.
+
+\SIlead{Comparing the hypotheses.}
+An integrable odd density independent of $x$ can belong to no
+$L^q(S)$ with $q>1$. For example multiply the even function
+$g$ following Corollary~\ref{cor:c4-symbol} by $\SIsgn u_1$.
+Conversely, fix $q>1$ and $n\ge2$. Choose disjoint sets $E_j$ on
+one hemisphere of area $c j^{-q'}$, $j\ge1$, with $c$ small enough
+that their areas sum to less than half the sphere. On each slab
+$j\le x_1<j+1$ take
+\[
+ \Omega(x,u)=\sigma(E_j)^{-1/q}
+       \big(\mathbf1_{E_j}(u)-\mathbf1_{-E_j}(u)\big)
+\]
+and take zero elsewhere. Here is the exact cost of moving the peak.
+Both sets $E_j,-E_j$ have the same surface measure. At a point in the
+$j$th slab,
+\[
+ \int_S|\Omega(x,u)|^q\,d\sigma(u)
+ =2\sigma(E_j)\cdot\sigma(E_j)^{-1}=2 .
+\]
+If $A$ dominates $|\Omega|$ for almost every $(x,u)$, Fubini in
+each slab gives $A\ge\sigma(E_j)^{-1/q}$ on almost all of $E_j$.
+Indeed the slab has positive measure and the required value there
+is independent of $x$. The sets $E_j$ are disjoint. Hence
+\[
+ \int_S A\,d\sigma
+ \ge\sum_{j\ge1}\sigma(E_j)^{1-1/q}
+ = c^{1/q'}\sum_{j\ge1}\frac1j=\infty .
+\]
+Thus neither theorem subsumes the other.
+
+The textbook points to Calder\'on and Zygmund for the corresponding
+even-kernel theory. Formula \eqref{eq:c4-x-rotation} uses oddness
+essentially. General symbols depending on $x$ lead to the
+pseudodifferential operators discussed in
+\S\ref{sec:singular-integrals-ii-notes}.
+
+% Textbook, p. 85
+\section{Notes and further results}\label{sec:singular-integrals-i-notes}
+
+\SIlead{References.}
+The planar potentials in \S\ref{sec:singular-integral-examples} come
+from the problems considered by Calder\'on and Zygmund in
+\emph{On the existence of certain singular integrals} (1952).
+Their \emph{On singular integrals} (1956) introduced the method of
+rotations. The treatment of even kernels in
+\S\ref{sec:even-kernel} follows the argument that Duoandikoetxea
+traces to Calder\'on's Buenos Aires lectures of 1960.
+For the relation with differential equations, the textbook also
+points to Calder\'on's 1966 survey \emph{Singular integrals}.
+
+\subsection{Spherical harmonics and the multiplier}
+
+On the circle, decomposing a function into angular modes amounts to
+Fourier series. What plays the role of a mode on $S^{n-1}$?
+A \emph{solid harmonic} $P_k$ of degree $k$ is a homogeneous polynomial
+of degree $k$ with $\Delta P_k=0$. Its restriction $Y_k=P_k|_S$ is a
+\emph{spherical harmonic}. For example, $x_1$ and
+$x_1^2-|x|^2/n$ are harmonic and give the two functions at the
+beginning of the chapter.
+
+\HAIdea{Decompose a polynomial into separate angular frequencies}
+On the unit circle the elementary identity
+\[
+ x_1^2=\frac{|x|^2}2+\frac{x_1^2-x_2^2}2
+\]
+separates a constant and $\tfrac12\cos(2\theta)$ upon restriction.
+A cubic example in $\SIr^n$ makes the procedure clearer. Compute
+\[
+ \begin{aligned}
+ \Delta(x_1^3)&=6x_1,\\
+ \Delta(|x|^2 x_1)&=x_1\Delta |x|^2+
+             2\nabla |x|^2\cdot\nabla x_1=(2n+4)x_1.
+ \end{aligned}
+\]
+It follows that $P_3=x_1^3-3|x|^2x_1/(n+2)$ is harmonic. On the
+sphere this expresses $u_1^3$ as a degree-three harmonic plus
+$3u_1/(n+2)$, a degree-one harmonic. At $n=2$ it becomes the
+identity $\cos^3\theta=(\cos3\theta+3\cos\theta)/4$.
+
+For $n\ge2$ these spaces are mutually orthogonal. If $P_k,P_l$ are
+solid harmonics, Green's formula on the unit ball gives
+\[
+ 0=\int_S\left(\partial_\nu P_k\,\overline{P_l}
+                  -P_k\,\partial_\nu\overline{P_l}\right)d\sigma
+   =(k-l)\int_S Y_k\overline{Y_l}\,d\sigma .
+\]
+The last equality comes from differentiating $P_k(ru)=r^kY_k(u)$
+at $r=1$. In particular every positive degree has zero average.
+
+\HARemark{Check the polynomial inner product on one monomial}
+Use multi-indices $\beta,\gamma$ and write $e_j$ for the $j$th
+coordinate vector. Put $\beta!=\prod_k\beta_k!$. In the inner
+product in which monomials are orthogonal with squared norms
+$\beta!$, both
+$\langle x_j x^\beta,x^\gamma\rangle$ and
+$\langle x^\beta,\partial_j x^\gamma\rangle$ vanish unless
+$\gamma=\beta+e_j$. In that case their respective values are
+\[
+  (\beta+e_j)!= (\beta_j+1)\beta!,
+  \qquad
+  \gamma_j\beta!=(\beta_j+1)\beta!.
+\]
+This equality gives the adjoint rule by linearity. Applying it
+twice and summing over $j$ gives
+$\langle |x|^2Q,P\rangle=\langle Q,\Delta P\rangle$.
+The inner product on polynomials here is algebraic. The preceding
+Green's formula uses the surface integral on $S$.
+
+For completeness, put this inner product on each space of homogeneous
+polynomials of a fixed degree. Thus the
+orthogonal complement of the multiples of $|x|^2$ is the kernel of
+$\Delta$. Every homogeneous polynomial is a harmonic polynomial plus
+$|x|^2$ times a polynomial of degree two less. Iterate and restrict
+to $S$ to obtain a sum of spherical harmonics.
+
+Polynomial restrictions
+are dense in $C(S)$ by the Stone--Weierstrass theorem, since they
+contain constants, separate points and are closed under conjugation.
+They are therefore dense in $L^2(S)$. Choosing an orthonormal basis
+within each degree gives one for $L^2(S)$. In the plane
+$(x_1\pm i x_2)^k$ restrict to $e^{\pm ik\theta}$, the two modes of
+degree $k\ge1$.
+
+\SIlead{Action on each degree.}
+With our phase, the Bochner--Hecke identity reads
+\[
+ \mathcal F\big(P_k(x)e^{-\pi|x|^2}\big)(\xi)
+                 =i^{-k}P_k(\xi)e^{-\pi|\xi|^2}.
+\]
+Indeed apply $(-2\pi i)^{-k}P_k(\partial_z)$ to
+\[
+ e^{-\pi|\xi+z|^2}
+   =e^{-\pi|\xi|^2}e^{-2\pi\xi\cdot z}e^{-\pi|z|^2}
+\]
+at $z=0$, using Lemma~\ref{lem:c1-gaussian} and the multiplication
+rule for the Fourier transform. Only terms of total degree $k$ in $z$
+survive differentiation and evaluation. A factor $|z|^2$ there gives
+zero because the coefficient pairing moves it to $\Delta P_k$.
+The remaining term contributes $(-2\pi)^k P_k(\xi)$ before multiplication
+by $(-2\pi i)^{-k}$.
+
+\HARemark{Where the lower-degree Gaussian terms go}
+For $P_2(x)=x_1^2-x_2^2$, the calculation can be done with two
+ordinary derivatives. In the variable $\xi$ we have
+\[
+ \begin{aligned}
+ \partial_{\xi_j}e^{-\pi|\xi|^2}
+    &=-2\pi \xi_j e^{-\pi|\xi|^2},\\
+ \partial_{\xi_j}^2 e^{-\pi|\xi|^2}
+    &=(4\pi^2\xi_j^2-2\pi)e^{-\pi|\xi|^2}.
+ \end{aligned}
+\]
+When the two second derivatives are subtracted, the terms
+$-2\pi e^{-\pi|\xi|^2}$ cancel. Dividing by $(-2\pi i)^2$
+leaves $-(\xi_1^2-\xi_2^2)e^{-\pi|\xi|^2}$. If we used just
+$x_1^2$, we would retain an additional
+$(2\pi)^{-1}e^{-\pi|\xi|^2}$. Its appearance agrees with
+$\Delta(x_1^2)=2$.
+
+For general degree $k$, write the polynomial as a sum of monomials.
+Under the change $w=\sqrt t\,x$ the polynomial contributes
+$t^{-k/2}$ and volume contributes $t^{-n/2}$. Evaluation of
+the transformed polynomial at $\xi/\sqrt t$ gives a further
+$t^{-k/2}$. In formulas,
+\[
+ \begin{aligned}
+ \mathcal F(P_k e^{-\pi t|\cdot|^2})(\xi)
+ &=t^{-(n+k)/2}
+       \mathcal F(P_k e^{-\pi|\cdot|^2})(\xi/\sqrt t)\\
+ &=i^{-k}t^{-n/2-k}P_k(\xi)e^{-\pi|\xi|^2/t}.
+ \end{aligned}
+\]
+
+Now take $k\ge1$ and insert the Gaussian integral used in
+\eqref{eq:c4-power} for $|x|^{-n-k}$ off zero, multiplying by $P_k(x)$.
+The power of $t$ in the Gaussian representation is
+$(n+k)/2-1$. Combining this with $-n/2-k$ from the transform
+leaves the exponent $-1-k/2$. Hence
+\begin{equation}\label{eq:c4-harmonic}
+ \mathcal F\left(\SIv\,\frac{Y_k(x')}{|x|^n}\right)(\xi)
+   = i^{-k}\pi^{n/2}\frac{\Gamma(k/2)}{\Gamma((n+k)/2)}Y_k(\xi') .
+\end{equation}
+The last step uses $s=\pi|\xi|^2/t$ to evaluate the parameter integral,
+\[
+ \int_0^\infty t^{-1-k/2}e^{-\pi|\xi|^2/t}\,dt
+ =(\pi|\xi|^2)^{-k/2}\Gamma(k/2).
+\]
+As before one first takes a finite parameter interval. On the original
+side subtract the test value at zero on the unit ball, legitimate at
+each $t$ by the zero angular mean. The resulting bound is precisely
+the integrable one from \eqref{eq:c4-subtraction}. On the transformed
+side taking absolute values inside the parameter integral costs at
+most a constant times $|Y_k(\xi')|$. This justifies the distributional
+limit and excludes a term concentrated at zero.
+
+At $k=1$ this calculation recovers the constant in \eqref{eq:c4-riesz}.
+At $k=2$ it gives an explicit identity for the even example,
+\[
+ R_1^2 f=-\frac1n f+
+   \frac{\Gamma((n+2)/2)}{\pi^{n/2}}
+      \left(\SIv\,\frac{(y'_1)^2-1/n}{|y|^n}\right)*f .
+\]
+The degree-zero term is just the average predicted in
+Theorem~\ref{th:c4-smooth}. Compare Exercise~\ref{fa:ex:4.12}.
+
+For any $j,k$ the same calculation with
+$P_2(x)=x_jx_k-\delta_{jk}|x|^2/n$ gives
+\[
+ R_jR_k f=-\frac{\delta_{jk}}n f+
+ \frac1{\omega_{n-1}}\left(\SIv\,
+         \frac{n y_j y_k-\delta_{jk}|y|^2}{|y|^{n+2}}\right)*f .
+\]
+Indeed $\Delta(x_j x_k)=2\delta_{jk}$ and $\Delta|x|^2=2n$,
+while $\Gamma((n+2)/2)/\pi^{n/2}=n/\omega_{n-1}$. At $n=2$
+this gives $\partial_j\partial_k (L*f)=2\pi R_jR_k f$ for the
+logarithmic potential of the first section. Taking the trace cancels
+the principal values term by term and recovers $-2\pi f$.
+
+One may also compute a nonpolynomial angular action in the plane by
+a series. Write $\Omega(\theta)=\sum_{l\ne0}a_l e^{il\theta}$ in
+$L^2(S^1)$, with mean zero. For $l>0$ use $(x_1+i x_2)^l$ and for
+$l<0$ use $(x_1-i x_2)^{|l|}$. The gamma quotient for degree
+$|l|$ is $2/|l|$. Thus at $e=(\cos\beta,\sin\beta)$,
+\[
+ m(e)=2\pi\sum_{l\ne0}
+          \frac{i^{-|l|}}{|l|}\,a_l e^{il\beta}.
+\]
+To pass from partial sums to the full formula, use
+Corollary~\ref{cor:c4-symbol} with $q=2$ on the remainder.
+Alternatively the series on the right converges absolutely and
+uniformly because
+$\sum_{l\ne0}|a_l|/|l|
+\le(\sum|a_l|^2)^{1/2}(\sum_{l\ne0}|l|^{-2})^{1/2}$.
+This shows explicitly the smoothing in the angular variable.
+
+Stein and Weiss, \emph{Introduction to Fourier Analysis on Euclidean
+Spaces}, Chapter VI, develop the spherical expansion approach to
+even $L^2(S)$ densities. Orthogonality of the angular pieces alone
+would still leave the $L^p(\SIr^n)$ estimate for their sum to prove.
+
+\SIlead{Larger operator algebras.}
+For fixed $1<q<\infty$, let $\mathcal A_q$ consist of $aI+T_\Omega$
+with $\int_S\Omega=0$ and $\Omega\in L^q(S)$, and set
+$N_q(aI+T_\Omega)=|a|+\|\Omega\|_q$. These coefficients are unique
+by restricting the distribution kernel off zero and then identifying
+the point mass. Calder\'on and Zygmund proved in
+\emph{Algebras of certain singular integral operators} (1956) that
+the product stays in this class and
+\[
+ N_q(T_1T_2)\le B_{n,q}N_q(T_1)N_q(T_2).
+\]
+We quote this closure estimate. The new difficulty is to recover an
+$L^q$ angular density from a product of symbols that need not be smooth.
+After multiplying $N_q$ by $\max(1,B_{n,q})$ the norm is submultiplicative.
+Completeness follows from that of $\mathbb C$ and the mean-zero subspace
+of $L^q(S)$. The algebra is commutative and semisimple. Indeed the
+symbols are continuous on the sphere by the rotation argument after
+Corollary~\ref{cor:c4-symbol}. Evaluation at each direction is a multiplicative
+linear functional, and these functionals separate operators.
+
+\subsection{Further bounds from rotations}
+
+For $1<p,s<\infty$, how far can one extend
+\begin{equation}\label{eq:c4-direction-norm}
+ \left\|\left(\int_S |H_u f|^s\,d\sigma(u)\right)^{1/s}\right\|_p
+   \le C_{n,p,s}\|f\|_p
+\end{equation}
+below $p=s$? Taking $s=q'$ in this inequality would improve the range
+given by \eqref{eq:c4-mixed}. The unit ball already imposes a restriction.
+
+\input{figures/ch04-cone}
+
+Let $n\ge2$, $f=\mathbf1_{B(0,1)}$ and $R=|x|>2$. For
+$\angle(u,x')\le\arcsin(1/(2R))$ the line in
+Figure~\ref{fig:c4-cap} passes within $1/2$ of the center.
+All contributing $t$ are positive, so
+$H_u f(x)\ge\sqrt3/(\pi(R+1))$. The same lower bound works for
+$H_{u,\natural}$ and, up to a constant, for $M_u$ by choosing
+$h=R+1$. The cap has area comparable to $R^{1-n}$ by integrating
+$(\sin\theta)^{n-2}$ over its angular aperture. The left side of
+\eqref{eq:c4-direction-norm} raised to $p$ is therefore at least
+\[
+ c\int_2^\infty R^{n-1-p(1+(n-1)/s)}\,dR .
+\]
+Convergence requires $n/p<1+(n-1)/s$, with logarithmic divergence
+at equality.
+
+Here is the geometry behind the lower bound. With
+$b=x\cdot u=R\cos\theta$ and $d=R\sin\theta$, we have
+$|x-tu|^2=(t-b)^2+d^2$. When $d\le1/2$ and $b>0$, the line meets
+the ball over the interval $(b-h,b+h)$ with $h=\sqrt{1-d^2}$.
+Its endpoints are positive since $b^2-h^2=R^2-1>0$. In particular
+\[
+ H_u\mathbf1_{B(0,1)}(x)
+   =\frac1\pi\log\left(\frac{b+h}{b-h}\right)
+   =\frac1\pi\int_{b-h}^{b+h}\frac{dt}{t}
+   \ge\frac{2h}{\pi(R+1)} .
+\]
+The inequality uses $b+h\le R+1$ and $2h\ge\sqrt3$.
+The cap factor, after taking the $s$th root, contributes
+$R^{-(n-1)/s}$ and the active segment contributes $R^{-1}$.
+For instance in the plane with $s=3$ the condition is $p>3/2$,
+and at $p=3/2$ the radial integral contains $\int_2^\infty dR/R$.
+
+Duoandikoetxea (pp.~86--87) describes sufficiency of this strict
+condition for each of the three operators as a conjecture at the
+time of the book. We record the results cited there. Calder\'on
+and Zygmund (1978) proved the range for $H_u$ in dimension two and
+for $1<p\le2$ in higher dimensions. Cowling and Mauceri (1985)
+obtained the corresponding result for $M_u$. Christ, Duoandikoetxea
+and Rubio de Francia (1986) established the bounds for all three
+operators under the strict condition when
+$1<p\le\max\{2,(n+1)/2\}$.
+
+\SIlead{How much angular integrability is needed?}
+The estimate following Corollary~\ref{cor:c4-symbol} used $L\log L$
+only to bound the symbol. Calder\'on and Zygmund (1956) proved that
+the $L^p$ bound for $T$ in Theorem~\ref{th:c4-homogeneous} extends to the case
+$\Omega_{\rm e}\in L\log L$ and $\Omega_{\rm o}\in L^1$.
+This stronger theorem is quoted here. An argument for the even case
+using later tools appears in Exercise~\ref{fa:ex:4.13}.
+
+The condition is sharp among general size assumptions in dimension
+$n\ge2$. As reported on p.~87, if a Young function $\Phi$ has
+$\Phi(t)=o(t\log t)$ at infinity, one can find even mean-zero
+$\Omega\in L^1(S)$ with $\int_S\Phi(|\Omega|)<\infty$ and unbounded
+symbol. Here a Young function is a nonnegative increasing convex function
+on $[0,\infty)$ vanishing at zero and tending to infinity.
+
+Weiss and
+Zygmund (1965) give examples under this weaker size condition for which
+some continuous $f\in\bigcap_{1\le p<\infty}L^p$ satisfies
+$\limsup_{\varepsilon\downarrow0}|T_\varepsilon f(x)|=\infty$
+almost everywhere. These are existence statements. Particular densities
+can have extra cancellation, as the odd case illustrates.
+
+\SIlead{Constructing a symbol that is unbounded.}
+We can prove the first existence assertion by concentrating successively
+thinner bands about one equator. Fix a Young function $\Phi$ as
+above. Choose $A_j\ge e^{2^j}$ increasing so fast that
+$\Phi(A_j)\le 2^{-j}A_j\log A_j$. In the strip
+$0<|u_1|< A_j^{-1/2}$, choose a symmetric band $E_j$ of area
+\[
+ d_j=\frac1{A_j\log A_j}.
+\]
+This is possible for large $A_j$ since the strip has area comparable
+to $A_j^{-1/2}$ by the slicing formula. Choose the band with positive
+inner edge, then enlarge $A_{j+1}$ until the entire next strip lies
+closer to the equator than this edge. We may take
+$\sum_j d_j<\omega_{n-1}/2$.
+The disjoint bands give an even function
+$g=\sum_j A_j\mathbf1_{E_j}$ with
+\[
+ \begin{aligned}
+ \int_S g\,d\sigma &=\sum_j(\log A_j)^{-1}<\infty,\qquad
+ \int_S \Phi(g)\,d\sigma \le\sum_j 2^{-j}<\infty,\\
+ \int_S g(u)\log\frac1{|u_1|}\,d\sigma(u)
+     &\ge \frac12\sum_j A_j d_j\log A_j=\infty .
+ \end{aligned}
+\]
+To achieve mean zero, set $\Omega=g-\omega_{n-1}^{-1}\int_S g$.
+Where $g$ exceeds its mean, $|\Omega|\le g$ and monotonicity of
+$\Phi$ preserves the bound. Elsewhere $|\Omega|$ is bounded by the
+mean. Fatou's argument after Corollary~\ref{cor:c4-symbol} gives
+an unbounded essential supremum for the resulting symbol. This
+construction concerns the symbol. The separate divergence assertion
+for continuous spatial inputs is the quoted result of Weiss and
+Zygmund.
+
+\SIlead{Weak type at one.}
+A weak $L^1$ bound for each directional operator alone does not permit
+the use of Minkowski in Proposition~\ref{prop:c4-rotations}.
+For example the translates
+$g_j(t)=|t-j/N|^{-1}$, $1\le j\le N$, on $(0,1)$ have weak $L^1$
+quasi-norm at most two. On $(1/4,3/4)$ there are grid points on the
+right within distances $k/N$, $1\le k\le\lfloor N/4\rfloor$.
+Their contribution to $N^{-1}\sum_j g_j(t)$ is at least
+$\sum_{k\le N/4}1/k$. Thus even the average can have arbitrarily
+large weak quasi-norm.
+
+The textbook (pp.~87--88) cites the following endpoint theorems.
+For $\Omega\in L\log L(S)$ the rough maximal function $M^\Omega$
+is weak $(1,1)$ by Christ (1988) and Christ and Rubio de Francia
+(1988). With mean zero as well, the singular integral $T$ is weak
+$(1,1)$ by Seeger (1996).
+
+This last assertion concerns the operator
+$T$ itself. A maximal truncation estimate would be a separate assertion.
+The book lists the questions for $M^\Omega$ with merely integrable
+$\Omega$, and for $T$ with odd integrable $\Omega$, as open at that time.
+For radial inputs it cites Sj\"ogren and Soria (1997) for the weak
+bound for $T$ with integrable mean-zero angular part.
+
+\subsection{Fractional integrals and the fractional maximal function}
+
+Reducing the degree of the singularity removes the need to subtract
+a constant at zero. It also changes the relation between the input
+and output exponents. For $0<\alpha<n$ put
+\begin{equation}\label{eq:c4-potential}
+ I_\alpha f(x)=c_{n,\alpha}\int_{\SIr^n}
+             \frac{f(y)}{|x-y|^{n-\alpha}}\,dy,\qquad
+ c_{n,\alpha}=\pi^{\alpha-n/2}
+      \frac{\Gamma((n-\alpha)/2)}{\Gamma(\alpha/2)} .
+\end{equation}
+By \eqref{eq:c4-power} at $z=n-\alpha$, for $f\in\SIs$ this
+\emph{Riesz potential} has transform $|\xi|^{-\alpha}\widehat f(\xi)$
+in $\SIs'$. Since $(-\Delta)^{s/2}$ has symbol $(2\pi|\xi|)^s$
+whenever the product is defined, our normalization gives
+$I_\alpha=(2\pi)^\alpha(-\Delta)^{-\alpha/2}$.
+\HARemark{Derive the exponents with one change of variables}
+For $f_\lambda(x)=f(\lambda x)$ use $z=\lambda y$ to obtain
+\[
+ \begin{aligned}
+ I_\alpha f_\lambda(x)
+  &=c_{n,\alpha}\int_{\SIr^n}
+       \frac{f(z)}{|x-z/\lambda|^{n-\alpha}}\,\lambda^{-n}dz\\
+  &=\lambda^{n-\alpha}\lambda^{-n}
+        (I_\alpha f)(\lambda x)
+   =\lambda^{-\alpha}(I_\alpha f)(\lambda x).
+ \end{aligned}
+\]
+Assume a strong estimate and fix one smooth compactly supported
+nonnegative nonzero $f$. Both norms below are finite and positive.
+Apply the estimate to every $f_\lambda$ and divide to find
+\[
+ \lambda^{n/p-\alpha-n/q}
+ \le C\,\frac{\|f\|_p}{\|I_\alpha f\|_q}\qquad(\lambda>0).
+\]
+A positive power contradicts this at infinity and a negative one
+contradicts it at zero. Hence $1/q=1/p-\alpha/n$.
+
+\begin{theorem}[Hardy--Littlewood--Sobolev]\label{th:c4-hls}
+Let $0<\alpha<n$, $1\le p<n/\alpha$ and $1/q=1/p-\alpha/n$.
+The integral \eqref{eq:c4-potential} is absolutely convergent almost
+everywhere for $f\in L^p$. If $p>1$, then
+$\|I_\alpha f\|_q\le C_{n,\alpha,p}\|f\|_p$. If $p=1$, then
+\[
+ |\{x:|I_\alpha f(x)|>\lambda\}|
+     \le C_{n,\alpha}(\|f\|_1/\lambda)^{n/(n-\alpha)}
+     \qquad(\lambda>0).
+\]
+\end{theorem}
+\begin{proof}
+We follow Hedberg's splitting argument. Estimate $I_\alpha|f|$,
+allowing it initially to be infinite. On each shell
+$2^{-j-1}r<|x-y|\le2^{-j}r$, $j\ge0$, the contribution is at most
+\[
+ C_{n,\alpha}(2^{-j}r)^{\alpha-n}
+       \int_{B(x,2^{-j}r)} |f(y)|\,dy
+ \le C_{n,\alpha}(2^{-j}r)^\alpha Mf(x).
+\]
+Summation costs $1/(1-2^{-\alpha})$. Outside $B(x,r)$, H\"older
+for $p>1$ gives the bound
+\[
+ C_{n,\alpha}\|f\|_p
+ \left(\int_r^\infty t^{(\alpha-n)p'+n-1}\,dt\right)^{1/p'}
+     =C_{n,\alpha,p}r^{\alpha-n/p}\|f\|_p .
+\]
+Convergence requires $(n-\alpha)p'>n$, precisely $p<n/\alpha$.
+For $p=1$ take the supremum $r^{\alpha-n}$ of the outer kernel.
+The first bound increases in $r$ and the second decreases. Equating
+$r^\alpha Mf(x)$ and $r^{\alpha-n/p}\|f\|_p$ gives
+$r=(\|f\|_p/Mf(x))^{p/n}$ whenever $0<Mf(x)<\infty$, whence
+\begin{equation}\label{eq:c4-hedberg}
+ I_\alpha|f|(x)\le C_{n,\alpha,p}
+          \|f\|_p^{\alpha p/n} Mf(x)^{1-\alpha p/n}.
+\end{equation}
+If $Mf(x)=0$ all centered balls have zero integral of $|f|$ and
+$f=0$ almost everywhere. The infinite case is exceptional by
+Theorem~\ref{th:c2-hl-maximal}. This proves the absolute convergence.
+
+The identity $q(1-\alpha p/n)=p$ now explains the exponent predicted
+by scaling. For $p>1$, raise \eqref{eq:c4-hedberg} to $q$ and integrate.
+The factor $\|Mf\|_p^p$ is at most $C_{n,p}\|f\|_p^p$, giving total
+power $\alpha pq/n+p=q$ on $\|f\|_p$. For $p=1$, $f\ne0$, use
+\[
+ \{|I_\alpha f|>\lambda\}
+ \subseteq\{Mf>c_{n,\alpha}'(\lambda/\|f\|_1^{\alpha/n})^{n/(n-\alpha)}\}
+\]
+up to null sets. The weak $(1,1)$ bound for $M$ gives the claimed
+power both on $\|f\|_1$ and on $1/\lambda$.
+\end{proof}
+
+\HARemark{Balance the two terms with numbers}
+Let $n=3$, $\alpha=1$, $p=2$. The predicted exponent is $q=6$.
+Write $A=Mf(x)$ and $B=\|f\|_2$, with both positive and finite.
+Ignoring fixed multiplicative constants, the inner shells cost
+$rA$ and the exterior costs $r^{-1/2}B$. To give them equal size,
+solve
+\[
+ r^{3/2}=B/A,\qquad r=(B/A)^{2/3},\qquad
+ rA=r^{-1/2}B=A^{1/3}B^{2/3}.
+\]
+For $A=1,B=8$ this selects $r=4$, where both expressions are $4$.
+For general $A,B$ raise the bound to the sixth power,
+\[
+ |I_1 f(x)|^6\le C\,Mf(x)^2\|f\|_2^4 .
+\]
+The exponent on the maximal function has returned to $2$.
+Integrating and applying the maximal theorem gives an upper bound
+$C\|f\|_2^6$, as predicted.
+
+\input{figures/learn04-balance}
+
+\SIlead{What the two forbidden endpoints look like.}
+For $\rho=|x|>2$ and $|y|<1$ we have
+$\rho/2\le |x-y|\le 3\rho/2$. Hence
+\[
+ c\rho^{\alpha-n}\le I_\alpha\mathbf1_{B(0,1)}(x)
+                 \le C\rho^{\alpha-n} .
+\]
+At $q=n/(n-\alpha)$ the radial $q$th power integral over $|x|>2$
+is bounded below by $c\int_2^\infty r^{-1}\,dr=\infty$.
+On the other hand the portion of a superlevel set outside this
+ball lies inside radius $(C/\lambda)^{1/(n-\alpha)}$.
+This gives the power $\lambda^{-q}$ found in the weak estimate.
+The value of the potential on the bounded region stays bounded
+because $\int_{|z|\le3}|z|^{\alpha-n}\,dz<\infty$.
+
+At the other endpoint, $p=n/\alpha$, take
+\[
+ f(y)=\frac{|y|^{-\alpha}}{\log(1/|y|)}
+                  \mathbf1_{\{0<|y|<e^{-2}\}} .
+\]
+Since $\alpha p=n$, polar coordinates and $s=\log(1/r)$ give
+\[
+ \|f\|_p^p=\omega_{n-1}\int_0^{e^{-2}}
+   \frac{dr}{r(\log(1/r))^p}
+   =\omega_{n-1}\int_2^\infty s^{-p}\,ds<\infty.
+\]
+On $2|x|<|y|<e^{-2}$ we have $|x-y|\le3|y|/2$. The combined
+radial powers are $(\alpha-n)-\alpha+(n-1)=-1$. Thus
+\[
+ I_\alpha f(x)\ge c\int_{2|x|}^{e^{-2}}\frac{dr}{r\log(1/r)}
+    =c\left(\log\log\frac1{2|x|}-\log2\right)
+ \qquad(0<2|x|<e^{-2}).
+\]
+The lower bounds hold on punctured balls of positive measure.
+A computation of $I_\alpha f(0)$ alone could not rule out an
+essential bound. The split and the weak endpoint can be revisited
+in Exercises~\ref{fa:ex:4.4} and~\ref{fa:ex:4.5}.
+
+The \emph{fractional maximal function}
+\[
+ M_\alpha f(x)=\sup_{r>0}|B(x,r)|^{\alpha/n-1}
+                        \int_{B(x,r)}|f(y)|\,dy
+\]
+is pointwise bounded by $C_{n,\alpha}I_\alpha|f|(x)$, since the kernel
+is at least $r^{\alpha-n}$ throughout the ball. It has all the bounds
+in Theorem~\ref{th:c4-hls} and even
+$\|M_\alpha f\|_\infty\le\|f\|_{n/\alpha}$, directly by H\"older.
+The preceding example therefore also precludes the reverse pointwise
+comparison. The reverse \emph{norm} inequality has a different answer.
+
+There is a useful discrete description of this distinction. Write
+$A_j(x)=2^{j(\alpha-n)}\int_{B(x,2^j)}|f|$ for $j\in\mathbb Z$.
+The supremum of the $A_j$ is comparable to $M_\alpha f(x)$.
+To see the upper bound for $M_\alpha f$, choose $j$ with
+$2^{j-1}<r\le 2^j$ and write $v_n=|B(0,1)|$. Since
+$\alpha-n<0$,
+\[
+ \begin{aligned}
+ |B(x,r)|^{\alpha/n-1}\int_{B(x,r)}|f|
+ &\le v_n^{\alpha/n-1}(2^{j-1})^{\alpha-n}
+                           \int_{B(x,2^j)}|f|\\
+ &=v_n^{\alpha/n-1}2^{n-\alpha} A_j(x).
+ \end{aligned}
+\]
+The reverse bound follows by taking $r=2^j$.
+By contrast, Tonelli gives
+\[
+ \sum_j A_j(x)
+  =\int |f(y)|\left(\sum_{2^j>|x-y|}2^{j(\alpha-n)}\right)\,dy
+  \asymp I_\alpha|f|(x).
+\]
+Indeed if $2^{k-1}\le |x-y|<2^k$ the inner series is
+$2^{k(\alpha-n)}/(1-2^{\alpha-n})$. The exceptional point $y=x$
+has no effect. The theorem below therefore compares an entire sum
+to a supremum after taking norms in $x$.
+
+\begin{theorem}[Muckenhoupt--Wheeden]\label{th:c4-mw}
+Let $0<\alpha<n$ and $1<p<\infty$. Then
+$\|I_\alpha|f|\|_p\le C_{n,\alpha,p}\|M_\alpha f\|_p$ for all
+locally integrable $f$, with extended norms allowed.
+\end{theorem}
+\begin{proof}
+The textbook cites the weighted theorem of Muckenhoupt and Wheeden
+(1974). We give a proof here in the unweighted case.
+
+It suffices by
+monotone convergence to take $f\ge0$ bounded with bounded support,
+using $\min(|f|,N)\mathbf1_{B(0,N)}$ in general. Write
+$f_Q=|Q|^{-1}\int_Q f$ and $\ell(Q)$ for the side length.
+We shall compare the sum of contributions at all scales with the
+largest contribution by grouping cubes whose averages have similar size.
+
+\HARemark{Why compare the norms of a sum and a supremum}
+Let $f_N$ be supported in $1<|y|\le2^N$ with
+$f_N(y)=|y|^{-\alpha}$ there. It is bounded and has bounded support.
+At the origin each dyadic annulus contributes the same amount to
+the potential,
+\[
+ I_\alpha f_N(0)
+ =c_{n,\alpha}\omega_{n-1}\int_1^{2^N}\frac{dr}{r}
+ =c_{n,\alpha}\omega_{n-1}N\log 2 .
+\]
+For every ball centered at zero of radius $r>1$,
+\[
+ r^{\alpha-n}\int_{|y|<r} f_N(y)\,dy
+ \le \omega_{n-1} r^{\alpha-n}\int_0^r s^{n-1-\alpha}ds
+ =\frac{\omega_{n-1}}{n-\alpha}.
+\]
+In fact the distinction holds on $|x|<1/2$. There
+$|x-y|\le3|y|/2$ on the support, giving the same linear lower
+bound up to a fixed factor. A ball centered at $x$ contributing
+to the maximal function must have radius $r>1/2$, hence is
+contained in $B(0,2r)$. The preceding upper bound with radius
+$2r$ controls its fractional average by a fixed constant.
+
+Thus no pointwise reverse inequality can hold with a uniform
+constant even on these bounded inputs. The proof will integrate
+against a dual function to exploit how the relevant sets of
+points change as the radius varies.
+
+\SIlead{From annuli to nested cubes.}
+For each vector $v\in\{0,1/3,2/3\}^n$ use the cubes
+\[
+ \mathcal D_v=\{2^k([0,1)^n+m+(-1)^k v):
+                      k\in\mathbb Z,\ m\in\mathbb Z^n\}.
+\]
+Each scale partitions space. The next coarser boundaries lie on
+finer boundaries because $2(-1)^{k+1}v-(-1)^k v$ has integer
+coordinates. Thus two cubes of a single grid are disjoint or nested.
+
+At side length $L=2^{j+4}$ the three possible boundary systems
+in each coordinate are spaced $L/3$ apart. The projection of
+$B(x,2^{j+1})$ has length $2^{j+2}<L/3$. Choose a shift in each
+coordinate so that no boundary meets the closed projection. The ball
+lies in a single cube $Q$ of one of these grids. Hence
+\[
+ \int_{2^j<|x-y|\le2^{j+1}}\frac{f(y)}{|x-y|^{n-\alpha}}\,dy
+ \le 2^{j(\alpha-n)}\int_Q f
+ \le C_{n,\alpha}\ell(Q)^\alpha f_Q .
+\]
+Sum over $j$. At each scale we may add all the other nonnegative
+terms, so $I_\alpha f$ is dominated by a fixed multiple of
+$\sum_v D_v f$ where
+$D_v f=\sum_{Q\in\mathcal D_v}\ell(Q)^\alpha f_Q\mathbf1_Q$.
+
+\HARemark{Locate the covering cube in a numerical example}
+Take $j=0$, so that the ball has radius $2$ and the candidate
+cube has side $16$. On the first coordinate axis consider a
+projected interval $[-1,3]$. Ordinary dyadic intervals of length
+$16$ have a boundary at zero, so the projected interval meets two
+such intervals. The shifted family has boundaries
+$16(m+1/3)$, $m\in\mathbb Z$. Two consecutive ones are $-32/3$
+and $16/3$, and their interval contains $[-1,3]$.
+
+At the next coarser scale the sign of the shift reverses.
+Its boundaries are $32(m-1/3)$, including $-32/3$.
+In units of the finer scale,
+\[
+ 2(m-1/3)=(2m-1)+1/3 ,
+\]
+so each boundary at the coarser scale remains a boundary at the
+finer scale. The construction allows a different choice of shift
+in each coordinate. Once a particular grid has been chosen, this
+nesting allows the selection below.
+
+\SIlead{Selecting increases of the average.}
+In one grid retain first the side lengths $2^{-N}$ through $2^N$.
+Start with all the largest cubes of positive average. From each
+selected $P$, select as its successors the maximal proper subcubes
+$Q$ in the retained scales with $f_Q>2f_P$. They are disjoint and
+\[
+ 2f_P\sum_Q|Q|\le\sum_Q\int_Q f\le |P|f_P .
+\]
+The set $E_P$ left in $P$ after removing these successors has measure
+at least $|P|/2$. As the process is repeated, all $E_P$ are disjoint.
+For cubes assigned to $P$, meaning that $P$ is their smallest selected
+ancestor including themselves, the averages are at most $2f_P$.
+At a fixed $x\in P$ at most one cube of each side length contributes.
+Thus their sum at $x$ is bounded by
+$2\ell(P)^\alpha f_P\sum_{j\ge0}2^{-j\alpha}$.
+
+\HARemark{Run the selection on one interval}
+In one dimension put $P=[0,1)$ and $f=4\mathbf1_{[0,1/4)}$.
+Then $f_P=1$. The left half has average $2$, which does not
+exceed $2f_P$ strictly. Its left child $Q=[0,1/4)$ has average
+$4$ and is selected. Its descendants have the same average, so
+there is no further increase. Here $E_P=P\setminus Q$ and $E_Q=Q$.
+At $x=1/8$, for instance, the selected ancestor is $P$ at the
+first two scales and $Q$ at all smaller scales. The two sums of
+scale contributions from $P$ downwards are bounded by
+\[
+ \begin{aligned}
+ \text{assigned to }P\quad &1+2\cdot 2^{-\alpha},\\
+ \text{assigned to }Q\quad &4\sum_{k=2}^\infty 2^{-k\alpha}
+                     =\frac{4\,\ell(Q)^\alpha}{1-2^{-\alpha}} .
+ \end{aligned}
+\]
+The half-volume bound gives large disjoint sets even though the
+selected intervals themselves may be nested.
+
+\SIlead{Comparing on disjoint sets.}
+Pair the truncated $D_v f$ with a nonnegative $g\in L^{p'}$.
+By the last estimate the integral is at most
+\[
+ C_\alpha\sum_{P\ {\rm selected}}\ell(P)^\alpha f_P\,g_P\,|P|
+    \le C_{n,\alpha}\sum_P\int_{E_P} M_\alpha f(x)\,Mg(x)\,dx .
+\]
+Here is the last inequality for one selected cube $P$. Take
+$x\in E_P$ and $B=B(x,2\sqrt n\,\ell(P))$. Put
+$C_0=|B|/|P|=v_n(2\sqrt n)^n$, where $v_n=|B(0,1)|$.
+The inclusions $x\in P\subset B$ give
+\[
+ \begin{aligned}
+ M_\alpha f(x)
+ &\ge |B|^{\alpha/n-1}\int_P f
+   = C_0^{\alpha/n-1}\ell(P)^\alpha f_P,\\
+ Mg(x)&\ge |B|^{-1}\int_P g=C_0^{-1}g_P .
+ \end{aligned}
+\]
+Multiply the two inequalities and integrate in $x$ over $E_P$.
+The right side is constant there and $|E_P|\ge |P|/2$, so
+\[
+ \ell(P)^\alpha f_P g_P |P|
+ \le 2 C_0^{2-\alpha/n}\int_{E_P}M_\alpha f\,Mg .
+\]
+Summing this inequality is now safe because each point appears
+in at most one set $E_P$.
+By disjointness, H\"older and Theorem~\ref{th:c2-hl-maximal}, the
+last sum is bounded by $C_{n,\alpha,p}\|M_\alpha f\|_p\|g\|_{p'}$.
+Since $p'>1$, the maximal theorem applies to $g$. Duality gives
+the bound independently of $N$. Monotone convergence and the finite
+number of grids finish the proof.
+\end{proof}
+
+Why allow infinite norms? Suppose $f$ is nonzero and
+$m=\int_{B(0,R)}|f|>0$. If $|x|>2R$, the ball $B(x,2|x|)$
+contains $B(0,R)$. It follows that
+$M_\alpha f(x)\ge c m|x|^{\alpha-n}$ there, hence
+\[
+ \int_{|x|>2R}(M_\alpha f)^p
+     \ge c m^p\int_{2R}^\infty t^{n-1-p(n-\alpha)}\,dt .
+\]
+The comparison is substantive for nonzero inputs with finite
+right side only if $p>n/(n-\alpha)$. For bounded compactly
+supported $f$ this strict condition suffices for that finiteness.
+On a bounded set use the $L^{n/\alpha}$ endpoint of $M_\alpha$.
+Far away a ball meeting the support has radius at least $|x|/2$,
+so $M_\alpha f(x)\le C\|f\|_1 |x|^{\alpha-n}$.
+
+The $p$ in Theorem~\ref{th:c4-mw} refers to the two \emph{output}
+norms. In Theorem~\ref{th:c4-hls} it referred to the input norm.
+For $n=3$ and $\alpha=1$, the latter theorem sends $L^2$ to $L^6$.
+The former then compares $\|I_1|f|\|_6$ with $\|M_1f\|_6$.
+Neither comparison claims an $L^2$ to $L^2$ bound for $I_1$.
+
+\subsection{Sobolev spaces}
+
+How can a derivative improve the integrability of a function?
+Let $k\ge1$ be an integer and $1\le p<\infty$. We write
+$W^{k,p}(\SIr^n)$ for the textbook's $L_k^p(\SIr^n)$, with norm
+\[
+ \|f\|_{W^{k,p}}=\sum_{|\beta|\le k}\|\partial^\beta f\|_p .
+\]
+Here all derivatives are distributional. In other words an $L^p$
+function $g$ represents $\partial^\beta f$ when
+\[
+ \int g\phi=(-1)^{|\beta|}\int f\,\partial^\beta\phi
+            \qquad(\phi\in C_c^\infty).
+\] Passing to the limit in these pairings shows
+that a Cauchy sequence in this norm converges in the same space.
+
+Conversely every such function is approximated by $C_c^\infty$ in
+this norm. First multiply by $\chi(x/R)$ where $\chi$ is smooth,
+compactly supported and one near zero. In the product rule each term
+with $l\ge1$ derivatives on the cutoff has norm bounded by $CR^{-l}$
+times a derivative norm of $f$. The remaining term converges by
+dominated convergence. Then convolve the compactly supported function
+with a smooth compactly supported approximate identity. Each weak
+derivative commutes with convolution by testing, and each converges in
+$L^p$ by \S\ref{sec:approximations-of-identity}.
+
+For example, if $g=\partial_j f$ weakly and $v$ is smooth and
+compactly supported, then
+\[
+ -\int vf\,\partial_j\phi
+   =-\int f\,\partial_j(v\phi)+\int f\,(\partial_jv)\phi
+   =\int (vg+f\partial_j v)\phi .
+\]
+Iteration gives the full product formula. For a smooth mollifier
+$\rho_\varepsilon$ one may test the weak derivative at the
+particular function $y\mapsto\rho_\varepsilon(x-y)$, obtaining
+\[
+ (\rho_\varepsilon*g)(x)
+   =-\int f(y)\partial_{y_j}\rho_\varepsilon(x-y)\,dy
+   =\partial_{x_j}(\rho_\varepsilon*f)(x).
+\]
+For each fixed $x$ differentiation is justified by local integrability
+of $f$ and bounded derivatives on a common compact support in $y$
+for nearby evaluation points. These two computations explain why
+the cutoff and the smoothing steps work even before a classical
+derivative of $f$ is available.
+
+\begin{theorem}[Sobolev embedding]\label{th:c4-sobolev}
+For $1\le p<\infty$, $k\ge1$ integral, and $f\in W^{k,p}(\SIr^n)$,
+the following conclusions hold.
+\begin{itemize}
+ \item If $kp<n$, then $f\in L^r$ for $p\le r\le q$,
+       $1/q=1/p-k/n$.
+ \item If $kp=n$, then $f\in L^r$ for every $p\le r<\infty$.
+ \item If $kp>n$, then $f$ has a continuous representative.
+\end{itemize}
+The indicated norms, including the uniform norm in the last case,
+are controlled by $\|f\|_{W^{k,p}}$ with constants depending on
+$n,k,p$ and, where relevant, $r$.
+\end{theorem}
+\begin{proof}
+
+We first obtain estimates for $v\in C_c^\infty$ involving just its
+first derivatives. In dimension one the fundamental theorem gives
+$\|v\|_\infty\le\|v'\|_1$ when $p=1$. For $p>1$ average in $y$ over $x<y<x+1$ and use H\"older to get
+\[
+ |v(x)|\le\int_x^{x+1}|v(y)|\,dy+\int_x^{x+1}|v'(y)|\,dy
+ \le\|v\|_p+\|v'\|_p .
+\] These uniform bounds pass to limits by density, giving
+continuous representatives, and interpolation with $L^p$ gives
+every intermediate exponent. We now suppose $n\ge2$.
+
+\SIlead{The subcritical case.}
+When $1<p<n$, integrate
+$v(x)=-\int_0^\infty \nabla v(x+ru)\cdot u\,dr$ over $S$ and divide by
+$\omega_{n-1}$. Polar coordinates give
+\[
+ |v(x)|\le\frac1{\omega_{n-1}}\int_{\SIr^n}
+                   \frac{|\nabla v(y)|}{|x-y|^{n-1}}\,dy .
+\]
+Theorem~\ref{th:c4-hls} at $\alpha=1$ yields
+$\|v\|_{np/(n-p)}\le C_{n,p}\|\nabla v\|_p$.
+
+\HARemark{Keep track of the missing Jacobian}
+The line identity used above comes from a single radial derivative.
+Choose $R$ so large that $x+Ru$ is outside the support of $v$ for
+all unit vectors $u$. Then
+\[
+ -v(x)=v(x+Ru)-v(x)=\int_0^R\nabla v(x+ru)\cdot u\,dr .
+\]
+Average the absolute bound in $u$. Since the line integral has
+measure $dr$ and polar coordinates in the ambient space have measure
+$r^{n-1}dr\,d\sigma(u)$, we insert a compensating factor,
+\[
+ \begin{aligned}
+ \int_S\!\int_0^\infty |\nabla v(x+ru)|\,dr\,d\sigma(u)
+ &=\int_S\!\int_0^\infty
+      \frac{|\nabla v(x+ru)|}{r^{n-1}}\,r^{n-1}dr\,d\sigma(u)\\
+ &=\int_{\SIr^n}\frac{|\nabla v(y)|}{|x-y|^{n-1}}\,dy .
+ \end{aligned}
+\]
+This accounts for the order-one potential from a derivative of
+order one. It also identifies the information sacrificed by taking
+absolute values before averaging directions.
+
+At $p=1$ the last potential estimate would only give weak type.
+To keep track of the derivative structure, let $x_{\widehat j}$
+denote all coordinates except $x_j$ and write
+\[
+ |v(x)|\le F_j(x_{\widehat j})
+    =\int_{\SIr}|\partial_j v(x_1,\ldots,t,\ldots,x_n)|\,dt .
+\]
+Multiply the $n$ inequalities and raise to $1/(n-1)$. For arbitrary
+nonnegative integrable $F_j$ the needed estimate is
+\begin{equation}\label{eq:c4-coordinate}
+ \int_{\SIr^n}\prod_{j=1}^n F_j(x_{\widehat j})^{1/(n-1)}\,dx
+     \le \prod_{j=1}^n \|F_j\|_1^{1/(n-1)} .
+\end{equation}
+For $n=2$ this is Fubini. For $n>2$, integrate first in $x_n$.
+H\"older with $n-1$ equal exponents replaces $F_j$ for $j<n$ by
+$G_j=\int F_j\,dx_n$ and leaves $F_n$ untouched. Next separate
+$F_n^{1/(n-1)}$ by H\"older with $n-1$ and $(n-1)/(n-2)$. The other
+factor becomes
+\[
+ \left(\int_{\SIr^{n-1}}\prod_{j<n}G_j^{1/(n-2)}\right)^{(n-2)/(n-1)},
+\]
+which is bounded by the induction hypothesis. This proves
+\eqref{eq:c4-coordinate}. Taking the power $(n-1)/n$ and using the
+arithmetic-geometric mean inequality yields
+$\|v\|_{n/(n-1)}\le\prod_j\|\partial_j v\|_1^{1/n}
+\le n^{-1}\sum_j\|\partial_j v\|_1$.
+
+In three dimensions the induction step can be seen one coordinate
+at a time. Denote the variables by $(x,y,z)$ and let
+$A(y)=\int F_1(y,z)\,dz$, $B(x)=\int F_2(x,z)\,dz$. Then
+\[
+ \begin{aligned}
+ \int\!\sqrt{F_1(y,z)F_2(x,z)F_3(x,y)}\,dx\,dy\,dz
+ &\le\int\!\sqrt{A(y) B(x) F_3(x,y)}\,dx\,dy\\
+ &\le \left(\int A(y) B(x)\,dx\,dy\right)^{1/2}\|F_3\|_1^{1/2}\\
+ &=\prod_{j=1}^3\|F_j\|_1^{1/2}.
+ \end{aligned}
+\]
+The first Cauchy--Schwarz inequality is only in $z$. The second is
+in the $(x,y)$ plane. Applied to the three line bounds for $v$, this
+controls $\int |v|^{3/2}$ by the product of three square roots.
+The $2/3$ power of that product gives one third of a power on
+each derivative norm.
+
+\SIlead{The critical case.}
+Let $p=n$, $n'=n/(n-1)$. Apply the preceding $p=1$ estimate to
+$|v|^a$ for integers $a\ge n$. This is compactly supported and $C^1$,
+enough for the line argument. The chain rule and H\"older give
+\[
+ \|v\|_{a n'}^a
+ \le C_n a\int |v|^{a-1}|\nabla v|
+ \le C_n a\|v\|_{(a-1)n'}^{a-1}\|\nabla v\|_n .
+\]
+For $a=n$ the norm on the right is the known $L^n$ norm. Increasing
+$a$ by one at a time gives arbitrarily high finite exponents.
+In detail, set $B=\|v\|_n+\|\nabla v\|_n$. Substituting the
+preceding estimate repeatedly gives
+\[
+ \|v\|_{a n'}^a
+ \le C_n^{a-n+1}\frac{a!}{(n-1)!}
+            \|v\|_n^{\,n-1}\|\nabla v\|_n^{\,a-n+1}
+ \le C_{n,a} B^a .
+\]
+For $n<r<a n'$ choose $\theta$ from
+$1/r=\theta/n+(1-\theta)/(a n')$. Applying H\"older to
+$|v|^{\theta r}|v|^{(1-\theta)r}$ with reciprocal exponents
+$\theta r/n$ and $(1-\theta)r/(a n')$ gives
+$\|v\|_r\le\|v\|_n^\theta\|v\|_{a n'}^{1-\theta}$.
+The constants need not stay bounded as $a$ grows.
+
+\HARemark{Reach an exponent between two steps of the iteration}
+For $n=3$ we have $n'=3/2$. The initial $L^3$ norm and one
+application with $a=3$ yield an $L^{9/2}$ norm. A second with
+$a=4$ gives an $L^6$ norm. More explicitly,
+\[
+ \begin{aligned}
+ \|v\|_{9/2}^3 &\le 3C_3\|v\|_3^2\|\nabla v\|_3,\\
+ \|v\|_6^4 &\le 4C_3\|v\|_{9/2}^3\|\nabla v\|_3
+           \le 12C_3^2\|v\|_3^2\|\nabla v\|_3^2 .
+ \end{aligned}
+\]
+To reach $L^5$, solving $1/5=\theta/3+(1-\theta)/6$ gives
+$\theta=1/5$. Direct H\"older with exponents $3$ and $3/2$ gives
+\[
+ \int|v|^5=\int |v|\,|v|^4
+     \le\|v\|_3\left(\int |v|^6\right)^{2/3}
+     =\|v\|_3\|v\|_6^4.
+\]
+Taking a fifth root recovers exactly the interpolation exponents.
+
+\SIlead{Above the critical exponent.}
+When $p>n$, average
+$|v(x)|\le |v(x+ru)|+\int_0^r|\nabla v(x+tu)|\,dt$
+over $ru\in B(0,1)$. For the second term integrate first in $r$
+over $t<r<1$, using $\int_t^1 r^{n-1}\,dr\le1/n$. We obtain
+\[
+ |v(x)|\le C_n\|v\|_p+
+       C_n\int_{|y|<1}|y|^{1-n}|\nabla v(x+y)|\,dy
+ \le C_{n,p}\big(\|v\|_p+\|\nabla v\|_p\big),
+\]
+because $(n-1)p'<n$. For a Cauchy sequence in $W^{1,p}$ of smooth
+compactly supported functions this yields uniform convergence.
+The continuous limit agrees almost everywhere with the $L^p$ limit.
+
+We can make continuity quantitative. For $p>n$ and a ball
+$B=B(x,r)$, subtract $v(x)$ from $v(x+tu)$ and integrate the
+segment bound over the ball as above, now with radius $r$. This gives
+\[
+ \frac1{|B|}\int_B|v(x)-v(z)|\,dz
+   \le C_n\int_{|w|<r}|w|^{1-n}|\nabla v(x+w)|\,dw
+   \le C_{n,p}r^{1-n/p}\|\nabla v\|_p .
+\]
+Indeed the factor $r^n$ from integrating $t^{n-1}$ cancels the
+volume, and the kernel norm on $B(0,r)$ has exponent
+$1-n+n/p'=1-n/p$. For $|x-y|=r>0$ average
+$|v(x)-v(y)|\le|v(x)-v(z)|+|v(y)-v(z)|$ over $B$.
+The second integral is at most $2^n$ times the corresponding
+average over $B(y,2r)$ because $B\subset B(y,2r)$. Thus
+\[
+ |v(x)-v(y)|\le C_{n,p}|x-y|^{1-n/p}\|\nabla v\|_p .
+\]
+Passing along the uniformly convergent approximations preserves
+this estimate for the continuous representative.
+
+\SIlead{Higher derivatives.}
+The subcritical estimate applied to every derivative of order at most
+$k-1$ sends $W^{k,p}$ into $W^{k-1,p_1}$ with $1/p_1=1/p-1/n$
+as long as $p<n$. Each application reduces the order by one. As long as each step
+starts with an exponent less than $n$, the successive spaces are
+\[
+ W^{k,p}\subset W^{k-1,p_1}\subset\cdots\subset W^{k-j,p_j},
+ \qquad \frac1{p_j}=\frac1p-\frac jn .
+\] If $kp<n$ this gives
+the claimed $q$ after $k$ steps, and H\"older fills the interval
+between $p$ and $q$. If $kp=n$ it brings us to $W^{1,n}$, where the
+critical argument applies.
+
+If $kp>n$ we reach an exponent above $n$
+with at least one derivative left, or reach $n$ with at least two
+derivatives left. In the latter case use the critical estimate on
+each remaining derivative up to one less than the available order
+to pass to a finite exponent greater than $n$. The uniform estimate
+now applies.
+
+In all cases density extends the inequalities to the
+whole space. Each new limit agrees locally in measure with the original
+function, which also identifies the continuous representative.
+\end{proof}
+
+\SIlead{Checking the limiting exponent with a function.}
+For $n\ge2$ choose a smooth cutoff $\eta$ equal to one on
+$B(0,e^{-3})$ and supported in $B(0,e^{-2})$. On its support, away
+from zero, put
+\[
+ v(x)=\eta(x)\log\log(1/|x|).
+\]
+Give $v$ value zero at the origin and extend by zero outside the
+support. For every finite $r\ge1$ the integral over the inner ball
+of $|v|^r$ is $\omega_{n-1}\int_3^\infty(\log s)^r e^{-ns}\,ds$
+after $s=\log(1/|x|)$. The gradient there has size
+$1/(|x|\log(1/|x|))$, so
+\[
+ \int_{|x|<e^{-3}}|\nabla v|^n
+   =\omega_{n-1}\int_3^\infty s^{-n}\,ds<\infty .
+\]
+These ordinary derivatives are also the weak derivatives. On
+integrating by parts outside radius $\varepsilon$ the inner
+boundary term for a fixed test is at most
+$C\varepsilon^{n-1}\log\log(1/\varepsilon)\to0$.
+The cutoff region contributes only bounded functions.
+Thus $v\in W^{1,n}$, yet it is essentially unbounded on every
+ball about zero. The critical first-order statement cannot be
+strengthened to a uniform bound in these dimensions.
+
+For an example of the higher-order iteration, let $n=5$ and $k=2$.
+Starting from $p=2$, the two reciprocal exponents are
+$1/2-1/5=3/10$ and $3/10-1/5=1/10$, so
+$W^{2,2}\subset W^{1,10/3}\subset L^{10}$. Starting instead at
+$p=5/2$ gives $W^{1,5}$ after one step and all finite output
+exponents at least $5$ after the second. The exponents between
+$5/2$ and $5$ use interpolation with the original $L^{5/2}$ norm.
+At $p=3$ the first step gives $W^{1,15/2}$ and the last step gives
+a continuous representative with exponent $1-5/(15/2)=1/3$.
+
+The powers of $|x|$ made it possible to compare different scales
+exactly. The cancellation estimate \eqref{eq:c4-offzero} used something
+more local. After subtracting a constant, the change of a kernel away
+from its singularity had an integrable bound. Chapter~\ref{ch:singular-integrals-ii}
+asks what follows from controlling such differences when neither
+homogeneity nor the representation by rotations is available.
+
+\endgroup
+\clearpage
+
+\section{Exercises}\label{sec:exercises-04}\label{fa:set:4}
+\begin{HAexercises}
+Write $x'=x/|x|$, $d\sigma$ for surface area, $\omega_{n-1}=|S^{n-1}|$,
+$\Delta=\sum_j\partial_j^2$ and $\widehat{R_jf}=-i\xi_j\widehat f/|\xi|$.
+Use the Fourier phase $-2\pi ix\cdot\xi$. A principal value at zero
+uses concentric spherical deletions.
+
+% Source PDF, p. 42
+\begin{HAexercise}{4.1}{A scaling obstruction}
+Let $\Omega\in L^1(S^{n-1})$ have mean zero and
+$Tf=(\operatorname{p.v.}\,\Omega(x')|x|^{-n})*f$. If $T$ has an $L^p\to L^q$ estimate,
+prove that $p=q$ or the singular integral is zero.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.1]
+Changing variables $z=ay$ in the truncations gives
+$T(f(a\,\cdot))(x)=Tf(ax)$ for $a>0$. Thus
+$\|Tf\|_q\le C a^{n/q-n/p}\|f\|_p$ for every Schwartz test.
+If the exponent is nonzero, take the limit at the end making this factor
+zero. This proves vanishing as a distributional operator, independently
+of any noncanonical extension at infinity.
+\end{solution}
+
+% Source PDF, p. 43
+\begin{HAexercise}{4.2}{Continuity of the multiplier on the sphere}
+If in 4.1 $\Omega\in L^q$, $q>1$, show that the symbol is continuous
+on $S^{n-1}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.2]
+For $e\in S^{n-1}$ the polar-coordinate formula is
+\[
+ m(e)=\int_{S^{n-1}}\Omega(u)
+ \left[-\log|u\cdot e|-\tfrac{i\pi}2\operatorname{sgn}(u\cdot e)\right]\,d\sigma(u).
+\]
+Indeed insert $e^{-\varepsilon r}$ and subtract $e^{-r}$ in the radial integral
+with measure $dr/r$ using mean zero. Frullani's integral gives
+$-\log(\varepsilon+2\pi i u\cdot e)$, whose constant term drops out in the
+limit. The logarithm is dominated by $C+|\log|u\cdot e||$, in every
+finite $L^s$ on the sphere by the integrable logarithmic singularity
+at the equator. The bracket is an $L^{q'}$ rotation of one fixed
+function. As $e_j\to e$, choose rotations tending to the identity.
+Continuity of rotations in $L^{q'}$ by smooth density and H\"older
+prove the claim. In dimension one the sphere is discrete.
+\end{solution}
+
+% Source PDF, p. 44
+\begin{HAexercise}{4.3}{Detecting the odd part}
+Suppose $\Omega\in L^1(S^{n-1})$ and
+$\int\Omega(u)\operatorname{sgn}(u\cdot\xi)\,d\sigma(u)=0$ for every $\xi$.
+Show that $\Omega$ is even a.e.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.3]
+Put $v(u)=(\Omega(u)-\Omega(-u))/2$. The even part makes no contribution.
+For the annular truncation of $v(x')|x|^{-n}$ only the sine term survives.
+The integrals $\int_a^b\sin(2\pi r u\cdot\xi)\,dr/r$ are uniformly
+bounded and tend to $(\pi/2)\operatorname{sgn}(u\cdot\xi)$.
+Dominated convergence first on the sphere and then against a Schwartz
+test gives zero as the full distributional Fourier transform.
+By injectivity the kernel vanishes off zero, which forces $v=0$ a.e.
+\end{solution}
+
+% Source PDF, p. 44
+\begin{HAexercise}{4.4}{Hedberg's pointwise inequality}
+For $0<\alpha<n$ use the Riesz potential
+\[
+ I_\alpha f=c_{n,\alpha}|\,\cdot\,|^{\alpha-n}*f,\qquad
+ c_{n,\alpha}=\pi^{\alpha-n/2}
+ \frac{\Gamma((n-\alpha)/2)}{\Gamma(\alpha/2)}
+\]
+with symbol $|\xi|^{-\alpha}$. For $1\le p<n/\alpha$ prove
+$|I_\alpha f|\lesssim\|f\|_p^{\alpha p/n}(Mf)^{1-\alpha p/n}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.4]
+On $2^{-j-1}r\le|y|<2^{-j}r$ the integral is at most
+$C(2^{-j}r)^\alpha Mf(x)$. Sum for $j\ge0$.
+Outside $r$ use H\"older, or the supremum of the kernel for $p=1$,
+to obtain $Cr^{\alpha-n/p}\|f\|_p$. Choose
+$r=(\|f\|_p/Mf(x))^{p/n}$. A zero maximal average at all radii forces
+$f=0$ a.e., and an infinite right side requires no estimate.
+\end{solution}
+
+% Source PDF, p. 45
+\begin{HAexercise}{4.5}{Strong and weak fractional integration}
+Prove $I_\alpha:L^p\to L^q$ for $1<p<n/\alpha$,
+$1/q=1/p-\alpha/n$, and $I_\alpha:L^1\to L^{n/(n-\alpha),\infty}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.5]
+Since $(1-\alpha p/n)q=p$, the $q$th power of 4.4 integrates by
+the strong maximal theorem. For $p=1$ the superlevel set at $\lambda$
+is contained in $\{Mf>c(\lambda/\|f\|_1^{\alpha/n})^{n/(n-\alpha)}\}$
+when $f\ne0$. The weak maximal theorem gives measure at most
+$C(\|f\|_1/\lambda)^{n/(n-\alpha)}$.
+\end{solution}
+
+% Source PDF, p. 45
+\begin{HAexercise}{4.6}{Conjugate Poisson kernels}
+Find $R_jP_t$ for $P_t=c_nt(t^2+|x|^2)^{-(n+1)/2}$,
+$c_n=\Gamma((n+1)/2)/\pi^{(n+1)/2}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.6]
+Since $\widehat P_t=e^{-2\pi t|\xi|}$,
+$\mathcal{F}(x_jP_t/t)=-(2\pi it)^{-1}\partial_{\xi_j}\widehat P_t
+=-i(\xi_j/|\xi|)e^{-2\pi t|\xi|}$.
+The weak derivative formula introduces no point mass since
+$\widehat P_t$ is locally Lipschitz. Thus
+$R_jP_t=c_n x_j(t^2+|x|^2)^{-(n+1)/2}$.
+\end{solution}
+
+% Source PDF, p. 46
+\begin{HAexercise}{4.7}{The generalized Cauchy--Riemann equations}
+Let $u_j=P_t*f_j$, $0\le j\le n$, $f_j\in L^2(\mathbb{R}^n)$, $x_0=t$.
+Prove $f_j=R_jf_0$ for $j\ge1$ exactly when
+$\sum_{j=0}^n\partial_j u_j=0$ and $\partial_k u_j=\partial_j u_k$
+for $j\ne k$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.7]
+Transform in $x$ only. The common factor $e^{-2\pi t|\xi|}$ is nonzero,
+and the derivatives have symbols $-2\pi|\xi|,2\pi i\xi_1,\ldots,2\pi i\xi_n$.
+The equations $\partial_tu_j=\partial_j u_0$ are exactly
+$-|\xi|\widehat f_j=i\xi_j\widehat f_0$. Substitution makes the other
+cross derivatives equal and the divergence zero by $\sum\xi_j^2=|\xi|^2$.
+The origin is null for $L^2$ data.
+\end{solution}
+
+% Source PDF, p. 47
+\begin{HAexercise}{4.8}{A commutation identity}
+For $\phi\in\mathcal{S}$ and $f,R_jf\in L^1$ show
+$\phi*R_j f=R_j(\phi*f)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.8]
+First suppose $R_j f$ denotes the distribution defined by the
+multiplier in \eqref{eq:c4-riesz}. Its Fourier transform is the
+bounded function $-i\xi_j\widehat f(\xi)/|\xi|$ off the origin,
+with any value at zero. Multiplying by $\widehat\phi$ gives exactly
+the $L^2$ formula for $R_j(\phi*f)$, since
+$\|\phi*f\|_2\le\|\phi\|_2\|f\|_1$. Fourier injectivity gives the
+claim in this convention.
+
+If $R_j f$ denotes the almost everywhere principal value, a passage
+to the limit needs justification. Weak $(1,1)$ convergence alone
+does not give convergence against smooth tests. Put
+\[
+ K_{j,\varepsilon}(y)=
+ c_n\,\frac{y_j}{|y|^{n+1}}\mathbf1_{\{|y|>\varepsilon\}} .
+\]
+For fixed $\varepsilon>0$ this kernel is bounded. The absolute double
+integral below is at most
+$\|K_{j,\varepsilon}\|_\infty\|\phi\|_1\|f\|_1$, so Fubini gives
+\[
+ \phi*(K_{j,\varepsilon}*f)(x)
+ =\iint\phi(z)K_{j,\varepsilon}(x-z-w)f(w)\,dw\,dz
+ =K_{j,\varepsilon}*(\phi*f)(x).
+\]
+Use the independent truncation argument under \emph{More on truncated
+integrals} in \S\ref{sec:singular-integrals-ii-notes}. Its hypotheses
+hold by the $L^2$ bound in \eqref{eq:c4-riesz}, odd cancellation and
+the size and gradient bounds $C|y|^{-n}$ and $C|y|^{-n-1}$.
+It gives $\|K_{j,\varepsilon}*f-R_j f\|_1\to0$ precisely using the
+two integrability assumptions here. Young now gives convergence on
+the left in $L^1$. Corollary~\ref{cor:c4-odd-max} gives convergence
+on the right in $L^2$. Both imply convergence in measure, so the
+limits agree almost everywhere.
+\end{solution}
+
+% Source PDF, p. 47
+\begin{HAexercise}{4.9}{Tempered harmonic distributions}
+Prove that $\Delta u=0$ in $\mathcal{S}'(\mathbb{R}^n)$ implies that $u$ is a polynomial.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.9]
+We have $|\xi|^2\widehat u=0$. Divide tests supported off the origin
+by $|\xi|^2$ to see that $\operatorname{supp}\widehat u\subset\{0\}$.
+The structure theorem for point-supported distributions makes
+$\widehat u$ a finite sum of derivatives of $\delta_0$. Its inverse
+transform is a polynomial, necessarily harmonic.
+\end{solution}
+
+% Source PDF, p. 48
+\begin{HAexercise}{4.10}{The fundamental solution with positive Laplacian sign}
+Find $\Gamma\in\mathcal{S}'$ satisfying $\Delta\Gamma=\delta_0$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.10]
+For $\Delta=\sum\partial_j^2$ take
+\[
+ \Gamma(x)=
+ \begin{cases}
+ |x|/2,& n=1,\\
+ (2\pi)^{-1}\log |x|,& n=2,\\
+ |x|^{2-n}/((2-n)\omega_{n-1}),&n\ge3 .
+ \end{cases}
+\]
+These are locally integrable with at most polynomial growth at infinity.
+For $n\ge2$, $\Gamma$ is harmonic away from zero and
+$\partial_r\Gamma=1/(\omega_{n-1}r^{n-1})$.
+Green's formula outside $B(0,\varepsilon)$ leaves the spherical average of
+the test function and a remainder $O(\varepsilon^{n-1}|\Gamma(\varepsilon)|)$.
+The limit is the value at zero. In dimension one the derivative jumps by one.
+\end{solution}
+
+% Source PDF, p. 48
+\begin{HAexercise}{4.11}{Decrease along rays}
+Let $0\le\phi\in L^1$ satisfy $\phi(rx)\le\phi(x)$ for $r>1$.
+Prove $\|\sup_{t>0}|\phi_t*f|\|_p\lesssim_p\|\phi\|_1\|f\|_p$,
+$1<p<\infty$, where $\phi_t(x)=t^{-n}\phi(x/t)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.11]
+Take $n$ fixed. We obtain the explicit constant $np'$. Put
+\[
+ M_u^- f(x)=\sup_{a>0}a^{-1}\int_0^a|f(x-su)|\,ds .
+\]
+This is jointly measurable in $x,u$ for a Borel representative of
+$f$, since the supremum may be taken over rational $a$ by increasing
+approximation. For each fixed $u$, integration along parallel lines
+and Exercise~2.12 give $\|M_u^- f\|_p\le p'\|f\|_p$.
+
+In polar coordinates apply layer cake to $s\mapsto t^{-n}\phi(su/t)$.
+Its positive superlevel sets are initial intervals up to endpoints.
+For one such interval $(0,a)$,
+\[
+ \int_0^a|f(x-su)|s^{n-1}ds
+ \le a^n M_u^-f(x)=n M_u^- f(x)\int_0^a s^{n-1}ds .
+\]
+The profile is integrable against $s^{n-1}ds$ on almost every ray.
+Integrating first over the level and then over $u$ and setting
+$r=s/t$ gives the same bound at every scale,
+\[
+ (\phi_t*|f|)(x)\le n\int_{S^{n-1}} M_u^-f(x)
+       \left(\int_0^\infty\phi(ru)r^{n-1}\,dr\right)d\sigma(u)
+ =:G(x).
+\]
+Minkowski gives $\|G\|_p\le np'\|\phi\|_1\|f\|_p$.
+For every $x$ where $G(x)<\infty$ the convolution is continuous in
+$t>0$. Indeed for $s/2\le t\le2s$ monotonicity gives
+$\phi_t(y)\le4^n\phi_{2s}(y)$, which after multiplication by
+$|f(x-y)|$ is integrable. On almost every ray the radial profile
+has at most countably many jumps. Thus for each $s>0$,
+$\phi_t(y)\to\phi_s(y)$ for almost every $y$ as $t\to s$.
+Dominated convergence proves continuity. The supremum over rational
+scales suffices, proving measurability and the bound.
+
+\HAExercisePart{Dependence on dimension.}
+The implied constant in the question must allow dependence on $n$.
+For $n\ge2$ write $x=(x_1,x_\perp)$ and choose a small open cap
+$E$ about $e_1$ on which $1-u_1<1/(4n)$ and $|u_\perp|<1/n^2$.
+Take $\phi$ to be the indicator of
+$\{ru:u\in E,\ 0<r<1\}$ divided by its volume. It decreases along
+rays and has mass one. Put
+$f=\mathbf1_{[0,1]\times B^{n-1}(0,1)}$.
+For $1<x_1<n$, $|x_\perp|<1-1/n$, take $t=x_1$.
+If $u\in E$ and $x_1-3/4<r<x_1$ then
+\[
+ 0<x_1-ru_1=x_1-r+r(1-u_1)<1,\qquad
+ |x_\perp-ru_\perp|<1-1/n+n/n^2=1 .
+\]
+Thus $f(x-ru)=1$ throughout that portion of the dilated cone, giving
+\[
+ (\phi_t*f)(x)\ge
+ \frac{\int_{x_1-3/4}^{x_1}r^{n-1}dr}{\int_0^{x_1}r^{n-1}dr}
+ =1-\left(1-\frac{3}{4x_1}\right)^n\ge1-e^{-3/4}.
+\]
+The region of such $x$ has volume $(n-1)(1-1/n)^{n-1}$ times
+the support volume of $f$. Since $(1-1/n)^{n-1}\ge e^{-1}$, the
+ratio of the maximal norm to $\|f\|_p$ grows at least as
+$(1-e^{-3/4})((n-1)/e)^{1/p}$.
+\end{solution}
+
+% Source PDF, p. 49
+\begin{HAexercise}{4.12}{Solid spherical harmonics}
+Let $P_k$ be a \emph{homogeneous} harmonic polynomial of degree $k\ge1$.
+Prove that $P_k e^{-\pi|x|^2}$ is a Fourier eigenfunction of eigenvalue
+$i^{-k}$, that $\int_{S^{n-1}}P_k\,d\sigma=0$, and compute
+$\mathcal{F}(\operatorname{p.v.}\,P_k(x)|x|^{-n-k})$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.12]
+Without homogeneity $1+x_1$ already violates the zero-mean conclusion.
+The harmonic mean value theorem gives the spherical mean $P_k(0)=0$.
+In $P_k(\partial_\xi)e^{-\pi|\xi|^2}$ each term in which two derivatives
+contract is a trace of the coefficient tensor, zero by harmonicity.
+Equivalently expand
+$e^{-\pi|\xi+z|^2}=e^{-\pi|\xi|^2}e^{-2\pi\xi\cdot z}e^{-\pi|z|^2}$
+and apply $P_k(\partial_z)$ at zero. Terms containing $|z|^2$ pair
+with $\Delta P_k$. The remaining term gives $(-2\pi)^kP_k(\xi)$
+times the Gaussian. Multiplication by $x$ transforms to
+$-(2\pi i)^{-1}\partial_\xi$, proving the eigenvalue.
+
+Put $a=(n+k)/2$ and insert
+$|x|^{-2a}=\pi^a\Gamma(a)^{-1}\int_0^\infty t^{a-1}e^{-\pi t|x|^2}dt$.
+On testing, subtract the test value at zero near the origin using
+the spherical cancellation. This gives absolute convergence there.
+The transformed Gaussian polynomial is
+$i^{-k}t^{-n/2-k}P_k(\xi)e^{-\pi|\xi|^2/t}$.
+Integrating first over finite $t$ ranges and then using
+$v=\pi|\xi|^2/t$ gives
+\[
+ \mathcal{F}\left(\operatorname{p.v.}\,\frac{P_k(x)}{|x|^{n+k}}\right)(\xi)
+ =i^{-k}\pi^{n/2}\frac{\Gamma(k/2)}{\Gamma((n+k)/2)}
+   \frac{P_k(\xi)}{|\xi|^k}.
+\]
+The finite-range transforms are bounded uniformly by the same integral
+with $|P_k|$, hence the identity holds in $\mathcal{S}'$ including at zero.
+\end{solution}
+
+% Source PDF, p. 51
+\begin{HAexercise}{4.13}{Rough homogeneous kernels and maximal truncations}
+Suppose $\Omega\in L\log L(S^{n-1})$ is even and has mean zero.
+For $K(x)=\Omega(x')|x|^{-n}$ prove that both $\operatorname{p.v.} K*f$ and
+$\sup_{0<a<b}|(K\mathbf{1}_{\{a<|\,\cdot\,|<b\}})*f|$ are bounded on
+$L^p$, $1<p<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.13]
+We give the dyadic argument, using Littlewood--Paley theory.
+In dimension one the even kernel is zero. For $n\ge2$ decompose
+$\Omega=\sum_{l\ge0}v_l$ by taking $\Omega$ on $|\Omega|\le1$ and on
+$2^{l-1}<|\Omega|\le2^l$ ($l\ge1$), subtracting its spherical average
+on the \emph{whole sphere} from each piece.
+Write $a_l=\|v_l\|_1+2^{-l}$. Then $\sum(l+1)a_l<\infty$,
+$\|v_l\|_\infty\lesssim2^l$ and $\int v_l=0$.
+
+\HAExercisePart{One angular piece.}
+Normalize $v=v_l/a_l$. Put $b=2^{8(l+1)}$ and let $\mu_j$ have density
+$v(x')|x|^{-n}/\log b$ on $b^j<|x|\le b^{j+1}$, zero elsewhere.
+Its variation is at most one. The positive maximal convolutions with
+$|\mu_j|$ and their reflections have $L^s$ bounds independent of $b,l$
+for every $s>1$. Indeed split the radial integral into doubling intervals
+and average the resulting directional maximal bounds as in 4.11.
+Cancellation and integration by parts in $dr/r$ give
+\[
+ |\widehat\mu_j(\xi)|\lesssim
+ \min\{1,b^{j+1}|\xi|,\,2^{2l}(b^j|\xi|)^{-1/2}\}.
+\]
+For the last estimate use
+$\min(1,(b^j|u\cdot\xi|)^{-1})\le(b^j|u\cdot\xi|)^{-1/2}$
+and integrability on the sphere.
+
+\HAExercisePart{Summing the scales.}
+Let $P_k$ be the sharp Fourier projections to
+$b^k\le|\xi|_\infty<b^{k+1}$, using the maximum of the coordinate
+moduli. Their square function has uniform $L^s$ bounds for $1<s<\infty$:
+random signed sums satisfy the product Marcinkiewicz criterion uniformly,
+since every dyadic coordinate rectangle lies in one such shell.
+Use Khintchine and duality for the reverse estimate.
+For fixed integer $d$ set $h_j=\mu_j*P_{d-j}f$.
+For every $1<s<\infty$,
+\[
+ \left\|(\sum_j|h_j|^2)^{1/2}\right\|_s\le C_s\|f\|_s .
+\]
+Indeed for $s>2$ use $|\mu_j*g_j|^2\le|\mu_j|*|g_j|^2$ and dualize
+the sum against $L^{(s/2)'}$, applying the reflected positive maximal
+bound. For $s<2$ dualize the diagonal convolution on $L^s(\ell^2)$.
+At $s=2$ Plancherel improves the estimate to
+$C2^{-c|d|}\|f\|_2$ by the displayed symbol bound and the choice of $b$.
+Interpolation thus gives exponential decay in $|d|$ for each $p$.
+
+For clarity, maximal partial sums cost no extra factor in $b$.
+Let $H=\sum h_j$ for a finite family. The reverse square estimate
+controls $\|H\|_p$. A smooth low pass equal to one on the unit frequency
+cube and supported in twice that cube, rescaled to a shell boundary,
+recovers the sum below that boundary up to its action on just the next
+shell. Consequently every partial sum in shell order is bounded by
+$C(MH+M((\sum|h_j|^2)^{1/2}))$ in absolute value, by rapid kernel decay.
+Differences handle intervals. Sum in $d$ and pass to limits first for
+finite truncations. The two incomplete radial blocks are bounded by the
+positive maximal convolutions. Restoring the normalization costs at most
+$C a_l\log b\lesssim(l+1)a_l$. Summing in $l$ proves the maximal bound.
+On smooth compactly supported inputs cancellation gives the principal
+value, and density and the maximal bound finish the proof.
+\end{solution}
+
+% Source PDF, p. 51
+\ifBASolutions\Needspace{15\baselineskip}\fi
+\begin{HAexercise}{4.14}{Dyadic sums of a compactly supported kernel}
+Suppose $\operatorname{supp} L\subset B(0,2)$ up to its boundary, $L\in L^1$,
+$\int L=0$ and $\|\tau_yL-L\|_1\le C|y|$.
+Set $L_k=2^{kn}L(2^k\,\cdot)$. Prove
+$\sup_{i,j\ge1}|\sum_{k=-i}^j L_k*f|$ is weak $(1,1)$ and strong
+$(p,p)$ for $1<p<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 4.14]
+Cancellation and the translation estimate with
+$y=\xi/(2|\xi|^2)$ show
+\[
+ |\widehat L(\xi)|\lesssim \min(|\xi|,|\xi|^{-1}).
+\]
+Put $m=\sum_k\widehat L(2^{-k}\xi)$
+and $m_j=\sum_{k\le j}\widehat L(2^{-k}\xi)$, uniformly bounded by
+geometric summation. Choose a smooth low pass $\chi$ equal to one on
+the unit ball and zero outside the ball of radius two. Then
+\[
+ |m_j-\chi(2^{-j}\xi)m|\lesssim
+ \min(2^{-j}|\xi|,2^j/|\xi|).
+\]
+For low frequencies sum the omitted tail, for high frequencies sum the
+retained head. The errors have uniformly square-summable symbols.
+Plancherel controls the supremum of the errors by their square function,
+while the smooth terms are bounded by $CM(T_m f)$.
+This gives the maximal $L^2$ estimate by taking differences.
+
+For a finite family of intervals view all partial sums as one operator
+with values in $\ell^\infty$. The integral of the kernel difference in
+this norm over $|x|>2|y|$ is bounded by
+$\sum_{2^k|y|\le2} C2^k|y|\lesssim1$:
+larger scales in frequency vanish there by support.
+The reflected adjoint kernel satisfies the same bound in
+$\mathcal L(\ell^1,\mathbb{C})$. The vector-valued Calder\'on--Zygmund
+decomposition applied to the operator and its adjoint now gives weak
+$(1,1)$ and, by interpolation and duality, all stated strong bounds.
+The constants are independent of the finite family. Pass to the supremum
+by monotone convergence.
+\end{solution}
+\end{HAexercises}

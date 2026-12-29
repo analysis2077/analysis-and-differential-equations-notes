@@ -1,0 +1,5958 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch3.jpg},
+  student = {Koyuki},
+  quote = {Approximation becomes analysis when its error can be controlled.},
+  mission = {Develop the theory of limits from numerical sequences to functions and asymptotic comparison.},
+  label = {CHAPTER}
+}
+\chapter{Limits}
+\label{ch:limits}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Thou hast ordered all things in measure and number and weight.
+\end{tcolorbox2}
+
+\BAChapterBriefing{
+  name = {Koyuki},
+  school = {Millennium},
+  role = {Limit Process Navigator},
+  focus = {Sequences, series, function limits, convergence criteria, and asymptotic comparison},
+  advice = {Keep the order of the quantifiers: first prescribe the accuracy, then determine how far the process must proceed.},
+  duty = {Trace the passage from approximate values to rigorous convergence, and determine when limits exist and when algebraic operations preserve them.},
+  image = {assets/character/Koyuki.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {LIMIT APPROACH ROUTE},
+  objective = {Define convergence rigorously, establish the stability of limits under arithmetic and order, and develop effective criteria for their existence.},
+  prerequisites = {The real number system, neighborhoods, bounds, suprema and infima, completeness, and the structural principles of the real continuum.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Define the limit of a sequence and establish its fundamental properties.}
+    \BACheckpoint{02}{Decide convergence through the Cauchy criterion, monotonicity, subsequences, and partial limits.}
+    \BACheckpoint{03}{Interpret infinite series through partial sums and develop the basic convergence tests.}
+    \BACheckpoint{04}{Extend the limit concept from sequences to real-valued functions.}
+    \BACheckpoint{05}{Unify limiting processes and introduce asymptotic comparison through \(o\), \(O\), and \(\sim\).}
+  },
+  output = {A rigorous language of approximation and convergence for continuity, differentiation, integration, and later asymptotic analysis.}
+}
+
+% ============================================================
+% Chapter 3: Limits
+% First writing round
+% Section 3.1: The Limit of a Sequence
+% ============================================================
+
+The numerical value of a physical quantity is usually reached through a
+succession of increasingly accurate approximations.  This situation raises three
+basic questions.  First, in what precise sense does a sequence of approximate
+values determine an exact value?  Second, when may arithmetic operations on
+approximations be passed to the corresponding exact values?  Third, how can one
+decide, from the approximations alone, whether such an exact value exists?
+
+The theory of limits answers these questions.  We begin with functions whose
+argument ranges over the natural numbers, namely sequences.  In this setting the
+essential ideas of convergence, stability, and completeness appear in their
+simplest form.
+
+\section{The Limit of a Sequence}
+\label{sec:limit-of-a-sequence}
+
+\subsection{Definitions and Examples}
+\label{subsec:sequence-limit-definitions}
+
+\begin{definition}[Sequence]
+\label{def:sequence}
+Let $X$ be a set.  A mapping
+\[
+  x:\mathbb{N}\to X
+\]
+is called a \emph{sequence in $X$}.  Its value at $n\in\mathbb{N}$ is denoted by
+\[
+  x_n:=x(n)
+\]
+and is called the \emph{$n$th term} of the sequence.
+
+The sequence itself may be written as
+\[
+  \{x_n\}_{n=1}^{\infty},
+  \qquad
+  (x_n)_{n\in\mathbb{N}},
+  \qquad\text{or simply}\qquad
+  x_1,x_2,\ldots,x_n,\ldots .
+\]
+\end{definition}
+
+Unless explicitly stated otherwise, all sequences considered in this section are
+sequences of real numbers.
+
+\begin{definition}[Limit of a numerical sequence]
+\label{def:sequence-limit}
+Let $\{x_n\}$ be a sequence of real numbers and let $A\in\mathbb{R}$.  We say
+that $A$ is the \emph{limit} of $\{x_n\}$ if every neighborhood of $A$ contains
+all but finitely many terms of the sequence.
+
+Equivalently, $A$ is the limit of $\{x_n\}$ if
+\[
+  \forall\varepsilon>0\ \exists N\in\mathbb{N}\
+  \forall n>N,
+  \qquad
+  |x_n-A|<\varepsilon.
+\]
+In this case we write
+\[
+  \lim_{n\to\infty}x_n=A
+  \qquad\text{or}\qquad
+  x_n\to A
+  \quad\text{as }n\to\infty.
+\]
+\end{definition}
+
+The neighborhood and $\varepsilon$--$N$ formulations are equivalent.  Indeed,
+every neighborhood of $A$ contains an interval $(A-\varepsilon,A+\varepsilon)$,
+while every such interval is itself a neighborhood of $A$.
+
+\begin{observation}[The order of the quantifiers]
+\label{obs:sequence-limit-quantifiers}
+The definition
+\[
+  \forall\varepsilon>0\ \exists N\in\mathbb{N}\
+  \forall n>N,
+  \qquad
+  |x_n-A|<\varepsilon
+\]
+must be read in the stated order.
+
+The accuracy $\varepsilon$ is prescribed first.  Only after $\varepsilon$ has
+been fixed may the index $N$ be chosen.  The same $N$ must then work for every
+$n>N$.
+
+The negation of convergence to $A$ is
+\[
+  \exists\varepsilon_0>0\ \forall N\in\mathbb{N}\
+  \exists n>N,
+  \qquad
+  |x_n-A|\geq\varepsilon_0.
+\]
+Thus, to prove that $x_n$ does not tend to $A$, it is enough to find one fixed
+accuracy that fails arbitrarily far along the sequence.
+\end{observation}
+
+\begin{definition}[Convergent and divergent sequences]
+\label{def:convergent-divergent-sequence}
+A sequence possessing a finite limit is called \emph{convergent}.  A sequence
+that possesses no finite limit is called \emph{divergent}.
+\end{definition}
+
+\begin{example}[Elementary limits]
+\label{ex:elementary-sequence-limits}
+The following limits follow directly from the definition.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+  \[
+    \lim_{n\to\infty}\frac1n=0.
+  \]
+  Given $\varepsilon>0$, choose $N>1/\varepsilon$.  Then
+  \[
+    n>N
+    \quad\Longrightarrow\quad
+    \left|\frac1n-0\right|<\varepsilon.
+  \]
+
+  \item
+  \[
+    \lim_{n\to\infty}\frac{n+1}{n}=1,
+  \]
+  since
+  \[
+    \left|\frac{n+1}{n}-1\right|=\frac1n.
+  \]
+
+  \item
+  \[
+    \lim_{n\to\infty}
+    \left(1+\frac{(-1)^n}{n}\right)=1,
+  \]
+  because
+  \[
+    \left|
+      1+\frac{(-1)^n}{n}-1
+    \right|
+    =\frac1n.
+  \]
+
+  \item
+  \[
+    \lim_{n\to\infty}\frac{\sin n}{n}=0,
+  \]
+  since
+  \[
+    \left|\frac{\sin n}{n}\right|
+    \leq \frac1n.
+  \]
+
+  \item If $|q|>1$, then
+  \[
+    \lim_{n\to\infty}\frac1{q^n}=0.
+  \]
+  Indeed, the Archimedean estimates established in
+  \cref{ch:real-numbers} imply that, for every $\varepsilon>0$, one can choose
+  $N$ so that
+  \[
+    |q|^{-N}<\varepsilon.
+  \]
+  Since $|q|^{-n}<|q|^{-N}$ whenever $n>N$, the conclusion follows.
+\end{enumerate}
+\end{example}
+
+\begin{example}[A sequence with incompatible tails]
+\label{ex:alternating-large-small-sequence}
+Consider
+\[
+  x_n=n^{(-1)^n}.
+\]
+Thus
+\[
+  x_{2k}=2k,
+  \qquad
+  x_{2k+1}=\frac1{2k+1}.
+\]
+This sequence is divergent.
+
+Suppose first that $A\neq0$.  For all sufficiently large $k$,
+\[
+  \frac1{2k+1}<\frac{|A|}{2},
+\]
+and hence
+\[
+  \left|\frac1{2k+1}-A\right|
+  \geq |A|-\frac1{2k+1}
+  >\frac{|A|}{2}.
+\]
+Thus $A$ cannot be the limit.
+
+The number $0$ is not the limit either, because every even term $x_{2k}=2k$
+lies outside the $1$-neighborhood of $0$ once $k$ is large enough.
+\end{example}
+
+\begin{example}[Persistent oscillation]
+\label{ex:minus-one-power-n-divergent}
+The sequence
+\[
+  x_n=(-1)^n
+\]
+does not converge.  If it converged to $A$, then the neighborhood
+\[
+  \left(A-\frac12,A+\frac12\right)
+\]
+would eventually contain every term.  This is impossible because the sequence
+continues to take both values $1$ and $-1$ arbitrarily far out.
+\end{example}
+
+
+\subsection{Properties of the Limit of a Sequence}
+\label{subsec:sequence-limit-properties}
+
+\subsubsection{General properties}
+
+\begin{definition}[Ultimately constant sequence]
+\label{def:ultimately-constant-sequence}
+A sequence $\{x_n\}$ is \emph{ultimately constant} if there exist
+$A\in\mathbb{R}$ and $N\in\mathbb{N}$ such that
+\[
+  x_n=A
+  \qquad
+  \text{for every }n>N.
+\]
+\end{definition}
+
+\begin{definition}[Bounded sequence]
+\label{def:bounded-sequence}
+A numerical sequence $\{x_n\}$ is \emph{bounded} if there exists $M>0$ such
+that
+\[
+  |x_n|\leq M
+  \qquad
+  \text{for every }n\in\mathbb{N}.
+\]
+\end{definition}
+
+\begin{theorem}[General properties of convergent sequences]
+\label{thm:general-properties-sequence-limits}
+Let $\{x_n\}$ be a numerical sequence.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Every ultimately constant sequence converges.
+
+  \item Every neighborhood of the limit contains all but finitely many terms.
+
+  \item A numerical sequence has at most one limit.
+
+  \item Every convergent numerical sequence is bounded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(a), suppose $x_n=A$ for every $n>N$.  Then, for every
+$\varepsilon>0$,
+\[
+  |x_n-A|=0<\varepsilon
+  \qquad(n>N),
+\]
+so $x_n\to A$.
+
+Part~(b) is precisely the neighborhood formulation of the definition.
+
+For part~(c), suppose
+\[
+  x_n\to A_1
+  \qquad\text{and}\qquad
+  x_n\to A_2.
+\]
+If $A_1\neq A_2$, choose
+\[
+  0<\delta<\frac{|A_1-A_2|}{2}.
+\]
+The intervals
+\[
+  (A_1-\delta,A_1+\delta),
+  \qquad
+  (A_2-\delta,A_2+\delta)
+\]
+are disjoint.  The first must contain all sufficiently late terms of the
+sequence, and so must the second.  A sufficiently late term would therefore
+belong to two disjoint sets, which is impossible.  Hence $A_1=A_2$.
+
+For part~(d), suppose $x_n\to A$.  Taking $\varepsilon=1$, choose $N$ so that
+\[
+  |x_n-A|<1
+  \qquad(n>N).
+\]
+Then
+\[
+  |x_n|\leq |A|+1
+  \qquad(n>N).
+\]
+The finitely many terms $x_1,\ldots,x_N$ are also bounded, so
+\[
+  M:=
+  1+\max\bigl\{
+    |x_1|,\ldots,|x_N|,|A|+1
+  \bigr\}
+\]
+satisfies $|x_n|<M$ for every $n$.
+\end{proof}
+
+\begin{corollary}[Finite changes do not affect a limit]
+\label{cor:finite-changes-sequence-limit}
+Suppose two sequences $\{x_n\}$ and $\{y_n\}$ satisfy
+\[
+  x_n=y_n
+\]
+for all sufficiently large $n$.  Then one sequence converges if and only if the
+other does, and in that case they have the same limit.
+\end{corollary}
+
+\begin{proof}
+The definition of a limit places conditions only on terms whose indices are
+larger than a suitable threshold.  Finitely many initial terms therefore play no
+role.
+\end{proof}
+
+
+\subsubsection{Passage to the limit and arithmetic operations}
+
+\begin{definition}[Arithmetic operations on sequences]
+\label{def:arithmetic-operations-sequences}
+Let $\{x_n\}$ and $\{y_n\}$ be numerical sequences.  Their sum and product are
+defined termwise:
+\[
+  \{x_n\}+\{y_n\}:=\{x_n+y_n\},
+  \qquad
+  \{x_n\}\{y_n\}:=\{x_ny_n\}.
+\]
+Whenever $y_n\neq0$, their quotient is
+\[
+  \frac{\{x_n\}}{\{y_n\}}
+  :=
+  \left\{\frac{x_n}{y_n}\right\}.
+\]
+For questions of convergence it is sufficient that the quotient be defined from
+some index onward.
+\end{definition}
+
+\begin{theorem}[Arithmetic of sequence limits]
+\label{thm:arithmetic-sequence-limits}
+Suppose
+\[
+  x_n\to A,
+  \qquad
+  y_n\to B.
+\]
+Then
+\[
+  x_n+y_n\to A+B,
+\]
+\[
+  x_ny_n\to AB,
+\]
+and, if $B\neq0$ and $y_n\neq0$ from some index onward,
+\[
+  \frac{x_n}{y_n}\to\frac{A}{B}.
+\]
+\end{theorem}
+
+\begin{proof}
+For the sum,
+\[
+  |(x_n+y_n)-(A+B)|
+  \leq |x_n-A|+|y_n-B|.
+\]
+Given $\varepsilon>0$, both terms on the right are smaller than
+$\varepsilon/2$ for all sufficiently large $n$.
+
+For the product, the sequence $\{x_n\}$ is bounded by
+\cref{thm:general-properties-sequence-limits}.  Choose $M>0$ such that
+\[
+  |x_n|\leq M
+  \qquad(n\in\mathbb{N}).
+\]
+Then
+\begin{align*}
+  |x_ny_n-AB|
+  &=
+  |x_n(y_n-B)+B(x_n-A)|\\
+  &\leq
+  M|y_n-B|+|B||x_n-A|.
+\end{align*}
+For sufficiently large $n$,
+\[
+  |y_n-B|<\frac{\varepsilon}{2M},
+  \qquad
+  |x_n-A|<
+  \frac{\varepsilon}{2(|B|+1)},
+\]
+and consequently $|x_ny_n-AB|<\varepsilon$.
+
+Finally, suppose $B\neq0$.  Since $y_n\to B$, there exists $N_0$ such that
+\[
+  |y_n-B|<\frac{|B|}{2}
+  \qquad(n>N_0).
+\]
+Hence
+\[
+  |y_n|
+  \geq |B|-|y_n-B|
+  >\frac{|B|}{2}
+  \qquad(n>N_0).
+\]
+It follows that
+\[
+  \left|
+    \frac1{y_n}-\frac1B
+  \right|
+  =
+  \frac{|y_n-B|}{|B||y_n|}
+  \leq
+  \frac{2}{|B|^2}|y_n-B|
+  \to0.
+\]
+Thus $1/y_n\to1/B$, and the product rule yields
+\[
+  \frac{x_n}{y_n}
+  =
+  x_n\frac1{y_n}
+  \longrightarrow
+  A\frac1B.
+\]
+\end{proof}
+
+\begin{observation}[Error propagation]
+\label{obs:sequence-error-propagation}
+The proof reflects the elementary rules for propagation of approximation errors.
+
+For addition,
+\[
+  \bigl|(x_n+y_n)-(A+B)\bigr|
+  \leq |x_n-A|+|y_n-B|.
+\]
+For multiplication, one must control not only the errors but also the sizes of
+the approximating quantities.  For division, the denominator must remain
+uniformly separated from zero.  These three principles recur throughout
+analysis.
+\end{observation}
+
+\begin{corollary}[Scalar multiples and polynomials]
+\label{cor:polynomial-sequence-limits}
+If $x_n\to A$ and $c\in\mathbb{R}$, then
+\[
+  cx_n\to cA.
+\]
+More generally, for every polynomial $P$,
+\[
+  P(x_n)\to P(A).
+\]
+\end{corollary}
+
+
+\subsubsection{Passage to the limit and inequalities}
+
+\begin{theorem}[Limits and order]
+\label{thm:sequence-limits-order}
+Let
+\[
+  x_n\to A,
+  \qquad
+  y_n\to B.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $A<B$, then there exists $N\in\mathbb{N}$ such that
+  \[
+    x_n<y_n
+    \qquad(n>N).
+  \]
+
+  \item Suppose
+  \[
+    x_n\leq y_n\leq z_n
+  \]
+  for every sufficiently large $n$, and suppose
+  \[
+    x_n\to A,
+    \qquad
+    z_n\to A.
+  \]
+  Then
+  \[
+    y_n\to A.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(a), choose a number $C$ satisfying
+\[
+  A<C<B.
+\]
+Since $x_n\to A$, eventually
+\[
+  |x_n-A|<C-A,
+\]
+and hence $x_n<C$.  Since $y_n\to B$, eventually
+\[
+  |y_n-B|<B-C,
+\]
+and hence $y_n>C$.  Thus $x_n<C<y_n$ for every sufficiently large $n$.
+
+For part~(b), let $\varepsilon>0$.  For every sufficiently large $n$,
+\[
+  A-\varepsilon<x_n
+  \qquad\text{and}\qquad
+  z_n<A+\varepsilon.
+\]
+Therefore
+\[
+  A-\varepsilon
+  <x_n
+  \leq y_n
+  \leq z_n
+  <A+\varepsilon,
+\]
+which is equivalent to $|y_n-A|<\varepsilon$.
+\end{proof}
+
+\begin{corollary}[Passing non-strict inequalities to the limit]
+\label{cor:sequence-limit-inequality}
+Suppose
+\[
+  x_n\to A,
+  \qquad
+  y_n\to B.
+\]
+If
+\[
+  x_n\leq y_n
+\]
+for every sufficiently large $n$, then
+\[
+  A\leq B.
+\]
+In particular, if $x_n\geq c$ eventually, then $A\geq c$.
+\end{corollary}
+
+\begin{remark}[Strict inequalities may disappear]
+\label{rem:strict-inequality-limit}
+A strict inequality need not remain strict in the limit.  For example,
+\[
+  \frac1n>0
+  \qquad(n\in\mathbb{N}),
+\]
+but
+\[
+  \lim_{n\to\infty}\frac1n=0.
+\]
+The order theorem therefore yields non-strict inequalities at the limiting
+level.
+\end{remark}
+
+
+\subsection{Questions Involving the Existence of a Limit}
+\label{subsec:existence-sequence-limit}
+
+\subsubsection{The Cauchy criterion}
+
+\begin{definition}[Cauchy sequence]
+\label{def:cauchy-sequence}
+A numerical sequence $\{x_n\}$ is called a \emph{Cauchy sequence} if
+\[
+  \forall\varepsilon>0\ \exists N\in\mathbb{N}\
+  \forall m,n>N,
+  \qquad
+  |x_m-x_n|<\varepsilon.
+\]
+\end{definition}
+
+The Cauchy condition compares late terms with one another rather than with a
+candidate limit.  It therefore provides an intrinsic test for convergence.
+
+\begin{theorem}[Cauchy convergence criterion]
+\label{thm:cauchy-convergence-sequences}
+A numerical sequence converges if and only if it is a Cauchy sequence.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $x_n\to A$.  Given $\varepsilon>0$, choose $N$ such that
+\[
+  |x_n-A|<\frac{\varepsilon}{2}
+  \qquad(n>N).
+\]
+Then, for $m,n>N$,
+\[
+  |x_m-x_n|
+  \leq |x_m-A|+|x_n-A|
+  <\varepsilon.
+\]
+Thus every convergent sequence is Cauchy.
+
+Conversely, suppose $\{x_n\}$ is Cauchy.  Taking $\varepsilon=1$, choose $N_0$
+such that
+\[
+  |x_m-x_n|<1
+  \qquad(m,n>N_0).
+\]
+Fixing $m=N_0+1$, we see that the tail of the sequence lies in the bounded
+interval
+\[
+  (x_{N_0+1}-1,x_{N_0+1}+1).
+\]
+Together with the finitely many initial terms, this proves that $\{x_n\}$ is
+bounded.
+
+For each $n\in\mathbb{N}$, define
+\[
+  a_n:=\inf_{k\geq n}x_k,
+  \qquad
+  b_n:=\sup_{k\geq n}x_k.
+\]
+Then
+\[
+  a_n\leq a_{n+1}\leq b_{n+1}\leq b_n.
+\]
+Consequently, the closed intervals
+\[
+  I_n:=[a_n,b_n]
+\]
+form a nested sequence.  By the nested interval principle, there exists
+\[
+  A\in\bigcap_{n=1}^{\infty}I_n.
+\]
+
+We claim that the lengths of these intervals tend to zero.  Given
+$\varepsilon>0$, choose $N$ so that
+\[
+  |x_m-x_n|<\varepsilon
+  \qquad(m,n>N).
+\]
+Every two elements of the tail $\{x_k:k\geq N+1\}$ differ by less than
+$\varepsilon$, and hence
+\[
+  b_{N+1}-a_{N+1}\leq\varepsilon.
+\]
+The same estimate holds for every later interval.
+
+For $k\geq n$, both $x_k$ and $A$ lie in $I_n$, so
+\[
+  |x_k-A|
+  \leq b_n-a_n.
+\]
+Choosing $n$ sufficiently large makes the right-hand side smaller than any
+prescribed $\varepsilon$.  Therefore $x_k\to A$.
+\end{proof}
+
+\begin{observation}[Where completeness enters]
+\label{obs:cauchy-completeness-real-line}
+The implication
+\[
+  \text{Cauchy}
+  \quad\Longrightarrow\quad
+  \text{convergent}
+\]
+depends essentially on the completeness of $\mathbb{R}$.  The nested interval
+principle used in the proof is itself a consequence of the completeness axiom.
+
+In $\mathbb{Q}$ the analogous assertion is false: a rational sequence may be
+Cauchy while converging, in $\mathbb{R}$, to an irrational number.
+\end{observation}
+
+\begin{example}[A formal proof of divergence]
+\label{ex:cauchy-failure-minus-one}
+For
+\[
+  x_n=(-1)^n,
+\]
+take $\varepsilon=1$.  For every $N\in\mathbb{N}$, the indices
+\[
+  m=N+1,
+  \qquad
+  n=N+2
+\]
+satisfy
+\[
+  |x_m-x_n|=2\geq1.
+\]
+Thus the sequence is not Cauchy and hence cannot converge.
+\end{example}
+
+\begin{example}[Binary approximations]
+\label{ex:binary-approximation-cauchy}
+Let
+\[
+  x_n
+  :=
+  0.\alpha_1\alpha_2\cdots\alpha_n
+  =
+  \sum_{k=1}^{n}\frac{\alpha_k}{2^k},
+  \qquad
+  \alpha_k\in\{0,1\}.
+\]
+If $m>n$, then
+\[
+  |x_m-x_n|
+  =
+  \left|
+    \sum_{k=n+1}^{m}\frac{\alpha_k}{2^k}
+  \right|
+  \leq
+  \sum_{k=n+1}^{m}\frac1{2^k}
+  <\frac1{2^n}.
+\]
+Given $\varepsilon>0$, choose $N$ so that $2^{-N}<\varepsilon$.  Then
+\[
+  m>n>N
+  \quad\Longrightarrow\quad
+  |x_m-x_n|<\varepsilon.
+\]
+Hence every sequence of successive binary truncations is Cauchy and therefore
+convergent in $\mathbb{R}$.
+\end{example}
+
+\begin{example}[The harmonic partial sums are not Cauchy]
+\label{ex:harmonic-partial-sums-not-cauchy}
+Let
+\[
+  x_n:=1+\frac12+\cdots+\frac1n.
+\]
+Then
+\[
+  x_{2n}-x_n
+  =
+  \frac1{n+1}+\cdots+\frac1{2n}
+  \geq
+  n\cdot\frac1{2n}
+  =\frac12.
+\]
+No matter how large $N$ is, one may choose $n>N$ and compare $x_n$ with
+$x_{2n}$.  The Cauchy condition fails for $\varepsilon=1/2$, so the sequence
+does not converge.
+\end{example}
+
+
+\subsubsection{Monotone sequences}
+
+\begin{definition}[Monotone sequence]
+\label{def:monotone-sequence}
+A sequence $\{x_n\}$ is
+
+\begin{itemize}
+  \item \emph{increasing} if $x_n<x_{n+1}$ for every $n$;
+  \item \emph{nondecreasing} if $x_n\leq x_{n+1}$ for every $n$;
+  \item \emph{decreasing} if $x_n>x_{n+1}$ for every $n$;
+  \item \emph{nonincreasing} if $x_n\geq x_{n+1}$ for every $n$.
+\end{itemize}
+
+Sequences of these four types are called \emph{monotone sequences}.
+\end{definition}
+
+\begin{definition}[One-sided boundedness]
+\label{def:sequence-one-sided-bounded}
+A sequence $\{x_n\}$ is \emph{bounded above} if there exists $M\in\mathbb{R}$
+such that
+\[
+  x_n\leq M
+  \qquad(n\in\mathbb{N}).
+\]
+It is \emph{bounded below} if there exists $m\in\mathbb{R}$ such that
+\[
+  m\leq x_n
+  \qquad(n\in\mathbb{N}).
+\]
+\end{definition}
+
+\begin{theorem}[Monotone convergence theorem for sequences]
+\label{thm:monotone-convergence-sequences}
+A nondecreasing numerical sequence converges if and only if it is bounded above.
+In that case,
+\[
+  \lim_{n\to\infty}x_n
+  =
+  \sup_{n\in\mathbb{N}}x_n.
+\]
+
+Similarly, a nonincreasing sequence converges if and only if it is bounded
+below, and then
+\[
+  \lim_{n\to\infty}x_n
+  =
+  \inf_{n\in\mathbb{N}}x_n.
+\]
+\end{theorem}
+
+\begin{proof}
+Necessity follows from the boundedness of convergent sequences.
+
+Suppose $\{x_n\}$ is nondecreasing and bounded above.  Let
+\[
+  s:=\sup_{n\in\mathbb{N}}x_n.
+\]
+Given $\varepsilon>0$, the number $s-\varepsilon$ is not an upper bound for the
+set of terms.  Hence there exists $N$ such that
+\[
+  s-\varepsilon<x_N\leq s.
+\]
+Since the sequence is nondecreasing,
+\[
+  s-\varepsilon<x_N\leq x_n\leq s
+  \qquad(n>N).
+\]
+Therefore
+\[
+  |x_n-s|<\varepsilon
+  \qquad(n>N),
+\]
+and so $x_n\to s$.
+
+The nonincreasing case follows by applying the first statement to $\{-x_n\}$,
+or by repeating the same argument with the infimum.
+\end{proof}
+
+\begin{observation}[Eventual monotonicity is enough]
+\label{obs:eventual-monotonicity}
+If a sequence becomes monotone from some index onward, then its convergence is
+determined entirely by that monotone tail.  Finitely many initial terms do not
+affect convergence or the value of the limit.
+\end{observation}
+
+\begin{example}[Exponential growth dominates a linear factor]
+\label{ex:n-over-qn}
+If $q>1$, then
+\[
+  \lim_{n\to\infty}\frac{n}{q^n}=0.
+\]
+
+Set
+\[
+  x_n:=\frac{n}{q^n}.
+\]
+Then
+\[
+  \frac{x_{n+1}}{x_n}
+  =
+  \frac{n+1}{nq}
+  =
+  \left(1+\frac1n\right)\frac1q
+  \longrightarrow
+  \frac1q<1.
+\]
+Hence $x_{n+1}<x_n$ for all sufficiently large $n$.  Since $x_n>0$, the
+sequence is eventually nonincreasing and bounded below, so it has a limit
+$L\geq0$.
+
+Using
+\[
+  x_{n+1}
+  =
+  \frac{n+1}{nq}x_n
+\]
+and passing to the limit gives
+\[
+  L=\frac1qL.
+\]
+Since $q>1$, it follows that $L=0$.
+\end{example}
+
+\begin{corollary}[The $n$th root of $n$]
+\label{cor:nth-root-n}
+One has
+\[
+  \lim_{n\to\infty}\sqrt[n]{n}=1.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\varepsilon>0$.  Applying
+\cref{ex:n-over-qn} with $q=1+\varepsilon$ gives
+\[
+  \frac{n}{(1+\varepsilon)^n}\to0.
+\]
+In particular,
+\[
+  n<(1+\varepsilon)^n
+\]
+for every sufficiently large $n$.  Hence
+\[
+  1\leq\sqrt[n]{n}<1+\varepsilon
+\]
+eventually.  The squeeze theorem yields the result.
+\end{proof}
+
+\begin{corollary}[The $n$th root of a positive constant]
+\label{cor:nth-root-positive-constant}
+For every $a>0$,
+\[
+  \lim_{n\to\infty}\sqrt[n]{a}=1.
+\]
+\end{corollary}
+
+\begin{proof}
+If $a\geq1$, then for every $\varepsilon>0$,
+\[
+  a<(1+\varepsilon)^n
+\]
+for sufficiently large $n$.  Thus
+\[
+  1\leq\sqrt[n]{a}<1+\varepsilon.
+\]
+
+If $0<a<1$, apply the first case to $1/a$ and use
+\[
+  \sqrt[n]{a}
+  =
+  \frac1{\sqrt[n]{1/a}}.
+\]
+\end{proof}
+
+\begin{example}[Factorial growth dominates every fixed exponential]
+\label{ex:qn-over-factorial}
+For every $q\in\mathbb{R}$,
+\[
+  \lim_{n\to\infty}\frac{q^n}{n!}=0.
+\]
+
+It is enough to consider $q>0$, because
+\[
+  \left|\frac{q^n}{n!}\right|
+  =
+  \frac{|q|^n}{n!}.
+\]
+Set
+\[
+  x_n:=\frac{q^n}{n!}.
+\]
+Then
+\[
+  x_{n+1}
+  =
+  \frac{q}{n+1}x_n.
+\]
+For all sufficiently large $n$,
+\[
+  0<\frac{q}{n+1}<1,
+\]
+so the positive sequence is eventually decreasing and therefore convergent.
+If its limit is $L$, then
+\[
+  L
+  =
+  \lim_{n\to\infty}x_{n+1}
+  =
+  \lim_{n\to\infty}
+  \frac{q}{n+1}x_n
+  =
+  0\cdot L
+  =
+  0.
+\]
+\end{example}
+
+\begin{example}[Means of increasingly high order]
+\label{ex:means-high-order}
+Let $a,b>0$, and for a nonzero integer $p$ define
+\[
+  S_p(a,b)
+  :=
+  \left(
+    \frac{a^p+b^p}{2}
+  \right)^{1/p}.
+\]
+Assume, without loss of generality, that
+\[
+  0<a\leq b.
+\]
+Then
+\[
+  a\leq S_p(a,b)\leq b
+\]
+for every $p\neq0$.
+
+Moreover,
+\[
+  \lim_{n\to\infty}S_n(a,b)=b,
+  \qquad
+  \lim_{n\to\infty}S_{-n}(a,b)=a.
+\]
+
+Indeed,
+\[
+  S_n(a,b)
+  =
+  b
+  \left(
+    \frac{1+(a/b)^n}{2}
+  \right)^{1/n},
+\]
+and hence
+\[
+  b\,2^{-1/n}
+  \leq S_n(a,b)
+  \leq b.
+\]
+Since $2^{-1/n}\to1$, the first limit follows.
+
+Similarly,
+\[
+  S_{-n}(a,b)
+  =
+  a
+  \left(
+    \frac{2}{1+(a/b)^n}
+  \right)^{1/n},
+\]
+so
+\[
+  a
+  \leq S_{-n}(a,b)
+  \leq a\,2^{1/n},
+\]
+which proves the second limit.
+\end{example}
+
+
+\subsubsection{The number \texorpdfstring{$e$}{e}}
+
+\begin{lemma}[Bernoulli's inequality]
+\label{lem:bernoulli-inequality}
+If $\alpha>-1$ and $n\in\mathbb{N}$, then
+\[
+  (1+\alpha)^n\geq1+n\alpha.
+\]
+If $\alpha\neq0$ and $n>1$, the inequality is strict.
+\end{lemma}
+
+\begin{proof}
+For $n=1$ the assertion is immediate.  Suppose it holds for some
+$n\in\mathbb{N}$.  Since $1+\alpha>0$,
+\begin{align*}
+  (1+\alpha)^{n+1}
+  &=
+  (1+\alpha)(1+\alpha)^n\\
+  &\geq
+  (1+\alpha)(1+n\alpha)\\
+  &=
+  1+(n+1)\alpha+n\alpha^2\\
+  &\geq
+  1+(n+1)\alpha.
+\end{align*}
+The induction principle proves the claim.
+\end{proof}
+
+\begin{proposition}[A monotone sequence defining \(e\)]
+\label{prop:e-defining-sequence}
+The sequence
+\[
+  y_n:=
+  \left(1+\frac1n\right)^{n+1}
+\]
+is decreasing and bounded below.  Consequently it has a finite limit.
+Moreover,
+\[
+  \left(1+\frac1n\right)^n
+  \quad\text{and}\quad
+  \left(1+\frac1n\right)^{n+1}
+\]
+have the same limit.
+\end{proposition}
+
+\begin{proof}
+For $n\geq2$,
+\begin{align*}
+  \frac{y_{n-1}}{y_n}
+  &=
+  \frac{
+    \left(1+\frac1{n-1}\right)^n
+  }{
+    \left(1+\frac1n\right)^{n+1}
+  }\\
+  &=
+  \left(
+    1+\frac1{n^2-1}
+  \right)^n
+  \frac{n}{n+1}.
+\end{align*}
+By Bernoulli's inequality,
+\[
+  \left(
+    1+\frac1{n^2-1}
+  \right)^n
+  \geq
+  1+\frac{n}{n^2-1}
+  >
+  1+\frac1n.
+\]
+Therefore
+\[
+  \frac{y_{n-1}}{y_n}
+  >
+  \left(1+\frac1n\right)
+  \frac{n}{n+1}
+  =
+  1.
+\]
+Hence $y_{n-1}>y_n$.  Since every $y_n$ is positive, the sequence converges.
+
+Finally,
+\[
+  \left(1+\frac1n\right)^n
+  =
+  \left(1+\frac1n\right)^{n+1}
+  \left(1+\frac1n\right)^{-1},
+\]
+and
+\[
+  \left(1+\frac1n\right)^{-1}\to1.
+\]
+The two sequences therefore have the same limit.
+\end{proof}
+
+\begin{definition}[The number \(e\)]
+\label{def:number-e}
+The number $e$ is defined by
+\[
+  e
+  :=
+  \lim_{n\to\infty}
+  \left(1+\frac1n\right)^n.
+\]
+\end{definition}
+
+\begin{remark}[Why \(e\) appears here]
+\label{rem:e-limit-origin}
+The number $e$ arises before the exponential function has been constructed.  At
+this stage it is a number determined by a limiting process.  Its relation with
+exponential growth, logarithms, differential equations, and power series will be
+developed later.
+\end{remark}
+
+
+\subsubsection{Subsequences and partial limits}
+
+\begin{definition}[Subsequence]
+\label{def:subsequence}
+Let $\{x_n\}$ be a sequence, and let
+\[
+  n_1<n_2<\cdots<n_k<\cdots
+\]
+be a strictly increasing sequence of natural numbers.  Then
+\[
+  x_{n_1},x_{n_2},\ldots,x_{n_k},\ldots
+\]
+is called a \emph{subsequence} of $\{x_n\}$ and is denoted by
+\[
+  \{x_{n_k}\}_{k=1}^{\infty}.
+\]
+\end{definition}
+
+\begin{lemma}[Bolzano--Weierstrass lemma for sequences]
+\label{lem:bolzano-weierstrass-sequences}
+Every bounded sequence of real numbers contains a convergent subsequence.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  E:=\{x_n:n\in\mathbb{N}\}
+\]
+be the set of values of the sequence.
+
+If $E$ is finite, at least one value occurs infinitely many times.  Selecting
+the corresponding indices gives a constant, hence convergent, subsequence.
+
+Suppose $E$ is infinite.  Since $E$ is bounded, the Bolzano--Weierstrass
+principle from \cref{ch:real-numbers} gives a limit point $A$ of $E$.
+Choose $n_1$ so that
+\[
+  |x_{n_1}-A|<1.
+\]
+After $n_k$ has been chosen, the point $A$ remains a limit point of the tail of
+the set of values, so one can choose $n_{k+1}>n_k$ such that
+\[
+  |x_{n_{k+1}}-A|<\frac1{k+1}.
+\]
+Then
+\[
+  |x_{n_k}-A|<\frac1k,
+\]
+and hence $x_{n_k}\to A$.
+\end{proof}
+
+\begin{definition}[Infinite limits of sequences]
+\label{def:infinite-sequence-limits}
+We write
+\[
+  x_n\to+\infty
+\]
+if
+\[
+  \forall c\in\mathbb{R}\ \exists N\in\mathbb{N}\
+  \forall n>N,
+  \qquad
+  x_n>c.
+\]
+
+Similarly,
+\[
+  x_n\to-\infty
+\]
+if
+\[
+  \forall c\in\mathbb{R}\ \exists N\in\mathbb{N}\
+  \forall n>N,
+  \qquad
+  x_n<c.
+\]
+
+Finally, we write
+\[
+  x_n\to\infty
+\]
+in the unsigned sense if
+\[
+  |x_n|\to+\infty,
+\]
+that is,
+\[
+  \forall c>0\ \exists N\in\mathbb{N}\
+  \forall n>N,
+  \qquad
+  |x_n|>c.
+\]
+\end{definition}
+
+Sequences tending to one of the symbols $\pm\infty$ are not regarded as
+convergent sequences in $\mathbb{R}$.
+
+\begin{remark}[Unboundedness is weaker than divergence to infinity]
+\label{rem:unbounded-not-infinity}
+An unbounded sequence need not tend to $+\infty$, $-\infty$, or infinity in the
+unsigned sense.  For example,
+\[
+  x_n=n^{(-1)^n}
+\]
+has arbitrarily large even terms and odd terms tending to zero.
+\end{remark}
+
+\begin{lemma}[A convergent or infinite subsequence]
+\label{lem:subsequence-convergent-or-infinite}
+Every numerical sequence contains either a convergent subsequence or a
+subsequence tending to infinity in the unsigned sense.
+\end{lemma}
+
+\begin{proof}
+If the sequence is bounded, apply
+\cref{lem:bolzano-weierstrass-sequences}.
+
+If it is unbounded, choose inductively indices
+\[
+  n_1<n_2<\cdots
+\]
+such that
+\[
+  |x_{n_k}|>k.
+\]
+This is possible because every tail of an unbounded sequence is unbounded.
+Then
+\[
+  |x_{n_k}|\to+\infty.
+\]
+\end{proof}
+
+For an arbitrary sequence $\{x_k\}$, define its tail infima and tail suprema by
+\[
+  i_n:=\inf_{k\geq n}x_k,
+  \qquad
+  s_n:=\sup_{k\geq n}x_k,
+\]
+where values in the extended real line
+\[
+  \overline{\mathbb{R}}
+  :=
+  \mathbb{R}\cup\{-\infty,+\infty\}
+\]
+are permitted.
+
+The sequence $\{i_n\}$ is nondecreasing, while $\{s_n\}$ is nonincreasing.
+Their extended limits therefore always exist.
+
+\begin{definition}[Inferior and superior limits]
+\label{def:liminf-limsup-sequence}
+The \emph{inferior limit} and \emph{superior limit} of $\{x_n\}$ are
+\[
+  \liminf_{n\to\infty}x_n
+  :=
+  \lim_{n\to\infty}
+  \inf_{k\geq n}x_k,
+\]
+and
+\[
+  \limsup_{n\to\infty}x_n
+  :=
+  \lim_{n\to\infty}
+  \sup_{k\geq n}x_k.
+\]
+Both quantities belong to $\overline{\mathbb{R}}$.
+\end{definition}
+
+\begin{example}[Alternation between two values]
+\label{ex:liminf-limsup-minus-one}
+For
+\[
+  x_n=(-1)^n,
+\]
+every tail contains both $-1$ and $1$.  Hence
+\[
+  \inf_{k\geq n}x_k=-1,
+  \qquad
+  \sup_{k\geq n}x_k=1,
+\]
+and therefore
+\[
+  \liminf_{n\to\infty}x_n=-1,
+  \qquad
+  \limsup_{n\to\infty}x_n=1.
+\]
+\end{example}
+
+\begin{example}[A finite lower envelope and an infinite upper envelope]
+\label{ex:liminf-limsup-large-small}
+For
+\[
+  x_n=n^{(-1)^n},
+\]
+the odd terms tend to zero and the even terms tend to $+\infty$.  Thus
+\[
+  \liminf_{n\to\infty}x_n=0,
+  \qquad
+  \limsup_{n\to\infty}x_n=+\infty.
+\]
+\end{example}
+
+\begin{example}[Oscillation with vanishing amplitude]
+\label{ex:liminf-limsup-alternating-over-n}
+For
+\[
+  x_n=\frac{(-1)^n}{n},
+\]
+one has
+\[
+  \liminf_{n\to\infty}x_n
+  =
+  \limsup_{n\to\infty}x_n
+  =
+  0.
+\]
+\end{example}
+
+\begin{example}[Oscillation toward both infinities]
+\label{ex:liminf-limsup-alternating-n}
+For
+\[
+  x_n=(-1)^n n,
+\]
+one has
+\[
+  \liminf_{n\to\infty}x_n=-\infty,
+  \qquad
+  \limsup_{n\to\infty}x_n=+\infty.
+\]
+\end{example}
+
+\begin{definition}[Partial limit]
+\label{def:partial-limit-sequence}
+A number $A\in\overline{\mathbb{R}}$ is called a \emph{partial limit} or
+\emph{subsequential limit} of $\{x_n\}$ if the sequence contains a subsequence
+converging to $A$ in the finite or extended sense.
+\end{definition}
+
+\begin{proposition}[Extremal partial limits]
+\label{prop:liminf-limsup-partial-limits}
+For a bounded numerical sequence, the inferior limit is its smallest partial
+limit and the superior limit is its largest partial limit.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  i:=\liminf_{n\to\infty}x_n,
+  \qquad
+  i_n:=\inf_{k\geq n}x_k.
+\]
+We first show that $i$ is a partial limit.
+
+Choose $k_1$ so that
+\[
+  i_1\leq x_{k_1}<i_1+1.
+\]
+After $k_j$ has been chosen, use the definition of the infimum to choose
+$k_{j+1}>k_j$ satisfying
+\[
+  i_{k_j+1}
+  \leq x_{k_{j+1}}
+  <
+  i_{k_j+1}+\frac1{j+1}.
+\]
+Since $i_n\to i$, both bounds tend to $i$.  Therefore
+\[
+  x_{k_j}\to i.
+\]
+
+Now let $A$ be any finite partial limit.  For every $\varepsilon>0$, there
+exists $N$ such that
+\[
+  i-\varepsilon<i_N.
+\]
+Hence
+\[
+  i-\varepsilon<x_k
+  \qquad(k\geq N).
+\]
+Every subsequential limit is therefore at least $i-\varepsilon$.  Since
+$\varepsilon$ is arbitrary, $A\geq i$.
+
+Thus $i$ is the smallest partial limit.  The proof for the superior limit is
+analogous.
+\end{proof}
+
+\begin{proposition}[Extended form]
+\label{prop:extended-liminf-limsup-partial-limits}
+For an arbitrary numerical sequence,
+\[
+  \liminf_{n\to\infty}x_n
+\]
+is its smallest partial limit in $\overline{\mathbb{R}}$, and
+\[
+  \limsup_{n\to\infty}x_n
+\]
+is its largest partial limit in $\overline{\mathbb{R}}$.
+\end{proposition}
+
+\begin{proof}
+The bounded case is
+\cref{prop:liminf-limsup-partial-limits}.  If the sequence is unbounded below,
+one may choose a subsequence tending to $-\infty$, and then
+\[
+  \liminf_{n\to\infty}x_n=-\infty.
+\]
+The corresponding statement holds for unboundedness above.
+
+If
+\[
+  \limsup_{n\to\infty}x_n=-\infty,
+\]
+then the tail suprema tend to $-\infty$, which forces the entire sequence to
+tend to $-\infty$.  The remaining extended cases are analogous.
+\end{proof}
+
+\begin{corollary}[Characterization by inferior and superior limits]
+\label{cor:convergence-liminf-limsup}
+A sequence has a finite limit, or tends to $+\infty$ or $-\infty$, if and only if
+\[
+  \liminf_{n\to\infty}x_n
+  =
+  \limsup_{n\to\infty}x_n.
+\]
+The common value is then the corresponding limit.
+\end{corollary}
+
+\begin{proof}
+If $x_n\to A$, every tail eventually lies in every neighborhood of $A$, so both
+tail extrema tend to $A$.
+
+Conversely, suppose
+\[
+  \liminf_{n\to\infty}x_n
+  =
+  \limsup_{n\to\infty}x_n
+  =
+  A\in\mathbb{R}.
+\]
+Since
+\[
+  \inf_{k\geq n}x_k
+  \leq x_n
+  \leq
+  \sup_{k\geq n}x_k,
+\]
+the squeeze theorem gives $x_n\to A$.  The extended cases are analogous.
+\end{proof}
+
+\begin{corollary}[Limits of subsequences]
+\label{cor:subsequence-of-convergent-sequence}
+If $x_n\to A$, then every subsequence $\{x_{n_k}\}$ also converges to $A$.
+\end{corollary}
+
+\begin{proof}
+Given $\varepsilon>0$, choose $N$ so that
+\[
+  |x_n-A|<\varepsilon
+  \qquad(n>N).
+\]
+Since $n_k\geq k$, one has $n_k>N$ whenever $k>N$.  Hence
+\[
+  |x_{n_k}-A|<\varepsilon
+\]
+for every sufficiently large $k$.
+\end{proof}
+
+\begin{corollary}[A criterion for divergence]
+\label{cor:different-subsequence-limits-divergence}
+If a sequence contains two subsequences converging to different limits, then the
+original sequence diverges.
+\end{corollary}
+
+\begin{observation}[Oscillation measured by tail diameter]
+\label{obs:limsup-minus-liminf}
+For a bounded sequence, the quantity
+\[
+  \limsup_{n\to\infty}x_n
+  -
+  \liminf_{n\to\infty}x_n
+\]
+measures the asymptotic width of its oscillation.  The sequence converges
+precisely when this width is zero.
+\end{observation}
+
+
+\subsection{Elementary Facts About Series}
+\label{subsec:elementary-series}
+
+\subsubsection{The sum of a series and the Cauchy criterion}
+
+Let $\{a_n\}$ be a sequence of real numbers.  The finite sum
+\[
+  a_p+a_{p+1}+\cdots+a_q
+\]
+is denoted by
+\[
+  \sum_{n=p}^{q}a_n.
+\]
+
+\begin{definition}[Infinite series]
+\label{def:infinite-series}
+The formal expression
+\[
+  a_1+a_2+\cdots+a_n+\cdots
+\]
+is called an \emph{infinite series} and is denoted by
+\[
+  \sum_{n=1}^{\infty}a_n.
+\]
+The numbers $a_n$ are called the \emph{terms} of the series.
+\end{definition}
+
+\begin{definition}[Partial sums and convergence of a series]
+\label{def:series-partial-sums-convergence}
+The number
+\[
+  s_n:=\sum_{k=1}^{n}a_k
+\]
+is called the \emph{$n$th partial sum} of the series.
+
+The series
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+is called \emph{convergent} if the sequence $\{s_n\}$ converges.  In that case,
+the number
+\[
+  s:=\lim_{n\to\infty}s_n
+\]
+is called the \emph{sum} of the series, and we write
+\[
+  \sum_{n=1}^{\infty}a_n=s.
+\]
+If the sequence of partial sums does not converge, the series is called
+\emph{divergent}.
+\end{definition}
+
+Thus a series is not an infinite arithmetic operation performed all at once.
+Its meaning is defined through a sequence of finite sums.
+
+\begin{theorem}[Cauchy criterion for a series]
+\label{thm:cauchy-criterion-series}
+The series
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+converges if and only if, for every $\varepsilon>0$, there exists
+$N\in\mathbb{N}$ such that
+\[
+  m\geq n>N
+  \quad\Longrightarrow\quad
+  \left|
+    \sum_{k=n}^{m}a_k
+  \right|
+  <\varepsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+The series converges precisely when its partial sums
+\[
+  s_n=\sum_{k=1}^{n}a_k
+\]
+form a Cauchy sequence.  For $m\geq n$,
+\[
+  s_m-s_{n-1}
+  =
+  \sum_{k=n}^{m}a_k.
+\]
+The assertion is therefore exactly the Cauchy criterion applied to the sequence
+of partial sums.
+\end{proof}
+
+\begin{corollary}[Finite changes in a series]
+\label{cor:finite-changes-series}
+Changing, deleting, or inserting finitely many terms of a series does not affect
+its convergence or divergence, although it may change the value of its sum.
+\end{corollary}
+
+\begin{corollary}[Necessary condition for convergence]
+\label{cor:series-terms-tend-zero}
+If
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+converges, then
+\[
+  a_n\to0.
+\]
+\end{corollary}
+
+\begin{proof}
+In the Cauchy criterion take $m=n$.  Then, for sufficiently large $n$,
+\[
+  |a_n|<\varepsilon.
+\]
+Alternatively,
+\[
+  a_n=s_n-s_{n-1},
+\]
+and both $s_n$ and $s_{n-1}$ tend to the sum of the series.
+\end{proof}
+
+\begin{remark}[The condition is not sufficient]
+\label{rem:terms-zero-not-sufficient}
+The condition $a_n\to0$ is necessary but not sufficient for convergence.  The
+harmonic series below is the fundamental counterexample.
+\end{remark}
+
+\begin{example}[Geometric series]
+\label{ex:geometric-series}
+Consider
+\[
+  \sum_{n=0}^{\infty}q^n
+  =
+  1+q+q^2+\cdots.
+\]
+If $|q|\geq1$, then $q^n$ does not tend to zero, so the series diverges.
+
+If $|q|<1$, the partial sums satisfy
+\[
+  s_n
+  =
+  1+q+\cdots+q^{n-1}
+  =
+  \frac{1-q^n}{1-q}.
+\]
+Since $q^n\to0$,
+\[
+  \sum_{n=0}^{\infty}q^n
+  =
+  \frac1{1-q}.
+\]
+Thus the geometric series converges exactly when $|q|<1$.
+\end{example}
+
+\begin{example}[A bouncing ball]
+\label{ex:bouncing-ball-geometric-series}
+A ball is dropped from height $h>0$.  After each impact it rises to a fixed
+fraction $q$ of the preceding height, where
+\[
+  0<q<1.
+\]
+Let $g$ denote gravitational acceleration.
+
+The initial fall takes time
+\[
+  \sqrt{\frac{2h}{g}}.
+\]
+The rise to height $q^kh$ and the subsequent fall each take
+\[
+  \sqrt{\frac{2q^kh}{g}}.
+\]
+Therefore the total time before the limiting state is
+\begin{align*}
+  T
+  &=
+  \sqrt{\frac{2h}{g}}
+  +
+  2\sum_{k=1}^{\infty}
+  \sqrt{\frac{2q^kh}{g}}\\
+  &=
+  \sqrt{\frac{2h}{g}}
+  \left(
+    1+2\sum_{k=1}^{\infty}(\sqrt q)^k
+  \right)\\
+  &=
+  \sqrt{\frac{2h}{g}}
+  \left(
+    1+\frac{2\sqrt q}{1-\sqrt q}
+  \right).
+\end{align*}
+
+The total distance traveled is
+\begin{align*}
+  D
+  &=
+  h+2\sum_{k=1}^{\infty}q^kh\\
+  &=
+  h\left(
+    1+\frac{2q}{1-q}
+  \right)
+  =
+  h\frac{1+q}{1-q}.
+\end{align*}
+The idealized ball undergoes infinitely many rebounds in a finite amount of
+time.
+\end{example}
+
+\begin{example}[The harmonic series]
+\label{ex:harmonic-series}
+The harmonic series
+\[
+  \sum_{n=1}^{\infty}\frac1n
+  =
+  1+\frac12+\frac13+\cdots
+\]
+diverges.
+
+Indeed, its partial sums are the sequence considered in
+\cref{ex:harmonic-partial-sums-not-cauchy}.  Since
+\[
+  s_{2n}-s_n\geq\frac12,
+\]
+the sequence of partial sums is not Cauchy.
+\end{example}
+
+\begin{example}[Parentheses may create a different series]
+\label{ex:grandi-regrouping}
+The series
+\[
+  1-1+1-1+\cdots
+\]
+diverges because its partial sums alternate between $1$ and $0$.
+
+If one writes
+\[
+  (1-1)+(1-1)+\cdots,
+\]
+one obtains a new series whose every term is zero.  If one writes
+\[
+  1+(-1+1)+(-1+1)+\cdots,
+\]
+one obtains another new series with sum $1$.
+
+These expressions are not alternative evaluations of the original divergent
+series.  Inserting parentheses has replaced the original sequence of terms by a
+different sequence of grouped terms.  The example warns that the finite laws of
+addition cannot be transferred automatically to arbitrary infinite series.
+\end{example}
+
+
+\subsubsection{Absolute convergence and comparison}
+
+\begin{definition}[Absolute convergence]
+\label{def:absolute-convergence-series}
+A series
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+is \emph{absolutely convergent} if
+\[
+  \sum_{n=1}^{\infty}|a_n|
+\]
+converges.
+\end{definition}
+
+\begin{theorem}[Absolute convergence implies convergence]
+\label{thm:absolute-implies-convergence}
+Every absolutely convergent numerical series converges.
+\end{theorem}
+
+\begin{proof}
+For $m\geq n$,
+\[
+  \left|
+    \sum_{k=n}^{m}a_k
+  \right|
+  \leq
+  \sum_{k=n}^{m}|a_k|.
+\]
+The Cauchy criterion for the series of absolute values therefore implies the
+Cauchy criterion for the original series.
+\end{proof}
+
+\begin{example}[Convergence without absolute convergence]
+\label{ex:conditional-paired-series}
+The series
+\[
+  1-1+\frac12-\frac12+\frac13-\frac13+\cdots
+\]
+converges to $0$: its even partial sums are $0$, while its odd partial sums tend
+to $0$.
+
+The series of absolute values is
+\[
+  1+1+\frac12+\frac12+\frac13+\frac13+\cdots,
+\]
+which diverges.  Thus ordinary convergence does not imply absolute convergence.
+\end{example}
+
+\begin{theorem}[Criterion for nonnegative series]
+\label{thm:nonnegative-series-bounded-partial-sums}
+Let $a_n\geq0$ for every $n$.  Then
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+converges if and only if its sequence of partial sums is bounded above.
+\end{theorem}
+
+\begin{proof}
+The partial sums satisfy
+\[
+  s_{n+1}=s_n+a_{n+1}\geq s_n,
+\]
+so they form a nondecreasing sequence.  Apply the monotone convergence theorem.
+\end{proof}
+
+\begin{theorem}[Comparison theorem]
+\label{thm:comparison-series}
+Let
+\[
+  a_n\geq0,
+  \qquad
+  b_n\geq0,
+\]
+and suppose that
+\[
+  a_n\leq b_n
+\]
+for every sufficiently large $n$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $\sum b_n$ converges, then $\sum a_n$ converges.
+
+  \item If $\sum a_n$ diverges, then $\sum b_n$ diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Finite initial terms may be ignored, so assume $a_n\leq b_n$ for every $n$.
+Then
+\[
+  A_n:=\sum_{k=1}^{n}a_k
+  \leq
+  \sum_{k=1}^{n}b_k=:B_n.
+\]
+If $\sum b_n$ converges, the nondecreasing sequence $\{B_n\}$ is bounded
+above.  Therefore $\{A_n\}$ is also bounded above, and
+\cref{thm:nonnegative-series-bounded-partial-sums} gives the convergence of
+$\sum a_n$.
+
+The second statement is the contrapositive of the first.
+\end{proof}
+
+\begin{example}[Comparison with a telescoping series]
+\label{ex:one-over-n-square-convergence}
+For $n\geq2$,
+\[
+  \frac1{n^2}
+  <
+  \frac1{n(n-1)}
+  =
+  \frac1{n-1}-\frac1n.
+\]
+The telescoping series
+\[
+  \sum_{n=2}^{\infty}
+  \frac1{n(n-1)}
+\]
+converges.  Hence
+\[
+  \sum_{n=1}^{\infty}\frac1{n^2}
+\]
+converges by comparison.
+\end{example}
+
+\begin{remark}[Positivity is essential]
+\label{rem:comparison-positive-essential}
+The comparison theorem is a theorem about nonnegative terms.  For signed terms,
+an inequality $a_n\leq b_n$ gives no useful relation between the convergence of
+$\sum a_n$ and $\sum b_n$.
+\end{remark}
+
+\begin{corollary}[Weierstrass majorant test]
+\label{cor:weierstrass-majorant-numerical}
+Suppose
+\[
+  |a_n|\leq b_n
+\]
+for every sufficiently large $n$, where $b_n\geq0$.  If
+\[
+  \sum_{n=1}^{\infty}b_n
+\]
+converges, then
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+converges absolutely.
+\end{corollary}
+
+\begin{example}[A trigonometric numerator]
+\label{ex:sin-n-over-n-square}
+The series
+\[
+  \sum_{n=1}^{\infty}\frac{\sin n}{n^2}
+\]
+converges absolutely, since
+\[
+  \left|\frac{\sin n}{n^2}\right|
+  \leq\frac1{n^2}
+\]
+and $\sum n^{-2}$ converges.
+\end{example}
+
+\begin{theorem}[Cauchy's root test]
+\label{thm:cauchy-root-test}
+Let
+\[
+  \alpha
+  :=
+  \limsup_{n\to\infty}\sqrt[n]{|a_n|}.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $\alpha<1$, then $\sum a_n$ converges absolutely.
+
+  \item If $\alpha>1$, including $\alpha=+\infty$, then $\sum a_n$ diverges.
+
+  \item If $\alpha=1$, the test gives no conclusion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $\alpha<1$.  Choose $q$ so that
+\[
+  \alpha<q<1.
+\]
+By the definition of the superior limit,
+\[
+  \sqrt[n]{|a_n|}<q
+\]
+for all sufficiently large $n$.  Hence
+\[
+  |a_n|<q^n.
+\]
+The geometric series $\sum q^n$ converges, so the majorant test proves absolute
+convergence.
+
+Suppose $\alpha>1$.  Since the superior limit is a partial limit, there exists
+a subsequence such that
+\[
+  \sqrt[n_k]{|a_{n_k}|}\to\alpha.
+\]
+For all sufficiently large $k$,
+\[
+  \sqrt[n_k]{|a_{n_k}|}>1,
+\]
+and therefore $|a_{n_k}|>1$.  Thus $a_n$ does not tend to zero, so the series
+diverges.
+
+Finally,
+\[
+  \sum_{n=1}^{\infty}\frac1n
+  \qquad\text{and}\qquad
+  \sum_{n=1}^{\infty}\frac1{n^2}
+\]
+give divergent and convergent examples respectively for which the root-test
+quantity equals $1$.
+\end{proof}
+
+\begin{example}[An oscillating coefficient in a power series]
+\label{ex:root-test-oscillating-coefficient}
+Consider
+\[
+  \sum_{n=1}^{\infty}
+  \bigl(2+(-1)^n\bigr)^n x^n.
+\]
+For its $n$th term,
+\[
+  \sqrt[n]{
+    \left|
+      \bigl(2+(-1)^n\bigr)^n x^n
+    \right|
+  }
+  =
+  |2+(-1)^n|\,|x|.
+\]
+Therefore
+\[
+  \limsup_{n\to\infty}\sqrt[n]{|a_n|}
+  =
+  3|x|.
+\]
+The series converges absolutely when
+\[
+  |x|<\frac13
+\]
+and diverges when
+\[
+  |x|>\frac13.
+\]
+At $|x|=1/3$, the even-indexed terms have absolute value $1$, so the necessary
+condition $a_n\to0$ fails.  Thus the series converges exactly for
+\[
+  |x|<\frac13.
+\]
+\end{example}
+
+\begin{theorem}[d'Alembert's ratio test]
+\label{thm:dalembert-ratio-test}
+Suppose $a_n\neq0$ for every sufficiently large $n$ and
+\[
+  \lim_{n\to\infty}
+  \left|
+    \frac{a_{n+1}}{a_n}
+  \right|
+  =
+  \alpha.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $\alpha<1$, then $\sum a_n$ converges absolutely.
+
+  \item If $\alpha>1$, then $\sum a_n$ diverges.
+
+  \item If $\alpha=1$, the test gives no conclusion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $\alpha<1$.  Choose
+\[
+  \alpha<q<1.
+\]
+For all sufficiently large $n$,
+\[
+  |a_{n+1}|\leq q|a_n|.
+\]
+After discarding finitely many initial terms, iteration gives
+\[
+  |a_n|\leq Cq^n
+\]
+for some $C>0$.  Comparison with a geometric series proves absolute
+convergence.
+
+If $\alpha>1$, then
+\[
+  |a_{n+1}|>|a_n|
+\]
+for every sufficiently large $n$.  The terms cannot tend to zero, so the series
+diverges.
+
+For $\alpha=1$, the harmonic series and the series $\sum n^{-2}$ again provide
+opposite examples.
+\end{proof}
+
+\begin{example}[The exponential series]
+\label{ex:exponential-series-ratio-test}
+For every $x\in\mathbb{R}$, the series
+\[
+  \sum_{n=0}^{\infty}\frac{x^n}{n!}
+\]
+converges absolutely.  Indeed, for $x\neq0$,
+\[
+  \left|
+    \frac{x^{n+1}/(n+1)!}{x^n/n!}
+  \right|
+  =
+  \frac{|x|}{n+1}
+  \longrightarrow0.
+\]
+\end{example}
+
+\begin{theorem}[Cauchy's condensation test]
+\label{thm:cauchy-condensation}
+Suppose
+\[
+  a_1\geq a_2\geq\cdots\geq0.
+\]
+Then
+\[
+  \sum_{n=1}^{\infty}a_n
+\]
+converges if and only if
+\[
+  \sum_{k=0}^{\infty}2^k a_{2^k}
+\]
+converges.
+\end{theorem}
+
+\begin{proof}
+For $j\geq0$, the block
+\[
+  a_{2^j+1}+\cdots+a_{2^{j+1}}
+\]
+contains $2^j$ terms.  Monotonicity gives
+\[
+  2^j a_{2^{j+1}}
+  \leq
+  \sum_{n=2^j+1}^{2^{j+1}}a_n
+  \leq
+  2^j a_{2^j}.
+\]
+Adding these inequalities over consecutive blocks compares partial sums of the
+original series with partial sums of the condensed series.  Since both have
+nonnegative terms, boundedness of one family of partial sums is equivalent to
+boundedness of the other.
+\end{proof}
+
+\begin{corollary}[\(p\)-series]
+\label{cor:p-series}
+The series
+\[
+  \sum_{n=1}^{\infty}\frac1{n^p}
+\]
+converges if $p>1$ and diverges if $p\leq1$.
+\end{corollary}
+
+\begin{proof}
+For $p>0$, the terms are nonincreasing.  The condensed series is
+\[
+  \sum_{k=0}^{\infty}
+  2^k\frac1{(2^k)^p}
+  =
+  \sum_{k=0}^{\infty}
+  \left(2^{1-p}\right)^k.
+\]
+This geometric series converges exactly when
+\[
+  2^{1-p}<1,
+\]
+that is, when $p>1$.
+
+If $p\leq0$, the terms $n^{-p}$ do not tend to zero, so divergence is
+immediate.
+\end{proof}
+
+
+\subsubsection{The number \texorpdfstring{$e$}{e} as the sum of a series}
+
+\begin{theorem}[Series representation of \(e\)]
+\label{thm:e-series}
+The number $e$ satisfies
+\[
+  e
+  =
+  \sum_{k=0}^{\infty}\frac1{k!}
+  =
+  1+\frac1{1!}+\frac1{2!}+\frac1{3!}+\cdots.
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  e_n
+  :=
+  \left(1+\frac1n\right)^n
+\]
+and
+\[
+  s_n
+  :=
+  \sum_{k=0}^{n}\frac1{k!}.
+\]
+Newton's binomial formula gives
+\begin{align*}
+  e_n
+  &=
+  1+1
+  +\frac1{2!}\left(1-\frac1n\right)\\
+  &\quad
+  +\frac1{3!}
+  \left(1-\frac1n\right)
+  \left(1-\frac2n\right)
+  +\cdots\\
+  &\quad
+  +\frac1{n!}
+  \left(1-\frac1n\right)
+  \cdots
+  \left(1-\frac{n-1}{n}\right).
+\end{align*}
+Every factor in every product after the first two terms lies in $(0,1)$.
+Therefore
+\[
+  e_n<s_n.
+\]
+
+Fix $m\in\mathbb{N}$.  For $n\geq m$, the first $m+1$ terms in the preceding
+binomial expansion give
+\begin{align*}
+  1+1
+  &+\frac1{2!}\left(1-\frac1n\right)
+  +\cdots\\
+  &+
+  \frac1{m!}
+  \left(1-\frac1n\right)
+  \cdots
+  \left(1-\frac{m-1}{n}\right)
+  <e_n.
+\end{align*}
+Letting $n\to\infty$ yields
+\[
+  s_m\leq e.
+\]
+Thus, for every $n$,
+\[
+  e_n<s_n\leq e.
+\]
+Since $e_n\to e$, the squeeze theorem gives
+\[
+  s_n\to e.
+\]
+\end{proof}
+
+\begin{proposition}[Error estimate for the exponential series]
+\label{prop:e-series-error}
+Let
+\[
+  s_n:=\sum_{k=0}^{n}\frac1{k!}.
+\]
+Then
+\[
+  0<e-s_n<\frac1{n!\,n}
+  \qquad(n\geq1).
+\]
+\end{proposition}
+
+\begin{proof}
+We have
+\begin{align*}
+  e-s_n
+  &=
+  \frac1{(n+1)!}
+  +\frac1{(n+2)!}
+  +\cdots\\
+  &=
+  \frac1{(n+1)!}
+  \left(
+    1+\frac1{n+2}
+    +\frac1{(n+2)(n+3)}
+    +\cdots
+  \right).
+\end{align*}
+Since
+\[
+  \frac1{(n+2)(n+3)\cdots(n+j)}
+  <
+  \frac1{(n+2)^{j-1}},
+\]
+we obtain
+\begin{align*}
+  e-s_n
+  &<
+  \frac1{(n+1)!}
+  \left(
+    1+\frac1{n+2}
+    +\frac1{(n+2)^2}
+    +\cdots
+  \right)\\
+  &=
+  \frac1{(n+1)!}
+  \frac1{1-\frac1{n+2}}\\
+  &=
+  \frac{n+2}{n!(n+1)^2}\\
+  &<
+  \frac1{n!\,n}.
+\end{align*}
+\end{proof}
+
+\begin{observation}[An improved approximation of \(e\)]
+\label{obs:improved-e-approximation}
+The estimate in
+\cref{prop:e-series-error} shows that
+\[
+  s_n
+  <
+  e
+  <
+  s_n+\frac1{n!\,n}.
+\]
+Thus
+\[
+  t_n
+  :=
+  s_n+\frac1{n!\,n}
+\]
+is an approximation from above.
+
+In fact,
+\[
+  0<t_n-e<\frac1{n(n+1)!}.
+\]
+Indeed,
+\[
+  \frac1{n!\,n}
+  -
+  \frac1{(n+1)!}
+  =
+  \frac1{n(n+1)!},
+\]
+and the remaining tail is positive.  This correction is substantially more
+accurate than the uncorrected approximation $e\approx s_n$.
+\end{observation}
+
+\begin{corollary}[Irrationality of \(e\)]
+\label{cor:e-irrational}
+The number $e$ is irrational.
+\end{corollary}
+
+\begin{proof}
+Suppose, to the contrary, that
+\[
+  e=\frac pq
+\]
+for positive integers $p$ and $q$.  The number
+\[
+  q!e
+\]
+would then be an integer.  Also,
+\[
+  q!s_q
+  =
+  q!\sum_{k=0}^{q}\frac1{k!}
+\]
+is an integer.
+
+However,
+\[
+  0<q!(e-s_q)
+  <
+  q!\frac1{q!\,q}
+  =
+  \frac1q
+  <1.
+\]
+Thus $q!e-q!s_q$ would be a positive integer strictly smaller than $1$, which
+is impossible.
+\end{proof}
+
+
+\subsubsection{A polynomial consequence: sums of powers}
+
+The following result, which appears among the original exercises, illustrates
+how limits can extract the leading part of an exact algebraic formula.
+
+\begin{proposition}[Power sums]
+\label{prop:power-sums-polynomial}
+For every nonnegative integer $k$, the sum
+\[
+  S_k(n)
+  :=
+  \sum_{j=1}^{n}j^k
+\]
+is a polynomial in $n$ of degree $k+1$.  Its leading coefficient is
+\[
+  \frac1{k+1}.
+\]
+Consequently,
+\[
+  \lim_{n\to\infty}
+  \frac{S_k(n)}{n^{k+1}}
+  =
+  \frac1{k+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $k$.  For $k=0$,
+\[
+  S_0(n)=n,
+\]
+so the assertion holds.
+
+Assume that $S_0,\ldots,S_{k-1}$ are polynomials of the asserted degrees.
+The binomial theorem gives
+\[
+  (m+1)^{k+1}-m^{k+1}
+  =
+  \sum_{j=0}^{k}
+  \binom{k+1}{j}m^j.
+\]
+Summing from $m=1$ to $m=n$ yields
+\[
+  (n+1)^{k+1}-1
+  =
+  \sum_{j=0}^{k}
+  \binom{k+1}{j}S_j(n).
+\]
+Solving for $S_k(n)$ gives
+\[
+  S_k(n)
+  =
+  \frac1{k+1}
+  \left[
+    (n+1)^{k+1}-1
+    -
+    \sum_{j=0}^{k-1}
+    \binom{k+1}{j}S_j(n)
+  \right].
+\]
+By the induction hypothesis, the right-hand side is a polynomial.  The first
+term has degree $k+1$ and leading coefficient $1/(k+1)$, while all remaining
+terms have degree at most $k$.  Hence
+\[
+  S_k(n)
+  =
+  \frac1{k+1}n^{k+1}
+  +\text{terms of lower degree}.
+\]
+Dividing by $n^{k+1}$ and passing to the limit proves the final assertion.
+\end{proof}
+
+For example,
+\[
+  S_0(n)=n,
+\]
+\[
+  S_1(n)
+  =
+  \frac{n(n+1)}2,
+\]
+\[
+  S_2(n)
+  =
+  \frac{n(n+1)(2n+1)}6,
+\]
+and
+\[
+  S_3(n)
+  =
+  \frac{n^2(n+1)^2}{4}.
+\]
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:sequence-selected-problems}
+
+Several exercises from the source have already been incorporated into the main
+text.  The bouncing-ball problem appears in
+\cref{ex:bouncing-ball-geometric-series}; means of high order appear in
+\cref{ex:means-high-order}; the refined approximation of $e$ appears in
+\cref{obs:improved-e-approximation}; and the asymptotics of power sums appear in
+\cref{prop:power-sums-polynomial}.
+
+We retain three problems that add substantial new structure to the theory.
+
+\begin{exercise}[Periodic positional expansions]
+\label{ex:periodic-qary-rational}
+Fix an integer base $q\geq2$.  Prove that a real number is rational if and only
+if its base-$q$ expansion is eventually periodic.
+\end{exercise}
+
+\begin{solution}
+It is enough to consider the fractional part of a nonnegative number, since an
+integer part and a sign do not affect rationality or eventual periodicity.
+
+Suppose first that
+\[
+  x=\frac rs,
+  \qquad
+  0\leq r<s,
+\]
+with $r,s\in\mathbb{N}$.  The usual base-$q$ division algorithm constructs the
+digits successively.  Starting with $r_0=r$, write
+\[
+  qr_{n-1}=\alpha_n s+r_n,
+  \qquad
+  0\leq r_n<s,
+  \qquad
+  0\leq\alpha_n\leq q-1.
+\]
+Then
+\[
+  x
+  =
+  \frac{\alpha_1}{q}
+  +\frac{\alpha_2}{q^2}
+  +\cdots
+  +\frac{\alpha_n}{q^n}
+  +\frac{r_n}{sq^n}.
+\]
+Only the finitely many remainders
+\[
+  0,1,\ldots,s-1
+\]
+can occur.
+
+If some remainder is zero, all later digits are zero and the expansion
+terminates, hence is eventually periodic.  Otherwise two remainders must be
+equal:
+\[
+  r_m=r_n
+  \qquad(m<n).
+\]
+From that point onward the division algorithm repeats exactly, so the block of
+digits
+\[
+  \alpha_{m+1},\ldots,\alpha_n
+\]
+repeats periodically.
+
+Conversely, suppose a base-$q$ expansion is eventually periodic.  Separate the
+finite nonperiodic prefix from the periodic tail.  If the period has length
+$p$ and consists of digits
+\[
+  \beta_1,\ldots,\beta_p,
+\]
+set
+\[
+  B
+  :=
+  \beta_1q^{p-1}
+  +\beta_2q^{p-2}
+  +\cdots+\beta_p.
+\]
+If the periodic part begins after the $N$th digit, its value is
+\begin{align*}
+  q^{-N}
+  \left(
+    \frac{B}{q^p}
+    +\frac{B}{q^{2p}}
+    +\frac{B}{q^{3p}}
+    +\cdots
+  \right)
+  &=
+  q^{-N}
+  \frac{B/q^p}{1-q^{-p}}\\
+  &=
+  \frac{B}{q^N(q^p-1)}.
+\end{align*}
+This is rational, and the finite prefix is also rational.  Hence the entire
+number is rational.
+\end{solution}
+
+
+\begin{exercise}[Continued fractions and the golden ratio]
+\label{ex:continued-fractions-golden-ratio}
+Let
+\[
+  q_1\in\mathbb{Z},
+  \qquad
+  q_k\in\mathbb{N}
+  \quad(k\geq2),
+\]
+and define the convergents
+\[
+  R_k
+  :=
+  [q_1;q_2,\ldots,q_k]
+  =
+  q_1+
+  \cfrac1{
+    q_2+\cfrac1{
+      q_3+\cfrac1{
+        \ddots+\cfrac1{q_k}
+      }
+    }
+  }.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Write $R_k=P_k/Q_k$ in lowest terms and prove the recurrences
+  \[
+    P_k=q_kP_{k-1}+P_{k-2},
+    \qquad
+    Q_k=q_kQ_{k-1}+Q_{k-2},
+  \]
+  with
+  \[
+    P_0=1,\quad P_1=q_1,
+    \qquad
+    Q_0=0,\quad Q_1=1.
+  \]
+  Prove also that
+  \[
+    P_kQ_{k-1}-P_{k-1}Q_k=(-1)^k
+  \]
+  and hence
+  \[
+    R_k-R_{k-1}
+    =
+    \frac{(-1)^k}{Q_kQ_{k-1}}.
+  \]
+
+  \item Prove that every infinite simple continued fraction
+  \[
+    [q_1;q_2,q_3,\ldots]
+  \]
+  converges and that its value is irrational.
+
+  \item Show that
+  \[
+    1+\cfrac1{
+      1+\cfrac1{
+        1+\cfrac1{\ddots}
+      }
+    }
+    =
+    \frac{1+\sqrt5}{2}.
+  \]
+  Identify the denominators of its convergents.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For part~(a), the initial convergents are
+\[
+  R_1=q_1=\frac{P_1}{Q_1},
+  \qquad
+  R_2=q_1+\frac1{q_2}
+  =
+  \frac{q_1q_2+1}{q_2}.
+\]
+The displayed initial values give
+\[
+  P_2=q_2P_1+P_0,
+  \qquad
+  Q_2=q_2Q_1+Q_0.
+\]
+
+Suppose the recurrence holds up to the $(k-1)$st convergent.  Replacing the last
+entry $q_{k-1}$ by
+\[
+  q_{k-1}+\frac1{q_k}
+\]
+in the preceding convergent gives
+\[
+  R_k
+  =
+  \frac{q_kP_{k-1}+P_{k-2}}
+       {q_kQ_{k-1}+Q_{k-2}},
+\]
+which proves the recurrence.
+
+Set
+\[
+  D_k:=P_kQ_{k-1}-P_{k-1}Q_k.
+\]
+Using the recurrence,
+\begin{align*}
+  D_k
+  &=
+  (q_kP_{k-1}+P_{k-2})Q_{k-1}
+  -
+  P_{k-1}(q_kQ_{k-1}+Q_{k-2})\\
+  &=
+  P_{k-2}Q_{k-1}-P_{k-1}Q_{k-2}\\
+  &=
+  -D_{k-1}.
+\end{align*}
+Since
+\[
+  D_2=1,
+\]
+induction gives
+\[
+  D_k=(-1)^k.
+\]
+Consequently,
+\[
+  R_k-R_{k-1}
+  =
+  \frac{
+    P_kQ_{k-1}-P_{k-1}Q_k
+  }{
+    Q_kQ_{k-1}
+  }
+  =
+  \frac{(-1)^k}{Q_kQ_{k-1}}.
+\]
+The determinant identity also shows that $P_k$ and $Q_k$ are relatively prime.
+
+For part~(b), a similar calculation gives
+\[
+  R_{k+2}-R_k
+  =
+  \frac{
+    (-1)^{k+1}q_{k+2}
+  }{
+    Q_kQ_{k+2}
+  }.
+\]
+Thus
+\[
+  R_1<R_3<R_5<\cdots,
+\]
+while
+\[
+  R_2>R_4>R_6>\cdots.
+\]
+Moreover, every odd convergent is smaller than every following even
+convergent.  Hence the odd convergents form an increasing sequence bounded
+above, and the even convergents form a decreasing sequence bounded below.
+
+Since
+\[
+  Q_k=q_kQ_{k-1}+Q_{k-2}
+  \geq Q_{k-1}+Q_{k-2},
+\]
+the denominators tend to infinity at least as rapidly as the Fibonacci
+sequence.  Therefore
+\[
+  |R_k-R_{k-1}|
+  =
+  \frac1{Q_kQ_{k-1}}
+  \to0.
+\]
+The odd and even subsequences consequently have the same limit.  Thus the
+infinite continued fraction converges.
+
+Let its value be $L$.  Since $L$ lies strictly between consecutive
+convergents,
+\[
+  |L-R_k|
+  <
+  \frac1{Q_kQ_{k+1}}.
+\]
+Suppose $L=p/q$ were rational in lowest terms.  Since $L\neq R_k$,
+\[
+  \left|
+    \frac pq-\frac{P_k}{Q_k}
+  \right|
+  =
+  \frac{|pQ_k-qP_k|}{qQ_k}
+  \geq
+  \frac1{qQ_k}.
+\]
+For sufficiently large $k$, one has $Q_{k+1}>q$, and therefore
+\[
+  \frac1{qQ_k}
+  >
+  \frac1{Q_kQ_{k+1}},
+\]
+contradicting the preceding upper estimate.  Hence $L$ is irrational.
+
+For part~(c), let
+\[
+  \varphi
+  :=
+  1+\cfrac1{
+    1+\cfrac1{
+      1+\cfrac1{\ddots}
+    }
+  }.
+\]
+Removing the first entry leaves the same infinite continued fraction, so
+\[
+  \varphi=1+\frac1{\varphi}.
+\]
+Thus
+\[
+  \varphi^2-\varphi-1=0.
+\]
+Since $\varphi>0$,
+\[
+  \varphi=\frac{1+\sqrt5}{2}.
+\]
+
+When every $q_k=1$, the denominator recurrence becomes
+\[
+  Q_k=Q_{k-1}+Q_{k-2},
+  \qquad
+  Q_1=Q_2=1.
+\]
+Thus the denominators are precisely the Fibonacci numbers
+\[
+  1,1,2,3,5,8,\ldots.
+\]
+\end{solution}
+
+
+\begin{exercise}[Heron's iteration for the square root]
+\label{ex:heron-square-root-iteration}
+Let $a>0$ and $x_1>0$.  Define recursively
+\[
+  x_{n+1}
+  :=
+  \frac12
+  \left(
+    x_n+\frac{a}{x_n}
+  \right).
+\]
+Prove that
+\[
+  x_n\to\sqrt a.
+\]
+Obtain an explicit estimate for the error and show that the convergence is
+quadratic.
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  r:=\sqrt a.
+\]
+Since $x_n>0$, every term of the sequence is well defined and positive.
+
+A direct calculation gives
+\begin{align*}
+  x_{n+1}-r
+  &=
+  \frac12
+  \left(
+    x_n+\frac{r^2}{x_n}-2r
+  \right)\\
+  &=
+  \frac{(x_n-r)^2}{2x_n},
+\end{align*}
+and similarly
+\[
+  x_{n+1}+r
+  =
+  \frac{(x_n+r)^2}{2x_n}.
+\]
+Therefore
+\[
+  \frac{x_{n+1}-r}{x_{n+1}+r}
+  =
+  \left(
+    \frac{x_n-r}{x_n+r}
+  \right)^2.
+\]
+
+Define
+\[
+  \theta_n
+  :=
+  \frac{x_n-r}{x_n+r}.
+\]
+Since $x_1,r>0$,
+\[
+  |\theta_1|<1,
+\]
+and the preceding identity gives
+\[
+  \theta_{n+1}=\theta_n^2.
+\]
+Hence
+\[
+  \theta_n
+  =
+  \theta_1^{\,2^{n-1}}.
+\]
+Because $|\theta_1|<1$,
+\[
+  \theta_n\to0.
+\]
+
+Solving the definition of $\theta_n$ for $x_n$ yields
+\[
+  x_n
+  =
+  r\frac{1+\theta_n}{1-\theta_n}.
+\]
+Therefore
+\[
+  x_n\to r=\sqrt a.
+\]
+
+The error has the exact form
+\[
+  |x_n-r|
+  =
+  \frac{
+    2r|\theta_1|^{\,2^{n-1}}
+  }{
+    \left|
+      1-\theta_1^{\,2^{n-1}}
+    \right|
+  }.
+\]
+The exponent doubles at every iteration, which already displays the extremely
+rapid convergence.
+
+There is also the local quadratic estimate
+\[
+  |x_{n+1}-r|
+  =
+  \frac{|x_n-r|^2}{2x_n}.
+\]
+By the arithmetic--geometric mean inequality,
+\[
+  x_{n+1}
+  =
+  \frac12
+  \left(
+    x_n+\frac{r^2}{x_n}
+  \right)
+  \geq r.
+\]
+Thus $x_n\geq r$ for every $n\geq2$, and consequently
+\[
+  |x_{n+1}-r|
+  \leq
+  \frac1{2r}|x_n-r|^2
+  \qquad(n\geq2).
+\]
+Once the approximation is close to $r$, the number of correct digits is
+approximately doubled at each step.
+\end{solution}
+
+% ============================================================
+% Chapter 3: Limits
+% Second writing round
+% Section 3.2.1--3.2.2
+% ============================================================
+
+\section{The Limit of a Function}
+\label{sec:limit-of-function}
+
+The limit of a sequence concerns a function whose argument ranges over
+$\mathbb{N}$.  We now pass to a real-valued function whose argument may vary
+continuously through an arbitrary subset of the real line.
+
+Let
+\[
+  f:E\to\mathbb{R},
+  \qquad
+  E\subseteq\mathbb{R},
+\]
+and let $a$ be a limit point of $E$.  We wish to describe precisely what it
+means for the values $f(x)$ to approach a number $A$ while $x$ approaches $a$
+through points of $E$.
+
+\subsection{Definitions and Examples}
+\label{subsec:function-limit-definitions}
+
+\begin{definition}[Limit of a function]
+\label{def:function-limit}
+Let $a$ be a limit point of $E\subseteq\mathbb{R}$.  A number
+$A\in\mathbb{R}$ is called the \emph{limit} of
+$f:E\to\mathbb{R}$ as $x$ tends to $a$ through $E$ if
+\[
+  \forall\varepsilon>0\ \exists\delta>0\
+  \forall x\in E,
+  \qquad
+  0<|x-a|<\delta
+  \Longrightarrow
+  |f(x)-A|<\varepsilon.
+\]
+We write
+\[
+  \lim_{\substack{x\to a\\x\in E}}f(x)=A,
+  \qquad
+  \lim_{E\ni x\to a}f(x)=A,
+\]
+or simply $\lim_{x\to a}f(x)=A$ when the set $E$ is clear.
+\end{definition}
+
+The number $\varepsilon$ prescribes the desired accuracy of the value
+$f(x)$, while $\delta$ specifies how close $x$ must be to $a$ in order to
+guarantee that accuracy.
+
+\begin{observation}[The value at the limiting point]
+\label{obs:function-limit-value-at-point}
+The condition
+\[
+  0<|x-a|<\delta
+\]
+excludes the point $x=a$.  Consequently, the existence and value of
+\[
+  \lim_{E\ni x\to a}f(x)
+\]
+do not depend on $f(a)$.  The function need not even be defined at $a$.
+\end{observation}
+
+\begin{example}[A function not defined at the limiting point]
+\label{ex:x-sin-one-over-x}
+Let
+\[
+  E=\mathbb{R}\setminus\{0\},
+  \qquad
+  f(x)=x\sin\frac1x.
+\]
+Then
+\[
+  \lim_{E\ni x\to0}x\sin\frac1x=0.
+\]
+
+Indeed,
+\[
+  \left|x\sin\frac1x\right|
+  \leq |x|.
+\]
+Given $\varepsilon>0$, choosing $\delta=\varepsilon$ gives
+\[
+  0<|x|<\delta
+  \quad\Longrightarrow\quad
+  \left|x\sin\frac1x\right|<\varepsilon.
+\]
+\end{example}
+
+\begin{definition}[Deleted neighborhoods]
+\label{def:deleted-neighborhood-function-limit}
+Let $U(a)$ be a neighborhood of $a$.  The set
+\[
+  \mathring{U}(a):=U(a)\setminus\{a\}
+\]
+is called the corresponding \emph{deleted neighborhood} of $a$.
+
+For $E\subseteq\mathbb{R}$, we write
+\[
+  U_E(a):=E\cap U(a),
+  \qquad
+  \mathring{U}_E(a):=E\cap\mathring{U}(a).
+\]
+These sets are respectively a neighborhood and a deleted neighborhood of
+$a$ relative to $E$.
+\end{definition}
+
+The limit definition can now be expressed entirely in terms of neighborhoods.
+
+\begin{proposition}[Neighborhood form of the limit]
+\label{prop:neighborhood-form-function-limit}
+Let $a$ be a limit point of $E$.  Then
+\[
+  \lim_{E\ni x\to a}f(x)=A
+\]
+if and only if, for every neighborhood $V(A)$ of $A$, there exists a deleted
+neighborhood $\mathring{U}_E(a)$ such that
+\[
+  f\bigl(\mathring{U}_E(a)\bigr)\subseteq V(A).
+\]
+\end{proposition}
+
+\begin{proof}
+Every neighborhood of $A$ contains an interval
+$(A-\varepsilon,A+\varepsilon)$, while every such interval is itself a
+neighborhood.  Likewise,
+\[
+  \mathring{U}_E(a)
+  =
+  \{x\in E:0<|x-a|<\delta\}
+\]
+is a deleted relative neighborhood.  The two formulations are therefore
+equivalent.
+\end{proof}
+
+\begin{observation}[A form suitable for generalization]
+\label{obs:limit-image-neighborhood}
+The statement
+\[
+  f\bigl(\mathring{U}_E(a)\bigr)\subseteq V(A)
+\]
+says that sufficiently near $a$, the mapping $f$ sends the argument into an
+arbitrarily prescribed neighborhood of $A$.  Unlike the numerical
+$\varepsilon$--$\delta$ formula, this formulation uses only neighborhoods and
+images of sets.  It will therefore survive unchanged in more general spaces.
+\end{observation}
+
+\begin{example}[The sign function]
+\label{ex:sign-function-no-limit}
+Define
+\[
+  \operatorname{sgn}x
+  :=
+  \begin{cases}
+    1,  & x>0,\\
+    0,  & x=0,\\
+    -1, & x<0.
+  \end{cases}
+\]
+The limit
+\[
+  \lim_{x\to0}\operatorname{sgn}x
+\]
+does not exist.
+
+Every deleted neighborhood of $0$ contains positive and negative points, at
+which the function takes the values $1$ and $-1$.  No sufficiently small
+neighborhood of any single number can contain both values as values tending
+to that number.
+\end{example}
+
+\begin{example}[Changing the function at one point]
+\label{ex:absolute-sign-limit}
+Although
+\[
+  |\operatorname{sgn}0|=0,
+\]
+one has
+\[
+  \lim_{x\to0}|\operatorname{sgn}x|=1,
+\]
+because
+\[
+  |\operatorname{sgn}x|=1
+  \qquad(x\neq0).
+\]
+Thus the function is ultimately constant in a deleted neighborhood of $0$.
+\end{example}
+
+\begin{definition}[One-sided limits]
+\label{def:one-sided-function-limits}
+The \emph{right-hand limit} of $f$ at $a$ is
+\[
+  \lim_{x\to a+}f(x)
+  :=
+  \lim_{\substack{x\to a\\x>a}}f(x),
+\]
+and the \emph{left-hand limit} is
+\[
+  \lim_{x\to a-}f(x)
+  :=
+  \lim_{\substack{x\to a\\x<a}}f(x).
+\]
+\end{definition}
+
+\begin{proposition}[Two-sided and one-sided limits]
+\label{prop:two-sided-one-sided-limits}
+Suppose $a$ is approached by points of the domain from both sides.  Then
+\[
+  \lim_{x\to a}f(x)=A
+\]
+if and only if
+\[
+  \lim_{x\to a-}f(x)=A
+  \qquad\text{and}\qquad
+  \lim_{x\to a+}f(x)=A.
+\]
+\end{proposition}
+
+\begin{proof}
+The necessity is immediate by restricting the domain.  Conversely, intersect
+the left and right neighborhoods supplied by the two one-sided limits.
+Together they form a deleted neighborhood of $a$ on which
+$|f(x)-A|<\varepsilon$.
+\end{proof}
+
+For example,
+\[
+  \lim_{x\to0-}\operatorname{sgn}x=-1,
+  \qquad
+  \lim_{x\to0+}\operatorname{sgn}x=1,
+\]
+which is another proof that the two-sided limit does not exist.
+
+\begin{theorem}[Heine criterion]
+\label{thm:heine-function-limit}
+Let $a$ be a limit point of $E$.  Then
+\[
+  \lim_{E\ni x\to a}f(x)=A
+\]
+if and only if, for every sequence $\{x_n\}$ satisfying
+\[
+  x_n\in E\setminus\{a\},
+  \qquad
+  x_n\to a,
+\]
+one has
+\[
+  f(x_n)\to A.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f(x)\to A$.  Let $x_n\to a$, with
+$x_n\in E\setminus\{a\}$.  Given a neighborhood $V(A)$, choose a deleted
+neighborhood $\mathring{U}_E(a)$ such that
+\[
+  f\bigl(\mathring{U}_E(a)\bigr)\subseteq V(A).
+\]
+Since $x_n\to a$, one has $x_n\in\mathring{U}_E(a)$ for all sufficiently large
+$n$.  Hence $f(x_n)\in V(A)$ eventually, and therefore $f(x_n)\to A$.
+
+Conversely, suppose $A$ is not the limit.  Then there exists
+$\varepsilon_0>0$ such that, for every $n\in\mathbb{N}$, one can choose
+$x_n\in E$ satisfying
+\[
+  0<|x_n-a|<\frac1n,
+  \qquad
+  |f(x_n)-A|\geq\varepsilon_0.
+\]
+Thus $x_n\to a$, but $f(x_n)\not\to A$, contradicting the sequential
+condition.
+\end{proof}
+
+\begin{corollary}[Detecting nonexistence by two sequences]
+\label{cor:two-paths-function-limit}
+If there exist sequences $\{x_n\}$ and $\{y_n\}$ in
+$E\setminus\{a\}$ such that
+\[
+  x_n\to a,
+  \qquad
+  y_n\to a,
+\]
+but
+\[
+  f(x_n)\to A_1,
+  \qquad
+  f(y_n)\to A_2,
+  \qquad
+  A_1\neq A_2,
+\]
+then $\lim_{E\ni x\to a}f(x)$ does not exist.
+\end{corollary}
+
+\begin{example}[Rapid oscillation]
+\label{ex:sin-one-over-x-no-limit}
+The function
+\[
+  f(x)=\sin\frac1x
+\]
+has no limit as $x\to0$.  Indeed, for
+\[
+  x_n=\frac1{\frac\pi2+2\pi n},
+  \qquad
+  y_n=\frac1{\frac{3\pi}{2}+2\pi n},
+\]
+one has
+\[
+  x_n\to0,
+  \qquad
+  y_n\to0,
+\]
+while
+\[
+  f(x_n)=1,
+  \qquad
+  f(y_n)=-1.
+\]
+\end{example}
+
+
+\subsection{Properties of the Limit of a Function}
+\label{subsec:function-limit-properties}
+
+The basic properties of function limits are parallel to those of sequence
+limits.  They could be deduced from
+\cref{thm:heine-function-limit}; nevertheless, direct neighborhood proofs
+reveal the structure that will later permit a general definition of a limit.
+
+\begin{observation}[Two properties of deleted neighborhoods]
+\label{obs:deleted-neighborhood-base-properties}
+The arguments below use only the following facts:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item every deleted neighborhood of a limit point is nonempty;
+  \item given two deleted neighborhoods of $a$, there exists a deleted
+        neighborhood contained in their intersection.
+\end{enumerate}
+
+These are the first signs of the more general notion of a base of sets.
+\end{observation}
+
+\subsubsection{General properties}
+
+\begin{definition}[Ultimate properties near a point]
+\label{def:ultimate-properties-function}
+A function $f:E\to\mathbb{R}$ is
+
+\begin{itemize}
+  \item \emph{ultimately equal to $A$} as $E\ni x\to a$ if
+  $f(x)=A$ throughout some deleted neighborhood of $a$ in $E$;
+
+  \item \emph{ultimately bounded} if there exist $M>0$ and a deleted
+  neighborhood $\mathring{U}_E(a)$ such that
+  \[
+    |f(x)|\leq M
+    \qquad
+    (x\in\mathring{U}_E(a)).
+  \]
+\end{itemize}
+\end{definition}
+
+Ultimate boundedness is a local property.  A function may be unbounded on its
+entire domain but bounded in some deleted neighborhood of the point under
+consideration.
+
+\begin{example}[Local and global boundedness]
+\label{ex:ultimately-bounded-functions}
+The function
+\[
+  f(x)=\sin\frac1x+x\cos\frac1x
+\]
+is defined for $x\neq0$ and is not bounded on all of its domain, but for
+$0<|x|<1$,
+\[
+  |f(x)|
+  \leq1+|x|
+  <2.
+\]
+Thus it is ultimately bounded as $x\to0$.
+\end{example}
+
+\begin{theorem}[General properties of a function limit]
+\label{thm:general-properties-function-limit}
+Let $a$ be a limit point of $E$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $f$ is ultimately equal to $A$, then
+  \[
+    \lim_{E\ni x\to a}f(x)=A.
+  \]
+
+  \item If $f$ has a finite limit as $E\ni x\to a$, then $f$ is ultimately
+  bounded.
+
+  \item A function has at most one limit as $E\ni x\to a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows immediately from the definition.
+
+For part~(b), suppose $f(x)\to A$.  Taking $\varepsilon=1$, we find a deleted
+neighborhood on which
+\[
+  |f(x)-A|<1.
+\]
+Hence
+\[
+  |f(x)|\leq |A|+1.
+\]
+
+For uniqueness, suppose $f(x)\to A_1$ and $f(x)\to A_2$ with
+$A_1\neq A_2$.  Choose disjoint neighborhoods $V(A_1)$ and $V(A_2)$.
+There are deleted neighborhoods whose images lie respectively in these two
+sets.  Their intersection contains a nonempty deleted neighborhood, whose image
+would have to lie in
+\[
+  V(A_1)\cap V(A_2)=\varnothing,
+\]
+a contradiction.
+\end{proof}
+
+
+\subsubsection{Infinitesimal functions and arithmetic operations}
+
+\begin{definition}[Infinitesimal function]
+\label{def:infinitesimal-function}
+A function $\alpha:E\to\mathbb{R}$ is called \emph{infinitesimal} as
+$E\ni x\to a$ if
+\[
+  \lim_{E\ni x\to a}\alpha(x)=0.
+\]
+\end{definition}
+
+\begin{proposition}[Elementary operations with infinitesimals]
+\label{prop:infinitesimal-arithmetic}
+As $E\ni x\to a$:
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item the sum of finitely many infinitesimal functions is infinitesimal;
+
+  \item the product of two infinitesimal functions is infinitesimal;
+
+  \item the product of an infinitesimal function and an ultimately bounded
+        function is infinitesimal.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the sum, choose a deleted neighborhood on which each of two infinitesimals
+has absolute value less than $\varepsilon/2$.
+
+For the product, it is enough to use part~(c), since every infinitesimal
+function is ultimately bounded.
+
+Finally, suppose $\alpha(x)\to0$ and $|\beta(x)|\leq M$ ultimately.  On a
+sufficiently small deleted neighborhood,
+\[
+  |\alpha(x)|<\frac{\varepsilon}{M+1}.
+\]
+Therefore
+\[
+  |\alpha(x)\beta(x)|
+  \leq
+  M|\alpha(x)|
+  <\varepsilon.
+\]
+\end{proof}
+
+\begin{observation}[The fundamental infinitesimal representation]
+\label{obs:function-limit-infinitesimal-form}
+One has
+\[
+  \lim_{E\ni x\to a}f(x)=A
+\]
+if and only if
+\[
+  f(x)=A+\alpha(x),
+  \qquad
+  \alpha(x)\to0.
+\]
+Indeed, one simply takes
+\[
+  \alpha(x):=f(x)-A.
+\]
+
+Thus a finite limit separates a function into a constant principal part and an
+error that vanishes.
+\end{observation}
+
+\begin{theorem}[Arithmetic of function limits]
+\label{thm:arithmetic-function-limits}
+Suppose
+\[
+  \lim_{E\ni x\to a}f(x)=A,
+  \qquad
+  \lim_{E\ni x\to a}g(x)=B.
+\]
+Then
+\[
+  \lim_{E\ni x\to a}(f+g)(x)=A+B,
+\]
+\[
+  \lim_{E\ni x\to a}(fg)(x)=AB.
+\]
+If $B\neq0$ and $g(x)\neq0$ in some deleted neighborhood of $a$, then
+\[
+  \lim_{E\ni x\to a}\frac{f(x)}{g(x)}
+  =
+  \frac AB.
+\]
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  f(x)=A+\alpha(x),
+  \qquad
+  g(x)=B+\beta(x),
+\]
+where $\alpha,\beta\to0$.  Then
+\[
+  f+g
+  =
+  A+B+(\alpha+\beta),
+\]
+and
+\[
+  fg
+  =
+  AB+A\beta+B\alpha+\alpha\beta.
+\]
+The error terms are infinitesimal by
+\cref{prop:infinitesimal-arithmetic}.
+
+If $B\neq0$, then eventually
+\[
+  |\beta(x)|<\frac{|B|}{2},
+\]
+so
+\[
+  |g(x)|\geq\frac{|B|}{2}.
+\]
+Hence
+\[
+  \frac1{g(x)}-\frac1B
+  =
+  -\frac{\beta(x)}{B(B+\beta(x))}
+  \to0.
+\]
+The quotient rule follows from the product rule.
+\end{proof}
+
+\begin{corollary}[Polynomial and rational expressions]
+\label{cor:polynomial-rational-function-limits}
+If $f(x)\to A$ and $P$ is a polynomial, then
+\[
+  P(f(x))\to P(A).
+\]
+If $P$ and $Q$ are polynomials and $Q(A)\neq0$, then
+\[
+  \frac{P(f(x))}{Q(f(x))}
+  \longrightarrow
+  \frac{P(A)}{Q(A)}.
+\]
+\end{corollary}
+
+
+\subsubsection{Limits and inequalities}
+
+\begin{theorem}[Order and the squeeze principle]
+\label{thm:function-limit-order-squeeze}
+Suppose
+\[
+  f(x)\to A,
+  \qquad
+  g(x)\to B
+  \qquad
+  (E\ni x\to a).
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $A<B$, then
+  \[
+    f(x)<g(x)
+  \]
+  throughout some deleted neighborhood of $a$.
+
+  \item If
+  \[
+    f(x)\leq h(x)\leq g(x)
+  \]
+  ultimately and
+  \[
+    f(x)\to A,
+    \qquad
+    g(x)\to A,
+  \]
+  then
+  \[
+    h(x)\to A.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose $C$ with $A<C<B$.  Eventually,
+\[
+  f(x)<C<g(x),
+\]
+which proves part~(a).
+
+For part~(b), given $\varepsilon>0$, eventually
+\[
+  A-\varepsilon<f(x)
+  \leq h(x)
+  \leq g(x)<A+\varepsilon.
+\]
+Hence $|h(x)-A|<\varepsilon$.
+\end{proof}
+
+\begin{corollary}[Passing an inequality to the limit]
+\label{cor:function-inequality-limit}
+If
+\[
+  f(x)\leq g(x)
+\]
+ultimately and both limits exist, then
+\[
+  \lim_{E\ni x\to a}f(x)
+  \leq
+  \lim_{E\ni x\to a}g(x).
+\]
+\end{corollary}
+
+
+\subsubsection{The basic trigonometric limit}
+
+We temporarily use the geometric interpretation of $\sin x$ and $\cos x$
+obtained by rotation on the unit circle.
+
+\begin{proposition}[Geometric sine inequalities]
+\label{prop:geometric-sine-inequalities}
+For
+\[
+  0<|x|<\frac{\pi}{2},
+\]
+one has
+\[
+  \cos^2x
+  <
+  \frac{\sin x}{x}
+  <
+  1.
+\]
+Consequently,
+\[
+  |\sin x|\leq |x|
+  \qquad(x\in\mathbb{R}).
+\]
+\end{proposition}
+
+\begin{proof}
+Both $\cos^2x$ and $\sin x/x$ are even, so it is enough to consider
+$0<x<\pi/2$.
+
+Comparing the areas of the inner circular sector, the triangle with height
+$\sin x$, and the unit circular sector gives
+\[
+  \frac12x\cos^2x
+  <
+  \frac12\sin x
+  <
+  \frac12x.
+\]
+Division by $x/2$ yields the first inequality.
+
+For $|x|<\pi/2$ this gives $|\sin x|<|x|$.  For
+$|x|\geq\pi/2>1$, the estimate follows from $|\sin x|\leq1$.
+\end{proof}
+
+\begin{corollary}[Two fundamental trigonometric limits]
+\label{cor:fundamental-trigonometric-limits}
+One has
+\[
+  \lim_{x\to0}\sin x=0
+\]
+and
+\[
+  \lim_{x\to0}\frac{\sin x}{x}=1.
+\]
+\end{corollary}
+
+\begin{proof}
+Since
+\[
+  0\leq|\sin x|\leq|x|,
+\]
+the squeeze theorem gives $\sin x\to0$.
+
+Moreover,
+\[
+  1-\sin^2x
+  =
+  \cos^2x
+  <
+  \frac{\sin x}{x}
+  <
+  1
+\]
+for sufficiently small nonzero $x$.  Since both outer functions tend to $1$,
+the second limit follows.
+\end{proof}
+
+\begin{corollary}[Some immediate consequences]
+\label{cor:basic-trigonometric-limit-consequences}
+For every fixed $c\in\mathbb{R}$,
+\[
+  \lim_{x\to0}\frac{\sin(cx)}{x}=c,
+\]
+and
+\[
+  \lim_{x\to0}\frac{1-\cos x}{x}=0.
+\]
+\end{corollary}
+
+\begin{proof}
+For $c\neq0$,
+\[
+  \frac{\sin(cx)}{x}
+  =
+  c\frac{\sin(cx)}{cx}.
+\]
+The case $c=0$ is immediate.  Also,
+\[
+  0\leq
+  \frac{1-\cos x}{|x|}
+  =
+  \frac{\sin^2x}{|x|(1+\cos x)}
+  \leq
+  \frac{|x|}{1+\cos x}
+  \to0.
+\]
+\end{proof}
+
+
+\subsubsection{Exponential, logarithmic, and power functions}
+
+We now complete the elementary construction of the functions
+\[
+  a^x,\qquad \log_a x,\qquad x^\alpha
+\]
+using the order and completeness of $\mathbb{R}$ together with the theory of
+limits.
+
+\paragraph{Rational exponents.}
+
+Let $a>0$.  For integers $m$ and positive integers $n$, define
+\[
+  a^{m/n}
+  :=
+  \sqrt[n]{a^m}.
+\]
+This definition is independent of the representation of the rational number
+$m/n$ and satisfies
+\[
+  a^{r+s}=a^ra^s,
+  \qquad
+  (a^r)^s=a^{rs}
+  \qquad(r,s\in\mathbb{Q}).
+\]
+
+If $a>1$, the mapping
+\[
+  r\longmapsto a^r
+  \qquad(r\in\mathbb{Q})
+\]
+is strictly increasing.  If $0<a<1$, it is strictly decreasing.
+
+The result
+\[
+  \sqrt[n]{a}\to1
+\]
+from \cref{cor:nth-root-positive-constant} gives
+\[
+  a^r\to1
+  \qquad
+  \text{as }\mathbb{Q}\ni r\to0.
+\]
+
+\begin{definition}[Real powers]
+\label{def:real-exponential-power}
+Let $a>1$ and $x\in\mathbb{R}$.  Define
+\[
+  a^x
+  :=
+  \sup\{a^r:r\in\mathbb{Q},\ r<x\}.
+\]
+For $0<a<1$, define
+\[
+  a^x
+  :=
+  \left(\frac1a\right)^{-x}.
+\]
+Finally,
+\[
+  1^x:=1.
+\]
+\end{definition}
+
+For rational $x$, this definition agrees with the previously defined rational
+power.  Indeed, rational numbers may approach $x$ from below, while
+$a^r$ approaches the rationally defined value $a^x$.
+
+\begin{theorem}[The exponential function]
+\label{thm:properties-exponential-function}
+Let $a>0$, $a\neq1$.  The function
+\[
+  \exp_a:\mathbb{R}\to\mathbb{R}_{>0},
+  \qquad
+  \exp_a(x):=a^x,
+\]
+has the following properties:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    a^1=a;
+  \]
+
+  \item
+  \[
+    a^{x+y}=a^xa^y
+    \qquad(x,y\in\mathbb{R});
+  \]
+
+  \item
+  \[
+    \lim_{x\to x_0}a^x=a^{x_0};
+  \]
+
+  \item it is strictly increasing if $a>1$ and strictly decreasing if
+        $0<a<1$;
+
+  \item its range is the whole set $\mathbb{R}_{>0}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The multiplication law follows first for rational exponents.  Approximating
+$x$ and $y$ by rational numbers and using the defining suprema extends it to
+arbitrary real exponents.
+
+We next prove continuity at $0$.  Suppose $a>1$.  If
+\[
+  0<h<\frac1n,
+\]
+then
+\[
+  1<a^h<a^{1/n}.
+\]
+Since $a^{1/n}\to1$, the squeeze theorem gives
+\[
+  a^h\to1
+  \qquad(h\to0+).
+\]
+For $h<0$ use
+\[
+  a^h=\frac1{a^{-h}}.
+\]
+Thus $a^h\to1$ as $h\to0$, and
+\[
+  a^{x_0+h}=a^{x_0}a^h\to a^{x_0}.
+\]
+
+Monotonicity follows from the definition and from the rational case.
+
+Finally, when $a>1$,
+\[
+  a^n\to+\infty,
+  \qquad
+  a^{-n}\to0.
+\]
+Given $y>0$, let
+\[
+  x:=\sup\{r\in\mathbb{Q}:a^r\leq y\}.
+\]
+Continuity and monotonicity imply $a^x=y$.  Hence the range is
+$\mathbb{R}_{>0}$.  The case $0<a<1$ follows by replacing $a$ with $1/a$.
+\end{proof}
+
+\begin{definition}[Exponential function]
+\label{def:exponential-function}
+The mapping
+\[
+  x\longmapsto a^x
+\]
+is called the \emph{exponential function with base $a$}.
+
+For the base $e$ introduced in \cref{def:number-e}, we write
+\[
+  \exp x:=e^x.
+\]
+\end{definition}
+
+\begin{definition}[Logarithmic function]
+\label{def:logarithmic-function}
+Since
+\[
+  \exp_a:\mathbb{R}\to\mathbb{R}_{>0}
+\]
+is bijective, it has an inverse.  This inverse is called the
+\emph{logarithm to base $a$}:
+\[
+  \log_a:\mathbb{R}_{>0}\to\mathbb{R}.
+\]
+Thus
+\[
+  \log_a(a^x)=x,
+  \qquad
+  a^{\log_a y}=y.
+\]
+
+For $a=e$, the logarithm is called the \emph{natural logarithm} and is denoted
+by
+\[
+  \ln y:=\log_e y.
+\]
+\end{definition}
+
+\begin{theorem}[Properties of logarithms]
+\label{thm:properties-logarithm}
+Let $a>0$, $a\neq1$.  Then
+
+\[
+  \log_a a=1,
+\]
+\[
+  \log_a(y_1y_2)
+  =
+  \log_a y_1+\log_a y_2,
+\]
+and
+\[
+  \lim_{y\to y_0}\log_a y
+  =
+  \log_a y_0
+  \qquad(y_0>0).
+\]
+
+The function $\log_a$ is strictly increasing if $a>1$ and strictly decreasing
+if $0<a<1$.
+\end{theorem}
+
+\begin{proof}
+The algebraic identity follows from
+\[
+  a^{x_1+x_2}=a^{x_1}a^{x_2}
+\]
+by setting $x_i=\log_a y_i$.
+
+Suppose $a>1$.  If
+\[
+  y_0a^{-\varepsilon}<y<y_0a^\varepsilon,
+\]
+then monotonicity gives
+\[
+  -\varepsilon
+  <
+  \log_a y-\log_a y_0
+  <
+  \varepsilon.
+\]
+Since the interval
+\[
+  (y_0a^{-\varepsilon},y_0a^\varepsilon)
+\]
+is a neighborhood of $y_0$, this proves continuity.  The case $0<a<1$ is
+analogous, with the inequalities reversed.
+\end{proof}
+
+\begin{corollary}[Change of base]
+\label{cor:change-logarithm-base}
+For $a,b>0$, $a,b\neq1$, and $x>0$,
+\[
+  \log_a x
+  =
+  \frac{\log_b x}{\log_b a}.
+\]
+In particular,
+\[
+  \log_a x
+  =
+  \frac{\ln x}{\ln a}.
+\]
+\end{corollary}
+
+\begin{definition}[Power function]
+\label{def:real-power-function}
+For $\alpha\in\mathbb{R}$ and $x>0$, define
+\[
+  x^\alpha
+  :=
+  e^{\alpha\ln x}.
+\]
+The mapping
+\[
+  x\longmapsto x^\alpha
+\]
+is called the \emph{power function with exponent $\alpha$}.
+\end{definition}
+
+\begin{proposition}[Properties of real powers]
+\label{prop:properties-real-powers}
+For $x,y>0$ and $\alpha,\beta\in\mathbb{R}$,
+\[
+  x^{\alpha+\beta}=x^\alpha x^\beta,
+\]
+\[
+  (xy)^\alpha=x^\alpha y^\alpha,
+\]
+\[
+  (x^\alpha)^\beta=x^{\alpha\beta}.
+\]
+Moreover,
+\[
+  \lim_{x\to x_0}x^\alpha=x_0^\alpha
+  \qquad(x_0>0).
+\]
+\end{proposition}
+
+\begin{proof}
+The algebraic identities follow from the corresponding identities for
+$\exp$ and $\ln$.  For example,
+\[
+  (xy)^\alpha
+  =
+  e^{\alpha\ln(xy)}
+  =
+  e^{\alpha(\ln x+\ln y)}
+  =
+  x^\alpha y^\alpha.
+\]
+Continuity follows from
+\[
+  \ln x\to\ln x_0
+\]
+and the continuity of the exponential function.
+\end{proof}
+
+\begin{observation}[The elementary-function hierarchy]
+\label{obs:elementary-functions-limit-construction}
+The constructions above form the chain
+{\small
+\[
+  \text{real powers}
+  \longrightarrow
+  \text{exponential function}
+  \longrightarrow
+  \text{logarithmic function}
+  \longrightarrow
+  \text{general power function}.
+\]
+}
+Each step uses the completeness of the real numbers and the stability of limits
+under arithmetic operations.  The familiar elementary functions are therefore
+not independent additions to the real number system: they are built from its
+order and limiting structure.
+\end{observation}
+
+% ============================================================
+% Chapter 3: Limits
+% Third writing round
+% Section 3.2.3--3.2.5
+% ============================================================
+
+\subsection{The General Definition of the Limit of a Function}
+\label{subsec:limit-over-base}
+
+In the proofs of the fundamental properties of a function limit, deleted
+neighborhoods were used only through two structural facts: they are nonempty,
+and any two of them contain a third deleted neighborhood.  This observation
+suggests that the limiting process itself can be separated from the particular
+geometry of the real line.
+
+\subsubsection{Bases and their elementary properties}
+
+\begin{definition}[Base]
+\label{def:base}
+Let $X$ be a set. A collection $\mathcal{B}$ of subsets of $X$ is called a
+\emph{base in $X$} if the following conditions hold:
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+  \item
+  \[
+    B\neq\varnothing
+    \qquad
+    \text{for every }B\in\mathcal{B};
+  \]
+
+  \item For any $B_1,B_2\in\mathcal{B}$, there exists
+  $B\in\mathcal{B}$ such that
+  \[
+    B\subseteq B_1\cap B_2.
+  \]
+\end{enumerate}
+\end{definition}
+
+Thus the elements of a base are nonempty sets representing progressively
+more restrictive stages of a limiting process.
+
+\begin{example}[The most common bases]
+\label{ex:common-bases}
+The following bases occur repeatedly in analysis.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item The base $x\to a$ consists of the deleted neighborhoods
+  \[
+    \mathring{U}(a)
+    =
+    (a-\delta_1,a+\delta_2)\setminus\{a\},
+    \qquad
+    \delta_1,\delta_2>0.
+  \]
+
+  \item The base $x\to\infty$ consists of the neighborhoods
+  \[
+    U(\infty)
+    =
+    \{x\in\mathbb{R}:|x|>R\},
+    \qquad
+    R>0.
+  \]
+
+  \item If $a$ is a limit point of $E\subseteq\mathbb{R}$, the base
+  \[
+    E\ni x\to a
+  \]
+  consists of the relative deleted neighborhoods
+  \[
+    \mathring{U}_E(a)
+    :=
+    E\cap\mathring{U}(a).
+  \]
+
+  \item If $E$ is unbounded, the base
+  \[
+    E\ni x\to\infty
+  \]
+  consists of
+  \[
+    U_E(\infty)
+    :=
+    E\cap\{x\in\mathbb{R}:|x|>R\}.
+  \]
+
+  \item The one-sided bases $x\to a+$ and $x\to a-$ are obtained by
+  intersecting deleted neighborhoods of $a$ with
+  \[
+    (a,+\infty)
+    \qquad\text{and}\qquad
+    (-\infty,a),
+  \]
+  respectively.
+
+  \item The bases $x\to+\infty$ and $x\to-\infty$ consist respectively of
+  the sets
+  \[
+    (R,+\infty),
+    \qquad
+    (-\infty,-R),
+    \qquad
+    R>0.
+  \]
+
+  \item For a sequence, the base $n\to\infty$ in $\mathbb{N}$ consists of
+  the tails
+  \[
+    \{n\in\mathbb{N}:n>N\},
+    \qquad
+    N\in\mathbb{N}.
+  \]
+\end{enumerate}
+\end{example}
+
+\begin{remark}[Filter bases]
+\label{rem:filter-base}
+The object called a base here is more precisely a \emph{filter base}.  The
+language of filters provides a wider formal framework, but the present notion is
+sufficient for the limiting processes used in elementary analysis.
+\end{remark}
+
+
+\subsubsection{The limit over a base}
+
+\begin{definition}[Limit over a base]
+\label{def:limit-over-base}
+Let $f:X\to\mathbb{R}$ and let $\mathcal{B}$ be a base in $X$.  A number
+$A\in\mathbb{R}$ is called the \emph{limit of $f$ over $\mathcal{B}$} if, for
+every neighborhood $V(A)$, there exists $B\in\mathcal{B}$ such that
+\[
+  f(B)\subseteq V(A).
+\]
+We write
+\[
+  \lim_{\mathcal{B}}f(x)=A.
+\]
+\end{definition}
+
+For real-valued functions, the definition is equivalent to
+\[
+  \forall\varepsilon>0\ \exists B\in\mathcal{B}\
+  \forall x\in B,
+  \qquad
+  |f(x)-A|<\varepsilon.
+\]
+
+\begin{example}[Decoding the general definition]
+\label{ex:decode-base-limit}
+For the base $x\to a-$, the equality
+\[
+  \lim_{x\to a-}f(x)=A
+\]
+means
+\[
+  \forall\varepsilon>0\ \exists\delta>0\
+  \forall x\in(a-\delta,a),
+  \qquad
+  |f(x)-A|<\varepsilon.
+\]
+
+For the base $x\to-\infty$, the equality
+\[
+  \lim_{x\to-\infty}f(x)=A
+\]
+means
+\[
+  \forall\varepsilon>0\ \exists R>0\
+  \forall x<-R,
+  \qquad
+  |f(x)-A|<\varepsilon.
+\]
+\end{example}
+
+\begin{definition}[Infinite limits over a base]
+\label{def:infinite-limit-over-base}
+Let $f:X\to\mathbb{R}$ and let $\mathcal{B}$ be a base in $X$.  We write
+\[
+  \lim_{\mathcal{B}}f(x)=+\infty
+\]
+if
+\[
+  \forall M\in\mathbb{R}\ \exists B\in\mathcal{B}\
+  \forall x\in B,
+  \qquad
+  f(x)>M.
+\]
+
+Similarly,
+\[
+  \lim_{\mathcal{B}}f(x)=-\infty
+\]
+if
+\[
+  \forall M\in\mathbb{R}\ \exists B\in\mathcal{B}\
+  \forall x\in B,
+  \qquad
+  f(x)<M.
+\]
+
+Finally,
+\[
+  \lim_{\mathcal{B}}f(x)=\infty
+\]
+in the unsigned sense if
+\[
+  \forall M>0\ \exists B\in\mathcal{B}\
+  \forall x\in B,
+  \qquad
+  |f(x)|>M.
+\]
+\end{definition}
+
+\begin{definition}[Ultimate properties over a base]
+\label{def:ultimate-properties-base}
+Let $f:X\to\mathbb{R}$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item The function $f$ is \emph{ultimately constant over $\mathcal{B}$} if
+  there exist $A\in\mathbb{R}$ and $B\in\mathcal{B}$ such that
+  \[
+    f(x)=A
+    \qquad(x\in B).
+  \]
+
+  \item The function $f$ is \emph{ultimately bounded over $\mathcal{B}$} if
+  there exist $C>0$ and $B\in\mathcal{B}$ such that
+  \[
+    |f(x)|\leq C
+    \qquad(x\in B).
+  \]
+
+  \item The function $f$ is \emph{infinitesimal over $\mathcal{B}$} if
+  \[
+    \lim_{\mathcal{B}}f(x)=0.
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{observation}[The limit theorems are base-independent]
+\label{obs:limit-theorems-any-base}
+The proofs of uniqueness, local boundedness, the arithmetic rules, the order
+theorem, and the squeeze theorem use only the two axioms of a base.  These
+results therefore remain valid for limits over an arbitrary base.
+
+For example, if
+\[
+  \lim_{\mathcal{B}}f=A,
+  \qquad
+  \lim_{\mathcal{B}}g=C,
+\]
+then
+\[
+  \lim_{\mathcal{B}}(f+g)=A+C,
+  \qquad
+  \lim_{\mathcal{B}}fg=AC,
+\]
+and, when $C\neq0$,
+\[
+  \lim_{\mathcal{B}}\frac{f}{g}=\frac AC.
+\]
+\end{observation}
+
+The advantage of the general definition is not merely notational.  The set
+$X$ need not be a set of numbers.  For example, length may be regarded as a
+real-valued function defined on a class of curves, and the length of a smooth
+curve may be obtained by passing to a limit through approximating polygonal
+lines.
+
+
+\subsection{Existence of the Limit of a Function}
+\label{subsec:existence-function-limit}
+
+\subsubsection{The Cauchy criterion}
+
+\begin{definition}[Oscillation]
+\label{def:function-oscillation}
+Let $f:X\to\mathbb{R}$ and $E\subseteq X$.  The \emph{oscillation} of $f$ on
+$E$ is
+\[
+  \omega(f,E)
+  :=
+  \sup_{x_1,x_2\in E}
+  |f(x_1)-f(x_2)|.
+\]
+The value $+\infty$ is permitted.
+\end{definition}
+
+\begin{example}[Elementary oscillations]
+\label{ex:elementary-oscillations}
+One has
+\[
+  \omega(x^2,[-1,2])=4,
+  \qquad
+  \omega(x,[-1,2])=3,
+\]
+and also
+\[
+  \omega(x,(-1,2))=3.
+\]
+The supremum defining the oscillation need not be attained.
+
+For the sign function,
+\[
+  \omega(\operatorname{sgn}x,[-1,2])=2,
+\]
+\[
+  \omega(\operatorname{sgn}x,[0,2])=1,
+\]
+while
+\[
+  \omega(\operatorname{sgn}x,(0,2])=0.
+\]
+\end{example}
+
+\begin{theorem}[Cauchy criterion for a function limit]
+\label{thm:cauchy-criterion-function-base}
+Let $\mathcal{B}$ be a base in $X$ and let $f:X\to\mathbb{R}$.  The finite
+limit
+\[
+  \lim_{\mathcal{B}}f(x)
+\]
+exists if and only if
+\[
+  \forall\varepsilon>0\ \exists B\in\mathcal{B},
+  \qquad
+  \omega(f,B)<\varepsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that
+\[
+  \lim_{\mathcal{B}}f(x)=A.
+\]
+Given $\varepsilon>0$, choose $B\in\mathcal{B}$ such that
+\[
+  |f(x)-A|<\frac{\varepsilon}{2}
+  \qquad(x\in B).
+\]
+For $x_1,x_2\in B$,
+\[
+  |f(x_1)-f(x_2)|
+  \leq
+  |f(x_1)-A|+|f(x_2)-A|
+  <\varepsilon.
+\]
+Hence $\omega(f,B)\leq\varepsilon$; replacing $\varepsilon$ by a smaller
+number gives the strict form.
+
+Conversely, suppose the oscillation condition holds.  For each
+$n\in\mathbb{N}$ choose $B_n\in\mathcal{B}$ such that
+\[
+  \omega(f,B_n)<\frac1n,
+\]
+and choose a point $x_n\in B_n$.
+
+For $m,n\in\mathbb{N}$, the base property gives
+$C_{m,n}\in\mathcal{B}$ satisfying
+\[
+  C_{m,n}\subseteq B_m\cap B_n.
+\]
+Choose $z\in C_{m,n}$.  Then
+\begin{align*}
+  |f(x_n)-f(x_m)|
+  &\leq
+  |f(x_n)-f(z)|+|f(z)-f(x_m)|\\
+  &<
+  \frac1n+\frac1m.
+\end{align*}
+Thus $\{f(x_n)\}$ is a Cauchy sequence.  By the completeness of
+$\mathbb{R}$, there exists $A\in\mathbb{R}$ such that
+\[
+  f(x_n)\to A.
+\]
+
+Letting $m\to\infty$ in the preceding estimate yields
+\[
+  |f(x_n)-A|\leq\frac1n.
+\]
+If $x\in B_n$, then
+\[
+  |f(x)-A|
+  \leq
+  |f(x)-f(x_n)|+|f(x_n)-A|
+  <
+  \frac2n.
+\]
+Given $\varepsilon>0$, choose $n>2/\varepsilon$.  The set $B_n$ then satisfies
+\[
+  |f(x)-A|<\varepsilon
+  \qquad(x\in B_n).
+\]
+Therefore
+\[
+  \lim_{\mathcal{B}}f(x)=A.
+\]
+\end{proof}
+
+\begin{observation}[Completeness appears once again]
+\label{obs:function-cauchy-completeness}
+As in the Cauchy criterion for sequences, the nontrivial implication rests on
+the completeness of the codomain.  The same proof works for functions with
+values in any complete metric space.
+\end{observation}
+
+\begin{example}[The sequence criterion as a special case]
+\label{ex:sequence-cauchy-from-function-cauchy}
+Let $X=\mathbb{N}$ and let $\mathcal{B}$ be the base $n\to\infty$.  Its
+elements are the tails
+\[
+  B_N=\{n\in\mathbb{N}:n>N\}.
+\]
+The condition
+\[
+  \omega(f,B_N)<\varepsilon
+\]
+means precisely that
+\[
+  |f(m)-f(n)|<\varepsilon
+  \qquad(m,n>N).
+\]
+Thus \cref{thm:cauchy-criterion-function-base} reduces to the ordinary Cauchy
+criterion for a sequence.
+\end{example}
+
+
+\subsubsection{The limit of a composite function}
+
+\begin{theorem}[Limit of a composite function]
+\label{thm:composite-limit-over-bases}
+Let $\mathcal{B}_X$ be a base in $X$ and $\mathcal{B}_Y$ a base in $Y$.
+Suppose
+\[
+  f:X\to Y,
+  \qquad
+  g:Y\to\mathbb{R},
+\]
+and suppose that
+\[
+  \lim_{\mathcal{B}_Y}g(y)=A.
+\]
+Assume further that, for every $B_Y\in\mathcal{B}_Y$, there exists
+$B_X\in\mathcal{B}_X$ such that
+\[
+  f(B_X)\subseteq B_Y.
+\]
+Then
+\[
+  \lim_{\mathcal{B}_X}(g\circ f)(x)=A.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $V(A)$ be a neighborhood of $A$.  Since
+\[
+  \lim_{\mathcal{B}_Y}g(y)=A,
+\]
+there exists $B_Y\in\mathcal{B}_Y$ such that
+\[
+  g(B_Y)\subseteq V(A).
+\]
+By hypothesis, there is $B_X\in\mathcal{B}_X$ satisfying
+\[
+  f(B_X)\subseteq B_Y.
+\]
+Consequently,
+\[
+  (g\circ f)(B_X)
+  =
+  g\bigl(f(B_X)\bigr)
+  \subseteq
+  g(B_Y)
+  \subseteq
+  V(A).
+\]
+This is the definition of the required limit.
+\end{proof}
+
+\begin{example}[A linear substitution]
+\label{ex:sin-seven-x-limit}
+Since
+\[
+  \lim_{y\to0}\frac{\sin y}{y}=1
+\]
+and the mapping $x\mapsto7x$ sends sufficiently small deleted neighborhoods of
+$0$ into arbitrarily prescribed deleted neighborhoods of $0$, one obtains
+\[
+  \lim_{x\to0}\frac{\sin7x}{7x}=1.
+\]
+\end{example}
+
+\begin{observation}[Why the base condition is necessary]
+\label{obs:composite-limit-condition-necessary}
+Let
+\[
+  g(y)=|\operatorname{sgn}y|,
+  \qquad
+  f(x)=x\sin\frac1x.
+\]
+Then
+\[
+  \lim_{y\to0}g(y)=1,
+  \qquad
+  \lim_{x\to0}f(x)=0.
+\]
+Nevertheless,
+\[
+  (g\circ f)(x)
+  =
+  \left|
+    \operatorname{sgn}\left(x\sin\frac1x\right)
+  \right|
+\]
+has no limit at $0$, because it assumes both $0$ and $1$ in every deleted
+neighborhood of $0$.
+
+There is no contradiction: deleted neighborhoods of $0$ in the intermediate
+space exclude $0$, whereas $f$ assumes the value $0$ infinitely often near
+the origin.  The required inclusion
+\[
+  f(B_X)\subseteq B_Y
+\]
+therefore fails.
+\end{observation}
+
+\begin{proposition}[Extension of the defining limit of \(e\)]
+\label{prop:e-real-variable-limits}
+One has
+\[
+  \lim_{x\to+\infty}
+  \left(1+\frac1x\right)^x=e,
+\]
+\[
+  \lim_{x\to-\infty}
+  \left(1+\frac1x\right)^x=e,
+\]
+and consequently
+\[
+  \lim_{x\to\infty}
+  \left(1+\frac1x\right)^x=e.
+\]
+Equivalently,
+\[
+  \lim_{t\to0}(1+t)^{1/t}=e.
+\]
+\end{proposition}
+
+\begin{proof}
+For $x>1$, let $n=\lfloor x\rfloor$.  Then
+\[
+  n\leq x<n+1.
+\]
+Using the monotonicity estimates underlying the definition of $e$, one obtains
+\[
+  \left(1+\frac1{n+1}\right)^n
+  <
+  \left(1+\frac1x\right)^x
+  <
+  \left(1+\frac1n\right)^{n+1}.
+\]
+Both outer functions tend to $e$ as $x\to+\infty$, since
+$\lfloor x\rfloor\to\infty$.  The squeeze theorem gives the first limit.
+
+For $x\to-\infty$, set $t=-x$.  Then
+\[
+  \left(1+\frac1x\right)^x
+  =
+  \left(1-\frac1t\right)^{-t}
+  =
+  \left(1+\frac1{t-1}\right)^t.
+\]
+Writing the last expression as
+\[
+  \left(1+\frac1{t-1}\right)^{t-1}
+  \left(1+\frac1{t-1}\right)
+\]
+gives the same limit $e$.
+
+Finally, the substitution $x=1/t$ transforms the limit as $t\to0$ into the
+combined limit as $x\to\infty$.
+\end{proof}
+
+\begin{example}[Exponential growth dominates the variable]
+\label{ex:real-x-over-qx}
+If $q>1$, then
+\[
+  \lim_{x\to+\infty}\frac{x}{q^x}=0.
+\]
+Indeed, with $n=\lfloor x\rfloor$ and $x\geq1$,
+\[
+  \frac1q\frac{n}{q^n}
+  \leq
+  \frac{x}{q^x}
+  \leq
+  q\frac{n+1}{q^{n+1}}.
+\]
+The outer expressions tend to zero by
+\cref{ex:n-over-qn}, so the result follows by squeezing.
+\end{example}
+
+\begin{example}[Logarithmic growth is slower than linear growth]
+\label{ex:log-over-x-zero}
+For $a>0$, $a\neq1$,
+\[
+  \lim_{x\to+\infty}\frac{\log_a x}{x}=0.
+\]
+For $a>1$, set
+\[
+  t=\log_a x,
+  \qquad
+  x=a^t.
+\]
+Then $x\to+\infty$ if and only if $t\to+\infty$, and
+\[
+  \frac{\log_a x}{x}
+  =
+  \frac{t}{a^t}
+  \longrightarrow0.
+\]
+The case $0<a<1$ follows by replacing $a$ with $1/a$.
+\end{example}
+
+
+\subsubsection{Limits of monotone functions}
+
+\begin{definition}[Monotone function]
+\label{def:monotone-function}
+Let $E\subseteq\mathbb{R}$.  A function $f:E\to\mathbb{R}$ is
+
+\begin{itemize}
+  \item \emph{increasing} if
+  \[
+    x_1<x_2
+    \quad\Longrightarrow\quad
+    f(x_1)<f(x_2);
+  \]
+
+  \item \emph{nondecreasing} if
+  \[
+    x_1<x_2
+    \quad\Longrightarrow\quad
+    f(x_1)\leq f(x_2);
+  \]
+
+  \item \emph{decreasing} if
+  \[
+    x_1<x_2
+    \quad\Longrightarrow\quad
+    f(x_1)>f(x_2);
+  \]
+
+  \item \emph{nonincreasing} if
+  \[
+    x_1<x_2
+    \quad\Longrightarrow\quad
+    f(x_1)\geq f(x_2).
+  \]
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Limit criterion for a monotone function]
+\label{thm:monotone-function-limit}
+Let $E\subseteq\mathbb{R}$, and suppose
+\[
+  i:=\inf E,
+  \qquad
+  s:=\sup E
+\]
+are limit points of $E$.  Let $f:E\to\mathbb{R}$ be nondecreasing.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item The finite limit
+  \[
+    \lim_{E\ni x\to s}f(x)
+  \]
+  exists if and only if $f$ is bounded above.  In that case,
+  \[
+    \lim_{E\ni x\to s}f(x)
+    =
+    \sup_{x\in E\setminus\{s\}}f(x).
+  \]
+
+  \item The finite limit
+  \[
+    \lim_{E\ni x\to i}f(x)
+  \]
+  exists if and only if $f$ is bounded below.  In that case,
+  \[
+    \lim_{E\ni x\to i}f(x)
+    =
+    \inf_{x\in E\setminus\{i\}}f(x).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove part~(a).  If the limit exists, then $f$ is ultimately bounded near
+$s$.  Since $f$ is nondecreasing, all earlier values are bounded above by any
+upper bound for a sufficiently late tail.  Hence $f$ is bounded above on $E$.
+
+Conversely, suppose $f$ is bounded above and set
+\[
+  A:=
+  \sup_{x\in E\setminus\{s\}}f(x).
+\]
+Given $\varepsilon>0$, choose $x_0\in E\setminus\{s\}$ such that
+\[
+  A-\varepsilon<f(x_0)\leq A.
+\]
+For every $x\in E$ with $x_0<x<s$, monotonicity gives
+\[
+  A-\varepsilon
+  <
+  f(x_0)
+  \leq f(x)
+  \leq A.
+\]
+The set
+\[
+  \{x\in E:x_0<x<s\}
+\]
+is an element of the base $E\ni x\to s$.  Therefore
+\[
+  \lim_{E\ni x\to s}f(x)=A.
+\]
+
+Part~(b) is proved analogously using the greatest lower bound.
+\end{proof}
+
+
+\subsubsection{Comparison of asymptotic behavior}
+
+When a function is complicated, its limiting behavior is often described by a
+simpler comparison function.  The comparison must always be made relative to a
+specified base: the same pair of functions may have completely different
+relations under different limiting processes.
+
+\begin{definition}[Ultimately valid relation]
+\label{def:ultimately-valid-relation}
+A property or relation is said to hold \emph{ultimately over
+$\mathcal{B}$} if it holds at every point of some
+$B\in\mathcal{B}$.
+\end{definition}
+
+\begin{definition}[Little-\(o\)]
+\label{def:little-o}
+Let $f$ and $g$ be functions defined ultimately over $\mathcal{B}$.  We write
+\[
+  f=o_{\mathcal{B}}(g)
+\]
+or simply
+\[
+  f=o(g)
+  \qquad\text{over }\mathcal{B},
+\]
+if
+\[
+  f(x)=\alpha(x)g(x)
+\]
+ultimately over $\mathcal{B}$, where
+\[
+  \lim_{\mathcal{B}}\alpha(x)=0.
+\]
+We then say that $f$ is \emph{infinitesimal compared with $g$}.
+\end{definition}
+
+If $g$ is ultimately nonzero, this is equivalent to
+\[
+  \lim_{\mathcal{B}}\frac{f(x)}{g(x)}=0.
+\]
+
+\begin{example}[The base must be specified]
+\label{ex:little-o-base-dependence}
+As $x\to0$,
+\[
+  x^2=o(x),
+\]
+because
+\[
+  x^2=x\cdot x
+\]
+and $x\to0$.
+
+As $x\to\infty$,
+\[
+  x=o(x^2),
+\]
+because
+\[
+  x=\frac1x\,x^2
+\]
+and $1/x\to0$.
+\end{example}
+
+In particular,
+\[
+  f=o(1)
+\]
+means precisely that $f$ is infinitesimal.
+
+\begin{definition}[Higher-order infinitesimal]
+\label{def:higher-order-infinitesimal}
+If
+\[
+  f=o(g)
+\]
+and $g$ is infinitesimal over the same base, then $f$ is called an
+\emph{infinitesimal of higher order than $g$}.
+\end{definition}
+
+For example,
+\[
+  \frac1{x^2}=o\left(\frac1x\right)
+  \qquad
+  (x\to+\infty).
+\]
+
+\begin{definition}[Infinite function and order of infinity]
+\label{def:infinite-function-order}
+A function tending to infinity over a base is called an \emph{infinite
+function} over that base.
+
+If $f$ and $g$ are infinite functions and
+\[
+  f=o(g),
+\]
+then $g$ is called an \emph{infinity of higher order than $f$}.
+\end{definition}
+
+For instance,
+\[
+  \frac1x=o\left(\frac1{x^2}\right)
+  \qquad
+  (x\to0),
+\]
+so $1/x^2$ is an infinity of higher order than $1/x$ near the origin.
+
+\begin{proposition}[Powers, exponentials, and logarithms]
+\label{prop:elementary-growth-hierarchy}
+Let $a>1$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item For every $\alpha\in\mathbb{R}$,
+  \[
+    x^\alpha=o(a^x)
+    \qquad
+    (x\to+\infty).
+  \]
+
+  \item For every $\alpha>0$ and every logarithmic base
+  $b>0$, $b\neq1$,
+  \[
+    \log_b x=o(x^\alpha)
+    \qquad
+    (x\to+\infty).
+  \]
+
+  \item For every $\alpha>0$,
+  \[
+    x^\alpha\log_b x=o(1)
+    \qquad
+    (x\to0+).
+  \]
+
+  \item More strongly, for every $\alpha\in\mathbb{R}$,
+  \[
+    a^{-1/x}=o(x^\alpha)
+    \qquad
+    (x\to0+).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(a), choose an integer $n>\alpha$.  When $x>1$,
+\[
+  0\leq\frac{x^\alpha}{a^x}
+  \leq
+  \frac{x^n}{a^x}.
+\]
+Writing $q=a^{1/n}>1$, we have
+\[
+  \frac{x^n}{a^x}
+  =
+  \left(\frac{x}{q^x}\right)^n
+  \longrightarrow0
+\]
+by \cref{ex:real-x-over-qx}.
+
+For part~(b), assume first that $b>1$ and set
+\[
+  x=b^{t/\alpha}.
+\]
+Then
+\[
+  \frac{\log_b x}{x^\alpha}
+  =
+  \frac{t/\alpha}{b^t}
+  \longrightarrow0.
+\]
+The case $0<b<1$ follows by replacing $b$ with $1/b$.
+
+For part~(c), set $x=1/t$.  Then
+\[
+  x^\alpha\log_b x
+  =
+  -\frac{\log_b t}{t^\alpha}
+  \longrightarrow0
+\]
+by part~(b).
+
+For part~(d), set $t=1/x$.  Then
+\[
+  \frac{a^{-1/x}}{x^\alpha}
+  =
+  \frac{t^\alpha}{a^t}
+  \longrightarrow0
+\]
+by part~(a).
+\end{proof}
+
+Thus the standard hierarchy is
+\[
+  \log x
+  \ll
+  x^\alpha
+  \ll
+  a^x
+  \qquad
+  (x\to+\infty,\ \alpha>0,\ a>1).
+\]
+
+\begin{definition}[Big-\(O\)]
+\label{def:big-o}
+We write
+\[
+  f=O_{\mathcal{B}}(g)
+\]
+or simply $f=O(g)$ over $\mathcal{B}$ if
+\[
+  f(x)=\beta(x)g(x)
+\]
+ultimately over $\mathcal{B}$, where $\beta$ is ultimately bounded over
+$\mathcal{B}$.
+\end{definition}
+
+If $g$ is ultimately nonzero, the relation $f=O(g)$ is equivalent to the
+existence of $C>0$ and $B\in\mathcal{B}$ such that
+\[
+  |f(x)|\leq C|g(x)|
+  \qquad(x\in B).
+\]
+
+In particular,
+\[
+  f=O(1)
+\]
+means that $f$ is ultimately bounded.
+
+\begin{definition}[Functions of the same order]
+\label{def:same-asymptotic-order}
+Functions $f$ and $g$ are said to be \emph{of the same order} over
+$\mathcal{B}$ if
+\[
+  f=O(g)
+  \qquad\text{and}\qquad
+  g=O(f).
+\]
+We write
+\[
+  f\asymp_{\mathcal{B}}g.
+\]
+\end{definition}
+
+Equivalently, there exist $c_1,c_2>0$ and $B\in\mathcal{B}$ such that
+\[
+  c_1|g(x)|
+  \leq
+  |f(x)|
+  \leq
+  c_2|g(x)|
+  \qquad(x\in B).
+\]
+
+\begin{example}[Same order does not mean equivalence]
+\label{ex:same-order-not-equivalent}
+As $x\to\infty$,
+\[
+  (2+\sin x)x\asymp x,
+\]
+because
+\[
+  |x|
+  \leq
+  |(2+\sin x)x|
+  \leq
+  3|x|.
+\]
+
+By contrast, $(1+\sin x)x$ and $x$ are not of the same order, since
+$1+\sin x$ takes values arbitrarily close to zero.
+\end{example}
+
+\begin{definition}[Asymptotic equivalence]
+\label{def:asymptotic-equivalence}
+We say that $f$ and $g$ are \emph{asymptotically equivalent} over
+$\mathcal{B}$ if
+\[
+  f(x)=\gamma(x)g(x)
+\]
+ultimately over $\mathcal{B}$, where
+\[
+  \lim_{\mathcal{B}}\gamma(x)=1.
+\]
+We write
+\[
+  f\sim_{\mathcal{B}}g,
+\]
+or simply $f\sim g$ when the base is understood.
+\end{definition}
+
+If $g$ is ultimately nonzero, then
+\[
+  f\sim g
+  \quad\Longleftrightarrow\quad
+  \frac{f}{g}\to1.
+\]
+
+The relation is reflexive, symmetric, and transitive.  It may also be written
+as
+\[
+  f=g+o(g).
+\]
+Thus replacing $f$ by $g$ creates a relative error tending to zero.
+
+\begin{example}[Absolute and relative errors]
+\label{ex:absolute-relative-asymptotic-error}
+As $x\to+\infty$,
+\[
+  x^2+x\sim x^2.
+\]
+The absolute error
+\[
+  |(x^2+x)-x^2|=x
+\]
+tends to infinity, but the relative error is
+\[
+  \frac{x}{x^2}=\frac1x\to0.
+\]
+Asymptotic equivalence concerns relative rather than absolute accuracy.
+\end{example}
+
+\begin{proposition}[Basic equivalent functions]
+\label{prop:basic-equivalent-functions}
+As $x\to0$,
+\[
+  \sin x\sim x,
+\]
+\[
+  \ln(1+x)\sim x,
+\]
+\[
+  e^x-1\sim x,
+\]
+and, for every $\alpha\in\mathbb{R}$,
+\[
+  (1+x)^\alpha-1\sim\alpha x
+\]
+when $\alpha\neq0$.  Equivalently,
+\[
+  (1+x)^\alpha
+  =
+  1+\alpha x+o(x).
+\]
+\end{proposition}
+
+\begin{proof}
+The first relation is the fundamental trigonometric limit.
+
+For the logarithm,
+\[
+  \frac{\ln(1+x)}{x}
+  =
+  \ln\left((1+x)^{1/x}\right)
+  \longrightarrow
+  \ln e
+  =
+  1.
+\]
+
+Set
+\[
+  t=e^x-1.
+\]
+Then $t\to0$ and $x=\ln(1+t)$, so
+\[
+  \frac{e^x-1}{x}
+  =
+  \frac{t}{\ln(1+t)}
+  \longrightarrow1.
+\]
+
+Finally, for $\alpha\neq0$,
+\begin{align*}
+  \frac{(1+x)^\alpha-1}{x}
+  &=
+  \frac{e^{\alpha\ln(1+x)}-1}
+       {\alpha\ln(1+x)}
+  \cdot
+  \alpha\frac{\ln(1+x)}{x}\\
+  &\longrightarrow
+  1\cdot\alpha.
+\end{align*}
+The case $\alpha=0$ is immediate.
+\end{proof}
+
+\begin{proposition}[Replacement by equivalent functions]
+\label{prop:replacement-equivalent-functions}
+Suppose
+\[
+  f\sim\widetilde{f}
+\]
+over a base $\mathcal{B}$.  Then
+\[
+  \lim_{\mathcal{B}}f(x)g(x)
+  =
+  \lim_{\mathcal{B}}\widetilde{f}(x)g(x),
+\]
+provided one of these limits exists.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  f(x)=\gamma(x)\widetilde{f}(x),
+  \qquad
+  \gamma(x)\to1.
+\]
+If the limit of $\widetilde{f}g$ exists, then
+\[
+  \lim_{\mathcal{B}}fg
+  =
+  \lim_{\mathcal{B}}
+  \gamma\,\widetilde{f}g
+  =
+  \left(\lim_{\mathcal{B}}\gamma\right)
+  \left(\lim_{\mathcal{B}}\widetilde{f}g\right)
+  =
+  \lim_{\mathcal{B}}\widetilde{f}g.
+\]
+The converse follows from symmetry of asymptotic equivalence.
+\end{proof}
+
+\begin{example}[A limit computed by equivalent functions]
+\label{ex:ln-cos-over-sin-square}
+Using
+\[
+  \ln(1+t)\sim t,
+  \qquad
+  \sin t\sim t,
+\]
+we obtain
+\begin{align*}
+  \lim_{x\to0}
+  \frac{\ln\cos x}{\sin(x^2)}
+  &=
+  \frac12
+  \lim_{x\to0}
+  \frac{\ln(\cos^2x)}{x^2}\\
+  &=
+  \frac12
+  \lim_{x\to0}
+  \frac{\ln(1-\sin^2x)}{x^2}\\
+  &=
+  -\frac12
+  \lim_{x\to0}
+  \frac{\sin^2x}{x^2}\\
+  &=
+  -\frac12.
+\end{align*}
+\end{example}
+
+\begin{observation}[Equivalence cannot be subtracted blindly]
+\label{obs:equivalence-not-for-differences}
+Equivalent functions may be substituted safely in products and quotients, but
+not generally in sums or differences.
+
+For example,
+\[
+  \sqrt{x^2+x}\sim x
+  \qquad(x\to+\infty),
+\]
+but replacing the first term by $x$ in the difference would give zero, whereas
+\begin{align*}
+  \sqrt{x^2+x}-x
+  &=
+  \frac{x}{\sqrt{x^2+x}+x}\\
+  &=
+  \frac1{\sqrt{1+1/x}+1}
+  \longrightarrow
+  \frac12.
+\end{align*}
+The leading terms cancel, exposing information of a smaller order.
+\end{observation}
+
+\begin{proposition}[Algebra of \(o\) and \(O\)]
+\label{prop:o-O-algebra}
+Over a fixed base,
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+  \[
+    o(f)+o(f)=o(f);
+  \]
+
+  \item
+  \[
+    o(f)=O(f);
+  \]
+
+  \item
+  \[
+    o(f)+O(f)=O(f);
+  \]
+
+  \item
+  \[
+    O(f)+O(f)=O(f);
+  \]
+
+  \item if $g$ is ultimately nonzero, then
+  \[
+    \frac{o(f)}{g}
+    =
+    o\left(\frac fg\right),
+    \qquad
+    \frac{O(f)}{g}
+    =
+    O\left(\frac fg\right).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For example, if
+\[
+  u=\alpha_1f,
+  \qquad
+  v=\alpha_2f,
+  \qquad
+  \alpha_1,\alpha_2\to0,
+\]
+then
+\[
+  u+v=(\alpha_1+\alpha_2)f=o(f).
+\]
+This proves part~(a).
+
+Every infinitesimal function is ultimately bounded, which proves part~(b).
+Parts~(c) and~(d) follow from the closure of ultimately bounded functions
+under addition.  Finally,
+\[
+  \frac{o(f)}{g}
+  =
+  \frac{\alpha f}{g}
+  =
+  \alpha\frac fg
+  =
+  o\left(\frac fg\right),
+\]
+and the proof for $O$ is identical.
+\end{proof}
+
+\begin{remark}[The symbols denote classes of functions]
+\label{rem:o-O-symbols}
+The notation $o(f)$ or $O(f)$ does not denote one particular function.  It
+describes a class of functions with a specified asymptotic relation to $f$.
+Thus expressions such as
+\[
+  2o(f)=o(f)
+\]
+are statements about classes of asymptotic behavior, not ordinary algebraic
+equalities between fixed functions.
+\end{remark}
+
+\begin{corollary}[Equivalent positive terms and series]
+\label{cor:equivalent-positive-series}
+Let $a_n,b_n>0$ and suppose
+\[
+  a_n\sim b_n
+  \qquad(n\to\infty).
+\]
+Then
+\[
+  \sum_{n=1}^{\infty}a_n
+  \qquad\text{and}\qquad
+  \sum_{n=1}^{\infty}b_n
+\]
+either both converge or both diverge.
+\end{corollary}
+
+\begin{proof}
+Since $a_n/b_n\to1$, eventually
+\[
+  \frac12b_n\leq a_n\leq\frac32b_n.
+\]
+The conclusion follows from the comparison theorem.
+\end{proof}
+
+\begin{observation}[Series of logarithms and infinite products]
+\label{obs:log-series-infinite-products}
+For positive numbers $e_n$, the partial products
+\[
+  P_n:=\prod_{k=1}^{n}e_k
+\]
+satisfy
+\[
+  \ln P_n
+  =
+  \sum_{k=1}^{n}\ln e_k.
+\]
+Consequently, $P_n$ has a finite nonzero limit if and only if
+\[
+  \sum_{n=1}^{\infty}\ln e_n
+\]
+converges.  This is the basic connection between infinite products and
+numerical series.
+\end{observation}
+
+
+\subsubsection{A preview of asymptotic expansions}
+
+The following formulas will be proved systematically by Taylor's theorem.  At
+this stage they may be regarded as a preview of the computational machinery
+that the theory of limits is about to produce:
+
+\begin{align*}
+  e^x
+  &=
+  1+x+\frac{x^2}{2!}
+  +\cdots+
+  \frac{x^n}{n!}
+  +O(x^{n+1}),
+  \\
+  \sin x
+  &=
+  x-\frac{x^3}{3!}
+  +\cdots+
+  \frac{(-1)^k x^{2k+1}}{(2k+1)!}
+  +O(x^{2k+3}),
+  \\
+  \cos x
+  &=
+  1-\frac{x^2}{2!}
+  +\cdots+
+  \frac{(-1)^k x^{2k}}{(2k)!}
+  +O(x^{2k+2}),
+  \\
+  \ln(1+x)
+  &=
+  x-\frac{x^2}{2}
+  +\cdots+
+  \frac{(-1)^{n-1}x^n}{n}
+  +O(x^{n+1}),
+  \\
+  (1+x)^\alpha
+  &=
+  1+\alpha x
+  +\frac{\alpha(\alpha-1)}{2!}x^2
+  +\cdots\\
+  &\quad+
+  \frac{
+    \alpha(\alpha-1)\cdots(\alpha-n+1)
+  }{n!}x^n
+  +O(x^{n+1}).
+\end{align*}
+
+All these relations are understood as $x\to0$.
+
+\begin{observation}[Removing lower-order remainders]
+\label{obs:remove-lower-order-remainders}
+For every nonnegative integer $m$,
+\[
+  O(x^{m+1})
+  =
+  x^{m+1}O(1)
+  =
+  x^m o(1)
+  =
+  o(x^m)
+  \qquad(x\to0).
+\]
+Thus a remainder of order $m+1$ disappears after division by $x^m$.
+\end{observation}
+
+\begin{example}[A third-order trigonometric limit]
+\label{ex:x-minus-sin-over-x-cubed}
+Using
+\[
+  \sin x
+  =
+  x-\frac{x^3}{3!}+O(x^5),
+\]
+we obtain
+\[
+  \frac{x-\sin x}{x^3}
+  =
+  \frac1{3!}+O(x^2),
+\]
+and hence
+\[
+  \lim_{x\to0}
+  \frac{x-\sin x}{x^3}
+  =
+  \frac16.
+\]
+\end{example}
+
+\begin{example}[Cancellation of two second-order terms]
+\label{ex:seventh-root-cosine-limit}
+Consider
+\[
+  \lim_{x\to\infty}
+  x^2
+  \left[
+    \sqrt[7]{\frac{x^3+x}{1+x^3}}
+    -
+    \cos\frac1x
+  \right].
+\]
+As $x\to\infty$,
+\[
+  \frac{x^3+x}{1+x^3}
+  =
+  \frac{1+x^{-2}}{1+x^{-3}}
+  =
+  1+\frac1{x^2}
+  +O\left(\frac1{x^3}\right).
+\]
+Therefore
+\[
+  \sqrt[7]{\frac{x^3+x}{1+x^3}}
+  =
+  1+\frac1{7x^2}
+  +O\left(\frac1{x^3}\right).
+\]
+Also,
+\[
+  \cos\frac1x
+  =
+  1-\frac1{2x^2}
+  +O\left(\frac1{x^4}\right).
+\]
+Subtracting gives
+\[
+  \sqrt[7]{\frac{x^3+x}{1+x^3}}
+  -
+  \cos\frac1x
+  =
+  \frac9{14x^2}
+  +O\left(\frac1{x^3}\right).
+\]
+Hence the required limit is
+\[
+  \frac9{14}.
+\]
+\end{example}
+
+\begin{example}[A refined exponential limit]
+\label{ex:refined-e-limit}
+We compute
+\[
+  \lim_{x\to\infty}
+  \left[
+    \frac1e
+    \left(1+\frac1x\right)^x
+  \right]^x.
+\]
+Writing the expression as an exponential gives
+\begin{align*}
+  \left[
+    \frac1e
+    \left(1+\frac1x\right)^x
+  \right]^x
+  &=
+  \exp\left(
+    x^2\ln\left(1+\frac1x\right)-x
+  \right).
+\end{align*}
+Since
+\[
+  \ln\left(1+\frac1x\right)
+  =
+  \frac1x-\frac1{2x^2}
+  +O\left(\frac1{x^3}\right),
+\]
+we have
+\[
+  x^2\ln\left(1+\frac1x\right)-x
+  =
+  -\frac12+O\left(\frac1x\right).
+\]
+Therefore
+\[
+  \lim_{x\to\infty}
+  \left[
+    \frac1e
+    \left(1+\frac1x\right)^x
+  \right]^x
+  =
+  e^{-1/2}.
+\]
+\end{example}
+
+
+\subsection{Selected Problems and Exercises}
+\label{subsec:function-limit-selected-problems}
+
+The original exercise set also develops group isomorphisms, further comparisons
+of series, logarithmic series, infinite products, Viète's product, and several
+sharpened convergence tests.  We retain the following three problems, which
+extend the main theory in particularly useful directions.
+
+\begin{exercise}[Characterization of exponential and logarithmic functions]
+\label{ex:characterization-exponential-logarithm}
+Let $a>0$, $a\neq1$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Prove that there exists a unique continuous function
+  \[
+    f:\mathbb{R}\to\mathbb{R}
+  \]
+  satisfying
+  \[
+    f(1)=a,
+    \qquad
+    f(x+y)=f(x)f(y).
+  \]
+
+  \item Prove that there exists a unique continuous function
+  \[
+    g:\mathbb{R}_{>0}\to\mathbb{R}
+  \]
+  satisfying
+  \[
+    g(a)=1,
+    \qquad
+    g(xy)=g(x)+g(y).
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+The functions
+\[
+  f(x)=a^x,
+  \qquad
+  g(x)=\log_a x
+\]
+constructed earlier satisfy the required conditions, so only uniqueness must
+be proved.
+
+\medskip
+\noindent
+\textbf{(a)}
+First,
+\[
+  f(0)=f(0+0)=f(0)^2.
+\]
+If $f(0)=0$, then
+\[
+  f(1)=f(1+0)=f(1)f(0)=0,
+\]
+contrary to $f(1)=a>0$.  Hence
+\[
+  f(0)=1.
+\]
+Also,
+\[
+  1=f(0)=f(x)f(-x),
+\]
+so $f(x)\neq0$.  Since
+\[
+  f(x)=f\left(\frac x2\right)^2,
+\]
+we have $f(x)>0$.
+
+For $n\in\mathbb{N}$,
+\[
+  f(n)=a^n,
+  \qquad
+  f(-n)=a^{-n}.
+\]
+Furthermore,
+\[
+  f\left(\frac1n\right)^n
+  =
+  f(1)
+  =
+  a,
+\]
+and positivity gives
+\[
+  f\left(\frac1n\right)=a^{1/n}.
+\]
+Thus, for every rational $r$,
+\[
+  f(r)=a^r.
+\]
+
+Let $x\in\mathbb{R}$ and choose rationals $r_n\to x$.  Continuity yields
+\[
+  f(x)
+  =
+  \lim_{n\to\infty}f(r_n)
+  =
+  \lim_{n\to\infty}a^{r_n}
+  =
+  a^x.
+\]
+Hence the exponential function is unique.
+
+\medskip
+\noindent
+\textbf{(b)}
+The functional equation gives
+\[
+  g(1)=g(1\cdot1)=2g(1),
+\]
+so $g(1)=0$.  It also gives
+\[
+  0=g(1)=g(x)+g(x^{-1}),
+\]
+and hence
+\[
+  g(x^{-1})=-g(x).
+\]
+
+For integers $m$,
+\[
+  g(a^m)=m.
+\]
+Since
+\[
+  1=g(a)=g\left((a^{1/n})^n\right)
+  =
+  ng(a^{1/n}),
+\]
+we have
+\[
+  g(a^{1/n})=\frac1n,
+\]
+and therefore
+\[
+  g(a^r)=r
+  \qquad(r\in\mathbb{Q}).
+\]
+
+Given $x>0$, choose rationals
+\[
+  r_n\to\log_a x.
+\]
+Then
+\[
+  a^{r_n}\to x.
+\]
+By continuity,
+\[
+  g(x)
+  =
+  \lim_{n\to\infty}g(a^{r_n})
+  =
+  \lim_{n\to\infty}r_n
+  =
+  \log_a x.
+\]
+Thus the logarithmic function is unique.
+\end{solution}
+
+
+\begin{exercise}[Euler's constant]
+\label{ex:euler-constant}
+Let
+\[
+  H_n
+  :=
+  1+\frac12+\cdots+\frac1n.
+\]
+Prove that there exists a constant $\gamma\in\mathbb{R}$ such that
+\[
+  H_n
+  =
+  \ln n+\gamma+o(1)
+  \qquad(n\to\infty).
+\]
+The number $\gamma$ is called \emph{Euler's constant}.
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  \gamma_n:=H_n-\ln n.
+\]
+Then
+\begin{align*}
+  \gamma_{n+1}-\gamma_n
+  &=
+  \frac1{n+1}
+  -
+  \ln\left(1+\frac1n\right).
+\end{align*}
+Using
+\[
+  \ln(1+t)=t+O(t^2)
+  \qquad(t\to0),
+\]
+we obtain
+\[
+  \ln\left(1+\frac1n\right)
+  =
+  \frac1n
+  +O\left(\frac1{n^2}\right).
+\]
+Since
+\[
+  \frac1{n+1}
+  =
+  \frac1n
+  +O\left(\frac1{n^2}\right),
+\]
+it follows that
+\[
+  \gamma_{n+1}-\gamma_n
+  =
+  O\left(\frac1{n^2}\right).
+\]
+Hence
+\[
+  \sum_{n=1}^{\infty}
+  |\gamma_{n+1}-\gamma_n|
+\]
+converges by comparison with $\sum n^{-2}$.  The sequence
+$\{\gamma_n\}$ is therefore Cauchy and has a finite limit:
+\[
+  \gamma
+  :=
+  \lim_{n\to\infty}
+  \left(H_n-\ln n\right).
+\]
+Consequently,
+\[
+  H_n-\ln n
+  =
+  \gamma+o(1),
+\]
+which is the required formula.
+
+Numerically,
+\[
+  \gamma
+  =
+  0.57721\ldots.
+\]
+\end{solution}
+
+
+\begin{exercise}[Gauss's convergence test]
+\label{ex:gauss-convergence-test}
+Let $\{a_n\}$ be a sequence of positive numbers.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Suppose
+  \[
+    \frac{b_n}{b_{n+1}}
+    =
+    1+\beta_n
+  \]
+  and
+  \[
+    \sum_{n=1}^{\infty}|\beta_n|<\infty.
+  \]
+  Prove that $\{b_n\}$ has a finite positive limit.
+
+  \item Suppose
+  \[
+    \frac{a_n}{a_{n+1}}
+    =
+    1+\frac pn+\alpha_n,
+  \]
+  where $p\in\mathbb{R}$ and
+  \[
+    \sum_{n=1}^{\infty}|\alpha_n|<\infty.
+  \]
+  Prove that there exists $c>0$ such that
+  \[
+    a_n\sim\frac{c}{n^p}.
+  \]
+
+  \item Deduce that
+  \[
+    \sum_{n=1}^{\infty}a_n
+  \]
+  converges when $p>1$ and diverges when $p\leq1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\textbf{(a)}
+Since $\sum|\beta_n|$ converges, one has $\beta_n\to0$.  For sufficiently
+large $n$,
+\[
+  |\beta_n|<\frac12.
+\]
+On this interval,
+\[
+  |\ln(1+t)|\leq2|t|,
+\]
+so
+\[
+  \sum_{n=1}^{\infty}
+  |\ln(1+\beta_n)|
+\]
+converges.
+
+The recurrence gives
+\[
+  \ln b_{n+1}-\ln b_n
+  =
+  -\ln(1+\beta_n).
+\]
+Thus the sequence $\{\ln b_n\}$ converges to some $L\in\mathbb{R}$.  Hence
+\[
+  b_n\to e^L=:b>0.
+\]
+
+\medskip
+\noindent
+\textbf{(b)}
+Define
+\[
+  b_n:=n^p a_n.
+\]
+Then
+\begin{align*}
+  \frac{b_n}{b_{n+1}}
+  &=
+  \left(\frac{n}{n+1}\right)^p
+  \frac{a_n}{a_{n+1}}\\
+  &=
+  \left(1+\frac1n\right)^{-p}
+  \left(
+    1+\frac pn+\alpha_n
+  \right).
+\end{align*}
+Using the binomial asymptotic formula,
+\[
+  \left(1+\frac1n\right)^{-p}
+  =
+  1-\frac pn
+  +O\left(\frac1{n^2}\right).
+\]
+Therefore
+\[
+  \frac{b_n}{b_{n+1}}
+  =
+  1+\beta_n,
+\]
+where
+\[
+  \beta_n
+  =
+  \alpha_n
+  +
+  O\left(\frac1{n^2}\right)
+  +
+  O\left(\frac{|\alpha_n|}{n}\right).
+\]
+Since
+\[
+  \sum|\alpha_n|<\infty,
+  \qquad
+  \sum\frac1{n^2}<\infty,
+\]
+we obtain
+\[
+  \sum|\beta_n|<\infty.
+\]
+Part~(a) now gives
+\[
+  b_n=n^pa_n\to c
+\]
+for some $c>0$.  Equivalently,
+\[
+  a_n
+  =
+  \frac{c+o(1)}{n^p}
+  \sim
+  \frac{c}{n^p}.
+\]
+
+\medskip
+\noindent
+\textbf{(c)}
+Since
+\[
+  a_n\sim\frac{c}{n^p},
+\]
+the positive-term comparison result
+\cref{cor:equivalent-positive-series} shows that
+\[
+  \sum a_n
+\]
+has the same convergence behavior as
+\[
+  c\sum\frac1{n^p}.
+\]
+The \(p\)-series criterion therefore gives convergence for $p>1$ and
+divergence for $p\leq1$.
+\end{solution}
+
+

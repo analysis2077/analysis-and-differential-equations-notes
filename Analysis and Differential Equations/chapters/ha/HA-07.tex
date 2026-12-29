@@ -1,0 +1,2737 @@
+\HAChapter{07}{Weighted Inequalities}{\HABookSource{133--156}}
+\label{ch:weighted-inequalities}
+
+\HABriefing{
+  focus={Muckenhoupt weights, reverse Hölder estimates and extrapolation.},
+  advice={For a power weight, test both $w$ and $w^{-1/(p-1)}$ near the origin.},
+  duty={Find the range of $\alpha$ for which $|x|^\alpha$ belongs to $A_p$ on $\mathbb R^n$.}
+}{
+  objective={Determine exactly which weights preserve the $L^p$ bound for the Hardy--Littlewood maximal function.},
+  prerequisites={Hölder's inequality, weak-type estimates and averages over cubes.},
+  route={\HARoute
+    {Test $M$ on $w^{-1/(p-1)}\mathbf{1}_Q$.}
+    {Use the reverse Hölder inequality to pass from $A_p$ to $A_{p-\varepsilon}$.}
+    {Interpolate to reach exponent~$p$.}},
+  output={\textbf{Theorem~\ref{th:c7-maximal}.} For $1<p<\infty$, $M$ is bounded on $L^p(w)$ if and only if $w\in A_p$.}
+}
+
+\clearpage
+% Theory. The numbered results correspond to Chapter 7 of the textbook.
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\WTlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\WTr}{\mathbb R}
+\newcommand{\WTavg}[2]{\left\langle #1\right\rangle_{#2}}
+\newcommand{\WTinf}{\mathop{\rm ess\,inf}}
+\newcommand{\WTind}{\mathbf1}
+\newcommand{\WTnat}{T_{\natural}}
+\newcommand{\WTu}{M_u}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 133
+\section{The \texorpdfstring{$A_p$}{Aₚ} condition}\label{sec:ap-condition}
+
+Theorem~\ref{th:c2-fs} allowed us to assign a different cost to an
+error at each point. If the cost on the left was $w(x)$, the cost on
+the right became $Mw(x)$. When may we use the same weight on both
+sides? The condition $Mw\le Cw$ certainly suffices. Already on the
+line it misses some possibilities. For $w(x)=|x|^{1/2}$ we have
+$Mw=\infty$ everywhere, yet $M$ is bounded on $L^2(w)$, as we shall see.
+
+Here is the calculation behind the infinite maximal function.
+For $R>2|x|$, the interval $(x-R,x+R)$ contains $(0,R/2)$. Hence
+\[
+ \frac{1}{2R}\int_{x-R}^{x+R}|y|^{1/2}\,dy
+ \ \ge\ \frac{1}{2R}\int_0^{R/2}\sqrt y\,dy
+ \ =\ \frac{\sqrt R}{3\cdot 2^{3/2}} .
+\]
+There is no difficulty with local integrability. The divergence
+comes entirely from averaging at arbitrarily large scales.
+
+A \emph{weight} is a nonnegative locally integrable function on
+$\WTr^n$. We exclude $w=0$ almost everywhere unless explicitly indicated.
+Write
+\[
+  w(E)=\int_E w(x)\,dx,\qquad
+  \|f\|_{L^p(w)}=\left(\int_{\WTr^n}|f|^p w\,dx\right)^{1/p}
+                         \quad(1\le p<\infty).
+\]
+The norm for $p=\infty$ is the essential supremum with respect to
+$w\,dx$. The maximal operator still averages using Lebesgue measure.
+\HAIdea{Keep the two measures visible}
+For $Q=(0,1)$ and $w(x)=2x$ we have $|Q|=w(Q)=1$. But for
+$f=\WTind_{(0,1/2)}$ the two natural averages are
+\[
+ \frac1{|Q|}\int_Q f\,dx=\frac12,\qquad
+ \frac1{w(Q)}\int_Q f w\,dx=\int_0^{1/2}2x\,dx=\frac14.
+\]
+The first value is a candidate in the uncentered maximal function
+at \emph{every} point of $Q$. For $1\le p<\infty$ the cost of this
+constant output just on $Q$ is
+\[
+ \int_Q (1/2)^p w\,dx=2^{-p},
+ \qquad \int_Q |f|^p w\,dx=\frac14.
+\]
+Replace $1/2$ by $h\in(0,1)$. The ratio of these costs becomes
+$h^{p-2}$, already unbounded as $h\downarrow0$ for $p<2$.
+At $p=2$ this particular test stays constant. We will see why an
+indicator can miss the obstruction at equality.
+
+For an axis-parallel cube $Q$ put
+\[
+ \WTavg{h}{Q}=\frac1{|Q|}\int_Q h,\qquad
+ \WTu f(x)=\sup_{Q\ni x}\WTavg{|f|}{Q}.
+\]
+We keep $M$ for the centered ball operator \eqref{eq:c2-maximal}.
+The textbook uses uncentered cubes in this chapter. Since
+$c_n\WTu f\le Mf\le C_n\WTu f$ pointwise, the norm inequalities are
+equivalent with dimensional changes in the constants.
+
+Cubes can be
+approximated from outside by cubes with rational centers and rational
+side lengths. For locally integrable functions the averages converge
+by absolute continuity of the integral, so the supremum is measurable.
+For nonnegative data we can always start by truncating in size and
+support and then increasing to the given function.
+
+\subsection{Testing one cube}
+
+Suppose that for some $1\le p<\infty$ and all $t>0$,
+\begin{equation}\label{eq:c7-weak}
+ w\{\WTu f>t\}\le \frac{A}{t^p}\int |f|^p w .
+\end{equation}
+At this stage test on bounded compactly supported functions, before
+taking equivalence classes. For $f\WTind_Q$ the entire cube belongs
+to the level set whenever $0<t<\WTavg{|f|}{Q}$. Letting $t$ increase
+to that average gives
+\begin{equation}\label{eq:c7-test}
+ w(Q)\WTavg{|f|}{Q}^p\le A\int_Q |f|^p w .
+\end{equation}
+If the average is zero the inequality holds directly. For a measurable
+$E\subset Q$ take $f=\WTind_E$ to obtain
+\begin{equation}\label{eq:c7-lower}
+ \left(\frac{|E|}{|Q|}\right)^p w(Q)\le A w(E).
+\end{equation}
+If $w$ vanished on a bounded set $E$ of positive measure, it would
+vanish on every cube containing $E$ and hence almost everywhere.
+Even local integrability could be deduced if $w$ were initially only
+measurable and finite almost everywhere. A cube of infinite mass
+would force every positive-measure subset to have infinite mass,
+contradicting the exhaustion by the sets $\{w\le k\}$. Thus in the
+nondegenerate case the two measures have exactly the same null sets.
+
+\WTlead{At exponent one.}
+For $p=1$, \eqref{eq:c7-lower} says that the average of $w$ on $Q$
+is bounded by $A$ times its average over \emph{any} measurable subset
+of positive volume. Let $m_Q=\WTinf_{x\in Q}w(x)$. The set where
+$w<m_Q+\varepsilon$ in $Q$ has positive measure for every
+$\varepsilon>0$. Using it and then letting $\varepsilon\downarrow0$
+gives the \emph{Muckenhoupt $A_1$ condition}
+\begin{equation}\label{eq:c7-a1}
+ [w]_{A_1}=\sup_Q\frac{\WTavg{w}{Q}}{m_Q}<\infty .
+\end{equation}
+Here and in the other $A_p$ classes we require $0<w<\infty$ almost
+everywhere. A zero denominator gives an infinite ratio.
+Equivalently $\WTu w\le[w]_{A_1}w$ almost everywhere, with best
+constant $[w]_{A_1}$. Indeed, intersect the full-measure sets on
+which the average bound holds over the countable rational cubes
+containing a given point, discarding one null set for the whole family.
+Approximation of cubes gives the supremum bound. In the other
+direction $\WTavg{w}{Q}\le\WTu w(x)$ on $Q$ immediately gives
+\eqref{eq:c7-a1} by taking an essential infimum.
+
+\WTlead{The dual weight.}
+Let $1<p<\infty$ and $p'=p/(p-1)$. In H\"older's inequality for
+$|f|=|f|w^{1/p}w^{-1/p}$ the second factor has $p'$th power
+\[
+ \sigma=w^{-1/(p-1)}=w^{1-p'}.
+\]
+Equality in H\"older suggests testing \eqref{eq:c7-test} with
+$f=\sigma$ on $Q$. We do not yet know that $\sigma$ is integrable
+there. Take $f_k=\min(\sigma,k)\WTind_Q$ instead. Since
+$f_k^{p-1}w\le1$ on $Q$, we get
+\[
+ w(Q)\WTavg{f_k}{Q}^p\le A\int_Q f_k^p w
+          \le A|Q|\WTavg{f_k}{Q}.
+\]
+Divide by the positive finite average and let $k\uparrow\infty$.
+This proves local integrability of $\sigma$ and the necessary
+\emph{Muckenhoupt $A_p$ condition}
+\begin{equation}\label{eq:c7-ap}
+ [w]_{A_p}=\sup_Q\WTavg{w}{Q}\WTavg{\sigma}{Q}^{p-1}<\infty .
+\end{equation}
+For clarity, the bound before passing to the limit is
+\[
+ 0<\WTavg{f_k}{Q}\le
+       \left(\frac{A}{\WTavg{w}{Q}}\right)^{1/(p-1)}.
+\]
+The denominator is fixed, positive and finite. In particular the
+argument gives the finiteness of the limiting average \emph{before}
+it uses $\sigma$ as an unbounded test.
+
+We call $[w]_{A_p}$ the $A_p$ characteristic. The normalized
+version of H\"older's inequality gives
+\[
+  1=\WTavg{w^{1/p}\sigma^{1/p'}}{Q}
+   \le \WTavg{w}{Q}^{1/p}\WTavg{\sigma}{Q}^{1/p'} .
+\]
+Taking the $p$th power gives the product in \eqref{eq:c7-ap}.
+Multiplying $w$ by $c>0$ multiplies $\sigma$ by $c^{-1/(p-1)}$,
+so these changes cancel. If $Q\subset B$ and $|B|\le D|Q|$,
+each average on $Q$ is at most $D$ times the corresponding one on
+$B$. The loss in the product is at most $D^p$. Interchanging the
+shapes gives the converse estimate by enclosing a ball in a cube.
+At $p=1$, use $\WTinf_Q w\ge\WTinf_B w$ for the denominator.
+
+\HARemark{The missing test at the borderline}
+Return to $w(x)=2x$ on $Q=(0,1)$ and $p=2$. Try $f_h(x)=x^{-1}$
+on $(h,1)$ and zero elsewhere. This is a bounded function for each
+$h>0$. Comparing the two costs now gives
+\[
+ \begin{aligned}
+ \WTavg{f_h}{Q}&=\int_h^1\frac{dx}{x}=\log(1/h),\\
+ \int_Q f_h^2 w&=2\int_h^1\frac{dx}{x}=2\log(1/h),\\
+ \frac{w(Q)\WTavg{f_h}{Q}^2}{\int_Q f_h^2 w}
+ &=\tfrac12\log(1/h)\longrightarrow\infty .
+ \end{aligned}
+\]
+The choice $x^{-1}$ is a multiple of $\sigma$. It takes larger values
+where the weight makes the input cheaper.
+
+\WTlead{How big is a single average?}
+There is a norm interpretation of exactly this product. Keep $Q$
+fixed, $1<p<\infty$, and write
+$P_Q f=\WTind_Q\,|Q|^{-1}\int_Q f$. Suppose $\sigma$ is integrable
+on $Q$. For any $f\in L^p(w)$,
+\[
+ \|P_Q f\|_{L^p(w)}
+ \le \frac{w(Q)^{1/p}\sigma(Q)^{1/p'}}{|Q|}
+                         \|f\WTind_Q\|_{L^p(w)} .
+\]
+For $f=\sigma\WTind_Q$ the rightmost norm equals
+$\sigma(Q)^{1/p}$ since $\sigma^p w=\sigma$. Its image has norm
+$w(Q)^{1/p}\sigma(Q)/|Q|$. Thus equality is attained, and
+\[
+ \|P_Q\|^p_{L^p(w)\to L^p(w)}
+   =\frac{w(Q)\sigma(Q)^{p-1}}{|Q|^p}
+   =\WTavg{w}{Q}\WTavg{\sigma}{Q}^{p-1}.
+\]
+For $p=1$ and $m_Q>0$ one obtains $\WTavg{w}{Q}/m_Q$ as the norm
+by taking indicators of the sets $w<m_Q+\varepsilon$ in $Q$.
+As $\varepsilon\downarrow0$ their weighted input norms are at most
+$(m_Q+\varepsilon)$ times their volumes. If $m_Q=0$ these tests
+give an infinite norm. Taking the supremum of individual operator
+norms now amounts to a weight test. Bounding the norm of the
+pointwise supremum will also require information on how cubes
+overlap.
+
+\HARemark{Compute the worst split of one interval}
+Suppose on the line that $w=1$ to the left of $0$ and $w=9$ to
+the right. Take $p=2$ and let $t$ be the fraction of $I$ to the
+right. Reading the lengths in the diagram gives
+\[
+ \begin{aligned}
+  \WTavg{w}{I}&=(1-t)+9t=1+8t,\\
+  \WTavg{w^{-1}}{I}&=(1-t)+t/9=1-8t/9,\\
+  \|P_I\|^2&=1+\tfrac{64}{9}t(1-t)
+       =\tfrac{25}{9}-\tfrac{64}{9}(t-\tfrac12)^2 .
+ \end{aligned}
+\]
+Every $t$ in $[0,1]$ occurs. Hence $[w]_{A_2}=25/9$, attained
+on any interval centered at zero.
+
+\input{figures/learn07-split}
+
+On $I=(-1,1)$ the extremizer equals $1$ on the left and $1/9$
+on the right. Its input norm squared is $1+9/81=10/9$.
+Its average is $5/9$, so the output norm squared is $10(5/9)^2$.
+Dividing recovers $25/9$. In contrast, averaging with respect
+to $w\,dx$ would give a contraction, since Jensen yields
+\[
+ w(I)\left|\frac1{w(I)}\int_I f w\right|^2\le \int_I |f|^2w.
+\]
+
+\begin{theorem}[Weighted weak type]\label{th:c7-weak}
+For $1\le p<\infty$, $M$ has weak type $(p,p)$ on
+$(\WTr^n,w\,dx)$ if and only if $w\in A_p$. The weak bound can be
+chosen in terms of $n,p,[w]_{A_p}$ alone.
+\end{theorem}
+\begin{proof}
+We have proved necessity. For $p=1$ combine \eqref{eq:c2-fsweak}
+with $Mw\le C_n\WTu w\le C_n[w]_{A_1}w$. For $p>1$, H\"older gives
+\[
+ \WTavg{|f|}{Q}^p
+ \le \WTavg{|f|^p w}{Q}\WTavg{\sigma}{Q}^{p-1}
+ \le \frac{[w]_{A_p}}{w(Q)}\int_Q |f|^p w .
+\]
+Thus $L^p(w)\subset L^1_{\rm loc}(dx)$ and \eqref{eq:c7-test},
+\eqref{eq:c7-lower} hold with $A=[w]_{A_p}$. For $p=1$ the same
+conclusions follow from $w\ge m_Q\ge\WTavg{w}{Q}/[w]_{A_1}$ on $Q$
+almost everywhere. Taking $Q$ as a subset of its concentric dilate
+in \eqref{eq:c7-lower} gives, for every $p\ge1$ in question,
+\begin{equation}\label{eq:c7-doubling}
+ w(bQ)\le [w]_{A_p}b^{np}w(Q),\qquad b\ge1 .
+\end{equation}
+
+For $p>1$ first take bounded $f$ of compact support. Apply
+Theorem~\ref{th:c2-cz} to $|f|$ at height $4^{-n}t$, obtaining
+disjoint maximal dyadic cubes $Q_j$. Allowing closed dilates, we claim
+\[
+\{\WTu f>t\}\subset\bigcup_j3Q_j .
+\]
+
+Indeed if a cube $S$ containing $x$ has average above $t$, choose a
+dyadic side length $a$ with $a/2<\ell(S)\le a$. At most $2^n$
+dyadic cubes of side $a$ meet $S$ in positive measure. If none had
+average above $4^{-n}t$, we would have
+\[
+\int_S|f|\le 2^na^n4^{-n}t=(a/2)^nt\le |S|t,
+\]
+contradicting the choice of $S$.
+One therefore lies in a selected $Q_j$. For a common point $y$ of
+$Q_j$ and $S$,
+\[
+ |x-c_{Q_j}|_\infty
+   \le |x-y|_\infty+|y-c_{Q_j}|_\infty
+   \le \ell(S)+\ell(Q_j)/2\le 3\ell(Q_j)/2 .
+\]
+This is the uncentered version of Lemma~\ref{lem:c2-cover}. Now
+\[
+ w\{\WTu f>t\}
+ \le 3^{np}[w]_{A_p}\sum_j w(Q_j)
+ \le 3^{np}4^{np}[w]_{A_p}^2 t^{-p}
+                       \sum_j\int_{Q_j}|f|^p w .
+\]
+Disjointness proves the bound. For arbitrary data use
+$\min(|f|,k)\WTind_{B(0,k)}\uparrow |f|$. The suprema increase to
+$\WTu f$ since every individual average has the asserted limit.
+Monotone convergence on both sides completes the proof.
+\end{proof}
+
+\WTlead{Where one characteristic can be saved.}
+The preceding bound paid for passing from $Q_j$ to $3Q_j$ and then
+paid again for the average on $Q_j$. Apply \eqref{eq:c7-test} just
+once on $3Q_j$, with the smaller input $|f|\WTind_{Q_j}$. Since its
+average there exceeds $12^{-n}t$,
+\[
+ (12^{-n}t)^p w(3Q_j)\le [w]_{A_p}\int_{Q_j}|f|^p w .
+\]
+The right sides can still be summed over disjoint cubes. This shows
+that the best constant $A$ in \eqref{eq:c7-weak} for $\WTu$ satisfies
+$[w]_{A_p}\le A\le 12^{np}[w]_{A_p}$. The lower bound was already
+forced by one cube. We will need this version when the output
+measure is no longer known to be doubling.
+
+\begin{proposition}[Nesting, duality and products]\label{prop:c7-ap}
+If $1\le p<q<\infty$, then $A_p\subset A_q$ with
+$[w]_{A_q}\le[w]_{A_p}$. For $1<p<\infty$,
+\[
+ w\in A_p\ \Longleftrightarrow\ \sigma=w^{1-p'}\in A_{p'},
+ \qquad [\sigma]_{A_{p'}}=[w]_{A_p}^{1/(p-1)}.
+\]
+Also $u,v\in A_1$ imply $uv^{1-p}\in A_p$ with characteristic
+at most $[u]_{A_1}[v]_{A_1}^{p-1}$.
+\end{proposition}
+\begin{proof}
+Fix $p>1$ and write $\theta=(p-1)/(q-1)\in(0,1)$. Concavity of $s^\theta$ gives
+\[
+ \begin{aligned}
+ \WTavg{w^{-1/(q-1)}}{Q}^{q-1}
+    &=\WTavg{\sigma^\theta}{Q}^{q-1}\\
+    &\le\WTavg{\sigma}{Q}^{\theta(q-1)}
+      =\WTavg{\sigma}{Q}^{p-1}.
+ \end{aligned}
+\]
+Multiplication by $\WTavg{w}{Q}$ gives nesting. At $p=1$ simply
+bound $w^{-1/(q-1)}$ by $m_Q^{-1/(q-1)}$ almost everywhere on $Q$.
+
+For duality, use $p'-1=1/(p-1)$ and $\sigma^{1-p}=w$. Thus
+\[
+ \WTavg{\sigma}{Q}\WTavg{w}{Q}^{p'-1}
+ =\left(\WTavg{w}{Q}\WTavg{\sigma}{Q}^{p-1}\right)^{1/(p-1)}.
+\]
+Taking suprema preserves this identity. Finally, put
+$u_*=\WTinf_Q u$ and $v_*=\WTinf_Q v$. Both are positive by
+\eqref{eq:c7-a1}. The negative powers give
+\[
+ uv^{1-p}\le u v_*^{1-p},\qquad
+ (uv^{1-p})^{-1/(p-1)}=u^{1-p'}v\le u_*^{1-p'}v .
+\]
+Average separately and use $(1-p')(p-1)=-1$ to obtain
+\[
+ \WTavg{uv^{1-p}}{Q}\WTavg{u^{1-p'}v}{Q}^{p-1}
+ \le\frac{\WTavg{u}{Q}}{u_*}
+        \left(\frac{\WTavg{v}{Q}}{v_*}\right)^{p-1}.
+\]
+The bounds used here also prove local integrability of both products.
+\end{proof}
+
+\WTlead{Power weights.}
+For $w(x)=|x|^\alpha$ the radial integral on $B(0,R)$ is
+$\omega_{n-1}\int_0^R t^{n-1+\alpha}\,dt$. This is finite exactly
+when $\alpha>-n$. Repeating the test on $\sigma$ gives
+$\alpha<n(p-1)$ for $p>1$. At either boundary the divergent integral
+has radial measure $dt/t$.
+
+On a ball $B(z,r)$ with $|z|\ge2r$, both
+powers are comparable to their values at $z$. If $|z|<2r$, bound
+each average by $3^n$ times its average on $B(0,3r)$. The latter are
+constants times $r^\alpha$ and $r^{-\alpha/(p-1)}$, so the radii
+cancel even for arbitrarily large balls.
+
+At $p=1$ a positive power
+has essential infimum zero on balls about zero. For $-n<\alpha\le0$
+in the second case the infimum is at least $(3r)^\alpha$.
+We conclude that
+\begin{equation}\label{eq:c7-power}
+ |x|^\alpha\in A_p\quad\Longleftrightarrow\quad
+ \begin{cases}
+ -n<\alpha\le0 & (p=1),\\
+ -n<\alpha<n(p-1)&(1<p<\infty).
+ \end{cases}
+\end{equation}
+For reference the actual product on a centered ball, $1<p<\infty$,
+is
+\[
+ \frac{n}{n+\alpha}
+ \left(\frac{n}{n-\alpha/(p-1)}\right)^{p-1}.
+\]
+Indeed the surface area of the unit sphere is $n$ times the
+volume of the unit ball, and the first average is
+$nR^{-n}R^{n+\alpha}/(n+\alpha)$. Thus for $p=2$ on the line the
+opening example gives $4/3$ on every centered interval. The
+off-center comparison supplies the missing uniformity over
+\emph{all} intervals. Notice also that the expression blows up as
+either boundary is approached, even before taking any supremum.
+
+The same comparison of scales appears in the weighted Hardy
+inequalities of Exercise~\ref{fa:ex:2.10}.
+
+\WTlead{A borderline test with two finite integrals.}
+For pure powers only, local integrability of both densities settles
+the issue when $p>1$. To see why one still needs the uniform product
+in general, fix $p>1$, set $L(x)=\log(e/|x|)$ for $0<|x|\le1$, and
+define there
+\[
+ w(x)=|x|^{p-1}L(x)^{2(p-1)},\qquad
+ \sigma(x)=\frac1{|x|L(x)^2}.
+\]
+Extend both by one on $|x|>1$. Values at the origin are immaterial.
+Here $w$ is bounded near zero, and for $0<r<1$ the substitution
+$t=L(x)$ gives
+\[
+ \int_0^r \sigma(x)\,dx=\int_{L(r)}^\infty t^{-2}\,dt=\frac1{L(r)} .
+\]
+Nevertheless, on the right half of $I=(0,r)$ we have
+$x\ge r/2$ and $L(x)\ge L(r)$. Consequently
+\[
+ \WTavg{w}{I}\WTavg{\sigma}{I}^{p-1}
+ \ge \frac12(r/2)^{p-1}L(r)^{2(p-1)}
+           \big(rL(r)\big)^{1-p}
+ =2^{-p} L(r)^{p-1}\longrightarrow\infty .
+\]
+In particular $\sigma\WTind_{(0,r)}$ gives explicit witnesses to the
+failure of any common bound as $r$ decreases. The logarithm has made
+one divergent integral finite without repairing the norm inequality.
+
+% Textbook, p. 137
+\section{Strong-type inequalities with weights}\label{sec:weighted-strong-type}
+
+For $w\in A_q$ the sublinear operator $M$ has weak type $(q,q)$ by
+Theorem~\ref{th:c7-weak} and norm at most one on $L^\infty(w)$
+because $w\,dx$ and $dx$ have the same null sets.
+Theorem~\ref{th:c2-marcinkiewicz} on $(\WTr^n,w\,dx)$ therefore
+gives strong type $(p,p)$ for $p>q$. Can the same argument give
+the bound at the exponent defining the weight class?
+
+\begin{theorem}[Muckenhoupt's theorem]\label{th:c7-maximal}
+For $1<p<\infty$, $M$ is bounded on $L^p(w)$ if and only if
+$w\in A_p$. For each $B<\infty$ the bound is uniform over all weights
+with $[w]_{A_p}\le B$, with $n,p$ fixed.
+\end{theorem}
+
+\HAIdea{Improve the integrability of the dual weight}
+To apply a weak estimate at some $q<p$, compare the two tests on
+a single cube. Their first factor is identical. In the second factor
+the change is
+\[
+ \sigma=w^{-1/(p-1)}
+ \quad\longmapsto\quad
+ w^{-1/(q-1)}=\sigma^r,\qquad r=\frac{p-1}{q-1}>1 .
+\]
+The ordinary inequality $\WTavg{\sigma}{Q}\le
+\WTavg{\sigma^r}{Q}^{1/r}$ points the wrong way. We need the larger
+quantity bounded by a constant times the smaller one, uniformly
+in $Q$. The next theorem supplies this estimate for a weight in
+any $A_p$ class. Apply it later to $\sigma\in A_{p'}$.
+\begin{theorem}[Reverse H\"older inequality]\label{th:c7-reverse}
+For $1\le p<\infty$ and $w\in A_p$, there are $\varepsilon>0$ and
+$C<\infty$, depending only on $n,p,[w]_{A_p}$, such that
+\begin{equation}\label{eq:c7-rh}
+ \WTavg{w^{1+\varepsilon}}{Q}^{1/(1+\varepsilon)}
+       \le C\WTavg{w}{Q}
+\end{equation}
+on every cube. The same bound holds at every smaller positive
+$\varepsilon$ by H\"older.
+\end{theorem}
+
+Ordinary H\"older gives the reverse inequality with constant one.
+To rule out concentration of almost all the mass on a tiny set,
+apply the lower bound \eqref{eq:c7-lower} to its complement.
+
+\begin{lemma}[Small sets]\label{lem:c7-small}
+For $0<a<1$, if $E\subset Q$ and $|E|\le a|Q|$, then
+\[
+ w(E)\le b\,w(Q),\qquad b=1-[w]_{A_p}^{-1}(1-a)^p<1 .
+\]
+\end{lemma}
+\begin{proof}
+Since $|Q\setminus E|\ge (1-a)|Q|$,
+\eqref{eq:c7-lower} yields
+$(1-a)^p w(Q)\le [w]_{A_p}(w(Q)-w(E))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c7-reverse}]
+Fix $Q$, bisect its sides repeatedly, and set
+$\lambda_0=\WTavg{w}{Q}$, $\lambda_k=D^k\lambda_0$ for $k\ge0$.
+The factor $D>2^n$ will be chosen in a moment. For each $k$ take
+the maximal descendants $P$ with $\WTavg{w}{P}>\lambda_k$ and
+write $E_k$ for their union. The root has average at most the threshold.
+Thus each selected cube has a parent of average at most $\lambda_k$,
+and the selected cubes at that height are disjoint with
+\[
+  \lambda_k<\WTavg{w}{P}\le 2^n\lambda_k .
+\]
+The sets $E_k$ decrease and $w\le\lambda_k$ almost everywhere on
+$Q\setminus E_k$ by dyadic differentiation. Translation and dilation
+of $Q$ give the local version of Theorem~\ref{th:c2-dyadic} used here.
+All thresholds form a countable family.
+
+Fix a selected $P$ at height $\lambda_k$. Every cube of the next
+generation meeting $P$ lies in $P$. Adding their volumes and using
+their lower bounds gives
+\[
+ |P\cap E_{k+1}|\le\lambda_{k+1}^{-1}\int_P w
+       \le\frac{2^n}D|P|.
+\]
+Choose $a=1/2$, $D=2^n/a$ and use Lemma~\ref{lem:c7-small}
+on $P\cap E_{k+1}$. On summing over $P$ we get
+\begin{equation}\label{eq:c7-decay}
+ |E_{k+1}|\le a|E_k|,\qquad w(E_{k+1})\le b\,w(E_k)
+             \le b^{k+1}w(Q).
+\end{equation}
+Thus the intersection has measure zero. On $E_k\setminus E_{k+1}$
+we only have the upper bound $\lambda_{k+1}$ for $w$.
+Use this bound on the extra power $w^\varepsilon$, retaining the
+factor $w$ to measure the layer. We obtain
+\[
+ \begin{aligned}
+ \int_Q w^{1+\varepsilon}
+ &\le\lambda_0^\varepsilon w(Q)
+      +\sum_{k=0}^\infty\lambda_{k+1}^\varepsilon w(E_k)\\
+ &\le\lambda_0^\varepsilon w(Q)
+     \left(1+D^\varepsilon\sum_{k=0}^\infty(D^\varepsilon b)^k\right).
+ \end{aligned}
+\]
+Only now choose $\varepsilon>0$ with $D^\varepsilon b<1$.
+For instance $\varepsilon=\log(1/b)/(2\log D)$ works. Dividing by
+$|Q|$ gives \eqref{eq:c7-rh} since $w(Q)/|Q|=\lambda_0$.
+\end{proof}
+
+\HARemark{Which factor is allowed to grow?}
+For example, in dimension one suppose $[w]_{A_2}\le2$. Take
+$a=1/2$ and $D=4$ in the proof. We can use the uniform bound
+$b=1-(1/2)^2/2=7/8$. On the $k$th layer our two estimates give
+\[
+ \begin{aligned}
+ w^\varepsilon&\le 4^{(k+1)\varepsilon}\lambda_0^\varepsilon,\\
+ \int_{E_k\setminus E_{k+1}}w\,dx&\le(7/8)^k w(Q).
+ \end{aligned}
+\]
+Thus any $\varepsilon$ with $4^\varepsilon<8/7$ succeeds. For
+example $\varepsilon=1/16$ works since $(8/7)^8>2$ by the binomial
+theorem. Replacing both powers of $w$ by upper bounds and measuring
+the resulting set by volume would give the ratio
+$4^{1+\varepsilon}/2>1$. That estimate loses the geometric decay
+even at $\varepsilon=0$.
+
+How different can the two decays in \eqref{eq:c7-decay} be?
+Consider $w(x)=x^{-3/4}$ on $Q=(0,1)$, the restriction of an $A_1$
+weight on the line. Its average on $(0,2^{-j})$ is $4\cdot2^{3j/4}$.
+The first interval in this chain exceeding $4$, $16$ or $64$
+occurs at $j=1,3$ or $6$, respectively. For each of these heights
+the weight is below the height beyond the corresponding interval, so
+this gives the entire selected set up to endpoints.
+
+\input{figures/ch07-layers}
+
+In Figure~\ref{fig:c7-layers}, an initial segment of length $h$ has
+mass fraction $h^{1/4}$. The extra exponent in \eqref{eq:c7-rh}
+really must be restricted. For this weight
+$w^{1+\varepsilon}$ is locally integrable at zero precisely for
+$\varepsilon<1/3$.
+
+\input{figures/learn07-mass}
+
+We can also read off the possible exponent in a small-set bound
+directly. If $E\subset(0,1)$ has length $h$, the portions
+$E\setminus(0,h)$ and $(0,h)\setminus E$ have equal lengths. The
+weight on the first is at most $h^{-3/4}$ and on the second at
+least $h^{-3/4}$. Subtracting the two masses gives
+\[
+w(E)-w((0,h))\le h^{-3/4}\big(|E\setminus(0,h)|-|(0,h)\setminus E|\big)=0 .
+\]
+Thus $w(E)\le4h^{1/4}$. No bound
+$w(E)/w(Q)\le C h^\delta$ on this cube is possible for
+$\delta>1/4$, by taking $E=(0,h)$ and letting $h$ decrease. From
+the moment estimate with any $\varepsilon<1/3$ we shall obtain
+$\delta=\varepsilon/(1+\varepsilon)<1/4$. This explains how two
+different exponents can describe the same concentration.
+
+\begin{corollary}[Self-improvement]\label{cor:c7-open}
+For $1<p<\infty$ we have $A_p=\bigcup_{1<q<p} A_q$.
+For $1\le p<\infty$ and $w\in A_p$, some power $w^{1+\varepsilon}$
+also belongs to $A_p$. Moreover, for some $C,\delta>0$,
+\begin{equation}\label{eq:c7-ainfty}
+ \frac{w(E)}{w(Q)}\le C\left(\frac{|E|}{|Q|}\right)^\delta
+                     \qquad(E\subset Q\ \text{measurable}).
+\end{equation}
+All choices, including the resulting characteristics, can be controlled
+in terms of $n,p$ and an upper bound for $[w]_{A_p}$.
+\end{corollary}
+\begin{proof}
+When $p>1$ apply Theorem~\ref{th:c7-reverse} to
+$\sigma\in A_{p'}$. Choose $q$ by
+\[
+ q-1=\frac{p-1}{1+\varepsilon},
+       \qquad w^{-1/(q-1)}=\sigma^{1+\varepsilon}.
+\]
+Then $1<q<p$ and
+\[
+ \WTavg{w}{Q}\WTavg{\sigma^{1+\varepsilon}}{Q}^{q-1}
+ \le C^{p-1}\WTavg{w}{Q}\WTavg{\sigma}{Q}^{p-1}
+ \le C^{p-1}[w]_{A_p}.
+\]
+Nesting gives the reverse inclusion. For the second assertion take
+the smaller of the two reverse H\"older exponents for $w$ and
+$\sigma$. The dual weight for $w^{1+\varepsilon}$ is
+$\sigma^{1+\varepsilon}$, so the characteristic is bounded by
+$C[w]_{A_p}^{1+\varepsilon}$. At $p=1$ use
+$\WTavg{w^{1+\varepsilon}}{Q}\le
+ C\WTavg{w}{Q}^{1+\varepsilon}\le C[w]_{A_1}^{1+\varepsilon}
+ m_Q^{1+\varepsilon}$ instead.
+
+Finally H\"older with exponents $1+\varepsilon$ and
+$(1+\varepsilon)/\varepsilon$ gives
+\[
+ w(E)\le\left(\int_Q w^{1+\varepsilon}\right)^{1/(1+\varepsilon)}
+          |E|^{\varepsilon/(1+\varepsilon)}
+ \le Cw(Q)(|E|/|Q|)^{\varepsilon/(1+\varepsilon)} .
+\]
+This proves \eqref{eq:c7-ainfty}.
+\end{proof}
+
+A positive weight satisfying \eqref{eq:c7-ainfty} belongs by definition
+to $A_\infty$. We shall prove the converse inclusion
+$A_\infty\subset\bigcup_{p<\infty}A_p$ in
+\S\ref{sec:weighted-inequalities-notes}.
+
+\HARemark{Locate the new exponent before interpolating}
+On the line let $p=3$ and $w=|x|^{3/2}$. The dual weight is
+$\sigma=|x|^{-3/4}$. On $I=(0,h)$ direct integration gives
+\[
+ \begin{aligned}
+ \WTavg{\sigma}{I}&=4h^{-3/4},\\
+ \WTavg{\sigma^{1+\varepsilon}}{I}
+  &=\frac{4}{1-3\varepsilon}\,h^{-3(1+\varepsilon)/4},
+       \qquad 0<\varepsilon<1/3 .
+ \end{aligned}
+\]
+In fact the reverse inequality holds on every interval in this range.
+On $I$ with $\operatorname{dist}(I,0)\ge |I|$ the weight varies by
+a factor at most $2^{3/4}$. Otherwise $I\subset(-2|I|,2|I|)$.
+Use the second average above at $h=2|I|$ and pay a volume factor
+of four, while $\sigma\ge(2|I|)^{-3/4}$ throughout $I$.
+These two bounds give a uniform ratio after taking the root.
+
+Take $\varepsilon=1/4$. Then
+\[
+  q=1+\frac{2}{5/4}=\frac{13}{5},\qquad
+  w^{-1/(q-1)}=|x|^{-15/16}.
+\]
+At $\varepsilon=1/3$ we would reach $q=5/2$ and the new density
+would be $|x|^{-1}$. This agrees exactly with the strict lower
+limit $q>5/2$ in \eqref{eq:c7-power}.
+
+\begin{proof}[Proof of Theorem~\ref{th:c7-maximal}]
+Strong type implies weak type by Chebyshev, giving necessity.
+For sufficiency choose $q<p$ by Corollary~\ref{cor:c7-open} and
+interpolate the resulting weighted weak $(q,q)$ bound with the
+$L^\infty(w)$ bound as at the start of the section. Because both the
+gap $p-q$ and $[w]_{A_q}$ are controlled by the original data,
+the norm bound is uniform as asserted.
+
+Here is the interpolation step in integral form. Write $K$ for the
+constant in the weak estimate at $q$ (on the $q$th powers) and
+put $f_t=f\WTind_{\{|f|>t/2\}}$. This has finite $L^q(w)$ norm,
+since $|f_t|^q\le (t/2)^{q-p}|f|^p$.
+The omitted part has maximal function at most $t/2$. Therefore
+\[
+ w\{Mf>t\}\le 2^qK t^{-q}\int_{\{|f|>t/2\}}|f|^q w .
+\]
+Multiply by $pt^{p-1}$ and use Tonelli for the nonnegative integrand,
+without assuming that $Mf$ already has finite norm. We get
+\[
+ \begin{aligned}
+ \int (Mf)^p w
+ &\le p2^qK\int |f(x)|^q w(x)
+            \left(\int_0^{2|f(x)|}t^{p-q-1}\,dt\right)dx\\
+ &=\frac{p2^p K}{p-q}\int |f|^p w .
+ \end{aligned}
+\]
+The exact point at which self-improvement enters is the lower limit of
+this inner integral. At $q=p$ the same computation contains $dt/t$.
+\end{proof}
+
+At $p=1$ this conclusion fails even for $w=1$ by
+Proposition~\ref{prop:c2-failure}. In fact for any positive weight,
+at a Lebesgue point $x_0$ with $0<w(x_0)<\infty$, averages of $w$
+over sufficiently small balls centered there are as close to $w(x_0)$
+as we wish.
+
+Subtracting the masses of two concentric balls with radii
+$r$ and $2r$ shows that each small doubling annulus has mass at least
+$c_n w(x_0)r^n$.
+
+For $f=\WTind_{B(x_0,h)}$ and $r\ge h$, the maximal
+function on this annulus is at least $(h/(3r))^n$. Writing $A_r=B(x_0,2r)\setminus B(x_0,r)$ gives
+\[
+\int_{A_r} Mf\,w\ge (h/(3r))^n w(A_r)\ge c'_n w(x_0)h^n.
+\]
+Take $r=h,2h,4h,\ldots$ until the small-radius bound ceases
+to apply. The number of disjoint annuli grows without bound as
+$h\downarrow0$,
+whereas $\int |f|w$ is comparable to $w(x_0)h^n$.
+
+
+The counting can be made explicit. Choose $r_0$ so that
+$w(B(x_0,r))/|B(x_0,r)|$ lies between $3w(x_0)/4$ and
+$5w(x_0)/4$ whenever $r\le r_0$. The subtraction gives the
+positive factor $(3\cdot2^n-5)/4$ times $|B(0,1)|w(x_0)r^n$.
+If $h=2^{-N}r_0$, the radii $h,2h,\ldots,2^{N-1}h$ give $N$
+disjoint annuli. At a point in the annulus of radius $r$, a ball
+of radius $3r$ centered there contains $B(x_0,h)$ up to its boundary.
+It follows that the ratio of the two integrals is at least $c_n N$.
+
+% Textbook, p. 140
+
+\section{\texorpdfstring{$A_1$}{A₁} weights and an extrapolation theorem}\label{sec:a1-extrapolation}
+
+An estimate for every weight in a class allows us to choose the weight
+\emph{after} seeing the input. To make this useful we need a supply
+of weights whose characteristics we can predict. The absolute value
+of the input may vanish on a large set, so it is usually unsuitable.
+Taking maximal averages spreads its mass. Taking a power below one
+then controls the local integral of those averages.
+
+\begin{theorem}[Coifman--Rochberg]\label{th:c7-powers}
+Let $f\in L^1_{\rm loc}$ be nonzero as an equivalence class and
+$Mf<\infty$ almost everywhere. For $0<\theta<1$,
+$(Mf)^\theta\in A_1$ with characteristic bounded in terms of
+$n,\theta$ alone. The exponent zero gives the constant one.
+Conversely every $w\in A_1$ is of the form
+\[
+ w=K(Mf)^\theta,\qquad 0<\theta<1,\qquad
+ 0<c\le K(x)\le C<\infty\quad\text{a.e.}
+\]
+for such an $f$. Both assertions hold with $\WTu$ in place of $M$.
+\end{theorem}
+\begin{proof}
+The integral of $|f|$ is positive on some bounded set. A ball of
+sufficient radius about any $x$ contains it, so $Mf(x)>0$.
+For a cube $Q$ decompose $f=f_1+f_2$ with $f_1=f\WTind_{2Q}$.
+Subadditivity of $t^\theta$ on $[0,\infty)$ gives
+$(Mf)^\theta\le (Mf_1)^\theta+(Mf_2)^\theta$.
+For every $x\in Q$, Lemma~\ref{lem:c5-kolmogorov} and the unweighted
+weak $(1,1)$ estimate give
+\[
+ \WTavg{(Mf_1)^\theta}{Q}
+ \le C_{n,\theta}\left(\frac{\|f_1\|_1}{|Q|}\right)^\theta
+ \le C_{n,\theta} Mf(x)^\theta .
+\]
+The last bound compares $2Q$ with a ball about $x$ of comparable
+volume. To see the dependence of the first bound on $\theta$,
+write $L=C_n\|f_1\|_1/|Q|$, taking the weak-type constant in $C_n$.
+For $L>0$ the distribution bound on $Q$ gives
+\[
+ \begin{aligned}
+ \WTavg{(Mf_1)^\theta}{Q}
+ &\le \theta\int_0^\infty t^{\theta-1}\min(1,L/t)\,dt\\
+ &= L^\theta+\theta L\int_L^\infty t^{\theta-2}\,dt
+ =\frac{L^\theta}{1-\theta}.
+ \end{aligned}
+\]
+For $L=0$ the estimate is immediate. Thus it is the integral at
+infinity, even for this local term, that requires $\theta<1$. For $y\in Q$, a ball $B(y,r)$ meeting the exterior of $2Q$
+has $r\ge\ell(Q)/2$. It lies in $B(x,(1+2\sqrt n)r)$.
+Consequently $Mf_2(y)\le C_n Mf(x)$ for all $x,y\in Q$.
+Taking any $x$ with $Mf(x)<\infty$ first proves integrability on
+$Q$, and taking the essential infimum then gives \eqref{eq:c7-a1}.
+
+For the converse choose $\varepsilon$ from \eqref{eq:c7-rh}.
+For cubes containing $x$,
+\[
+ \WTavg{w^{1+\varepsilon}}{Q}^{1/(1+\varepsilon)}
+ \le C\WTavg{w}{Q}\le C\WTu w(x).
+\]
+Set $f=w^{1+\varepsilon}$ and $\theta=1/(1+\varepsilon)$. The
+reverse H\"older inequality ensures $f\in L^1_{\rm loc}$. Taking
+suprema and using $A_1$ gives $(Mf)^\theta\le Cw$ almost everywhere.
+By Corollary~\ref{cor:c2-differentiation}, $w\le(Mf)^\theta$ almost
+everywhere. Thus $K=w/(Mf)^\theta$ has both required bounds.
+Since comparable positive functions preserve the $A_1$ condition
+up to their ratio, the conclusions transfer to $\WTu$.
+\end{proof}
+
+\HARemark{Maximize the average by sliding an endpoint}
+For $f=\WTind_{(0,1)}$ and $x>1$, a contributing interval may be
+shortened on the right to end at $x$, in the limiting sense.
+There is no advantage to extending it to the left of zero. If
+its left endpoint is $a\in[0,1)$ the average is
+\[
+ A(a)=\frac{1-a}{x-a},\qquad A'(a)=\frac{1-x}{(x-a)^2}<0 .
+\]
+Thus $\WTu f(x)=1/x$. For a centered interval and $x>1$, the
+average as a function of the radius is
+\[
+ \frac1{2r}\int_{x-r}^{x+r} f(y)\,dy=
+ \begin{cases}
+ 0 & 0<r\le x-1,\\
+ (r-x+1)/(2r) & x-1<r<x,\\
+ 1/(2r)& r\ge x .
+ \end{cases}
+\]
+It increases to $1/(2x)$ and then decreases. Reflection about $1/2$
+gives the left tail of each maximal function.
+
+\input{figures/learn07-tails}
+
+On $(1,R)$ the ratio in the $A_1$ test for either maximal function
+to power $\theta$ is
+\[
+ \frac{R^\theta}{R-1}\int_1^R x^{-\theta}\,dx
+ =\begin{cases}
+ \dfrac{R-R^\theta}{(R-1)(1-\theta)}&0<\theta<1,\\[4pt]
+ \dfrac{R\log R}{R-1}&\theta=1 .
+ \end{cases}
+\]
+For fixed $\theta<1$ the limit as $R\to\infty$ is
+$1/(1-\theta)$. Thus the blowup seen in the distribution integral
+is unavoidable. At $\theta=1$ these ratios grow without bound.
+The zero function, excluded in the theorem, would give a zero weight.
+
+The first assertion also holds for a nonzero finite positive Borel
+measure $\mu$, with $M\mu(x)=\sup_{r>0}\mu(B(x,r))/|B(x,r)|$.
+Indeed for any compact subset of $\{M\mu>t\}$ take a finite cover
+by witnessing balls and select disjoint ones in order of decreasing
+radius, discarding the balls meeting each selection. For the compact set $F$ and the chosen balls $B_j$,
+\[
+|F|\le\sum_j |3B_j|\le\frac{3^n}{t}\sum_j\mu(B_j)
+\le\frac{3^n}{t}\mu(\WTr^n).
+\]
+The level set is open, since a witnessing ball
+may be enlarged slightly while retaining its strict inequality and
+then recentered nearby. Inner regularity gives weak type, hence
+finiteness almost everywhere.
+
+The local estimate in the proof uses
+only this distribution bound for the restriction of $\mu$ to $2Q$.
+The estimate on the exterior is unchanged.
+
+For the unit point mass
+at zero this gives
+$M\delta_0(x)=|B(0,1)|^{-1}|x|^{-n}$ for $x\ne0$, recovering the
+negative powers in \eqref{eq:c7-power}. The positive powers follow
+by duality.
+
+\subsection{Changing the exponent by choosing a weight}
+
+Suppose that at one exponent $r$ the inequality
+$\|Tf\|_{L^r(v)}\le C\|f\|_{L^r(v)}$ holds uniformly whenever the
+$A_r$ characteristic of $v$ is bounded. We shall use only the measured
+sizes of $Tf$ and $f$. It is convenient to state this as an assertion
+about pairs so that a finite sequence of outputs can later be treated
+as one function.
+
+\begin{theorem}[Rubio de Francia extrapolation]\label{th:c7-extra}
+Let $\mathcal P$ be a family of pairs $(F,G)$ of nonnegative measurable
+functions. Suppose that for some $1<r<\infty$ and every $v\in A_r$,
+\begin{equation}\label{eq:c7-input}
+ \|F\|_{L^r(v)}\le C_r([v]_{A_r})\|G\|_{L^r(v)}
+                  \qquad((F,G)\in\mathcal P)
+\end{equation}
+whenever the right side is finite. Here $C_r$ is finite, nondecreasing
+and independent of the pair. Then for every $1<p<\infty$ and
+$w\in A_p$ we have
+$\|F\|_{L^p(w)}\le C_p([w]_{A_p})\|G\|_{L^p(w)}$,
+with constants determined by $n,p,r$ and the original bound.
+\end{theorem}
+
+\HAIdea{Work backward from a pairing}
+Suppose first that all integrals are finite. For $1<q<p$ the
+quantity we wish to control can be written as
+\[
+ \|F\|_{L^p(w)}^q
+  =\|F^q\|_{L^{p/q}(w)}
+  =\sup_{\|h\|_{L^{(p/q)'}(w)}=1,\ h\ge0}\int F^q hw .
+\]
+A bound for pairs at exponent $q$ would be useful if the density
+$hw$ were an allowed weight. Even an indicator $h$ spoils positivity.
+Instead look for a larger density $U\ge hw$ with
+\[
+ U\in A_1,\qquad
+ \left\|U/w\right\|_{L^{(p/q)'}(w)}\le C.
+\]
+The first property will let us compare $F$ with $G$. The second
+lets us return to the desired measure by writing
+$\int G^q U=\int G^q(U/w)w$. These are separate tasks. We first
+obtain the estimate at $q$ for $A_1$ weights from the given one at
+$r$, then build $U$. The proof will justify the pairing by truncation.
+
+\begin{proof}
+\WTlead{First lower the exponent for $A_1$ weights.}
+Fix $1<q<r$, $u\in A_1$, and $\|G\|_{L^q(u)}<\infty$. If $G=0$
+almost everywhere, \eqref{eq:c7-input} with $v=1$ gives $F=0$
+almost everywhere. Otherwise $G$ is locally integrable and $MG$
+is positive and finite almost everywhere by Theorem~\ref{th:c7-maximal},
+since $u\in A_q$.
+
+To estimate $\int F^q u$, we want to use \eqref{eq:c7-input} at
+exponent $r$. If $MG$ were comparable to $G$, the density
+$u(MG)^{q-r}$ would change the $r$th power of $G$ into its $q$th
+power. The one-sided estimate $G\le MG$ works in the needed direction
+because $q-r<0$. Moreover,
+\[
+ v=u(MG)^{q-r}=u\big((MG)^{(r-q)/(r-1)}\big)^{1-r}\in A_r
+\]
+by Theorem~\ref{th:c7-powers} and Proposition~\ref{prop:c7-ap}.
+The inner exponent lies strictly between zero and one. The resulting
+characteristic is at most $C_{n,q,r}[u]_{A_1}$, regardless of $G$.
+Since $G^r v\le G^q u$ almost everywhere, the hypothesis applies.
+H\"older with exponents $r/q$ and $r/(r-q)$ gives
+\[
+ \begin{aligned}
+ \int F^q u
+   &=\int (F^r v)^{q/r}\big((MG)^q u\big)^{(r-q)/r}\\
+   &\le \left(\int F^r v\right)^{q/r}
+          \left(\int (MG)^q u\right)^{(r-q)/r}\\
+   &\le C\left(\int G^q u\right)^{q/r}
+          \left(\int G^q u\right)^{(r-q)/r}=C\int G^q u .
+ \end{aligned}
+\]
+This proves the intermediate estimate for all $A_1$ weights with
+uniform control.
+
+\WTlead{Choose a second exponent for the target weight.}
+Now $p>1$, $w\in A_p$ and $\|G\|_{L^p(w)}<\infty$ are given.
+By Corollary~\ref{cor:c7-open} choose $1<q<\min(p,r)$ sufficiently
+close to one that $w\in A_{p/q}$. Write $a=p/q>1$, $b=a'$ and
+$\tau=w^{1-b}\in A_b$. Apply the same corollary to $\tau$ to select
+$1<s<b$ with $\tau\in A_{b/s}$. These choices depend only on the
+initial data and the bound for $[w]_{A_p}$.
+
+To verify that the two choices are possible, write $w\in A_d$
+for a $d$ strictly between $1$ and $p$. Every
+$1<q<\min(r,p/d)$ then works by nesting. After fixing such a $q$,
+choose $1<e<b$ with $\tau\in A_e$. Now any $1<s<b/e$ works.
+Choosing the midpoints of the indicated intervals keeps both
+choices uniform for a prescribed upper bound on the characteristic.
+
+As a check take $r=2$, $p=3$, $w(x)=|x|$ on the line. The condition
+is $3/q>2$, so $q=6/5$ is admissible while $q=3/2$ is exactly
+excluded. For the admissible value,
+\[
+ a=5/2,\qquad b=5/3,\qquad \tau(x)=|x|^{-2/3}.
+\]
+This $\tau$ is in $A_1$, and we can take $s=4/3$, giving $b/s=5/4$.
+The first and second stages apply the maximal theorem at different
+exponents and to different weights.
+
+\WTlead{Majorize a dual test.}
+We wish to pair $F^q$ with $h\ge0$, $\|h\|_{L^b(w)}=1$.
+The product $hw$ need not be an $A_1$ weight. Put
+\[
+ U=\big(M((hw)^s)\big)^{1/s}.
+\]
+To justify this construction observe that
+\[
+ \int ((hw)^s)^{b/s}\tau=\int h^b w=1 .
+\]
+Thus $(hw)^s$ is locally integrable and nonzero. By
+Theorem~\ref{th:c7-maximal} at $b/s$ with weight $\tau$ we obtain
+\begin{equation}\label{eq:c7-majorant}
+ \int (U/w)^b w=\int U^b\tau
+          =\int M((hw)^s)^{b/s}\tau\le C .
+\end{equation}
+In particular $U$ is finite almost everywhere. Differentiation gives
+$U\ge hw$, and Theorem~\ref{th:c7-powers} gives
+$[U]_{A_1}\le C_{n,s}$. By H\"older and \eqref{eq:c7-majorant},
+$\int G^q U\le\|G^q\|_{L^a(w)}\|U/w\|_{L^b(w)}<\infty$.
+The first part of the proof therefore gives
+\[
+ \int F^q h w\le\int F^q U
+      \le C\int G^q U\le C\|G\|_{L^p(w)}^q .
+\]
+No integrability of $F^q$ was assumed in taking this pairing. To
+apply duality first replace $F^q$ on the left by
+$Y_N=\min(F^q,N)\WTind_{B(0,N)}$, already in $L^a(w)$. When
+$\|Y_N\|_{L^a(w)}>0$ an explicit choice is
+\[
+ h_N=\frac{Y_N^{a-1}}{\|Y_N\|_{L^a(w)}^{a-1}},\qquad
+ \int h_N^b w=1,\qquad
+ \int Y_N h_N w=\|Y_N\|_{L^a(w)}.
+\]
+Indeed $(a-1)b=a$. The preceding inequality applied to $h_N$
+bounds the last quantity by $C\|G\|_{L^p(w)}^q$, also true when
+$Y_N=0$. Since $Y_N^a\uparrow F^p$, monotone convergence gives
+$\|F\|_{L^p(w)}^q\le C\|G\|_{L^p(w)}^q$, as desired.
+\end{proof}
+
+\HARemark{Why raise the test function to a power first?}
+In the preceding construction try $w=1$, $p=3$, $r=2$, $q=3/2$
+and $h=\WTind_{(0,1)}$. Here $a=b=2$ and $h$ has unit $L^2$ norm.
+If we took $s=1$, the proposed $U=Mh$ would fail $A_1$ by the
+calculation on $(1,R)$. Take $s=3/2$ instead. Now
+\[
+ U=(Mh)^{2/3},\qquad U(x)=(2x)^{-2/3}\quad(x>1).
+\]
+Theorem~\ref{th:c7-powers} supplies the first requirement. For the second,
+symmetry of $h$ gives
+\[
+ \int_{\WTr} U^2
+   =1+2\cdot 2^{-4/3}\int_1^\infty x^{-4/3}\,dx
+   =1+6\cdot 2^{-4/3}.
+\]
+At $s=b=2$ the integrand in each tail would instead be proportional
+to $1/x$. This single example explains both strict inequalities
+$1<s<b$ even before a nonconstant target weight is introduced.
+
+\WTlead{One test on a whole family.}
+Suppose $T_j$ are linear operators satisfying a common
+\eqref{eq:c7-input} at $r=2$. If $f_j$ all belong to their testing
+class, then for $w\in A_2$ we may sum
+\[
+ \int\sum_{j=1}^N |T_jf_j|^2w
+     \le C_2([w]_{A_2})^2\int\sum_{j=1}^N|f_j|^2w .
+\]
+A single application of the theorem to the two square roots gives
+the vector inequality at $p=4$, for example. Simply applying
+scalar $L^4$ estimates separately would control
+$\sum_j\int|T_j f_j|^4 w$ but leave untreated the cross terms
+$2\int |T_i f_i|^2|T_j f_j|^2 w$, $i<j$. Bounding the square of a
+sum of $N$ terms by $N$ times the sum of their squares would lose
+uniformity in $N$.
+
+For an operator defined on a common dense class use the pairs
+$(|Tf|,|f|)$ on that class. If $T$ is linear, or its differences
+satisfy $|Tf-Tg|\le T(f-g)$, the estimates give continuous extensions
+by completion.
+
+Bounded compactly supported functions are dense in
+$L^p(w)$ by truncation. Smooth compactly supported functions are
+dense there as well. On bounded sets, regularity of $w\,dx$ allows
+approximation of indicators between a compact set and an open
+neighborhood with arbitrarily small difference in weighted measure,
+using smooth cutoffs taking values in $[0,1]$.
+
+For two such norms,
+use regularity for the sum of the measures after truncation. Thus
+extensions obtained from the same operator agree on intersections by
+local convergence in measure.
+
+For instance, on a bounded cube $Q$ and for $E\subset Q$,
+\[
+ |E|\le|\{x\in Q:w(x)<\epsilon\}|+\epsilon^{-1}w(E).
+\]
+For fixed $\epsilon>0$ the last term tends to zero if $w(E)\to0$.
+Then let $\epsilon\downarrow0$, using positivity of $w$ almost
+everywhere and finiteness of $|Q|$. Thus convergence in weighted
+measure gives convergence in ordinary measure on $Q$. Two limits
+for two weights must agree on each cube of a countable exhaustion.
+
+Two variants will be useful. If $1\le s<r$ and the starting hypothesis
+uses $A_{r/s}$ at $r$, apply the theorem to $(F^s,G^s)$ at $r/s$.
+This gives the estimate at every $p>s$ for $w\in A_{p/s}$.
+If the starting estimate is at $r=s$ for all $A_1$ weights, the
+second part of the proof applies directly to $(F^s,G^s)$ with
+$a=p/s$, again giving $p>s$. In either case uniformity over a
+family is preserved. The finite sum argument above applies verbatim
+to general $r$, giving the hypothesis for
+\[
+ \left(\left(\sum_{j=1}^N |T_jf_j|^r\right)^{1/r},
+       \left(\sum_{j=1}^N |f_j|^r\right)^{1/r}\right)
+\]
+with no factor depending on $N$. Extrapolate first and then let $N$
+increase. This is one link to \S\ref{sec:vector-valued-inequalities}.
+
+% Textbook, p. 143
+\section{Weighted inequalities for singular integrals}\label{sec:weighted-singular-integrals}
+
+To use weighted estimates for $M$ we need a comparison between a
+singular integral and a positive average. The inequality
+$|Tf|\le CMf$ already fails for the Hilbert transform of an interval
+near an endpoint. But a distant part of the input contributes nearly
+a constant on a fixed cube. Measuring oscillation removes that constant.
+
+\HAIdea{Remove a constant before estimating the size}
+If $h_Q$ denotes the mean of $h$ and $d$ is any complex number,
+\[
+ \begin{aligned}
+ |h_Q-d|&=\left|\WTavg{h-d}{Q}\right|
+       \le\WTavg{|h-d|}{Q},\\
+ \omega_Q(h)=\WTavg{|h-h_Q|}{Q}
+      &\le\WTavg{|h-d|}{Q}+|h_Q-d|
+       \le2\WTavg{|h-d|}{Q}.
+ \end{aligned}
+\]
+In particular, we may choose $d$ by looking only at the remote
+part of the input. The factor two is independent of the size of $d$.
+
+For example, for $0<x<1$ split the integral at $x\pm\epsilon$
+with $0<\epsilon<\min(x,1-x)$. Then
+\[
+ \begin{aligned}
+ \pi H_\epsilon\WTind_{(0,1)}(x)
+ &=\int_0^{x-\epsilon}\frac{dy}{x-y}
+       +\int_{x+\epsilon}^1\frac{dy}{x-y}\\
+ &=(\log x-\log\epsilon)+(\log\epsilon-\log(1-x)).
+ \end{aligned}
+\]
+The size grows without bound near $0$, whereas
+$M\WTind_{(0,1)}(x)=1$. On $I=(0,h)$, $0<h<1/2$, subtract
+$\pi^{-1}\log h$ and scale $x=hu$. The resulting mean absolute
+difference is at most
+\[
+ \frac1\pi\int_0^1\big(|\log u|+|\log(1-hu)|\big)\,du
+ \le \frac{1+\log2}{\pi}.
+\]
+The subtracted constant can depend on the interval and can be
+arbitrarily large. This computation is the simplest model for the
+next argument.
+
+\HARemark{An exact oscillation at every scale}
+Keep only the singular term $h(x)=\log x$ on $I=(0,r)$. Its
+average is $\log r-1$ by integration by parts, since
+$x\log x\to0$ at zero. The sign change of $h-h_I$ occurs at
+$x=r/e$. The positive and negative integrals have the same
+absolute value because $\int_I(h-h_I)=0$. Hence
+\[
+ \begin{aligned}
+ \omega_I(h)
+   &=2\int_0^{1/e}(-\log u-1)\,du\\
+   &=2[-u\log u]_0^{1/e}=2/e .
+ \end{aligned}
+\]
+The scale has disappeared completely. The other term
+$-\log(1-x)$ in $\pi H\WTind_{(0,1)}$ has oscillation at most
+$-\log(1-r)$ on $I$ for $0<r<1$. This follows by bounding
+its mean between its infimum and supremum. The triangle inequality
+in both directions now gives the limit $2/(\pi e)$ for the
+oscillation of the transform on these shrinking intervals.
+
+\input{figures/learn07-oscillation}
+
+Throughout this section $T$ is a Calder\'on--Zygmund operator in
+the sense of Definition~\ref{def:c5-czo}. Its $L^2$ bound is assumed,
+and its kernel satisfies the size and both smoothness bounds of
+\eqref{eq:c5-standard}, with exponent $\eta>0$ in place of $\delta$.
+Constants may depend on these data as well as $n$, the indicated
+exponents and the relevant weight characteristics. Write $M^\#$
+for the sharp maximal function \eqref{eq:c6-sharp} and $M_d$ for the
+dyadic maximal function \eqref{eq:c2-dyadic}.
+
+\begin{lemma}[Oscillation of the output]\label{lem:c7-local}
+For $s>1$ and bounded compactly supported $f$,
+\begin{equation}\label{eq:c7-local}
+ M^\#(Tf)(x)\le C_s\big(M(|f|^s)(x)\big)^{1/s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $Q\ni x$ with center $c$ and side $\ell$. Let
+$Q^*=4\sqrt n\,Q$, $f_1=f\WTind_{Q^*}$ and $f_2=f-f_1$.
+We choose a comparison constant by evaluating the ordinary integral
+\[
+ d_Q=\int_{(Q^*)^c}K(c,z)f(z)\,dz .
+\]
+It is absolutely convergent since $f$ has compact support and the
+region stays away from $c$. We do not need a prescribed value of the
+$L^2$ class $Tf_2$ at $c$. The triangle inequality gives
+$\WTavg{|Tf-(Tf)_Q|}{Q}\le2\WTavg{|Tf-d_Q|}{Q}$.
+
+By Theorem~\ref{th:c5-general} and H\"older,
+\[
+ \WTavg{|Tf_1|}{Q}\le |Q|^{-1/s}\|Tf_1\|_s
+ \le C_s |Q|^{-1/s}\|f_1\|_s
+ \le C_{n,s}\big(M(|f|^s)(x)\big)^{1/s}.
+\]
+For $y\in Q$, $z\notin Q^*$ we have $2|y-c|\le |z-c|$.
+The off-support formula \eqref{eq:c5-off} and smoothness in the
+first variable give, for almost every $y\in Q$,
+\begin{align}
+ |Tf_2(y)-d_Q|
+ &\le C\int_{(Q^*)^c}\frac{\ell^\eta |f(z)|}{|z-c|^{n+\eta}}\,dz
+ \notag\\
+ &\le C\sum_{k\ge0}2^{-k\eta}\WTavg{|f|}{2^{k+1}Q^*}
+ \le C Mf(x).\label{eq:c7-far}
+\end{align}
+Indeed, writing $A_k=2^{k+1}Q^*\setminus2^kQ^*$ and
+$L=4\sqrt n\,\ell$, we have $|z-c|\ge2^{k-1}L$ on $A_k$ and
+\[
+ \begin{aligned}
+ \int_{A_k}\frac{\ell^\eta|f(z)|}{|z-c|^{n+\eta}}\,dz
+ &\le \frac{\ell^\eta(2^{k+1}L)^n}{(2^{k-1}L)^{n+\eta}}
+             \WTavg{|f|}{2^{k+1}Q^*}\\
+ &\le C_{n,\eta}2^{-k\eta}\WTu f(x).
+ \end{aligned}
+\]
+These bounds sum because $\sum_{k\ge0}2^{-k\eta}=(1-2^{-\eta})^{-1}$.
+The size bound alone would have left a constant on each shell.
+Finally $Mf(x)\le M(|f|^s)(x)^{1/s}$ by H\"older on each ball.
+Average over $y$ and take the supremum over $Q$.
+\end{proof}
+
+The oscillation estimate extends to all $f\in L^s(dx)$,
+$1<s<\infty$. In fact $f_j=f\WTind_{\{|f|\le j,\ |x|\le j\}}$
+converges to $f$ in $L^s$, hence $Tf_j\to Tf$ in $L^s$ by the
+unweighted theorem. For a fixed cube,
+\[
+ |\omega_Q(Tf_j)-\omega_Q(Tf)|
+ \le 2\WTavg{|Tf_j-Tf|}{Q}
+ \le 2|Q|^{-1/s}\|Tf_j-Tf\|_s\longrightarrow0 .
+\]
+Each $\omega_Q(Tf_j)$ is bounded by $C_s M(|f|^s)(x)^{1/s}$ on
+$Q$. Pass to the limit for each cube, then take the supremum.
+Passing a limit through the supremum as an equality would require
+an additional argument.
+
+\begin{lemma}[Weighted sharp maximal estimate]\label{lem:c7-sharp}
+Suppose $w\in A_p$, $1\le p_0\le p<\infty$, $h\in L^1_{\rm loc}$
+and $M_d h\in L^{p_0}(w)$. Then
+\begin{equation}\label{eq:c7-sharp}
+ \int (M_d h)^p w\le C\int (M^\#h)^p w .
+\end{equation}
+More generally \eqref{eq:c7-ainfty} suffices as the condition on $w$.
+\end{lemma}
+\begin{proof}
+Set $U=M_d h$, $V=M^\# h$. For $t>0$ the set $\{U>t\}$ has
+finite $w$-measure by the $p_0$ hypothesis. It is a union of disjoint
+maximal dyadic cubes $Q$ with $\WTavg{|h|}{Q}>t$. Indeed an increasing
+chain of ancestors containing a fixed cube $P$ has $w$-masses tending
+to infinity by applying \eqref{eq:c7-ainfty} to $P$ inside each
+ancestor. Such a chain cannot lie in this level set.
+
+Fix $0<\gamma<1$. If there is a point of $Q$ where $V\le\gamma t$,
+the local estimate \eqref{eq:c6-local-good} gives
+\[
+ |\{x\in Q:U(x)>2t\}|\le 2^n\gamma |Q| .
+\]
+\WTlead{Locate the large oscillation.}
+Let $P$ denote the dyadic parent of $Q$. By maximality
+$|h_P|\le\WTavg{|h|}{P}\le t$. If $x\in Q$ and $U(x)>2t$, a
+witnessing dyadic cube $R\ni x$ cannot strictly contain $Q$,
+since all such ancestors have average at most $t$. Thus $R\subset Q$,
+allowing equality. Consequently
+\[
+ \WTavg{|h-h_P|}{R}
+   \ge\WTavg{|h|}{R}-|h_P|>2t-t=t.
+\]
+At a point $x_0\in Q$ where $V(x_0)\le\gamma t$, the parent itself
+occurs among the cubes defining the sharp maximal function. Applying
+the dyadic weak estimate to the localized difference gives
+\[
+ \begin{aligned}
+ |\{x\in Q:U(x)>2t\}|
+   &\le |\{M_d((h-h_P)\WTind_P)>t\}|\\
+   &\le t^{-1}|P|\,\omega_P(h)\\
+   &\le t^{-1}2^n|Q|\,V(x_0)
+    \le 2^n\gamma |Q|.
+ \end{aligned}
+\]
+If there is no such $x_0$, the joint exceptional set
+$D_Q=Q\cap\{U>2t,\ V\le\gamma t\}$ is empty.
+In either case \eqref{eq:c7-ainfty} gives
+\[
+ w(D_Q)\le C(2^n\gamma)^\delta w(Q).
+\]
+Now $\{U>2t\}$ lies in the union of $\{V>\gamma t\}$ and the
+sets $D_Q$. Sum over the disjoint $Q$ and absorb $2^{n\delta}$
+into the constant to obtain
+\begin{equation}\label{eq:c7-good}
+ w\{U>2t\}\le w\{V>\gamma t\}+C\gamma^\delta w\{U>t\}.
+\end{equation}
+
+Let $J(R)=\int\min(U,R)^p w$. This is finite since it is at most
+$R^{p-p_0}\int U^{p_0}w$. Multiply \eqref{eq:c7-good} by
+$p2^p t^{p-1}$ and integrate over $0<t<R/2$. By
+Proposition~\ref{prop:c2-layer}, the three integrals are evaluated
+by the substitutions $v=2t$, $v=\gamma t$ and $v=t$, respectively.
+More explicitly,
+\[
+ \begin{aligned}
+ p2^p\int_0^{R/2}t^{p-1}w\{U>2t\}\,dt
+     &=p\int_0^R v^{p-1}w\{U>v\}\,dv=J(R),\\
+ p2^p\int_0^{R/2}t^{p-1}w\{V>\gamma t\}\,dt
+     &=(2/\gamma)^p\int\min(V,\gamma R/2)^p w .
+ \end{aligned}
+\]
+In particular we may keep the cap in the first term even if we
+discard it in the second. We get
+\[
+ J(R)\le (2/\gamma)^p\int V^p w
+                +C2^p\gamma^\delta J(R/2).
+\]
+Choose $\gamma$ so small that $C2^p\gamma^\delta\le1/2$.
+Since $J(R/2)\le J(R)<\infty$, subtract the last term and then let
+$R\uparrow\infty$. This proves \eqref{eq:c7-sharp}. As in
+Exercise~\ref{fa:ex:6.12}, one only needs finiteness of $J(R)$
+for all finite $R$. Dropping every initial size condition would allow
+a nonzero constant $h$ whose sharp function vanishes.
+\end{proof}
+
+\begin{theorem}[Weighted Calder\'on--Zygmund bound]\label{th:c7-cz}
+For $1<p<\infty$ and $w\in A_p$, a Calder\'on--Zygmund operator $T$
+extends boundedly to $L^p(w)$. The bound is uniform for bounded
+$[w]_{A_p}$ and fixed bounds on the operator data above.
+\end{theorem}
+\begin{proof}
+Start with bounded $f$ supported in $B(0,R)$. Before applying
+Lemma~\ref{lem:c7-sharp} we show that $Tf\in L^p(w)$, allowing a
+bound here that depends on $f$ and $R$. On $B=B(0,2R)$ choose
+$\varepsilon>0$ from \eqref{eq:c7-rh}. Then
+\[
+ \int_B |Tf|^p w
+  \le\left(\int_B w^{1+\varepsilon}\right)^{1/(1+\varepsilon)}
+      \left(\int_B|Tf|^{p(1+\varepsilon)/\varepsilon}
+          \right)^{\varepsilon/(1+\varepsilon)}<\infty .
+\]
+The first integral is finite by enclosing $B$ in a cube. The second
+is finite by unweighted boundedness at that finite exponent.
+For $|x|>2R$ the size estimate gives
+$|Tf(x)|\le C |x|^{-n}\|f\|_1$ almost everywhere. Choose $1<q<p$
+with $w\in A_q$. If $Q_0=[-R,R]^n$, \eqref{eq:c7-doubling} gives
+\[
+ \begin{aligned}
+ \int_{|x|>2R}|Tf|^p w
+ &\le C\|f\|_1^p\sum_{k\ge1}(2^kR)^{-np}w(2^{k+1}Q_0)\\
+ &\le C_{w,f,R}\sum_{k\ge1}2^{-kn(p-q)}<\infty .
+ \end{aligned}
+\]
+Using the growth exponent $p$ here would give no summable decay.
+
+By Theorem~\ref{th:c7-maximal}, $M_d(Tf)\le C_n M(Tf)$ belongs
+to $L^p(w)$. We can now take $p_0=p$ in the preceding lemma.
+Put $s=p/q>1$ so that $w\in A_{p/s}$. Dyadic differentiation,
+Lemmas~\ref{lem:c7-sharp} and~\ref{lem:c7-local}, and the maximal
+theorem at $p/s$ give the uniform estimate
+\[
+ \begin{aligned}
+ \int |Tf|^p w
+ &\le\int M_d(Tf)^p w\le C\int M^\#(Tf)^p w\\
+ &\le C_s\int M(|f|^s)^{p/s}w\le C\int |f|^p w .
+ \end{aligned}
+\]
+This bound no longer depends on the support or size of $f$. Extend
+by density as after Theorem~\ref{th:c7-extra}. In particular it agrees
+with the initial $L^2$ operator on $L^p(w)\cap L^2$.
+\end{proof}
+
+\HARemark{Check the exponent of the inner maximal function}
+For $w(x)=|x|^{1/2}$ and $p=2$ we need $w\in A_{2/s}$, hence
+$2/s>3/2$. The possible range is $1<s<4/3$.
+Taking $s=6/5$ makes the last step of the proof
+\[
+ \begin{aligned}
+ \int \big(M(|f|^{6/5})^{5/6}\big)^2 w
+ &=\int M(|f|^{6/5})^{5/3}w\\
+ &\le C\int (|f|^{6/5})^{5/3} w=C\int |f|^2w.
+ \end{aligned}
+\]
+At $s=4/3$ the dual weight in this maximal estimate becomes
+$|x|^{-1}$. The obstruction occurs in the passage from the sharp
+bound to the norm bound. The local oscillation lemma itself is
+valid at $s=4/3$.
+
+\subsection{The lower endpoint and truncations}
+
+\begin{theorem}[Weak type for $A_1$]\label{th:c7-endpoint}
+If $w\in A_1$ and $T$ is a Calder\'on--Zygmund operator, then for
+$f\in L^1(w)$,
+\[
+ w\{x:|Tf(x)|>\lambda\}\le C\lambda^{-1}\int |f|w
+                                    \qquad(\lambda>0).
+\]
+\end{theorem}
+\begin{proof}
+First let $f$ be bounded with compact support. Form the decomposition
+\eqref{eq:c2-split} at height $\lambda$ using \emph{Lebesgue}
+averages. Then $f=g+\sum_Q b_Q$, with disjoint cubes $Q$,
+$b_Q=(f-f_Q)\WTind_Q$, $\int b_Q=0$, $g=f_Q$ on $Q$ and
+$\|g\|_\infty\le2^n\lambda$.
+
+\WTlead{The good part.}
+Since $w\in A_1$, for every selected $Q$,
+\begin{equation}\label{eq:c7-weighted-cubes}
+ \int_Q |g|w\le w(Q)\WTavg{|f|}{Q}
+       =\int_Q|f|\,\WTavg{w}{Q}
+       \le [w]_{A_1}\int_Q |f|w .
+\end{equation}
+Outside the cubes $g=f$, so $\int |g|w\le C\int |f|w$. Now
+$w\in A_2$ by nesting. Theorem~\ref{th:c7-cz} at exponent two gives
+\[
+ w\{|Tg|>\lambda/2\}\le C\lambda^{-2}\int |g|^2 w
+                \le C\lambda^{-1}\int |f|w .
+\]
+
+\WTlead{The enlarged cubes.}
+Set $Q^*=4\sqrt n\,Q$ and $E=\bigcup_Q Q^*$. By doubling and
+$\lambda<\WTavg{|f|}{Q}$,
+\[
+ w(E)\le C\sum_Q w(Q)
+       \le C\lambda^{-1}\sum_Q w(Q)\WTavg{|f|}{Q}
+       \le C\lambda^{-1}\int |f|w ,
+\]
+where the last step is the second half of
+\eqref{eq:c7-weighted-cubes}.
+
+\WTlead{Off the cubes.}
+For $x\notin Q^*$ subtract $K(x,c_Q)$ in the integral for $Tb_Q$.
+Since $2|y-c_Q|\le |x-c_Q|$ for $y\in Q$, the second-variable
+difference bound gives
+\[
+ \int_{(Q^*)^c}|Tb_Q(x)|w(x)\,dx
+ \le C\int_Q|b_Q(y)|
+      \int_{(Q^*)^c}\frac{\ell(Q)^\eta w(x)}
+                       {|x-c_Q|^{n+\eta}}\,dx\,dy .
+\]
+For each $y\in Q$ the shells of \eqref{eq:c7-far} give
+\[
+ \int_{(Q^*)^c}\frac{\ell(Q)^\eta w(x)}{|x-c_Q|^{n+\eta}}\,dx
+ \le C\sum_{k\ge0}2^{-k\eta}\WTavg{w}{2^{k+1}Q^*}
+ \le C'\WTu w(y).
+\]
+Thus the sum over $Q$
+is bounded by $C\sum_Q\int_Q|b_Q|w\le C\int (|f|+|g|)w$.
+
+Here $w$ is inside the inner integral. To see why the estimate can
+finish at $w(y)$, put $P_k=2^{k+1}Q^*$ and keep $y\in Q$ fixed.
+The bound $\WTavg{w}{P_k}\le [w]_{A_1}w(y)$ holds outside a null
+set of $y$ for each $P_k$, hence simultaneously for all these $k$.
+The sum costs only $\sum_k 2^{-k\eta}$.
+
+Had we estimated the
+average by doubling from $Q$ at exponent $p>1$, we would have
+acquired the factor $2^{kn(p-1)}$ before summation and still
+would not have a pointwise lower bound for $w(y)$.
+
+To justify the limiting step, Jensen on each $Q$ gives
+$|f_Q|^2|Q|\le\int_Q|f|^2$. Thus $g\in L^2(dx)$ and, even for
+complex data,
+\[
+ \sum_Q\|b_Q\|_2^2
+ =\sum_Q\left(\int_Q|f|^2-|Q||f_Q|^2\right)
+ \le\|f\|_2^2 .
+\]
+The bad parts are orthogonal by disjointness, so the series
+converges to $f-g$ in $L^2(dx)$. Its transformed partial sums converge in $L^2$ to
+$T(f-g)$, hence along a subsequence almost everywhere for both
+measures. Fatou gives $\int_{E^c}|T(f-g)|w\le C\int |f|w$.
+Chebyshev at height $\lambda/2$ finishes the estimate.
+
+\WTlead{The extension.}
+For approximants $f_j\to f$ in $L^1(w)$ the estimate on differences
+makes $Tf_j$ Cauchy in $w$-measure. Select a subsequence whose
+successive differences exceed $2^{-k}$ on sets of measure at most
+$2^{-k}$. Their exceptional sets have summable measures, so the
+subsequence converges almost everywhere to a finite limit. Write the limit as $Y$ and the subsequence as $Tf_{j_k}$.
+For $a>0$ the strict inequality $|Tf_j-Y|>a$ implies
+$|Tf_j-Tf_{j_k}|>a$ eventually, outside a null set. Fatou gives
+\[
+ w\{|Tf_j-Y|>a\}
+ \le\liminf_k w\{|Tf_j-Tf_{j_k}|>a\}
+ \le C a^{-1}\|f_j-f\|_{L^1(w)} .
+\]
+This proves convergence in measure even if the total mass is infinite.
+Interlacing two sequences shows independence of the approximation.
+Applying Fatou to $\{|Tf_{j_k}|>\lambda\}$ gives the asserted weak
+bound for $Y$. Simultaneous approximation
+identifies the linear extension with all previous ones on intersections.
+\end{proof}
+
+\begin{corollary}[Weighted maximal truncations]\label{cor:c7-trunc}
+For a Calder\'on--Zygmund operator let $\WTnat$ be as in
+\eqref{eq:c5-truncation}. Then $\WTnat$ is bounded on $L^p(w)$
+when $1<p<\infty$ and $w\in A_p$. It is weak $(1,1)$ for $w\,dx$
+when $w\in A_1$. If $T_\varepsilon g\to Tg$ almost everywhere on
+$C_c^\infty$, the same convergence holds for each $f\in L^p(w)$
+in the respective ranges, including $p=1$.
+\end{corollary}
+
+\begin{proof}
+For smooth compactly supported data, Cotlar's inequality
+\eqref{eq:c5-cotlar} bounds $\WTnat f$ by a constant times
+$M(|Tf|^\nu)^{1/\nu}+Mf$, $0<\nu<1$.
+For $p>1$, $w\in A_p\subset A_{p/\nu}$. Apply
+Theorem~\ref{th:c7-maximal} at $p/\nu$ to $|Tf|^\nu$ and at $p$
+to $f$, and then use Theorem~\ref{th:c7-cz}.
+
+At $p=1$ write $h=|Tf|$, $D=\sup_{t>0}t\,w\{h>t\}$.
+Theorem~\ref{th:c7-endpoint} gives $D\le C\int |f|w$. Split
+$h^\nu$ at $h=t$. The low part has maximal average at most $t^\nu$.
+Integration in layers for $w\,dx$ gives
+\[
+ \int_{\{h>t\}} h^\nu w
+ =t^\nu w\{h>t\}+\nu\int_t^\infty s^{\nu-1}w\{h>s\}\,ds
+ \le \frac{D}{1-\nu}\,t^{\nu-1}.
+\]
+By Theorem~\ref{th:c7-weak} applied to the high part,
+$w\{M(h^\nu)>2t^\nu\}\le C_\nu D/t$.
+Together with the weak estimate for $Mf$ this proves the endpoint.
+
+\WTlead{Identifying the integrals for weighted inputs.}
+At any fixed $x$ and $\varepsilon>0$ the size bound gives the
+majorant $C|x-y|^{-n}\WTind_{\{|x-y|>\varepsilon\}}$.
+For $p>1$ its $p'$th power is integrable against
+$\sigma=w^{1-p'}$. Indeed choose $1<q<p'$ with $\sigma\in A_q$.
+The integral is at most
+\[
+ C\sum_{k\ge0}(2^k\varepsilon)^{-np'}
+      \sigma(B(x,2^{k+1}\varepsilon))<\infty
+\]
+by \eqref{eq:c7-doubling} for $\sigma$ and geometric summation
+with exponent $n(p'-q)$. Use weighted H\"older. For $p=1$,
+on the same annuli the $A_1$ condition on balls gives
+\[
+ w(y)\ge c\,\frac{w(B(x,\varepsilon))}
+                        {(2^{k+1}\varepsilon)^n}
+       \quad\text{for a.e. }y\in B(x,2^{k+1}\varepsilon).
+\]
+Since the numerator is positive, the majorant is bounded by
+$C_{x,\varepsilon}w(y)$ almost everywhere.
+Thus every fixed truncation is given by an absolutely convergent
+integral continuous in the input norm. The same majorant with cutoff
+$\varepsilon/2$ proves continuity in the positive radius by dominated
+convergence. It suffices to take a rational supremum.
+
+Smooth approximation gives pointwise convergence at fixed truncations.
+Consequently $\WTnat f\le\liminf_j\WTnat f_j$ for approximants
+$f_j\to f$. Fatou, applied also to strict level sets at the endpoint,
+extends both bounds. Under the additional convergence hypothesis,
+for every smooth compactly supported $g$ we have almost everywhere
+\[
+ \limsup_{\varepsilon\downarrow0}|T_\varepsilon f-Tf|
+             \le \WTnat(f-g)+|T(f-g)|.
+\]
+At each positive threshold the weighted measure of the exceptional
+set tends to zero as $g\to f$ in $L^p(w)$ by the bounds just proved.
+Use the countable thresholds $1/k$. For $p>1$ the error is dominated
+by $\WTnat f+|Tf|\in L^p(w)$, giving norm convergence as well.
+\end{proof}
+
+\WTlead{What can happen at the endpoint?}
+At $p=1$ one should not expect convergence in $L^1(w)$ even if
+a principal value exists. For $w=1$, $f=\WTind_{(0,1)}$ and
+$x>1+\varepsilon$,
+\[
+ H_\varepsilon f(x)=\frac1\pi\int_0^1\frac{dy}{x-y}
+  =\frac1\pi\log\frac{x}{x-1}\ge\frac1{\pi x}.
+\]
+Thus even an individual fixed truncation may fail to be in $L^1$.
+This failure is compatible with weak type, since the measure of
+$\{x>1:1/x>t\}$ is at most $1/t$.
+
+The extra hypothesis in the last part matters. For example, the
+identity operator has zero off-diagonal kernel, and every truncation
+of that kernel is zero. No weighted bound on the truncations alone
+can recover the diagonal term of Proposition~\ref{prop:c5-diagonal}.
+
+% Textbook, p. 147
+\section{Notes and further results}\label{sec:weighted-inequalities-notes}
+
+\subsection{References and the Helson--Szeg\H o condition}
+
+Rosenblum's work on summability of Fourier series (1962) contained
+an early form of the weight condition. Muckenhoupt proved the
+one-dimensional maximal theorem in 1972. Hunt, Muckenhoupt and
+Wheeden obtained the characterization for the Hilbert transform in
+1973. Coifman and Fefferman (1974) developed the higher-dimensional
+theory, including the reverse H\"older property. A related improvement
+of integrability occurs in Gehring's work on quasiconformal mappings.
+
+The route through the sharp maximal function in
+\S\ref{sec:weighted-singular-integrals} follows Journ\'e. Christ and
+Fefferman gave a proof of the maximal theorem avoiding reverse
+H\"older. We shall see a further approach through testing.
+
+Coifman and Rochberg's description of $A_1$ arose from their study
+of BMO. Rubio de Francia's extrapolation principle connects scalar
+estimates to entire families of operators, as in
+\S\ref{sec:vector-valued-inequalities}. Garc\'ia-Cuerva gave a direct
+argument. For more background the textbook points to the monograph
+of Garc\'ia-Cuerva and Rubio de Francia and the surveys of
+Muckenhoupt and of Dynkin and Osilenker.
+
+\WTlead{Prediction theory.}
+An earlier characterization for $p=2$ uses the special structure
+of the Hilbert transform $H$ on the line. With the normalization
+of \eqref{eq:c3-symbol}, the Helson--Szeg\H o theorem (1960),
+quoted here, gives the equivalence
+\[
+ H\colon L^2(w)\longrightarrow L^2(w)\ \text{bounded}
+ \ \Longleftrightarrow\
+ \log w=u+Hv,\quad u,v\in L^\infty(\WTr;\WTr),
+ \quad\|v\|_\infty<\pi/2 .
+\]
+Here $Hv$ is understood in BMO modulo constants. A change of the
+representative can be absorbed into $u$. We shall see directly that
+the condition on the left is equivalent to $w\in A_2$. The precise
+bound on $v$ matters. The constructive argument of Coifman, Jones
+and Rubio de Francia gives a decomposition starting from $A_2$
+with the weaker bound $\|v\|_\infty<\pi$. The textbook also points
+to Garnett and Jones for higher-dimensional results and to Cotlar
+and Sadosky for variants at other exponents.
+
+For the power weight $w=|x|^\alpha$ the representation can be
+written out. Example~\ref{ex:c6-sign} gives
+\[
+ H\!\left(\frac{\pi\alpha}{2}\operatorname{sgn}\right)
+       =\alpha\log|x|\quad\text{modulo constants}.
+\]
+The bounded function inside $H$ has norm $\pi|\alpha|/2$, so this
+choice gives precisely the sufficient range $|\alpha|<1$. The
+necessity of this range for the power example comes independently
+from the two-cube test below and \eqref{eq:c7-power}. A particular
+decomposition with a large norm would not by itself exclude a
+different decomposition with a smaller norm.
+
+\HAIdea{Separate the two sides of a weight test}
+A large positive power can fail the test near points where $w$ is
+small. A large negative power can fail where $w$ is big. These
+two mechanisms can coexist on one interval. For example, on the
+line take
+\[
+  w(x)=|x|^{-1/2}|x-1|^{1/2}.
+\]
+For $p>1$ we can decide membership without estimating the two
+averages over intervals containing both singularities. Seek a
+factorization $w=u v^{1-p}$. Matching the powers gives
+\[
+ u=|x|^{-1/2},\qquad v=|x-1|^{-1/[2(p-1)]}.
+\]
+Both factors are in $A_1$ for $p>3/2$ by \eqref{eq:c7-power} and
+translation invariance. Proposition~\ref{prop:c7-ap} proves sufficiency.
+For $1<p\le3/2$ use $|x|\ge1/2$ on $(1/2,3/2)$ to get
+\[
+ \int_{1/2}^{3/2} w^{-1/(p-1)}\,dx
+ \ge 2^{-1/[2(p-1)]}
+       \int_{-1/2}^{1/2}|t|^{-1/[2(p-1)]}\,dt=\infty.
+\]
+The weight is therefore in $A_p$ exactly for $p>3/2$ by nesting.
+We will see below why such a factorization exists for every
+$A_p$ weight, even when the two factors are hard to guess.
+
+\subsection{Three ways to recognize \texorpdfstring{$A_\infty$}{A∞}}
+
+Suppose $0<w<\infty$ almost everywhere. For a locally integrable $w$
+the following three conditions are equivalent.
+\begin{enumerate}
+ \item The upper power bound \eqref{eq:c7-ainfty} holds with some
+       $C,\delta>0$.
+ \item $w\in A_p$ for some $1<p<\infty$.
+ \item $\log w$ is locally integrable and $w$ satisfies reverse Jensen,
+ \begin{equation}\label{eq:c7-jensen}
+   \WTavg{w}{Q}\le C\exp\big(\WTavg{\log w}{Q}\big)
+           \qquad\text{on every cube }Q .
+ \end{equation}
+\end{enumerate}
+The first equivalence is due to Muckenhoupt and independently to
+Coifman and Fefferman. The last test is due independently to
+Garc\'ia-Cuerva and Rubio de Francia and to Hru\v s\v cev.
+
+\WTlead{From the upper bound to a finite exponent.}
+Let $d\mu=w\,dx$. Before exchanging the roles of the two measures,
+we need to compare a cube with its parent. Choose $\rho>1$ so close
+to one that $C(1-\rho^{-n})^\delta\le1/2$. Apply
+\eqref{eq:c7-ainfty} to $\rho Q\setminus Q$ in $\rho Q$.
+Then $\mu(\rho Q)\le2\mu(Q)$. Iteration gives
+$\mu(3Q)\le D_0\mu(Q)$, which bounds the mass of any dyadic parent
+by $D_0$ times that of its child. Moreover, if $\mu(E)\le\mu(Q)/2$,
+the complement satisfies
+\[
+ \frac12\le\frac{\mu(Q\setminus E)}{\mu(Q)}
+       \le C\left(1-\frac{|E|}{|Q|}\right)^\delta .
+\]
+Thus $|E|\le b|Q|$ with $b=1-(2C)^{-1/\delta}<1$.
+This is exactly the small-set estimate we need with the measures
+interchanged.
+
+Set $v=w^{-1}$ so that $v\,d\mu=dx$. Repeat the selection inside $Q$
+in Theorem~\ref{th:c7-reverse} for the averages of $v$ with respect
+to $\mu$. The thresholds are
+$\lambda_k=(2D_0)^k |Q|/\mu(Q)$. The ratio $|P|/\mu(P)$ tends to
+$v(x)$ on shrinking dyadic cubes at Lebesgue points of $w$ where
+$0<w(x)<\infty$. Each selected cube $P$ has $\mu$-average of $v$
+at most $D_0\lambda_k$ by the parent bound. If $E_{k+1}$ is the
+next union then
+\[
+ \mu(P\cap E_{k+1})\le\lambda_{k+1}^{-1}\int_P v\,d\mu
+       \le\mu(P)/2 .
+\]
+Consequently $|E_k|\le b^k|Q|$. Summing $v^\varepsilon$ against
+$v\,d\mu$ on the successive layers gives for
+$(2D_0)^\varepsilon b<1$
+\[
+ \frac1{\mu(Q)}\int_Q v^{1+\varepsilon}\,d\mu
+     \le C\left(\frac{|Q|}{\mu(Q)}\right)^{1+\varepsilon},
+ \qquad
+ \WTavg{w^{-\varepsilon}}{Q}
+     \le C\WTavg{w}{Q}^{-\varepsilon}.
+\]
+For the conversion, note that the integral in the first expression
+is $\int_Q w^{-\varepsilon}\,dx$. Multiplying the estimate by
+$\mu(Q)/|Q|$ gives the second. Raise this second estimate to
+$1/\varepsilon$ and multiply by $\mu(Q)/|Q|$ to get
+\[
+ \WTavg{w}{Q} \,\WTavg{w^{-1/(p-1)}}{Q}^{p-1}\le C^{1/\varepsilon},
+       \qquad p=1+1/\varepsilon .
+\]
+Together with
+Corollary~\ref{cor:c7-open} this proves
+$A_\infty=\bigcup_{1<p<\infty}A_p$.
+
+\WTlead{Geometric and arithmetic means.}
+For $w\in A_p$ the logarithm is locally integrable. Indeed
+the inequalities $\log t\le t$ for $t\ge1$ and
+$-\log w=(p-1)\log\sigma$ give
+\[
+ (\log w)^+\le w,\qquad
+ (\log w)^-\le(p-1)\sigma .
+\]
+By Jensen,
+\[
+ \exp\big(-\WTavg{\log w}{Q}\big)
+  =\left(\exp\WTavg{\log\sigma}{Q}\right)^{p-1}
+  \le\WTavg{\sigma}{Q}^{p-1}.
+\]
+Multiplying by $\WTavg{w}{Q}$ and using \eqref{eq:c7-ap} gives
+\eqref{eq:c7-jensen}.
+
+Conversely assume \eqref{eq:c7-jensen} and put
+$t=|E|/|Q|$, $m=w(E)/w(Q)$, $0<t\le1/2$.
+Normalize the weight by setting $g=w/\WTavg{w}{Q}$.
+Its average on $Q$ is one. Its two conditional averages are
+\[
+ \frac1{|E|}\int_E g=\frac{w(E)}{w(Q)}\frac{|Q|}{|E|}=\frac mt,
+ \qquad \frac1{|Q\setminus E|}\int_{Q\setminus E}g=\frac{1-m}{1-t}.
+\]
+Split the mean of $\log g$ into these two regions, then apply
+concavity on each region. Condition \eqref{eq:c7-jensen} gives
+the lower bound in
+\[
+ \begin{aligned}
+ -\log C
+ &\le\WTavg{\log g}{Q}\\
+ &=t\WTavg{\log g}{E}+(1-t)\WTavg{\log g}{Q\setminus E}\\
+ &\le t\log(m/t)+(1-t)\log((1-m)/(1-t)).
+ \end{aligned}
+\]
+After exponentiation, handle the denominators by applying the weighted
+arithmetic-geometric mean inequality to their reciprocals. We get
+\[
+  t^{-t}(1-t)^{-(1-t)}
+   \le t\frac1t+(1-t)\frac1{1-t}=2.
+\]
+In the numerator, $m^t\le1$ and $1-t\ge1/2$, so
+\[
+ C^{-1}\le \frac{m^t(1-m)^{1-t}}{t^t(1-t)^{1-t}}
+   \le 2(1-m)^{1/2}.
+\]
+Dividing by two and squaring gives $m\le1-1/(4C^2)$ when
+$t\le1/2$, including $t=0$ by absolute continuity. The proof of
+Theorem~\ref{th:c7-reverse} used only this one small-set implication
+with $a=1/2$. It gives reverse H\"older, and the final H\"older
+estimate in Corollary~\ref{cor:c7-open} gives \eqref{eq:c7-ainfty}.
+
+\subsection{Testing a Riesz transform}
+
+An arbitrary Calder\'on--Zygmund operator may vanish, so its boundedness
+alone need not restrict the weight. The kernel in \eqref{eq:c4-riesz}
+has a useful lower bound in a whole cone. In fact, weak type $(p,p)$
+for even one $R_j$ with respect to $w$ implies $w\in A_p$ for
+$1\le p<\infty$. Here is the two-cube argument underlying the
+one-dimensional necessity proof of Hunt, Muckenhoupt and Wheeden.
+
+Given $Q$ of side $\ell$, take $Q'=Q+3\ell e_j$.
+For $y\in Q$ and $x\in Q'$ we have $x_j-y_j\ge2\ell$ and
+$|x-y|\le\sqrt{n+15}\,\ell$. Figure~\ref{fig:c7-separated}
+shows why the kernel retains one sign uniformly on this product.
+
+\input{figures/ch07-separated}
+
+For bounded $f\ge0$ the ordinary integral now gives
+\[
+ R_j(f\WTind_Q)(x)\ge
+        \frac{2c_n}{(n+15)^{(n+1)/2}}\WTavg{f}{Q},
+      \qquad x\in Q'.
+\]
+When the average is positive, test the weak inequality at half
+this lower bound. We get
+$w(Q')\WTavg{f}{Q}^p\le C\int_Q f^p w$,
+valid also for zero average. Reversing $Q,Q'$ changes only the
+sign of the kernel. Testing the reversed inequality on $\WTind_{Q'}$
+gives $w(Q)\le Cw(Q')$. This proves \eqref{eq:c7-test}, from which
+the truncated tests of \S\ref{sec:ap-condition} give $A_p$.
+Theorems~\ref{th:c7-cz} and \ref{th:c7-endpoint} supply sufficiency.
+In particular the result applies to $H$ when $n=1$.
+
+\subsection{Factorization and logarithms}
+
+\WTlead{Jones's theorem.}
+For $1<p<\infty$,
+\begin{equation}\label{eq:c7-factor}
+ w\in A_p\quad\Longleftrightarrow\quad
+       w=u v^{1-p}\quad\text{with }u,v\in A_1 .
+\end{equation}
+The reverse implication is Proposition~\ref{prop:c7-ap}.
+The forward implication, conjectured by Muckenhoupt and proved by
+Jones, can be seen by constructing the two majorants together. The
+iteration below also explains its extension to rectangles.
+The general theory of factorization was developed by Rubio de
+Francia. For refinements keeping track of reverse H\"older exponents,
+see Cruz-Uribe and Neugebauer (1995).
+
+Write $B=\WTu$. Theorem~\ref{th:c7-maximal} bounds $B$ both on
+$L^p(w)$ and on $L^{p'}(\sigma)$, $\sigma=w^{1-p'}$.
+If $v>0$ is to be the second factor then $u=w v^{p-1}$.
+For nonnegative $g\in L^p(w)$ set
+\[
+ Sg=Bg+\left(w^{-1}B(wg^{p-1})\right)^{1/(p-1)} .
+\]
+This is increasing in $g$, and $\|Sg\|_{L^p(w)}\le C\|g\|_{L^p(w)}$.
+Indeed the second term has $p$th power integral against $w$ equal to
+\[
+ \int B(wg^{p-1})^{p'}\sigma
+ \le C'\int (wg^{p-1})^{p'}\sigma
+ = C'\int g^p w .
+\]
+Both inputs of $B$ are locally integrable by the embeddings in the
+proof of Theorem~\ref{th:c7-weak}.
+
+Why this particular nonlinear operator? The two desired inequalities,
+with constants allowed to differ, are
+\[
+ Bv\le C_1 v,\qquad B(wv^{p-1})\le C_2 wv^{p-1}.
+\]
+Divide the second by $w$ and take the $(p-1)$st root. It now has
+the same right-hand function $v$ as the first. Since both left sides
+are nonnegative, a single bound for their sum is enough. This also
+explains the input $wg^{p-1}$ and the conjugate exponent
+$p'=p/(p-1)$ in the norm estimate above.
+
+Take any $h>0$ almost everywhere in $L^p(w)$, for example
+$h=e^{-|x|}w^{-1/p}$, and start with $v_0=h$. Inductively put
+$v_{k+1}=h+(2C)^{-1}Sv_k$. We have $v_1\ge v_0$ because $S$
+is positive, and $v_{k+1}\ge v_k$ follows from $v_k\ge v_{k-1}$
+by monotonicity. The norm recursion is
+\[
+ \|v_{k+1}\|_{L^p(w)}
+ \le \|h\|_{L^p(w)}+\tfrac12\|v_k\|_{L^p(w)}
+ \le \sum_{j=0}^{k+1}2^{-j}\|h\|_{L^p(w)} .
+\]
+By monotone convergence, $v=\lim_k v_k$ satisfies
+$\int v^p w\le 2^p\int h^p w<\infty$, so $0<h\le v<\infty$ almost
+everywhere. For each cube the average of $v$ is the supremum over
+$k$ of the averages of $v_k$. Interchanging the two suprema shows
+$Bv_k\uparrow Bv$. Apply the same argument to $wv_k^{p-1}$. We get
+$Sv=2C(v-h)\le2Cv$. Therefore
+\[
+ Bv\le2Cv,\qquad Bu\le(2C)^{p-1}u,\qquad u=w v^{p-1}.
+\]
+These are the two $A_1$ conditions. Only monotonicity, continuity
+from below and the norm bound were needed for $S$.
+
+\WTlead{Connection with BMO.}
+For each fixed $1<p<\infty$ we have, for real functions modulo constants,
+\[
+ \mathrm{BMO}=\{\lambda\log w:\lambda\in\WTr,\ w\in A_p\}.
+\]
+First, for $w=e^f\in A_2$, the two factors in
+\[
+ \WTavg{e^{f-f_Q}}{Q}\WTavg{e^{f_Q-f}}{Q}\le [w]_{A_2}
+\]
+are both at least one by Jensen. The average of $e^{|f-f_Q|}$
+is at most their sum, hence at most $2[w]_{A_2}$.
+In particular $\WTavg{|f-f_Q|}{Q}\le2[w]_{A_2}$.
+\HARemark{Reducing a logarithm to the quadratic case}
+For $w\in A_p$ with $p\le2$, nesting gives $w\in A_2$ directly.
+For $p>2$, put $\rho=1/(p-1)\in(0,1)$ and keep the negative
+power unchanged. Jensen gives
+\[
+ \begin{aligned}
+ \WTavg{w^\rho}{Q}\WTavg{w^{-\rho}}{Q}
+ &\le \WTavg{w}{Q}^{\rho}\WTavg{\sigma}{Q}\\
+ &=\left(\WTavg{w}{Q}\WTavg{\sigma}{Q}^{p-1}\right)^\rho
+ \le [w]_{A_p}^\rho .
+ \end{aligned}
+\]
+Thus $w^\rho\in A_2$. Since $\log w=\rho^{-1}\log(w^\rho)$,
+homogeneity of the BMO seminorm proves the same conclusion for $w$.
+
+For the other, let $f$ be real and in BMO. If $\|f\|_*=0$ take a
+constant weight. Otherwise Theorem~\ref{th:c6-jn}, integrated against
+$t e^{t s}\,ds$ on $s>0$, gives
+\[
+ \WTavg{e^{t|f-f_Q|}}{Q}
+ \le 1+Ct\int_0^\infty e^{-(c/\|f\|_*-t)s}\,ds
+ \qquad(0<t<c/\|f\|_*).
+\]
+Fix such a $t$ and take $0<\gamma\le t\min(1,p-1)$.
+In the product for $w=e^{\gamma f}$ the factors involving the
+constant $f_Q$ cancel, and both remaining averages are bounded by
+the preceding estimate. Thus $e^{\gamma f}\in A_p$ and
+$f=\gamma^{-1}\log w$. To see both the cancellation and the need
+for a small exponent explicitly, the product defining $A_p$ becomes
+\[
+ \WTavg{e^{\gamma(f-f_Q)}}{Q}
+ \WTavg{e^{-\gamma(f-f_Q)/(p-1)}}{Q}^{p-1}
+ \le \WTavg{e^{t|f-f_Q|}}{Q}^p .
+\]
+For $f(x)=\log|x|$ in one dimension, the admissible $\gamma$
+are exactly $-1<\gamma<p-1$. The function $f$ belongs to BMO
+regardless of $p$, but $e^f$ is not even in $A_2$.
+
+\subsection{The Coifman--Fefferman comparison}
+
+Take $T$ as in Definition~\ref{def:c5-czo}, $w\in A_\infty$ and
+$0<p<\infty$. For bounded compactly supported $f$ we have
+\begin{equation}\label{eq:c7-cf}
+ \int |Sf|^p w\le C\int (Mf)^p w,\qquad S=T\ \text{or}\ \WTnat .
+\end{equation}
+We allow infinite integrals. For small $p$ even the right side with
+$w=1$ can be infinite for every nonzero $f$ in this class.
+
+In the case of kernels with a gradient bound, the original
+Coifman--Fefferman method compared the level sets of the maximal
+truncation and of $M$. Its good-$\lambda$ estimate has the form
+\[
+ w\{\WTnat f>2t,\ Mf\le\gamma t\}
+       \le C\gamma^\alpha w\{\WTnat f>t\},\qquad \alpha>0 .
+\]
+\WTlead{A direct proof of the level-set comparison.}
+Here are details for the standard kernels used in this chapter.
+Let $f$ be bounded with compact support, $t>0$, and
+$\Omega=\{\WTnat f>t\}$.
+
+Each fixed positive truncation is
+continuous in the observation point. Indeed if $z_i\to z$, then
+for large $i$ its integrand is dominated by
+$C\varepsilon^{-n}|f|$ and converges off the sphere of radius
+$\varepsilon$ about $z$, using kernel regularity. Thus $\Omega$
+is open. It is bounded by the size estimate outside twice a ball
+containing the support of $f$.
+
+Partition $\Omega$ into maximal dyadic cubes $Q$ with
+$\overline{3Q}\subset\Omega$. Every point has such a small cube
+by openness and no point has arbitrarily large ones by boundedness.
+Write $\ell=\ell(Q)$ and $c=c_Q$. The parent fails the inclusion,
+so we may choose $y\notin\Omega$ with
+$|y-c|\le4\sqrt n\,\ell$. Ignore cubes with no $x_0\in Q$
+satisfying $Mf(x_0)\le\gamma t$. On every remaining cube put
+\[
+ L=32\sqrt n\,\ell,\qquad
+ g=f\WTind_{B(c,L)},\qquad b=f-g .
+\]
+We have $\|g\|_1\le |B(x_0,2L)|Mf(x_0)\le C_n|Q|\gamma t$.
+
+For $z\in Q$ compare $T_\varepsilon b(z)$ with
+$T_\rho f(y)$, where $\rho=\max(\varepsilon,2L)$. The latter
+integral misses the entire support of $g$. On the common domain,
+$|v-c|\ge L$, $|v-y|\ge(7/8)|v-c|$ and $|z-y|\le L/4$. Thus
+the first-variable regularity bound gives
+\[
+ |K(z,v)-K(y,v)|
+ \le C\frac{|z-y|^\eta}{|v-y|^{n+\eta}}
+ \le C'\frac{L^\eta}{|v-c|^{n+\eta}}.
+\]
+Its integral against $|f|$ is at most
+$CMf(x_0)$ by the shell calculation in \eqref{eq:c7-far}.
+The two unmatched portions obey the same integral bound for a
+different reason.
+
+\begin{itemize}
+\item If $\varepsilon\le2L$, every unmatched point outside the
+local ball has $L\le|v-c|\le3L$. Both kernel sizes are
+at most $CL^{-n}$, so we can use
+$CL^{-n}\int_{B(x_0,4L)}|f|\le C'Mf(x_0)$.
+
+\item If $\varepsilon>2L$, the two truncation radii agree and
+the distances from $v$ to $z$ and to $y$ differ by at most
+$L/4$. On their unmatched portions both distances are
+between $\varepsilon/2$ and $2\varepsilon$.
+Use $C\varepsilon^{-n}\int_{B(x_0,3\varepsilon)}|f|$.
+\end{itemize}
+
+Since $\WTnat f(y)\le t$, taking the supremum over $\varepsilon$
+gives $\WTnat b(z)\le t+C\gamma t$ on $Q$. Take
+$0<\gamma\le1/(2C)$. The triangle inequality now forces
+$\WTnat g(z)>t/2$ wherever $\WTnat f(z)>2t$ on $Q$. By
+Theorem~\ref{th:c5-maximal},
+\[
+ |Q\cap\{\WTnat f>2t\}|\le C t^{-1}\|g\|_1\le C'\gamma|Q|.
+\]
+Apply \eqref{eq:c7-ainfty} on each retained cube and sum. For
+larger $\gamma$ the left side of the claimed comparison is always
+at most $w(\Omega)$, so enlarging the constant proves it in all
+cases. The factor $2$ at the higher level was possible because we
+kept the coefficient of $\WTnat f(y)$ equal to one.
+
+\WTlead{A second approach that also treats the operator itself.}
+
+Bagby and Kurtz (1986) used decreasing rearrangements relative to
+$w\,dx$ to track constants. The proof below uses instead the local
+power estimate of \'Alvarez and P\'erez (1994) for $T$. We include
+the extra boundary estimate needed to apply it to $\WTnat$.
+
+\WTlead{A power before taking oscillation.}
+Fix $0<\nu<1$. We claim that
+\begin{equation}\label{eq:c7-power-sharp}
+     M^\#(|Sf|^\nu)(x)\le C_\nu Mf(x)^\nu .
+\end{equation}
+Use $Q\ni x$, $Q^*$, $f_1$, $f_2$ from Lemma~\ref{lem:c7-local}.
+By Lemma~\ref{lem:c5-kolmogorov} and the unweighted weak bounds of
+Theorems~\ref{th:c5-general} and~\ref{th:c5-maximal},
+\[
+ \WTavg{|Sf_1|^\nu}{Q}\le C_\nu
+        \left(\frac{\|f_1\|_1}{|Q|}\right)^\nu\le C'_\nu Mf(x)^\nu .
+\]
+For $T$ we have $|Tf_2(y)-d_Q|\le CMf(x)$ almost everywhere on $Q$
+by \eqref{eq:c7-far}. For $\WTnat$ choose
+$d_Q=\sup_{\varepsilon>0}|T_\varepsilon f_2(c)|$ with $c$ the
+center of $Q$. This is finite by absolute integrability away from
+the support. Compare $T_\varepsilon f_2(y)$ and
+$T_\varepsilon f_2(c)$ at the same radius. Where both integrals
+include the point $z$, estimate their difference by the proof of
+\eqref{eq:c7-far}. Where exactly one includes it, we have
+\[
+ \big||z-c|-\varepsilon\big|\le |y-c|\le |z-c|/4.
+\]
+Here $|z-c|$ and $|z-y|$ are comparable to $\varepsilon$, and
+$|x-z|\le C\varepsilon$. The size bound therefore contributes at most
+$C\varepsilon^{-n}\int_{B(x,C\varepsilon)}|f|\le C'Mf(x)$.
+The difference of suprema is bounded by the supremum of differences
+in absolute value. Thus in both cases
+\[
+ \big||Sf(y)|^\nu-|d_Q|^\nu\big|
+   \le \big||Sf(y)|-|d_Q|\big|^\nu
+   \le |Sf_1(y)|^\nu+C_\nu Mf(x)^\nu .
+\]
+Average over $Q$ and pay a factor of two to replace the comparison
+constant by the actual average. This proves \eqref{eq:c7-power-sharp}.
+
+\WTlead{Initial finiteness at the required power.}
+Take $\nu<\min(1,p)$ and apply the proof of Lemma~\ref{lem:c7-sharp}
+to $h=|Sf|^\nu$ at exponent $r=p/\nu>1$. Suppose $f\ne0$ and
+$\int (Mf)^p w<\infty$. Outside twice a ball centered at zero
+containing the support we have $Mf(x)\ge c_n\|f\|_1|x|^{-n}$.
+
+For $|x|$ more than four times the radius, every cube containing
+$x$ with diameter below $|x|/2$ lies where
+$|Sf|\le C\|f\|_1|x|^{-n}$ by the kernel size estimate. On a larger cube $Q$, we have $|Q|\ge c_n|x|^n$.
+Lemma~\ref{lem:c5-kolmogorov} and weak type $(1,1)$ give
+\[
+\WTavg{|Sf|^\nu}{Q}^{1/\nu}
+\le C_\nu |Q|^{-1}\|f\|_1\le C'_\nu |x|^{-n}\|f\|_1 .
+\]
+Thus
+$M_d h(x)\le C_\nu Mf(x)^\nu$ sufficiently far out. On the remaining
+ball $w$ has finite mass, so $\int\min(M_d h,R)^r w<\infty$ for
+every finite $R$. This justifies absorption in the sharp estimate.
+Differentiation and \eqref{eq:c7-power-sharp} give
+\[
+ \int |Sf|^p w\le\int (M_d h)^r w
+       \le C\int (M^\#h)^r w\le C'\int(Mf)^p w .
+\]
+Taking $p>1$ and $w\in A_p$ now recovers the strong bounds for
+$S$ using Theorem~\ref{th:c7-maximal}.
+
+\WTlead{When the comparison at small $p$ gives real information.}
+Consider $f=\WTind_{(0,1)}$ on the line and $w=|x|^{-\beta}$,
+$0<\beta<1$. For $|x|>2$ a centered interval about $x$ reaching
+$(0,1)$ has radius at least $|x|/2$, and the interval of radius
+$2|x|$ contains $(0,1)$. Hence
+\[
+ \frac1{4|x|}\le Mf(x)\le\frac1{|x|}.
+\]
+On $[-2,2]$ we have $Mf\le1$ and $w$ is integrable. The only
+remaining test for finiteness is
+$\int_2^\infty t^{-p-\beta}\,dt$, which converges exactly when
+$p+\beta>1$. Thus for $\beta=1/2$ and $p=3/4$ both sides in
+\eqref{eq:c7-cf} are finite for this input. On the other hand,
+$\int (Mf)^p=\infty$ here without the weight. The proof of the
+comparison never used the triangle inequality in $L^p(w)$ at this
+small $p$. It used the sharp estimate at $p/\nu>1$.
+
+\subsection{Rectangles and other averaging sets}
+
+The strong maximal operator $M_s$ takes uncentered averages over
+all axis-parallel rectangles $R=\prod_{i=1}^n I_i$ of finite positive
+side lengths. The side ratios are unrestricted. Doubling each side about
+$x$ shows that this version lies between the centered operator in
+\S\ref{sec:maximal-function-notes} and $2^n$ times that operator.
+Define
+\[
+ [w]_{A_p^*}=\sup_R\WTavg{w}{R}\WTavg{\sigma}{R}^{p-1}
+       \quad(1<p<\infty),\qquad
+ w\in A_1^*\quad\Longleftrightarrow\quad M_s w\le Cw\ \text{a.e.}
+\]
+Finiteness of the displayed characteristic defines $A_p^*$.
+For instance $w(x)=\prod_i |x_i|^{\alpha_i}$ belongs to $A_p^*$
+precisely when $-1<\alpha_i<p-1$ for each $i$. By Fubini the
+product of averages splits into $n$ independent one-dimensional
+tests, each at least one, and \eqref{eq:c7-power} applies.
+
+\begin{theorem}[Strong maximal function]\label{th:c7-strong}
+For $1<p<\infty$, $M_s$ is bounded on $L^p(w)$ if and only if
+$w\in A_p^*$.
+\end{theorem}
+\begin{proof}
+Necessity follows from the single-set test \eqref{eq:c7-test} and
+the truncated dual-weight argument with rectangles replacing cubes.
+For sufficiency write $x=(t,z)$ with $t$ the $i$th coordinate.
+Fix a bounded interval $I$ with rational endpoints and apply the
+rectangular condition on $I\times P$ with $P$ a shrinking cube
+centered at $z$. Differentiate the locally integrable functions
+\[
+ z\longmapsto |I|^{-1}\int_I w(t,z)\,dt,\qquad
+ z\longmapsto |I|^{-1}\int_I \sigma(t,z)\,dt .
+\]
+For almost every $z$ we obtain the one-dimensional test on $I$
+with the same constant. Take the intersection over rational intervals.
+Fubini also gives local integrability and positivity on almost every
+slice, so approximation by rational intervals gives the bound on
+every interval of each such slice.
+
+Let $M_i$ be the uncentered maximal operator acting in the $i$th
+variable alone. Theorem~\ref{th:c7-maximal} on the slices has a
+uniform constant. Integration in $z$ gives its $L^p(w)$ bound.
+Average successively along the sides of a rectangle containing $x$,
+replacing the innermost average at each stage by the corresponding
+maximal function at $x_i$. This gives
+\[
+ M_s f\le (M_1\circ\cdots\circ M_n)f\quad\text{a.e.}
+\]
+It suffices to apply Fubini on the countable family of rational
+rectangles, using local integrability to take the supremum. The
+product of the $n$ slice bounds finishes the proof.
+\end{proof}
+
+\HARemark{Thin rectangles detect a logarithmic divergence}
+In the plane the radial weight $w(x,y)=(x^2+y^2)^{1/2}$ belongs
+to $A_2$ by \eqref{eq:c7-power}. On $R_h=(0,1)\times(0,h)$ with
+$0<h<1/2$, we have
+\[
+ \WTavg{w}{R_h}\ge\int_0^1 x\,dx=\tfrac12,\qquad
+ \WTavg{w^{-1}}{R_h}
+ \ge\frac1h\int_0^h\int_h^1\frac{dx\,dy}{\sqrt2\,x}
+ =\frac1{\sqrt2}\log(1/h).
+\]
+In the second integral $0<y<h<x$ was used. Thus $w\notin A_2^*$.
+Each line $y\ne0$ gives a locally integrable reciprocal, but the
+constants on the intervals $(0,1)$ cannot be made uniform as
+$y\to0$. The ratio of the side lengths has detected a failure that
+no cube detects.
+
+\input{figures/learn07-strip}
+
+Here is the size estimate by summing rectangles. Take $h=2^{-m}$
+and $B_j=(2^jh,2^{j+1}h)\times(0,h)$, $0\le j<m$.
+Each doubling of $x$ doubles the area, but cuts the typical value
+of the reciprocal weight in half. In detail,
+\[
+ \begin{aligned}
+  |B_j|&=2^j h^2,\qquad
+  2^j h\le w(x,y)\le\sqrt5\,2^j h\quad ((x,y)\in B_j),\\
+  \frac1{\sqrt5}
+   &\le\frac1{|R_h|}\int_{B_j}w^{-1}\le1 .
+ \end{aligned}
+\]
+The omitted square $(0,h)^2$ contributes at most
+\[
+ \frac1h\int_{B(0,\sqrt2 h)}\frac{dx\,dy}{\sqrt{x^2+y^2}}
+ =2\pi\sqrt2 .
+\]
+This also gives the matching upper bound for the reciprocal average.
+Together the $m$ strips explain the order $\log(1/h)$.
+
+\begin{theorem}[Rubio de Francia]\label{th:c7-factor-rect}
+For $1<p<\infty$, $w\in A_p^*$ if and only if
+$w=u v^{1-p}$ for some $u,v\in A_1^*$.
+\end{theorem}
+\begin{proof}
+The product estimate in Proposition~\ref{prop:c7-ap} works on
+each rectangle. Conversely the rectangular test for $w$ gives the
+dual test for $\sigma$ by raising it to $1/(p-1)$.
+Theorem~\ref{th:c7-strong} supplies both bounds for $B=M_s$ in the
+proof of \eqref{eq:c7-factor}. This supremum of positive averages
+also preserves increasing limits, so the same iteration produces the
+two factors.
+\end{proof}
+
+One cannot simply replace cubes by rectangles in every argument of
+this chapter. For instance Soria (1987) showed that the conclusion
+$(M_s f)^\delta\in A_1^*$ can fail for $0<\delta<1$ in dimensions
+at least two. The proof of Theorem~\ref{th:c7-powers} relied on
+a weak $(1,1)$ estimate.
+
+\WTlead{A general basis.}
+Let $\mathcal B$ be a family of bounded open sets of positive volume.
+For a positive weight $v$ write
+\[
+ M_{\mathcal B,v}h(x)=\sup_{x\in B\in\mathcal B}
+             \frac1{v(B)}\int_B |h|v,\qquad
+ M_{\mathcal B}=M_{\mathcal B,1}.
+\]
+An empty supremum is zero. Positive strict level sets are unions
+of open sets. Define $A_{p,\mathcal B}$ by \eqref{eq:c7-ap} on the
+sets of $\mathcal B$. We take $w,\sigma=w^{1-p'}$ locally integrable.
+More generally the argument needs only positive finite masses on each
+basis set. Weights off the union play no role.
+
+\begin{theorem}[Jawerth]\label{th:c7-jawerth}
+For $1<p<\infty$ the following are equivalent.
+\begin{enumerate}
+ \item $M_{\mathcal B}$ is bounded on both $L^p(w)$ and
+       $L^{p'}(\sigma)$.
+ \item $w\in A_{p,\mathcal B}$, $M_{\mathcal B,w}$ is bounded on
+       $L^{p'}(w)$, and $M_{\mathcal B,\sigma}$ is bounded on
+       $L^p(\sigma)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose first that (2) holds. Put $A=[w]_{A_{p,\mathcal B}}$ and
+$F=M_{\mathcal B,\sigma}(f/\sigma)$. For $x\in B\in\mathcal B$,
+$F$ is bounded below throughout $B$ by
+$\sigma(B)^{-1}\int_B|f|$. Thus
+\[
+ \WTavg{|f|}{B}^{p-1}
+  \le\frac{A}{\WTavg{w}{B}}\left(\frac{\int_B|f|}{\sigma(B)}\right)^{p-1}
+  \le\frac A{w(B)}\int_B F^{p-1}
+  \le A M_{\mathcal B,w}(F^{p-1}/w)(x).
+\]
+Take the supremum, raise to $p'$ and integrate against $w$. The last
+two bounds in (2) give successively
+\[
+ \int (M_{\mathcal B}f)^p w
+ \le C\int F^p\sigma\le C'\int |f/\sigma|^p\sigma=C'\int |f|^p w .
+\]
+The two cancellations used here are
+\[
+  (F^{p-1}/w)^{p'}w=F^p w^{1-p'}=F^p\sigma,
+  \qquad |f/\sigma|^p\sigma=|f|^p\sigma^{1-p}=|f|^p w .
+\]
+In particular the argument of each maximal operator belongs to the
+required space before its bound is applied. Interchange $(w,p)$
+and $(\sigma,p')$ for the other bound.
+
+Conversely, testing on one basis set proves $A_{p,\mathcal B}$.
+Given $g\in L^{p'}(w)$ define
+$\Omega_k=\{M_{\mathcal B}(gw)>2^k\}$ for $k\in\mathbb Z$.
+If $2^k<\WTavg{|g|w}{B}\le2^{k+1}$ then $B\subset\Omega_k$.
+By H\"older, $\WTavg{w}{B}^{-p'}\le\WTavg{\sigma}{B}^p$.
+Hence at each $x\in B$,
+\[
+ \left(\frac1{w(B)}\int_B|g|w\right)^{p'}
+ \le 2^{(k+1)p'}\left(M_{\mathcal B}(\sigma\WTind_{\Omega_k})(x)\right)^p .
+\]
+Here is why the unweighted operators on the right are available.
+We have $|gw|^{p'}\sigma=|g|^{p'}w$ and, by the second bound in (1),
+\[
+  2^{kp'}\sigma(\Omega_k)\le
+     \int M_{\mathcal B}(gw)^{p'}\sigma\le C\int|g|^{p'}w<\infty.
+\]
+In particular $\int(\sigma\WTind_{\Omega_k})^p w=\sigma(\Omega_k)$
+is finite. Sets $B$ of zero average contribute zero to the desired
+supremum. For each $k$ the same majorant works for \emph{all} the
+remaining $B$ at that height, even if the basis is uncountable.
+Taking a supremum at each height, bounding the resulting supremum
+by the sum over $k$, and using Tonelli and (1), we get
+\[
+ \begin{aligned}
+ \int (M_{\mathcal B,w}g)^{p'}w
+ &\le C\sum_k 2^{kp'}\int_{\Omega_k}\sigma^p w
+     = C\sum_k 2^{kp'}\sigma(\Omega_k)\\
+ &\le C'\int M_{\mathcal B}(gw)^{p'}\sigma
+ \le C''\int |g|^{p'}w .
+ \end{aligned}
+\]
+For the middle bound, set $b(x)=M_{\mathcal B}(gw)(x)$ and sum
+\[
+ \sum_{k\in\mathbb Z}2^{kp'}\WTind_{\Omega_k}(x)
+   =\sum_{2^k<b(x)}2^{kp'}\le\frac{b(x)^{p'}}{1-2^{-p'}} .
+\]
+This also handles $b(x)=0$. Symmetry gives the remaining estimate.
+\end{proof}
+
+The theorem isolates a geometric question about maximal averages
+relative to a measure. For rectangles this was studied by R.~Fefferman
+and by Jawerth and Torchinsky. Jawerth's general theory (1986)
+connects boundedness to covering properties of the basis.
+
+\subsection{Two different weights}
+
+Let $u,v$ be positive locally integrable weights. We use $u$ for
+the output and $v$ for the input. For $1<p<\infty$, set
+$\tau=v^{1-p'}$ and define
+\[
+ [u,v]_{A_p}
+     =\sup_Q\WTavg{u}{Q}\WTavg{\tau}{Q}^{p-1} .
+\]
+Write $(u,v)\in A_p$ if this is finite. At $p=1$ the condition is
+$\WTu u\le C v$ almost everywhere, equivalently $Mu\le C'v$.
+Here the subscript in $\WTu$ means uncentered and the average uses
+Lebesgue measure. When $u=v$ we recover \S\ref{sec:ap-condition}.
+
+\begin{theorem}[Two-weight weak type]\label{th:c7-weak-pair}
+For $1\le p<\infty$, the inequality
+\[
+ u\{Mf>t\}\le Ct^{-p}\int |f|^p v\qquad(t>0)
+\]
+holds for all $f$ if and only if $(u,v)\in A_p$.
+\end{theorem}
+\begin{proof}
+Testing on a single cube gives the condition
+\begin{equation}\label{eq:c7-pair-test}
+ u(Q)\WTavg{|f|}{Q}^p\le C\int_Q |f|^p v .
+\end{equation}
+For $p>1$ test with $\min(\tau,k)$ on $Q$ and pass to the limit
+as for \eqref{eq:c7-ap}. For $p=1$ test on the sets where $v$ is
+within $\varepsilon$ of its essential infimum on $Q$. The resulting
+condition $\WTavg{u}{Q}\le C\WTinf_Q v$ gives $\WTu u\le Cv$ by
+rational approximation. These arguments prove necessity.
+Conversely \eqref{eq:c7-pair-test} follows from the pair condition
+by H\"older or the essential infimum bound.
+
+At $p=1$ we can finish with \eqref{eq:c2-fsweak}. At any $p\ge1$
+the covering in the proof of Theorem~\ref{th:c7-weak} also works
+with one adjustment. For bounded compactly supported data it gives
+a cover by $3Q_j$ with $Q_j$ disjoint and
+$\WTavg{|f|}{Q_j}>4^{-n}t$. We cannot assume $u$ is doubling.
+Use \eqref{eq:c7-pair-test} on $3Q_j$ with input $f\WTind_{Q_j}$.
+Then
+\[
+ u(3Q_j)(12^{-n}t)^p
+ \le u(3Q_j)\WTavg{|f|\WTind_{Q_j}}{3Q_j}^p
+ \le C\int_{Q_j}|f|^p v .
+\]
+Disjointness on the right allows summation. Monotone approximation
+finishes the proof for general data.
+\end{proof}
+
+\WTlead{A pair that fails strong type.}
+Fix $1<p<\infty$ and let $a(x)=e^{-|x|}$. The pair $(a,Ma)$ is
+in $A_1$, hence in $A_{p'}$ by the same essential infimum argument
+as for nesting. Raising its tests to $p-1$ shows that
+\[
+ u=(Ma)^{1-p},\qquad v=a^{1-p}
+\]
+form an $A_p$ pair. Both weights are locally integrable since
+$Ma\ge a>0$ almost everywhere and $a$ has a positive lower bound
+on compact sets. But for $f=a$,
+\[
+ \int |f|^p v=\int a<\infty,\qquad
+ \int (Mf)^p u=\int Ma=\infty .
+\]
+Indeed $Ma$ dominates a positive multiple of $|x|^{-n}$ near infinity.
+A test that keeps only the average over $Q$ has missed the effect of
+all the smaller cubes inside it.
+
+In this example we can locate the loss on individual test cubes.
+We have $\tau=v^{1-p'}=a$. For $Q_R=(-R,R)^n$, $R\ge4$, the mass
+$\tau(Q_R)$ is bounded independently of $R$. For $2<|x|<R$,
+\[
+ M(a\WTind_{Q_R})(x)\ge c_n|x|^{-n}\int_{B(0,1)}a
+\]
+by using a ball of radius $2|x|$. Also $Ma(x)\le C_n|x|^{-n}$ there.
+Indeed radii below $|x|/2$ give at most $e^{-|x|/2}$ while larger
+radii give at most $C_n|x|^{-n}\|a\|_1$. Because $1-p<0$, this
+\emph{upper} bound for $Ma$ gives a lower bound for $u$. Thus
+\[
+ \int_{Q_R} M(\tau\WTind_{Q_R})^p u
+   \ge c_{n,p}\int_{2<|x|<R}|x|^{-np}|x|^{n(p-1)}\,dx
+   =c'_{n,p}\log(R/2).
+\]
+The next test sees precisely this accumulation over scales.
+
+\begin{theorem}[Sawyer's testing condition]\label{th:c7-sawyer}
+For $1<p<\infty$, the bound $M\colon L^p(v)\to L^p(u)$ holds if
+and only if, with $\tau=v^{1-p'}$, for every cube $Q$,
+\begin{equation}\label{eq:c7-sawyer}
+ \int_Q M(\tau\WTind_Q)^p u\le A\,\tau(Q)<\infty .
+\end{equation}
+The constant $A$ must be independent of $Q$.
+\end{theorem}
+\begin{proof}
+A strong bound implies weak type, hence $\tau$ is locally integrable.
+Testing on $\tau\WTind_Q$ now gives \eqref{eq:c7-sawyer}, since
+$\tau^p v=\tau$. We prove sufficiency using dyadic averages.
+
+\WTlead{Pass to finitely many grids.}
+Recall the $3^n$ grids in the proof of Theorem~\ref{th:c4-mw},
+with cubes $2^k([0,1)^n+m+(-1)^k a)$ where $m\in\mathbb Z^n$,
+$k\in\mathbb Z$ and $a\in\{0,1/3,2/3\}^n$ is fixed in each grid.
+
+For a ball of radius $r$, choose $6r<2^k\le12r$. Each coordinate
+projection of the ball meets the boundaries of at most one of the
+three systems at this scale. Choose a shift avoiding the projection
+in every coordinate. The ball lies in a grid cube of comparable
+volume.
+
+Hence it suffices to bound each dyadic maximal operator.
+Also on any such cube $Q$, the usual ball maximal function of a
+nonnegative function dominates $c_n$ times its average on $Q$.
+
+\WTlead{Linearize a finite range of scales.}
+Fix one grid and retain side lengths $2^k$, $-N\le k\le N$.
+At each point choose the largest cube attaining the maximum of
+the finitely many averages of $|f|$. Denote the disjoint measurable
+sets of points choosing $Q$ by $E_Q\subset Q$ and the resulting
+maximal operator by $D_N$. Set
+\[
+ a_Q=u(E_Q)\left(\frac{\tau(Q)}{|Q|}\right)^p,\qquad
+ h=\frac{|f|}{\tau},\qquad h_{Q,\tau}=\frac1{\tau(Q)}\int_Q h\tau .
+\]
+If $f\in L^p(v)$, then $\int h^p\tau=\int |f|^p v$, so these
+averages are finite. We have
+\[
+ \int (D_N f)^p u=\sum_Q a_Q h_{Q,\tau}^p .
+\]
+For every retained cube $P$, the sets $E_Q$ with $Q\subseteq P$
+are disjoint subsets of $P$. On $E_Q$ we have
+$M(\tau\WTind_P)\ge c_n\tau(Q)/|Q|$. The test yields
+\[
+ \sum_{Q\subseteq P}a_Q
+ \le C_n^p\int_P M(\tau\WTind_P)^p u\le C_n^p A\,\tau(P).
+\]
+
+\WTlead{Carry out the selection on a finite tree.}
+For a numerical instance take $p=2$ and restrict the grid to the
+root $P=[0,1)$ and its halves $L,R$. On $L$ take
+$(|f|,\tau,u)=(4,2,1)$ and on $R$ take $(|f|,\tau,u)=(2,1,3)$.
+Thus $v=1/\tau$ and $h=|f|/\tau=2$ throughout $P$. The ordinary
+averages of $|f|$ at the three nodes are $3,4,2$, respectively.
+The winning sets for this local maximal operator $D$ are
+\[
+  E_L=L,\qquad E_P=R,\qquad E_R=\varnothing .
+\]
+The interval $R$ itself loses to its parent. Although $P$ and $L$
+overlap, their winning sets are disjoint. The coefficients are
+\[
+ \begin{aligned}
+ a_L&=u(L)\left(\frac{\tau(L)}{|L|}\right)^2
+    =\tfrac12\,2^2=2,\\
+ a_P&=u(R)\left(\frac{\tau(P)}{|P|}\right)^2
+    =\tfrac32\left(\tfrac32\right)^2=\tfrac{27}{8},\qquad a_R=0.
+ \end{aligned}
+\]
+Directly, the cost of the output on the two halves is
+\[
+ \int_P(Df)^2u=\tfrac12\,4^2+\tfrac32\,3^2
+    =\tfrac{43}{2}=2^2(a_L+a_P+a_R).
+\]
+In this case $D(\tau\WTind_P)$ equals $2$ on $L$ and $3/2$ on
+$R$. Its squared integral against $u$ is exactly $a_L+a_P$.
+In the general test the cubes selected by $f$ need not be those
+selected by $\tau\WTind_P$. The test maximal function still dominates
+the average on each chosen cube, which is all the preceding estimate
+requires.
+
+\WTlead{Sum over averages using the input measure.}
+For any nonnegative numbers $b_Q$ we can write
+\[
+ \sum_Q a_Q b_Q^p
+ =\sum_Q a_Q\int_0^\infty pt^{p-1}\WTind_{\{t<b_Q\}}\,dt
+ =\int_0^\infty pt^{p-1}\sum_{b_Q>t}a_Q\,dt .
+\]
+This is Tonelli with counting measure and remains valid if either
+side is infinite. Taking $b_Q=h_{Q,\tau}$ turns the estimate for
+descendants of a single $P$ into just the estimate we need.
+
+Let $D_{N,\tau}$ denote the maximal operator on the same scales
+averaging with respect to $\tau\,dx$. The maximal cubes with
+$h_{Q,\tau}>t$ are disjoint and cover $\{D_{N,\tau}h>t\}$.
+Apply the preceding sum bound to each. This gives
+\[
+ \sum_{h_{Q,\tau}>t}a_Q\le C_n^p A\,\tau\{D_{N,\tau}h>t\}.
+\]
+For clarity, for a general $g\in L^1(\tau)$, let $\mathcal P_t$
+be the corresponding maximal cubes for $|g|$. There are only
+finitely many larger scales to inspect above a given cube, so each
+cube witnessing the level condition is in a maximal one. Directly,
+\[
+ t\,\tau\{D_{N,\tau}g>t\}
+   =\sum_{P\in\mathcal P_t}t\,\tau(P)
+   \le\sum_{P\in\mathcal P_t}\int_P|g|\tau
+   \le\int |g|\tau.
+\]
+This is weak type $(1,1)$ with constant one. It uses no comparison
+between a cube and its parent in the measure $\tau\,dx$. With the trivial
+$L^\infty$ bound, Theorem~\ref{th:c2-marcinkiewicz} gives strong
+type $(p,p)$ uniformly in $N$ and $\tau$. Integration in layers
+now gives
+\[
+ \sum_Q a_Q h_{Q,\tau}^p
+   \le C_n^p A\int (D_{N,\tau}h)^p\tau
+   \le C_{n,p} A\int |f|^p v .
+\]
+Pass to the increasing limit in $N$ and combine the finitely many
+grids.
+\end{proof}
+
+Sawyer proved the theorem in 1982. The textbook points also to
+proofs by Jawerth and by Cruz-Uribe. When $u=v=w$ the testing
+condition reduces to $A_p$ (Hunt, Kurtz and Neugebauer).
+
+Here is an independent way to check the difficult direction. Apply the implication
+$(2)\Rightarrow(1)$ of Theorem~\ref{th:c7-jawerth} on each dyadic
+grid, using open interiors and discarding the countable union of
+boundary null sets. For either measure the last paragraph of the
+proof above gives every required strong bound by passing to the
+limit. The grid comparison proves boundedness of $M$ and hence
+the test. This recovers Theorem~\ref{th:c7-maximal} without reverse
+H\"older.
+
+\WTlead{Tracking the dependence on the characteristic.}
+The dyadic proof just given allows us to compute the cost of every
+step for a single weight. Fix $1<p<\infty$ and a grid. Denote by
+$D_{\mu,N}$ the positive dyadic maximal function on scales
+$2^{-N}$ through $2^N$ with averages relative to a measure $\mu$
+of positive finite mass on every cube. For $s>1$ one has
+\[
+ \|D_{\mu,N}g\|_{L^s(\mu)}\le s'\|g\|_{L^s(\mu)} .
+\]
+To prove this exact bound let $V=D_{\mu,N}g$. At a fixed scale the
+averaging operator is a contraction on $L^s(\mu)$ by Jensen and
+the partition into cubes. Since there are finitely many scales,
+$V\in L^s(\mu)$ to begin with. Maximality and disjointness give
+\[
+ t\mu\{V>t\}\le\int_{\{V>t\}}|g|\,d\mu .
+\]
+Keeping the indicated set on the right is important. Multiply by
+$st^{s-2}$ and integrate. Tonelli followed by H\"older gives
+\[
+ \int V^s\,d\mu
+ \le s\int |g|\int_0^V t^{s-2}\,dt\,d\mu
+ \le s'\|g\|_{L^s(\mu)}\|V\|_{L^s(\mu)}^{s-1}.
+\]
+Cancel the last power if the norm is positive. The bound survives
+$N\uparrow\infty$ by monotone convergence.
+
+Now write $D$, $D_w$, $D_\sigma$ for the full grid operators with
+densities $1,w,\sigma$. The first estimate in the proof of
+Theorem~\ref{th:c7-jawerth} reads, with $F=D_\sigma(f/\sigma)$,
+\[
+ (Df)^{p-1}\le [w]_{A_p}\,D_w(F^{p-1}/w).
+\]
+Using $s=p'$ for $D_w$ and $s=p$ for $D_\sigma$ yields
+\[
+ \begin{aligned}
+ \|Df\|_{L^p(w)}^{p-1}
+ &\le p[w]_{A_p}\|F^{p-1}/w\|_{L^{p'}(w)}
+    =p[w]_{A_p}\|F\|_{L^p(\sigma)}^{p-1}\\
+ &\le p[w]_{A_p}\big(p'\|f\|_{L^p(w)}\big)^{p-1}.
+ \end{aligned}
+\]
+The norm conversions above come from two identities between
+densities. For the first, raise the function to the power $p'$,
+then multiply by $w$. For the second, use $p$ and multiply by
+$\sigma$. This gives
+\[
+ \begin{aligned}
+ (F^{p-1}/w)^{p'}w &=F^{(p-1)p'}w^{1-p'}=F^p\sigma,\\
+ (|f|/\sigma)^p\sigma &= |f|^p\sigma^{1-p}=|f|^p w .
+ \end{aligned}
+\]
+Taking roots in the first line uses $1/p'=(p-1)/p$, producing
+the power $p-1$ on the $L^p(\sigma)$ norm.
+Combining the finitely many grids therefore gives
+\[
+ \|Mf\|_{L^p(w)}
+ \le C_{n,p}[w]_{A_p}^{1/(p-1)}\|f\|_{L^p(w)} .
+\]
+
+\WTlead{Can the exponent of the characteristic be smaller?}
+Take $0<d<1/2$ on the line and set
+\[
+ w(x)=|x|^{(p-1)(1-d)},\qquad
+ \sigma(x)=|x|^{d-1},\qquad f=\sigma\WTind_{(0,1)} .
+\]
+For $I=(0,1)$ the product of averages is
+$d^{1-p}/(1+(p-1)(1-d))$. In fact $[w]_{A_p}\le C_p d^{1-p}$.
+
+To see the uniformity, if the distance of an interval to zero is
+at least its length, the largest absolute value on it is at most
+twice the smallest. Both exponents are bounded in terms of $p$, so
+the product is bounded by $C_p$.
+
+Otherwise the interval lies in
+$(-2|I|,2|I|)$, whose product of averages equals the one just
+computed by scaling and symmetry. Each average can increase by a
+factor of at most four when restricted to $I$.
+
+Finally $\|f\|_{L^p(w)}^p=\int_0^1\sigma=1/d$ and for $0<x<1$,
+\[
+ Mf(x)\ge\frac1{2x}\int_0^x t^{d-1}\,dt=\frac{f(x)}{2d}.
+\]
+Thus the norm must grow at least as fast as $1/d$. An estimate
+with a smaller nonnegative power of $[w]_{A_p}$ would grow more
+slowly than this as $d\downarrow0$.
+
+For singular integrals the tests are different. Muckenhoupt and
+Wheeden (1976) showed for the Hilbert transform that the pair
+condition is necessary but insufficient even for weak type when
+$1<p<\infty$. Cotlar and Sadosky studied the two-weight $L^2$
+problem for conjugate functions on the circle. The endpoint
+question on the line will reappear below.
+
+\subsection{Paying for the output with an iterated maximal function}
+
+One can often choose the input weight explicitly once the desired
+output weight $u$ is given. Theorem~\ref{th:c2-fs} gives
+$M\colon L^p(Mu)\to L^p(u)$ for $p>1$. For a Calder\'on--Zygmund
+operator and $s>1$ one choice is
+$U_s=M(u^s)^{1/s}$. Indeed $u\le U_s$ almost everywhere and
+Theorem~\ref{th:c7-powers} gives $[U_s]_{A_1}\le C_{n,s}$ whenever
+$u^s$ is locally integrable and $0<U_s<\infty$ almost everywhere.
+Theorem~\ref{th:c7-cz} then gives
+\[
+ \int |Tf|^p u\le\int |Tf|^p U_s\le C\int |f|^p U_s .
+\]
+For general nonnegative $u$ apply this to
+$\min(u,k)\WTind_{B(0,k)}$ and pass to the limit on both sides for
+fixed smooth compactly supported $f$, omitting zero truncations.
+This gives the estimate of C\'ordoba and Fefferman for smooth kernels
+and shows where the singular integral theorem enters.
+
+Write $M^k$ for the composition of $k$ copies of $M$.
+The next result is quoted in the standard-kernel setting of
+C.~P\'erez, \emph{J. London Math. Soc.} (2) 49 (1994), 296--308,
+Theorem~3.1. J.~M.~Wilson had earlier obtained the range $1<p<2$.
+We verify the necessity of the number of iterations below.
+
+\begin{theorem}[Wilson--P\'erez]\label{th:c7-iterated}
+Let $T$ satisfy Definition~\ref{def:c5-czo}. For $1<p<\infty$,
+nonnegative locally integrable $u$ and $f\in C_c^\infty$,
+\begin{equation}\label{eq:c7-iterated}
+  \int |Tf|^p u\le C_{p,T}\int |f|^p M^{\lfloor p\rfloor+1}u .
+\end{equation}
+In general $\lfloor p\rfloor$ iterations do not suffice.
+\end{theorem}
+
+Since $M^k u\le M^k U_s\le C_{n,s}^k U_s$ whenever $U_s$ is a
+finite $A_1$ weight, the new right side is controlled by the previous
+one. The point is that these iterates only involve first powers of
+the input to each average.
+
+\WTlead{Why the extra iteration is necessary.}
+On the line take $T=H$, $u=\WTind_{(0,1)}$. For $x\ge 2$ we claim
+\[
+ M^k u(x)\le C_k\frac{\log^{k-1}(e+x)}{x}\qquad(k\ge1).
+\]
+The same bound holds with $|x|$ on the negative half-line away from
+the origin. The case $k=1$ follows from the length of an interval
+reaching $(0,1)$. Every iterate is at most one. For $|x|\ge4$ and
+radius $r\le |x|/2$, the preceding bound is uniform up to a constant
+on the interval of integration. For $r>|x|/2$ the interval lies
+in $(-3r,3r)$. By the induction hypothesis its average of $M^k u$
+is at most
+\[
+ \frac{C_k}{r}\left(1+\int_2^{3r}
+                   \frac{\log^{k-1}(e+t)}{t}\,dt\right)
+ \le C'_k\frac{\log^k(e+3r)}r
+ \le C''_k\frac{\log^k(e+|x|)}{|x|}.
+\]
+The last step follows by putting $r=a|x|$ and using boundedness
+of $(1+\log(1+3a))^k/a$ on $a\ge1/2$. This proves the claim.
+
+For $N>2e^2$ take $0\le f_N\le1/\log x$ on $(e,2N)$, smoothly
+supported there and equal to $1/\log x$ on $(e^2,N)$.
+The integral for $Hf_N$ has one sign on $(0,1)$, where
+\[
+ |Hf_N(x)|\ge\frac1\pi\int_{e^2}^N\frac{dt}{t\log t}
+     =\frac{\log\log N-\log 2}{\pi}.
+\]
+For $k=\lfloor p\rfloor$, however,
+\[
+ \int |f_N|^p M^k u
+ \le C_k\int_e^{2N}(\log x)^{k-1-p}\frac{dx}{x}
+ \le C_k\log\log(2N).
+\]
+Indeed, put $s=\log x$ and write $\rho=p-k\in[0,1)$. The last
+integral becomes
+\[
+ \int_1^{\log(2N)}s^{-1-\rho}\,ds
+ =
+ \begin{cases}
+ \log\log(2N),&\rho=0,\\
+ (1-(\log(2N))^{-\rho})/\rho,&0<\rho<1 .
+ \end{cases}
+\]
+The left side in the proposed estimate is at least
+$\pi^{-p}(\log\log N-\log2)^p$ by integrating over $(0,1)$.
+Thus the ratio diverges in both cases, even when $p$ is an integer
+and the right side is allowed one factor $\log\log(2N)$.
+
+\WTlead{Why the kernel hypothesis matters.}
+The reference on p.~156 of the textbook to the assumptions of
+Theorem~\ref{th:c5-cz} is too broad. Integrated regularity and a
+bounded Fourier transform alone would allow the following convolution
+kernel on the line. Fix $1<p<\infty$ and choose
+\[
+ 1-1/p<a<1,\qquad p(1-a)<\beta<1,\qquad
+ K(t)=|t-1|^{-a}\WTind_{\{|t-1|<1/4\}} .
+\]
+Since $K\in L^1$, its transform is bounded by $\|K\|_1$ and the
+integrated difference is at most $2\|K\|_1$. The weight
+$u(x)=|x-1|^{-\beta}$ is in $A_1$, so $M^k u\le C_k u$ for each
+fixed $k$. Take a smooth function $0\le f\le1$ supported in
+$(0,\varepsilon)$, equal to one on the middle half,
+$0<\varepsilon<1/4$. On $(1,1+\varepsilon)$ we have
+$K*f\ge\varepsilon^{1-a}/2$. Consequently
+\[
+ \int |K*f|^p u\ge c\varepsilon^{1-\beta+p(1-a)},\qquad
+ \int |f|^p M^k u\le C_k\varepsilon .
+\]
+The first exponent is strictly less than one. Even adding the
+Hilbert kernel to $K$ preserves the contradiction, since $Hf$ is
+nonnegative on this output interval. The off-origin concentration
+of $K$ is excluded by the standard size estimate.
+
+\WTlead{The weak endpoint.}
+P\'erez also proved, under the standard hypotheses above,
+\[
+ u\{|Tf|>t\}\le\frac{C_T}{t}\int |f|M^2 u .
+\]
+Here we quote the endpoint estimate. The question at the end of the
+textbook asked if one could use $Mu$ instead. This would settle
+the corresponding two-weight $A_1$ conjecture because $Mu\le Cv$
+is exactly the pair condition. Reguera and Thiele subsequently
+disproved the single-iterate bound even for $H$ on the line
+(\emph{Math. Res. Lett.} 19 (2012), 1--7).
+
+The method of choosing an input weight will return in
+\S\ref{sec:hormander-multiplier}. There the useful freedom is to
+choose $u$ as a dual test after squaring a family of frequency
+pieces. The uniformity in the weight estimates then permits summation
+before taking the final supremum.
+\endgroup

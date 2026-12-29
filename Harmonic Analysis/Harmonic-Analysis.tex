@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+% Build from this folder with latexmk -xelatex Harmonic-Analysis.tex.
+\RequirePackage{fix-cm} % Scale the math in chapter titles to the template's 23 pt.
+% The two optional entry files set flags and reuse this same preamble.
+\ifdefined\HAQuestionsOnly
+  \documentclass[lang=en,solutions=false,flavor=normal]{ba-course}
+\else
+  \documentclass[lang=en,solutions=true,flavor=normal]{ba-course}
+\fi
+
+\BASetup{
+  title={Harmonic Analysis},
+  subtitle={The Unfinished Way},
+  author={Analysis2077},
+  affiliation={Abydos High School},
+  date={\today},
+  coverimage={assets/cg/serika/cover.jpg}
+}
+
+\BAExamplesfalse
+\usepackage{config/ha-notes}
+\usepackage{config/ha-study}
+\input{config/ha-watermark}
+% The textbook outline is independent of the original sample lectures.
+\HASamplesfalse
+% All editions list chapters and sections only. Manual exercise bookmarks remain.
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=1,pdfsubject={Notes on Javier Duoandikoetxea's Fourier Analysis (GSM 29)}}
+% Each HAexercise emits one explicit level-2 bookmark, outside the printed ToC.
+\AtBeginEnvironment{HAexercise}{\hypersetup{bookmarksdepth=2}}
+\AfterEndEnvironment{HAexercise}{\hypersetup{bookmarksdepth=1}}
+
+\ifdefined\HAFirstChapterOnly
+  \BASetup{subtitle={Chapter 1 \enspace|\enspace Fourier Series and Integrals}}
+  \hypersetup{pdfsubject={Chapter 1. Fourier Series and Integrals}}
+\else
+  \ifdefined\HAQuestionsOnly
+    \BASetup{subtitle={The Unfinished Way \enspace|\enspace Without Solutions}}
+    \hypersetup{pdfsubject={Harmonic Analysis, without solutions}}
+  \fi
+\fi
+
+\ifdefined\HAFirstChapterOnly\else
+  \usepackage{config/ba-volume-contents}
+\fi
+\begin{document}
+\frontmatter
+\ifdefined\HAFirstChapterOnly\else\thispdfpagelabel{Cover}\fi
+\maketitle
+\ifdefined\HAFirstChapterOnly\else
+\begingroup
+\markboth{Preface}{Preface}
+\setlength{\emergencystretch}{2em}
+% Keep the reading guide on the second page.
+\tcbset{ba preface box/.append style={
+  before upper={\let\small\normalsize\linespread{1.08}\selectfont\setlength{\parskip}{.65em}},
+  before lower={\begin{minipage}{\linewidth}\let\small\normalsize
+                \hyphenpenalty=10000\linespread{1.15}\selectfont\setlength{\parskip}{1em}},
+  after lower={\end{minipage}}
+}}
+\input{frontmatter/preface}
+\endgroup
+\fi
+\tableofcontents
+\mainmatter
+\input{chapters/serika/01-fourier-series-and-integrals}
+\ifdefined\HAFirstChapterOnly\else
+\input{chapters/serika/02-hardy-littlewood-maximal-function}
+\input{chapters/serika/03-hilbert-transform}
+\input{chapters/serika/04-singular-integrals-i}
+\input{chapters/serika/05-singular-integrals-ii}
+\input{chapters/serika/06-h1-and-bmo}
+\input{chapters/serika/07-weighted-inequalities}
+\input{chapters/serika/08-littlewood-paley-and-multipliers}
+\input{chapters/serika/09-t1-theorem}
+\input{chapters/serika/10-comprehensive-exercises}
+\fi
+\end{document}

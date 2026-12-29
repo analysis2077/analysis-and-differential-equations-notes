@@ -1,0 +1,2455 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-8.jpg},
+  student = {Erika},
+  quote = {Analyticity turns derivative growth into control, allowing local solutions to be built from their Cauchy data.},
+  mission = {Develop the Cauchy--Kovalevsky theorem through analytic estimates and iteration, extend it to non-characteristic Cauchy problems and first-order systems, and establish Holmgren's uniqueness theorem.},
+  label = {CHAPTER}
+}
+
+\chapter{Cauchy--Kovalevsky Theorem}
+\label{ch:cauchy-kovalevsky}
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Order my steps in thy word.
+\end{tcolorbox4}
+
+
+\BAChapterBriefing{
+  name = {Erika},
+  school = {Gehenna},
+  role = {Analytic Cauchy Problem Officer},
+  focus = {Analyticity, Cauchy estimates, non-characteristic data, iteration, and uniqueness},
+  advice = {Control derivatives pre-solution: analyticity maps Cauchy estimates to convergence, while the non-characteristic condition governs local propagation of prescribed data.},
+  duty = {Prove local existence/uniqueness for analytic Cauchy problems via power-series, Cauchy, scaling, convex separation, Banach spaces, Picard, adjoint.},
+  image = {assets/character/Erika.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {ANALYTIC CAUCHY THEORY},
+  objective = {Understand how analyticity and non-characteristic geometry produce local existence and uniqueness for partial differential equations, and how Holmgren's theorem extends uniqueness beyond the analytic class of solutions.},
+  prerequisites = {Multi-index notation and elementary complex analysis, the method of characteristics from Chapter~\ref{ch:first-order-pde-characteristics}, the classification and characteristic geometry of second-order equations from Chapter~\ref{ch:classification-second-order-pde}, together with the classical existence and uniqueness methods developed in the preceding chapters.},
+  route = {\raggedright\BACheckpoint{01}{Develop the analytic estimates and iterative construction underlying the Cauchy--Kovalevsky theorem, then remove artificial smallness assumptions through scaling and convex separation.}\BACheckpoint{02}{Reformulate the theorem for real analytic functions and non-characteristic hypersurfaces, and extend the iteration method to first-order systems on a scale of analytic Banach spaces.}\BACheckpoint{03}{Use the formal adjoint, duality, and analytic solvability of the adjoint Cauchy problem to understand Holmgren's uniqueness theorem for smooth solutions.}},
+  output = {A rigorous local theory of analytic Cauchy problems based on derivative estimates, shrinking domains of analyticity, non-characteristic geometry, and duality, providing a direct bridge from classical PDE methods to modern existence and uniqueness theory.}
+}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:ckt-introduction}
+
+The Cauchy--Kovalevsky theorem is one of the earliest general
+existence and uniqueness results for partial differential equations.
+Its hypotheses are restrictive: the coefficients, forcing terms, and
+Cauchy data are required to be analytic.  Within this analytic class,
+however, the theorem applies to a remarkably broad family of equations
+and shows that a non-characteristic Cauchy problem is locally
+well posed.
+
+The proof is also important for methodological reasons.  Rather than
+constructing a solution first and estimating it afterwards, one derives
+estimates that any candidate solution must satisfy and then organizes
+an iteration so that the same estimates control the successive
+approximations.  In this sense the argument already contains a basic
+principle of modern PDE:
+\[
+  \boxed{
+  \text{estimate the derivatives}
+  \longrightarrow
+  \text{control the iteration}
+  \longrightarrow
+  \text{construct the solution}.
+  }
+\]
+The function class used here is analytic rather than Sobolev or
+H\"older, but the role played by the estimates is already familiar from
+the classical theories developed in the preceding chapters.
+
+We begin with the notation needed for analytic functions of several
+complex variables.  For a multi-index
+\[
+  \alpha=(\alpha_1,\ldots,\alpha_n)\in\mathbb{N}_0^n,
+\]
+write
+\[
+  |\alpha|
+  =
+  \alpha_1+\cdots+\alpha_n,
+  \qquad
+  \alpha!
+  =
+  \alpha_1!\cdots\alpha_n!,
+\]
+and, for $z=(z_1,\ldots,z_n)\in\mathbb{C}^n$,
+\[
+  z^\alpha
+  =
+  z_1^{\alpha_1}\cdots z_n^{\alpha_n}.
+\]
+We also set
+\[
+  D_j=\frac{\partial}{\partial z_j},
+  \qquad
+  D^\alpha
+  =
+  D_1^{\alpha_1}\cdots D_n^{\alpha_n}.
+\]
+
+\begin{definition}[Analytic function in several complex variables]
+Let $z^0\in\mathbb{C}^n$, and let $u$ be complex-valued in a
+neighborhood of $z^0$.  We say that $u$ is \emph{analytic at $z^0$}
+if there exists a neighborhood of $z^0$ in which
+\[
+  u(z)
+  =
+  \sum_{\alpha\in\mathbb{N}_0^n}
+  a_\alpha (z-z^0)^\alpha,
+\]
+where the series converges absolutely.
+\end{definition}
+
+Termwise differentiation gives
+\[
+  a_\alpha
+  =
+  \frac{1}{\alpha!}D^\alpha u(z^0).
+\]
+In particular, an analytic function is $C^\infty$, and if all variables
+except $z_j$ are fixed, then
+\[
+  \zeta
+  \longmapsto
+  u(z_1,\ldots,z_{j-1},\zeta,z_{j+1},\ldots,z_n)
+\]
+is analytic as a function of one complex variable.
+
+Throughout the proof of the theorem it is convenient to work on the
+unit polydisc
+\[
+  \Omega
+  =
+  \left\{
+  z\in\mathbb{C}^n:
+  |z_j|<1,\ j=1,\ldots,n
+  \right\}.
+\]
+Since the theorem is local, an arbitrary sufficiently small polydisc
+can always be reduced to this normalized setting by translation and
+scaling.
+
+\begin{observation}[Why analyticity enters the proof]
+The decisive fact is not merely that analytic functions possess
+derivatives of every order, but that those derivatives satisfy
+quantitative Cauchy estimates.  Differentiation costs inverse powers of
+the distance to the boundary of the complex domain.  The proof below
+keeps track of this loss and shows that the resulting growth is still
+summable in a smaller neighborhood.
+\end{observation}
+
+
+% ============================================================================
+\section{Cauchy--Kovalevsky Theorem}
+\label{sec:cauchy-kovalevsky-theorem}
+
+We first prove a model theorem in which the equation has already been
+solved for one distinguished derivative.  Let
+\[
+  \beta\in\mathbb{N}_0^n\setminus\{0\},
+  \qquad
+  q=|\beta|.
+\]
+Consider
+\begin{equation}
+\label{eq:ckt-model-equation}
+  D^\beta u
+  =
+  \sum_{|\alpha|\le q}
+  a_\alpha(z)D^\alpha u
+  +
+  f(z),
+\end{equation}
+with Cauchy conditions
+\begin{equation}
+\label{eq:ckt-model-data}
+  D_j^k(u-\varphi)=0
+  \qquad
+  \text{on }z_j=0,
+  \qquad
+  0\le k<\beta_j,
+\end{equation}
+for every $j$ with $\beta_j>0$.
+
+The functions $a_\alpha$, $f$, and $\varphi$ are assumed analytic near
+the origin.
+
+\begin{theorem}[A small-coefficient Cauchy problem]
+\label{thm:ckt-small-coefficient}
+Suppose that
+\[
+  \sum_{|\alpha|=q}|a_\alpha(0)|
+\]
+is sufficiently small, with the required smallness depending only on
+$q=|\beta|$.  Then the Cauchy problem
+\eqref{eq:ckt-model-equation}--\eqref{eq:ckt-model-data}
+has a unique analytic solution in a neighborhood of the origin.
+\end{theorem}
+
+The proof will be obtained by iteration.  We first isolate the two
+analytic estimates that drive the argument.
+
+% ----------------------------------------------------------------------------
+\begin{lemma}[Inversion of $D^\beta$]
+\label{lem:ckt-invert-dbeta}
+Let $g$ be analytic in the unit polydisc $\Omega$.  Then
+\[
+  D^\beta u=g
+\]
+has a unique solution $u$, analytic in $\Omega$, satisfying
+\[
+  D_j^k u=0
+  \qquad
+  \text{on }z_j=0,
+  \qquad
+  0\le k<\beta_j,
+\]
+for every $j$ with $\beta_j>0$.
+\end{lemma}
+
+\begin{proof}
+Write the absolutely convergent power series
+\[
+  g(z)
+  =
+  \sum_{\alpha}g_\alpha z^\alpha.
+\]
+Define
+\begin{equation}
+\label{eq:ckt-inverse-power-series}
+  u(z)
+  =
+  \sum_{\alpha}
+  g_\alpha
+  \frac{\alpha!}{(\alpha+\beta)!}
+  z^{\alpha+\beta}.
+\end{equation}
+Termwise differentiation gives
+\[
+  D^\beta u
+  =
+  \sum_\alpha g_\alpha z^\alpha
+  =
+  g.
+\]
+Every term in \eqref{eq:ckt-inverse-power-series} contains the factor
+$z_j^{\beta_j}$ whenever $\beta_j>0$, hence
+\[
+  D_j^k u=0
+  \qquad
+  \text{on }z_j=0,
+  \qquad
+  0\le k<\beta_j.
+\]
+
+It remains to justify uniqueness.  Suppose that $w$ satisfies
+\[
+  D^\beta w=0
+\]
+and the same zero Cauchy conditions.  Expand
+\[
+  w(z)=\sum_\gamma c_\gamma z^\gamma.
+\]
+The equation $D^\beta w=0$ implies
+\[
+  c_\gamma=0
+  \qquad
+  \text{whenever }\gamma_j\ge\beta_j
+  \text{ for every }j.
+\]
+Every remaining multi-index $\gamma$ has some index $j$ for which
+$\gamma_j<\beta_j$.  Taking $k=\gamma_j$ in the condition
+\[
+  D_j^k w=0
+  \qquad\text{on }z_j=0
+\]
+shows that all coefficients with this value of $\gamma_j$ vanish.
+Hence every $c_\gamma$ is zero and $w\equiv0$.
+\end{proof}
+
+Thus $D^\beta$ possesses a natural inverse once the corresponding
+Cauchy data have been fixed.
+
+% ----------------------------------------------------------------------------
+\begin{lemma}[Integration estimate]
+\label{lem:ckt-integration-estimate}
+Let $v$ be analytic in the unit disc and suppose
+\[
+  v(0)=0,
+  \qquad
+  |v'(\zeta)|
+  \le
+  C(1-|\zeta|)^{-a-1},
+\]
+for some $C>0$ and $a>0$.  Then
+\[
+  |v(\zeta)|
+  \le
+  \frac{C}{a}(1-|\zeta|)^{-a-1},
+  \qquad
+  |\zeta|<1.
+\]
+\end{lemma}
+
+\begin{proof}
+For $|\zeta|<1$,
+\[
+  v(\zeta)
+  =
+  \int_0^1
+  \frac{d}{dt}v(t\zeta)\,dt
+  =
+  \int_0^1
+  \zeta v'(t\zeta)\,dt.
+\]
+Therefore
+\begin{align*}
+  |v(\zeta)|
+  &\le
+  C|\zeta|
+  \int_0^1
+  (1-t|\zeta|)^{-a-1}\,dt\\
+  &=
+  \frac{C}{a}
+  \left[
+  (1-|\zeta|)^{-a}-1
+  \right].
+\end{align*}
+In particular,
+\[
+  |v(\zeta)|
+  \le
+  \frac{C}{a}(1-|\zeta|)^{-a}
+  \le
+  \frac{C}{a}(1-|\zeta|)^{-a-1}.
+\]
+The last, slightly weaker, form is convenient because it preserves the
+same boundary weight when the argument is iterated.
+\end{proof}
+
+Repeated integration, one variable at a time, gives the form needed
+below.
+
+\begin{corollary}[Multivariable integration estimate]
+\label{cor:ckt-multivariable-integration}
+Let $v$ be analytic in $\Omega$ and suppose
+\[
+  |D^\beta v(z)|
+  \le
+  C
+  \prod_{j=1}^n
+  (1-|z_j|)^{-a-1},
+\]
+where $a>0$.  Assume also that
+\[
+  D_j^k v=0
+  \qquad
+  \text{on }z_j=0,
+  \qquad
+  0\le k<\beta_j.
+\]
+Then
+\[
+  |v(z)|
+  \le
+  Ca^{-|\beta|}
+  \prod_{j=1}^n
+  (1-|z_j|)^{-a-1}.
+\]
+\end{corollary}
+
+\begin{proof}
+Integrate successively $\beta_j$ times with respect to $z_j$.
+At every integration the corresponding zero Cauchy condition removes
+the integration constant, while Lemma~\ref{lem:ckt-integration-estimate}
+contributes a factor at most $a^{-1}$.  Replacing the stronger boundary
+weights obtained at intermediate stages by
+$(1-|z_j|)^{-a-1}$ yields the stated estimate.
+\end{proof}
+
+% ----------------------------------------------------------------------------
+The opposite operation, differentiation, is controlled by Cauchy's
+integral formula.
+
+\begin{lemma}[Cauchy derivative estimate]
+\label{lem:ckt-cauchy-derivative}
+Let $v$ be analytic in the unit disc and suppose
+\[
+  |v(\zeta)|
+  \le
+  C(1-|\zeta|)^{-a},
+  \qquad
+  a>0.
+\]
+Then, for every integer $k\ge1$,
+\[
+  |v^{(k)}(\zeta)|
+  \le
+  C\bigl(e(a+k)\bigr)^k
+  (1-|\zeta|)^{-a-k}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\zeta$ and put
+\[
+  \rho=1-|\zeta|.
+\]
+Choose $0<\varepsilon<\rho$.  If
+\[
+  |\widetilde\zeta-\zeta|=\varepsilon,
+\]
+then
+\[
+  |\widetilde\zeta|
+  \le
+  |\zeta|+\varepsilon,
+\]
+and therefore
+\[
+  |v(\widetilde\zeta)|
+  \le
+  C(\rho-\varepsilon)^{-a}.
+\]
+Cauchy's formula gives
+\[
+  v^{(k)}(\zeta)
+  =
+  \frac{k!}{2\pi i}
+  \int_{|\widetilde\zeta-\zeta|=\varepsilon}
+  \frac{v(\widetilde\zeta)}
+       {(\widetilde\zeta-\zeta)^{k+1}}
+  \,d\widetilde\zeta.
+\]
+Hence
+\begin{equation}
+\label{eq:ckt-cauchy-epsilon-estimate}
+  |v^{(k)}(\zeta)|
+  \le
+  Ck!\,
+  \varepsilon^{-k}
+  (\rho-\varepsilon)^{-a}.
+\end{equation}
+The right-hand side is minimized at
+\[
+  \varepsilon
+  =
+  \frac{k}{a+k}\rho.
+\]
+Substitution into \eqref{eq:ckt-cauchy-epsilon-estimate} yields
+\begin{align*}
+  |v^{(k)}(\zeta)|
+  &\le
+  C
+  \frac{k!}{k^k}
+  (a+k)^k
+  \left(1+\frac{k}{a}\right)^a
+  \rho^{-a-k}.
+\end{align*}
+Using
+\[
+  \frac{k!}{k^k}\le1,
+  \qquad
+  \left(1+\frac{k}{a}\right)^a
+  \le e^k,
+\]
+we obtain
+\[
+  |v^{(k)}(\zeta)|
+  \le
+  C\bigl(e(a+k)\bigr)^k
+  \rho^{-a-k},
+\]
+as required.
+\end{proof}
+
+Applying the one-variable estimate successively gives the corresponding
+polydisc estimate.
+
+\begin{corollary}[Cauchy estimates on a polydisc]
+\label{cor:ckt-polydisc-cauchy}
+Suppose $v$ is analytic in $\Omega$ and
+\[
+  |v(z)|
+  \le
+  C
+  \prod_{j=1}^n
+  (1-|z_j|)^{-a}.
+\]
+Then, for every multi-index $\beta$,
+\[
+  |D^\beta v(z)|
+  \le
+  C
+  \bigl(e(a+|\beta|)\bigr)^{|\beta|}
+  \prod_{j=1}^n
+  (1-|z_j|)^{-a-|\beta|}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:ckt-cauchy-derivative} successively in the
+variables $z_1,\ldots,z_n$.  At each stage the current exponent and
+derivative order are bounded by $a+|\beta|$.  The sharper coordinatewise
+estimate contains the weights
+\[
+  (1-|z_j|)^{-a-\beta_j},
+\]
+which are bounded above by the displayed common weight
+$(1-|z_j|)^{-a-|\beta|}$.
+\end{proof}
+
+% ----------------------------------------------------------------------------
+We now prove Theorem~\ref{thm:ckt-small-coefficient}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ckt-small-coefficient}]
+Replacing $u$ by $u-\varphi$ reduces the problem to zero Cauchy data.
+Indeed,
+\[
+  D^\beta(u-\varphi)
+  =
+  \sum_{|\alpha|\le q}
+  a_\alpha D^\alpha(u-\varphi)
+  +
+  \widetilde f,
+\]
+where
+\[
+  \widetilde f
+  =
+  f
+  +
+  \sum_{|\alpha|\le q}
+  a_\alpha D^\alpha\varphi
+  -
+  D^\beta\varphi
+\]
+is analytic.  Thus we may assume from the beginning that
+\[
+  \varphi=0.
+\]
+
+We first work under a stronger smallness assumption on a fixed
+polydisc, and afterwards recover the local theorem by scaling.
+
+\medskip
+\noindent
+\textbf{Step 1: iteration on a fixed polydisc.}
+
+After shrinking the original neighborhood if necessary, assume that
+all coefficients and $f$ are analytic in a neighborhood of the closed
+unit polydisc.  Define
+\[
+  u_0=0
+\]
+and recursively solve
+\begin{equation}
+\label{eq:ckt-picard-recursion}
+  D^\beta u_{\nu+1}
+  =
+  \sum_{|\alpha|\le q}
+  a_\alpha D^\alpha u_\nu
+  +
+  f,
+  \qquad
+  \nu=0,1,\ldots,
+\end{equation}
+subject to the zero Cauchy conditions
+\[
+  D_j^k u_\nu=0
+  \qquad
+  \text{on }z_j=0,
+  \qquad
+  0\le k<\beta_j.
+\]
+Lemma~\ref{lem:ckt-invert-dbeta} guarantees that every $u_\nu$ is
+well defined and analytic.
+
+Set
+\[
+  v_\nu=u_{\nu+1}-u_\nu.
+\]
+Then
+\begin{equation}
+\label{eq:ckt-difference-recursion}
+  D^\beta v_{\nu+1}
+  =
+  \sum_{|\alpha|\le q}
+  a_\alpha D^\alpha v_\nu,
+\end{equation}
+and every $v_\nu$ satisfies the same zero Cauchy conditions.
+
+Choose constants $A,M>0$ such that
+\[
+  \sum_{|\alpha|\le q}|a_\alpha(z)|
+  \le A
+  \qquad
+  \text{in }\Omega,
+\]
+and, after enlarging $M$ if necessary,
+\[
+  |v_0(z)|\le M.
+\]
+We claim that the successive differences satisfy an estimate of the
+form
+\begin{equation}
+\label{eq:ckt-geometric-estimate}
+  |v_\nu(z)|
+  \le
+  K^\nu M
+  \prod_{j=1}^n
+  (1-|z_j|)^{-\nu q},
+  \qquad
+  \nu=0,1,\ldots,
+\end{equation}
+where one may take
+\[
+  K=A(2e)^q
+\]
+up to an inessential enlargement of the constant at the first
+iteration.
+
+Assume \eqref{eq:ckt-geometric-estimate} holds for some $\nu\ge1$.
+Corollary~\ref{cor:ckt-polydisc-cauchy} gives, for
+$|\alpha|\le q$,
+\[
+  |D^\alpha v_\nu(z)|
+  \le
+  K^\nu M
+  \bigl(e(\nu q+|\alpha|)\bigr)^{|\alpha|}
+  \prod_{j=1}^n
+  (1-|z_j|)^{-\nu q-|\alpha|}.
+\]
+Since $|\alpha|\le q$,
+\[
+  e(\nu q+|\alpha|)
+  \le
+  eq(\nu+1),
+\]
+and
+\[
+  (1-|z_j|)^{-\nu q-|\alpha|}
+  \le
+  (1-|z_j|)^{-(\nu+1)q}.
+\]
+Consequently,
+\begin{equation}
+\label{eq:ckt-dbeta-vnu-bound}
+  |D^\beta v_{\nu+1}(z)|
+  \le
+  AK^\nu M
+  \bigl(eq(\nu+1)\bigr)^q
+  \prod_{j=1}^n
+  (1-|z_j|)^{-(\nu+1)q}.
+\end{equation}
+
+Apply Corollary~\ref{cor:ckt-multivariable-integration} to
+$v_{\nu+1}$.  Taking
+\[
+  a=(\nu+1)q-1
+\]
+and absorbing the harmless first case into $M$, we obtain
+\begin{align*}
+  |v_{\nu+1}(z)|
+  &\le
+  AK^\nu M
+  \left(
+    \frac{eq(\nu+1)}
+         {(\nu+1)q-1}
+  \right)^q
+  \prod_{j=1}^n
+  (1-|z_j|)^{-(\nu+1)q}.
+\end{align*}
+For $\nu\ge1$,
+\[
+  \frac{q(\nu+1)}
+       {q(\nu+1)-1}
+  \le2,
+\]
+so
+\[
+  |v_{\nu+1}(z)|
+  \le
+  A(2e)^qK^\nu M
+  \prod_{j=1}^n
+  (1-|z_j|)^{-(\nu+1)q}.
+\]
+Thus \eqref{eq:ckt-geometric-estimate} closes with
+\[
+  K=A(2e)^q.
+\]
+
+Assume now that
+\[
+  K<1.
+\]
+Choose
+\[
+  K<\gamma<1
+\]
+and define
+\[
+  \widetilde\Omega
+  =
+  \left\{
+  z\in\Omega:
+  \prod_{j=1}^n
+  (1-|z_j|)^q
+  >
+  \gamma
+  \right\}.
+\]
+For $z\in\widetilde\Omega$,
+\[
+  |v_\nu(z)|
+  \le
+  M
+  \left(
+  \frac{K}{\gamma}
+  \right)^\nu.
+\]
+Hence
+\[
+  \sum_{\nu=0}^{\infty}v_\nu
+\]
+converges uniformly in $\widetilde\Omega$.  Since
+\[
+  u_N
+  =
+  u_0+\sum_{\nu=0}^{N-1}v_\nu,
+\]
+the sequence $u_N$ converges uniformly to a function $u$.
+
+Uniform limits of analytic functions are analytic locally, and Cauchy
+estimates imply that the derivatives also converge locally uniformly.
+Thus, for every multi-index $\alpha$,
+\[
+  D^\alpha u_N
+  \longrightarrow
+  D^\alpha u
+\]
+locally uniformly in $\widetilde\Omega$.  Passing to the limit in
+\eqref{eq:ckt-picard-recursion} gives
+\[
+  D^\beta u
+  =
+  \sum_{|\alpha|\le q}
+  a_\alpha D^\alpha u
+  +
+  f.
+\]
+The Cauchy conditions pass to the limit in the same way.
+
+For uniqueness, let $u$ solve the homogeneous problem
+\[
+  D^\beta u
+  =
+  \sum_{|\alpha|\le q}
+  a_\alpha D^\alpha u
+\]
+with zero Cauchy data.  Since $u$ itself may be inserted at every stage
+of the homogeneous recursion, the same iteration estimate yields
+\[
+  |u(z)|
+  \le
+  M
+  \left[
+  K
+  \prod_{j=1}^n
+  (1-|z_j|)^{-q}
+  \right]^\nu
+\]
+for every $\nu$.  On $\widetilde\Omega$ the quantity in brackets is
+strictly smaller than $1$.  Letting $\nu\to\infty$ gives
+\[
+  u(z)=0.
+\]
+Thus the solution is unique.
+
+\medskip
+\noindent
+\textbf{Step 2: scaling.}
+
+We now recover the stated hypothesis, which only imposes smallness on
+the coefficients of order $q$ at the origin.  For $r>0$, define
+\[
+  U(z)=u(rz),
+  \qquad
+  F(z)=r^q f(rz).
+\]
+Since
+\[
+  D^\alpha U(z)
+  =
+  r^{|\alpha|}
+  (D^\alpha u)(rz),
+\]
+equation \eqref{eq:ckt-model-equation} becomes
+\begin{equation}
+\label{eq:ckt-isotropic-scaling}
+  D^\beta U
+  =
+  \sum_{|\alpha|\le q}
+  r^{q-|\alpha|}
+  a_\alpha(rz)D^\alpha U
+  +
+  F.
+\end{equation}
+The Cauchy conditions retain the same form.
+
+For $|\alpha|<q$, the factor
+\[
+  r^{q-|\alpha|}
+\]
+tends to zero with $r$.  For $|\alpha|=q$, no such factor appears, but
+continuity gives
+\[
+  a_\alpha(rz)\longrightarrow a_\alpha(0)
+\]
+uniformly on the unit polydisc as $r\to0$.  Hence Step~1 applies for
+sufficiently small $r$ provided
+\[
+  \sum_{|\alpha|=q}|a_\alpha(0)|
+  <
+  (2e)^{-q}.
+\]
+The precise numerical constant is irrelevant; what matters is that the
+smallness threshold depends only on $q$.  Rescaling back from $U$ to
+$u$ proves local existence and uniqueness.
+\end{proof}
+
+The smallness condition above is an intermediate device.  It can be
+removed by an anisotropic scaling whenever the distinguished
+multi-index $\beta$ lies outside the convex hull of the derivatives
+appearing on the right-hand side.
+
+% ----------------------------------------------------------------------------
+\begin{theorem}[Convex-hull criterion]
+\label{thm:ckt-convex-hull}
+Let
+\[
+  K
+  =
+  \left\{
+  \alpha:
+  a_\alpha\not\equiv0
+  \text{ in the right-hand side of }
+  \eqref{eq:ckt-model-equation}
+  \right\}.
+\]
+Assume
+\[
+  \beta\notin\operatorname{conv}K.
+\]
+Then the conclusion of
+Theorem~\ref{thm:ckt-small-coefficient} holds without any smallness
+assumption on the coefficients.
+\end{theorem}
+
+\begin{proof}
+Since $K$ is finite and
+\[
+  \beta\notin\operatorname{conv}K,
+\]
+the finite-dimensional separation theorem provides
+\[
+  \rho=(\rho_1,\ldots,\rho_n)\in\mathbb{R}^n
+\]
+such that, with
+\[
+  \rho(\alpha)
+  =
+  \rho_1\alpha_1+\cdots+\rho_n\alpha_n,
+\]
+one has
+\[
+  \rho(\alpha)<\rho(\beta)
+  \qquad
+  \text{for every }\alpha\in K.
+\]
+Because every $\alpha\in K$ satisfies
+\[
+  |\alpha|\le|\beta|,
+\]
+we may replace $\rho$ by
+\[
+  \rho+t(1,\ldots,1)
+\]
+with $t>0$ sufficiently large.  The strict inequalities are preserved:
+if $|\alpha|<|\beta|$ they become even stronger, while for
+$|\alpha|=|\beta|$ they are unchanged.  Hence we may assume
+\[
+  \rho_j>0,
+  \qquad
+  j=1,\ldots,n.
+\]
+
+For $\lambda>0$, set
+\[
+  \widetilde z
+  =
+  \left(
+  e^{-\lambda\rho_1}z_1,
+  \ldots,
+  e^{-\lambda\rho_n}z_n
+  \right)
+\]
+and define
+\[
+  U(z)=u(\widetilde z),
+  \qquad
+  \Phi(z)=\varphi(\widetilde z),
+  \qquad
+  F(z)=e^{-\lambda\rho(\beta)}f(\widetilde z).
+\]
+The chain rule gives
+\[
+  D^\alpha U(z)
+  =
+  e^{-\lambda\rho(\alpha)}
+  (D^\alpha u)(\widetilde z).
+\]
+Multiplying the transformed equation by
+$e^{-\lambda\rho(\beta)}$ gives
+\begin{equation}
+\label{eq:ckt-anisotropic-equation}
+  D^\beta U
+  =
+  \sum_{\alpha\in K}
+  a_\alpha(\widetilde z)
+  e^{\lambda(\rho(\alpha)-\rho(\beta))}
+  D^\alpha U
+  +
+  F.
+\end{equation}
+The initial conditions remain
+\[
+  D_j^k(U-\Phi)=0
+  \qquad
+  \text{on }z_j=0.
+\]
+
+For every $\alpha\in K$,
+\[
+  \rho(\alpha)-\rho(\beta)<0.
+\]
+Consequently,
+\[
+  e^{\lambda(\rho(\alpha)-\rho(\beta))}
+  \longrightarrow0
+  \qquad
+  \text{as }\lambda\to\infty.
+\]
+Since $\rho_j>0$, the point $\widetilde z$ remains in an arbitrarily
+small neighborhood of the origin when $\lambda$ is large.  Thus all
+coefficients in \eqref{eq:ckt-anisotropic-equation} become as small as
+required by Theorem~\ref{thm:ckt-small-coefficient}.  The theorem
+therefore gives an analytic solution $U$, and hence an analytic
+solution $u$ after reversing the change of variables.
+\end{proof}
+
+\begin{remark}[Weighted order]
+The ordinary scaling $z\mapsto rz$ distinguishes derivatives only by
+their total order $|\alpha|$.  The preceding anisotropic scaling
+assigns the weighted order
+\[
+  \rho(\alpha)=\rho\cdot\alpha.
+\]
+The separating hyperplane is chosen precisely so that every derivative
+on the right-hand side has strictly smaller weighted order than
+$D^\beta$.  This is the geometric content of the convex-hull
+condition.
+\end{remark}
+
+We can now state the classical theorem in its standard normal form.
+
+% ----------------------------------------------------------------------------
+\begin{theorem}[Cauchy--Kovalevsky]
+\label{thm:cauchy-kovalevsky}
+Consider the linear differential equation of order $m$
+\begin{equation}
+\label{eq:ckt-linear-equation}
+  \sum_{|\alpha|\le m}
+  a_\alpha(z)D^\alpha u(z)
+  =
+  f(z),
+\end{equation}
+where the coefficients $a_\alpha$ and the forcing term $f$ are
+analytic in a neighborhood of the origin.  Suppose the coefficient of
+$D_n^m$ is nonzero at the origin.
+
+Then, for every analytic function $\varphi$ near the origin, there
+exists a unique analytic solution $u$ of
+\eqref{eq:ckt-linear-equation}, defined in a neighborhood of the
+origin, such that
+\begin{equation}
+\label{eq:ckt-standard-cauchy-data}
+  D_n^j(u-\varphi)=0
+  \qquad
+  \text{on }z_n=0,
+  \qquad
+  0\le j<m.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \beta=(0,\ldots,0,m).
+\]
+Since the coefficient of $D_n^m$ is nonzero at the origin, it remains
+nonzero after shrinking the neighborhood.  Divide
+\eqref{eq:ckt-linear-equation} by this coefficient and move every term
+except $D_n^m u$ to the right-hand side.  We obtain
+\[
+  D^\beta u
+  =
+  \sum_{\alpha\in K}
+  b_\alpha(z)D^\alpha u
+  +
+  g(z).
+\]
+Every $\alpha\in K$ satisfies
+\[
+  \alpha_n<m.
+\]
+Indeed, if $|\alpha|\le m$ and $\alpha_n=m$, then necessarily
+\[
+  \alpha=(0,\ldots,0,m)=\beta,
+\]
+and that term has already been placed on the left-hand side.
+
+Therefore the linear functional
+\[
+  \rho(\alpha)=\alpha_n
+\]
+satisfies
+\[
+  \rho(\alpha)<m=\rho(\beta)
+  \qquad
+  \text{for every }\alpha\in K.
+\]
+Hence
+\[
+  \beta\notin\operatorname{conv}K,
+\]
+and Theorem~\ref{thm:ckt-convex-hull} gives the result.
+\end{proof}
+
+\begin{remark}[Equivalent form of the Cauchy data]
+Instead of prescribing a single function $\varphi$, one may prescribe
+arbitrary analytic functions
+\[
+  g_0(z'),\ldots,g_{m-1}(z'),
+  \qquad
+  z'=(z_1,\ldots,z_{n-1}),
+\]
+through
+\[
+  D_n^j u(z',0)=g_j(z'),
+  \qquad
+  0\le j<m.
+\]
+Indeed, the analytic function
+\[
+  \varphi(z',z_n)
+  =
+  \sum_{j=0}^{m-1}
+  \frac{z_n^j}{j!}g_j(z')
+\]
+satisfies
+\[
+  D_n^j\varphi(z',0)=g_j(z').
+\]
+Thus the formulation of
+Theorem~\ref{thm:cauchy-kovalevsky} contains the usual collection of
+$m$ analytic Cauchy data.
+
+The source prints $0\le j<n$ in the corresponding display; the order
+of the equation shows that the consistent range is $0\le j<m$.
+\end{remark}
+
+
+% ----------------------------------------------------------------------------
+\subsection{Real Analytic Functions}
+\label{subsec:ckt-real-analytic-functions}
+
+The preceding argument was formulated over $\mathbb{C}^n$ because
+Cauchy's integral formula provides the required derivative estimates.
+The result has an immediate real-analytic counterpart.
+
+\begin{definition}[Real analytic function]
+Let $\Omega\subset\mathbb{R}^n$ be open and $x^0\in\Omega$.  A function
+$f:\Omega\to\mathbb{R}$ is \emph{real analytic at $x^0$} if there exists
+$r>0$ such that
+\[
+  B_r(x^0)\subset\Omega
+\]
+and
+\begin{equation}
+\label{eq:real-analytic-expansion}
+  f(x)
+  =
+  \sum_\alpha
+  a_\alpha(x-x^0)^\alpha
+\end{equation}
+for $x\in B_r(x^0)$, where the power series converges there and the
+coefficients $a_\alpha$ are real.
+\end{definition}
+
+Termwise differentiation gives
+\begin{equation}
+\label{eq:real-analytic-derivative-series}
+  D^\beta f(x)
+  =
+  \sum_\alpha
+  \frac{(\alpha+\beta)!}{\alpha!}
+  a_{\alpha+\beta}
+  (x-x^0)^\alpha.
+\end{equation}
+In particular,
+\[
+  D^\beta f(x^0)
+  =
+  \beta!a_\beta.
+\]
+Thus a real analytic function is determined locally by all of its
+derivatives at one point.
+
+The same convergent series may be evaluated at complex arguments.
+Consequently, every real analytic function admits a holomorphic
+extension to some complex neighborhood of each point of its real
+domain.  This assertion is local: a real analytic function on all of
+$\mathbb{R}^n$ need not extend holomorphically to a complex
+neighborhood of uniform width.
+
+The distinction between smoothness and analyticity is essential.
+Consider
+\[
+  f(x)
+  =
+  \begin{cases}
+    e^{-1/x^2}, & x>0,\\[1mm]
+    0, & x\le0.
+  \end{cases}
+\]
+Then
+\[
+  f\in C^\infty(\mathbb{R}),
+\]
+and
+\[
+  f^{(k)}(0)=0
+  \qquad
+  \text{for every }k\ge0.
+\]
+Its Taylor series at the origin is therefore identically zero, while
+$f(x)>0$ for $x>0$.  Hence $f$ is not analytic at $0$.
+
+The difference between $C^\infty$ and $C^\omega$ can be characterized
+quantitatively by factorial growth of derivatives.
+
+\begin{theorem}[Derivative criterion for real analyticity]
+\label{thm:real-analytic-derivative-criterion}
+Let $\Omega\subset\mathbb{R}^n$ be open and
+$f\in C^\infty(\Omega)$.  Then $f$ is real analytic at
+$x^0\in\Omega$ if and only if there exist constants $r>0$ and $M>0$
+such that
+\[
+  B_r(x^0)\subset\Omega
+\]
+and
+\begin{equation}
+\label{eq:real-analytic-factorial-bound}
+  |D^\beta f(x)|
+  \le
+  M\frac{\beta!}{r^{n|\beta|}}
+\end{equation}
+for every $x\in B_r(x^0)$ and every multi-index $\beta$.
+\end{theorem}
+
+The theorem is stated here without proof.  The important feature is
+the factorial factor $\beta!$.  Renaming the positive radius constant,
+\eqref{eq:real-analytic-factorial-bound} has the familiar equivalent
+form
+\[
+  |D^\beta f(x)|
+  \le
+  M R^{-|\beta|}\beta!.
+\]
+Such factorial control is precisely the real-variable signature of
+analyticity and mirrors the complex Cauchy estimates used above.
+
+\begin{remark}[Local complexification]
+The complex proof of Cauchy--Kovalevsky therefore immediately yields
+the corresponding local theorem for real analytic coefficients and
+real analytic data: first extend the data holomorphically to a complex
+neighborhood, solve the complex problem, and then restrict the
+solution to the real domain.  No global complex extension is required.
+\end{remark}
+
+
+% ----------------------------------------------------------------------------
+\subsection{Non-characteristic Cauchy Problem}
+\label{subsec:ckt-noncharacteristic-cauchy-problem}
+
+Theorem~\ref{thm:cauchy-kovalevsky} prescribes Cauchy data on the
+coordinate hypersurface
+\[
+  z_n=0
+\]
+and assumes that the coefficient of the highest normal derivative
+$D_n^m u$ does not vanish.  The geometric version replaces the
+coordinate plane by a general hypersurface and the distinguished
+derivative by differentiation in its normal direction.
+
+Consider a general quasilinear equation of order $m$,
+\begin{equation}
+\label{eq:ckt-general-quasilinear}
+  \sum_{|\alpha|\le m}
+  a_\alpha D^\alpha u
+  +
+  a_0
+  =
+  0
+  \qquad
+  \text{in }\Omega\subset\mathbb{R}^n,
+\end{equation}
+where, in general,
+\[
+  a_\alpha
+  =
+  a_\alpha
+  \bigl(
+  x,D^\beta u:\ |\beta|<m
+  \bigr).
+\]
+Thus the coefficients of the derivatives of order $m$ may depend on
+$x$ and on the derivatives of $u$ of order at most $m-1$, but not on
+the derivatives of order $m$ themselves.
+
+Let
+\[
+  \Gamma\subset\Omega
+\]
+be a smooth hypersurface and let
+\[
+  \nu(x)
+  =
+  \bigl(
+  \nu_1(x),\ldots,\nu_n(x)
+  \bigr)
+\]
+be a smoothly varying normal field on $\Gamma$.
+
+Following the convention used here, define the $j$th normal derivative
+on $\Gamma$ by
+\begin{equation}
+\label{eq:ckt-normal-derivative}
+  \frac{\partial^j u}{\partial\nu^j}(x)
+  =
+  \sum_{|\alpha|=j}
+  \nu^\alpha(x)D^\alpha u(x),
+  \qquad
+  j=0,\ldots,m-1.
+\end{equation}
+Given functions
+\[
+  g_j:\Gamma\to\mathbb{R},
+  \qquad
+  j=0,\ldots,m-1,
+\]
+the associated Cauchy problem is
+\begin{equation}
+\label{eq:ckt-general-cauchy-data}
+  \frac{\partial^j u}{\partial\nu^j}
+  =
+  g_j
+  \qquad
+  \text{on }\Gamma,
+  \qquad
+  j=0,\ldots,m-1.
+\end{equation}
+The collection
+\[
+  \{g_0,\ldots,g_{m-1}\}
+\]
+is called the \emph{Cauchy data on $\Gamma$}.
+
+The highest-order part of
+\eqref{eq:ckt-general-quasilinear} is encoded by the principal
+polynomial
+\[
+  p_m(x,\xi)
+  =
+  \sum_{|\alpha|=m}
+  a_\alpha \xi^\alpha.
+\]
+
+\begin{definition}[Non-characteristic hypersurface]
+The hypersurface $\Gamma$ is \emph{non-characteristic} for
+\eqref{eq:ckt-general-quasilinear} if
+\begin{equation}
+\label{eq:ckt-noncharacteristic-condition}
+  A(x)
+  :=
+  \sum_{|\alpha|=m}
+  a_\alpha
+  \nu^\alpha(x)
+  =
+  p_m(x,\nu(x))
+  \neq0
+  \qquad
+  \text{for every }x\in\Gamma.
+\end{equation}
+If $A(x)=0$ at a point, the hypersurface is characteristic there.
+\end{definition}
+
+Since the coefficients $a_\alpha$ depend only on derivatives of
+orders below $m$, their values on $\Gamma$ are already determined by
+the lower-order Cauchy jet.  Hence
+\eqref{eq:ckt-noncharacteristic-condition} can be checked from the
+equation and the prescribed Cauchy data before the unknown highest
+normal derivative is known.
+
+The meaning of the non-characteristic condition becomes transparent
+in local coordinates.  Near a point $x^0\in\Gamma$, choose coordinates
+\[
+  y=(y',y_n)
+\]
+such that
+\[
+  \Gamma=\{y_n=0\}.
+\]
+The Cauchy data prescribe
+\[
+  u,\,
+  \partial_{y_n}u,\,
+  \ldots,\,
+  \partial_{y_n}^{m-1}u
+  \qquad
+  \text{on }y_n=0.
+\]
+Tangential differentiation with respect to $y'$ then determines all
+mixed derivatives
+\[
+  D_{y'}^\gamma
+  \partial_{y_n}^j u
+  \qquad
+  \text{on }\Gamma,
+  \qquad
+  j<m.
+\]
+Thus every derivative of total order at most $m-1$ is known on the
+initial hypersurface.
+
+At order $m$, the equation itself supplies the missing normal
+derivative.  After flattening the hypersurface, the coefficient of
+\[
+  \partial_{y_n}^m u
+\]
+is, up to the nonzero factor introduced by the coordinate change,
+precisely
+\[
+  p_m(x,\nu(x)).
+\]
+If \eqref{eq:ckt-noncharacteristic-condition} holds, the equation can
+therefore be solved for the highest normal derivative:
+\[
+  \partial_{y_n}^m u
+  =
+  F
+  \left(
+  y,
+  D^\gamma u:\ |\gamma|\le m,\ 
+  \gamma_n<m
+  \right).
+\]
+This is exactly the normal form required by the
+Cauchy--Kovalevsky theorem.
+
+The same mechanism determines all higher derivatives recursively.
+Once the derivatives of order at most $m$ are known on $\Gamma$,
+differentiate the equation tangentially and normally; the
+non-characteristic coefficient again allows the newly appearing
+highest normal derivative to be solved in terms of derivatives already
+known.  Formally, the complete Taylor jet of an analytic solution along
+$\Gamma$ is therefore fixed by the Cauchy data and the equation.
+
+\begin{observation}[Flattening a non-characteristic surface]
+The geometric definitions above make sense for a smooth hypersurface.
+To apply the analytic Cauchy--Kovalevsky theorem itself, the relevant
+objects must lie in the analytic category: locally one assumes that
+the coefficients, the Cauchy data, and the hypersurface are real
+analytic.  An analytic change of variables then flattens
+$\Gamma$ to $y_n=0$, while
+\[
+  p_m(x,\nu(x))\neq0
+\]
+ensures that the transformed coefficient of
+$\partial_{y_n}^m u$ is nonzero.  The problem is consequently reduced
+to Theorem~\ref{thm:cauchy-kovalevsky}.
+\end{observation}
+
+The non-characteristic condition is therefore not a technical
+decoration.  It is precisely the condition that permits the equation
+to determine the first normal derivative not already supplied by the
+Cauchy data:
+\[
+  \boxed{
+  \text{Cauchy data through order }m-1
+  +
+  \text{PDE}
+  +
+  \text{non-characteristicity}
+  \Longrightarrow
+  \text{full analytic jet}.
+  }
+\]
+This geometric interpretation will also be essential when uniqueness
+is revisited in Holmgren's theorem.
+
+% ============================================================================
+\section{A Generalization: Application to First-Order Systems}
+\label{sec:ckt-first-order-systems}
+
+The preceding argument treats a scalar equation by controlling
+derivatives on shrinking complex domains.  The same mechanism extends
+naturally to systems.  The essential point is that differentiation is
+not bounded on a fixed space of analytic functions, but becomes
+bounded when one passes from a larger complex strip to a smaller one.
+
+Consider the linear first-order system
+\begin{equation}
+\label{eq:ckt-first-order-system}
+  \frac{\partial u}{\partial t}
+  =
+  \sum_{j=1}^{n}
+  B_j(t,z)\frac{\partial u}{\partial z_j}
+  +
+  B_0(t,z)u
+  +
+  f(t,z),
+\end{equation}
+with initial condition
+\begin{equation}
+\label{eq:ckt-first-order-system-data}
+  u(0,z)=u_0(z).
+\end{equation}
+Here
+\[
+  u(t,z),f(t,z)\in\mathbb{C}^N,
+\]
+while
+\[
+  B_0(t,z),B_1(t,z),\ldots,B_n(t,z)
+  \in\mathbb{C}^{N\times N}.
+\]
+
+We assume that the coefficients and forcing term are analytic in the
+spatial variables in a fixed complex strip.  The solution will be
+constructed in a smaller strip; the loss of strip width is the
+analytic counterpart of the loss of derivatives that appears in more
+general PDE theories.
+
+% ----------------------------------------------------------------------------
+\Needspace{6\baselineskip}
+\BPDEDetailBookmark{A scale of analytic Banach spaces}{bpde.detail.8.1}
+\subsection*{A scale of analytic Banach spaces}
+
+Fix
+\[
+  0<\rho_0<\rho_1,
+  \qquad
+  \delta=\rho_1-\rho_0.
+\]
+For $0\le\sigma\le1$, set
+\[
+  \rho(\sigma)
+  =
+  \rho_0+\sigma(\rho_1-\rho_0)
+  =
+  \rho_0+\sigma\delta
+\]
+and define
+\[
+  \Omega_\sigma
+  =
+  \left\{
+  z=(z_1,\ldots,z_n)\in\mathbb{C}^n:
+  |\operatorname{Im}z_j|<\rho(\sigma),
+  \quad
+  j=1,\ldots,n
+  \right\}.
+\]
+Thus
+\[
+  \sigma'<\sigma
+  \quad\Longrightarrow\quad
+  \Omega_{\sigma'}\subset\Omega_\sigma,
+\]
+and
+\[
+  \rho(\sigma)-\rho(\sigma')
+  =
+  \delta(\sigma-\sigma').
+\]
+
+Let $\mathcal A_\sigma$ denote the Banach space of bounded analytic
+functions in $\Omega_\sigma$, equipped with
+\[
+  \|u\|_\sigma
+  =
+  \sup_{z\in\Omega_\sigma}|u(z)|.
+\]
+For vector- or matrix-valued functions we use the same notation with
+any fixed norm on the finite-dimensional target space.
+
+We also write
+\[
+  X_\sigma
+  =
+  C^1([0,T];\mathcal A_\sigma).
+\]
+The inclusion
+\[
+  \mathcal A_\sigma
+  \hookrightarrow
+  \mathcal A_{\sigma'}
+\]
+is continuous with norm at most $1$ whenever
+\[
+  0\le\sigma'<\sigma\le1.
+\]
+
+The fundamental estimate is the following consequence of Cauchy's
+formula.
+
+\begin{lemma}[Loss of analytic width under differentiation]
+\label{lem:ckt-analytic-strip-derivative}
+Let
+\[
+  0\le\sigma'<\sigma\le1.
+\]
+Then
+\[
+  D_j:
+  \mathcal A_\sigma
+  \longrightarrow
+  \mathcal A_{\sigma'}
+\]
+is continuous and satisfies
+\begin{equation}
+\label{eq:ckt-strip-derivative-estimate}
+  \|D_j u\|_{\sigma'}
+  \le
+  \frac{1}
+       {\delta(\sigma-\sigma')}
+  \|u\|_\sigma,
+  \qquad
+  j=1,\ldots,n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix
+\[
+  z\in\Omega_{\sigma'}.
+\]
+In the $z_j$ variable, the disc centered at $z_j$ with radius
+\[
+  r=\delta(\sigma-\sigma')
+\]
+is contained in the corresponding strip of width $\rho(\sigma)$.
+Holding the remaining variables fixed and applying Cauchy's formula,
+\[
+  D_j u(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-z_j|=r}
+  \frac{
+  u(z_1,\ldots,z_{j-1},\zeta,z_{j+1},\ldots,z_n)
+  }
+  {(\zeta-z_j)^2}\,d\zeta.
+\]
+Hence
+\[
+  |D_j u(z)|
+  \le
+  r^{-1}\|u\|_\sigma.
+\]
+Taking the supremum over $\Omega_{\sigma'}$ gives
+\eqref{eq:ckt-strip-derivative-estimate}.
+\end{proof}
+
+The factor
+\[
+  (\sigma-\sigma')^{-1}
+\]
+records precisely the loss of analyticity caused by one spatial
+derivative.
+
+Define
+\begin{equation}
+\label{eq:ckt-system-operator-B}
+  B(t)
+  =
+  \sum_{j=1}^{n}
+  B_j(t,z)D_j
+  +
+  B_0(t,z).
+\end{equation}
+Assume
+\[
+  B_0,B_1,\ldots,B_n,f\in X_1
+\]
+componentwise and choose $M>0$ such that
+\[
+  \|B_j(t,\cdot)\|_1\le M,
+  \qquad
+  \|B_0(t,\cdot)\|_1\le M,
+  \qquad
+  \|f(t,\cdot)\|_1\le M
+\]
+for
+\[
+  0\le t\le T,
+  \qquad
+  j=1,\ldots,n.
+\]
+
+For
+\[
+  0\le\sigma'<\sigma\le1,
+\]
+Lemma~\ref{lem:ckt-analytic-strip-derivative} gives
+\begin{align*}
+  \|B(t)u\|_{\sigma'}
+  &\le
+  M
+  \sum_{j=1}^{n}
+  \|D_j u\|_{\sigma'}
+  +
+  M\|u\|_{\sigma'}
+  \\
+  &\le
+  \left[
+    \frac{nM}
+         {\delta(\sigma-\sigma')}
+    +
+    M
+  \right]
+  \|u\|_\sigma.
+\end{align*}
+Since
+\[
+  0<\sigma-\sigma'\le1,
+\]
+we may set
+\begin{equation}
+\label{eq:ckt-system-C}
+  C
+  =
+  \left(
+  n\delta^{-1}+1
+  \right)M
+\end{equation}
+and obtain the uniform bound
+\begin{equation}
+\label{eq:ckt-B-loss-estimate}
+  \boxed{
+  \|B(t)u\|_{\sigma'}
+  \le
+  \frac{C}{\sigma-\sigma'}
+  \|u\|_\sigma.
+  }
+\end{equation}
+
+\begin{remark}[Why a single Banach space is insufficient]
+On a fixed space $\mathcal A_\sigma$, differentiation is generally
+unbounded.  Estimate~\eqref{eq:ckt-B-loss-estimate} becomes available
+only after passing to the smaller space $\mathcal A_{\sigma'}$.
+Consequently, the usual Picard--Lindel\"of theorem on one Banach space
+cannot be applied directly.  The iteration must distribute the loss of
+analytic width over its successive steps.
+\end{remark}
+
+We now obtain the system version of the Cauchy--Kovalevsky theorem.
+
+\begin{theorem}[Cauchy--Kovalevsky theorem for first-order systems]
+\label{thm:ckt-first-order-system}
+Assume the hypotheses above and let
+\[
+  u_0\in\mathcal A_1.
+\]
+Then there exists
+\[
+  T_0\in(0,T]
+\]
+such that the Cauchy problem
+\eqref{eq:ckt-first-order-system}--%
+\eqref{eq:ckt-first-order-system-data}
+has a unique solution
+\[
+  u\in C^1([0,T_0);\mathcal A_0).
+\]
+
+More precisely, after enlarging $C$ if necessary so that
+\[
+  (Ce)^{-1}<T,
+\]
+the solution satisfies
+\[
+  u\in
+  C^1
+  \left(
+  [0,(Ce)^{-1}(1-\sigma));
+  \mathcal A_\sigma
+  \right)
+\]
+for every
+\[
+  0\le\sigma<1.
+\]
+\end{theorem}
+
+\begin{proof}
+The differential equation is equivalent to the integral equation
+\begin{equation}
+\label{eq:ckt-system-integral}
+  u(t)
+  =
+  u_0
+  +
+  \int_0^t
+  \bigl(
+  B(s)u(s)+f(s)
+  \bigr)\,ds.
+\end{equation}
+We construct a solution by Picard iteration.
+
+\medskip
+\noindent
+\textbf{Existence.}
+
+Set
+\[
+  u^{(0)}(t)=0
+\]
+and define recursively
+\begin{equation}
+\label{eq:ckt-system-picard}
+  u^{(k+1)}(t)
+  =
+  u_0
+  +
+  \int_0^t
+  \bigl(
+  B(s)u^{(k)}(s)+f(s)
+  \bigr)\,ds,
+  \qquad
+  k=0,1,\ldots.
+\end{equation}
+For every $\sigma<1$, all iterates are well defined as
+$\mathcal A_\sigma$-valued functions.
+
+Introduce the successive differences
+\[
+  v^{(0)}=u^{(1)}
+\]
+and
+\[
+  v^{(k)}
+  =
+  u^{(k+1)}-u^{(k)},
+  \qquad
+  k\ge1.
+\]
+Then
+\[
+  u^{(N+1)}
+  =
+  \sum_{k=0}^{N}v^{(k)}
+\]
+and, by linearity of $B$,
+\begin{equation}
+\label{eq:ckt-system-difference}
+  v^{(k+1)}(t)
+  =
+  \int_0^t
+  B(s)v^{(k)}(s)\,ds.
+\end{equation}
+
+Choose
+\[
+  M_1
+  =
+  \|u_0\|_1
+  +
+  \max_{0\le t\le T}
+  \int_0^t
+  \|f(s)\|_1\,ds.
+\]
+Since
+\[
+  v^{(0)}(t)
+  =
+  u_0+\int_0^t f(s)\,ds,
+\]
+we have
+\[
+  \|v^{(0)}(t)\|_\sigma
+  \le M_1
+\]
+for every $\sigma<1$.
+
+We claim that
+\begin{equation}
+\label{eq:ckt-system-geometric-bound}
+  \boxed{
+  \|v^{(k)}(t)\|_\sigma
+  \le
+  M_1
+  \left(
+    \frac{Cet}{1-\sigma}
+  \right)^k
+  }
+\end{equation}
+for every $k\ge0$.
+
+The case $k=0$ has just been established.  For the first induction
+step one may take
+\[
+  \widetilde\sigma
+  =
+  \frac{1+\sigma}{2}
+\]
+in \eqref{eq:ckt-B-loss-estimate}; since $2<e$, this already yields
+the required bound for $v^{(1)}$.
+
+Assume now that \eqref{eq:ckt-system-geometric-bound} holds for some
+$k\ge1$.  Choose
+\begin{equation}
+\label{eq:ckt-optimal-strip-choice}
+  \widetilde\sigma
+  =
+  \sigma+
+  \frac{1-\sigma}{k+1}.
+\end{equation}
+Then
+\[
+  \widetilde\sigma-\sigma
+  =
+  \frac{1-\sigma}{k+1}
+\]
+and
+\[
+  1-\widetilde\sigma
+  =
+  \frac{k}{k+1}(1-\sigma).
+\]
+Using
+\eqref{eq:ckt-system-difference},
+\eqref{eq:ckt-B-loss-estimate},
+and the induction hypothesis,
+\begin{align*}
+  \|v^{(k+1)}(t)\|_\sigma
+  &\le
+  \frac{C}{\widetilde\sigma-\sigma}
+  \int_0^t
+  \|v^{(k)}(s)\|_{\widetilde\sigma}
+  \,ds
+  \\
+  &\le
+  M_1
+  \frac{C}{\widetilde\sigma-\sigma}
+  \left(
+    \frac{Ce}{1-\widetilde\sigma}
+  \right)^k
+  \frac{t^{k+1}}{k+1}.
+\end{align*}
+Substituting
+\eqref{eq:ckt-optimal-strip-choice},
+\[
+  \|v^{(k+1)}(t)\|_\sigma
+  \le
+  M_1
+  \left(
+    \frac{Ct}{1-\sigma}
+  \right)^{k+1}
+  e^k
+  \left(
+    1+\frac{1}{k}
+  \right)^k.
+\]
+Since
+\[
+  \left(
+  1+\frac{1}{k}
+  \right)^k
+  \le e,
+\]
+we obtain
+\[
+  \|v^{(k+1)}(t)\|_\sigma
+  \le
+  M_1
+  \left(
+    \frac{Cet}{1-\sigma}
+  \right)^{k+1}.
+\]
+The induction is complete.
+
+Fix
+\[
+  0\le\sigma<1.
+\]
+If
+\[
+  t<
+  \frac{1-\sigma}{Ce},
+\]
+then
+\[
+  \frac{Cet}{1-\sigma}<1.
+\]
+Hence
+\[
+  \sum_{k=0}^{\infty}v^{(k)}(t)
+\]
+converges absolutely in $\mathcal A_\sigma$, uniformly on every compact
+time interval contained in
+\[
+  \left[
+  0,
+  \frac{1-\sigma}{Ce}
+  \right).
+\]
+Denote the sum by $u(t)$.  Since
+\[
+  u^{(N+1)}
+  =
+  \sum_{k=0}^{N}v^{(k)},
+\]
+we have
+\[
+  u^{(N)}\longrightarrow u
+\]
+in $\mathcal A_\sigma$ locally uniformly in time.
+
+To pass to the integral equation, fix a compact interval
+\[
+  [0,T']\Subset
+  \left[
+  0,
+  \frac{1-\sigma}{Ce}
+  \right).
+\]
+Choose
+\[
+  \widehat\sigma>\sigma
+\]
+so close to $\sigma$ that
+\[
+  T'
+  <
+  \frac{1-\widehat\sigma}{Ce}.
+\]
+The series then converges in $\mathcal A_{\widehat\sigma}$ on
+$[0,T']$, while
+\[
+  B(t):
+  \mathcal A_{\widehat\sigma}
+  \longrightarrow
+  \mathcal A_\sigma
+\]
+is uniformly bounded.  We may therefore pass to the limit in
+\eqref{eq:ckt-system-picard} and obtain
+\[
+  u(t)
+  =
+  u_0
+  +
+  \int_0^t
+  \bigl(
+  B(s)u(s)+f(s)
+  \bigr)\,ds
+\]
+as an identity in $\mathcal A_\sigma$.
+
+The integrand is continuous as an $\mathcal A_\sigma$-valued
+function, hence
+\[
+  u\in C^1([0,T'];\mathcal A_\sigma)
+\]
+and differentiation gives
+\[
+  \partial_tu
+  =
+  B(t)u+f.
+\]
+Since $T'$ is arbitrary,
+\[
+  u\in
+  C^1
+  \left(
+  [0,(Ce)^{-1}(1-\sigma));
+  \mathcal A_\sigma
+  \right).
+\]
+Taking $\sigma=0$ proves existence with
+\[
+  T_0=(Ce)^{-1}.
+\]
+
+\medskip
+\noindent
+\textbf{Uniqueness.}
+
+Let $u$ and $\widetilde u$ be two solutions and put
+\[
+  w=u-\widetilde u.
+\]
+Then
+\begin{equation}
+\label{eq:ckt-system-uniqueness-integral}
+  w(t)
+  =
+  \int_{t_0}^{t}
+  B(s)w(s)\,ds
+\end{equation}
+whenever
+\[
+  w(t_0)=0.
+\]
+
+Suppose first that $w$ takes values in some
+$\mathcal A_\sigma$ with $\sigma>0$.  Fix
+\[
+  0\le\sigma'<\sigma
+\]
+and let
+\[
+  M_2(t)
+  =
+  \sup_{s\in[t_0,t]}
+  \|w(s)\|_\sigma,
+\]
+with the obvious interpretation when $t<t_0$.
+
+We claim that, for every integer $k\ge0$,
+\begin{equation}
+\label{eq:ckt-system-uniqueness-iteration}
+  \|w(t)\|_{\sigma'}
+  \le
+  M_2(t)
+  \left(
+  \frac{Ce|t-t_0|}
+       {\sigma-\sigma'}
+  \right)^k.
+\end{equation}
+For $k=0$ this is immediate.  Assuming the estimate for $k$, insert it
+into
+\eqref{eq:ckt-system-uniqueness-integral}
+and distribute the analytic-width loss over $k+1$ equal pieces.
+Exactly the same calculation used in
+\eqref{eq:ckt-system-geometric-bound} gives the estimate with
+$k$ replaced by $k+1$.
+
+If
+\[
+  |t-t_0|
+  <
+  \frac{\sigma-\sigma'}{2Ce},
+\]
+then
+\[
+  \|w(t)\|_{\sigma'}
+  \le
+  2^{-k}M_2(t)
+\]
+for every $k$.  Letting $k\to\infty$ gives
+\[
+  w(t)=0
+  \qquad
+  \text{in }\Omega_{\sigma'}.
+\]
+By analyticity,
+\[
+  w(t)=0
+  \qquad
+  \text{in }\Omega_\sigma.
+\]
+
+Consequently, the set
+\[
+  Z
+  =
+  \{t:w(t)=0\}
+\]
+is both closed and locally open in the interval of existence.  Since
+\[
+  0\in Z,
+\]
+connectedness gives
+\[
+  Z=[0,T_0).
+\]
+
+Finally, if the solutions are initially assumed only to take values in
+$\mathcal A_0$, choose any strip strictly contained in $\Omega_0$.
+The preceding argument applies to the corresponding smaller analytic
+scale, and shows that $w$ vanishes on that strip.  The identity theorem
+then gives
+\[
+  w=0
+  \qquad
+  \text{throughout }\Omega_0.
+\]
+Thus the solution in the theorem is unique.
+\end{proof}
+
+\begin{remark}[Shrinking radius of analyticity]
+The estimate
+\[
+  t<
+  \frac{1-\sigma}{Ce}
+\]
+may be rewritten as
+\[
+  \sigma<1-Cet.
+\]
+Thus the proof does more than establish local existence: it exhibits
+an explicit linear loss of the available analytic width.  Spatial
+differentiation consumes analyticity, and the Picard iteration keeps
+the accumulated loss below the width initially available.
+\end{remark}
+
+If the coefficients and data are defined for
+\[
+  -T\le t\le T,
+\]
+the same argument may be applied in both time directions, giving an
+analytic solution on
+\[
+  (-T_0,T_0)
+\]
+for some $T_0>0$.
+
+
+% ============================================================================
+\section{Holmgren's Uniqueness Theorem}
+\label{sec:holmgren-uniqueness}
+
+The Cauchy--Kovalevsky theorem establishes both existence and
+uniqueness in the class of analytic solutions.  It does not by itself
+exclude the possibility that two distinct nonanalytic smooth solutions
+have the same Cauchy data.  Holmgren's theorem shows that, for a linear
+operator with analytic coefficients, the uniqueness conclusion is much
+stronger: the solution itself need not be analytic.
+
+Existence in a nonanalytic class is a different matter and is not
+asserted by the theorem.
+
+Let
+\[
+  P(x,D)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)D^\alpha
+\]
+be a linear differential operator of order $m$, and let
+\[
+  p_m(x,\xi)
+  =
+  \sum_{|\alpha|=m}
+  a_\alpha(x)\xi^\alpha
+\]
+denote its principal symbol.
+
+\begin{theorem}[Holmgren's uniqueness theorem]
+\label{thm:holmgren-uniqueness}
+Let
+\[
+  \Omega\subset\mathbb{R}^n
+\]
+be open, and suppose that the coefficients of
+\[
+  P(x,D)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)D^\alpha
+\]
+are real analytic.  Let $S\subset\Omega$ be an analytic hypersurface
+which is non-characteristic for $P$.
+
+Then the Cauchy problem
+\begin{equation}
+\label{eq:holmgren-cauchy-problem}
+  P(x,D)u=f
+  \qquad
+  \text{in }\Omega,
+\end{equation}
+with Cauchy data
+\begin{equation}
+\label{eq:holmgren-cauchy-data}
+  D^\beta u=g_\beta
+  \qquad
+  \text{on }S,
+  \qquad
+  |\beta|\le m-1,
+\end{equation}
+has at most one smooth solution in a neighborhood of $S$.
+
+The functions $f$ and $g_\beta$ need only be smooth; they are not
+required to be analytic.
+\end{theorem}
+
+The proof below follows the classical duality argument.  We record its
+essential mechanism but, as in the original treatment, leave the
+geometric continuation step as part of the proof sketch.
+
+\begin{proof}[Proof sketch]
+By linearity it suffices to consider a smooth solution satisfying
+\begin{equation}
+\label{eq:holmgren-homogeneous}
+  Pu=0
+\end{equation}
+and
+\begin{equation}
+\label{eq:holmgren-zero-data}
+  D^\beta u=0
+  \qquad
+  \text{on }S,
+  \qquad
+  |\beta|\le m-1,
+\end{equation}
+and prove that
+\[
+  u=0
+\]
+near $S$.
+
+The argument is dual.  If $G$ is a bounded region and one can show
+\[
+  \int_G uw\,dx=0
+\]
+for a dense collection of functions $w$, then necessarily
+\[
+  u=0
+  \qquad
+  \text{in }G.
+\]
+
+The formal adjoint of $P$ is
+\begin{equation}
+\label{eq:holmgren-formal-adjoint}
+  P^*(x,D)v
+  =
+  \sum_{|\alpha|\le m}
+  (-1)^{|\alpha|}
+  D^\alpha
+  \bigl(
+  a_\alpha(x)v
+  \bigr).
+\end{equation}
+Its principal part is
+\[
+  \sum_{|\alpha|=m}
+  (-1)^m
+  a_\alpha(x)D^\alpha v,
+\]
+so
+\[
+  p_m^*(x,\xi)
+  =
+  (-1)^m p_m(x,\xi).
+\]
+Hence $P$ and $P^*$ have exactly the same characteristic
+hypersurfaces.
+
+Let
+\[
+  S_0\Subset S
+\]
+be a compact piece of the original Cauchy surface.  Choose another
+analytic hypersurface $S_1$ having the same boundary as $S_0$, such
+that both $S_0$ and $S_1$ are non-characteristic, and let $G$ denote
+the region enclosed by them:
+\[
+  \partial G=S_0\cup S_1.
+\]
+
+For a polynomial $w$, consider the adjoint Cauchy problem
+\begin{equation}
+\label{eq:holmgren-adjoint-problem}
+  P^*v=w
+  \qquad
+  \text{in }G,
+\end{equation}
+with
+\begin{equation}
+\label{eq:holmgren-adjoint-data}
+  D^\beta v=0
+  \qquad
+  \text{on }S_1,
+  \qquad
+  |\beta|\le m-1.
+\end{equation}
+Assume for the moment that this problem has an analytic solution
+throughout $G$.
+
+Integration by parts, or equivalently the Green identity associated
+with $P$ and $P^*$, gives
+\begin{align}
+  \int_G uw\,dx
+  &=
+  \int_G uP^*v\,dx
+  \notag\\
+  &=
+  \int_G (Pu)v\,dx
+  +
+  \text{boundary terms}.
+  \label{eq:holmgren-duality}
+\end{align}
+The interior term vanishes because
+\[
+  Pu=0.
+\]
+Every boundary contribution contains derivatives of order at most
+$m-1$ of one of the two factors.  On $S_0$ these vanish by
+\eqref{eq:holmgren-zero-data}, whereas on $S_1$ they vanish by
+\eqref{eq:holmgren-adjoint-data}.  Therefore
+\[
+  \int_Guw\,dx=0.
+\]
+
+Since polynomials restricted to $\overline G$ form an algebra that
+contains the constants and separates points, the Stone--Weierstrass
+theorem gives density in $C(\overline G)$, and hence in $L^2(G)$.
+Thus
+\[
+  \int_Guw\,dx=0
+\]
+for a dense subset of $L^2(G)$, which implies
+\[
+  u=0
+  \qquad
+  \text{in }G.
+\]
+
+Two technical issues remain.
+
+First, $S_1$ must be constructed by deforming $S_0$ through analytic
+hypersurfaces while preserving the non-characteristic condition.
+Since
+\[
+  p_m(x,\nu)\neq0
+\]
+is an open condition, sufficiently small deformations remain
+non-characteristic.
+
+Second, the Cauchy--Kovalevsky theorem initially provides a solution of
+\eqref{eq:holmgren-adjoint-problem} only in a neighborhood of $S_1$,
+whereas the duality argument requires a solution throughout $G$.
+Because $P^*$ is linear and has analytic coefficients, the solution can
+be continued step by step across a family of non-characteristic
+surfaces joining $S_1$ to $S_0$.  Carrying out this continuation
+carefully completes the classical proof.
+\end{proof}
+
+\begin{remark}[What Holmgren adds to Cauchy--Kovalevsky]
+The distinction between the two theorems is worth keeping explicit:
+\[
+  \text{Cauchy--Kovalevsky}
+  \quad\Longrightarrow\quad
+  \begin{cases}
+  \text{analytic existence},\\
+  \text{analytic uniqueness},
+  \end{cases}
+\]
+whereas
+\[
+  \text{Holmgren}
+  \quad\Longrightarrow\quad
+  \text{smooth uniqueness}.
+\]
+Holmgren's theorem does not supply smooth existence.  Its proof uses
+analyticity of the coefficients indirectly, through analytic
+solvability of the adjoint Cauchy problem.
+\end{remark}
+
+\begin{remark}[A stronger version]
+The uniqueness principle extends substantially beyond smooth
+solutions.  In the general theory, Holmgren-type uniqueness can be
+formulated for distributions, and the adjoint-duality argument becomes
+particularly natural in that setting.  We do not pursue this extension
+here.
+\end{remark}
+
+
+% ============================================================================
+\section{Notes}
+\label{sec:ckt-notes}
+
+The Cauchy--Kovalevsky theorem is both powerful and restrictive.  It
+provides a local existence and uniqueness theory for very general
+equations once the coefficients, data, and initial hypersurface are
+analytic and non-characteristic.  At the same time, the analyticity
+assumption is far stronger than the regularity available in most
+applications.
+
+The first-order system argument already points beyond this analytic
+setting.  Its essential structure is not the particular strip
+$\Omega_\sigma$, but a nested scale of spaces together with an estimate
+of the form
+\[
+  \|B(t)u\|_{\sigma'}
+  \le
+  \frac{C}{\sigma-\sigma'}
+  \|u\|_\sigma.
+\]
+With suitable smoothing operators, related ideas can be adapted to
+symmetric hyperbolic systems and developed in Sobolev spaces.  The
+technical machinery required for that theory lies beyond the present
+chapter.
+
+Holmgren's theorem likewise separates existence from uniqueness.
+Analytic coefficients can force uniqueness in classes much larger than
+the analytic class, but the existence of nonanalytic solutions to
+general Cauchy problems requires methods adapted to the structure of
+the particular equation.
+
+The conceptual contribution of this chapter may therefore be
+summarized as
+\[
+  \boxed{
+  \text{analytic estimates}
+  \longrightarrow
+  \text{controlled iteration}
+  \longrightarrow
+  \text{local existence},
+  }
+\]
+together with
+\[
+  \boxed{
+  \text{adjoint solvability}
+  +
+  \text{duality}
+  \longrightarrow
+  \text{uniqueness}.
+  }
+\]
+These ideas survive far beyond the analytic category.  What changes in
+modern PDE is the function space in which the estimates are closed.
+The next chapter begins this transition by replacing classical
+derivatives with weak derivatives and analytic spaces with Sobolev
+spaces.

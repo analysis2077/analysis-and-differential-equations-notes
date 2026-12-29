@@ -1,0 +1,5393 @@
+\BAChapterSetup{
+  theme = abydos,
+  image = {assets/cg/abydos/chapter/M-ch3.jpg},
+  student = {Shiroko},
+  quote = {A measure reveals its structure through decomposition, and its density through differentiation.},
+  mission = {Develop signed and complex measures, establish the Lebesgue--Radon--Nikodym theorem, and connect differentiation of measures with maximal estimates and functions of bounded variation.},
+  label = {CHAPTER}
+}
+
+\chapter{Signed Measures and Differentiation}
+\label{ch:signed-measures-differentiation}
+
+
+\begin{tcolorbox7}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+And God divided the light from the darkness.
+\end{tcolorbox7}
+
+
+\BAChapterBriefing{
+  name = {Shiroko},
+  school = {Abydos},
+  role = {Measure Differentiation Guide},
+  focus = {Signed and complex measures, Radon--Nikodym derivatives, maximal estimates, differentiation, and bounded variation},
+  advice = {Separate cancellation into positive pieces, identify absolutely continuous parts by densities, and control pointwise limits through maximal estimates.},
+  duty = {Track singularity, absolute continuity, total variation, almost-everywhere statements, and the regularity assumptions required for differentiation.},
+  image = {assets/character/Shiroko.png}
+}{
+  dossier = {ABYDOS DOSSIER},
+  title = {DIFFERENTIATION ROUTE},
+  objective = {Develop the decomposition and differentiation theory of measures and recover the fundamental theorem of calculus in its Lebesgue form.},
+  prerequisites = {Measures, measurable functions, Lebesgue integration, convergence theorems, product measures, and integration on $\mathbb{R}^n$ from Chapters~\ref{ch:measures} and~\ref{ch:integration}.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Develop signed measures, Hahn and Jordan decompositions, and total variation.}
+    \BACheckpoint{02}{Establish absolute continuity, singularity, Lebesgue decomposition, and the Radon--Nikodym derivative.}
+    \BACheckpoint{03}{Extend the theory to complex measures and their total variation.}
+    \BACheckpoint{04}{Prove the Hardy--Littlewood maximal estimate and derive the Lebesgue differentiation theorem on $\mathbb{R}^n$.}
+    \BACheckpoint{05}{Relate measures on the real line to functions of bounded variation and absolutely continuous functions.}
+  },
+  output = {A decomposition and differentiation framework for $L^p$ theory, Radon measures, harmonic analysis, distribution theory, and modern PDE.}
+}
+
+% ============================================================
+% Chapter 3 — Signed Measures and Differentiation
+% Section 3.1 — Signed Measures
+%
+% Source:
+%   Folland, Real Analysis, 2nd ed., Ch. 3, §3.1.
+%
+% BA adaptation:
+%   Full treatment of signed measures, Hahn decomposition,
+%   Jordan decomposition, total variation, and integration.
+%   Folland Exercise 1 and Exercise 3(a,b) are promoted into
+%   the main text because they close statements used later.
+%
+% Note:
+%   In the printed proof of Folland Theorem 3.3, the opening
+%   assumption contains a sign typo.  The argument requires
+%   that nu does not take the value +infinity.
+% ============================================================
+
+\section{Signed Measures}
+\label{sec:signed-measures}
+
+\BALocalMission[SECTION MISSION]{
+Extend measure theory to set functions with cancellation, isolate their
+positive and negative components through Hahn and Jordan decompositions,
+and construct total variation as the canonical positive measure controlling
+a signed measure.
+}
+
+Positive measures describe quantities that can only accumulate.  Many
+analytic objects, however, naturally involve cancellation.  The appropriate
+extension is obtained by allowing a countably additive set function to take
+both positive and negative values while excluding the indeterminate
+combination \(+\infty-\infty\).
+
+\begin{definition}
+\label{def:signed-measure}
+Let \((X,\mathcal{M})\) be a measurable space. A \emph{signed measure} on
+\((X,\mathcal{M})\) is a function
+\[
+\nu:\mathcal{M}\longrightarrow[-\infty,\infty]
+\]
+such that:
+\begin{enumerate}
+  \item \(\nu(\varnothing)=0\);
+  \item \(\nu\) assumes at most one of the values \(+\infty\) and
+  \(-\infty\);
+  \item if \(\{E_j\}_{j=1}^{\infty}\subset\mathcal{M}\) is pairwise
+  disjoint, then
+  \[
+  \nu\!\left(\bigcup_{j=1}^{\infty}E_j\right)
+  =
+  \sum_{j=1}^{\infty}\nu(E_j),
+  \]
+  where the series on the right converges absolutely whenever the
+  value on the left is finite.
+\end{enumerate}
+\end{definition}
+
+Thus every positive measure is a signed measure.  Two basic constructions
+already account for the principal examples.
+
+\begin{example}
+\label{ex:difference-of-positive-measures}
+Let \(\mu_1\) and \(\mu_2\) be positive measures on \((X,\mathcal{M})\).
+If at least one of them is finite, then
+\[
+\nu=\mu_1-\mu_2
+\]
+is a signed measure.
+\end{example}
+
+\begin{example}
+\label{ex:signed-measure-from-density}
+Let \(\mu\) be a positive measure and let
+\(f:X\to[-\infty,\infty]\) be measurable. Suppose that at least one of
+\[
+\int f^+\,d\mu,
+\qquad
+\int f^-\,d\mu
+\]
+is finite. Then
+\[
+\nu(E)=\int_E f\,d\mu,
+\qquad E\in\mathcal{M},
+\]
+defines a signed measure.
+
+Such an \(f\) is called \emph{extended \(\mu\)-integrable}.
+\end{example}
+
+The familiar continuity properties of positive measures remain valid,
+with the expected finiteness condition for decreasing sequences.
+
+% Folland Proposition 3.1; proof promoted from Exercise 1.
+\begin{proposition}
+\label{prop:signed-measure-continuity}
+Let \(\nu\) be a signed measure on \((X,\mathcal{M})\).
+
+If \(E_j\uparrow E\), then
+\[
+\nu(E)=\lim_{j\to\infty}\nu(E_j).
+\]
+
+If \(E_j\downarrow E\) and \(\nu(E_1)\) is finite, then
+\[
+\nu(E)=\lim_{j\to\infty}\nu(E_j).
+\]
+\end{proposition}
+
+\begin{proof}
+For the first assertion, set
+\[
+F_1=E_1,
+\qquad
+F_j=E_j\setminus E_{j-1}
+\quad (j\ge2).
+\]
+The sets \(F_j\) are pairwise disjoint,
+\[
+E=\bigcup_{j=1}^{\infty}F_j,
+\qquad
+E_n=\bigcup_{j=1}^{n}F_j,
+\]
+and countable additivity gives
+\[
+\nu(E)
+=
+\sum_{j=1}^{\infty}\nu(F_j)
+=
+\lim_{n\to\infty}\sum_{j=1}^{n}\nu(F_j)
+=
+\lim_{n\to\infty}\nu(E_n).
+\]
+
+For the decreasing case, the sets
+\[
+F_j=E_1\setminus E_j
+\]
+increase to \(E_1\setminus E\). Hence
+\[
+\nu(F_j)\longrightarrow \nu(E_1\setminus E).
+\]
+Since \(\nu(E_1)\) is finite,
+\[
+\nu(E_j)=\nu(E_1)-\nu(F_j),
+\]
+and therefore
+\[
+\nu(E_j)\longrightarrow
+\nu(E_1)-\nu(E_1\setminus E)
+=
+\nu(E).
+\]
+\end{proof}
+
+
+\subsection{Hahn Decomposition}
+
+The first task is to locate the regions on which a signed measure has a
+fixed sign.
+
+\begin{definition}
+\label{def:positive-negative-null-set}
+Let \(\nu\) be a signed measure on \((X,\mathcal{M})\), and let
+\(E\in\mathcal{M}\).
+
+The set \(E\) is called \emph{positive} for \(\nu\) if
+\[
+\nu(F)\ge0
+\qquad
+\text{for every }F\in\mathcal{M}\text{ with }F\subset E.
+\]
+
+It is called \emph{negative} if
+\[
+\nu(F)\le0
+\qquad
+\text{for every }F\in\mathcal{M}\text{ with }F\subset E,
+\]
+and \emph{null} if
+\[
+\nu(F)=0
+\qquad
+\text{for every }F\in\mathcal{M}\text{ with }F\subset E.
+\]
+\end{definition}
+
+For the signed measure
+\[
+\nu(E)=\int_E f\,d\mu
+\]
+of \cref{ex:signed-measure-from-density}, a measurable set \(E\) is
+positive, negative, or null precisely when
+\[
+f\ge0,\qquad f\le0,\qquad\text{or}\qquad f=0
+\]
+respectively, \(\mu\)-a.e.\ on \(E\).
+
+% Folland Lemma 3.2.
+\begin{lemma}
+\label{lem:positive-sets}
+Every measurable subset of a positive set is positive, and the union of
+any countable family of positive sets is positive.
+\end{lemma}
+
+\begin{proof}
+The first assertion follows immediately from the definition.
+
+Let \(P_1,P_2,\ldots\) be positive sets and define
+\[
+Q_n
+=
+P_n\setminus\bigcup_{j=1}^{n-1}P_j.
+\]
+Then \(Q_n\subset P_n\), so each \(Q_n\) is positive, and the sets
+\(Q_n\) are pairwise disjoint. If
+\[
+E\subset\bigcup_{n=1}^{\infty}P_n
+\]
+is measurable, then
+\[
+E=\bigcup_{n=1}^{\infty}(E\cap Q_n),
+\]
+hence
+\[
+\nu(E)
+=
+\sum_{n=1}^{\infty}\nu(E\cap Q_n)
+\ge0.
+\]
+Thus \(\bigcup_nP_n\) is positive.
+\end{proof}
+
+The analogous statements for negative sets follow by applying
+\cref{lem:positive-sets} to \(-\nu\).
+
+% Folland Theorem 3.3.
+\begin{theorem}
+\label{thm:hahn-decomposition}
+Let \(\nu\) be a signed measure on \((X,\mathcal{M})\). There exist a
+positive set \(P\) and a negative set \(N\) for \(\nu\) such that
+\[
+P\cup N=X,
+\qquad
+P\cap N=\varnothing.
+\]
+
+If \(P',N'\) is another such pair, then
+\[
+P\triangle P'
+=
+N\triangle N'
+\]
+is \(\nu\)-null.
+\end{theorem}
+
+\begin{proof}
+Replacing \(\nu\) by \(-\nu\) if necessary, we may assume that
+\(\nu\) does not take the value \(+\infty\).
+
+\textbf{Step 1. Construction of a maximal positive set.}
+Let
+\[
+m
+=
+\sup\{\nu(E):E\in\mathcal{M},\ E\text{ positive}\}.
+\]
+Choose positive sets \(P_j\) such that
+\[
+\nu(P_j)\longrightarrow m.
+\]
+Set
+\[
+R_n=\bigcup_{j=1}^{n}P_j,
+\qquad
+P=\bigcup_{j=1}^{\infty}P_j.
+\]
+By \cref{lem:positive-sets}, every \(R_n\) and \(P\) is positive. Since
+\(P_j\subset R_n\) whenever \(j\le n\),
+\[
+\nu(R_n)\ge\max_{1\le j\le n}\nu(P_j),
+\]
+whereas \(\nu(R_n)\le m\). Hence
+\[
+\nu(R_n)\longrightarrow m.
+\]
+By \cref{prop:signed-measure-continuity},
+\[
+\nu(P)=m.
+\]
+Since \(\nu\) never assumes \(+\infty\), we have
+\[
+m<\infty.
+\]
+
+Set
+\[
+N=X\setminus P.
+\]
+
+\textbf{Step 2. The complement \(N\) is negative.}
+First observe that \(N\) contains no nonnull positive set. Indeed, if
+\(E\subset N\) were positive and \(\nu(E)>0\), then \(E\cap P=\varnothing\),
+and \(E\cup P\) would be positive. Consequently,
+\[
+\nu(E\cup P)
+=
+\nu(E)+\nu(P)
+>
+m,
+\]
+contrary to the definition of \(m\).
+
+We shall use the following consequence. If \(A\subset N\) and
+\(\nu(A)>0\), then there exists \(B\subset A\) such that
+\[
+\nu(B)>\nu(A).
+\]
+Indeed, \(A\) cannot be positive, so there is a measurable
+\(C\subset A\) with \(\nu(C)<0\). Since \(\nu(A)\) is finite, additivity
+on
+\[
+A=C\sqcup(A\setminus C)
+\]
+gives
+\[
+\nu(A\setminus C)
+=
+\nu(A)-\nu(C)
+>
+\nu(A).
+\]
+
+Suppose now, toward a contradiction, that \(N\) is not negative. Then
+there is a measurable subset of \(N\) having positive measure. Let
+\(n_1\) be the smallest positive integer for which there exists
+\(A_1\subset N\) satisfying
+\[
+\nu(A_1)>\frac1{n_1}.
+\]
+Inductively, once \(A_{j-1}\) is chosen, let \(n_j\) be the smallest
+positive integer for which there exists
+\(A_j\subset A_{j-1}\) such that
+\[
+\nu(A_j)
+>
+\nu(A_{j-1})+\frac1{n_j}.
+\]
+The preceding observation guarantees that this construction continues.
+
+Thus
+\[
+A_1\supset A_2\supset\cdots
+\]
+and
+\[
+\nu(A_j)
+>
+\sum_{k=1}^{j}\frac1{n_k}.
+\]
+Let
+\[
+A=\bigcap_{j=1}^{\infty}A_j.
+\]
+Since \(\nu(A_1)\) is finite,
+\cref{prop:signed-measure-continuity} yields
+\[
+\nu(A)
+=
+\lim_{j\to\infty}\nu(A_j)
+\ge
+\sum_{k=1}^{\infty}\frac1{n_k}.
+\]
+The left-hand side is finite, so
+\[
+\sum_{k=1}^{\infty}\frac1{n_k}<\infty,
+\]
+and in particular
+\[
+n_j\longrightarrow\infty.
+\]
+
+Moreover \(\nu(A)>0\). Since \(A\subset N\), the preceding observation
+again gives a measurable \(B\subset A\) with
+\[
+\nu(B)>\nu(A).
+\]
+Choose \(n\in\mathbb{N}\) such that
+\[
+\nu(B)>\nu(A)+\frac1n.
+\]
+For all sufficiently large \(j\),
+\[
+n<n_j.
+\]
+Since \(B\subset A\subset A_{j-1}\) and
+\(\nu(A)\ge\nu(A_{j-1})\), we obtain
+\[
+\nu(B)
+>
+\nu(A_{j-1})+\frac1n
+>
+\nu(A_{j-1})+\frac1{n_j},
+\]
+contradicting the minimality of \(n_j\). Thus \(N\) is negative.
+
+\textbf{Step 3. Essential uniqueness.}
+Suppose
+\[
+X=P'\sqcup N'
+\]
+is another decomposition with \(P'\) positive and \(N'\) negative.
+Then
+\[
+P\setminus P'
+=
+P\cap N'
+\]
+is both positive and negative, hence null. Similarly
+\[
+P'\setminus P
+=
+P'\cap N
+\]
+is null. Therefore
+\[
+P\triangle P'
+\]
+is null. Since \(N=X\setminus P\) and \(N'=X\setminus P'\),
+\[
+N\triangle N'=P\triangle P'.
+\]
+\end{proof}
+
+\begin{definition}
+\label{def:hahn-decomposition}
+A representation
+\[
+X=P\sqcup N
+\]
+of the measurable space as the disjoint union of a positive set \(P\)
+and a negative set \(N\) for a signed measure \(\nu\) is called a
+\emph{Hahn decomposition} of \(\nu\).
+\end{definition}
+
+\begin{remark}
+\label{rem:hahn-nonuniqueness}
+A Hahn decomposition need not be literally unique: \(\nu\)-null sets
+may be transferred between \(P\) and \(N\). The preceding theorem shows
+that this is the only ambiguity.
+\end{remark}
+
+
+\subsection{Jordan Decomposition and Total Variation}
+
+Although Hahn decompositions are only unique modulo null sets, they
+produce canonical positive measures.
+
+\begin{definition}
+\label{def:mutual-singularity}
+Two signed measures \(\mu\) and \(\nu\) on \((X,\mathcal{M})\) are
+\emph{mutually singular}, written
+\[
+\mu\perp\nu,
+\]
+if there exist disjoint measurable sets \(E,F\) such that
+\[
+E\cup F=X,
+\]
+\(E\) is null for \(\mu\), and \(F\) is null for \(\nu\).
+\end{definition}
+
+Equivalently, the two measures may be regarded as being concentrated on
+disjoint measurable sets.
+
+% Folland Theorem 3.4.
+\begin{theorem}
+\label{thm:jordan-decomposition}
+Let \(\nu\) be a signed measure on \((X,\mathcal{M})\). There exist
+unique positive measures \(\nu^+\) and \(\nu^-\) such that
+\[
+\nu=\nu^+-\nu^-,
+\qquad
+\nu^+\perp\nu^-.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+X=P\sqcup N
+\]
+be a Hahn decomposition for \(\nu\), and define
+\[
+\nu^+(E)=\nu(E\cap P),
+\qquad
+\nu^-(E)=-\nu(E\cap N).
+\]
+Since \(P\) is positive and \(N\) is negative, \(\nu^+\) and
+\(\nu^-\) are positive measures. Moreover,
+\[
+\nu(E)
+=
+\nu(E\cap P)+\nu(E\cap N)
+=
+\nu^+(E)-\nu^-(E),
+\]
+so
+\[
+\nu=\nu^+-\nu^-.
+\]
+Also,
+\[
+\nu^+(N)=0,
+\qquad
+\nu^-(P)=0,
+\]
+hence
+\[
+\nu^+\perp\nu^-.
+\]
+
+For uniqueness, suppose
+\[
+\nu=\mu^+-\mu^-,
+\qquad
+\mu^+\perp\mu^-,
+\]
+where \(\mu^+,\mu^-\) are positive measures. Choose a measurable
+partition
+\[
+X=E\sqcup F
+\]
+such that
+\[
+\mu^-(E)=0,
+\qquad
+\mu^+(F)=0.
+\]
+For every measurable \(A\subset E\),
+\[
+\nu(A)=\mu^+(A)\ge0,
+\]
+while for every measurable \(A\subset F\),
+\[
+\nu(A)=-\mu^-(A)\le0.
+\]
+Thus \(E,F\) is another Hahn decomposition for \(\nu\).
+
+By \cref{thm:hahn-decomposition}, \(E\) and \(P\) differ only by a
+\(\nu\)-null set. Hence, for every \(A\in\mathcal{M}\),
+\[
+\mu^+(A)
+=
+\mu^+(A\cap E)
+=
+\nu(A\cap E)
+=
+\nu(A\cap P)
+=
+\nu^+(A).
+\]
+Similarly,
+\[
+\mu^-(A)=\nu^-(A).
+\]
+Therefore the decomposition is unique.
+\end{proof}
+
+\begin{definition}
+\label{def:positive-negative-variation}
+The measures \(\nu^+\) and \(\nu^-\) in
+\cref{thm:jordan-decomposition} are called the \emph{positive
+variation} and \emph{negative variation} of \(\nu\), respectively.
+Their sum
+\[
+|\nu|
+=
+\nu^++\nu^-
+\]
+is called the \emph{total variation} of \(\nu\).
+\end{definition}
+
+Thus every signed measure has the canonical decomposition
+\[
+\boxed{
+\nu=\nu^+-\nu^-,
+\qquad
+|\nu|=\nu^++\nu^-,
+\qquad
+\nu^+\perp\nu^-.
+}
+\]
+
+A measurable set \(E\) is \(\nu\)-null precisely when
+\[
+|\nu|(E)=0.
+\]
+Likewise, for signed measures \(\mu\) and \(\nu\),
+\[
+\nu\perp\mu
+\iff
+|\nu|\perp|\mu|.
+\]
+
+If \(X=P\sqcup N\) is a Hahn decomposition and
+\[
+h=\chi_P-\chi_N,
+\]
+then
+\[
+|h|=1
+\qquad |\nu|\text{-a.e.},
+\]
+and
+\[
+\boxed{
+\nu(E)=\int_E h\,d|\nu|
+}
+\qquad
+(E\in\mathcal{M}).
+\]
+Thus a signed measure is already representable by integration against
+a positive measure; in this representation the density takes only the
+values \(1\) and \(-1\).
+
+\begin{remark}
+\label{rem:variation-controls-cancellation}
+The Jordan decomposition separates cancellation into two mutually
+singular positive measures, while \( |\nu| \) discards the cancellation
+and records its total magnitude. This is why total variation, rather
+than \(\nu\) itself, is the natural positive control measure.
+\end{remark}
+
+If \(\nu\) does not assume \(+\infty\), then
+\[
+\nu^+(X)<\infty;
+\]
+if it does not assume \(-\infty\), then
+\[
+\nu^-(X)<\infty.
+\]
+In particular, if \(\nu\) is real-valued, then
+\[
+|\nu|(X)<\infty.
+\]
+
+
+\Needspace{11\baselineskip}
+\subsection{Integration with Respect to a Signed Measure}
+
+The integral with respect to a signed measure is defined through its
+Jordan decomposition.
+
+\begin{definition}
+\label{def:integration-signed-measure}
+Let \(\nu\) be a signed measure. Define
+\[
+L^1(\nu)
+=
+L^1(\nu^+)\cap L^1(\nu^-).
+\]
+For \(f\in L^1(\nu)\), set
+\[
+\int f\,d\nu
+=
+\int f\,d\nu^+
+-
+\int f\,d\nu^-.
+\]
+\end{definition}
+
+The total variation gives the intrinsic integrability criterion and the
+basic estimate.
+
+% Folland Exercise 3(a,b), promoted to the main text.
+\begin{proposition}
+\label{prop:signed-integral-variation}
+Let \(\nu\) be a signed measure. Then
+\[
+L^1(\nu)=L^1(|\nu|).
+\]
+Moreover, for every \(f\in L^1(\nu)\),
+\[
+\boxed{
+\left|\int f\,d\nu\right|
+\le
+\int |f|\,d|\nu|.
+}
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+|\nu|=\nu^++\nu^-,
+\]
+we have
+\[
+\int |f|\,d|\nu|
+=
+\int |f|\,d\nu^+
++
+\int |f|\,d\nu^-.
+\]
+Hence the left-hand side is finite precisely when
+\[
+f\in L^1(\nu^+)\cap L^1(\nu^-),
+\]
+which proves
+\[
+L^1(\nu)=L^1(|\nu|).
+\]
+
+For such \(f\),
+\begin{align*}
+\left|\int f\,d\nu\right|
+&=
+\left|
+\int f\,d\nu^+
+-
+\int f\,d\nu^-
+\right| \\
+&\le
+\int |f|\,d\nu^+
++
+\int |f|\,d\nu^- \\
+&=
+\int |f|\,d|\nu|.
+\end{align*}
+\end{proof}
+
+\begin{definition}
+\label{def:finite-sigma-finite-signed-measure}
+A signed measure \(\nu\) is called \emph{finite} if \( |\nu| \) is a
+finite measure, and \emph{\(\sigma\)-finite} if \( |\nu| \) is
+\(\sigma\)-finite.
+\end{definition}
+
+
+% ----------------------------------------------------------------
+% Exercises
+% ----------------------------------------------------------------
+
+\Needspace{11\baselineskip}
+\par\medskip\noindent\textbf{Selected exercises.}\par\nobreak
+
+% Folland, Chapter 3, Exercise 3(c).
+\begin{exercise}
+\label{ex:variation-dual-characterization}
+Let \(\nu\) be a signed measure and \(E\in\mathcal{M}\). Prove that
+\[
+|\nu|(E)
+=
+\sup
+\left\{
+\left|\int_E f\,d\nu\right|:
+f\text{ measurable and }|f|\le1
+\right\}.
+\]
+\end{exercise}
+
+\paragraph{Hint.}
+Use the representation \(d\nu=h\,d|\nu|\) with
+\(h=\chi_P-\chi_N\).
+
+
+
+% Folland, Chapter 3, Exercise 4.
+\begin{exercise}
+\label{ex:jordan-minimality}
+Let \(\nu\) be a signed measure and let \(\lambda,\mu\) be positive
+measures such that
+\[
+\nu=\lambda-\mu.
+\]
+Prove that
+\[
+\lambda\ge\nu^+,
+\qquad
+\mu\ge\nu^-.
+\]
+\end{exercise}
+
+\paragraph{Hint.}
+Restrict the identity to the positive and negative sets of a Hahn
+decomposition.
+
+
+
+% Folland, Chapter 3, Exercise 6.
+\begin{exercise}
+\label{ex:density-hahn-jordan}
+Suppose
+\[
+\nu(E)=\int_E f\,d\mu,
+\]
+where \(\mu\) is a positive measure and \(f\) is extended
+\(\mu\)-integrable. Describe the Hahn decompositions of \(\nu\), and
+determine \(\nu^+\), \(\nu^-\), and \( |\nu| \) in terms of \(f\) and
+\(\mu\).
+\end{exercise}
+
+\paragraph{Hint.}
+Use the sets on which \(f\ge0\) and \(f<0\), together with
+\(f^+\), \(f^-\), and \(|f|\).
+
+
+% ============================================================
+% Chapter 3 — Signed Measures and Differentiation
+% Section 3.2 — The Lebesgue--Radon--Nikodym Theorem
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 3, §3.2.
+%
+% Editorial treatment:
+%   Strongly expanded proof architecture for the
+%   Lebesgue--Radon--Nikodym theorem.
+%
+% Promoted exercises:
+%   Exercise 8  -> absolute continuity and variation.
+%   Exercise 9  -> stability of singularity / absolute
+%                  continuity under countable sums.
+% ============================================================
+
+\section{The Lebesgue--Radon--Nikodym Theorem}
+\label{sec:lebesgue-radon-nikodym}
+
+\BALocalMission[SECTION MISSION]{
+Decompose a signed measure relative to a fixed positive measure into
+singular and absolutely continuous parts, represent the latter by a
+measurable density, and develop the basic calculus of the resulting
+Radon--Nikodym derivative.
+}
+
+The Jordan decomposition separates a signed measure according to sign.
+A different decomposition arises once a positive reference measure
+\(\mu\) has been fixed: one part of a measure may be concentrated on a
+\(\mu\)-null set, while the remainder may be completely controlled by
+the null sets of \(\mu\).  The Lebesgue--Radon--Nikodym theorem makes
+this dichotomy precise and identifies the absolutely continuous part
+with integration against a density.
+
+
+\subsection{Absolute Continuity}
+
+\begin{definition}
+\label{def:absolute-continuity-measures}
+Let \(\nu\) be a signed measure and let \(\mu\) be a positive measure
+on \((X,\mathcal{M})\). We say that \(\nu\) is
+\emph{absolutely continuous with respect to \(\mu\)}, and write
+\[
+\nu\ll\mu,
+\]
+if
+\[
+\mu(E)=0
+\quad\Longrightarrow\quad
+\nu(E)=0
+\]
+for every \(E\in\mathcal{M}\).
+\end{definition}
+
+Since every measurable subset of a \(\mu\)-null set is again
+\(\mu\)-null, the condition \(\nu\ll\mu\) implies that every
+\(\mu\)-null set is in fact \(\nu\)-null.
+
+The following useful equivalence is implicit throughout the theory.
+
+% Folland Exercise 8, promoted.
+\begin{proposition}
+\label{prop:absolute-continuity-variation}
+Let \(\nu\) be a signed measure and \(\mu\) a positive measure. Then
+the following are equivalent:
+\[
+\nu\ll\mu,
+\qquad
+|\nu|\ll\mu,
+\qquad
+\nu^+\ll\mu\ \text{ and }\ \nu^-\ll\mu.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(\nu\ll\mu\) and \(\mu(E)=0\), then every measurable subset
+\(F\subset E\) also satisfies \(\nu(F)=0\). Thus \(E\) is
+\(\nu\)-null, so
+\[
+|\nu|(E)=0.
+\]
+Hence \(|\nu|\ll\mu\).
+
+Since
+\[
+\nu^+\le|\nu|,
+\qquad
+\nu^-\le|\nu|,
+\]
+absolute continuity of \(|\nu|\) implies that of \(\nu^+\) and
+\(\nu^-\). Conversely,
+\[
+|\nu|=\nu^++\nu^-,
+\]
+so absolute continuity of both variations implies
+\(|\nu|\ll\mu\), and therefore \(\nu\ll\mu\).
+\end{proof}
+
+Absolute continuity is complementary to mutual singularity in the
+following precise sense:
+\[
+\nu\perp\mu
+\quad\text{and}\quad
+\nu\ll\mu
+\qquad\Longrightarrow\qquad
+\nu=0.
+\]
+Indeed, if \(X=A\sqcup B\), where \(A\) is \(\mu\)-null and \(B\) is
+\(\nu\)-null, then absolute continuity makes \(A\) \(\nu\)-null as
+well.
+
+The terminology is justified by the following characterization for
+finite signed measures.
+
+% Folland Theorem 3.5.
+\begin{theorem}
+\label{thm:absolute-continuity-epsilon-delta}
+Let \(\nu\) be a finite signed measure and let \(\mu\) be a positive
+measure on \((X,\mathcal{M})\). Then
+\[
+\nu\ll\mu
+\]
+if and only if for every \(\varepsilon>0\) there exists
+\(\delta>0\) such that
+\[
+\mu(E)<\delta
+\quad\Longrightarrow\quad
+|\nu(E)|<\varepsilon
+\]
+for every \(E\in\mathcal{M}\).
+\end{theorem}
+
+\begin{proof}
+Suppose first that the \(\varepsilon\)-\(\delta\) condition holds.
+If \(\mu(E)=0\), then
+\[
+|\nu(E)|<\varepsilon
+\]
+for every \(\varepsilon>0\), hence \(\nu(E)=0\). Thus
+\(\nu\ll\mu\).
+
+Conversely, suppose that \(\nu\ll\mu\). By
+\cref{prop:absolute-continuity-variation},
+\[
+|\nu|\ll\mu,
+\]
+and
+\[
+|\nu(E)|\le|\nu|(E).
+\]
+It therefore suffices to prove the assertion when \(\nu\) is a finite
+positive measure.
+
+Assume that the desired condition fails. Then there exist
+\(\varepsilon>0\) and measurable sets \(E_n\) such that
+\[
+\mu(E_n)<2^{-n},
+\qquad
+\nu(E_n)\ge\varepsilon.
+\]
+Set
+\[
+F_k=\bigcup_{n=k}^{\infty}E_n,
+\qquad
+F=\bigcap_{k=1}^{\infty}F_k.
+\]
+Then
+\[
+\mu(F_k)
+\le
+\sum_{n=k}^{\infty}2^{-n}
+=
+2^{1-k},
+\]
+so \(\mu(F)=0\). On the other hand,
+\[
+\nu(F_k)\ge\nu(E_k)\ge\varepsilon.
+\]
+Since \(F_k\downarrow F\) and \(\nu\) is finite,
+continuity from above gives
+\[
+\nu(F)
+=
+\lim_{k\to\infty}\nu(F_k)
+\ge\varepsilon,
+\]
+contradicting \(\nu\ll\mu\).
+\end{proof}
+
+% Folland Corollary 3.6.
+\begin{corollary}
+\label{cor:absolute-continuity-integral}
+Let \(f\in L^1(\mu)\). For every \(\varepsilon>0\) there exists
+\(\delta>0\) such that
+\[
+\mu(E)<\delta
+\quad\Longrightarrow\quad
+\left|\int_E f\,d\mu\right|<\varepsilon.
+\]
+\end{corollary}
+
+\begin{proof}
+The finite positive measure
+\[
+\lambda(E)=\int_E|f|\,d\mu
+\]
+satisfies \(\lambda\ll\mu\). By
+\cref{thm:absolute-continuity-epsilon-delta},
+\[
+\mu(E)<\delta
+\quad\Longrightarrow\quad
+\lambda(E)<\varepsilon.
+\]
+Hence
+\[
+\left|\int_Ef\,d\mu\right|
+\le
+\int_E|f|\,d\mu
+=
+\lambda(E)
+<
+\varepsilon.
+\]
+\end{proof}
+
+When
+\[
+\nu(E)=\int_E f\,d\mu
+\]
+we shall write
+\[
+d\nu=f\,d\mu.
+\]
+The next lemma supplies the key separation mechanism in the proof of
+the Radon--Nikodym theorem.
+
+% Folland Lemma 3.7.
+\begin{lemma}
+\label{lem:rn-positive-piece}
+Let \(\nu\) and \(\mu\) be finite positive measures on
+\((X,\mathcal{M})\). Then either
+\[
+\nu\perp\mu,
+\]
+or there exist \(\varepsilon>0\) and \(E\in\mathcal{M}\) such that
+\[
+\mu(E)>0
+\]
+and
+\[
+\nu\ge\varepsilon\mu
+\qquad\text{on }E;
+\]
+that is, \(E\) is a positive set for the signed measure
+\(\nu-\varepsilon\mu\).
+\end{lemma}
+
+\begin{proof}
+For each \(n\ge1\), let
+\[
+X=P_n\sqcup N_n
+\]
+be a Hahn decomposition for
+\[
+\nu-\frac1n\mu,
+\]
+where \(P_n\) is positive and \(N_n\) is negative. Set
+\[
+P=\bigcup_{n=1}^{\infty}P_n,
+\qquad
+N=X\setminus P=\bigcap_{n=1}^{\infty}N_n.
+\]
+
+Since \(N\subset N_n\),
+\[
+\nu(N)-\frac1n\mu(N)\le0
+\]
+for every \(n\). Thus
+\[
+0\le\nu(N)\le\frac1n\mu(N),
+\]
+and letting \(n\to\infty\) gives
+\[
+\nu(N)=0.
+\]
+
+If \(\mu(P)=0\), then \(\mu\) is concentrated on \(N\) while
+\(\nu\) is concentrated on \(P\), and hence
+\[
+\nu\perp\mu.
+\]
+
+If \(\mu(P)>0\), then
+\[
+\mu(P_n)>0
+\]
+for some \(n\). Since \(P_n\) is positive for
+\(\nu-n^{-1}\mu\),
+\[
+\nu(A)\ge\frac1n\mu(A)
+\qquad
+\text{for every measurable }A\subset P_n.
+\]
+Taking \(E=P_n\) and \(\varepsilon=n^{-1}\) proves the claim.
+\end{proof}
+
+We shall also need a stability property which Folland leaves as an
+exercise.
+
+% Folland Exercise 9, promoted.
+\begin{lemma}
+\label{lem:countable-measure-stability}
+Let \(\{\nu_j\}_{j=1}^{\infty}\) be positive measures and let
+\(\mu\) be a positive measure.
+
+\begin{enumerate}
+  \item If
+  \[
+  \nu_j\perp\mu
+  \qquad\text{for every }j,
+  \]
+  then
+  \[
+  \sum_{j=1}^{\infty}\nu_j\perp\mu.
+  \]
+
+  \item If
+  \[
+  \nu_j\ll\mu
+  \qquad\text{for every }j,
+  \]
+  then
+  \[
+  \sum_{j=1}^{\infty}\nu_j\ll\mu.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each \(j\), choose a \(\mu\)-null set \(A_j\) on which
+\(\nu_j\) is concentrated. Then
+\[
+A=\bigcup_{j=1}^{\infty}A_j
+\]
+is \(\mu\)-null and every \(\nu_j\) is concentrated on \(A\).
+Hence so is \(\sum_j\nu_j\), proving the first assertion.
+
+For the second, if \(\mu(E)=0\), then
+\[
+\nu_j(E)=0
+\]
+for every \(j\), and therefore
+\[
+\left(\sum_{j=1}^{\infty}\nu_j\right)(E)=0.
+\]
+\end{proof}
+
+
+\subsection{The Lebesgue--Radon--Nikodym Decomposition}
+
+The preceding lemma converts failure of singularity into a quantitative
+positive lower bound. This is precisely what is needed to construct the
+largest density dominated by a positive measure.
+
+\begin{tcolorbox7}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Finite positive measures
+\(\longrightarrow\)
+$\sigma$-finite positive measures
+\(\longrightarrow\)
+signed measures.
+\end{tcolorbox7}
+
+% Folland Theorem 3.8.
+\begin{theorem}[Lebesgue--Radon--Nikodym Theorem]
+\label{thm:lebesgue-radon-nikodym}
+Let \(\nu\) be a \(\sigma\)-finite signed measure and let \(\mu\) be
+a \(\sigma\)-finite positive measure on \((X,\mathcal{M})\). Then
+there exist unique \(\sigma\)-finite signed measures
+\(\lambda\) and \(\rho\) such that
+\[
+\lambda\perp\mu,
+\qquad
+\rho\ll\mu,
+\qquad
+\nu=\lambda+\rho.
+\]
+Moreover, there exists an extended \(\mu\)-integrable measurable
+function
+\[
+f:X\longrightarrow[-\infty,\infty]
+\]
+such that
+\[
+d\rho=f\,d\mu.
+\]
+Any two such functions are equal \(\mu\)-a.e.
+\end{theorem}
+
+\begin{proof}
+We proceed in three stages.
+
+\textbf{Step 1. Finite positive measures.}
+Assume first that both \(\nu\) and \(\mu\) are finite positive
+measures. Define
+\[
+\mathcal{F}
+=
+\left\{
+f:X\to[0,\infty]\text{ measurable}:
+\int_E f\,d\mu\le\nu(E)
+\text{ for every }E\in\mathcal{M}
+\right\}.
+\]
+Clearly \(0\in\mathcal{F}\). Let
+\[
+a
+=
+\sup\left\{
+\int_X f\,d\mu:f\in\mathcal{F}
+\right\}.
+\]
+Since
+\[
+\int_Xf\,d\mu\le\nu(X),
+\]
+we have
+\[
+a\le\nu(X)<\infty.
+\]
+
+Choose \(f_n\in\mathcal{F}\) such that
+\[
+\int f_n\,d\mu\longrightarrow a.
+\]
+If \(f,g\in\mathcal{F}\), then
+\[
+\max(f,g)\in\mathcal{F}.
+\]
+Indeed, for
+\[
+A=\{x:f(x)>g(x)\}
+\]
+and \(E\in\mathcal{M}\),
+\begin{align*}
+\int_E\max(f,g)\,d\mu
+&=
+\int_{E\cap A}f\,d\mu
++
+\int_{E\setminus A}g\,d\mu \\
+&\le
+\nu(E\cap A)+\nu(E\setminus A)
+=
+\nu(E).
+\end{align*}
+
+Set
+\[
+g_n=\max(f_1,\ldots,f_n).
+\]
+Then \(g_n\in\mathcal{F}\),
+\[
+g_n\uparrow f:=\sup_nf_n,
+\]
+and
+\[
+\int g_n\,d\mu\longrightarrow a.
+\]
+For every \(E\in\mathcal{M}\), the monotone convergence theorem gives
+\[
+\int_E f\,d\mu
+=
+\lim_{n\to\infty}\int_Eg_n\,d\mu
+\le
+\nu(E),
+\]
+so \(f\in\mathcal{F}\), and
+\[
+\int f\,d\mu=a.
+\]
+In particular \(f<\infty\) \(\mu\)-a.e.
+
+Define
+\[
+\lambda(E)
+=
+\nu(E)-\int_Ef\,d\mu.
+\]
+Since \(f\in\mathcal{F}\), \(\lambda\) is a positive measure.
+
+We claim that
+\[
+\lambda\perp\mu.
+\]
+If not, \cref{lem:rn-positive-piece} provides
+\(\varepsilon>0\) and \(E\in\mathcal{M}\) such that
+\[
+\mu(E)>0,
+\qquad
+\lambda\ge\varepsilon\mu
+\quad\text{on }E.
+\]
+For any \(A\in\mathcal{M}\),
+\begin{align*}
+\int_A(f+\varepsilon\chi_E)\,d\mu
+&=
+\int_Af\,d\mu+\varepsilon\mu(A\cap E) \\
+&\le
+\int_Af\,d\mu+\lambda(A\cap E) \\
+&\le
+\int_Af\,d\mu+\lambda(A)
+=
+\nu(A).
+\end{align*}
+Thus
+\[
+f+\varepsilon\chi_E\in\mathcal{F},
+\]
+while
+\[
+\int(f+\varepsilon\chi_E)\,d\mu
+=
+a+\varepsilon\mu(E)
+>
+a,
+\]
+contradicting the definition of \(a\).
+
+Hence
+\[
+\nu=\lambda+f\mu,
+\qquad
+\lambda\perp\mu.
+\]
+
+For uniqueness, suppose also
+\[
+\nu=\lambda'+f'\mu,
+\qquad
+\lambda'\perp\mu.
+\]
+Then
+\[
+\lambda-\lambda'
+=
+(f'-f)\mu.
+\]
+The left-hand side is singular with respect to \(\mu\), since
+\(\lambda+\lambda'\perp\mu\), while the right-hand side is absolutely
+continuous with respect to \(\mu\). A signed measure that is both
+singular and absolutely continuous with respect to \(\mu\) must
+vanish. Therefore
+\[
+\lambda=\lambda'
+\]
+and hence
+\[
+(f-f')\mu=0.
+\]
+By uniqueness of densities,
+\[
+f=f'
+\qquad
+\mu\text{-a.e.}
+\]
+
+\textbf{Step 2. The \(\sigma\)-finite positive case.}
+Suppose now that \(\nu\) and \(\mu\) are
+\(\sigma\)-finite positive measures. By intersecting
+\(\mu\)-finite and \(\nu\)-finite coverings and then disjointizing,
+we may write
+\[
+X=\bigsqcup_{j=1}^{\infty}A_j
+\]
+with
+\[
+\mu(A_j)<\infty,
+\qquad
+\nu(A_j)<\infty.
+\]
+
+Define
+\[
+\mu_j(E)=\mu(E\cap A_j),
+\qquad
+\nu_j(E)=\nu(E\cap A_j).
+\]
+By the finite case,
+\[
+\nu_j=\lambda_j+f_j\mu_j,
+\qquad
+\lambda_j\perp\mu_j.
+\]
+We may take \(f_j=0\) on \(A_j^c\). Since both
+\(\nu_j\) and \(\mu_j\) are concentrated on \(A_j\), so is
+\(\lambda_j\), and consequently
+\[
+\lambda_j\perp\mu.
+\]
+
+Set
+\[
+\lambda=\sum_{j=1}^{\infty}\lambda_j,
+\qquad
+f=\sum_{j=1}^{\infty}f_j.
+\]
+The sets \(A_j\) are disjoint, so \(f\) is simply the function equal
+to \(f_j\) on \(A_j\). Moreover,
+\[
+\lambda\perp\mu
+\]
+by \cref{lem:countable-measure-stability}, and for every
+\(E\in\mathcal{M}\),
+\begin{align*}
+\nu(E)
+&=
+\sum_{j=1}^{\infty}\nu(E\cap A_j) \\
+&=
+\sum_{j=1}^{\infty}
+\left[
+\lambda_j(E)
++
+\int_{E\cap A_j}f_j\,d\mu
+\right] \\
+&=
+\lambda(E)+\int_Ef\,d\mu.
+\end{align*}
+Thus
+\[
+\nu=\lambda+f\mu.
+\]
+The measures \(\lambda\) and \(f\mu\) are
+\(\sigma\)-finite, and uniqueness follows from the same argument as
+in the finite case.
+
+\textbf{Step 3. Signed measures.}
+Let now \(\nu\) be a \(\sigma\)-finite signed measure. Apply the
+positive case separately to the Jordan variations:
+\[
+\nu^+=\lambda_++f_+\mu,
+\qquad
+\nu^-=\lambda_-+f_-\mu,
+\]
+where
+\[
+\lambda_\pm\perp\mu,
+\qquad
+f_\pm\ge0.
+\]
+Then
+\[
+\nu
+=
+(\lambda_+-\lambda_-)
++
+(f_+-f_-)\mu.
+\]
+Set
+\[
+\lambda=\lambda_+-\lambda_-,
+\qquad
+f=f_+-f_-,
+\qquad
+\rho=f\mu.
+\]
+Since
+\[
+\lambda_++\lambda_-\perp\mu,
+\]
+we have
+\[
+\lambda\perp\mu,
+\]
+while evidently
+\[
+\rho\ll\mu.
+\]
+At least one of \(\nu^+(X)\) and \(\nu^-(X)\) is finite, so
+\(f\) is extended \(\mu\)-integrable. The uniqueness argument above
+applies verbatim and completes the proof.
+\end{proof}
+
+The representation
+\[
+\boxed{
+\nu=\lambda+\rho,
+\qquad
+\lambda\perp\mu,
+\qquad
+\rho\ll\mu
+}
+\]
+is called the \emph{Lebesgue decomposition of \(\nu\) with respect
+to \(\mu\)}.
+
+When
+\[
+\nu\ll\mu,
+\]
+the singular part vanishes, and
+\cref{thm:lebesgue-radon-nikodym} gives a measurable function \(f\)
+such that
+\[
+d\nu=f\,d\mu.
+\]
+This is the \emph{Radon--Nikodym theorem}. The function \(f\), defined
+up to \(\mu\)-a.e.\ equality, is called the
+\emph{Radon--Nikodym derivative of \(\nu\) with respect to \(\mu\)}
+and is denoted by
+\[
+\boxed{
+\frac{d\nu}{d\mu}.
+}
+\]
+Thus
+\[
+d\nu
+=
+\frac{d\nu}{d\mu}\,d\mu.
+\]
+
+\begin{remark}
+\label{rem:jordan-vs-lebesgue-decomposition}
+The Jordan and Lebesgue decompositions answer different questions.
+Jordan decomposition splits a signed measure according to sign,
+\[
+\nu=\nu^+-\nu^-,
+\]
+whereas Lebesgue decomposition splits it relative to an external
+reference measure,
+\[
+\nu=\nu_s+\nu_{ac},
+\qquad
+\nu_s\perp\mu,
+\qquad
+\nu_{ac}\ll\mu.
+\]
+Both decompositions are canonical once the relevant structure is
+fixed.
+\end{remark}
+
+\begin{remark}
+\label{rem:rn-sigma-finite-boundary}
+The \(\sigma\)-finiteness hypothesis cannot simply be discarded.
+For example, let \(m\) be Lebesgue measure on \([0,1]\) and let
+\(\mu\) be counting measure on its Borel sets. Then
+\[
+m\ll\mu,
+\]
+but there is no measurable \(f\) such that
+\[
+dm=f\,d\mu.
+\]
+Indeed, every singleton has \(m\)-measure zero, forcing
+\(f(x)=0\) for every \(x\), which would imply \(m([0,1])=0\).
+This is the phenomenon isolated in Folland's Exercise~13.
+\end{remark}
+
+
+\subsection{Radon--Nikodym Calculus}
+
+The differential notation behaves in the expected way, provided the
+absolute continuity hypotheses are respected.
+
+% Folland Proposition 3.9.
+\begin{proposition}
+\label{prop:radon-nikodym-calculus}
+Suppose that \(\nu\) is a \(\sigma\)-finite signed measure and that
+\(\mu,\lambda\) are \(\sigma\)-finite positive measures on
+\((X,\mathcal{M})\) such that
+\[
+\nu\ll\mu,
+\qquad
+\mu\ll\lambda.
+\]
+
+\begin{enumerate}
+  \item If \(g\in L^1(\nu)\), then
+  \[
+  g\frac{d\nu}{d\mu}\in L^1(\mu)
+  \]
+  and
+  \[
+  \boxed{
+  \int g\,d\nu
+  =
+  \int g\frac{d\nu}{d\mu}\,d\mu.
+  }
+  \]
+
+  \item We have
+  \[
+  \nu\ll\lambda,
+  \]
+  and
+  \[
+  \boxed{
+  \frac{d\nu}{d\lambda}
+  =
+  \frac{d\nu}{d\mu}
+  \frac{d\mu}{d\lambda}
+  }
+  \qquad
+  \lambda\text{-a.e.}
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By considering \(\nu^+\) and \(\nu^-\) separately, it suffices first
+to assume that \(\nu\) is positive.
+
+For \(g=\chi_E\), the identity
+\[
+\int g\,d\nu
+=
+\int g\frac{d\nu}{d\mu}\,d\mu
+\]
+is precisely the definition of \(d\nu/d\mu\). By linearity it follows
+for nonnegative simple functions, and then by the monotone convergence
+theorem for arbitrary nonnegative measurable functions. Applying the
+result to positive and negative parts yields the formula for
+\(g\in L^1(\nu)\), together with the required integrability.
+
+Since
+\[
+\nu\ll\mu\ll\lambda,
+\]
+we immediately have \(\nu\ll\lambda\). Applying the first part to the
+measure \(\mu\) relative to \(\lambda\), with
+\[
+g
+=
+\chi_E\frac{d\nu}{d\mu},
+\]
+gives
+\begin{align*}
+\nu(E)
+&=
+\int_E\frac{d\nu}{d\mu}\,d\mu \\
+&=
+\int_E
+\frac{d\nu}{d\mu}
+\frac{d\mu}{d\lambda}\,d\lambda.
+\end{align*}
+By uniqueness of Radon--Nikodym derivatives,
+\[
+\frac{d\nu}{d\lambda}
+=
+\frac{d\nu}{d\mu}
+\frac{d\mu}{d\lambda}
+\qquad
+\lambda\text{-a.e.}\qedhere
+\]
+\end{proof}
+
+% Folland Corollary 3.10.
+\begin{corollary}
+\label{cor:rn-reciprocal}
+If \(\mu\) and \(\lambda\) are \(\sigma\)-finite positive measures
+such that
+\[
+\mu\ll\lambda
+\qquad\text{and}\qquad
+\lambda\ll\mu,
+\]
+then
+\[
+\boxed{
+\frac{d\lambda}{d\mu}
+\frac{d\mu}{d\lambda}
+=
+1
+}
+\]
+a.e.\ with respect to either \(\mu\) or \(\lambda\).
+\end{corollary}
+
+\begin{proof}
+Apply \cref{prop:radon-nikodym-calculus} with
+\(\nu=\lambda\):
+\[
+1
+=
+\frac{d\lambda}{d\lambda}
+=
+\frac{d\lambda}{d\mu}
+\frac{d\mu}{d\lambda}
+\qquad
+\lambda\text{-a.e.}
+\]
+Since \(\mu\) and \(\lambda\) have the same null sets, the equality
+also holds \(\mu\)-a.e.
+\end{proof}
+
+\begin{example}[The Dirac nonexample]
+\label{ex:dirac-no-rn-derivative}
+Let \(m\) be Lebesgue measure on \(\mathbb{R}\), and let
+\(\delta_0\) be the point mass at \(0\):
+\[
+\delta_0(E)
+=
+\begin{cases}
+1,&0\in E,\\
+0,&0\notin E.
+\end{cases}
+\]
+Then
+\[
+\delta_0\perp m,
+\]
+so in particular
+\[
+\delta_0\not\ll m.
+\]
+Hence the Radon--Nikodym derivative
+\[
+\frac{d\delta_0}{dm}
+\]
+does not exist. The informal ``Dirac delta function'' is therefore not
+an ordinary Radon--Nikodym density with respect to Lebesgue measure.
+\end{example}
+
+We conclude with a simple device that will be useful whenever finitely
+many measures must be compared using a common reference measure.
+
+% Folland Proposition 3.11.
+\begin{proposition}
+\label{prop:common-dominating-measure}
+Let
+\[
+\mu_1,\ldots,\mu_n
+\]
+be positive measures on \((X,\mathcal{M})\). Then there exists a
+positive measure \(\mu\) such that
+\[
+\mu_j\ll\mu
+\qquad
+(1\le j\le n).
+\]
+One may take
+\[
+\mu=\sum_{j=1}^{n}\mu_j.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(\mu(E)=0\), then
+\[
+0=\sum_{j=1}^{n}\mu_j(E),
+\]
+and positivity implies
+\[
+\mu_j(E)=0
+\]
+for every \(j\).
+\end{proof}
+
+
+% ----------------------------------------------------------------
+% Selected exercises
+% ----------------------------------------------------------------
+
+\Needspace{11\baselineskip}
+\par\medskip\noindent\textbf{Selected exercises.}\par\nobreak
+
+% Folland, Chapter 3, Exercise 10.
+\begin{exercise}
+\label{ex:absolute-continuity-nonfinite}
+Show that the finiteness hypothesis in
+\cref{thm:absolute-continuity-epsilon-delta} cannot be omitted.
+
+Consider
+\[
+d\nu(x)=\frac{dx}{x},
+\qquad
+d\mu(x)=dx
+\]
+on \((0,1)\), and construct measurable sets \(E_n\) such that
+\[
+\mu(E_n)\longrightarrow0
+\]
+while
+\[
+\nu(E_n)
+\]
+is bounded below by a fixed positive constant.
+\end{exercise}
+
+\paragraph{Hint.}
+Use intervals whose endpoints decrease geometrically toward \(0\).
+
+
+
+% Folland, Chapter 3, Exercise 12.
+\begin{exercise}
+\label{ex:rn-product-measures}
+For \(j=1,2\), let \(\mu_j,\nu_j\) be \(\sigma\)-finite positive
+measures on \((X_j,\mathcal{M}_j)\) such that
+\[
+\nu_j\ll\mu_j.
+\]
+Prove that
+\[
+\nu_1\times\nu_2
+\ll
+\mu_1\times\mu_2
+\]
+and
+\[
+\frac{d(\nu_1\times\nu_2)}
+     {d(\mu_1\times\mu_2)}(x_1,x_2)
+=
+\frac{d\nu_1}{d\mu_1}(x_1)
+\frac{d\nu_2}{d\mu_2}(x_2)
+\]
+for \((\mu_1\times\mu_2)\)-a.e.\ \((x_1,x_2)\).
+\end{exercise}
+
+\paragraph{Hint.}
+Verify the identity first on measurable rectangles and then use the
+uniqueness part of the Radon--Nikodym theorem.
+
+
+
+% Folland, Chapter 3, Exercise 16.
+\begin{exercise}
+\label{ex:rn-mu-plus-nu}
+Let \(\nu,\mu\) be positive measures with
+\[
+\nu\ll\mu,
+\]
+and set
+\[
+\lambda=\mu+\nu.
+\]
+If
+\[
+f=\frac{d\nu}{d\lambda},
+\]
+prove that
+\[
+0\le f<1
+\qquad
+\mu\text{-a.e.}
+\]
+and
+\[
+\frac{d\nu}{d\mu}
+=
+\frac{f}{1-f}
+\qquad
+\mu\text{-a.e.}
+\]
+\end{exercise}
+
+\paragraph{Hint.}
+Observe that
+\[
+\frac{d\mu}{d\lambda}=1-f
+\]
+and apply the chain rule from
+\cref{prop:radon-nikodym-calculus}.
+
+% ============================================================
+% Chapter 3 — Signed Measures and Differentiation
+% Section 3.3 — Complex Measures
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 3, §3.3.
+%
+% Editorial treatment:
+%   Full but concise.
+%
+% Promoted exercises:
+%   Exercise 18 -> Proposition 3.13(c), proved in the body.
+%   Exercise 21 -> intrinsic characterizations of total variation.
+% ============================================================
+
+\section{Complex Measures}
+\label{sec:complex-measures}
+
+\BALocalMission[SECTION MISSION]{
+Extend the theory of signed measures to complex-valued measures,
+construct their total variation, and obtain the polar representation
+that reduces complex cancellation to integration against a positive
+control measure.
+}
+
+Signed measures allow cancellation between positive and negative
+mass. For complex-valued analysis one needs the corresponding
+two-dimensional form of cancellation. Since infinite complex values
+have no useful additive meaning, complex measures are necessarily
+finite-valued.
+
+\begin{definition}
+\label{def:complex-measure}
+Let \((X,\mathcal{M})\) be a measurable space. A \emph{complex measure}
+on \((X,\mathcal{M})\) is a function
+\[
+\nu:\mathcal{M}\longrightarrow\mathbb{C}
+\]
+such that
+\[
+\nu(\varnothing)=0,
+\]
+and whenever \(\{E_j\}_{j=1}^{\infty}\subset\mathcal{M}\) is pairwise
+disjoint,
+\[
+\nu\!\left(\bigcup_{j=1}^{\infty}E_j\right)
+=
+\sum_{j=1}^{\infty}\nu(E_j),
+\]
+where the series converges absolutely.
+\end{definition}
+
+If
+\[
+\nu_r(E)=\Re\nu(E),
+\qquad
+\nu_i(E)=\Im\nu(E),
+\]
+then
+\[
+\nu=\nu_r+i\nu_i,
+\]
+where \(\nu_r\) and \(\nu_i\) are real-valued signed measures.
+Consequently they are finite signed measures, and the range of every
+complex measure is bounded in \(\mathbb{C}\).
+
+A basic example is obtained from an integrable density: if \(\mu\) is
+a positive measure and
+\[
+f\in L^1(\mu;\mathbb{C}),
+\]
+then
+\[
+\nu(E)=\int_E f\,d\mu
+\]
+defines a complex measure.
+
+We set
+\[
+L^1(\nu)
+=
+L^1(\nu_r)\cap L^1(\nu_i),
+\]
+and for \(f\in L^1(\nu)\) define
+\[
+\int f\,d\nu
+=
+\int f\,d\nu_r
++
+i\int f\,d\nu_i.
+\]
+
+If \(\nu\) and \(\eta\) are complex measures, we write
+\[
+\nu\perp\eta
+\]
+when
+\[
+\nu_a\perp\eta_b
+\qquad
+(a,b\in\{r,i\}).
+\]
+If \(\mu\) is a positive measure, we write
+\[
+\nu\ll\mu
+\]
+when
+\[
+\nu_r\ll\mu
+\qquad\text{and}\qquad
+\nu_i\ll\mu.
+\]
+
+The signed-measure decomposition theorem therefore extends immediately
+to complex measures.
+
+% Folland Theorem 3.12.
+\begin{theorem}[Lebesgue--Radon--Nikodym Theorem for Complex Measures]
+\label{thm:complex-lrn}
+Let \(\nu\) be a complex measure and let \(\mu\) be a
+\(\sigma\)-finite positive measure on \((X,\mathcal{M})\). Then there
+exist a complex measure \(\lambda\) and a function
+\[
+f\in L^1(\mu;\mathbb{C})
+\]
+such that
+\[
+\lambda\perp\mu
+\]
+and
+\[
+d\nu=d\lambda+f\,d\mu.
+\]
+
+Moreover, this representation is unique: if
+\[
+\lambda'\perp\mu,
+\qquad
+d\nu=d\lambda'+f'\,d\mu,
+\]
+then
+\[
+\lambda=\lambda'
+\]
+and
+\[
+f=f'
+\qquad
+\mu\text{-a.e.}
+\]
+\end{theorem}
+
+\begin{proof}
+Apply \cref{thm:lebesgue-radon-nikodym} separately to the real and
+imaginary parts:
+\[
+d\nu_r=d\lambda_r+f_r\,d\mu,
+\qquad
+d\nu_i=d\lambda_i+f_i\,d\mu,
+\]
+where
+\[
+\lambda_r,\lambda_i\perp\mu
+\]
+and
+\[
+f_r,f_i\in L^1(\mu).
+\]
+Set
+\[
+\lambda=\lambda_r+i\lambda_i,
+\qquad
+f=f_r+if_i.
+\]
+Then \(\lambda\) is a complex measure,
+\[
+\lambda\perp\mu,
+\]
+and
+\[
+d\nu=d\lambda+f\,d\mu.
+\]
+Since
+\[
+|f|\le |f_r|+|f_i|,
+\]
+we have \(f\in L^1(\mu;\mathbb C)\).
+
+Uniqueness follows by applying the uniqueness statement in
+\cref{thm:lebesgue-radon-nikodym} to the real and imaginary parts.
+\end{proof}
+
+In particular, if
+\[
+\nu\ll\mu,
+\]
+then the singular part vanishes and
+\[
+d\nu=f\,d\mu.
+\]
+As before, we write
+\[
+f=\frac{d\nu}{d\mu}.
+\]
+
+
+\paragraph{Total variation.}
+
+Every complex measure can be written in the form
+\[
+d\nu=f\,d\mu
+\]
+for some finite positive measure \(\mu\) and some
+\(f\in L^1(\mu;\mathbb C)\). For example, one may take
+\[
+\mu=|\nu_r|+|\nu_i|,
+\]
+for then \(\nu\ll\mu\).
+
+\begin{definition}
+\label{def:complex-total-variation}
+Suppose
+\[
+d\nu=f\,d\mu,
+\]
+where \(\mu\) is a finite positive measure and
+\(f\in L^1(\mu;\mathbb C)\). The \emph{total variation} of \(\nu\) is
+the positive measure defined by
+\[
+\boxed{
+d|\nu|=|f|\,d\mu.
+}
+\]
+\end{definition}
+
+We first verify that this definition is independent of the choice of
+\(\mu\) and \(f\).
+
+Suppose
+\[
+d\nu=f_1\,d\mu_1=f_2\,d\mu_2.
+\]
+Set
+\[
+\rho=\mu_1+\mu_2.
+\]
+By the Radon--Nikodym chain rule,
+\[
+f_1\frac{d\mu_1}{d\rho}
+=
+f_2\frac{d\mu_2}{d\rho}
+\qquad
+\rho\text{-a.e.}
+\]
+Since
+\[
+\frac{d\mu_j}{d\rho}\ge0,
+\]
+taking absolute values yields
+\[
+|f_1|\frac{d\mu_1}{d\rho}
+=
+|f_2|\frac{d\mu_2}{d\rho}
+\qquad
+\rho\text{-a.e.}
+\]
+Therefore, for every \(E\in\mathcal M\),
+\[
+\int_E|f_1|\,d\mu_1
+=
+\int_E|f_2|\,d\mu_2.
+\]
+Hence \(|\nu|\) is well defined.
+
+For a signed measure this definition agrees with the one introduced
+in \cref{def:positive-negative-variation}. Indeed, if
+\[
+X=P\sqcup N
+\]
+is a Hahn decomposition, then
+\[
+d\nu=(\chi_P-\chi_N)\,d|\nu|,
+\]
+and
+\[
+|\chi_P-\chi_N|=1
+\qquad
+|\nu|\text{-a.e.}
+\]
+
+The total variation contains exactly the positive information needed
+to control a complex measure.
+
+% Folland Proposition 3.13.
+\begin{proposition}
+\label{prop:complex-total-variation}
+Let \(\nu\) be a complex measure on \((X,\mathcal M)\). Then:
+
+\begin{enumerate}
+  \item for every \(E\in\mathcal M\),
+  \[
+  \boxed{
+  |\nu(E)|\le|\nu|(E);
+  }
+  \]
+
+  \item
+  \[
+  \nu\ll|\nu|,
+  \]
+  and
+  \[
+  \boxed{
+  \left|
+  \frac{d\nu}{d|\nu|}
+  \right|
+  =1
+  }
+  \qquad
+  |\nu|\text{-a.e.};
+  \]
+
+  \item
+  \[
+  \boxed{
+  L^1(\nu)=L^1(|\nu|)
+  }
+  \]
+  and, for every \(f\in L^1(\nu)\),
+  \[
+  \boxed{
+  \left|\int f\,d\nu\right|
+  \le
+  \int |f|\,d|\nu|.
+  }
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose a finite positive measure \(\mu\) and
+\(g\in L^1(\mu;\mathbb C)\) such that
+\[
+d\nu=g\,d\mu.
+\]
+Then
+\[
+d|\nu|=|g|\,d\mu.
+\]
+
+For \(E\in\mathcal M\),
+\[
+|\nu(E)|
+=
+\left|\int_Eg\,d\mu\right|
+\le
+\int_E|g|\,d\mu
+=
+|\nu|(E),
+\]
+which proves (1).
+
+In particular,
+\[
+|\nu|(E)=0
+\quad\Longrightarrow\quad
+\nu(E)=0,
+\]
+so
+\[
+\nu\ll|\nu|.
+\]
+Let
+\[
+h=\frac{d\nu}{d|\nu|}.
+\]
+Since
+\[
+d\nu=h\,d|\nu|
+=
+h|g|\,d\mu
+\]
+and also
+\[
+d\nu=g\,d\mu,
+\]
+uniqueness of Radon--Nikodym derivatives gives
+\[
+h|g|=g
+\qquad
+\mu\text{-a.e.}
+\]
+On the set where \(|g|>0\),
+\[
+h=\frac{g}{|g|},
+\]
+hence
+\[
+|h|=1.
+\]
+The set \(\{|g|=0\}\) is \( |\nu| \)-null, proving (2).
+
+For (3), observe that
+\[
+d\nu_r=(\Re g)\,d\mu,
+\qquad
+d\nu_i=(\Im g)\,d\mu.
+\]
+By the corresponding formula for signed measures,
+\[
+d|\nu_r|=|\Re g|\,d\mu,
+\qquad
+d|\nu_i|=|\Im g|\,d\mu.
+\]
+Since
+\[
+|g|
+\le
+|\Re g|+|\Im g|
+\le
+\sqrt{2}\,|g|,
+\]
+we obtain
+\[
+f\in L^1(\nu_r)\cap L^1(\nu_i)
+\iff
+\int |f||g|\,d\mu<\infty.
+\]
+Thus
+\[
+L^1(\nu)=L^1(|\nu|).
+\]
+
+Finally,
+\[
+\int f\,d\nu
+=
+\int fg\,d\mu,
+\]
+so
+\[
+\left|\int f\,d\nu\right|
+\le
+\int |f||g|\,d\mu
+=
+\int |f|\,d|\nu|.
+\]
+\end{proof}
+
+Part (2) gives the canonical representation
+\[
+\boxed{
+d\nu=h\,d|\nu|,
+\qquad
+|h|=1
+\quad
+|\nu|\text{-a.e.}
+}
+\]
+where
+\[
+h=\frac{d\nu}{d|\nu|}.
+\]
+
+\begin{remark}
+\label{rem:complex-polar-decomposition}
+The formula
+\[
+d\nu=h\,d|\nu|,
+\qquad |h|=1,
+\]
+is the measure-theoretic analogue of the polar decomposition
+\[
+z=\frac{z}{|z|}|z|
+\]
+of a nonzero complex number. The positive measure \( |\nu| \) records
+the magnitude of \(\nu\), while \(h\) records its phase.
+\end{remark}
+
+The total variation is subadditive.
+
+% Folland Proposition 3.14.
+\begin{proposition}
+\label{prop:variation-subadditivity}
+If \(\nu_1\) and \(\nu_2\) are complex measures on
+\((X,\mathcal M)\), then
+\[
+\boxed{
+|\nu_1+\nu_2|
+\le
+|\nu_1|+|\nu_2|.
+}
+\]
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+\mu=|\nu_1|+|\nu_2|.
+\]
+Then
+\[
+\nu_j\ll\mu,
+\]
+so there exist \(f_j\in L^1(\mu)\) such that
+\[
+d\nu_j=f_j\,d\mu,
+\qquad j=1,2.
+\]
+Hence
+\[
+d(\nu_1+\nu_2)
+=
+(f_1+f_2)\,d\mu,
+\]
+and therefore
+\[
+d|\nu_1+\nu_2|
+=
+|f_1+f_2|\,d\mu.
+\]
+By the triangle inequality,
+\[
+|f_1+f_2|
+\le
+|f_1|+|f_2|,
+\]
+so
+\[
+d|\nu_1+\nu_2|
+\le
+d|\nu_1|+d|\nu_2|.
+\]
+\end{proof}
+
+The preceding definition of total variation is particularly convenient
+for computation. It is equivalent to the more classical definition in
+terms of measurable partitions.
+
+% Folland Exercise 21, promoted to the main text.
+\begin{proposition}[Equivalent Characterizations of Total Variation]
+\label{prop:variation-characterizations}
+Let \(\nu\) be a complex measure and let \(E\in\mathcal M\). Then
+\begin{align*}
+|\nu|(E)
+&=
+\sup
+\left\{
+\sum_{j=1}^{n}|\nu(E_j)|:
+E=\bigsqcup_{j=1}^{n}E_j,\;
+E_j\in\mathcal M
+\right\}
+\\
+&=
+\sup
+\left\{
+\sum_{j=1}^{\infty}|\nu(E_j)|:
+E=\bigsqcup_{j=1}^{\infty}E_j,\;
+E_j\in\mathcal M
+\right\}
+\\
+&=
+\sup
+\left\{
+\left|\int_E f\,d\nu\right|:
+f\text{ measurable},\ |f|\le1
+\right\}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Let the three suprema above be denoted by
+\[
+V_1(E),\qquad V_2(E),\qquad V_3(E).
+\]
+Clearly
+\[
+V_1(E)\le V_2(E).
+\]
+
+If
+\[
+E=\bigsqcup_{j=1}^{\infty}E_j,
+\]
+then by \cref{prop:complex-total-variation},
+\[
+\sum_{j=1}^{\infty}|\nu(E_j)|
+\le
+\sum_{j=1}^{\infty}|\nu|(E_j)
+=
+|\nu|(E).
+\]
+Hence
+\[
+V_2(E)\le|\nu|(E).
+\]
+
+Likewise, if \(|f|\le1\), then
+\[
+\left|\int_Ef\,d\nu\right|
+\le
+\int_E|f|\,d|\nu|
+\le
+|\nu|(E),
+\]
+so
+\[
+V_3(E)\le|\nu|(E).
+\]
+
+Now write
+\[
+d\nu=h\,d|\nu|,
+\qquad
+|h|=1
+\quad
+|\nu|\text{-a.e.}
+\]
+Taking
+\[
+f=\overline{h}\chi_E
+\]
+gives
+\[
+\int_Ef\,d\nu
+=
+\int_E\overline{h}h\,d|\nu|
+=
+|\nu|(E),
+\]
+and therefore
+\[
+V_3(E)=|\nu|(E).
+\]
+
+It remains to compare \(V_3\) and \(V_1\). Let \(f\) be measurable
+with \(|f|\le1\). Choose simple functions
+\[
+s_k=\sum_{j=1}^{N_k}c_{j,k}\chi_{E_{j,k}}
+\]
+such that
+\[
+|c_{j,k}|\le1,
+\qquad
+|s_k|\le1,
+\qquad
+s_k\to f
+\]
+uniformly on \(E\), where for each \(k\) the sets \(E_{j,k}\) form a
+finite measurable partition of \(E\). Then
+\[
+\left|\int_Es_k\,d\nu\right|
+=
+\left|
+\sum_{j=1}^{N_k}c_{j,k}\nu(E_{j,k})
+\right|
+\le
+\sum_{j=1}^{N_k}|\nu(E_{j,k})|
+\le
+V_1(E).
+\]
+Moreover,
+\[
+\left|
+\int_E(f-s_k)\,d\nu
+\right|
+\le
+\|f-s_k\|_{\infty}|\nu|(E)
+\longrightarrow0.
+\]
+Thus
+\[
+\left|\int_Ef\,d\nu\right|
+\le
+V_1(E),
+\]
+and hence
+\[
+V_3(E)\le V_1(E).
+\]
+
+Combining the inequalities,
+\[
+|\nu|(E)
+=
+V_3(E)
+\le
+V_1(E)
+\le
+V_2(E)
+\le
+|\nu|(E),
+\]
+which proves all three identities.
+\end{proof}
+
+
+% ----------------------------------------------------------------
+% Selected exercises
+% ----------------------------------------------------------------
+
+\Needspace{11\baselineskip}
+\par\medskip\noindent\textbf{Selected exercises.}\par\nobreak
+
+% Folland, Chapter 3, Exercise 19.
+\begin{exercise}
+\label{ex:complex-singularity-variation}
+Let \(\nu,\eta\) be complex measures and let \(\lambda\) be a positive
+measure. Prove that
+\[
+\nu\perp\eta
+\iff
+|\nu|\perp|\eta|,
+\]
+and
+\[
+\nu\ll\lambda
+\iff
+|\nu|\ll\lambda.
+\]
+\end{exercise}
+
+\paragraph{Hint.}
+Use
+\[
+\nu\ll|\nu|
+\]
+together with the representation
+\[
+d\nu=h\,d|\nu|,
+\qquad
+|h|=1
+\quad |\nu|\text{-a.e.}
+\]
+
+
+% Folland, Chapter 3, Exercise 20.
+\begin{exercise}
+\label{ex:complex-measure-equality-variation}
+Let \(\nu\) be a complex measure such that
+\[
+\nu(X)=|\nu|(X).
+\]
+Prove that
+\[
+\nu=|\nu|.
+\]
+\end{exercise}
+
+\paragraph{Hint.}
+Write
+\[
+d\nu=h\,d|\nu|,
+\qquad
+|h|=1,
+\]
+and analyze the equality case in
+\[
+\left|\int_Xh\,d|\nu|\right|
+\le
+\int_X|h|\,d|\nu|.
+\]
+
+% ============================================================
+% Chapter 3 — Signed Measures and Differentiation
+% Section 3.4 — Differentiation on Euclidean Space
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 3, §3.4.
+%
+% Editorial treatment:
+%   Strongly expanded in proof architecture, while retaining
+%   Folland's Wiener-type covering argument as the proof spine.
+%
+% Promoted exercise:
+%   Exercise 26 -> regularity of mutually singular summands,
+%                  used directly in the proof of Theorem 3.22.
+% ============================================================
+
+\section{Differentiation on Euclidean Space}
+\label{sec:differentiation-euclidean}
+
+\BALocalMission[SECTION MISSION]{
+Develop pointwise differentiation of integrals and measures on
+$\mathbb{R}^n$ by combining a covering argument with the
+Hardy--Littlewood maximal estimate, and identify the
+Radon--Nikodym density as the almost-everywhere derivative of a
+regular measure with respect to Lebesgue measure.
+}
+
+The Radon--Nikodym theorem provides an abstract derivative
+\(d\nu/d\mu\) of one measure with respect to another. We now specialize
+to
+\[
+(X,\mathcal M)
+=
+(\mathbb R^n,\mathcal B_{\mathbb R^n}),
+\qquad
+\mu=m,
+\]
+where \(m\) denotes Lebesgue measure, and seek a pointwise
+interpretation of this derivative.
+
+Let \(B(r,x)\) denote the open ball of radius \(r\) centered at
+\(x\in\mathbb R^n\). For a signed or complex Borel measure \(\nu\),
+consider
+\[
+\lim_{r\to0}
+\frac{\nu(B(r,x))}{m(B(r,x))},
+\]
+whenever the limit exists. If
+\[
+d\nu=f\,dm,
+\]
+then
+\[
+\frac{\nu(B(r,x))}{m(B(r,x))}
+=
+\frac{1}{m(B(r,x))}
+\int_{B(r,x)}f(y)\,dy,
+\]
+so the problem reduces to recovering a function from its local
+averages.
+
+The main tool is a covering lemma.
+
+\subsection{The Maximal Theorem}
+
+% Folland Lemma 3.15.
+\begin{lemma}
+\label{lem:wiener-covering}
+Let \(\mathcal C\) be a collection of open balls in \(\mathbb R^n\),
+and set
+\[
+U=\bigcup_{B\in\mathcal C}B.
+\]
+If
+\[
+c<m(U),
+\]
+then there exist pairwise disjoint balls
+\[
+B_1,\ldots,B_k\in\mathcal C
+\]
+such that
+\[
+\boxed{
+\sum_{j=1}^k m(B_j)>3^{-n}c.
+}
+\]
+\end{lemma}
+
+\begin{proof}
+Since \(c<m(U)\), inner regularity of Lebesgue measure gives a compact
+set
+\[
+K\subset U
+\]
+such that
+\[
+m(K)>c.
+\]
+By compactness, finitely many balls
+\[
+A_1,\ldots,A_m\in\mathcal C
+\]
+cover \(K\).
+
+Choose \(B_1\) among the \(A_j\) with maximal radius. Having chosen
+\(B_1,\ldots,B_{\ell-1}\), choose \(B_\ell\) of maximal radius among
+the remaining balls disjoint from all previously selected ones.
+Continue until no such ball remains.
+
+If \(A_i\) was not selected, then it intersects some \(B_j\). Taking
+the first such \(B_j\), the construction gives
+\[
+r(A_i)\le r(B_j).
+\]
+Hence
+\[
+A_i\subset B_j^*,
+\]
+where \(B_j^*\) is the ball concentric with \(B_j\) whose radius is
+three times that of \(B_j\). Consequently,
+\[
+K\subset\bigcup_{j=1}^k B_j^*.
+\]
+Therefore
+\[
+c<m(K)
+\le
+\sum_{j=1}^k m(B_j^*)
+=
+3^n\sum_{j=1}^k m(B_j),
+\]
+which proves the claim.
+\end{proof}
+
+\begin{definition}
+\label{def:locally-integrable}
+A measurable function
+\[
+f:\mathbb R^n\longrightarrow\mathbb C
+\]
+is called \emph{locally integrable} if
+\[
+\int_K|f(x)|\,dx<\infty
+\]
+for every bounded measurable set \(K\subset\mathbb R^n\).
+The space of locally integrable functions is denoted by
+\[
+L^1_{\mathrm{loc}}(\mathbb R^n).
+\]
+\end{definition}
+
+For \(f\in L^1_{\mathrm{loc}}(\mathbb R^n)\), \(x\in\mathbb R^n\),
+and \(r>0\), define
+\[
+A_rf(x)
+=
+\frac{1}{m(B(r,x))}
+\int_{B(r,x)}f(y)\,dy.
+\]
+
+Thus \(A_rf(x)\) is the average of \(f\) over the ball \(B(r,x)\).
+
+% Folland Lemma 3.16.
+\begin{lemma}
+\label{lem:average-joint-continuity}
+If
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n),
+\]
+then
+\[
+(r,x)\longmapsto A_rf(x)
+\]
+is jointly continuous on
+\[
+(0,\infty)\times\mathbb R^n.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+c=m(B(1,0)).
+\]
+Then
+\[
+m(B(r,x))=cr^n.
+\]
+Moreover, the boundary sphere
+\[
+S(r,x)=\{y:|y-x|=r\}
+\]
+has Lebesgue measure zero.
+
+If
+\[
+(r,x)\longrightarrow(r_0,x_0),
+\qquad
+r_0>0,
+\]
+then
+\[
+\chi_{B(r,x)}
+\longrightarrow
+\chi_{B(r_0,x_0)}
+\]
+pointwise outside \(S(r_0,x_0)\), hence almost everywhere. For
+\[
+r<r_0+\frac12,
+\qquad
+|x-x_0|<\frac12,
+\]
+we also have
+\[
+\chi_{B(r,x)}
+\le
+\chi_{B(r_0+1,x_0)}.
+\]
+Since \(f\) is locally integrable, dominated convergence yields
+\[
+\int_{B(r,x)}f(y)\,dy
+\longrightarrow
+\int_{B(r_0,x_0)}f(y)\,dy.
+\]
+Together with the continuity of \(cr^n\), this proves the result.
+\end{proof}
+
+\begin{definition}
+\label{def:hardy-littlewood-maximal-function}
+For \(f\in L^1_{\mathrm{loc}}(\mathbb R^n)\), its
+\emph{Hardy--Littlewood maximal function} is
+\[
+Hf(x)
+=
+\sup_{r>0}A_r|f|(x)
+=
+\sup_{r>0}
+\frac{1}{m(B(r,x))}
+\int_{B(r,x)}|f(y)|\,dy.
+\]
+\end{definition}
+
+By \cref{lem:average-joint-continuity}, for every \(a\in\mathbb R\),
+\[
+\{x:Hf(x)>a\}
+=
+\bigcup_{r>0}
+\{x:A_r|f|(x)>a\}
+\]
+is open. Hence \(Hf\) is measurable.
+
+% Folland Theorem 3.17.
+\begin{theorem}[Hardy--Littlewood Maximal Theorem]
+\label{thm:hardy-littlewood-maximal}
+There exists a constant \(C>0\), depending only on the dimension,
+such that for every
+\[
+f\in L^1(\mathbb R^n)
+\]
+and every \(\alpha>0\),
+\[
+\boxed{
+m\bigl(\{x:Hf(x)>\alpha\}\bigr)
+\le
+\frac{C}{\alpha}
+\int_{\mathbb R^n}|f(x)|\,dx.
+}
+\]
+In the preceding covering argument one may take
+\[
+C=3^n.
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+E_\alpha=\{x:Hf(x)>\alpha\}.
+\]
+For each \(x\in E_\alpha\), choose \(r_x>0\) such that
+\[
+A_{r_x}|f|(x)>\alpha.
+\]
+Thus the balls
+\[
+B(r_x,x),
+\qquad
+x\in E_\alpha,
+\]
+cover \(E_\alpha\).
+
+Fix \(c<m(E_\alpha)\). By
+\cref{lem:wiener-covering}, there exist
+\(x_1,\ldots,x_k\in E_\alpha\) such that the balls
+\[
+B_j=B(r_{x_j},x_j)
+\]
+are pairwise disjoint and
+\[
+c
+<
+3^n\sum_{j=1}^k m(B_j).
+\]
+Since
+\[
+\frac1{m(B_j)}
+\int_{B_j}|f(y)|\,dy
+>
+\alpha,
+\]
+we obtain
+\[
+m(B_j)
+<
+\frac1\alpha
+\int_{B_j}|f(y)|\,dy.
+\]
+Hence
+\begin{align*}
+c
+&<
+3^n\sum_{j=1}^k m(B_j)
+\\
+&\le
+\frac{3^n}{\alpha}
+\sum_{j=1}^k
+\int_{B_j}|f(y)|\,dy
+\\
+&\le
+\frac{3^n}{\alpha}
+\int_{\mathbb R^n}|f(y)|\,dy.
+\end{align*}
+Letting
+\[
+c\uparrow m(E_\alpha)
+\]
+gives the result.
+\end{proof}
+
+\begin{tcolorbox7}[height=34mm,
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Covering lemma
+\(\Longrightarrow\)
+weak maximal estimate
+\(\Longrightarrow\)
+control of exceptional sets
+\(\Longrightarrow\)
+\mbox{almost-everywhere differentiation.}
+\end{tcolorbox7}
+
+The significance of the maximal theorem is that it converts an
+\(L^1\)-estimate into control of the set on which a family of local
+averages can behave badly. We now apply this principle to
+differentiation.
+
+For a real-valued function \(\phi\), we use
+\[
+\limsup_{r\to R}\phi(r)
+=
+\inf_{\varepsilon>0}
+\sup_{0<|r-R|<\varepsilon}\phi(r),
+\]
+and the elementary equivalence
+\[
+\lim_{r\to R}\phi(r)=c
+\iff
+\limsup_{r\to R}|\phi(r)-c|=0.
+\]
+
+
+\subsection{Lebesgue Differentiation}
+
+% Folland Theorem 3.18.
+\begin{theorem}
+\label{thm:local-averages-converge}
+If
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n),
+\]
+then
+\[
+\boxed{
+\lim_{r\to0}A_rf(x)=f(x)
+}
+\]
+for almost every \(x\in\mathbb R^n\).
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the assertion for almost every \(x\) with
+\[
+|x|\le N
+\]
+for each \(N\in\mathbb N\). If \(|x|\le N\) and \(r\le1\), then
+\(A_rf(x)\) depends only on the values of \(f\) in \(B(N+1,0)\).
+Replacing \(f\) by
+\[
+f\chi_{B(N+1,0)},
+\]
+we may therefore assume that
+\[
+f\in L^1(\mathbb R^n).
+\]
+
+Fix \(\varepsilon>0\). By the \(L^1\)-density result established in
+Chapter~\ref{ch:integration}, choose a continuous integrable function
+\(g\) such that
+\[
+\int_{\mathbb R^n}|f-g|\,dx<\varepsilon.
+\]
+For every \(x\in\mathbb R^n\), continuity of \(g\) implies
+\[
+A_rg(x)\longrightarrow g(x)
+\qquad
+(r\to0).
+\]
+Hence
+\begin{align*}
+\limsup_{r\to0}|A_rf(x)-f(x)|
+&\le
+\limsup_{r\to0}
+\Bigl(
+|A_r(f-g)(x)|
++
+|A_rg(x)-g(x)|
++
+|g(x)-f(x)|
+\Bigr)
+\\
+&\le
+H(f-g)(x)+|f(x)-g(x)|.
+\end{align*}
+
+For \(\alpha>0\), set
+\[
+E_\alpha
+=
+\left\{
+x:
+\limsup_{r\to0}|A_rf(x)-f(x)|>\alpha
+\right\}
+\]
+and
+\[
+F_\alpha
+=
+\{x:|f(x)-g(x)|>\alpha\}.
+\]
+Then
+\[
+E_\alpha
+\subset
+F_{\alpha/2}
+\cup
+\left\{
+x:H(f-g)(x)>\frac{\alpha}{2}
+\right\}.
+\]
+
+Since
+\[
+\frac{\alpha}{2}m(F_{\alpha/2})
+\le
+\int_{F_{\alpha/2}}|f-g|\,dx
+<
+\varepsilon,
+\]
+we have
+\[
+m(F_{\alpha/2})
+<
+\frac{2\varepsilon}{\alpha}.
+\]
+By the maximal theorem,
+\[
+m\left(
+\left\{
+H(f-g)>\frac{\alpha}{2}
+\right\}
+\right)
+\le
+\frac{2C}{\alpha}
+\|f-g\|_{L^1}
+<
+\frac{2C\varepsilon}{\alpha}.
+\]
+Therefore
+\[
+m(E_\alpha)
+\le
+\frac{2(1+C)\varepsilon}{\alpha}.
+\]
+Since \(\varepsilon>0\) is arbitrary,
+\[
+m(E_\alpha)=0.
+\]
+Taking
+\[
+\alpha=\frac1j,
+\qquad j\in\mathbb N,
+\]
+shows that
+\[
+A_rf(x)\longrightarrow f(x)
+\]
+outside a null set.
+\end{proof}
+
+This result may equivalently be written as
+\[
+\lim_{r\to0}
+\frac1{m(B(r,x))}
+\int_{B(r,x)}
+\bigl(f(y)-f(x)\bigr)\,dy
+=
+0
+\]
+for almost every \(x\).
+
+The absolute-value version is stronger and leads to the notion of a
+Lebesgue point.
+
+\begin{definition}
+\label{def:lebesgue-set}
+For
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n),
+\]
+the \emph{Lebesgue set} of \(f\) is
+\[
+L_f
+=
+\left\{
+x\in\mathbb R^n:
+\lim_{r\to0}
+\frac1{m(B(r,x))}
+\int_{B(r,x)}
+|f(y)-f(x)|\,dy
+=
+0
+\right\}.
+\]
+Points of \(L_f\) are called \emph{Lebesgue points} of \(f\).
+\end{definition}
+
+% Folland Theorem 3.20.
+\begin{theorem}
+\label{thm:almost-every-point-lebesgue}
+If
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n),
+\]
+then
+\[
+\boxed{
+m(L_f^c)=0.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+For each \(c\in\mathbb C\), apply
+\cref{thm:local-averages-converge} to
+\[
+g_c(x)=|f(x)-c|.
+\]
+There exists a null set \(E_c\) such that for \(x\notin E_c\),
+\[
+\lim_{r\to0}
+\frac1{m(B(r,x))}
+\int_{B(r,x)}
+|f(y)-c|\,dy
+=
+|f(x)-c|.
+\]
+
+Let \(D\subset\mathbb C\) be countable and dense, and set
+\[
+E=\bigcup_{c\in D}E_c.
+\]
+Then \(m(E)=0\).
+
+Fix \(x\notin E\) and \(\varepsilon>0\). Choose \(c\in D\) such that
+\[
+|f(x)-c|<\varepsilon.
+\]
+Since
+\[
+|f(y)-f(x)|
+\le
+|f(y)-c|+|f(x)-c|,
+\]
+we obtain
+\begin{align*}
+\limsup_{r\to0}
+\frac1{m(B(r,x))}
+\int_{B(r,x)}
+|f(y)-f(x)|\,dy
+&\le
+|f(x)-c|+\varepsilon
+\\
+&<
+2\varepsilon.
+\end{align*}
+Since \(\varepsilon\) is arbitrary, \(x\in L_f\).
+\end{proof}
+
+Balls are not essential. The relevant condition is that the averaging
+sets approach \(x\) without becoming too thin.
+
+\begin{definition}
+\label{def:shrinks-nicely}
+A family
+\[
+\{E_r\}_{r>0}
+\]
+of Borel subsets of \(\mathbb R^n\) is said to
+\emph{shrink nicely to \(x\in\mathbb R^n\)} if
+
+\begin{enumerate}
+  \item
+  \[
+  E_r\subset B(r,x)
+  \qquad
+  \text{for every }r>0;
+  \]
+
+  \item there exists \(\alpha>0\), independent of \(r\), such that
+  \[
+  m(E_r)
+  >
+  \alpha\,m(B(r,x))
+  \qquad
+  \text{for every }r>0.
+  \]
+\end{enumerate}
+\end{definition}
+
+The sets \(E_r\) need not contain \(x\). For example, if
+\(U\subset B(1,0)\) is Borel and \(m(U)>0\), then
+\[
+E_r=\{x+ry:y\in U\}
+\]
+shrinks nicely to \(x\).
+
+% Folland Theorem 3.21.
+\begin{theorem}[Lebesgue Differentiation Theorem]
+\label{thm:lebesgue-differentiation}
+Let
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n).
+\]
+For every \(x\in L_f\), and hence for almost every
+\(x\in\mathbb R^n\), we have
+\[
+\boxed{
+\lim_{r\to0}
+\frac1{m(E_r)}
+\int_{E_r}|f(y)-f(x)|\,dy
+=
+0
+}
+\]
+and
+\[
+\boxed{
+\lim_{r\to0}
+\frac1{m(E_r)}
+\int_{E_r}f(y)\,dy
+=
+f(x)
+}
+\]
+for every family \(\{E_r\}_{r>0}\) that shrinks nicely to \(x\).
+\end{theorem}
+
+\begin{proof}
+Let \(\alpha>0\) be as in
+\cref{def:shrinks-nicely}. Since
+\[
+E_r\subset B(r,x),
+\]
+we have
+\begin{align*}
+\frac1{m(E_r)}
+\int_{E_r}|f(y)-f(x)|\,dy
+&\le
+\frac1{m(E_r)}
+\int_{B(r,x)}|f(y)-f(x)|\,dy
+\\
+&\le
+\frac1{\alpha\,m(B(r,x))}
+\int_{B(r,x)}|f(y)-f(x)|\,dy.
+\end{align*}
+If \(x\in L_f\), the right-hand side tends to zero.
+
+Finally,
+\[
+\left|
+\frac1{m(E_r)}
+\int_{E_r}f(y)\,dy-f(x)
+\right|
+\le
+\frac1{m(E_r)}
+\int_{E_r}|f(y)-f(x)|\,dy,
+\]
+which gives the second limit.
+\end{proof}
+
+\begin{remark}
+\label{rem:maximal-density-principle}
+The proof of
+\cref{thm:local-averages-converge} exhibits a pattern that will recur
+throughout harmonic analysis: prove convergence first on a dense class
+of regular functions, and use a maximal estimate to control the
+exceptional set for the approximation error.
+\end{remark}
+
+
+\Needspace{13\baselineskip}
+\subsection{Differentiation of Measures}
+
+We now return from functions to measures.
+
+\begin{definition}
+\label{def:regular-borel-measure-rn}
+A positive Borel measure \(\nu\) on \(\mathbb R^n\) is called
+\emph{regular} if
+
+\begin{enumerate}
+  \item
+  \[
+  \nu(K)<\infty
+  \]
+  for every compact \(K\subset\mathbb R^n\);
+
+  \item for every \(E\in\mathcal B_{\mathbb R^n}\),
+  \[
+  \nu(E)
+  =
+  \inf\{
+  \nu(U):
+  U\supset E,\ U\text{ open}
+  \}.
+  \]
+\end{enumerate}
+\end{definition}
+
+Every regular positive Borel measure on \(\mathbb R^n\) is
+\(\sigma\)-finite. A signed or complex Borel measure \(\nu\) is called
+\emph{regular} if its total variation \( |\nu| \) is regular.
+
+For a nonnegative measurable function \(f\), the measure
+\[
+f\,dm
+\]
+is regular precisely when
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n).
+\]
+Indeed, local integrability gives finiteness on compact sets. To verify
+outer regularity for a bounded Borel set \(E\), choose an open
+\(U\supset E\) with \(m(U\setminus E)\) sufficiently small and apply
+the absolute continuity of the integral,
+\cref{cor:absolute-continuity-integral}, to obtain
+\[
+\int_{U\setminus E}f\,dm<\varepsilon.
+\]
+The general case follows by decomposing \(E\) into bounded Borel
+pieces.
+
+The next result is Folland's Exercise~26, promoted here because it is
+used directly in the proof of the differentiation theorem for
+measures.
+
+\begin{lemma}
+\label{lem:regular-singular-summands}
+Let \(\lambda\) and \(\mu\) be positive mutually singular Borel
+measures on \(\mathbb R^n\). If
+\[
+\lambda+\mu
+\]
+is regular, then both \(\lambda\) and \(\mu\) are regular.
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+\rho=\lambda+\mu.
+\]
+Since
+\[
+\lambda\le\rho,
+\qquad
+\mu\le\rho,
+\]
+both measures are finite on compact sets.
+
+We prove outer regularity for \(\lambda\); the proof for \(\mu\) is
+identical. Let \(E\) be Borel. Decompose
+\[
+E=\bigsqcup_{j=1}^\infty E_j
+\]
+into bounded Borel sets. Since each \(E_j\) is contained in a compact
+set,
+\[
+\rho(E_j)<\infty.
+\]
+Given \(\varepsilon>0\), regularity of \(\rho\) yields open sets
+\(U_j\supset E_j\) such that
+\[
+\rho(U_j)
+<
+\rho(E_j)+\varepsilon2^{-j}.
+\]
+Hence
+\[
+\lambda(U_j\setminus E_j)
+\le
+\rho(U_j\setminus E_j)
+<
+\varepsilon2^{-j}.
+\]
+With
+\[
+U=\bigcup_{j=1}^\infty U_j,
+\]
+we have \(U\supset E\) and
+\[
+\lambda(U\setminus E)
+\le
+\sum_{j=1}^\infty
+\lambda(U_j\setminus E_j)
+<
+\varepsilon.
+\]
+Thus
+\[
+\lambda(E)
+=
+\inf_{U\supset E,\ U\text{ open}}\lambda(U),
+\]
+as required.
+\end{proof}
+
+We can now identify the pointwise derivative of a regular measure.
+
+% Folland Theorem 3.22.
+\begin{theorem}[Differentiation of Measures]
+\label{thm:differentiation-of-measures}
+Let \(\nu\) be a regular signed or complex Borel measure on
+\(\mathbb R^n\), and let
+\[
+d\nu=d\lambda+f\,dm
+\]
+be its Lebesgue--Radon--Nikodym decomposition with respect to Lebesgue
+measure, so that
+\[
+\lambda\perp m.
+\]
+Then for almost every \(x\in\mathbb R^n\),
+\[
+\boxed{
+\lim_{r\to0}
+\frac{\nu(E_r)}{m(E_r)}
+=
+f(x)
+}
+\]
+for every family
+\[
+\{E_r\}_{r>0}
+\]
+that shrinks nicely to \(x\).
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+\lambda\perp m
+\qquad\text{and}\qquad
+f\,m\ll m,
+\]
+the two parts are mutually singular, and therefore
+\[
+d|\nu|
+=
+d|\lambda|+|f|\,dm.
+\]
+By \cref{lem:regular-singular-summands}, regularity of \( |\nu| \)
+implies regularity of both \( |\lambda| \) and \( |f|\,dm \). In
+particular,
+\[
+f\in L^1_{\mathrm{loc}}(\mathbb R^n).
+\]
+
+By \cref{thm:lebesgue-differentiation}, the absolutely continuous
+part satisfies
+\[
+\frac1{m(E_r)}
+\int_{E_r}f\,dm
+\longrightarrow
+f(x)
+\]
+for almost every \(x\). It therefore remains to prove that
+\[
+\frac{\lambda(E_r)}{m(E_r)}
+\longrightarrow0
+\]
+for almost every \(x\).
+
+If \(\{E_r\}\) shrinks nicely to \(x\), then for some
+\(\alpha>0\),
+\[
+E_r\subset B(r,x),
+\qquad
+m(E_r)>\alpha m(B(r,x)).
+\]
+Hence
+\[
+\left|
+\frac{\lambda(E_r)}{m(E_r)}
+\right|
+\le
+\frac{|\lambda|(B(r,x))}
+     {\alpha\,m(B(r,x))}.
+\]
+Thus it suffices to consider positive \(\lambda\) and averages over
+balls.
+
+Assume therefore that
+\[
+\lambda\ge0,
+\qquad
+\lambda\perp m.
+\]
+Choose a Borel set \(A\) such that
+\[
+\lambda(A)=0,
+\qquad
+m(A^c)=0.
+\]
+For \(k\in\mathbb N\), define
+\[
+F_k
+=
+\left\{
+x\in A:
+\limsup_{r\to0}
+\frac{\lambda(B(r,x))}
+     {m(B(r,x))}
+>
+\frac1k
+\right\}.
+\]
+We shall prove
+\[
+m(F_k)=0
+\qquad
+\text{for every }k.
+\]
+
+Fix \(\varepsilon>0\). Since \(\lambda\) is regular and
+\(\lambda(A)=0\), there exists an open set
+\[
+U_\varepsilon\supset A
+\]
+such that
+\[
+\lambda(U_\varepsilon)<\varepsilon.
+\]
+For each \(x\in F_k\), choose a ball
+\[
+B_x\subset U_\varepsilon,
+\qquad
+x\in B_x,
+\]
+such that
+\[
+\lambda(B_x)
+>
+\frac1k m(B_x).
+\]
+Set
+\[
+V_\varepsilon
+=
+\bigcup_{x\in F_k}B_x.
+\]
+
+If
+\[
+c<m(V_\varepsilon),
+\]
+then \cref{lem:wiener-covering} yields finitely many pairwise disjoint
+balls
+\[
+B_{x_1},\ldots,B_{x_J}
+\]
+such that
+\[
+c
+<
+3^n\sum_{j=1}^Jm(B_{x_j}).
+\]
+Using the defining inequality for the balls,
+\begin{align*}
+c
+&<
+3^n\sum_{j=1}^Jm(B_{x_j})
+\\
+&<
+3^nk
+\sum_{j=1}^J\lambda(B_{x_j})
+\\
+&\le
+3^nk\,\lambda(V_\varepsilon)
+\\
+&\le
+3^nk\,\lambda(U_\varepsilon)
+\\
+&<
+3^nk\varepsilon.
+\end{align*}
+Letting \(c\uparrow m(V_\varepsilon)\), we obtain
+\[
+m(V_\varepsilon)
+\le
+3^nk\varepsilon.
+\]
+Since
+\[
+F_k\subset V_\varepsilon
+\]
+and \(\varepsilon>0\) is arbitrary,
+\[
+m(F_k)=0.
+\]
+
+Finally,
+\[
+m(A^c)=0
+\]
+and
+\[
+m\left(\bigcup_{k=1}^\infty F_k\right)=0.
+\]
+Thus for almost every \(x\),
+\[
+\frac{\lambda(B(r,x))}
+     {m(B(r,x))}
+\longrightarrow0,
+\]
+and the theorem follows.
+\end{proof}
+
+\begin{remark}
+\label{rem:differentiation-measure-decomposition}
+For a regular measure
+\[
+d\nu=d\lambda+f\,dm,
+\qquad
+\lambda\perp m,
+\]
+differentiation with respect to Lebesgue measure detects exactly the
+absolutely continuous component:
+\[
+\frac{\nu(E_r)}{m(E_r)}
+\longrightarrow f(x)
+\quad\text{a.e.},
+\]
+while the singular component has density zero almost everywhere.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+% Selected exercises
+% ----------------------------------------------------------------
+
+\Needspace{11\baselineskip}
+\par\medskip\noindent\textbf{Selected exercises.}\par\nobreak
+
+% Folland, Chapter 3, Exercise 22.
+\begin{exercise}
+\label{ex:maximal-sharpness}
+Let
+\[
+0\ne f\in L^1(\mathbb R^n).
+\]
+Show that there exist constants \(C,R>0\) such that
+\[
+Hf(x)\ge C|x|^{-n}
+\qquad
+\text{for }|x|>R.
+\]
+Deduce that, for sufficiently small \(\alpha>0\),
+\[
+m\{x:Hf(x)>\alpha\}
+\ge
+\frac{C'}{\alpha}
+\]
+for some \(C'>0\). Thus the order of the estimate in
+\cref{thm:hardy-littlewood-maximal} is essentially sharp.
+\end{exercise}
+
+\paragraph{Idea.}
+Choose a ball on which \(f\) has a fixed positive amount of
+\(L^1\)-mass, and for large \(x\) average over a ball centered at
+\(x\) large enough to contain that fixed ball.
+
+
+% Folland, Chapter 3, Exercise 23.
+\begin{exercise}
+\label{ex:uncentered-maximal}
+Define the uncentered Hardy--Littlewood maximal function by
+\[
+H^*f(x)
+=
+\sup
+\left\{
+\frac1{m(B)}
+\int_B|f(y)|\,dy:
+B\text{ is a ball and }x\in B
+\right\}.
+\]
+Prove that
+\[
+\boxed{
+Hf\le H^*f\le2^nHf.
+}
+\]
+\end{exercise}
+
+\paragraph{Idea.}
+The first inequality is immediate. If \(x\in B(r,y)\), then
+\[
+B(r,y)\subset B(2r,x),
+\]
+and the volumes of these two balls differ by the factor \(2^n\).
+
+
+% Folland, Chapter 3, Exercise 25.
+\begin{exercise}[Lebesgue Density Theorem]
+\label{ex:lebesgue-density}
+Let \(E\subset\mathbb R^n\) be Borel and define
+\[
+D_E(x)
+=
+\lim_{r\to0}
+\frac{m(E\cap B(r,x))}
+     {m(B(r,x))}
+\]
+whenever the limit exists.
+
+\begin{enumerate}
+  \item Prove that
+  \[
+  D_E(x)=1
+  \]
+  for almost every \(x\in E\), and
+  \[
+  D_E(x)=0
+  \]
+  for almost every \(x\in E^c\).
+
+  \item Construct examples for which
+  \[
+  D_E(x)=\alpha
+  \qquad
+  (0<\alpha<1),
+  \]
+  or for which \(D_E(x)\) does not exist.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Idea.}
+For the first part, apply
+\cref{thm:lebesgue-differentiation} to the characteristic function
+\[
+\chi_E.
+\]
+The second part is a local geometric construction problem rather than
+an exceptional-set argument.
+
+% ============================================================
+% Chapter 3 — Signed Measures and Differentiation
+% Section 3.5 — Functions of Bounded Variation
+%
+% Primary source:
+%   Folland, Real Analysis, 2nd ed., Ch. 3, §3.5.
+%
+% Editorial treatment:
+%   Full.  The section closes the differentiation theory by
+%   connecting BV functions with complex Borel measures and
+%   absolute continuity with Radon--Nikodym absolute continuity.
+%
+% Promoted exercise:
+%   Exercise 28 -> the identity |mu_F| = mu_{T_F},
+%                  incorporated into Theorem 3.29.
+% ============================================================
+
+\section{Functions of Bounded Variation}
+\label{sec:functions-bounded-variation}
+
+\BALocalMission[SECTION MISSION]{
+Translate the differentiation theory of measures into one-dimensional
+function theory, identify functions of bounded variation with finite
+complex Borel measures, characterize absolute continuity in
+measure-theoretic terms, and recover the fundamental theorem of
+calculus for Lebesgue integrals.
+}
+
+The differentiation results of the preceding section have especially
+strong consequences on the real line. Recall that if
+\[
+F:\mathbb R\longrightarrow\mathbb R
+\]
+is increasing and right continuous, then \(F\) determines a Borel
+measure \(\mu_F\) by
+\[
+\mu_F((a,b])=F(b)-F(a).
+\]
+Throughout this section, ``almost everywhere'' means with respect to
+Lebesgue measure \(m\).
+
+For a monotone function we use the notation
+\[
+F(x+)=\lim_{y\downarrow x}F(y),
+\qquad
+F(x-)=\lim_{y\uparrow x}F(y).
+\]
+
+Our first result applies the differentiation theorem for measures to
+increasing functions.
+
+% Folland Theorem 3.23.
+\begin{theorem}
+\label{thm:increasing-differentiable-ae}
+Let
+\[
+F:\mathbb R\longrightarrow\mathbb R
+\]
+be increasing, and define
+\[
+G(x)=F(x+).
+\]
+Then:
+
+\begin{enumerate}
+  \item the set of discontinuities of \(F\) is countable;
+
+  \item \(F\) and \(G\) are differentiable almost everywhere, and
+  \[
+  F'=G'
+  \qquad\text{a.e.}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since \(F\) is increasing, for distinct \(x\) the open intervals
+\[
+(F(x-),F(x+))
+\]
+are pairwise disjoint. For \(|x|<N\), all such intervals are contained
+in
+\[
+(F(-N),F(N)),
+\]
+and therefore
+\[
+\sum_{|x|<N}
+\bigl[F(x+)-F(x-)\bigr]
+\le
+F(N)-F(-N)
+<
+\infty.
+\]
+Hence
+\[
+\{x\in(-N,N):F(x+)\ne F(x-)\}
+\]
+is countable. Taking the union over \(N\in\mathbb N\) proves the first
+assertion.
+
+The function \(G\) is increasing and right continuous and agrees with
+\(F\) except possibly at the discontinuities of \(F\). Moreover,
+\[
+G(x+h)-G(x)
+=
+\begin{cases}
+\mu_G((x,x+h]),&h>0,\\[1mm]
+-\mu_G((x+h,x]),&h<0.
+\end{cases}
+\]
+The intervals
+\[
+(x-r,x],
+\qquad
+(x,x+r]
+\]
+shrink nicely to \(x\). Hence
+\cref{thm:differentiation-of-measures}, applied to the regular measure
+\(\mu_G\), shows that \(G'(x)\) exists for almost every \(x\).
+
+It remains to prove that
+\[
+H=G-F
+\]
+has derivative zero almost everywhere. Enumerate the points at which
+\(H\ne0\) as
+\[
+\{x_j\}_{j=1}^{\infty}.
+\]
+Then
+\[
+H(x_j)>0,
+\]
+and the preceding estimate implies
+\[
+\sum_{\{j:|x_j|\le N\}}H(x_j)<\infty
+\]
+for every \(N\). Define the locally finite positive measure
+\[
+\mu=\sum_{j=1}^{\infty}H(x_j)\delta_{x_j}.
+\]
+It is supported on a countable set, hence
+\[
+\mu\perp m.
+\]
+
+For \(h\ne0\),
+\[
+\left|
+\frac{H(x+h)-H(x)}{h}
+\right|
+\le
+\frac{H(x+h)+H(x)}{|h|}
+\le
+4\,
+\frac{\mu((x-2|h|,x+2|h|])}{4|h|}.
+\]
+By \cref{thm:differentiation-of-measures}, the last expression tends
+to zero for almost every \(x\). Thus
+\[
+H'=0
+\qquad\text{a.e.}
+\]
+and therefore
+\[
+F'=G'
+\qquad\text{a.e.}
+\]
+\end{proof}
+
+
+\subsection{Bounded Variation and Measures}
+
+The preceding theorem concerns increasing functions. Complex measures
+on \(\mathbb R\) correspond to a larger class obtained by allowing
+finite cancellation.
+
+Let
+\[
+F:\mathbb R\longrightarrow\mathbb C.
+\]
+For \(x\in\mathbb R\), define its \emph{total variation function} by
+\[
+\boxed{
+T_F(x)
+=
+\sup
+\left\{
+\sum_{j=1}^{n}
+|F(x_j)-F(x_{j-1})|:
+n\in\mathbb N,\;
+-\infty<x_0<\cdots<x_n=x
+\right\}.
+}
+\]
+
+Adding subdivision points cannot decrease a variation sum. Hence, if
+\(a<b\),
+\[
+\boxed{
+T_F(b)-T_F(a)
+=
+\sup
+\left\{
+\sum_{j=1}^{n}
+|F(x_j)-F(x_{j-1})|:
+a=x_0<\cdots<x_n=b
+\right\}.
+}
+\tag{3.24}\label{eq:variation-increment}
+\]
+
+Thus \(T_F\) is increasing and takes values in \([0,\infty]\).
+
+\begin{definition}
+\label{def:bounded-variation}
+A function
+\[
+F:\mathbb R\longrightarrow\mathbb C
+\]
+is said to be of \emph{bounded variation on \(\mathbb R\)} if
+\[
+T_F(\infty)
+:=
+\lim_{x\to\infty}T_F(x)
+<
+\infty.
+\]
+The space of all such functions is denoted by
+\[
+BV.
+\]
+
+For a finite interval \([a,b]\), the quantity
+\[
+\operatorname{Var}_{[a,b]}F
+=
+T_F(b)-T_F(a)
+\]
+is called the \emph{total variation of \(F\) on \([a,b]\)}, and
+\[
+BV([a,b])
+\]
+denotes the functions having finite total variation on that interval.
+\end{definition}
+
+If \(F\in BV\), then
+\[
+F|_{[a,b]}\in BV([a,b])
+\]
+for every finite interval. Conversely, if
+\[
+F\in BV([a,b])
+\]
+and we extend \(F\) by
+\[
+F(x)=F(a)\quad(x<a),
+\qquad
+F(x)=F(b)\quad(x>b),
+\]
+then the extension belongs to \(BV\). Thus results for \(BV\) apply
+equally to bounded intervals.
+
+The following examples give the basic scale of the definition.
+
+% Folland Examples 3.25.
+\begin{example}
+\label{ex:basic-bv-functions}
+\leavevmode
+\begin{enumerate}
+  \item If \(F:\mathbb R\to\mathbb R\) is bounded and increasing, then
+  \[
+  F\in BV,
+  \qquad
+  T_F(x)=F(x)-F(-\infty).
+  \]
+
+  \item If \(F,G\in BV\) and \(a,b\in\mathbb C\), then
+  \[
+  aF+bG\in BV.
+  \]
+
+  \item If \(F\) is differentiable on \(\mathbb R\) and \(F'\) is
+  bounded, then
+  \[
+  F\in BV([a,b])
+  \]
+  for every finite interval \([a,b]\).
+
+  \item The function
+  \[
+  F(x)=\sin x
+  \]
+  belongs to \(BV([a,b])\) for every finite interval but
+  \[
+  F\notin BV.
+  \]
+
+  \item If
+  \[
+  F(x)=
+  \begin{cases}
+  x\sin(x^{-1}),&x\ne0,\\
+  0,&x=0,
+  \end{cases}
+  \]
+  then \(F\) fails to have bounded variation on every interval
+  containing \(0\) in its interior.
+\end{enumerate}
+\end{example}
+
+The next elementary lemma contains the essential decomposition
+mechanism.
+
+% Folland Lemma 3.26.
+\begin{lemma}
+\label{lem:variation-plus-minus-increasing}
+If \(F\in BV\) is real-valued, then
+\[
+T_F+F
+\qquad\text{and}\qquad
+T_F-F
+\]
+are increasing.
+\end{lemma}
+
+\begin{proof}
+Let \(x<y\) and \(\varepsilon>0\). Choose
+\[
+x_0<\cdots<x_n=x
+\]
+such that
+\[
+\sum_{j=1}^{n}
+|F(x_j)-F(x_{j-1})|
+\ge
+T_F(x)-\varepsilon.
+\]
+Appending \(y\) to the partition gives
+\[
+T_F(y)
+\ge
+T_F(x)-\varepsilon+|F(y)-F(x)|.
+\]
+Since
+\[
+|F(y)-F(x)|
+\ge
+\pm(F(y)-F(x)),
+\]
+we obtain
+\[
+T_F(y)\pm F(y)
+\ge
+T_F(x)\pm F(x)-\varepsilon.
+\]
+Letting \(\varepsilon\downarrow0\) proves the claim.
+\end{proof}
+
+% Folland Theorem 3.27.
+\begin{theorem}
+\label{thm:bv-basic-structure}
+The following properties hold.
+
+\begin{enumerate}
+  \item A complex-valued function \(F\) belongs to \(BV\) if and only if
+  \[
+  \Re F\in BV
+  \qquad\text{and}\qquad
+  \Im F\in BV.
+  \]
+
+  \item If \(F:\mathbb R\to\mathbb R\), then
+  \[
+  F\in BV
+  \]
+  if and only if \(F\) is the difference of two bounded increasing
+  functions. If \(F\in BV\), these functions may be taken to be
+  \[
+  \frac12(T_F+F),
+  \qquad
+  \frac12(T_F-F).
+  \]
+
+  \item If \(F\in BV\), then
+  \[
+  F(x+),\qquad F(x-)
+  \]
+  exist for every \(x\in\mathbb R\), and so do
+  \[
+  F(+\infty),
+  \qquad
+  F(-\infty).
+  \]
+
+  \item If \(F\in BV\), its set of discontinuities is countable.
+
+  \item If \(F\in BV\) and
+  \[
+  G(x)=F(x+),
+  \]
+  then \(F'\) and \(G'\) exist and are equal almost everywhere.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first assertion follows from
+\[
+|\Re z|\le|z|,
+\qquad
+|\Im z|\le|z|,
+\qquad
+|z|\le|\Re z|+|\Im z|,
+\]
+together with linearity of \(BV\).
+
+If a real-valued function is the difference of two bounded increasing
+functions, it belongs to \(BV\). Conversely, by
+\cref{lem:variation-plus-minus-increasing},
+\[
+F
+=
+\frac12(T_F+F)
+-
+\frac12(T_F-F)
+\]
+is the difference of two increasing functions. Moreover, for \(y>x\),
+\[
+T_F(y)\pm F(y)
+\ge
+T_F(x)\pm F(x),
+\]
+and
+\[
+|F(y)-F(x)|
+\le
+T_F(y)-T_F(x)
+\le
+T_F(\infty)-T_F(-\infty)<\infty.
+\]
+Thus \(F\), and hence \(T_F\pm F\), is bounded.
+
+The remaining assertions follow by applying the corresponding facts for
+bounded increasing functions to the real and imaginary parts and using
+\cref{thm:increasing-differentiable-ae}.
+\end{proof}
+
+For a real-valued \(F\in BV\), the representation
+\[
+\boxed{
+F
+=
+\frac12(T_F+F)
+-
+\frac12(T_F-F)
+}
+\]
+is called the \emph{Jordan decomposition of \(F\)}. The two increasing
+functions
+\[
+\frac12(T_F+F),
+\qquad
+\frac12(T_F-F)
+\]
+are called the \emph{positive variation} and \emph{negative variation}
+of \(F\).
+
+Writing
+\[
+x^+=\max(x,0),
+\qquad
+x^-=\max(-x,0),
+\]
+one has
+\[
+\frac12(T_F\pm F)(x)
+=
+\sup
+\left\{
+\sum_{j=1}^{n}
+[F(x_j)-F(x_{j-1})]^\pm:
+x_0<\cdots<x_n=x
+\right\}
+\pm\frac12F(-\infty).
+\]
+
+This is the function-theoretic counterpart of the Jordan decomposition
+of a signed measure.
+
+\begin{definition}
+\label{def:nbv}
+The space of \emph{normalized functions of bounded variation} is
+\[
+\boxed{
+NBV
+=
+\left\{
+F\in BV:
+F\text{ is right continuous and }F(-\infty)=0
+\right\}.
+}
+\]
+\end{definition}
+
+Every \(F\in BV\) admits the normalized modification
+\[
+G(x)=F(x+)-F(-\infty),
+\]
+which lies in \(NBV\), and
+\[
+G'=F'
+\qquad\text{a.e.}
+\]
+
+The following technical point ensures that total variation respects the
+same normalization.
+
+% Folland Lemma 3.28.
+\begin{lemma}
+\label{lem:variation-right-continuity}
+If \(F\in BV\), then
+\[
+T_F(-\infty)=0.
+\]
+If \(F\) is right continuous, then \(T_F\) is right continuous.
+\end{lemma}
+
+\begin{proof}
+Fix \(\varepsilon>0\) and \(x\in\mathbb R\). Choose
+\[
+x_0<\cdots<x_n=x
+\]
+such that
+\[
+\sum_{j=1}^{n}
+|F(x_j)-F(x_{j-1})|
+\ge
+T_F(x)-\varepsilon.
+\]
+By \eqref{eq:variation-increment},
+\[
+T_F(x)-T_F(x_0)
+\ge
+T_F(x)-\varepsilon,
+\]
+so
+\[
+T_F(y)\le\varepsilon
+\qquad
+(y\le x_0).
+\]
+Hence
+\[
+T_F(-\infty)=0.
+\]
+
+Suppose now that \(F\) is right continuous. Fix \(x\) and set
+\[
+\alpha=T_F(x+)-T_F(x).
+\]
+Given \(\varepsilon>0\), choose \(\delta>0\) so that, whenever
+\(0<h<\delta\),
+\[
+|F(x+h)-F(x)|<\varepsilon
+\]
+and
+\[
+T_F(x+h)-T_F(x+)<\varepsilon.
+\]
+For such an \(h\), choose
+\[
+x=x_0<\cdots<x_n=x+h
+\]
+so that
+\[
+\sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|
+\ge
+\frac34\bigl[T_F(x+h)-T_F(x)\bigr]
+\ge
+\frac34\alpha.
+\]
+Since \(x_1\in(x,x+h]\),
+\[
+|F(x_1)-F(x)|<\varepsilon,
+\]
+and therefore
+\[
+\sum_{j=2}^{n}|F(x_j)-F(x_{j-1})|
+\ge
+\frac34\alpha-\varepsilon.
+\]
+
+By \eqref{eq:variation-increment}, there also exists a partition
+\[
+x=t_0<\cdots<t_m=x_1
+\]
+such that
+\[
+\sum_{j=1}^{m}|F(t_j)-F(t_{j-1})|
+\ge
+\frac34\alpha.
+\]
+Combining the two partitions gives
+\begin{align*}
+\alpha+\varepsilon
+&>
+T_F(x+h)-T_F(x)
+\\
+&\ge
+\sum_{j=1}^{m}|F(t_j)-F(t_{j-1})|
++
+\sum_{j=2}^{n}|F(x_j)-F(x_{j-1})|
+\\
+&\ge
+\frac32\alpha-\varepsilon.
+\end{align*}
+Thus
+\[
+\alpha<4\varepsilon.
+\]
+Since \(\varepsilon\) is arbitrary,
+\[
+\alpha=0.
+\]
+Hence \(T_F\) is right continuous.
+\end{proof}
+
+We now obtain the precise correspondence between bounded variation and
+complex measures.
+
+% Folland Theorem 3.29.
+\begin{theorem}
+\label{thm:nbv-complex-measures}
+Let \(\mu\) be a complex Borel measure on \(\mathbb R\), and define
+\[
+F(x)=\mu((-\infty,x]).
+\]
+Then
+\[
+F\in NBV.
+\]
+
+Conversely, if \(F\in NBV\), there exists a unique complex Borel
+measure \(\mu_F\) such that
+\[
+\boxed{
+F(x)=\mu_F((-\infty,x]).
+}
+\]
+Moreover,
+\[
+\boxed{
+|\mu_F|=\mu_{T_F}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(\mu\) be a complex measure. Write
+\[
+\mu
+=
+\mu_1^+-\mu_1^-
++
+i(\mu_2^+-\mu_2^-),
+\]
+where the \(\mu_j^\pm\) are finite positive measures. Define
+\[
+F_j^\pm(x)
+=
+\mu_j^\pm((-\infty,x]).
+\]
+Each \(F_j^\pm\) is bounded, increasing, right continuous, and satisfies
+\[
+F_j^\pm(-\infty)=0.
+\]
+Hence
+\[
+F
+=
+F_1^+-F_1^-+i(F_2^+-F_2^-)
+\in NBV
+\]
+by \cref{thm:bv-basic-structure}.
+
+Conversely, let \(F\in NBV\). By
+\cref{thm:bv-basic-structure} and
+\cref{lem:variation-right-continuity}, \(F\) is a linear combination
+of increasing functions in \(NBV\). Each such function determines,
+by the Lebesgue--Stieltjes construction of
+Chapter~\ref{ch:measures}, a finite positive Borel measure. Their
+corresponding linear combination gives a complex Borel measure
+\(\mu_F\) satisfying
+\[
+F(x)=\mu_F((-\infty,x]).
+\]
+Uniqueness follows because the half-lines \((-\infty,x]\) determine a
+finite Borel measure.
+
+It remains to identify the total variation. Define
+\[
+G(x)=|\mu_F|((-\infty,x]).
+\]
+We prove that
+\[
+G=T_F.
+\]
+
+First, for any partition
+\[
+x_0<\cdots<x_n=x,
+\]
+\begin{align*}
+\sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|
+&=
+\sum_{j=1}^{n}
+|\mu_F((x_{j-1},x_j])|
+\\
+&\le
+|\mu_F|((x_0,x])
+\\
+&\le
+|\mu_F|((-\infty,x])
+=
+G(x).
+\end{align*}
+Taking the supremum gives
+\[
+T_F(x)\le G(x).
+\]
+
+On the other hand, for every interval \((a,b]\),
+\[
+|\mu_F((a,b])|
+=
+|F(b)-F(a)|
+\le
+T_F(b)-T_F(a)
+=
+\mu_{T_F}((a,b]).
+\]
+By the standard extension argument this inequality holds for every
+Borel set \(E\):
+\[
+|\mu_F(E)|
+\le
+\mu_{T_F}(E).
+\]
+The partition characterization of total variation from
+\cref{prop:variation-characterizations} therefore yields
+\[
+|\mu_F|\le\mu_{T_F}.
+\]
+Since
+\[
+T_F(-\infty)=0,
+\]
+we obtain
+\[
+G(x)
+=
+|\mu_F|((-\infty,x])
+\le
+\mu_{T_F}((-\infty,x])
+=
+T_F(x).
+\]
+Hence
+\[
+G=T_F,
+\]
+and therefore
+\[
+|\mu_F|=\mu_{T_F}.
+\]
+\end{proof}
+
+\begin{remark}
+\label{rem:bv-measure-jordan}
+The correspondence
+\[
+F\in NBV
+\longleftrightarrow
+\mu_F
+\]
+identifies the two notions of variation:
+\[
+\text{variation of }F
+\quad\longleftrightarrow\quad
+\text{total variation of }\mu_F.
+\]
+For real-valued \(F\), the Jordan decomposition of \(F\) corresponds
+exactly to the Jordan decomposition of the signed measure \(\mu_F\).
+\end{remark}
+
+
+\subsection{Absolute Continuity and the Fundamental Theorem}
+
+The differentiation theorem now identifies the part of an \(NBV\)
+function arising from an absolutely continuous measure.
+
+% Folland Proposition 3.30.
+\begin{proposition}
+\label{prop:nbv-derivative-measure}
+If \(F\in NBV\), then
+\[
+F'\in L^1(m).
+\]
+Moreover,
+\[
+\boxed{
+\mu_F\perp m
+\iff
+F'=0
+\quad\text{a.e.},
+}
+\]
+and
+\[
+\boxed{
+\mu_F\ll m
+\iff
+F(x)=\int_{-\infty}^{x}F'(t)\,dt.
+}
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+d\mu_F=d\lambda+f\,dm
+\]
+be the Lebesgue--Radon--Nikodym decomposition of \(\mu_F\) with respect
+to \(m\). Since \(\mu_F\) is finite,
+\[
+f\in L^1(m).
+\]
+
+For
+\[
+E_r=(x,x+r]
+\qquad\text{or}\qquad
+E_r=(x-r,x],
+\]
+the families \(E_r\) shrink nicely to \(x\). Hence
+\cref{thm:differentiation-of-measures} gives
+\[
+F'(x)
+=
+\lim_{r\to0}
+\frac{\mu_F(E_r)}{m(E_r)}
+=
+f(x)
+\]
+for almost every \(x\). Thus
+\[
+F'=f\in L^1(m).
+\]
+
+The measure \(\mu_F\) is singular with respect to \(m\) precisely when
+its absolutely continuous component vanishes, that is,
+\[
+f=0
+\quad\text{a.e.},
+\]
+which is equivalent to \(F'=0\) a.e.
+
+Likewise,
+\[
+\mu_F\ll m
+\]
+precisely when the singular part \(\lambda\) vanishes. In that case
+\[
+F(x)
+=
+\mu_F((-\infty,x])
+=
+\int_{-\infty}^{x}f(t)\,dt
+=
+\int_{-\infty}^{x}F'(t)\,dt.
+\]
+The converse follows from the same identity.
+\end{proof}
+
+The condition
+\[
+\mu_F\ll m
+\]
+has a direct formulation in terms of \(F\).
+
+\begin{definition}
+\label{def:absolute-continuity-function}
+A function
+\[
+F:\mathbb R\longrightarrow\mathbb C
+\]
+is called \emph{absolutely continuous} if for every
+\(\varepsilon>0\) there exists \(\delta>0\) such that, for every finite
+family of pairwise disjoint intervals
+\[
+(a_1,b_1),\ldots,(a_N,b_N),
+\]
+\[
+\sum_{j=1}^{N}(b_j-a_j)<\delta
+\]
+implies
+\[
+\sum_{j=1}^{N}|F(b_j)-F(a_j)|<\varepsilon.
+\]
+
+A function is \emph{absolutely continuous on \([a,b]\)} if the same
+condition holds whenever all intervals lie in \([a,b]\).
+\end{definition}
+
+Absolute continuity implies uniform continuity by taking \(N=1\).
+Conversely, if \(F\) is differentiable everywhere with bounded
+derivative, then the mean value theorem implies that \(F\) is
+absolutely continuous.
+
+% Folland Proposition 3.32.
+\begin{proposition}
+\label{prop:ac-iff-measure-ac}
+Let \(F\in NBV\). Then
+\[
+\boxed{
+F\text{ is absolutely continuous}
+\iff
+\mu_F\ll m.
+}
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose first that
+\[
+\mu_F\ll m.
+\]
+Then
+\[
+|\mu_F|\ll m.
+\]
+By the \(\varepsilon\)-\(\delta\) characterization of absolute
+continuity of finite measures, given \(\varepsilon>0\) there exists
+\(\delta>0\) such that
+\[
+m(E)<\delta
+\quad\Longrightarrow\quad
+|\mu_F|(E)<\varepsilon.
+\]
+If \((a_j,b_j)\) are pairwise disjoint and
+\[
+\sum_{j=1}^{N}(b_j-a_j)<\delta,
+\]
+then, with
+\[
+E=\bigcup_{j=1}^{N}(a_j,b_j],
+\]
+we have
+\begin{align*}
+\sum_{j=1}^{N}|F(b_j)-F(a_j)|
+&=
+\sum_{j=1}^{N}
+|\mu_F((a_j,b_j])|
+\\
+&\le
+|\mu_F|(E)
+<
+\varepsilon.
+\end{align*}
+Thus \(F\) is absolutely continuous.
+
+Conversely, suppose \(F\) is absolutely continuous, and let
+\(E\subset\mathbb R\) be Borel with
+\[
+m(E)=0.
+\]
+Fix \(\varepsilon>0\), and choose \(\delta>0\) from the definition of
+absolute continuity. By regularity, choose decreasing open sets
+\[
+U_1\supset U_2\supset\cdots\supset E
+\]
+such that
+\[
+m(U_1)<\delta
+\]
+and
+\[
+\mu_F(U_j)\longrightarrow\mu_F(E).
+\]
+
+Each \(U_j\) is a disjoint union of open intervals
+\[
+U_j=\bigsqcup_{k=1}^{\infty}(a_k^j,b_k^j).
+\]
+Since absolute continuity implies continuity of \(F\), for every
+\(N\),
+\begin{align*}
+\left|
+\mu_F\!\left(
+\bigcup_{k=1}^{N}(a_k^j,b_k^j)
+\right)
+\right|
+&\le
+\sum_{k=1}^{N}
+|\mu_F((a_k^j,b_k^j))|
+\\
+&=
+\sum_{k=1}^{N}
+|F(b_k^j)-F(a_k^j)|
+\\
+&<
+\varepsilon.
+\end{align*}
+Letting \(N\to\infty\) gives
+\[
+|\mu_F(U_j)|\le\varepsilon.
+\]
+Then \(j\to\infty\) yields
+\[
+|\mu_F(E)|\le\varepsilon.
+\]
+Since \(\varepsilon\) is arbitrary,
+\[
+\mu_F(E)=0,
+\]
+and therefore
+\[
+\mu_F\ll m.
+\]
+\end{proof}
+
+Combining the preceding proposition with
+\cref{prop:nbv-derivative-measure} immediately gives the basic
+representation theorem.
+
+% Folland Corollary 3.33.
+\begin{corollary}
+\label{cor:ac-nbv-representation}
+If
+\[
+f\in L^1(m),
+\]
+then
+\[
+F(x)=\int_{-\infty}^{x}f(t)\,dt
+\]
+belongs to \(NBV\), is absolutely continuous, and satisfies
+\[
+F'=f
+\qquad\text{a.e.}
+\]
+
+Conversely, if \(F\in NBV\) is absolutely continuous, then
+\[
+F'\in L^1(m)
+\]
+and
+\[
+F(x)=\int_{-\infty}^{x}F'(t)\,dt.
+\]
+\end{corollary}
+
+\begin{proof}
+This follows directly from
+\cref{prop:nbv-derivative-measure,prop:ac-iff-measure-ac}.
+\end{proof}
+
+For bounded intervals we need one additional observation.
+
+% Folland Lemma 3.34.
+\begin{lemma}
+\label{lem:ac-implies-bv}
+If \(F\) is absolutely continuous on \([a,b]\), then
+\[
+F\in BV([a,b]).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(\delta>0\) corresponding to \(\varepsilon=1\) in the
+definition of absolute continuity, and let \(N\) be the least integer
+strictly larger than
+\[
+\delta^{-1}(b-a).
+\]
+Given a partition
+\[
+a=x_0<\cdots<x_n=b,
+\]
+insert additional subdivision points if necessary so that the
+intervals \((x_{j-1},x_j)\) can be divided into at most \(N\) groups,
+with the total length of the intervals in each group less than
+\(\delta\).
+
+Absolute continuity gives
+\[
+\sum |F(x_j)-F(x_{j-1})|<1
+\]
+within each group. Hence
+\[
+\sum_{j=1}^{n}|F(x_j)-F(x_{j-1})|
+\le N.
+\]
+Taking the supremum over all partitions yields finite total variation.
+\end{proof}
+
+We now reach the precise Lebesgue version of the fundamental theorem of
+calculus.
+
+% Folland Theorem 3.35.
+\begin{theorem}[Fundamental Theorem of Calculus for Lebesgue Integrals]
+\label{thm:fundamental-theorem-lebesgue}
+Let
+\[
+-\infty<a<b<\infty
+\]
+and
+\[
+F:[a,b]\longrightarrow\mathbb C.
+\]
+The following are equivalent:
+
+\begin{enumerate}
+  \item \(F\) is absolutely continuous on \([a,b]\);
+
+  \item there exists
+  \[
+  f\in L^1([a,b],m)
+  \]
+  such that
+  \[
+  \boxed{
+  F(x)-F(a)
+  =
+  \int_a^x f(t)\,dt;
+  }
+  \]
+
+  \item \(F\) is differentiable almost everywhere on \([a,b]\),
+  \[
+  F'\in L^1([a,b],m),
+  \]
+  and
+  \[
+  \boxed{
+  F(x)-F(a)
+  =
+  \int_a^xF'(t)\,dt.
+  }
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume first that \(F\) is absolutely continuous. Subtracting a
+constant, we may suppose
+\[
+F(a)=0.
+\]
+Extend \(F\) to \(\mathbb R\) by
+\[
+F(x)=0
+\quad(x<a),
+\qquad
+F(x)=F(b)
+\quad(x>b).
+\]
+By \cref{lem:ac-implies-bv}, the extension belongs to \(NBV\).
+Therefore \cref{cor:ac-nbv-representation} gives
+\[
+F'\in L^1
+\]
+and
+\[
+F(x)-F(a)
+=
+\int_a^xF'(t)\,dt.
+\]
+Thus (1) implies (3).
+
+The implication
+\[
+(3)\Longrightarrow(2)
+\]
+is immediate by taking
+\[
+f=F'.
+\]
+
+Finally, suppose (2) holds. Extend \(f\) by zero outside \([a,b]\).
+Then
+\[
+G(x)=\int_{-\infty}^{x}f(t)\,dt
+\]
+is absolutely continuous by
+\cref{cor:ac-nbv-representation}. Since
+\[
+F(x)=F(a)+G(x)
+\]
+on \([a,b]\), \(F\) is absolutely continuous there. Hence
+\[
+(2)\Longrightarrow(1).
+\]
+\end{proof}
+
+\begin{remark}
+\label{rem:ac-correct-ftc-class}
+Almost-everywhere differentiability alone is insufficient to recover a
+function from its derivative. Absolute continuity is precisely the
+regularity condition that eliminates the singular part of the
+associated measure and restores
+\[
+F(x)-F(a)=\int_a^xF'(t)\,dt.
+\]
+\end{remark}
+
+
+\paragraph{Discrete, absolutely continuous, and singular continuous parts.}
+
+A complex Borel measure \(\mu\) on \(\mathbb R^n\) is called
+\emph{discrete} if there exist a countable set
+\[
+\{x_j\}\subset\mathbb R^n
+\]
+and complex numbers \(c_j\) with
+\[
+\sum_j|c_j|<\infty
+\]
+such that
+\[
+\mu=\sum_jc_j\delta_{x_j}.
+\]
+It is called \emph{continuous} if
+\[
+\mu(\{x\})=0
+\qquad
+\text{for every }x\in\mathbb R^n.
+\]
+
+Every complex measure admits a unique decomposition
+\[
+\mu=\mu_d+\mu_c,
+\]
+where \(\mu_d\) is discrete and \(\mu_c\) is continuous. Applying the
+Lebesgue decomposition to \(\mu_c\) gives
+\[
+\boxed{
+\mu
+=
+\mu_d+\mu_{ac}+\mu_{sc},
+}
+\]
+where
+\[
+\mu_{ac}\ll m,
+\]
+while
+\[
+\mu_{sc}\perp m
+\]
+and \(\mu_{sc}\) is continuous. The latter is called the
+\emph{singular continuous part} of \(\mu\).
+
+For \(n>1\), surface measure on the unit sphere gives a natural
+singular continuous measure. On the real line, the canonical example
+comes from the Cantor function. Extend the Cantor function by
+\[
+F(x)=0\quad(x<0),
+\qquad
+F(x)=1\quad(x>1).
+\]
+Then
+\[
+F\in NBV,
+\qquad
+F\text{ is continuous},
+\qquad
+F'=0\quad\text{a.e.},
+\]
+but \(F\) is not constant. By
+\cref{prop:nbv-derivative-measure}, its associated measure is singular
+with respect to Lebesgue measure and has no atoms.
+
+This is the basic obstruction behind the naive implication
+\[
+F'=0\text{ a.e.}
+\quad\Longrightarrow\quad
+F=\text{constant}.
+\]
+
+
+\paragraph{Lebesgue--Stieltjes integrals.}
+
+If \(F\in NBV\), integration with respect to the associated measure
+\(\mu_F\) is customarily written
+\[
+\int g\,dF
+\qquad\text{or}\qquad
+\int g(x)\,dF(x).
+\]
+Such integrals are called \emph{Lebesgue--Stieltjes integrals}.
+
+The usual integration-by-parts formula survives in this setting.
+
+% Folland Theorem 3.36.
+\begin{theorem}[Lebesgue--Stieltjes Integration by Parts]
+\label{thm:stieltjes-integration-by-parts}
+Let
+\[
+F,G\in NBV,
+\]
+and suppose that at least one of them is continuous. Then, for
+\[
+-\infty<a<b<\infty,
+\]
+\[
+\boxed{
+\int_{(a,b]}F\,dG
++
+\int_{(a,b]}G\,dF
+=
+F(b)G(b)-F(a)G(a).
+}
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:bv-basic-structure}, \(F\) and \(G\) are linear
+combinations of increasing functions in \(NBV\). By linearity it
+therefore suffices to consider increasing \(F\) and \(G\). By symmetry,
+assume that \(G\) is continuous.
+
+Set
+\[
+\Omega
+=
+\{(x,y):a<x\le y\le b\}.
+\]
+Using Fubini's theorem, compute
+\[
+(\mu_F\times\mu_G)(\Omega)
+\]
+in two orders.
+
+Integrating first with respect to \(x\),
+\begin{align*}
+(\mu_F\times\mu_G)(\Omega)
+&=
+\int_{(a,b]}
+\int_{(a,y]}
+dF(x)\,dG(y)
+\\
+&=
+\int_{(a,b]}
+[F(y)-F(a)]\,dG(y)
+\\
+&=
+\int_{(a,b]}F\,dG
+-
+F(a)[G(b)-G(a)].
+\end{align*}
+
+Integrating first with respect to \(y\), and using the continuity of
+\(G\),
+\[
+G(x)=G(x-),
+\]
+we obtain
+\begin{align*}
+(\mu_F\times\mu_G)(\Omega)
+&=
+\int_{(a,b]}
+\int_{[x,b]}
+dG(y)\,dF(x)
+\\
+&=
+\int_{(a,b]}
+[G(b)-G(x)]\,dF(x)
+\\
+&=
+G(b)[F(b)-F(a)]
+-
+\int_{(a,b]}G\,dF.
+\end{align*}
+
+Equating the two expressions and rearranging gives
+\[
+\int_{(a,b]}F\,dG
++
+\int_{(a,b]}G\,dF
+=
+F(b)G(b)-F(a)G(a).
+\]
+\end{proof}
+
+
+% ----------------------------------------------------------------
+% Selected exercises
+% ----------------------------------------------------------------
+
+\Needspace{11\baselineskip}
+\par\medskip\noindent\textbf{Selected exercises.}\par\nobreak
+
+% Folland, Chapter 3, Exercise 31.
+\begin{exercise}
+\label{ex:differentiable-vs-bv}
+For \(x\ne0\), define
+\[
+F(x)=x^2\sin(x^{-1}),
+\qquad
+G(x)=x^2\sin(x^{-2}),
+\]
+and set
+\[
+F(0)=G(0)=0.
+\]
+
+\begin{enumerate}
+  \item Prove that \(F\) and \(G\) are differentiable everywhere,
+  including at \(0\).
+
+  \item Prove that
+  \[
+  F\in BV([-1,1]),
+  \qquad
+  G\notin BV([-1,1]).
+  \]
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Idea.}
+Compute the derivatives away from \(0\). For \(F\), show that
+\[
+F'\in L^1([-1,1]).
+\]
+For \(G\), choose a sequence of successive extrema approaching \(0\)
+and show that the resulting variation sum diverges.
+
+
+% Folland, Chapter 3, Exercise 33.
+\begin{exercise}
+\label{ex:increasing-derivative-inequality}
+Let \(F:\mathbb R\to\mathbb R\) be increasing. Prove that for
+\[
+a<b,
+\]
+\[
+\boxed{
+F(b)-F(a)
+\ge
+\int_a^bF'(t)\,dt.
+}
+\]
+Determine when equality holds.
+\end{exercise}
+
+\paragraph{Idea.}
+Replace \(F\) by its right-continuous modification and decompose the
+associated positive measure into its absolutely continuous and singular
+parts. The integral of \(F'\) records only the absolutely continuous
+part.
+
+
+% Folland, Chapter 3, Exercise 37.
+\begin{exercise}
+\label{ex:lipschitz-characterization}
+Let
+\[
+F:\mathbb R\longrightarrow\mathbb C.
+\]
+Prove that there exists \(M\ge0\) such that
+\[
+|F(x)-F(y)|
+\le
+M|x-y|
+\qquad
+(x,y\in\mathbb R)
+\]
+if and only if \(F\) is absolutely continuous and
+\[
+|F'|\le M
+\qquad
+\text{a.e.}
+\]
+\end{exercise}
+
+\paragraph{Idea.}
+One direction follows from absolute continuity and the fundamental
+theorem. For the converse, first use the Lipschitz estimate directly
+in the definition of absolute continuity, and then recover the
+a.e.\ derivative bound from difference quotients.
+
+\section{Note}
+\label{sec:signed-measures-note}
+
+This chapter develops two complementary notions of differentiation.
+The Lebesgue--Radon--Nikodym theorem identifies the absolutely
+continuous part of a measure through a density,
+\[
+\nu=\nu_s+\frac{d\nu}{d\mu}\,\mu,
+\qquad
+\nu_s\perp\mu,
+\]
+while the Hardy--Littlewood maximal estimate turns this abstract
+density into an almost-everywhere pointwise derivative on
+\(\mathbb R^n\).
+
+On the real line, the same structure appears in the correspondence
+between measures and functions of bounded variation.  Under this
+correspondence,
+\[
+|\mu_F|=\mu_{T_F},
+\qquad
+\mu_F\ll m
+\iff
+F\text{ is absolutely continuous},
+\]
+and the Lebesgue fundamental theorem of calculus becomes the precise
+statement that absolute continuity eliminates the singular part.
+
+These ideas form a basic interface between measure theory and later
+analysis: total variation controls cancellation, Radon--Nikodym
+derivatives provide densities, and maximal estimates provide the
+mechanism for recovering pointwise information from integral control.

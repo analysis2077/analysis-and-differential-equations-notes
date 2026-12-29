@@ -1,0 +1,6980 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch14.jpg},
+  student = {Neru},
+  quote = {Uniform control turns pointwise approximation into stable analysis.},
+  mission = {Develop uniform convergence as the condition for limits to preserve analytic structure, and apply it to compactness and approximation in continuous function spaces.},
+  label = {CHAPTER}
+}
+
+\chapter[Uniform Convergence and Functions Spaces]{Uniform Convergence \mbox{and Functions Spaces}}
+\label{ch:uniform-convergence}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be done decently and in order.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Neru},
+  school = {Millennium},
+  role = {Uniform Limit Analyst},
+  focus = {Pointwise and uniform convergence, uniform convergence of function series, interchange of limiting operations, compactness, equicontinuity, and approximation in spaces of continuous functions},
+  advice = {When a limit is to pass through continuity, integration, or differentiation, first determine exactly which estimate must hold uniformly in the underlying variable.},
+  duty = {Replace pointwise control by uniform control where necessary, then interpret uniform convergence as convergence in a function space and use compactness and density to organize families of continuous functions.},
+  image = {assets/character/Neru.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {UNIFORM CONTROL OF LIMITING PROCESSES},
+  objective = {Develop the theory of uniform convergence and determine when infinite limiting processes preserve continuity, integration, differentiation, compactness, and approximation.},
+  prerequisites = {Limits and continuity, numerical series, power series, differentiation and Riemann integration, metric spaces, compactness, completeness, and continuous mappings.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Distinguish pointwise from uniform convergence, formulate uniform convergence through a global error bound, and establish the uniform Cauchy criterion.}
+    \BACheckpoint{02}{Extend the theory to series of functions through the uniform Cauchy criterion, the Weierstrass $M$-test, and the Abel--Dirichlet test.}
+    \BACheckpoint{03}{Determine when limiting passages commute and establish the preservation of continuity together with valid passage of limits through integration and differentiation.}
+    \BACheckpoint{04}{Interpret uniform convergence in $C(K)$ and develop the Arzelà--Ascoli and Stone--Weierstrass theorems as fundamental principles of compactness and approximation.}
+  },
+  output = {A unified framework for controlling infinite families of functions, exchanging analytic operations with limits, and understanding compactness and density in spaces of continuous functions.}
+}
+
+% ============================================================
+%  Pointwise and Uniform Convergence
+% ============================================================
+
+\section{Pointwise and Uniform Convergence}
+\label{sec:pointwise-uniform-convergence}
+
+When a finite collection of functions is combined by the usual operations of
+analysis, continuity, differentiation, and integration behave in the familiar
+way.  The situation changes once an infinite limiting process is involved.
+A sequence of continuous functions may converge to a discontinuous function,
+derivatives may fail to converge to the derivative of the limit, and integrals
+may fail to pass through the limiting process.
+
+The purpose of this section is to identify the stronger form of convergence
+that controls the error simultaneously at all points of a set.  This is the
+notion of \emph{uniform convergence}.
+
+% ------------------------------------------------------------
+\subsection{Pointwise Convergence}
+\label{subsec:pointwise-convergence}
+
+Let
+\[
+  f_n:X\to\mathbb{R},
+  \qquad n\in\mathbb{N},
+\]
+be a sequence of functions.
+
+\begin{definition}[Pointwise convergence]
+\label{def:pointwise-convergence}
+The sequence $\{f_n\}$ is said to \emph{converge at a point}
+$x\in X$ if the numerical sequence
+\[
+  \{f_n(x)\}_{n=1}^{\infty}
+\]
+converges.
+
+The set
+\[
+  E
+  :=
+  \left\{
+    x\in X:
+    \lim_{n\to\infty}f_n(x)
+    \text{ exists}
+  \right\}
+\]
+is called the \emph{convergence set} of the sequence.
+
+On $E$ the function
+\[
+  f(x):=\lim_{n\to\infty}f_n(x)
+\]
+is called the \emph{limit function}.  We then say that $f_n$
+converges \emph{pointwise} to $f$ on $E$ and write
+\[
+  f_n\to f
+  \qquad\text{on }E.
+\]
+\end{definition}
+
+Thus pointwise convergence means
+\[
+  \forall x\in E\;
+  \forall\varepsilon>0\;
+  \exists N=N(x,\varepsilon)\in\mathbb{N}\;
+  \forall n>N:
+  \qquad
+  |f_n(x)-f(x)|<\varepsilon.
+\]
+The crucial feature is that the index $N$ is allowed to depend on the point
+$x$.
+
+\begin{example}[A discontinuous pointwise limit]
+\label{ex:xn-pointwise}
+Consider
+\[
+  f_n(x)=x^n,
+  \qquad 0\le x\le 1.
+\]
+For every $x\in[0,1)$,
+\[
+  x^n\to0,
+\]
+whereas
+\[
+  f_n(1)=1
+  \qquad\text{for every }n.
+\]
+Hence
+\[
+  f_n(x)\to f(x),
+\]
+where
+\[
+  f(x)
+  =
+  \begin{cases}
+    0, & 0\le x<1,\\[2mm]
+    1, & x=1.
+  \end{cases}
+\]
+Every $f_n$ is continuous on $[0,1]$, but the limit function is not.
+\end{example}
+
+This elementary example already shows that continuity need not survive an
+arbitrary pointwise limiting process.
+
+\begin{example}[A rapidly oscillating sequence]
+\label{ex:oscillating-pointwise}
+Let
+\[
+  f_n(x)=\frac{\sin(n^2x)}{n},
+  \qquad x\in\mathbb{R}.
+\]
+Since
+\[
+  |f_n(x)|
+  \le \frac1n,
+\]
+we have
+\[
+  f_n(x)\to0
+  \qquad
+  \text{for every }x\in\mathbb{R}.
+\]
+However,
+\[
+  f_n'(x)
+  =
+  n\cos(n^2x),
+\]
+and this sequence of derivatives does not in general converge.
+
+Thus even when
+\[
+  f_n\to f,
+\]
+the relation
+\[
+  f_n'\to f'
+\]
+need not hold.
+\end{example}
+
+A similar phenomenon occurs for integration.
+
+\begin{example}[Pointwise convergence does not control integrals]
+\label{ex:integral-failure-pointwise}
+Define
+\[
+  f_n(x)
+  =
+  2(n+1)x(1-x^2)^n,
+  \qquad 0\le x\le1.
+\]
+For every fixed $x\in[0,1]$,
+\[
+  f_n(x)\to0.
+\]
+Indeed, this is immediate for $x=0$ and $x=1$, while for
+$0<x<1$ we use
+\[
+  n q^n\to0
+  \qquad
+  (|q|<1).
+\]
+
+On the other hand,
+\[
+  \int_0^1 f_n(x)\,dx
+  =
+  \int_0^1
+  2(n+1)x(1-x^2)^n\,dx.
+\]
+With
+\[
+  u=1-x^2,
+  \qquad
+  du=-2x\,dx,
+\]
+we obtain
+\[
+  \int_0^1 f_n(x)\,dx
+  =
+  (n+1)\int_0^1u^n\,du
+  =
+  1.
+\]
+Hence
+\[
+  \lim_{n\to\infty}
+  \int_0^1f_n(x)\,dx
+  =
+  1,
+\]
+whereas the pointwise limit is $f\equiv0$, so that
+\[
+  \int_0^1f(x)\,dx=0.
+\]
+Therefore
+\[
+  \lim_{n\to\infty}
+  \int_0^1f_n(x)\,dx
+  \neq
+  \int_0^1
+  \lim_{n\to\infty}f_n(x)\,dx.
+\]
+\end{example}
+
+These examples identify the fundamental difficulty.  In expressions such as
+\[
+  \lim_{n\to\infty}f_n(x),
+\]
+the parameter $n$ is sent to infinity while $x$ is kept fixed.  But
+continuity, differentiation, and integration involve variation in $x$ as
+well.  Pointwise convergence by itself gives no common control over all
+$x$.
+
+% ------------------------------------------------------------
+\subsection{The Fundamental Problem}
+\label{subsec:fundamental-problem-uniform}
+
+Suppose that
+\[
+  S(x)
+  =
+  \sum_{m=1}^{\infty}a_m(x)
+\]
+is a series of functions and let
+\[
+  S_n(x)
+  =
+  \sum_{m=1}^{n}a_m(x)
+\]
+be its partial sums.  By definition,
+\[
+  S(x)
+  =
+  \lim_{n\to\infty}S_n(x).
+\]
+
+For finite sums, linearity gives immediately
+\[
+  S_n'(x)
+  =
+  \sum_{m=1}^{n}a_m'(x)
+\]
+and
+\[
+  \int_a^bS_n(x)\,dx
+  =
+  \sum_{m=1}^{n}
+  \int_a^ba_m(x)\,dx.
+\]
+Passing from finite sums to an infinite series therefore requires us to
+justify
+\[
+  \left(
+    \lim_{n\to\infty}S_n
+  \right)'
+  \stackrel{?}{=}
+  \lim_{n\to\infty}S_n'
+\]
+and
+\[
+  \int_a^b
+  \lim_{n\to\infty}S_n(x)\,dx
+  \stackrel{?}{=}
+  \lim_{n\to\infty}
+  \int_a^bS_n(x)\,dx.
+\]
+
+For example, although the identity
+\[
+  \sin x
+  =
+  \sum_{m=0}^{\infty}
+  \frac{(-1)^m}{(2m+1)!}x^{2m+1}
+\]
+is familiar, the formal relations
+\[
+  \cos x
+  \stackrel{?}{=}
+  \sum_{m=0}^{\infty}
+  \frac{(-1)^m}{(2m)!}x^{2m}
+\]
+and
+\[
+  \int_a^b\sin x\,dx
+  \stackrel{?}{=}
+  \sum_{m=0}^{\infty}
+  \int_a^b
+  \frac{(-1)^m}{(2m+1)!}x^{2m+1}\,dx
+\]
+cannot be justified merely by the pointwise equality defining the series.
+
+The central question is therefore:
+
+\begin{tcolorbox1}[
+  fontupper=\normalfont\large\bfseries
+]
+Under what conditions may a limiting process be interchanged with the basic
+operations of analysis?
+\end{tcolorbox1}
+
+Uniform convergence will provide the principal sufficient condition.
+
+% ------------------------------------------------------------
+\subsection{Families of Functions Depending on a Parameter}
+\label{subsec:function-families-uniform}
+
+Sequences are only one special case of families of functions.  It is useful
+to formulate the notion of convergence in a form that applies to a general
+parameter.
+
+\begin{definition}[Family of functions depending on a parameter]
+\label{def:parameter-family}
+Let $X$ and $T$ be sets.  A function
+\[
+  F:X\times T\to\mathbb{R},
+  \qquad
+  (x,t)\mapsto F(x,t),
+\]
+may be regarded as a family of functions
+\[
+  f_t:X\to\mathbb{R},
+  \qquad
+  f_t(x):=F(x,t),
+\]
+indexed by the parameter $t\in T$.
+
+The set $T$ is called the \emph{parameter set} or
+\emph{parameter domain}.
+\end{definition}
+
+In applications $T$ will most often be a subset of
+\[
+  \mathbb{N},
+  \qquad
+  \mathbb{R},
+  \qquad
+  \text{or}\qquad
+  \mathbb{C}.
+\]
+A sequence of functions corresponds to the special case
+\[
+  T=\mathbb{N}.
+\]
+
+Let $\mathcal{B}$ be a base in the parameter set $T$.
+
+\begin{definition}[Convergence of a family]
+\label{def:family-pointwise-convergence}
+Let
+\[
+  \{f_t:X\to\mathbb{R}:t\in T\}
+\]
+be a family of functions.
+
+The family is said to \emph{converge at} $x\in X$ over the base
+$\mathcal{B}$ if
+\[
+  \lim_{\mathcal B}f_t(x)
+\]
+exists.
+
+If this limit exists for every $x\in E\subset X$, we say that the family
+converges pointwise on $E$ over $\mathcal B$.  Its limit function is
+\[
+  f(x)
+  :=
+  \lim_{\mathcal B}f_t(x),
+  \qquad
+  x\in E.
+\]
+We write
+\[
+  f_t\xrightarrow[\mathcal B]{}f
+  \qquad\text{on }E.
+\]
+\end{definition}
+
+\begin{example}[A parameter approaching zero]
+\label{ex:parameter-gaussian}
+Consider
+\[
+  f_t(x)
+  =
+  e^{-(x/t)^2},
+  \qquad
+  x\in\mathbb{R},
+  \quad
+  t\neq0,
+\]
+with the base $t\to0$.  For $x=0$,
+\[
+  f_t(0)=1,
+\]
+whereas for every fixed $x\neq0$,
+\[
+  \frac{x^2}{t^2}\to+\infty
+\]
+and therefore
+\[
+  f_t(x)\to0.
+\]
+Thus
+\[
+  f_t(x)\to
+  \begin{cases}
+    1, & x=0,\\
+    0, & x\neq0.
+  \end{cases}
+\]
+\end{example}
+
+The dependence of the required parameter range on $x$ is exactly what
+distinguishes pointwise convergence from uniform convergence.
+
+% ------------------------------------------------------------
+\subsection{Uniform Convergence}
+\label{subsec:uniform-convergence-definition}
+
+\begin{definition}[Uniform convergence]
+\label{def:uniform-convergence}
+Let
+\[
+  \{f_t:X\to\mathbb{R}:t\in T\}
+\]
+be a family of functions, let $\mathcal B$ be a base in $T$, and let
+$f:E\to\mathbb{R}$.
+
+We say that $f_t$ converges \emph{uniformly} to $f$ on $E$ over the base
+$\mathcal B$ if for every $\varepsilon>0$ there exists
+$B\in\mathcal B$ such that
+\[
+  |f_t(x)-f(x)|<\varepsilon
+\]
+for every
+\[
+  t\in B
+  \qquad\text{and every}\qquad
+  x\in E.
+\]
+We write
+\[
+  f_t
+  \xRightarrow[\mathcal B]{}
+  f
+  \qquad\text{on }E.
+\]
+\end{definition}
+
+For sequences this becomes the familiar formulation
+
+\[
+  f_n\Rightarrow f
+  \quad\text{on }E
+\]
+if and only if
+\[
+  \forall\varepsilon>0\;
+  \exists N=N(\varepsilon)\in\mathbb{N}\;
+  \forall n>N\;
+  \forall x\in E:
+  \qquad
+  |f_n(x)-f(x)|<\varepsilon.
+\]
+
+The distinction between the two types of convergence is therefore entirely
+visible in the order of the quantifiers:
+
+\[
+\boxed{
+\begin{aligned}
+f_n\to f
+&\iff
+\forall\varepsilon>0\;
+\forall x\in E\;
+\exists N=N(\varepsilon,x)\;
+\forall n>N:
+|f_n(x)-f(x)|<\varepsilon,
+\\[2mm]
+f_n\Rightarrow f
+&\iff
+\forall\varepsilon>0\;
+\exists N=N(\varepsilon)\;
+\forall x\in E\;
+\forall n>N:
+|f_n(x)-f(x)|<\varepsilon.
+\end{aligned}}
+\]
+
+In pointwise convergence one may wait a different amount of time at each
+point.  In uniform convergence there is a single index after which the
+required accuracy holds everywhere on the set.
+
+\begin{observation}[Uniform convergence implies pointwise convergence]
+\label{obs:uniform-implies-pointwise}
+If
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \qquad\text{on }E,
+\]
+then
+\[
+  f_t\xrightarrow[\mathcal B]{}f
+  \qquad\text{on }E.
+\]
+The converse is false in general.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{Uniform Error and the Supremum Criterion}
+\label{subsec:supremum-uniform-convergence}
+
+For
+\[
+  f_t\xrightarrow[\mathcal B]{}f
+\]
+define the pointwise error
+\[
+  \Delta_t(x)
+  :=
+  |f_t(x)-f(x)|
+\]
+and the global error
+\[
+  \Delta_t
+  :=
+  \sup_{x\in E}\Delta_t(x)
+  =
+  \sup_{x\in E}|f_t(x)-f(x)|.
+\]
+
+Then
+\[
+  \Delta_t(x)\le\Delta_t
+  \qquad
+  (x\in E).
+\]
+
+The definitions may therefore be rewritten in the compact form
+
+\[
+  f_t\xrightarrow[\mathcal B]{}f
+  \quad\Longleftrightarrow\quad
+  \Delta_t(x)\to0
+  \quad
+  \text{for every fixed }x\in E,
+\]
+whereas
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \quad\Longleftrightarrow\quad
+  \Delta_t\to0.
+\]
+
+For a sequence this reads
+\[
+  f_n\Rightarrow f
+  \quad\Longleftrightarrow\quad
+  \sup_{x\in E}|f_n(x)-f(x)|
+  \longrightarrow0.
+\]
+
+This is the form of uniform convergence that will later become convergence
+in the uniform metric on a space of continuous functions.
+
+\begin{example}[Uniform convergence on the whole real line]
+\label{ex:sin-n2x-uniform}
+For
+\[
+  f_n(x)
+  =
+  \frac{\sin(n^2x)}{n},
+  \qquad
+  x\in\mathbb{R},
+\]
+we have
+\[
+  \sup_{x\in\mathbb{R}}|f_n(x)|
+  \le
+  \frac1n.
+\]
+Consequently
+\[
+  \sup_{x\in\mathbb{R}}|f_n(x)-0|
+  \to0,
+\]
+and hence
+\[
+  f_n\Rightarrow0
+  \qquad
+  \text{on }\mathbb{R}.
+\]
+Thus Example~\ref{ex:oscillating-pointwise} shows at the same time that even
+uniform convergence of the functions does not by itself control their
+derivatives.
+\end{example}
+
+\begin{example}[A moving maximum]
+\label{ex:xn-x2n}
+Let
+\[
+  f_n(x)=x^n-x^{2n},
+  \qquad
+  0\le x\le1.
+\]
+For every fixed $x\in[0,1]$,
+\[
+  f_n(x)\to0.
+\]
+To test uniform convergence, differentiate:
+\[
+  f_n'(x)
+  =
+  nx^{n-1}(1-2x^n).
+\]
+The interior critical point satisfies
+\[
+  x^n=\frac12,
+  \qquad
+  x=2^{-1/n}.
+\]
+At this point
+\[
+  f_n(2^{-1/n})
+  =
+  \frac12-\frac14
+  =
+  \frac14.
+\]
+Hence
+\[
+  \max_{0\le x\le1}|f_n(x)|
+  =
+  \frac14
+\]
+for every $n$, and therefore
+\[
+  f_n\not\Rightarrow0
+  \qquad
+  \text{on }[0,1].
+\]
+
+The location
+\[
+  2^{-1/n}\to1
+\]
+moves with $n$.  Every fixed point eventually sees a small error, but the
+largest error keeps moving toward the endpoint and never becomes small.
+\end{example}
+
+This ``moving peak'' phenomenon is one of the characteristic mechanisms
+behind nonuniform convergence.
+
+\begin{example}[The sequence $x^n$ revisited]
+\label{ex:xn-nonuniform}
+For the sequence of Example~\ref{ex:xn-pointwise},
+\[
+  f_n(x)=x^n,
+\]
+the limit is
+\[
+  f(x)
+  =
+  \begin{cases}
+    0, & 0\le x<1,\\
+    1, & x=1.
+  \end{cases}
+\]
+For every $n$,
+\[
+  \sup_{0\le x\le1}|f_n(x)-f(x)|
+  =
+  \sup_{0\le x<1}x^n
+  =
+  1.
+\]
+Thus the convergence is not uniform on $[0,1]$.
+
+However, if $\delta>0$, then on
+\[
+  [0,1-\delta]
+\]
+we have
+\[
+  0\le x^n\le(1-\delta)^n,
+\]
+and therefore
+\[
+  \sup_{0\le x\le1-\delta}|f_n(x)|
+  \le
+  (1-\delta)^n
+  \to0.
+\]
+Hence
+\[
+  x^n\Rightarrow0
+  \qquad
+  \text{on every }[0,1-\delta].
+\]
+\end{example}
+
+This example illustrates an important principle that will recur throughout
+the study of power series and Fourier series:
+
+\[
+\boxed{
+\begin{gathered}
+\text{convergence may fail to be uniform globally}\\
+\text{while remaining uniform on every smaller compact set.}
+\end{gathered}
+}
+\]
+
+% ------------------------------------------------------------
+\subsection{Elementary Stability Properties}
+\label{subsec:elementary-properties-uniform-convergence}
+
+Several elementary consequences follow directly from the definition.
+
+\begin{proposition}[Restriction and linearity]
+\label{prop:uniform-basic-properties}
+Let $E_0\subset E$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item
+  If
+  \[
+    f_t\xRightarrow[\mathcal B]{}f
+    \qquad\text{on }E,
+  \]
+  then
+  \[
+    f_t\xRightarrow[\mathcal B]{}f
+    \qquad\text{on }E_0.
+  \]
+
+  \item
+  If
+  \[
+    f_t\xRightarrow[\mathcal B]{}f,
+    \qquad
+    g_t\xRightarrow[\mathcal B]{}g
+    \qquad\text{on }E,
+  \]
+  and $\alpha,\beta\in\mathbb{R}$, then
+  \[
+    \alpha f_t+\beta g_t
+    \xRightarrow[\mathcal B]{}
+    \alpha f+\beta g
+    \qquad\text{on }E.
+  \]
+
+  \item
+  If
+  \[
+    f_t\xRightarrow[\mathcal B]{}f
+    \qquad\text{on }E
+  \]
+  and $g:E\to\mathbb{R}$ is bounded, then
+  \[
+    gf_t
+    \xRightarrow[\mathcal B]{}
+    gf
+    \qquad\text{on }E.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part (a),
+\[
+  \sup_{x\in E_0}|f_t(x)-f(x)|
+  \le
+  \sup_{x\in E}|f_t(x)-f(x)|,
+\]
+and the right-hand side tends to zero.
+
+For part (b),
+\[
+\begin{aligned}
+  &
+  |(\alpha f_t+\beta g_t)-(\alpha f+\beta g)|
+  \\
+  &\qquad\le
+  |\alpha|\,|f_t-f|
+  +
+  |\beta|\,|g_t-g|.
+\end{aligned}
+\]
+Taking the supremum over $E$ gives the result.
+
+For part (c), let
+\[
+  |g(x)|\le M
+  \qquad
+  (x\in E).
+\]
+Then
+\[
+  |g(x)f_t(x)-g(x)f(x)|
+  \le
+  M|f_t(x)-f(x)|.
+\]
+Taking the supremum over $E$ again proves uniform convergence.
+\end{proof}
+
+The boundedness assumption in part (c) is essential for this simple argument:
+a pointwise multiplier can amplify small errors differently at different
+points if it is unbounded.
+
+% ------------------------------------------------------------
+\subsection{The Cauchy Criterion for Uniform Convergence}
+\label{subsec:cauchy-uniform-convergence}
+
+The definition of uniform convergence refers explicitly to the limit
+function.  In applications, however, that limit may not yet be known.
+As for numerical sequences, it is therefore useful to characterize
+convergence entirely in terms of the functions themselves.
+
+\begin{definition}[Uniformly convergent family]
+\label{def:uniformly-convergent-family}
+A family
+\[
+  \{f_t:X\to\mathbb{R}:t\in T\}
+\]
+is said to \emph{converge uniformly on $E$ over the base $\mathcal B$} if
+it converges on $E$ and the convergence to its limit function is uniform.
+\end{definition}
+
+\begin{theorem}[Cauchy criterion for uniform convergence]
+\label{thm:cauchy-uniform}
+Let
+\[
+  \{f_t:X\to\mathbb{R}:t\in T\}
+\]
+be a family of functions, let $\mathcal B$ be a base in $T$, and let
+$E\subset X$.
+
+The family converges uniformly on $E$ over $\mathcal B$ if and only if
+for every $\varepsilon>0$ there exists $B\in\mathcal B$ such that
+\[
+  |f_{t_1}(x)-f_{t_2}(x)|<\varepsilon
+\]
+for all
+\[
+  t_1,t_2\in B
+  \qquad\text{and}\qquad
+  x\in E.
+\]
+Equivalently,
+\[
+\boxed{
+\forall\varepsilon>0\;
+\exists B\in\mathcal B\;
+\forall t_1,t_2\in B\;
+\forall x\in E:
+\quad
+|f_{t_1}(x)-f_{t_2}(x)|<\varepsilon.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \qquad\text{on }E.
+\]
+Let $\varepsilon>0$.  By uniform convergence there exists
+$B\in\mathcal B$ such that
+\[
+  |f_t(x)-f(x)|
+  <
+  \frac{\varepsilon}{2}
+\]
+for every $t\in B$ and every $x\in E$.
+
+Hence, if $t_1,t_2\in B$, then
+\[
+\begin{aligned}
+  |f_{t_1}(x)-f_{t_2}(x)|
+  &\le
+  |f_{t_1}(x)-f(x)|
+  +
+  |f(x)-f_{t_2}(x)|
+  \\
+  &<
+  \frac{\varepsilon}{2}
+  +
+  \frac{\varepsilon}{2}
+  =
+  \varepsilon
+\end{aligned}
+\]
+for every $x\in E$.  Thus the Cauchy condition is necessary.
+
+Conversely, assume the stated Cauchy condition.  Fix
+$x\in E$.  Then for every $\varepsilon>0$ there exists
+$B\in\mathcal B$ such that
+\[
+  |f_{t_1}(x)-f_{t_2}(x)|<\varepsilon
+  \qquad
+  (t_1,t_2\in B).
+\]
+Thus, for each fixed $x$, the family of numbers
+\[
+  \{f_t(x):t\in T\}
+\]
+satisfies the Cauchy criterion over $\mathcal B$.  Since
+$\mathbb{R}$ is complete, there exists a number $f(x)$ such that
+\[
+  f(x)
+  =
+  \lim_{\mathcal B}f_t(x).
+\]
+Therefore the family converges pointwise on $E$ to a function
+\[
+  f:E\to\mathbb{R}.
+\]
+
+It remains to prove that this convergence is uniform.  Let
+$\varepsilon>0$.  Apply the Cauchy condition with
+$\varepsilon/2$.  There exists $B\in\mathcal B$ such that
+\[
+  |f_{t_1}(x)-f_{t_2}(x)|
+  <
+  \frac{\varepsilon}{2}
+\]
+whenever
+\[
+  t_1,t_2\in B,
+  \qquad
+  x\in E.
+\]
+
+Fix $t_2\in B$.  Passing to the limit over $\mathcal B$ with respect
+to $t_1$, while keeping $x$ and $t_2$ fixed, gives
+\[
+  |f(x)-f_{t_2}(x)|
+  \le
+  \frac{\varepsilon}{2}
+  <
+  \varepsilon.
+\]
+The same element $B$ works for every $x\in E$.  Hence
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \qquad\text{on }E.
+\]
+\end{proof}
+
+For sequences the criterion becomes particularly transparent.
+
+\begin{corollary}[Sequential Cauchy criterion]
+\label{cor:cauchy-uniform-sequence}
+A sequence
+\[
+  f_n:E\to\mathbb{R}
+\]
+converges uniformly on $E$ if and only if
+\[
+  \forall\varepsilon>0\;
+  \exists N\in\mathbb{N}\;
+  \forall m,n>N\;
+  \forall x\in E:
+  \qquad
+  |f_m(x)-f_n(x)|<\varepsilon.
+\]
+\end{corollary}
+
+\begin{observation}[Metric-space form]
+\label{obs:cauchy-uniform-metric}
+Nothing essential in the definitions depends on the range being
+$\mathbb{R}$.  If
+\[
+  f_t:X\to Y
+\]
+takes values in a metric space $(Y,d_Y)$, replace
+\[
+  |f_t(x)-f(x)|
+\]
+by
+\[
+  d_Y(f_t(x),f(x)).
+\]
+The Cauchy criterion remains valid provided $Y$ is complete; completeness
+is needed only in the direction that constructs the limit from the Cauchy
+condition.
+\end{observation}
+
+In particular, for functions with values in
+\[
+  \mathbb{C},
+  \qquad
+  \mathbb{R}^m,
+  \qquad
+  \mathbb{C}^m,
+\]
+the same statements hold with the corresponding norm.
+
+% ------------------------------------------------------------
+\subsection{Local Uniform Convergence}
+\label{subsec:local-uniform-convergence}
+
+The preceding examples suggest a useful intermediate situation.  A sequence
+may fail to converge uniformly on a large set while converging uniformly on
+every smaller compact subset.
+
+\begin{definition}[Locally uniform convergence]
+\label{def:locally-uniform-convergence}
+Let $E$ be a subset of a metric space.  A sequence of functions
+$f_n:E\to\mathbb{R}$ is said to converge \emph{locally uniformly} to
+$f$ on $E$ if
+\[
+  f_n\Rightarrow f
+\]
+on every compact set
+\[
+  K\subset E.
+\]
+\end{definition}
+
+For example,
+\[
+  x^n\to0
+\]
+locally uniformly on $[0,1)$, because every compact subset
+$K\subset[0,1)$ is contained in
+\[
+  [0,1-\delta]
+\]
+for some $\delta>0$, and there
+\[
+  \sup_{x\in K}x^n
+  \le
+  (1-\delta)^n
+  \to0.
+\]
+
+This terminology will be especially convenient for power series, whose
+convergence is naturally uniform on compact subsets of their domains of
+convergence.
+
+% ------------------------------------------------------------
+\subsection{Selected Problems}
+\label{subsec:pointwise-uniform-selected-problems}
+
+\begin{problem}[Uniform convergence of a Gaussian family]
+\label{prob:gaussian-uniform-family}
+Let
+\[
+  f_t(x)=e^{-tx^2},
+  \qquad
+  t>0,
+\]
+and consider the limit $t\to+\infty$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Determine the pointwise limit on $\mathbb{R}$.
+
+  \item Let $E\subset\mathbb{R}$.  Give a necessary and sufficient condition
+  for
+  \[
+    f_t
+  \]
+  to converge uniformly on $E$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For $x=0$,
+\[
+  f_t(0)=1,
+\]
+while for every $x\neq0$,
+\[
+  tx^2\to+\infty,
+\]
+and therefore
+\[
+  f_t(x)\to0.
+\]
+Thus the pointwise limit is
+\[
+  f(x)
+  =
+  \begin{cases}
+    1, & x=0,\\
+    0, & x\neq0.
+  \end{cases}
+\]
+
+Suppose first that
+\[
+  0\notin\overline{E}.
+\]
+Then
+\[
+  d:=\inf_{x\in E}|x|>0.
+\]
+Consequently
+\[
+  \sup_{x\in E}|f_t(x)-f(x)|
+  =
+  \sup_{x\in E}e^{-tx^2}
+  \le
+  e^{-td^2}
+  \to0.
+\]
+Hence the convergence is uniform.
+
+If $0\in E$, then there is no difficulty at the point $0$ itself, since
+\[
+  f_t(0)-f(0)=0.
+\]
+What matters is whether nonzero points of $E$ may approach $0$.
+
+If
+\[
+  0\notin\overline{E\setminus\{0\}},
+\]
+then there exists $d>0$ such that
+\[
+  |x|\ge d
+  \qquad
+  \text{for every }x\in E\setminus\{0\},
+\]
+and the same estimate gives uniform convergence.
+
+Conversely, suppose
+\[
+  0\in\overline{E\setminus\{0\}}.
+\]
+For every fixed $t>0$ one can choose nonzero
+$x\in E$ arbitrarily close to $0$, and therefore
+\[
+  e^{-tx^2}
+\]
+can be made arbitrarily close to $1$.  Hence
+\[
+  \sup_{x\in E}|f_t(x)-f(x)|=1
+\]
+for every $t>0$, so the convergence is not uniform.
+
+Thus the necessary and sufficient condition is
+\[
+\boxed{
+0\notin\overline{E\setminus\{0\}}.
+}
+\]
+Equivalently, either $0\notin\overline E$, or $0$ is an isolated point of
+$E$.
+\end{solution}
+
+\begin{problem}[Uniform convergence on an open interval]
+\label{prob:uniform-open-to-closed}
+Let
+\[
+  f_n\in C([a,b])
+\]
+for every $n$.  Suppose that $\{f_n\}$ converges uniformly on the open
+interval
+\[
+  (a,b).
+\]
+Prove that it converges uniformly on the whole closed interval
+\[
+  [a,b].
+\]
+\end{problem}
+
+\begin{solution}
+By the Cauchy criterion, for every $\varepsilon>0$ there exists
+$N\in\mathbb{N}$ such that
+\[
+  |f_m(x)-f_n(x)|<\varepsilon
+\]
+for all
+\[
+  m,n>N
+\]
+and every
+\[
+  x\in(a,b).
+\]
+
+Fix such $m$ and $n$.  The function
+\[
+  g_{m,n}(x)
+  :=
+  |f_m(x)-f_n(x)|
+\]
+is continuous on $[a,b]$.  Letting
+\[
+  x\to a+,
+\]
+we obtain
+\[
+  |f_m(a)-f_n(a)|
+  =
+  \lim_{x\to a+}
+  |f_m(x)-f_n(x)|
+  \le
+  \varepsilon.
+\]
+Similarly,
+\[
+  |f_m(b)-f_n(b)|
+  \le
+  \varepsilon.
+\]
+
+Hence
+\[
+  |f_m(x)-f_n(x)|
+  \le
+  \varepsilon
+\]
+for all
+\[
+  x\in[a,b]
+\]
+and all sufficiently large $m,n$.  Replacing $\varepsilon$ initially by
+$\varepsilon/2$ if one wishes to retain a strict inequality, the uniform
+Cauchy criterion shows that $\{f_n\}$ converges uniformly on $[a,b]$.
+\end{solution}
+
+% ============================================================
+%  Uniform Convergence of Series of Functions
+% ============================================================
+
+\section{Uniform Convergence of Series of Functions}
+\label{sec:uniform-convergence-series-functions}
+
+A series of functions is nothing more than a sequence of its partial sums.
+Consequently, every result concerning sequences of functions has a
+corresponding formulation for series.  The advantage of the language of
+series is that the uniform Cauchy criterion can be expressed directly in
+terms of tails, and this leads to effective convergence tests.
+
+Throughout this section,
+\[
+  a_n:E\to\mathbb{C},
+  \qquad n\in\mathbb{N},
+\]
+will denote a sequence of complex-valued functions.  Real-valued functions
+are included as a special case.
+
+% ------------------------------------------------------------
+\subsection{Series of Functions and the Uniform Cauchy Criterion}
+\label{subsec:function-series-cauchy}
+
+\begin{definition}[Convergence of a series of functions]
+\label{def:function-series-convergence}
+Let
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+be a series of functions on a set $E$ and define its partial sums by
+\[
+  s_m(x)
+  :=
+  \sum_{n=1}^{m}a_n(x).
+\]
+
+The series is said to \emph{converge pointwise} on $E$ if the sequence
+$\{s_m\}$ converges pointwise on $E$.
+
+It is said to \emph{converge uniformly} on $E$ if the sequence
+$\{s_m\}$ converges uniformly on $E$.
+
+If
+\[
+  s_m(x)\to s(x),
+\]
+then
+\[
+  s(x)
+  :=
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+is called the \emph{sum} of the series.
+\end{definition}
+
+Thus
+\[
+  \sum_{n=1}^{\infty}a_n(x)=s(x)
+\]
+means precisely
+\[
+  s_m(x)
+  =
+  \sum_{n=1}^{m}a_n(x)
+  \longrightarrow s(x).
+\]
+
+The distinction between pointwise and uniform convergence is inherited
+entirely from the sequence of partial sums.
+
+\begin{example}[The exponential series]
+\label{ex:exp-series-functions}
+The familiar expansion
+\[
+  e^z
+  =
+  \sum_{n=0}^{\infty}\frac{z^n}{n!}
+\]
+may be regarded as a series of functions
+\[
+  a_n(z)=\frac{z^n}{n!}
+\]
+defined on $\mathbb{C}$.
+
+For each fixed $z\in\mathbb{C}$ the numerical series converges absolutely.
+Hence the series converges pointwise on the whole complex plane.
+
+As we shall soon see, its convergence is not uniform on all of $\mathbb{C}$,
+but it is uniform on every bounded subset of $\mathbb{C}$.
+\end{example}
+
+The Cauchy criterion for sequences gives immediately the corresponding
+criterion for series.
+
+\begin{theorem}[Cauchy criterion for uniform convergence of a series]
+\label{thm:cauchy-series-uniform}
+The series
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+converges uniformly on $E$ if and only if for every $\varepsilon>0$
+there exists $N\in\mathbb{N}$ such that
+\[
+  \left|
+    \sum_{k=n}^{m}a_k(x)
+  \right|
+  <\varepsilon
+\]
+for every
+\[
+  m\ge n>N
+\]
+and every
+\[
+  x\in E.
+\]
+Equivalently,
+\[
+\boxed{
+  \forall\varepsilon>0\;
+  \exists N\in\mathbb{N}\;
+  \forall m\ge n>N\;
+  \forall x\in E:
+  \qquad
+  \left|
+    \sum_{k=n}^{m}a_k(x)
+  \right|
+  <\varepsilon.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  s_m(x)=\sum_{k=1}^{m}a_k(x).
+\]
+By the Cauchy criterion for uniform convergence of a sequence,
+$\{s_m\}$ converges uniformly on $E$ if and only if
+\[
+  |s_m(x)-s_{n-1}(x)|<\varepsilon
+\]
+for all sufficiently large $m\ge n$ and every $x\in E$.
+
+But
+\[
+  s_m(x)-s_{n-1}(x)
+  =
+  \sum_{k=n}^{m}a_k(x),
+\]
+which gives precisely the stated condition.
+\end{proof}
+
+An immediate consequence is the uniform analogue of the familiar necessary
+condition for numerical series.
+
+\begin{corollary}[Necessary condition for uniform convergence]
+\label{cor:terms-uniform-zero}
+If
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+converges uniformly on $E$, then
+\[
+  a_n\Rightarrow0
+  \qquad
+  \text{on }E.
+\]
+Equivalently,
+\[
+  \sup_{x\in E}|a_n(x)|
+  \longrightarrow0.
+\]
+\end{corollary}
+
+\begin{proof}
+In Theorem~\ref{thm:cauchy-series-uniform}, set
+\[
+  m=n.
+\]
+Then for all sufficiently large $n$,
+\[
+  |a_n(x)|<\varepsilon
+\]
+uniformly in $x\in E$.
+\end{proof}
+
+\begin{observation}
+The condition
+\[
+  a_n\Rightarrow0
+\]
+is necessary but not sufficient for uniform convergence of
+\[
+  \sum_{n=1}^{\infty}a_n(x).
+\]
+Exactly as for numerical series, small individual terms do not by themselves
+control the accumulated tails.
+\end{observation}
+
+\begin{example}[A necessary condition that is not sufficient]
+\label{ex:zn-over-n}
+Consider
+\[
+  \sum_{n=1}^{\infty}\frac{z^n}{n}
+\]
+on the open unit disk
+\[
+  D=\{z\in\mathbb{C}:|z|<1\}.
+\]
+For every $z\in D$ the series converges, and
+\[
+  \sup_{|z|<1}
+  \left|
+    \frac{z^n}{n}
+  \right|
+  =
+  \frac1n
+  \longrightarrow0.
+\]
+Thus the necessary condition is satisfied.
+
+Nevertheless, the series is not uniformly convergent on $D$.
+
+Indeed, fix $n$.  For real $z\in(0,1)$ sufficiently close to $1$,
+continuity gives
+\[
+  \frac{z^n}{n}
+  +
+  \frac{z^{n+1}}{n+1}
+  +\cdots+
+  \frac{z^{2n}}{2n}
+\]
+arbitrarily close to
+\[
+  \frac1n+\frac1{n+1}+\cdots+\frac1{2n}.
+\]
+But
+\[
+  \frac1n+\frac1{n+1}+\cdots+\frac1{2n}
+  \ge
+  n\cdot\frac1{2n}
+  =
+  \frac12.
+\]
+Hence the tails cannot satisfy the uniform Cauchy criterion.
+\end{example}
+
+% ------------------------------------------------------------
+\subsection{Absolute Convergence and the Weierstrass Test}
+\label{subsec:weierstrass-test}
+
+\begin{definition}[Absolute convergence]
+\label{def:absolute-convergence-function-series}
+The series
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+is said to converge \emph{absolutely} on $E$ if for every fixed
+$x\in E$ the numerical series
+\[
+  \sum_{n=1}^{\infty}|a_n(x)|
+\]
+converges.
+\end{definition}
+
+As in the numerical theory, comparison provides a convenient sufficient
+condition.
+
+\begin{proposition}[Uniform comparison test]
+\label{prop:uniform-comparison-series}
+Suppose that
+\[
+  |a_n(x)|\le b_n(x)
+\]
+for every $x\in E$ and all sufficiently large $n$, where
+\[
+  b_n(x)\ge0.
+\]
+If
+\[
+  \sum_{n=1}^{\infty}b_n(x)
+\]
+converges uniformly on $E$, then
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+converges absolutely and uniformly on $E$.
+\end{proposition}
+
+\begin{proof}
+For sufficiently large $m\ge n$,
+\[
+\begin{aligned}
+  \left|
+    \sum_{k=n}^{m}a_k(x)
+  \right|
+  &\le
+  \sum_{k=n}^{m}|a_k(x)|
+  \\
+  &\le
+  \sum_{k=n}^{m}b_k(x).
+\end{aligned}
+\]
+Since the series
+\[
+  \sum b_k(x)
+\]
+converges uniformly, its tails are uniformly small.  The Cauchy criterion
+therefore gives uniform convergence of
+\[
+  \sum a_k(x).
+\]
+
+The same estimate applied to
+\[
+  \sum |a_k(x)|
+\]
+gives uniform convergence of the series of absolute values.
+\end{proof}
+
+The most frequently used consequence is the following.
+
+\begin{theorem}[Weierstrass $M$-test]
+\label{thm:weierstrass-M-test}
+Suppose there exists a convergent numerical series
+\[
+  \sum_{n=1}^{\infty}M_n,
+  \qquad
+  M_n\ge0,
+\]
+such that
+\[
+  |a_n(x)|\le M_n
+\]
+for every $x\in E$ and all sufficiently large $n$.
+
+Then
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+converges absolutely and uniformly on $E$.
+\end{theorem}
+
+\begin{proof}
+Regard each $M_n$ as a constant function on $E$.  The numerical convergence
+of
+\[
+  \sum M_n
+\]
+is exactly the uniform convergence of this series of constant functions.
+The conclusion follows from
+Proposition~\ref{prop:uniform-comparison-series}.
+\end{proof}
+
+The practical form of the test is therefore
+
+\[
+\boxed{
+  |a_n(x)|\le M_n
+  \quad\text{for all }x\in E,
+  \qquad
+  \sum M_n<\infty
+  \quad\Longrightarrow\quad
+  \sum a_n(x)
+  \text{ converges uniformly.}
+}
+\]
+
+The central point is that the majorant $M_n$ is independent of $x$.
+
+% ------------------------------------------------------------
+\subsection{Uniform Convergence of Power Series}
+\label{subsec:uniform-convergence-power-series}
+
+The Weierstrass test gives one of the fundamental properties of power
+series.
+
+\begin{proposition}[Uniform convergence inside the convergence disk]
+\label{prop:power-series-smaller-disk}
+Suppose the power series
+\[
+  \sum_{n=0}^{\infty}
+  c_n(z-z_0)^n
+\]
+converges at some point
+\[
+  \zeta\neq z_0.
+\]
+Then for every $q$ satisfying
+\[
+  0<q<1,
+\]
+the series converges absolutely and uniformly on the disk
+\[
+  K_q
+  :=
+  \left\{
+    z\in\mathbb{C}:
+    |z-z_0|
+    \le
+    q|\zeta-z_0|
+  \right\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  \sum_{n=0}^{\infty}
+  c_n(\zeta-z_0)^n
+\]
+converges, its terms tend to zero:
+\[
+  c_n(\zeta-z_0)^n\to0.
+\]
+Hence the sequence
+\[
+  \left\{
+    c_n(\zeta-z_0)^n
+  \right\}
+\]
+is bounded.  Thus there exists $M>0$ such that
+\[
+  |c_n(\zeta-z_0)^n|
+  \le M
+\]
+for all $n$.
+
+For $z\in K_q$,
+\[
+\begin{aligned}
+  |c_n(z-z_0)^n|
+  &=
+  |c_n(\zeta-z_0)^n|
+  \left|
+    \frac{z-z_0}{\zeta-z_0}
+  \right|^n
+  \\
+  &\le
+  Mq^n.
+\end{aligned}
+\]
+Since
+\[
+  \sum_{n=0}^{\infty}Mq^n
+\]
+converges, the Weierstrass $M$-test gives absolute and uniform convergence
+on $K_q$.
+\end{proof}
+
+Combining this proposition with the Cauchy--Hadamard theorem gives the
+standard convergence structure of a power series.
+
+\begin{theorem}[Nature of convergence of a power series]
+\label{thm:power-series-uniform-compact}
+Let
+\[
+  \sum_{n=0}^{\infty}c_n(z-z_0)^n
+\]
+have radius of convergence $R$.
+
+Then:
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item the series converges absolutely for
+  \[
+    |z-z_0|<R;
+  \]
+
+  \item it diverges for
+  \[
+    |z-z_0|>R;
+  \]
+
+  \item on every closed disk
+  \[
+    |z-z_0|\le r<R
+  \]
+  the series converges absolutely and uniformly.
+\end{enumerate}
+\end{theorem}
+
+In the terminology introduced in
+Section~\ref{sec:pointwise-uniform-convergence}, a power series therefore
+converges \emph{locally uniformly} in its open disk of convergence:
+
+\[
+\boxed{
+  \sum_{n=0}^{\infty}c_n(z-z_0)^n
+  \text{ converges uniformly on every compact subset of }
+  |z-z_0|<R.
+}
+\]
+
+This fact is considerably stronger than pointwise convergence and will later
+justify term-by-term integration and differentiation of power series.
+
+\begin{example}[Uniform convergence up to the boundary]
+\label{ex:power-series-boundary-uniform}
+Consider
+\[
+  \sum_{n=1}^{\infty}\frac{z^n}{n^2}.
+\]
+Its radius of convergence is $1$.  On the closed unit disk,
+\[
+  |z|\le1,
+\]
+we have
+\[
+  \left|
+    \frac{z^n}{n^2}
+  \right|
+  \le
+  \frac1{n^2}.
+\]
+Since
+\[
+  \sum_{n=1}^{\infty}\frac1{n^2}
+\]
+converges, the Weierstrass test gives uniform convergence even on
+\[
+  |z|\le1.
+\]
+\end{example}
+
+Thus a power series need not converge uniformly on its entire open disk of
+convergence, but it may in special cases converge uniformly even on the
+boundary.
+
+% ------------------------------------------------------------
+\subsection{Abel Transformation}
+\label{subsec:abel-transformation-uniform-series}
+
+The Weierstrass test is extremely effective when absolute convergence is
+available.  It cannot, however, detect many important conditionally
+convergent series.  For this purpose we use Abel's transformation.
+
+Let
+\[
+  a_k=A_k-A_{k-1}.
+\]
+Then
+\[
+\begin{aligned}
+  \sum_{k=n}^{m}a_kb_k
+  &=
+  \sum_{k=n}^{m}(A_k-A_{k-1})b_k
+  \\
+  &=
+  A_mb_m
+  -
+  A_{n-1}b_n
+  +
+  \sum_{k=n}^{m-1}
+  A_k(b_k-b_{k+1}).
+\end{aligned}
+\]
+
+Thus
+
+\[
+\boxed{
+  \sum_{k=n}^{m}a_kb_k
+  =
+  A_mb_m
+  -
+  A_{n-1}b_n
+  +
+  \sum_{k=n}^{m-1}
+  A_k(b_k-b_{k+1}).
+}
+\]
+
+This identity is called \emph{Abel's transformation} or
+\emph{summation by parts}.
+
+Suppose now that
+\[
+  b_n,b_{n+1},\ldots,b_m
+\]
+is a monotone sequence of real numbers.  Then
+
+\[
+  \sum_{k=n}^{m-1}|b_k-b_{k+1}|
+  =
+  |b_n-b_m|.
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+  \left|
+    \sum_{k=n}^{m}a_kb_k
+  \right|
+  &\le
+  |A_m||b_m|
+  +
+  |A_{n-1}||b_n|
+  \\
+  &\quad+
+  \max_{n\le k\le m-1}|A_k|
+  \sum_{k=n}^{m-1}|b_k-b_{k+1}|.
+\end{aligned}
+\]
+
+Hence
+
+\[
+\boxed{
+  \left|
+    \sum_{k=n}^{m}a_kb_k
+  \right|
+  \le
+  4
+  \max_{n-1\le k\le m}|A_k|
+  \max\{|b_n|,|b_m|\}.
+}
+\]
+
+The precise constant is secondary; what matters is the product structure:
+control of partial sums of $a_k$ is combined with decay or boundedness of
+$b_k$.
+
+% ------------------------------------------------------------
+\subsection{The Abel--Dirichlet Test}
+\label{subsec:abel-dirichlet-uniform}
+
+\begin{definition}[Uniformly bounded family]
+\label{def:uniformly-bounded-family}
+A family $\mathcal{F}$ of functions
+\[
+  f:E\to\mathbb{C}
+\]
+is called \emph{uniformly bounded} on $E$ if there exists $M>0$ such that
+\[
+  |f(x)|\le M
+\]
+for every
+\[
+  f\in\mathcal{F}
+  \qquad\text{and}\qquad
+  x\in E.
+\]
+\end{definition}
+
+\begin{definition}[Monotone sequence of functions]
+\label{def:monotone-sequence-functions}
+A sequence of real-valued functions
+\[
+  b_n:E\to\mathbb{R}
+\]
+is called \emph{nondecreasing} on $E$ if
+\[
+  b_n(x)\le b_{n+1}(x)
+\]
+for every $n$ and every $x\in E$.
+
+It is called \emph{nonincreasing} if
+\[
+  b_n(x)\ge b_{n+1}(x)
+\]
+for every $n$ and every $x\in E$.
+\end{definition}
+
+We can now formulate the uniform Abel--Dirichlet criterion.
+
+\begin{theorem}[Abel--Dirichlet test]
+\label{thm:abel-dirichlet-uniform}
+Consider
+\[
+  \sum_{n=1}^{\infty}a_n(x)b_n(x),
+\]
+where
+\[
+  a_n:E\to\mathbb{C},
+  \qquad
+  b_n:E\to\mathbb{R}.
+\]
+
+The series converges uniformly on $E$ if either of the following two sets
+of conditions is satisfied.
+
+\medskip
+
+\noindent
+\textup{(Dirichlet case)}
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+  \item the partial sums
+  \[
+    s_N(x)
+    =
+    \sum_{n=1}^{N}a_n(x)
+  \]
+  are uniformly bounded on $E$;
+
+  \item the sequence $b_n(x)$ is monotone in $n$ for every $x\in E$ and
+  \[
+    b_n\Rightarrow0
+    \qquad
+    \text{on }E.
+  \]
+\end{enumerate}
+
+\medskip
+
+\noindent
+\textup{(Abel case)}
+\begin{enumerate}[label=\textup{(A\arabic*)}]
+  \item the series
+  \[
+    \sum_{n=1}^{\infty}a_n(x)
+  \]
+  converges uniformly on $E$;
+
+  \item the sequence $b_n(x)$ is monotone in $n$ and uniformly bounded on
+  $E$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For fixed $m\ge n$, write
+\[
+  A_k(x)
+  :=
+  \sum_{j=n}^{k}a_j(x).
+\]
+Abel's estimate gives
+\[
+  \left|
+    \sum_{k=n}^{m}a_k(x)b_k(x)
+  \right|
+  \le
+  4
+  \max_{n\le k\le m}|A_k(x)|
+  \max\{|b_n(x)|,|b_m(x)|\}.
+\]
+
+Assume first the Dirichlet conditions.  Uniform boundedness of the partial
+sums gives a constant $M>0$ such that
+\[
+  |A_k(x)|\le M
+\]
+for all relevant $k$ and all $x\in E$.
+
+Since
+\[
+  b_n\Rightarrow0,
+\]
+for every $\varepsilon>0$ there exists $N$ such that
+\[
+  |b_n(x)|<\frac{\varepsilon}{4M}
+\]
+whenever
+\[
+  n>N
+\]
+and
+\[
+  x\in E.
+\]
+Monotonicity gives the same bound for $b_m(x)$ whenever $m\ge n$.
+Therefore
+\[
+  \left|
+    \sum_{k=n}^{m}a_k(x)b_k(x)
+  \right|
+  <\varepsilon.
+\]
+The uniform Cauchy criterion proves convergence.
+
+Now assume the Abel conditions.  Since $\{b_n\}$ is uniformly bounded,
+there exists $M>0$ such that
+\[
+  |b_n(x)|\le M
+\]
+for all $n$ and $x$.
+
+Uniform convergence of
+\[
+  \sum a_n(x)
+\]
+implies, by the Cauchy criterion, that for every $\varepsilon>0$,
+\[
+  \max_{n\le k\le m}|A_k(x)|
+\]
+is uniformly small once $n$ is sufficiently large.  The Abel estimate then
+again gives uniformly small tails for
+\[
+  \sum a_n(x)b_n(x).
+\]
+Hence the series converges uniformly.
+\end{proof}
+
+For constant functions $a_n$ and $b_n$, this theorem reduces to the usual
+Abel--Dirichlet convergence criterion for numerical series.
+
+% ------------------------------------------------------------
+\subsection{A Fundamental Trigonometric Example}
+\label{subsec:trigonometric-dirichlet-example}
+
+Consider
+\[
+  \sum_{n=1}^{\infty}
+  \frac{e^{inx}}{n^\alpha},
+  \qquad
+  \alpha\in\mathbb{R}.
+\]
+
+This family provides a useful model for the difference between absolute,
+conditional, and uniform convergence.
+
+If
+\[
+  \alpha>1,
+\]
+then
+\[
+  \left|
+    \frac{e^{inx}}{n^\alpha}
+  \right|
+  =
+  \frac1{n^\alpha},
+\]
+and therefore the Weierstrass test gives absolute and uniform convergence
+on the whole real line.
+
+For
+\[
+  0<\alpha\le1,
+\]
+absolute convergence fails, and we use the Dirichlet test.
+
+The partial sums of
+\[
+  \sum_{k=0}^{n}e^{ikx}
+\]
+are given by the finite geometric-series identity
+\[
+  \sum_{k=0}^{n}e^{ikx}
+  =
+  \frac{e^{i(n+1)x}-1}{e^{ix}-1}.
+\]
+
+For
+\[
+  x\notin2\pi\mathbb{Z},
+\]
+Euler's formula yields
+\[
+\begin{aligned}
+  \sum_{k=0}^{n}e^{ikx}
+  &=
+  e^{inx/2}
+  \frac{
+    \sin\left(\frac{n+1}{2}x\right)
+  }{
+    \sin\left(\frac{x}{2}\right)
+  }.
+\end{aligned}
+\]
+
+Hence
+
+\[
+\boxed{
+  \left|
+    \sum_{k=0}^{n}e^{ikx}
+  \right|
+  \le
+  \frac1{
+    \left|
+      \sin\left(\frac{x}{2}\right)
+    \right|
+  }.
+}
+\]
+
+Suppose that
+\[
+  E\subset\mathbb{R}
+\]
+satisfies
+\[
+  \inf_{x\in E}
+  \left|
+    \sin\left(\frac{x}{2}\right)
+  \right|
+  >0.
+\]
+Then the partial sums of
+\[
+  \sum e^{inx}
+\]
+are uniformly bounded on $E$.
+
+Since
+\[
+  \frac1{n^\alpha}
+  \downarrow0
+\]
+uniformly in $x$, the Dirichlet test gives:
+
+\begin{proposition}
+\label{prop:exp-series-uniform-away-singular}
+If
+\[
+  0<\alpha\le1,
+\]
+then
+\[
+  \sum_{n=1}^{\infty}
+  \frac{e^{inx}}{n^\alpha}
+\]
+converges uniformly on every set $E\subset\mathbb{R}$ satisfying
+\[
+  \inf_{x\in E}
+  \left|
+    \sin\left(\frac{x}{2}\right)
+  \right|
+  >0.
+\]
+In particular, it converges uniformly on every compact set that stays a
+positive distance away from
+\[
+  2\pi\mathbb{Z}.
+\]
+\end{proposition}
+
+At the exceptional points
+\[
+  x=2\pi m,
+  \qquad
+  m\in\mathbb{Z},
+\]
+we have
+\[
+  e^{inx}=1,
+\]
+and the series becomes
+\[
+  \sum_{n=1}^{\infty}\frac1{n^\alpha},
+\]
+which diverges for
+\[
+  0<\alpha\le1.
+\]
+
+Thus the failure of uniform convergence is tied precisely to the points
+where the partial sums of the oscillatory factor cease to be uniformly
+bounded.
+
+Taking real and imaginary parts gives the useful identities
+\[
+  \sum_{k=0}^{n}\cos(kx)
+  =
+  \cos\left(\frac{nx}{2}\right)
+  \frac{
+    \sin\left(\frac{n+1}{2}x\right)
+  }{
+    \sin\left(\frac{x}{2}\right)
+  },
+\]
+and
+\[
+  \sum_{k=0}^{n}\sin(kx)
+  =
+  \sin\left(\frac{nx}{2}\right)
+  \frac{
+    \sin\left(\frac{n+1}{2}x\right)
+  }{
+    \sin\left(\frac{x}{2}\right)
+  }.
+\]
+
+These formulas will reappear naturally in the theory of Fourier series.
+
+% ------------------------------------------------------------
+\subsection{Abel's Second Theorem for Power Series}
+\label{subsec:abel-second-theorem}
+
+The Abel part of the preceding criterion has an important application at a
+boundary point of a power series.
+
+\begin{theorem}[Abel's second theorem]
+\label{thm:abel-second-power-series}
+Suppose the power series
+\[
+  \sum_{n=0}^{\infty}
+  c_n(z-z_0)^n
+\]
+converges at a point
+\[
+  \zeta\neq z_0.
+\]
+Then it converges uniformly on the closed line segment joining $z_0$ and
+$\zeta$.
+\end{theorem}
+
+\begin{proof}
+Every point of the segment can be written in the form
+\[
+  z
+  =
+  z_0+t(\zeta-z_0),
+  \qquad
+  0\le t\le1.
+\]
+Hence
+\[
+  z-z_0=t(\zeta-z_0),
+\]
+and therefore
+\[
+\begin{aligned}
+  \sum_{n=0}^{\infty}c_n(z-z_0)^n
+  &=
+  \sum_{n=0}^{\infty}
+  c_n(\zeta-z_0)^n t^n.
+\end{aligned}
+\]
+
+Set
+\[
+  a_n
+  :=
+  c_n(\zeta-z_0)^n,
+  \qquad
+  b_n(t):=t^n.
+\]
+By hypothesis,
+\[
+  \sum_{n=0}^{\infty}a_n
+\]
+converges.
+
+Moreover, for every fixed $t\in[0,1]$,
+\[
+  t^{n+1}\le t^n,
+\]
+so $\{b_n\}$ is monotone, and
+\[
+  |b_n(t)|\le1
+\]
+uniformly on $[0,1]$.
+
+Thus the Abel conditions in
+Theorem~\ref{thm:abel-dirichlet-uniform} are satisfied, and the resulting
+series converges uniformly for
+\[
+  0\le t\le1.
+\]
+This is precisely uniform convergence on the closed segment
+$[z_0,\zeta]$.
+\end{proof}
+
+The result is striking because the endpoint $\zeta$ may lie on the boundary
+of the disk of convergence.  Interior uniform convergence follows from the
+Weierstrass test, while Abel's theorem gives additional control in a
+particular direction all the way to a boundary point where the series itself
+still converges.
+
+% ------------------------------------------------------------
+\subsection{Comparison of the Main Uniform Convergence Tests}
+\label{subsec:uniform-series-tests-summary}
+
+The three principal mechanisms encountered above can be summarized as
+follows.
+
+\[
+\boxed{
+\begin{array}{ccl}
+\text{Weierstrass}
+&
+&
+|a_n(x)|\le M_n,
+\quad
+\displaystyle\sum M_n<\infty,
+\\[3mm]
+\text{Dirichlet}
+&
+&
+\displaystyle
+\sum_{k=1}^{N}a_k(x)
+\text{ uniformly bounded},
+\quad
+b_n\Rightarrow0
+\text{ monotonically},
+\\[3mm]
+\text{Abel}
+&
+&
+\displaystyle
+\sum a_n(x)
+\text{ uniformly convergent},
+\quad
+b_n
+\text{ monotone and uniformly bounded}.
+\end{array}
+}
+\]
+
+The first criterion is based on absolute domination.  The latter two exploit
+cancellation.  In particular,
+
+\[
+\boxed{
+\text{uniform convergence does not require absolute convergence.}
+}
+\]
+
+This distinction becomes essential for trigonometric and Fourier series.
+
+% ------------------------------------------------------------
+\subsection{Selected Problems}
+\label{subsec:uniform-series-selected-problems}
+
+\begin{problem}[A uniformly convergent alternating series]
+\label{prob:alternating-xn-over-n}
+Prove that
+\[
+  \sum_{n=1}^{\infty}
+  \frac{(-1)^n}{n}x^n
+\]
+converges uniformly on
+\[
+  0\le x\le1.
+\]
+Show also that the Weierstrass $M$-test cannot establish this convergence.
+\end{problem}
+
+\begin{solution}
+Write
+\[
+  a_n=\frac{(-1)^n}{n},
+  \qquad
+  b_n(x)=x^n.
+\]
+The numerical series
+\[
+  \sum_{n=1}^{\infty}\frac{(-1)^n}{n}
+\]
+converges.
+
+For every $x\in[0,1]$,
+\[
+  x^{n+1}\le x^n,
+\]
+and
+\[
+  |x^n|\le1.
+\]
+Thus $\{b_n\}$ is monotone and uniformly bounded.
+
+The Abel test therefore yields uniform convergence on $[0,1]$.
+
+On the other hand,
+\[
+  \sup_{0\le x\le1}
+  \left|
+    \frac{(-1)^n}{n}x^n
+  \right|
+  =
+  \frac1n,
+\]
+and
+\[
+  \sum_{n=1}^{\infty}\frac1n
+\]
+diverges.  Hence the obvious majorants produced by taking suprema do not
+satisfy the Weierstrass test.
+
+This demonstrates that the $M$-test is sufficient but not necessary.
+\end{solution}
+
+\begin{problem}[Absolute and nonabsolute trigonometric convergence]
+\label{prob:cos-nx-alpha}
+For
+\[
+  \alpha>0,
+\]
+consider
+\[
+  \sum_{n=1}^{\infty}
+  \frac{\cos nx}{n^\alpha}.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Prove uniform convergence on every compact interval
+  \[
+    [\delta,2\pi-\delta],
+    \qquad
+    0<\delta<\pi,
+  \]
+  when
+  \[
+    0<\alpha\le1.
+  \]
+
+  \item Prove absolute and uniform convergence on $\mathbb{R}$ when
+  \[
+    \alpha>1.
+  \]
+
+  \item Explain why the series cannot converge uniformly on any set whose
+  closure contains a point of
+  \[
+    2\pi\mathbb{Z}
+  \]
+  when
+  \[
+    0<\alpha\le1.
+  \]
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For
+\[
+  x\notin2\pi\mathbb{Z},
+\]
+we have
+\[
+  \sum_{k=0}^{N}\cos(kx)
+  =
+  \cos\left(\frac{Nx}{2}\right)
+  \frac{
+    \sin\left(\frac{N+1}{2}x\right)
+  }{
+    \sin\left(\frac{x}{2}\right)
+  }.
+\]
+Hence
+\[
+  \left|
+    \sum_{k=0}^{N}\cos(kx)
+  \right|
+  \le
+  \frac1{
+    \left|
+      \sin\left(\frac{x}{2}\right)
+    \right|
+  }.
+\]
+
+On
+\[
+  [\delta,2\pi-\delta]
+\]
+the denominator is bounded away from zero.  Therefore the partial sums of
+\[
+  \sum\cos(nx)
+\]
+are uniformly bounded.
+
+Since
+\[
+  \frac1{n^\alpha}
+  \downarrow0,
+\]
+the Dirichlet test proves uniform convergence for
+\[
+  0<\alpha\le1.
+\]
+
+If
+\[
+  \alpha>1,
+\]
+then
+\[
+  \left|
+    \frac{\cos nx}{n^\alpha}
+  \right|
+  \le
+  \frac1{n^\alpha},
+\]
+and the Weierstrass $M$-test gives absolute and uniform convergence on all of
+$\mathbb{R}$.
+
+Finally, at
+\[
+  x=2\pi m,
+\]
+we have
+\[
+  \cos(nx)=1,
+\]
+so the series becomes
+\[
+  \sum_{n=1}^{\infty}\frac1{n^\alpha},
+\]
+which diverges for
+\[
+  0<\alpha\le1.
+\]
+If a set approaches such a point, continuity of every finite tail allows the
+tail near that point to remain close to the corresponding divergent
+positive numerical tail.  This contradicts the uniform Cauchy criterion.
+\end{solution}
+
+% ============================================================
+%  Functional Properties of a Limit Function
+% ============================================================
+
+\section{Functional Properties of a Limit Function}
+\label{sec:functional-properties-limit}
+
+Uniform convergence was introduced in order to control a limiting process
+simultaneously at all points of a set.  We now use this control to answer the
+questions that motivated the theory.
+
+Suppose that
+\[
+  f_t\longrightarrow f
+\]
+and that every function $f_t$ possesses some analytic property such as
+continuity, integrability, or differentiability.  There are two natural
+questions:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item does the limit function $f$ possess the same property?
+
+  \item may the corresponding analytic operation be interchanged with the
+  limiting process?
+\end{enumerate}
+
+The common structure behind these questions is the interchange of two limits.
+
+% ------------------------------------------------------------
+\subsection{Interchanging Two Limiting Processes}
+\label{subsec:interchanging-two-limits}
+
+Suppose, for example, that
+\[
+  f_n(x)\to f(x)
+\]
+and that every $f_n$ is continuous at $x_0$.  Continuity of the limit function
+would mean
+\[
+  \lim_{x\to x_0}f(x)=f(x_0).
+\]
+Since
+\[
+  f(x)=\lim_{n\to\infty}f_n(x),
+\]
+this becomes
+\[
+  \lim_{x\to x_0}
+  \left(
+    \lim_{n\to\infty}f_n(x)
+  \right)
+  =
+  \lim_{n\to\infty}f_n(x_0).
+\]
+Using the continuity of each $f_n$,
+\[
+  f_n(x_0)
+  =
+  \lim_{x\to x_0}f_n(x),
+\]
+we are therefore asking whether
+\[
+\boxed{
+  \lim_{x\to x_0}
+  \left(
+    \lim_{n\to\infty}f_n(x)
+  \right)
+  =
+  \lim_{n\to\infty}
+  \left(
+    \lim_{x\to x_0}f_n(x)
+  \right).
+}
+\]
+
+Thus continuity of a limit function is already a problem about commuting two
+limiting passages.
+
+The same principle governs integration and differentiation.  Both operations
+are themselves defined through limits, so the identities
+\[
+  \int
+  \lim_t f_t
+  \stackrel{?}{=}
+  \lim_t\int f_t
+\]
+and
+\[
+  \left(\lim_t f_t\right)'
+  \stackrel{?}{=}
+  \lim_t f_t'
+\]
+again ask whether two limiting processes may be performed in the opposite
+order.
+
+We begin with a general theorem.
+
+\begin{theorem}[Commutation of two limiting passages]
+\label{thm:commutation-two-limits}
+Let
+\[
+  F_t:X\to\mathbb{C},
+  \qquad t\in T,
+\]
+be a family of functions.  Let $\mathcal{B}_X$ be a base in $X$ and
+$\mathcal{B}_T$ a base in $T$.
+
+Assume that
+
+\[
+  F_t\xRightarrow[\mathcal{B}_T]{}F
+  \qquad
+  \text{on }X,
+\]
+and that for every $t\in T$ the limit
+\[
+  A_t
+  :=
+  \lim_{\mathcal{B}_X}F_t(x)
+\]
+exists.
+
+Then the limit
+\[
+  A:=\lim_{\mathcal{B}_T}A_t
+\]
+exists, the limit
+\[
+  \lim_{\mathcal{B}_X}F(x)
+\]
+exists, and
+\[
+\boxed{
+  \lim_{\mathcal{B}_X}
+  \left(
+    \lim_{\mathcal{B}_T}F_t(x)
+  \right)
+  =
+  \lim_{\mathcal{B}_T}
+  \left(
+    \lim_{\mathcal{B}_X}F_t(x)
+  \right).
+}
+\]
+\end{theorem}
+
+The theorem may be represented by the commutative scheme
+\[
+\begin{array}{ccc}
+F_t(x)
+& \xrightarrow{\ \mathcal{B}_T\ }
+& F(x)
+\\[2mm]
+\Big\downarrow{\scriptstyle\mathcal{B}_X}
+&&
+\Big\downarrow{\scriptstyle\mathcal{B}_X}
+\\[2mm]
+A_t
+& \xrightarrow{\ \mathcal{B}_T\ }
+& A .
+\end{array}
+\]
+
+\begin{proof}
+Since
+\[
+  F_t\xRightarrow[\mathcal{B}_T]{}F,
+\]
+the uniform Cauchy criterion implies that for every $\varepsilon>0$ there
+exists $B_T\in\mathcal{B}_T$ such that
+\[
+  |F_{t_1}(x)-F_{t_2}(x)|<\varepsilon
+\]
+for all
+\[
+  t_1,t_2\in B_T
+  \qquad\text{and}\qquad
+  x\in X.
+\]
+Passing to the limit over $\mathcal{B}_X$ gives
+\[
+  |A_{t_1}-A_{t_2}|
+  \le\varepsilon.
+\]
+Hence $\{A_t\}$ satisfies the Cauchy criterion, so there exists
+\[
+  A=\lim_{\mathcal{B}_T}A_t.
+\]
+
+It remains to prove that
+\[
+  \lim_{\mathcal{B}_X}F(x)=A.
+\]
+Fix $t_2\in B_T$.  Since
+\[
+  F_{t_2}(x)\to A_{t_2}
+  \qquad
+  \text{over }\mathcal{B}_X,
+\]
+there exists $B_X\in\mathcal{B}_X$ such that
+\[
+  |F_{t_2}(x)-A_{t_2}|<\varepsilon
+\]
+for all $x\in B_X$.
+
+Passing to the limit in
+\[
+  |F_{t_1}(x)-F_{t_2}(x)|<\varepsilon
+\]
+with respect to $t_1$ gives
+\[
+  |F(x)-F_{t_2}(x)|
+  \le\varepsilon.
+\]
+Likewise,
+\[
+  |A-A_{t_2}|
+  \le\varepsilon.
+\]
+Therefore, for $x\in B_X$,
+\[
+\begin{aligned}
+  |F(x)-A|
+  &\le
+  |F(x)-F_{t_2}(x)|
+  +
+  |F_{t_2}(x)-A_{t_2}|
+  +
+  |A_{t_2}-A|
+  \\
+  &<3\varepsilon.
+\end{aligned}
+\]
+Thus
+\[
+  F(x)\to A
+  \qquad
+  \text{over }\mathcal{B}_X,
+\]
+and the two repeated limits coincide.
+\end{proof}
+
+The same argument applies to functions with values in a complete metric
+space, with absolute values replaced by the corresponding metric.
+
+% ------------------------------------------------------------
+\subsection{Continuity and Passage to the Limit}
+\label{subsec:continuity-passage-limit}
+
+The first consequence is the fundamental stability property of continuity.
+
+\begin{theorem}[Uniform limits preserve continuity]
+\label{thm:uniform-limit-continuous}
+Let
+\[
+  f_t:X\to\mathbb{C}
+\]
+be a family of functions and let $\mathcal B$ be a base in the parameter
+set.  Suppose
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \qquad
+  \text{on }X.
+\]
+If every $f_t$ is continuous at a point $x_0\in X$, then $f$ is continuous
+at $x_0$.
+\end{theorem}
+
+\begin{proof}
+For every $t$,
+\[
+  \lim_{x\to x_0}f_t(x)=f_t(x_0).
+\]
+Uniform convergence gives
+\[
+  \lim_{\mathcal B}f_t(x)=f(x).
+\]
+Applying Theorem~\ref{thm:commutation-two-limits},
+\[
+\begin{aligned}
+  \lim_{x\to x_0}f(x)
+  &=
+  \lim_{x\to x_0}
+  \left(
+    \lim_{\mathcal B}f_t(x)
+  \right)
+  \\
+  &=
+  \lim_{\mathcal B}
+  \left(
+    \lim_{x\to x_0}f_t(x)
+  \right)
+  \\
+  &=
+  \lim_{\mathcal B}f_t(x_0)
+  =
+  f(x_0).
+\end{aligned}
+\]
+Hence $f$ is continuous at $x_0$.
+\end{proof}
+
+\begin{corollary}[Uniform limit of continuous functions]
+\label{cor:uniform-limit-continuous}
+If
+\[
+  f_n\in C(X)
+\]
+and
+\[
+  f_n\Rightarrow f
+  \qquad
+  \text{on }X,
+\]
+then
+\[
+  f\in C(X).
+\]
+\end{corollary}
+
+\begin{corollary}[Continuity of the sum of a function series]
+\label{cor:uniform-series-continuous}
+If
+\[
+  \sum_{n=1}^{\infty}f_n(x)
+\]
+is a uniformly convergent series of continuous functions on $X$, then its sum
+is continuous on $X$.
+\end{corollary}
+
+This theorem explains one of the basic differences between pointwise and
+uniform convergence.  Continuity may be destroyed by pointwise convergence,
+but it is stable under uniform convergence.
+
+% ------------------------------------------------------------
+\subsection{Abel Summation and Boundary Values}
+\label{subsec:abel-summation-continuity}
+
+The preceding theorem combines immediately with Abel's second theorem from
+Section~\ref{sec:uniform-convergence-series-functions}.
+
+\begin{proposition}[Continuity up to a convergent boundary point]
+\label{prop:abel-boundary-continuity}
+Suppose
+\[
+  \sum_{n=0}^{\infty}c_n(z-z_0)^n
+\]
+converges at a point $\zeta\neq z_0$.  Then the series converges uniformly on
+the closed segment $[z_0,\zeta]$, and its sum is continuous on that segment.
+\end{proposition}
+
+In particular, suppose the numerical series
+\[
+  \sum_{n=0}^{\infty}c_n
+\]
+converges.  Then
+\[
+  s(x)
+  :=
+  \sum_{n=0}^{\infty}c_nx^n
+\]
+is continuous on $[0,1]$, and therefore
+\[
+\boxed{
+  \sum_{n=0}^{\infty}c_n
+  =
+  \lim_{x\to1^-}
+  \sum_{n=0}^{\infty}c_nx^n.
+}
+\]
+
+This motivates a useful extension of the ordinary notion of summation.
+
+\begin{definition}[Abel summation]
+\label{def:abel-summation}
+If
+\[
+  \sum_{n=0}^{\infty}c_nx^n
+\]
+converges for $0\le x<1$ and
+\[
+  \lim_{x\to1^-}
+  \sum_{n=0}^{\infty}c_nx^n
+  =
+  A,
+\]
+then the numerical series
+\[
+  \sum_{n=0}^{\infty}c_n
+\]
+is said to be \emph{Abel summable} to $A$.
+\end{definition}
+
+Ordinary convergence implies Abel summability to the same value, but the
+converse need not hold.  For example,
+\[
+  1-1+1-1+\cdots
+\]
+corresponds for $0\le x<1$ to
+\[
+  1-x+x^2-x^3+\cdots
+  =
+  \frac1{1+x},
+\]
+and hence has Abel sum
+\[
+  \frac12.
+\]
+
+% ------------------------------------------------------------
+\subsection{A Uniform Polynomial Approximation of \texorpdfstring{$|x|$}{|x|}}
+\label{subsec:abs-polynomial-preview}
+
+A useful consequence of the preceding theory will play an important role in
+the study of dense subalgebras of continuous functions.
+
+For $\alpha>0$, the binomial expansion gives
+\[
+  (1-u)^\alpha
+  =
+  1
+  -
+  \frac{\alpha}{1!}u
+  +
+  \frac{\alpha(\alpha-1)}{2!}u^2
+  -\cdots.
+\]
+By Abel's theorem this expansion remains uniformly convergent on
+\[
+  0\le u\le1.
+\]
+
+Taking
+\[
+  \alpha=\frac12,
+  \qquad
+  u=1-x^2,
+  \qquad
+  |x|\le1,
+\]
+we obtain a uniformly convergent series of polynomials representing
+\[
+  |x|
+  =
+  \sqrt{x^2}
+  =
+  \sqrt{1-(1-x^2)}.
+\]
+
+Thus there exists a sequence of polynomials $S_n$ such that
+\[
+  S_n\Rightarrow |x|
+  \qquad
+  \text{on }[-1,1].
+\]
+Setting
+\[
+  P_n(x):=S_n(x)-S_n(0)
+\]
+gives
+\[
+  P_n(0)=0
+\]
+and still
+\[
+  P_n\Rightarrow|x|.
+\]
+
+Hence:
+
+\begin{proposition}[Polynomial approximation of the absolute value]
+\label{prop:polynomial-approx-abs}
+For every $\varepsilon>0$ there exists a polynomial $P$ satisfying
+\[
+  P(0)=0
+\]
+and
+\[
+\boxed{
+  \max_{-1\le x\le1}
+  \bigl||x|-P(x)\bigr|
+  <\varepsilon.
+}
+\]
+\end{proposition}
+
+This apparently elementary fact will become a key device when maxima and
+minima of continuous functions are constructed from an algebra of functions.
+
+% ------------------------------------------------------------
+\subsection{Dini's Theorem}
+\label{subsec:dini-theorem}
+
+Uniform convergence is sufficient for continuity of the limit, but it is not
+necessary.  There is, however, an important situation in which pointwise
+convergence to a continuous function automatically becomes uniform.
+
+\begin{theorem}[Dini's theorem]
+\label{thm:dini}
+Let $K$ be a compact space and let
+\[
+  f_n\in C(K,\mathbb{R}).
+\]
+Suppose that $\{f_n\}$ converges pointwise on $K$ to a continuous function
+$f$ and that the convergence is monotone; for example,
+\[
+  f_1(x)\le f_2(x)\le\cdots\le f(x)
+  \qquad
+  (x\in K).
+\]
+Then
+\[
+  f_n\Rightarrow f
+  \qquad
+  \text{on }K.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume for definiteness that $f_n$ is nondecreasing.
+
+Fix $\varepsilon>0$.  For every $x\in K$, pointwise convergence provides an
+index $n_x$ such that
+\[
+  0\le
+  f(x)-f_{n_x}(x)
+  <\varepsilon.
+\]
+Since both $f$ and $f_{n_x}$ are continuous, there exists a neighborhood
+$U_x$ of $x$ such that
+\[
+  0\le
+  f(\xi)-f_{n_x}(\xi)
+  <\varepsilon
+  \qquad
+  (\xi\in U_x).
+\]
+
+The family
+\[
+  \{U_x:x\in K\}
+\]
+covers $K$.  By compactness, choose a finite subcover
+\[
+  U_{x_1},\ldots,U_{x_m}.
+\]
+Set
+\[
+  N
+  :=
+  \max
+  \{n_{x_1},\ldots,n_{x_m}\}.
+\]
+
+Let $n\ge N$ and $\xi\in K$.  Choose $j$ such that
+\[
+  \xi\in U_{x_j}.
+\]
+By monotonicity,
+\[
+  f_n(\xi)\ge f_{n_{x_j}}(\xi),
+\]
+and therefore
+\[
+  0
+  \le
+  f(\xi)-f_n(\xi)
+  \le
+  f(\xi)-f_{n_{x_j}}(\xi)
+  <
+  \varepsilon.
+\]
+The index $N$ is independent of $\xi$, so
+\[
+  f_n\Rightarrow f
+  \qquad
+  \text{on }K.
+\]
+\end{proof}
+
+\begin{corollary}[Dini criterion for nonnegative series]
+\label{cor:dini-nonnegative-series}
+Let
+\[
+  a_n:K\to[0,\infty)
+\]
+be continuous functions on a compact space $K$.  If
+\[
+  \sum_{n=1}^{\infty}a_n(x)
+\]
+converges pointwise to a continuous function on $K$, then the series converges
+uniformly on $K$.
+\end{corollary}
+
+\begin{proof}
+The partial sums
+\[
+  s_N(x)
+  =
+  \sum_{n=1}^{N}a_n(x)
+\]
+form a nondecreasing sequence of continuous functions converging to the given
+continuous sum.  Apply Dini's theorem.
+\end{proof}
+
+\begin{example}[A logarithmic limit]
+\label{ex:dini-logarithm}
+For $x>0$ define
+\[
+  f_n(x)
+  :=
+  n\bigl(1-x^{1/n}\bigr).
+\]
+Since
+\[
+  x^{1/n}
+  =
+  e^{(\log x)/n},
+\]
+we obtain pointwise
+\[
+  f_n(x)\to-\log x
+  =
+  \log\frac1x.
+\]
+
+The monotonicity in $n$ follows from the convexity of
+\[
+  t\mapsto x^t.
+\]
+Hence, by Dini's theorem,
+\[
+  n(1-x^{1/n})
+  \Rightarrow
+  \log\frac1x
+\]
+on every closed interval
+\[
+  [a,b]\subset(0,\infty).
+\]
+
+The convergence is not uniform on $(0,1]$, since the limit
+\[
+  \log\frac1x
+\]
+is unbounded there, while every $f_n$ is bounded.
+\end{example}
+
+% ------------------------------------------------------------
+\subsection{Integration and Passage to the Limit}
+\label{subsec:integration-passage-limit}
+
+We now turn to the Riemann integral.
+
+\begin{theorem}[Integration under uniform convergence]
+\label{thm:uniform-limit-integration}
+Let
+\[
+  f_t:[a,b]\to\mathbb{C}
+\]
+be a family of Riemann-integrable functions.  Suppose
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \qquad
+  \text{on }[a,b].
+\]
+Then $f$ is Riemann integrable and
+\[
+\boxed{
+  \int_a^b f(x)\,dx
+  =
+  \lim_{\mathcal B}
+  \int_a^b f_t(x)\,dx.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  p=(P,\xi)
+\]
+be a tagged partition
+\[
+  P:
+  a=x_0<x_1<\cdots<x_N=b,
+\]
+and write
+\[
+  \Delta x_i=x_i-x_{i-1}.
+\]
+Define the Riemann sums
+\[
+  F_t(p)
+  :=
+  \sum_{i=1}^{N}
+  f_t(\xi_i)\Delta x_i
+\]
+and
+\[
+  F(p)
+  :=
+  \sum_{i=1}^{N}
+  f(\xi_i)\Delta x_i.
+\]
+
+Uniform convergence implies that for every $\varepsilon>0$ there exists
+$B\in\mathcal B$ such that
+\[
+  |f_t(x)-f(x)|
+  <
+  \frac{\varepsilon}{b-a}
+\]
+for every
+\[
+  t\in B,
+  \qquad
+  x\in[a,b].
+\]
+Hence
+\[
+\begin{aligned}
+  |F_t(p)-F(p)|
+  &\le
+  \sum_{i=1}^{N}
+  |f_t(\xi_i)-f(\xi_i)|\Delta x_i
+  \\
+  &<
+  \frac{\varepsilon}{b-a}
+  \sum_{i=1}^{N}\Delta x_i
+  =
+  \varepsilon.
+\end{aligned}
+\]
+This estimate is uniform not only in $x$, but in the entire tagged partition
+$p$.  Thus
+\[
+  F_t\Rightarrow F
+\]
+on the set of tagged partitions.
+
+For each fixed $t$,
+\[
+  \lim_{\lambda(P)\to0}F_t(p)
+  =
+  \int_a^b f_t(x)\,dx.
+\]
+Theorem~\ref{thm:commutation-two-limits} therefore permits the two limiting
+passages to be interchanged.  Consequently the limit
+\[
+  \lim_{\lambda(P)\to0}F(p)
+\]
+exists, so $f$ is Riemann integrable, and
+\[
+  \int_a^bf(x)\,dx
+  =
+  \lim_{\mathcal B}
+  \int_a^bf_t(x)\,dx.
+\]
+\end{proof}
+
+A useful quantitative estimate is contained in the proof:
+
+\[
+\boxed{
+  \left|
+    \int_a^bf_t(x)\,dx
+    -
+    \int_a^bf(x)\,dx
+  \right|
+  \le
+  (b-a)
+  \sup_{x\in[a,b]}
+  |f_t(x)-f(x)|.
+}
+\]
+
+Thus uniform convergence controls the integral directly in the uniform norm.
+
+\begin{corollary}[Termwise integration]
+\label{cor:termwise-integration}
+Let
+\[
+  \sum_{n=1}^{\infty}f_n(x)
+\]
+be a uniformly convergent series of Riemann-integrable functions on
+$[a,b]$.  Then its sum is Riemann integrable and
+\[
+\boxed{
+  \int_a^b
+  \left(
+    \sum_{n=1}^{\infty}f_n(x)
+  \right)\,dx
+  =
+  \sum_{n=1}^{\infty}
+  \int_a^bf_n(x)\,dx.
+}
+\]
+\end{corollary}
+
+\begin{example}[The sine integral]
+\label{ex:sine-integral-series}
+Define
+\[
+  \operatorname{Si}(x)
+  :=
+  \int_0^x\frac{\sin t}{t}\,dt,
+\]
+where
+\[
+  \frac{\sin t}{t}:=1
+  \qquad
+  \text{at }t=0.
+\]
+Since
+\[
+  \frac{\sin t}{t}
+  =
+  \sum_{n=0}^{\infty}
+  \frac{(-1)^n}{(2n+1)!}t^{2n},
+\]
+and this power series converges uniformly on every bounded closed interval,
+termwise integration gives
+\[
+\begin{aligned}
+  \operatorname{Si}(x)
+  &=
+  \sum_{n=0}^{\infty}
+  \int_0^x
+  \frac{(-1)^n}{(2n+1)!}t^{2n}\,dt
+  \\
+  &=
+  \sum_{n=0}^{\infty}
+  \frac{(-1)^n}{(2n+1)!(2n+1)}
+  x^{2n+1}.
+\end{aligned}
+\]
+Hence
+\[
+\boxed{
+  \operatorname{Si}(x)
+  =
+  \sum_{n=0}^{\infty}
+  \frac{(-1)^n x^{2n+1}}
+       {(2n+1)!(2n+1)}.
+}
+\]
+The resulting series is again uniformly convergent on every bounded closed
+interval.
+\end{example}
+
+Uniform convergence is a strong sufficient condition for passage under the
+integral sign, but it is not the final word.  In Lebesgue integration much
+weaker hypotheses are possible; in particular, dominated convergence replaces
+uniform control by domination by a single integrable function.  That extension
+belongs naturally to measure and integration theory.
+
+% ------------------------------------------------------------
+\subsection{Differentiation and Passage to the Limit}
+\label{subsec:differentiation-passage-limit}
+
+The differentiation problem has a fundamentally different structure.
+
+Uniform convergence
+\[
+  f_t\Rightarrow f
+\]
+alone does \emph{not} control derivatives.  Indeed, the sequence
+\[
+  f_n(x)
+  =
+  \frac{\sin(n^2x)}{n}
+\]
+converges uniformly to zero on $\mathbb{R}$, whereas
+\[
+  f_n'(x)
+  =
+  n\cos(n^2x)
+\]
+does not converge to zero.
+
+To pass differentiation through a limit, it is the derivatives that must be
+controlled.
+
+\begin{theorem}[Differentiation under a uniform limit]
+\label{thm:differentiation-uniform-limit}
+Let $X$ be a bounded convex subset of a normed vector space, and let
+\[
+  f_t:X\to\mathbb{C}
+\]
+be differentiable functions depending on a parameter $t\in T$.
+
+Assume that
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item the derivatives converge uniformly:
+  \[
+    f_t'
+    \xRightarrow[\mathcal B]{}
+    \varphi
+    \qquad
+    \text{on }X;
+  \]
+
+  \item for at least one point $x_0\in X$, the limit
+  \[
+    \lim_{\mathcal B}f_t(x_0)
+  \]
+  exists.
+\end{enumerate}
+
+Then $f_t$ converges uniformly on $X$ to a differentiable function
+$f:X\to\mathbb{C}$, and
+\[
+\boxed{
+  f'=\varphi.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+We first prove uniform convergence of the original family.
+
+For $t_1,t_2\in T$, set
+\[
+  g:=f_{t_1}-f_{t_2}.
+\]
+By the finite-increment theorem and convexity of $X$,
+\[
+\begin{aligned}
+  |g(x)-g(x_0)|
+  &\le
+  \sup_{\xi\in[x_0,x]}
+  \|g'(\xi)\|
+  \,\|x-x_0\|
+  \\
+  &\le
+  \sup_{\xi\in X}
+  \|f_{t_1}'(\xi)-f_{t_2}'(\xi)\|
+  \,\|x-x_0\|.
+\end{aligned}
+\]
+Therefore
+\[
+\begin{aligned}
+  |f_{t_1}(x)-f_{t_2}(x)|
+  &\le
+  \sup_{\xi\in X}
+  \|f_{t_1}'(\xi)-f_{t_2}'(\xi)\|
+  \,\|x-x_0\|
+  \\
+  &\quad+
+  |f_{t_1}(x_0)-f_{t_2}(x_0)|.
+\end{aligned}
+\]
+
+Since $X$ is bounded,
+\[
+  M:=\sup_{x\in X}\|x-x_0\|<\infty.
+\]
+The family $\{f_t'\}$ converges uniformly and is therefore uniformly Cauchy,
+while $\{f_t(x_0)\}$ converges and is therefore Cauchy.  Hence, for every
+$\varepsilon>0$, the right-hand side is smaller than $\varepsilon$ for all
+sufficiently late $t_1,t_2$, uniformly in $x\in X$.
+
+By the uniform Cauchy criterion, there exists
+\[
+  f:X\to\mathbb{C}
+\]
+such that
+\[
+  f_t\xRightarrow[\mathcal B]{}f
+  \qquad
+  \text{on }X.
+\]
+
+It remains to show that
+\[
+  f'=\varphi.
+\]
+
+Fix $x\in X$.  For $h\neq0$ with $x+h\in X$, define
+\[
+  F_t(h)
+  :=
+  \frac{
+    f_t(x+h)-f_t(x)-f_t'(x)h
+  }{\|h\|}.
+\]
+Since $f_t$ is differentiable at $x$,
+\[
+  \lim_{h\to0}F_t(h)=0
+  \qquad
+  \text{for every fixed }t.
+\]
+
+On the other hand, the finite-increment estimate gives
+\[
+\begin{aligned}
+  |F_{t_1}(h)-F_{t_2}(h)|
+  &\le
+  \sup_{\xi\in[x,x+h]}
+  \|
+    f_{t_1}'(\xi)-f_{t_2}'(\xi)
+    -
+    f_{t_1}'(x)+f_{t_2}'(x)
+  \|
+  \\
+  &\le
+  2
+  \sup_{\xi\in X}
+  \|f_{t_1}'(\xi)-f_{t_2}'(\xi)\|.
+\end{aligned}
+\]
+Thus the family $\{F_t\}$ converges uniformly with respect to $h$.
+
+Since
+\[
+  f_t\Rightarrow f
+  \qquad\text{and}\qquad
+  f_t'\Rightarrow\varphi,
+\]
+its limit over $\mathcal B$ is
+\[
+  F(h)
+  =
+  \frac{
+    f(x+h)-f(x)-\varphi(x)h
+  }{\|h\|}.
+\]
+
+We may now interchange the limits $\mathcal B$ and $h\to0$:
+\[
+\begin{aligned}
+  \lim_{h\to0}F(h)
+  &=
+  \lim_{h\to0}
+  \left(
+    \lim_{\mathcal B}F_t(h)
+  \right)
+  \\
+  &=
+  \lim_{\mathcal B}
+  \left(
+    \lim_{h\to0}F_t(h)
+  \right)
+  =
+  0.
+\end{aligned}
+\]
+Therefore
+\[
+  f(x+h)-f(x)
+  =
+  \varphi(x)h+o(\|h\|),
+\]
+so $f$ is differentiable at $x$ and
+\[
+  f'(x)=\varphi(x).
+\]
+Since $x$ was arbitrary,
+\[
+  f'=\varphi
+  \qquad
+  \text{on }X.
+\]
+\end{proof}
+
+For real-valued functions of one real variable the statement takes the
+particularly familiar form:
+
+\[
+\boxed{
+\begin{gathered}
+f_n'\Rightarrow g
+\quad\text{on }[a,b],
+\\
+f_n(x_0)\to c
+\quad\text{for one }x_0\in[a,b]
+\\[1mm]
+\Longrightarrow
+\\[1mm]
+f_n\Rightarrow f,
+\qquad
+f'=g.
+\end{gathered}
+}
+\]
+
+Notice the asymmetry:
+
+\[
+\boxed{
+\begin{array}{ccl}
+\text{continuity}
+&:&
+f_n\Rightarrow f,
+\\[1mm]
+\text{integration}
+&:&
+f_n\Rightarrow f,
+\\[1mm]
+\text{differentiation}
+&:&
+f_n'\Rightarrow g
+\text{ and one value of }f_n\text{ converges}.
+\end{array}
+}
+\]
+
+The derivative measures variation rather than size; uniform control of the
+functions themselves is therefore insufficient.
+
+\begin{corollary}[Termwise differentiation of a function series]
+\label{cor:termwise-differentiation}
+Let
+\[
+  \sum_{n=1}^{\infty}f_n(x)
+\]
+be a series of differentiable functions on a bounded convex set $X$.
+
+Assume that
+
+\[
+  \sum_{n=1}^{\infty}f_n(x_0)
+\]
+converges at one point $x_0\in X$, and
+\[
+  \sum_{n=1}^{\infty}f_n'(x)
+\]
+converges uniformly on $X$.
+
+Then
+\[
+  \sum_{n=1}^{\infty}f_n(x)
+\]
+converges uniformly on $X$, its sum $f$ is differentiable, and
+\[
+\boxed{
+  \left(
+    \sum_{n=1}^{\infty}f_n
+  \right)'
+  =
+  \sum_{n=1}^{\infty}f_n'.
+}
+\]
+\end{corollary}
+
+% ------------------------------------------------------------
+\subsection{Termwise Operations on Power Series}
+\label{subsec:termwise-power-series}
+
+The preceding results give a rigorous justification for the formal operations
+that are fundamental in the theory of power series.
+
+\begin{theorem}[Differentiation and integration of a power series]
+\label{thm:power-series-termwise-operations}
+Let
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  c_n(z-z_0)^n
+\]
+have a nontrivial disk of convergence
+\[
+  D_R(z_0)
+  :=
+  \{z\in\mathbb{C}:|z-z_0|<R\},
+  \qquad
+  R>0.
+\]
+
+Then $f$ is differentiable throughout $D_R(z_0)$ and
+\[
+\boxed{
+  f'(z)
+  =
+  \sum_{n=1}^{\infty}
+  n c_n(z-z_0)^{n-1}.
+}
+\]
+
+Moreover, if
+\[
+  \gamma:[0,1]\to D_R(z_0)
+\]
+is a smooth path with
+\[
+  \gamma(0)=z_0,
+  \qquad
+  \gamma(1)=z,
+\]
+then
+\[
+\boxed{
+  \int_\gamma f(\zeta)\,d\zeta
+  =
+  \sum_{n=0}^{\infty}
+  \frac{c_n}{n+1}(z-z_0)^{n+1}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+The formally differentiated series is
+\[
+  \sum_{n=1}^{\infty}
+  nc_n(z-z_0)^{n-1}.
+\]
+By the Cauchy--Hadamard formula, multiplication of the coefficients by $n$
+does not change the radius of convergence, since
+\[
+  \sqrt[n]{n}\to1.
+\]
+Thus the differentiated series has the same convergence radius $R$.
+
+Consequently, on every closed disk
+\[
+  |z-z_0|\le r<R,
+\]
+the differentiated series converges uniformly.  The original power series
+converges at $z=z_0$, so
+Corollary~\ref{cor:termwise-differentiation} applies and yields
+\[
+  f'(z)
+  =
+  \sum_{n=1}^{\infty}
+  nc_n(z-z_0)^{n-1}.
+\]
+
+Now let $\gamma$ be a smooth path contained in $D_R(z_0)$.  Since its image
+is compact, it lies in some closed disk
+\[
+  |z-z_0|\le r<R.
+\]
+On this disk the original power series converges uniformly.  Hence
+\[
+  f(\gamma(t))
+  =
+  \sum_{n=0}^{\infty}
+  c_n(\gamma(t)-z_0)^n
+\]
+uniformly for $0\le t\le1$.
+
+Since $\gamma'$ is continuous and therefore bounded on $[0,1]$, multiplication
+by $\gamma'(t)$ preserves uniform convergence.  Termwise integration gives
+\[
+\begin{aligned}
+  \int_\gamma f(\zeta)\,d\zeta
+  &=
+  \int_0^1
+  f(\gamma(t))\gamma'(t)\,dt
+  \\
+  &=
+  \sum_{n=0}^{\infty}
+  c_n
+  \int_0^1
+  (\gamma(t)-z_0)^n\gamma'(t)\,dt.
+\end{aligned}
+\]
+But
+\[
+\begin{aligned}
+  \int_0^1
+  (\gamma(t)-z_0)^n\gamma'(t)\,dt
+  &=
+  \frac1{n+1}
+  \int_0^1
+  d\bigl(\gamma(t)-z_0\bigr)^{n+1}
+  \\
+  &=
+  \frac{(z-z_0)^{n+1}}{n+1}.
+\end{aligned}
+\]
+Therefore
+\[
+  \int_\gamma f(\zeta)\,d\zeta
+  =
+  \sum_{n=0}^{\infty}
+  \frac{c_n}{n+1}(z-z_0)^{n+1}.
+\]
+\end{proof}
+
+For a real power series
+\[
+  f(x)
+  =
+  \sum_{n=0}^{\infty}
+  a_n(x-x_0)^n,
+  \qquad
+  |x-x_0|<R,
+\]
+the integral formula reduces to
+\[
+\boxed{
+  \int_{x_0}^{x}f(t)\,dt
+  =
+  \sum_{n=0}^{\infty}
+  \frac{a_n}{n+1}(x-x_0)^{n+1}.
+}
+\]
+
+Repeated differentiation gives immediately:
+
+\begin{corollary}[Smoothness and uniqueness of a power series]
+\label{cor:power-series-coefficients}
+The sum of a power series is infinitely differentiable in its disk of
+convergence, and
+\[
+  f^{(k)}(z)
+  =
+  \sum_{n=k}^{\infty}
+  n(n-1)\cdots(n-k+1)c_n(z-z_0)^{n-k}.
+\]
+In particular,
+\[
+\boxed{
+  c_n
+  =
+  \frac{f^{(n)}(z_0)}{n!}.
+}
+\]
+Hence a power series is uniquely determined by its sum and is the Taylor
+series of that sum.
+\end{corollary}
+
+This result retrospectively justifies the formal calculations with the
+elementary power series encountered earlier.
+
+% ------------------------------------------------------------
+\subsection{Power Series and Differential Equations}
+\label{subsec:power-series-differential-equations}
+
+One of the principal uses of termwise differentiation is the construction of
+solutions of differential equations.
+
+\begin{example}[The Bessel equation]
+\label{ex:bessel-power-series}
+Consider Bessel's equation of order zero,
+\[
+  x^2y''+xy'+x^2y=0.
+\]
+Seek a solution in the form
+\[
+  y(x)
+  =
+  \sum_{k=0}^{\infty}c_kx^k.
+\]
+Then
+\[
+  y'(x)
+  =
+  \sum_{k=1}^{\infty}kc_kx^{k-1},
+\]
+and
+\[
+  y''(x)
+  =
+  \sum_{k=2}^{\infty}k(k-1)c_kx^{k-2}.
+\]
+Substitution into the equation and comparison of coefficients gives
+\[
+  c_1=0,
+  \qquad
+  k^2c_k+c_{k-2}=0
+  \quad
+  (k\ge2).
+\]
+Hence
+\[
+  c_{2k-1}=0
+\]
+and
+\[
+  c_{2k}
+  =
+  \frac{(-1)^k}{(k!)^2\,2^{2k}}c_0.
+\]
+With the normalization
+\[
+  c_0=1,
+\]
+we obtain
+\[
+\boxed{
+  J_0(x)
+  =
+  \sum_{k=0}^{\infty}
+  \frac{(-1)^k}{(k!)^2}
+  \left(\frac{x}{2}\right)^{2k}.
+}
+\]
+The series has infinite radius of convergence, so the differentiations and
+substitutions above are justified on the whole real line, indeed on the whole
+complex plane.
+\end{example}
+
+The same principle applies to many other special functions: once a power
+series is known to converge in a disk, its derivatives may be computed
+termwise and differential equations may be verified coefficient by coefficient.
+
+% ------------------------------------------------------------
+\subsection{What Uniform Convergence Does and Does Not Preserve}
+\label{subsec:uniform-convergence-summary-operations}
+
+The results of this section may be summarized schematically.
+
+\[
+\boxed{
+\begin{array}{c}
+f_n\Rightarrow f
+\\[1mm]
+f_n\text{ continuous}
+\end{array}
+\quad
+\Longrightarrow
+\quad
+f\text{ continuous}.
+}
+\]
+
+\[
+\boxed{
+\begin{array}{c}
+f_n\Rightarrow f
+\\[1mm]
+f_n\text{ Riemann integrable}
+\end{array}
+\quad
+\Longrightarrow
+\quad
+\int f_n\to\int f.
+}
+\]
+
+But
+
+\[
+\boxed{
+f_n \Rightarrow f
+\centernot\Longrightarrow
+f_n'\to f'.
+}
+\]
+
+Instead,
+
+\[
+\boxed{
+\begin{array}{c}
+f_n'\Rightarrow g
+\\
+f_n(x_0)\text{ converges at one point}
+\end{array}
+\quad
+\Longrightarrow
+\quad
+\begin{array}{c}
+f_n\Rightarrow f,\\
+f'=g.
+\end{array}
+}
+\]
+
+The difference is structural: continuity and integration depend on the values
+of the functions, whereas differentiation measures their rate of variation.
+
+% ------------------------------------------------------------
+\subsection{Selected Problems}
+\label{subsec:functional-properties-selected-problems}
+
+\begin{problem}[Cesàro summation]
+\label{prob:cesaro-summation}
+Let
+\[
+  s_n
+  :=
+  \sum_{k=1}^{n}a_k,
+  \qquad
+  \sigma_n
+  :=
+  \frac1n
+  \sum_{k=1}^{n}s_k.
+\]
+If
+\[
+  \sigma_n\to A,
+\]
+the series
+\[
+  \sum_{k=1}^{\infty}a_k
+\]
+is said to be \emph{Cesàro summable} to $A$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that
+  \[
+    1-1+1-1+\cdots
+  \]
+  is Cesàro summable to $1/2$.
+
+  \item Prove that
+  \[
+    \sigma_n
+    =
+    \sum_{k=1}^{n}
+    \left(
+      1-\frac{k-1}{n}
+    \right)a_k.
+  \]
+
+  \item Show that ordinary convergence
+  \[
+    \sum_{k=1}^{\infty}a_k=A
+  \]
+  implies Cesàro summability to the same value $A$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+For
+\[
+  1-1+1-1+\cdots,
+\]
+the partial sums are
+\[
+  s_{2m}=0,
+  \qquad
+  s_{2m-1}=1.
+\]
+Hence
+\[
+  \sigma_n
+  =
+  \frac{s_1+\cdots+s_n}{n}
+  \longrightarrow
+  \frac12.
+\]
+
+For the second statement,
+\[
+\begin{aligned}
+  \sum_{j=1}^{n}s_j
+  &=
+  \sum_{j=1}^{n}
+  \sum_{k=1}^{j}a_k
+  \\
+  &=
+  \sum_{k=1}^{n}
+  (n-k+1)a_k.
+\end{aligned}
+\]
+Dividing by $n$ gives
+\[
+  \sigma_n
+  =
+  \sum_{k=1}^{n}
+  \left(
+    1-\frac{k-1}{n}
+  \right)a_k.
+\]
+
+Finally, suppose
+\[
+  s_n\to A.
+\]
+Then
+\[
+  \sigma_n-A
+  =
+  \frac1n
+  \sum_{k=1}^{n}(s_k-A).
+\]
+Given $\varepsilon>0$, choose $N$ such that
+\[
+  |s_k-A|<\varepsilon
+  \qquad
+  (k>N).
+\]
+Then
+\[
+\begin{aligned}
+  |\sigma_n-A|
+  &\le
+  \frac1n
+  \sum_{k=1}^{N}|s_k-A|
+  +
+  \frac1n
+  \sum_{k=N+1}^{n}|s_k-A|
+  \\
+  &\le
+  \frac1n
+  \sum_{k=1}^{N}|s_k-A|
+  +
+  \varepsilon.
+\end{aligned}
+\]
+The first term tends to zero, so
+\[
+  \sigma_n\to A.
+\]
+Thus ordinary convergence implies Cesàro summability to the same sum.
+\end{solution}
+
+\begin{problem}[A differential equation solved by a power series]
+\label{prob:bessel-general-order}
+For an integer $m\ge0$, verify that
+\[
+  J_m(x)
+  :=
+  \sum_{k=0}^{\infty}
+  \frac{(-1)^k}{k!(k+m)!}
+  \left(\frac{x}{2}\right)^{2k+m}
+\]
+is a solution of Bessel's equation
+\[
+  x^2y''+xy'+(x^2-m^2)y=0.
+\]
+\end{problem}
+
+\begin{solution}
+The factorial growth of the denominator implies that the defining power series
+has infinite radius of convergence.  Hence it may be differentiated twice
+termwise.
+
+Write
+\[
+  a_k
+  :=
+  \frac{(-1)^k}
+       {2^{2k+m}k!(k+m)!},
+\]
+so that
+\[
+  J_m(x)
+  =
+  \sum_{k=0}^{\infty}
+  a_kx^{2k+m}.
+\]
+Then
+\[
+  x^2J_m''+xJ_m'-m^2J_m
+  =
+  \sum_{k=0}^{\infty}
+  \bigl((2k+m)^2-m^2\bigr)
+  a_kx^{2k+m}.
+\]
+Since
+\[
+  (2k+m)^2-m^2
+  =
+  4k(k+m),
+\]
+this becomes
+\[
+  \sum_{k=1}^{\infty}
+  4k(k+m)a_kx^{2k+m}.
+\]
+Also,
+\[
+  x^2J_m
+  =
+  \sum_{k=0}^{\infty}
+  a_kx^{2k+m+2}
+  =
+  \sum_{k=1}^{\infty}
+  a_{k-1}x^{2k+m}.
+\]
+But
+\[
+\begin{aligned}
+  4k(k+m)a_k
+  &=
+  4k(k+m)
+  \frac{(-1)^k}
+       {2^{2k+m}k!(k+m)!}
+  \\
+  &=
+  -\frac{(-1)^{k-1}}
+          {2^{2k+m-2}(k-1)!(k+m-1)!}
+  \\
+  &=
+  -a_{k-1}.
+\end{aligned}
+\]
+Therefore the coefficients cancel term by term:
+\[
+  x^2J_m''
+  +
+  xJ_m'
+  +
+  (x^2-m^2)J_m
+  =
+  0.
+\]
+\end{solution}
+
+% ============================================================
+%  Compact and Dense Subsets of the Space of Continuous Functions
+% ============================================================
+
+\section{Compact and Dense Subsets of the Space of Continuous Functions}
+\label{sec:compact-dense-continuous-functions}
+
+The theory of uniform convergence acquires a particularly natural form when
+continuous functions themselves are regarded as points of a metric space.
+Two complementary questions then arise.
+
+The first is a question of \emph{compactness}:
+
+\[
+  \begin{gathered}
+    \text{When does a sequence of continuous functions}\\
+    \text{contain a uniformly convergent subsequence?}
+  \end{gathered}
+\]
+
+The second is a question of \emph{density}:
+
+\[
+  \text{Which simple classes of functions can uniformly approximate every
+  continuous function?}
+\]
+
+The first question leads to the Arzelà--Ascoli theorem, while the second leads
+to the approximation theorems of Weierstrass and Stone.
+
+Both are fundamentally consequences of uniform control.
+
+% ------------------------------------------------------------
+\subsection{Uniform Boundedness and Equicontinuity}
+\label{subsec:uniform-boundedness-equicontinuity}
+
+Let $X$ and $Y$ be metric spaces and let
+\[
+  \mathcal{F}\subseteq Y^X
+\]
+be a family of mappings
+\[
+  f:X\to Y.
+\]
+
+We shall first describe two forms of control on the whole family.
+
+\begin{definition}[Uniformly bounded family]
+\label{def:uniformly-bounded-family-on-x}
+The family $\mathcal{F}$ is said to be \emph{uniformly bounded on $X$} if the
+set of all values assumed by all functions of the family,
+\[
+  V(\mathcal{F})
+  :=
+  \{
+    f(x)\in Y
+    \mid
+    f\in\mathcal{F},\ x\in X
+  \},
+\]
+is bounded in $Y$.
+\end{definition}
+
+For real- or complex-valued functions this means that there exists a constant
+$M>0$ such that
+\[
+  |f(x)|\le M
+\]
+for every
+\[
+  f\in\mathcal{F},
+  \qquad
+  x\in X.
+\]
+
+Thus the bound is independent both of the point $x$ and of the function
+$f$ chosen from the family.
+
+\begin{definition}[Totally bounded family]
+\label{def:totally-bounded-family}
+The family $\mathcal{F}$ is said to be \emph{totally bounded in its values} if
+the set
+\[
+  V(\mathcal{F})
+  =
+  \{
+    f(x)
+    \mid
+    f\in\mathcal{F},\ x\in X
+  \}
+\]
+is a totally bounded subset of $Y$.
+
+Equivalently, for every $\varepsilon>0$ there exist finitely many points
+\[
+  y_1,\ldots,y_N\in Y
+\]
+such that every value $f(x)$ lies within distance $\varepsilon$ of at least one
+of the $y_j$.
+\end{definition}
+
+In the finite-dimensional spaces
+\[
+  \mathbb{R}^m,
+  \qquad
+  \mathbb{C}^m,
+\]
+bounded subsets are totally bounded.  Hence in the usual numerical setting,
+uniform boundedness and total boundedness of the values are equivalent.
+
+The second condition concerns the variation of the functions.
+
+\begin{definition}[Equicontinuity]
+\label{def:equicontinuity}
+A family
+\[
+  \mathcal{F}
+  \subseteq
+  \{f:X\to Y\}
+\]
+is called \emph{equicontinuous on $X$} if for every $\varepsilon>0$ there
+exists $\delta>0$ such that
+\[
+  d_X(x_1,x_2)<\delta
+\]
+implies
+\[
+\boxed{
+  d_Y\bigl(f(x_1),f(x_2)\bigr)<\varepsilon
+}
+\]
+for every $f\in\mathcal{F}$.
+\end{definition}
+
+The essential point is again the order of the quantifiers:
+
+\[
+  \forall\varepsilon>0\
+  \exists\delta>0\
+  \forall f\in\mathcal{F}\
+  \forall x_1,x_2\in X.
+\]
+
+The same $\delta$ must work for every member of the family.
+
+\begin{observation}[Continuity versus equicontinuity]
+For a single function,
+\[
+  \varepsilon
+  \longmapsto
+  \delta
+\]
+may depend on the function.
+
+For an equicontinuous family, the same $\delta$ must control all functions
+simultaneously.  Thus equicontinuity is the family analogue of uniform
+continuity.
+\end{observation}
+
+\begin{example}[The powers $x^n$]
+\label{ex:equicontinuity-powers}
+Consider
+\[
+  \mathcal{F}
+  =
+  \{x\mapsto x^n:n\in\mathbb{N}\}.
+\]
+This family is not equicontinuous on $[0,1]$.
+
+Indeed,
+\[
+  f_n(1)=1,
+\]
+whereas for points $x<1$ arbitrarily close to $1$ one may choose $n$ so large
+that $x^n$ is far from $1$.  No single $\delta$ can therefore work for all
+$n$.
+
+On the other hand, for every
+\[
+  0<q<1,
+\]
+the family is equicontinuous on $[0,q]$.
+\end{example}
+
+\begin{example}[Rapid oscillation]
+\label{ex:equicontinuity-sin-nx}
+The family
+\[
+  \{\sin nx:n\in\mathbb{N}\}
+\]
+is not equicontinuous on any nondegenerate closed interval
+\[
+  [a,b]\subset\mathbb{R}.
+\]
+Although every individual function is continuous, the oscillation becomes
+arbitrarily rapid as $n\to\infty$.
+\end{example}
+
+A fundamental sufficient condition for equicontinuity follows immediately
+from the mean-value theorem.
+
+\begin{proposition}[Uniform derivative bounds imply equicontinuity]
+\label{prop:uniform-derivative-equicontinuity}
+Let
+\[
+  \mathcal{F}
+  =
+  \{f_\alpha:[a,b]\to\mathbb{R}\}_{\alpha\in A}
+\]
+be a family of differentiable functions.  Suppose there exists $M>0$ such that
+\[
+  |f_\alpha'(x)|\le M
+\]
+for every $\alpha\in A$ and every $x\in[a,b]$.
+
+Then $\mathcal{F}$ is equicontinuous on $[a,b]$.
+\end{proposition}
+
+\begin{proof}
+By the mean-value theorem,
+\[
+  |f_\alpha(x_2)-f_\alpha(x_1)|
+  \le
+  M|x_2-x_1|.
+\]
+Given $\varepsilon>0$, choose
+\[
+  \delta=\frac{\varepsilon}{M}.
+\]
+Then
+\[
+  |x_2-x_1|<\delta
+\]
+implies
+\[
+  |f_\alpha(x_2)-f_\alpha(x_1)|
+  <\varepsilon
+\]
+simultaneously for every $\alpha$.
+\end{proof}
+
+More generally, any family satisfying a common Lipschitz estimate
+\[
+  d_Y(f(x_1),f(x_2))
+  \le
+  L\,d_X(x_1,x_2)
+\]
+is equicontinuous.
+
+% ------------------------------------------------------------
+\subsection{Equicontinuity on Compact Sets}
+\label{subsec:pointwise-uniform-equicontinuity}
+
+There is also a local version of equicontinuity.
+
+\begin{definition}[Equicontinuity at a point]
+\label{def:equicontinuity-point}
+A family $\mathcal{F}$ of functions $f:X\to Y$ is \emph{equicontinuous at}
+$x_0\in X$ if for every $\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  d_X(x,x_0)<\delta
+\]
+implies
+\[
+  d_Y(f(x),f(x_0))<\varepsilon
+\]
+for every $f\in\mathcal{F}$.
+\end{definition}
+
+Clearly, equicontinuity on $X$ implies equicontinuity at every point of $X$.
+
+The converse is false on arbitrary metric spaces, just as continuity need not
+imply uniform continuity.  Compactness removes this distinction.
+
+\begin{proposition}[Local equicontinuity becomes uniform on compact sets]
+\label{prop:local-equicontinuity-compact}
+Let $K$ be a compact metric space.  If a family
+\[
+  \mathcal{F}
+  \subseteq
+  \{f:K\to Y\}
+\]
+is equicontinuous at every point of $K$, then it is equicontinuous on $K$.
+\end{proposition}
+
+\begin{proof}
+Fix $\varepsilon>0$.
+
+For each $x\in K$, equicontinuity at $x$ gives a number $r_x>0$ such that
+\[
+  d_K(t,x)<2r_x
+\]
+implies
+\[
+  d_Y(f(t),f(x))<\frac{\varepsilon}{2}
+\]
+for every $f\in\mathcal{F}$.
+
+The balls
+\[
+  B(x,r_x),
+  \qquad
+  x\in K,
+\]
+cover $K$.  By compactness, choose a finite subcover
+\[
+  B(x_1,r_1),
+  \ldots,
+  B(x_N,r_N).
+\]
+Set
+\[
+  \delta
+  :=
+  \min_{1\le j\le N}r_j.
+\]
+
+Suppose
+\[
+  d_K(u,v)<\delta.
+\]
+Choose $j$ such that
+\[
+  u\in B(x_j,r_j).
+\]
+Then
+\[
+  d_K(u,x_j)<r_j,
+\]
+and
+\[
+  d_K(v,x_j)
+  \le
+  d_K(v,u)+d_K(u,x_j)
+  <
+  \delta+r_j
+  \le
+  2r_j.
+\]
+Consequently,
+\[
+  d_Y(f(u),f(x_j))
+  <
+  \frac{\varepsilon}{2},
+\]
+and
+\[
+  d_Y(f(v),f(x_j))
+  <
+  \frac{\varepsilon}{2}.
+\]
+Hence
+\[
+  d_Y(f(u),f(v))
+  <
+  \varepsilon
+\]
+for every $f\in\mathcal{F}$.
+
+Thus $\mathcal{F}$ is equicontinuous on $K$.
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection{A Necessary Condition for Uniform Convergence}
+\label{subsec:necessary-uniform-convergence-families}
+
+Uniformly convergent sequences of continuous functions automatically possess
+the two forms of compactness just introduced.
+
+\begin{lemma}[Uniformly convergent sequences form controlled families]
+\label{lem:uniform-convergence-equicontinuity-total-boundedness}
+Let $K$ be a compact metric space and $Y$ a metric space.  Suppose
+\[
+  f_n:K\to Y
+\]
+are continuous and
+\[
+  f_n\Rightarrow f
+  \qquad
+  \text{on }K.
+\]
+Then the family
+\[
+  \{f_n:n\in\mathbb{N}\}
+\]
+is equicontinuous and totally bounded in its values.
+\end{lemma}
+
+\begin{proof}
+By the theorem on uniform limits of continuous functions,
+\[
+  f\in C(K,Y).
+\]
+Since $K$ is compact, $f$ is uniformly continuous.
+
+Fix $\varepsilon>0$.  Choose $\delta>0$ such that
+\[
+  d_K(x_1,x_2)<\delta
+\]
+implies
+\[
+  d_Y(f(x_1),f(x_2))
+  <
+  \frac{\varepsilon}{3}.
+\]
+
+Uniform convergence gives $N$ such that
+\[
+  d_Y(f_n(x),f(x))
+  <
+  \frac{\varepsilon}{3}
+\]
+for every $x\in K$ and every $n\ge N$.
+
+Hence, if
+\[
+  d_K(x_1,x_2)<\delta,
+\]
+then for $n\ge N$,
+\[
+\begin{aligned}
+  d_Y(f_n(x_1),f_n(x_2))
+  &\le
+  d_Y(f_n(x_1),f(x_1))
+  \\
+  &\quad+
+  d_Y(f(x_1),f(x_2))
+  \\
+  &\quad+
+  d_Y(f(x_2),f_n(x_2))
+  \\
+  &<
+  \varepsilon.
+\end{aligned}
+\]
+Thus the tail
+\[
+  \{f_n:n\ge N\}
+\]
+is equicontinuous.
+
+Each of the finitely many functions
+\[
+  f_1,\ldots,f_{N-1}
+\]
+is uniformly continuous on $K$.  Taking the minimum of the corresponding
+finitely many admissible $\delta$'s shows that the whole family
+$\{f_n\}$ is equicontinuous.
+
+For total boundedness, the set
+\[
+  f(K)
+\]
+is compact and therefore totally bounded.  For sufficiently large $n$, the set
+$f_n(K)$ lies in an arbitrarily small neighborhood of $f(K)$.
+
+The remaining finitely many images
+\[
+  f_1(K),\ldots,f_{N-1}(K)
+\]
+are compact and hence totally bounded.  A finite union of totally bounded sets
+is totally bounded.  Therefore the union of all values
+\[
+  \bigcup_{n=1}^{\infty}f_n(K)
+\]
+is totally bounded.
+\end{proof}
+
+This lemma already suggests that compactness in a space of continuous
+functions must combine two ingredients:
+
+\[
+\boxed{
+  \text{control of values}
+  \quad+\quad
+  \text{control of oscillation}.
+}
+\]
+
+The Arzelà--Ascoli theorem asserts that these conditions are also sufficient.
+
+% ------------------------------------------------------------
+\subsection{The Arzelà--Ascoli Theorem}
+\label{subsec:arzela-ascoli}
+
+\begin{theorem}[Arzelà--Ascoli]
+\label{thm:arzela-ascoli}
+Let $K$ be a compact metric space and $Y$ a complete metric space.  Let
+$\mathcal{F}$ be a family of continuous functions
+\[
+  f:K\to Y.
+\]
+
+Then the following conditions are equivalent:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item every sequence
+  \[
+    \{f_n\}\subseteq\mathcal{F}
+  \]
+  contains a subsequence that converges uniformly on $K$;
+
+  \item the family $\mathcal{F}$ is equicontinuous and totally bounded in its
+  values.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove necessity and sufficiency separately.
+
+\medskip
+\noindent
+\textbf{Necessity.}
+Suppose every sequence in $\mathcal{F}$ contains a uniformly convergent
+subsequence.
+
+If $\mathcal{F}$ were not totally bounded in its values, one could construct a
+sequence of functions from $\mathcal{F}$ whose family of values is not totally
+bounded.  No uniformly convergent subsequence could then exist, by
+Lemma~\ref{lem:uniform-convergence-equicontinuity-total-boundedness}.
+Thus $\mathcal{F}$ must be totally bounded in its values.
+
+Now suppose $\mathcal{F}$ were not equicontinuous.  Then there would exist
+$\varepsilon_0>0$ such that for every $n\in\mathbb{N}$ one could choose
+\[
+  f_n\in\mathcal{F}
+\]
+and points
+\[
+  x_n',x_n''\in K
+\]
+satisfying
+\[
+  d_K(x_n',x_n'')<\frac1n
+\]
+but
+\[
+  d_Y
+  \bigl(
+    f_n(x_n'),
+    f_n(x_n'')
+  \bigr)
+  \ge
+  \varepsilon_0.
+\]
+
+Since $K$ is compact, after passing to a subsequence we may assume
+\[
+  x_n'\to x_0.
+\]
+Because
+\[
+  d_K(x_n',x_n'')\to0,
+\]
+we also have
+\[
+  x_n''\to x_0.
+\]
+
+By hypothesis, the corresponding sequence $\{f_n\}$ has a uniformly
+convergent subsequence.  But
+Lemma~\ref{lem:uniform-convergence-equicontinuity-total-boundedness} implies
+that the functions of such a subsequence form an equicontinuous family, which
+contradicts
+\[
+  d_Y
+  \bigl(
+    f_n(x_n'),
+    f_n(x_n'')
+  \bigr)
+  \ge
+  \varepsilon_0.
+\]
+
+Hence $\mathcal{F}$ is equicontinuous.
+
+\medskip
+\noindent
+\textbf{Sufficiency.}
+Assume that $\mathcal{F}$ is equicontinuous and totally bounded in its values.
+Let
+\[
+  \{f_n\}\subseteq\mathcal{F}
+\]
+be an arbitrary sequence.
+
+If $K$ is finite, the result follows immediately by extracting convergent
+subsequences successively at the finitely many points.  We therefore assume
+that $K$ is infinite.
+
+Since $K$ is compact, it is totally bounded.  For every $m\in\mathbb{N}$ choose
+a finite $1/m$-net in $K$.  The union of these finite sets is countable and
+dense in $K$.  Write it as
+\[
+  E
+  =
+  \{x_1,x_2,\ldots\}.
+\]
+
+Consider first the sequence of values
+\[
+  \{f_n(x_1)\}_{n=1}^{\infty}.
+\]
+It lies in the totally bounded set $V(\mathcal{F})$.  Since $Y$ is complete,
+the closure of this totally bounded set is compact.  Therefore the sequence
+has a convergent subsequence.  Denote the corresponding subsequence of
+functions by
+\[
+  \{f_n^{(1)}\}.
+\]
+
+From this sequence extract a further subsequence
+\[
+  \{f_n^{(2)}\}
+\]
+such that
+\[
+  f_n^{(2)}(x_2)
+\]
+converges.
+
+Continue inductively.  We obtain nested subsequences
+\[
+\{f_n^{(1)}\}
+\supset
+\{f_n^{(2)}\}
+\supset
+\cdots
+\]
+such that
+\[
+  \{f_n^{(m)}(x_j)\}_{n=1}^{\infty}
+\]
+converges whenever
+\[
+  j\le m.
+\]
+
+Take the diagonal sequence
+\[
+  g_n:=f_n^{(n)}.
+\]
+Then for every fixed $x_j\in E$ the numerical sequence
+\[
+  \{g_n(x_j)\}
+\]
+converges.
+
+We now show that $\{g_n\}$ is uniformly Cauchy on $K$.
+
+Fix $\varepsilon>0$.  By equicontinuity, choose $\delta>0$ such that
+\[
+  d_K(x,y)<\delta
+\]
+implies
+\[
+  d_Y(g_n(x),g_n(y))
+  <
+  \varepsilon
+\]
+for every $n$.
+
+Because $E$ is dense and $K$ is compact, there exist finitely many points
+\[
+  \xi_1,\ldots,\xi_r\in E
+\]
+forming a $\delta$-net of $K$.
+
+For each $i$ the sequence
+\[
+  \{g_n(\xi_i)\}
+\]
+converges and hence is Cauchy.  Since only finitely many $\xi_i$ occur, there
+exists $N$ such that
+\[
+  d_Y
+  \bigl(
+    g_m(\xi_i),
+    g_n(\xi_i)
+  \bigr)
+  <
+  \varepsilon
+\]
+for every
+\[
+  i=1,\ldots,r
+\]
+and all
+\[
+  m,n\ge N.
+\]
+
+Take any $x\in K$.  Choose $\xi_i$ such that
+\[
+  d_K(x,\xi_i)<\delta.
+\]
+Then
+\[
+  d_Y(g_m(x),g_m(\xi_i))<\varepsilon
+\]
+and
+\[
+  d_Y(g_n(x),g_n(\xi_i))<\varepsilon.
+\]
+Consequently,
+\[
+\begin{aligned}
+  d_Y(g_m(x),g_n(x))
+  &\le
+  d_Y(g_m(x),g_m(\xi_i))
+  \\
+  &\quad+
+  d_Y(g_m(\xi_i),g_n(\xi_i))
+  \\
+  &\quad+
+  d_Y(g_n(\xi_i),g_n(x))
+  \\
+  &<
+  3\varepsilon.
+\end{aligned}
+\]
+The estimate is independent of $x$.  Hence $\{g_n\}$ is uniformly Cauchy on
+$K$.
+
+Since $Y$ is complete, the uniform Cauchy criterion yields a function
+\[
+  g:K\to Y
+\]
+such that
+\[
+  g_n\Rightarrow g
+  \qquad
+  \text{on }K.
+\]
+
+Thus every sequence in $\mathcal{F}$ contains a uniformly convergent
+subsequence.
+\end{proof}
+
+\begin{observation}[The two compactness mechanisms]
+The proof separates naturally into two stages.
+
+First, total boundedness of the values allows convergence to be extracted at
+the countable dense set
+\[
+  E=\{x_1,x_2,\ldots\}.
+\]
+
+Second, equicontinuity propagates the resulting pointwise Cauchy information
+from a finite $\delta$-net to the whole compact set.
+
+Thus the diagonal argument gives convergence on a dense skeleton, while
+equicontinuity fills in the space between the skeleton points.
+\end{observation}
+
+For numerical functions, the theorem takes its familiar form.
+
+\begin{corollary}[Classical Arzelà--Ascoli theorem]
+\label{cor:classical-arzela-ascoli}
+Let $K$ be a compact metric space and let
+\[
+  \mathcal{F}\subseteq C(K,\mathbb{R}^m)
+\]
+be uniformly bounded and equicontinuous.
+
+Then every sequence in $\mathcal{F}$ contains a subsequence converging
+uniformly on $K$.
+\end{corollary}
+
+The same statement holds with $\mathbb{R}^m$ replaced by $\mathbb{C}^m$.
+
+% ------------------------------------------------------------
+\subsection{An Application: Compactness of Families of Primitives}
+\label{subsec:arzela-ascoli-primitives}
+
+The Arzelà--Ascoli theorem is particularly effective when differential or
+integral estimates automatically provide equicontinuity.
+
+\begin{corollary}[Uniform compactness of primitives]
+\label{cor:compactness-primitives}
+Let
+\[
+  \{f_n\}\subseteq R([a,b],\mathbb{R})
+\]
+be uniformly bounded:
+\[
+  |f_n(x)|\le M
+\]
+for every $n$ and every $x\in[a,b]$.
+
+Define
+\[
+  F_n(x)
+  :=
+  \int_a^x f_n(t)\,dt.
+\]
+Then the sequence $\{F_n\}$ contains a subsequence that converges uniformly on
+$[a,b]$.
+\end{corollary}
+
+\begin{proof}
+For every $x\in[a,b]$,
+\[
+  |F_n(x)|
+  \le
+  \int_a^x|f_n(t)|\,dt
+  \le
+  M(b-a).
+\]
+Thus the family $\{F_n\}$ is uniformly bounded.
+
+Moreover,
+\[
+\begin{aligned}
+  |F_n(x)-F_n(y)|
+  &=
+  \left|
+    \int_y^x f_n(t)\,dt
+  \right|
+  \\
+  &\le
+  M|x-y|.
+\end{aligned}
+\]
+Hence the family is uniformly Lipschitz and therefore equicontinuous.
+
+Arzelà--Ascoli now gives the desired uniformly convergent subsequence.
+\end{proof}
+
+This simple argument is representative of a much broader principle: a priori
+bounds on derivatives or integral increments often convert analytic estimates
+into compactness.
+
+% ------------------------------------------------------------
+\subsection{The Metric Space \texorpdfstring{$C(K,Y)$}{C(K,Y)}}
+\label{subsec:metric-space-CKY}
+
+Uniform convergence can itself be interpreted as ordinary metric convergence.
+
+Let $K$ be a compact metric space and $Y$ a metric space.  Denote by
+\[
+  C(K,Y)
+\]
+the set of continuous mappings
+\[
+  f:K\to Y.
+\]
+
+\begin{definition}[Metric of uniform convergence]
+\label{def:uniform-metric-CKY}
+For $f,g\in C(K,Y)$ define
+\[
+\boxed{
+  d_\infty(f,g)
+  :=
+  \max_{x\in K}
+  d_Y(f(x),g(x)).
+}
+\]
+\end{definition}
+
+The maximum exists because the function
+\[
+  x\longmapsto d_Y(f(x),g(x))
+\]
+is continuous on the compact set $K$.
+
+The defining relation immediately yields
+
+\[
+\boxed{
+  d_\infty(f_n,f)\to0
+  \quad\Longleftrightarrow\quad
+  f_n\Rightarrow f
+  \text{ on }K.
+}
+\]
+
+Thus uniform convergence is simply convergence in the metric space
+\[
+  \bigl(C(K,Y),d_\infty\bigr).
+\]
+
+When $Y=\mathbb{R}$ or $\mathbb{C}$, we usually write
+\[
+  \|f\|_\infty
+  :=
+  \max_{x\in K}|f(x)|
+\]
+and
+\[
+  d_\infty(f,g)
+  =
+  \|f-g\|_\infty.
+\]
+
+\begin{theorem}[Completeness of $C(K,Y)$]
+\label{thm:CKY-complete}
+If $Y$ is complete, then
+\[
+  \bigl(C(K,Y),d_\infty\bigr)
+\]
+is complete.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \{f_n\}
+\]
+be a Cauchy sequence in $C(K,Y)$.
+
+Then for every $\varepsilon>0$ there exists $N$ such that
+\[
+  d_Y(f_m(x),f_n(x))
+  <
+  \varepsilon
+\]
+for all
+\[
+  m,n\ge N
+\]
+and all
+\[
+  x\in K.
+\]
+
+For each fixed $x\in K$, the sequence
+\[
+  \{f_n(x)\}
+\]
+is therefore Cauchy in $Y$.  Since $Y$ is complete, define
+\[
+  f(x)
+  :=
+  \lim_{n\to\infty}f_n(x).
+\]
+
+Passing to the limit in
+\[
+  d_Y(f_m(x),f_n(x))<\varepsilon
+\]
+with $m\to\infty$ gives
+\[
+  d_Y(f(x),f_n(x))
+  \le
+  \varepsilon
+\]
+for every $x\in K$ and all $n\ge N$.
+
+Hence
+\[
+  f_n\Rightarrow f
+  \qquad
+  \text{on }K.
+\]
+The uniform limit of continuous functions is continuous, so
+\[
+  f\in C(K,Y).
+\]
+Therefore
+\[
+  d_\infty(f_n,f)\to0,
+\]
+and $C(K,Y)$ is complete.
+\end{proof}
+
+In particular,
+\[
+  C(K,\mathbb{R})
+  \qquad\text{and}\qquad
+  C(K,\mathbb{C})
+\]
+are complete normed spaces under the uniform norm.
+
+% ------------------------------------------------------------
+\subsection{Precompact Families in \texorpdfstring{$C(K,Y)$}{C(K,Y)}}
+\label{subsec:precompact-families-CKY}
+
+\begin{definition}[Precompact subset]
+\label{def:precompact-subset}
+A subset $A$ of a metric space is called \emph{precompact} if every sequence
+in $A$ contains a Cauchy subsequence.
+\end{definition}
+
+If the ambient metric space is complete, every such Cauchy subsequence
+converges.  Thus precompactness becomes relative compactness.
+
+The Arzelà--Ascoli theorem may therefore be expressed directly in the language
+of the function space.
+
+\begin{corollary}[Precompactness criterion in $C(K,Y)$]
+\label{cor:precompactness-CKY}
+Let $K$ be compact and $Y$ complete.  A family
+\[
+  \mathcal{F}\subseteq C(K,Y)
+\]
+is precompact in the metric $d_\infty$ if and only if it is
+
+\[
+  \text{equicontinuous}
+  \qquad\text{and}\qquad
+  \text{totally bounded in its values}.
+\]
+\end{corollary}
+
+For finite-dimensional numerical codomains this becomes
+
+\[
+\boxed{
+\begin{array}{c}
+\mathcal{F}\subseteq C(K,\mathbb{R}^m)
+\\[1mm]
+\text{uniformly bounded}
++
+\text{equicontinuous}
+\end{array}
+\quad
+\Longrightarrow
+\quad
+\mathcal{F}
+\text{ is precompact in }\|\cdot\|_\infty.
+}
+\]
+
+\begin{corollary}[Compact subsets of $C(K,\mathbb{R}^m)$]
+\label{cor:compact-subsets-CK}
+Let
+\[
+  \mathcal{F}\subseteq C(K,\mathbb{R}^m)
+\]
+be closed in the uniform metric.  Then $\mathcal{F}$ is compact if and only if
+it is uniformly bounded and equicontinuous.
+\end{corollary}
+
+This is one of the first instances in analysis where compactness in an
+infinite-dimensional function space is characterized not merely by boundedness,
+but by boundedness together with control of oscillation.
+
+% ------------------------------------------------------------
+\subsection{Dense Subsets and Uniform Approximation}
+\label{subsec:dense-subsets-uniform-approximation}
+
+Compactness asks which families contain convergent subsequences.  Density asks
+a different question: which families are rich enough to approximate all
+continuous functions?
+
+\begin{definition}[Dense subset of $C(K,Y)$]
+\label{def:dense-subset-CKY}
+A subset
+\[
+  A\subseteq C(K,Y)
+\]
+is \emph{dense} in $C(K,Y)$ if for every
+\[
+  f\in C(K,Y)
+\]
+and every $\varepsilon>0$ there exists $g\in A$ such that
+\[
+  d_\infty(f,g)<\varepsilon.
+\]
+\end{definition}
+
+For real-valued functions this means
+\[
+\boxed{
+  \max_{x\in K}|f(x)-g(x)|<\varepsilon.
+}
+\]
+
+Thus density is exactly the possibility of uniform approximation with
+arbitrarily small absolute error.
+
+A first elementary dense class is provided by piecewise-linear functions.
+
+\begin{proposition}[Piecewise-linear functions are dense]
+\label{prop:piecewise-linear-dense}
+The continuous piecewise-linear functions on a closed interval $[a,b]$ are
+dense in
+\[
+  C([a,b],\mathbb{R}).
+\]
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  f\in C([a,b],\mathbb{R})
+\]
+and fix $\varepsilon>0$.
+
+By uniform continuity, choose $\delta>0$ such that
+\[
+  |x-y|<\delta
+\]
+implies
+\[
+  |f(x)-f(y)|<\varepsilon.
+\]
+
+Choose a partition
+\[
+  a=x_0<x_1<\cdots<x_N=b
+\]
+with mesh smaller than $\delta$.
+
+Let $L$ be the piecewise-linear function satisfying
+\[
+  L(x_j)=f(x_j),
+  \qquad
+  j=0,\ldots,N.
+\]
+
+If
+\[
+  x\in[x_{j-1},x_j],
+\]
+then
+\[
+  L(x)
+  =
+  (1-\lambda)f(x_{j-1})
+  +
+  \lambda f(x_j)
+\]
+for some
+\[
+  0\le\lambda\le1.
+\]
+Hence
+\[
+\begin{aligned}
+  |L(x)-f(x)|
+  &\le
+  (1-\lambda)
+  |f(x_{j-1})-f(x)|
+  \\
+  &\quad+
+  \lambda
+  |f(x_j)-f(x)|
+  \\
+  &<
+  \varepsilon.
+\end{aligned}
+\]
+Therefore
+\[
+  \|L-f\|_\infty<\varepsilon.
+\]
+\end{proof}
+
+We shall now pass from piecewise-linear functions to polynomials.
+
+% ------------------------------------------------------------
+\subsection{The Weierstrass Approximation Theorem}
+\label{subsec:weierstrass-approximation}
+
+\begin{theorem}[Weierstrass approximation theorem]
+\label{thm:weierstrass-approximation}
+Let
+\[
+  f\in C([a,b],\mathbb{C}).
+\]
+Then there exists a sequence of polynomials
+\[
+  \{P_n\}
+\]
+such that
+\[
+  P_n\Rightarrow f
+  \qquad
+  \text{on }[a,b].
+\]
+
+If $f$ is real-valued, the polynomials may be chosen with real coefficients.
+\end{theorem}
+
+We first prove the real-valued case following the structural argument suggested
+by Zorich.
+
+Let
+\[
+  \mathcal{P}
+\]
+denote the set of real polynomials on $[a,b]$, and let
+\[
+  \overline{\mathcal{P}}
+\]
+denote its closure in
+\[
+  C([a,b],\mathbb{R})
+\]
+with respect to the uniform norm.
+
+Thus
+\[
+  f\in\overline{\mathcal{P}}
+\]
+means precisely that $f$ can be uniformly approximated by polynomials with
+arbitrary accuracy.
+
+\begin{lemma}[Algebraic stability of polynomial approximation]
+\label{lem:polynomial-approximation-algebra}
+If
+\[
+  f,g\in\overline{\mathcal{P}},
+  \qquad
+  \alpha\in\mathbb{R},
+\]
+then
+\[
+  f+g,\qquad
+  \alpha f,\qquad
+  fg
+\]
+also belong to $\overline{\mathcal{P}}$.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  p_n\Rightarrow f,
+  \qquad
+  q_n\Rightarrow g.
+\]
+Then
+\[
+  p_n+q_n\Rightarrow f+g,
+  \qquad
+  \alpha p_n\Rightarrow\alpha f.
+\]
+
+Moreover, uniform convergence implies that $\{p_n\}$ is uniformly bounded.
+Hence
+\[
+\begin{aligned}
+  \|p_nq_n-fg\|_\infty
+  &\le
+  \|p_n(q_n-g)\|_\infty
+  +
+  \|(p_n-f)g\|_\infty
+  \\
+  &\le
+  \|p_n\|_\infty
+  \|q_n-g\|_\infty
+  +
+  \|g\|_\infty
+  \|p_n-f\|_\infty
+  \\
+  &\to0.
+\end{aligned}
+\]
+Thus $fg$ is also uniformly approximable by polynomials.
+\end{proof}
+
+The key nonlinear operation is the absolute value.
+
+\begin{lemma}[Stability under absolute value]
+\label{lem:polynomial-approximation-absolute}
+If
+\[
+  f\in\overline{\mathcal{P}},
+\]
+then
+\[
+  |f|\in\overline{\mathcal{P}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  M>\|f\|_\infty.
+\]
+From Proposition~\ref{prop:polynomial-approx-abs}, for every $\varepsilon>0$
+there exists a polynomial $Q$ satisfying
+\[
+  Q(0)=0
+\]
+and
+\[
+  \bigl||y|-Q(y)\bigr|
+  <
+  \varepsilon
+\]
+for every
+\[
+  |y|\le M.
+\]
+
+Since
+\[
+  Q(y)
+  =
+  a_1y+\cdots+a_Ny^N
+\]
+has no constant term and
+\[
+  f\in\overline{\mathcal{P}},
+\]
+Lemma~\ref{lem:polynomial-approximation-algebra} gives
+\[
+  Q(f)\in\overline{\mathcal{P}}.
+\]
+Furthermore,
+\[
+  \bigl||f(x)|-Q(f(x))\bigr|
+  <
+  \varepsilon
+\]
+for every $x\in[a,b]$.
+
+Since $\overline{\mathcal{P}}$ is closed,
+\[
+  |f|\in\overline{\mathcal{P}}.
+\]
+\end{proof}
+
+The condition
+\[
+  Q(0)=0
+\]
+is useful here because it allows the argument to work for algebras that need
+not contain the constant function $1$.
+
+From the identities
+\[
+  \max\{f,g\}
+  =
+  \frac12
+  \bigl(
+    f+g+|f-g|
+  \bigr)
+\]
+and
+\[
+  \min\{f,g\}
+  =
+  \frac12
+  \bigl(
+    f+g-|f-g|
+  \bigr),
+\]
+we immediately obtain:
+
+\begin{corollary}[Stability under maxima and minima]
+\label{cor:polynomial-max-min}
+If
+\[
+  f,g\in\overline{\mathcal{P}},
+\]
+then
+\[
+  \max\{f,g\},
+  \qquad
+  \min\{f,g\}
+\]
+belong to $\overline{\mathcal{P}}$.
+\end{corollary}
+
+We now use this to construct elementary piecewise-linear functions.
+
+For
+\[
+  a\le\xi_1<\xi_2\le b,
+\]
+define
+\[
+  r_{\xi_1,\xi_2}(x)
+  :=
+  \frac{x-\xi_1}{\xi_2-\xi_1}
+\]
+and
+\[
+  F_{\xi_1,\xi_2}(x)
+  :=
+  \min
+  \left\{
+    1,
+    \max
+    \left\{
+      0,
+      r_{\xi_1,\xi_2}(x)
+    \right\}
+  \right\}.
+\]
+Thus
+\[
+  F_{\xi_1,\xi_2}(x)
+  =
+  \begin{cases}
+    0,
+    &
+    x\le\xi_1,
+    \\[1mm]
+    \dfrac{x-\xi_1}{\xi_2-\xi_1},
+    &
+    \xi_1\le x\le\xi_2,
+    \\[3mm]
+    1,
+    &
+    x\ge\xi_2.
+  \end{cases}
+\]
+
+Since the constant functions and affine functions are polynomials,
+Corollary~\ref{cor:polynomial-max-min} gives
+\[
+  F_{\xi_1,\xi_2}
+  \in
+  \overline{\mathcal{P}}.
+\]
+
+Finite linear combinations of such clipped linear functions generate all
+continuous piecewise-linear functions on $[a,b]$.  Hence every continuous
+piecewise-linear function belongs to $\overline{\mathcal{P}}$.
+
+By Proposition~\ref{prop:piecewise-linear-dense},
+piecewise-linear functions are themselves dense in
+\[
+  C([a,b],\mathbb{R}).
+\]
+Therefore
+\[
+  \overline{\mathcal{P}}
+  =
+  C([a,b],\mathbb{R}),
+\]
+which proves Weierstrass' theorem in the real case.
+
+For
+\[
+  f\in C([a,b],\mathbb{C}),
+\]
+write
+\[
+  f=u+iv,
+\]
+where
+\[
+  u,v\in C([a,b],\mathbb{R}).
+\]
+Choose real polynomials $P_n,Q_n$ such that
+\[
+  P_n\Rightarrow u,
+  \qquad
+  Q_n\Rightarrow v.
+\]
+Then
+\[
+  P_n+iQ_n
+  \Rightarrow
+  u+iv=f.
+\]
+This proves the complex-valued case.
+\qed
+
+\begin{observation}[The geometric content of Weierstrass' theorem]
+The theorem does not merely say that polynomials are flexible.  It says that
+with respect to the uniform metric,
+\[
+  \overline{\mathcal{P}}
+  =
+  C([a,b]).
+\]
+Thus an infinite-dimensional space of continuous functions has a dense subset
+generated from the single coordinate function
+\[
+  x\longmapsto x
+\]
+by finite algebraic operations.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{Algebras of Continuous Functions}
+\label{subsec:algebras-continuous-functions}
+
+The proof of Weierstrass' theorem suggests that the special form of a polynomial
+is not the essential issue.  What matters is the algebraic structure of the
+approximating family.
+
+\begin{definition}[Algebra of functions]
+\label{def:algebra-functions}
+Let $X$ be a set.  A family $\mathcal{A}$ of real-valued functions on $X$ is a
+\emph{real algebra of functions} if
+\[
+  f,g\in\mathcal{A},
+  \qquad
+  \alpha\in\mathbb{R}
+\]
+imply
+\[
+  f+g\in\mathcal{A},
+  \qquad
+  fg\in\mathcal{A},
+  \qquad
+  \alpha f\in\mathcal{A}.
+\]
+
+A \emph{complex algebra of functions} is defined analogously with
+\[
+  \alpha\in\mathbb{C}.
+\]
+\end{definition}
+
+No assumption that the constant function $1$ belongs to $\mathcal{A}$ is made
+unless explicitly stated.
+
+\begin{example}[Polynomial algebras]
+The real polynomials form a real algebra on every
+\[
+  X\subseteq\mathbb{R},
+\]
+and the complex polynomials
+\[
+  P(z)
+  =
+  c_0+c_1z+\cdots+c_nz^n
+\]
+form a complex algebra on every
+\[
+  X\subseteq\mathbb{C}.
+\]
+\end{example}
+
+\begin{example}[Exponential algebras]
+Finite linear combinations of
+\[
+  1,e^x,e^{2x},\ldots
+\]
+form an algebra on any interval of the real line.
+
+Likewise, finite linear combinations of
+\[
+  e^{inx},
+  \qquad
+  n\in\mathbb{Z},
+\]
+form a complex algebra of trigonometric polynomials.
+\end{example}
+
+Two structural properties will determine whether an algebra is dense.
+
+\begin{definition}[Separating points]
+\label{def:separates-points}
+A family $\mathcal{S}$ of functions on $X$ is said to \emph{separate the
+points of $X$} if for every pair
+\[
+  x_1,x_2\in X,
+  \qquad
+  x_1\neq x_2,
+\]
+there exists
+\[
+  f\in\mathcal{S}
+\]
+such that
+\[
+  f(x_1)\neq f(x_2).
+\]
+\end{definition}
+
+\begin{example}
+The real polynomials separate the points of every interval, since the single
+function
+\[
+  f(x)=x
+\]
+already separates them.
+\end{example}
+
+\begin{example}
+The functions
+\[
+  e^{inx},
+  \qquad
+  n\in\mathbb{Z},
+\]
+separate the points of any interval of length strictly less than $2\pi$.
+
+On an interval containing two points differing by $2\pi$, they cannot
+distinguish those two points.
+\end{example}
+
+\begin{definition}[Nonvanishing family]
+\label{def:nonvanishing-family}
+A family $\mathcal{F}$ of functions on $X$ is called \emph{nonvanishing} or
+\emph{nondegenerate on $X$} if for every $x_0\in X$ there exists
+$f\in\mathcal{F}$ such that
+\[
+  f(x_0)\neq0.
+\]
+\end{definition}
+
+For example,
+\[
+  \{1,x,x^2,\ldots\}
+\]
+is nonvanishing on $[0,1]$, whereas
+\[
+  \{x,x^2,x^3,\ldots\}
+\]
+is degenerate at $x=0$.
+
+If an algebra contains the constant function $1$, then nonvanishing is
+automatic.
+
+% ------------------------------------------------------------
+\subsection{Two-Point Interpolation in an Algebra}
+\label{subsec:two-point-interpolation-algebra}
+
+The two structural hypotheses above already allow arbitrary values to be
+prescribed at two points.
+
+\begin{lemma}[Two-point interpolation]
+\label{lem:stone-two-point-interpolation}
+Let $\mathcal{A}$ be a real or complex algebra of functions on $X$.  Suppose
+that $\mathcal{A}$ separates points and is nonvanishing on $X$.
+
+Then for any distinct points
+\[
+  x_1,x_2\in X
+\]
+and any scalars $c_1,c_2$ there exists
+\[
+  f\in\mathcal{A}
+\]
+such that
+\[
+\boxed{
+  f(x_1)=c_1,
+  \qquad
+  f(x_2)=c_2.
+}
+\]
+\end{lemma}
+
+\begin{proof}
+It is enough to construct functions taking the values
+\[
+  (1,0)
+  \qquad\text{and}\qquad
+  (0,1)
+\]
+at $(x_1,x_2)$.
+
+Since $\mathcal{A}$ separates points, choose
+\[
+  g\in\mathcal{A}
+\]
+such that
+\[
+  g(x_1)\neq g(x_2).
+\]
+
+We first construct a function
+\[
+  s\in\mathcal{A}
+\]
+such that
+\[
+  s(x_1)\neq0
+  \qquad\text{and}\qquad
+  s(x_1)\neq s(x_2).
+\]
+
+If $g(x_1)\neq0$, take $s=g$.
+
+Otherwise, by nonvanishing choose
+\[
+  h\in\mathcal{A}
+\]
+with
+\[
+  h(x_1)\neq0.
+\]
+For an appropriate nonzero scalar $\lambda$, the function
+\[
+  s:=g+\lambda h
+\]
+satisfies both
+\[
+  s(x_1)\neq0
+\]
+and
+\[
+  s(x_1)\neq s(x_2),
+\]
+since at most one value of $\lambda$ can violate the second condition.
+
+Now define
+\[
+  p(x)
+  :=
+  \frac{
+    s(x)^2-s(x_2)s(x)
+  }{
+    s(x_1)^2-s(x_2)s(x_1)
+  }.
+\]
+The denominator is
+\[
+  s(x_1)
+  \bigl(
+    s(x_1)-s(x_2)
+  \bigr)
+  \neq0.
+\]
+Since $\mathcal{A}$ is an algebra,
+\[
+  p\in\mathcal{A}.
+\]
+Moreover,
+\[
+  p(x_1)=1,
+  \qquad
+  p(x_2)=0.
+\]
+
+Interchanging $x_1$ and $x_2$ gives
+\[
+  q\in\mathcal{A}
+\]
+such that
+\[
+  q(x_1)=0,
+  \qquad
+  q(x_2)=1.
+\]
+Hence
+\[
+  f:=c_1p+c_2q
+\]
+satisfies
+\[
+  f(x_1)=c_1,
+  \qquad
+  f(x_2)=c_2.
+\]
+\end{proof}
+
+This lemma replaces the elementary fact that an affine function can interpolate
+arbitrary values at two distinct points of an interval.
+
+% ------------------------------------------------------------
+\subsection{The Stone--Weierstrass Theorem}
+\label{subsec:stone-weierstrass}
+
+We can now formulate the general approximation theorem.
+
+\begin{theorem}[Stone--Weierstrass theorem, real form]
+\label{thm:stone-weierstrass-real}
+Let $K$ be a compact metric space, and let
+\[
+  \mathcal{A}
+  \subseteq
+  C(K,\mathbb{R})
+\]
+be a real algebra of continuous functions.
+
+Assume that
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\mathcal{A}$ separates the points of $K$;
+
+  \item $\mathcal{A}$ is nonvanishing on $K$.
+\end{enumerate}
+
+Then
+\[
+\boxed{
+  \overline{\mathcal{A}}
+  =
+  C(K,\mathbb{R})
+}
+\]
+in the uniform norm.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \overline{\mathcal{A}}
+\]
+denote the closure of $\mathcal{A}$ in
+\[
+  C(K,\mathbb{R}).
+\]
+
+We shall prove that every
+\[
+  f\in C(K,\mathbb{R})
+\]
+belongs to $\overline{\mathcal{A}}$.
+
+\medskip
+\noindent
+\textbf{Step 1: algebraic operations survive closure.}
+
+If
+\[
+  u,v\in\overline{\mathcal{A}},
+  \qquad
+  \alpha\in\mathbb{R},
+\]
+then
+\[
+  u+v,
+  \qquad
+  uv,
+  \qquad
+  \alpha u
+\]
+also belong to $\overline{\mathcal{A}}$.
+
+The proof is identical to
+Lemma~\ref{lem:polynomial-approximation-algebra}.
+
+Using the polynomial approximation of $|x|$ from
+Proposition~\ref{prop:polynomial-approx-abs}, with approximating polynomials
+having zero constant term, we also obtain
+\[
+  |u|\in\overline{\mathcal{A}}.
+\]
+Consequently,
+\[
+  \max\{u,v\},
+  \qquad
+  \min\{u,v\}
+\]
+belong to $\overline{\mathcal{A}}$.
+
+By induction, for finitely many functions
+\[
+  u_1,\ldots,u_N\in\overline{\mathcal{A}},
+\]
+both
+\[
+  \max\{u_1,\ldots,u_N\}
+\]
+and
+\[
+  \min\{u_1,\ldots,u_N\}
+\]
+belong to $\overline{\mathcal{A}}$.
+
+\medskip
+\noindent
+\textbf{Step 2: approximation from below with equality at one point.}
+
+Fix
+\[
+  f\in C(K,\mathbb{R}),
+  \qquad
+  x\in K,
+  \qquad
+  \varepsilon>0.
+\]
+
+For every $y\in K$, by
+Lemma~\ref{lem:stone-two-point-interpolation} there exists
+\[
+  h_y\in\mathcal{A}
+\]
+such that
+\[
+  h_y(x)=f(x),
+  \qquad
+  h_y(y)=f(y).
+\]
+
+Since $h_y-f$ is continuous and vanishes at $y$, there exists an open
+neighborhood $U_y$ of $y$ such that
+\[
+  h_y(t)>f(t)-\varepsilon
+\]
+for every
+\[
+  t\in U_y.
+\]
+
+The sets
+\[
+  \{U_y:y\in K\}
+\]
+form an open cover of $K$.  By compactness, choose
+\[
+  y_1,\ldots,y_N
+\]
+such that
+\[
+  K
+  =
+  U_{y_1}\cup\cdots\cup U_{y_N}.
+\]
+
+Define
+\[
+  g_x
+  :=
+  \max
+  \{
+    h_{y_1},
+    \ldots,
+    h_{y_N}
+  \}.
+\]
+Then
+\[
+  g_x\in\overline{\mathcal{A}}.
+\]
+
+Since every $h_{y_j}$ satisfies
+\[
+  h_{y_j}(x)=f(x),
+\]
+we have
+\[
+  g_x(x)=f(x).
+\]
+
+Furthermore, for every $t\in K$ there is some $j$ such that
+\[
+  t\in U_{y_j},
+\]
+and therefore
+\[
+  g_x(t)
+  \ge
+  h_{y_j}(t)
+  >
+  f(t)-\varepsilon.
+\]
+Thus
+\[
+\boxed{
+  g_x(x)=f(x),
+  \qquad
+  g_x(t)>f(t)-\varepsilon
+  \quad
+  (t\in K).
+}
+\]
+
+\medskip
+\noindent
+\textbf{Step 3: convert the one-point equality into a global upper bound.}
+
+Because
+\[
+  g_x(x)=f(x)
+\]
+and both functions are continuous, there exists an open neighborhood $V_x$ of
+$x$ such that
+\[
+  g_x(t)<f(t)+\varepsilon
+\]
+for every
+\[
+  t\in V_x.
+\]
+
+The family
+\[
+  \{V_x:x\in K\}
+\]
+covers $K$.  By compactness, choose
+\[
+  x_1,\ldots,x_M
+\]
+such that
+\[
+  K
+  =
+  V_{x_1}\cup\cdots\cup V_{x_M}.
+\]
+
+Set
+\[
+  g
+  :=
+  \min
+  \{
+    g_{x_1},
+    \ldots,
+    g_{x_M}
+  \}.
+\]
+Then
+\[
+  g\in\overline{\mathcal{A}}.
+\]
+
+Every $g_{x_j}$ satisfies
+\[
+  g_{x_j}(t)>f(t)-\varepsilon
+\]
+on all of $K$, so
+\[
+  g(t)>f(t)-\varepsilon.
+\]
+
+For each $t\in K$, choose $j$ such that
+\[
+  t\in V_{x_j}.
+\]
+Then
+\[
+  g(t)
+  \le
+  g_{x_j}(t)
+  <
+  f(t)+\varepsilon.
+\]
+
+Hence
+\[
+  f(t)-\varepsilon
+  <
+  g(t)
+  <
+  f(t)+\varepsilon
+\]
+for every $t\in K$, and therefore
+\[
+  \|f-g\|_\infty<\varepsilon.
+\]
+
+Since $\varepsilon>0$ was arbitrary,
+\[
+  f\in\overline{\mathcal{A}}.
+\]
+Thus
+\[
+  \overline{\mathcal{A}}
+  =
+  C(K,\mathbb{R}).
+\]
+\end{proof}
+
+The proof has a characteristic two-stage use of compactness:
+
+\[
+\boxed{
+\begin{array}{c}
+\text{two-point interpolation}
+\\
+\Downarrow
+\\
+\text{finite maximum}
+\\
+\Downarrow
+\\
+\text{global lower estimate}
+\\[2mm]
+\text{finite minimum}
+\\
+\Downarrow
+\\
+\text{uniform two-sided estimate}.
+\end{array}
+}
+\]
+
+The max--min construction is the nonlinear mechanism that turns point
+separation into uniform approximation.
+
+% ------------------------------------------------------------
+\subsection{Consequences of Stone--Weierstrass}
+\label{subsec:stone-weierstrass-consequences}
+
+The classical Weierstrass theorem is now an immediate special case.
+
+\begin{corollary}[Weierstrass from Stone]
+\label{cor:weierstrass-from-stone}
+The real polynomials are dense in
+\[
+  C([a,b],\mathbb{R}).
+\]
+\end{corollary}
+
+\begin{proof}
+The polynomials form an algebra, contain the constant function $1$, and
+separate points because
+\[
+  x\longmapsto x
+\]
+does.  Hence Stone--Weierstrass applies.
+\end{proof}
+
+The theorem also produces many approximation systems that do not initially
+look polynomial.
+
+\begin{corollary}[Algebra generated by a monotone function]
+\label{cor:monotone-generator-dense}
+Let
+\[
+  \varphi\in C([a,b],\mathbb{R})
+\]
+be strictly monotone and nonvanishing:
+\[
+  \varphi(x)\neq0
+  \qquad
+  (x\in[a,b]).
+\]
+Let $\mathcal{A}$ be the algebra generated by $\varphi$, that is, the finite
+linear combinations of
+\[
+  \varphi,
+  \varphi^2,
+  \varphi^3,
+  \ldots.
+\]
+Then
+\[
+  \overline{\mathcal{A}}
+  =
+  C([a,b],\mathbb{R}).
+\]
+\end{corollary}
+
+\begin{proof}
+Strict monotonicity implies that $\varphi$ separates points.  Nonvanishing of
+$\varphi$ implies that the algebra is nonvanishing.  Stone--Weierstrass gives
+the result.
+\end{proof}
+
+For example, the algebra generated by
+\[
+  e^x
+\]
+is dense in
+\[
+  C([a,b],\mathbb{R})
+\]
+on every finite closed interval.
+
+\begin{observation}[Why the hypotheses are necessary]
+If an algebra fails to separate two distinct points
+\[
+  x_1\neq x_2,
+\]
+then every function in its closure satisfies
+\[
+  f(x_1)=f(x_2),
+\]
+so it cannot approximate a continuous function that takes different values at
+these points.
+
+Likewise, if every member of the algebra vanishes at some $x_0$, then every
+function in the closure also vanishes at $x_0$.  Such an algebra cannot
+approximate the constant function $1$.
+
+Thus the two hypotheses of the theorem encode exactly two elementary
+obstructions to density.
+\end{observation}
+
+% ------------------------------------------------------------
+\subsection{The Complex Stone--Weierstrass Theorem}
+\label{subsec:complex-stone-weierstrass}
+
+For complex-valued functions one additional condition is essential.
+
+\begin{definition}[Self-adjoint algebra]
+\label{def:self-adjoint-function-algebra}
+A complex algebra
+\[
+  \mathcal{A}
+  \subseteq
+  C(K,\mathbb{C})
+\]
+is called \emph{self-adjoint} if
+\[
+  f\in\mathcal{A}
+  \quad\Longrightarrow\quad
+  \overline{f}\in\mathcal{A},
+\]
+where
+\[
+  \overline{f}(x)
+  :=
+  \overline{f(x)}.
+\]
+\end{definition}
+
+Self-adjointness allows real and imaginary parts to be recovered algebraically:
+\[
+  \operatorname{Re}f
+  =
+  \frac{f+\overline f}{2},
+\]
+and
+\[
+  \operatorname{Im}f
+  =
+  \frac{f-\overline f}{2i}.
+\]
+
+\begin{lemma}[Real subalgebra of a self-adjoint algebra]
+\label{lem:real-subalgebra-self-adjoint}
+Let
+\[
+  \mathcal{A}
+  \subseteq
+  C(K,\mathbb{C})
+\]
+be self-adjoint, nonvanishing, and separating.
+
+Define
+\[
+  \mathcal{A}_{\mathbb{R}}
+  :=
+  \{
+    f\in\mathcal{A}
+    \mid
+    f(K)\subseteq\mathbb{R}
+  \}.
+\]
+Then $\mathcal{A}_{\mathbb{R}}$ is a real algebra that is nonvanishing and
+separates the points of $K$.
+\end{lemma}
+
+\begin{proof}
+Closure under real scalar multiplication, addition, and multiplication is
+immediate.
+
+Fix $x\in K$.  Since $\mathcal{A}$ is nonvanishing, choose
+\[
+  f\in\mathcal{A}
+\]
+such that
+\[
+  f(x)\neq0.
+\]
+At least one of
+\[
+  \operatorname{Re}f(x),
+  \qquad
+  \operatorname{Im}f(x)
+\]
+is nonzero.  Since self-adjointness gives
+\[
+  \operatorname{Re}f,
+  \operatorname{Im}f
+  \in
+  \mathcal{A}_{\mathbb{R}},
+\]
+the real subalgebra is nonvanishing.
+
+Now let
+\[
+  x_1\neq x_2.
+\]
+Choose $f\in\mathcal{A}$ such that
+\[
+  f(x_1)\neq f(x_2).
+\]
+Then either
+\[
+  \operatorname{Re}f(x_1)
+  \neq
+  \operatorname{Re}f(x_2)
+\]
+or
+\[
+  \operatorname{Im}f(x_1)
+  \neq
+  \operatorname{Im}f(x_2).
+\]
+Hence $\mathcal{A}_{\mathbb{R}}$ separates points.
+\end{proof}
+
+\begin{theorem}[Stone--Weierstrass theorem, complex form]
+\label{thm:stone-weierstrass-complex}
+Let $K$ be a compact metric space and let
+\[
+  \mathcal{A}
+  \subseteq
+  C(K,\mathbb{C})
+\]
+be a complex algebra.
+
+Assume that $\mathcal{A}$
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item separates the points of $K$;
+
+  \item is nonvanishing on $K$;
+
+  \item is self-adjoint.
+\end{enumerate}
+
+Then
+\[
+\boxed{
+  \overline{\mathcal{A}}
+  =
+  C(K,\mathbb{C}).
+}
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:real-subalgebra-self-adjoint}, the real-valued subalgebra
+\[
+  \mathcal{A}_{\mathbb{R}}
+\]
+is nonvanishing and separates points.
+
+The real Stone--Weierstrass theorem therefore gives
+\[
+  \overline{\mathcal{A}_{\mathbb{R}}}
+  =
+  C(K,\mathbb{R}).
+\]
+
+Let
+\[
+  f\in C(K,\mathbb{C})
+\]
+and write
+\[
+  f=u+iv,
+\]
+where
+\[
+  u,v\in C(K,\mathbb{R}).
+\]
+
+For every $\varepsilon>0$, choose
+\[
+  p,q\in\mathcal{A}_{\mathbb{R}}
+\]
+such that
+\[
+  \|u-p\|_\infty<\frac{\varepsilon}{2},
+  \qquad
+  \|v-q\|_\infty<\frac{\varepsilon}{2}.
+\]
+Since $\mathcal{A}$ is a complex algebra,
+\[
+  p+iq\in\mathcal{A}.
+\]
+Moreover,
+\[
+\begin{aligned}
+  \|f-(p+iq)\|_\infty
+  &=
+  \|(u-p)+i(v-q)\|_\infty
+  \\
+  &\le
+  \|u-p\|_\infty
+  +
+  \|v-q\|_\infty
+  \\
+  &<
+  \varepsilon.
+\end{aligned}
+\]
+Hence $\mathcal{A}$ is dense in $C(K,\mathbb{C})$.
+\end{proof}
+
+The self-adjointness condition cannot in general be omitted.  Complex
+polynomial-type algebras provide important counterexamples, as the final
+problem below illustrates.
+
+% ------------------------------------------------------------
+\subsection{Compactness and Density: Two Complementary Principles}
+\label{subsec:compactness-density-summary}
+
+The main results of this section answer two different questions about
+infinite-dimensional spaces of functions.
+
+The Arzelà--Ascoli theorem says:
+
+\[
+\boxed{
+\begin{array}{c}
+\text{uniform control of values}
+\\
++
+\\
+\text{uniform control of oscillation}
+\end{array}
+\quad
+\Longrightarrow
+\quad
+\text{compactness of sequences}.
+}
+\]
+
+The Stone--Weierstrass theorem says:
+
+\[
+\boxed{
+\begin{array}{c}
+\text{algebraic closure}
+\\
++
+\\
+\text{point separation}
+\\
++
+\\
+\text{nonvanishing}
+\end{array}
+\quad
+\Longrightarrow
+\quad
+\text{uniform density}.
+}
+\]
+
+In the complex case one adds
+\[
+  \text{self-adjointness}.
+\]
+
+Thus the uniform metric
+\[
+  \|f-g\|_\infty
+\]
+supports two fundamental kinds of structure:
+
+\[
+  \text{compactness}
+  \qquad\text{and}\qquad
+  \text{approximation}.
+\]
+
+The first extracts convergent subsequences from controlled families; the
+second replaces arbitrary continuous functions by simpler ones.
+
+% ------------------------------------------------------------
+\subsection{Selected Problems}
+\label{subsec:compact-dense-selected-problems}
+
+\begin{problem}[Moments determine a continuous function]
+\label{prob:moments-continuous-function}
+Let
+\[
+  f\in C([a,b],\mathbb{C})
+\]
+and suppose
+\[
+  \int_a^b f(x)x^n\,dx=0
+\]
+for every
+\[
+  n=0,1,2,\ldots.
+\]
+Prove that
+\[
+  f\equiv0
+  \qquad
+  \text{on }[a,b].
+\]
+\end{problem}
+
+\begin{solution}
+By linearity,
+\[
+  \int_a^b f(x)P(x)\,dx=0
+\]
+for every complex polynomial $P$.
+
+By the Weierstrass approximation theorem there exists a sequence of
+polynomials $\{P_k\}$ such that
+\[
+  P_k\Rightarrow\overline f
+  \qquad
+  \text{on }[a,b].
+\]
+Therefore
+\[
+  \int_a^b f(x)P_k(x)\,dx=0
+\]
+for every $k$.
+
+Uniform convergence gives
+\[
+\begin{aligned}
+  \left|
+    \int_a^b
+    f(x)
+    \bigl(
+      \overline{f(x)}-P_k(x)
+    \bigr)
+    \,dx
+  \right|
+  &\le
+  \int_a^b
+  |f(x)|
+  \,
+  |\overline{f(x)}-P_k(x)|
+  \,dx
+  \\
+  &\le
+  (b-a)
+  \|f\|_\infty
+  \|\overline f-P_k\|_\infty
+  \\
+  &\longrightarrow0.
+\end{aligned}
+\]
+Hence
+\[
+\begin{aligned}
+  \int_a^b|f(x)|^2\,dx
+  &=
+  \lim_{k\to\infty}
+  \int_a^b f(x)P_k(x)\,dx
+  \\
+  &=0.
+\end{aligned}
+\]
+
+Since $|f|^2$ is continuous and nonnegative, its integral can vanish only if
+\[
+  |f(x)|^2=0
+\]
+for every $x\in[a,b]$.  Therefore
+\[
+  f\equiv0.
+\]
+\end{solution}
+
+\begin{problem}[Why self-adjointness matters]
+\label{prob:self-adjointness-stone-circle}
+Let
+\[
+  \mathbb{T}
+  :=
+  \{
+    z\in\mathbb{C}
+    \mid
+    |z|=1
+  \}
+\]
+be the unit circle, and let $\mathcal{A}$ be the complex algebra generated by
+the coordinate function
+\[
+  z:\mathbb{T}\to\mathbb{C},
+  \qquad
+  z\longmapsto z.
+\]
+Thus the members of $\mathcal{A}$ are the restrictions to $\mathbb{T}$ of
+polynomials
+\[
+  P(z)=a_0+a_1z+\cdots+a_Nz^N.
+\]
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Show that $\mathcal{A}$ is nonvanishing and separates the points of
+  $\mathbb{T}$.
+
+  \item Show that $\mathcal{A}$ is not self-adjoint.
+
+  \item Prove that
+  \[
+    \overline z
+  \]
+  cannot be uniformly approximated on $\mathbb{T}$ by elements of
+  $\mathcal{A}$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+The constant function $1$ belongs to $\mathcal{A}$, so $\mathcal{A}$ is
+nonvanishing.
+
+The coordinate function $z$ itself is injective on $\mathbb{T}$ and hence
+separates points.
+
+On $\mathbb{T}$,
+\[
+  \overline z
+  =
+  z^{-1}.
+\]
+This function is not a polynomial in nonnegative powers of $z$, so the algebra
+is not closed under complex conjugation.
+
+To prove that $\overline z$ is not even in the uniform closure of
+$\mathcal{A}$, parametrize the circle by
+\[
+  z=e^{i\theta},
+  \qquad
+  0\le\theta\le2\pi.
+\]
+
+If
+\[
+  P(z)
+  =
+  \sum_{k=0}^{N}a_kz^k,
+\]
+then
+\[
+\begin{aligned}
+  \int_0^{2\pi}
+  P(e^{i\theta})e^{i\theta}\,d\theta
+  &=
+  \sum_{k=0}^{N}
+  a_k
+  \int_0^{2\pi}
+  e^{i(k+1)\theta}\,d\theta
+  \\
+  &=0.
+\end{aligned}
+\]
+
+Suppose there existed polynomials $P_n$ such that
+\[
+  P_n(z)\Rightarrow\overline z
+  \qquad
+  \text{on }\mathbb{T}.
+\]
+Uniform convergence allows passage under the integral sign, giving
+\[
+\begin{aligned}
+  0
+  &=
+  \lim_{n\to\infty}
+  \int_0^{2\pi}
+  P_n(e^{i\theta})e^{i\theta}
+  \,d\theta
+  \\
+  &=
+  \int_0^{2\pi}
+  e^{-i\theta}e^{i\theta}
+  \,d\theta
+  \\
+  &=
+  2\pi,
+\end{aligned}
+\]
+a contradiction.
+
+Therefore
+\[
+  \overline z
+  \notin
+  \overline{\mathcal{A}}.
+\]
+
+Thus point separation and nonvanishing alone are insufficient for a complex
+algebra; the self-adjointness hypothesis in the complex
+Stone--Weierstrass theorem is genuinely necessary.
+\end{solution}
+
+% ------------------------------------------------------------
+\subsection*{Section Summary}
+
+Uniform convergence becomes especially powerful when continuous functions are
+themselves regarded as elements of a metric space.
+
+For compact $K$ and complete $Y$,
+\[
+  C(K,Y)
+\]
+is complete under
+\[
+  d_\infty(f,g)
+  =
+  \max_{x\in K}d_Y(f(x),g(x)).
+\]
+
+The Arzelà--Ascoli theorem characterizes precompact families by
+\[
+  \text{equicontinuity}
+  +
+  \text{total boundedness of the values}.
+\]
+
+For numerical functions on compact sets this is usually recognized as
+\[
+  \text{equicontinuity}
+  +
+  \text{uniform boundedness}.
+\]
+
+On the approximation side, the Weierstrass theorem asserts
+\[
+  \overline{\mathcal{P}}
+  =
+  C([a,b]),
+\]
+while the Stone--Weierstrass theorem replaces the special family of polynomials
+by any sufficiently rich algebra:
+\[
+  \boxed{
+  \text{separation of points}
+  +
+  \text{nonvanishing}
+  \Longrightarrow
+  \text{density}
+  }
+\]
+for real-valued functions, with self-adjointness added in the complex case.
+
+These results transform uniform convergence from a condition on individual
+sequences into a structural theory of function spaces.

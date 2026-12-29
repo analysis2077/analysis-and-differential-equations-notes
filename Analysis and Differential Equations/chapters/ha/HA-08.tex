@@ -1,0 +1,4551 @@
+\HAChapter{08}{Littlewood--Paley Theory and Multipliers}{\HABookSource{157--194}}
+\label{ch:littlewood-paley}
+
+\HABriefing{
+  focus={Dyadic square functions and the multiplier tests of Hörmander and Marcinkiewicz.},
+  advice={Start with $p=2$. Which frequency pieces are orthogonal?},
+  duty={Check the square function identity for two disjoint frequency bands.}
+}{
+  objective={Estimate Fourier multipliers one band at a time, then combine the estimates in $L^p$.},
+  prerequisites={Plancherel's identity, dyadic intervals and vector-valued inequalities.},
+  route={\HARoute
+    {Project onto $2^j\le|\xi|<2^{j+1}$ using $S_j$.}
+    {Compare sharp and smooth cutoffs.}
+    {Test smoothness on annuli or variation on dyadic intervals.}},
+  output={\textbf{Theorem~\ref{th:c8-sharp}.} For $1<p<\infty$ and $f\in L^p(\mathbb R)$,
+    $\big\|(\sum_j|S_j f|^2)^{1/2}\big\|_p\asymp_p\|f\|_p$.}
+}
+
+\clearpage
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\LPlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\LPR}{\mathbb R}
+\newcommand{\LPS}{\mathcal S}
+\newcommand{\LPind}{\mathbf 1}
+\newcommand{\LPvar}{\operatorname{Var}}
+\newcommand{\LPsupp}{\operatorname{supp}}
+\newcommand{\LPsph}{\mathbb S}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 157
+\section{Some vector-valued inequalities}\label{sec:vector-valued-inequalities}
+
+Suppose a frequency decomposition of $f$ has given us pieces $f_j$.
+We want to act on each piece separately and measure all the errors
+together. If we take a square sum \emph{before} integrating in $x$,
+can we still use a scalar estimate for the operator on each piece?
+
+Fix $1<r<\infty$. For the moment take just $N$ functions on $\LPR^n$
+and write
+\[
+ |F(x)|_r=\Big(\sum_{j=1}^N|f_j(x)|^r\Big)^{1/r},
+ \qquad
+ \|F\|_{L^p(\ell^r)}=\big\|\,|F|_r\,\big\|_p,\qquad F=(f_j)_{j=1}^N.
+\]
+Only when $p=r$ does the $p$th power of the last expression reduce
+immediately to $\sum_j\|f_j\|_p^p$. All estimates below are independent
+of $N$. Applying them to larger and larger finite sets and using
+monotone convergence gives the estimates for countable sequences.
+At the weak endpoint the sets $\{|F|_r>\lambda\}$ increase in the
+same way. For finite $p,r$, truncating the input sequence also gives
+convergence in the mixed norm.
+
+\HAIdea{Count active components before integrating}
+Let $E_1,\ldots,E_N$ be pairwise disjoint sets of measure one, and
+consider the inputs $F=(\LPind_{E_j})_j$ and
+$G=(\LPind_{E_1},\ldots,\LPind_{E_1})$. Their component norms all
+equal one. But $|F(x)|_r$ is one on the union and zero elsewhere,
+whereas $|G(x)|_r=N^{1/r}\LPind_{E_1}(x)$. Thus
+\[
+ \|F\|_{L^p(\ell^r)}=N^{1/p},\qquad
+ \|G\|_{L^p(\ell^r)}=N^{1/r}.
+\]
+Moving pieces until they overlap can increase or decrease the norm,
+depending on which exponent is larger. This issue is already present
+for translations, even though each translation is a scalar isometry.
+
+For $p=4,r=2$ a useful way to read this example is to expand
+the fourth power first. If $f_j=\LPind_{E_j}$, with arbitrary
+overlaps and finite volumes, then
+\[
+ \begin{aligned}
+ \|F\|_{L^4(\ell^2)}^4
+   &=\int\left(\sum_j\LPind_{E_j}\right)^2\,dx\\
+   &=\sum_j |E_j|+2\sum_{i<j}|E_i\cap E_j|.
+ \end{aligned}
+\]
+For four unit intervals the first term is four. Moving all the
+intervals onto one another adds twice the number of pairs, namely
+twelve. Thus the norm itself increases from $\sqrt2$ to $2$.
+
+\input{figures/learn08-overlap}
+
+The same computation with $N$ components gives a way to test a
+claim of uniformity. If different translations carry $N$ disjoint
+intervals onto one fixed interval, the ratio is
+$N^{1/2}/N^{1/4}=N^{1/4}$. Translating all components together
+would preserve every intersection.
+
+\begin{theorem}[A single convolution on every component]\label{th:c8-single}
+Let $T$ be bounded on $L^2(\LPR^n)$ with convolution kernel $K$
+satisfying \eqref{eq:c5-hormander}. Put $\mathcal TF=(Tf_j)_j$.
+For $1<r<\infty$,
+\begin{align*}
+ \|\mathcal TF\|_{L^p(\ell^r)}&\le C_{p,r}\|F\|_{L^p(\ell^r)}
+                         &&(1<p<\infty),\\
+ |\{x:|\mathcal TF(x)|_r>\lambda\}|&\le
+ C_r\lambda^{-1}\|F\|_{L^1(\ell^r)}&&(\lambda>0).
+\end{align*}
+The constants also depend on dimension and the scalar operator and
+kernel bounds.
+\end{theorem}
+
+\begin{proof}
+Start at $p=r$, where Tonelli and Theorem~\ref{th:c5-cz} give
+\[
+ \begin{aligned}
+ \int |\mathcal T F(x)|_r^r\,dx
+ &=\sum_{j=1}^N\|Tf_j\|_r^r\\
+ &\le C_r^r\sum_{j=1}^N\|f_j\|_r^r
+ =C_r^r\int|F(x)|_r^r\,dx.
+ \end{aligned}
+\]
+To change $p$, keep the sequence exponent fixed. The kernel acting
+on vectors is $K(x-y)I_{\ell^r}$. For $u=x-y$ and a displacement
+$h$ of $y$, its difference applied to any vector $z$ has length
+\[
+ \left(\sum_j|(K(u-h)-K(u))z_j|^r\right)^{1/r}
+  =|K(u-h)-K(u)|\,|z|_r .
+\]
+Taking the supremum over $|z|_r=1$ gives the scalar integrand in
+\eqref{eq:c5-hormander}. A displacement of $x$ replaces $h$ by
+$-h$. These are the two kernel conditions in
+Theorem~\ref{th:c5-vector}. Apply it with starting exponent $r$.
+Every constant used so far is independent of $N$.
+\end{proof}
+
+\HARemark{When the index enters the kernel}
+For different operators we seek
+\begin{equation}\label{eq:c8-diagonal}
+ \|(T_j f_j)_j\|_{L^p(\ell^r)}
+        \le C_{p,r}\|(f_j)_j\|_{L^p(\ell^r)}.
+\end{equation}
+For a diagonal matrix the norm is the largest absolute diagonal entry.
+Thus the kernel argument, given uniform scalar $L^2$ bounds, works if
+\[
+ \sup_{h\ne0}\int_{|x|>2|h|}\sup_j
+       |K_j(x-h)-K_j(x)|\,dx<\infty .
+\]
+Moving the supremum over $j$ outside the integral changes the problem.
+Take nonzero nonnegative smooth $f,\phi$ supported in $[0,1]$ and
+$K_j(x)=\phi(x-4j)$. The common $L^1$ norm controls both scalar
+hypotheses. If $f_j=f$, the outputs are disjoint translates of
+$\phi*f$. Inequality~\eqref{eq:c8-diagonal} would give
+$N^{1/p}\|\phi*f\|_p\le C N^{1/r}\|f\|_p$, impossible for $p<r$.
+Taking $f_j(x)=f(x+4j)$ instead makes all the outputs coincide and
+rules out $p>r$.
+
+One can see the failure in the integral test itself. Take $j\ge1$
+and $h=1$. The two translates contributing to
+$K_j(x-1)-K_j(x)$ are supported in $[4j+1,4j+2]$ and $[4j,4j+1]$,
+respectively. These pairs are disjoint for different $j$. Thus
+\[
+ \int_{|x|>2}\max_{1\le j\le N}|K_j(x-1)-K_j(x)|\,dx
+ =2N\|\phi\|_1,
+\]
+even though the maximum of the individual integrals is $2\|\phi\|_1$.
+
+There are families for which a change of variables or of phase removes
+the dependence on $j$. We use $T_m$ for the Fourier multiplier
+$\widehat{T_m f}=m\widehat f$, first on $L^2$ when $m$ is bounded.
+Write $P_I=T_{\LPind_I}$ on the line.
+
+\begin{corollary}[Intervals chosen independently]\label{cor:c8-intervals}
+For any intervals $I_j\subset\LPR$, bounded or unbounded,
+\eqref{eq:c8-diagonal} holds for $T_j=P_{I_j}$ and $1<p,r<\infty$.
+\end{corollary}
+
+\begin{proof}
+Let $M_a f(x)=e^{2\pi iax}f(x)$. The symbol $-i\operatorname{sgn}\xi$
+of the Hilbert transform gives
+\[
+ P_{(a,\infty)}=\tfrac12(I+iM_aHM_{-a}),\qquad
+ P_{(a,b)}=P_{(a,\infty)}-P_{(b,\infty)}.
+\]
+Indeed $\widehat{M_a h}(\xi)=\widehat h(\xi-a)$, so
+\[
+ \widehat{M_aHM_{-a}h}(\xi)
+ =-i\operatorname{sgn}(\xi-a)\widehat{M_{-a}h}(\xi-a)
+ =-i\operatorname{sgn}(\xi-a)\widehat h(\xi).
+\]
+Adding one to the sign and dividing by two gives the indicator of
+the right half-line almost everywhere. Endpoint values are immaterial
+here. Componentwise modulations preserve
+the pointwise sequence norm. Apply Theorem~\ref{th:c8-single} to $H$
+between the two modulations. The whole line and the empty set give the
+identity and zero, so the same subtraction covers infinite endpoints.
+\end{proof}
+
+\HARemark{What makes modulation different from translation?}
+Suppose $I_1=(2,5)$ and $I_2=(-4,-1)$. The two left endpoints
+give the map
+\[
+ A(f_1,f_2)=(e^{4\pi ix}f_1,e^{-8\pi ix}f_2).
+\]
+For each fixed $x$, $|AF(x)|_r^r=|f_1(x)|^r+|f_2(x)|^r$.
+If $\mathcal H$ denotes $H$ acting in both components, the pair
+of projections onto the two rightward half-lines is
+$\tfrac12(I+i A\mathcal H A^{-1})$. Use the analogous map $B$
+with frequencies $5,-1$ for the right endpoints. Subtraction cancels
+the identity term, so
+\[
+ \begin{aligned}
+ \|(P_{I_j}f_j)_{j=1}^2\|_{L^p(\ell^r)}
+ &\le\tfrac12\big(\|\mathcal H A^{-1}F\|_{L^p(\ell^r)}
+       +\|\mathcal H B^{-1}F\|_{L^p(\ell^r)}\big)\\
+ &\le C_{p,r}\|F\|_{L^p(\ell^r)} .
+ \end{aligned}
+\]
+Neither endpoint enters the estimate. A translation of one component
+would evaluate the two entries at different points and lose the
+first pointwise identity.
+
+Chapter~\ref{ch:singular-integrals-ii} used regularity of one
+operator-valued kernel. The next method asks for scalar estimates in a
+range of measures. Its advantage is that addition of squares costs
+nothing in \emph{any} fixed measure.
+
+\begin{theorem}[From weights to squares]\label{th:c8-weights}
+Suppose the linear operators $T_j$ satisfy
+\[
+ \|T_j f\|_{L^2(w)}\le B([w]_{A_2})\|f\|_{L^2(w)}
+ \qquad (w\in A_2)
+\]
+on $C_c^\infty(\LPR^n)$, with $B$ nondecreasing and independent
+of $j$. Then \eqref{eq:c8-diagonal} holds with $r=2$ for all
+$1<p<\infty$.
+\end{theorem}
+
+\begin{proof}
+The weighted extensions agree on intersections. Indeed
+$L^2(w_1)\cap L^2(w_2)=L^2(w_1+w_2)$ with the sum of the two
+squared norms. Approximate there by smooth compactly supported
+functions, which are dense by local finiteness and regularity of
+the measure. Convergence of the images in both norms gives the
+same almost everywhere limit along a common subsequence since the
+weights are positive almost everywhere. We can therefore start
+with bounded compactly supported inputs. For $p=2$ use $w=1$ and sum.
+
+\LPlead{For $p>2$ test the square.}
+Let $q=(p/2)'$ and take any nonnegative $u$ of unit $L^q$ norm.
+We cannot apply the hypothesis directly with $u$ as the weight.
+Choose $1/q<\delta<1$ and put
+\[
+  v=u^{1/\delta},\qquad w=(Mv)^\delta .
+\]
+The first constraint on $\delta$ gives $\delta q>1$, and
+$\int v^{\delta q}=\int u^q=1$. Thus the maximal theorem gives
+\[
+ \begin{aligned}
+ \|w\|_q&=\left(\int (Mv)^{\delta q}\right)^{1/q}
+       =\|Mv\|_{\delta q}^{\delta}\\
+ &\le C_{n,\delta,q}\|v\|_{\delta q}^\delta
+   =C_{n,\delta,q}\|u\|_q .
+ \end{aligned}
+\]
+In particular $Mv$ is finite almost everywhere and positive since
+$v$ is nonzero. Differentiation gives $u=v^\delta\le w$.
+The second constraint $\delta<1$ permits
+Theorem~\ref{th:c7-powers}. By Proposition~\ref{prop:c7-ap},
+$[w]_{A_2}\le[w]_{A_1}\le C_{n,\delta}$.
+Consequently
+\[
+ \int\sum_j|T_j f_j|^2u
+ \le C\int\sum_j|f_j|^2w
+ \le C_p\Big\|\sum_j|f_j|^2\Big\|_{p/2}.
+\]
+For the last inequality the exponents are $p/2$ and $q$, since
+the sum is already a square. To recover a norm without assuming
+finiteness, let $A=\sum_j|T_j f_j|^2$ and test with
+\[
+ u=\frac{A_L^{p/2-1}}{\|A_L\|_{p/2}^{p/2-1}},\qquad
+ A_L=\min(A,L)\LPind_{B(0,L)} .
+\]
+If $A_L$ is nonzero then $\|u\|_q=1$ and
+$\|A_L\|_{p/2}=\int A_Lu\le\int Au$. We obtain a bound independent
+of $L$. Monotone convergence followed by a square root proves the
+assertion.
+
+For $p<2$ use the ordinary Lebesgue adjoints. Under the unweighted
+pairing $L^2(w)$ has dual $L^2(w^{-1})$, and the two weights have
+the same $A_2$ characteristic. Thus the assumed bound for $T_j$ with
+$w^{-1}$ gives that for $T_j^*$ with $w$. In detail, for $g,h$
+smooth with compact support,
+\[
+ |\langle T_j^*g,h\rangle|
+ =|\langle g,T_jh\rangle|
+ \le \|g\|_{L^2(w)}\|T_jh\|_{L^2(w^{-1})}
+ \le B([w]_{A_2})\|g\|_{L^2(w)}\|h\|_{L^2(w^{-1})}.
+\]
+By density this functional is represented in the unweighted pairing
+by an $L^2(w)$ function. Testing against smooth $h$ identifies this
+function with the original $L^2$ adjoint applied to $g$.
+Applying the case $p'>2$ to $(T_j^*)_j$ now gives
+\[
+ \begin{aligned}
+ \left|\sum_j\langle T_j f_j,g_j\rangle\right|
+ &\le\int |F(x)|_2\, |(T_j^*g_j(x))_j|_2\,dx\\
+ &\le C\|F\|_{L^p(\ell^2)}\|G\|_{L^{p'}(\ell^2)} .
+ \end{aligned}
+\]
+For a vector $Y\ne0$, the unit vector realizing the pointwise
+Euclidean dual norm is $Y/|Y|_2$. Multiply this direction by a
+nonnegative scalar test and set it to zero wherever $Y=0$. This
+reduces the mixed-norm duality step to ordinary scalar $L^p$ duality.
+Equivalently apply that argument first to a bounded truncation of
+$Y=(T_jf_j)_j$ on a ball and let the bounds increase. Approximating
+the resulting bounded vector tests in both $L^2$ and $L^{p'}$
+justifies the pairing. Density in the input finishes the proof.
+\end{proof}
+
+Equivalently, sum the hypotheses first and apply
+Theorem~\ref{th:c7-extra} to the pairs of square functions. The direct
+argument identifies the precise majorant needed in the upper range.
+We shall use a variant where a single application of $M$ suffices.
+
+
+% Textbook, p. 159
+\section{Littlewood--Paley theory}\label{sec:littlewood-paley-theory}
+
+On the line put
+\[
+ I_j^+=[2^j,2^{j+1}),\qquad I_j^-=-I_j^+,\qquad
+ \Delta_j=I_j^-\cup I_j^+,\qquad S_j=P_{I_j^-}+P_{I_j^+}
+ \quad(j\in\mathbb Z).
+\]
+In this chapter $S_j$ selects \emph{one band}. A symmetric partial
+sum as in Chapter~1 collects all the frequencies up to a given radius.
+The distinction is crucial when squaring. For $f\in L^2$, Tonelli and
+Plancherel give
+\begin{equation}\label{eq:c8-orthogonal}
+ \left\|\Big(\sum_j |S_j f|^2\Big)^{1/2}\right\|_2^2
+ =\int\sum_j\LPind_{\Delta_j}(\xi)|\widehat f(\xi)|^2\,d\xi
+ =\|f\|_2^2 .
+\end{equation}
+The omission of $\xi=0$ costs nothing in Lebesgue measure.
+For two disjoint bands the last norm is that of the sum of the two
+projections. The cross term integrates to zero, even though pointwise
+it can be as large as the sum of squares.
+
+\HAIdea{Keep the size of each band and discard its phase}
+Take a Schwartz function $u$ with $\widehat u$ supported in
+$(-1/8,1/8)$ and $u(0)\ne0$. Set
+\[
+ f(x)=u(x)\big(e^{2\pi i(3/2)x}+e^{2\pi i3x}\big).
+\]
+The two terms are exactly $S_0 f$ and $S_1 f$. Thus
+\[
+ |S_0 f|^2+|S_1 f|^2=2|u|^2,\qquad
+ |f(x)|^2=2|u(x)|^2\big(1+\cos(3\pi x)\big).
+\]
+At $x=0$ the second expression is twice the first. Their integrals
+agree because $\widehat{|u|^2}$ is supported in $[-1/4,1/4]$ and
+the oscillating term takes its real part at frequency $3/2$.
+Changing one sign reverses the cosine without changing the square
+function.
+
+\input{figures/learn08-beats}
+
+\HARemark{At exponent four the two norms already differ}
+The example also allows an exact computation away from $p=2$.
+The Fourier transform of $|u|^4$ is supported in $[-1/2,1/2]$,
+since it is the convolution of two copies of $\widehat{|u|^2}$.
+Consequently, integrating $|u|^4$ against either $\cos(3\pi x)$
+or $\cos(6\pi x)$ gives zero. Put $c=\cos(3\pi x)$ and use
+$c^2=(1+\cos(6\pi x))/2$. Then
+\[
+ \begin{aligned}
+  \int |f|^4
+   &=4\int |u|^4(1+2c+c^2)
+     =6\int |u|^4,\\
+  \int (|S_0f|^2+|S_1f|^2)^2
+   &=4\int |u|^4 .
+ \end{aligned}
+\]
+The ratio of the two norms is $(3/2)^{1/4}$. Orthogonality gives
+an identity at $p=2$. For other exponents the problem is to bound
+ratios like this one uniformly as more bands are added.
+
+\begin{theorem}[Littlewood--Paley on the line]\label{th:c8-sharp}
+For $1<p<\infty$ there are constants $0<c_p\le C_p<\infty$
+such that for all $f\in L^p(\LPR)$,
+\[
+ c_p\|f\|_p\le
+ \left\|\Big(\sum_{j\in\mathbb Z}|S_j f|^2\Big)^{1/2}\right\|_p
+ \le C_p\|f\|_p .
+\]
+\end{theorem}
+
+A sharp edge in frequency produces a long oscillatory tail in space.
+To keep the estimates on the kernels summable, first extend each
+band a little in both directions and smooth only the extension.
+
+\begin{theorem}[Smooth windows on the line]\label{th:c8-smooth}
+Take $0\le\psi\le1$ in $C_c^\infty(\{1/2<|\xi|<4\})$, equal to $1$
+on $1\le|\xi|\le2$. Put
+$\psi_j(\xi)=\psi(2^{-j}\xi)$ and $D_j=T_{\psi_j}$.
+For $1<p<\infty$,
+\[
+ \left\|\Big(\sum_j |D_jf|^2\Big)^{1/2}\right\|_p
+ \le C_{p,\psi}\|f\|_p \qquad(f\in L^p(\LPR)).
+\]
+\end{theorem}
+
+\begin{proof}
+At most three windows meet a nonzero frequency. Thus the square of the
+$L^2$ norm is at most $3\|f\|_2^2$. For a finite set of indices the map
+$f\mapsto(D_j f)_j$ has convolution kernel with entries
+$\Psi_j(x)=2^j\Psi(2^j x)$, where $\Psi=\check\psi$.
+
+We record the kernel calculation in dimension $n$ for later use.
+For any Schwartz function $\Psi$ take
+$\Psi_j(x)=2^{jn}\Psi(2^j x)$. For $d=0,1$, $x\ne0$, choose $i$
+so that $2^i|x|\le1<2^{i+1}|x|$. Using decay of order $n+d+1$ above
+that scale gives
+\begin{align}
+ \sum_j|\nabla^d\Psi_j(x)|
+ &\le C\sum_{j\le i}2^{j(n+d)}
+   +C|x|^{-n-d-1}\sum_{j>i}2^{-j} \notag\\
+ &\le C'|x|^{-n-d}.\label{eq:c8-kernel}
+\end{align}
+Here differentiating the dilation costs an extra $2^j$ at each
+derivative. For $j>i$ the decay contributes
+$(2^j|x|)^{-n-d-1}$, leaving $2^{-j}|x|^{-n-d-1}$. For the two
+sums use
+\[
+ \sum_{j\le i}2^{j(n+d)}
+  =\frac{2^{i(n+d)}}{1-2^{-n-d}},\qquad
+ \sum_{j>i}2^{-j}=2^{-i}\le2|x| .
+\]
+The $\ell^2$ norm is no larger than the sum of the absolute values.
+If $|x|>2|h|$, then $|x-th|\ge|x|/2$ for $0\le t\le1$, and hence
+\[
+ \sum_j|\Psi_j(x-h)-\Psi_j(x)|
+ \le |h|\int_0^1\sum_j|\nabla\Psi_j(x-th)|\,dt
+ \le C' |h||x|^{-n-1}.
+\]
+For $h\ne0$ the resulting radial integral is a dimensional constant
+times $|h|\int_{2|h|}^\infty r^{-2}\,dr=1/2$. For $h=0$ the
+difference is zero. Replacing $h$ by $-h$ gives the other kernel
+condition. Now use Theorem~\ref{th:c5-vector} with scalar domain and
+$\ell^2$ range in dimension one, and increase the finite sets to
+$\mathbb Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c8-sharp}]
+On $L^2$, $S_jD_j=S_j$ since $\psi_j=1$ on $\Delta_j$.
+Take a finite set $E$ and put $h_j=D_jf$. The two halves of
+each band are intervals. For $f\in L^p\cap L^2$, the triangle
+inequality and two applications of Corollary~\ref{cor:c8-intervals} give
+\[
+ \begin{aligned}
+ \|(S_j f)_{j\in E}\|_{L^p(\ell^2)}
+ &\le\|(P_{I_j^+}h_j)_{j\in E}\|_{L^p(\ell^2)}
+      +\|(P_{I_j^-}h_j)_{j\in E}\|_{L^p(\ell^2)}\\
+ &\le 2C_p\|(D_j f)_{j\in E}\|_{L^p(\ell^2)}
+ \le C_{p,\psi}\|f\|_p.
+ \end{aligned}
+\]
+The final inequality is Theorem~\ref{th:c8-smooth}. With $E$
+fixed, density extends the estimate to $L^p$. Each component
+converges by its scalar interval bound. Then let $E$ increase to
+$\mathbb Z$ and use monotone convergence.
+
+For $f,g\in L^2$ polarization of \eqref{eq:c8-orthogonal} gives
+\[
+ \langle f,g\rangle
+   =\sum_j\int S_j f\,\overline{S_j g}.
+\]
+Cauchy--Schwarz on the product of counting and Lebesgue measure
+justifies the sum. Now apply Cauchy--Schwarz in $j$ alone, followed
+by Hölder in $x$ and the upper estimate at exponent $p'$ to obtain
+\begin{equation}\label{eq:c8-pair}
+ |\langle f,g\rangle|
+ \le \|(S_j f)_j\|_{L^p(\ell^2)}
+      \|(S_j g)_j\|_{L^{p'}(\ell^2)}
+ \le C_{p'}\|(S_j f)_j\|_{L^p(\ell^2)}\|g\|_{p'} .
+\end{equation}
+For clarity, when $f\in L^2\cap L^p$ and $g\in\LPS$, the pointwise
+product on the right of Cauchy--Schwarz is
+\[
+ \sum_j |S_j f(x)||S_j g(x)|
+ \le \Big(\sum_j|S_j f(x)|^2\Big)^{1/2}
+     \Big(\sum_j|S_j g(x)|^2\Big)^{1/2}.
+\]
+This product belongs to $L^1$ by the upper estimates at $p$ and
+$p'$. The supremum of $|\langle f,g\rangle|$ over such $g$ of
+$L^{p'}$ norm at most one equals $\|f\|_p$ by density. To pass to all
+$f\in L^p$, take $f_m\to f$ in $L^p$ with $f_m\in L^2\cap L^p$.
+The reverse triangle inequality for sequences gives
+\[
+ \left\|\,|(S_j f_m)_j|_2-|(S_j f)_j|_2\,\right\|_p
+ \le \|(S_j(f_m-f))_j\|_{L^p(\ell^2)}
+ \le C_p\|f_m-f\|_p .
+\]
+Thus the lower bound also passes to the limit.
+\end{proof}
+
+\HARemark{Unconditional convergence from a tail estimate}
+For a finite set $E$ and $|a_j|\le1$, pair
+$\sum_{j\in E}a_jS_j f$ with $g$. Since $S_j$ is a self-adjoint
+projection on $L^2$, we can insert $S_j$ on $g$. The argument in
+\eqref{eq:c8-pair} bounds the norm by
+$C_{p'}\|(S_j f)_{j\in E}\|_{L^p(\ell^2)}$. In particular, for
+$E\cap[-N,N]=\varnothing$,
+\[
+ \left\|\sum_{j\in E}a_j S_j f\right\|_p^p
+ \le C_{p'}^p\int
+ \left(\sum_{|j|>N}|S_j f(x)|^2\right)^{p/2}\,dx .
+\]
+For almost every $x$ the full sum of squares is finite, so its
+tails tend to zero. The integrable majorant is the full square
+function raised to $p$. Dominated convergence now bounds \emph{all}
+finite tails at once, including differences of two partial sums
+that both contain $[-N,N]$. This is the unconditional Cauchy
+criterion. Thus $\sum_j a_j S_j f$ converges in $L^p$.
+
+For $a_j=1$
+its sum is $f$ by the $L^2$ identity and density. For $a_j=\pm1$
+the same change of signs undoes the first, so the two norms are
+comparable. In particular the number of changes of sign is irrelevant.
+This observation anticipates the variation test in
+Section~\ref{sec:marcinkiewicz-multiplier}.
+
+\subsection{A smooth resolution in any dimension}
+
+For a Schwartz function $\psi$ on $\LPR^n$ continue to write
+$D_j=T_{\psi(2^{-j}\cdot)}$. The frequency decomposition now uses one
+scale for all coordinates. A cancellation at zero will replace finite
+overlap.
+
+\begin{theorem}[Smooth square functions]\label{th:c8-lp}
+Suppose $\psi\in\LPS(\LPR^n)$ and $\psi(0)=0$. Then
+$\|(D_j f)_j\|_{L^p(\ell^2)}\le C_{p,\psi}\|f\|_p$
+for $1<p<\infty$. If in addition
+\begin{equation}\label{eq:c8-resolution}
+ \sum_{j\in\mathbb Z}|\psi(2^{-j}\xi)|^2=b
+ \qquad(\xi\ne0),\qquad 0<b<\infty ,
+\end{equation}
+then $\|f\|_p\le C_{p,\psi,b}\|(D_j f)_j\|_{L^p(\ell^2)}$.
+\end{theorem}
+
+\begin{proof}
+At $\xi\ne0$ write $u=2^{-j}|\xi|$. The mean value theorem for
+$u\le1$ and rapid decay for $u>1$ give
+$|\psi(2^{-j}\xi)|\le C\min(u,u^{-1})$. Squaring and summing the
+two geometric series gives a uniform bound. Indeed take $k$ with
+$2^k\le|\xi|<2^{k+1}$. Then
+\[
+ \sum_j|\psi(2^{-j}\xi)|^2
+ \le C^2\left(\sum_{j\le k}2^{2(j-k)}
+            +\sum_{j>k}2^{2(k+1-j)}\right)
+ =\tfrac83 C^2 .
+\]
+If $\psi(0)\ne0$, the summands would instead approach
+$|\psi(0)|^2>0$ as $j\to+\infty$ at every fixed frequency.
+With cancellation the displayed bound proves the $L^2$ estimate. Equation~\eqref{eq:c8-kernel} applies to $\Psi=\check\psi$
+without any support restriction, so Theorem~\ref{th:c5-vector}
+gives the upper estimate. Under \eqref{eq:c8-resolution}, Plancherel
+gives $b\langle f,g\rangle=\sum_j\langle D_j f,D_j g\rangle$ on
+$L^2$. The argument of \eqref{eq:c8-pair} proves the lower estimate.
+Here the complex conjugate on $D_jg$ accounts for the modulus square
+in the resolution. No symmetry of $\psi$ is required.
+\end{proof}
+
+The same test against Schwartz $g$ proves a useful membership
+criterion. If $f\in L^2$ and $(D_j f)_j\in L^p(\ell^2)$, then $f$
+already represents an element of $L^p$ under
+\eqref{eq:c8-resolution}. Indeed the pairing extends continuously
+to $L^{p'}$ and agrees with $f$ as a distribution. We will use this
+form for a multiplier whose output is initially known only in $L^2$.
+
+\LPlead{Building the resolution.}
+A radial decreasing low-frequency cutoff $\phi$ equal to $1$ near
+zero and vanishing at infinity gives a telescoping partition by
+$\phi(\xi/2)-\phi(\xi)$. To get a \emph{square} partition and keep
+smoothness at every zero, choose instead a real nonnegative smooth
+radial $\eta$ supported in $1/2<|\xi|<2$ and strictly positive for
+$2^{-1/2}\le|\xi|\le 2^{1/2}$. Define, away from zero,
+\begin{equation}\label{eq:c8-psi}
+ \psi(\xi)=
+ \frac{\eta(\xi)}
+ {\big(\sum_{k\in\mathbb Z}|\eta(2^{-k}\xi)|^2\big)^{1/2}} .
+\end{equation}
+The denominator is positive, smooth by local finiteness and unchanged
+by doubling $\xi$. Thus $\psi$ extends smoothly by zero and gives
+\eqref{eq:c8-resolution} with $b=1$. In particular
+$f=\sum_j D_j^*D_j f$ in $L^2$, and in $L^p$ by the tail argument
+above applied to the pairing $\langle D_j f,D_j g\rangle$.
+
+To check positivity, for any $\xi\ne0$ choose an integer $k$
+within $1/2$ of $\log_2|\xi|$. Then $2^{-k}|\xi|$ is in the
+closed annulus of positivity. Near this point only finitely many
+dilates can be nonzero. Calling the denominator $A(\xi)$,
+\[
+ A(2^{-j}\xi)^2
+ =\sum_k|\eta(2^{-(k+j)}\xi)|^2=A(\xi)^2,
+ \qquad
+ \sum_j|\psi(2^{-j}\xi)|^2=\frac{A(\xi)^2}{A(\xi)^2}.
+\]
+It is important that the denominator is bounded away from zero
+locally away from the origin. Taking the square root of a general
+nonnegative smooth cutoff difference without checking its zeros
+could destroy smoothness, as $\sqrt{t^2}=|t|$ illustrates.
+
+\HARemark{Reconstruction with overlapping windows}
+At a frequency where two windows have values $3/5$ and $4/5$,
+their sum is $7/5$ while their squares sum to one. This explains
+why a second application of the windows is built into the formula.
+With $b=1$ in \eqref{eq:c8-resolution} and $D_j^*$ the $L^2$
+adjoint, the symbol of $D_j^*D_j$ is $|\psi_j|^2$.
+For $f\in L^2$, Plancherel gives
+\[
+ \left\| f-\sum_{|j|\le N}D_j^*D_j f\right\|_2^2
+ =\int\left(1-\sum_{|j|\le N}|\psi(2^{-j}\xi)|^2\right)^2
+         |\widehat f(\xi)|^2\,d\xi .
+\]
+The parenthesis lies in $[0,1]$ and tends to zero almost everywhere.
+Dominated convergence gives reconstruction in $L^2$. The square
+function itself records magnitudes and would be unchanged by replacing
+$f$ by $-f$. The reconstruction uses the individual outputs $D_j f$,
+which retain their signs or complex phases.
+
+\subsection{Independent scales}
+
+In the plane write $S_j^{(1)}$ and $S_k^{(2)}$ for the sharp
+one-dimensional projections acting in the indicated coordinates.
+Their product selects $\Delta_j\times\Delta_k$. Its four rectangles
+can be very long and thin, as Figure~\ref{fig:c8-frequencies}
+illustrates.
+
+\input{figures/ch08-frequency}
+
+\begin{theorem}[Product square functions]\label{th:c8-product}
+For $1<p<\infty$ and $f\in L^p(\LPR^2)$,
+\[
+ \left\|\Big(\sum_{j,k}|S_j^{(1)}S_k^{(2)} f|^2\Big)^{1/2}\right\|_p
+ \asymp_p\|f\|_p .
+\]
+The same holds with one independent index on each axis in $\LPR^n$
+and also when each choice of signs of the intervals is counted
+separately.
+\end{theorem}
+
+\begin{proof}
+On the line first show
+\begin{equation}\label{eq:c8-vector-lp}
+ \|(S_j f_k)_{j,k}\|_{L^p(\ell^2)}
+ \le C_p\|(f_k)_k\|_{L^p(\ell^2)} .
+\end{equation}
+For the smooth cutoffs of Theorem~\ref{th:c8-smooth}, sum the
+$L^2$ bound over $k$. The kernel maps $(v_k)_k$ to
+$(\Psi_j(x)v_k)_{j,k}$, with norm exactly $\|(\Psi_j(x))_j\|_2$.
+The same formula holds for differences. Hence the previous kernel
+proof applies with no dependence on the number of $k$'s. Apply
+Corollary~\ref{cor:c8-intervals} to the double index $(j,k)$ and
+use $S_jD_j=S_j$ to get \eqref{eq:c8-vector-lp}. Taking the intervals
+separately in this last step gives the bound with signs separated.
+
+For each $x_2$ use \eqref{eq:c8-vector-lp} in $x_1$ with
+$f_k=S_k^{(2)}f$. Integrate the $p$th power in $x_2$. The right
+side is controlled by applying Theorem~\ref{th:c8-sharp} in $x_2$
+for each $x_1$ and using Fubini again. Explicitly, with $A(x)$ the
+double square function, for finite index sets we have
+\[
+ \begin{aligned}
+ \int_{\LPR}\int_{\LPR}|A(x_1,x_2)|^p\,dx_1\,dx_2
+ &\le C_p^p\int_{\LPR}\int_{\LPR}
+        \Big(\sum_k|S_k^{(2)}f(x_1,x_2)|^2\Big)^{p/2}dx_2\,dx_1\\
+ &\le C_p^{2p}\int_{\LPR^2}|f|^p .
+ \end{aligned}
+\]
+Here $C_p$ bounds both one-dimensional estimates. The change in
+integration order uses Tonelli. The projections on slices agree
+with the indicated two-variable multipliers, first on tensor
+products, then on $L^2$ by density and on $L^p$ by the same bounds.
+One may pass from finite sets to all indices by monotone convergence.
+
+This argument iterates,
+carrying all previously introduced indices as the sequence index $k$.
+
+For the reverse estimate the rectangles partition frequency space
+up to the coordinate hyperplanes. Thus Plancherel gives the same
+pairing as in \eqref{eq:c8-pair} with a multiple index. Apply the
+upper estimate at $p'$ and use density.
+\end{proof}
+
+Why not use the sharp round annulus $1\le|\xi|<2$ in dimension
+$n\ge2$? Boundedness of its projection would imply boundedness for
+the ball of radius $2$. Indeed choose a smooth radial cutoff equal to
+one on $|\xi|\le1$ and zero on $|\xi|\ge3/2$. Add this cutoff to
+the annulus symbol times one minus the cutoff. The result is the ball
+symbol almost everywhere. Theorem~\ref{th:c8-ball} below rules this
+out for $p\ne2$. Each face of a rectangle, on the other hand, comes
+from a one-dimensional half-line projection.
+
+
+% Textbook, p. 163
+\section{The Hörmander multiplier theorem}\label{sec:hormander-multiplier}
+
+A multiplier may look the same on every annulus and have a
+nonintegrable kernel. We will measure regularity on one fixed annulus
+after pulling each scale back to it. The first step concerns a single
+piece. For $a\ge0$ write $H^a=L_a^2(\LPR^n)$ for the Sobolev space
+with norm
+\[
+ \|g\|_{H^a}^2=\int_{\LPR^n}(1+|x|^2)^a|\widehat g(x)|^2\,dx .
+\]
+Here $g$ is usually a function of frequency $\xi$, so $x$ is the
+dual variable. Reflection gives the same norm with $\check g$.
+Increasing $a$ strengthens the condition. When $k$ is an integer,
+the norm $\|g\|_{H^k}$ is equivalent to
+$\big(\sum_{|\beta|\le k}\|\partial^\beta g\|_2^2\big)^{1/2}$,
+allowing distributional derivatives.
+
+\HAIdea{Trade derivatives of a symbol for decay of its kernel}
+For $n=2,k=2$, write $K=\check g$. Integration by parts on smooth
+compactly supported symbols gives
+$\mathcal F^{-1}(\partial_j g)(x)=-2\pi i x_j K(x)$.
+Expanding $(1+x_1^2+x_2^2)^2$ and applying Plancherel term by term gives
+\[
+ \begin{aligned}
+ \|g\|_{H^2}^2
+   ={}&\|g\|_2^2+
+    \frac{2}{(2\pi)^2}\big(\|\partial_1g\|_2^2+\|\partial_2g\|_2^2\big)\\
+    &+\frac{1}{(2\pi)^4}
+      \big(\|\partial_1^2 g\|_2^2+2\|\partial_1\partial_2g\|_2^2
+                          +\|\partial_2^2g\|_2^2\big).
+ \end{aligned}
+\]
+The coefficient of the mixed term comes from $2x_1^2x_2^2$.
+The same expansion in any dimension gives positive multiples of
+all derivatives through order $k$. The Fourier differentiation
+identity holds for distributions as well, so each weighted $L^2$
+moment is finite exactly when the corresponding derivative is
+represented by an $L^2$ function.
+
+\begin{proposition}[An integrable transform]\label{prop:c8-sobolev}
+If $a>n/2$ and $g\in H^a$, then
+$\|\widehat g\|_1\le C_{n,a}\|g\|_{H^a}$.
+In particular $g$ has a bounded continuous representative.
+\end{proposition}
+
+\begin{proof}
+Apply Cauchy--Schwarz with factors $(1+|x|^2)^{-a/2}$ and
+$(1+|x|^2)^{a/2}|\widehat g(x)|$. The first is square integrable
+precisely when $2a>n$. Indeed, ignoring the finite integral over
+the unit ball, the test is
+\[
+ \int_1^\infty r^{n-1}(1+r^2)^{-a}\,dr
+ \asymp\int_1^\infty r^{n-1-2a}\,dr=\frac1{2a-n}
+ \qquad(2a>n).
+\]
+The endpoint gives a logarithmically divergent integral. Now
+$\widehat g\in L^1\cap L^2$, so
+$\int e^{2\pi ix\cdot\xi}\widehat g(x)\,dx$ is bounded by
+$\|\widehat g\|_1$, is continuous by dominated convergence, and
+represents $g$ almost everywhere by $L^2$ inversion.
+\end{proof}
+
+\HARemark{An actual failure at the Sobolev endpoint}
+The argument at $a=n/2$ loses a logarithm. To check whether this
+loss matters, specify $g$ by its Fourier transform
+\[
+ \widehat g(x)=\frac{\LPind_{\{|x|>e\}}}{|x|^n\log|x|},
+\]
+with value zero throughout the excluded ball. This belongs to
+$L^2$, so $g$ exists by Plancherel. In polar coordinates
+\[
+ \begin{aligned}
+ \|g\|_{H^{n/2}}^2
+ &\asymp\int_e^\infty
+   \frac{r^{n-1}r^n}{r^{2n}(\log r)^2}\,dr
+ =\int_1^\infty t^{-2}\,dt=1,\\
+ \|\widehat g\|_1
+ &=|\LPsph^{n-1}|\int_e^\infty\frac{dr}{r\log r}
+ =|\LPsph^{n-1}|\int_1^\infty \frac{dt}{t}=\infty .
+ \end{aligned}
+\]
+Both substitutions use $t=\log r$. This tests the preceding
+proposition. A failure of absolute integrability alone gives no
+conclusion about boundedness of a multiplier on an intermediate
+$L^p$ space.
+
+Thus for $a>n/2$ any $g\in H^a$ is a multiplier even at $p=1,\infty$, by Young's
+inequality. We want to sum infinitely many rescaled copies with
+different profiles. The next bound puts all the dependence on the
+profile into its Sobolev norm.
+
+\begin{lemma}[A single weighted estimate]\label{lem:c8-one-scale}
+Let $a>n/2$, $g\in H^a$, $\lambda>0$ and $u\ge0$ locally integrable.
+For $f\in\LPS$,
+\[
+ \int |T_{g(\lambda\cdot)}f|^2 u
+ \le C_{n,a}\|g\|_{H^a}^2\int |f|^2 Mu .
+\]
+The constant is independent of $\lambda$ and $u$.
+\end{lemma}
+
+\begin{proof}
+The kernel is $\lambda^{-n}\check g(\cdot/\lambda)$. In the convolution
+integral apply Cauchy--Schwarz in the measure $\lambda^{-n}dy$,
+putting $(1+|(x-y)/\lambda|^2)^{a/2}$ with the kernel. Substitution
+$z=(x-y)/\lambda$ gives
+\[
+ |T_{g(\lambda\cdot)}f(x)|^2\le\|g\|_{H^a}^2
+ \int\frac{\lambda^{-n}|f(y)|^2}{(1+|(x-y)/\lambda|^2)^a}\,dy .
+\]
+Multiply by $u(x)$ and change the order by Tonelli. On
+$|x-y|\le\lambda$ the inner integral in $x$ costs at most $C Mu(y)$.
+On $2^{k-1}\lambda<|x-y|\le2^k\lambda$ it costs at most
+$C2^{k(n-2a)} Mu(y)$. To see all powers of the dilation, write
+$A_k(y)=\{x:2^{k-1}\lambda<|x-y|\le2^k\lambda\}$. Then
+\[
+ \begin{aligned}
+ \int_{A_k(y)}\frac{\lambda^{-n}u(x)}{(1+|(x-y)/\lambda|^2)^a}\,dx
+ &\le\lambda^{-n}2^{-2a(k-1)}
+             \int_{B(y,2^k\lambda)}u\\
+ &\le C_a\lambda^{-n}2^{-2ak}|B(0,1)|(2^k\lambda)^n Mu(y).
+ \end{aligned}
+\]
+All dependence on $\lambda$ cancels. Summing gives the factor
+$\sum_{k\ge1}2^{-k(2a-n)}$, finite for precisely the range used in
+the proof. The same $Mu$ now works simultaneously for all scales.
+\end{proof}
+
+Fix a real radial $\psi$ as in \eqref{eq:c8-psi}. Thus the annular
+windows $\psi_j=\psi(2^{-j}\cdot)$ have a square partition with
+constant $1$. The rescaling in the next theorem goes in the opposite
+direction to that in the window.
+
+\begin{theorem}[Hörmander]\label{th:c8-hormander}
+Suppose $m$ is measurable on $\LPR^n\setminus\{0\}$ and for some
+$a>n/2$,
+\begin{equation}\label{eq:c8-test}
+ A=\sup_{j\in\mathbb Z}\|m(2^j\cdot)\psi\|_{H^a}<\infty .
+\end{equation}
+Then $\|T_m f\|_p\le C_{n,p,a,\psi} A\|f\|_p$ for $1<p<\infty$.
+\end{theorem}
+
+\begin{proof}
+Put $g_j(\xi)=m(2^j\xi)\psi(\xi)$. Proposition~\ref{prop:c8-sobolev}
+bounds $\|g_j\|_\infty$ by $CA$. At each nonzero frequency
+$m=\sum_j g_j(2^{-j}\cdot)\psi_j$ almost everywhere, with bounded
+overlap. Thus $m\in L^\infty$ and we have the $L^2$ assertion.
+
+Choose $\widetilde\psi\in C_c^\infty(\{1/4<|\xi|<4\})$ equal to one
+on $1/2\le|\xi|\le2$. Denote the associated operators by
+$\widetilde D_j$. For $f\in\LPS$,
+\[
+ D_jT_m f=T_{g_j(2^{-j}\cdot)}\widetilde D_j f .
+\]
+To check the two opposite rescalings directly, compute the symbol
+on the right as
+\[
+ g_j(2^{-j}\xi)\widetilde\psi(2^{-j}\xi)
+ =m(2^j2^{-j}\xi)\psi(2^{-j}\xi)\widetilde\psi(2^{-j}\xi)
+ =m(\xi)\psi_j(\xi).
+\]
+We can therefore use the preceding lemma with $\lambda=2^{-j}$
+and input $\widetilde D_jf$, which is Schwartz. Inserting this
+extra window is essential for the summation. With $f$ as the input
+on every scale the right side would contain one copy of the same
+integral for each $j$.
+
+If $p>2$, let $q=(p/2)'$. For every $u\ge0$ of unit $L^q$ norm
+and finite set $E$, Lemma~\ref{lem:c8-one-scale} gives
+\begin{align*}
+ \int \sum_{j\in E}|D_jT_m f|^2u
+ &\le C A^2\int\sum_{j\in E}|\widetilde D_j f|^2 Mu\\
+ &\le C A^2\|(\widetilde D_j f)_j\|_{L^p(\ell^2)}^2\,\|Mu\|_q
+ \le C_p A^2\|f\|_p^2 .
+\end{align*}
+The upper square estimate requires only $\widetilde\psi(0)=0$.
+Take the supremum over $u$ and let $E$ increase to all indices.
+Now $T_m f$ is in $L^2$ and its square function belongs to $L^p$.
+The membership criterion after Theorem~\ref{th:c8-lp} gives the
+required norm bound. Finally $\overline m$ satisfies the identical
+hypothesis by reflection of the transform. Its multiplier is the
+$L^2$ adjoint, so duality gives $1<p<2$. Extend by density.
+\end{proof}
+
+\subsection{What the condition says about the kernel}
+
+We can also reach the weak endpoint of Theorem~\ref{th:c5-cz}.
+This second proof identifies two different gains, one for a small
+change of the argument and one for the part of a kernel far from
+its natural scale.
+
+\HARemark{Changing the test window}
+Multiplication by a fixed $v\in C_c^\infty$ is bounded on $H^a$.
+Write $\langle x\rangle=(1+|x|^2)^{1/2}$. Since
+$1+|x|^2\le2(1+|x-y|^2)(1+|y|^2)$, we have
+\[
+ \begin{aligned}
+ \langle x\rangle^a|\widehat{vg}(x)|
+ &\le 2^{a/2}\int
+   \langle x-y\rangle^a|\widehat v(x-y)|
+     \langle y\rangle^a|\widehat g(y)|\,dy,\\
+ \|vg\|_{H^a}
+ &\le 2^{a/2}\|\langle\cdot\rangle^a\widehat v\|_1\|g\|_{H^a}.
+ \end{aligned}
+\]
+Here Young's inequality applies because $\widehat v$ is Schwartz.
+Also, for $d>0$ the transform of $g(d\,\cdot)$ is
+$d^{-n}\widehat g(x/d)$. Substituting $x=dy$ gives
+\[
+ \|g(d\,\cdot)\|_{H^a}^2
+  = d^{-n}\int(1+d^2|y|^2)^a|\widehat g(y)|^2\,dy
+  \le d^{-n}\max(1,d^{2a})\|g\|_{H^a}^2 .
+\]
+
+Now let $\chi$ be any smooth compactly supported window away from
+zero. Inserting $\sum_l\psi_l^2=1$ on its support gives
+\[
+ m(2^j\xi)\chi(\xi)
+   =\sum_l \underbrace{g_{j+l}(2^{-l}\xi)}_{m(2^j\xi)\psi_l(\xi)}
+             \,\psi_l(\xi)\chi(\xi).
+\]
+Only finitely many $l$ enter, independently of $j$. For instance
+if $1/4\le|\xi|\le4$ there, then $2^{l-1}<|\xi|<2^{l+1}$
+forces $-2\le l\le2$. Both the dilation and multiplication bounds
+therefore cost fixed constants. This proves that replacing the
+window preserves the uniform bound in \eqref{eq:c8-test}.
+
+Set $v_j=g_j\psi$, $k_j=\check v_j$ and
+$K_j(x)=2^{jn}k_j(2^jx)$. The multiplier of $K_j$ is $m\psi_j^2$.
+The preceding observation applied to $\psi$ and $\xi_l\psi$ and
+Proposition~\ref{prop:c8-sobolev} give
+\[
+ \|\langle\cdot\rangle^a k_j\|_2
+   +\|k_j\|_1+\|\nabla k_j\|_1\le C A .
+\]
+For $2^jr\ge1$, Cauchy--Schwarz outside the ball gives
+\begin{equation}\label{eq:c8-tail}
+ \int_{|x|>r}|K_j(x)|\,dx
+ \le C A\left(\int_{|z|>2^jr}\langle z\rangle^{-2a}\,dz\right)^{1/2}
+ \le C' A(2^jr)^{n/2-a}.
+\end{equation}
+Also $\|k_j\|_\infty\le\|v_j\|_1\le CA$ by the common compact support.
+Hence the series $\sum_j K_j$ converges absolutely in $L^1$ on compact
+sets away from zero. Use $C A2^{jn}$ in the low frequencies and
+\eqref{eq:c8-tail} in the high ones. In $\LPS'$ its sum is $\check m$
+by dominated convergence on the Fourier side.
+
+Fix $h\ne0$. For $2^j|h|\le1$, translation of $K_j$ by $h$ changes
+it in $L^1$ by at most $|h|\|\nabla K_j\|_1\le C A2^j|h|$. For
+$2^j|h|>1$, both arguments $x,x-h$ lie outside the ball of radius
+$|h|$ when $|x|>2|h|$. The integral of the difference there is at
+most $C A(2^j|h|)^{n/2-a}$ by \eqref{eq:c8-tail}. Both sums are
+geometric, uniformly in $h$. Indeed take the last integer $l$ for
+which $2^l|h|\le1$ and write $\alpha=a-n/2>0$. Then
+\[
+ \sum_{j\le l}2^j|h|=2^{l+1}|h|\le2,\qquad
+ \sum_{j>l}(2^j|h|)^{-\alpha}
+ =\frac{(2^{l+1}|h|)^{-\alpha}}{1-2^{-\alpha}}
+ \le\frac{1}{1-2^{-\alpha}} .
+\]
+For the low indices the translation estimate follows by integrating
+$-h\cdot\nabla K_j(x-th)$ in $0<t<1$ and using invariance of
+Lebesgue measure under translation. On the high indices we estimated
+the two tails separately. Tonelli applied to the absolute differences
+therefore justifies integrating the kernel series and proves
+\eqref{eq:c5-hormander} with bound $CA$. Theorem~\ref{th:c5-cz} now supplies weak type
+$(1,1)$ as well as the strong estimates. At $a=n/2$ the tail
+argument loses its summable power.
+
+\begin{corollary}[Derivative tests of Hörmander and Mihlin]\label{cor:c8-mihlin}
+Let $k=\lfloor n/2\rfloor+1$ and $m\in C^k(\LPR^n\setminus\{0\})$.
+It suffices for $L^p$ boundedness, $1<p<\infty$, that for
+$0\le|\beta|\le k$,
+\begin{equation}\label{eq:c8-derivatives}
+ \sup_{R>0} R^{|\beta|}
+ \left(R^{-n}\int_{R<|\xi|<2R}|\partial^\beta m(\xi)|^2\,d\xi\right)^{1/2}
+ <\infty .
+\end{equation}
+In particular $|\partial^\beta m(\xi)|\le C|\xi|^{-|\beta|}$
+for these indices suffices.
+\end{corollary}
+
+\begin{proof}
+Set $\xi=R\zeta$. The quantity under the supremum is exactly the
+$L^2$ norm of $\partial_\zeta^\beta[m(R\zeta)]$ on $1<|\zeta|<2$.
+Apply the bound with $R=2^j$ and $R=2^{j-1}$ to cover the support
+of $\psi$, rescaling the inner annulus by a fixed factor of two.
+More explicitly, on the inner annulus set $\theta=2\zeta$.
+With $R=2^{j-1}$ one gets
+\[
+ \int_{1/2<|\zeta|<1}
+     |2^{j|\beta|}(\partial^\beta m)(2^j\zeta)|^2\,d\zeta
+ =2^{2|\beta|-n}
+   \int_{1<|\theta|<2}|R^{|\beta|}(\partial^\beta m)(R\theta)|^2\,d\theta .
+\]
+Only a fixed factor has been lost. For $|\gamma|\le k$ expand
+\[
+ \partial^\gamma\big[m(2^j\zeta)\psi(\zeta)\big]
+ =\sum_{\beta\le\gamma}\binom{\gamma}{\beta}
+    2^{j|\beta|}(\partial^\beta m)(2^j\zeta)
+                        (\partial^{\gamma-\beta}\psi)(\zeta).
+\]
+The inequality $\beta\le\gamma$ is componentwise. All derivatives
+of the fixed window are bounded, and the two annular estimates
+control the other factors in $L^2$ uniformly in $j$. The integer
+norm equivalence now gives \eqref{eq:c8-test} with $a=k$.
+The pointwise test implies
+\eqref{eq:c8-derivatives} by integration.
+\end{proof}
+
+\begin{example}[Imaginary powers and homogeneous symbols]\label{ex:c8-powers}
+For $t\in\LPR$, $m(\xi)=|\xi|^{it}$ has modulus one.
+Differentiating $e^{it\log|\xi|}$ gives a bound
+$C_\beta(1+|t|)^{|\beta|}|\xi|^{-|\beta|}$, since each derivative
+of $\log|\xi|$ of positive order $d$ is homogeneous of degree $-d$
+and bounded on the sphere. Likewise a degree-zero symbol of class
+$C^k$ on the sphere has derivatives homogeneous of degree $-|\beta|$
+through order $k$. Both satisfy Corollary~\ref{cor:c8-mihlin}.
+\end{example}
+
+For the first example one can check the growth explicitly. With
+$r=|\xi|$ and $\delta_{kl}$ the Kronecker symbol,
+\[
+ \partial_k r^{it}=it\,\xi_k r^{it-2},\qquad
+ \partial_l\partial_k r^{it}
+  =it\,\delta_{kl}r^{it-2}+it(it-2)\xi_k\xi_l r^{it-4}.
+\]
+Both second-order terms have size at most $C(1+|t|)^2r^{-2}$.
+In general a derivative of order $s$ is a finite sum of terms
+$P(t)\xi^\alpha r^{it-2b}$, with $\deg P\le s$ and
+$2b-|\alpha|=s$. Differentiating a coordinate monomial increases
+the latter difference by one. Differentiating the radial factor
+adds one to $b$ and to $|\alpha|$, and multiplies by $it-2b$.
+This proves the asserted bound for all orders by induction.
+
+\HARemark{A uniform estimate for a family of smoothing operators}
+On $\LPR^2$ take $m_t(\xi)=e^{-t|\xi|^2}$ with $t>0$.
+The required order is $\lfloor 2/2\rfloor+1=2$. Writing
+$r=|\xi|$ and using $\delta_{ij}=1$ for $i=j$ and zero otherwise,
+we get
+\[
+ \begin{aligned}
+ \partial_i m_t&=-2t\xi_i e^{-tr^2},\\
+ \partial_j\partial_i m_t
+    &=\big(4t^2\xi_i\xi_j-2t\delta_{ij}\big)e^{-tr^2}.
+ \end{aligned}
+\]
+The coefficients grow with $t$ at first sight. Inserting the required powers
+of $r$ and writing $s=tr^2$ gives
+\[
+  r|\partial_i m_t|\le2s e^{-s},\qquad
+  r^2|\partial_j\partial_i m_t|\le(4s^2+2s)e^{-s}.
+\]
+The maximum of $s^k e^{-s}$ on $s\ge0$ is $k^k e^{-k}$ for
+$k=1,2$ by differentiation. The bounds are therefore independent
+of $t$. This gives
+\[
+  \sup_{t>0}\|T_{m_t} f\|_p\le C_p\|f\|_p
+     \qquad(1<p<\infty).
+\]
+A separate argument would be needed to bound
+$\|\sup_{t>0}|T_{m_t} f|\|_p$. For this particular family one
+can use the positive radial Gaussian kernels and the maximal
+function of Chapter~2.
+
+Exercise~\ref{fa:ex:8.3} tests this homogeneity criterion.
+Exercise~\ref{fa:ex:8.5} uses bounded overlap to control a smooth
+shell sum with arbitrary bounded coefficients. Taking a pointwise
+supremum over its partial sums requires an additional argument,
+as in Exercise~\ref{fa:ex:8.4}.
+
+
+% Textbook, p. 166
+\section{The Marcinkiewicz multiplier theorem}\label{sec:marcinkiewicz-multiplier}
+
+On $\LPR$, Corollary~\ref{cor:c3-bv} represents a multiplier of
+bounded variation by superposing half-line projections. We can pay
+for variation anew on each dyadic interval if we combine the
+resulting estimates using a square function. In this section an
+interval $I$ is one of $I_j^+$ or $I_j^-$, taken with its endpoints
+omitted when computing variation. We may change the symbol on null
+sets. For a representative on $I$ write
+\[
+ \LPvar_I m=
+ \sup_{t_0<\cdots<t_N,\ t_l\in I}
+       \sum_{l=1}^N|m(t_l)-m(t_{l-1})|.
+\]
+
+\HAIdea{Build a step multiplier one jump at a time}
+Take $I=(1,2)$ and let $m$ have successive values $2,-1,3$ on
+the pieces cut out by $s=5/4$ and $t=7/4$. Starting at the left
+we must subtract three at $s$ and add four at $t$. Therefore
+\[
+ \begin{aligned}
+ m\LPind_I
+  &=2\LPind_I-3\LPind_{[s,2)}+4\LPind_{[t,2)},\\
+ T_{m\LPind_I}f
+  &=2P_I f-3P_{[s,2)}f+4P_{[t,2)}f .
+ \end{aligned}
+\]
+For instance the last subinterval gets the coefficient $2-3+4=3$.
+All three projections are bounded uniformly in the breakpoints.
+Taking absolute values of the coefficients costs
+\[
+  |2|+|-3|+|4|=|m(1+)|+\LPvar_I m=9.
+\]
+Only the two changes contribute to the variation. With more jumps,
+a bound on the largest value of the symbol would leave the number
+of terms uncontrolled. A bound on variation controls their absolute
+sum after the initial value has been removed. A Stieltjes integral
+allows the changes to be distributed continuously as well.
+
+\begin{theorem}[Marcinkiewicz on the line]\label{th:c8-marcinkiewicz}
+If $m\in L^\infty(\LPR)$ has a representative with
+$V=\sup_I\LPvar_I m<\infty$, then
+\[
+ \|T_m f\|_p\le C_p(\|m\|_\infty+V)\|f\|_p
+ \qquad (1<p<\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+Take a right-continuous version on each $I=(a,b)$ and denote its
+Stieltjes measure there by $dm$. Use the one-sided limit $m(a+)$,
+so no jump from the preceding interval is charged. For almost every
+$\xi\in I$ we have $m(\xi)=m(a+)+\int_{(a,\xi]}dm(t)$. In operator
+form, for $T_I=T_{m\LPind_I}$,
+\begin{equation}\label{eq:c8-stieltjes}
+ T_I f=m(a+)P_I f+\int_I P_{[t,b)} f\,dm(t).
+\end{equation}
+One can first pair against an $L^2$ test function and use Plancherel
+and Fubini. In fact, for $h\in L^2$,
+\[
+ \int_I\int_t^b |\widehat f(\xi)\widehat h(\xi)|\,d\xi\,d|dm|(t)
+ \le V\|\widehat f\|_2\|\widehat h\|_2 .
+\]
+After the exchange of order the inner integral of
+$\LPind_{\{t\le\xi\}}$ against $dm$ becomes $m(\xi)-m(a+)$ for
+$\xi\in I$. An atom at $t_0$ thus inserts a whole projection
+$P_{[t_0,b)}$ with coefficient $m(t_0)-m(t_0-)$. An atom at the
+\emph{left boundary} would be counted twice if it were included
+together with $m(a+)$.
+
+The half-line formula in
+Corollary~\ref{cor:c8-intervals} and Theorem~\ref{th:c7-cz} bound
+every interval projection on $L^2(w)$ by $C([w]_{A_2})$.
+The modulations have norm one there too. Thus
+\eqref{eq:c8-stieltjes} gives the weighted bound for $T_I$ with
+the extra factor $\|m\|_\infty+V$. Equivalently, pair first with a
+bounded compactly supported element of $L^2(w^{-1})$, bound the
+integral of the pairings, and use weighted duality.
+
+Now $P_IT_m f=T_I P_I f$. For $f\in\LPS$ use the reverse square
+estimate with signs separated, Theorem~\ref{th:c8-weights} for
+$(T_I)_I$, and the upper square estimate to obtain
+\[
+ \|T_m f\|_p\le C_p\|(T_I P_I f)_I\|_{L^p(\ell^2)}
+ \le C_p'(\|m\|_\infty+V)\|(P_I f)_I\|_{L^p(\ell^2)}
+ \le C_p''(\|m\|_\infty+V)\|f\|_p .
+\]
+The reverse estimate is justified by the $L^2$ pairing as before.
+The weighted argument can be normalized first by dividing by
+$\|m\|_\infty+V$ when this is positive.
+\end{proof}
+
+For instance, $m=\sum_j(-1)^j\LPind_{\Delta_j}$ has zero variation
+inside every interval. It has infinitely many jumps and its total
+variation is infinite. Another example is $m(\xi)=e^{it\log|\xi|}$,
+for which the integral of $|m'|$ on each interval is $|t|\log2$.
+
+\HARemark{A jump inside every positive band}
+Set $m(\xi)=0$ for $\xi<0$ and on $I_j^+$ let it be $1$ up to
+$t_j=3\cdot2^{j-1}$ and $-1$ from $t_j$ onwards. Then $V=2$ and
+\[
+ T_{m\LPind_{I_j^+}}f=P_{I_j^+}f-2P_{[t_j,2^{j+1})}f .
+\]
+The coefficient two is precisely the variation of this step. This
+multiplier cannot satisfy \eqref{eq:c8-test} for $a>1/2$ on the
+line. At a positive jump at least one smooth window is nonzero by
+the square partition. Multiplying by that window leaves a jump,
+but Proposition~\ref{prop:c8-sobolev} would give a continuous
+representative after rescaling. Changing values on the jump set
+cannot reconcile distinct one-sided limits.
+
+It is useful to compare a continuous change with this jump. On
+$I=(a,2a)$, $a>0$, take $m(\xi)=\log(\xi/a)$. On this interval
+$m(a+)=0$ and $dm(t)=dt/t$, so the formula becomes
+\[
+ T_{m\LPind_I}f=\int_a^{2a}P_{[t,2a)}f\,\frac{dt}{t}
+              =\int_1^2P_{[au,2a)}f\,\frac{du}{u}.
+\]
+The coefficient mass is $\log2$ on every scale. Repeating this
+profile independently on all positive intervals and putting zero on
+the negative axis gives a bounded multiplier with a downward jump
+at each dyadic boundary. Its interior variation on each positive
+interval is still exactly $\log2$.
+
+\subsection{Corner, edges and interior}
+
+On a rectangle, separate variation in each coordinate will account
+for the edges. We need to control the change of the horizontal
+variation as the vertical coordinate varies as well.
+
+\begin{theorem}[Marcinkiewicz in the plane]\label{th:c8-plane}
+Let $m\in L^\infty(\LPR^2)$ be $C^2$ in each open quadrant.
+Suppose that, uniformly over signed dyadic intervals $I,J$ and
+$s,t\ne0$,
+\begin{align*}
+ \int_I|\partial_1 m(u,t)|\,du&\le A,\qquad
+ \int_J|\partial_2 m(s,v)|\,dv\le A,\\
+ \int_{I\times J}|\partial_1\partial_2m(u,v)|\,du\,dv&\le A .
+\end{align*}
+Then $\|T_m\|_{L^p\to L^p}\le C_p(\|m\|_\infty+A)$ for $1<p<\infty$.
+\end{theorem}
+
+\HARemark{Read the mixed derivative on one rectangle}
+Take $I=(1,2)$, $J=(2,4)$ and let $m(s,t)=st$ on the rectangle.
+This local calculation can be realized by multiplying $st$ by a
+smooth compactly supported cutoff equal to one on its closure.
+For $s\in I,t\in J$,
+\[
+ \begin{aligned}
+ st&=(1+(s-1))(2+(t-2))\\
+   &=2+2(s-1)+(t-2)+(s-1)(t-2).
+ \end{aligned}
+\]
+The constant comes from the lower left corner, the next two terms
+from the edges, and the last one is the area of the smaller rectangle
+$(1,s)\times(2,t)$. Indeed $\partial_1\partial_2m=1$.
+At $(s,t)=(3/2,3)$ the contributions are $2,1,1,1/2$. Omitting
+the mixed derivative would give $4$ in place of $9/2$.
+
+\input{figures/learn08-corner}
+
+For general $m$ integrating along the left edge and then
+horizontally at height $t$ gives
+\[
+ m(s,t)
+   =m(a,c)+\int_c^t\partial_2m(a,v)\,dv
+              +\int_a^s\partial_1m(u,t)\,du .
+\]
+Now write
+$\partial_1m(u,t)=\partial_1m(u,c)+
+ \int_c^t\partial_2\partial_1m(u,v)\,dv$.
+Reversing the description of the integration region gives the
+projection formula below. For example a fixed pair $(u,v)$ enters
+exactly when $s>u$ and $t>v$ inside the original rectangle.
+
+\begin{proof}
+Let $I=(a,b)$ and $J=(c,d)$, with each interval lying on one side of
+zero. Write $P_{E,F}=P_E^{(1)}P_F^{(2)}$. Integrating the fundamental
+theorem of calculus in each variable from the corner $(a,c)$ gives
+the following identity on $L^2$ for $R=I\times J$.
+\begin{align}
+ T_{m\LPind_R}
+  ={}&m(a,c)P_{I,J}\notag\\
+   &+\int_I \partial_1m(u,c)P_{(u,b),J}\,du
+    +\int_J \partial_2m(a,v)P_{I,(v,d)}\,dv\notag\\
+   &+\int_{I\times J}\partial_1\partial_2m(u,v)
+                         P_{(u,b),(v,d)}\,du\,dv .
+   \label{eq:c8-corner}
+\end{align}
+Indeed at a point $(s,t)\in R$ the last integral of symbols extends
+only over $(a,s)\times(c,t)$. Off $R$ every term vanishes. The
+projection in the unchanged variable on each edge is needed for
+this last assertion. Thus $T_{m\LPind_R}$ is an integral of
+rectangular projections with coefficients of total absolute mass
+at most $B=\|m\|_\infty+3A$.
+
+Here is a direct vector estimate for these integrals. For each of
+finitely many $R$ choose any subintervals $E_R,F_R$ of its sides.
+Apply Corollary~\ref{cor:c8-intervals} in the first coordinate,
+integrate in the other, then repeat in the second coordinate. This
+gives
+\[
+ \|(P_{E_R,F_R}h_R)_R\|_{L^p(\ell^2)}
+ \le C_p^2\|(h_R)_R\|_{L^p(\ell^2)} .
+\]
+If $B>0$, divide each absolute coefficient measure by $B$ and
+complete it to a probability by adding any missing mass at the zero
+operator. Keep the complex phase with the projection. Choose one
+projection per rectangle with these laws on the finite product
+probability space. Concretely the four choices for $R$ have
+unnormalized masses
+\[
+ |m(a,c)|,\quad \int_I|\partial_1 m(u,c)|\,du,\quad
+ \int_J|\partial_2 m(a,v)|\,dv,\quad
+ \int_R|\partial_1\partial_2m(u,v)|\,du\,dv .
+\]
+Divide each by $B$. Within a component of positive mass, choose its
+parameter with probability proportional to the indicated absolute
+coefficient. Multiplication by the phase recovers the signed or
+complex coefficient when taking expectations. Denote the sampled
+phase times projection, possibly zero, by $U_R$. Thus
+$\mathbb E U_R h_R=B^{-1}T_{m\LPind_R}h_R$.
+For two rectangles the measure is the product of their two laws,
+so each component retains its own expectation without charging the
+sum of the two masses. The same holds for every finite family. Now
+\[
+ B^{-1}\|(T_{m\LPind_R}h_R)_R\|_{L^p(\ell^2)}
+ \le \mathbb E\|(U_R h_R)_R\|_{L^p(\ell^2)}
+ \le C_p^2\|(h_R)_R\|_{L^p(\ell^2)} .
+\]
+The first step is Minkowski and the second holds for every choice
+of the sampled subrectangles. The integrals can also be read weakly against a finite
+vector of test functions, as in \eqref{eq:c8-stieltjes}.
+For $B=0$ the assertion is immediate.
+
+Use $h_R=P_{I,J}f$ and increase the finite sets. By
+Theorem~\ref{th:c8-product} the input sequence is bounded in the
+mixed norm by $C_p\|f\|_p$, and the output sequence consists of the
+rectangular pieces of $T_m f$. Use its reverse estimate, first on
+$L^2$ outputs tested against Schwartz functions, to finish.
+\end{proof}
+
+\LPlead{The general hypothesis.}
+In $\LPR^n$ suppose $m$ is bounded and $C^n$ in every open orthant.
+For every nonempty $E\subset\{1,\ldots,n\}$ require
+\begin{equation}\label{eq:c8-mixed}
+ \sup_{(I_i)_{i\in E},\,\xi_{E^c}}
+ \int_{\prod_{i\in E}I_i}
+    \left|\Big(\prod_{i\in E}\partial_i\Big)m(\xi)\right|
+       \prod_{i\in E}d\xi_i<\infty ,
+\end{equation}
+with the remaining coordinates fixed and nonzero. This includes all
+$n$ derivatives taken once each. The coordinate hyperplanes are null
+sets and no matching condition across them is imposed.
+
+Expanding the fundamental theorem one coordinate at a time gives $2^n$ terms, one
+per subset, including the corner for $E=\varnothing$. In each unused
+coordinate keep the whole side projection. The same product
+probability argument and the iterated interval estimate prove
+boundedness.
+
+In a weighted version of this argument one needs
+uniform one-dimensional $A_2$ bounds on almost every coordinate
+slice to apply Fubini. An isotropic ball condition alone does not
+supply the required slice estimates.
+
+A simple test of the formula in three variables is the subset
+$E=\{1,3\}$. If $I_i=(a_i,b_i)$, its contribution to the
+symbol at $\xi\in\prod I_i$ is
+\[
+ \int_{a_1}^{\xi_1}\int_{a_3}^{\xi_3}
+    \partial_1\partial_3m(t_1,a_2,t_3)\,dt_3\,dt_1 .
+\]
+For a fixed $(t_1,t_3)$ the corresponding projection has sides
+$(t_1,b_1)$, $I_2$, $(t_3,b_3)$. Dropping the middle factor would
+extend the symbol beyond the original box. The same calculation
+with $E=\{1,2,3\}$ explains why the top mixed derivative really
+enters the hypothesis.
+
+For example $\prod_i|\xi_i|^{\epsilon_i}$
+times $|\prod_{i\in E}\partial_i m(\xi)|$ being bounded, with
+$\epsilon_i=\LPind_E(i)$ for each $E$, suffices. Integration gives
+at most a factor $\log 2$ per differentiated coordinate. The product
+of $n$ Hilbert transforms has constant symbol on each orthant and
+meets the test even though it jumps along whole hyperplanes.
+Exercise~\ref{fa:ex:8.10} isolates the vector inequality on
+rectangular pieces that suffices without any derivative hypothesis.
+
+
+% Textbook, p. 168
+\section{Bochner--Riesz multipliers}\label{sec:bochner-riesz}
+
+Use $B_R^0$ for the spherical partial sum with symbol
+$\LPind_{\{|\xi|<R\}}$. This returns to the sharp cutoff question
+of \S\ref{sec:fourier-integrals}. Corollary~\ref{cor:c3-polyhedron}
+handled polyhedra. For a Euclidean ball in $n\ge2$,
+Theorem~\ref{th:c8-ball} in the Notes below gives boundedness only at
+$p=2$. Can we recover a useful range by averaging in $R$?
+
+The Cesàro mean $R^{-1}\int_0^R B_t^0\,dt$
+has symbol $(1-|\xi|/R)_+$ by integration in $t$. For $a>0$ we
+study instead
+\[
+ \widehat{B_R^a f}(\xi)=(1-|\xi|^2/R^2)_+^a\,\widehat f(\xi),
+ \qquad T^a=B_1^a .
+\]
+\HAIdea{Recover the rounded multiplier by averaging radii}
+The order $a$ specifies how much mass to give each radius. For $a>0$
+consider the probability density
+\[
+ d\mu_{R,a}(t)=\frac{2at}{R^2}\left(1-\frac{t^2}{R^2}\right)^{a-1}dt,
+ \qquad 0<t<R .
+\]
+To see its effect, fix $\rho=|\xi|<R$. The radius $t$ contributes
+to a sharp ball exactly for $t>\rho$. Substituting
+$u=1-t^2/R^2$ yields
+\[
+ \begin{aligned}
+ \int_0^R \LPind_{\{\rho<t\}}\,d\mu_{R,a}(t)
+ &=a\int_0^{1-\rho^2/R^2} u^{a-1}\,du\\
+ &=(1-\rho^2/R^2)^a .
+ \end{aligned}
+\]
+At $\rho=0$ the answer is one, proving the normalization. At
+$\rho\ge R$ the integral is zero. On $L^2$ we may pair with a
+second $L^2$ function and use Fubini, since the absolute double
+integral is at most $\|\widehat f\|_2\|\widehat g\|_2$. Thus
+\[
+   B_R^a f=\int_0^R B_t^0 f\,d\mu_{R,a}(t)
+\]
+in the weak $L^2$ pairing. For $a=1$ the density is $2t/R^2$.
+When $0<a<1$ it grows near the outer radius but remains integrable.
+Taking norms of the individual sharp projections would discard the
+very averaging we wish to exploit.
+
+To see the scaling direction put $U_R f(x)=f(Rx)$. Then
+$\widehat{U_R f}(\xi)=R^{-n}\widehat f(\xi/R)$ and
+\[
+ \widehat{U_R T^a U_{1/R} f}(\xi)
+ =R^{-n}(1-|\xi/R|^2)_+^a R^n\widehat f(\xi)
+ =\widehat{B_R^a f}(\xi).
+\]
+The norm of $U_R$ on $L^p$ is $R^{-n/p}$, with the usual convention
+at infinity. The two dilation factors cancel in either direction,
+so $\|B_R^a\|_{p\to p}=\|T^a\|_{p\to p}$.
+
+For $r=|\xi|$ the two candidate powers are related by
+\[
+(1-r^2)_+^a=(1+r)^a(1-r)_+^a .
+\]
+
+Multiply $(1+r)^{\pm a}$ by a smooth compactly supported radial
+cutoff equal to one on the ball. Both resulting symbols satisfy
+Corollary~\ref{cor:c8-mihlin}, since the possible cusp at zero costs
+at most $C_\beta r^{-|\beta|}$ after differentiation. Thus for
+$1<p<\infty$ the two families have equivalent boundedness questions.
+
+In one dimension the kernel of $(1-|\xi|)_+^a$ is integrable for
+every $a>0$. For $x\ne0$, integration by parts gives
+\[
+2\int_0^1(1-t)^a\cos(2\pi xt)\,dt
+=\frac{a}{\pi x}\int_0^1(1-t)^{a-1}\sin(2\pi xt)\,dt .
+\]
+The boundary term vanishes at zero by the sine factor and at one
+by the positive power $a$.
+
+For $|x|\ge2$ and $0<a<1$ the last part of the sine integral costs at most
+\[
+\int_{1-1/|x|}^1 (1-t)^{a-1}\,dt=\frac{|x|^{-a}}{a}.
+\]
+On the
+remaining interval integrate once more, bounding the variation and
+the endpoint values by $C_a|x|^{1-a}$. For $a\ge1$ the variation
+and endpoint values on the entire interval are bounded. This gives
+decay $O(|x|^{-1-\min(a,1)})$, enough for Young's inequality.
+In higher dimensions the large surface of a thin shell changes the
+answer.
+
+\begin{theorem}[Bounds for Bochner--Riesz means]\label{th:c8-br}
+For $a>(n-1)/2$ the operator $T^a$ is bounded on every $L^p(\LPR^n)$,
+$1\le p\le\infty$. For $n\ge2$ and $0<a\le(n-1)/2$,
+\begin{align*}
+ \left|\frac1p-\frac12\right|<\frac{a}{n-1}
+   &\quad\Longrightarrow\quad T^a\text{ is bounded on }L^p,\\
+ T^a\text{ is bounded on }L^p
+   &\quad\Longrightarrow\quad
+ \left|\frac1p-\frac12\right|<\frac{2a+1}{2n}.
+\end{align*}
+\end{theorem}
+
+The number $(n-1)/2$ is the \emph{critical index}. At this index
+the two lines settle the strong norm question. Below it a gap remains.
+\HARemark{Read the bounds in the reciprocal exponent}
+For $n=2$ and $a=1/4$ put $u=1/p$. The two inequalities give
+the following open intervals
+\[
+ \begin{aligned}
+ |u-1/2|<1/4
+   &\iff 1/4<u<3/4\iff 4/3<p<4,\\
+ |u-1/2|<3/8
+   &\iff 1/8<u<7/8\iff 8/7<p<8 .
+ \end{aligned}
+\]
+The first interval gives boundedness. Points outside the second
+are excluded, including its two endpoints.
+
+\input{figures/learn08-range}
+
+As a check, $p=3$ gives $|1/p-1/2|=1/6$ and lies in both intervals.
+For $p=6$ the difference is $1/3$. This theorem alone leaves that
+case undecided. At $p=8$ the difference is $3/8$, so the necessary
+condition already fails. Reflection $u\mapsto1-u$ gives the dual
+test in each case.
+
+\begin{lemma}[A thin shell]\label{lem:c8-shell}
+For $0<\delta<1$ let $\varphi\in C_c^\infty(\LPR)$ be supported in
+$1-4\delta<t<1-\delta$, with
+$|\varphi^{(l)}|\le C_l\delta^{-l}$ for $l\ge0$.
+If $T_\delta$ has symbol $\varphi(|\xi|)$, then for $1\le p\le\infty$,
+\[
+ \|T_\delta\|_{L^p\to L^p}\le
+ C\,\delta^{-\frac{n-1}{2}|2/p-1|}.
+\]
+In particular the same estimate holds with $(n-1)/2$ replaced by
+$(n-1)/2+\varepsilon$ for any $\varepsilon>0$.
+\end{lemma}
+
+\begin{proof}
+First suppose $\delta<1/8$, so $|\xi|\ge1/2$ on the support.
+The shell has volume $O(\delta)$. Each derivative of order $l$
+of the symbol is bounded by $C_l'\delta^{-l}$, hence its $L^2$
+norm is at most $C_l''\delta^{1/2-l}$. Put
+$K=\mathcal F^{-1}[\varphi(|\cdot|)]$. Plancherel through any fixed
+integer order $N>n/2$ yields
+\[
+ \|(1+\delta|x|)^N K\|_2
+ \le C_N\sum_{|\beta|\le N}\delta^{|\beta|}
+       \|\partial^\beta[\varphi(|\cdot|)]\|_2
+ \le C_N'\delta^{1/2}.
+\]
+Indeed, expanding the integral of the square gives monomial
+moments controlled through
+\[
+ \|x^\beta K\|_2
+ =(2\pi)^{-|\beta|}\|\partial^\beta[\varphi(|\cdot|)]\|_2 .
+\]
+The derivative cost $\delta^{-|\beta|}$ is canceled by the factor
+$\delta^{|\beta|}$ in the weight. Cauchy--Schwarz on the other
+factor costs
+\[
+ \left(\int(1+\delta|x|)^{-2N}\,dx\right)^{1/2}
+ =\delta^{-n/2}\left(\int(1+|u|)^{-2N}\,du\right)^{1/2}.
+\]
+This proves $\|K\|_1\le C\delta^{-(n-1)/2}$. The weight at scale
+$\delta^{-1}$ avoids a small loss in the exponent.
+
+For $\delta\ge1/8$ all one-dimensional derivatives are uniformly
+bounded, but the radial extension could have a cusp at zero. Subtract
+$\varphi(0)\chi(\xi)$ with $\chi\in C_c^\infty$ equal to one near
+zero. Cut the remainder into annuli with the partition
+\eqref{eq:c8-resolution}.
+
+On an annulus of radius $\rho=2^j\ll1$ the rescaled profile is
+\[
+g_\rho(\zeta)=[\varphi(\rho|\zeta|)-\varphi(0)]\psi(\zeta)^2.
+\]
+The mean value theorem bounds $|g_\rho|$ by $C\rho$. Each positive
+order derivative falling on $\varphi(\rho|\zeta|)$ contributes at
+least one factor $\rho$ by the chain rule. Derivatives of $|\zeta|$
+are bounded on the support of $\psi$.
+
+Proposition~\ref{prop:c8-sobolev}
+bounds its kernel in $L^1$ by $C\rho$, unchanged by dilation.
+These costs sum, and only finitely many other annuli occur. This
+proves a uniform $L^1$ bound including the subtracted term.
+
+Young gives the two endpoint estimates. The $L^2$ norm is bounded
+by $C_0$. Interpolate separately between $1,2$ and between $2,\infty$
+to obtain the stated power. For $p\le2$ the coefficient of the
+$L^1$ endpoint in $1/p=\theta+(1-\theta)/2$ is $\theta=2/p-1$.
+For $p\ge2$ the coefficient of the $L^\infty$ endpoint in
+$1/p=(1-\theta)/2$ is $\theta=1-2/p$. Thus the loss in both cases
+is exactly the upper bound $\delta^{-(n-1)\theta/2}$ with
+$\theta=|2/p-1|$.
+\end{proof}
+
+\begin{lemma}[Testing a compactly supported symbol]\label{lem:c8-compact}
+If $m$ is bounded, compactly supported and an $L^p$ multiplier, then
+$\check m\in L^p$.
+\end{lemma}
+
+\begin{proof}
+Take $f\in\LPS$ with $\widehat f$ smooth, compactly supported and one
+on the support of $m$. Then $T_m f=\check m$.
+\end{proof}
+
+\begin{lemma}[The Bochner--Riesz kernel]\label{lem:c8-bessel}
+For $a\ge0$ and $r=|x|>0$,
+\begin{equation}\label{eq:c8-bessel}
+ K_a(x)=\mathcal F^{-1}[(1-|\cdot|^2)_+^a](x)
+ =\pi^{-a}\Gamma(a+1)r^{-n/2-a}J_{n/2+a}(2\pi r),
+\end{equation}
+where order zero of the means denotes the ball projection.
+\end{lemma}
+
+\begin{proof}
+Rotate $x$ to $re_1$ and integrate first on the slices $\xi_1=s$.
+Scaling the other $n-1$ coordinates by $(1-s^2)^{1/2}$ gives
+\[
+ K_a(x)=\frac{\pi^{(n-1)/2}\Gamma(a+1)}
+                  {\Gamma(a+1+(n-1)/2)}
+ \int_{-1}^1 e^{2\pi irs}(1-s^2)^{a+(n-1)/2}\,ds .
+\]
+The factor is the integral of $(1-|z|^2)^a$ over the unit ball
+in $\LPR^{n-1}$, by polar coordinates and the beta integral.
+It is $1$ if $n=1$. Explicitly, with $m=n-1\ge1$ the substitution
+$\xi'=(1-s^2)^{1/2}z$ contributes $(1-s^2)^{m/2}$ in the volume
+element and $(1-s^2)^a$ in the power. The remaining integral is
+\[
+ \begin{aligned}
+ \int_{|z|<1}(1-|z|^2)^a\,dz
+ &=\frac{2\pi^{m/2}}{\Gamma(m/2)}\int_0^1(1-u^2)^a u^{m-1}\,du\\
+ &=\frac{\pi^{m/2}}{\Gamma(m/2)}
+        \int_0^1(1-v)^a v^{m/2-1}\,dv
+ =\frac{\pi^{m/2}\Gamma(a+1)}{\Gamma(a+1+m/2)} .
+ \end{aligned}
+\]
+For the last step the beta identity follows by multiplying the
+gamma integrals for $m/2$ and $a+1$, putting the two arguments
+equal to $tv$ and $t(1-v)$, and using the Jacobian $t$. The
+$t$-integral is $\Gamma(m/2+a+1)$. Compare now with the integral
+representation
+\[
+ J_\nu(t)=\frac{(t/2)^\nu}{\sqrt\pi\,\Gamma(\nu+1/2)}
+          \int_{-1}^1 e^{its}(1-s^2)^{\nu-1/2}\,ds
+ \qquad (\nu>-1/2,\ t>0)
+\]
+to get \eqref{eq:c8-bessel}, including the factor $\pi^{-a}$.
+\end{proof}
+
+\LPlead{Oscillation of the kernel.}
+For clarity we derive the asymptotic needed from the same slice
+integral. For $\gamma>-1$ and $b$ smooth with compact support on
+$[0,\infty)$,
+\begin{equation}\label{eq:c8-endpoint}
+ \int_0^\infty e^{-itu}u^\gamma b(u)\,du
+ = b(0)\Gamma(\gamma+1)e^{-i\pi(\gamma+1)/2}t^{-\gamma-1}
+     + O_b(t^{-\gamma-2}) \qquad (t\to+\infty).
+\end{equation}
+Subtract $b(0)e^{-u}$ from $b(u)$. The subtracted term integrates to
+$b(0)\Gamma(\gamma+1)(1+it)^{-\gamma-1}$ by the Laplace integral.
+For this complex parameter, one can check the Laplace formula
+without moving a contour. Let
+$F(t)=\int_0^\infty e^{-(1+it)u}u^\gamma\,du$. Differentiating
+under the integral is justified by $u^{\gamma+1}e^{-u}$.
+Integration by parts gives
+\[
+ F'(t)=-i\int_0^\infty u^{\gamma+1}e^{-(1+it)u}\,du
+      =\frac{-i(\gamma+1)}{1+it}F(t).
+\]
+Thus $(1+it)^{\gamma+1}F(t)=F(0)=\Gamma(\gamma+1)$, with argument
+$\arctan t$. Since $\arctan t=\pi/2+O(t^{-1})$ and
+$|1+it|=t(1+O(t^{-2}))$, this gives the claimed leading phase
+and error. The remaining amplitude is $u^{\gamma+1}$ times a
+smooth rapidly decreasing function, because
+$(b(u)-b(0)e^{-u})/u$ has a removable singularity at zero. Its integral on $0<u<1/t$ is $O(t^{-\gamma-2})$.
+On $u\ge1/t$ integrate by parts $N>\gamma+2$ times. The derivative
+of order $l$ near zero is $O(u^{\gamma+1-l})$, so every boundary
+term has this same bound in $t$, and the final integral costs at most
+$C t^{-N}(1+\int_{1/t}^1u^{\gamma+1-N}du)=O(t^{-\gamma-2})$.
+This proves \eqref{eq:c8-endpoint}.
+
+Use smooth cutoffs near $s=\pm1$. At $s=1$ put $u=1-s$ and
+$\gamma=a+(n-1)/2$. The smooth factor has value $2^\gamma$ at
+zero. The other endpoint gives the complex conjugate, and repeated
+integration by parts gives arbitrary decay away from both ends. With
+$d=\gamma+1=(n+1+2a)/2$ the result is
+\begin{equation}\label{eq:c8-oscillation}
+ K_a(x)=c_{n,a}r^{-d}\cos(2\pi r-\pi d/2)+O(r^{-d-1}),
+ \qquad c_{n,a}>0 .
+\end{equation}
+In fact $c_{n,a}=\pi^{-1-a}\Gamma(a+1)$, since summing the two
+endpoint terms contributes the factor
+$2^{\gamma+1}\Gamma(d)/(2\pi)^d$ to the slice constant.
+As a check take $n=3,a=0$ and write $t=2\pi r$. Differentiating
+$\int_{-1}^1e^{its}\,ds=2\sin(t)/t$ twice gives
+\[
+ K_0(x)=\pi\int_{-1}^1e^{its}(1-s^2)\,ds
+        =4\pi\frac{\sin t-t\cos t}{t^3}.
+\]
+The limit at zero is $4\pi/3$, the volume of the unit ball. At
+infinity the first term of order $r^{-2}$ is $-\cos(2\pi r)/(\pi r^2)$,
+in agreement with $d=2$ in \eqref{eq:c8-oscillation}.
+
+The kernel is bounded near zero by the integral of the symbol. At
+infinity its absolute value has no positive lower bound of order
+$r^{-d}$ valid at every radius.
+
+\begin{proof}[Proof of Theorem~\ref{th:c8-br}]
+For the positive results we group frequencies according to distance
+from the sphere. Choose $\theta\in C_c^\infty((1/2,2))$ giving
+$\sum_{k\in\mathbb Z}\theta(2^k s)=1$ for $s>0$, for instance the
+square of \eqref{eq:c8-psi} on the positive axis. In $r=|\xi|<1$
+split off the terms $k\ge4$ with $s=1-r$ and set
+\[
+ \varphi_k(r)=2^{ka}(1-r^2)^a\theta(2^k(1-r)),
+ \qquad \delta_k=2^{-k-1}.
+\]
+Extend by zero outside the indicated shell. Its distance to the
+sphere is between $\delta_k$ and $4\delta_k$. To check all derivative
+bounds at once, set $u=2^k(1-r)$. Then
+\[
+ \begin{aligned}
+ \varphi_k(r)&=F_k(u),\qquad
+ F_k(u)=u^a(2-2^{-k}u)^a\theta(u),\\
+ \frac{d^l}{dr^l}\varphi_k(r)
+   &=(-2^k)^l F_k^{(l)}(2^k(1-r)).
+ \end{aligned}
+\]
+On the support of $\theta$ both positive bases stay in a fixed
+compact subinterval of $(0,\infty)$. Every derivative of order
+$l$ of $F_k$ is therefore bounded uniformly in $k$, even for
+nonintegral $a$. The remaining part of the symbol vanishes near
+$r=1$ because all active indices there are at least four. It agrees
+with $(1-|\xi|^2)^a$ near the origin, so is smooth and compactly
+supported inside the ball. The coefficient of the normalized shell
+is $2^{-ka}$. Lemma~\ref{lem:c8-shell} now bounds the sum of
+operator norms by
+\[
+ C+C'\sum_{k\ge4}
+ 2^{-k\{a-(n-1)|1/p-1/2|\}} .
+\]
+Whenever the exponent in braces is positive, the sum converges.
+On $L^2$ the sum has the right symbol by the partition. For the
+endpoint assertions the kernels themselves sum in $L^1$.
+
+Conversely, Lemma~\ref{lem:c8-compact} forces $K_a\in L^p$, and
+duality forces $K_a\in L^{p'}$ since the symbol is real. At $p=\infty$
+test the putative estimate on Schwartz functions against $L^1$
+tests and use the supremum over smooth bounded tests of compact
+support to obtain the $L^1$ bound for the adjoint.
+
+In each unit interval of radii far enough out, the cosine in
+\eqref{eq:c8-oscillation} has absolute value at least $1/2$ on a
+set of fixed positive length. For finite $s$ and large $L$, polar coordinates therefore give
+\[
+\int_{|x|\ge L}|K_a(x)|^s\,dx
+\ge c\sum_{l\ge L} l^{n-1}l^{-ds}=c\sum_{l\ge L}l^{n-1-ds}.
+\]
+Finiteness requires $ds>n$, including
+failure at equality. Apply this to $s=p,p'$ whenever finite to get
+the strict necessary inequality. For $1<p<\infty$ the conversion
+is
+\[
+ \frac1p<\frac dn=\frac12+\frac{2a+1}{2n},
+ \qquad
+ 1-\frac1p=\frac1{p'}<\frac dn .
+\]
+The second inequality bounds $1/p$ from below. At $p=1$ or
+$p=\infty$ the finite exponent to test is $s=1$, requiring
+$d>n$, equivalently $a>(n-1)/2$. The divergence at $ds=n$ follows
+from the harmonic series, even though the kernel has infinitely
+many oscillations.
+\end{proof}
+
+\HARemark{How a uniform bound yields norm convergence}
+For $1\le p<\infty$ in the proved range, $B_R^a f\to f$ in norm.
+First take $g$ Schwartz with $\widehat g$ supported in $B(0,L)$.
+For $R>2L$ the factor $(1-|\xi|^2/R^2)^a$ is smooth there and
+tends to one with all derivatives on this fixed ball. Thus
+$(B_R^a-I)g\to0$ in the Schwartz topology, hence in $L^p$.
+
+Such $g$ are dense. First approximate $f$ by a smooth compactly
+supported function $h$. Take $\chi\in C_c^\infty$ equal to one
+near zero, put $\phi=\check\chi$ and
+$\phi_\varepsilon(x)=\varepsilon^{-n}\phi(x/\varepsilon)$.
+Then $\int\phi=1$ and $g=\phi_\varepsilon*h$ has smooth compactly
+supported transform $\chi(\varepsilon\xi)\widehat h(\xi)$. Moreover
+\[
+ \|g-h\|_p\le\int |\phi(z)|\,\|h(\cdot-\varepsilon z)-h\|_p\,dz
+ \longrightarrow0
+\]
+by continuity of translation and domination by $2|\phi(z)|\|h\|_p$.
+If $C$ bounds the operator norms, use
+\[
+ \|B_R^a f-f\|_p\le (C+1)\|f-g\|_p+\|B_R^a g-g\|_p .
+\]
+First choose $g$ and then enlarge $R$. A supremum over $R$ inside
+the norm is a separate question.
+
+
+% Textbook, p. 172
+\section{Return to singular integrals}\label{sec:return-to-singular-integrals}
+
+A rough kernel supported away from the origin can have an integrable
+Fourier transform only under substantial regularity. A small power of
+decay is much easier to arrange. The question is how to exploit it
+when infinitely many dilations are superposed.
+
+\HAIdea{Follow one frequency through all the dilations}
+On the line consider the signed step
+$K=\LPind_{(0,1)}-\LPind_{(1,2)}$. Its integral vanishes. The
+second piece is a translate of the first, hence for $\xi\ne0$
+\[
+ \begin{aligned}
+ \widehat K(\xi)
+  &=(1-e^{-2\pi i\xi})\int_0^1 e^{-2\pi i t\xi}\,dt
+    =\frac{(1-e^{-2\pi i\xi})^2}{2\pi i\xi},\\
+ |\widehat K(\xi)|
+  &\le\min\big(2\pi|\xi|,\,2/(\pi|\xi|)\big).
+ \end{aligned}
+\]
+Use $|1-e^{-2\pi i\xi}|\le2\pi|\xi|$ for the first estimate and
+the bound two for the second. At frequency $|\xi|=1/8$, dilating
+the spatial kernel by $2^j$ evaluates this transform at modulus
+$2^{j-3}$. Using the increasing power for $j\le3$ and the decreasing
+power for $j>3$ gives
+\[
+ \sum_{j\in\mathbb Z}|\widehat K(2^j\xi)|
+ \le 2\pi\sum_{j\le3}2^{j-3}+\frac2\pi\sum_{j>3}2^{3-j}
+ =4\pi+\frac2\pi .
+\]
+Replacing $|\xi|$ by half its value shifts the entire calculation
+one index to the right without changing the sum. By contrast, if
+$\int K\ne0$, each term tends to the same nonzero mass as
+$j\to-\infty$ before taking absolute values.
+
+\begin{theorem}[Cancellation and Fourier decay]\label{th:c8-decay}
+Let $K\in L^1(\LPR^n)$ have compact support, $\int K=0$ and
+$|\widehat K(\xi)|\le A|\xi|^{-a}$ for some $a>0$ and $\xi\ne0$.
+Put $K_j(x)=2^{-jn}K(2^{-j}x)$. For $1<p<\infty$,
+\[
+ Tf=\sum_{j\in\mathbb Z}K_j*f,\qquad
+ \|Tf\|_p\le C_p\|f\|_p .
+\]
+The sum converges in $L^p$ and the same bound holds with any factors
+$|\varepsilon_j|\le1$ inserted in the sum. The constant depends also
+on $n,a,A,\|K\|_1$ and a radius containing the support.
+\end{theorem}
+
+\begin{proof}
+We prove the assertion for finite measures at the same time. In fact
+let $\nu^{(j)}$ be a possibly different complex measure for each $j$,
+all supported in $B(0,R)$ with $R\ge1$, uniformly bounded in total
+variation, of mass zero and satisfying the same decay estimate.
+Write $\nu_j$ for its pushforward by $z\mapsto2^jz$. The special
+case $d\nu^{(j)}=K\,dx$ gives $d\nu_j=K_j\,dx$. The scale index
+now increases with the \emph{spatial} radius, so that
+$\widehat{\nu_j}(\xi)=\widehat{\nu^{(j)}}(2^j\xi)$.
+Subtracting one from the exponential gives
+\begin{equation}\label{eq:c8-decay}
+ |\widehat{\nu_j}(\xi)|
+ \le C\min(2^j|\xi|,(2^j|\xi|)^{-a}) .
+\end{equation}
+Indeed the low-frequency estimate uses the uniform first absolute
+moment of $\nu^{(j)}$. Explicitly,
+\[
+ \left|\int (e^{-2\pi i2^j z\cdot\xi}-1)\,d\nu^{(j)}(z)\right|
+ \le 2\pi R\,2^j|\xi|\,\|\nu^{(j)}\| .
+\]
+For fixed $\xi\ne0$ choose $l$ with
+$2^l|\xi|\le1<2^{l+1}|\xi|$. The sum of the absolute values is
+bounded independently of $\xi$ since
+\[
+ \sum_{j\le l}2^j|\xi|+\sum_{j>l}(2^j|\xi|)^{-a}
+ \le2+(1-2^{-a})^{-1}.
+\]
+The splitting point depends on $\xi$. This gives a uniform bound
+for the sum, while individual tails need only tend to zero at
+each fixed frequency. More precisely, for $f\in L^2$,
+\[
+ \sup_{\substack{F\subset\{|j|>N\}\\ F\ \mathrm{finite}}}
+ \Big\|\sum_{j\in F}\varepsilon_j\nu_j*f\Big\|_2^2
+ \le\int \Big(\sum_{|j|>N}|\widehat{\nu_j}(\xi)|\Big)^2
+                  |\widehat f(\xi)|^2\,d\xi\longrightarrow0 .
+\]
+The integrable majorant is $C|\widehat f|^2$. This proves the
+$L^2$ Cauchy criterion, including arbitrary finite tails.
+
+\HARemark{A uniform bound need not give a uniform tail}
+For the step function just considered, evaluate the first omitted
+term at the moving frequency $\xi_N=2^{-N-2}$. Then
+\[
+ \sum_{|j|>N}|\widehat K(2^j\xi_N)|
+ \ge|\widehat K(2^{N+1}\xi_N)|=|\widehat K(1/2)|=4/\pi .
+\]
+So the absolute tails need not go to zero uniformly in frequency.
+The $L^2$ argument integrates against one fixed $|\widehat f|^2$.
+This distinction is the reason for applying dominated convergence
+after the input has been chosen.
+
+\LPlead{Offset from the matching scale.}
+Take a finite set $E\subset\mathbb Z$ and keep the factors
+$\varepsilon_j$. Let $\Phi$ be Schwartz with
+$\widehat\Phi=\psi^2$ from \eqref{eq:c8-psi}, and
+$\Phi_l(x)=2^{-ln}\Phi(2^{-l}x)$. For $k\in\mathbb Z$ define
+\[
+ U_k f=\sum_{j\in E}\varepsilon_j\nu_j*\Phi_{j+k}*f .
+\]
+For each $j$, summing $\widehat\Phi(2^{j+k}\xi)$ over $k$ gives
+one for $\xi\ne0$. On its support $2^j|\xi|\asymp 2^{-k}$.
+For fixed $k$ only a bounded number of $j$ contribute at each
+frequency. Consequently, with $\alpha=\min(a,1)$,
+\begin{equation}\label{eq:c8-offset}
+ \|U_k f\|_2\le C 2^{-\alpha|k|}\|f\|_2,\qquad
+ \sum_k U_k f=\sum_{j\in E}\varepsilon_j\nu_j*f
+ \quad\text{in }L^2 .
+\end{equation}
+For example, take $|\xi|=2^{-5}$. Only $j+k=5$ can contribute at
+this exact frequency, because $\widehat\Phi$ vanishes at the two
+boundary radii $1/2$ and $2$. For $k=3$ the contributing $j$ is
+$2$, and the first term of the minimum in \eqref{eq:c8-decay} is
+$2^{-3}$. For $k=-3$ we get $j=8$ and the second term gives
+$2^{-3a}$.
+
+More generally on the window
+$2^{-k-1}<2^j|\xi|<2^{-k+1}$, at most two consecutive integers
+$j$ are possible. Thus the gain for $k>0$ uses cancellation and
+the gain for $k<0$ uses the assumed decay. We need an estimate away from $2$ that grows
+slowly enough for interpolation.
+
+\input{figures/learn08-offset}
+
+\LPlead{The integral of a kernel difference.}
+Fix $h\ne0$ and put $t=|h|$, $s=2^{j+k}$. Denote the integral of
+the absolute difference at displacement $h$ for the $j$th kernel
+$\nu_j*\Phi_{j+k}$ over $|x|>2t$ by $I_j$. We use three bounds.
+\begin{align*}
+ I_j&\le C &&\text{by the total mass bound and }\|\Phi\|_1,\\
+ I_j&\le C t/s &&\text{by }\|\nabla\Phi_{j+k}\|_1=s^{-1}\|\nabla\Phi\|_1,\\
+ I_j&\le C s/t &&\text{if }2^jR\le t/2 .
+\end{align*}
+For the last inequality, $|z|\le t/2$ on the support of $\nu_j$.
+Both $x-h-z$ and $x-z$ have length greater than $t/2$ in the
+integration region. Integrating against $d|\nu_j|(z)$ leaves at
+most $C\int_{|u|>t/(2s)}|\Phi(u)|\,du\le C's/t$.
+
+For the tail inequality just used, on $|u|>t/(2s)$ insert
+$1\le 2s|u|/t$ and use $\int |u||\Phi(u)|\,du<\infty$. For the
+second bound one can first integrate over all $x$. The fundamental
+theorem of calculus and Tonelli give
+\[
+ I_j\le\int d|\nu_j|(z)\int_0^1\int
+       |h||\nabla\Phi_{j+k}(x-z-\theta h)|\,dx\,d\theta
+ =\|\nu_j\|\,\|\nabla\Phi\|_1\,t/s.
+\]
+These two estimates are useful on opposite sides of $s=t$.
+Let $j_0$ be the least integer with $2^{j_0+k}\ge t$. Then
+\[
+ \sum_{j\ge j_0}t\,2^{-j-k}\le 2,\qquad
+ \sum_{j<j_0}2^{j+k}/t<2 .
+\]
+Use the second bound for $s\ge t$, and the third for those $s<t$
+where $2^jR\le t/2$. The remaining indices satisfy
+\[
+ \log_2 t-\log_2(2R)<j<\log_2 t-k .
+\]
+The number of integers here is at most
+$1+\max(0,\log_2(2R)-k)\le C_R+|k|$. The position of this
+interval can depend on $h$, but the bound for its length does not. Use the first bound there. Thus the
+Hörmander constant of the sum is $O(1+|k|)$, independently of
+$E$ and the coefficients. Theorem~\ref{th:c5-cz} gives
+\[
+ |\{|U_k f|>\lambda\}|
+    \le C(1+|k|)\lambda^{-1}\|f\|_1 .
+\]
+
+\LPlead{Summing the estimates.}
+If $1<p<2$, put $1/p=1-\theta+\theta/2$.
+Theorem~\ref{th:c2-marcinkiewicz} and \eqref{eq:c8-offset} give
+\[
+ \|U_k\|_{L^p\to L^p}
+ \le C_p(1+|k|)^{1-\theta}2^{-\alpha\theta|k|}.
+\]
+Here $\theta=2(1-1/p)$ is positive for every $p>1$. The ratio
+of successive bounds in $|k|$ tends to $2^{-\alpha\theta}<1$,
+so the series in $k$ now converges in operator norm. On $L^2\cap L^p$
+its sum agrees with the finite convolution sum by
+\eqref{eq:c8-offset}. The reflected conjugate measures meet the
+same hypotheses, so duality gives the uniform estimate for $p>2$.
+
+Finally take $f\in\LPS$. Finite tails converge to zero in $L^2$ by
+\eqref{eq:c8-decay}. For $p\ne2$ take $r$ strictly beyond $p$ on
+the same side of $2$, with $1<r<\infty$. Hölder between the
+vanishing $L^2$ norm and the uniform $L^r$ bound gives vanishing
+$L^p$ tails. Density and the uniform bounds extend this Cauchy
+criterion to every $f\in L^p$. In detail, for any finite tail
+$V_F=\sum_{j\in F}\varepsilon_j\nu_j*$, any Schwartz $g$, and
+$1/p=\lambda/2+(1-\lambda)/r$ we have
+\[
+ \|V_F f\|_p
+ \le C_p\|f-g\|_p
+     +\|V_F g\|_2^\lambda (C_r\|g\|_r)^{1-\lambda}.
+\]
+First choose $g$ to make the first term small, \emph{then} send the
+indices in $F$ to infinity in absolute value. The second term tends
+to zero uniformly in the finite set, since $g$ is now fixed.
+No interchange of two infinite sums on a general $L^p$ input was
+needed.
+\end{proof}
+
+\HARemark{How much interpolation suffices?}
+Take $p=4/3$ and $a=1/2$. We have $\theta=2(1-3/4)=1/2$, so
+the operator norm of the $k$th group costs at most
+\[
+ C(1+|k|)^{1/2}2^{-|k|/4}.
+\]
+To bound the sum explicitly put $r=2^{-1/4}<1$ and use
+$\sqrt{1+l}\le1+l$ for $l\ge0$. The sum of these upper bounds is
+at most
+\[
+ 2C\sum_{l=0}^\infty(1+l)r^l
+   =2C\sum_{l=0}^\infty\sum_{m=0}^l r^l
+   =\frac{2C}{(1-r)^2}.
+\]
+The geometric factor can be quite close to one as $p$ decreases.
+At $p=1$ it becomes one and this proof ceases to give a bound for
+the sum.
+
+\subsection{Rough homogeneous kernels}
+
+Write $y'=y/|y|$ and let $d\sigma$ be area measure on
+$\LPsph^{n-1}$. The following calculation recovers the $L^q$
+angular case of Theorem~\ref{th:c4-homogeneous} by another route.
+
+For $1<q\le\infty$ and $\Omega\in L^q$ of mean zero, the symbol
+in \eqref{eq:c4-multiplier} has a continuous representative on the
+sphere. Indeed its bracket is a rotation of a fixed $L^{q'}$ function
+by \eqref{eq:c4-log}. If $e'\to e$, choose rotations taking $e$ to
+$e'$ and tending to the identity. They act continuously in $L^{q'}$
+by approximation by continuous functions, so Hölder gives convergence
+after pairing with $\Omega$. For $n=1$ the sphere is discrete.
+
+\begin{lemma}[A rough annulus]\label{lem:c8-rough}
+For $n\ge2$, $\Omega\in L^q(\LPsph^{n-1})$, $1<q\le\infty$, let
+\[
+ K(y)=|y|^{-n}\Omega(y')\LPind_{\{1<|y|\le2\}} .
+\]
+For every $0<a<1/q'$,
+$|\widehat K(\xi)|\le C_{n,q,a}\|\Omega\|_q|\xi|^{-a}$ for $\xi\ne0$.
+\end{lemma}
+
+\begin{proof}
+In polar coordinates
+\[
+ \widehat K(\xi)=\int_{\LPsph^{n-1}}\Omega(u)I(u\cdot\xi)\,d\sigma(u),
+ \qquad I(v)=\int_1^2 e^{-2\pi irv}\frac{dr}{r}.
+\]
+The direct estimate gives $|I(v)|\le\log 2$. For $v\ne0$,
+\[
+ I(v)=-\left[\frac{e^{-2\pi irv}}{2\pi i v r}\right]_1^2
+       -\frac1{2\pi i v}\int_1^2\frac{e^{-2\pi irv}}{r^2}\,dr .
+\]
+The two boundary values and the integral are bounded in sum by
+$(1+1/2+1/2)/(2\pi|v|)$. Thus
+$|I(v)|\le C\min(1,|v|^{-1})\le C|v|^{-a}$.
+After factoring out $|\xi|^{-a}$ use Hölder on the sphere. The remaining integral is
+\[
+\int_{\LPsph^{n-1}} |u\cdot\xi'|^{-aq'}\,d\sigma(u)
+=|\LPsph^{n-2}|\int_{-1}^1 |s|^{-aq'}(1-s^2)^{(n-3)/2}\,ds .
+\]
+
+To see the surface factor rotate $\xi'$ to the first coordinate
+and parametrize $u=(s,\sqrt{1-s^2}\,\omega)$ with
+$\omega\in\LPsph^{n-2}$. The angular area scales by
+$(1-s^2)^{(n-2)/2}$, and the tangent vector in $s$ has length
+$(1-s^2)^{-1/2}$ and is orthogonal to those angular directions.
+
+Near the equator the integral reduces to
+$\int_0^{1/2}s^{-aq'}ds$, which is finite for $aq'<1$.
+Near either endpoint the remaining exponent $(n-3)/2$ is at least
+$-1/2$, even for $n=2$ where the two values of $\omega$ describe
+the two semicircles.
+\end{proof}
+
+\begin{corollary}[Mean-zero angular part]\label{cor:c8-rough}
+Under the preceding hypotheses, if $\int\Omega\,d\sigma=0$, then
+\[
+ Tf(x)=\operatorname{p.v.}\int_{\LPR^n}
+     \frac{\Omega(y')}{|y|^n}f(x-y)\,dy
+\]
+on Schwartz inputs extends boundedly to $L^p$ for $1<p<\infty$.
+\end{corollary}
+
+\begin{proof}
+The annular kernel has $L^1$ norm $(\log2)\|\Omega\|_1$ and mass
+$(\log2)\int\Omega\,d\sigma=0$. Its dilates are exactly the successive
+annular restrictions of the homogeneous kernel. Apply
+Theorem~\ref{th:c8-decay} and Lemma~\ref{lem:c8-rough}.
+On Schwartz inputs the sum equals the principal value. On small
+annuli subtract $f(x)$, gaining a factor $|y|$. Indeed for any
+$0<r<s\le1$,
+\[
+ \begin{aligned}
+ \left|\int_{r<|y|\le s}\frac{\Omega(y')}{|y|^n} f(x-y)\,dy\right|
+ &\le\int_r^s\int_{\LPsph^{n-1}}
+    |\Omega(u)|\,|f(x-tu)-f(x)|\,d\sigma(u)\frac{dt}{t}\\
+ &\le (s-r)\|\nabla f\|_\infty\|\Omega\|_1 .
+ \end{aligned}
+\]
+The subtracted term has zero integral on every such annulus, even
+if neither radius is dyadic. At radii $t>2|x|+1$ the integrand
+$|f(x-tu)|$ is bounded by $C_Nt^{-N}$ uniformly in $u$.
+This gives the ordinary pointwise principal value. A subsequence
+of the dyadic partial sums converges almost everywhere to their
+$L^p$ limit, identifying that limit with the principal value.
+\end{proof}
+
+\subsection{Random signs and maximal averages}
+
+\begin{corollary}[Square functions from dilates]\label{cor:c8-square}
+Under the hypotheses of Theorem~\ref{th:c8-decay}, including its
+version for the measures in the proof,
+\[
+ \left\|\Big(\sum_j|\nu_j*f|^2\Big)^{1/2}\right\|_p
+ \le C_p\|f\|_p,\qquad 1<p<\infty .
+\]
+\end{corollary}
+
+\begin{proof}
+On $[0,1)$ take $r_l(t)$ to be $1$ or $-1$ according as the
+fractional part of $2^lt$ lies in the second or first half of the
+unit interval, $l=0,1,\ldots$. The dyadic partition into intervals
+of length $2^{-N}$ gives each sign pattern of the first $N$ functions
+once. Thus these Rademacher variables are independent symmetric signs.
+For any finite family $(z_j)$ and distinct such signs, relabelled
+$r_j$, the Khintchine inequalities are
+\begin{equation}\label{eq:c8-khintchine}
+ \left(\mathbb E\left|\sum_j r_jz_j\right|^p\right)^{1/p}
+     \asymp_p \Big(\sum_j|z_j|^2\Big)^{1/2} .
+\end{equation}
+\LPlead{A check with four factors.}
+Write $Z=\sum_j r_j z_j$ and $s^2=\sum_j|z_j|^2$. For real
+coefficients, a direct expansion at $p=4$ shows why the square
+sum is natural. Independence and $\mathbb E r_j=0$ kill every
+monomial in which an index occurs an odd number of times. Four
+equal indices give one term each. Two pairs of distinct indices
+can be placed in $\binom42=6$ ways. Hence
+\[
+ \begin{aligned}
+ \mathbb E Z^4
+   &=\sum_j z_j^4+6\sum_{i<j}z_i^2z_j^2\\
+   &=3\Big(\sum_j z_j^2\Big)^2-2\sum_j z_j^4 .
+ \end{aligned}
+\]
+In particular $s^4\le\mathbb E Z^4\le3s^4$. With three coefficients
+equal to one the eight equally likely sign choices give
+$\mathbb P(|Z|=3)=1/4$ and $\mathbb P(|Z|=1)=3/4$. The fourth
+moment is $81/4+3/4=21$, as predicted by $3\cdot3^2-2\cdot3$.
+
+\LPlead{All exponents at once.}
+For real $z_j$ independence gives
+\[
+ \mathbb E e^{tZ}=\prod_j\frac{e^{tz_j}+e^{-tz_j}}2
+       =\prod_j\cosh(tz_j)\le e^{t^2s^2/2}.
+\]
+Indeed $(2k)!\ge2^k k!$ by keeping only the even factors, so the
+series of $\cosh v$ is bounded termwise by that of $e^{v^2/2}$.
+For $t>0$, Markov's inequality gives
+$\mathbb P(Z>u)\le e^{-tu+t^2s^2/2}$. The exponent is minimized
+at $t=u/s^2$. Applying the same estimate to $-Z$ gives
+$\mathbb P(|Z|>u)\le2 e^{-u^2/(2s^2)}$ if $s>0$.
+Integrating in layers and setting $v=u/s$ gives
+\[
+ \mathbb E|Z|^p
+ \le 2p\,s^p\int_0^\infty v^{p-1}e^{-v^2/2}\,dv\le C_p s^p .
+\]
+For complex coefficients apply the real estimate to both components.
+Each of their squared coefficient sums is at most $s^2$, and
+$|Z|^p\le 2^{p-1}(|\operatorname{Re}Z|^p+|\operatorname{Im}Z|^p)$
+for $p\ge1$. For $0<p<1$ use subadditivity of $t^p$ in place
+of convexity, replacing $2^{p-1}$ by one. This gives the desired
+upper estimate.
+
+For the lower bound assume $s>0$. Independence gives
+\[
+ \mathbb E|Z|^2=\sum_{i,j}z_i\overline{z_j}\mathbb E(r_ir_j)=s^2,
+\]
+since $\mathbb E(r_ir_j)=0$ for $i\ne j$ and $r_j^2=1$.
+Put $E=\{|Z|>s/\sqrt2\}$. The complement can account for at most
+half of this second moment. On $E$ use Cauchy--Schwarz and the
+upper estimate at $p=4$ to obtain
+\[
+ \begin{aligned}
+ \tfrac12s^2
+ &\le\mathbb E(|Z|^2\LPind_E)\\
+ &\le(\mathbb E|Z|^4)^{1/2}\mathbb P(E)^{1/2}
+ \le\sqrt{C_4}\,s^2\mathbb P(E)^{1/2}.
+ \end{aligned}
+\]
+Divide by $s^2$ and square. This yields
+$\mathbb P(E)\ge1/(4C_4)$ and
+\[
+ \mathbb E|Z|^p\ge (s/\sqrt2)^p\mathbb P(E)\ge c_p s^p .
+\]
+The case $s=0$ is immediate.
+
+For a finite index set, including negative indices if needed, use
+\eqref{eq:c8-khintchine} at each $x$ with $z_j=\nu_j*f(x)$. By
+Fubini the $p$th power of the square norm is at most
+$C_p\mathbb E\|\sum_j r_j\nu_j*f\|_p^p\le C_p'\|f\|_p^p$.
+Increase the finite sets. This argument explains the usefulness of
+having kept arbitrary signs throughout the proof.
+\end{proof}
+
+The choice of random variables also matters.
+Exercises~\ref{fa:ex:8.11} and~\ref{fa:ex:8.12} use Gaussians to
+obtain an exact vector norm bound and a weak estimate.
+
+\begin{corollary}[Lacunary maximal averages]\label{cor:c8-maximal}
+Let $\mu$ be a compactly supported finite measure with
+$|\widehat\mu(\xi)|\le A|\xi|^{-a}$ for some $a>0$.
+If $\mu_j$ is its pushforward under $y\mapsto 2^j y$, then
+\[
+ \left\|\sup_{j\in\mathbb Z}|\mu_j*f|\right\|_p\le C_p\|f\|_p
+ \qquad(1<p\le\infty).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose a smooth compactly supported $\phi$ with integral one and put
+$\nu=\mu-\widehat\mu(0)\phi\,dx$. This compactly supported measure has
+zero mass. Its transform has the required decay by rapid decay of
+$\widehat\phi$ at infinity and boundedness near zero. The supremum
+for its dilates is dominated by the square function of
+Corollary~\ref{cor:c8-square}. The dilates of $\phi$ convolved with
+$f$ are dominated in absolute value by $C_\phi Mf$, by comparison
+with a normalized ball. This gives the finite exponents. Total
+variation alone gives the $L^\infty$ bound.
+\end{proof}
+
+\begin{corollary}[Dyadic spherical maximal theorem]\label{cor:c8-spherical}
+For $n\ge2$ and normalized surface measure $d\sigma_0$ on the unit
+sphere, the operator
+$\sup_{j\in\mathbb Z}|\int f(x-2^j u)\,d\sigma_0(u)|$
+is bounded on $L^p(\LPR^n)$ for $1<p\le\infty$.
+\end{corollary}
+
+\begin{proof}
+After rotation and slicing,
+$\widehat{\sigma_0}(\xi)=c_n\int_{-1}^1 e^{-2\pi i|\xi|s}
+(1-s^2)^{(n-3)/2}\,ds$. Formula~\eqref{eq:c8-endpoint} with
+$\gamma=(n-3)/2>-1$ gives decay $C|\xi|^{-(n-1)/2}$ at infinity.
+This is a positive power even for the circle. Use
+Corollary~\ref{cor:c8-maximal}. The radius for index $j$ is $2^j$.
+\end{proof}
+
+\LPlead{Why there is a dimension restriction.}
+On the line the normalized sphere consists of two equal atoms at
+$\pm1$. For $f=\LPind_{(0,1)}$,
+\[
+ \sup_{j\in\mathbb Z}\tfrac12|f(x-2^j)+f(x+2^j)|
+ \ge\tfrac12\qquad (2^j<x<2^j+1,\ j=1,2,\ldots).
+\]
+These intervals are disjoint. The output is therefore in no finite
+$L^p$ and even its level set at height $1/4$ has infinite measure.
+The Fourier transform of this atomic probability is $\cos(2\pi\xi)$,
+which has no decay.
+
+All the measure convolutions above make sense on equivalence classes.
+For each fixed measure, Fubini and translation invariance show that
+changing $f$ on a null set changes the convolution only on a null
+set. Countably many dilates share a common exceptional set. Continuous
+families of radii need additional care, as in the Notes.
+
+
+% Textbook, p. 178
+\section[The maximal function and the Hilbert transform along a parabola]%
+  {The maximal function and the Hilbert transform\newline along a parabola}%
+\label{sec:parabola}
+
+\HAIdea{Choose a dilation that preserves both derivatives}
+Imagine rescaling the two coordinates by different powers of $r$.
+If $u_r(x)=u(rx_1,r^\beta x_2)$, the chain rule gives
+\[
+ \begin{aligned}
+ \partial_2 u_r(x)&=r^\beta(\partial_2u)(rx_1,r^\beta x_2),\\
+ \partial_1^2 u_r(x)&=r^2(\partial_1^2u)(rx_1,r^\beta x_2).
+ \end{aligned}
+\]
+The same factor occurs in both expressions exactly for $\beta=2$.
+At that exponent the rectangle $[-1,1]^2$ goes to
+$[-r,r]\times[-r^2,r^2]$ of area $4r^3$. In particular
+\[
+ \|u_r\|_p=r^{-3/p}\|u\|_p,\qquad
+ \|(\partial_2-\partial_1^2)u_r\|_p
+    =r^{2-3/p}\|(\partial_2-\partial_1^2)u\|_p.
+\]
+The parabola appears because $(rt,r^2t^2)$ still lies on $x_2=x_1^2$.
+
+Consider the heat operator $Lu=\partial_2u-\partial_1^2u$. Off the
+frequency origin,
+\[
+ \widehat{\partial_2u}
+  =\frac{2\pi i\xi_2}{2\pi i\xi_2+4\pi^2\xi_1^2}\widehat{Lu},
+ \qquad
+ \widehat{\partial_1^2u}
+  =\frac{-4\pi^2\xi_1^2}{2\pi i\xi_2+4\pi^2\xi_1^2}\widehat{Lu}.
+\]
+Both ratios are unchanged by
+$\delta_r(\xi_1,\xi_2)=(r\xi_1,r^2\xi_2)$, $r>0$. Since
+$\det\delta_r=r^3$, change of variables in the distributional
+Fourier transform gives $K(\delta_r x)=r^{-3}K(x)$ for their
+inverse transforms. For a function kernel this identity is read
+off the origin. A distribution supported at the origin can also
+occur.
+
+Indeed, writing $m$ for either symbol, substitution gives
+\[
+\mathcal F[r^3K(\delta_r\cdot)](\xi)=\widehat K(\delta_{1/r}\xi)
+=m(\delta_{1/r}\xi)=m(\xi).
+\]
+The factor
+$r^3$ cancels with the Jacobian $r^{-3}$ in the original volume
+element. Testing against Schwartz functions
+gives the same identity for distributions. For instance the
+difference of the displayed symbols is one, so the difference of
+their two kernels is precisely the unit point mass at zero.
+
+\LPlead{The curves in the polar decomposition.}
+Write $x=\delta_r(\cos\theta,\sin\theta)$. For $x\ne0$ the equation
+$x_1^2/r^2+x_2^2/r^4=1$ has exactly one positive solution by strict
+decrease. More explicitly, solving the quadratic for $r^2$ gives
+\[
+ r^2=\tfrac12\big(x_1^2+\sqrt{x_1^4+4x_2^2}\big),\qquad
+ (\cos\theta,\sin\theta)=(x_1/r,x_2/r^2).
+\]
+To compute the volume element, differentiate in $r$ and $\theta$.
+The two columns give
+\[
+ \det\begin{pmatrix}
+    \cos\theta&-r\sin\theta\\
+    2r\sin\theta&r^2\cos\theta
+ \end{pmatrix}
+ =r^2(\cos^2\theta+2\sin^2\theta).
+\]
+Consequently
+\[
+ dx=r^2(\cos^2\theta+2\sin^2\theta)\,dr\,d\theta
+   =r^2(1+\sin^2\theta)\,dr\,d\theta .
+\]
+Suppose a kernel of this homogeneity has angular part $\Omega$ with
+$\Omega(\theta+\pi)=-\Omega(\theta)$. Pair the two angles in a
+truncation $\varepsilon<r<R$. Writing
+$\gamma_\theta(t)=(t\cos\theta,t|t|\sin\theta)$ gives its convolution
+as
+\[
+ \int_0^\pi \Omega(\theta)(1+\sin^2\theta)
+ \int_{\varepsilon<|t|<R} f(x-\gamma_\theta(t))\,\frac{dt}{t}\,d\theta .
+\]
+Indeed, pairing the two angles produces the difference
+$f(x-\gamma_\theta(r))-f(x-\gamma_\theta(-r))$ for $r>0$.
+Substitution $t=-r$ in the second term reverses the limits and
+turns the difference into the signed integral displayed above.
+The factor $dr/r$ comes from multiplying $r^{-3}$ by $r^2$.
+
+For $0<r\le1$ we have $|\gamma_\theta(r)|\le r$. The mean value
+theorem gives, uniformly in $\theta$,
+\[
+\frac{|f(x-\gamma_\theta(r))-f(x-\gamma_\theta(-r))|}{r}
+\le 2\|\nabla f\|_\infty .
+\]
+For $r\ge1$ one has
+$|\gamma_\theta(r)|\ge r$ and rapid decay for $r>2|x|+1$. Thus
+dominated convergence allows the limit under the angular integral
+for $\Omega\in L^1$. Uniform bounds for the \emph{limiting} inner
+operators then give the desired $L^p$ estimate by Minkowski.
+
+The oddness in this reduction is an additional hypothesis. The heat
+operator supplied the dilation. Exercise~\ref{fa:ex:8.6} explores
+two related differential estimates.
+
+\subsection{The parabola and its dyadic arcs}
+
+We first treat $\Gamma(t)=(t,t^2)$. Its two branches at opposite
+parameters have the same height, which simplifies one cancellation.
+Define, initially on Schwartz inputs,
+\begin{align*}
+ H_\Gamma f(x)&=\lim_{\varepsilon\downarrow0,\ R\uparrow\infty}
+     \int_{\varepsilon<|t|<R} f(x-\Gamma(t))\,\frac{dt}{t},\\
+ M_\Gamma f(x)&=\sup_{h>0}\frac1{2h}\int_{-h}^h|f(x-\Gamma(t))|\,dt .
+\end{align*}
+There is no factor $1/\pi$ in this curve transform. We use the
+positive maximal function, which dominates the supremum of absolute
+values of signed averages. The principal value on test functions
+exists by subtraction of $f(x)$ at zero and decay at infinity.
+For locally integrable data the arc integrals over bounded parameter
+intervals exist for almost every $x$ by Fubini on compact sets.
+Continuity in $h>0$ then permits the supremum over rational $h$.
+
+\input{figures/ch08-parabola}
+
+As in Figure~\ref{fig:c8-parabola}, the arc with
+$2^j<|t|<2^{j+1}$ is the $\delta_{2^j}$ image of the arc with
+$1<|t|<2$. On it we define a signed measure and a positive one by
+\begin{equation}\label{eq:c8-arcs}
+ \begin{aligned}
+ \sigma_j(g)&=\int_{2^j<|t|<2^{j+1}}g(t,t^2)\,\frac{dt}{t},\\
+ \mu_j(g)&=2^{-j-1}\int_{2^j<|t|<2^{j+1}}g(t,t^2)\,dt .
+ \end{aligned}
+\end{equation}
+The first has zero mass and total variation $2\log2$. The second
+is a probability and $|\sigma_j|\le2\mu_j$. On test functions
+$H_\Gamma f=\sum_j\sigma_j*f$. Moreover
+\begin{equation}\label{eq:c8-arcs-max}
+ M_\Gamma f\le 2\sup_j\mu_j*|f|,\qquad
+ \sup_j\mu_j*|f|\le 2 M_\Gamma f .
+\end{equation}
+Indeed if $2^j\le h<2^{j+1}$, enlarge the parameter interval to
+$|t|<2^{j+1}$ and bound the average by
+\[
+ (2h)^{-1}\sum_{i\le j}2^{i+1}\mu_i*|f|
+ \le \frac{2^{j+2}}{2h}\sup_i\mu_i*|f|\le 2\sup_i\mu_i*|f| .
+\]
+For the other direction take $h=2^{j+1}$.
+
+\HARemark{Cancellation can be read on a vertical line}
+The two measures on one arc behave very differently on functions
+of the height alone. Take $g(x_1,x_2)=h(x_2)$ with $h$ bounded.
+For $a=2^j$ substitute $t=-s$ on the negative half of the arc.
+The contributions to $\sigma_j(g)$ are
+\[
+ \int_a^{2a}h(s^2)\,\frac{ds}{s}
+  \quad\text{and}\quad
+ \int_{2a}^{a}h(s^2)\,\frac{ds}{s}.
+\]
+They cancel for every $h$, whereas
+$\mu_j(g)=a^{-1}\int_a^{2a}h(s^2)\,ds$.
+Choosing $h(y)=e^{-2\pi i\xi_2 y}$ gives
+$\widehat{\sigma_j}(0,\xi_2)=0$ on the \emph{whole} second axis.
+More quantitatively, for any $\xi_2$,
+\[
+ \begin{aligned}
+ \widehat{\sigma_j}(\xi_1,\xi_2)
+ &=-2i\int_a^{2a}e^{-2\pi i\xi_2 s^2}
+                   \sin(2\pi\xi_1s)\,\frac{ds}{s},\\
+ |\widehat{\sigma_j}(\xi_1,\xi_2)|
+ &\le4\pi|\xi_1|\int_a^{2a}ds=4\pi\,2^j|\xi_1|.
+ \end{aligned}
+\]
+Thus we can obtain a small factor even at very large $|\xi_2|$.
+The next decomposition uses only the first frequency for this reason.
+
+\subsection{A one-coordinate square estimate}
+
+We isolate the mechanism in a theorem in which the second frequency
+is entirely unrestricted. For a complex measure $\sigma$, let
+$|\sigma|$ be its variation measure and $\|\sigma\|$ its total
+variation. In the next two results the measures are general.
+
+\begin{theorem}[A sum controlled by a maximal operator]\label{th:c8-measures}
+Let $\sigma_j$ be finite measures on $\LPR^2$ with
+$\sup_j\|\sigma_j\|<\infty$ and, for some $a>0$,
+\begin{equation}\label{eq:c8-axial}
+ |\widehat{\sigma_j}(\xi)|\le C\min(u^a,u^{-a}),
+ \qquad u=2^j|\xi_1|,
+\end{equation}
+with right side zero at $u=0$. Suppose
+$\sigma^* f=\sup_j|\sigma_j|*|f|$ is bounded on $L^q$ for some
+$1<q<\infty$. If $|1/p-1/2|<1/(2q)$, then both
+$\sum_j\sigma_j*f$ and $(\sum_j|\sigma_j*f|^2)^{1/2}$
+are bounded on $L^p$. The series converges in norm.
+\end{theorem}
+
+\begin{proof}
+Let $P_l=S_l^{(1)}$ be the sharp projection to
+$2^l\le|\xi_1|<2^{l+1}$. Take a finite set $E$ of indices and
+$|\varepsilon_j|\le1$. Grouping terms by $k=j+l$ gives
+\begin{equation}\label{eq:c8-par-offset}
+ U_k f=\sum_{j\in E}\varepsilon_j\sigma_j*P_{k-j} f,\qquad
+ \sum_k U_k f=\sum_{j\in E}\varepsilon_j\sigma_j*f
+ \quad\text{in }L^2 .
+\end{equation}
+The minus sign in $k-j$ matters. On that band
+$2^k\le2^j|\xi_1|<2^{k+1}$, independently of $j$. For fixed $k$
+the bands are disjoint. Plancherel gives
+$\|U_k\|_{2\to2}\le C_a2^{-a|k|}$. Summing also verifies the
+$L^2$ identity away from the null line $\xi_1=0$.
+
+Put $p_0=2q'$, so $(p_0/2)'=q$. We claim
+\begin{equation}\label{eq:c8-weighted-arcs}
+ \|(\sigma_j*g_j)_j\|_{L^{p_0}(\ell^2)}
+    \le C\|(g_j)_j\|_{L^{p_0}(\ell^2)} .
+\end{equation}
+Cauchy--Schwarz gives
+$|\sigma_j*g_j|^2\le\|\sigma_j\|(|\sigma_j|*|g_j|^2)$.
+Let $\widetilde\mu$ denote reflection of a positive measure,
+$\widetilde\mu(F)=\mu(-F)$. For $v\ge0$ of unit $L^q$ norm,
+\[
+ \int\sum_j|\sigma_j*g_j|^2 v
+ \le C\int\sum_j|g_j|^2\sup_i(\widetilde{|\sigma_i|}*v)
+ \le C'\Big\|\sum_j|g_j|^2\Big\|_{p_0/2}.
+\]
+The reflection here is needed even though only positive quantities
+appear. Indeed if $\rho=|\sigma_j|$, Tonelli and $z=x-y$ yield
+\[
+ \begin{aligned}
+ \int(\rho*|g_j|^2)(x)v(x)\,dx
+ &=\int\!\int |g_j(x-y)|^2 v(x)\,dx\,d\rho(y)\\
+ &=\int |g_j(z)|^2\Big(\int v(z+y)\,d\rho(y)\Big)\,dz\\
+ &=\int |g_j(z)|^2(\widetilde\rho*v)(z)\,dz .
+ \end{aligned}
+\]
+There is no central symmetry assumption on the measures. If
+$Rv(x)=v(-x)$, then
+$\sup_i(\widetilde{|\sigma_i|}*v)=R\sigma^*(Rv)$ for $v\ge0$.
+This has $L^q$ norm at most $\|\sigma^*\|_{q\to q}$ by invariance
+of Lebesgue measure, supplying exactly the other factor in
+Hölder with exponents $p_0/2$ and $q$. Taking the supremum proves
+\eqref{eq:c8-weighted-arcs}.
+
+Use Theorem~\ref{th:c8-sharp} in the first coordinate and Fubini.
+The pieces of $U_k f$ are exactly the individual terms in
+\eqref{eq:c8-par-offset}. Indeed on $L^2$,
+\[
+ P_l U_k f
+ =\sum_{j\in E}\varepsilon_j\sigma_j*(P_lP_{k-j} f)
+ =\begin{cases}
+  \varepsilon_{k-l}\sigma_{k-l}*P_l f,& k-l\in E,\\
+  0,&k-l\notin E .
+ \end{cases}
+\]
+This uses commutation of a finite-measure convolution with a
+projection, since both are multipliers. For each finite sum every
+term is bounded on $L^{p_0}$ by the interval bound and Young,
+so the identity extends to that space by density. The next step
+removes all dependence on the number of summands. Thus
+\[
+ \|U_k f\|_{p_0}
+ \le C\|(\sigma_j*P_{k-j} f)_{j\in E}\|_{L^{p_0}(\ell^2)}
+ \le C'\|(P_{k-j}f)_{j\in E}\|_{L^{p_0}(\ell^2)}
+ \le C''\|f\|_{p_0}.
+\]
+Interpolation with the decaying $L^2$ bound gives geometric decay in
+$|k|$ for $2\le p<p_0$. The same argument for the conjugate
+reflections and duality give $p_0'<p<2$. These two ranges give
+exactly the strict inequality in the statement.
+
+To check the range, write $1/p=(1-\theta)/2+\theta/p_0$.
+Here $1/2-1/p_0=1/(2q)$, so
+$\theta=2q(1/2-1/p)$ when $p\ge2$. The bound for $U_k$ becomes
+$C_p 2^{-a(1-\theta)|k|}$. It sums precisely when $\theta<1$.
+For $p<2$ replace $p$ by $p'$ in this calculation, using
+$1/2-1/p'=1/p-1/2$. No convergent series has been obtained at the
+two endpoints.
+
+Sum over $k$. The estimates are independent of $E$ and the signs.
+For convergence, the bound in \eqref{eq:c8-axial} sums uniformly in
+$j$ at every frequency, giving $L^2$ convergence. Interpolate the
+tails on Schwartz inputs with a uniform bound at an exponent farther
+from $2$ within the open range, as in Theorem~\ref{th:c8-decay},
+and use density. Finally randomize the finite sums and use
+\eqref{eq:c8-khintchine} and monotone convergence for the square
+function.
+\end{proof}
+
+\begin{theorem}[Maximal averages from a marginal]\label{th:c8-bootstrap}
+Let $\mu_j$ be positive finite measures on $\LPR^2$ of uniformly
+bounded mass and $\lambda_j$ their projections onto the second axis.
+Suppose, with $u=2^j|\xi_1|$ and $a>0$,
+\[
+ |\widehat{\mu_j}(\xi)|\le C u^{-a}\quad (u>0),\qquad
+ |\widehat{\mu_j}(\xi)-\widehat{\mu_j}(0,\xi_2)|\le C u^a .
+\]
+If $N_2g=\sup_j\lambda_j*|g|$ is bounded on $L^p(\LPR)$ for
+$1<p<\infty$, then $Nf=\sup_j\mu_j*|f|$ is bounded on
+$L^p(\LPR^2)$ for $1<p<\infty$.
+\end{theorem}
+
+\begin{proof}
+Choose $\phi\ge0$ smooth, supported in $[-1,1]$, with integral one.
+Let $\phi_j(t)=2^{-j}\phi(2^{-j}t)$,
+$\eta_j=(\phi_j\,dt)\otimes\lambda_j$ and $\tau_j=\mu_j-\eta_j$.
+Since $\widehat{\lambda_j}(\xi_2)=\widehat{\mu_j}(0,\xi_2)$,
+\[
+ \widehat{\tau_j}(\xi)=\widehat{\mu_j}(\xi)
+            -\widehat\phi(2^j\xi_1)\widehat{\mu_j}(0,\xi_2).
+\]
+When $u\ge1$, the two summands are bounded by $C u^{-a}$ using
+the first hypothesis, rapid decay of $\widehat\phi$, and the mass
+bound on $\mu_j$. For $0<u\le1$ the two terms are individually
+bounded but need not be small. Inserting the common marginal gives
+\[
+ \begin{aligned}
+ \widehat{\tau_j}(\xi)
+  ={}&\big(\widehat{\mu_j}(\xi)-\widehat{\mu_j}(0,\xi_2)\big)\\
+     &+\big(1-\widehat\phi(2^j\xi_1)\big)\widehat{\mu_j}(0,\xi_2).
+ \end{aligned}
+\]
+The first line costs $Cu^a$. For the second, $\int\phi=1$ gives
+\[
+ |1-\widehat\phi(2^j\xi_1)|
+    \le 2\pi u\int |s|\phi(s)\,ds\le2\pi u .
+\]
+Adding gives $C'(u^a+u)\le 2C'u^{\min(a,1)}$. At $u=0$ both
+lines vanish. This proves \eqref{eq:c8-axial} for $\tau_j$.
+
+Let $Gg=(\sum_j|\tau_j*g|^2)^{1/2}$ and
+$\tau^* f=\sup_j|\tau_j|*|f|$. Write $M_1$ for the ordinary maximal
+operator in the first variable and apply $N_2$ in the second.
+To bound the smooth part fix $j$ and estimate directly
+\[
+ \begin{aligned}
+ (\eta_j*|f|)(x)
+ &=\int\!\int\phi_j(t)|f(x_1-t,x_2-y)|\,dt\,d\lambda_j(y)\\
+ &\le 2\|\phi\|_\infty
+         \int M_1f(x_1,x_2-y)\,d\lambda_j(y)
+ \le C N_2(M_1f)(x).
+ \end{aligned}
+\]
+Indeed $\phi_j(t)\le 2^{-j}\|\phi\|_\infty\LPind_{[-2^j,2^j]}(t)$.
+The factor two accounts for the length $2^{j+1}$ of this interval.
+Taking absolute values after writing $\mu_j=\tau_j+\eta_j$
+costs only the square function for the first term, since the
+supremum of a sequence of moduli is at most its Euclidean norm.
+Since $|\tau_j|\le\mu_j+\eta_j$ we have
+\begin{equation}\label{eq:c8-bootstrap}
+ N f\le G(|f|)+C N_2(M_1 f),\qquad
+ \tau^* f\le N f+C N_2(M_1 f).
+\end{equation}
+The composition is bounded on each $L^p$ in question by Fubini.
+To start the argument there must be an estimate that does not yet
+use any bound for $\tau^*$. Let $\alpha=\min(a,1)$. For
+$\xi_1\ne0$ put $l=\lfloor-\log_2|\xi_1|\rfloor$. Directly,
+\[
+ \sum_j|\widehat{\tau_j}(\xi)|^2
+ \le C\left(\sum_{j\le l}2^{2\alpha(j-l)}
+        +\sum_{j>l}2^{-2\alpha(j-l-1)}\right)
+ \le \frac{2C}{1-2^{-2\alpha}} .
+\]
+On $\xi_1=0$ every term vanishes. Thus Tonelli and Plancherel give
+\[
+ \|Gg\|_2^2=\int\sum_j|\widehat{\tau_j}(\xi)|^2
+                      |\widehat g(\xi)|^2\,d\xi\le C'\|g\|_2^2 .
+\]
+The first inequality in \eqref{eq:c8-bootstrap} now gives the
+$L^2$ bound for $N$, and only then does the second give the one
+for $\tau^*$.
+
+\LPlead{Enlarge the range.}
+By Theorem~\ref{th:c8-measures}, each available maximal bound at
+$q$ gives a square bound for $|1/p-1/2|<1/(2q)$.
+Taking $q=2$ gives the first interval $4/3<p<4$.
+Use \eqref{eq:c8-bootstrap} in its two indicated steps to get
+both maximal bounds on that interval.
+
+Suppose we already have all three estimates on $b'<p<b$ with
+$b>2$. Let $q$ approach $b'$ from above. To compute the union of
+the permitted intervals, use
+\[
+ \begin{aligned}
+  \frac12-\frac1{2q}&=\frac1{2q'}\longrightarrow\frac1{2b},\\
+  \frac12+\frac1{2q}&=1-\frac1{2q'}\longrightarrow1-\frac1{2b}.
+ \end{aligned}
+\]
+Each point strictly between the limits occurs for an admissible
+$q$. We therefore get all three estimates on $(2b)'<p<2b$.
+Repeated doubling exhausts $1<p<\infty$.
+
+For example, to reach $p=6$ after the first step one needs
+$1/2-1/6=1/3<1/(2q)$. Choose $q=7/5$ inside $(4/3,4)$.
+Since $7/5<3/2$ this works. At $p=8$ one would need $q<4/3$,
+which is unavailable at that step. After reaching $(8/7,8)$ we
+can choose $q=5/4$ and obtain $p=8$ without using an endpoint.
+In general $q>b'$ implies $q'<b$, and the resulting upper
+endpoint $2q'$ tends to $2b$ as $q\downarrow b'$.
+\end{proof}
+
+
+\HARemark{Why the auxiliary measure needs a marginal}
+A tempting replacement for $\eta_j$ is an ordinary smooth bump
+with the same total mass as $\mu_j$. This would force the Fourier
+difference to vanish at $(0,0)$. The estimate \eqref{eq:c8-axial}
+requires vanishing at $(0,\xi_2)$ for \emph{every} $\xi_2$.
+
+For instance suppose $\mu_j$ is the arc probability in
+\eqref{eq:c8-arcs}. The second coordinate has mean
+\[
+ \int y_2\,d\mu_j(y)
+    =\frac{1}{a}\int_a^{2a}t^2\,dt
+    =\frac73 a^2,\qquad a=2^j .
+\]
+A centered bump that is even in the second variable has mean zero
+there. Differentiation under the integral is justified by compact
+support, so the two Fourier transforms have different
+$\xi_2$ derivatives at zero. They cannot agree on the entire axis.
+Taking the actual marginal in the product measure enforces all of
+the required equalities at once.
+
+\subsection{Estimating the arc transforms}
+
+\begin{lemma}[Van der Corput]\label{lem:c8-vdc}
+Let $h$ be real-valued on $[A,B]$ and $\lambda>0$.
+If $h\in C^1$, $h'$ is monotone and $|h'|\ge\lambda$, then
+$|\int_A^B e^{ih(t)}dt|\le C\lambda^{-1}$. If $k\ge2$,
+$h\in C^k$ and $|h^{(k)}|\ge\lambda$, then
+\[
+ \left|\int_A^B e^{ih(t)}\,dt\right|\le C_k\lambda^{-1/k}.
+\]
+Neither bound depends on the length of the interval.
+\end{lemma}
+
+\begin{proof}
+For $k=1$ write the integrand times $dt$ as
+$(ih')^{-1}d(e^{ih})$. Integration by parts in the Stieltjes sense
+costs two endpoint values bounded by $\lambda^{-1}$ each and the
+variation of $1/h'$, at most $2/\lambda$ by monotonicity and the
+constant sign of $h'$.
+
+An equivalent calculation avoids Stieltjes notation. Since the
+derivative is nonzero, change variables to $u=h(t)$ and integrate
+$e^{iu}$ against $a(u)=1/h'(h^{-1}(u))$ with the corresponding
+orientation. This is a continuous monotone amplitude of modulus at
+most $1/\lambda$. Approximate it uniformly by step functions taking
+its left endpoint values on a partition $u_0<\cdots<u_N$.
+Writing $a_j=a(u_j)$, the integral for the step approximation is
+\[
+ \frac1i\sum_{j=0}^{N-1}a_j(e^{iu_{j+1}}-e^{iu_j})
+ =\frac1i\left(a_{N-1}e^{iu_N}-a_0e^{iu_0}
+      +\sum_{j=1}^{N-1}(a_{j-1}-a_j)e^{iu_j}\right).
+\]
+The absolute sum in the last term is at most $2/\lambda$ by
+monotonicity. Reversing the orientation only changes the sign.
+Taking the limit proves the same bound without any derivative of
+$1/h'$ being required.
+
+For $k\ge2$, $h^{(k-1)}$ is monotone and its change over an interval
+of length $L$ has absolute value at least $\lambda L$. Thus
+$\{|h^{(k-1)}|\le s\}$ is an interval of length at most
+$2s/\lambda$, possibly empty. On the at most two complementary
+intervals use the bound of order $k-1$ with lower bound $s$.
+When $k=2$ the required monotonicity of $h'$ is available.
+To balance the two contributions, set
+$s=\lambda^{(k-1)/k}$. The total is at most
+\[
+2s/\lambda+2C_{k-1}s^{-1/(k-1)}
+=2\lambda^{-1/k}+2C_{k-1}\lambda^{-1/k}.
+\]
+
+For $k=2$ this amounts to excluding the interval where
+$|h'|\le\sqrt{\lambda}$, of length at most $2/\sqrt{\lambda}$,
+then applying the first derivative argument on each remaining
+interval. This induction handles stationary points at either endpoint
+as well.
+\end{proof}
+
+\begin{lemma}[A uniform quadratic phase]\label{lem:c8-quadratic}
+If $1\le b\le2$, $|u|\ge1$ and $v\in\LPR$, then
+\[
+ \left|\int_1^b e^{i(ut+vt^2)}\,dt\right|\le C|u|^{-1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $|u|>8|v|$, the first derivative has modulus at least
+$|u|-4|v|\ge|u|/2$ and is monotone. The first bound of
+Lemma~\ref{lem:c8-vdc} gives $C|u|^{-1}$. Otherwise the second
+derivative has modulus $2|v|\ge|u|/4$. Use the order-two bound.
+The constants are independent of $b$. For a $C^1$ amplitude $w$
+one may integrate by parts against the primitive starting at $1$.
+For fixed $u,v$ put $F(s)=\int_1^s e^{i(ut+vt^2)}dt$. Then
+\[
+ \left|\int_1^b w(s)F'(s)\,ds\right|
+ =\left|w(b)F(b)-\int_1^b w'(s)F(s)\,ds\right|
+ \le C |u|^{-1/2}\left(|w(b)|+\int_1^b |w'(s)|\,ds\right).
+\]
+For the signed arc the amplitude is $w(s)=1/s$, so the last
+parenthesis is $1/b+(1-1/b)=1$.
+\end{proof}
+
+\HARemark{Follow a stationary point through the estimate}
+Let the phase be $h(t)=L(t^2-3t)$ on $[1,2]$, with $L\ge4$.
+Here $u=-3L$ and $v=L$. The first derivative vanishes at $3/2$,
+so the first derivative estimate alone cannot cover the interval.
+Completing the square gives
+\[
+ h(t)=L(t-3/2)^2-9L/4 .
+\]
+On $|t-3/2|\le L^{-1/2}$, the phase changes by at most one from
+its central value. Estimate this integral by its length $2L^{-1/2}$.
+On each remaining side, $h'$ is monotone and satisfies
+\[
+  |h'(t)|=2L|t-3/2|\ge2\sqrt L .
+\]
+Applying the first derivative bound on those two pieces costs
+at most $2C_1/(2\sqrt L)$. The total is $O(L^{-1/2})$, the same
+power as in Lemma~\ref{lem:c8-quadratic}. If the upper endpoint
+is moved from $2$ to $b$, intersect all three pieces with $[1,b]$.
+The length and derivative estimates remain valid.
+
+\begin{corollary}[The two operators on the parabola]\label{cor:c8-curve}
+On $\LPR^2$, $M_\Gamma$ is bounded on $L^p$ for $1<p\le\infty$,
+and $H_\Gamma$ extends boundedly to $L^p$ for $1<p<\infty$.
+\end{corollary}
+
+\begin{proof}
+Return to \eqref{eq:c8-arcs}. The substitution $t=2^js$ gives
+$\widehat{\mu_j}(\xi)=\widehat{\mu_0}(2^j\xi_1,2^{2j}\xi_2)$ and
+the same formula for $\sigma_j$. At scale zero the phase is
+$-2\pi(\xi_1s+\xi_2s^2)$. On the negative half change $s$ to $-s$.
+Lemma~\ref{lem:c8-quadratic} with weights $1/2$ and $1/s$ now gives,
+for $u=2^j|\xi_1|\ge1$,
+\[
+ |\widehat{\mu_j}(\xi)|+|\widehat{\sigma_j}(\xi)|\le C u^{-1/2}.
+\]
+Uniform mass bounds cover $0<u<1$ for this inequality.
+At $\xi_1=0$ the signed integral vanishes because the exponential
+is even in $s$ and $1/s$ is odd. In both integrals subtract the
+value at $\xi_1=0$ and use $|e^{-2\pi i2^j\xi_1s}-1|\le C u$
+on the fixed arcs. Thus
+\[
+ |\widehat{\sigma_j}(\xi)|+
+ |\widehat{\mu_j}(\xi)-\widehat{\mu_j}(0,\xi_2)|
+ \le C\min(u,1).
+\]
+In particular the hypotheses with $a=1/2$ hold.
+
+For the marginal of $\mu_j$ set $s=t^2$ on each half. For $t>0$
+we get $dt=ds/(2\sqrt s)$, and for $t<0$ the negative derivative
+is canceled by interchanging the limits. The two halves therefore
+give $ds/\sqrt s$ in total. As a check, the mass is
+\[
+ 2^{-j-1}\int_{4^j}^{4^{j+1}}s^{-1/2}\,ds
+ =2^{-j}(2^{j+1}-2^j)=1 .
+\]
+Using $s^{-1/2}\le 2^{-j}$ on this interval, the average of $|g|$
+at $z$ is
+\[
+ 2^{-j-1}\int_{4^j}^{4^{j+1}}|g(z-s)|s^{-1/2}\,ds
+ \le C 4^{-j}\int_{|s|\le4^{j+1}}|g(z-s)|\,ds
+ \le C' Mg(z) .
+\]
+Theorem~\ref{th:c8-bootstrap} and \eqref{eq:c8-arcs-max} give the
+maximal estimate, with the endpoint $\infty$ immediate. Now
+$\sigma^* f\le2\sup_j\mu_j*|f|\le4M_\Gamma f$. For each
+$1<p<\infty$ choose $q>1$ sufficiently close to $1$ so that
+$|1/p-1/2|<1/(2q)$. Theorem~\ref{th:c8-measures} bounds the sum of
+the signed convolutions and proves convergence in norm. It agrees
+with the principal value on test functions.
+\end{proof}
+
+\LPlead{From complete arcs to arbitrary truncations.}
+An incomplete arc with symmetric parameter bounds is dominated in
+absolute value by $2\mu_j*|f|$, hence is uniformly bounded on
+$L^p$. As $j\to-\infty$ its signed convolution tends to zero in
+norm by subtracting $f(x)$ and using continuity of translations.
+
+As $j\to+\infty$ it tends to zero first for bounded compactly
+supported inputs. For such inputs its $L^1$ norm is uniformly
+bounded and its supremum norm is $O_f(2^{-j})$, since the first
+coordinate restricts the parameter to a set of bounded length.
+
+More precisely, write $R_{j,a,b}$ for the signed arc integral
+with $2^j\le a<|t|<b\le2^{j+1}$. Its mass is zero because the two
+intervals use the same positive endpoints. For small arcs,
+\[
+ \|R_{j,a,b} f\|_p
+ \le 2\log2 \sup_{|t|\le 2^{j+1}}\|f(\cdot-\Gamma(t))-f\|_p ,
+\]
+which tends to zero uniformly in $a,b$ as $j\to-\infty$. For large
+arcs and a bounded $g$ supported in $[-A,A]^2$, the condition
+$|x_1-t|\le A$ restricts $t$ to an interval of length $2A$. Thus
+\[
+ \begin{aligned}
+ \|R_{j,a,b} g\|_p^p
+ &\le \|R_{j,a,b}g\|_\infty^{p-1}\|R_{j,a,b}g\|_1\\
+ &\le (2A\,2^{-j}\|g\|_\infty)^{p-1}\,2\log2\,\|g\|_1 .
+ \end{aligned}
+\]
+This tends to zero for $p>1$ as $j\to+\infty$. For general $f$,
+the cost of replacing $f$ by $g$ in the norm is at most
+$2\log2\,\|f-g\|_p$ by Minkowski. Thus the norm limit uses
+arbitrary symmetric inner and outer radii.
+
+We can also verify almost everywhere convergence for $1<p<\infty$.
+Here the distinction between a sum estimate and a maximal truncation
+estimate matters. Let $L_m$ act in the first coordinate with symbol
+$\chi(2^m\xi_1)$, where $\chi\in C_c^\infty(\LPR)$ equals one on
+$[-1,1]$ and zero for $|\xi_1|\ge2$. Write $A_j f=\sigma_j*f$,
+$H=H_\Gamma$ and
+\[
+ E_m f=\sum_{j\ge m}A_j f-L_m H f
+       =\sum_{d\in\mathbb Z}
+          (\LPind_{\{d\ge0\}}I-L_m)A_{m+d}f .
+\]
+We claim $\|(E_m f)_m\|_{L^p(\ell^2)}\le C_p\|f\|_p$.
+For fixed $d$ the vector on the right has a uniform $L^r(\ell^2)$
+bound by $C_r\|f\|_r$ for every $1<r<\infty$. Indeed the square
+estimate of Theorem~\ref{th:c8-measures} holds at every such $r$.
+The diagonal operators $L_m$ obey \eqref{eq:c8-diagonal} on the line
+by Theorem~\ref{th:c8-weights}, since their absolute values on an
+input are bounded by a constant times its maximal function and
+Theorem~\ref{th:c7-maximal} applies. Integrate in the second variable.
+
+At $r=2$ Plancherel gives the better bound $C2^{-|d|/2}\|f\|_2$.
+For $d\ge0$ sum the squared estimates
+$C(2^{m+d}|\xi_1|)^{-1}$ over $2^m|\xi_1|\ge1$.
+For $d<0$ sum $C2^{m+d}|\xi_1|$ over $2^m|\xi_1|\le2$.
+Both sums are at most $C2^{-|d|}$, with the null line omitted.
+Indeed if $m_0$ is least with $2^{m_0}|\xi_1|\ge1$, for $d\ge0$
+we bound the sum by $C2^{-d}\sum_{m\ge m_0}2^{m_0-m}$.
+For $d<0$ the second sum is at most
+$C2^d\sum_{m\le m_0+1}2^{m-m_0}$. The support restrictions come
+from $1-\chi$ in the first case and from $\chi$ in the second.
+
+For interpolation no vector-valued interpolation result is necessary.
+Keep finitely many output indices $m\in I$ and set
+\[
+ V_{d,I}f(x)=\Big(\sum_{m\in I}
+ |(\LPind_{\{d\ge0\}}I_{\rm op}-L_m)A_{m+d}f(x)|^2\Big)^{1/2},
+\]
+where $I_{\rm op}$ denotes the identity. This is a scalar sublinear
+operator by the Euclidean triangle inequality. Its strong bounds
+at $2$ and at $r$ imply the weak bounds there. Choose $r$ beyond
+$p$ on the same side of $2$ and use
+Theorem~\ref{th:c2-marcinkiewicz}. For $1/p=\lambda/2+(1-\lambda)/r$
+we obtain
+\[
+ \|V_{d,I}f\|_p\le C_{p,r}2^{-\lambda|d|/2}\|f\|_p ,
+\]
+with $\lambda>0$ and no dependence on $I$. At $p=2$ we already have
+this with $\lambda=1$. Increase $I$ by monotone convergence and sum
+over $d$ by the triangle inequality in $L^p(\ell^2)$. This proves
+the claim, since each component of the sum agrees with $E_m$ by
+norm convergence.
+
+Consequently
+$\sup_m|\sum_{j\ge m}A_j f|\le(\sum_m|E_m f|^2)^{1/2}+C M_1(H f)$.
+A finite symmetric truncation is a difference of two such tails
+plus at most two incomplete arcs controlled by $C M_\Gamma f$.
+Its maximal operator is therefore bounded on $L^p$. The density
+argument of Theorem~\ref{th:c2-density} now gives the almost
+everywhere limit, using rational cutoffs and continuity away from
+zero. The norm limit identifies it with $H_\Gamma f$.
+
+\LPlead{Returning to the odd parabola.}
+For $\gamma(t)=(t,t|t|)$ the cancellation at $\xi_1=0$ in the
+preceding proof is lost. Here is a way to supply it. The positive
+arc maximal bound still follows from Theorem~\ref{th:c8-bootstrap}.
+The negative half changes only the sign of the quadratic coefficient,
+and the marginal now uses intervals on both sides of zero, each
+controlled by the same one-dimensional maximal function.
+
+Choose a smooth even function $\theta$ supported where
+$1/2<|s|<2$ with $\sum_j\theta(2^{-j}t)=1$ for $t\ne0$. Define
+$\rho_j(g)=\int \theta(s)g(\delta_{2^j}\gamma(s))\,ds/s$.
+Its variation is dominated by a constant times the two neighboring
+positive arc measures.
+
+Its vertical projection is the $4^j$ dilate
+of a smooth compactly supported density $b$ away from zero.
+Indeed $v=s|s|$ gives
+\[
+\frac{ds}{s}=\frac{dv}{2v},\qquad
+b(v)=\frac{\theta(\operatorname{sgn}(v)\sqrt{|v|})}{2v},\qquad
+b(-v)=-b(v).
+\]
+
+Subtract the product of $\phi_j\,dt$ from the proof of
+Theorem~\ref{th:c8-bootstrap} with this vertical projection.
+The difference has zero vertical projection. The first-frequency
+difference estimate and Lemma~\ref{lem:c8-quadratic} with smooth
+amplitude give \eqref{eq:c8-axial} just as before.
+
+Its variation maximal operator is bounded by the positive arc maximal operator
+plus $C M_2M_1$ with ordinary coordinate maximal operators.
+Thus Theorem~\ref{th:c8-measures} handles the sum of the differences.
+
+To study the sum of the subtracted pieces use
+\[
+ m(\xi)=\sum_j\widehat\phi(2^j\xi_1)\widehat b(4^j\xi_2),\qquad
+ |s^l\widehat b^{(l)}(s)|\le C\min(|s|,|s|^{-1})\quad(l=0,1).
+\]
+The estimate follows from zero integral and rapid decay. The analogous factors for $\phi$
+are bounded. Hence the symbol and its mixed first derivatives
+multiplied by the corresponding coordinates are uniformly bounded
+off the axes, by geometric summation.
+
+Differentiation on compact subsets there follows from rapid decay for $j\to+\infty$.
+For $j\to-\infty$ the term with no derivatives is $O(4^j)$
+locally because $\widehat b(0)=0$. Every positive-order derivative
+has a factor $2^j$ or $4^j$ from the chain rule, with the other
+factors uniformly bounded on compact sets. This also justifies
+the second derivatives required in the open quadrants.
+
+Theorem~\ref{th:c8-plane} bounds this sum. The multiplier identity on Schwartz inputs follows
+by dominated convergence in $L^2$, and the smooth partition recovers
+the odd principal value by cancellation at zero.
+
+Finally, when $\cos\theta\sin\theta\ne0$, a diagonal linear change
+of coordinates takes $\gamma$ to $\gamma_\theta$, with unchanged
+operator norm because the two determinant factors cancel. If one
+coefficient vanishes we have a line transform, with the substitution
+$v=t|t|$ in the vertical case. This gives the uniform bound required
+in the polar decomposition at the start of this section.
+
+
+% Textbook, pp. 184--194
+\section{Notes and further results}\label{sec:littlewood-paley-notes}
+
+Which of the estimates survive if the bands are placed arbitrarily,
+if the integration takes place on a curved surface, or if the norm
+is weighted? We follow the eight topics of the textbook Notes.
+Statements identified as quoted results are used without proof.
+Historical ranges and questions refer to the accounts on the printed
+pages indicated.
+
+\subsection{References and other square functions}
+
+Littlewood and Paley's papers of 1931 and 1936 concerned Fourier and
+power series. One can recover their dyadic sign principle for
+trigonometric polynomials directly from the line estimate. Choose
+a bounded symbol constant on each positive and negative dyadic
+block of \emph{integers}, extending each block to the real line with
+boundary points halfway between consecutive integers.
+
+Such a symbol
+has uniformly bounded variation on the real dyadic intervals, since
+only a bounded number of the shifted boundaries can meet one interval.
+Specify the constant mode separately on $(-1/2,1/2)$. By
+Theorem~\ref{th:c8-marcinkiewicz} its multiplier has uniform $L^p$
+norm for block coefficients of modulus at most one.
+
+\HAIdea{Thicken each integer frequency before using a line estimate}
+For the integer block $\{4,5,6,7\}$ put its coefficient on
+$(7/2,15/2)$. For example, take the trigonometric polynomial
+$P(x)=e^{2\pi i7x}+2e^{2\pi i8x}$ and assign opposite signs
+$+1,-1$ to the two adjacent blocks. The function $P$ alone has
+infinite $L^p(\LPR)$ norm for finite $p$. Multiplication by a
+slowly varying $\eta(\varepsilon x)$ makes the norm finite and
+replaces the two frequencies by two narrow peaks. In fact
+\[
+ \mathcal F\!\left[\eta(\varepsilon x)e^{2\pi i l x}\right](\xi)
+    =\varepsilon^{-1}\widehat\eta((\xi-l)/\varepsilon).
+\]
+If $\widehat\eta$ is supported in $(-1/4,1/4)$ and
+$0<\varepsilon<1$, the right edge for $l=7$ is below $7.25$
+and the left edge for $l=8$ is above $7.75$. The boundary at
+$7.5$ lies in the gap. Hence the multiplier preserves the first
+peak and reverses the second, giving precisely
+\[
+   \eta(\varepsilon x)\big(e^{2\pi i7x}-2e^{2\pi i8x}\big).
+\]
+The next limit removes the auxiliary envelope from both norms.
+
+To see the transfer, take $P(x)=\sum_l a_l e^{2\pi ilx}$ finite
+and choose $0\ne\eta\in\LPS(\LPR)$ with $\widehat\eta$ supported
+in $(-1/4,1/4)$. For $0<\varepsilon<1$ the multiplier applied to
+$\eta(\varepsilon x)P(x)$ gives $\eta(\varepsilon x)Q(x)$ where
+$Q$ has coefficients $m(l)a_l$, by disjoint support of the small
+translated transforms. Furthermore
+\[
+ \varepsilon\int_\LPR|\eta(\varepsilon x)P(x)|^p\,dx
+ \longrightarrow \|\eta\|_p^p\int_0^1|P(t)|^p\,dt .
+\]
+Indeed $\varepsilon\sum_{k\in\mathbb Z}|\eta(\varepsilon(k+t))|^p$
+converges to the integral uniformly for $0\le t\le1$ by uniform
+continuity on compact sets and rapid decay on the tails. Apply this
+also to $Q$, cancel the positive factor and use polynomial density.
+More explicitly, putting $v=|\eta|^p$ and $x=k+t$, the left side
+is
+\[
+ \int_0^1 |P(t)|^p
+          \left(\varepsilon\sum_{k\in\mathbb Z}v(\varepsilon(k+t))\right)dt .
+\]
+The sum in parentheses uses one sample point in each interval
+$[\varepsilon k,\varepsilon(k+1)]$. On intervals meeting
+$[-A,A]$ its error from the corresponding integral is at most
+$(2A+2)\sup_{|x-y|\le\varepsilon}|v(x)-v(y)|$.
+Outside, $v(x)\le C(1+|x|)^{-2}$ bounds the integral and all the
+sums by $C'/(1+A)$, uniformly for $\varepsilon<1$. First choose
+$A$ large, then $\varepsilon$ small.
+For signs, applying the multiplier twice gives the reverse bound.
+Randomization as in \eqref{eq:c8-khintchine} gives a periodic square
+estimate including the constant mode.
+
+The operator-valued kernel method comes from Benedek, Calderón and
+Panzone (1962) and the subsequent work of Rubio de Francia, Ruiz
+and Torrea (1986). The textbook traces the multiplier tests to
+Marcinkiewicz (1939) and Hörmander (1960), spherical summation to
+Bochner (1936), and the decay and maximal arguments to
+Duoandikoetxea and Rubio de Francia (1986). Van der Corput's
+oscillatory estimate goes back to 1921. Textbook pp.~184--185
+give the original references.
+
+Exercise~\ref{fa:ex:8.1} asks for an atomic endpoint of the smooth
+estimate, while Exercise~\ref{fa:ex:8.2} uses a lacunary choice of
+frequencies.
+
+The square norm in Theorem~\ref{th:c8-lp} also shows how to vary
+the space of inputs. Choose a smooth low-frequency term and keep
+the bands $j\ge1$ for an inhomogeneous decomposition. The high frequency terms in two common norms are
+\[
+\begin{aligned}
+\text{Besov}\qquad &\|(2^{js}\|D_j f\|_p)_{j\ge1}\|_{\ell^r},\\
+\text{Triebel--Lizorkin}\qquad &\|(2^{js}D_j f)_{j\ge1}\|_{L^p(\ell^r)} .
+\end{aligned}
+\]
+In the first line each component is integrated separately. The
+second computes the sequence norm at each point first.
+The exponent $s$ measures the cost of high frequencies. Interchanging
+the norms changes the space in general. See Frazier, Jawerth and
+Weiss (1991) and Triebel (1992), cited on p.~185.
+
+A continuous scale version replaces counting measure by $dt/t$.
+For example, take a radial smooth window $\psi(\xi)=\psi_0(|\xi|)$
+supported in $1/2<|\xi|<2$. Set $D_t=T_{\psi(t\,\cdot)}$ for real
+$t>0$ in this paragraph only. By Tonelli and Plancherel,
+\[
+ \begin{aligned}
+ \int_{\LPR^n}\int_0^\infty |D_t f(x)|^2\,\frac{dt}{t}\,dx
+ &=\int |\widehat f(\xi)|^2\int_0^\infty
+               |\psi_0(t|\xi|)|^2\,\frac{dt}{t}\,d\xi\\
+ &=\|f\|_2^2\int_0^\infty|\psi_0(s)|^2\,\frac{ds}{s}.
+ \end{aligned}
+\]
+For the last step $s=t|\xi|$ removes $|\xi|$ completely away from
+the null set $\xi=0$. This calculation explains the choice $dt/t$.
+A measure $dt$ instead would leave an extra factor $|\xi|^{-1}$.
+
+Exercise~\ref{fa:ex:8.7} treats a Hilbert-space-valued kernel and
+Exercise~\ref{fa:ex:8.8} relates squared derivative estimates to
+integrated kernel differences. Exercise~\ref{fa:ex:8.9} compares
+vertical and conical ways to measure square functions.
+
+\subsection{Other Littlewood--Paley inequalities}
+
+Corollary~\ref{cor:c8-intervals} acts on different inputs $f_j$.
+Using the same $f$ in every component would put a factor
+$\sqrt N$ on the right. For disjoint intervals the following quoted
+theorem eliminates this loss in one range of exponents.
+
+\begin{theorem}[Rubio de Francia, quoted]\label{th:c8-rubio}
+For pairwise disjoint intervals $J_l\subset\LPR$, up to endpoints,
+and $2\le p<\infty$,
+\[
+ \left\|\Big(\sum_l|P_{J_l}f|^2\Big)^{1/2}\right\|_p
+      \le C_p\|f\|_p .
+\]
+The constant is independent of the positions and lengths.
+\end{theorem}
+
+At $2$ this is orthogonality. Carleson treated unit intervals on
+the integer grid. Rubio de Francia proved the general result in
+1985, and Bourgain gave another proof. For product-domain analogues
+see Journé and the further references on textbook p.~186.
+
+\HARemark{A lower bound on the exponent for arbitrary intervals}
+Test the lower range by setting $\widehat f_N=\LPind_{[0,N)}$
+and taking $J_l=[l,l+1)$, $0\le l<N$. Write
+\[
+ F(x)=\int_0^1e^{2\pi ixt}\,dt
+ =e^{\pi ix}\frac{\sin(\pi x)}{\pi x},\qquad F(0)=1 .
+\]
+Since $|F(x)|\le\min(1,1/(\pi|x|))$, we have $F\in L^p$ for
+$p>1$. Rescaling the entire interval gives $f_N(x)=NF(Nx)$.
+Translating a unit interval gives
+$P_{J_l}f_N(x)=e^{2\pi ilx}F(x)$. We obtain
+\[
+ \begin{aligned}
+ \|f_N\|_p^p
+   &=N^p\int |F(Nx)|^p\,dx=N^{p-1}\|F\|_p^p,\\
+ \left\|\Big(\sum_l |P_{J_l}f_N|^2\Big)^{1/2}\right\|_p
+   &=\sqrt N\|F\|_p .
+ \end{aligned}
+\]
+The ratio is $N^{1/p-1/2}$, unbounded for $1<p<2$. At $p=4/3$
+it grows as $N^{1/4}$. The original dyadic estimate survives because
+a dyadic band far from the origin has width comparable to its distance
+from zero. The consecutive unit intervals used here violate that
+geometric constraint.
+
+\LPlead{Variation of order two.}
+For a representative on an interval define
+\[
+ V_2(m;I)=\sup_{t_0<\cdots<t_N,\ t_i\in I}
+          \Big(\sum_{i=1}^N|m(t_i)-m(t_{i-1})|^2\Big)^{1/2}.
+\]
+Here the squares are taken \emph{after} forming the increments.
+This distinction is essential when reading textbook p.~186.
+
+\begin{theorem}[Coifman, Rubio de Francia and Semmes]\label{th:c8-v2}
+If $m$ is bounded on the line and has uniformly bounded $V_2(m;I)$
+over signed dyadic intervals, then $T_m$ is bounded on $L^p$ for
+$1<p<\infty$.
+\end{theorem}
+
+\begin{proof}
+We deduce this formulation of the quadratic variation theorem from
+Theorem~\ref{th:c8-rubio}. Suppose first that $|m|\le1$ and on each
+signed dyadic $I$ it is constant on at most $N$ successive intervals
+$J\subset I$. For $r>2$, the reverse dyadic square estimate,
+Cauchy--Schwarz within each $I$, and the disjoint interval theorem
+give
+\[
+ \|T_m f\|_r\le C_r
+ \left\|\Big(\sum_I\Big|\sum_{J\subset I}m_J P_J f\Big|^2\Big)^{1/2}
+ \right\|_r
+ \le C'_r\sqrt N\,\|f\|_r ,
+\]
+where $m_J$ is the constant value. Start with finitely many $I$ and
+pass to the limit in $L^2$ and by Fatou. At $2$ the norm is at most
+one. For fixed $2<p<r$, interpolation gives norm at most
+$C_{p,r}N^{\theta/2}$ with
+$1/p=(1-\theta)/2+\theta/r$, in particular $\theta<1$.
+
+For example, if $p=4$ choose $r=8$. The interpolation equation
+becomes $1/4=(1-\theta)/2+\theta/8$, giving $\theta=2/3$.
+A symbol of size $2^{-k}$ on at most $4^k$ pieces per band then
+costs at most
+\[
+  C\,2^{-k}(4^k)^{1/3}=C\,2^{-k/3}
+\]
+in multiplier norm. This is summable in $k$. The remaining issue
+is to construct such step approximations from the variation bound.
+
+Normalize now so that $\|m\|_\infty$ for the chosen representative
+and each variation are at most one. On each $I$ let $v(t)$ be the
+supremum of sums of squared increments up to and including $t$
+over partitions ending at $t$, allowing the empty sum. Then
+$0\le v\le1$. To compare $s<t$, pick a partition ending at $s$
+whose squared increments sum to more than $v(s)-\varepsilon$.
+Append $t$ and then let $\varepsilon$ decrease to zero to obtain
+\[
+ v(t)\ge v(s)+|m(t)-m(s)|^2 .
+\]
+In particular $v$ is nondecreasing. The inverse image of a
+half-open interval under a nondecreasing function is an interval,
+possibly empty or a singleton. Thus for $k\ge0$ the sets
+\[
+ I_{k,l}=\{t\in I:l\,4^{-k}\le v(t)<(l+1)4^{-k}\},
+    \qquad 0\le l\le4^k ,
+\]
+partition $I$ into at most $4^k+1$ pieces. The last piece includes
+the possible level $v=1$. For $s<t$ in the same piece,
+\[
+  |m(t)-m(s)|^2\le v(t)-v(s)<4^{-k}.
+\]
+Choose a sample value on each nonempty piece to get a step symbol
+$m_k$ with $\|m-m_k\|_\infty\le2^{-k}$.
+Single endpoints can be disregarded. The increments $m_{k+1}-m_k$
+have size at most $2^{1-k}$ on at most $C4^k$ subintervals per
+dyadic interval. Thus their multiplier norms are at most
+$C_{p,r}2^{-k(1-\theta)}$. Indeed refining two partitions by
+taking their combined endpoints gives at most
+$(4^k+1)+(4^{k+1}+1)$ intervals, rather than a product of the two
+counts. Also
+\[
+ \|m_{k+1}-m_k\|_\infty\le 2^{-k-1}+2^{-k},\qquad
+ 2^{-k}(4^k)^{\theta/2}=2^{-k(1-\theta)}.
+\]
+The gain would be lost at $\theta=1$, which explains the choice
+of $r$ strictly larger than the desired $p$. The partial sum through
+$m_{K+1}-m_K$ telescopes to $m_{K+1}$. Its operators converge in
+$L^p$ operator norm since the tail is bounded by
+\[
+ C_{p,r}\sum_{k>K}2^{-k(1-\theta)}
+ =C_{p,r}\frac{2^{-(K+1)(1-\theta)}}{1-2^{-(1-\theta)}}.
+\]
+On the other hand Plancherel gives
+$\|(T_{m_{K+1}}-T_m)f\|_2\le 2^{-K-1}\|f\|_2$.
+For $f\in L^2\cap L^p$ the limits agree by uniqueness of the
+limit in measure on every bounded ball. Density gives the claimed
+bound for $p>2$. Apply it to $\overline m$ and use duality for
+$p<2$.
+\end{proof}
+
+\HARemark{Squaring before taking differences changes the theorem}
+The condition that $m^2$ have bounded ordinary variation would
+allow every sign function. Here is a single symbol showing the
+problem for a fixed $1<p<2$. On the block $[2^j,2^{j+1})$ with
+$j\ge1$ and $N=2^j$ assign independent signs $r_l$ to the unit
+intervals starting at $N+l$, $0\le l<N$.
+For $g_N=e^{2\pi iNx}f_N$ the entire Fourier support lies in the
+block up to null sets. Its output is
+\[
+  T_mg_N(x)=e^{2\pi iNx}F(x)\sum_{l=0}^{N-1}r_l e^{2\pi ilx}.
+\]
+For each $x$ the coefficients in the sum have modulus one. By
+Tonelli and \eqref{eq:c8-khintchine},
+\[
+ \begin{aligned}
+ \mathbb E\|T_mg_N\|_p^p
+ &=\int |F(x)|^p\,\mathbb E
+       \left|\sum_{l=0}^{N-1}r_l e^{2\pi ilx}\right|^p dx\\
+ &\ge c_p N^{p/2}\|F\|_p^p .
+ \end{aligned}
+\]
+One of the finitely many choices must attain at least the average.
+Make such a choice on each block and set $m=1$ elsewhere. The
+blocks are disjoint and each test input sees just its own block.
+Thus this fixed $m$ satisfies $m^2=1$ but
+\[
+  \frac{\|T_mg_N\|_p}{\|g_N\|_p}
+   \ge c_p^{1/p} N^{1/p-1/2}\longrightarrow\infty.
+\]
+A jump from $1$ to $-1$ contributes four to a sum of squared
+increments. It contributes zero to the ordinary variation of $m^2$.
+
+A different example separates ordinary variation from $V_2$.
+On $I=(1,2)$ take disjoint consecutive intervals
+$J_k=(2-2^{1-k},2-2^{-k})$, $k\ge1$. On the first half of
+$J_k$ put $m=1/k$, on its second half put $m=0$, and set $m=0$
+off $I$. Use the right-hand values at jumps. The total variation
+diverges since the descending jumps alone sum to $\sum 1/k$.
+For any increasing list of sample points, remove consecutive equal
+values. Each positive plateau then occurs at most once, and
+\[
+ \sum_i|m(t_i)-m(t_{i-1})|^2
+ \le 4\sum_{k\ge1}k^{-2}<\infty .
+\]
+Indeed $|a-b|^2\le2|a|^2+2|b|^2$, and each sample can occur in
+at most two differences. Thus the new criterion does cover symbols
+beyond ordinary bounded variation.
+
+\LPlead{Sectors and weights.}
+Nagel, Stein and Wainger's angular inequality, quoted on p.~186,
+bounds the square function of projections to the double sectors
+$2^j<\xi_2/\xi_1<2^{j+1}$ on $L^p(\LPR^2)$ for every $1<p<\infty$.
+Here the lacunarity is in slope. For arbitrary disjoint intervals
+the weighted result of Rubio de Francia gives the upper estimate
+of Theorem~\ref{th:c8-rubio} for $p>2$, $w\in A_{p/2}$, in
+$L^p(w)$. The textbook discusses the $p=2$, $A_1$ question
+separately and cites the equally spaced case on p.~187.
+
+For the smooth square estimate one can see directly why all
+$w\in A_p$ work, as in the annular result of Kurtz. A finite signed
+sum $\sum_j\varepsilon_j D_j$ has uniform $L^2$ norm because
+$\sum_j|\psi(2^{-j}\xi)|$ is uniformly bounded by the same two
+geometric series as in Theorem~\ref{th:c8-lp}. Its standard kernel
+bounds are uniform by \eqref{eq:c8-kernel}. Theorem~\ref{th:c7-cz} therefore applies uniformly in the signs.
+By \eqref{eq:c8-khintchine} and Tonelli, for any finite $E$ we get
+\[
+\int\Big(\sum_{j\in E}|D_j f|^2\Big)^{p/2}w
+\le C_p\,\mathbb E\int\Big|\sum_{j\in E} r_j D_j f\Big|^pw
+\le C_{p,w}\int |f|^p w .
+\]
+Monotone convergence gives the upper square estimate on $L^p(w)$.
+
+For a square partition use the unweighted pairing and apply the
+upper estimate on $L^{p'}(w^{1-p'})$ to the test function.
+Weighted Hölder gives the converse, first on test functions, then
+by density. The pairing also shows, by duality, that an $L^2$
+output whose square lies in $L^p(w)$ belongs to that space.
+
+
+\subsection{The ball and Bochner--Riesz summability}
+
+\begin{theorem}[C. Fefferman's ball theorem, quoted]\label{th:c8-ball}
+In dimension $n\ge2$ the indicator of a Euclidean ball of positive
+radius is an $L^p$ multiplier, $1\le p\le\infty$, only for $p=2$.
+\end{theorem}
+
+The kernel test at $a=0$ in \eqref{eq:c8-oscillation} excludes
+$|1/p-1/2|\ge1/(2n)$, leaving a whole interval around $2$.
+It cannot account for this stronger failure. In fact Herz's radial
+theorem, quoted on textbook p.~187, gives boundedness on the
+\emph{radial subspace} in that open interval for the ball centered
+at zero. Restricting the inputs can change the conclusion.
+
+For $a>0$ the Bochner--Riesz conjecture considered on pp.~187--188
+predicts sufficiency of the strict necessary condition
+\begin{equation}\label{eq:c8-br-conjecture}
+ \left|\frac1p-\frac12\right|<\frac{1+2a}{2n}.
+\end{equation}
+The smaller sufficient range in Theorem~\ref{th:c8-br} also follows
+from Stein's complex interpolation method. The textbook cites
+Carleson and Sjölin for the full planar result, with further proofs
+by Hörmander, Fefferman and Córdoba. In higher dimensions Fefferman
+obtained the full range for $a>(n-1)/4$ using restriction to
+spheres. We explain the restriction argument next. These statements
+concern fixed-radius bounds, uniform by dilation.
+
+\LPlead{Pointwise convergence.}
+For $a>(n-1)/2$, \eqref{eq:c8-oscillation} and boundedness at
+zero majorize $|K_a|$ by an integrable radially decreasing function.
+Thus $\sup_{R>0}|B_R^a f|\le C Mf$ and almost everywhere convergence
+follows by the approximate identity argument. At smaller orders,
+the textbook cites maximal estimates in the range
+\eqref{eq:c8-br-conjecture} for $p>2$, by Carbery in dimension two
+and by Christ in higher dimensions when
+$a>(n-1)/(2(n+1))$.
+
+A different route uses the weighted maximal theorem of Carbery,
+Rubio de Francia and Vega quoted on p.~188. It yields almost
+everywhere convergence in $L^2(|x|^{-\beta})$ when
+$0<\beta<1+2a<n$. Keep $0<a<(n-1)/2$ in this argument. For
+$2<p<\infty$ satisfying
+\eqref{eq:c8-br-conjecture}, choose
+$n(1-2/p)<\beta<1+2a$. The part of $f\in L^p$ on $|x|>1$ then
+belongs to this weighted space, since
+\[
+ \int_{|x|>1}|f|^2|x|^{-\beta}
+ \le\|f\|_p^2
+ \left(\int_{|x|>1}|x|^{-\beta(p/2)'}\,dx\right)^{1/(p/2)'}<\infty .
+\]
+The part on the unit ball belongs to unweighted $L^2$. One may use
+the unweighted $L^2$ convergence theorem for that part, or simply
+translate the center of the weight to a point at distance $3$ from
+the origin. The quoted weighted theorem is translation invariant
+with the weight translated as well. Applying it to the two pieces
+proves the pointwise assertion without asserting an $L^p$ estimate
+for the maximal operator.
+
+\subsection{Restriction of the Fourier transform}
+
+Let $S$ carry a positive measure $d\sigma$ singular to Lebesgue
+measure. For a test function $\widehat f$ has point values on $S$.
+If
+\begin{equation}\label{eq:c8-restriction}
+ \|\widehat f|_S\|_{L^q(d\sigma)}\le C\|f\|_{L^p(\LPR^n)}
+\end{equation}
+holds on $\LPS$ and $p<\infty$, completion defines the restriction
+for every $f\in L^p$. For $p>1$, simply changing the values of an
+almost everywhere defined transform on a null set cannot define
+such an operation. At $p=1$ the bound into $L^\infty$ follows
+from the integral.
+
+A hyperplane with area measure has no such
+improvement to $p>1$, even on a bounded patch. On $\xi_n=0$ take
+$f(x)=g(x')\varepsilon h(\varepsilon x_n)$ with $\int h=1$.
+With $g,h$ Schwartz and $g$ chosen to have nonzero transform on
+the patch, a change of variable in $x_n$ gives
+\[
+\widehat f(\xi',0)=\widehat g(\xi')\widehat h(0)=\widehat g(\xi'),
+\qquad \|f\|_p=\varepsilon^{1-1/p}\|g\|_p\|h\|_p .
+\]
+For $p>1$ the norm tends to zero while the trace stays fixed.
+
+\begin{theorem}[Restriction implies summability]\label{th:c8-fefferman}
+For $n\ge2$ suppose \eqref{eq:c8-restriction} holds on
+$S=\LPsph^{n-1}$ with area measure, $1<p\le2$ and $q=2$.
+Then $T^a$ is bounded on $L^p$ for every $a>0$ satisfying
+\eqref{eq:c8-br-conjecture}.
+\end{theorem}
+
+\begin{proof}
+Here is a localization argument for this implication of Fefferman.
+Take the thin shell of Lemma~\ref{lem:c8-shell} with $\delta<1/8$.
+The restriction estimate is uniform on spheres of radii in
+$[1/2,1]$ by dilation. Indeed for $g(x)=r^{-n}f(x/r)$ we have
+$\widehat g(\omega)=\widehat f(r\omega)$ and
+$\|g\|_p=r^{-n/p'}\|f\|_p\le 2^{n/p'}\|f\|_p$. The area element
+at radius $r$ contributes $r^{n-1}\le1$ in polar coordinates.
+Integrating the estimate squared in the radial variable
+and using Plancherel gives
+\[
+ \|T_\delta f\|_2^2
+ \le C\int_{1-4\delta}^{1-\delta}
+        \int_{\LPsph^{n-1}}|\widehat f(r\omega)|^2\,d\sigma(\omega)\,dr
+ \le C'\delta\|f\|_p^2 .
+\]
+Choose $\varepsilon>0$, let $L=\delta^{-1-\varepsilon}$ and split
+the kernel into the portions on $|x|\le L$ and $|x|>L$. Denote the
+second by $K_{\rm far}$. The weighted $L^2$ estimate in the proof
+of Lemma~\ref{lem:c8-shell} holds to every integer order $N$.
+It gives
+\[
+ \|K_{\rm far}\|_2\le C_N\delta^{1/2}(\delta L)^{-N},
+ \qquad
+ \|K_{\rm far}\|_1\le
+ C_N\delta^{(1-n)/2}(\delta L)^{-N+n/2}.
+\]
+To verify the second estimate, keep $(1+\delta|x|)^N K$ in
+$L^2$ and use Cauchy--Schwarz on the exterior. With
+$\delta L=\delta^{-\varepsilon}>1$ the remaining squared factor
+obeys
+\[
+ \begin{aligned}
+ \int_{|x|>L}(1+\delta|x|)^{-2N}\,dx
+ &\le C_n\delta^{-n}\int_{\delta L}^\infty u^{n-1-2N}\,du\\
+ &=\frac{C_n\delta^{-n}}{2N-n}(\delta L)^{n-2N}.
+ \end{aligned}
+\]
+After taking a square root and multiplying by $\delta^{1/2}$,
+the exponent of $\delta$ becomes $(1-n)/2+\varepsilon(N-n/2)$.
+This and the exponent $1/2+\varepsilon N$ in the $L^2$ estimate
+exceed any prescribed $B$ for $N$ large enough. Fix such $N$
+before summing over shells.
+
+Young's inequality for $L^p\to L^2$ requires $1+1/2=1/p+1/s$.
+Since $1\le p\le2$, the resulting $s$ lies between one and two,
+so $\|K_{\rm far}\|_s=O(\delta^B)$ by interpolation. Young with
+$s=1$ gives the same small bound on $L^p\to L^p$. For $B>1/2$
+the triangle inequality now gives
+\[
+ \|T_{\rm near} f\|_2
+ \le \|T_\delta f\|_2+\|K_{\rm far}*f\|_2
+ \le C\delta^{1/2}\|f\|_p .
+\]
+
+For the near convolution partition space into cubes $Q$ of side
+$L$. At points of $Q$ only the input on $3Q$ contributes. Use
+Hölder on $Q$ and the $L^p\to L^2$ estimate just proved for the
+near part to get
+\[
+ \|T_{\rm near}f\|_{L^p(Q)}
+ \le C L^{n(1/p-1/2)}\delta^{1/2}\|f\|_{L^p(3Q)} .
+\]
+Approximation extends the restriction bound to the cut-off inputs,
+and Young for the fixed smooth shell identifies the extension.
+The cubes $3Q$ overlap boundedly. Sum $p$th powers to obtain
+$\|T_\delta\|_{p\to p}\le C_\varepsilon
+\delta^{1/2-(1+\varepsilon)n(1/p-1/2)}$.
+In this summation the norm on $Q$ introduces
+$|Q|^{1/p-1/2}$, whereas the total overlap satisfies
+$\sum_Q \int_{3Q}|f|^p\le 3^n\int|f|^p$ up to null boundaries.
+There is no factor counting all cubes in space. Now let
+$b=n(1/p-1/2)$. The shell coefficient of size $\delta^a$ leaves
+\[
+ \delta^{a+1/2-(1+\varepsilon)b}.
+\]
+If $b>0$, take $\varepsilon=(a+1/2-b)/(2b)$, which is positive by
+\eqref{eq:c8-br-conjecture}. The exponent becomes
+$(a+1/2-b)/2>0$. If $b=0$ any $\varepsilon>0$ works. This makes
+the dyadic sum converge as in Theorem~\ref{th:c8-br}.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\HARemark{Where the surface measure comes from}
+Before using complex parameters, take an ordinary positive number
+$\varepsilon$ and the density
+$\varepsilon(1-|\xi|^2)^{-1+\varepsilon}$ inside the ball.
+Pair it with a continuous function $h$ on the closed ball. Polar
+coordinates and $t=1-r^2$ give
+\[
+ \begin{aligned}
+ &\int_{|\xi|<1}\varepsilon(1-|\xi|^2)^{-1+\varepsilon}h(\xi)\,d\xi
+     =\frac12\int_0^1\varepsilon t^{\varepsilon-1}H(t)\,dt,\\
+ &H(t)=(1-t)^{(n-2)/2}
+   \int_{\LPsph^{n-1}}h(\sqrt{1-t}\,\omega)\,d\sigma(\omega).
+ \end{aligned}
+\]
+For $n\ge2$, $H$ is bounded and continuous at zero.
+The measure $\varepsilon t^{\varepsilon-1}\,dt$ has total mass
+one. For each fixed $0<d<1$ its mass on $[d,1]$ is
+$1-d^\varepsilon\to0$. More explicitly,
+\[
+ \left|\int_0^1\varepsilon t^{\varepsilon-1}H(t)\,dt-H(0)\right|
+ \le\sup_{0\le t\le d}|H(t)-H(0)|
+        +2\|H\|_\infty(1-d^\varepsilon).
+\]
+Choose $d$ small, then send $\varepsilon$ to zero. The original
+integral tends to $\tfrac12\int h\,d\sigma$.
+This calculation explains the factor $z+1$ when $z=-1+\varepsilon$.
+The proof needs a family that continues past $z=-1$ all the way to
+a second line where the kernel is bounded.
+
+\begin{theorem}[Tomas--Stein]\label{th:c8-tomas}
+For $n\ge2$, restriction to the unit sphere satisfies
+\eqref{eq:c8-restriction} with $q=2$ for
+$1\le p\le p_*=(2n+2)/(n+3)$.
+\end{theorem}
+
+\begin{proof}
+We give the endpoint proof using Theorem~\ref{th:c1-stein}. The
+idea is to realize surface measure inside a family whose kernels
+are bounded at one boundary of a strip and whose Fourier symbols
+are bounded at the other.
+
+\LPlead{From a convolution estimate to restriction.}
+Write $d\sigma$ for area measure on the unit sphere. For
+$f\in\LPS(\LPR^n)$, absolute integrability of
+$|f(x)||f(y)|$ against $dx\,dy\,d\sigma$ gives
+\[
+ \begin{aligned}
+ \int_{\LPsph^{n-1}}|\widehat f(\omega)|^2\,d\sigma(\omega)
+ &=\iint f(y)\overline{f(x)}
+     \int_{\LPsph^{n-1}} e^{2\pi i(x-y)\cdot\omega}\,d\sigma(\omega)
+       \,dy\,dx\\
+ &=\langle \check\sigma*f,f\rangle .
+ \end{aligned}
+\]
+Thus it suffices to map $L^{p_*}$ to $L^{p_*'}$ by convolution
+with $\check\sigma$. Hölder then gives $C\|f\|_{p_*}^2$ on the
+right. The kernel will be constructed by the same slicing as in
+Lemma~\ref{lem:c8-bessel}.
+
+\LPlead{The analytic family.}
+Put $\alpha=(n-1)/2$, $A=\alpha+1$ and choose an integer $N>A$.
+We use the strip $-A\le\operatorname{Re}z\le0$ and the polynomial
+$P(z)=\prod_{l=1}^N(z+l)$. For $\operatorname{Re}z>-1$ start with
+the inverse transform of
+\[
+ P(z)\LPind_{\{|\xi|<1\}}(1-|\xi|^2)^z .
+\]
+Positive bases use their real logarithms. This is an integrable
+symbol at these parameters. Writing $r=|x|$ and $w=z+\alpha$, the
+slice computation gives
+\[
+ K_z(x)=c_n P(z)\,\mathrm B(z+1,\alpha)
+       \int_{-1}^1 e^{2\pi i r s}(1-s^2)^w\,ds,\qquad
+ c_n=\frac{|\LPsph^{n-2}|}{2} .
+\]
+Here $\mathrm B(a,b)=\int_0^1 t^{a-1}(1-t)^{b-1}\,dt$ for
+$\operatorname{Re}a,b>0$. The factor is obtained by putting
+$t=1-|u|^2$ in the integral over the unit ball in $\LPR^{n-1}$.
+
+To continue the coefficient past its initial domain, first take
+$\operatorname{Re}a,\operatorname{Re}b>0$. The function
+$t^a(1-t)^b$ vanishes at both endpoints, giving
+\[
+ \begin{aligned}
+ 0&=\int_0^1\frac{d}{dt}\big[t^a(1-t)^b\big]\,dt\\
+  &=a\int_0^1 t^{a-1}(1-t)^{b-1}(1-t)\,dt
+       -b\int_0^1 t^a(1-t)^{b-1}\,dt\\
+  &=a\,\mathrm B(a,b)-(a+b)\mathrm B(a+1,b).
+ \end{aligned}
+\]
+Use $a=z+1,b=\alpha$ on the initial half-plane. The first two
+shifts yield
+\[
+ \begin{aligned}
+ (z+1)\mathrm B(z+1,\alpha)&=(w+1)\mathrm B(z+2,\alpha),\\
+ (z+2)\mathrm B(z+2,\alpha)&=(w+2)\mathrm B(z+3,\alpha).
+ \end{aligned}
+\]
+Multiply the first identity by $z+2$ and substitute the second.
+Continuing through the factor $z+N$ gives
+\[
+ \begin{aligned}
+ P(z)\,\mathrm B(z+1,\alpha)&=(w+1)D(z),\\
+ D(z)&=\mathrm B(z+N+1,\alpha)\prod_{l=2}^N(z+\alpha+l).
+ \end{aligned}
+\]
+The beta integral in $D$ now converges throughout the closed strip.
+Its modulus is at most $\mathrm B(N+1-A,\alpha)$, so
+$|D(z)|\le C(1+|z|)^{N-1}$. This elementary shift avoids needing
+any estimate for a gamma function of a large imaginary argument.
+
+\LPlead{The edge of the strip.}
+We must still define
+\[
+ J_w(r)=(w+1)\int_{-1}^1 e^{2\pi i r s}(1-s^2)^w\,ds
+\]
+at $\operatorname{Re}w=-1$. Split by smooth cutoffs near $s=1$,
+near $s=-1$, and on a compact subinterval of $(-1,1)$. The middle
+integral is bounded in modulus by $C(1+|w|)$ on the strip.
+Using $u=1-s$ or $u=1+s$, either end, up to a factor of modulus
+one, has the form
+\[
+ (w+1)\int_0^1 u^w b_w(u)e^{\pm i t u}\,du,\qquad
+ t=2\pi r,\qquad b_w(u)=\chi(u)(2-u)^w ,
+\]
+with $\chi$ smooth and supported away from $1$ on $[0,1]$.
+Uniformly on $-1\le\operatorname{Re}w\le\alpha$ we have
+$|b_w|\le C$ and $|b_w'|\le C(1+|w|)$.
+
+Put $h=1/(1+t)$. On $(0,h)$ integrate $(w+1)u^w$ first, initially
+for $\operatorname{Re}w>-1$. The expression is
+\[
+ h^{w+1} b_w(h)e^{\pm i t h}
+ -\int_0^h u^{w+1}\big(b_w'(u)\pm it b_w(u)\big)e^{\pm i t u}\,du .
+\]
+This formula also defines the expression on the edge. Since
+$|u^{w+1}|\le1$ and $th\le1$, the absolute bound is
+$C(1+|w|)$ there and in the whole strip. On $(h,1)$, if $t\le1$
+then $h\ge1/2$ and the direct bound suffices. For $t>1$ integrate
+the exponential first. Using $|u^w|\le u^{-1}$ and
+$|(u^w b_w)'|\le C(1+|w|)u^{-2}$ gives the bound
+\[
+ \frac{C(1+|w|)^2}{t}
+   \left(h^{-1}+\int_h^1 u^{-2}\,du\right)
+ \le C'(1+|w|)^2 .
+\]
+Consequently $K_z=c_n D(z)J_w(r)$ is defined on the closed strip
+and $|K_z(x)|\le C(1+|z|)^{N+1}$ uniformly in $x$. For each fixed
+$x$ the displayed formulas are continuous in $z$ on the strip and
+analytic inside it by dominated convergence and differentiation
+on compact substrips. Powers of $\log u$ arising from derivatives
+are integrable in the formula with $u^{w+1}$.
+
+\LPlead{Interpolation and identification.}
+For simple $f,g$ of finite-measure support the kernel pairings are
+dominated by $C(1+|z|)^{N+1}\|f\|_1\|g\|_1$. Thus the pairings
+are continuous, analytic inside by integration on closed triangles
+and Fubini, and satisfy the growth hypothesis in
+Theorem~\ref{th:c1-stein}. At $\operatorname{Re}z=-A$ we have the
+$L^1\to L^\infty$ bound just proved. At $\operatorname{Re}z=0$ the
+original symbol has modulus at most $|P(z)|$, hence Plancherel
+gives the $L^2\to L^2$ bound. Both grow only polynomially in the
+imaginary part.
+
+Parametrize $z=-A\zeta$ for $0\le\operatorname{Re}\zeta\le1$.
+We want $z=-1$, so take $\theta=1/A=2/(n+1)$ in interpolation.
+The two reciprocal exponents are
+\[
+ (1-\theta)/2+\theta=\frac{n+3}{2(n+1)},\qquad
+ (1-\theta)/2=\frac{n-1}{2(n+1)} .
+\]
+These are $1/p_*$ and $1/p_*'$. At $z=-1$ we have $w=\alpha-1>-1$,
+$D(-1)>0$, and $w+1=\alpha>0$. Therefore
+\[
+ K_{-1}(x)=c_n\alpha D(-1)\int_{-1}^1
+               e^{2\pi irs}(1-s^2)^{(n-3)/2}\,ds .
+\]
+By the sphere slicing formula this is a nonzero constant times
+$\check\sigma(x)$. For Schwartz inputs the interpolated operator
+agrees with this convolution by simultaneous approximation in
+$L^1$ and $L^{p_*}$, using boundedness of the kernel for the
+first limit. The opening identity proves restriction at $p_*$.
+At $p=1$ use $\|\widehat f\|_\infty\le\|f\|_1$ and finiteness of
+surface area. Interpolating the restriction operator between these
+two bounds with the range space fixed at $L^2(d\sigma)$ gives all
+intermediate $p$.
+\end{proof}
+
+Since $1/p_*-1/2=1/(n+1)$,
+\eqref{eq:c8-br-conjecture} holds at $p_*$ if
+$a>(n-1)/(2n+2)$. In that case Theorem~\ref{th:c8-fefferman}
+covers the conjectured range up to $p_*$. Interpolate with $2$
+and use duality to cover the reflected half. At $p=1,\infty$
+the condition itself requires $a>(n-1)/2$, covered already.
+
+\HARemark{Check the normalization in dimension three}
+Here $\alpha=1$, $A=2$, and $N=3$ is permissible. The beta factor
+simplifies to $\mathrm B(z+1,1)=1/(z+1)$ on its initial domain.
+Since $c_3=\pi$, the continuation at $z=-1$ gives
+\[
+ K_{-1}(x)=2\pi\int_{-1}^1 e^{2\pi i|x|s}\,ds
+           =4\pi\,\frac{\sin(2\pi|x|)}{2\pi|x|}.
+\]
+At $x=0$ the limit equals the area $4\pi$ of the unit sphere.
+In this normalization the kernel is exactly $\check\sigma$.
+The interpolation parameter $1/2$ gives the convolution estimate
+from $L^{4/3}$ to $L^4$. Pairing once more with $f$ yields
+\[
+ \|\widehat f|_{\LPsph^2}\|_{L^2(d\sigma)}^2
+   \le \|\check\sigma*f\|_4\|f\|_{4/3}
+   \le C\|f\|_{4/3}^2 .
+\]
+
+\LPlead{Two separate obstructions.}
+For general $q$ the classical sphere restriction conjecture in
+the textbook proposes the range
+\[
+ 1\le p<\frac{2n}{n+1},\qquad p'\ge\frac{n+1}{n-1}q .
+\]
+For the first restriction, duality against the constant density on
+the sphere forces $\check\sigma\in L^{p'}$. The slice calculation
+in Corollary~\ref{cor:c8-spherical}, retaining the leading cosine
+in \eqref{eq:c8-endpoint}, has power $(n-1)/2$. As in
+\eqref{eq:c8-oscillation}, intervals where the cosine is separated
+from zero force $(n-1)p'/2>n$ for finite $p'$.
+
+For the second, take $\widehat f$ a scaled smooth product bump
+equal to one on a box centered at $e_1$ with normal width
+$\delta$ and each tangential width $\sqrt\delta$, vanishing
+outside twice that box. Near $e_1$ the sphere is
+$\xi_1=(1-|\xi'|^2)^{1/2}$ with $\xi'=(\xi_2,\ldots,\xi_n)$.
+When $|\xi'|\le\sqrt\delta/2$, rationalize the difference to get
+\[
+1-\sqrt{1-|\xi'|^2}=\frac{|\xi'|^2}{1+\sqrt{1-|\xi'|^2}}
+\le |\xi'|^2\le \delta/4 .
+\]
+The box thus
+contains a cap of measure at least $c\delta^{(n-1)/2}$ by projection
+onto the tangent plane. To see the scaling, take fixed smooth bumps
+$\phi,\psi$ equal to one on the inner boxes and write
+\[
+ \begin{aligned}
+ \widehat f(\xi)&=\phi((\xi_1-1)/\delta)\psi(\xi'/\sqrt\delta),\\
+ f(x)&=e^{2\pi i x_1}\delta^{(n+1)/2}
+         \check\phi(\delta x_1)\check\psi(\sqrt\delta x').
+ \end{aligned}
+\]
+In the $p$th power integral the substitution
+$(y_1,y')=(\delta x_1,\sqrt\delta x')$ costs $\delta^{-(n+1)/2}$.
+Thus $\|f\|_p=C\delta^{(n+1)/(2p')}$, so
+$\delta^{(n-1)/(2q)}\le C'\delta^{(n+1)/(2p')}$ is necessary.
+Let $\delta\downarrow0$. This gives the other inequality, with the
+usual reciprocal convention for infinite exponents.
+
+\input{figures/learn08-cap}
+
+For the circle set $\delta=1/16$. A box with full widths
+$\delta,\sqrt\delta$ has normal half-width $1/32$ and tangential
+half-width $1/8$. At the top and bottom of this box the circle is
+displaced from the tangent by
+\[
+ 1-\sqrt{1-(1/8)^2}=1-\sqrt{63}/8<1/32.
+\]
+The corresponding factors of the inverse transform are
+$\check\phi(x_1/16)$ and $\check\psi(x_2/4)$. They vary on scales
+$16$ and $4$, respectively. In dimension two with $q=2$, the
+necessary inequality in the limit of shrinking boxes reads
+\[
+ \delta^{1/4}\le C\delta^{3/(2p')}.
+\]
+For $p=3/2$ the exponent on the right is $1/2$ and the ratio
+would diverge. Equality of exponents gives $p'=6$, or $p=6/5$,
+in agreement with Theorem~\ref{th:c8-tomas}.
+
+For $q=2$ the second test gives precisely the Tomas--Stein endpoint.
+For the circle see Fefferman and Zygmund, cited on p.~189.
+The physical dimensions reciprocal to the cap widths are those of
+long tubes. This is one source of the link with Kakeya estimates
+in Chapter~2.
+
+Textbook pp.~189--190 describe Bourgain's advances
+(including the three-dimensional threshold $31/23$ in that account),
+the bilinear approach of Tao, Vargas and Vega, and Tao's implication
+from the Bochner--Riesz conjecture to restriction. The last implication
+concerns the conjectural ranges for positive orders.
+
+
+\subsection{Weighted norm inequalities for multipliers}
+
+\begin{theorem}[Kurtz's weighted Marcinkiewicz theorem]\label{th:c8-kurtz}
+In Theorem~\ref{th:c8-marcinkiewicz} one may replace $L^p(\LPR)$
+by $L^p(w)$ whenever $1<p<\infty$ and $w\in A_p$.
+\end{theorem}
+
+\begin{proof}
+First take $w\in A_2$. The smooth square estimate just proved is
+available for the enlarged windows of Theorem~\ref{th:c8-smooth}.
+Applying the uniformly bounded interval projections in $L^2(w)$
+to the individual enlarged pieces and summing their squared norms
+gives
+\[
+ \sum_I\|P_I f\|_{L^2(w)}^2
+ \le C([w]_{A_2})\sum_j\|D_j f\|_{L^2(w)}^2
+ \le C'([w]_{A_2})\|f\|_{L^2(w)}^2 .
+\]
+Here $I$ runs over the signed dyadic intervals. Apply this with
+$w^{-1}$ to the test function in the unweighted orthogonal pairing.
+Weighted Cauchy--Schwarz gives the reverse inequality. For
+$T_I=T_{m\LPind_I}$, formula~\eqref{eq:c8-stieltjes} already gave
+the uniform $L^2(w)$ bound. Hence
+\[
+ \|T_m f\|_{L^2(w)}^2
+ \le C\sum_I\|T_I P_I f\|_{L^2(w)}^2
+ \le C'\sum_I\|P_I f\|_{L^2(w)}^2
+ \le C''\|f\|_{L^2(w)}^2 .
+\]
+As in the earlier pairing proof the first inequality can be used
+for the initial $L^2$ output. All constants are controlled by the
+symbol bounds and the weight characteristic. Apply
+Theorem~\ref{th:c7-extra} to the pairs $(|T_m f|,|f|)$ for test
+inputs and extend by density.
+\end{proof}
+
+Kurtz also treats the product version using weights adapted to
+rectangles. For the annular derivative condition the number of
+derivatives affects the available weight class.
+
+\begin{theorem}[Kurtz--Wheeden, quoted]\label{th:c8-kw}
+For $n\ge2$ put $k=\lfloor n/2\rfloor+1$ and $s=n/k$.
+Suppose $m$ satisfies the hypotheses of
+Corollary~\ref{cor:c8-mihlin} with \eqref{eq:c8-derivatives}.
+For $1<p<\infty$, $T_m$ is bounded on $L^p(w)$ if either
+\[
+ p>s,\quad w\in A_{p/s},
+ \qquad\text{or}\qquad
+ p'>s,\quad w^{1-p'}\in A_{p'/s}.
+\]
+For $n>2$ equality $p=s$ or $p'=s$ is allowed in the respective
+conditions, with the corresponding weight in $A_1$.
+\end{theorem}
+
+These two alternatives are exchanged by taking the adjoint and the
+dual weight. In dimension two $s=1$, so the first already covers
+$A_p$ for $1<p<\infty$. For $s>1$, replacing $A_{p/s}$ by $A_p$
+without further information loses the strength built into the test.
+
+The weighted Bochner--Riesz problem gives a different boundary.
+Above the critical index the maximal domination by $M$ and
+Theorem~\ref{th:c7-maximal} give the $L^p(w)$ bound for all
+$w\in A_p$, $1<p<\infty$.
+
+At the critical index the radial
+majorant used there is no longer integrable. Textbook pp.~190--191
+cite Shi and Sun for the same strong bound at that index and Vargas
+for weak type $(1,1)$ with $A_1$ weights. These critical assertions
+concern the multiplier itself. They do not follow by taking a
+supremum over the radii in a fixed-radius estimate.
+
+\subsection{The spherical maximal function}
+
+For normalized surface measure define on test functions
+\[
+ \mathcal M f(x)=\sup_{r>0}
+    \int_{\LPsph^{n-1}}|f(x-r\omega)|\,d\sigma_0(\omega).
+\]
+Replacing the supremum by dyadic radii gives the conclusion of
+Corollary~\ref{cor:c8-spherical} applied to $|f|$. The full supremum
+allows a sphere to pass through a designated point for every center.
+
+\begin{theorem}[Stein and Bourgain, quoted]\label{th:c8-continuous}
+For $n\ge2$ and $1\le p\le\infty$, the spherical maximal inequality
+$\|\mathcal M f\|_p\le C_{n,p}\|f\|_p$ holds exactly when
+$p>n/(n-1)$. The estimate for finite $p$ defines the bounded
+extension from test functions.
+\end{theorem}
+
+Stein proved the positive result for $n\ge3$, and Bourgain proved
+the circular case. For test functions the supremum over rational
+radii suffices by continuity. For the necessity consider
+\[
+ f(y)=\frac{|y|^{1-n}}{\log(1/|y|)}
+             \LPind_{\{0<|y|<1/2\}} .
+\]
+The radial integral of $|f|^p$ near zero has power
+$n-1-p(n-1)$, which at $p=n/(n-1)$ is $-1$ with an integrable
+logarithmic correction since $p>1$. Hence $f\in L^p$ throughout
+the excluded range. For every $x\ne0$ take $r=|x|$. Near zero
+on the resulting sphere, distance from zero is comparable to the
+distance $\rho$ in tangent coordinates and the surface element
+has radial factor comparable to $\rho^{n-2}d\rho$.
+For the last assertion rotate $x$ to $(r,0,\ldots,0)$. Write
+$y=(r-\sqrt{r^2-|z|^2},z)$ with $z\in\LPR^{n-1}$ and
+$\rho=|z|<r/2$. Then
+\[
+ 0\le y_1=\frac{\rho^2}{r+\sqrt{r^2-\rho^2}}\le\frac{\rho^2}{r},
+ \qquad \rho\le|y|\le2\rho.
+\]
+The graph area factor is $r/\sqrt{r^2-\rho^2}$, between $1$ and
+$2$. Dividing by the surface area of the sphere of radius $r$
+costs only a constant for this fixed $x$. Thus, with $c_x$ chosen
+smaller than both $r/2$ and $1/4$, the average dominates a positive
+multiple of
+\[
+ \int_0^{c_x}\frac{\rho^{1-n}\rho^{n-2}}{\log(1/\rho)}\,d\rho
+ =\int_{\log(1/c_x)}^\infty\frac{dt}{t}=\infty .
+\]
+In the ambient space the corresponding integral at the critical
+$p$ has $t^{-p}$ in place of $t^{-1}$.
+To contradict a bound on test functions themselves, take smooth
+nonnegative cutoffs of $f$ vanishing near zero and near $1/2$
+that tend to $f$ inside the annulus and are bounded by it. Fatou
+on each such sphere and then in $x$ gives the contradiction.
+
+The lacunary theorem is due independently to C. Calderón and to
+Coifman and Weiss. Textbook pp.~191--192 describe further proofs,
+including a Fourier decomposition due to Rubio de Francia and work
+on weighted spherical means by Duoandikoetxea and Vega.
+Exercises~\ref{fa:ex:C.31}--\ref{fa:ex:C.33} develop a route from
+imaginary powers via Mellin inversion to spherical averages.
+Exercises~\ref{fa:ex:C.34}--\ref{fa:ex:C.36} use descent in
+dimension, while Exercise~\ref{fa:ex:C.37} compares thin annuli
+with spheres and studies the critical example above.
+
+\subsection{Further results for singular integrals}
+
+Consider a measurable $h$ on $(0,\infty)$ with
+\[
+ B^2=\sup_{R>0}\frac1R\int_0^R|h(t)|^2\,dt<\infty,
+ \qquad K(x)=h(|x|)\frac{\Omega(x')}{|x|^n},
+\]
+where $n\ge2$, $\Omega\in L^q(\LPsph^{n-1})$, $1<q\le\infty$,
+and $\int\Omega\,d\sigma=0$. The radial factor may change on every
+scale. We verify the $L^p$ conclusion of textbook p.~192 using
+the varying measures in Theorem~\ref{th:c8-decay}.
+
+Scale the $j$th annulus back to $1<r<2$. Its measure in polar
+coordinates is
+\[
+ d\nu^{(j)}(ru)=h(2^jr)\Omega(u)\,\frac{dr}{r}\,d\sigma(u).
+\]
+Its mass vanishes by the angular integral. The bound
+$\int_1^2|h(2^jr)|^2dr\le2B^2$ gives uniform variation and first
+moment bounds. To get decay without differentiating $h$, put
+$F_\xi(r)=\int\Omega(u)e^{-2\pi ir\xi\cdot u}\,d\sigma(u)$.
+Cauchy--Schwarz costs $C B$ times
+$\big(\int_1^2|F_\xi(r)|^2dr\big)^{1/2}$. Expand this last square
+and integrate the exponential in $r$. For $0<\alpha<1/(2q')$
+we obtain
+\begin{align*}
+ \int_1^2|F_\xi(r)|^2dr
+ &\le C\iint |\Omega(u)\Omega(v)|
+              \min(1,|\xi\cdot(u-v)|^{-1})\,d\sigma(u)d\sigma(v)\\
+ &\le C_\alpha|\xi|^{-\alpha}
+      \iint\frac{|\Omega(u)\Omega(v)|}
+       {|\xi'\cdot u-\xi'\cdot v|^\alpha}\,d\sigma(u)d\sigma(v).
+\end{align*}
+For fixed $v$, Hölder in $u$ bounds the inner integral after
+factoring out $|\Omega(v)|$ by $C\|\Omega\|_q$ uniformly.
+Indeed the distribution of $s=\xi'\cdot u$ has density proportional
+to $(1-s^2)^{(n-3)/2}$ on $(-1,1)$ and assigns at most $C\sqrt l$
+mass to any interval of length $l\le1$, even when $n=2$.
+
+Put $D(u)=|\xi'\cdot(u-v)|$. On the strip
+$E_k=\{2^{-k-1}<D(u)\le2^{-k}\}$ we get
+\[
+\int_{E_k}D(u)^{-\alpha q'}\,d\sigma(u)
+\le 2^{(k+1)\alpha q'}\sigma(E_k)
+\le C 2^{k(\alpha q'-1/2)} .
+\]
+The sum over $k\ge0$ converges since $\alpha q'<1/2$. Larger distances are harmless.
+Integrate in $v$. This gives uniform decay of order $\alpha/2$ for
+$\widehat{\nu^{(j)}}$, which suffices.
+
+Theorem~\ref{th:c8-decay} yields boundedness for $1<p<\infty$.
+The sum gives the principal value on test functions as before,
+since each partial annulus has zero mass, uniformly bounded
+variation and support at its own scale. This argument covers the
+radial factors studied by R. Fefferman and Namazi.
+
+\begin{theorem}[Weighted rough homogeneous kernels]\label{th:c8-weight-rough}
+Let $\Omega\in L^\infty(\LPsph^{n-1})$ have integral zero.
+For every $1<p<\infty$ and $w\in A_p$, convolution with
+$\operatorname{p.v.}\,\Omega(x')|x|^{-n}$ extends boundedly on
+$L^p(w)$.
+\end{theorem}
+
+\begin{proof}
+If $n=1$, the two values of $\Omega$ are opposites and the
+operator is a constant multiple of the Hilbert transform. Assume
+$n\ge2$ and normalize $\|\Omega\|_\infty\le1$ by homogeneity.
+
+Take the annular kernel $K$ of Lemma~\ref{lem:c8-rough}. We use
+the same $K_j$ and the same decomposition by $k$ as in
+Theorem~\ref{th:c8-decay}. There are two ingredients. The unweighted
+norm decays in $|k|$. The weighted norm will first be shown to be
+uniform in $k$, with no decay. A small change of the weight will
+let us retain some of the decay.
+
+\LPlead{A weighted bound independent of the offset.}
+Fix $1<p<\infty$ and a finite set $E$ of spatial scales. Write
+$D_l=T_{\psi(2^{-l}\cdot)}$ for the real windows of
+\eqref{eq:c8-psi}, and set
+\[
+ U_k f=\sum_{j\in E}
+       D_{-j-k}\big(K_j*(D_{-j-k} f)\big).
+\]
+This is exactly the earlier $U_k$ with coefficients one, since the
+two windows multiply to $\psi(2^{j+k}\xi)^2$. Let $v\in A_p$ and
+$\tau=v^{1-p'}$. We claim a bound on $L^p(v)$ independent of $E,k$.
+Indeed the annular size bound gives
+\[
+ |K_j*h(x)|
+ \le 2^{-jn}\int_{|y|\le2^{j+1}} |h(x-y)|\,dy\le C_n Mh(x).
+\]
+For any finite family $(h_j)$, summing the squared maximal theorem
+at exponent two with a common $A_2$ weight $u$ gives
+\[
+ \int\sum_j|Mh_j|^2u\le C([u]_{A_2})\int\sum_j|h_j|^2u .
+\]
+Apply Theorem~\ref{th:c7-extra} to the pair of square roots, obtaining
+\[
+ \|(Mh_j)_j\|_{L^p(v;\ell^2)}
+ \le C_{p,v}\|(h_j)_j\|_{L^p(v;\ell^2)} .
+\]
+Here the mixed norm uses $v\,dx$ after taking the sequence norm.
+This use of extrapolation concerns pairs of functions, so linearity
+of $M$ is unnecessary.
+
+For test functions $f,g$ move one real window to $g$ in the
+unweighted pairing. With $l_j=-j-k$, Cauchy--Schwarz in $j$ and
+Hölder in $x$ give
+\[
+ \begin{aligned}
+ |\langle U_k f,g\rangle|
+ &\le C_n\int
+     \Big(\sum_{j\in E}|M(D_{l_j}f)|^2\Big)^{1/2}
+     \Big(\sum_{j\in E}|D_{l_j}g|^2\Big)^{1/2}\\
+ &\le C_{p,v}\|(D_{l_j}f)_{j\in E}\|_{L^p(v;\ell^2)}
+             \|(D_{l_j}g)_{j\in E}\|_{L^{p'}(\tau;\ell^2)}\\
+ &\le C'_{p,v}\|f\|_{L^p(v)}\|g\|_{L^{p'}(\tau)} .
+ \end{aligned}
+\]
+We used $v^{1/p}\tau^{1/p'}=1$ and the two weighted smooth
+square estimates proved above. The indices $l_j$ are distinct,
+which is why the square estimates cost no factor depending on $E$.
+By duality and density this proves the claim. For fixed $E,k$
+the convolution kernel is integrable, and the extensions to weighted
+and ordinary spaces agree on intersections by simultaneous
+approximation as in Chapter~\ref{ch:weighted-inequalities}.
+
+\LPlead{Recovering summable decay.}
+By the proof of Theorem~\ref{th:c8-decay} and its adjoint argument,
+there are $b>0$ and $C_p$ such that
+$\|U_k\|_{L^p\to L^p}\le C_p2^{-b|k|}$. Indeed the polynomial
+factor in $|k|$ can be absorbed by halving the positive exponential
+rate there. For the desired $w\in A_p$, choose $s>1$ with
+$v=w^s\in A_p$ by Corollary~\ref{cor:c7-open}. To interpolate with
+the preceding weighted estimate, first restrict to
+\[
+ H_L=\{x:|x|\le L,\ L^{-1}\le v(x)\le L\},\qquad L>1,
+\]
+and define for $0\le\operatorname{Re}z\le1$
+\[
+ S_z f=\LPind_{H_L}v^{z/p}\,
+       U_k\big(\LPind_{H_L}v^{-z/p}f\big).
+\]
+On $H_L$ the logarithm of $v$ is bounded by $\log L$ in absolute
+value. Both multiplications are analytic in operator norm by the
+exponential series, and the pairings on the strip are bounded for
+fixed $L,k,E$. At $\operatorname{Re}z=0$ both multipliers have
+modulus one on $H_L$, so the unweighted bound applies.
+
+On the other boundary set $z=1+it$ and write
+$g=\LPind_{H_L}v^{-(1+it)/p}f$. The two powers of $v$ give
+\[
+ \begin{aligned}
+ \|g\|_{L^p(v)}^p
+   &=\int_{H_L}|f|^p v^{-1}v=\int_{H_L}|f|^p,\\
+ \|S_{1+it} f\|_p^p
+   &=\int_{H_L}|U_k g|^p v
+     \le (C'_{p,v})^p\|g\|_{L^p(v)}^p .
+ \end{aligned}
+\]
+The constants in these two boundary estimates are independent of
+$t$ and $L$. Theorem~\ref{th:c1-stein} at $\theta=1/s$ yields
+\[
+ \|S_\theta f\|_p
+ \le (C_p2^{-b|k|})^{1-\theta}(C'_{p,v})^\theta \|f\|_p .
+\]
+The constant is independent of $L$. Apply this to
+$f=\LPind_{H_L}w^{1/p}h$ for $h$ smooth and compactly supported.
+Since $v^\theta=w$, it says
+\[
+ \|\LPind_{H_L}U_k(\LPind_{H_L}h)\|_{L^p(w)}
+ \le C_{p,w}2^{-b(1-\theta)|k|}\|h\|_{L^p(w)} .
+\]
+As $L\to\infty$ through integers the cutoffs increase to one almost
+everywhere. The inputs converge in unweighted $L^p$, hence the
+outputs converge there and along a subsequence almost everywhere.
+Fatou gives the same estimate for $U_k h$. The strict inequality
+$s>1$ has left a positive decay exponent.
+
+Sum first in $k$. The weighted series converges in norm and its
+limit agrees with $\sum_{j\in E}K_j*h$ by the earlier $L^2$
+identity, taking common subsequences. The bound is independent of
+$E$. Finally let $E=\{-m,\ldots,m\}$ increase to all integers.
+The pointwise principal value on test functions was proved after
+Lemma~\ref{lem:c8-rough}. Fatou in $w\,dx$ gives its weighted
+bound, and density supplies the claimed extension. This last step
+does not assert a weighted maximal truncation estimate.
+\end{proof}
+
+\HARemark{How much decay survives a change of weight?}
+Take $n=2$, $p=2$ and $w(x)=|x|$. Then $w\in A_2$ by
+\eqref{eq:c7-power}. Choose $s=3/2$, so
+$v=w^s=|x|^{3/2}\in A_2$ as well. For the annular estimate we
+may take $a=1/2$ because $q=\infty$. Thus \eqref{eq:c8-offset}
+gives the unweighted decay $2^{-|k|/2}$. At $\theta=1/s=2/3$
+the powers in the interpolated estimate are
+\[
+ v^\theta=|x|^{(3/2)(2/3)}=|x|,\qquad
+ (2^{-|k|/2})^{1-\theta}=2^{-|k|/6}.
+\]
+In particular the full series costs a finite geometric sum,
+\[
+ \sum_{k\in\mathbb Z}2^{-|k|/6}
+    =1+\frac{2}{2^{1/6}-1}.
+\]
+Using $v=w$ at the weighted boundary would force $\theta=1$
+to return to $w$, losing all the decay. The alternative $s=2$
+would give the attractive rate $2^{-|k|/4}$, but then $v=|x|^2$
+fails the $A_2$ test in dimension two because its reciprocal has a
+logarithmically divergent integral at zero.
+
+Theorem~\ref{th:c8-weight-rough} is the result of Duoandikoetxea and Rubio de Francia cited
+on p.~192. Angular boundedness need not give a pointwise derivative
+bound on the kernel, so the ordinary smooth kernel proof is
+unavailable. The counterexamples of Muckenhoupt and Wheeden show
+why all $A_p$ weights cannot be retained in general for finite $q$.
+With mean zero and $\Omega\in L^q$, $1<q<\infty$, the sufficient
+conditions quoted there from Duoandikoetxea and Watson are
+\[
+ q'\le p<\infty,\quad w\in A_{p/q'},
+ \qquad\text{or}\qquad
+ 1<p\le q,\quad w^{1-p'}\in A_{p'/q'} .
+\]
+The equality cases require $A_1$ in the relevant position.
+
+To see where the bounded angular hypothesis entered the proof,
+for finite $q$ the same annular calculation only yields
+\[
+ |K_j*h(x)|
+ \le C_n\|\Omega\|_q\,\big(M(|h|^{q'})(x)\big)^{1/q'}.
+\]
+Indeed the $L^q$ norm of $K_j$ is at most
+$C_n2^{-jn/q'}\|\Omega\|_q$, which cancels the volume factor
+from the $L^{q'}$ norm of $h$ on $B(x,2^{j+1})$. The ordinary
+weighted maximal theorem applied to $|h|^{q'}$ now asks for
+$p/q'>1$ and $w\in A_{p/q'}$. This scalar computation explains
+the exponent. It does not prove the full vector estimate or the
+equality cases quoted above.
+
+The continuation on p.~193 gives references for factorization,
+extrapolation and weighted weak estimates. For a different test on
+the angular part, Exercise~\ref{fa:ex:C.38} asks what boundedness
+of the output on a single indicator can detect.
+
+\subsection{Operators on curves}
+
+The last two textbook pages, 193--194, return to the geometry behind
+Section~\ref{sec:parabola}. Positive branches of monomial curves
+$(t^{a_1},\ldots,t^{a_n})$ have a common one-parameter dilation
+$(x_i)_i\mapsto(r^{a_i}x_i)_i$.
+
+For a smooth curve $\gamma$ with
+$\gamma(0)=0$, a more flexible local hypothesis is that
+$\gamma'(0),\gamma''(0),\ldots$ span $\LPR^n$. Finitely many then
+suffice. For each unit $\xi$ some corresponding derivative of
+$\xi\cdot\gamma(t)$ is nonzero near $t=0$. Compactness of the unit
+sphere gives finitely many neighborhoods and a uniform positive
+lower bound for the selected derivatives on a small parameter
+interval.
+
+This is the source of finite-order oscillatory estimates.
+For a first derivative one still needs monotonicity or a bound on
+the variation of its reciprocal in the integration by parts.
+For the parabola the first two derivatives at zero already span the
+plane, and Lemma~\ref{lem:c8-quadratic} makes the choice explicit.
+
+For another example take $\gamma(t)=(t,t^2,t^3)$ and a unit
+vector $v\in\LPR^3$. For $h=v\cdot\gamma$ we have
+\[
+h'(0)=v_1,\qquad h''(0)=2v_2,\qquad h'''(0)=6v_3 .
+\]
+At least one derivative has modulus $\ge1/\sqrt3$, since
+$\sum_i |v_i|^2=1$.
+Since all coefficients are bounded, the chosen derivative stays
+above $1/(2\sqrt3)$ in modulus on one fixed small interval,
+independent of $v$. In case the first derivative was chosen, split
+that interval at the possible zero of the linear function $h''$,
+so that $h'$ is monotone on each piece. If $h''$ vanishes identically
+no split is necessary.
+
+For the phase $\lambda h$ with $\lambda\ge1$,
+Lemma~\ref{lem:c8-vdc} gives decay at worst $C\lambda^{-1/3}$
+on this interval. This is a local oscillatory estimate. Summing all
+the dilations of a curve would require further information.
+
+Flat curves can evade all such finite-order tests. For example the
+graph $(t,e^{-1/t^2})$, continued at $0$ by $(0,0)$, has every
+normal derivative zero there. Rescaling the second coordinate by a
+fixed power of $t$ cannot capture its height on successive arcs.
+This explains why results for flat convex curves introduce further
+conditions relating the curve, its derivatives and its dilations.
+
+The textbook points to Stein and Wainger's survey for homogeneous
+and well-curved cases, to Christ, Nagel, Vance, Wainger, Weinberg
+and others for flat plane curves, and to the work and survey of
+Carbery, Vance, Wainger and Watson for higher-dimensional dilation
+methods. No estimate for every flat curve follows from the finite
+type argument.
+
+Finally, if the displacement is $\gamma_x(t)$, depending on the
+evaluation point, the operator $f\mapsto\int f(x-\gamma_x(t))\,d\mu(t)$
+generally fails to commute with translations. Curves can also be
+replaced by higher-dimensional surfaces. The reference on p.~194 is
+Stein's \emph{Harmonic Analysis}, Chapter~11. The loss of translation
+invariance points to a question for the next chapter. How can one
+establish the initial $L^2$ bound when there is no single Fourier
+symbol to estimate?
+
+\endgroup
+\clearpage
+
+\section{Exercises}\label{sec:exercises-08}\label{fa:set:8}
+\begin{HAexercises}
+Write $\|u\|_{L^p(\ell^2)}=\|(\sum_j|u_j|^2)^{1/2}\|_p$ and use the
+same convention for weak norms. Unless an endpoint is specified, take
+$1<p<\infty$. Dilations are $\phi_t=t^{-n}\phi(\cdot/t)$.
+
+In Exercise~\ref{fa:ex:8.7} the Fourier transforms as tempered
+distributions are assumed to be represented by measurable functions.
+In Exercise~\ref{fa:ex:8.8} the indicated derivatives on open annuli
+are weak derivatives. This convention excludes jumps whose singular
+derivative would disappear from a calculation using only almost
+everywhere classical derivatives.
+
+% Source PDF, p. 72
+\begin{HAexercise}{8.1}{The atomic square-function bound}
+For $\psi\in\mathcal{S}(\mathbb{R}^n)$ with $\psi(0)=0$ let
+$\widehat{S_jf}(\xi)=\psi(2^{-j}\xi)\widehat f(\xi)$.
+Prove $\|(S_jf)_j\|_{L^1(\ell^2)}\lesssim\|f\|_{H^1_{\mathrm{at}}}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.1]
+By $|\psi(\xi)|\lesssim\min(|\xi|,|\xi|^{-1})$ the sum of the squared
+symbols is bounded, so Plancherel gives an $L^2$ bound. For an atom
+of side $r$ and center $c$ this controls the integral on
+$|x-c|\le4\sqrt n r$ by Cauchy--Schwarz. Outside, write $R=|x-c|$.
+Subtracting the centered kernel and using the Schwartz gradient gives
+\[
+ |S_ja(x)|\lesssim r2^{(n+1)j}(1+2^jR)^{-n-2}.
+\]
+Even the sum over $j$ is $O(rR^{-n-1})$, splitting at $2^jR=1$.
+This integrates uniformly. Apply the triangle inequality to finite
+atomic sums and pass to the limit by Fatou at each finite set of scales.
+\end{solution}
+
+% Source PDF, p. 74
+\begin{HAexercise}{8.2}{Lacunary modulations of a band-limited function}
+Let $h\in\mathcal{S}(\mathbb{R})$, $\operatorname{supp}\widehat h\subset[-1/8,1/8]$. Prove
+\[
+ \Big\|h(x)\sum_{j\ge1}a_j e^{2\pi i2^jx}\Big\|_p
+ \lesssim_p\|(a_j)\|_{\ell^2}\|h\|_p .
+\]
+In higher dimensions use $x_1$ in the phase and the corresponding
+frequency slab $|\xi_1|\le1/8$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.2]
+For finite sums take a smooth cutoff equal to one on $[7/8,9/8]$
+and supported in $(3/4,5/4)$. Its dilates at $2^j$ select exactly
+the individual summands. To justify the reverse square estimate, sum
+these dilates with arbitrary signs. The derivative bounds in
+Exercise~\ref{fa:ex:8.5} are uniform, and applying the same signs
+twice recovers the sum on these supports. Apply the multiplier estimate and average the signed
+$L^p$ norms using Khintchine. The square function is exactly
+$|h|\|(a_j)\|_2$. The tail estimate gives $L^p$ convergence.
+For the slab use this argument on lines and then Fubini.
+\end{solution}
+
+% Source PDF, p. 75
+\begin{HAexercise}{8.3}{An exponential multiplier}
+Prove that $e^{i\xi_j/|\xi|}$ is an $L^p(\mathbb{R}^n)$ multiplier.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.3]
+It is smooth off zero and homogeneous of degree zero. Every derivative
+of order $k$ is bounded on the sphere and homogeneous of degree $-k$.
+The Mihlin theorem applies. In one dimension the two half-line values
+are constants, also covered by the criterion.
+\end{solution}
+
+% Source PDF, p. 76
+\begin{HAexercise}{8.4}{Maximal partial sums of smooth annuli}
+Let $\zeta\in C_c^\infty(\mathbb{R}\setminus\{0\})$ and
+$\widehat{\Delta_j^\zeta f}=\zeta(2^{-j}\xi)\widehat f$.
+Prove $\|\sup_{N>0}|\sum_{j<N}\Delta_j^\zeta f|\|_p\lesssim\|f\|_p$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.4]
+Set $m=\sum_j\zeta(2^{-j}\cdot)$, an $L^p$ multiplier by
+Exercise~\ref{fa:ex:8.5}.
+Choose $\chi\in C_c^\infty$ equal to one near zero. The function
+\[
+ b(u)=\sum_{k<0}\zeta(2^{-k}u)-\chi(u)m(u)
+\]
+vanishes near zero and outside a compact set, and is smooth in between.
+For integer $N$ the partial symbol equals
+$\chi(2^{-N}\xi)m(\xi)+b(2^{-N}\xi)$ a.e.
+Both smooth dilates have rapidly decaying rescaled kernels. The supremum
+is bounded by $C(M(T_m f)+Mf)$ by annular summation. Real cutoffs give
+the same sums. The lower infinite tail is interpreted as an $L^p$ limit,
+first on tests with compact Fourier support away from zero and
+then by density. To see this density, for Schwartz $g$ remove the
+low frequencies with cutoff $\chi(\xi/\delta)$. The removed term
+has norm at most
+\[
+ \|\delta\check\chi(\delta\cdot)*g\|_p
+ \le\delta^{1-1/p}\|\check\chi\|_p\|g\|_1\longrightarrow0 .
+\]
+Then cut off the high frequencies by $\chi(\xi/R)$ as $R\to\infty$,
+an approximate identity since $\chi(0)=1$. On this dense class
+the lower tail is eventually zero. The uniform bound of
+Exercise~\ref{fa:ex:8.5} for all finite partial sums extends the
+Cauchy criterion to $L^p$.
+\end{solution}
+
+% Source PDF, p. 77
+\begin{HAexercise}{8.5}{Bounded coefficients on smooth frequency shells}
+Let $\zeta\in C_c^\infty(\mathbb{R}^n\setminus\{0\})$ and $(a_j)\in\ell^\infty$.
+Show that $m(\xi)=\sum_j a_j\zeta(2^{-j}\xi)$ is an $L^p$ multiplier.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.5]
+At any $\xi\ne0$ only a bounded number of terms are active and they
+satisfy $2^j\asymp|\xi|$. Thus
+$|\partial^\beta m(\xi)|\le C_{\beta,\zeta}\|a\|_\infty|\xi|^{-|\beta|}$.
+Apply the Mihlin theorem.
+\end{solution}
+
+% Source PDF, p. 78
+\begin{HAexercise}{8.6}{Two anisotropic differential estimates}
+For $n\ge3$, $f\in\mathcal{S}(\mathbb{R}^n)$ set
+$L_1=\partial_1-\partial_2^2+\partial_3^4$ and
+$L_2=\partial_1+\partial_2^2+\partial_3^2$.
+Prove $\|\partial_2\partial_3^2 f\|_p\lesssim\|L_1 f\|_p$ and
+$\|\partial_1 f\|_p\lesssim\|L_2 f\|_p$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.6]
+Write $u=2\pi\xi$. The two ratios are
+\[
+ \frac{-iu_2u_3^2}{iu_1+u_2^2+u_3^4},\qquad
+ \frac{iu_1}{iu_1-u_2^2-u_3^2}.
+\]
+Their denominators vanish in three dimensions only at zero.
+They are homogeneous of degree zero for dilations of weights
+$(4,2,1)$ and $(2,1,1)$ respectively. Every mixed derivative with
+at most one differentiation per coordinate, multiplied by the
+corresponding coordinates, is again homogeneous of degree zero and
+bounded on a compact anisotropic unit surface. The product Marcinkiewicz
+criterion gives both estimates in three dimensions. For $n>3$ apply
+them in slices and integrate in the unused variables.
+\end{solution}
+
+% Source PDF, p. 79
+\begin{HAexercise}{8.7}{A Hilbert-space-valued kernel}
+For $K_j\in\mathcal{S}'$ locally integrable off zero, assume
+\[
+ \sup_{y\ne0}\int_{|x|>2|y|}
+  \|(K_j(x-y)-K_j(x))_j\|_{\ell^2}\,dx\le A,\qquad
+ \sum_j|\widehat K_j(\xi)|^2\le B^2\quad\text{a.e.}
+\]
+Show $\|(K_j*f)_j\|_{L^p(\ell^2)}\lesssim_p(A+B)\|f\|_p$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.7]
+Take finite families. Plancherel gives the $L^2$ bound $B$.
+For a bad function $b_Q$ of mean zero supported on $Q$, subtract the
+kernel at the center. Integration outside a fixed enlargement of $Q$
+and the displayed hypothesis give an $L^1(\ell^2)$ bound $A\|b_Q\|_1$.
+The usual decomposition at height proportional to $\lambda/(A+B)$
+therefore gives weak $(1,1)$, since the good part is handled in $L^2$.
+The reflected adjoint has the same difference estimate in the operator
+norm from $\ell^2$ to scalars. Apply the same argument to vector inputs,
+interpolate up to $2$ on both sides, then use duality above $2$.
+Monotone convergence removes the finite restriction.
+\end{solution}
+
+% Source PDF, p. 80
+\begin{HAexercise}{8.8}{From square-summed derivatives to kernel differences}
+Put $s=\lfloor n/2\rfloor+1$. For $m_k\in L^\infty$ suppose
+\[
+ \sup_{R>0}R^{2|\beta|-n}\sum_k
+ \int_{R<|\xi|<2R}|\partial^\beta m_k(\xi)|^2\,d\xi\le A^2
+ \qquad (|\beta|\le s).
+\]
+Prove that $K_k=\check m_k$ are locally integrable off zero and satisfy
+the difference bound in 8.7 with constant $CA$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.8]
+Let $\chi$ be a smooth annular dyadic partition generator and
+$u_j(\eta)=\chi(\eta)(m_k(2^j\eta))_k$.
+Changing variables and using Leibniz gives
+$\|u_j\|_{W^{s,2}(\ell^2)}+\sum_l\|\eta_lu_j\|_{W^{s,2}(\ell^2)}
+\lesssim A$. Thus $v_j=\check u_j$ and its first derivatives have
+$L^2(\ell^2)$ norm with weight $(1+|x|)^s$ on the functions at most $CA$.
+For $V_j(x)=2^{jn}v_j(2^jx)$, Cauchy--Schwarz gives
+\[
+ \|\nabla V_j\|_{L^1(\ell^2)}\lesssim A2^j,\qquad
+ \int_{|x|>r}\|V_j(x)\|_{\ell^2}dx
+ \lesssim A(2^jr)^{n/2-s}\quad(2^jr\ge1).
+\]
+For the low frequencies on compact sets, use
+$\|V_j\|_{L^\infty(\ell^2)}\le2^{jn}\|u_j\|_{L^1(\ell^2)}\lesssim A2^{jn}$.
+Together the bounds prove local $L^1(\ell^2)$ convergence off zero.
+The distributional sum in each coordinate is $K_k$ by boundedness
+of $m_k$ and the frequency partition. For the difference integral sum
+$CA2^j|y|$ below $2^j|y|=1$ and $CA(2^j|y|)^{n/2-s}$ above it,
+using $|x-y|>|y|$ in the outer region. Both series converge.
+\end{solution}
+
+% Source PDF, p. 81
+\begin{HAexercise}{8.9}{Vertical and conical square functions}
+For nonzero radial $\phi\in\mathcal{S}(\mathbb{R}^n)$ with $\widehat\phi(0)=0$, define
+\[
+ \begin{aligned}
+ g_\phi(f)(x)^2&=\int_0^\infty|\phi_t*f(x)|^2\,\frac{dt}t,\\
+ S_\phi(f)(x)^2&=\int_0^\infty\int_{|y|<t}
+       |\phi_t*f(x-y)|^2\,\frac{dy\,dt}{t^{n+1}} .
+ \end{aligned}
+\]
+For either $U=g_\phi,S_\phi$ show
+$\|Uf\|_p\asymp\|f\|_p$, $\|Uf\|_{1,\infty}\lesssim\|f\|_1$ and
+$\|Uf\|_1\lesssim\|f\|_{H^1_{\mathrm{at}}}$. Formulate the $L^\infty$ to BMO
+estimate with its necessary finiteness qualification.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.9]
+Regard $Uf$ as the Hilbert norm of the linear map
+$Vf(x)=(\phi_t*f(x-tu))_{t,u}$ in $L^2(dt/t\,d\nu(u))$,
+where $\nu$ is the unit mass at zero or Lebesgue measure on the unit
+ball. Plancherel gives $V^*V=cI$ with
+$c=\nu(\mathbb{R}^n)\int_0^\infty|\widehat\phi(re_1)|^2\,dr/r>0$.
+The vector kernel $L(x)=(t^{-n}\phi(x/t-u))_{t,u}$ satisfies
+$\|L(x)\|\lesssim |x|^{-n}$ and
+$\|\nabla L(x)\|\lesssim |x|^{-n-1}$ by splitting at $t=|x|/2$
+and using rapid decay below that scale.
+As in 8.7 this gives weak and strong upper bounds, and the atom
+argument in 8.1 gives the Hardy estimate. Duality in
+$c\langle f,h\rangle=\langle Vf,Vh\rangle$ gives the reverse bound
+using the upper estimate at $p'$.
+
+\HAExercisePart{The last endpoint.}
+For $f\in L^\infty$ the norms restricted to $\varepsilon<t<R$ have BMO
+seminorm at most $C\|f\|_\infty$ uniformly. The same holds for $Uf$
+provided it is finite at some point. Indeed on any cube $Q$ split $f$
+into its part on a sufficiently large fixed enlargement and the remainder.
+The local part has average vector norm $O(\|f\|_\infty)$ by the $L^2$
+estimate. For the far part, differences between two points of $Q$
+have vector norm at most $C\|f\|_\infty$ by integrating the gradient
+bound. If the full norm is finite at one point, take a large cube
+containing that point and any prescribed bounded set. The local
+part is finite there at large scales by compact support, and the far
+part is finite at small scales by decay. The difference estimate thus
+gives a.e. finiteness on that cube. For every $Q$, compare $Uf$ with
+the fixed norm of the far part at a good point, using the reverse
+triangle inequality. This proves the BMO estimate.
+
+Unconditional finiteness fails. Choose real $\lambda$ with
+$c_\lambda=\int\phi(z)|z|^{i\lambda}dz\ne0$.
+Such a value exists by Fourier uniqueness in the log-radius variable
+and radiality. For $f(x)=|x|^{i\lambda}$,
+$t^{-i\lambda}(\phi_t*f)(x-tu)\to\int\phi(z)|u+z|^{i\lambda}dz$
+by dominated convergence as $t\to\infty$.
+The limit is continuous in $u$ and nonzero near zero. Both square
+integrals diverge logarithmically at large scales.
+\end{solution}
+
+% Source PDF, p. 83
+\begin{HAexercise}{8.10}{Localization to dyadic rectangles}
+Let $m\in L^\infty(\mathbb{R}^2)$. Use both signs of
+$I_j=[2^j,2^{j+1})$ and write $R$ for their Cartesian products,
+$m_R=m\mathbf{1}_R$. Show that $m$ is an $L^p$ multiplier exactly when
+\[
+ \|(T_{m_R} f_R)_R\|_{L^p(\ell^2)}
+ \le C\|(f_R)_R\|_{L^p(\ell^2)}
+\]
+for all finite families.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.10]
+Write $P_R=T_{\mathbf{1}_R}$. Theorem~\ref{th:c8-product} with
+positive and negative frequency intervals counted separately gives
+$\|(P_R f)_R\|_{L^p(\ell^2)}\asymp\|f\|_p$. The pieces are sharp
+projections. A sum with arbitrary signs on the rectangles need not
+be smooth inside each quadrant, so the differentiable criterion in
+Theorem~\ref{th:c8-plane} does not directly apply.
+For arbitrary inputs one also needs
+$\|(P_R f_R)_R\|_{L^p(\ell^2)}\lesssim\|(f_R)_R\|_{L^p(\ell^2)}$.
+In one coordinate an interval projection is the difference of two
+modulated half-line projections. Coordinate-dependent modulations
+are isometries of the vector norm, and the common half-line projection
+has the vector bound by Exercise~\ref{fa:ex:8.11}. Apply in each
+variable and use Fubini. Now if $T_m$ is bounded, apply
+Exercise~\ref{fa:ex:8.11} to $T_m$ on $(P_R f_R)_R$, using
+$T_{m_R}f_R=T_mP_R f_R$.
+Conversely test the assumed inequality on $f_R=P_R f$ for finitely
+many rectangles. The reverse square estimate bounds
+$\sum_R T_{m_R}P_R f$ by $C\|f\|_p$, with tails tending to zero by
+the input square function. Indeed $P_QP_R=0$ for distinct boxes
+and $P_R^2=P_R$, so the square function of such a finite sum has
+exactly the terms $T_{m_R}P_R f$ for the chosen rectangles and zero
+elsewhere. On $L^2\cap L^p$ the limit is $T_m f$
+by Plancherel, and density finishes.
+\end{solution}
+
+% Source PDF, p. 85
+\begin{HAexercise}{8.11}{The exact vector norm}
+If $T$ is linear and bounded on $L^p$, $0<p\le\infty$, show
+$\|(Tf_j)_j\|_{L^p(\ell^2)}\le\|T\|\|(f_j)_j\|_{L^p(\ell^2)}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.11]
+For a finite family and $p<\infty$ take independent standard circular
+complex Gaussians $Z_j$ (real Gaussians over the reals). Rotational
+invariance gives
+$\mathbb{E}|\sum Z_j a_j|^p=c_p(\sum|a_j|^2)^{p/2}$ with the same constant
+on both sides. Integrate the scalar operator bound for $\sum Z_j f_j$
+in probability, use Tonelli and cancel $c_p$. This works also below
+one without any triangle inequality. At infinity use a countable dense
+set of unit vectors $a$ in the finite coefficient space. Outside one
+null set, for all those vectors,
+$|\sum a_j Tf_j(x)|\le\|T\|\|(\sum|f_j|^2)^{1/2}\|_\infty$.
+Take the supremum over $a$ and then let the family increase.
+For finite $p$ pass by monotone convergence.
+\end{solution}
+
+% Source PDF, p. 86
+\begin{HAexercise}{8.12}{A weak vector inequality}
+Suppose $T$ is linear and $\|Tf\|_{p,\infty}\le\|f\|_p$, $0<p<\infty$.
+Prove $\|(Tf_j)_j\|_{L^{p,\infty}(\ell^2)}
+\le C_p\|(f_j)_j\|_{L^p(\ell^2)}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 8.12]
+Use the Gaussians of Exercise~\ref{fa:ex:8.11}. Put $G=(\sum|Tf_j|^2)^{1/2}$.
+On $G(x)>\lambda$, the probability that $|\sum Z_j Tf_j(x)|>\lambda$
+is at least $c=\Pr(|Z_1|>1)>0$. Hence
+\[
+ c|\{G>\lambda\}|
+ \le\mathbb{E}|\{|T(\sum Z_jf_j)|>\lambda\}|
+ \le\lambda^{-p}\mathbb{E}\|\sum Z_jf_j\|_p^p
+ =c_p\lambda^{-p}\|(f_j)_j\|_{L^p(\ell^2)}^p .
+\]
+For each finite sum use the linear combination of chosen representatives
+as a jointly measurable version. Increase to the full family.
+\end{solution}
+\end{HAexercises}

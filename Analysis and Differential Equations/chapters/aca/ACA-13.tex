@@ -1,0 +1,3292 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch13.jpg},
+  student = {Kazusa},
+  quote = {\footnotesize Geometry, growth, and boundary behavior reveal the hidden rigidity of holomorphic function classes.},
+  mission = {Develop schlicht functions, the area principle and Koebe theorem, Carathéodory boundary correspondence, Hardy spaces, and their boundary-value theory.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter[Special Classes of Holomorphic Functions]{Special Classes of \mbox{Holomorphic Functions}}
+\label{ch:special-classes-holomorphic-functions}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+By their fruits ye shall know them.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Kazusa},
+  school = {Trinity},
+  role = {Function-Class Analyst},
+  focus = {Schlicht functions, coefficient estimates, Koebe's theorem, conformal boundary correspondence, Hardy spaces, Blaschke factorization, and boundary values},
+  advice = {Track which additional hypothesis produces each new rigidity: injectivity controls coefficients and image geometry, boundary regularity controls conformal extension, and integral growth controls boundary values.},
+  duty = {Determine how geometric, growth, and boundary conditions refine the general theory of holomorphic functions into rigid and analytically structured subclasses.},
+  image = {assets/character/Kazusa.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {UNIVALENT FUNCTIONS, HARDY SPACES, AND BOUNDARY THEORY},
+  objective = {Study special classes of holomorphic functions whose additional geometric or growth conditions yield quantitative coefficient bounds, conformal boundary correspondence, factorization, and measurable boundary data.},
+  prerequisites = {The Cauchy integral formula, conformal mappings, the Riemann mapping theorem, normal families, harmonic and subharmonic functions, Jensen's formula, Blaschke products, planar topology, Jordan curves, and elementary $L^p$ theory},
+  route = {
+    \BACheckpoint{01}{Develop normalized schlicht functions, prove the area principle and the estimate $|a_2|\leq 2$, and derive the Koebe one-quarter theorem.}
+    \BACheckpoint{02}{Establish Carathéodory's boundary extension theorem for conformal mappings between Jordan domains through length--area estimates and shrinking boundary arcs.}
+    \BACheckpoint{03}{Introduce the Hardy classes $H^p$, analyze radial integral means and zero sets, and obtain Blaschke factorization for functions of controlled growth.}
+    \BACheckpoint{04}{Construct boundary values of Hardy-class functions, beginning with the $H^2$--$\ell^2$ correspondence and extending to general $H^p$ boundary convergence and uniqueness.}
+    \BACheckpoint{05}{Consolidate the chapter through selected problems on univalent functions, boundary extension, Hardy factorization, harmonic majorants, and boundary regularity.}
+  },
+  output = {A unified theory showing how injectivity, boundary geometry, and integral growth impose quantitative rigidity on holomorphic functions and prepare the transition to Hilbert spaces of analytic functions.}
+}
+
+\section{Schlicht Functions and the Bieberbach Conjecture}
+\label{sec:schlicht-functions-bieberbach}
+
+\BALocalMission[SECTION MISSION]{
+Develop the first quantitative results of univalent function theory.
+Starting from normalized schlicht functions, convert injectivity into an
+area estimate for the reciprocal map, derive the bound on the second
+Taylor coefficient, and use it to prove the Koebe one-quarter theorem.
+}
+
+
+Throughout this section,
+\[
+  \mathbb D:=D(0,1).
+\]
+
+A holomorphic function on \(\mathbb D\) is called univalent if it is
+one-to-one.  For coefficient questions it is convenient to remove the
+freedom coming from translation and dilation.
+
+\begin{definition}[Schlicht Functions]
+\label{def:schlicht-function}
+A holomorphic function
+\[
+  f:\mathbb D\longrightarrow\mathbb C
+\]
+is called \emph{schlicht} if it is one-to-one and satisfies
+\[
+  f(0)=0,
+  \qquad
+  f'(0)=1.
+\]
+Thus every schlicht function has an expansion
+\[
+  f(z)
+  =
+  z+\sum_{j=2}^{\infty}a_jz^j.
+\]
+\end{definition}
+
+The normalization leaves a remarkably rigid class.  Its extremal examples
+are the Koebe functions
+\[
+  k_\theta(z)
+  :=
+  \frac{z}{(1+e^{i\theta}z)^2},
+  \qquad
+  0\leq\theta<2\pi.
+\]
+Indeed,
+\[
+  k_\theta(z)
+  =
+  z+
+  \sum_{j=2}^{\infty}
+  (-1)^{j-1}j e^{i(j-1)\theta}z^j,
+\]
+so every Taylor coefficient satisfies
+\[
+  |a_j|=j.
+\]
+
+The celebrated Bieberbach conjecture asserted that every schlicht function
+satisfies
+\[
+  |a_j|\leq j,
+  \qquad j\geq2,
+\]
+with equality only for the rotated Koebe functions.  This was proved by
+Louis de Branges in 1984.  We shall not enter the Loewner--de Branges
+theory here.  Instead, we prove the classical first coefficient estimate
+\[
+  |a_2|\leq2
+\]
+and then deduce the Koebe one-quarter theorem.
+
+
+\subsection{The Area Principle}
+
+Let \(f\) be schlicht.  Since \(0\) is the only zero of \(f\) in
+\(\mathbb D\), the reciprocal
+\[
+  h(z)
+  :=
+  \frac1{f(z)}
+\]
+is holomorphic on \(\mathbb D\setminus\{0\}\) and has a Laurent expansion
+\[
+  h(z)
+  =
+  \frac1z+\sum_{n=0}^{\infty}b_nz^n.
+\]
+
+The geometric input is that the image under \(h\) of a small circle is a
+small perturbation of an ellipse.
+
+\begin{lemma}[Ellipse Estimate for the Reciprocal Map]
+\label{lem:schlicht-ellipse-estimate}
+Let
+\[
+  A_r:=\{z:r<|z|<1\}.
+\]
+There exists a constant \(\eta>0\), independent of \(r\), such that for all
+sufficiently small \(r>0\),
+\[
+  h(A_r)\subset E_r,
+\]
+where \(E_r\) is an ellipse whose semimajor and semiminor axes are
+\[
+  \alpha_r
+  =
+  \left(\frac1r+|b_1|r\right)
+  \sqrt{1+\eta r^3},
+\]
+and
+\[
+  \beta_r
+  =
+  \left(\frac1r-|b_1|r\right)
+  \sqrt{1+\eta r^3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplying \(h\) by a unimodular constant after rotating the variable does
+not affect the geometry of the assertion, so we may assume that
+\(b_1\geq0\) is real.  Translation allows us also to suppose that \(b_0=0\).
+Write
+\[
+  h(z)
+  =
+  \frac1z+b_1z+\psi(z),
+  \qquad
+  \psi(z)=O(z^2).
+\]
+
+Set
+\[
+  \alpha_r'
+  :=
+  \frac1r+b_1r,
+  \qquad
+  \beta_r'
+  :=
+  \frac1r-b_1r.
+\]
+For \(z=re^{i\theta}\),
+\[
+  h(re^{i\theta})
+  =
+  \alpha_r'\cos\theta+\Re\psi(re^{i\theta})
+  +
+  i\left(
+    -\beta_r'\sin\theta+\Im\psi(re^{i\theta})
+  \right).
+\]
+Since \(\psi(re^{i\theta})=O(r^2)\), while
+\[
+  \alpha_r',\beta_r'\asymp r^{-1},
+\]
+there is \(\eta_0>0\) such that
+\[
+  \left|
+    \frac{\Re\psi(re^{i\theta})}{\alpha_r'}
+  \right|
+  +
+  \left|
+    \frac{\Im\psi(re^{i\theta})}{\beta_r'}
+  \right|
+  \leq
+  \eta_0r^3
+\]
+for small \(r\).  Hence, enlarging the constant if necessary,
+\[
+  \frac{(\Re h(re^{i\theta}))^2}
+       {(\alpha_r')^2(1+\eta r^3)}
+  +
+  \frac{(\Im h(re^{i\theta}))^2}
+       {(\beta_r')^2(1+\eta r^3)}
+  \leq1.
+\]
+Thus \(h(\partial D(0,r))\) lies in the indicated ellipse.
+
+Finally,
+\[
+  h(z)=\frac1z+O(1)
+  \qquad(z\to0),
+\]
+so \(h(D(0,r)\setminus\{0\})\) contains a neighborhood of infinity.
+Since \(h\) is one-to-one, the other component, namely \(h(A_r)\), lies
+on the bounded side of the image curve and therefore inside \(E_r\).
+\end{proof}
+
+
+The analytic counterpart of this geometric estimate is the area formula.
+
+\begin{lemma}[Lusin Area Integral]
+\label{lem:lusin-area-integral}
+Let \(\Omega\subset\mathbb C\) be a domain and let
+\[
+  \phi:\Omega\longrightarrow\mathbb C
+\]
+be one-to-one and holomorphic.  Then
+\[
+  \operatorname{area}(\phi(\Omega))
+  =
+  \iint_\Omega |\phi'(z)|^2\,dx\,dy.
+\]
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+  \phi=u+iv
+\]
+and regard \(\phi\) as the real mapping
+\[
+  F(x,y)
+  =
+  \bigl(u(x,y),v(x,y)\bigr).
+\]
+Its Jacobian determinant is
+\[
+  \det DF
+  =
+  u_xv_y-u_yv_x.
+\]
+The Cauchy--Riemann equations give
+\[
+  v_y=u_x,
+  \qquad
+  v_x=-u_y,
+\]
+and hence
+\[
+  \det DF
+  =
+  u_x^2+u_y^2
+  =
+  |\phi'(z)|^2.
+\]
+The change-of-variables theorem therefore yields
+\[
+  \operatorname{area}(\phi(\Omega))
+  =
+  \iint_\Omega
+  |\phi'(z)|^2\,dx\,dy.
+\]
+The general case follows by exhaustion if one of the areas is infinite.
+\end{proof}
+
+
+\begin{theorem}[Area Principle]
+\label{thm:schlicht-area-principle}
+Let \(f\) be schlicht and write
+\[
+  \frac1{f(z)}
+  =
+  \frac1z+\sum_{j=0}^{\infty}b_jz^j.
+\]
+Then
+\[
+  \boxed{
+  \sum_{j=1}^{\infty}j|b_j|^2\leq1.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:schlicht-ellipse-estimate},
+\[
+  h(A_r)\subset E_r,
+\]
+and hence
+\begin{align*}
+  \operatorname{area}(h(A_r))
+  &\leq
+  \operatorname{area}(E_r)
+  \\
+  &=
+  \pi
+  \left(
+    \frac1{r^2}-|b_1|^2r^2
+  \right)
+  (1+\eta r^3).
+\end{align*}
+
+On the other hand,
+\[
+  h'(z)
+  =
+  -\frac1{z^2}
+  +
+  \sum_{j=1}^{\infty}jb_jz^{j-1}.
+\]
+Using \cref{lem:lusin-area-integral} and polar coordinates,
+\begin{align*}
+  \operatorname{area}(h(A_r))
+  &=
+  \int_r^1
+  \int_0^{2\pi}
+  \left|
+    -s^{-2}e^{-2i\theta}
+    +
+    \sum_{j=1}^{\infty}
+    jb_js^{j-1}e^{i(j-1)\theta}
+  \right|^2
+  s\,d\theta\,ds.
+\end{align*}
+Orthogonality of the exponentials eliminates all cross terms.  Consequently,
+\[
+  \operatorname{area}(h(A_r))
+  =
+  \pi\left(\frac1{r^2}-1\right)
+  +
+  \pi
+  \sum_{j=1}^{\infty}
+  j|b_j|^2(1-r^{2j}).
+\]
+Comparing the two area estimates gives
+\[
+  \sum_{j=1}^{\infty}
+  j|b_j|^2(1-r^{2j})
+  \leq
+  1+\eta r.
+\]
+Therefore, for every \(N\),
+\[
+  \sum_{j=1}^{N}
+  j|b_j|^2(1-r^{2j})
+  \leq1+\eta r.
+\]
+Letting \(r\to0^+\),
+\[
+  \sum_{j=1}^{N}j|b_j|^2\leq1,
+\]
+and then letting \(N\to\infty\) proves the assertion.
+\end{proof}
+
+The argument is characteristic of univalent function theory: injectivity
+produces geometric separation, geometric separation produces an area
+inequality, and the area inequality becomes coefficient control.
+
+
+\subsection{The Second Coefficient and the Koebe Theorem}
+
+The area principle applies most effectively after a simple square-root
+transformation.
+
+\begin{lemma}[Square-Root Transform]
+\label{lem:schlicht-square-root-transform}
+If \(f\) is schlicht, then there exists a schlicht function \(g\) such that
+\[
+  g(z)^2=f(z^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+  f(z)=z\mu(z).
+\]
+Since \(f\) is one-to-one and \(f(0)=0\), the function \(\mu\) is
+holomorphic and nonvanishing on \(\mathbb D\), with
+\[
+  \mu(0)=1.
+\]
+Because \(\mathbb D\) is simply connected, \(\mu\) has a holomorphic square
+root \(\rho\) satisfying
+\[
+  \rho(0)=1.
+\]
+Define
+\[
+  g(z):=z\rho(z^2).
+\]
+Then
+\[
+  g(z)^2
+  =
+  z^2\rho(z^2)^2
+  =
+  z^2\mu(z^2)
+  =
+  f(z^2),
+\]
+and
+\[
+  g(0)=0,
+  \qquad
+  g'(0)=1.
+\]
+
+It remains to prove injectivity.  If \(g(a)=g(b)\), then
+\[
+  f(a^2)=g(a)^2=g(b)^2=f(b^2).
+\]
+Since \(f\) is one-to-one,
+\[
+  a^2=b^2,
+\]
+so \(a=\pm b\).  If \(a=-b\), the definition of \(g\) gives
+\[
+  g(a)=-g(b).
+\]
+Together with \(g(a)=g(b)\), this implies \(g(a)=g(b)=0\), and since
+\(\rho\) never vanishes,
+\[
+  a=b=0.
+\]
+Thus \(g\) is schlicht.
+\end{proof}
+
+
+\begin{theorem}[Second Coefficient Estimate]
+\label{thm:schlicht-second-coefficient}
+Let
+\[
+  f(z)
+  =
+  z+\sum_{j=2}^{\infty}a_jz^j
+\]
+be schlicht.  Then
+\[
+  \boxed{|a_2|\leq2.}
+\]
+\end{theorem}
+
+\begin{proof}
+Choose \(g\) as in \cref{lem:schlicht-square-root-transform} and write
+\[
+  \frac1{g(z)}
+  =
+  \frac1z+\sum_{j=0}^{\infty}b_jz^j.
+\]
+The area principle gives
+\[
+  \sum_{j=1}^{\infty}j|b_j|^2\leq1,
+\]
+hence
+\[
+  |b_1|\leq1.
+\]
+
+Now
+\[
+  \frac1{g(z)^2}
+  =
+  \frac1{z^2}
+  +
+  \frac{2b_0}{z}
+  +
+  (b_0^2+2b_1)
+  +
+  O(z),
+\]
+whereas
+\begin{align*}
+  \frac1{f(z^2)}
+  &=
+  \frac1{z^2+a_2z^4+\cdots}
+  \\
+  &=
+  \frac1{z^2}
+  \left(
+    1-a_2z^2+\cdots
+  \right)
+  \\
+  &=
+  \frac1{z^2}-a_2+\cdots.
+\end{align*}
+Since \(g(z)^2=f(z^2)\), comparison of coefficients gives
+\[
+  b_0=0,
+  \qquad
+  2b_1=-a_2.
+\]
+Therefore
+\[
+  |a_2|
+  =
+  2|b_1|
+  \leq2.
+\]
+\end{proof}
+
+
+\begin{theorem}[Koebe One-Quarter Theorem]
+\label{thm:koebe-one-quarter}
+If \(f\) is schlicht, then
+\[
+  \boxed{
+  D\left(0,\frac14\right)
+  \subset f(\mathbb D).
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \alpha\notin f(\mathbb D).
+\]
+Consider
+\[
+  g(z)
+  :=
+  \frac{f(z)}
+       {1-f(z)/\alpha}.
+\]
+The linear fractional map
+\[
+  w\longmapsto\frac{w}{1-w/\alpha}
+\]
+is holomorphic and one-to-one on \(f(\mathbb D)\), since
+\(\alpha\notin f(\mathbb D)\).  Thus \(g\) is schlicht.
+
+If
+\[
+  f(z)=z+a_2z^2+\cdots,
+\]
+then
+\begin{align*}
+  g(z)
+  &=
+  f(z)
+  \left(
+    1+\frac{f(z)}{\alpha}
+    +\frac{f(z)^2}{\alpha^2}
+    +\cdots
+  \right)
+  \\
+  &=
+  z+
+  \left(
+    a_2+\frac1\alpha
+  \right)z^2+\cdots.
+\end{align*}
+Applying \cref{thm:schlicht-second-coefficient} to \(g\),
+\[
+  \left|
+    a_2+\frac1\alpha
+  \right|
+  \leq2.
+\]
+Since also \(|a_2|\leq2\),
+\[
+  \left|\frac1\alpha\right|
+  \leq
+  \left|
+    a_2+\frac1\alpha
+  \right|
+  +
+  |a_2|
+  \leq4.
+\]
+Hence
+\[
+  |\alpha|\geq\frac14.
+\]
+Every point omitted by \(f(\mathbb D)\) therefore lies outside
+\(D(0,1/4)\), proving the theorem.
+\end{proof}
+
+
+\begin{remark}[What Koebe's Theorem Adds]
+\label{rem:koebe-quantitative-neighborhood}
+The inverse function theorem and the open mapping theorem already imply that
+\(f(\mathbb D)\) contains some neighborhood of \(0\).  Koebe's theorem is
+quantitative: the radius \(1/4\) is uniform over the entire normalized
+schlicht class.  This is the same geometric estimate used earlier in the
+approximation-theoretic arguments of Chapter~\ref{ch:rational-approximation}.
+\end{remark}
+
+
+\begin{exercise}[Cardinality of the Schlicht Class]
+\label{ex:schlicht-class-uncountable}
+Is the family of schlicht functions countable or uncountable?
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The Koebe family
+\[
+  k_\theta(z)
+  =
+  \frac{z}{(1+e^{i\theta}z)^2},
+  \qquad
+  0\leq\theta<2\pi,
+\]
+consists of schlicht functions.  Their second coefficients are
+\[
+  -2e^{i\theta},
+\]
+so distinct values of \(\theta\) modulo \(2\pi\) give distinct functions.
+Thus the schlicht class contains an uncountable subfamily.
+\end{proofidea}
+
+
+\section{Continuity to the Boundary of Conformal Mappings}
+\label{sec:boundary-continuity-conformal-mappings}
+
+\BALocalMission[SECTION MISSION]{
+Determine when an interior conformal equivalence extends to the boundary.
+For Jordan domains, combine properness, the Lusin area integral, shrinking
+crosscuts, and a boundary uniqueness principle to prove Carathéodory's
+boundary correspondence theorem.
+}
+
+
+Let
+\[
+  \varphi:\Omega_1\longrightarrow\Omega_2
+\]
+be a conformal equivalence.  Interior analyticity alone gives no immediate
+meaning to \(\varphi\) on \(\partial\Omega_1\).  The boundary geometry of the
+domains determines how much of the conformal map survives there.
+
+Two elementary examples indicate the range of possibilities.
+
+\begin{example}[Two Boundary-Regularity Extremes]
+\label{ex:boundary-regularity-extremes}
+The conformal map
+\[
+  \varphi:\mathbb D
+  \longrightarrow
+  \{z\in\mathbb D:\Im z>0\}
+\]
+given by
+\[
+  \varphi(z)
+  =
+  \frac{
+    1+i
+    \left(
+      \dfrac{i(1-z)}{1+z}
+    \right)^{1/2}
+  }{
+    1-i
+    \left(
+      \dfrac{i(1-z)}{1+z}
+    \right)^{1/2}
+  }
+\]
+extends continuously to the boundary, but fails to be differentiable at the
+points corresponding to the corners \(\pm1\).
+
+At the opposite extreme, every conformal automorphism of \(\mathbb D\) has
+the form
+\[
+  z
+  \longmapsto
+  e^{i\theta_0}
+  \frac{z-a}{1-\overline a z},
+  \qquad
+  a\in\mathbb D,
+\]
+and extends holomorphically across every point of \(\partial\mathbb D\).
+\end{example}
+
+These examples fit the hierarchy
+\begingroup\small\setlength{\arraycolsep}{1.5pt}
+\[
+\begin{array}{c}
+\text{Jordan boundary}
+\\[2pt]
+\Downarrow
+\\[2pt]
+\text{continuous boundary correspondence},
+\end{array}
+\quad
+\begin{array}{c}
+C^\infty\text{ boundary}
+\\[2pt]
+\Downarrow
+\\[2pt]
+C^\infty\text{ boundary regularity},
+\end{array}
+\quad
+\begin{array}{c}
+\text{real-analytic boundary}
+\\[2pt]
+\Downarrow
+\\[2pt]
+\text{holomorphic continuation}.
+\end{array}
+\]
+\endgroup
+The first assertion is proved here.  Smooth boundary regularity will be
+studied later, while the real-analytic case follows locally from Schwarz
+reflection.
+
+
+\Needspace{18\baselineskip}
+\subsection{Jordan Domains and the Carathéodory Theorem}
+
+\begin{definition}[Jordan Curve and Jordan Domain]
+\label{def:jordan-curve-domain}
+A \emph{Jordan curve} is the image of a continuous map
+\[
+  \gamma:[0,1]\longrightarrow\mathbb C
+\]
+which is one-to-one on \([0,1)\) and satisfies
+\[
+  \gamma(0)=\gamma(1).
+\]
+A bounded domain whose boundary consists of one Jordan curve will be called
+a \emph{Jordan domain}.
+\end{definition}
+
+The Jordan curve theorem implies that the complement of a Jordan curve has
+exactly two components, one bounded and one unbounded.  We use this
+topological result without reproving it.
+
+\begin{theorem}[Carathéodory Boundary Extension Theorem]
+\label{thm:caratheodory-boundary-extension}
+Let \(\Omega_1,\Omega_2\subset\mathbb C\) be bounded domains, each bounded
+by a single Jordan curve.  If
+\[
+  \varphi:\Omega_1\longrightarrow\Omega_2
+\]
+is conformal, then \(\varphi\) extends to a continuous one-to-one map
+\[
+  \widehat\varphi:
+  \overline{\Omega_1}
+  \longrightarrow
+  \overline{\Omega_2}.
+\]
+Consequently,
+\[
+  \widehat\varphi:
+  \overline{\Omega_1}
+  \longrightarrow
+  \overline{\Omega_2}
+\]
+is a homeomorphism.
+\end{theorem}
+
+We first prove the theorem when
+\[
+  \Omega_1=\mathbb D.
+\]
+
+
+\subsection{The Disc-to-Jordan-Domain Case}
+
+Fix a conformal equivalence
+\[
+  \varphi:\mathbb D\longrightarrow\Omega,
+\]
+where \(\Omega\) is a bounded Jordan domain.  We study the behavior of
+\(\varphi\) near the boundary point \(1\in\partial\mathbb D\); rotation
+handles every other boundary point.
+
+Set
+\[
+  V
+  :=
+  \mathbb D\cap D\left(1,\frac12\right).
+\]
+Because \(\varphi^{-1}\) is continuous, every compact set
+\(K\Subset\Omega\) has compact inverse image
+\[
+  \varphi^{-1}(K)\Subset\mathbb D.
+\]
+Equivalently, a sequence escaping compact subsets of \(\mathbb D\) is sent
+to a sequence approaching \(\partial\Omega\).  Thus \(\varphi\) is a
+\emph{proper map}.
+
+For small \(r>0\), introduce polar coordinates centered at \(1\).  There is
+\(\theta_0(r)>0\) such that the circular crosscut
+\[
+  \gamma_r(\theta)
+  :=
+  1-re^{i\theta},
+  \qquad
+  -\theta_0(r)<\theta<\theta_0(r),
+\]
+is precisely the part of the circle \(|z-1|=r\) contained in \(\mathbb D\).
+Let
+\[
+  \ell_r
+  :=
+  \operatorname{length}(\varphi\circ\gamma_r)
+  =
+  \int_{-\theta_0(r)}^{\theta_0(r)}
+  |\varphi'(1-re^{i\theta})|\,r\,d\theta.
+\]
+
+\begin{lemma}[Length--Area Estimate]
+\label{lem:boundary-length-area-estimate}
+One has
+\[
+  \int_0^{1/2}
+  \frac{\ell_r^2}{\pi r}\,dr
+  <\infty.
+\]
+Consequently, there exists a sequence
+\[
+  r_j\downarrow0
+\]
+such that
+\[
+  \ell_{r_j}\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  M:=\operatorname{area}(\varphi(V))<\infty.
+\]
+By Cauchy--Schwarz,
+\begin{align*}
+  \ell_r^2
+  &\leq
+  \left(
+    \int_{-\theta_0(r)}^{\theta_0(r)}
+    |\varphi'(1-re^{i\theta})|^2
+    r\,d\theta
+  \right)
+  \left(
+    \int_{-\theta_0(r)}^{\theta_0(r)}
+    r\,d\theta
+  \right)
+  \\
+  &\leq
+  \pi r
+  \int_{-\theta_0(r)}^{\theta_0(r)}
+  |\varphi'(1-re^{i\theta})|^2
+  r\,d\theta.
+\end{align*}
+Integrating in \(r\) and using
+\cref{lem:lusin-area-integral},
+\[
+  \int_0^{1/2}
+  \frac{\ell_r^2}{\pi r}\,dr
+  \leq
+  \iint_V|\varphi'(z)|^2\,dx\,dy
+  =
+  \operatorname{area}(\varphi(V))
+  =
+  M.
+\]
+
+If no sequence \(r_j\downarrow0\) satisfied
+\(\ell_{r_j}\to0\), then \(\ell_r\) would be bounded below by a positive
+constant for all sufficiently small \(r\), forcing the left-hand integral
+to dominate a constant multiple of
+\[
+  \int_0^\varepsilon\frac{dr}{r},
+\]
+which diverges.
+\end{proof}
+
+
+For each selected \(r_j\), finite length implies that the two endpoint
+limits
+\[
+  \lim_{\theta\to\theta_0(r_j)^-}
+  \varphi(1-r_je^{i\theta}),
+\]
+and
+\[
+  \lim_{\theta\to-\theta_0(r_j)^+}
+  \varphi(1-r_je^{i\theta})
+\]
+exist.  Properness places both limits on \(\partial\Omega\).
+
+The next elementary fact isolates the only topology needed from the Jordan
+boundary.
+
+\begin{lemma}[Small Arcs on a Jordan Curve]
+\label{lem:small-arcs-jordan-curve}
+Let \(\Gamma=\partial\Omega\).  There exists a function
+\[
+  \eta(\delta)\longrightarrow0
+  \qquad(\delta\to0^+)
+\]
+such that whenever \(a,b\in\Gamma\) and
+\[
+  |a-b|<\delta
+\]
+with \(\delta\) sufficiently small, exactly one of the two arcs of
+\(\Gamma\) joining \(a\) to \(b\) has diameter at most \(\eta(\delta)\).
+\end{lemma}
+
+\begin{proof}
+Choose a homeomorphism
+\[
+  \psi:\partial\mathbb D\longrightarrow\Gamma.
+\]
+Both \(\psi\) and \(\psi^{-1}\) are uniformly continuous.  Thus, when
+\(a=\psi(\zeta)\) and \(b=\psi(\zeta')\) are sufficiently close, the points
+\(\zeta,\zeta'\) are close on \(\partial\mathbb D\), and hence determine a
+unique shorter circular arc.  Uniform continuity of \(\psi\) shows that the
+diameter of its image tends uniformly to zero with \(|a-b|\).  Taking the
+corresponding supremum defines \(\eta\).
+\end{proof}
+
+
+Write
+\[
+  \Gamma_j:=\varphi\circ\gamma_{r_j}.
+\]
+Let its two endpoint limits be \(a_j,b_j\in\partial\Omega\).  They may be
+distinct or equal.
+
+If \(a_j\neq b_j\), let \(\tau_j\) be the smaller boundary arc supplied by
+\cref{lem:small-arcs-jordan-curve}.  If
+\[
+  a_j=b_j=:p_j,
+\]
+put
+\[
+  \tau_j:=\{p_j\}.
+\]
+In either case,
+\[
+  \Gamma_j\cup\tau_j
+\]
+is a Jordan curve.  Let \(W_j\subset\Omega\) denote the region bounded by
+this curve.
+
+Also set
+\[
+  V_j
+  :=
+  \left\{
+    1-re^{i\theta}:
+    0<r<r_j,\ 
+    |\theta|<\theta_0(r)
+  \right\}.
+\]
+
+\begin{lemma}[Shrinking Image Regions]
+\label{lem:shrinking-image-regions}
+For all sufficiently large \(j\),
+\[
+  \varphi(V_j)=W_j.
+\]
+Moreover,
+\[
+  \operatorname{diam}(W_j)\longrightarrow0
+\]
+and
+\[
+  \operatorname{area}(W_j)\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+The crosscut \(\gamma_{r_j}\) separates \(\mathbb D\), while
+\(\Gamma_j\cup\tau_j\) separates the plane.  By connectivity, there are
+only two possibilities: either \(\varphi(V_j)=W_j\), or the complementary
+part of the disc is mapped into \(W_j\).
+
+We exclude the second possibility for large \(j\).  Put
+\[
+  K_j:=\mathbb D\setminus V_j.
+\]
+Since
+\[
+  V_j\downarrow\varnothing
+\]
+inside \(\mathbb D\), the Lusin area integral gives
+\[
+  \operatorname{area}(\varphi(K_j))
+  =
+  \operatorname{area}(\Omega)
+  -
+  \iint_{V_j}|\varphi'(z)|^2\,dx\,dy
+  \longrightarrow
+  \operatorname{area}(\Omega).
+\]
+
+On the other hand,
+\[
+  |a_j-b_j|
+  \leq
+  \ell_{r_j},
+\]
+and therefore
+\[
+  \operatorname{diam}(\tau_j)
+  \leq
+  \eta(\ell_{r_j}).
+\]
+Since
+\[
+  \operatorname{diam}(\Gamma_j)\leq\ell_{r_j},
+\]
+the entire boundary
+\(\Gamma_j\cup\tau_j\) lies in a disc of radius
+\[
+  \ell_{r_j}+\eta(\ell_{r_j})
+\]
+centered at \(a_j\).  Hence
+\[
+  \operatorname{area}(W_j)
+  \leq
+  \pi
+  \bigl(
+    \ell_{r_j}+\eta(\ell_{r_j})
+  \bigr)^2
+  \longrightarrow0,
+\]
+and similarly
+\[
+  \operatorname{diam}(W_j)\longrightarrow0.
+\]
+
+Thus \(\varphi(K_j)\subset W_j\) is impossible for large \(j\), because
+the former has area approaching \(\operatorname{area}(\Omega)\) while the
+latter has area tending to zero.  Therefore
+\[
+  \varphi(V_j)=W_j.
+\]
+\end{proof}
+
+
+The shrinking regions force all approaches to the same boundary point to
+have the same image limit.
+
+\begin{lemma}[Independence of the Approach Curve]
+\label{lem:boundary-limit-independent-path}
+Let
+\[
+  \mu_1,\mu_2:[0,1]\longrightarrow\overline{\mathbb D}
+\]
+satisfy
+\[
+  \mu_k(1)=1,
+  \qquad
+  \mu_k([0,1))\subset\mathbb D,
+  \qquad k=1,2.
+\]
+Then both limits
+\[
+  \lim_{t\to1^-}\varphi(\mu_k(t))
+\]
+exist and are equal.
+\end{lemma}
+
+\begin{proof}
+Choose the sequence \(r_j\) decreasing.  Then the regions \(V_j\) are
+nested, and for sufficiently large \(j\),
+\[
+  \varphi(V_j)=W_j.
+\]
+Since
+\[
+  \operatorname{diam}(W_j)\to0,
+\]
+the nested compact sets
+\[
+  \overline{W_j}
+\]
+have intersection consisting of a single point, say \(Q\in\partial\Omega\).
+
+Given \(\varepsilon>0\), choose \(j\) so large that
+\[
+  \operatorname{diam}(W_j)<\varepsilon.
+\]
+For \(t\) sufficiently close to \(1\),
+\[
+  \mu_1(t),\mu_2(t)\in V_j,
+\]
+and hence
+\[
+  \varphi(\mu_1(t)),
+  \varphi(\mu_2(t))
+  \in W_j.
+\]
+Thus
+\[
+  |\varphi(\mu_1(t))-\varphi(\mu_2(t))|
+  <\varepsilon,
+\]
+and both curves converge to the same point \(Q\).
+\end{proof}
+
+
+For \(P\in\partial\mathbb D\), choose any curve
+\[
+  \mu:[0,1]\longrightarrow\overline{\mathbb D},
+  \qquad
+  \mu(1)=P,
+  \qquad
+  \mu([0,1))\subset\mathbb D,
+\]
+and define
+\[
+  \widehat\varphi(P)
+  :=
+  \lim_{t\to1^-}\varphi(\mu(t)).
+\]
+By \cref{lem:boundary-limit-independent-path}, this is independent of the
+choice of \(\mu\).  Applying the same shrinking-region argument after a
+rotation of \(\mathbb D\) shows that
+\[
+  \widehat\varphi:
+  \overline{\mathbb D}\longrightarrow\overline{\Omega}
+\]
+is continuous.
+
+
+\subsection{Boundary Injectivity and the General Case}
+
+Continuity does not yet imply that distinct boundary points have distinct
+images.  The required rigidity comes from analyticity.
+
+\begin{lemma}[Boundary-Arc Uniqueness]
+\label{lem:boundary-arc-uniqueness}
+Let
+\[
+  F\in C(\overline{\mathbb D})\cap\mathcal O(\mathbb D),
+\]
+and let \(\gamma\subset\partial\mathbb D\) be a nonempty open arc.  If
+\[
+  F|_\gamma\equiv c,
+\]
+then
+\[
+  F\equiv c.
+\]
+\end{lemma}
+
+\begin{proof}
+Subtract \(c\), so that \(F=0\) on \(\gamma\).  Suppose that \(F\) is not
+identically zero.  Precomposing with a disc automorphism if necessary, we
+may assume
+\[
+  F(0)\neq0.
+\]
+For every radius \(r\) for which \(F\) has no zeros on
+\(\partial D(0,r)\), Jensen's inequality gives
+\[
+  \log|F(0)|
+  \leq
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  \log|F(re^{i\theta})|\,d\theta.
+\]
+
+Choose a closed subarc
+\[
+  \gamma_0\Subset\gamma
+\]
+of positive length.  Continuity of \(F\) on \(\overline{\mathbb D}\) gives
+\[
+  \sup_{e^{i\theta}\in\gamma_0}
+  |F(re^{i\theta})|
+  \longrightarrow0
+  \qquad(r\to1^-).
+\]
+On the complement of \(\gamma_0\), \(F\) is uniformly bounded.  Hence the
+right-hand side of Jensen's inequality tends to \(-\infty\), contradicting
+\[
+  \log|F(0)|>-\infty.
+\]
+Therefore \(F\equiv0\).
+\end{proof}
+
+
+\begin{lemma}[Injectivity of the Boundary Extension]
+\label{lem:caratheodory-boundary-injectivity}
+The continuous extension
+\[
+  \widehat\varphi:
+  \overline{\mathbb D}
+  \longrightarrow
+  \overline{\Omega}
+\]
+is one-to-one.
+\end{lemma}
+
+\begin{proof}
+Interior injectivity is already known, and properness gives
+\[
+  \widehat\varphi(\partial\mathbb D)
+  \subset\partial\Omega.
+\]
+It remains to prove injectivity on \(\partial\mathbb D\).
+
+Suppose that distinct
+\[
+  P,Q\in\partial\mathbb D
+\]
+satisfy
+\[
+  \widehat\varphi(P)
+  =
+  \widehat\varphi(Q).
+\]
+Let \(\alpha\) and \(\beta\) be the two radial segments from \(0\) to
+\(P\) and \(Q\).  Because \(\varphi\) is one-to-one in \(\mathbb D\),
+\[
+  \widehat\varphi(\alpha\cup\beta)
+\]
+forms a Jordan curve.  Let \(W\) be its bounded complementary region.
+
+The set
+\[
+  \mathbb D\setminus(\alpha\cup\beta)
+\]
+has two components, say \(U_1,U_2\).  One of their images is \(W\);
+suppose
+\[
+  \varphi(U_1)=W.
+\]
+Let \(\gamma\subset\partial\mathbb D\) be the circular boundary arc of
+\(U_1\).  Then
+\[
+  \widehat\varphi(\gamma)
+  \subset
+  \overline W\cap\partial\Omega.
+\]
+The only point of \(\partial\Omega\) on the Jordan curve
+\(\widehat\varphi(\alpha\cup\beta)\) is
+\[
+  \widehat\varphi(P)
+  =
+  \widehat\varphi(Q),
+\]
+so
+\[
+  \widehat\varphi|_\gamma
+  \equiv
+  \widehat\varphi(P).
+\]
+By \cref{lem:boundary-arc-uniqueness},
+\(\varphi\) would be constant on \(\mathbb D\), a contradiction.
+\end{proof}
+
+
+We have therefore proved the disc case of
+\cref{thm:caratheodory-boundary-extension}.  We now pass to arbitrary
+Jordan domains.
+
+\begin{proof}[Completion of the proof of
+\cref{thm:caratheodory-boundary-extension}]
+By the Riemann mapping theorem, choose conformal maps
+\[
+  \varphi_1:\mathbb D\longrightarrow\Omega_1,
+  \qquad
+  \varphi_2:\mathbb D\longrightarrow\Omega_2.
+\]
+The disc case just proved yields homeomorphisms
+\[
+  \widehat\varphi_1:
+  \overline{\mathbb D}
+  \longrightarrow
+  \overline{\Omega_1},
+  \qquad
+  \widehat\varphi_2:
+  \overline{\mathbb D}
+  \longrightarrow
+  \overline{\Omega_2}.
+\]
+
+For the given conformal equivalence
+\[
+  \varphi:\Omega_1\longrightarrow\Omega_2,
+\]
+set
+\[
+  \Psi
+  :=
+  \varphi_2^{-1}
+  \circ
+  \varphi
+  \circ
+  \varphi_1.
+\]
+Then
+\[
+  \Psi:\mathbb D\longrightarrow\mathbb D
+\]
+is a conformal automorphism, hence
+\[
+  \Psi(z)
+  =
+  e^{i\theta}
+  \frac{z-a}{1-\overline a z}
+\]
+for suitable \(a\in\mathbb D\) and \(\theta\in\mathbb R\).  Thus \(\Psi\)
+extends to a homeomorphism
+\[
+  \widehat\Psi:
+  \overline{\mathbb D}
+  \longrightarrow
+  \overline{\mathbb D}.
+\]
+Finally define
+\[
+  \widehat\varphi
+  :=
+  \widehat\varphi_2
+  \circ
+  \widehat\Psi
+  \circ
+  \widehat\varphi_1^{-1}.
+\]
+This is the desired continuous one-to-one extension of \(\varphi\).
+\end{proof}
+
+
+\begin{remark}[Beyond Jordan Boundaries]
+\label{rem:caratheodory-prime-ends}
+For Jordan domains the ordinary boundary points themselves provide the
+correct boundary correspondence.  For rougher simply connected domains,
+crosscuts and prime ends give a finer boundary object.  Conway develops
+that framework in greater generality; it is not needed for the present
+Jordan-domain theorem.
+\end{remark}
+
+\begin{remark}[Where Boundary Regularity Enters]
+\label{rem:boundary-regularity-hierarchy}
+Carathéodory's theorem is a topological \(C^0\) boundary result.  Stronger
+regularity requires stronger boundary hypotheses.  Smooth extension for
+smooth boundaries will be obtained later, while real-analytic boundaries
+allow local analytic continuation by Schwarz reflection.
+\end{remark}
+
+
+\begin{exercise}[A Conformal Map onto the First Quadrant]
+\label{ex:disc-to-first-quadrant}
+Find an explicit conformal mapping from \(\mathbb D\) onto
+\[
+  Q
+  :=
+  \{w\in\mathbb C:\Re w>0,\ \Im w>0\}.
+\]
+Determine the boundary regularity at the point of
+\(\partial\mathbb D\) that is mapped to the origin.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The Cayley transform
+\[
+  C(z)
+  :=
+  i\frac{1+z}{1-z}
+\]
+maps \(\mathbb D\) conformally onto the upper half-plane.  The principal
+square root maps the upper half-plane onto the first quadrant, so
+\[
+  \Phi(z)
+  :=
+  \left(
+    i\frac{1+z}{1-z}
+  \right)^{1/2}
+\]
+has the required image.
+
+The point \(z=-1\) is mapped to \(0\).  Near \(z=-1\),
+\[
+  C(z)
+  =
+  \frac{i}{2}(z+1)+O((z+1)^2),
+\]
+and hence
+\[
+  \Phi(z)
+  \sim
+  \left(\frac{i}{2}\right)^{1/2}(z+1)^{1/2}.
+\]
+Thus \(\Phi\) extends continuously to \(z=-1\), but its derivative has
+square-root singular behavior there; in particular the boundary extension
+is not differentiable at that point.
+\end{proofidea}
+
+\section{Hardy Spaces}
+\label{sec:hardy-spaces}
+
+\BALocalMission[SECTION MISSION]{
+Introduce the Hardy classes through radial integral growth, establish their
+monotonicity and inclusion structure, characterize the allowable zero sets,
+and extend Blaschke factorization from bounded holomorphic functions to
+the full scale \(H^p\).
+}
+
+
+For \(0<p<\infty\) and \(f\in\mathcal O(\mathbb D)\), define the radial
+integral mean
+\[
+  M_p(r,f)
+  :=
+  \left(
+    \frac{1}{2\pi}
+    \int_0^{2\pi}
+    |f(re^{i\theta})|^p\,d\theta
+  \right)^{1/p},
+  \qquad
+  0<r<1.
+\]
+
+\begin{definition}[Hardy Classes]
+\label{def:hardy-spaces}
+For \(0<p<\infty\), the Hardy class \(H^p(\mathbb D)\) consists of all
+holomorphic functions \(f\) on \(\mathbb D\) such that
+\[
+  \|f\|_{H^p}
+  :=
+  \sup_{0<r<1}M_p(r,f)
+  <\infty.
+\]
+We also define
+\[
+  H^\infty(\mathbb D)
+  :=
+  \left\{
+    f\in\mathcal O(\mathbb D):
+    \sup_{z\in\mathbb D}|f(z)|<\infty
+  \right\},
+\]
+with
+\[
+  \|f\|_{H^\infty}
+  :=
+  \sup_{z\in\mathbb D}|f(z)|.
+\]
+\end{definition}
+
+When \(0<p<1\), the notation \(\|\cdot\|_{H^p}\) is customary although it
+does not define a norm.  The present section requires only the radial growth
+quantity itself.
+
+The fundamental monotonicity follows from subharmonicity.  Indeed, if \(f\)
+is holomorphic, then
+\[
+  |f|^p
+\]
+is subharmonic for every \(p>0\).
+
+\begin{lemma}[Hardy's Lemma]
+\label{lem:hardy-radial-monotonicity}
+Let \(f\in\mathcal O(\mathbb D)\) and \(p>0\).  If
+\[
+  0<r_1<r_2<1,
+\]
+then
+\[
+  \int_0^{2\pi}
+  |f(r_1e^{i\theta})|^p\,d\theta
+  \leq
+  \int_0^{2\pi}
+  |f(r_2e^{i\theta})|^p\,d\theta.
+\]
+Equivalently,
+\[
+  M_p(r_1,f)\leq M_p(r_2,f).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(u\) be the solution of the Dirichlet problem on \(D(0,r_2)\) with
+boundary data
+\[
+  |f|^p\big|_{\partial D(0,r_2)}.
+\]
+Since \(|f|^p\) is subharmonic, the maximum principle gives
+\[
+  |f(z)|^p\leq u(z),
+  \qquad
+  |z|\leq r_2.
+\]
+Hence
+\[
+  \int_0^{2\pi}
+  |f(r_1e^{i\theta})|^p\,d\theta
+  \leq
+  \int_0^{2\pi}
+  u(r_1e^{i\theta})\,d\theta.
+\]
+By the mean-value property,
+\[
+  \int_0^{2\pi}
+  u(r_1e^{i\theta})\,d\theta
+  =
+  2\pi u(0)
+  =
+  \int_0^{2\pi}
+  |f(r_2e^{i\theta})|^p\,d\theta.
+\]
+\end{proof}
+
+Consequently,
+\begin{equation}
+\label{eq:hardy-norm-radial-limit}
+  \boxed{
+  \|f\|_{H^p}
+  =
+  \lim_{r\to1^-}M_p(r,f).
+  }
+\end{equation}
+
+
+\subsection{The Scale of Hardy Classes}
+
+The Hardy classes become smaller as the exponent increases.
+
+\begin{lemma}[Inclusion of Hardy Classes]
+\label{lem:hardy-space-inclusion}
+If
+\[
+  0<p_1<p_2\leq\infty,
+\]
+then
+\[
+  \boxed{
+  H^{p_2}(\mathbb D)
+  \subsetneq
+  H^{p_1}(\mathbb D).
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Assume first that \(p_2<\infty\).  With normalized measure
+\(d\theta/(2\pi)\), the standard \(L^p\)-inequality gives
+\[
+  M_{p_1}(r,f)
+  \leq
+  M_{p_2}(r,f).
+\]
+Thus
+\[
+  H^{p_2}\subset H^{p_1}.
+\]
+The case \(p_2=\infty\) is immediate.
+
+To see that the inclusion is strict, choose
+\[
+  p_1<q<p_2
+\]
+and set
+\[
+  f_q(z)
+  :=
+  \frac{1}{(1-z)^{1/q}},
+\]
+where the power is defined using the principal logarithm.  Since
+\[
+  \Re(1-z)>0
+  \qquad(z\in\mathbb D),
+\]
+this defines a holomorphic function on \(\mathbb D\).
+
+The behavior near \(\theta=0\) is governed by
+\[
+  |1-re^{i\theta}|
+  \asymp
+  (1-r)+|\theta|.
+\]
+Hence
+\[
+  \sup_{0<r<1}
+  \int_0^{2\pi}
+  |1-re^{i\theta}|^{-p_1/q}\,d\theta
+  <\infty
+\]
+because
+\[
+  \frac{p_1}{q}<1,
+\]
+whereas
+\[
+  \int_0^{2\pi}
+  |1-re^{i\theta}|^{-p_2/q}\,d\theta
+  \longrightarrow\infty
+  \qquad(r\to1^-)
+\]
+since
+\[
+  \frac{p_2}{q}>1.
+\]
+Therefore
+\[
+  f_q\in H^{p_1}\setminus H^{p_2}.
+\]
+\end{proof}
+
+
+We record two elementary estimates needed to control zeros.
+
+\begin{lemma}[Elementary Logarithmic Estimates]
+\label{lem:hardy-logarithmic-estimates}
+Let \(p>0\).  There exists \(C_p>0\) such that
+\[
+  \log x\leq C_px^p,
+  \qquad
+  x>0.
+\]
+Moreover, there exists \(C_0>0\) such that
+\[
+  1-x
+  \leq
+  C_0\log\frac1x,
+  \qquad
+  0<x<1.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(x\leq1\), the first inequality is immediate.  For \(x>1\), one may
+take \(C_p=1/p\) and compare derivatives.  The second estimate follows
+similarly from the behavior of \(-\log x\) near \(x=1\).
+\end{proof}
+
+
+\subsection{Zeros of Hardy-Class Functions}
+
+The growth condition defining \(H^p\) imposes exactly the same zero-set
+condition that appeared earlier for bounded holomorphic functions.
+
+\begin{lemma}[Blaschke Condition for \(H^p\) Zeros]
+\label{lem:hardy-zero-blaschke-condition}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D),
+  \qquad
+  f\not\equiv0.
+\]
+Let
+\[
+  a_1,a_2,\ldots
+\]
+be the nonzero zeros of \(f\), repeated according to multiplicity.  Then
+\[
+  \boxed{
+  \sum_{j=1}^{\infty}
+  (1-|a_j|)
+  <\infty.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+After dividing by the appropriate power of \(z\), we may assume
+\[
+  f(0)\neq0.
+\]
+Choose \(0<r<1\) so that \(f\) has no zero on \(|z|=r\), and let \(n(r)\)
+be the number of zeros in \(D(0,r)\).  Jensen's formula gives
+\[
+  \log|f(0)|
+  +
+  \sum_{j=1}^{n(r)}
+  \log\frac{r}{|a_j|}
+  =
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  \log|f(re^{i\theta})|\,d\theta.
+\]
+By \cref{lem:hardy-logarithmic-estimates},
+\[
+  \log|f(re^{i\theta})|
+  \leq
+  C_p|f(re^{i\theta})|^p.
+\]
+Hence
+\[
+  \sum_{j=1}^{n(r)}
+  \log\frac{r}{|a_j|}
+  \leq
+  C_p\|f\|_{H^p}^p
+  -
+  \log|f(0)|.
+\]
+Letting \(r\to1^-\) through radii containing no zero on their boundary,
+\[
+  \sum_{j=1}^{\infty}
+  \log\frac1{|a_j|}
+  <\infty.
+\]
+The second estimate in
+\cref{lem:hardy-logarithmic-estimates} now gives
+\[
+  \sum_{j=1}^{\infty}
+  (1-|a_j|)
+  <\infty.
+\]
+\end{proof}
+
+Thus the zero sets of nonzero \(H^p\)-functions are precisely Blaschke
+sequences: the converse was already provided by the construction of
+convergent Blaschke products.
+
+
+\Needspace{18\baselineskip}
+\subsection{Blaschke Factorization}
+
+\begin{theorem}[Blaschke Factorization in \(H^p\)]
+\label{thm:hardy-blaschke-factorization}
+Let
+\[
+  0<p\leq\infty,
+  \qquad
+  f\in H^p(\mathbb D),
+  \qquad
+  f\not\equiv0.
+\]
+Then there exists a convergent Blaschke product \(B\), having exactly the
+zeros of \(f\) with the same multiplicities, and a nonvanishing holomorphic
+function \(F\) on \(\mathbb D\) such that
+\[
+  \boxed{
+  f=BF.
+  }
+\]
+Moreover,
+\[
+  \boxed{
+  \|F\|_{H^p}
+  =
+  \|f\|_{H^p}.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:hardy-zero-blaschke-condition}, the zeros of \(f\) satisfy the
+Blaschke condition.  Let \(B\) be the corresponding Blaschke product.
+Since \(B\) and \(f\) have the same zeros with the same multiplicities,
+\[
+  F:=\frac{f}{B}
+\]
+extends holomorphically across those zeros and is nonvanishing on
+\(\mathbb D\).
+
+Assume first that \(p<\infty\).  Let \(B_N\) be the finite Blaschke product
+formed from the first \(N\) zeros and set
+\[
+  F_N:=\frac{f}{B_N}.
+\]
+Since \(B_N\) extends continuously to \(\partial\mathbb D\) and satisfies
+\[
+  |B_N(\zeta)|=1,
+  \qquad
+  |\zeta|=1,
+\]
+Hardy's lemma yields
+\[
+  \|F_N\|_{H^p}
+  =
+  \lim_{r\to1^-}
+  M_p(r,F_N)
+  =
+  \|f\|_{H^p}.
+\]
+
+For fixed \(0<r<1\),
+\[
+  F_N(re^{i\theta})
+  \longrightarrow
+  F(re^{i\theta})
+\]
+uniformly in \(\theta\).  Therefore
+\[
+  M_p(r,F)
+  =
+  \lim_{N\to\infty}
+  M_p(r,F_N)
+  \leq
+  \|f\|_{H^p}.
+\]
+Taking the supremum in \(r\),
+\[
+  \|F\|_{H^p}
+  \leq
+  \|f\|_{H^p}.
+\]
+
+Conversely,
+\[
+  |B(z)|\leq1
+  \qquad(z\in\mathbb D),
+\]
+so
+\[
+  |f(z)|
+  =
+  |B(z)F(z)|
+  \leq
+  |F(z)|.
+\]
+Hence
+\[
+  \|f\|_{H^p}
+  \leq
+  \|F\|_{H^p},
+\]
+and equality follows.  The case \(p=\infty\) is the corresponding bounded
+factorization established earlier.
+\end{proof}
+
+
+\begin{corollary}[Multiplication by Bounded Functions]
+\label{cor:hardy-times-h-infinity}
+If
+\[
+  f\in H^p(\mathbb D),
+  \qquad
+  g\in H^\infty(\mathbb D),
+\]
+then
+\[
+  fg\in H^p(\mathbb D)
+\]
+and
+\[
+  \|fg\|_{H^p}
+  \leq
+  \|g\|_{H^\infty}\|f\|_{H^p}.
+\]
+\end{corollary}
+
+\begin{proof}
+For every \(0<r<1\),
+\[
+  M_p(r,fg)
+  \leq
+  \|g\|_{H^\infty}M_p(r,f).
+\]
+Take the supremum over \(r\).
+\end{proof}
+
+
+\begin{remark}[Scope of the Factorization]
+\label{rem:hardy-factorization-scope}
+The factorization above removes precisely the zero structure by means of a
+Blaschke product.  A finer theory decomposes Hardy functions into inner and
+outer factors.  Conway develops that theory systematically, together with
+Nevanlinna-class methods; those refinements are not required for the present
+chapter.
+\end{remark}
+
+
+\section{Boundary Behavior of Functions in Hardy Classes}
+\label{sec:boundary-behavior-hardy-classes}
+
+\BALocalMission[SECTION MISSION]{
+Turn radial growth control into genuine boundary data.  Begin with the
+coefficient structure of \(H^2\), construct \(L^2\) boundary values and their
+Cauchy representation, extend the argument to all finite Hardy classes, and
+finish with the boundary uniqueness theorem.
+}
+
+
+We regard \(\partial\mathbb D\) as the measure space obtained from
+\([0,2\pi)\) through
+\[
+  \theta\longmapsto e^{i\theta},
+\]
+and use normalized arc measure
+\[
+  \frac{d\theta}{2\pi}.
+\]
+For \(0<p<\infty\),
+\[
+  \|h\|_{L^p(\partial\mathbb D)}
+  :=
+  \left(
+    \frac1{2\pi}
+    \int_0^{2\pi}
+    |h(e^{i\theta})|^p\,d\theta
+  \right)^{1/p}.
+\]
+Again, when \(0<p<1\), this notation represents a quasi-norm rather than
+a norm.
+
+For \(f\in\mathcal O(\mathbb D)\), write
+\[
+  f_r(e^{i\theta})
+  :=
+  f(re^{i\theta}),
+  \qquad
+  0<r<1.
+\]
+
+
+\subsection{The \(H^2\) Case}
+
+The exponent \(2\) is special because orthogonality of the exponentials
+turns radial integral means into a coefficient identity.
+
+\begin{lemma}[Polynomial Parseval Identity]
+\label{lem:hardy-polynomial-parseval}
+Let
+\[
+  P(z)=\sum_{j=0}^{N}a_jz^j.
+\]
+Then
+\[
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  |P(re^{i\theta})|^2\,d\theta
+  =
+  \sum_{j=0}^{N}|a_j|^2r^{2j}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expand the square and use
+\[
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  e^{i(j-k)\theta}\,d\theta
+  =
+  \delta_{jk}.
+\]
+\end{proof}
+
+
+\begin{lemma}[Parseval Identity for Holomorphic Functions]
+\label{lem:hardy-h2-parseval}
+Let
+\[
+  f(z)=\sum_{j=0}^{\infty}a_jz^j
+\]
+be holomorphic on \(\mathbb D\).  Then, for \(0<r<1\),
+\[
+  \boxed{
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  |f(re^{i\theta})|^2\,d\theta
+  =
+  \sum_{j=0}^{\infty}|a_j|^2r^{2j}.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed \(r<1\), the Taylor polynomials converge uniformly to \(f\) on
+\(|z|=r\).  Apply
+\cref{lem:hardy-polynomial-parseval} and pass to the limit.
+\end{proof}
+
+
+\begin{corollary}[\(H^2\) and Square-Summable Coefficients]
+\label{cor:h2-l2-coefficients}
+With the preceding notation,
+\[
+  \boxed{
+  f\in H^2(\mathbb D)
+  \iff
+  \sum_{j=0}^{\infty}|a_j|^2<\infty.
+  }
+\]
+Moreover,
+\[
+  \|f\|_{H^2}^2
+  =
+  \sum_{j=0}^{\infty}|a_j|^2.
+\]
+\end{corollary}
+
+
+\begin{proposition}[\(L^2\) Boundary Values]
+\label{prop:h2-boundary-values}
+Let
+\[
+  f\in H^2(\mathbb D).
+\]
+There exists a unique
+\[
+  \widetilde f\in L^2(\partial\mathbb D)
+\]
+such that
+\[
+  \boxed{
+  \lim_{r\to1^-}
+  \|f_r-\widetilde f\|_{L^2}
+  =
+  0.
+  }
+\]
+Furthermore,
+\[
+  \boxed{
+  \|\widetilde f\|_{L^2}
+  =
+  \|f\|_{H^2}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  f(z)
+  =
+  \sum_{j=0}^{\infty}a_jz^j.
+\]
+If \(0<r_1<r_2<1\), then
+\cref{lem:hardy-h2-parseval} gives
+\[
+  \|f_{r_1}-f_{r_2}\|_{L^2}^2
+  =
+  \sum_{j=0}^{\infty}
+  |a_j|^2
+  |r_1^j-r_2^j|^2.
+\]
+Since
+\[
+  \sum_{j=0}^{\infty}|a_j|^2<\infty,
+\]
+the tail of this series is uniformly small, while its finite initial part
+tends to zero as \(r_1,r_2\to1^-\).  Thus \((f_r)\) is Cauchy in
+\(L^2(\partial\mathbb D)\).
+
+Completeness of \(L^2\) yields a unique
+\[
+  \widetilde f\in L^2(\partial\mathbb D)
+\]
+with
+\[
+  f_r\to\widetilde f
+  \quad\text{in }L^2.
+\]
+Finally,
+\[
+  \|\widetilde f\|_{L^2}
+  =
+  \lim_{r\to1^-}\|f_r\|_{L^2}
+  =
+  \|f\|_{H^2}
+\]
+by \cref{eq:hardy-norm-radial-limit}.
+\end{proof}
+
+
+\begin{theorem}[Boundary Cauchy Representation for \(H^2\)]
+\label{thm:h2-boundary-cauchy}
+Let \(f\in H^2(\mathbb D)\), and let \(\widetilde f\) be its boundary
+function from \cref{prop:h2-boundary-values}.  Then
+\[
+  \boxed{
+  f(z)
+  =
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{\widetilde f(\zeta)}
+       {\zeta-z}\,d\zeta,
+  \qquad
+  z\in\mathbb D.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+For \(0<r<1\), the function
+\[
+  z\longmapsto f(rz)
+\]
+is holomorphic on a neighborhood of \(\overline{\mathbb D}\).  Hence
+\[
+  f(rz)
+  =
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{f_r(\zeta)}
+       {\zeta-z}\,d\zeta.
+\]
+For fixed \(z\in\mathbb D\),
+\[
+  \left|
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{f_r(\zeta)-\widetilde f(\zeta)}
+       {\zeta-z}\,d\zeta
+  \right|
+  \leq
+  \frac{\|f_r-\widetilde f\|_{L^2}}
+       {1-|z|},
+\]
+by Cauchy--Schwarz.  The right-hand side tends to zero as \(r\to1^-\),
+while
+\[
+  f(rz)\to f(z).
+\]
+Passing to the limit proves the formula.
+\end{proof}
+
+
+The identity
+\[
+  H^2
+  \longleftrightarrow
+  \ell^2
+\]
+visible in \cref{cor:h2-l2-coefficients} is the first indication that spaces
+of holomorphic functions naturally possess Hilbert-space structure.  This
+point will become explicit in the next chapter.
+
+
+\subsection{A Measure-Theoretic Convergence Lemma}
+
+To pass from \(H^2\) to arbitrary \(H^p\), we need one standard fact.
+
+\begin{lemma}[Almost-Everywhere Convergence and \(L^p\) Norms]
+\label{lem:lp-ae-norm-convergence}
+Let \(0<p<\infty\), and suppose
+\[
+  \varphi_j,\varphi
+  \in
+  L^p(\partial\mathbb D),
+\]
+with
+\[
+  \varphi_j\to\varphi
+  \quad\text{a.e.}
+\]
+and
+\[
+  \|\varphi_j\|_{L^p}
+  \longrightarrow
+  \|\varphi\|_{L^p}.
+\]
+Then
+\[
+  \boxed{
+  \|\varphi_j-\varphi\|_{L^p}
+  \longrightarrow0.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(\varepsilon>0\).  By absolute continuity of the integral, choose
+\(\delta>0\) so that
+\[
+  m(E)<\delta
+  \quad\Longrightarrow\quad
+  \int_E|\varphi|^p\,d\theta<\varepsilon.
+\]
+By Egorov's theorem, there exists
+\[
+  F\subset[0,2\pi)
+\]
+such that
+\[
+  m(F^c)<\delta
+\]
+and \(\varphi_j\to\varphi\) uniformly on \(F\).
+
+For large \(j\),
+\[
+  \int_F|\varphi_j-\varphi|^p\,d\theta
+\]
+is arbitrarily small.  Moreover,
+\[
+  \int_{\partial\mathbb D}|\varphi_j|^p
+  \longrightarrow
+  \int_{\partial\mathbb D}|\varphi|^p,
+\]
+while uniform convergence on \(F\) gives
+\[
+  \int_F|\varphi_j|^p
+  \longrightarrow
+  \int_F|\varphi|^p.
+\]
+Hence
+\[
+  \int_{F^c}|\varphi_j|^p
+\]
+is small for large \(j\).  Using
+\[
+  |a-b|^p
+  \leq
+  2^p\bigl(|a|^p+|b|^p\bigr)
+\]
+on \(F^c\), we conclude that
+\[
+  \int_0^{2\pi}
+  |\varphi_j-\varphi|^p\,d\theta
+  \longrightarrow0.
+\]
+\end{proof}
+
+
+\subsection{Boundary Values for General \(H^p\)}
+
+We first remove zeros from the problem.
+
+\begin{proposition}[Boundary Values for Zero-Free \(H^p\) Functions]
+\label{prop:zero-free-hardy-boundary-values}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D),
+\]
+and assume that \(f\) has no zeros in \(\mathbb D\).  Then there exists a
+unique
+\[
+  \widetilde f\in L^p(\partial\mathbb D)
+\]
+such that
+\[
+  \boxed{
+  \|\widetilde f\|_{L^p}
+  =
+  \|f\|_{H^p},
+  }
+\]
+and
+\[
+  \boxed{
+  \lim_{r\to1^-}
+  \|f_r-\widetilde f\|_{L^p}
+  =
+  0.
+  }
+\]
+If \(p\geq1\), then
+\[
+  \boxed{
+  f(z)
+  =
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{\widetilde f(\zeta)}
+       {\zeta-z}\,d\zeta,
+  \qquad
+  z\in\mathbb D.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Since \(f\) is zero-free and \(\mathbb D\) is simply connected, a
+holomorphic logarithm of \(f\) exists.  Hence
+\[
+  g:=f^{p/2}
+\]
+is well defined and holomorphic.  Moreover,
+\[
+  |g|^2=|f|^p,
+\]
+so
+\[
+  g\in H^2.
+\]
+
+By \cref{prop:h2-boundary-values}, there exists
+\[
+  \widetilde g\in L^2(\partial\mathbb D)
+\]
+such that
+\[
+  g_r\to\widetilde g
+  \quad\text{in }L^2.
+\]
+After passing to a sequence \(r_j\to1^-\), we may assume
+\[
+  g_{r_j}\to\widetilde g
+  \quad\text{a.e.}
+\]
+The relation \(g=f^{p/2}\) then gives a measurable function
+\(\widetilde f\) satisfying
+\[
+  f_{r_j}\to\widetilde f
+  \quad\text{a.e.},
+\]
+and
+\[
+  |\widetilde f|^p
+  =
+  |\widetilde g|^2
+  \quad\text{a.e.}
+\]
+Therefore
+\[
+  \|\widetilde f\|_{L^p}^p
+  =
+  \|\widetilde g\|_{L^2}^2
+  =
+  \|g\|_{H^2}^2
+  =
+  \|f\|_{H^p}^p.
+\]
+Also
+\[
+  \|f_r\|_{L^p}
+  \longrightarrow
+  \|f\|_{H^p}
+  =
+  \|\widetilde f\|_{L^p}.
+\]
+Thus \cref{lem:lp-ae-norm-convergence} gives
+\[
+  f_{r_j}\to\widetilde f
+  \quad\text{in }L^p.
+\]
+Applying the same argument to an arbitrary sequence \(r_j\to1^-\) shows
+that the full radial family converges:
+\[
+  \|f_r-\widetilde f\|_{L^p}
+  \longrightarrow0.
+\]
+
+Finally, when \(p\geq1\), the kernel
+\[
+  \zeta\longmapsto\frac1{\zeta-z}
+\]
+is bounded on \(\partial\mathbb D\) for each fixed \(z\in\mathbb D\).
+Passing to the limit in the Cauchy formula for \(f_r\) gives
+\[
+  f(z)
+  =
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{\widetilde f(\zeta)}
+       {\zeta-z}\,d\zeta.
+\]
+\end{proof}
+
+
+For \(0<p<1\), an arbitrary \(L^p\)-function need not be integrable.
+Accordingly, the boundary Cauchy integral above has no immediate
+Lebesgue-integral meaning in that range.  More advanced formulations use
+distributional boundary values, which lie beyond the scope of this chapter.
+
+
+We now use Blaschke factorization to remove the zero-free hypothesis.
+
+\begin{lemma}[Decomposition into Zero-Free Functions]
+\label{lem:hardy-zero-free-decomposition}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D).
+\]
+Then
+\[
+  f=f_1+f_2,
+\]
+where
+\[
+  f_1,f_2\in H^p(\mathbb D)
+\]
+and both \(f_1,f_2\) are nonvanishing on \(\mathbb D\).
+\end{lemma}
+
+\begin{proof}
+If \(f\) is already nonvanishing, take
+\[
+  f_1=f_2=\frac12f.
+\]
+Otherwise, by
+\cref{thm:hardy-blaschke-factorization},
+\[
+  f=FB,
+\]
+where \(F\) is nonvanishing and \(B\) is a nonconstant Blaschke product.
+Write
+\[
+  f
+  =
+  F(B-1)+F.
+\]
+Since
+\[
+  |B(z)|<1
+  \qquad(z\in\mathbb D),
+\]
+the function \(B-1\) never vanishes.  Hence
+\[
+  f_1:=F(B-1),
+  \qquad
+  f_2:=F
+\]
+are nonvanishing.  They belong to \(H^p\) because
+\[
+  B-1\in H^\infty
+\]
+and \cref{cor:hardy-times-h-infinity} applies.
+\end{proof}
+
+
+\begin{theorem}[Boundary Values for \(H^p\)]
+\label{thm:hardy-general-boundary-values}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D).
+\]
+Then there exists a unique
+\[
+  \widetilde f\in L^p(\partial\mathbb D)
+\]
+such that
+\[
+  \boxed{
+  \|\widetilde f\|_{L^p}
+  =
+  \|f\|_{H^p},
+  }
+\]
+and
+\[
+  \boxed{
+  \lim_{r\to1^-}
+  \|f_r-\widetilde f\|_{L^p}
+  =
+  0.
+  }
+\]
+If \(p\geq1\), then
+\[
+  \boxed{
+  f(z)
+  =
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{\widetilde f(\zeta)}
+       {\zeta-z}\,d\zeta.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:hardy-zero-free-decomposition}, write
+\[
+  f=f_1+f_2,
+\]
+where \(f_1,f_2\in H^p\) are nonvanishing.  Apply
+\cref{prop:zero-free-hardy-boundary-values} to each \(f_j\) and put
+\[
+  \widetilde f
+  :=
+  \widetilde f_1+\widetilde f_2.
+\]
+The stated radial convergence, norm identity, uniqueness, and Cauchy
+representation follow from the corresponding assertions for the two
+summands.
+\end{proof}
+
+
+\begin{remark}[The Endpoint \(H^\infty\)]
+\label{rem:hardy-hinfty-boundary-endpoint}
+The preceding theorem deliberately excludes \(p=\infty\).  Indeed,
+\[
+  \|f_r-\widetilde f\|_{L^\infty}\to0
+\]
+would imply uniform convergence on \(\partial\mathbb D\), and hence
+continuity of the boundary function, which bounded holomorphic functions
+need not possess.
+
+A finer theory nevertheless gives almost-everywhere boundary limits for
+\(H^\infty\)-functions.  Conway develops this stronger non-tangential
+boundary theory; it is not needed here.
+\end{remark}
+
+
+\subsection{Boundary Uniqueness}
+
+The existence of boundary values leads to a rigidity principle much stronger
+than ordinary interior uniqueness.
+
+\begin{corollary}[Uniqueness from Vanishing Boundary Data]
+\label{cor:hardy-boundary-zero-ae}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D).
+\]
+If
+\[
+  \widetilde f=0
+  \quad\text{a.e. on }\partial\mathbb D,
+\]
+then
+\[
+  f\equiv0.
+\]
+\end{corollary}
+
+\begin{proof}
+Factor
+\[
+  f=FB
+\]
+as in \cref{thm:hardy-blaschke-factorization}.  The corresponding boundary
+function of the zero-free factor \(F\) also vanishes almost everywhere.
+Since \(F\) is zero-free,
+\[
+  G:=F^p
+\]
+is a well-defined holomorphic function in \(H^1\).  Its boundary function
+is
+\[
+  \widetilde G
+  =
+  \widetilde F^{\,p}
+  =
+  0
+  \quad\text{a.e.}
+\]
+Hence the boundary Cauchy representation gives
+\[
+  G(z)
+  =
+  \frac1{2\pi i}
+  \int_{\partial\mathbb D}
+  \frac{\widetilde G(\zeta)}
+       {\zeta-z}\,d\zeta
+  =
+  0.
+\]
+Thus \(F\equiv0\), and therefore \(f\equiv0\).
+\end{proof}
+
+
+\begin{theorem}[Boundary Uniqueness on Sets of Positive Measure]
+\label{thm:hardy-positive-measure-uniqueness}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D).
+\]
+If its boundary function \(\widetilde f\) vanishes on a measurable set
+\[
+  E\subset\partial\mathbb D
+\]
+of positive measure, then
+\[
+  \boxed{
+  f\equiv0.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose that \(f\not\equiv0\).  After dividing out a power of \(z\), we may
+assume
+\[
+  f(0)\neq0.
+\]
+For every \(r<1\) such that \(f\) has no zeros on \(|z|=r\), Jensen's
+inequality gives
+\[
+  -\infty
+  <
+  \log|f(0)|
+  \leq
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  \log|f(re^{i\theta})|\,d\theta.
+\]
+Let \(r\to1^-\) through such values.  The boundary convergence established
+above gives the limiting expression
+\[
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  \log|\widetilde f(e^{i\theta})|\,d\theta.
+\]
+But
+\[
+  \widetilde f=0
+\]
+on a set of positive measure, and hence
+\[
+  \log|\widetilde f|
+  =
+  -\infty
+\]
+there.  Therefore
+\[
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  \log|\widetilde f(e^{i\theta})|\,d\theta
+  =
+  -\infty,
+\]
+contradicting
+\[
+  \log|f(0)|>-\infty.
+\]
+Thus \(f\equiv0\).
+\end{proof}
+
+
+\begin{remark}[From Radial Growth to Boundary Rigidity]
+\label{rem:hardy-boundary-rigidity-summary}
+The main chain of the two Hardy sections is
+\[
+  \begin{gathered}
+  H^p\text{ radial control}
+  \Longrightarrow
+  \text{Blaschke control of zeros} \\[2pt]
+  \Longrightarrow
+  L^p\text{ boundary values}
+  \Longrightarrow
+  \text{boundary uniqueness}.
+  \end{gathered}
+\]
+For \(p=2\), the additional identity
+\[
+  \|f\|_{H^2}^2
+  =
+  \sum_{n=0}^{\infty}|a_n|^2
+\]
+already reveals the Hilbert-space geometry that will be developed in the
+next chapter.
+\end{remark}
+
+
+\begin{exercise}[Boundary Fourier Coefficients in \(H^2\)]
+\label{ex:h2-boundary-fourier-coefficients}
+Let
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^n
+  \in H^2(\mathbb D),
+\]
+and let \(\widetilde f\in L^2(\partial\mathbb D)\) be its boundary function.
+Show that
+\[
+  a_n
+  =
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  \widetilde f(e^{i\theta})
+  e^{-in\theta}\,d\theta,
+  \qquad
+  n\geq0,
+\]
+while all negative Fourier coefficients of \(\widetilde f\) vanish.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For every \(r<1\),
+\[
+  f_r(e^{i\theta})
+  =
+  \sum_{n=0}^{\infty}
+  a_nr^ne^{in\theta},
+\]
+so orthogonality gives
+\[
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  f_r(e^{i\theta})e^{-in\theta}\,d\theta
+  =
+  a_nr^n
+\]
+for \(n\geq0\), and zero for negative indices.  Since
+\[
+  f_r\to\widetilde f
+  \quad\text{in }L^2,
+\]
+pass to the limit using Cauchy--Schwarz.
+\end{proofidea}
+
+\section{Exercises}
+\label{sec:special-classes-holomorphic-functions-exercises}
+
+The following problems isolate several structural consequences of the
+chapter.  In particular, they connect Hardy growth with harmonic majorants
+and factorization, test the necessity of the Jordan-boundary hypothesis in
+Carathéodory's theorem, and return to coefficient questions for schlicht
+functions.
+
+
+% Greene--Krantz, Chapter 13, Exercise 1
+\begin{exercise}[Logarithmic Growth of Hardy Functions]
+\label{ex:hardy-log-positive-part}
+Let
+\[
+  f\in H^p(\mathbb D)
+\]
+for some \(p>0\).  Prove that
+\[
+  \sup_{0<r<1}
+  \int_0^{2\pi}
+  \max\{
+    \log|f(re^{i\theta})|,
+    0
+  \}
+  \,d\theta
+  <\infty.
+\]
+\end{exercise}
+
+\begin{solution}
+For \(t>0\),
+\[
+  \log^+t
+  :=
+  \max\{\log t,0\}
+  \leq
+  \frac{t^p}{p}.
+\]
+Indeed, the assertion is trivial for \(0<t\leq1\), while for \(t>1\) it
+follows from
+\[
+  \log t
+  =
+  \int_1^t\frac{ds}{s}
+  \leq
+  \int_1^t s^{p-1}\,ds
+  =
+  \frac{t^p-1}{p}.
+\]
+
+Hence, for every \(0<r<1\),
+\begin{align*}
+  \int_0^{2\pi}
+  \log^+
+  |f(re^{i\theta})|
+  \,d\theta
+  &\leq
+  \frac1p
+  \int_0^{2\pi}
+  |f(re^{i\theta})|^p\,d\theta
+  \\
+  &\leq
+  \frac{2\pi}{p}
+  \|f\|_{H^p}^p.
+\end{align*}
+The right-hand side is independent of \(r\), so
+\[
+  \sup_{0<r<1}
+  \int_0^{2\pi}
+  \max\{
+    \log|f(re^{i\theta})|,
+    0
+  \}
+  \,d\theta
+  <\infty.
+\]
+\end{solution}
+
+
+
+% Greene--Krantz, Chapter 13, Exercise 3
+\begin{exercise}[A Comb Domain and Failure of Boundary Injectivity]
+\label{ex:comb-domain-boundary-extension}
+Consider a bounded simply connected domain \(U\subset\mathbb C\) whose
+boundary has the comb geometry shown schematically below: infinitely many
+vertical slits descend from the upper boundary and accumulate on the left
+vertical side.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+
+  % outer boundary
+  \draw[thick]
+    (0,0)--(4.6,0)--(4.6,2.4)--(0,2.4)--(0,0);
+
+  % teeth
+  \draw[thick] (1.65,2.4)--(1.65,0.65);
+  \draw[thick] (1.05,2.4)--(1.05,0.65);
+  \draw[thick] (0.68,2.4)--(0.68,0.65);
+  \draw[thick] (0.46,2.4)--(0.46,0.65);
+  \draw[thick] (0.32,2.4)--(0.32,0.65);
+
+  \node[scale=.50,inner sep=0pt] at (0.16,1.55) {$\cdots$};
+
+\end{tikzpicture}
+\end{center}
+
+The Riemann mapping theorem gives a conformal map
+\[
+  \varphi:\mathbb D\longrightarrow U.
+\]
+Prove that \(\varphi\) cannot extend continuously and one-to-one to
+\(\overline{\mathbb D}\).
+\end{exercise}
+
+\begin{solution}
+Suppose, to the contrary, that there exists a continuous one-to-one
+extension
+\[
+  \widehat\varphi:
+  \overline{\mathbb D}
+  \longrightarrow
+  \mathbb C.
+\]
+
+Since
+\[
+  \widehat\varphi(\mathbb D)=U,
+\]
+and \(\widehat\varphi(\overline{\mathbb D})\) is compact, hence closed,
+we have
+\[
+  \overline U
+  \subset
+  \widehat\varphi(\overline{\mathbb D}).
+\]
+Conversely, every boundary value of \(\widehat\varphi\) is a limit of values
+of \(\varphi\) in \(U\), so
+\[
+  \widehat\varphi(\overline{\mathbb D})
+  \subset
+  \overline U.
+\]
+Therefore
+\[
+  \widehat\varphi(\overline{\mathbb D})
+  =
+  \overline U.
+\]
+
+Thus \(\widehat\varphi\) is a continuous bijection from the compact space
+\(\overline{\mathbb D}\) onto the Hausdorff space \(\overline U\), and hence
+is a homeomorphism.
+
+Moreover,
+\[
+  \widehat\varphi(\partial\mathbb D)
+  =
+  \partial U.
+\]
+Indeed, a point of \(\partial\mathbb D\) cannot be mapped into \(U\), since
+every point of \(U\) already has a unique preimage in \(\mathbb D\).
+
+It follows that
+\[
+  \partial U
+\]
+would be homeomorphic to the circle \(\partial\mathbb D\), and hence would
+be a Jordan curve.
+
+But the comb boundary is not even locally connected at points of the
+left-hand limiting segment lying below the top edge and above the endpoints
+of the teeth.  Every sufficiently small neighborhood of such a point meets
+infinitely many mutually separated vertical teeth, whose connections through
+the upper edge lie outside that neighborhood.  Thus no arbitrarily small
+connected relative neighborhood exists there.
+
+Since a Jordan curve is locally homeomorphic to an interval and therefore
+locally connected, we obtain a contradiction.  Hence no continuous
+one-to-one boundary extension can exist.
+\end{solution}
+
+
+
+% Greene--Krantz, Chapter 13, Exercise 5
+\begin{exercise}[Harmonic Majorants and Hardy Classes]
+\label{ex:harmonic-majorant-hardy}
+Let \(f\) be holomorphic on \(\mathbb D\), and let \(p>0\).  Suppose that
+there exists a harmonic function
+\[
+  u:\mathbb D\longrightarrow\mathbb R
+\]
+such that
+\[
+  |f(z)|^p\leq u(z),
+  \qquad
+  z\in\mathbb D.
+\]
+Prove that
+\[
+  f\in H^p(\mathbb D).
+\]
+\end{exercise}
+
+\begin{solution}
+For every \(0<r<1\),
+\[
+  |f(re^{i\theta})|^p
+  \leq
+  u(re^{i\theta}).
+\]
+Integrating around the circle and using the mean-value property for the
+harmonic function \(u\),
+\begin{align*}
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  |f(re^{i\theta})|^p\,d\theta
+  &\leq
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  u(re^{i\theta})\,d\theta
+  \\
+  &=
+  u(0).
+\end{align*}
+The bound is independent of \(r\).  Therefore
+\[
+  \sup_{0<r<1}
+  M_p(r,f)^p
+  \leq
+  u(0)<\infty,
+\]
+and hence
+\[
+  f\in H^p(\mathbb D).
+\]
+In fact,
+\[
+  \|f\|_{H^p}^p
+  \leq
+  u(0).
+\]
+\end{solution}
+
+
+
+% Greene--Krantz, Chapter 13, Exercise 8
+\begin{exercise}[Factoring an \(H^p\) Function into Two \(H^{2p}\) Functions]
+\label{ex:hardy-factor-h2p}
+Let
+\[
+  0<p<\infty,
+  \qquad
+  f\in H^p(\mathbb D).
+\]
+Prove that \(f\) can be written in the form
+\[
+  \boxed{
+  f=gh,
+  }
+\]
+where
+\[
+  g,h\in H^{2p}(\mathbb D).
+\]
+\end{exercise}
+
+\begin{solution}
+The case \(f\equiv0\) is immediate, so assume
+\[
+  f\not\equiv0.
+\]
+By the Blaschke factorization theorem,
+\[
+  f=FB,
+\]
+where \(B\) is a Blaschke product and \(F\) is holomorphic and nonvanishing
+on \(\mathbb D\), with
+\[
+  F\in H^p.
+\]
+
+Because \(\mathbb D\) is simply connected and \(F\) has no zeros, \(F\)
+admits a holomorphic square root.  Choose \(G\) so that
+\[
+  G^2=F.
+\]
+Then
+\[
+  |G|^{2p}=|F|^p,
+\]
+and therefore
+\[
+  G\in H^{2p}.
+\]
+
+Since
+\[
+  |B(z)|\leq1
+  \qquad(z\in\mathbb D),
+\]
+we also have
+\[
+  BG\in H^{2p}.
+\]
+Indeed,
+\[
+  |B(z)G(z)|^{2p}
+  \leq
+  |G(z)|^{2p}.
+\]
+
+Now set
+\[
+  g:=G,
+  \qquad
+  h:=BG.
+\]
+Then
+\[
+  g,h\in H^{2p}
+\]
+and
+\[
+  gh
+  =
+  G(BG)
+  =
+  BG^2
+  =
+  BF
+  =
+  f.
+\]
+\end{solution}
+
+
+
+% Greene--Krantz, Chapter 13, Exercise 9
+\begin{exercise}[Uniform Bounds for Fixed Schlicht Coefficients]
+\label{ex:schlicht-fixed-coefficient-bound}
+Let \(\mathcal S\) denote the family of schlicht functions
+\[
+  f(z)
+  =
+  z+\sum_{n=2}^{\infty}a_nz^n.
+\]
+Fix an integer \(k>1\).  Prove that there exists a constant
+\[
+  C_k>0
+\]
+such that
+\[
+  |a_k|\leq C_k
+\]
+for every \(f\in\mathcal S\).
+\end{exercise}
+
+\begin{solution}
+Write
+\[
+  \frac1{f(z)}
+  =
+  \frac1z+\sum_{j=0}^{\infty}b_jz^j.
+\]
+The Area Principle gives
+\[
+  \sum_{j=1}^{\infty}
+  j|b_j|^2
+  \leq1.
+\]
+Therefore
+\[
+  |b_j|
+  \leq
+  \frac1{\sqrt j},
+  \qquad
+  j\geq1.
+\]
+Also
+\[
+  b_0=-a_2,
+\]
+and the second-coefficient estimate gives
+\[
+  |b_0|
+  =
+  |a_2|
+  \leq2.
+\]
+
+Put \(a_1=1\).  Since
+\[
+  \left(
+    \sum_{m=1}^{\infty}a_mz^m
+  \right)
+  \left(
+    \frac1z+\sum_{j=0}^{\infty}b_jz^j
+  \right)
+  =1,
+\]
+comparison of the coefficient of \(z^n\), \(n\geq1\), gives
+\[
+  a_{n+1}
+  +
+  \sum_{m=1}^{n}
+  a_m b_{n-m}
+  =
+  0.
+\]
+Hence
+\[
+  a_{n+1}
+  =
+  -
+  \sum_{m=1}^{n}
+  a_m b_{n-m}.
+\]
+
+We now proceed inductively.  Let
+\[
+  C_1:=1,
+  \qquad
+  C_2:=2.
+\]
+Assume that constants
+\[
+  C_1,\ldots,C_n
+\]
+have been chosen so that
+\[
+  |a_m|\leq C_m,
+  \qquad
+  1\leq m\leq n,
+\]
+for every schlicht \(f\).  Then
+\begin{align*}
+  |a_{n+1}|
+  &\leq
+  |a_nb_0|
+  +
+  \sum_{m=1}^{n-1}
+  |a_m||b_{n-m}|
+  \\
+  &\leq
+  2C_n
+  +
+  \sum_{m=1}^{n-1}
+  \frac{C_m}{\sqrt{\,n-m\,}}.
+\end{align*}
+Thus it suffices to define recursively
+\[
+  C_{n+1}
+  :=
+  2C_n
+  +
+  \sum_{m=1}^{n-1}
+  \frac{C_m}{\sqrt{\,n-m\,}}.
+\]
+Each \(C_{n+1}\) is finite and depends only on \(n\), not on \(f\).
+Induction therefore gives, for each fixed \(k\),
+\[
+  |a_k|\leq C_k
+\]
+uniformly over the schlicht class.
+\end{solution}
+
+
+
+% Greene--Krantz, Chapter 13, Exercise 15
+\begin{exercise}[Real-Analytic Boundaries and Analytic Continuation]
+\label{ex:analytic-boundary-riemann-map-extension}
+Let \(U\subset\mathbb C\) be a bounded simply connected domain with
+real-analytic boundary.  Let
+\[
+  f:\mathbb D\longrightarrow U
+\]
+be a conformal mapping.  Prove that \(f\) admits a holomorphic continuation
+to a neighborhood
+\[
+  W\supset\overline{\mathbb D}.
+\]
+\end{exercise}
+
+\begin{solution}
+By Carathéodory's theorem,
+\[
+  f:
+  \overline{\mathbb D}
+  \longrightarrow
+  \overline U
+\]
+extends to a homeomorphism.  In particular,
+\[
+  f(\partial\mathbb D)=\partial U.
+\]
+
+Fix
+\[
+  \zeta_0\in\partial\mathbb D,
+  \qquad
+  w_0=f(\zeta_0).
+\]
+The problem is local near these two boundary points.
+
+Because \(\partial\mathbb D\) is real analytic, there exists a local
+biholomorphic coordinate
+\[
+  \Phi
+\]
+near \(\zeta_0\) such that
+\[
+  \Phi(\zeta_0)=0,
+  \qquad
+  \Phi(\partial\mathbb D)
+  \subset\mathbb R,
+\]
+and \(\Phi(\mathbb D)\) lies locally on one side of the real axis.
+
+Likewise, since \(\partial U\) is real analytic, choose a real-analytic
+parametrization
+\[
+  \gamma:(-\varepsilon,\varepsilon)
+  \longrightarrow
+  \partial U,
+  \qquad
+  \gamma(0)=w_0,
+  \qquad
+  \gamma'(0)\neq0.
+\]
+Its convergent real power series extends to a holomorphic function
+\[
+  \Gamma
+\]
+near \(0\).  Since
+\[
+  \Gamma'(0)\neq0,
+\]
+the holomorphic inverse function theorem shows that \(\Gamma\) is locally
+biholomorphic.  Therefore
+\[
+  \Psi:=\Gamma^{-1}
+\]
+is a local holomorphic coordinate near \(w_0\) satisfying
+\[
+  \Psi(\partial U)
+  \subset\mathbb R.
+\]
+
+Consider
+\[
+  F
+  :=
+  \Psi\circ f\circ\Phi^{-1}.
+\]
+On one side of a real interval, \(F\) is holomorphic and extends
+continuously to that interval.  Since \(f\) maps boundary to boundary,
+\[
+  F(x)\in\mathbb R
+\]
+for real \(x\) in the interval.
+
+The Schwarz reflection principle therefore extends \(F\) holomorphically
+across the real interval by
+\[
+  F(z)
+  =
+  \overline{F(\overline z)}
+\]
+on the reflected side.  Conjugating by \(\Phi\) and \(\Psi\) gives a
+holomorphic continuation of \(f\) across a neighborhood of \(\zeta_0\).
+
+Since \(\zeta_0\in\partial\mathbb D\) was arbitrary, \(f\) extends across
+every point of \(\partial\mathbb D\).  Compactness of
+\(\partial\mathbb D\) allows us to choose finitely many such neighborhoods.
+On overlaps the local extensions agree with \(f\) on a nonempty open subset
+of \(\mathbb D\), and hence agree everywhere on the overlap by the identity
+theorem.
+
+They therefore glue to a single holomorphic function on an open
+neighborhood
+\[
+  W\supset\overline{\mathbb D}.
+\]
+\end{solution}

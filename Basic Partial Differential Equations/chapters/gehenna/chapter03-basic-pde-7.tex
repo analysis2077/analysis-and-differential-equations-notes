@@ -1,0 +1,3421 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-7.jpg},
+  student = {Makoto},
+  quote = {Waves carry disturbances along characteristic paths, with geometry determining how far information can travel.},
+  mission = {Develop the classical theory of the wave equation through D'Alembert's formula, finite propagation, energy conservation, spherical means, Kirchhoff's formula, Huygens' principle, and boundary-value problems.},
+  label = {CHAPTER}
+}
+
+\chapter{The Wave Equation}
+\label{ch:wave-equation}
+
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Deep calleth unto deep at the noise of thy waterspouts.
+\end{tcolorbox4}
+
+
+\BAChapterBriefing{
+  name = {Makoto},
+  school = {Gehenna},
+  role = {Hyperbolic Propagation Officer},
+  focus = {Characteristics, finite propagation, representation formulas, energy, and wave geometry},
+  advice = {Follow the characteristics first: once the geometry of propagation is clear, the representation formulas and energy identities reveal what the equation preserves.},
+  duty = {Use characteristic coordinates, D'Alembert's formula, spherical means, energy estimates, and spectral methods to analyze the propagation of waves in one and several dimensions.},
+  image = {assets/character/Makoto.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {HYPERBOLIC WAVE PROPAGATION},
+  objective = {Understand the wave equation as the fundamental hyperbolic model and identify the mechanisms of finite-speed propagation, reflection, energy conservation, and dimension-dependent wave behavior.},
+  prerequisites = {The method of characteristics from Chapter~\ref{ch:first-order-pde-characteristics}, the classification of second-order equations from Chapter~\ref{ch:classification-second-order-pde}, together with Green's identities, spherical means, and the elliptic ideas developed in Chapter~\ref{ch:laplace-poisson-equations}.},
+  route = {\raggedright\BACheckpoint{01}{Solve the one-dimensional Cauchy and initial--boundary value problems using characteristic coordinates, D'Alembert's formula, reflection, and Duhamel's principle.}\BACheckpoint{02}{Develop energy conservation, uniqueness, finite propagation, spherical means, and Kirchhoff's representation in three dimensions.}\BACheckpoint{03}{Compare wave propagation across dimensions through Hadamard descent and Huygens' principle, then extend the energy method to bounded domains.}},
+  output = {A classical framework for hyperbolic PDE that reveals finite propagation speed, characteristic geometry, conservation of energy, dimension-dependent representation formulas, and the analytical structures leading toward modern wave equations.}
+}
+
+\section{The One-Dimensional Cauchy Problem}
+\label{sec:one-dimensional-wave-cauchy}
+
+The one-dimensional wave equation is the simplest model of hyperbolic
+propagation.  Unlike the heat equation, disturbances do not immediately affect
+the whole space: information travels along characteristic directions with a
+finite speed.
+
+A standard derivation comes from the transverse vibration of an ideal string.
+Let $u(x,t)$ denote the vertical displacement of the point whose equilibrium
+position is $x$.  Assume that the string has constant tension $T$, constant
+linear density $\rho$, and sufficiently small slope $|u_x|$.  For a short
+segment $[x,x+\Delta x]$, the vertical component of the net tension is
+\[
+  T\bigl(\sin\phi(x+\Delta x,t)-\sin\phi(x,t)\bigr)
+  \approx
+  T\bigl(u_x(x+\Delta x,t)-u_x(x,t)\bigr)
+  \approx
+  T u_{xx}(x,t)\Delta x.
+\]
+Newton's second law therefore gives
+\[
+  \rho\Delta x\,u_{tt}
+  =
+  T u_{xx}\Delta x.
+\]
+Writing
+\[
+  c^2=\frac{T}{\rho},
+\]
+we obtain the wave equation
+\begin{equation}
+  u_{tt}-c^2u_{xx}=0,
+  \qquad x\in\mathbb{R},\quad t>0,
+  \label{eq:one-dimensional-wave}
+\end{equation}
+where $c>0$ is the speed of propagation.
+
+\subsection{D'Alembert's Formula and Finite Propagation}
+
+We begin with the Cauchy problem
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2u_{xx}=0,
+      & x\in\mathbb{R},\ t>0,\\
+    u(x,0)=u_0(x),
+      & x\in\mathbb{R},\\
+    u_t(x,0)=u_1(x),
+      & x\in\mathbb{R}.
+  \end{cases}
+  \label{eq:wave-cauchy-1d}
+\end{equation}
+The characteristic variables are
+\[
+  \xi=x+ct,
+  \qquad
+  \eta=x-ct.
+\]
+Since
+\[
+  \partial_x=\partial_\xi+\partial_\eta,
+  \qquad
+  \partial_t=c\partial_\xi-c\partial_\eta,
+\]
+the wave operator becomes
+\[
+  \partial_t^2-c^2\partial_x^2
+  =
+  -4c^2\partial_{\xi\eta}.
+\]
+Thus the equation reduces to
+\[
+  u_{\xi\eta}=0,
+\]
+whose general $C^2$ solution is
+\[
+  u(x,t)=F(x+ct)+G(x-ct).
+\]
+The two terms represent waves travelling in opposite directions without
+changing their profiles.
+
+\begin{theorem}[D'Alembert formula]
+\label{thm:dalembert-formula}
+Let
+\[
+  u_0\in C^2(\mathbb{R}),
+  \qquad
+  u_1\in C^1(\mathbb{R}).
+\]
+Then the Cauchy problem \eqref{eq:wave-cauchy-1d} has a unique classical
+solution $u\in C^2(\mathbb{R}\times[0,\infty))$, given by
+\begin{equation}
+  \boxed{
+  u(x,t)
+  =
+  \frac12\bigl(u_0(x+ct)+u_0(x-ct)\bigr)
+  +
+  \frac{1}{2c}
+  \int_{x-ct}^{x+ct}u_1(s)\,ds.
+  }
+  \label{eq:dalembert-formula}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every $C^2$ solution has the form
+\[
+  u(x,t)=F(x+ct)+G(x-ct).
+\]
+At $t=0$ the initial conditions yield
+\[
+  F(x)+G(x)=u_0(x),
+  \qquad
+  cF'(x)-cG'(x)=u_1(x).
+\]
+Hence
+\[
+  F'(x)
+  =
+  \frac12u_0'(x)+\frac{1}{2c}u_1(x),
+  \qquad
+  G'(x)
+  =
+  \frac12u_0'(x)-\frac{1}{2c}u_1(x).
+\]
+After integration,
+\[
+  F(x)
+  =
+  \frac12u_0(x)
+  +
+  \frac{1}{2c}\int_0^x u_1(s)\,ds
+  +K,
+\]
+and
+\[
+  G(x)
+  =
+  \frac12u_0(x)
+  -
+  \frac{1}{2c}\int_0^x u_1(s)\,ds
+  -K.
+\]
+Substitution gives \eqref{eq:dalembert-formula}.  Conversely, the right-hand
+side of \eqref{eq:dalembert-formula} is $C^2$, satisfies the wave equation,
+and attains the prescribed initial data.  Since every classical solution has
+the form $F(x+ct)+G(x-ct)$, the preceding calculation also proves uniqueness.
+\end{proof}
+
+D'Alembert's formula immediately reveals the propagation geometry of the
+equation.  The value of $u(x,t)$ uses only the initial data between the two
+characteristics
+\[
+  x-ct=\mathrm{constant},
+  \qquad
+  x+ct=\mathrm{constant}.
+\]
+
+\begin{definition}[Dependence, influence, and determinacy]
+\label{def:wave-dependence}
+For a point $(x,t)$ with $t>0$, the interval
+\[
+  [x-ct,x+ct]
+\]
+on the initial line is its \emph{domain of dependence}.
+
+Conversely, initial data at $(y,0)$ can influence only points satisfying
+\[
+  |x-y|\le ct;
+\]
+this region is the \emph{range of influence} of $(y,0)$.
+
+If the initial data are known only on an interval $[a,b]$, they determine the
+solution in the characteristic triangle
+\[
+  \left\{
+    (x,t):
+    0\le t\le\frac{b-a}{2c},
+    \quad
+    a+ct\le x\le b-ct
+  \right\}.
+\]
+This triangle is the \emph{domain of determinacy} of $[a,b]$.
+\end{definition}
+
+The preceding geometry is one of the essential differences between hyperbolic
+and parabolic equations.
+
+\begin{proposition}[Finite speed of propagation]
+\label{prop:finite-speed-1d}
+Let $u$ and $v$ solve \eqref{eq:one-dimensional-wave} with initial data
+$(u_0,u_1)$ and $(v_0,v_1)$, respectively.  If
+\[
+  u_0=v_0,
+  \qquad
+  u_1=v_1
+\]
+on
+\[
+  [x_0-R,x_0+R],
+\]
+then
+\[
+  u(x,t)=v(x,t)
+\]
+whenever
+\[
+  |x-x_0|+ct\le R.
+\]
+\end{proposition}
+
+\begin{proof}
+For such $(x,t)$,
+\[
+  [x-ct,x+ct]
+  \subseteq
+  [x_0-R,x_0+R].
+\]
+The conclusion follows directly from
+\eqref{eq:dalembert-formula}.
+\end{proof}
+
+\begin{corollary}[Propagation of compact support]
+\label{cor:compact-support-wave-1d}
+Suppose
+\[
+  \operatorname{supp}u_0
+  \cup
+  \operatorname{supp}u_1
+  \subseteq [-R,R].
+\]
+Then
+\[
+  \operatorname{supp}u(\cdot,t)
+  \subseteq
+  [-R-ct,R+ct],
+  \qquad t\ge0.
+\]
+Thus compactly supported disturbances propagate no faster than the speed $c$.
+\end{corollary}
+
+\begin{remark}[Factorization of the wave operator]
+The characteristic structure is also visible from
+\[
+  \partial_t^2-c^2\partial_x^2
+  =
+  (\partial_t-c\partial_x)
+  (\partial_t+c\partial_x).
+\]
+Thus the one-dimensional wave equation may be regarded as the composition of
+two transport equations moving with velocities $\pm c$.  This observation
+connects the present equation directly with the method of characteristics
+developed earlier.
+\end{remark}
+
+
+\subsection{The Inhomogeneous Equation and Duhamel's Principle}
+
+We now consider
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2u_{xx}=f(x,t),
+      & x\in\mathbb{R},\ t>0,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x).
+  \end{cases}
+  \label{eq:inhomogeneous-wave-1d}
+\end{equation}
+Linearity separates the effects of the initial data and the forcing term.
+It therefore suffices first to solve the equation with zero initial data.
+
+Fix $s\ge0$ and let $v(\cdot,\cdot;s)$ solve
+\[
+  \begin{cases}
+    v_{tt}-c^2v_{xx}=0,
+      & t>s,\\
+    v(x,s;s)=0,\\
+    v_t(x,s;s)=f(x,s).
+  \end{cases}
+\]
+By time translation and D'Alembert's formula,
+\begin{equation}
+  v(x,t;s)
+  =
+  \frac{1}{2c}
+  \int_{x-c(t-s)}^{x+c(t-s)}
+  f(\xi,s)\,d\xi,
+  \qquad t\ge s.
+  \label{eq:duhamel-wave-piece}
+\end{equation}
+Duhamel's principle superposes the waves generated at all earlier times.
+
+\begin{theorem}[Duhamel formula for the one-dimensional wave equation]
+\label{thm:duhamel-wave-1d}
+Assume
+\[
+  u_0\in C^2(\mathbb{R}),
+  \qquad
+  u_1\in C^1(\mathbb{R}),
+  \qquad
+  f\in C^1(\mathbb{R}\times[0,\infty)).
+\]
+Then the Cauchy problem \eqref{eq:inhomogeneous-wave-1d} has the classical
+solution
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+={}&
+\frac12\bigl(u_0(x+ct)+u_0(x-ct)\bigr)
++
+\frac{1}{2c}
+\int_{x-ct}^{x+ct}u_1(\xi)\,d\xi
+\\
+&+
+\frac{1}{2c}
+\int_0^t
+\int_{x-c(t-s)}^{x+c(t-s)}
+f(\xi,s)\,d\xi\,ds .
+\end{aligned}}
+\label{eq:inhomogeneous-dalembert}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The homogeneous contribution is given by
+Theorem~\ref{thm:dalembert-formula}.  For the forcing term define
+\[
+  w(x,t)
+  =
+  \int_0^t v(x,t;s)\,ds,
+\]
+where $v$ is given by \eqref{eq:duhamel-wave-piece}.  Since
+$v(x,t;t)=0$,
+\[
+  w_t(x,t)
+  =
+  \int_0^t v_t(x,t;s)\,ds,
+\]
+and therefore
+\[
+  w_{tt}(x,t)
+  =
+  v_t(x,t;t)
+  +
+  \int_0^t v_{tt}(x,t;s)\,ds.
+\]
+Because
+\[
+  v_t(x,t;t)=f(x,t)
+\]
+and every $v(\cdot,\cdot;s)$ satisfies the homogeneous wave equation,
+\[
+  w_{tt}-c^2w_{xx}
+  =
+  f(x,t).
+\]
+Moreover,
+\[
+  w(x,0)=w_t(x,0)=0.
+\]
+Substituting \eqref{eq:duhamel-wave-piece} into the definition of $w$
+gives the last term in \eqref{eq:inhomogeneous-dalembert}, completing the
+proof.
+\end{proof}
+
+For fixed $(x,t)$, the forcing term in
+\eqref{eq:inhomogeneous-dalembert} is integrated precisely over the backward
+characteristic triangle
+\[
+  K(x,t)
+  =
+  \left\{
+    (\xi,s):
+    0\le s\le t,\quad
+    |\xi-x|\le c(t-s)
+  \right\}.
+\]
+Thus finite propagation remains valid for the inhomogeneous equation: only
+sources lying inside the past characteristic cone can affect $(x,t)$.
+
+The representation formula also gives a simple stability estimate.
+
+\begin{proposition}[$L^\infty$ estimate]
+\label{prop:wave-linfty-estimate}
+Let $T>0$ and suppose $u_0,u_1$ are bounded and
+\[
+  \|f\|_{\infty,T}
+  :=
+  \sup_{\substack{x\in\mathbb{R}\\0\le s\le T}}
+  |f(x,s)|
+  <\infty.
+\]
+Then for $0\le t\le T$,
+\begin{equation}
+  \|u(\cdot,t)\|_{L^\infty(\mathbb{R})}
+  \le
+  \|u_0\|_{L^\infty}
+  +
+  t\|u_1\|_{L^\infty}
+  +
+  \frac{t^2}{2}\|f\|_{\infty,T}.
+  \label{eq:wave-linfty-estimate}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Taking absolute values in
+\eqref{eq:inhomogeneous-dalembert},
+\[
+\begin{aligned}
+|u(x,t)|
+&\le
+\|u_0\|_{L^\infty}
++
+t\|u_1\|_{L^\infty}
+\\
+&\quad+
+\frac{1}{2c}
+\int_0^t
+2c(t-s)\|f\|_{\infty,T}\,ds,
+\end{aligned}
+\]
+which gives \eqref{eq:wave-linfty-estimate}.
+\end{proof}
+
+\begin{remark}[Representation versus energy]
+The explicit formulas above simultaneously provide existence, uniqueness,
+finite propagation, and continuous dependence.  Such formulas are exceptional:
+for variable coefficients, general domains, or nonlinear equations they are
+usually unavailable.  The energy method developed later in this chapter
+replaces explicit representation by estimates that survive in much more
+general settings.
+\end{remark}
+
+\section{Initial--Boundary Value Problems in One Dimension}
+\label{sec:one-dimensional-wave-ibvp}
+
+On the whole line, the two initial data determine both travelling
+components of the solution.  On a half-line or a finite interval,
+characteristics may meet a spatial boundary before reaching the
+initial line, and boundary data must then supply the missing
+information.  This is the basic mechanism behind initial--boundary
+value problems for hyperbolic equations.
+
+\subsection{The Wave Equation on a Half-Line}
+
+Consider
+\begin{equation}
+  u_{tt}-c^2u_{xx}=0,
+  \qquad x>0,\quad t>0,
+  \label{eq:wave-half-line}
+\end{equation}
+with initial data
+\begin{equation}
+  u(x,0)=u_0(x),
+  \qquad
+  u_t(x,0)=u_1(x),
+  \qquad x>0.
+  \label{eq:wave-half-line-initial}
+\end{equation}
+At the boundary $x=0$ one may prescribe, for example,
+\[
+  u(0,t)=h(t)
+\]
+for a Dirichlet condition,
+\[
+  u_x(0,t)=h(t)
+\]
+for a Neumann condition, or a suitable linear combination of $u$ and
+its derivatives for a Robin condition.
+
+The characteristic line
+\[
+  x=ct
+\]
+separates two geometrically different regions.  If $x>ct$, the backward
+characteristics through $(x,t)$ meet the initial line before reaching
+the boundary.  Hence the boundary has no influence there, and
+D'Alembert's formula remains valid:
+\begin{equation}
+  u(x,t)
+  =
+  \frac12
+  \bigl(
+    u_0(x+ct)+u_0(x-ct)
+  \bigr)
+  +
+  \frac{1}{2c}
+  \int_{x-ct}^{x+ct}u_1(s)\,ds.
+  \label{eq:half-line-unaffected-region}
+\end{equation}
+When $0<x<ct$, one backward characteristic reaches $x=0$, and the
+boundary condition enters the representation.
+
+% ----------------------------------------------------------------------------
+\Needspace{6\baselineskip}
+\BPDEDetailBookmark{Dirichlet boundary data}{bpde.detail.7.1}
+\subsubsection*{Dirichlet boundary data}
+
+Consider
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2u_{xx}=0,
+      & x>0,\ t>0,\\
+    u(x,0)=u_0(x),
+      & x>0,\\
+    u_t(x,0)=u_1(x),
+      & x>0,\\
+    u(0,t)=h(t),
+      & t>0.
+  \end{cases}
+  \label{eq:half-line-dirichlet}
+\end{equation}
+
+Since locally
+\[
+  u(x,t)=F(x+ct)+G(x-ct),
+\]
+the initial conditions determine $F$ for positive arguments:
+\[
+  F(x)
+  =
+  \frac12u_0(x)
+  +
+  \frac{1}{2c}
+  \int_0^x u_1(s)\,ds
+  +K.
+\]
+The boundary condition gives
+\[
+  F(ct)+G(-ct)=h(t).
+\]
+Consequently, when $0<x<ct$,
+\[
+  G(x-ct)
+  =
+  h\left(t-\frac{x}{c}\right)
+  -
+  F(ct-x),
+\]
+and therefore
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+={}&
+h\left(t-\frac{x}{c}\right)
++
+\frac12
+\bigl[
+  u_0(x+ct)-u_0(ct-x)
+\bigr]
+\\
+&+
+\frac{1}{2c}
+\int_{ct-x}^{ct+x}u_1(s)\,ds,
+\qquad 0<x<ct.
+\end{aligned}}
+\label{eq:half-line-dirichlet-formula}
+\end{equation}
+
+Thus the solution is described by
+\eqref{eq:half-line-unaffected-region} in $x>ct$ and by
+\eqref{eq:half-line-dirichlet-formula} in $0<x<ct$.
+
+The two formulas must fit together along the characteristic $x=ct$.
+This leads naturally to compatibility conditions at the corner
+$(0,0)$.
+
+\begin{proposition}[Compatibility conditions for Dirichlet data]
+\label{prop:dirichlet-wave-compatibility}
+If a solution of \eqref{eq:half-line-dirichlet} extends continuously
+to $(0,0)$, then necessarily
+\[
+  u_0(0)=h(0).
+\]
+If the solution is $C^2$ up to the corner, then
+\begin{equation}
+  \boxed{
+  u_0(0)=h(0),
+  \qquad
+  u_1(0)=h'(0),
+  \qquad
+  c^2u_0''(0)=h''(0).
+  }
+  \label{eq:dirichlet-wave-compatibility}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first two identities follow by evaluating
+\[
+  u(0,t)=h(t)
+\]
+and its time derivative at $t=0$.  Differentiating once more and using
+the wave equation on the boundary gives
+\[
+  h''(0)
+  =
+  u_{tt}(0,0)
+  =
+  c^2u_{xx}(0,0)
+  =
+  c^2u_0''(0).
+\]
+\end{proof}
+
+For homogeneous boundary data, the formulas become particularly
+transparent.
+
+\begin{proposition}[Odd reflection]
+\label{prop:odd-reflection-wave}
+Suppose
+\[
+  u(0,t)=0.
+\]
+Define the odd extensions
+\[
+  \widetilde u_j(x)
+  =
+  \begin{cases}
+    u_j(x), & x\ge0,\\
+    -u_j(-x), & x<0,
+  \end{cases}
+  \qquad j=0,1.
+\]
+Let $\widetilde u$ be the whole-line solution with initial data
+$\widetilde u_0,\widetilde u_1$.  Then
+\[
+  u(x,t)=\widetilde u(x,t),
+  \qquad x\ge0,
+\]
+solves the homogeneous Dirichlet problem on the half-line.
+\end{proposition}
+
+\begin{proof}
+D'Alembert's formula preserves oddness:
+\[
+  \widetilde u(-x,t)=-\widetilde u(x,t).
+\]
+Hence
+\[
+  \widetilde u(0,t)=0.
+\]
+Restriction to $x>0$ gives the required solution.
+\end{proof}
+
+The odd extension has a simple physical interpretation: a wave meeting
+a fixed endpoint is reflected with a reversal of sign.
+
+% ----------------------------------------------------------------------------
+\Needspace{6\baselineskip}
+\BPDEDetailBookmark{Neumann boundary data}{bpde.detail.7.2}
+\subsubsection*{Neumann boundary data}
+
+Now consider
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2u_{xx}=0,
+      & x>0,\ t>0,\\
+    u(x,0)=u_0(x),
+      & x>0,\\
+    u_t(x,0)=u_1(x),
+      & x>0,\\
+    u_x(0,t)=h(t),
+      & t>0.
+  \end{cases}
+  \label{eq:half-line-neumann}
+\end{equation}
+Again \eqref{eq:half-line-unaffected-region} holds for $x>ct$.
+
+For $0<x<ct$, write
+\[
+  q=ct-x.
+\]
+From
+\[
+  h(t)=F'(ct)+G'(-ct)
+\]
+we obtain
+\[
+  G'(-q)
+  =
+  h\left(\frac{q}{c}\right)-F'(q).
+\]
+Integration and the initial conditions yield
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+={}&
+-\int_0^{ct-x}
+  h\left(\frac{s}{c}\right)\,ds
+\\
+&+
+\frac12
+\bigl[
+  u_0(ct+x)+u_0(ct-x)
+\bigr]
+\\
+&+
+\frac{1}{2c}
+\left(
+  \int_0^{ct+x}u_1(s)\,ds
+  +
+  \int_0^{ct-x}u_1(s)\,ds
+\right),
+\qquad 0<x<ct.
+\end{aligned}}
+\label{eq:half-line-neumann-formula}
+\end{equation}
+
+The corner conditions are now obtained by differentiating the boundary
+condition with respect to time.
+
+\begin{proposition}[Compatibility conditions for Neumann data]
+\label{prop:neumann-wave-compatibility}
+If a classical solution of \eqref{eq:half-line-neumann} is sufficiently
+smooth up to $(0,0)$, then
+\begin{equation}
+  \boxed{
+  u_0'(0)=h(0),
+  \qquad
+  u_1'(0)=h'(0).
+  }
+  \label{eq:neumann-wave-compatibility}
+\end{equation}
+\end{proposition}
+
+For homogeneous Neumann data, the corresponding reflection is even.
+
+\begin{proposition}[Even reflection]
+\label{prop:even-reflection-wave}
+Suppose
+\[
+  u_x(0,t)=0.
+\]
+Extend the initial data evenly:
+\[
+  \widetilde u_j(x)
+  =
+  \begin{cases}
+    u_j(x), & x\ge0,\\
+    u_j(-x), & x<0,
+  \end{cases}
+  \qquad j=0,1.
+\]
+Then the restriction to $x\ge0$ of the whole-line D'Alembert solution
+satisfies the homogeneous Neumann problem.
+\end{proposition}
+
+\begin{proof}
+The whole-line solution is even in $x$, so
+\[
+  u_x(0,t)=0.
+\]
+\end{proof}
+
+Thus the two standard reflections are
+\[
+  \boxed{
+  \begin{array}{ccl}
+    u=0
+    &\Longleftrightarrow&
+    \text{odd reflection},\\[1mm]
+    u_x=0
+    &\Longleftrightarrow&
+    \text{even reflection}.
+  \end{array}}
+\]
+
+\begin{remark}[Mixed boundary conditions]
+Conditions such as
+\[
+  \alpha u+\beta u_x=g
+\]
+or
+\[
+  \alpha u_t+\beta u_x=g
+\]
+may be treated by the same characteristic representation
+$u=F(x+ct)+G(x-ct)$.  They no longer correspond simply to odd or even
+reflection, so we do not pursue the resulting algebra here.
+\end{remark}
+
+
+\subsection{The Wave Equation on a Finite Interval}
+
+We next consider
+\begin{equation}
+  u_{tt}-c^2u_{xx}=0,
+  \qquad
+  0<x<L,\quad t>0,
+  \label{eq:wave-finite-interval}
+\end{equation}
+with
+\[
+  u(x,0)=u_0(x),
+  \qquad
+  u_t(x,0)=u_1(x).
+\]
+Boundary conditions are prescribed at both $x=0$ and $x=L$.
+
+The characteristic geometry is now governed by repeated interaction
+with the two endpoints.  For a point satisfying
+\[
+  ct<\min\{x,L-x\},
+\]
+both backward characteristics reach the initial interval before either
+boundary, so the whole-line D'Alembert formula applies unchanged.
+After a characteristic meets an endpoint, the corresponding boundary
+condition determines the reflected wave.  Repeating this procedure
+constructs the solution for arbitrarily large times.
+
+For homogeneous boundary conditions, this repeated reflection can be
+encoded by periodic extensions of the initial data.
+
+% ----------------------------------------------------------------------------
+\Needspace{6\baselineskip}
+\BPDEDetailBookmark{Homogeneous Dirichlet conditions}{bpde.detail.7.3}
+\subsubsection*{Homogeneous Dirichlet conditions}
+
+Consider
+\begin{equation}
+  u(0,t)=u(L,t)=0.
+  \label{eq:finite-dirichlet-wave}
+\end{equation}
+Extend $u_0$ and $u_1$ first oddly across $x=0$ and then periodically
+with period $2L$.  Denote the resulting extensions by
+\[
+  \widetilde u_0,
+  \qquad
+  \widetilde u_1.
+\]
+
+\begin{theorem}[Reflection formula for a fixed string]
+\label{thm:finite-dirichlet-reflection}
+Assume the initial data satisfy the regularity and compatibility
+conditions required for the odd $2L$-periodic extensions to be
+classical.  Then
+\begin{equation}
+\boxed{
+  u(x,t)
+  =
+  \frac12
+  \bigl[
+    \widetilde u_0(x+ct)
+    +
+    \widetilde u_0(x-ct)
+  \bigr]
+  +
+  \frac{1}{2c}
+  \int_{x-ct}^{x+ct}
+  \widetilde u_1(s)\,ds
+}
+\label{eq:finite-dirichlet-reflection-formula}
+\end{equation}
+for $0\le x\le L$ solves
+\eqref{eq:wave-finite-interval}--\eqref{eq:finite-dirichlet-wave}.
+\end{theorem}
+
+\begin{proof}
+The extended functions are odd about every point $kL$,
+$k\in\mathbb Z$.  The whole-line D'Alembert solution inherits these
+symmetries.  In particular,
+\[
+  u(0,t)=u(L,t)=0.
+\]
+Its restriction to $[0,L]$ therefore solves the initial--boundary value
+problem.
+\end{proof}
+
+For a $C^2$ solution with fixed endpoints one necessarily has, at the
+initial time,
+\[
+  u_0(0)=u_0(L)=0,
+  \qquad
+  u_1(0)=u_1(L)=0,
+\]
+and, by the equation,
+\[
+  u_0''(0)=u_0''(L)=0.
+\]
+These are precisely the first compatibility conditions generated at
+the two corners.
+
+% ----------------------------------------------------------------------------
+\Needspace{6\baselineskip}
+\BPDEDetailBookmark{Homogeneous Neumann conditions}{bpde.detail.7.4}
+\subsubsection*{Homogeneous Neumann conditions}
+
+If instead
+\begin{equation}
+  u_x(0,t)=u_x(L,t)=0,
+  \label{eq:finite-neumann-wave}
+\end{equation}
+extend $u_0$ and $u_1$ evenly across the endpoints and then
+$2L$-periodically.  D'Alembert's formula for the extended data again
+produces the solution on $(0,L)$.
+
+The corresponding compatibility conditions begin with
+\[
+  u_0'(0)=u_0'(L)=0,
+  \qquad
+  u_1'(0)=u_1'(L)=0.
+\]
+
+\begin{observation}[Reflection and characteristic geometry]
+The extension method is simply the characteristic construction written
+globally.  Odd reflection represents a sign reversal at a fixed
+endpoint, while even reflection preserves the sign at a free endpoint.
+Successive reflections at $0$ and $L$ turn the bounded-interval problem
+into propagation of a periodic extension on the whole line.
+\end{observation}
+
+For nonhomogeneous Dirichlet data
+\[
+  u(0,t)=g_0(t),
+  \qquad
+  u(L,t)=g_L(t),
+\]
+one may first remove the boundary values by setting
+\[
+  u(x,t)
+  =
+  v(x,t)
+  +
+  \left(1-\frac{x}{L}\right)g_0(t)
+  +
+  \frac{x}{L}g_L(t).
+\]
+Then
+\[
+  v(0,t)=v(L,t)=0,
+\]
+while $v$ satisfies a forced wave equation.  Thus nonhomogeneous
+boundary data can be reduced to homogeneous boundary conditions at the
+cost of introducing an interior forcing term.
+
+\begin{remark}[Fourier representation]
+The same finite-interval problem can be solved by separation of
+variables.  For homogeneous Dirichlet conditions one obtains spatial
+modes
+\[
+  \sin\frac{k\pi x}{L},
+  \qquad k=1,2,\ldots,
+\]
+and hence formally
+\[
+  u(x,t)
+  =
+  \sum_{k=1}^{\infty}
+  \left[
+    A_k
+    \cos\left(\frac{ck\pi t}{L}\right)
+    +
+    B_k
+    \sin\left(\frac{ck\pi t}{L}\right)
+  \right]
+  \sin\frac{k\pi x}{L}.
+\]
+This is the spectral form of the same dynamics.  Since Fourier methods
+have already been developed for the heat equation, we postpone the
+general bounded-domain interpretation to the final section of this
+chapter.
+\end{remark}
+
+
+\begin{exercise}[Dirichlet reflection]
+Starting from the odd extension of $u_0$ and $u_1$, derive explicitly
+the formula for the homogeneous Dirichlet half-line problem in the
+region $0<x<ct$.
+\end{exercise}
+
+\begin{exercise}[Repeated reflections]
+For the problem
+\[
+  u_{tt}-c^2u_{xx}=0,
+  \qquad
+  0<x<L,
+\]
+with homogeneous Dirichlet boundary conditions, trace the two backward
+characteristics from a point $(x,t)$ through their successive
+reflections at $x=0$ and $x=L$.  Verify that this construction agrees
+with the odd $2L$-periodic extension method.
+\end{exercise}
+
+\section{Energy, Uniqueness, and Finite Propagation}
+\label{sec:wave-energy-uniqueness-finite-propagation}
+
+Explicit representation formulas are powerful but special.  A more robust
+approach is to derive quantities controlled directly by the equation.
+For the wave equation this quantity is the energy.  It gives uniqueness
+without solving the equation and, in localized form, recovers the finite
+speed of propagation already visible in D'Alembert's formula.
+
+We work directly in $\mathbb{R}^n$ and consider
+\begin{equation}
+  u_{tt}-c^2\Delta u=f,
+  \qquad
+  x\in\mathbb{R}^n,\quad t>0.
+  \label{eq:wave-general-energy}
+\end{equation}
+
+\subsection{Energy Conservation and A Priori Estimates}
+
+For a sufficiently regular solution define
+\begin{equation}
+  E(t)
+  =
+  \frac12
+  \int_{\mathbb{R}^n}
+  \left(
+    |u_t(x,t)|^2
+    +
+    c^2|\nabla u(x,t)|^2
+  \right)\,dx.
+  \label{eq:wave-total-energy}
+\end{equation}
+The two terms correspond respectively to kinetic and potential energy.
+We assume throughout that the integrals are finite and that the solution
+decays sufficiently rapidly at infinity for the integrations by parts below
+to be justified.
+
+\begin{theorem}[Energy identity]
+\label{thm:wave-energy-identity}
+Let $u$ be a sufficiently regular solution of
+\eqref{eq:wave-general-energy}.  Then
+\begin{equation}
+  \boxed{
+  \frac{d}{dt}E(t)
+  =
+  \int_{\mathbb{R}^n}
+  f(x,t)u_t(x,t)\,dx.
+  }
+  \label{eq:wave-forced-energy-identity}
+\end{equation}
+In particular, if $f\equiv0$, then
+\begin{equation}
+  \boxed{
+  E(t)=E(0).
+  }
+  \label{eq:wave-energy-conservation}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Multiply the equation by $u_t$ and integrate over $\mathbb{R}^n$:
+\[
+  \int_{\mathbb{R}^n}
+  u_tu_{tt}\,dx
+  -
+  c^2
+  \int_{\mathbb{R}^n}
+  u_t\Delta u\,dx
+  =
+  \int_{\mathbb{R}^n}
+  fu_t\,dx.
+\]
+The first term is
+\[
+  \int_{\mathbb{R}^n}
+  u_tu_{tt}\,dx
+  =
+  \frac12\frac{d}{dt}
+  \int_{\mathbb{R}^n}u_t^2\,dx.
+\]
+Integration by parts gives
+\[
+  -\int_{\mathbb{R}^n}u_t\Delta u\,dx
+  =
+  \int_{\mathbb{R}^n}
+  \nabla u_t\cdot\nabla u\,dx
+  =
+  \frac12\frac{d}{dt}
+  \int_{\mathbb{R}^n}|\nabla u|^2\,dx.
+\]
+Combining the two identities yields
+\eqref{eq:wave-forced-energy-identity}.  When $f=0$, the derivative of
+$E$ vanishes and \eqref{eq:wave-energy-conservation} follows.
+\end{proof}
+
+Thus the homogeneous wave equation neither creates nor dissipates energy.
+This sharply contrasts with the heat equation, for which the natural
+$L^2$ energy decreases in time.
+
+For the forced equation, the same identity gives an estimate rather than
+a conservation law.
+
+\begin{corollary}[Energy estimate]
+\label{cor:wave-forced-energy-estimate}
+Under the assumptions of Theorem~\ref{thm:wave-energy-identity},
+\begin{equation}
+  \boxed{
+  \sqrt{E(t)}
+  \le
+  \sqrt{E(0)}
+  +
+  \frac{1}{\sqrt{2}}
+  \int_0^t
+  \|f(\cdot,s)\|_{L^2(\mathbb{R}^n)}\,ds.
+  }
+  \label{eq:wave-energy-estimate}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By Cauchy--Schwarz,
+\[
+  E'(t)
+  \le
+  \|f(\cdot,t)\|_{L^2}
+  \|u_t(\cdot,t)\|_{L^2}
+  \le
+  \sqrt{2E(t)}
+  \|f(\cdot,t)\|_{L^2}.
+\]
+Whenever $E(t)>0$,
+\[
+  \frac{d}{dt}\sqrt{E(t)}
+  \le
+  \frac{1}{\sqrt2}
+  \|f(\cdot,t)\|_{L^2}.
+\]
+Integration in time gives the result; the general case follows by
+continuity.
+\end{proof}
+
+The importance of this estimate is methodological.  No representation
+formula for $u$ has been used.  The estimate follows only from the equation,
+integration by parts, and an inequality; this is the prototype of an
+\emph{a priori estimate}.
+
+\begin{theorem}[Uniqueness of the Cauchy problem]
+\label{thm:wave-energy-uniqueness}
+Within the above finite-energy class, the Cauchy problem
+\[
+  \begin{cases}
+    u_{tt}-c^2\Delta u=f,
+      & x\in\mathbb{R}^n,\ t>0,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x)
+  \end{cases}
+\]
+has at most one solution.
+\end{theorem}
+
+\begin{proof}
+Let $u$ and $v$ be two solutions with the same data and set
+\[
+  w=u-v.
+\]
+Then
+\[
+  w_{tt}-c^2\Delta w=0,
+  \qquad
+  w(x,0)=w_t(x,0)=0.
+\]
+Hence
+\[
+  E_w(0)=0.
+\]
+Energy conservation gives
+\[
+  E_w(t)=0
+\]
+for every $t\ge0$.  Therefore
+\[
+  w_t=0,
+  \qquad
+  \nabla w=0.
+\]
+Thus $w$ is constant in both space and time, and the initial condition
+$w(x,0)=0$ yields
+\[
+  w\equiv0.
+\]
+\end{proof}
+
+\begin{remark}
+The proof illustrates a principle that will recur throughout PDE:
+uniqueness is often easier to obtain from an estimate than from an explicit
+solution formula.  The same idea survives for variable coefficients and
+many nonlinear equations, where no D'Alembert or Kirchhoff formula is
+available.
+\end{remark}
+
+
+\subsection{Local Energy and Finite Speed of Propagation}
+
+The total energy describes the solution globally.  To recover propagation
+geometry we localize it.
+
+For a homogeneous solution
+\begin{equation}
+  u_{tt}-c^2\Delta u=0,
+  \label{eq:wave-local-energy-equation}
+\end{equation}
+define the energy density
+\begin{equation}
+  e(x,t)
+  =
+  \frac12
+  \left(
+    u_t^2+c^2|\nabla u|^2
+  \right).
+  \label{eq:wave-energy-density}
+\end{equation}
+A direct calculation gives
+\[
+  \partial_t e
+  =
+  c^2
+  \operatorname{div}(u_t\nabla u),
+\]
+or equivalently
+\begin{equation}
+  \boxed{
+  \partial_t e
+  +
+  \operatorname{div}
+  \bigl(-c^2u_t\nabla u\bigr)
+  =
+  0.
+  }
+  \label{eq:wave-local-energy-conservation}
+\end{equation}
+Thus energy itself satisfies a local conservation law.
+
+We now apply this identity inside a backward characteristic cone.
+
+\begin{theorem}[Finite propagation by local energy]
+\label{thm:wave-finite-propagation-local-energy}
+Fix $x_0\in\mathbb{R}^n$ and $T>0$.  Suppose $u$ is a sufficiently
+regular solution of
+\[
+  u_{tt}-c^2\Delta u=0
+\]
+and
+\[
+  u(x,0)=u_t(x,0)=0
+  \qquad
+  \text{for }x\in B_{cT}(x_0).
+\]
+Then
+\begin{equation}
+  u(x,t)=0
+  \qquad
+  \text{whenever}
+  \qquad
+  |x-x_0|<c(T-t),
+  \quad
+  0\le t\le T.
+  \label{eq:wave-zero-cone}
+\end{equation}
+In particular,
+\[
+  u(x_0,T)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+For $0\le t<T$, put
+\[
+  R(t)=c(T-t)
+\]
+and define the energy inside the shrinking ball
+\[
+  E_{\mathrm{loc}}(t)
+  =
+  \int_{B_{R(t)}(x_0)}e(x,t)\,dx.
+\]
+Since $R'(t)=-c$, differentiation over the moving domain gives
+\[
+  E_{\mathrm{loc}}'(t)
+  =
+  \int_{B_{R(t)}(x_0)}
+  \partial_t e\,dx
+  -
+  c
+  \int_{\partial B_{R(t)}(x_0)}
+  e\,dS.
+\]
+Using \eqref{eq:wave-local-energy-conservation} and the divergence
+theorem,
+\[
+  E_{\mathrm{loc}}'(t)
+  =
+  c^2
+  \int_{\partial B_{R(t)}(x_0)}
+  u_t\frac{\partial u}{\partial\nu}\,dS
+  -
+  c
+  \int_{\partial B_{R(t)}(x_0)}
+  e\,dS.
+\]
+Decompose
+\[
+  |\nabla u|^2
+  =
+  \left|\frac{\partial u}{\partial\nu}\right|^2
+  +
+  |\nabla_{\!T}u|^2,
+\]
+where $\nabla_{\!T}u$ is the tangential gradient on the sphere.  Then
+\[
+\begin{aligned}
+E_{\mathrm{loc}}'(t)
+&=
+-\frac{c}{2}
+\int_{\partial B_{R(t)}(x_0)}
+\left[
+  \left(
+    u_t
+    -
+    c\frac{\partial u}{\partial\nu}
+  \right)^2
+  +
+  c^2|\nabla_{\!T}u|^2
+\right]\,dS
+\\
+&\le0.
+\end{aligned}
+\]
+Hence
+\[
+  E_{\mathrm{loc}}(t)
+  \le
+  E_{\mathrm{loc}}(0).
+\]
+The initial data vanish on $B_{cT}(x_0)$, so
+\[
+  E_{\mathrm{loc}}(0)=0.
+\]
+Since the energy density is nonnegative,
+\[
+  E_{\mathrm{loc}}(t)=0.
+\]
+Therefore
+\[
+  u_t=0,
+  \qquad
+  \nabla u=0
+\]
+throughout the backward cone.
+
+If $(x,t)$ lies in this cone, then
+\[
+  |x-x_0|<c(T-t)\le c(T-s)
+  \qquad
+  (0\le s\le t),
+\]
+so the vertical segment $(x,s)$ remains inside the cone.  Hence
+\[
+  u(x,t)=u(x,0)=0.
+\]
+Continuity gives the conclusion also at the vertex $(x_0,T)$.
+\end{proof}
+
+This theorem expresses the domain-of-dependence property without using
+an explicit representation formula.
+
+\begin{corollary}[Domain of dependence]
+\label{cor:wave-domain-dependence-energy}
+Let $u$ and $v$ be two solutions of the homogeneous wave equation.
+If their initial data agree on
+\[
+  B_{cT}(x_0),
+\]
+then
+\[
+  u(x_0,T)=v(x_0,T).
+\]
+More generally,
+\[
+  u=v
+\]
+throughout the backward characteristic cone
+\[
+  |x-x_0|\le c(T-t),
+  \qquad
+  0\le t\le T.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:wave-finite-propagation-local-energy} to
+$w=u-v$.
+\end{proof}
+
+The corresponding support statement is immediate.
+
+\begin{corollary}[Propagation of support]
+\label{cor:wave-support-propagation-nd}
+Suppose
+\[
+  K
+  =
+  \operatorname{supp}u_0
+  \cup
+  \operatorname{supp}u_1.
+\]
+Then
+\begin{equation}
+  \boxed{
+  \operatorname{supp}u(\cdot,t)
+  \subseteq
+  \left\{
+    x\in\mathbb{R}^n:
+    \operatorname{dist}(x,K)\le ct
+  \right\}.
+  }
+  \label{eq:wave-support-propagation-nd}
+\end{equation}
+Thus disturbances propagate with speed at most $c$.
+\end{corollary}
+
+\begin{proof}
+If
+\[
+  \operatorname{dist}(x,K)>ct,
+\]
+then the initial data vanish throughout $B_{ct}(x)$.  Apply
+Theorem~\ref{thm:wave-finite-propagation-local-energy} with
+$x_0=x$ and $T=t$.
+\end{proof}
+
+\begin{observation}[Characteristic cones]
+For a point $(x_0,T)$, only data in
+\[
+  B_{cT}(x_0)
+\]
+can influence the solution there.  In space--time this produces the
+backward cone
+\[
+  |x-x_0|\le c(T-t).
+\]
+Its boundary
+\[
+  |x-x_0|=c(T-t)
+\]
+is the higher-dimensional analogue of the characteristic lines
+$x\pm ct=\mathrm{constant}$ from the one-dimensional theory.  The
+precise role of these characteristic cones will become visible in the
+representation formulas derived in the next sections.
+\end{observation}
+
+\begin{remark}[Finite-energy solutions]
+The energy controls
+\[
+  u_t
+  \qquad\text{and}\qquad
+  \nabla u
+\]
+in $L^2$, suggesting the natural finite-energy data
+\[
+  u_0\in H^1,
+  \qquad
+  u_1\in L^2.
+\]
+At this level the wave equation need not be interpreted pointwise.
+The Sobolev-space and weak-solution framework required to make this
+statement precise will be developed later; for the present chapter,
+the energy identities are used at the classical level.
+\end{remark}
+
+\section{The Three-Dimensional Wave Equation}
+\label{sec:three-dimensional-wave-equation}
+
+We now turn to the Cauchy problem
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2\Delta u=0,
+      & x\in\mathbb{R}^3,\ t>0,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x),
+  \end{cases}
+  \label{eq:wave-cauchy-3d}
+\end{equation}
+where $c>0$.
+
+The one-dimensional formula cannot be applied directly because there are no
+two distinguished characteristic directions in $\mathbb{R}^3$.  Instead,
+the relevant geometry is spherical.  Averaging the solution over spheres
+reduces the three-dimensional equation to the one-dimensional wave equation.
+
+\subsection{Spherical Means and the Darboux Equation}
+
+The radial case already suggests the mechanism.  If
+\[
+  u(x,t)=U(r,t),
+  \qquad
+  r=|x|,
+\]
+then in $\mathbb{R}^n$,
+\[
+  \Delta u
+  =
+  U_{rr}
+  +
+  \frac{n-1}{r}U_r.
+\]
+In dimension $n=3$ this becomes
+\[
+  U_{tt}
+  -
+  c^2
+  \left(
+    U_{rr}+\frac{2}{r}U_r
+  \right)
+  =0.
+\]
+Multiplying by $r$ and setting
+\[
+  V(r,t)=rU(r,t)
+\]
+gives
+\[
+  V_{tt}-c^2V_{rr}=0.
+\]
+Thus radial three-dimensional waves reduce exactly to one-dimensional waves.
+Spherical means allow the same reduction for arbitrary initial data.
+
+\begin{definition}[Spherical mean]
+\label{def:spherical-mean-wave}
+Let $h\in C^2(\mathbb{R}^n)$.  Its spherical mean about $x$ with radius
+$r>0$ is
+\begin{equation}
+  M_h(x,r)
+  =
+  \frac{1}{|\partial B_r|}
+  \int_{\partial B_r(x)}
+  h(y)\,dS_y.
+  \label{eq:spherical-mean-wave}
+\end{equation}
+Equivalently, writing $\sigma_n=|\partial B_1(0)|$,
+\begin{equation}
+  M_h(x,r)
+  =
+  \frac1{\sigma_n}
+  \int_{\partial B_1(0)}
+  h(x+r\omega)\,dS_\omega.
+  \label{eq:spherical-mean-unit-sphere}
+\end{equation}
+\end{definition}
+
+The second representation shows immediately that
+\[
+  M_h(x,-r)=M_h(x,r).
+\]
+Hence the spherical mean extends as an even function of $r$, with
+\[
+  M_h(x,0)=h(x),
+  \qquad
+  \partial_rM_h(x,0)=0.
+\]
+
+The fundamental identity satisfied by spherical means is the following.
+
+\begin{theorem}[Darboux equation]
+\label{thm:darboux-equation}
+Let $h\in C^2(\mathbb{R}^n)$.  Then
+\begin{equation}
+  \boxed{
+  \partial_{rr}M_h
+  +
+  \frac{n-1}{r}\partial_rM_h
+  =
+  \Delta_xM_h,
+  \qquad r>0.
+  }
+  \label{eq:darboux-equation}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiating \eqref{eq:spherical-mean-unit-sphere} gives
+\[
+  \partial_rM_h(x,r)
+  =
+  \frac1{\sigma_n}
+  \int_{\partial B_1}
+  \nabla h(x+r\omega)\cdot\omega\,dS_\omega.
+\]
+By the divergence theorem,
+\[
+\begin{aligned}
+  \partial_rM_h(x,r)
+  &=
+  \frac{r}{\sigma_n}
+  \int_{B_1}
+  \Delta h(x+r\omega)\,d\omega
+  \\
+  &=
+  \frac{1}{\sigma_nr^{n-1}}
+  \int_{B_r(x)}
+  \Delta h(y)\,dy.
+\end{aligned}
+\]
+Using polar coordinates centered at $x$,
+\[
+  \int_{B_r(x)}h(y)\,dy
+  =
+  \sigma_n
+  \int_0^r
+  \rho^{n-1}M_h(x,\rho)\,d\rho.
+\]
+Since $\Delta_x$ commutes with integration,
+\[
+  r^{n-1}\partial_rM_h(x,r)
+  =
+  \Delta_x
+  \int_0^r
+  \rho^{n-1}M_h(x,\rho)\,d\rho.
+\]
+Differentiating in $r$ yields
+\[
+  \partial_r
+  \left(
+    r^{n-1}\partial_rM_h
+  \right)
+  =
+  r^{n-1}\Delta_xM_h.
+\]
+Division by $r^{n-1}$ gives
+\eqref{eq:darboux-equation}.
+\end{proof}
+
+The same spherical geometry appeared previously in the theory of harmonic
+functions.  There the spherical mean is constant in $r$; here it evolves
+according to a one-dimensional hyperbolic equation.
+
+
+\subsection{Reduction to the One-Dimensional Wave Equation}
+
+Let $u$ solve \eqref{eq:wave-cauchy-3d} and define
+\[
+  M(x,r,t)
+  =
+  M_{u(\cdot,t)}(x,r).
+\]
+Since differentiation in $t$ commutes with spherical averaging,
+\[
+  M_{tt}
+  =
+  M_{u_{tt}}
+  =
+  c^2M_{\Delta u}.
+\]
+By the Darboux equation, in dimension three,
+\begin{equation}
+  \boxed{
+  M_{tt}
+  =
+  c^2
+  \left(
+    M_{rr}
+    +
+    \frac2rM_r
+  \right).
+  }
+  \label{eq:euler-poisson-darboux-3d}
+\end{equation}
+This is the three-dimensional
+\emph{Euler--Poisson--Darboux equation}.
+
+Now set
+\begin{equation}
+  V(x,r,t)=rM(x,r,t).
+  \label{eq:wave-spherical-v}
+\end{equation}
+A direct calculation gives
+\[
+  V_{rr}
+  =
+  2M_r+rM_{rr},
+\]
+and therefore \eqref{eq:euler-poisson-darboux-3d} implies
+\begin{equation}
+  \boxed{
+  V_{tt}-c^2V_{rr}=0.
+  }
+  \label{eq:spherical-mean-1d-wave}
+\end{equation}
+For each fixed $x$, this is precisely the one-dimensional wave equation in
+the variables $(r,t)$.
+
+Its initial data are
+\[
+  V(x,r,0)
+  =
+  rM_{u_0}(x,r),
+\]
+and
+\[
+  V_t(x,r,0)
+  =
+  rM_{u_1}(x,r).
+\]
+D'Alembert's formula therefore gives
+\begin{align}
+V(x,r,t)
+={}&
+\frac12
+\left[
+  (r+ct)M_{u_0}(x,r+ct)
+  +
+  (r-ct)M_{u_0}(x,r-ct)
+\right]
+\nonumber\\
+&+
+\frac1{2c}
+\int_{r-ct}^{r+ct}
+sM_{u_1}(x,s)\,ds.
+\label{eq:spherical-dalembert}
+\end{align}
+
+Because the spherical means are even in $r$, for $0<r<ct$ this may be
+rewritten as
+\begin{align}
+M(x,r,t)
+={}&
+\frac{1}{2r}
+\left[
+  (ct+r)M_{u_0}(x,ct+r)
+  -
+  (ct-r)M_{u_0}(x,ct-r)
+\right]
+\nonumber\\
+&+
+\frac{1}{2cr}
+\int_{ct-r}^{ct+r}
+sM_{u_1}(x,s)\,ds.
+\label{eq:spherical-mean-before-limit}
+\end{align}
+
+Since
+\[
+  \lim_{r\to0}M(x,r,t)=u(x,t),
+\]
+we may now recover the solution itself.
+
+
+\subsection{Kirchhoff's Formula}
+
+The second term in \eqref{eq:spherical-mean-before-limit} satisfies
+\[
+\begin{aligned}
+\lim_{r\to0}
+\frac{1}{2cr}
+\int_{ct-r}^{ct+r}
+sM_{u_1}(x,s)\,ds
+&=
+\frac1c
+\left[
+  sM_{u_1}(x,s)
+\right]_{s=ct}
+\\
+&=
+tM_{u_1}(x,ct).
+\end{aligned}
+\]
+For the first term, define
+\[
+  F(s)=sM_{u_0}(x,s).
+\]
+Then
+\[
+\begin{aligned}
+&\lim_{r\to0}
+\frac{
+  (ct+r)M_{u_0}(x,ct+r)
+  -
+  (ct-r)M_{u_0}(x,ct-r)
+}{2r}
+\\
+&\qquad
+=
+F'(ct)
+=
+\frac{\partial}{\partial t}
+\left(
+  tM_{u_0}(x,ct)
+\right).
+\end{aligned}
+\]
+We have therefore obtained the basic representation formula.
+
+\begin{theorem}[Kirchhoff formula]
+\label{thm:kirchhoff-formula}
+Let
+\[
+  u_0\in C^3(\mathbb{R}^3),
+  \qquad
+  u_1\in C^2(\mathbb{R}^3).
+\]
+Then the Cauchy problem \eqref{eq:wave-cauchy-3d} has a classical solution
+given by
+\begin{equation}
+  \boxed{
+  u(x,t)
+  =
+  \frac{\partial}{\partial t}
+  \left(
+    tM_{u_0}(x,ct)
+  \right)
+  +
+  tM_{u_1}(x,ct).
+  }
+  \label{eq:kirchhoff-spherical-mean}
+\end{equation}
+Equivalently,
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+={}&
+\frac{\partial}{\partial t}
+\left[
+  \frac{1}{4\pi c^2t}
+  \int_{|y-x|=ct}
+  u_0(y)\,dS_y
+\right]
+\\
+&+
+\frac{1}{4\pi c^2t}
+\int_{|y-x|=ct}
+u_1(y)\,dS_y.
+\end{aligned}}
+\label{eq:kirchhoff-formula}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The preceding spherical-mean argument shows that every classical solution
+must satisfy \eqref{eq:kirchhoff-spherical-mean}.  Conversely, under the
+stated regularity assumptions the right-hand side can be differentiated
+directly; the Darboux equation then verifies
+\[
+  u_{tt}-c^2\Delta u=0.
+\]
+Since
+\[
+  M_h(x,r)\longrightarrow h(x)
+  \qquad
+  \text{as }r\to0,
+\]
+one obtains
+\[
+  u(x,t)\longrightarrow u_0(x),
+  \qquad
+  u_t(x,t)\longrightarrow u_1(x)
+\]
+as $t\downarrow0$.  Thus the formula gives a classical solution.
+Since every classical solution has already been shown to satisfy the same
+representation, it is unique.
+\end{proof}
+
+Carrying out the time derivative makes the dependence on the initial data
+more explicit.
+
+\begin{corollary}[Expanded Kirchhoff formula]
+\label{cor:expanded-kirchhoff}
+Under the hypotheses of Theorem~\ref{thm:kirchhoff-formula},
+\begin{equation}
+  \boxed{
+  u(x,t)
+  =
+  \frac{1}{4\pi c^2t^2}
+  \int_{|y-x|=ct}
+  \left[
+    u_0(y)
+    +
+    \nabla u_0(y)\cdot(y-x)
+    +
+    t\,u_1(y)
+  \right]
+  dS_y.
+  }
+  \label{eq:expanded-kirchhoff}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Using the unit-sphere representation,
+\[
+  M_{u_0}(x,ct)
+  =
+  \frac1{4\pi}
+  \int_{|\omega|=1}
+  u_0(x+ct\omega)\,dS_\omega.
+\]
+Hence
+\[
+  \frac{\partial}{\partial t}
+  M_{u_0}(x,ct)
+  =
+  \frac{c}{4\pi}
+  \int_{|\omega|=1}
+  \nabla u_0(x+ct\omega)\cdot\omega\,dS_\omega.
+\]
+Since
+\[
+  y-x=ct\omega,
+\]
+substitution into \eqref{eq:kirchhoff-spherical-mean} gives
+\eqref{eq:expanded-kirchhoff}.
+\end{proof}
+
+\begin{remark}[Regularity in the classical formula]
+The expanded formula contains first derivatives of $u_0$.  Accordingly,
+the above direct verification of a $C^2$ solution uses stronger classical
+regularity assumptions than the one-dimensional D'Alembert formula.
+Later theories based on energy and Sobolev spaces allow the wave equation
+to be treated under much weaker assumptions.
+\end{remark}
+
+
+\subsection{Spherical Propagation and Characteristic Cones}
+
+Kirchhoff's formula reveals more than existence.  At $(x,t)$ the solution
+depends on the initial data only on the sphere
+\begin{equation}
+  S_{ct}(x)
+  =
+  \left\{
+    y\in\mathbb{R}^3:
+    |y-x|=ct
+  \right\}.
+  \label{eq:3d-wave-dependence-sphere}
+\end{equation}
+The local-energy argument of Section~\ref{sec:wave-energy-uniqueness-finite-propagation}
+showed that no information outside $B_{ct}(x)$ can reach $(x,t)$.
+Kirchhoff's formula is sharper in dimension three: only the boundary sphere
+of this ball contributes.
+
+\begin{observation}[Sharp domain of dependence in three dimensions]
+For the three-dimensional homogeneous wave equation,
+\[
+  u(x,t)
+\]
+is determined by $u_0$, $u_1$, and the required derivatives of $u_0$
+on
+\[
+  |y-x|=ct.
+\]
+Thus the wave front travels with speed exactly $c$.
+\end{observation}
+
+The corresponding space--time geometry is described by characteristic
+surfaces.
+
+\begin{definition}[Characteristic surface for the wave equation]
+\label{def:wave-characteristic-surface}
+A smooth hypersurface
+\[
+  \phi(x,t)=0
+\]
+is characteristic for
+\[
+  \partial_t^2-c^2\Delta
+\]
+if
+\begin{equation}
+  \boxed{
+  \phi_t^2-c^2|\nabla_x\phi|^2=0
+  }
+  \label{eq:wave-characteristic-condition}
+\end{equation}
+on the hypersurface.
+\end{definition}
+
+For a fixed point $(x_0,t_0)$, the surface
+\begin{equation}
+  c^2(t-t_0)^2-|x-x_0|^2=0
+  \label{eq:wave-characteristic-cone}
+\end{equation}
+is characteristic.  Its two components bound the future and past cones
+\[
+  \Gamma^+(x_0,t_0)
+  =
+  \left\{
+    (x,t):
+    c(t-t_0)>|x-x_0|
+  \right\},
+\]
+and
+\[
+  \Gamma^-(x_0,t_0)
+  =
+  \left\{
+    (x,t):
+    -c(t-t_0)>|x-x_0|
+  \right\}.
+\]
+The tangent hyperplanes
+\[
+  ct+b\cdot x=C,
+  \qquad
+  |b|=1,
+\]
+are characteristic as well.
+
+\begin{remark}
+In one dimension the characteristic cone consists of the two lines
+\[
+  x-x_0=\pm c(t-t_0).
+\]
+Thus the familiar characteristics $x\pm ct=\mathrm{constant}$ are exactly
+the one-dimensional sections of the higher-dimensional characteristic
+cone.
+\end{remark}
+
+The fact that Kirchhoff's formula uses the sphere rather than the whole ball
+has a striking consequence.  If the initial disturbance has compact
+support, then after the expanding sphere has completely passed that support,
+the disturbance at a fixed point disappears.  This is the three-dimensional
+form of Huygens' principle.  Its dependence on the spatial dimension will be
+examined in the next section.
+
+
+\subsection{The Inhomogeneous Equation}
+
+The long characteristic-cone derivation of the inhomogeneous representation
+can be avoided by combining Kirchhoff's formula with Duhamel's principle.
+Consider
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2\Delta u=f(x,t),
+      & x\in\mathbb{R}^3,\ t>0,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x).
+  \end{cases}
+  \label{eq:inhomogeneous-wave-3d}
+\end{equation}
+
+For each $s<t$, regard $f(\cdot,s)$ as an instantaneous velocity at time
+$s$.  Kirchhoff's formula gives the resulting homogeneous wave at time $t$:
+\[
+  (t-s)
+  M_{f(\cdot,s)}
+  \bigl(x,c(t-s)\bigr).
+\]
+Superposition over $0<s<t$ therefore yields the following.
+
+\begin{proposition}[Duhamel formula in three dimensions]
+\label{prop:duhamel-wave-3d}
+Under sufficient classical regularity,
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+={}&
+\frac{\partial}{\partial t}
+\left(
+  tM_{u_0}(x,ct)
+\right)
++
+tM_{u_1}(x,ct)
+\\
+&+
+\int_0^t
+(t-s)
+M_{f(\cdot,s)}
+\bigl(x,c(t-s)\bigr)\,ds.
+\end{aligned}}
+\label{eq:duhamel-spherical-wave-3d}
+\end{equation}
+Equivalently, the forcing contribution is
+\begin{equation}
+  \boxed{
+  \frac{1}{4\pi c^2}
+  \int_{|y-x|<ct}
+  \frac{
+    f\left(
+      y,
+      t-\frac{|x-y|}{c}
+    \right)
+  }{|x-y|}
+  \,dy.
+  }
+  \label{eq:retarded-potential-3d}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Duhamel's principle gives
+\[
+  u_f(x,t)
+  =
+  \int_0^t
+  (t-s)
+  M_{f(\cdot,s)}
+  \bigl(x,c(t-s)\bigr)\,ds,
+\]
+because $\tau M_g(x,c\tau)$ is the solution at time $\tau$ with zero
+initial displacement and initial velocity $g$.
+
+Using the definition of the spherical mean,
+\[
+  u_f(x,t)
+  =
+  \frac{1}{4\pi c^2}
+  \int_0^t
+  \frac{1}{t-s}
+  \int_{|y-x|=c(t-s)}
+  f(y,s)\,dS_y\,ds.
+\]
+Set
+\[
+  r=c(t-s).
+\]
+Then polar integration about $x$ transforms the preceding expression into
+\eqref{eq:retarded-potential-3d}.
+\end{proof}
+
+\begin{observation}[Retarded time]
+In \eqref{eq:retarded-potential-3d}, the source at $y$ contributes to
+$u(x,t)$ only through the earlier time
+\[
+  t-\frac{|x-y|}{c}.
+\]
+The delay
+\[
+  \frac{|x-y|}{c}
+\]
+is precisely the travel time of a signal moving from $y$ to $x$ with
+speed $c$.  Thus the representation formula encodes causality directly.
+\end{observation}
+
+
+\begin{exercise}[Radial waves]
+Suppose the initial data in \eqref{eq:wave-cauchy-3d} are radial.
+Set
+\[
+  v(r,t)=ru(r,t).
+\]
+Use D'Alembert's formula for $v$ to derive the radial form of Kirchhoff's
+formula directly.
+\end{exercise}
+
+\begin{exercise}[Propagation from compact support]
+Assume
+\[
+  \operatorname{supp}u_0
+  \cup
+  \operatorname{supp}u_1
+  \subseteq
+  \overline{B_R(0)}.
+\]
+Use Kirchhoff's formula to show that
+\[
+  u(x,t)=0
+\]
+whenever
+\[
+  |x|>R+ct
+\]
+or
+\[
+  ct>|x|+R.
+\]
+Interpret the resulting support as an expanding spherical shell and compare
+it with the finite-propagation statement obtained from the energy method.
+\end{exercise}
+
+\section[Two Dimensions, General Dimensions, and Huygens' Principle]{Two Dimensions, General Dimensions,\\and Huygens' Principle}
+\label{sec:wave-general-dimensions-huygens}
+
+The three-dimensional Kirchhoff formula depends only on spherical data.
+In two dimensions the situation changes fundamentally: the solution depends
+on the entire disk inside the characteristic circle.  This distinction
+persists in higher dimensions and leads to one of the most striking
+dimension-dependent phenomena of the wave equation.
+
+\subsection{The Two-Dimensional Wave Equation}
+
+Consider the Cauchy problem
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2\Delta u=0,
+      & x\in\mathbb{R}^2,\ t>0,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x).
+  \end{cases}
+  \label{eq:wave-cauchy-2d}
+\end{equation}
+There is no direct analogue of the simple substitution
+$rM\mapsto V$ that produced Kirchhoff's formula in dimension three.
+Instead we obtain the two-dimensional solution by descending from the
+three-dimensional problem.
+
+\begin{theorem}[Hadamard's method of descent]
+\label{thm:hadamard-descent-2d}
+Let $u$ solve \eqref{eq:wave-cauchy-2d}.  Introduce an additional
+spatial variable $x_3$ and define
+\[
+  \widetilde u(x_1,x_2,x_3,t)
+  =
+  u(x_1,x_2,t).
+\]
+Then $\widetilde u$ satisfies
+\[
+  \widetilde u_{tt}
+  -
+  c^2\Delta_{\mathbb{R}^3}\widetilde u
+  =
+  0
+\]
+with initial data
+\[
+  \widetilde u_j(x_1,x_2,x_3)
+  =
+  u_j(x_1,x_2),
+  \qquad j=0,1.
+\]
+Consequently, the two-dimensional solution may be recovered by applying
+Kirchhoff's formula in $\mathbb{R}^3$ and restricting to $x_3=0$.
+\end{theorem}
+
+\begin{proof}
+Since $\widetilde u$ is independent of $x_3$,
+\[
+  \partial_{x_3x_3}\widetilde u=0,
+\]
+and hence
+\[
+  \Delta_{\mathbb{R}^3}\widetilde u
+  =
+  \Delta_{\mathbb{R}^2}u.
+\]
+Thus the two-dimensional wave equation is identical with the
+three-dimensional wave equation restricted to solutions invariant in the
+third spatial direction.  Kirchhoff's formula may therefore be applied
+to $\widetilde u$.
+\end{proof}
+
+We now compute the resulting representation.  Fix
+\[
+  x=(x_1,x_2)\in\mathbb{R}^2,
+  \qquad
+  \widetilde x=(x_1,x_2,0).
+\]
+On the sphere
+\[
+  |\widetilde y-\widetilde x|=ct,
+\]
+write
+\[
+  \widetilde y=(y_1,y_2,y_3),
+  \qquad
+  y=(y_1,y_2).
+\]
+Then
+\[
+  y_3^2
+  =
+  c^2t^2-|x-y|^2.
+\]
+Projection of the upper and lower hemispheres onto
+$B_{ct}(x)\subset\mathbb{R}^2$ gives
+\[
+  dS_{\widetilde y}
+  =
+  \frac{ct}
+  {\sqrt{c^2t^2-|x-y|^2}}\,dy
+\]
+on each hemisphere.  Since the extended data are independent of $y_3$,
+the two hemispheres make equal contributions.
+
+Substitution into Kirchhoff's formula gives the two-dimensional
+representation.
+
+\begin{theorem}[Poisson formula for the two-dimensional wave equation]
+\label{thm:poisson-wave-2d}
+For sufficiently smooth initial data, the solution of
+\eqref{eq:wave-cauchy-2d} is
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+={}&
+\frac{\partial}{\partial t}
+\left[
+  \frac{1}{2\pi c}
+  \int_{B_{ct}(x)}
+  \frac{u_0(y)}
+  {\sqrt{c^2t^2-|x-y|^2}}
+  \,dy
+\right]
+\\
+&+
+\frac{1}{2\pi c}
+\int_{B_{ct}(x)}
+\frac{u_1(y)}
+{\sqrt{c^2t^2-|x-y|^2}}
+\,dy .
+\end{aligned}}
+\label{eq:poisson-wave-2d}
+\end{equation}
+\end{theorem}
+
+The essential feature of \eqref{eq:poisson-wave-2d} is geometric:
+the value $u(x,t)$ depends on initial data throughout
+\[
+  B_{ct}(x),
+\]
+not merely on its boundary.
+
+The singular factor
+\[
+  \frac{1}
+  {\sqrt{c^2t^2-|x-y|^2}}
+\]
+becomes large near the characteristic circle
+\[
+  |x-y|=ct,
+\]
+but remains locally integrable over the disk.
+
+\begin{observation}[Sphere versus disk]
+\label{obs:sphere-versus-disk-wave}
+The representation formulas in dimensions two and three have sharply
+different domains of dependence:
+\[
+  \begin{array}{ccl}
+  n=3
+  &:&
+  |x-y|=ct,
+  \\[1mm]
+  n=2
+  &:&
+  |x-y|\le ct.
+  \end{array}
+\]
+Both equations have finite propagation speed $c$, but only in dimension
+three does the value at $(x,t)$ depend exclusively on the wave front.
+\end{observation}
+
+
+\subsection{Odd Spatial Dimensions}
+
+The spherical-mean method extends naturally to every odd dimension.
+Let
+\[
+  u_{tt}-c^2\Delta u=0
+  \qquad
+  \text{in }\mathbb{R}^n\times(0,\infty),
+\]
+and write
+\[
+  M(x,r,t)
+  =
+  M_{u(\cdot,t)}(x,r).
+\]
+The Euler--Poisson--Darboux equation is
+\begin{equation}
+  M_{tt}
+  =
+  c^2
+  \left(
+    M_{rr}
+    +
+    \frac{n-1}{r}M_r
+  \right).
+  \label{eq:epd-general-n}
+\end{equation}
+
+When $n=3$, multiplication by $r$ reduces
+\eqref{eq:epd-general-n} to the one-dimensional wave equation.
+For higher odd dimensions the same purpose is served by a higher-order
+radial operator.
+
+Suppose
+\[
+  n=2m+3,
+  \qquad
+  m=0,1,2,\ldots,
+\]
+and define
+\begin{equation}
+  L_m
+  =
+  \left(
+    \frac1r\frac{\partial}{\partial r}
+  \right)^m
+  r^{2m+1},
+  \label{eq:odd-dimensional-Lm}
+\end{equation}
+meaning
+\[
+  L_m\phi
+  =
+  \left(
+    \frac1r\frac{\partial}{\partial r}
+  \right)^m
+  \bigl(r^{2m+1}\phi\bigr).
+\]
+
+The key algebraic property is the following.
+
+\begin{lemma}[Radial commutation identity]
+\label{lem:radial-commutation-wave}
+For every smooth function $\phi$,
+\begin{equation}
+  \boxed{
+  \left[
+    \partial_r^2,L_m
+  \right]\phi
+  =
+  2(m+1)
+  L_m
+  \left(
+    \frac1r\partial_r\phi
+  \right).
+  }
+  \label{eq:radial-commutation-wave}
+\end{equation}
+Moreover,
+\begin{equation}
+  L_m\phi
+  =
+  \sum_{k=0}^m
+  a_{m,k}r^{k+1}\partial_r^k\phi,
+  \label{eq:Lm-expansion}
+\end{equation}
+for constants $a_{m,k}$, with
+\[
+  a_{m,0}
+  =
+  1\cdot3\cdot5\cdots(2m+1).
+\]
+\end{lemma}
+
+\begin{proof}
+The identity follows by induction on $m$.  For $m=0$,
+\[
+  L_0\phi=r\phi,
+\]
+and
+\[
+  \partial_r^2(r\phi)
+  -
+  r\partial_r^2\phi
+  =
+  2\partial_r\phi
+  =
+  2L_0\left(\frac1r\partial_r\phi\right).
+\]
+The induction step follows from
+\[
+  L_{m+1}\phi
+  =
+  (2m+3)L_m\phi
+  +
+  L_m(r\partial_r\phi)
+\]
+together with the induction hypothesis.
+
+The expansion \eqref{eq:Lm-expansion} follows from repeated use of
+Leibniz's rule.  Its zeroth-order coefficient is obtained from
+\[
+  L_m1
+  =
+  \left(
+    \frac1r\partial_r
+  \right)^m
+  r^{2m+1}
+  =
+  \bigl(1\cdot3\cdots(2m+1)\bigr)r.
+\]
+\end{proof}
+
+Define
+\[
+  N(x,r,t)
+  =
+  L_mM(x,r,t).
+\]
+Since
+\[
+  n-1=2(m+1),
+\]
+the commutation identity and
+\eqref{eq:epd-general-n} give
+\[
+  N_{tt}-c^2N_{rr}=0.
+\]
+
+\begin{proposition}[Reduction in odd dimensions]
+\label{prop:odd-dimensional-wave-reduction}
+Let $n=2m+3$.  For each fixed $x$,
+\[
+  N(x,r,t)=L_mM(x,r,t)
+\]
+satisfies the one-dimensional wave equation
+\begin{equation}
+  N_{tt}-c^2N_{rr}=0,
+  \label{eq:N-one-dimensional-wave}
+\end{equation}
+with initial data
+\[
+  N(x,r,0)=L_mM_{u_0}(x,r),
+\]
+and
+\[
+  N_t(x,r,0)=L_mM_{u_1}(x,r).
+\]
+\end{proposition}
+
+Thus D'Alembert's formula once again reduces the higher-dimensional
+problem to one-dimensional propagation.
+
+Let
+\[
+  c_n
+  =
+  1\cdot3\cdot5\cdots(n-2).
+\]
+Since spherical means are even in $r$, the expansion in
+Lemma~\ref{lem:radial-commutation-wave} gives
+\[
+  \lim_{r\to0}
+  \frac{L_mM(x,r,t)}{c_nr}
+  =
+  u(x,t).
+\]
+Applying D'Alembert's formula to $N$ therefore yields the general
+odd-dimensional representation.
+
+\begin{theorem}[Wave equation in odd dimensions]
+\label{thm:wave-odd-dimensional-formula}
+Let $n\ge3$ be odd and put
+\[
+  m=\frac{n-3}{2}.
+\]
+Assume, for example,
+\[
+  u_0\in
+  C^{(n+3)/2}(\mathbb{R}^n),
+  \qquad
+  u_1\in
+  C^{(n+1)/2}(\mathbb{R}^n).
+\]
+Then the Cauchy problem
+\[
+  \begin{cases}
+    u_{tt}-c^2\Delta u=0,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x)
+  \end{cases}
+\]
+has the classical solution
+\begin{equation}
+\boxed{
+\begin{aligned}
+u(x,t)
+=
+\frac1{c_n}
+\Bigg\{
+&
+\frac{\partial}{\partial t}
+\left[
+  \left(
+    \frac1t\frac{\partial}{\partial t}
+  \right)^m
+  \left(
+    t^{n-2}M_{u_0}(x,ct)
+  \right)
+\right]
+\\
+&+
+\left(
+  \frac1t\frac{\partial}{\partial t}
+\right)^m
+\left(
+  t^{n-2}M_{u_1}(x,ct)
+\right)
+\Bigg\}.
+\end{aligned}}
+\label{eq:wave-odd-dimensional-formula}
+\end{equation}
+\end{theorem}
+
+For $n=3$, one has $m=0$ and $c_3=1$, so
+\eqref{eq:wave-odd-dimensional-formula} reduces exactly to
+Kirchhoff's formula
+\[
+  u(x,t)
+  =
+  \partial_t\bigl(tM_{u_0}(x,ct)\bigr)
+  +
+  tM_{u_1}(x,ct).
+\]
+
+The important point is not the increasingly complicated differential
+operator in \eqref{eq:wave-odd-dimensional-formula}, but the location
+where the data are evaluated:
+\[
+  M_{u_j}(x,ct)
+  =
+  \frac1{|\partial B_{ct}|}
+  \int_{\partial B_{ct}(x)}
+  u_j(y)\,dS_y.
+\]
+Thus every odd-dimensional representation with $n\ge3$ is supported on
+the characteristic sphere.
+
+\begin{remark}[Even dimensions]
+When $n$ is even, one may introduce one additional spatial variable and
+apply Hadamard's method of descent to the wave equation in
+$\mathbb{R}^{n+1}$.  The resulting formulas involve integration over
+\[
+  B_{ct}(x)
+\]
+rather than only over $\partial B_{ct}(x)$, exactly as in the
+two-dimensional Poisson formula.
+
+The general even-dimensional expressions contain repeated radial
+differentiations and Abel-type integrals.  Their explicit form is less
+important here than the geometric fact that the entire interior of the
+characteristic ball contributes.
+\end{remark}
+
+
+\subsection{Huygens' Principle and the Role of Dimension}
+
+Finite propagation alone says that information cannot travel faster than
+$c$.  Huygens' principle asks a sharper question: after a wave front has
+passed a point, does the disturbance disappear completely?
+
+\begin{definition}[Strong Huygens principle]
+\label{def:strong-huygens-principle}
+The wave equation is said to satisfy the \emph{strong Huygens principle}
+if compactly supported initial data produce no persistent tail behind the
+wave front.
+
+Equivalently, for every fixed spatial point $x$, the solution generated by
+compactly supported initial data vanishes identically for all sufficiently
+large times.
+\end{definition}
+
+Suppose
+\begin{equation}
+  \operatorname{supp}u_0
+  \cup
+  \operatorname{supp}u_1
+  \subseteq
+  \overline{B_R(0)}.
+  \label{eq:huygens-compact-support}
+\end{equation}
+
+Finite propagation, valid in every dimension, gives
+\[
+  u(x,t)=0
+  \qquad
+  \text{if }
+  |x|>ct+R.
+\]
+In odd dimensions $n\ge3$, however, the representation formula gives an
+additional vanishing region.
+
+\begin{theorem}[Strong Huygens principle in odd dimensions]
+\label{thm:strong-huygens-odd}
+Let $n\ge3$ be odd and suppose
+\eqref{eq:huygens-compact-support} holds.  Then
+\begin{equation}
+  \boxed{
+  \operatorname{supp}u(\cdot,t)
+  \subseteq
+  \left\{
+    x\in\mathbb{R}^n:
+    ct-R\le |x|\le ct+R
+  \right\}
+  }
+  \label{eq:huygens-shell}
+\end{equation}
+whenever $ct>R$.
+
+In particular, for every fixed $x$,
+\[
+  u(x,t)=0\qquad\text{once } ct>|x|+R.
+\]
+Thus the strong Huygens principle holds in every odd spatial dimension
+$n\ge3$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:wave-odd-dimensional-formula}, the value $u(x,t)$ depends
+only on the initial data on
+\[
+  \partial B_{ct}(x).
+\]
+If
+\[
+  |x|>ct+R,
+\]
+then for every $y\in\partial B_{ct}(x)$,
+\[
+  |y|
+  \ge
+  |x|-ct
+  >
+  R.
+\]
+Hence the characteristic sphere misses the support of the initial data.
+
+Likewise, if
+\[
+  ct>|x|+R,
+\]
+then
+\[
+  |y|
+  \ge
+  ct-|x|
+  >
+  R
+\]
+for every $y\in\partial B_{ct}(x)$.  Again the sphere does not meet the
+initial support, so all spherical means appearing in the representation
+vanish.
+
+The only possible nonzero region is therefore
+\[
+  ct-R\le |x|\le ct+R.
+\]
+\end{proof}
+
+The disturbance is consequently confined to an expanding shell of fixed
+thickness $2R$.  After this shell passes a fixed observation point, the
+solution becomes exactly zero.
+
+The even-dimensional behavior is different.
+
+\begin{proposition}[Failure of the strong Huygens principle in even dimensions]
+\label{prop:huygens-even-failure}
+In even spatial dimensions, finite propagation still holds, but the strong
+Huygens principle fails in general.
+\end{proposition}
+
+\begin{proof}
+Already in dimension two,
+\eqref{eq:poisson-wave-2d} involves the entire disk
+\[
+  B_{ct}(x).
+\]
+After the characteristic circle has passed through the support of the
+initial data, that support may remain inside the disk and hence continue to
+contribute to the integral.  Thus there is in general a nonzero
+\emph{tail} behind the propagating front.
+
+Higher even dimensions inherit the same structure from Hadamard's method
+of descent.
+\end{proof}
+
+The one-dimensional equation also fails to satisfy the strong Huygens
+principle.  Indeed, D'Alembert's formula contains
+\[
+  \frac1{2c}
+  \int_{x-ct}^{x+ct}u_1(s)\,ds,
+\]
+which depends on an interval rather than only on its two endpoints.
+
+Hence the dimensional picture is
+\begin{equation}
+\boxed{
+\begin{array}{ccl}
+n=1
+&:&
+\text{finite propagation, but no strong Huygens principle},
+\\[1mm]
+n\ge3\text{ odd}
+&:&
+\text{strong Huygens principle},
+\\[1mm]
+n\text{ even}
+&:&
+\text{finite propagation with an interior tail}.
+\end{array}}
+\label{eq:huygens-dimension-summary}
+\end{equation}
+
+\begin{observation}[Geometry of propagation]
+The distinction may be summarized by the sets carrying the representation:
+\[
+  \boxed{
+  \begin{array}{ccl}
+  \text{odd }n\ge3
+  &\longrightarrow&
+  \partial B_{ct}(x),
+  \\[1mm]
+  \text{even }n
+  &\longrightarrow&
+  B_{ct}(x).
+  \end{array}}
+\]
+Odd-dimensional waves propagate sharply on the wave front; even-dimensional
+waves leave a tail inside it.
+\end{observation}
+
+\begin{remark}[What is universal and what depends on dimension]
+The energy method of Section~\ref{sec:wave-energy-uniqueness-finite-propagation}
+shows that
+\[
+  \operatorname{dist}
+  \bigl(
+    x,
+    \operatorname{supp}(u_0,u_1)
+  \bigr)
+  >ct
+  \quad\Longrightarrow\quad
+  u(x,t)=0
+\]
+in every dimension.
+
+Thus \emph{finite propagation speed} is a structural property of the wave
+equation itself.  The strong Huygens principle is finer and depends on
+the spatial dimension.
+\end{remark}
+
+\begin{remark}[Alternative representation methods]
+General-dimensional formulas can also be obtained by inverting an
+Abel-type integral relation for spherical means.  This provides a unified
+treatment of odd and even dimensions, but introduces substantial integral
+calculus without changing the propagation picture established above.
+For the present classical theory, the spherical-mean method together with
+Hadamard descent contains the essential structure.
+\end{remark}
+
+
+\begin{exercise}[The two-dimensional tail]
+Assume
+\[
+  u_0=0,
+  \qquad
+  u_1\ge0,
+  \qquad
+  u_1\not\equiv0,
+\]
+with $u_1$ compactly supported in $\mathbb{R}^2$.
+Use \eqref{eq:poisson-wave-2d} to show that, for each fixed $x$, the
+solution need not vanish immediately after the characteristic circle has
+passed the support of $u_1$.  Explain why this demonstrates the failure of
+the strong Huygens principle.
+\end{exercise}
+
+\begin{exercise}[Recovering Kirchhoff's formula]
+Set $n=3$ in
+\eqref{eq:wave-odd-dimensional-formula} and verify directly that it reduces
+to
+\[
+  u(x,t)
+  =
+  \frac{\partial}{\partial t}
+  \bigl(tM_{u_0}(x,ct)\bigr)
+  +
+  tM_{u_1}(x,ct).
+\]
+\end{exercise}
+
+\section{Wave Equations on Bounded Domains}
+\label{sec:wave-bounded-domains}
+
+The explicit formulas developed in the preceding sections rely strongly on
+the geometry of the whole space.  On a bounded domain, waves repeatedly
+interact with the boundary and such representations are generally no longer
+available.  Energy estimates and spectral methods therefore become the
+natural tools.
+
+Let $\Omega\subset\mathbb{R}^n$ be a bounded domain with sufficiently smooth
+boundary.  We consider the initial--boundary value problem
+\begin{equation}
+  \begin{cases}
+    u_{tt}-c^2\Delta u=f(x,t),
+      & x\in\Omega,\ t>0,\\
+    u(x,0)=u_0(x),
+      & x\in\Omega,\\
+    u_t(x,0)=u_1(x),
+      & x\in\Omega,\\
+    u(x,t)=0,
+      & x\in\partial\Omega,\ t>0.
+  \end{cases}
+  \label{eq:wave-bounded-dirichlet}
+\end{equation}
+Other boundary conditions, such as
+\[
+  \frac{\partial u}{\partial\nu}=0
+\]
+or mixed Dirichlet--Neumann conditions, may be treated similarly.
+
+\subsection{Energy and Uniqueness}
+
+For a sufficiently regular solution define
+\begin{equation}
+  E(t)
+  =
+  \frac12
+  \int_\Omega
+  \left(
+    |u_t(x,t)|^2
+    +
+    c^2|\nabla u(x,t)|^2
+  \right)\,dx.
+  \label{eq:bounded-wave-energy}
+\end{equation}
+
+Unlike the whole-space calculation, integration by parts now produces a
+boundary flux.
+
+\begin{theorem}[Energy identity on a bounded domain]
+\label{thm:bounded-wave-energy}
+Let $u$ be a sufficiently regular solution of
+\[
+  u_{tt}-c^2\Delta u=f
+\]
+in $\Omega$.  Then
+\begin{equation}
+  \boxed{
+  E'(t)
+  =
+  \int_\Omega f u_t\,dx
+  +
+  c^2
+  \int_{\partial\Omega}
+  u_t\frac{\partial u}{\partial\nu}\,dS.
+  }
+  \label{eq:bounded-wave-energy-identity}
+\end{equation}
+Here $\nu$ denotes the outward unit normal to $\partial\Omega$.
+\end{theorem}
+
+\begin{proof}
+Differentiate \eqref{eq:bounded-wave-energy}:
+\[
+  E'(t)
+  =
+  \int_\Omega
+  \left(
+    u_tu_{tt}
+    +
+    c^2\nabla u\cdot\nabla u_t
+  \right)\,dx.
+\]
+Using
+\[
+  u_{tt}=c^2\Delta u+f
+\]
+and Green's identity,
+\[
+\begin{aligned}
+E'(t)
+&=
+c^2\int_\Omega u_t\Delta u\,dx
++
+\int_\Omega fu_t\,dx
++
+c^2\int_\Omega\nabla u\cdot\nabla u_t\,dx
+\\
+&=
+\int_\Omega fu_t\,dx
++
+c^2
+\int_{\partial\Omega}
+u_t\frac{\partial u}{\partial\nu}\,dS.
+\end{aligned}
+\]
+\end{proof}
+
+For homogeneous Dirichlet data,
+\[
+  u|_{\partial\Omega}=0,
+\]
+we also have
+\[
+  u_t|_{\partial\Omega}=0.
+\]
+Hence the boundary term vanishes.  The same is true under homogeneous
+Neumann data
+\[
+  \frac{\partial u}{\partial\nu}=0.
+\]
+
+\begin{corollary}[Conservation of energy]
+\label{cor:bounded-wave-energy-conservation}
+For the homogeneous wave equation
+\[
+  u_{tt}-c^2\Delta u=0
+\]
+with homogeneous Dirichlet or homogeneous Neumann boundary conditions,
+\begin{equation}
+  \boxed{
+  E(t)=E(0).
+  }
+  \label{eq:bounded-wave-energy-conservation}
+\end{equation}
+\end{corollary}
+
+Thus the boundary does not dissipate energy under these ideal boundary
+conditions; instead, it reflects the wave back into the domain.
+
+The same calculation immediately yields uniqueness.
+
+\begin{theorem}[Uniqueness]
+\label{thm:bounded-wave-uniqueness}
+Assume that $\Omega$ has sufficiently smooth boundary.  Then the
+initial--boundary value problem
+\eqref{eq:wave-bounded-dirichlet} has at most one sufficiently regular
+finite-energy solution.
+\end{theorem}
+
+\begin{proof}
+Let $u$ and $v$ be two solutions with the same initial, boundary, and
+forcing data, and set
+\[
+  w=u-v.
+\]
+Then
+\[
+  \begin{cases}
+    w_{tt}-c^2\Delta w=0,
+      & x\in\Omega,\ t>0,\\
+    w(x,0)=0,\\
+    w_t(x,0)=0,\\
+    w=0,
+      & x\in\partial\Omega.
+  \end{cases}
+\]
+The energy of $w$ satisfies
+\[
+  E_w(t)=E_w(0)=0.
+\]
+Consequently,
+\[
+  w_t=0,
+  \qquad
+  \nabla w=0
+\]
+in $\Omega$.  Thus $w$ is constant in space and time.  Since
+$w(x,0)=0$,
+\[
+  w\equiv0.
+\]
+\end{proof}
+
+For a forced problem, Theorem~\ref{thm:bounded-wave-energy} similarly gives
+\[
+  E'(t)
+  =
+  \int_\Omega fu_t\,dx
+\]
+under homogeneous boundary conditions, and hence
+\[
+  \sqrt{E(t)}
+  \le
+  \sqrt{E(0)}
+  +
+  \frac1{\sqrt2}
+  \int_0^t
+  \|f(\cdot,s)\|_{L^2(\Omega)}\,ds.
+\]
+Thus the solution depends continuously on the initial data and the forcing
+in the natural energy norm.
+
+\begin{remark}[Boundary flux]
+The quantity
+\[
+  c^2u_t\frac{\partial u}{\partial\nu}
+\]
+represents the energy flux through the boundary.  For homogeneous
+Dirichlet or Neumann conditions this flux vanishes.  More general boundary
+conditions may allow energy to enter or leave the domain.
+\end{remark}
+
+
+\subsection{Eigenfunctions and the Galerkin Method}
+
+The spatial operator on a bounded domain has a discrete spectral structure.
+For homogeneous Dirichlet boundary conditions, consider the eigenvalue
+problem
+\begin{equation}
+  \begin{cases}
+    -\Delta\phi_k=\lambda_k\phi_k,
+      & x\in\Omega,\\
+    \phi_k=0,
+      & x\in\partial\Omega.
+  \end{cases}
+  \label{eq:dirichlet-laplacian-eigenproblem}
+\end{equation}
+We assume that the eigenfunctions are chosen orthonormally:
+\begin{equation}
+  \int_\Omega
+  \phi_j(x)\phi_k(x)\,dx
+  =
+  \delta_{jk}.
+  \label{eq:wave-eigenfunction-orthonormality}
+\end{equation}
+For sufficiently regular bounded domains, the eigenvalues may be ordered as
+\[
+  0<\lambda_1\le\lambda_2\le\cdots,
+  \qquad
+  \lambda_k\to\infty,
+\]
+and the eigenfunctions form a complete orthonormal system in
+$L^2(\Omega)$.
+
+The formal expansion
+\begin{equation}
+  u(x,t)
+  =
+  \sum_{k=1}^{\infty}
+  a_k(t)\phi_k(x)
+  \label{eq:wave-eigenfunction-expansion}
+\end{equation}
+automatically satisfies the homogeneous Dirichlet boundary condition.
+
+Expand also
+\[
+  f(x,t)
+  =
+  \sum_{k=1}^{\infty}
+  f_k(t)\phi_k(x),
+\]
+where
+\[
+  f_k(t)
+  =
+  \int_\Omega
+  f(x,t)\phi_k(x)\,dx.
+\]
+Substituting \eqref{eq:wave-eigenfunction-expansion} into the wave equation
+and projecting onto $\phi_k$ gives
+\begin{equation}
+  \boxed{
+  a_k''(t)
+  +
+  c^2\lambda_k a_k(t)
+  =
+  f_k(t).
+  }
+  \label{eq:wave-modal-ode}
+\end{equation}
+Thus a PDE on $\Omega$ has been reduced formally to a countable family of
+second-order ODEs.
+
+The initial conditions become
+\begin{equation}
+  a_k(0)
+  =
+  u_{0,k}
+  :=
+  \int_\Omega
+  u_0(x)\phi_k(x)\,dx,
+  \label{eq:wave-ak-initial}
+\end{equation}
+and
+\begin{equation}
+  a_k'(0)
+  =
+  u_{1,k}
+  :=
+  \int_\Omega
+  u_1(x)\phi_k(x)\,dx.
+  \label{eq:wave-ak-velocity}
+\end{equation}
+
+For the homogeneous equation $f=0$,
+\begin{equation}
+  \boxed{
+  a_k(t)
+  =
+  u_{0,k}
+  \cos(c\sqrt{\lambda_k}\,t)
+  +
+  \frac{u_{1,k}}{c\sqrt{\lambda_k}}
+  \sin(c\sqrt{\lambda_k}\,t).
+  }
+  \label{eq:wave-modal-solution}
+\end{equation}
+Hence formally
+\begin{equation}
+\boxed{
+u(x,t)
+=
+\sum_{k=1}^{\infty}
+\left[
+  u_{0,k}\cos(c\sqrt{\lambda_k}\,t)
+  +
+  \frac{u_{1,k}}{c\sqrt{\lambda_k}}
+  \sin(c\sqrt{\lambda_k}\,t)
+\right]
+\phi_k(x).
+}
+\label{eq:bounded-wave-spectral-formula}
+\end{equation}
+
+With forcing present, Duhamel's formula for
+\eqref{eq:wave-modal-ode} gives
+\begin{align}
+a_k(t)
+={}&
+u_{0,k}\cos(c\sqrt{\lambda_k}\,t)
++
+\frac{u_{1,k}}{c\sqrt{\lambda_k}}
+\sin(c\sqrt{\lambda_k}\,t)
+\nonumber\\
+&+
+\frac1{c\sqrt{\lambda_k}}
+\int_0^t
+\sin\bigl(c\sqrt{\lambda_k}(t-s)\bigr)
+f_k(s)\,ds.
+\label{eq:forced-wave-modal-solution}
+\end{align}
+
+\begin{observation}[Normal modes]
+Each eigenfunction $\phi_k$ is a spatial normal mode and oscillates with
+angular frequency
+\[
+  \omega_k=c\sqrt{\lambda_k}.
+\]
+Unlike the heat equation, where the same eigenmode decays as
+\[
+  e^{-c^2\lambda_k t},
+\]
+the undamped wave equation preserves every mode as an oscillation.
+This spectral contrast reflects the difference between parabolic
+dissipation and hyperbolic energy conservation.
+\end{observation}
+
+The infinite series above motivates the rigorous Galerkin procedure.
+Instead of solving directly for $u$, one first seeks
+\begin{equation}
+  u^{(N)}(x,t)
+  =
+  \sum_{k=1}^N
+  a_k^{(N)}(t)\phi_k(x).
+  \label{eq:wave-galerkin-approximation}
+\end{equation}
+The coefficients solve a finite system of ODEs obtained by requiring
+\begin{equation}
+  \int_\Omega
+  \bigl(
+    u_{tt}^{(N)}
+    -
+    c^2\Delta u^{(N)}
+    -
+    f
+  \bigr)
+  \phi_j\,dx
+  =
+  0,
+  \qquad
+  j=1,\ldots,N.
+  \label{eq:wave-galerkin-equations}
+\end{equation}
+Finite-dimensional ODE theory gives $u^{(N)}$.  Energy estimates are then
+used to obtain bounds independent of $N$, after which one seeks a
+convergent subsequence as
+\[
+  N\to\infty.
+\]
+
+\begin{remark}[What remains beyond the classical theory]
+The formal expansion
+\eqref{eq:bounded-wave-spectral-formula} is not by itself an existence
+proof.  One must justify convergence of the series, passage to the limit
+in the equation, attainment of the initial data, and the boundary
+condition.
+
+These questions naturally require Hilbert-space methods, Sobolev spaces,
+compactness, and spectral theory.  They belong to the modern theory of
+weak solutions rather than to the classical representation theory
+developed in this chapter.
+\end{remark}
+
+
+\subsection{The Finite-Energy Viewpoint}
+
+The preceding estimates indicate the correct function spaces for the wave
+equation.  Under homogeneous Dirichlet boundary conditions, the energy
+\[
+  E(t)
+  =
+  \frac12
+  \left(
+    \|u_t(t)\|_{L^2(\Omega)}^2
+    +
+    c^2\|\nabla u(t)\|_{L^2(\Omega)}^2
+  \right)
+\]
+suggests initial data
+\begin{equation}
+  \boxed{
+  (u_0,u_1)
+  \in
+  H_0^1(\Omega)\times L^2(\Omega).
+  }
+  \label{eq:natural-wave-energy-space}
+\end{equation}
+This product space is called the natural \emph{energy space} for the
+Dirichlet wave equation.
+
+At this level a solution need not possess two classical derivatives.
+Instead, the equation is interpreted weakly, while the energy estimate
+continues to provide the fundamental control.
+
+\begin{observation}[From classical to modern wave equations]
+The development of this chapter can now be summarized as
+\[
+  \boxed{
+  \begin{array}{c}
+  \text{characteristics and D'Alembert's formula}
+  \\[1mm]
+  \downarrow
+  \\[1mm]
+  \text{finite propagation and reflection}
+  \\[1mm]
+  \downarrow
+  \\[1mm]
+  \text{energy conservation}
+  \\[1mm]
+  \downarrow
+  \\[1mm]
+  \text{spherical means and dimension-dependent formulas}
+  \\[1mm]
+  \downarrow
+  \\[1mm]
+  \text{energy spaces and Galerkin approximation}.
+  \end{array}}
+\]
+The explicit formulas belong mainly to constant-coefficient problems with
+special geometry; the energy method persists far beyond them.
+\end{observation}
+
+This point of view is the natural entrance to the modern theory of
+hyperbolic PDE, where weak solutions, variable coefficients, nonlinear
+equations, and evolution equations are studied through functional
+analysis rather than explicit representation.
+
+
+\Needspace{19\baselineskip}
+\begin{exercise}[Energy with Neumann boundary conditions]
+Suppose
+\[
+  u_{tt}-c^2\Delta u=0
+\]
+in $\Omega$ and
+\[
+  \frac{\partial u}{\partial\nu}=0
+\]
+on $\partial\Omega$.  Prove directly that
+\[
+  E(t)=E(0).
+\]
+Why does the energy no longer determine the spatially constant component
+of $u$?
+\end{exercise}
+
+\begin{exercise}[Modal energy]
+For a homogeneous Dirichlet solution of the form
+\[
+  u(x,t)
+  =
+  \sum_{k=1}^{\infty}
+  a_k(t)\phi_k(x),
+\]
+show formally that
+\[
+  E(t)
+  =
+  \frac12
+  \sum_{k=1}^{\infty}
+  \left(
+    |a_k'(t)|^2
+    +
+    c^2\lambda_k|a_k(t)|^2
+  \right).
+\]
+Use the modal ODE
+\[
+  a_k''+c^2\lambda_k a_k=0
+\]
+to verify energy conservation mode by mode.
+\end{exercise}

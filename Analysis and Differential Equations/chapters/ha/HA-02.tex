@@ -1,0 +1,2791 @@
+\HAChapter{02}{The Hardy--Littlewood Maximal Function}{\HABookSource{25--47}}
+\label{ch:maximal-function}
+
+\HABriefing{
+  focus={Level sets, weak type $(1,1)$ and Lebesgue differentiation.},
+  advice={One narrow spike can raise the average on many overlapping balls.},
+  duty={Control the overlap before adding their volumes.}
+}{
+  objective={Use a bound on the size of $\{Mf>\lambda\}$ to show that shrinking averages recover $f$ almost everywhere.},
+  prerequisites={Lebesgue measure, averages over cubes and density of continuous functions in $L^1$.},
+  route={\HARoute
+    {Select maximal dyadic cubes on which the average of $|f|$ exceeds~$\lambda$.}
+    {Compare balls with nearby dyadic cubes.}
+    {Interpolate with the $L^\infty$ bound.}},
+  output={\textbf{Theorem~\ref{th:c2-hl-maximal}.} For $\lambda>0$, $|\{Mf>\lambda\}|\le C_n\|f\|_1/\lambda$. For $1<p<\infty$, $\|Mf\|_p\le C_{n,p}\|f\|_p$.}
+}
+
+\clearpage
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\MXlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\MXavg}[2]{\langle #1\rangle_{#2}}
+\newcommand{\MXR}{\mathbb R}
+\newcommand{\MXone}{\mathbf 1}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 25
+\section{Approximations of the identity}\label{sec:approximations-of-identity}
+
+Suppose we take a temperature reading at a fixed point $x$ an instant
+after the heat starts to flow. Does the reading tend to the initial
+temperature at $x$? In \eqref{eq:c1-time} the reading at time $s$ is
+$W_t*f(x)$ with $t=\sqrt{4\pi s}$. The proof of convergence in norm
+allows a small set of points where the error is large. That set can
+move with $t$. We first isolate exactly what the norm argument gives.
+
+\HAIdea{Dilation moves the scale from the kernel to the input}
+For $\phi\in L^1(\MXR^n)$ write $\phi_t(y)=t^{-n}\phi(y/t)$, $t>0$.
+If $\int\phi=1$, these dilates tend to the point mass at zero in
+$\mathcal S'$. Indeed, for a Schwartz test function $g$,
+\[
+ \int \phi_t(y)g(y)\,dy=\int\phi(z)g(tz)\,dz\longrightarrow g(0)
+\]
+by domination by $\|g\|_\infty|\phi|$. Testing against $g(x-\cdot)$
+gives $\phi_t*g(x)\to g(x)$ at every $x$. This calculation explains the
+term \emph{approximation of the identity}. It also shows what changes
+when the mass is $m$ instead of one. The limit is then $mg(x)$.
+
+We allow a more general family of integrable kernels $K_t$. The three
+conditions we shall use are
+\begin{equation}\label{eq:c2-ai}
+ \int K_t=1,\qquad A=\sup_{t>0}\int |K_t|<\infty,\qquad
+ \lim_{t\downarrow0}\int_{|y|\ge\delta}|K_t(y)|\,dy=0
+ \quad(\delta>0).
+\end{equation}
+For dilates the substitution $y=tz$ has $dy=t^n\,dz$, so it gives
+three useful identities,
+\begin{align*}
+ \int\phi_t(y)\,dy &=\int\phi(z)\,dz,\\
+ \int|\phi_t(y)|\,dy &=\int|\phi(z)|\,dz,\\
+ \int_{|y|\ge\delta}|\phi_t(y)|\,dy
+   &=\int_{|z|\ge\delta/t}|\phi(z)|\,dz .
+\end{align*}
+The last integral tends to zero since $\delta/t\to\infty$ and
+$|\phi|$ is integrable. No pointwise decay estimate on $\phi$ enters
+here. In particular the scale for the real Fej\'er kernel $F_R$ of
+\eqref{eq:c1-realfejer} is $1/R$, whereas for the Poisson kernel of
+\eqref{eq:c1-pkernel} it is the height $t$ itself.
+
+\begin{theorem}[Approximation in norm]\label{th:c2-ai}
+Under \eqref{eq:c2-ai}, $K_t*f\to f$ in $L^p(\MXR^n)$ for
+$1\le p<\infty$. Convergence is uniform for $f\in C_0(\MXR^n)$
+and, more generally, for bounded uniformly continuous $f$.
+\end{theorem}
+\begin{proof}
+For finite $p$, Young's inequality gives an $L^p$ convolution for each
+$t$. The mass condition puts $f(x)$ under the integral. As in
+\eqref{eq:c1-ai}, Minkowski's inequality and translation invariance give
+\[
+ \|K_t*f-f\|_p
+ \le A\sup_{|y|<\delta}\|f(\cdot-y)-f\|_p
+     +2\|f\|_p\int_{|y|\ge\delta}|K_t(y)|\,dy .
+\]
+To control the supremum choose $g$ continuous with compact support.
+Take a fixed ball $B$ containing this support and all its translates
+by $|y|<1$. For $0<\delta<1$ and $p<\infty$,
+\begin{align*}
+ \sup_{|y|<\delta}\|f(\cdot-y)-f\|_p
+ &\le 2\|f-g\|_p+\sup_{|y|<\delta}\|g(\cdot-y)-g\|_p\\
+ &\le 2\|f-g\|_p+|B|^{1/p}
+             \sup_{|y|<\delta,\,x\in B}|g(x-y)-g(x)|.
+\end{align*}
+First make $\|f-g\|_p$ small by density, then shrink $\delta$ by
+uniform continuity of this fixed $g$. This makes the first term in
+the convolution bound small. With $\delta$ now fixed, let $t$
+decrease to handle its tail term. In the uniform case apply uniform
+continuity of $f$ directly. A continuous function vanishing at
+infinity has this property by first making it small outside a large
+ball and then enlarging that ball by one.
+
+\end{proof}
+
+For finite $p$ choose $t_j\downarrow0$ so that
+$\sum_j\|K_{t_j}*f-f\|_p^p<\infty$. Tonelli makes the corresponding
+sum of pointwise $p$th powers finite almost everywhere. Thus if the
+full limit exists, its value is determined almost everywhere.
+Existence is another matter. The sequence of moving intervals in
+\S\ref{sec:norm-convergence} illustrates the distinction for general
+sequences. Can it really occur for convolutions?
+
+\HARemark{A first moment can shift the average}
+A simple computation clarifies what the hypotheses allow. On the
+line suppose $\int\phi=1$ and $\int|y|^2|\phi(y)|\,dy<\infty$.
+For a bounded twice continuously differentiable $f$ with bounded
+first two derivatives, two integrations of the fundamental theorem
+of calculus give
+\[
+ f(x-ty)-f(x)
+ =-tyf'(x)+t^2y^2\int_0^1(1-s)f''(x-sty)\,ds .
+\]
+For example, the factor $1-s$ is obtained by interchanging the
+integrals in $\int_0^1\int_0^u f''(x-sty)\,ds\,du$.
+The first absolute moment exists since $|y|\le1+y^2$. Integration
+against $\phi$ therefore gives
+\[
+ \left|\phi_t*f(x)-f(x)+t f'(x)\int y\phi(y)\,dy\right|
+ \le\frac{t^2}{2}\|f''\|_\infty\int y^2|\phi(y)|\,dy .
+\]
+For $\phi=\MXone_{(0,1)}$ the first-order term of the error is
+$-tf'(x)/2$. For the centered profile $\phi=\MXone_{(-1,1)}/2$
+it vanishes and the bound becomes $t^2\|f''\|_\infty/6$.
+Even a signed profile such as
+$\phi=2\MXone_{(0,1)}-\MXone_{(1,2)}$ gives norm convergence,
+although its absolute mass is three. The Poisson kernel on the line
+has infinite first absolute moment. The preceding expansion therefore
+needs more than the mass and tail conditions alone.
+
+\HARemark{Calculate both sides of a jump}
+Use the signed profile $a=2\MXone_{(0,1)}-\MXone_{(1,2)}$ and
+the centered profile $b=\MXone_{(-1,1)}/2$. Put
+$f=\MXone_{[0,1]}$. Near its left endpoint set $x=ts$ with
+$|s|\le 5/2$ and $0<t<1/4$. For either profile $h$,
+\[
+ h_t*f(ts)=\int h(z)\MXone_{\{0\le t(s-z)\le1\}}\,dz
+   =\int_{s-1/t}^s h(z)\,dz=\int_{-\infty}^s h(z)\,dz .
+\]
+The last equality holds because $s-1/t<-1$, to the left of both
+supports. To find $a_t*f(ts)$ at $s=3/2$, add the positive rectangle
+of area two and the negative rectangle of signed area $-1/2$.
+The entire calculation is
+\[
+ a_t*f(ts)=
+ \begin{cases}
+  0&s\le0,\\2s&0<s\le1,\\3-s&1<s\le2,\\1&s>2 ,
+ \end{cases}
+ \qquad
+ b_t*f(ts)=
+ \begin{cases}
+  0&s\le-1,\\
+  (1+s)/2&-1<s<1,\\
+  1&s\ge1.
+ \end{cases}
+\]
+
+\input{figures/learn02-steps}
+
+For the centered profile the error near zero is
+$(1-|x|/t)/2$ in absolute value when $|x|<t$, up to the value at
+the jump. Reflection gives a second copy at $x=1$ and the error
+vanishes elsewhere. Thus for $1\le p<\infty$,
+\[
+ \|b_t*f-f\|_p^p
+ =4\int_0^t\left(\frac{1-x/t}{2}\right)^p dx
+ =\frac{4t}{2^p(p+1)}.
+\]
+The $L^1$ error is $t$, the $L^2$ error is $\sqrt{t/3}$ and the
+essential supremum is $1/2$ at every such scale.
+
+\HARemark{A moving center can spoil the pointwise limit}
+There is a sequence of nonnegative smooth kernels of mass one,
+supported ever closer to zero, whose convolutions with a bounded
+integrable function diverge on a set of positive measure. The
+kernels in this construction change shape as well as scale.
+
+Enumerate the rationals in $(0,1)$ as $r_i$, $i\ge1$, and take
+\[
+ U=(0,1)\cap\bigcup_{i\ge1}(r_i-2^{-i-3},r_i+2^{-i-3}),
+ \qquad f=\MXone_U .
+\]
+Then $U$ is open and dense in $[0,1]$ in the relative topology and
+$|U|\le\sum_i2^{-i-2}=1/4$. Fix a generation $j\ge1$. For each
+$x\in[0,1]$ find $u\in U$ with $|x-u|<2^{-j-1}$. Choose
+$0<\rho<2^{-j-1}$ so small that $(u-2\rho,u+2\rho)\subset U$.
+Take a smooth nonnegative kernel $K_{j,x}$ of mass one supported in
+the interval of radius $\rho$ about $x-u$. Such a kernel is obtained
+by translating and rescaling a fixed bump. Then
+\[
+ \operatorname{supp} K_{j,x}\subset(-2^{-j},2^{-j}),\qquad
+ K_{j,x}*f(z)=1\quad\text{whenever }|z-x|<\rho .
+\]
+To check the sign of the translation, write $z=x+h$ and
+$y=(x-u)+v$. Then
+\[
+ |y|\le |x-u|+|v|<2^{-j},\qquad
+ z-y=u+h-v,\qquad |(z-y)-u|\le |h|+|v|<2\rho.
+\]
+Thus $f(z-y)=1$ on the kernel support. This explains why a single
+kernel chosen for $x$ works on the whole open interval
+$(x-\rho,x+\rho)$. A finite subcover of $[0,1]$ by these intervals
+gives a finite list of kernels at generation $j$.
+
+Concatenate the lists in order of increasing $j$, calling the result
+$K_1,K_2,\ldots$ for this example. The proof of
+Theorem~\ref{th:c2-ai} gives $K_m*f\to f$ in $L^1$, since every
+support in the tail eventually lies inside any prescribed neighbourhood
+of zero. Along a subsequence we thus have convergence to zero almost
+everywhere on $[0,1]\setminus U$. At every point of this complement
+there is also a value one in every generation. Combining the two
+observations and using $0\le K_m*f\le1$ gives
+\[
+ \liminf_m K_m*f(x)=0,\qquad\limsup_m K_m*f(x)=1
+ \quad\text{for a.e. }x\in[0,1]\setminus U .
+\]
+This is a set of divergence of measure at least $3/4$.
+The difficulty is to estimate the set where \emph{some} error at a
+small scale is large.
+
+% Textbook, p. 26
+\section[Weak-type inequalities and almost everywhere convergence]{Weak-type inequalities and\newline almost everywhere convergence}\label{sec:weak-type-convergence}
+
+\HAIdea{Estimate the set where some scale produces a large error}
+Let $T$ take functions on $(X,\mu)$ to measurable functions on
+$(Y,\nu)$. For a function $h$ on the latter space write
+$d_h(\lambda)=\nu\{y:|h(y)|>\lambda\}$. This decreasing function of
+$\lambda>0$ is its \emph{distribution function}. We say $T$ has
+\emph{weak type} $(p,q)$ with constant $A$ if
+\begin{equation}\label{eq:c2-weak}
+ d_{Tf}(\lambda)\le (A\|f\|_{L^p(\mu)}/\lambda)^q
+ \qquad (f\in L^p(\mu),\ \lambda>0).
+\end{equation}
+Here $q<\infty$. Equivalently $\|Tf\|_{q,\infty}\le A\|f\|_p$,
+where $\|h\|_{q,\infty}=\sup_{\lambda>0}\lambda d_h(\lambda)^{1/q}$.
+Strong type $(p,q)$ means $\|Tf\|_{L^q(\nu)}\le A\|f\|_{L^p(\mu)}$.
+For $q=\infty$ weak and strong type have the same meaning.
+
+\HARemark{A weak estimate permits a logarithmic divergence}
+Chebyshev's inequality $\lambda^q d_h(\lambda)\le\int|h|^q$ shows
+that a strong bound supplies a weak one. To reverse the calculation
+we would have to recover the integral from the entire tail. Take
+$h(x)=x^{-1/q}$ on $(0,1)$ with $1\le q<\infty$. Since
+$x^{-1/q}>\lambda$ if and only if $x<\lambda^{-q}$,
+\[
+ d_h(\lambda)=
+ \begin{cases}1,&0<\lambda<1,\\
+               \lambda^{-q},&\lambda\ge1,
+ \end{cases}
+ \qquad
+ \lambda\,d_h(\lambda)^{1/q}=\min(\lambda,1).
+\]
+The weak norm is one. Yet each interval
+$(2^{-j-1},2^{-j})$ contributes
+$\int_{2^{-j-1}}^{2^{-j}}dx/x=\log2$ to $\int|h|^q$. With
+$0<r<q$ the same integral at exponent $r$ is finite,
+\[
+  \int_0^1|h|^r\,dx
+   =\left[\frac{x^{1-r/q}}{1-r/q}\right]_0^1=\frac{q}{q-r}.
+\]
+This last implication depends on the finite size of the domain.
+On $(0,\infty)$ the same $h$ still has weak norm one, while
+$\int_1^\infty x^{-r/q}\,dx$ diverges for $r<q$.
+
+\HARemark{Bounds for separate parameters}
+For a family $T_t$ put $T_{\max}f(x)=\sup_t|T_tf(x)|$. Then
+\[
+ \{T_{\max}f>\lambda\}=\bigcup_t\{|T_tf|>\lambda\}.
+\]
+Translations $T_kf(x)=f(x-k)$, $k\in\mathbb Z$, on $\MXR$ are
+isometries on every $L^p$. For $f=\MXone_{[0,1)}$, fix
+$0<\lambda<1$. The exceptional sets are disjoint,
+\[
+ \{|T_kf|>\lambda\}=[k,k+1),\qquad
+ \left|\left\{\max_{|k|\le m}|T_kf|>\lambda\right\}\right|=2m+1 .
+\]
+Thus single-parameter estimates with constant one coexist with an
+infinite level-set measure for the supremum over all integers.
+
+We work with actual representatives. For each pair $f,g$ the identity
+$T_tf-T_tg=T_t(f-g)$ must hold for all relevant $t$ off a single null
+set. We assume the suprema and limiting errors below are measurable.
+For a sequence of operators on equivalence classes one takes a countable
+union of null sets.
+
+For real parameters, continuity in $t$ on a common
+set of full measure permits us to take suprema on a countable dense
+set in each open parameter interval and extend identities from there.
+For a warning take $u_t(x)=\MXone_{\{t\}}(x)$ on $[0,1]$. Then
+\[
+ \forall t,\quad u_t=0\ \text{a.e.},\qquad
+ \sup_{0\le t\le1}u_t(x)=u_x(x)=1\quad\text{for every }x .
+\]
+
+\begin{theorem}[Closedness of the convergence classes]\label{th:c2-density}
+Let $T_t$ be linear on $L^p(X,\mu)$, with the preceding conventions,
+and suppose $T_{\max}$ is weak $(p,q)$, $1\le p,q\le\infty$.
+For a fixed limiting parameter $t_0$ each of the following classes
+is closed in $L^p$.
+\[
+ \{f:T_tf\to f\ \text{a.e.}\},\qquad
+ \{f:\lim_{t\to t_0}T_tf\ \text{exists and is finite a.e.}\}.
+\]
+For the second class the target may be a different measure space.
+\end{theorem}
+\begin{proof}
+Suppose $g_j\to f$ in $L^p$ and each $g_j$ belongs to the first class.
+Fix $\lambda>0$ and set
+$E_\lambda=\{\limsup_{t\to t_0}|T_tf-f|>\lambda\}$. It depends
+only on $f$. Before taking a limit write
+\begin{align*}
+ T_tf-f &= T_t(f-g_j)+(T_tg_j-g_j)+(g_j-f),\\
+ |T_tf-f|&\le T_{\max}(f-g_j)+|T_tg_j-g_j|+|f-g_j| .
+\end{align*}
+At fixed $j$ the middle term tends to zero almost everywhere.
+Thus outside a null set,
+\[
+ E_\lambda\subset
+  \{T_{\max}(f-g_j)>\lambda/2\}\cup\{|f-g_j|>\lambda/2\}.
+\]
+The weak estimate handles the first set, Chebyshev the second.
+\[
+ \mu(E_\lambda)
+ \le \left(\frac{2A\|f-g_j\|_p}{\lambda}\right)^q
+       +\left(\frac{2\|f-g_j\|_p}{\lambda}\right)^p .
+\]
+A term with infinite exponent is replaced by zero as soon as
+the corresponding essential supremum is below $\lambda/2$.
+Let $j\to\infty$. Taking the union of the null sets $E_{1/k}$ over
+positive integers $k$ proves convergence for $f$.
+
+For the second class we do not know in advance what to subtract.
+Compare two values of the same family. With $U$ running through
+shrinking punctured neighbourhoods of $t_0$, define
+\begin{equation}\label{eq:c2-osc}
+ \omega(f)=\inf_U\sup_{s,t\in U}|T_sf-T_tf|,
+ \qquad \omega(f)\le\omega(g_j)+2T_{\max}(f-g_j).
+\end{equation}
+Indeed for fixed $U$ the triangle inequality gives
+\begin{align*}
+ |T_sf-T_tf|
+ &\le |T_s(f-g_j)|+|T_sg_j-T_tg_j|+|T_t(g_j-f)|\\
+ &\le 2T_{\max}(f-g_j)+\sup_{u,v\in U}|T_ug_j-T_vg_j| .
+\end{align*}
+Take the supremum on the left and then the infimum over $U$ on
+both sides. The first summand is independent of $U$.
+
+A one-sided limit or a limit at infinity uses the corresponding
+intervals. If $\omega(g_j)=0$ almost everywhere, the weak estimate
+at $\lambda/2$ alone gives $\nu\{\omega(f)>\lambda\}=0$.
+The Cauchy criterion in $\mathbb C$ now gives the finite limit.
+\end{proof}
+
+Thus it suffices to prove convergence on a dense class and estimate a
+single maximal operator. The argument also works with a measurable
+weak-type majorant in place of $T_{\max}$. Indeed, even for
+nonmeasurable exceptional sets the same inclusions bound their outer
+measures. This observation will allow rough kernels in
+Corollary~\ref{cor:c2-approx}. The null set can depend on $f$.
+No assertion has been made about a single set of good points for
+every input at once.
+
+\HARemark{A finite limit need not recover the input}
+The second class really is a separate issue. On $[0,1)$ take
+$T_j f(x)=\int_0^1 f(y)\,dy$ at every index. This linear family
+has maximal function bounded in $L^1$ with constant one, and every
+input has a finite limit. Only the constants are recovered. To use
+the first class one must check recovery itself on a dense set.
+
+There is another way to see why convergence on a dense set extends.
+Choose $g_j$ in that set with $\|g_j-f\|_p\le2^{-2j}$. When the
+exponents are finite, the sets
+\[
+ A_j=\{T_{\max}(f-g_j)>2^{-j}\},\qquad
+ B_j=\{|f-g_j|>2^{-j}\}
+\]
+satisfy $\mu(A_j)\le A^q 2^{-jq}$ and $\mu(B_j)\le2^{-jp}$.
+For an infinite exponent the corresponding sets are null for all
+large $j$. The points belonging to infinitely many bad sets form
+\[
+ \bigcap_{m\ge1}\bigcup_{j\ge m}(A_j\cup B_j).
+\]
+Their measure is at most the measure of any tail union. For finite
+exponents this is bounded by
+\[
+ \sum_{j\ge m}(A^q2^{-jq}+2^{-jp})
+  =\frac{A^q2^{-mq}}{1-2^{-q}}+\frac{2^{-mp}}{1-2^{-p}}\to0 .
+\]
+Omit the corresponding summand for an infinite exponent and take
+$m$ large enough. Remove also the countably many null sets for
+convergence of the $g_j$ and the linearity identities.
+
+At any remaining point, fix $j$ sufficiently large. Then
+\[
+ |T_t f(x)-f(x)|\le2^{1-j}+|T_tg_j(x)-g_j(x)|
+\]
+for every relevant $t$. First pass to a limsup in $t$, then take
+$j\to\infty$. This construction specifies how to keep a single good
+set while taking the two limits.
+
+% Textbook, p. 28
+\section{The Marcinkiewicz interpolation theorem}\label{sec:marcinkiewicz-interpolation}
+
+\HAIdea{Let the input threshold follow the output level}
+A maximal operator is usually nonlinear. How much of the interpolation
+argument survives if we know only the sizes of its level sets? The
+way to recover the norm is to count a point of height $a$ once at
+each level below $a$, with a suitable weight.
+
+\begin{proposition}[Integration in layers]\label{prop:c2-layer}
+Suppose $\Phi$ is increasing, locally absolutely continuous on
+$[0,\infty)$ and $\Phi(0)=0$. Then
+\[
+ \int_X\Phi(|f|)\,d\mu=\int_0^\infty\Phi'(\lambda)d_f(\lambda)\,d\lambda .
+\]
+In particular $\|f\|_p^p=p\int_0^\infty\lambda^{p-1}d_f(\lambda)\,d\lambda$
+for $0<p<\infty$. Either side may be infinite.
+\end{proposition}
+\begin{proof}
+Write $\Phi(a)=\int_0^\infty\Phi'(\lambda)\MXone_{\{\lambda<a\}}\,d\lambda$.
+Integrate with $a=|f(x)|$ and use Tonelli. Equivalently prove the
+formula for nonnegative simple functions by adding finitely many
+integrals, then increase those functions to $|f|$. This also avoids
+any finiteness restriction on the measure space.
+\end{proof}
+
+\HARemark{A horizontal slice becomes a vertical height}
+For a concrete calculation, set $u=3\MXone_{(0,1)}
++2\MXone_{[1,4)}$. The function $d_u$ is four below level two,
+one from two up to three, and zero from three onwards. In particular
+\[
+ p\int_0^\infty \lambda^{p-1}d_u(\lambda)\,d\lambda
+  =4\cdot2^p+(3^p-2^p)=3^p+3\cdot2^p .
+\]
+\input{figures/learn02-layers}
+
+At $p=1$ the two shaded areas add to $9$. At $p=2$ each slice
+must be multiplied by $2\lambda$ before integrating,
+\[
+ 4\int_0^2 2\lambda\,d\lambda
+    +\int_2^3 2\lambda\,d\lambda=16+5=21.
+\]
+The direct calculation gives $3^2\cdot1+2^2\cdot3=21$.
+
+An equally useful calculation starts the integration at $s>0$.
+Writing $|f|=s+(|f|-s)$ on $\{|f|>s\}$ gives
+\[
+ \int_{\{|f|>s\}}|f|
+    =s\,d_f(s)+\int_s^\infty d_f(\lambda)\,d\lambda .
+\]
+The term $s\,d_f(s)$ accounts for the part of each column below
+the threshold. We shall need it in the iteration for rectangles.
+
+Inserting a weak $(p,p)$ bound at every level would leave
+$\int_0^\infty d\lambda/\lambda$. We need different powers at the
+two ends. An operator $T$ is \emph{sublinear} if
+$|T(f+g)|\le |Tf|+|Tg|$ and $|T(cf)|=|c||Tf|$ almost everywhere.
+The supremum of the absolute values of a linear family satisfies
+these inequalities with our convention on representatives.
+
+\begin{theorem}[Marcinkiewicz interpolation]\label{th:c2-marcinkiewicz}
+Let $1\le p_0<p_1\le\infty$. Suppose $T$ is sublinear on
+$L^{p_0}(\mu)+L^{p_1}(\mu)$ and has weak types $(p_i,p_i)$ into
+$(Y,\nu)$ with constants $A_i$, $i=0,1$. For $0<\theta<1$,
+\[
+ \frac1p=\frac{1-\theta}{p_0}+\frac{\theta}{p_1}
+ \quad\Longrightarrow\quad
+ \|Tf\|_p\le C_{p_0,p_1,p}A_0^{1-\theta}A_1^\theta\|f\|_p .
+\]
+\end{theorem}
+\begin{proof}
+We can enlarge the constants slightly and assume they are positive.
+Fix $f\in L^p$. At each output level $\lambda$ we set a new input
+threshold $c\lambda$, where $c>0$ is independent of $\lambda$, and put
+\[
+ f_0=f\MXone_{\{|f|>c\lambda\}},\qquad
+ f_1=f\MXone_{\{|f|\le c\lambda\}} .
+\]
+Large values cost less at the smaller exponent. Indeed
+$|f_0|^{p_0}\le(c\lambda)^{p_0-p}|f|^p$, and for finite $p_1$,
+$|f_1|^{p_1}\le(c\lambda)^{p_1-p}|f|^p$. For $p_1=\infty$ we have
+$\|f_1\|_\infty\le c\lambda$. This verifies membership in the sum
+space. Sublinearity gives
+\[
+ d_{Tf}(\lambda)\le d_{Tf_0}(\lambda/2)+d_{Tf_1}(\lambda/2).
+\]
+Apply the endpoint bounds before integrating. By
+Proposition~\ref{prop:c2-layer}, the contribution to $\|Tf\|_p^p$
+from the first term is bounded by
+\begin{align*}
+ &p(2A_0)^{p_0}\int_0^\infty
+  \lambda^{p-p_0-1}\int_{\{|f|>c\lambda\}}|f|^{p_0}\,d\mu\,d\lambda\\
+ &\quad=p(2A_0)^{p_0}\int_{\{|f|>0\}} |f|^{p_0}
+             \int_0^{|f|/c}\lambda^{p-p_0-1}\,d\lambda\,d\mu
+ =\frac{p(2A_0)^{p_0}c^{p_0-p}}{p-p_0}\|f\|_p^p .
+\end{align*}
+The interchange uses nonnegativity. The inner integral converges
+at zero precisely because $p>p_0$. For $p_1<\infty$ the inequality
+$|f|\le c\lambda$ reverses the interval of integration. We obtain
+the second bound
+\[
+ p(2A_1)^{p_1}\int_{\{|f|>0\}} |f|^{p_1}
+       \int_{|f|/c}^{\infty}\lambda^{p-p_1-1}\,d\lambda\,d\mu
+ =\frac{p(2A_1)^{p_1}c^{p_1-p}}{p_1-p}\|f\|_p^p .
+\]
+Here convergence at infinity uses $p<p_1$. Choose $c$ so that
+$(2A_0c)^{p_0}=(2A_1c)^{p_1}$. After taking $p$th roots the exponent
+of $A_1$ is $p_1(p-p_0)/(p(p_1-p_0))=\theta$, and that of $A_0$ is
+$1-\theta$.
+
+Here is the algebra behind this choice. Before taking roots we have
+two powers of $c$ with opposite signs. Factoring out $c^{-p}$,
+we can make the remaining numerators agree by taking
+\[
+ c=\left(\frac{(2A_0)^{p_0}}{(2A_1)^{p_1}}\right)^{1/(p_1-p_0)} .
+\]
+With this value,
+\[
+ (2A_0)^{p_0}c^{p_0-p}
+ = (2A_0)^{p_0(p_1-p)/(p_1-p_0)}
+   (2A_1)^{p_1(p-p_0)/(p_1-p_0)}
+ =2^p A_0^{p(1-\theta)}A_1^{p\theta} .
+\]
+Thus $2[p/(p-p_0)+p/(p_1-p)]^{1/p}$ is an admissible constant
+in the finite-endpoint case. The singular factors record which
+inner integrals would cease to converge at the endpoints.
+
+If $p_1=\infty$, take $c=(2A_1)^{-1}$. The low part then satisfies
+$|Tf_1|\le\lambda/2$ almost everywhere at this level. Only the first
+integral remains, with constant
+$p(2A_0)^{p_0}(2A_1)^{p-p_0}/(p-p_0)$ before taking roots.
+Here $1-\theta=p_0/p$. This proves the assertion in both cases.
+\end{proof}
+
+\HARemark{Run the argument for exponents one, two and three}
+Take $p_0=1$, $p=2$, $p_1=3$, $A_0=A_1=1$. Here
+$\theta=3/4$ since $1/2=1-\theta+\theta/3$. Set $c=1/2$.
+For $a=|f(x)|>0$, a single input value belongs to the high part
+precisely when $\lambda<2a$. At fixed $x$ the two contributions,
+including the layer weight $2\lambda$, become
+\begin{align*}
+ \int_0^{2a}2\lambda\frac{2a}{\lambda}\,d\lambda
+     &=4a(2a)=8a^2,\\
+ \int_{2a}^\infty 2\lambda\left(\frac{2a}{\lambda}\right)^3\,d\lambda
+     &=16a^3\left[-\frac1\lambda\right]_{2a}^\infty=8a^2 .
+\end{align*}
+Zero input contributes zero. Adding and integrating in $x$ gives
+$\|Tf\|_2^2\le16\|f\|_2^2$. Reversing the two intervals would
+integrate a constant to infinity and $\lambda^{-2}$ down to zero,
+so both integrals would diverge.
+
+For instance, the factor $(p-1)^{-1/p}$ which occurs when interpolating
+from weak $(1,1)$ to $L^\infty$ grows without bound as $p\downarrow1$.
+One cannot insert $p=1$ as a final step of the argument. A version
+with different input and output exponents is discussed in
+\S\ref{sub:c2-lorentz}.
+
+\HARemark{Change the output measure to match Plancherel}
+We apply the theorem to the operator
+$Tf(\xi)=|\xi|^n\widehat f(\xi)$ on the domain $L^1+L^2$
+of \S\ref{sec:lp-fourier-transform}. Measure the output using
+$d\nu=|\xi|^{-2n}\,d\xi$ off the origin. This measure is
+$\sigma$-finite by covering the punctured space with annuli.
+Plancherel gives
+\[
+ \|Tf\|_{L^2(\nu)}^2
+ =\int|\xi|^{2n}|\widehat f(\xi)|^2 |\xi|^{-2n}\,d\xi=\|f\|_2^2 .
+\]
+For nonzero $f\in L^1$ the inequality $|Tf|>\lambda$ implies
+$|\xi|>R=(\lambda/\|f\|_1)^{1/n}$. With $\omega_n=|B(0,1)|$,
+\[
+ \nu\{|Tf|>\lambda\}\le
+ n\omega_n\int_R^\infty r^{n-1-2n}\,dr
+ =\omega_n R^{-n}=\omega_n\|f\|_1/\lambda .
+\]
+The estimate for $f=0$ is immediate. Interpolating the two bounds
+and putting the weight back into the integral yields
+\[
+ \int |\widehat f(\xi)|^p |\xi|^{-n(2-p)}\,d\xi
+     \le C_{n,p}\|f\|_p^p,\qquad 1<p<2.
+\]
+This explains the weight in Exercise~\ref{fa:ex:2.4}. At $p=1$
+and $\int f\ne0$, continuity bounds $|\widehat f|$ below on a ball
+about zero. The proposed strong integral would then contain
+$\int_0^\delta dr/r$, so the weak first endpoint is essential.
+
+% Textbook, p. 30
+\section{The Hardy--Littlewood maximal function}\label{sec:hardy-littlewood-maximal}
+
+\HAIdea{Choose a radius at each point and estimate the union}
+For the normalized indicator of the unit ball, the dilations in
+\S\ref{sec:approximations-of-identity} simply average over balls.
+How many points can have a large average at some radius? For
+$0<|E|<\infty$ write $\MXavg{h}{E}=|E|^{-1}\int_E h$. Our convention
+throughout the book is
+\begin{equation}\label{eq:c2-maximal}
+ Mf(x)=\sup_{r>0}\MXavg{|f|}{B(x,r)}
+ \qquad (f\in L^1_{\mathrm{loc}}(\MXR^n)).
+\end{equation}
+The value $+\infty$ is allowed. For fixed $r$ the average is continuous
+in $x$. Indeed the indicators of the moving balls converge off the
+limiting sphere and $|f|$ is integrable on a slightly larger ball.
+Thus $\{Mf>\lambda\}$ is open, being a union of open sets. Continuity
+in $r>0$ by the same argument also permits restriction to rational radii.
+
+Write $M_c$ for the centered cube analogue, with sides parallel to the
+axes, and $M_u$ for the supremum over all such cubes containing $x$.
+The inclusions
+\[
+ B(x,r)\subset x+[-r,r]^n\subset \overline B(x,\sqrt n\,r)
+\]
+give $c_nM_c f\le Mf\le C_nM_c f$ by comparing volumes. A cube of
+side $\ell$ containing $x$ lies in the cube of side $2\ell$ centered
+there, so $M_c\le M_u\le 2^n M_c$. The same factor relates uncentered
+and centered balls. Boundaries do not affect these averages. An
+uncentered cube may be enlarged slightly to put $x$ in its interior
+while keeping a strict level inequality, giving measurability as well.
+
+For later estimates we record explicit constants. The ball of
+radius $r$ has volume $\omega_n r^n$ and the centered cube of side
+$2r$ has volume $(2r)^n$. For $u=|f|$ the inner inclusion gives
+\[
+ \frac1{\omega_n r^n}\int_{B(x,r)}u
+ \le\frac{2^n}{\omega_n}\frac1{(2r)^n}
+                 \int_{x+[-r,r]^n}u .
+\]
+The outer inclusion in turn bounds the cube average by
+$\omega_n n^{n/2}2^{-n}$ times the average on $B(x,\sqrt n\,r)$.
+Combining the comparisons gives, in particular,
+\[
+ M_d f\le M_u f\le \omega_n n^{n/2}Mf ,
+\]
+where $M_d$ denotes the supremum over the dyadic cells containing
+$x$ used in the next section. The reverse pointwise comparison with
+$M_d$ fails already on the line. For $f=\MXone_{(-1,0)}$ and $x>0$,
+every standard dyadic interval containing $x$ stays in $[0,\infty)$,
+but a centered interval of radius $x+1$ sees the whole mass of $f$.
+This is the reason for comparing level-set measures later.
+
+\begin{theorem}[Hardy--Littlewood]\label{th:c2-hl-maximal}
+For $f\in L^1(\MXR^n)$ and $\lambda>0$,
+\[
+ |\{Mf>\lambda\}|\le C_n\lambda^{-1}\|f\|_1 .
+\]
+For $1<p\le\infty$, $\|Mf\|_p\le C_{n,p}\|f\|_p$ on $L^p(\MXR^n)$.
+\end{theorem}
+
+Every average is bounded by $\|f\|_\infty$ for bounded data.
+The triangle inequality on each ball gives sublinearity and
+$L^1+L^\infty\subset L^1_{\mathrm{loc}}$. Thus the weak assertion
+will give all the others by Theorem~\ref{th:c2-marcinkiewicz}.
+We prove it on the line first. The higher dimensional step will be
+completed in \S\ref{sec:weak-11-maximal}.
+
+\begin{lemma}[An interval selection]\label{lem:c2-intervals}
+A cover of a compact subset of $\MXR$ by open intervals has a
+finite subcover in which no point belongs to more than two intervals.
+\end{lemma}
+\begin{proof}
+Take a finite subcover and discard redundant intervals until none
+can be removed. Among three intervals through a point, choose those
+that reach farthest left and farthest right. Their union is an interval
+covering the third. If a single interval reaches both extremes, it
+already contains the other two. Either case contradicts minimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c2-hl-maximal} on the line]
+At each $x$ of the open level set choose a centered open interval
+with average of $|f|$ greater than $\lambda$. For any compact subset
+$K$ of the level set the selected intervals of
+Lemma~\ref{lem:c2-intervals} give
+\[
+ \lambda|K|\le\lambda\sum_j |I_j|
+ \le\int |f|\sum_j\MXone_{I_j}\le 2\|f\|_1.
+\]
+Take the supremum over $K$ by inner regularity. This proof also works
+for uncentered intervals.
+\end{proof}
+
+\HARemark{Find the best radius before computing the level sets}
+Let $f=\MXone_{[0,1]}$ and take $x>1$. Measure the length of the
+overlap with $(x-r,x+r)$ and divide by the full length $2r$,
+\[
+ A_r f(x)
+  =\frac{|[0,1]\cap(x-r,x+r)|}{2r}
+  =\begin{cases}
+    0,&0<r\le x-1,\\
+    \tfrac12-\tfrac{x-1}{2r},&x-1<r<x,\\
+    1/(2r),&r\ge x.
+  \end{cases}
+\]
+The middle expression has derivative $(x-1)/(2r^2)>0$, while the
+last derivative is $-1/(2r^2)<0$. The best radius is $x$. For
+$x=2$ the averages at $r=1,3/2,2,3$ are respectively $0,1/6,1/4,1/6$.
+The graph below shows both the optimization and its result. By symmetry,
+up to the two boundary points we have
+\[
+ Mf(x)=
+ \begin{cases}
+  1/[2(1-x)]&x<0,\\
+  1&0<x<1,\\
+  1/(2x)&x>1 .
+ \end{cases}
+\]
+At either endpoint an interval can contain at most half its length
+in $[0,1]$, and every radius at most one attains $1/2$.
+
+\input{figures/learn02-indicator}
+
+For $0<\lambda<1/2$ the left tail condition
+$1/[2(1-x)]>\lambda$ reduces to $x>1-1/(2\lambda)$ and the right
+tail condition to $x<1/(2\lambda)$. Thus
+\[
+ \{Mf>\lambda\}=\left(1-\frac1{2\lambda},\frac1{2\lambda}\right),
+ \qquad |\{Mf>\lambda\}|=\frac1\lambda-1 .
+\]
+The level set is $(0,1)$ for $1/2\le\lambda<1$ and empty for
+$\lambda\ge1$.
+
+This single function has weak $L^1$
+size one and infinite $L^1$ norm after taking $M$. For $p>1$,
+\[
+   \|Mf\|_p^p=1+2^{1-p}\int_1^\infty x^{-p}\,dx
+              =1+\frac{2^{1-p}}{p-1}.
+\]
+Thus the blow-up of the interpolation bound as $p\downarrow1$
+is already visible on an indicator. Placing the observation point
+at an endpoint instead of at the center gives a different maximal
+operator, as we shall see in the notes.
+
+\HARemark{Build a decreasing kernel out of balls}
+A decreasing radial profile is built out of nested balls. The weights
+with which they occur have to be added with their volumes.
+
+In one dimension let $\psi=\MXone_{(-2,2)}+2\MXone_{(-1,1)}$.
+Its heights are three on the inner interval and one on the two
+outer strips. Write $A_r|f|(x)$ for the centered average at radius
+$r$. Then
+\begin{align*}
+ \psi_t*|f|(x)
+  &=\frac1t\int_{-2t}^{2t}|f(x-y)|\,dy
+      +\frac2t\int_{-t}^{t}|f(x-y)|\,dy\\
+  &=4A_{2t}|f|(x)+4A_t|f|(x)\le 8Mf(x).
+\end{align*}
+The coefficient $8$ equals $\|\psi\|_1=4+2\cdot2$.
+At a general level $s$ the set $\{\psi_t>s\}$ tells us which ball
+plays the role of a summand.
+
+\begin{proposition}[Radial majorants]\label{prop:c2-radial}
+Let $\psi\in L^1(\MXR^n)$ be nonnegative, radial and nonincreasing in
+the radius. Then
+$\sup_{t>0}(\psi_t*|f|)(x)\le\|\psi\|_1 Mf(x)$.
+\end{proposition}
+\begin{proof}
+The set $\{\psi_t>s\}$ is a ball $B_s$ centered at zero up to its
+boundary, possibly empty. For $s>0$ its volume is finite. Tonelli gives
+\[
+ \int \psi_t(y)|f(x-y)|\,dy
+ =\int_0^\infty\int_{B_s}|f(x-y)|\,dy\,ds
+ \le Mf(x)\int_0^\infty |B_s|\,ds
+ =Mf(x)\|\psi\|_1 .
+\]
+The last equality uses invariance of the mass under dilation.
+\end{proof}
+
+\begin{corollary}\label{cor:c2-dominate}
+If $|\phi|\le\psi$ almost everywhere with $\psi$ as above, then
+$\sup_{t>0}|\phi_t*f|$ is weak $(1,1)$ and strong $(p,p)$ for
+$1<p\le\infty$, with bounds at most $\|\psi\|_1$ times those for $M$.
+\end{corollary}
+\begin{proof}
+Absolute convergence holds at every scale as soon as $Mf(x)<\infty$,
+by Proposition~\ref{prop:c2-radial}. This gives the bounds from
+Theorem~\ref{th:c2-hl-maximal}. To check measurability even for a rough
+$\phi$, fix such an $x$ and $0<a<b$.
+
+Choose a version satisfying the majorization everywhere. For
+$a\le t\le b$ note that $|y|/t\ge |y|/b$ and the
+profile decreases, so
+\[
+ |\phi_t(y)f(x-y)|\le a^{-n}\psi(y/b)|f(x-y)|
+                 =(b/a)^n\psi_b(y)|f(x-y)|.
+\]
+The integral is at most $(b/a)^n\|\psi\|_1Mf(x)$. Dilations vary
+continuously in $L^1$ as shown below. Thus any sequence $t_j\to t$
+has a subsequence with $\phi_{t_j}\to\phi_t$ almost everywhere in
+$y$. Dominated convergence applies to this subsequence. The argument
+works on every subsequence and proves continuity in $t$. Use rational
+scales and assign zero on the exceptional null set.
+
+\end{proof}
+
+For the continuity argument just used, denote dilation by
+$D_t\phi(y)=t^{-n}\phi(y/t)$. Given $g\in C_c$,
+\[
+ \|D_s\phi-D_t\phi\|_1
+ \le 2\|\phi-g\|_1+\|D_sg-D_tg\|_1 .
+\]
+For $a\le s,t\le b$ all the dilates of $g$ vanish outside one ball
+and are bounded by $a^{-n}\|g\|_\infty$ there. This proves the last
+term tends to zero by dominated convergence as $s\to t$. Approximate
+$\phi$ by $g$.
+
+If the convolutions at a good $x$ failed to converge,
+there would be a sequence whose errors were bounded away from zero.
+The $L^1$ convergence just proved supplies a subsequence converging
+almost everywhere in the integration variable, contradicting the
+dominated convergence argument. The exceptional set of integration
+variables can change with the sequence. The condition on the
+observation point $x$, namely $Mf(x)<\infty$, stays fixed.
+
+\begin{corollary}\label{cor:c2-approx}
+Under the same majorization, write $m=\int\phi$. For $1\le p<\infty$
+and $f\in L^p$, $\phi_t*f(x)\to mf(x)$ almost everywhere as
+$t\downarrow0$. For $f\in C_0$ convergence holds everywhere.
+\end{corollary}
+\begin{proof}
+For continuous compactly supported data the change of variables
+$y=tz$ gives convergence by domination by $\|f\|_\infty|\phi(z)|$.
+For a general input compare with such a $g$. The limiting error is
+bounded by $\|\psi\|_1M(f-g)+|m||f-g|$ almost everywhere.
+The proof of Theorem~\ref{th:c2-density} now applies, including when
+$m=0$. The direct domination argument also covers $C_0$.
+\end{proof}
+
+For $P_1$ and $W_1$ take the kernel itself as majorant. On the line
+$F_1(x)=(\sin(\pi x)/(\pi x))^2$ oscillates, but
+$F_1(x)\le\min(1,(\pi x)^{-2})$. We have thus recovered the full
+almost everywhere limits of the three summability methods of
+\S\ref{sec:fourier-integrals}. The radial hypothesis entered in
+estimating all scales at once. It played no role in
+Theorem~\ref{th:c2-ai}.
+
+\MXlead{Back to the circle.}
+For $f\in L^1(\mathbb T)$ extend $f$ periodically, then restrict the
+extension to $[-1,2]$. For $x\in[0,1]$ this preserves the integrals
+over $|y|\le1/2$ of $f(x-y)$. On this interval
+$F_N(y)\le C\min(N+1,((N+1)y^2)^{-1})$ by the sine formula.
+For $r\ge1/2$, \eqref{eq:c1-disk} gives
+$P_r(y)\le C(1-r)/((1-r)^2+y^2)$. These are dilated integrable
+decreasing majorants on the line. Consequently the two periodic
+suprema near their limiting parameters have weak type $(1,1)$.
+Apply Theorem~\ref{th:c2-density} using continuous data and
+Theorems~\ref{th:c1-fejer} and~\ref{th:c1-abel}. Both families
+recover $f$ almost everywhere, including for integrable data.
+
+% Textbook, p. 32
+\section{The dyadic maximal function}\label{sec:dyadic-maximal}
+
+\HAIdea{Stop at the first scale where the average exceeds the level}
+Two balls may overlap in a thin crescent. We can avoid this geometry
+for a while by keeping only cubes for which intersection forces
+containment. For $k\in\mathbb Z$ let
+\[
+ \mathcal D_k=\{2^{-k}(m+[0,1)^n):m\in\mathbb Z^n\},\qquad
+ \mathcal D=\bigcup_k\mathcal D_k .
+\]
+The half-open convention assigns every $x$ to exactly one cube
+$Q_k(x)$ at each scale, even on the coordinate planes. Bisecting
+every side gives the $2^n$ children of a cube. Reversing this operation
+in the fixed grid gives a unique parent. Iteration shows that two
+intersecting cubes of $\mathcal D$ are nested.
+
+Define $E_k f(x)=\MXavg{f}{Q_k(x)}$. If $f\in L^1$, summing over
+the cells of any union $U$ of cubes in $\mathcal D_k$ gives
+$\int_U E_k f=\int_U f$. This is the defining identity for conditional
+expectation relative to the $\sigma$-algebra of these unions.
+The textbook uses $\sup_k |E_k f|$. It is convenient also to have the
+larger positive maximal operator
+\begin{equation}\label{eq:c2-dyadic}
+ M_d f=\sup_{k\in\mathbb Z}E_k|f|\ge\sup_{k\in\mathbb Z}|E_k f| .
+\end{equation}
+They agree on nonnegative functions. Both are measurable by countability.
+
+\HARemark{Averaging twice keeps the coarser information}
+When $j\le k$, a cube at level $j$ is the union of exactly
+$2^{n(k-j)}$ cells at level $k$. Integrating $E_k f$ over that
+cube adds up precisely the integral of $f$. In the opposite order
+$E_j f$ is already constant on each smaller cell. Thus
+\[
+  E_jE_k f=E_kE_j f=E_j f .
+\]
+If $1\le p<\infty$, H\"older on a single cell gives
+$|Q|\cdot|\MXavg{f}{Q}|^p\le\int_Q|f|^p$, including the triangle
+inequality at $p=1$. Summing proves $\|E_k f\|_p\le\|f\|_p$.
+This estimate alone does not control a choice of $k$ depending on
+the point. The proof below makes that choice without counting any
+point twice.
+
+For example, let $f$ on $[0,1)$ take the successive values
+$6,-2,3,1$ on the four quarters. Record even a coarse average by
+listing its value on every quarter.
+\[
+ \begin{array}{c|rrrr}
+  & [0,1/4)&[1/4,1/2)&[1/2,3/4)&[3/4,1)\\\hline
+  E_2 f &6&-2&3&1\\
+  E_1 f &2&2&2&2\\
+  E_1 |f| &4&4&2&2\\
+  E_0 |f| &3&3&3&3
+ \end{array}
+\]
+The first two quarters show the loss in replacing $E_1|f|$ by
+$|E_1f|$. With threshold $\lambda=3$, the whole interval fails the
+strict test for $|f|$. The left half passes it. Its left quarter also
+passes, but selecting that quarter again would count it twice.
+
+\begin{theorem}[Dyadic maximal inequality and differentiation]\label{th:c2-dyadic}
+For $f\in L^1$ and $\lambda>0$,
+$|\{M_d f>\lambda\}|\le\|f\|_1/\lambda$.
+For every $f\in L^1_{\mathrm{loc}}$, $E_kf\to f$ almost everywhere
+as $k\to+\infty$.
+\end{theorem}
+\begin{proof}
+For $f\in L^1$, $E_k|f|\le 2^{kn}\|f\|_1\to0$ uniformly as
+$k\to-\infty$. At each point where the supremum exceeds $\lambda$
+there is therefore a \emph{first} crossing,
+\[
+ k=k(x)=\min\{m\in\mathbb Z:E_m|f|(x)>\lambda\}.
+\]
+The set is nonempty and bounded below. All points of $Q_k(x)$ have exactly the same
+ancestors and thus the same first crossing. The resulting cubes $Q_j$
+are maximal by inclusion among those with average above the level.
+They are disjoint, since otherwise the smaller one could not be
+maximal. There are at most countably many, and
+\[
+ \{M_d f>\lambda\}=\bigcup_j Q_j,\qquad
+ \lambda\sum_j|Q_j|\le\sum_j\int_{Q_j}|f|\le\|f\|_1 .
+\]
+For continuous data $E_k f(x)\to f(x)$ because the diameter
+$\sqrt n\,2^{-k}$ tends to zero. Apply Theorem~\ref{th:c2-density}
+to the linear averages, with \eqref{eq:c2-dyadic} and the weak
+estimate just proved. This gives the result in $L^1$. For locally
+integrable $f$ apply it to $f\MXone_Q$ on each unit grid cube $Q$.
+For $x\in Q$ and $k\ge0$ the averages there are unchanged. The
+countable collection of unit cubes suffices.
+\end{proof}
+
+A large average tells us little about the largest value in the cube.
+Its \emph{first} occurrence tells us much more about the average
+itself. This extra information is what survives passage to singular
+integrals.
+
+\begin{theorem}[Calder\'on--Zygmund decomposition]\label{th:c2-cz}
+Given $f\in L^1(\MXR^n)$ and $\lambda>0$, there are disjoint
+dyadic cubes $Q_j$ with union $\Omega$ such that
+\[
+ |f|\le\lambda\ \text{a.e. on }\Omega^c,\quad
+ |\Omega|\le\lambda^{-1}\|f\|_1,\quad
+ \lambda<\MXavg{|f|}{Q_j}\le 2^n\lambda .
+\]
+\end{theorem}
+\begin{proof}
+Use the maximal cubes just selected for $|f|$. Outside them all
+dyadic averages of $|f|$ are at most $\lambda$, so differentiation
+gives the first assertion. For the upper bound on an individual cube,
+let $P_j$ be its parent. Since $P_j$ failed the test,
+\[
+ \int_{Q_j}|f|\le\int_{P_j}|f|\le\lambda |P_j|
+       =2^n\lambda|Q_j|.
+\]
+This is the only step costing $2^n$.
+\end{proof}
+
+\HARemark{Replace the peaks without losing their integrals}
+Keep $f$ on $\Omega^c$ and replace it on each $Q_j$ by its
+\emph{signed or complex} average $f_{Q_j}=\MXavg{f}{Q_j}$. Call the
+result $g$ and set $b_j=(f-f_{Q_j})\MXone_{Q_j}$. Then
+\begin{equation}\label{eq:c2-split}
+ f=g+\sum_j b_j,\quad
+ \int b_j=0,\quad \sum_j\|b_j\|_1\le2\sum_j\int_{Q_j}|f|\le2\|f\|_1 .
+\end{equation}
+On each individual $Q=Q_j$ the identities behind the estimates are
+\begin{align*}
+ \int b_j&=\int_Q f-|Q|f_Q=0,\\
+ \int_Q |g|&=|Q|\,|f_Q|=\left|\int_Q f\right|\le\int_Q|f|,\\
+ \int |b_j|&\le\int_Q|f|+|Q|\,|f_Q|\le2\int_Q|f|.
+\end{align*}
+Summing the last inequality uses the disjointness of the selected
+cubes. The first identity is the one we would lose by replacing
+$f_Q$ with $\MXavg{|f|}{Q}$.
+
+The equality holds almost everywhere by disjointness and in $L^1$
+by absolute summability. Replacing each average by the corresponding
+average of $|f|$ bounds its modulus, whence
+\[
+ \|g\|_1\le\|f\|_1,\qquad \|g\|_\infty\le 2^n\lambda,\qquad
+ \|g\|_r^r\le(2^n\lambda)^{r-1}\|f\|_1\quad(1<r<\infty).
+\]
+If $f\in L^r$ as well, Jensen gives $\|g\|_r\le\|f\|_r$ and the
+disjoint sum converges in $L^r$ since its tail is $f-g$ restricted
+to the remaining cubes. The good part has controlled height. The
+bad parts may still be tall, but integrating one against a constant
+now gives zero. This is why we used $f_{Q_j}$ in the replacement.
+
+\HARemark{Compute the good part and the mean-zero remainder}
+On the line take
+\[
+ f=8\MXone_{[0,1/8)}-4\MXone_{[1/8,1/4)},\qquad\lambda=2 .
+\]
+The mass of $|f|$ is $3/2$. Its average on $[0,1)$ is therefore
+$3/2$ and that on $Q=[0,1/2)$ is $3$. Every ancestor of $Q$ fails
+the test. All cells outside $Q$ disjoint from it have zero average,
+so $Q$ is the only selected interval. Throughout $[1/4,1/2)$, the supremum of
+$|E_k f|$ is only $1$ whereas $M_d f=3$. Indeed finer cells there
+see no mass and all larger ancestors dilute the signed integral
+$8/8-4/8=1/2$. We get
+\[
+ g=\MXone_Q,\qquad
+ b=7\MXone_{[0,1/8)}-5\MXone_{[1/8,1/4)}-\MXone_{[1/4,1/2)}.
+\]
+\input{figures/learn02-decomposition}
+
+One can also locate the crossing from the successive averages.
+For $x\in[1/4,1/2)$ the four cells at levels $0,1,2,3$ give
+\[
+ \begin{array}{c|cccc}
+    k&0&1&2&3\\\hline
+    E_k |f|(x)&3/2&3&0&0\\
+    E_k f(x)&1/2&1&0&0
+ \end{array}
+\]
+In particular the whole half-interval is selected even though
+$f(x)=0$ at the point under observation.
+
+The check $7/8-5/8-1/4=0$ would fail with the replacement value $3$.
+If $A$ is Lipschitz on this interval with constant $L$, cancellation
+implies
+\[
+ \left|\int_Q A(y)b(y)\,dy\right|
+ =\left|\int_Q (A(y)-A(1/4))b(y)\,dy\right|
+ \le \tfrac14 L\|b\|_1 .
+\]
+In applications $A$ will be a kernel seen from a point far from
+the interval. One needs a bound on its variation across the interval
+even if its value at the center is large.
+
+Here $\|b\|_1=7/8+5/8+1/4=7/4$. To test the cancellation
+estimate take $A(y)=100+y$. The large constant drops out, leaving
+\begin{align*}
+ \int_Q (100+y)b(y)\,dy
+ &=\frac72\left(\frac18\right)^2
+   -\frac52\left[\left(\frac14\right)^2-\left(\frac18\right)^2\right]
+   -\frac12\left[\left(\frac12\right)^2-\left(\frac14\right)^2\right]\\
+ &=\frac{7-15-12}{128}=-\frac5{32}.
+\end{align*}
+The bound $L\|b\|_1/4=7/16$ works for any constant in place of $100$.
+
+\HARemark{When finer sampling gives fewer surviving modes}
+On $\mathbb T$ the averages
+$A_k u(x)=2^{-k}\sum_{j=0}^{2^k-1}u(x+j2^{-k})$, $k\ge0$,
+become invariant under more translations as $k$ increases. One can
+prove their convergence without a martingale theorem. For a fixed
+final index $N$, partition $\{\max_{0\le k\le N} A_k|u|>\lambda\}$
+by the \emph{last} index $k$ where the level is exceeded. The piece
+is explicitly
+\[
+ D_k=\{A_k|u|>\lambda\}\cap
+       \bigcap_{k<j\le N}\{A_j|u|\le\lambda\}.
+\]
+It is invariant under translation by $2^{-k}$ because for every
+$j\ge k$ this shift is the integer multiple $2^{j-k}$ of the
+sampling step $2^{-j}$. Therefore, for each integer $m$,
+\[
+ \int_{D_k}|u(x+m2^{-k})|\,dx
+ =\int_{D_k+m2^{-k}}|u(y)|\,dy=\int_{D_k}|u(y)|\,dy .
+\]
+Average the identities for $0\le m<2^k$ to obtain
+\[
+ \lambda |D_k|\le\int_{D_k}A_k|u|=\int_{D_k}|u|.
+\]
+Summing over $k$ and letting $N\to\infty$ gives a weak $(1,1)$
+majorant for $\sup_k|A_ku|$. On a mode $e_m$ the geometric sum
+giving $A_k e_m$ is $e_m$ if $2^k$ divides $m$, and zero otherwise.
+Every trigonometric polynomial therefore has $A_kP=\int P$ for
+all large $k$. Density and the second class of
+Theorem~\ref{th:c2-density} give almost everywhere existence for
+$u\in L^1$. To identify the limit, for such a polynomial and large $k$
+\[
+ \left\|A_k u-\int u\right\|_1
+ \le \|A_k(u-P)\|_1+\left|\int(P-u)\right|\le 2\|u-P\|_1.
+\]
+Thus $A_k u\to\int u$ in $L^1$, and a subsequence identifies the
+almost everywhere limit. This explains the last crossing used in
+Exercise~\ref{fa:ex:2.7}.
+
+% Textbook, p. 35
+\section{The weak \texorpdfstring{$(1,1)$}{(1,1)} inequality for the maximal function}\label{sec:weak-11-maximal}
+
+\HAIdea{Cover a cube by several grid cells at one scale}
+An interval straddling zero belongs to no interval of the standard
+dyadic grid, however far up the grid we go. So we cannot simply
+enclose an arbitrary cube in a dyadic ancestor of comparable volume.
+Instead we cover the cube by several cells of one generation. Which
+centers can see a bad cell? Figure~\ref{fig:c2-cubes} compares the
+two enlargements of a selected cube.
+\input{figures/ch02-cubes}
+
+\begin{lemma}[From the grid to ordinary cubes]\label{lem:c2-cover}
+For $u\ge0$ locally integrable and $\lambda>0$,
+\[
+ |\{M_c u>4^n\lambda\}|\le2^n|\{M_d u>\lambda\}|.
+\]
+For $u\in L^1$, the set on the left is contained in the union of
+the concentric doubles of the maximal cubes at height $\lambda$.
+\end{lemma}
+\begin{proof}
+First take $u\in L^1$ and let $Q_j$ be those cubes. Consider a cube
+$S$ centered at $x$ and choose a dyadic length $a$ with
+$a/2<\ell(S)\le a$. Its interior meets at most two grid intervals of
+length $a$ in each coordinate. Writing $\mathcal R$ for the grid
+cubes $R$ of side $a$ meeting $S$ in positive measure, we get
+\[
+ \#\mathcal R\le2^n,\qquad |R|=a^n<2^n|S|.
+\]
+If any such $R$ has average above
+$\lambda$, it lies in a selected cube $Q_j$. For a point $y\in S\cap R$
+and the center $c_j$ of $Q_j$ we then have
+\[
+ |x-c_j|_\infty\le |x-y|_\infty+|y-c_j|_\infty
+ \le \tfrac12\ell(S)+\tfrac12\ell(Q_j)\le\ell(Q_j).
+\]
+Thus $x\in 2Q_j$, taking the doubles closed. Outside all these doubles
+every cell involved has average at most $\lambda$, so
+\[
+ \MXavg{u}{S}\le |S|^{-1}\sum_R\int_Ru
+       \le 2^n(a/\ell(S))^n\lambda\le4^n\lambda .
+\]
+This proves the containment. Add the volumes $2^n|Q_j|$, using
+disjointness only for the original cubes. For general $u$ increase
+$\min(u,k)\MXone_{B(0,k)}$ to $u$. Each average increases, and taking
+the supremum over $k$ commutes with taking the supremum over cubes.
+The strict level sets therefore increase to the required ones.
+\end{proof}
+
+\HARemark{Trace both volume factors on the line}
+Take $S=(-1/4,1/2)$, centered at $x=1/8$ with length $3/4$.
+The grid length in the proof is $a=1$. Neither of the intervals
+$R_-=[-1,0)$ and $R_+=[0,1)$ contains $S$ but together they
+cover it. If each average is at most $\lambda$, then
+\[
+ \MXavg{u}{S}\le\frac{\int_{R_-}u+\int_{R_+}u}{3/4}
+              \le\frac83\lambda<4\lambda .
+\]
+If instead $R_-$ is a selected interval, it misses $x$ but its
+double $[-3/2,1/2]$ contains $x$. In the general estimate $4$
+allows for the two cells and the loss when $|S|$ is only just
+above $a/2$. The extra $2$ below is the cost of doubling the
+selected interval.
+
+\begin{proof}[Completion of Theorem~\ref{th:c2-hl-maximal}]
+Apply Lemma~\ref{lem:c2-cover} at height $4^{-n}\lambda$ and use
+Theorem~\ref{th:c2-dyadic}. The inequalities in order are
+\begin{align*}
+ |\{M_c f>\lambda\}|
+ &\le 2^n|\{M_d f>4^{-n}\lambda\}|\\
+ &\le 2^n4^n\|f\|_1/\lambda =8^n\|f\|_1/\lambda,\\
+ |\{Mf>\lambda\}|
+ &\le |\{M_c f>2^{-n}\omega_n\lambda\}|
+ \le \frac{16^n}{\omega_n}\frac{\|f\|_1}{\lambda}.
+\end{align*}
+The last line uses $M\le(2^n/\omega_n)M_c$. Interpolation as
+described after the theorem now gives the strong estimates.
+
+\end{proof}
+
+\begin{corollary}[Lebesgue differentiation]\label{cor:c2-differentiation}
+For $f\in L^1_{\mathrm{loc}}(\MXR^n)$ and almost every $x$,
+\begin{equation}\label{eq:c2-lebesgue}
+ \lim_{r\downarrow0}\MXavg{|f-f(x)|}{B(x,r)}=0,\qquad
+ \lim_{r\downarrow0}\MXavg{f}{B(x,r)}=f(x).
+\end{equation}
+In particular $|f|\le Mf$ almost everywhere.
+\end{corollary}
+\begin{proof}
+Take $f\in L^1$ first. For a continuous compactly supported $g$,
+the oscillation average of $g$ tends to zero at every point.
+With $B=B(x,r)$, insert $g(y)$ and $g(x)$ and keep the three
+errors separate,
+\begin{align*}
+ \frac1{|B|}\int_B |f(y)-f(x)|\,dy
+ &\le \frac1{|B|}\int_B |f(y)-g(y)|\,dy\\
+ &\quad+\frac1{|B|}\int_B |g(y)-g(x)|\,dy+|g(x)-f(x)|\\
+ &\le M(f-g)(x)+\sup_{y\in B}|g(y)-g(x)|+|g(x)-f(x)|.
+\end{align*}
+Only the middle summand depends on $r$ in the last line. It
+vanishes in the limit, yielding
+\[
+ \limsup_{r\downarrow0}\MXavg{|f-f(x)|}{B(x,r)}
+ \le M(f-g)(x)+|f(x)-g(x)|.
+\]
+
+The average depends continuously on $r>0$ at each point where $f(x)$
+is finite. Its limsup can thus be formed with rational radii. Splitting
+a positive threshold in half bounds the measure of the exceptional
+set by $C_n\|f-g\|_1/\lambda$. Approximate $f$ and use countably many
+thresholds as in Theorem~\ref{th:c2-density}. For $x\in B(0,k)$ and
+$r<1$ we can replace locally integrable $f$ by $f\MXone_{B(0,k+1)}$.
+Letting $k$ run through the positive integers proves the first limit.
+The triangle inequality gives the second and $|f(x)|\le Mf(x)$.
+\end{proof}
+
+A point of the first limit in \eqref{eq:c2-lebesgue} is a
+\emph{Lebesgue point} of the chosen representative. Any ball of radius
+$r$ containing $x$ lies in $B(x,2r)$. In particular, for $x\in B(y,r)$,
+\[
+ \MXavg{|f-f(x)|}{B(y,r)}
+ \le\frac{|B(x,2r)|}{|B(y,r)|}\MXavg{|f-f(x)|}{B(x,2r)}
+ =2^n\MXavg{|f-f(x)|}{B(x,2r)} .
+\]
+This proves
+convergence along all such shrinking balls at once. Inscribed and
+circumscribed balls give the same set of Lebesgue points using cubes.
+For an indicator this says that almost every point of the set has
+density one. For general locally integrable functions, large radii can
+still make $Mf$ infinite. Exercise~\ref{fa:ex:2.5} gives the precise
+alternative.
+
+\HARemark{Place the absolute value inside the average}
+At the origin the signed centered averages of
+$\operatorname{sgn}(x)$ on the line are always zero. The averages of
+the absolute difference from the assigned value zero are always one.
+Hence convergence of signed averages at a point, by itself, cannot
+justify the change of averaging sets just made. In contrast, at any
+Lebesgue point $x$, if $S_j\subset B(x,r_j)$ with
+$|S_j|\ge\eta |B(x,r_j)|$, $\eta>0$ and $r_j\to0$, then
+\[
+ \left|\MXavg{f}{S_j}-f(x)\right|
+ \le \eta^{-1}\MXavg{|f-f(x)|}{B(x,r_j)}\to0 .
+\]
+This contains the case of noncentered balls and explains why
+rectangles with very different side lengths merit separate treatment.
+
+\HARemark{Recover the value at a specified Lebesgue point}
+For a radial majorant as in Proposition~\ref{prop:c2-radial},
+the pointwise argument can be made quantitative. Suppose $Mf(x)$
+and $f(x)$ are finite, and $x$ is a Lebesgue point. Write
+$\psi(y)=\Psi(|y|)$, choosing a decreasing representative. Choose
+$\delta>0$ so that
+\[
+ \int_{|y|<r}|f(x-y)-f(x)|\,dy<\varepsilon\,\omega_n r^n
+ \qquad(0<r\le\delta).
+\]
+For $|y|<\delta$ use the layer proof of
+Proposition~\ref{prop:c2-radial} on
+$\psi_t(y)\MXone_{\{|y|<\delta\}}$. Every nonempty layer is such a
+ball, so this part of the error is at most $\varepsilon\|\psi\|_1$.
+For the outside part we cannot apply the same argument directly
+to a kernel with a hole. Instead fill in the hole at the boundary
+height, taking $R=\delta/t$ and
+\[
+ H_R(y)=
+ \begin{cases}
+    \Psi(R), & |y|\le R,\\
+    \Psi(|y|), & |y|>R .
+ \end{cases}
+\]
+This is decreasing and
+\[
+ \|H_R\|_1=\omega_nR^n\Psi(R)+\int_{|y|>R}\psi(y)\,dy
+ \longrightarrow0 .
+\]
+For the first term, monotonicity gives a lower bound on the annulus,
+\[
+ \int_{R/2<|y|<R}\psi(y)\,dy
+ \ge\omega_n\big(R^n-(R/2)^n\big)\Psi(R).
+\]
+The left side tends to zero by integrability. To put both estimates
+together set $h(z)=|f(z)-f(x)|$ and assume $|\phi|\le\psi$. Then
+\begin{align*}
+ \left|\phi_t*f(x)-f(x)\int\phi\right|
+ &\le\int_{|y|<\delta}\psi_t(y)h(x-y)\,dy
+       +\int_{|y|\ge\delta}\psi_t(y)h(x-y)\,dy\\
+ &\le\varepsilon\|\psi\|_1+((H_R)_t*h)(x)\\
+ &\le\varepsilon\|\psi\|_1+\|H_R\|_1\big(Mf(x)+|f(x)|\big).
+\end{align*}
+Indeed $(H_R)_t(y)=\psi_t(y)$ for $|y|>\delta$, since
+$R=\delta/t$. At fixed $\delta$, $R\to\infty$ as $t\downarrow0$.
+Taking the limsup and then letting $\varepsilon\downarrow0$ proves
+the claimed recovery. This includes bounded data, for which $Mf$
+is automatically finite.
+
+\begin{proposition}\label{prop:c2-failure}
+If $0\ne f\in L^1(\MXR^n)$, then $Mf\notin L^1(\MXR^n)$.
+\end{proposition}
+\begin{proof}
+Fix $R$ with $a=\int_{B(0,R)}|f|>0$. For $|x|>R$ the ball
+$B(x,2|x|)$ contains $B(0,R)$, so $Mf(x)\ge c_na|x|^{-n}$.
+In polar coordinates the integral dominates a positive multiple of
+$\int_R^\infty dr/r$.
+\end{proof}
+
+\begin{theorem}[A local logarithmic bound]\label{th:c2-log}
+For a measurable set $B$ of finite measure and locally integrable $f$,
+\[
+ \int_B Mf\le2|B|+C_n\int_{\MXR^n}|f|\log^+|f|,\qquad
+ \log^+ a=\max(0,\log a)
+\]
+with the product interpreted as zero at zero.
+\end{theorem}
+\begin{proof}
+The part where $|f|\le s$ has maximal function at most $s$.
+Weak type applied to the rest gives
+\begin{equation}\label{eq:c2-tail}
+ |\{Mf>2s\}|\le (C_n/s)\int_{\{|f|>s\}}|f|.
+\end{equation}
+If the integral is infinite there is nothing to check at that level.
+Use $|B|$ at heights up to $2$. For heights above $2$ put
+$\lambda=2s$ and then use Tonelli,
+\begin{align*}
+ \int_B Mf
+ &\le 2|B|+2\int_1^\infty|\{Mf>2s\}|\,ds\\
+ &\le 2|B|+2C_n\int_1^\infty\int_{\{|f(x)|>s\}}
+                   |f(x)|\,dx\,\frac{ds}{s}\\
+ &=2|B|+2C_n\int_{\{|f|>1\}}|f(x)|
+           \left(\int_1^{|f(x)|}\frac{ds}{s}\right)\,dx .
+\end{align*}
+At fixed $x$ only $1<s<|f(x)|$ contributes. The inner integral
+equals $\log|f(x)|$ there. Absorb $2$ into the dimensional constant.
+
+\end{proof}
+
+\HARemark{A spike that produces exactly one logarithm}
+On the line take $a>1$ and $f_a=a\MXone_{[0,1/a]}$. It has unit
+mass. The indicator calculation in \S\ref{sec:hardy-littlewood-maximal}
+after scaling gives $Mf_a(x)=a$ on $(0,1/a)$ and
+$Mf_a(x)=1/(2x)$ on $(1/a,1)$. Consequently,
+\begin{align*}
+ \int_0^1 Mf_a(x)\,dx
+ &=a\cdot\frac1a+\int_{1/a}^1\frac{dx}{2x}
+ =1+\tfrac12\log a,\\
+ \int |f_a|\log^+|f_a|&=a\log a\cdot\frac1a=\log a .
+\end{align*}
+All members of the family have the same $L^1$ norm. The increasing
+cost comes entirely from points outside the support but inside the
+fixed observation interval.
+
+% Textbook, p. 37
+\section{A weighted norm inequality}\label{sec:weighted-maximal}
+
+\HAIdea{Move the average of the weight back to the input}
+If the exceptional set is measured with a density $w$, adding the
+volumes of doubled cubes is no longer enough. A cube with very little
+$w$-mass might have most of the mass of its double just outside it.
+We can still charge this larger mass to points of the original cube
+if we allow an average of $w$ there.
+
+For a single interval $Q=[0,1)$ and $w=\MXone_{[1,3/2)}$,
+\[
+ \int_Q w=0,\qquad \int_{2Q}w=\frac12,\qquad
+ \MXavg{w}{2Q}=\frac14 .
+\]
+No factor times $\int_Qw$ could control $\int_{2Q}w$ here.
+But for each $y\in Q$, the interval $2Q$ witnesses
+$M_u w(y)\ge1/4$. If $s|Q|<\int_Q|f|$, this gives
+\[
+ \frac2s\int_Q |f(y)|M_u w(y)\,dy
+ \ge\frac1{2s}\int_Q|f|>\frac12=\int_{2Q}w .
+\]
+The same argument works for every selected cube.
+
+\begin{theorem}[Fefferman--Stein inequality]\label{th:c2-fs}
+For measurable $w\ge0$, $\lambda>0$ and $1<p<\infty$,
+\begin{align}
+ \int_{\{Mf>\lambda\}} w &\le\frac{C_n}{\lambda}\int |f|\,Mw,
+          \label{eq:c2-fsweak}\\
+ \int (Mf)^p w &\le C_{n,p}\int |f|^p Mw .\label{eq:c2-fsstrong}
+\end{align}
+All integrals are over Euclidean space unless restricted. We allow
+infinite values and interpret $0\cdot\infty$ as zero.
+\end{theorem}
+\begin{proof}
+Begin with $u=|f|$ and $w$ bounded and compactly supported. If
+$Q_j$ is selected for $u$ at height $s$, then $s|Q_j|<\int_{Q_j}u$.
+For every $y\in Q_j$ the uncentered cube maximal function of $w$
+dominates $\MXavg{w}{2Q_j}$. Hence
+\[
+ \int_{2Q_j}w
+ =2^n|Q_j|\MXavg{w}{2Q_j}
+ \le\frac{2^n}{s}\int_{Q_j}u(y)M_u w(y)\,dy
+ \le\frac{C_n}{s}\int_{Q_j}u\,Mw .
+\]
+Here the subscript in $M_u$ denotes the uncentered operator.
+Take $s=\lambda/(4^n C_n')$ where $M\le C_n'M_c$.
+Lemma~\ref{lem:c2-cover} covers the required set by the doubles.
+Summing over disjoint original cubes proves \eqref{eq:c2-fsweak}.
+The doubles themselves need no overlap bound.
+
+The $L^\infty$ estimate behind interpolation is still available.
+Unless $w=0$ almost everywhere, $Mw(y)>0$ at every $y$, since
+some sufficiently large ball sees positive mass. Thus an essential
+bound for $f$ with respect to $Mw\,dy$ holds Lebesgue almost
+everywhere, so it bounds $Mf$ with respect to $w\,dx$. To see the
+two measures explicitly, repeat the infinite-endpoint calculation of
+Theorem~\ref{th:c2-marcinkiewicz}. Apply \eqref{eq:c2-fsweak} to
+$u\MXone_{\{u>\lambda/2\}}$ at height $\lambda/2$, multiply by
+$p\lambda^{p-1}$ and integrate. Tonelli bounds the result by
+\[
+ 2pC_n\int u\,Mw\int_0^{2u}\lambda^{p-2}\,d\lambda
+ =\frac{2^ppC_n}{p-1}\int u^p Mw .
+\]
+Increase both truncations $\min(u,k)\MXone_{B(0,k)}$ and
+$\min(w,k)\MXone_{B(0,k)}$ to their limits. Positivity gives increasing
+maximal functions and increasing strict level sets, so monotone
+convergence removes both restrictions.
+\end{proof}
+
+If $Mw\le A w$ almost everywhere, we can use the same weight on
+both sides at the cost of the factor $A$. For a positive locally
+integrable weight this is the $A_1$ condition. It will reappear
+in \S\ref{sec:ap-condition}. Even without that hypothesis,
+\eqref{eq:c2-fsstrong} is useful because the new weight depends
+only on the original weight, independently of the input.
+
+\HARemark{Keep the measures on the correct sides}
+In the displayed calculation the weights play different roles.
+For $V=M u$ the distribution in the output variable is
+$d_{V,w}(\lambda)=\int_{\{V>\lambda\}} w(x)\,dx$.
+The high part of $u$ was chosen with respect to its values, and
+the cost of that part is measured against $Mw$. More explicitly,
+\begin{align*}
+ p\int_0^\infty\lambda^{p-1}d_{V,w}(\lambda)\,d\lambda
+ &\le 2pC_n\int_0^\infty\lambda^{p-2}
+              \int_{\{u>\lambda/2\}}u(y)Mw(y)\,dy\,d\lambda\\
+ &=2pC_n\int u(y)Mw(y)\frac{(2u(y))^{p-1}}{p-1}\,dy .
+\end{align*}
+In contrast to the unweighted case one cannot simply sum the
+$w$-masses of the selected cells in place of those of their doubles.
+The average over $2Q_j$ in the first step is what makes $Mw$ appear.
+
+\HARemark{A square sum is linear after it has been squared}
+For $p>2$ take $u_1,\ldots,u_N\in L^p$ and set
+\[
+ s=p/2>1,\quad s'=\frac{p}{p-2},\qquad
+ V=\sum_j (Mu_j)^2,\qquad U=\sum_j |u_j|^2 .
+\]
+Each sum belongs to $L^s$ by the scalar estimate and finiteness of
+$N$. In particular $V$ can be paired with any nonnegative $h\in L^{s'}$
+of norm one. Apply \eqref{eq:c2-fsstrong} with exponent two and
+weight $h$ to each term.
+\begin{align*}
+ \int Vh
+  &=\sum_j\int (Mu_j)^2 h
+       \le C_n\sum_j\int |u_j|^2 Mh\\
+  &=C_n\int U\,Mh
+       \le C_n\|U\|_s\|Mh\|_{s'}
+       \le C_{n,p}\|U\|_s.
+\end{align*}
+The last step uses the scalar maximal bound at $s'>1$. For
+$V\ne0$ choose $h=V^{s-1}/\|V\|_s^{s-1}$. Since $(s-1)s'=s$,
+\[
+ \int h^{s'}=\frac{\int V^s}{\|V\|_s^s}=1,\qquad
+ \int Vh=\frac{\int V^s}{\|V\|_s^{s-1}}=\|V\|_s .
+\]
+For instance $p=4$ gives $s=s'=2$ and $h=V/\|V\|_2$. In general
+$\|V\|_s^{1/2}=(\int V^{p/2})^{1/p}=\|V^{1/2}\|_p$. Taking square
+roots of both sides now gives
+\[
+ \left\|\Big(\sum_j(Mu_j)^2\Big)^{1/2}\right\|_p
+ \le C_{n,p}\left\|\Big(\sum_j |u_j|^2\Big)^{1/2}\right\|_p .
+\]
+
+The constant is independent of the number of inputs. At $p=2$
+we can sum the scalar squared estimates directly. Below two,
+$p/2<1$ so the dual test just used is unavailable. Also $M$ is
+nonlinear, so one cannot simply take its Hilbert space adjoint.
+
+\HARemark{Why the proof changes below two}
+Write $F=(\sum_j|u_j|^2)^{1/2}$ and
+$V_2(u)=(\sum_j(Mu_j)^2)^{1/2}$. Assume first $F\in L^1$.
+Apply Theorem~\ref{th:c2-cz} to $F$ at height $\lambda$, obtaining
+cubes $Q_k$. Replace $|u_j|$ by its average on each $Q_k$, keeping
+it unchanged elsewhere. Call the result $g_j$ and put
+$G=(\sum_j g_j^2)^{1/2}$. On $Q_k$ the triangle inequality for
+Euclidean vectors gives
+\[
+ G=\left|\frac{1}{|Q_k|}\int_{Q_k} (|u_j(y)|)_j\,dy\right|_2
+ \le \MXavg{F}{Q_k}\le 2^n\lambda .
+\]
+Consequently $\|G\|_1\le\|F\|_1$ and
+$\|G\|_2^2\le2^n\lambda\|F\|_1$.
+
+For $x$ outside the union of the concentric triples $3Q_k$,
+a ball $B(x,r)$ meeting $Q_k$ must have $r\ge\ell(Q_k)$. Indeed
+in at least one coordinate the distance to $Q_k$ is at least its
+side length. Let $B=B(x,r)$, $B'=B(x,(1+\sqrt n)r)$, and write
+$I_B=\{k:B\cap Q_k\ne\varnothing\}$ and $\Omega=\bigcup_k Q_k$.
+For $k\in I_B$ choose $z\in B\cap Q_k$. Every $y\in Q_k$ satisfies
+\[
+ |y-x|\le|y-z|+|z-x|<\sqrt n\,\ell(Q_k)+r
+        \le(1+\sqrt n)r,
+\]
+so $Q_k\subset B'$. Now enlarge only the parts in the selected
+cubes before replacing the function by its averages,
+\begin{align*}
+ \int_B|u_j|
+ &\le\int_{B\setminus\Omega}|u_j|+\sum_{k\in I_B}\int_{Q_k}|u_j|\\
+ &=\int_{B\setminus\Omega}g_j+\sum_{k\in I_B}\int_{Q_k}g_j
+ \le\int_{B'}g_j .
+\end{align*}
+The sets in the last sum and $B\setminus\Omega$ are disjoint.
+Dividing by $|B|$ costs $|B'|/|B|=(1+\sqrt n)^n$ when we pass to
+the larger average. Thus $Mu_j(x)\le(1+\sqrt n)^n Mg_j(x)$.
+
+The triples have total volume at most $3^n\|F\|_1/\lambda$.
+Outside them use the $p=2$ estimate and Chebyshev to obtain
+\[
+ |\{V_2(u)>\lambda\}|
+ \le 3^n\|F\|_1/\lambda+C_n\lambda^{-2}\|G\|_2^2
+ \le C'_n\|F\|_1/\lambda .
+\]
+
+For $1<p<2$ split the entire vector at $F=\lambda$. By the triangle
+inequality in sequence space, the weak bound on its high part and
+the squared bound on its low part give
+\[
+ |\{V_2(u)>\lambda\}|
+ \le \frac{C_n}{\lambda}\int_{\{F>\lambda\}}F
+    +\frac{C_n}{\lambda^2}\int_{\{F\le\lambda\}}F^2 .
+\]
+Multiply by $p\lambda^{p-1}$ and integrate. At a point where $F=b>0$
+the two inner integrals are
+\begin{align*}
+ b\int_0^b\lambda^{p-2}\,d\lambda
+   &=b\left[\frac{\lambda^{p-1}}{p-1}\right]_0^b
+        =\frac{b^p}{p-1},\\
+ b^2\int_b^\infty\lambda^{p-3}\,d\lambda
+   &=b^2\left[\frac{\lambda^{p-2}}{p-2}\right]_b^\infty
+        =\frac{b^p}{2-p}.
+\end{align*}
+For $p=3/2$ both integrals are $2b^{3/2}$. The two endpoint
+restrictions come from evaluating the brackets at zero and infinity.
+
+This proves the bound for the remaining exponents, with constants
+still independent of $N$. Monotone convergence allows countably
+many components. Compare this argument with the estimates for linear
+operators in \S\ref{sec:vector-valued-inequalities}.
+
+\HARemark{Try two disjoint intervals}
+Let $f=\MXone_{[0,1]}$ and $w=\MXone_{[2,3]}$ on the line. Then
+$\int |f|^p w=0$, while $Mf(x)=1/(2x)$ on $[2,3]$. The estimate
+with unchanged $w$ on both sides is impossible. On the input interval,
+the same calculation by reflection gives $Mw(y)=1/(2(3-y))$.
+In particular
+\[
+ \int (Mf)^p w=2^{-p}\int_2^3 x^{-p}\,dx>0,\qquad
+ \int |f|^p Mw=\frac12\log(3/2).
+\]
+For example, at $p=2$ the left side is
+$\tfrac14(1/2-1/3)=1/24$. A check of the weak estimate at
+$\lambda=1/5$ gives
+\[
+ \int_{\{Mf>1/5\}} w
+   =|[2,3]\cap\{x:x<5/2\}|=\frac12,
+ \qquad
+ \frac{1}{1/5}\int |f|Mw=\frac52\log(3/2).
+\]
+Here the weight on the input has positive mass even where the
+original weight vanishes.
+
+If strict positivity of the weight is required, add a constant
+$\varepsilon>0$ to $w$ and let it tend to zero. This rules out a
+uniform unchanged-weight estimate for all positive weights.
+
+Here is a family where the change costs only a controlled factor.
+Fix $0<\alpha<1$ and let $w(y)=|y|^{-\alpha}$ on the line. For
+$x\ne0$ and $r\le |x|/2$ the average over $(x-r,x+r)$ is at most
+$2^\alpha |x|^{-\alpha}$. For $r>|x|/2$ the interval lies in
+$(-3r,3r)$, whence
+\[
+ \frac1{2r}\int_{x-r}^{x+r}|y|^{-\alpha}\,dy
+ \le\frac{3^{1-\alpha}}{1-\alpha}\,r^{-\alpha}
+ \le\frac{2^\alpha 3^{1-\alpha}}{1-\alpha}\,|x|^{-\alpha}.
+\]
+This proves $Mw\le C_\alpha w$ almost everywhere. The factor
+$(1-\alpha)^{-1}$ records the approach to loss of local
+integrability. Chapter~7 will determine the full range of powers
+for a given $p$.
+
+% Textbook, p. 38
+\section{Notes and further results}\label{sec:maximal-function-notes}
+
+\HAIdea{Change one feature of the averaging sets at a time}
+The Euclidean proof leaves several choices open. We chose centered
+balls, Lebesgue measure and a single scale. It is instructive to change
+one choice at a time and observe which part of the argument survives.
+
+\subsection{References and two routes to the theorem}
+
+Hardy and Littlewood's 1930 paper on the line starts with successive
+averages. A rearrangement reduces the problem to decreasing data.
+Wiener's 1939 work on the ergodic theorem gives the higher dimensional
+setting. The grid proof above follows the decomposition introduced by
+Calder\'on and Zygmund in their 1952 paper on singular integrals.
+Rotations will give another route to the strong bounds in
+\S\ref{sec:rotations}. For the converse questions surrounding
+Theorem~\ref{th:c2-density}, see de Guzm\'an as cited on textbook
+p.~39. We used only the sufficient condition there.
+
+Marcinkiewicz announced the interpolation result in 1939. Zygmund's
+1956 proof and Bennett and Sharpley's \emph{Interpolation of Operators}
+are useful starting points for the variants below.
+Theorem~\ref{th:c2-fs} is due to Fefferman and Stein, \emph{Some
+maximal inequalities} (1971). Their change of weight will also be
+useful when estimating several functions together.
+
+\subsection{Hardy averages, one-sided intervals and rearrangement}
+
+For $g\ge0$ on $(0,\infty)$ put
+$\mathcal A g(t)=t^{-1}\int_0^t g(s)\,ds$. If $g\in L^1$, the set
+$E=\{\mathcal A g>\lambda\}$ is the positivity set of the continuous
+primitive $G(t)=\int_0^t(g-\lambda)$. It is bounded since
+$G(t)\le\|g\|_1-\lambda t$. On every component $(a,b)$, including
+a component starting at zero, $G(a)=G(b)=0$. Adding gives
+\[
+ \lambda |E|=\int_E g .
+\]
+\HARemark{The dilation that produces the sharp Hardy constant}
+Set $v=st$ in the integral from $0$ to $t$. For $1<p<\infty$ and
+$g\in L^p(0,\infty)$ this gives
+\[
+ \mathcal A g(t)=\int_0^1g(st)\,ds,\qquad
+ \|g(s\,\cdot)\|_p^p
+  =\int_0^\infty |g(st)|^p\,dt=\frac1s\int_0^\infty |g(v)|^p\,dv.
+\]
+Thus Minkowski gives
+\[
+ \|\mathcal A g\|_p
+ \le\int_0^1s^{-1/p}\,ds\,\|g\|_p
+ =\frac{p}{p-1}\|g\|_p=p'\|g\|_p.
+\]
+Why can the constant not be lowered? Take
+$g_\epsilon(t)=t^{-1/p+\epsilon}\MXone_{(0,1)}(t)$, $\epsilon>0$.
+Then
+\begin{align*}
+ \|g_\epsilon\|_p^p
+  &=\int_0^1t^{-1+p\epsilon}\,dt=\frac1{p\epsilon},\\
+ \mathcal A g_\epsilon(t)
+  &=\frac1t\left[\frac{v^{1-1/p+\epsilon}}{1-1/p+\epsilon}\right]_0^t
+    =\frac{g_\epsilon(t)}{1-1/p+\epsilon}\qquad(0<t<1).
+\end{align*}
+Taking the output norm just on $(0,1)$ gives a lower bound for
+the norm ratio of $1/(1-1/p+\epsilon)$. Let $\epsilon\downarrow0$
+to obtain $p'$. Setting $\epsilon=0$ at the start would give the
+divergent integral $\int_0^1dt/t$. Exercise~\ref{fa:ex:2.10}
+varies the dilation measure.
+
+On the line let $M^+f$ take the supremum of the averages of $|f|$
+over $(x,x+h)$, $h>0$, and $M^-f$ over $(x-h,x)$. On the positive
+half-line restrict left intervals to $h\le x$. For decreasing
+nonnegative data the left average increases as $h$ increases, so
+$M^-g=\mathcal A g$ there. The level identity survives for general
+data but now both endpoints can move.
+
+\begin{lemma}[F. Riesz's rising sun lemma]\label{lem:c2-sun}
+Let $F$ be continuous on the line with $F(-\infty)=+\infty$ and
+$F(+\infty)=-\infty$. The set $\{x:\exists y>x,\ F(y)>F(x)\}$
+is a disjoint union of bounded open intervals $(a_j,b_j)$ with
+$F(a_j)=F(b_j)$.
+\end{lemma}
+\begin{proof}
+Set $G(x)=\max_{y\ge x}F(y)$. The right limit at infinity ensures
+attainment, and $G$ is nonincreasing. For $h>0$,
+\[
+ G(x-h)=\max\big\{G(x),\max_{x-h\le y\le x}F(y)\big\}\to G(x)
+\]
+as $h\downarrow0$, by continuity and $G(x)\ge F(x)$. If a
+maximizer lies at $y>x$, then $G(x+h)=G(x)$ for $0<h<y-x$.
+Otherwise $G(x)=F(x)$ and
+\[
+ F(x+h)\le G(x+h)\le G(x)=F(x).
+\]
+These two cases give right continuity as well.
+
+The desired set is $\{G>F\}$. At each point in it there is a
+maximizer strictly to the right, while continuity keeps nearby
+newly admitted values below the maximum. Thus $G$ is locally
+constant on the set. Its limits at the two infinities preclude
+an unbounded component. At both endpoints continuity gives $F=G$,
+with the same constant value.
+
+\end{proof}
+
+Apply this to $F(x)=\int_0^x |f|-\lambda x$ for $f\in L^1(\MXR)$.
+The inequality $F(y)>F(x)$ means that the average on $(x,y)$ exceeds
+$\lambda$. Therefore
+$\lambda|\{M^+f>\lambda\}|=\int_{\{M^+f>\lambda\}}|f|$.
+Reflection gives the left-sided version. For bounded, compactly
+supported data, $M^+f$ is bounded with an $O(|x|^{-1})$ tail, so
+the following calculation uses finite norms.
+\[
+ \|M^+f\|_p^p
+ =p\int |f(x)|\int_0^{M^+f(x)}\lambda^{p-2}\,d\lambda\,dx
+ \le p'\|f\|_p\|M^+f\|_p^{p-1}.
+\]
+Increasing truncations give the bound for all $L^p$ data. The
+half-line example extended by zero and reflected as needed gives
+sharpness. See also Exercise~\ref{fa:ex:2.12}.
+
+\HARemark{Locate the rising sun interval explicitly}
+Take $f=\MXone_{[0,1]}$ and $0<\lambda<1$. The primitive is
+\[
+ F(x)=
+ \begin{cases}
+  -\lambda x,&x<0,\\
+  (1-\lambda)x,&0\le x\le1,\\
+  1-\lambda x,&x>1 .
+ \end{cases}
+\]
+The peak at $x=1$ has height $1-\lambda$. On the negative half-line
+solve $-\lambda x=1-\lambda$, obtaining $x=1-1/\lambda$.
+Thus $F$ is strictly below a later value precisely on
+$(1-1/\lambda,1)$. For $\lambda=1/3$ this interval is $(-2,1)$
+and $\lambda\cdot3=1$ equals the mass there. The one-sided average
+sees the unit interval from its left. The centered operator in
+\S\ref{sec:hardy-littlewood-maximal} instead gives $(-1/2,3/2)$ at
+the same level.
+
+The \emph{decreasing rearrangement} and its Hardy average are
+\[
+ f^*(t)=\inf\{s\ge0:d_f(s)\le t\},\qquad
+ f^{**}(t)=\frac1t\int_0^t f^*(v)\,dv .
+\]
+Right continuity of $d_f$ gives $f^*(t)>s$ precisely when $t<d_f(s)$.
+Thus $f^*$ has the same distribution as $|f|$. Integrating the
+intersection lengths and using Tonelli gives
+\begin{align*}
+ \int_E|f|
+ &=\int_0^\infty |E\cap\{|f|>s\}|\,ds
+ \le\int_0^\infty\min(|E|,d_f(s))\,ds\\
+ &=\int_0^\infty\int_0^{|E|}\MXone_{\{t<d_f(s)\}}\,dt\,ds
+   =\int_0^{|E|}f^*(t)\,dt .
+\end{align*}
+On the half-line the same primitive argument for $M^-$ uses the
+running minimum over $[0,x]$. For integrable data it gives
+$\lambda|E|\le\int_E |f|$ on $E=\{M^-f>\lambda\}$.
+If $|E|>0$, then $f^{**}(|E|)\ge\lambda$. Apply this with a slightly
+larger level and decrease it to $\lambda$ to obtain
+$d_{M^-f}(\lambda)\le d_{f^{**}}(\lambda)$. The two-sided
+Euclidean comparison $(Mf)^*\asymp_n f^{**}$ also uses the reverse
+estimate in \eqref{eq:c2-reverse} below. The details are the subject
+of Exercise~\ref{fa:ex:2.11}.
+
+To check the half-line argument explicitly, write
+$F(x)=\int_0^x(|f|-\lambda)$ for $x\ge0$ and
+$m(x)=\min_{0\le y\le x} F(y)$. Then $E=\{F>m\}$, since an average
+exceeds $\lambda$ exactly when $F(x)>F(y)$ for some $0\le y<x$.
+The minimum is continuous by continuity on compact intervals and
+is constant on each component of $E$. A component cannot extend to
+infinity since $F(x)\to-\infty$ for integrable data. Its endpoint
+values of $F$ therefore coincide, also for a left endpoint zero.
+On each component $(a,b)$ we therefore get
+\[
+ 0=F(b)-F(a)=\int_a^b|f|-\lambda(b-a).
+\]
+Summation gives equality $\lambda |E|=\int_E|f|$.
+For $\lambda'>\lambda$, if the corresponding $E'$ has positive
+measure then $f^{**}(t)\ge\lambda'>\lambda$ for $0<t\le |E'|$,
+since averaging a decreasing function preserves decrease. Thus
+$|E'|\le d_{f^{**}}(\lambda)$. The strict superlevel sets increase
+to $E$ as $\lambda'\downarrow\lambda$.
+
+\MXlead{Two directions of the Euclidean comparison.}
+First assume $u=|f|$ is bounded with bounded support. Let $a=f^*(t)$.
+Right continuity gives $d_f(a)\le t$. Applying the layer identity to
+the excess, we obtain
+\[
+ \|(u-a)_+\|_1=\int_a^\infty d_f(s)\,ds
+ \le\int_0^\infty\min\{t,d_f(s)\}\,ds
+ =\int_0^t f^*(v)\,dv .
+\]
+The capped part is bounded by $a$. For $b=C_n f^{**}(t)>0$ the
+weak $(1,1)$ estimate then gives
+\[
+   |\{Mf>a+b\}|\le C_n b^{-1}\|(u-a)_+\|_1\le t.
+\]
+If $f^{**}(t)=0$, the same layer identity makes $u=0$ almost
+everywhere. Thus $(Mf)^*(t)\le(1+C_n)f^{**}(t)$.
+
+Conversely, for $s>(Mf)^*(t)$ use \eqref{eq:c2-reverse} at height
+$s/c_n$. Then
+\begin{align*}
+ \int_0^t f^*(v)\,dv
+ &\le t\,s/c_n+\int_{\{u>s/c_n\}}u\\
+ &\le t\,s/c_n+2^n(s/c_n)|\{Mf>s\}|
+ \le (1+2^n)t\,s/c_n .
+\end{align*}
+Decrease $s$ to $(Mf)^*(t)$. The needed reverse inequality is proved
+below directly from the grid, independently of rearrangements.
+For general nonnegative data use increasing bounded truncations on
+expanding balls. For $u_j\uparrow u$ the identity
+$u_j^*(t)>s\iff d_{u_j}(s)>t$ gives $u_j^*(t)\uparrow u^*(t)$
+since strict level measures increase. The same argument works for
+$Mu_j\uparrow Mu$. Monotone convergence handles their Hardy averages.
+
+\subsection{Lorentz spaces and a change of exponents}\label{sub:c2-lorentz}
+
+For $1\le p<\infty$ and $1\le q<\infty$ write
+\[
+ \|f\|_{p,q}=\left(\frac qp\int_0^\infty
+         [t^{1/p}f^*(t)]^q\,\frac{dt}{t}\right)^{1/q},
+ \qquad \|f\|_{p,\infty}=\sup_{t>0}t^{1/p}f^*(t).
+\]
+The functions with finite expression form $L^{p,q}$. The endpoint
+formula is the weak quantity of \S\ref{sec:weak-type-convergence},
+and $\|f\|_{p,p}=\|f\|_p$. At $p=q=\infty$ use the essential supremum.
+The normalization makes every indicator of measure $a$ have size
+$a^{1/p}$. More generally, integrating up to $t$ and using monotonicity
+of $f^*$ gives $t^{1/p}f^*(t)\le\|f\|_{p,q}$. Bounding the extra
+power by this supremum proves the inclusion
+$L^{p,q}\subset L^{p,r}$ for $q<r$.
+For the constant one, set $h(u)=f^*(u^p)$ and
+$A(v)=q\int_0^v (u h(u))^q\,du/u$. Then
+$(vh(v))^q\le A(v)$. Integrating
+$r(vh(v))^r\,dv/v\le (r/q) A(v)^{r/q-1}\,dA(v)$ proves
+$\|f\|_{p,r}\le\|f\|_{p,q}$.
+
+\HARemark{How the second Lorentz exponent detects a logarithm}
+Fix $1<p<\infty$, $\gamma>0$ and choose $C>p\gamma$. On $(0,1)$
+use
+\[
+ h(t)=t^{-1/p}(C+\log(1/t))^{-\gamma}.
+\]
+Its logarithmic derivative satisfies
+$t h'(t)/h(t)=-1/p+\gamma/(C+\log(1/t))<0$. Thus $h$ decreases
+and $h^*(t)=h(t)$ on $(0,1)$, with $h^*=0$ above one. For
+$1\le q<\infty$, put $v=C+\log(1/t)$ to obtain
+\begin{align*}
+ \|h\|_{p,q}^q
+  &=\frac qp\int_0^1 (C+\log(1/t))^{-q\gamma}\,\frac{dt}t\\
+  &=\frac qp\int_C^\infty v^{-q\gamma}\,dv .
+\end{align*}
+This is finite precisely when $q\gamma>1$, whereas
+$\|h\|_{p,\infty}=C^{-\gamma}$. With $p=2$, $\gamma=1/2$, $C=2$
+we get $h\in L^{2,3}$ but $h\notin L^2$.
+
+The displayed functional need not satisfy the triangle inequality.
+For $p>1$ an equivalent norm is obtained by replacing $f^*$ by $f^{**}$.
+Indeed $\int_0^t f^*$ is the supremum of $\int |f|h$ over
+$0\le h\le1$, $\int h\le t$ on the usual $\sigma$-finite spaces.
+Take $h=1$ above the quantile and use a fraction of the level set
+as necessary, or pass from simple functions by monotone convergence.
+This proves subadditivity. The reverse comparison follows by writing
+$f^{**}(t)=\int_0^1 f^*(tu)\,du$ and applying Minkowski in $dt/t$,
+at cost $\int_0^1u^{-1/p}du=p'$.
+
+For the supremum representation, the upper bound follows from
+$\int_{\{|f|>s\}}h\le\min(t,d_f(s))$ by integration in $s$.
+For bounded simple $|f|$ of finite-measure support, fill the budget
+$t$ first on the set of highest values, then on the next set, and so
+on. On the final level of positive measure use a constant between
+zero and one to spend the remaining budget, unless the whole support
+has already been covered. For this $h$ the preceding bound is an
+equality at every level.
+
+For example with $|f|=3\MXone_A+2\MXone_B$ on disjoint sets of
+measures $1,3$ and $t=2$, the last level has weight $(2-1)/3$.
+\[
+ h=\MXone_A+\tfrac13\MXone_B,\qquad
+ \int h=2,\qquad \int|f|h=3+2=5=\int_0^2f^* .
+\]
+On a $\sigma$-finite space choose such
+simple functions increasing to $|f|$. Their rearrangements increase
+as above, and each optimizing $h$ is also admissible for $|f|$.
+This proves the representation even in the presence of atoms.
+In particular
+\[
+ (f+g)^{**}(t)\le f^{**}(t)+g^{**}(t).
+\]
+For $1<p<\infty$ the precise identity used in the norm comparison is
+\[
+ t^{1/p} f^{**}(t)=
+ \int_0^1 u^{-1/p}(tu)^{1/p} f^*(tu)\,du .
+\]
+The $L^q(dt/t)$ norm of $(tu)^{1/p}f^*(tu)$ is independent of $u$.
+This proves the comparison for finite $q$ by Minkowski, and for
+$q=\infty$ by taking suprema.
+
+Here is a test for the triangle inequality in the original formula.
+On two disjoint sets of measure one give $f$ the values
+$1+\varepsilon,1-\varepsilon$ and $g$ the same values in reverse
+order, taking zero elsewhere. For $p<q<\infty$,
+\[
+ \|f\|_{p,q}^q=\|g\|_{p,q}^q
+ =(1+\varepsilon)^q+(2^{q/p}-1)(1-\varepsilon)^q .
+\]
+The derivative at zero is $q(2-2^{q/p})<0$. Thus for small positive
+$\varepsilon$ both sizes are strictly below $2^{1/p}$, while the
+size of their sum is $2\cdot2^{1/p}$. For $q=\infty$ use
+$\max(1+\varepsilon,2^{1/p}(1-\varepsilon))$ instead.
+
+For a numerical check choose $p=2,q=4,\varepsilon=1/10$.
+Then each fourth power is
+\[
+ (11/10)^4+3(9/10)^4=3.4324<4=(\sqrt2)^4 .
+\]
+Hence $\|f\|_{2,4}+\|g\|_{2,4}<2\sqrt2=\|f+g\|_{2,4}$.
+
+\MXlead{An interpolation calculation.}
+Here is the version needed for kernels in weak spaces. Suppose $T$
+is sublinear on $L^{p_0}+L^{p_1}$ with weak types $(p_i,q_i)$, $i=0,1$, where
+$1\le p_0<p_1\le\infty$, $1\le q_i\le\infty$ and $q_0\ne q_1$.
+Interpolate $1/p$ and $1/q$ with the same $0<\theta<1$ as in
+Theorem~\ref{th:c2-marcinkiewicz}. Then
+\[
+ \|Tf\|_{q,p}\le C\|f\|_p .
+\]
+Here $C$ depends on the endpoint bounds and exponents. If $p\le q$
+this gives strong type $(p,q)$. In particular the Fourier transform,
+of types $(1,\infty)$ and $(2,2)$, maps $L^p$ to $L^{p',p}$ for
+$1<p<2$, strengthening Corollary~\ref{cor:c1-hy}.
+
+To prove the assertion, let
+$a=(1/q_0-1/q_1)/(1/p_0-1/p_1)$ and $v=t^a$.
+Split $f$ at height $f^*(v)$ into the excess $f_0$ and the capped
+part $f_1$, retaining the phase. Then
+$(Tf)^*(2t)\le (Tf_0)^*(t)+(Tf_1)^*(t)$ by a union of two level
+sets. Put $F(u)=u^{1/p}f^*(u)$. Using
+$1/q-1/q_i=a(1/p-1/p_i)$, the first contribution after multiplication
+by $t^{1/q}$ is at most a constant times
+\[
+ v^{1/p-1/p_0}\left(\int_0^v f^*(u)^{p_0}\,du\right)^{1/p_0}
+ \le C\sum_{k\ge0}2^{-k(1/p_0-1/p)}F(2^{-k-1}v).
+\]
+For the inequality split $(0,v)$ into successive halves, bound
+$f^*$ by its value at the left endpoint and sum the norms.
+The capped part on $(0,v)$ contributes at most $C F(v)$.
+On $(v,\infty)$ the intervals $[2^kv,2^{k+1}v)$ give the additional
+bound, when $p_1<\infty$,
+\begin{align*}
+ v^{1/p-1/p_1}\left(\int_v^\infty f^*(u)^{p_1}\,du\right)^{1/p_1}
+ &\le v^{1/p-1/p_1}\sum_{k\ge0}(2^kv)^{1/p_1}f^*(2^kv)\\
+ &=\sum_{k\ge0}2^{-k(1/p-1/p_1)}F(2^kv).
+\end{align*}
+For $p_1=\infty$
+the cap alone suffices. The weak bounds justify all these estimates
+since $(Th)^*(t)\le A_i t^{-1/q_i}\|h\|_{p_i}$.
+Take the $L^p(dt/t)$ norm. Each dilated $F$ has norm
+$|a|^{-1/p}\|f\|_p$ by substitution, even if $a<0$. Both geometric
+series converge. This proves the claim and accounts for the change
+of exponents in Exercise~\ref{fa:ex:2.8}.
+
+
+To verify the two estimates for the split explicitly, set
+$h=f^*(v)$, which is finite since $f\in L^p$ and $v>0$.
+Use $f_0=(|f|-h)_+ f/|f|$, with value zero where $f=0$.
+Its support up to null sets has measure at most $v$ in the sense
+that $|\{f_0\ne0\}|\le v$. For the cap $f_1=f-f_0$ the magnitude is
+$\min(|f|,h)$. Therefore
+\[
+ \|f_0\|_{p_0}^{p_0}\le\int_0^v f^*(u)^{p_0}\,du,\qquad
+ \|f_1\|_{p_1}^{p_1}\le vh^{p_1}+\int_v^\infty f^*(u)^{p_1}\,du
+\]
+for finite $p_1$, with $\|f_1\|_\infty\le h$ at the endpoint.
+These bounds follow by integrating the decreasing rearrangements of
+the scalar excess and cap, whose level sets follow directly from
+those of $|f|$. For example on $[2^kv,2^{k+1}v)$ the second integral,
+after taking a root and multiplying by $v^{1/p-1/p_1}$, costs at most
+\[
+ v^{1/p-1/p_1}(2^kv)^{1/p_1}f^*(2^kv)
+     =2^{-k(1/p-1/p_1)}F(2^kv).
+\]
+Finally
+$\int_0^\infty F(c t^a)^p\,dt/t=|a|^{-1}\int_0^\infty f^*(u)^p\,du$
+for any $c>0$. For the Fourier transform $a=-1$, so small
+output-measure scales correspond to large input-measure scales.
+This reversal is the reason for keeping the absolute value on $a$.
+
+\subsection{Local integrability and \texorpdfstring{$L\log L$}{L log L}}
+
+Divergence can occur near a point as well. Take
+ $u(x)=1/(x\log^2(1/x))$ on $(0,1/2)$ and take $u=0$ off
+that interval. For $0<x<1/4$, $\int_0^x u=1/\log(1/x)$, so
+$Mu(x)\ge1/(2x\log(1/x))$. This lower bound is not integrable at
+zero although $u$ is.
+
+\begin{theorem}[Stein's local criterion]\label{th:c2-stein}
+For compactly supported $f\in L^1$, $Mf\in L^1_{\mathrm{loc}}$ if
+and only if $\int |f|\log^+|f|<\infty$. If $f$ vanishes outside
+a ball $B$, it suffices to test $Mf\in L^1(B)$.
+\end{theorem}
+\begin{proof}
+Sufficiency is Theorem~\ref{th:c2-log}. Put $u=|f|$.
+The cubes of Theorem~\ref{th:c2-cz} at height $s$ cover $\{u>s\}$
+up to a null set. Every point of a selected cube sees its full
+mass in a centered ball of comparable volume. Thus, for some $c_n>0$,
+\begin{equation}\label{eq:c2-reverse}
+ \int_{\{u>s\}}u\le\sum_j\int_{Q_j}u\le 2^ns\sum_j |Q_j|
+       \le 2^ns|\{Mf>c_ns\}|.
+\end{equation}
+High level sets lie in a fixed bounded neighbourhood of the support,
+since a ball reaching it from distance at least $d>0$ has volume
+at least $|B(0,d)|$. Local integrability therefore makes
+$\int_{s_0}^\infty|\{Mf>c_ns\}|\,ds$ finite for $s_0$ large.
+Integrate \eqref{eq:c2-reverse} against $ds/s$ on this range.
+Tonelli gives $\int u\log^+(u/s_0)<\infty$, which suffices since
+$u\in L^1$.
+
+If only $B=B(0,R)$ is tested, reflect $R<|x|<3R/2$ into $B$ by
+$x^*=(2R-|x|)x/|x|$. The absolute Jacobian lies between
+$3^{1-n}$ and $1$. Any ball centered at $x$ meeting $B$ has radius
+$r\ge|x|-R$ and lies in $B(x^*,3r)$, so $Mf(x)\le3^nMf(x^*)$.
+This supplies the required neighbourhood. Translation handles all balls.
+\end{proof}
+
+The reflection step can be checked without a multidimensional
+Jacobian computation. In polar coordinates write $x=r\theta$
+with $R<r<3R/2$, and let $\rho=2R-r$. Then
+$R/2<\rho<R$, $|d\rho|=dr$ and
+$r^{n-1}/\rho^{n-1}\le3^{n-1}$. Since
+$|x-x^*|=2(r-R)$, any witnessing ball of radius $s$ large enough
+to meet the support has $|x-x^*|\le2s$. Hence
+\[
+ \int_{R<|x|<3R/2} Mf(x)\,dx
+ \le 3^{2n-1}\int_{R/2<|z|<R} Mf(z)\,dz .
+\]
+For $|x|\ge3R/2$, the maximal function is bounded by
+$\|f\|_1/|B(0,R/2)|$. Thus all sufficiently high levels are
+accounted for. Explicitly, integrating the reverse estimate gives
+\begin{align*}
+ \int u\log^+(u/s_0)
+ &=\int_{s_0}^\infty\frac1s\int_{\{u>s\}}u\,dx\,ds\\
+ &\le \frac{2^n}{c_n}\int_{c_ns_0}^\infty
+                        |\{Mf>v\}|\,dv .
+\end{align*}
+For $s_0\ge1$, adding $(\log s_0)\|u\|_1$ to the left side
+controls $\int u\log^+u$. This identifies both the threshold and the
+part of the integral paid for by the ordinary $L^1$ norm.
+
+\MXlead{Where to integrate.}
+The distinction between a neighbourhood and the support itself matters
+in reading the compact-set formulation on textbook p.~42.
+Take the closed intervals $I_k$ starting at $2^{-k}$ with lengths
+$e^{-k^2}$, $k\ge3$, and let $K=\{0\}\cup\bigcup_k I_k$.
+Put $u=e^{k^2}/k^2$ on $I_k$ and zero elsewhere. Then
+\[
+ \int_{I_k}u=\frac1{k^2},\qquad
+ \int_{I_k}u\log^+u=\frac{k^2-2\log k}{k^2}\longrightarrow1 .
+\]
+Only the first series converges.
+On $I_k$ any centered interval reaching another component has radius
+at least $2^{-k-2}$, so $Mu\le e^{k^2}/k^2+C2^k\|u\|_1$ there.
+Consequently $\int_K Mu<\infty$. Restricting the test to an arbitrary
+compact support would miss the gaps where the large averages persist.
+
+For a fixed ball, $\Phi(t)=t\log^+t$ gives the Luxemburg norm
+\[
+ \|f\|_{L\log L(B)}=\inf\{b>0:\ \int_B\Phi(|f|/b)\le1\}.
+\]
+Convexity applied with coefficients $b_1/(b_1+b_2)$ and
+$b_2/(b_1+b_2)$ proves the triangle inequality for admissible scales
+$b_1,b_2$ and then for their infima. Apply Theorem~\ref{th:c2-log}
+to $f/b$ extended by zero to get
+$\|Mf\|_{L^1(B)}\le(2|B|+C_n)\|f\|_{L\log L(B)}$.
+Replacing $\Phi$ by other Young functions gives the Orlicz spaces.
+
+To see the norm properties in detail, write
+$J(f)=\int_B\Phi(|f|)$ and use the zero value of $\Phi$ on
+$[0,1]$. For $t>1$ its derivative is $1+\log t$, increasing from
+one. Thus $\Phi$ is convex even across the corner at one. For
+$J(f_i/b_i)\le1$, $i=1,2$, monotonicity and convexity give
+\[
+ J\!\left(\frac{f_1+f_2}{b_1+b_2}\right)
+ \le\sum_{i=1}^2 \frac{b_i}{b_1+b_2}J(f_i/b_i)\le1 .
+\]
+The admissible set of $b$ is upward closed. Hence every $b$ strictly
+above the infimum is admissible when the norm is finite. Homogeneity
+follows by changing the scale. For $t\ge0$, $t\le e+\Phi(t)$, so
+\[
+ \|f\|_1\le(e|B|+1)\|f\|_{L\log L(B)} .
+\]
+In particular a zero norm implies $f=0$ almost everywhere.
+
+Completeness also follows from this estimate. A Cauchy sequence
+$f_j$ in the Luxemburg norm converges in $L^1(B)$ to some $f$ and
+has a subsequence $f_{k_m}$ converging almost everywhere to $f$.
+Given $\varepsilon>0$, choose $J_0$ so that all differences with
+both indices at least $J_0$ have norm strictly less than
+$\varepsilon$. For each $j\ge J_0$, Fatou gives
+\[
+ J((f_j-f)/\varepsilon)
+ \le\liminf_m J((f_j-f_{k_m})/\varepsilon)\le1 .
+\]
+The triangle inequality now gives finite norm for $f$, and this
+bound gives convergence to $f$ in that norm. Finally for a set
+$E\subset B$ of measure $a>0$,
+$\|\MXone_E\|_{L\log L(B)}=1/y$ where $y>1$ solves
+$y\log y=1/a$. This follows by substituting into $J$ and shows why
+the vanishing of $\Phi(1)$ does not make the indicator have zero
+norm.
+
+\subsection{Dependence on dimension}
+
+The factor $8^n$ came from counting cells and comparing lengths.
+It gives little information about the best constant. For example,
+on the line the uncentered weak constant is exactly two.
+Lemma~\ref{lem:c2-intervals} gives the upper bound. For
+$f=\MXone_{[0,1]}$ and $0<\lambda<1$ the uncentered level set is
+$(1-1/\lambda,1/\lambda)$ up to endpoints, so its length times
+$\lambda$ tends to two. This example uses the freedom to put the
+point at an end of the interval.
+
+We record the results cited on textbook p.~43 without proofs.
+Rotations give a strong bound of order $C_p n$ for balls.
+Stein's theorem gives a bound $C_p$ independent of $n$ for centered
+balls, $1<p<\infty$. The Stein--Str\"omberg estimates there also give
+a weak $(1,1)$ upper bound of order $n$ for balls.
+
+For averages over $x+rB$ with $B$ an origin-symmetric convex body,
+the text reports a bound independent of $B$ and $n$ for $p>3/2$.
+For uncentered balls the strong constants at fixed finite $p>1$
+grow at least exponentially with dimension, as discussed by Grafakos
+and Montgomery-Smith. Pointwise comparison at fixed dimension
+does not preserve these uniform estimates.
+
+\subsection{Two covering principles}
+
+A second proof of weak type can select balls directly. The following
+version states the scale restriction used by the selection.
+
+\begin{theorem}[Wiener's covering lemma]\label{th:c2-wiener}
+From a family of open balls with uniformly bounded radii one can
+select countably many pairwise disjoint balls $B_j$ such that
+the union of the whole family is contained in $\bigcup_j 5B_j$.
+Here $aB$ has the same center as $B$ and $a$ times the radius.
+\end{theorem}
+\begin{proof}
+If $R$ bounds the radii, process the classes
+\[
+ (2^{-k-1}R,2^{-k}R],\qquad k=0,1,\ldots,
+\]
+in that order. In each
+class take a maximal disjoint subfamily among balls missing all
+previous selections. For existence, enumerate rational points and
+at each point take an available ball through it if possible, keeping
+disjointness. An open ball still available at the end would have
+contained a rational point at whose turn it was available.
+
+Each rejected ball $B(x,r)$ meets a selected ball $B(y,s)$ of
+radius $s>r/2$, either from the same class or an earlier one.
+For any $z\in B(x,r)$,
+\[
+ |z-y|\le |z-x|+|x-y|<r+(r+s)=2r+s<5s .
+\]
+This proves $B(x,r)\subset B(y,5s)$.
+\end{proof}
+
+The concentric balls $B(0,k)$ for all integers $k\ge1$ show why a
+radius bound matters. For balls of average greater than $\lambda$
+on $L^1$ data the bound is automatic, since their volumes are below
+$\|f\|_1/\lambda$. Adding $|5B_j|$ now proves weak type directly.
+If dilation changes the underlying measure unpredictably, we need
+a different selection.
+
+\begin{theorem}[Besicovitch--Morse]\label{th:c2-besicovitch}
+Given a bounded subset $A$ of $\MXR^n$ and one open ball $B_x$
+of positive radius centered at each $x\in A$, a countable subfamily
+covers $A$ with $\sum_j\MXone_{B_j}\le C_n$ everywhere.
+\end{theorem}
+
+\begin{proof}
+We give a selection that controls overlap at every point. We may
+assume $A$ is nonempty and the radii have a finite upper bound $R$.
+Indeed any radius larger than the diameter of $A$ gives a one-ball
+cover. Process the radius classes $(s/2,s]$, $s=R, R/2,R/4,\ldots$,
+in that order. In each class choose any ball whose center has not
+yet been covered, and repeat until no such center remains.
+
+A later center lies outside every earlier chosen open ball. Within
+one class this makes the selected centers more than $s/2$ apart.
+The open balls of radius $s/4$ about those centers are disjoint.
+If $A\subset B(0,L)$, any $m$ selected centers in this class satisfy
+\[
+ m\omega_n(s/4)^n\le\omega_n(L+s/4)^n,\qquad
+ m\le(1+4L/s)^n .
+\]
+Thus this class takes finitely many choices. Proceed through all the
+classes. Each center has been covered by the end of its own class,
+so this gives a countable cover.
+
+Fix a point $z$ and count selected balls containing it. Within one
+class their centers lie in $B(z,s)$. The disjoint balls of radius
+$s/4$ just used lie inside $B(z,5s/4)$. There are at most $5^n$
+such centers. For a bound on the number of classes, choose one
+representative from each class meeting $z$. If $B(x,r)$ was chosen
+in an earlier class than $B(y,t)$, then
+\[
+  |x-y|\ge r,\qquad d=|x-z|<r,\qquad e=|y-z|<t\le r .
+\]
+In particular $|x-y|>\max(d,e)$. Neither $d$ nor $e$ can be zero
+if there are at least two classes. Put $u=(x-z)/d$, $v=(y-z)/e$.
+Decomposing $du-ev$ into its common-length part and its excess gives
+\[
+ |x-y|\le |d-e|+\min(d,e)|u-v|.
+\]
+It follows that $|u-v|>1$. Balls of radius $1/2$ about the unit
+directions are therefore disjoint inside $B(0,3/2)$, giving at most
+$3^n$ classes. This proves the theorem with $C_n=15^n$. A single
+class already satisfies the bound from the first comparison.
+\end{proof}
+
+This proves the centered version of textbook p.~44. Replacing the
+Euclidean norm everywhere in the argument by the maximum norm proves
+the result for open axis-parallel cubes. The proof requires only the
+triangle inequality and the scaling of volumes of the auxiliary balls.
+For further variants see de Guzm\'an, \emph{Differentiation of
+Integrals in} $\MXR^n$.
+
+For any locally finite positive Borel measure $\mu$ use
+\[
+ M_\mu f(x)=\sup_{r>0}\frac{1}{\mu(B(x,r))}
+                       \int_{B(x,r)}|f(y)|\,d\mu(y)
+\]
+with zero for an empty denominator. The moving ball belongs in
+both integrals. Translating the integrand alone would change the
+measure. For Borel representatives, integration of the ball indicator
+gives measurable functions of $x$, and increasing rational radii
+recover the averages on open balls. Apply the theorem to a bounded
+part $A$ of the level set with one witnessing ball per center. Then
+\[
+ \lambda\mu(A)\le\sum_j\int_{B_j}|f|\,d\mu\le C_n\|f\|_{L^1(\mu)} .
+\]
+Exhaust the level set and interpolate. If $\mu(2B)\le D\mu(B)$,
+iteration controls the enlargements needed to compare cubes, balls
+and uncentered averages. Without doubling, uncentered weak type
+can fail in dimension greater than one (Sj\"ogren, cited on p.~45).
+On the line Lemma~\ref{lem:c2-intervals} avoids all dilations.
+
+For example, if $x\in B(z,r)$ then
+$B(z,r)\subset B(x,2r)\subset B(z,3r)$. Under doubling, a positive
+denominator therefore gives
+\[
+ \frac{\int_{B(z,r)}|f|\,d\mu}{\mu(B(z,r))}
+ \le D^2\frac{\int_{B(x,2r)}|f|\,d\mu}{\mu(B(x,2r))},
+\]
+as $\mu(B(x,2r))\le\mu(B(z,4r))\le D^2\mu(B(z,r))$.
+This proof would fail if the numerator were obtained by translating
+$f$ against a measure fixed at the origin. For instance take
+$\mu=\delta_a$ on the line, $a\ne0$, and $f=\MXone_{\{0\}}$.
+Then $f=0$ in $L^1(\mu)$, while integrating $|f(a-y)|$ against
+$\mu$ on $B(0,r)$ for $r>|a|$ gives one. The latter rule does not
+even respect equivalence of inputs.
+
+\HARemark{An atomic measure distinguishes two choices of center}
+A concrete atomic construction illustrates the difference. In the
+plane choose $z_N=(10N,0)$ for $N\ge2$. At $z_N$ and at $N$
+distinct points on the circle of radius one about $z_N$, place one
+unit mass each. These clusters define a single locally finite measure
+$\mu$. Take $f_N=\MXone_{\{z_N\}}$. Then $\|f_N\|_{L^1(\mu)}=1$.
+Given a satellite $z_N+u$, $|u|=1$, center a ball at $z_N+u/2$.
+Both chosen atoms are at distance $1/2$. For any other satellite
+$z_N+v$ of this cluster,
+\[
+   |v-u/2|^2=5/4-u\cdot v>1/4 .
+\]
+There are finitely many other satellites, so one can increase the
+radius slightly above $1/2$, keeping it below one and excluding every
+other atom. Its average of $f_N$ is $1/2$. Thus the uncentered level
+set at height $1/3$ has measure at least $N$. No constant independent
+of the input can give weak $(1,1)$ for this measure. In the centered
+case Theorem~\ref{th:c2-besicovitch} gives a common bound for all
+these inputs without enlarging a chosen ball.
+
+\input{figures/learn02-atoms}
+
+For the picture translate $z$ to the origin and take $a=(1,0)$.
+The two nearest other satellites make angles $\pm\pi/4$ with $a$.
+Their distances to the midpoint $c=a/2$ and to $a$ itself are
+\[
+ |v-c|=\sqrt{5/4-\sqrt2/2}>\frac7{10},\qquad
+ |v-a|=\sqrt{2-\sqrt2}<1.
+\]
+A radius of $6/11$ at $c$ therefore sees exactly two atoms. At
+$a$, a radius of $1$ excludes $z$ because the ball is open. A
+radius just above $1$ includes $z$ and the two neighbors as well as
+$a$, while the next neighbors are at distance $\sqrt2$. Thus the
+best centered average at $a$ is $1/4$. Enlarging the centered ball
+can only add atoms with data zero.
+
+\subsection{Non-tangential approach to the boundary}
+
+Let $u(y,t)=P_t*f(y)$, and fix $a>0$. For $|y-x|<at$ the triangle
+inequality gives
+$t^2+|x-z|^2\le C_a(t^2+|y-z|^2)$. Hence
+\[
+ N_a u(x)=\sup_{t>0,\ |y-x|<at}|u(y,t)|
+ \le C_{n,a}\sup_{t>0}(P_t*|f|)(x)\le C_{n,a} Mf(x).
+\]
+Indeed the power in \eqref{eq:c1-pkernel} turns the comparison of
+distances into exactly this kernel estimate. The strict level set
+of $N_a u$ is a union of balls $B(y,at)$. For continuous compactly
+supported $g$,
+\[
+ \sup_{|y-x|<at}|P_t*g(y)-g(x)|
+ \le\|P_t*g-g\|_\infty+\sup_{|y-x|<at}|g(y)-g(x)|\longrightarrow0 .
+\]
+For $f\in L^p$, $1\le p<\infty$, subtract and add this term to get
+\[
+ \limsup_{t\downarrow0}\sup_{|y-x|<at}|P_t*f(y)-f(x)|
+ \le C_{n,a}M(f-g)(x)+|f(x)-g(x)|.
+\]
+The same exceptional-set argument
+as before gives convergence to $f(x)$ for almost every $x$ throughout
+the cone. Taking integer apertures gives a common exceptional set
+for all finite apertures. For more general approach regions the
+same reduction holds if the associated maximal estimate is available.
+For other dilated kernels see Exercise~\ref{fa:ex:2.1}.
+
+One can see a pointwise conclusion directly. If $x$ is a Lebesgue
+point of $f$ with $Mf(x)<\infty$, use
+\[
+ |x-z|^2\le 2|y-z|^2+2a^2t^2
+             \quad\text{when }|y-x|<at .
+\]
+With $D=\max(2,1+2a^2)$ the Poisson kernels satisfy
+$P_t(y-z)\le D^{(n+1)/2}P_t(x-z)$. Since their mass is one,
+\[
+ \sup_{|y-x|<at}|P_t*f(y)-f(x)|
+ \le D^{(n+1)/2}\int P_t(x-z)|f(z)-f(x)|\,dz .
+\]
+The right side tends to zero by the radial splitting after
+Corollary~\ref{cor:c2-differentiation}. This yields all finite
+apertures at the specified point, including for bounded data.
+The assumption on the point matters. The step computed at the end
+of \S\ref{sec:fourier-integrals} has different limits along different
+rays through its jump.
+
+\subsection{Independent side lengths}
+
+If $R=\prod_{j=1}^n[-h_j,h_j]$ with all $h_j>0$, set
+$M_s f(x)=\sup_R\MXavg{|f|}{x+R}$. With $M_j$ the centered
+one-dimensional maximal function in coordinate $j$, successive
+averaging gives
+\[
+ M_s f\le M_1M_2\cdots M_n f\quad\text{a.e.}
+\]
+For nonnegative inputs we allow the iterated averages to be infinite.
+For a fixed rectangle bound the innermost average first
+and proceed outwards, using positivity. Rational lengths suffice
+by continuity of the rectangle integrals. Fubini and the line
+bound in each coordinate give strong type $(p,p)$ for $p>1$.
+
+\HARemark{Independent side lengths produce a hyperbolic level set}
+Take $f=\MXone_{[0,1]^2}$. At $x=(x_1,x_2)$ with both coordinates
+at least one, the rectangle with half-lengths $h_j=x_j$ captures
+the whole unit square. Its average is $1/(4x_1x_2)$. This is the
+best possible value because the average factors into two one-dimensional
+averages, and each is at most $1/(2x_j)$ by the indicator
+calculation. Thus with $A=1/(4\lambda)>1$,
+\[
+ \{M_s f>\lambda\}\cap[1,\infty)^2
+ =\{1\le x_1<A,\ 1\le x_2<A/x_1\}.
+\]
+
+\input{figures/learn02-rectangles}
+
+At $x_1=s$ a vertical slice has length $A/s-1$. Integrating gives
+\begin{align*}
+ |\{M_s f>\lambda\}|&\ge\int_1^A(A/s-1)\,ds=A\log A-A+1,\\
+ \lambda|\{M_s f>\lambda\}|&\ge
+    \tfrac14(\log A-1+1/A)\longrightarrow\infty
+    \qquad(\lambda\downarrow0).
+\end{align*}
+Since $\|f\|_1=1$, this rules out weak type $(1,1)$.
+
+In $n$ dimensions the same example gives the factor
+$(\log A)^{n-1}$ by writing $x_j=e^{s_j}$ and integrating over
+$\sum s_j<\log A$, $s_j\ge0$. Indeed the integral becomes
+$\int_0^{\log A}e^s s^{n-1}\,ds/(n-1)!$.
+
+For the last calculation in dimension $n$, the simplex
+$\{s_j\ge0:\sum s_j<v\}$ has volume $v^n/n!$. Induct on $n$,
+integrating $(v-s_n)^{n-1}/(n-1)!$ from zero to $v$.
+The measure of a strip $a<\sum s_j<b$ is therefore
+$\int_a^b s^{n-1}\,ds/(n-1)!$. Integration of step functions and
+monotone convergence give the stated formula for $e^{\sum s_j}$.
+Here $A=1/(2^n\lambda)$ in dimension $n$. For $\log A\ge2$,
+keeping just $\log A-1<s<\log A$ gives the lower bound
+\[
+ \frac{A}{e(n-1)!}\left(\frac{\log A}{2}\right)^{n-1}.
+\]
+Thus at small levels even a unit cube requires logarithmic power
+at least $n-1$ in any bound of the following form.
+
+The corresponding upper estimate of Jessen, Marcinkiewicz and
+Zygmund is
+\begin{equation}\label{eq:c2-strong}
+ |\{M_s f>\lambda\}|\le C_n\int
+ \frac{|f|}{\lambda}\left(1+\log^+\frac{|f|}{\lambda}\right)^{n-1}.
+\end{equation}
+Here is a proof. Start with bounded data of bounded support and
+compose the positive operators one at a time. If $V$ is the composition
+of $k$ such operators applied to $|f|$, induction gives
+\[
+ |\{V>t\}|\le C_k\int_{|f|>2^{-k}t}
+             \frac{|f|}{t}(1+\log^+(|f|/t))^{k-1}.
+\]
+For $k=1$ this is \eqref{eq:c2-tail} on each line and Fubini.
+For one more operator, the same inequality bounds its level measure
+by $C t^{-1}\int_{\{V>t/2\}}V$. Split at height $t/2$,
+\[
+ \int_{\{V>t/2\}}V
+   =(t/2)d_V(t/2)+\int_{t/2}^\infty d_V(s)\,ds .
+\]
+The first term has the required support $|f|>2^{-k-1}t$ by
+induction, and its logarithmic factor is controlled by
+$1+\log^+(2|f|/t)\le (1+\log2)(1+\log^+(|f|/t))$.
+For the second term use Tonelli. At a fixed value $b=|f(x)|$ the
+inductive restriction $b>2^{-k}s$ leaves $t/2<s<2^k b$.
+An empty interval contributes zero. Otherwise we must bound
+\[
+ b\int_{t/2}^{2^k b}(1+\log^+(b/s))^{k-1}\,\frac{ds}{s}.
+\]
+The part above $b$ costs at most $bk\log2$. The lower part occurs
+only for $b>t/2$. There $v=1+\log(b/s)$ gives
+\[
+ b\int_{t/2}^{b}(1+\log(b/s))^{k-1}\frac{ds}{s}
+   =b\int_1^{1+\log(2b/t)}v^{k-1}\,dv
+   =\frac bk\big[(1+\log(2b/t))^k-1\big].
+\]
+Both pieces are bounded by $C_k b(1+\log^+(b/t))^k$. Restoring
+the outside factor $C/t$ proves the induction. Increasing
+truncations finish \eqref{eq:c2-strong}.
+
+Consequently shrinking rectangles recover $f$ almost everywhere if
+$|f|(1+\log^+|f|)^{n-1}$ is locally integrable. Localize to a bounded
+box enlarged by one and extend by zero. Let $f_K=f\MXone_{\{|f|\le K\}}$
+and $r_K=f-f_K$. The bounded part has the differentiation property
+by $L^2$ approximation with continuous functions and the strong
+bound. For the limsup $D(f)$ of the absolute difference between a
+shrinking average and $f(x)$ this leaves
+\[
+ D(f)\le M_s r_K+|r_K|\quad\text{a.e.},\qquad
+ |\{D(f)>2\lambda\}|\le|\{M_s r_K>\lambda\}|+|\{|r_K|>\lambda\}|.
+\]
+At fixed $\lambda>0$ the last set shrinks to a null set.
+By \eqref{eq:c2-strong} the other measure is at most
+\[
+ C_{n,\lambda}\int_{\{|f|>K\}}|f|(1+\log^+|f|)^{n-1}\to0.
+\]
+Take $\lambda=1/m$ and use countably many boxes to cover the space.
+
+The text (p.~46) cites failure for some $L^1$ inputs
+in dimension at least two. It also records that allowing all orientations
+destroys every finite-$p$ bound and even differentiation of bounded
+functions. These failures require additional constructions beyond the
+preceding level-set example.
+
+For a concrete class covered by the differentiation result, fix
+$n\ge2$ and consider, near the origin,
+\[
+ f(x)=\frac{1}{|x|^n(\log(1/|x|))^\beta}
+             \quad(0<|x|<e^{-2}),
+      \qquad \beta>1 .
+\]
+Assign value zero outside the indicated region. Substitution
+$v=\log(1/r)$ in polar coordinates turns the integral of $f$ into
+$n\omega_n\int_2^\infty v^{-\beta}\,dv$, finite for every such
+$\beta$. For $p>1$ the corresponding integral for $f^p$ has
+integrand $e^{n(p-1)v}v^{-p\beta}$ and diverges. On the other
+hand $\log f=nv-\beta\log v$ lies between $nv/2$ and $nv$ for all
+large $v$. The local condition for rectangles is therefore equivalent
+in this example to
+\[
+ \int^\infty v^{n-1-\beta}\,dv<\infty,\qquad\text{that is, }\beta>n .
+\]
+It covers some functions outside every $L^p$ with $p>1$. When
+$1<\beta\le n$ this sufficient test is inconclusive about the
+limit. Indeed the function here is continuous away from the origin
+and the cutoff sphere, so small rectangles recover it almost
+everywhere throughout the whole range $\beta>1$.
+
+\subsection{Tubes and the Kakeya maximal function}
+
+Fix $n\ge2$ and $N>1$. Take the supremum $\mathcal K_N f(x)$ of averages of
+$|f|$ over rectangular boxes containing $x$, in arbitrary directions,
+with side lengths $Nh,h,\ldots,h$, $h>0$. A ball centered at $x$
+of radius $\sqrt n\,Nh$ covers such a box. The volume ratio gives
+$\mathcal K_N f\le C_nN^{n-1}Mf$. The $L^\infty$ norm is one, so
+Theorem~\ref{th:c2-marcinkiewicz} gives
+\[
+ \|\mathcal K_N f\|_p\le C_{n,p}N^{(n-1)/p}\|f\|_p,\qquad 1<p<\infty.
+\]
+For a lower bound take $f=\MXone_{B(0,1)}$ and orient the long
+axis towards $x$ (arbitrarily at zero). In these coordinates let the long
+interval be $(-1/4,N-1/4)$ and every short interval $(-1/2,1/2)$.
+For $N\ge2$ the box contains $B(0,1/4)$ and the point $x$ when
+$|x|<N/2$. Its average is at least $\omega_n4^{-n}/N$. Integrating
+over $B(0,N/2)$ and dividing by $\|\MXone_{B(0,1)}\|_p$ gives
+\[
+ \frac{\|\mathcal K_N\MXone_{B(0,1)}\|_p}
+      {\|\MXone_{B(0,1)}\|_p}
+    \ge \omega_n4^{-n}2^{-n/p}N^{n/p-1}.
+\]
+For $p>n$ small boxes inside the unit ball give the stronger lower
+bound one. Strict level sets are open. Indeed a slight concentric
+dilation makes any point of a witnessing box interior and preserves
+the strict inequality by dominated convergence on one larger box.
+
+The question on textbook pp.~46--47 is whether at $p=n$ the growth
+can be bounded by a power of $\log(2N)$. Interpolating such a bound
+with $L^\infty$ above $n$ and weak $(1,1)$ below $n$ would leave
+only logarithmic losses over $N^{\max(n/p-1,0)}$. Indeed below $n$
+the exponent is $(n-1)(1/p-1/n)/(1-1/n)=n/p-1$.
+The issue is how efficiently thin tubes pointing in many directions
+can overlap. It is related to the dimension of null sets containing
+a unit segment in every direction and to the Bochner--Riesz problem
+of \S\ref{sec:bochner-riesz}.
+
+For historical context, the account on p.~47 credits C\'ordoba with
+the planar bound and results for $1<p<2$, Christ, Duoandikoetxea
+and Rubio de Francia with the range below $(n+1)/2$, and Bourgain
+and Wolff with further improvements, including Wolff's range below
+$(n+2)/2$ and Bourgain's large-dimensional range $p<cn$ for some
+$c>1/2$. These are references to the development up to the book's
+publication. See Wolff's 1999 survey cited there for that period.
+
+In the next chapter the kernels change sign and their absolute
+integrals near zero diverge. An average of $|f|$ alone will then
+miss the cancellation. We shall use the geometry of
+\eqref{eq:c2-split} to decide where that cancellation can be exploited.
+
+\endgroup
+\clearpage
+\section{Exercises}\label{sec:exercises-02}\label{fa:set:2}
+\begin{HAexercises}
+Here $M$ is the centered ball maximal operator,
+$\phi_t(x)=t^{-n}\phi(x/t)$, $d_f(s)=|\{|f|>s\}|$ and
+$\|f\|_{p,\infty}=\sup_{s>0}s\,d_f(s)^{1/p}$ for $0<p<\infty$.
+Write $\log^+ u=\max(0,\log u)$ for $u>0$, with value zero at zero.
+
+% Source PDF, p. 17
+\begin{HAexercise}{2.1}{A non-tangential maximal estimate}
+Suppose $\phi\in C\cap L^1(\mathbb{R}^n)$ and assume that
+$\psi(x)=\sup_{|y|\ge|x|}|\phi(y)|$ is integrable. Prove
+$\sup_{t>0,\,|y-x|<t}|\phi_t*f(y)|\le C_\phi Mf(x)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.1]
+The majorant is bounded by continuity on compact sets and integrability
+of the decreasing tail. For $|z-x|\le2t$ the integral is bounded by
+$C\|\psi\|_\infty Mf(x)$. On $2^jt<|z-x|\le2^{j+1}t$, $j\ge1$,
+we have $|z-y|\ge2^{j-1}t$, giving a bound
+$C2^{jn}\psi(2^{j-1}e_1)Mf(x)$. Sum by comparing with the integrals of
+$\psi$ on $2^{j-2}<|w|\le2^{j-1}$.
+\end{solution}
+
+% Source PDF, p. 18
+\begin{HAexercise}{2.2}{Intersecting weak spaces}
+Prove $L^{p,\infty}\cap L^{q,\infty}\subset L^r$ when $0<p<r<q\le\infty$,
+where $L^{\infty,\infty}=L^\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.2]
+In $\|f\|_r^r=r\int_0^\infty s^{r-1}d_f(s)\,ds$, use
+$d_f(s)\le s^{-p}\|f\|_{p,\infty}^p$ below one and the $q$ bound above
+one. Both powers integrate. For $q=\infty$, use the first bound up to
+$\|f\|_\infty$ and zero above.
+\end{solution}
+
+% Source PDF, p. 18
+\begin{HAexercise}{2.3}{A logarithmic sum estimate}
+For $a_k>0$ prove
+\[
+ \Big\|\sum_k f_k\Big\|_{1,\infty}
+ \le (1+\sum_k a_k)\sum_k\|f_k\|_{1,\infty}\log(1+a_k^{-1}).
+\]
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.3]
+For $s>0$, set $g_k=(|f_k|-sa_k)_+$. On $\{\sum |f_k|>s(1+\sum a_k)\}$
+we have $\sum\min(g_k,s)\ge s$. But
+\[
+ \int\min(g_k,s)=\int_0^s d_{f_k}(sa_k+u)\,du
+ \le\|f_k\|_{1,\infty}\log(1+a_k^{-1}).
+\]
+Sum and optimize over $s$. Monotone convergence for the sums of absolute
+values handles infinite families whenever the bound is finite.
+\end{solution}
+
+% Source PDF, p. 19
+\begin{HAexercise}{2.4}{A weighted Fourier inequality}
+For $1<p\le2$ prove
+$\int_{\mathbb{R}^n}|\widehat f(\xi)|^p|\xi|^{-n(2-p)}\,d\xi\le C_p\|f\|_p^p$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.4]
+Give the range measure $d\nu=|\xi|^{-2n}d\xi$ and put
+$Tf=|\xi|^n\widehat f$. This is a strong $(2,2)$ isometry.
+For $f\ne0$ in $L^1$,
+$\nu\{|Tf|>s\}\le\nu\{|\xi|^n>s/\|f\|_1\}=C_n\|f\|_1/s$.
+Marcinkiewicz interpolation and density give the claim.
+\end{solution}
+
+% Source PDF, p. 20
+\begin{HAexercise}{2.5}{Finiteness of the maximal function}
+For $f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)$ prove that $Mf$ is either finite a.e. or
+infinite everywhere.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.5]
+If $Mf(x_0)<\infty$, the averages about $x$ over radii
+$r\ge|x-x_0|$ are bounded by $2^nMf(x_0)$ by inclusion.
+On $B(x_0,R)$ smaller radii are controlled by $M(f\mathbf{1}_{B(x_0,2R)})$,
+finite a.e. by weak type $(1,1)$. Take $R$ through the positive integers.
+\end{solution}
+
+% Source PDF, p. 21
+\begin{HAexercise}{2.6}{The local logarithmic criterion on a ball}
+Let $f\in L^1(B)$ on a ball, extended by zero. Prove
+$Mf\in L^1(B)$ if and only if $|f|\log^+|f|\in L^1(B)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.6]
+Put $u=|f|$. Weak type applied to $u\mathbf{1}_{\{u>s/2\}}$ gives the upper
+estimate in
+\[
+ \int_{\{u>s\}}u\le C_ns\,|\{Mu>c_ns\}|,\qquad
+ |\{Mu>s\}|\le C_ns^{-1}\int_{\{u>s/2\}}u .
+\]
+For the first, take the maximal dyadic cubes of average $>s$.
+Their averages are at most $2^ns$, they cover $\{u>s\}$ up to a null set,
+and a centered ball of comparable volume covers each cube from any of its
+points. This proves the first estimate.
+Integrating the second over $s\ge2$ proves sufficiency by Tonelli,
+with the lower levels on $B$ costing at most $2|B|$.
+
+For necessity translate $B$ to $B(0,R)$. On $R<|x|<3R/2$ reflect
+$x$ radially to $x^*=(2R-|x|)x/|x|$. A ball about $x$ meeting $B$ has
+radius at least $|x|-R$, so $Mu(x)\le3^nMu(x^*)$. The Jacobian of
+this reflection is bounded above and below on the collar.
+Beyond it $Mu$ is uniformly bounded by $C_n R^{-n}\|u\|_1$.
+Thus $\int_{s_0}^\infty|\{Mu>s\}|\,ds<\infty$ for some $s_0$.
+Integrate the first estimate divided by $s$ from $\max(1,s_0/c_n)$
+to infinity. Tonelli gives the desired logarithmic integral, up to
+a constant times $\|u\|_1$.
+\end{solution}
+
+% Source PDF, p. 23
+\begin{HAexercise}{2.7}{Dyadic subgroup averages on the circle}
+For $f\in L^1(\mathbb{T})$ set $u=|f|$,
+$A_ku=2^{-k}\sum_{j=0}^{2^k-1}u(x+j2^{-k})$ and
+$M_1f=\sup_{k\ge1} A_ku$. Prove $\|M_1f\|_{1,\infty}\le\|f\|_1$
+and $M_1f\in L^1$ exactly when $u\log^+u\in L^1$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.7]
+Include $A_0u=u$ temporarily, writing $U=\sup_{k\ge0}A_ku$.
+Since $u\le2A_1u$, $M_1f\le U\le2M_1f$.
+Each $A_k$ is conditional expectation onto the sets invariant under
+translation by $2^{-k}$, by averaging the integral over such sets.
+These sigma fields decrease. The reverse martingale theorem gives
+$A_ku\to\int u$ a.e., since sets invariant under all dyadic shifts are
+trivial modulo null sets (use Fourier coefficients).
+
+For $s>\int u$ partition $\{U>s\}$ a.e. by the \emph{last} crossing
+$E_k=\{A_ku>s,\ \sup_{j>k}A_ju\le s\}$. Each $E_k$ is invariant at
+level $k$, and $A_ku\le2A_{k+1}u\le2s$ there. Hence
+\[
+ s|\{U>s\}|\le\int_{\{U>s\}}u=\sum_k\int_{E_k} A_ku
+ \le2s|\{U>s\}|.
+\]
+For $s\le\int u$ the weak bound is automatic. The upper bound for
+$\int_{\{u>s\}}u$ now yields necessity by integrating against $ds/s$
+above $\max(1,\int u)$. Sufficiency follows by the upper truncation
+argument of 2.6 applied to $U$.
+\end{solution}
+
+% Source PDF, p. 24
+\begin{HAexercise}{2.8}{Weak Young inequalities and two failed endpoints}
+Let $1<p,q,r<\infty$, $1/p+1/q=1+1/r$. Show
+\[
+ \begin{aligned}
+ \|f*g\|_{r,\infty}&\lesssim\|f\|_{p,\infty}\|g\|_{q,\infty},&
+ \|f*g\|_r&\lesssim\|f\|_p\|g\|_{q,\infty},\\
+ \|f*g\|_{p,\infty}&\lesssim\|f\|_1\|g\|_{p,\infty}.
+ \end{aligned}
+\]
+Disprove $L^{1,\infty}*L^p\to L^{p,\infty}$ and
+$L^{p'}*L^{p,\infty}\to L^\infty$ as bounded mappings.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.8]
+First prove the third estimate. For $1<s<\infty$,
+\[
+ \|h\|_{s,\infty}\le \sup_{0<|E|<\infty}|E|^{-1/s'}\int_E|h|
+ \le s'\|h\|_{s,\infty}.
+\]
+Use level sets on the left and integrate
+$\min(|E|,\|h\|_{s,\infty}^s t^{-s})$ on the right.
+Tonelli and translation invariance give the assertion for $L^1*L^{s,\infty}$.
+
+For the first inequality normalize both weak norms to one.
+Split $|f|$ above and below height $a$. The high part has $L^1$ norm
+$\lesssim a^{1-p}$, so its convolution with $|g|$ has the same bound in
+weak $L^q$. The low part gives a pointwise bound
+$C\int_0^a t^{-p/q'}\,dt=C_0a^{1-p/q'}$ by the set estimate for $g$.
+Take $C_0a^{1-p/q'}=\lambda/2$. The distribution is bounded by
+$C\lambda^{-q}a^{q(1-p)}=C'\lambda^{-r}$.
+For fixed $g$, choose exponents on either side of $p$ in $(1,q')$.
+Marcinkiewicz interpolation along $1/r=1/p-1/q'$ gives the strong
+bound since $p<r$.
+
+For the first failure use $f=|x|^{-n}\mathbf{1}_{\{|x|<1\}}$ and
+$g=\mathbf{1}_{B(0,1)}$. The convolution is infinite throughout the open ball.
+For the second take
+\[
+ f(y)=\frac{|y|^{-n/p'}}{\log(1/|y|)}\mathbf{1}_{\{|y|<e^{-1}\}},\qquad
+ g(y)=|y|^{-n/p}\mathbf{1}_{\{|y|<1\}}.
+\]
+Polar integration gives the claimed input memberships since $p'>1$.
+For small $|x|>0$, restricting to $2|x|<|y|<e^{-1}$ gives a lower bound
+$c\int_{2|x|}^{e^{-1}}dr/(r\log(1/r))$ tending to infinity. This proves
+essential unboundedness.
+\end{solution}
+
+% Source PDF, p. 26
+\begin{HAexercise}{2.9}{Weak-space boundedness of the maximal operator}
+Prove $\|Mf\|_{p,\infty}\lesssim_p\|f\|_{p,\infty}$ for $1<p<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.9]
+The upper truncation argument of 2.6 gives
+$|\{Mf>s\}|\le Cs^{-1}\int_{\{|f|>s/2\}}|f|$.
+Layer cake bounds the integral by
+$(s/2)d_f(s/2)+\int_{s/2}^\infty d_f(t)\,dt
+\lesssim_p s^{1-p}\|f\|_{p,\infty}^p$.
+\end{solution}
+
+% Source PDF, p. 27
+\begin{HAexercise}{2.10}{Two weighted Hardy inequalities}
+Let $b>0$, $1\le p<\infty$, and $d\nu=dx/x$ on $(0,\infty)$. Prove
+\[
+ \begin{aligned}
+ \left\|x^{-b/p}\int_0^x|f(t)|\,dt\right\|_{L^p(\nu)}
+ &\le(p/b)\|x^{1-b/p}f\|_{L^p(\nu)},\\
+ \left\|x^{b/p}\int_x^\infty|f(t)|\,dt\right\|_{L^p(\nu)}
+ &\le(p/b)\|x^{1+b/p}f\|_{L^p(\nu)}.
+ \end{aligned}
+\]
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.10]
+Set $t=xu$ and $F_\pm(x)=x^{1\pm b/p}|f(x)|$.
+The first expression inside the norm is
+$\int_0^1 F_-(xu)u^{b/p}\,du/u$, the second is
+$\int_1^\infty F_+(xu)u^{-b/p}\,du/u$.
+Dilations preserve $\nu$. Minkowski gives the mass $p/b$ in both cases.
+\end{solution}
+
+% Source PDF, p. 28
+\begin{HAexercise}{2.11}{Rearrangement of the maximal function}
+For measurable $f$ define $f^*(t)=\inf\{s\ge0:d_f(s)\le t\}$ and
+$f^{**}(t)=t^{-1}\int_0^t f^*(v)\,dv$. Prove $(Mf)^*(t)\asymp f^{**}(t)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.11]
+First take $u=|f|$ bounded with bounded support. Put $a=f^*(t)$.
+The part $(u-a)_+$ has integral at most $t f^{**}(t)$, and the rest is
+bounded by $a$. Weak type gives $(Mf)^*(t)\le a+C f^{**}(t)$.
+Conversely let $s>(Mf)^*(t)$. By 2.6,
+$\int_{\{u>s/c_n\}}u\lesssim s|\{Mu>s\}|\le Cst$.
+Thus $\int_0^t f^*\le ts/c_n+Cst$. Decrease $s$ to the quantile.
+For general $u$, truncate increasingly in value and space.
+Both input and maximal functions increase, as do their rearrangements
+to the corresponding limits, by the definition via strict superlevel
+sets. This also covers infinite values.
+\end{solution}
+
+% Source PDF, p. 29
+\ifBASolutions\Needspace{16\baselineskip}\fi
+\begin{HAexercise}{2.12}{The one-sided maximal operator}
+Set $M^Lf(x)=\sup_{r>0}r^{-1}\int_{x-r}^x |f(y)|\,dy$.
+For $\lambda>0$ and $E_\lambda=\{M^Lf>\lambda\}$ prove
+$\lambda|E_\lambda|=\int_{E_\lambda}|f|$ and
+$\|M^Lf\|_p\le p'\|f\|_p$, $1<p<\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 2.12]
+First take $u=|f|$ bounded with compact support. Write
+$H(x)=\int_0^x(u-\lambda)$, $m(x)=\min_{y\le x}H(y)$.
+The minimum exists since $H(-\infty)=+\infty$.
+Then $E_\lambda=\{H>m\}$ is bounded and open.
+On each component $(a,b)$ the continuous running minimum is constant,
+since a new minimum can occur only at a contact point.
+Thus $H(a)=H(b)$, giving the identity by summation.
+Now $M^Lf$ is bounded and decays as $O(|x|^{-1})$ at infinity, so
+\[
+ \|M^Lf\|_p^p=p\int_0^\infty\lambda^{p-2}\int_{E_\lambda}u\,dx\,d\lambda
+ =p'\int u(M^Lf)^{p-1}\le p'\|f\|_p\|M^Lf\|_p^{p-1}.
+\]
+Divide when nonzero. Increasing truncations of $u$ give both assertions
+by monotone convergence, with extended integrals in the identity.
+\end{solution}
+\end{HAexercises}

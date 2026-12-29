@@ -1,0 +1,6758 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch3.jpg},
+  student = {Mina},
+  quote = {Systems reveal how existence theory, geometry, and dependence interact.},
+  mission = {Extend first-order initial value theory to systems and higher-order equations, develop comparison and invariance, and establish continuous and differentiable dependence on initial data and parameters.},
+  label = {CHAPTER}
+}
+
+\chapter[First Order Systems. Equations of Higher Order]{First Order Systems. \mbox{Equations of Higher Order}}
+\label{ch:first-order-systems-higher-order-equations}
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Let all things be done in order.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Mina},
+  school = {Shanhaijing},
+  role = {Systems and Dependence Guide},
+  focus = {first-order systems, invariant sets, Carathéodory solutions, higher-order equations, continuous dependence, and variational equations},
+  advice = {Reuse the scalar existence theory where it genuinely transfers, and concentrate on the new structures created by several components, weaker regularity, and varying data.},
+  duty = {Track which arguments are inherited from the scalar theory, where ordering and invariance require new hypotheses, and how perturbations of data generate continuous and differentiable changes in solutions.},
+  image = {assets/character/Mina.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {SYSTEMS AND DEPENDENCE ROUTE},
+  objective = {Extend the initial value theory from scalar equations to systems and higher-order equations, then develop the geometric and analytic structures governing invariance, perturbation, and parameter dependence.},
+  prerequisites = {The existence, uniqueness, continuation, Peano, and comparison theory of Chapter~\ref{ch:theory-first-order-equations}, together with multivariable calculus, finite-dimensional normed spaces, and elementary integration theory.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Lift the scalar initial value theory to first-order systems, including vector integral equations, Lipschitz conditions, continuation, autonomous systems, trajectories, and phase portraits.}
+    \BACheckpoint{02}{Develop differential inequalities and invariant sets for systems through quasimonotonicity, comparison principles, M.~Müller's theorem, tangent conditions, and Carathéodory solution theory.}
+    \BACheckpoint{03}{Reduce higher-order equations to first-order systems and study second-order autonomous equations through first integrals, energy levels, phase geometry, nonlinear oscillations, and differential inequalities.}
+    \BACheckpoint{04}{Establish continuous dependence on initial data and the vector field using differential estimates, Gronwall-type arguments, uniform solution tubes, and general uniqueness moduli.}
+    \BACheckpoint{05}{Study dependence on initial values and parameters through parameter-dependent Volterra equations, approximate iteration, differentiability, and the associated variational systems.}
+  },
+  output = {A unified theory in which systems inherit the scalar existence framework while introducing genuinely new geometry, order, invariance, and a differentiable solution-map structure.}
+}
+
+
+
+\section{The Initial Value Problem for a System of First Order}
+\label{sec:first-order-system-ivp}
+
+
+\subsection{First-Order Systems and the Integral Formulation}
+
+A first-order system in explicit form is written as
+\begin{equation}
+\label{eq:first-order-system-component}
+\begin{aligned}
+  y_1' &= f_1(x,y_1,\ldots,y_n),\\
+       &\ \vdots\\
+  y_n' &= f_n(x,y_1,\ldots,y_n),
+\end{aligned}
+\end{equation}
+where
+\[
+  \mathbf f=(f_1,\ldots,f_n)^{\mathsf T}
+\]
+is defined on a set
+\[
+  D\subset \mathbb R\times\mathbb R^n.
+\]
+Writing
+\[
+  \mathbf y(x)
+  =
+  \begin{pmatrix}
+    y_1(x)\\ \vdots\\ y_n(x)
+  \end{pmatrix},
+  \qquad
+  \mathbf f(x,\mathbf y)
+  =
+  \begin{pmatrix}
+    f_1(x,\mathbf y)\\ \vdots\\ f_n(x,\mathbf y)
+  \end{pmatrix},
+\]
+the system takes the compact form
+\begin{equation}
+\label{eq:first-order-system-vector}
+  \mathbf y'=\mathbf f(x,\mathbf y).
+\end{equation}
+
+\begin{definition}[Solution of a first-order system]
+Let $J\subset\mathbb R$ be an interval.
+A vector-valued function
+\[
+  \mathbf y:J\to\mathbb R^n
+\]
+is a \emph{solution} of \eqref{eq:first-order-system-vector} in $J$ if every
+component of $\mathbf y$ is differentiable,
+\[
+  (x,\mathbf y(x))\in D
+  \qquad (x\in J),
+\]
+and
+\[
+  \mathbf y'(x)=\mathbf f(x,\mathbf y(x))
+  \qquad (x\in J).
+\]
+Derivatives and integrals of vector-valued functions are understood
+componentwise.
+\end{definition}
+
+The geometric interpretation from the scalar equation persists.
+The graph
+\[
+  x\longmapsto (x,\mathbf y(x))
+\]
+is now a curve in $\mathbb R^{n+1}$, while at $(x,\mathbf y)\in D$ the
+differential equation prescribes the direction
+\[
+  (1,\mathbf f(x,\mathbf y)).
+\]
+Thus an integral curve is everywhere tangent to the direction field generated
+by these vectors.
+
+For a prescribed point
+\[
+  (\xi,\boldsymbol\eta)\in D,
+  \qquad
+  \boldsymbol\eta=(\eta_1,\ldots,\eta_n)^{\mathsf T},
+\]
+the corresponding initial value problem is
+\begin{equation}
+\label{eq:system-ivp}
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta.
+\end{equation}
+
+\begin{proposition}[Integral formulation]
+\label{prop:system-integral-formulation}
+Assume that $\mathbf f\in C(D)$ and that
+\[
+  (x,\mathbf y(x))\in D
+  \qquad (x\in J).
+\]
+Then a continuous function $\mathbf y:J\to\mathbb R^n$ solves
+\eqref{eq:system-ivp} if and only if
+\begin{equation}
+\label{eq:system-volterra}
+  \mathbf y(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+    \mathbf f(t,\mathbf y(t))\,dt,
+  \qquad x\in J.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $\mathbf y$ solves \eqref{eq:system-ivp}, then
+$\mathbf y'=\mathbf f(x,\mathbf y)$ is continuous, and componentwise
+integration gives \eqref{eq:system-volterra}.
+
+Conversely, if $\mathbf y$ is continuous and satisfies
+\eqref{eq:system-volterra}, then
+$t\mapsto\mathbf f(t,\mathbf y(t))$ is continuous. The fundamental theorem of
+calculus applied componentwise yields
+\[
+  \mathbf y'(x)=\mathbf f(x,\mathbf y(x)),
+\]
+and setting $x=\xi$ gives $\mathbf y(\xi)=\boldsymbol\eta$.
+\end{proof}
+
+
+\subsection{Norms and Lipschitz Conditions in Finite Dimensions}
+
+Throughout this section, $|\cdot|$ denotes an arbitrary norm on
+$\mathbb R^n$. We write
+\[
+  |\mathbf a|_2
+  =
+  \left(\sum_{\nu=1}^n |a_\nu|^2\right)^{1/2},
+  \qquad
+  |\mathbf a|_\infty
+  =
+  \max_{1\leq\nu\leq n}|a_\nu|
+\]
+for the Euclidean and maximum norms.
+
+\begin{lemma}[Equivalence of norms]
+\label{lem:finite-dimensional-norm-equivalence}
+Any two norms on $\mathbb R^n$ are equivalent. More precisely, if
+$|\cdot|$ and $|\cdot|_*$ are norms on $\mathbb R^n$, then there exist
+constants $\alpha,\beta>0$ such that
+\[
+  \alpha|\mathbf a|_*
+  \leq
+  |\mathbf a|
+  \leq
+  \beta|\mathbf a|_*
+  \qquad
+  \text{for every }\mathbf a\in\mathbb R^n.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to compare an arbitrary norm $|\cdot|$ with the Euclidean norm.
+Let $\mathbf e_1,\ldots,\mathbf e_n$ be the standard basis. Then
+\[
+  |\mathbf a|
+  \leq
+  \sum_{\nu=1}^n |a_\nu|\,|\mathbf e_\nu|
+  \leq
+  \left(\sum_{\nu=1}^n|\mathbf e_\nu|^2\right)^{1/2}
+  |\mathbf a|_2,
+\]
+so
+\[
+  |\mathbf a|\leq\beta|\mathbf a|_2
+\]
+for some $\beta>0$.
+
+The reverse triangle inequality gives
+\[
+  \bigl||\mathbf a|-|\mathbf b|\bigr|
+  \leq
+  |\mathbf a-\mathbf b|
+  \leq
+  \beta|\mathbf a-\mathbf b|_2,
+\]
+hence $\mathbf a\mapsto|\mathbf a|$ is continuous with respect to the
+Euclidean topology. On the compact sphere
+\[
+  S^{n-1}=\{\mathbf a:|\mathbf a|_2=1\}
+\]
+it therefore attains a positive minimum $\alpha$. If $\mathbf a\neq0$, then
+\[
+  |\mathbf a|
+  =
+  |\mathbf a|_2
+  \left|
+    \frac{\mathbf a}{|\mathbf a|_2}
+  \right|
+  \geq
+  \alpha|\mathbf a|_2.
+\]
+The assertion follows.
+\end{proof}
+
+\begin{definition}[Lipschitz condition in the dependent variable]
+\label{def:system-lipschitz}
+A function
+\[
+  \mathbf f:D\subset\mathbb R\times\mathbb R^n\to\mathbb R^n
+\]
+satisfies a \emph{Lipschitz condition with respect to $\mathbf y$} in $D$ if
+there exists $L\geq0$ such that
+\begin{equation}
+\label{eq:system-lipschitz}
+  |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|
+  \leq
+  L|\mathbf y-\mathbf z|
+\end{equation}
+whenever
+\[
+  (x,\mathbf y),(x,\mathbf z)\in D.
+\]
+It is \emph{locally Lipschitz with respect to $\mathbf y$} if every point of
+$D$ possesses a neighborhood on which such an estimate holds.
+\end{definition}
+
+By \Cref{lem:finite-dimensional-norm-equivalence}, whether
+\eqref{eq:system-lipschitz} holds is independent of the particular norm chosen
+on $\mathbb R^n$, although the numerical value of the Lipschitz constant
+depends on that choice.
+
+\begin{lemma}[Jacobian criterion for Lipschitz continuity]
+\label{lem:system-jacobian-lipschitz}
+Let
+\[
+  \mathbf f=(f_1,\ldots,f_n):D\to\mathbb R^n.
+\]
+Then the following assertions hold.
+
+\begin{enumerate}
+  \item[(a)]
+  If $D$ is convex and $\mathbf f$ together with all entries of
+  \[
+    D_{\mathbf y}\mathbf f
+    =
+    \left(
+      \frac{\partial f_\mu}{\partial y_\nu}
+    \right)_{\mu,\nu=1}^n
+  \]
+  is continuous and bounded in $D$, then $\mathbf f$ is Lipschitz with
+  respect to $\mathbf y$ in $D$.
+
+  \item[(b)]
+  If $D$ is a domain and
+  \[
+    \mathbf f,\ D_{\mathbf y}\mathbf f\in C(D),
+  \]
+  then $\mathbf f$ is locally Lipschitz with respect to $\mathbf y$.
+
+  \item[(c)]
+  If $\mathbf f\in C(D)$ is locally Lipschitz with respect to $\mathbf y$,
+  then it is Lipschitz with respect to $\mathbf y$ on every compact subset of
+  $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), use the maximum norm. Suppose
+\[
+  \left|
+    \frac{\partial f_\mu}{\partial y_\nu}
+  \right|
+  \leq K
+  \qquad\text{in }D.
+\]
+Since $D$ is convex, the line segment joining $(x,\mathbf y)$ and
+$(x,\mathbf z)$ remains in $D$. The mean value theorem gives
+\[
+  |f_\mu(x,\mathbf y)-f_\mu(x,\mathbf z)|
+  \leq
+  \sum_{\nu=1}^n
+  K|y_\nu-z_\nu|
+  \leq
+  nK|\mathbf y-\mathbf z|_\infty.
+\]
+Taking the maximum over $\mu$ yields
+\[
+  |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|_\infty
+  \leq
+  nK|\mathbf y-\mathbf z|_\infty.
+\]
+
+For (b), choose a sufficiently small closed rectangle about any point of $D$.
+Its closure is compact and convex, and the entries of
+$D_{\mathbf y}\mathbf f$ are bounded there; part (a) applies.
+
+For (c), suppose that the assertion fails on a compact set $K\subset D$.
+Then there exist
+\[
+  (x_k,\mathbf y_k),(x_k,\mathbf z_k)\in K
+\]
+such that
+\[
+  |\mathbf f(x_k,\mathbf y_k)-\mathbf f(x_k,\mathbf z_k)|
+  \geq
+  k|\mathbf y_k-\mathbf z_k|.
+\]
+Since $\mathbf f$ is bounded on $K$, it follows that
+\[
+  |\mathbf y_k-\mathbf z_k|\longrightarrow0.
+\]
+Passing to a subsequence,
+\[
+  (x_k,\mathbf y_k)\longrightarrow(x_0,\mathbf y_0)\in K,
+\]
+and consequently
+\[
+  (x_k,\mathbf z_k)\longrightarrow(x_0,\mathbf y_0).
+\]
+For sufficiently large $k$, both points lie in one neighborhood of
+$(x_0,\mathbf y_0)$ on which a fixed Lipschitz estimate holds, contradicting
+the preceding inequality.
+\end{proof}
+
+
+\subsection{Existence, Uniqueness, and Continuation}
+
+The existence theory from the scalar problem transfers almost verbatim to
+systems. The only genuinely new analytic input is the corresponding estimate
+for vector-valued integrals.
+
+\begin{lemma}[Norm of a vector integral]
+\label{lem:vector-integral-estimate}
+Let $\mathbf z:[a,b]\to\mathbb R^n$ be continuous. Then
+$x\mapsto|\mathbf z(x)|$ is continuous and
+\begin{equation}
+\label{eq:vector-integral-estimate}
+  \left|
+    \int_a^b \mathbf z(x)\,dx
+  \right|
+  \leq
+  \int_a^b|\mathbf z(x)|\,dx.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The reverse triangle inequality gives
+\[
+  \bigl||\mathbf z(x)|-|\mathbf z(x_0)|\bigr|
+  \leq
+  |\mathbf z(x)-\mathbf z(x_0)|,
+\]
+so $|\mathbf z|$ is continuous.
+
+For a partition
+\[
+  P:\quad
+  a=x_0<x_1<\cdots<x_m=b
+\]
+and points $\xi_j\in[x_{j-1},x_j]$, the triangle inequality yields
+\[
+  \left|
+    \sum_{j=1}^m
+      \mathbf z(\xi_j)(x_j-x_{j-1})
+  \right|
+  \leq
+  \sum_{j=1}^m
+    |\mathbf z(\xi_j)|(x_j-x_{j-1}).
+\]
+Passing to the limit through Riemann sums proves
+\eqref{eq:vector-integral-estimate}.
+\end{proof}
+
+We first record the global strip version used by Walter.
+
+\begin{theorem}[Global Lipschitz theorem on a strip]
+\label{thm:system-global-strip}
+Let
+\[
+  J=[\xi-a,\xi+a]
+\]
+and suppose that
+\[
+  \mathbf f:J\times\mathbb R^n\to\mathbb R^n
+\]
+is continuous and satisfies
+\[
+  |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|
+  \leq
+  L|\mathbf y-\mathbf z|
+\]
+throughout $J\times\mathbb R^n$. Then, for every
+$\boldsymbol\eta\in\mathbb R^n$, the problem
+\begin{equation}
+\label{eq:system-global-strip-ivp}
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta
+\end{equation}
+has exactly one solution on all of $J$.
+\end{theorem}
+
+\begin{proof}
+The problem is equivalent to
+\[
+  \mathbf y=T\mathbf y,
+  \qquad
+  (T\mathbf z)(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+    \mathbf f(t,\mathbf z(t))\,dt.
+\]
+Consider
+\[
+  X=C(J;\mathbb R^n)
+\]
+with the weighted maximum norm
+\begin{equation}
+\label{eq:system-weighted-norm}
+  \|\mathbf z\|_*
+  =
+  \max_{x\in J}
+  |\mathbf z(x)|e^{-2L|x-\xi|}.
+\end{equation}
+This norm is equivalent to the ordinary supremum norm, hence $X$ is a Banach
+space.
+
+Assume first that $L>0$. For $x\geq\xi$,
+\begin{align*}
+  e^{-2L(x-\xi)}
+  |(T\mathbf u)(x)-(T\mathbf v)(x)|
+  &\leq
+  e^{-2L(x-\xi)}
+  \int_\xi^x
+    L|\mathbf u(t)-\mathbf v(t)|\,dt
+  \\
+  &\leq
+  L\|\mathbf u-\mathbf v\|_*
+  e^{-2L(x-\xi)}
+  \int_\xi^x e^{2L(t-\xi)}\,dt
+  \\
+  &=
+  \frac12
+  \bigl(1-e^{-2L(x-\xi)}\bigr)
+  \|\mathbf u-\mathbf v\|_*
+  \\
+  &\leq
+  \frac12\|\mathbf u-\mathbf v\|_*.
+\end{align*}
+The same estimate holds for $x\leq\xi$. Hence
+\[
+  \|T\mathbf u-T\mathbf v\|_*
+  \leq
+  \frac12\|\mathbf u-\mathbf v\|_*.
+\]
+Thus $T$ is a contraction. If $L=0$, the contraction estimate is immediate.
+The contraction principle therefore gives a unique fixed point
+$\mathbf y\in X$, which is precisely the unique solution of
+\eqref{eq:system-global-strip-ivp}.
+
+Moreover, starting from an arbitrary
+$\mathbf y_0\in C(J;\mathbb R^n)$, the successive approximations
+\begin{equation}
+\label{eq:system-picard-iteration}
+  \mathbf y_{k+1}(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+    \mathbf f(t,\mathbf y_k(t))\,dt
+\end{equation}
+converge uniformly to $\mathbf y$.
+\end{proof}
+
+\begin{theorem}[Existence, uniqueness, and continuation for systems]
+\label{thm:system-existence-uniqueness}
+Let
+\[
+  \mathbf f:D\subset\mathbb R\times\mathbb R^n\to\mathbb R^n
+\]
+be continuous in a domain $D$ and locally Lipschitz with respect to
+$\mathbf y$. Then, through every point
+\[
+  (\xi,\boldsymbol\eta)\in D,
+\]
+there passes a unique maximal solution of
+\begin{equation}
+\label{eq:system-main-ivp}
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta.
+\end{equation}
+Its maximal interval of existence is open, and the solution can be continued
+to the left and to the right until its graph approaches the boundary of $D$.
+In particular, the hypotheses hold whenever
+\[
+  \mathbf f,\ D_{\mathbf y}\mathbf f\in C(D).
+\]
+\end{theorem}
+
+\begin{proof}
+The scalar argument carries over with no structural change.
+Choose a sufficiently small closed rectangle about
+$(\xi,\boldsymbol\eta)$ contained in $D$. By
+\Cref{lem:system-jacobian-lipschitz}, or directly from the local Lipschitz
+hypothesis and compactness, $\mathbf f$ satisfies a uniform Lipschitz estimate
+there. The fixed-point construction of the preceding theorem, restricted to a
+sufficiently short interval, gives a local solution; the same contraction argument
+gives local uniqueness.
+
+Unique local solutions that overlap therefore agree, so their union defines a
+unique maximal solution on an open interval $(\alpha,\beta)$.
+
+Suppose, for instance, that $\beta<\infty$ while the terminal part of the
+graph remains in a compact subset $K\Subset D$. Compactness provides a common
+neighborhood on which $\mathbf f$ is bounded and uniformly Lipschitz in
+$\mathbf y$. The local existence theorem then gives a positive extension length
+independent of the terminal point chosen sufficiently near $\beta$, and hence
+extends the solution beyond $\beta$, contradicting maximality. Thus a finite
+maximal endpoint can occur only when the graph leaves every compact subset of
+$D$; this is precisely continuation up to the boundary.
+\end{proof}
+
+\begin{remark}[What is new in the system case]
+The contraction, localization, and continuation mechanisms are the same as for
+one scalar equation. Finite-dimensional norm equivalence and
+\Cref{lem:vector-integral-estimate} are the only additional analytic ingredients.
+The genuinely new phenomena begin when one asks for comparison and order
+properties of different components; these will be treated in the first
+supplement to this section.
+\end{remark}
+
+The compactness argument used for the scalar Peano theorem also extends
+componentwise.
+
+\begin{theorem}[Peano existence theorem for systems]
+\label{thm:system-peano}
+Let
+\[
+  \mathbf f:D\subset\mathbb R\times\mathbb R^n\to\mathbb R^n
+\]
+be continuous in a domain $D$. Then, for every
+$(\xi,\boldsymbol\eta)\in D$, the initial value problem
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta
+\]
+has at least one solution. Every solution can be extended to the left and to the
+right up to the boundary of $D$.
+\end{theorem}
+
+The proof is the vector-valued version of the scalar Peano argument:
+polygonal or approximate solutions are uniformly bounded and equicontinuous on
+a sufficiently small common interval; Arzelà--Ascoli yields a uniformly
+convergent subsequence, and
+\eqref{eq:vector-integral-estimate} permits passage to the integral equation.
+No uniqueness conclusion is available under continuity alone.
+
+\begin{remark}[Order does not automatically survive in higher dimension]
+For one equation, continuity together with differential inequalities leads to
+upper and lower solutions and to maximal and minimal solutions. In
+$\mathbb R^n$ there is no corresponding comparison theory for an arbitrary
+system. A structural monotonicity condition is required; its correct form is
+quasimonotonicity.
+\end{remark}
+
+The complex theorem also passes directly to systems.
+
+\begin{theorem}[Complex first-order systems]
+\label{thm:complex-first-order-system}
+Let
+\[
+  D\subset\mathbb C\times\mathbb C^n
+\]
+be a domain and let
+\[
+  \mathbf f:D\to\mathbb C^n
+\]
+be holomorphic in all $n+1$ complex variables. For every
+\[
+  (z_0,\mathbf w_0)\in D,
+\]
+the initial value problem
+\begin{equation}
+\label{eq:complex-system-ivp}
+  \mathbf w'=\mathbf f(z,\mathbf w),
+  \qquad
+  \mathbf w(z_0)=\mathbf w_0
+\end{equation}
+has exactly one holomorphic solution in a neighborhood of $z_0$.
+
+More precisely, the same local polydisc estimate as in the scalar complex
+existence theorem gives a disk
+\[
+  |z-z_0|<a
+\]
+on which the solution exists. Each component of $\mathbf w$ therefore admits a
+power-series expansion about $z_0$ with radius of convergence at least $a$.
+\end{theorem}
+
+No new proof is needed: holomorphy gives the required local Lipschitz estimate
+in the dependent variables, and the weighted contraction argument is applied to
+bounded holomorphic $\mathbb C^n$-valued functions exactly as in the scalar
+complex problem.
+
+
+\subsection{Autonomous Systems and Phase Geometry}
+
+An especially important class arises when the right-hand side is independent of
+the independent variable.
+
+\begin{definition}[Autonomous system]
+An equation of the form
+\begin{equation}
+\label{eq:autonomous-system}
+  \mathbf y'=\mathbf f(\mathbf y)
+\end{equation}
+is called \emph{autonomous}.
+When the independent variable represents time, it will be denoted by $t$.
+The open set
+\[
+  G\subset\mathbb R^n
+\]
+on which $\mathbf f$ is defined is called the \emph{phase space}.
+\end{definition}
+
+For the remainder of this subsection assume that
+\[
+  \mathbf f:G\to\mathbb R^n
+\]
+is locally Lipschitz. Hence every initial value problem in $G$ is uniquely
+solvable and possesses a unique maximal solution.
+
+\begin{proposition}[Basic geometry of autonomous systems]
+\label{prop:autonomous-basic-geometry}
+Let $\mathbf y:J\to G$ be a solution of
+\eqref{eq:autonomous-system}. Then the following properties hold.
+
+\begin{enumerate}
+  \item[(a)]
+  Every solution has a maximal interval of existence
+  \[
+    J=(\alpha,\beta).
+  \]
+
+  \item[(b)]
+  If $\mathbf y$ is defined on $(\alpha,\beta)$ and $c\in\mathbb R$, then
+  \[
+    \mathbf z(t)=\mathbf y(t+c)
+  \]
+  is a solution on $(\alpha-c,\beta-c)$.
+
+  \item[(c)]
+  For a maximal solution $\mathbf y$, the set
+  \[
+    \mathcal O(\mathbf y)
+    =
+    \mathbf y(J)
+    =
+    \{\mathbf y(t):t\in J\}
+  \]
+  is called its \emph{trajectory} or \emph{orbit}. If another solution meets
+  $\mathcal O(\mathbf y)$, then its trajectory is the same orbit.
+
+  \item[(d)]
+  Two maximal trajectories are therefore either disjoint or identical.
+  Every point of $G$ belongs to exactly one trajectory. The collection of all
+  trajectories is called the \emph{phase portrait} of
+  \eqref{eq:autonomous-system}.
+
+  \item[(e)]
+  For every constant $\lambda\neq0$, the systems
+  \[
+    \mathbf y'=\mathbf f(\mathbf y)
+    \qquad\text{and}\qquad
+    \mathbf y'=\lambda\mathbf f(\mathbf y)
+  \]
+  have the same trajectories. Their orientations agree if $\lambda>0$ and
+  are reversed if $\lambda<0$.
+
+  \item[(f)]
+  If
+  \[
+    \mathbf y(t_0)=\mathbf y(t_1)
+    \qquad
+    (t_0\neq t_1),
+  \]
+  then $\mathbf y$ is periodic. Its maximal interval is all of
+  $\mathbb R$. A nonconstant periodic solution possesses a smallest positive
+  period.
+
+  \item[(g)]
+  A point $\mathbf a\in G$ is a \emph{critical point}, \emph{stationary
+  point}, or \emph{equilibrium} if
+  \[
+    \mathbf f(\mathbf a)=0.
+  \]
+  In that case
+  \[
+    \mathbf y(t)\equiv\mathbf a
+  \]
+  is a solution, and its orbit is the singleton $\{\mathbf a\}$.
+
+  \item[(h)]
+  If $\mathbf y$ exists for all sufficiently large $t$ and
+  \[
+    \lim_{t\to\infty}\mathbf y(t)=\mathbf a\in G,
+  \]
+  then $\mathbf a$ is an equilibrium:
+  \[
+    \mathbf f(\mathbf a)=0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (b) follows directly from
+\[
+  \mathbf z'(t)
+  =
+  \mathbf y'(t+c)
+  =
+  \mathbf f(\mathbf y(t+c))
+  =
+  \mathbf f(\mathbf z(t)).
+\]
+
+For (c), suppose
+\[
+  \mathbf z(t_0)=\mathbf y(t_1).
+\]
+Then
+\[
+  \widetilde{\mathbf y}(t)
+  =
+  \mathbf y(t+t_1-t_0)
+\]
+is a solution having the same value as $\mathbf z$ at $t_0$. Uniqueness gives
+\[
+  \mathbf z=\widetilde{\mathbf y}
+\]
+wherever both are defined. After maximal continuation, the two trajectories
+coincide. Part (d) follows immediately.
+
+For (e), a change of time scale gives the assertion. Indeed, if
+$\mathbf y'=\mathbf f(\mathbf y)$, then
+\[
+  \mathbf z(t)=\mathbf y(\lambda t)
+\]
+satisfies
+\[
+  \mathbf z'
+  =
+  \lambda\mathbf f(\mathbf z).
+\]
+
+For (f), assume $t_1>t_0$ and put $T=t_1-t_0$. The two solutions
+\[
+  t\longmapsto\mathbf y(t),
+  \qquad
+  t\longmapsto\mathbf y(t+T)
+\]
+agree at $t_0$, hence uniqueness gives
+\[
+  \mathbf y(t+T)=\mathbf y(t).
+\]
+Repeated translation extends the solution to all of $\mathbb R$.
+
+Part (g) is immediate.
+
+For (h), continuity of $\mathbf f$ gives
+\[
+  \lim_{t\to\infty}\mathbf y'(t)
+  =
+  \lim_{t\to\infty}\mathbf f(\mathbf y(t))
+  =
+  \mathbf f(\mathbf a).
+\]
+If a scalar $C^1$-function $\varphi(t)$ has a finite limit and
+$\varphi'(t)$ has a finite limit $\ell$, then necessarily $\ell=0$:
+if, say, $\ell>0$, then $\varphi'(t)\geq\ell/2$ for all sufficiently large
+$t$, forcing $\varphi(t)\to+\infty$; the case $\ell<0$ is analogous.
+Applying this observation to every component of $\mathbf y$ yields
+\[
+  \mathbf f(\mathbf a)=0.
+\]
+\end{proof}
+
+The continuation theorem gives one further consequence that will repeatedly
+be useful in qualitative arguments.
+
+\begin{corollary}[Compact half-orbits are global]
+\label{cor:compact-half-orbit-global}
+Let
+\[
+  \mathbf y:(\alpha,\beta)\to G
+\]
+be a maximal solution of an autonomous locally Lipschitz system. If, for some
+$c\in(\alpha,\beta)$,
+\[
+  \mathbf y([c,\beta))
+\]
+is contained in a compact subset of $G$, then
+\[
+  \beta=+\infty.
+\]
+Similarly, if $\mathbf y((\alpha,c])$ is contained in a compact subset of $G$,
+then $\alpha=-\infty$.
+\end{corollary}
+
+\begin{proof}
+If $\beta<\infty$, then the terminal graph
+\[
+  \{(t,\mathbf y(t)):c\leq t<\beta\}
+\]
+remains in a compact subset of $\mathbb R\times G$. The continuation part of
+\Cref{thm:system-existence-uniqueness} would extend the solution beyond
+$\beta$, contradicting maximality.
+\end{proof}
+
+\subsection{Exercises}
+
+\begin{exercise}[Norm independence of local Lipschitz continuity]
+Let $|\cdot|_1$ and $|\cdot|_2$ be two norms on $\mathbb R^n$. Suppose that
+$\mathbf f$ is locally Lipschitz with respect to $\mathbf y$ when
+$|\cdot|_1$ is used. Prove directly from norm equivalence that it is locally
+Lipschitz when $|\cdot|_2$ is used, and determine how the Lipschitz constant
+changes in terms of equivalence constants.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose $c,C>0$ with
+\[
+  c|\mathbf v|_2\leq|\mathbf v|_1\leq C|\mathbf v|_2.
+\]
+Insert these two estimates on the two sides of the original Lipschitz
+inequality. The property is unchanged, although the constant is multiplied by
+an equivalence factor.
+\end{proofidea}
+
+
+\begin{exercise}[A global existence criterion]
+Let $\mathbf f:G\to\mathbb R^n$ be locally Lipschitz, and let
+$\mathbf y:[0,\beta)\to G$ be a maximal solution of
+\[
+  \mathbf y'=\mathbf f(\mathbf y).
+\]
+Assume that
+\[
+  \mathbf y([0,\beta))
+\subset K
+\]
+for some compact $K\Subset G$. Prove that $\beta=\infty$.
+Deduce in particular that every bounded solution is global whenever
+$G=\mathbb R^n$ and its range has compact closure.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Apply the continuation theorem to the compact terminal range. If
+$\beta<\infty$, local existence on a uniform neighborhood of
+$\{\beta\}\times K$ produces an extension past $\beta$, contradicting
+maximality.
+\end{proofidea}
+
+
+\begin{exercise}[Time rescaling and phase portraits]
+Let $\lambda\neq0$. Show carefully that
+\[
+  \mathbf y'=\mathbf f(\mathbf y)
+  \qquad\text{and}\qquad
+  \mathbf z'=\lambda\mathbf f(\mathbf z)
+\]
+have the same unparametrized maximal trajectories. Determine the relation
+between their maximal time intervals and explain why the orientation is reversed
+when $\lambda<0$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If $\mathbf y$ is defined on $(\alpha,\beta)$, use
+\[
+  \mathbf z(t)=\mathbf y(\lambda t+c).
+\]
+The affine change of time maps the maximal interval of one parametrization onto
+that of the other. Its monotonicity determines the orientation.
+\end{proofidea}
+
+
+\begin{exercise}[Compact support of the vector field]
+Suppose
+\[
+  \mathbf f:\mathbb R^n\to\mathbb R^n
+\]
+is locally Lipschitz and has compact support. Prove that every solution of
+\[
+  \mathbf y'=\mathbf f(\mathbf y)
+\]
+exists for all $t\in\mathbb R$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Compact support and continuity imply that $\mathbf f$ is globally bounded:
+$|\mathbf f|\leq M$. Hence
+\[
+  |\mathbf y(t)-\mathbf y(s)|
+  \leq M|t-s|.
+\]
+A solution therefore cannot escape to infinity in finite time. On every finite
+time interval its graph remains in a compact subset of
+$\mathbb R\times\mathbb R^n$, so the continuation theorem excludes a finite
+maximal endpoint.
+\end{proofidea}
+
+\pdfbookmark[1]{Supplement I: Differential Inequalities and Invariance}{ode.supplement.3.1}
+\section*{Supplement I: Differential Inequalities and Invariance}
+\phantomsection
+\label{supp:differential-inequalities-invariance}
+
+For scalar equations, the order structure of $\mathbb R$ makes comparison
+theorems available under rather mild assumptions.  For systems, the natural
+componentwise order
+\[
+  \mathbf y\leq \mathbf z
+  \quad\Longleftrightarrow\quad
+  y_i\leq z_i
+  \quad (i=1,\ldots,n)
+\]
+does not by itself lead to a comparison principle.  The missing structural
+condition is quasimonotonicity.
+
+Throughout this supplement,
+\[
+  P\mathbf v
+  :=
+  \mathbf v'-\mathbf f(x,\mathbf v)
+\]
+denotes the defect of a differentiable vector function $\mathbf v$.
+
+
+\subsection*{Quasimonotone Systems and Ordered Comparison}
+
+\begin{definition}[Monotonicity and quasimonotonicity]
+Let
+\[
+  \mathbf f:D\subset\mathbb R^{n+1}\to\mathbb R^n.
+\]
+The function $\mathbf f$ is \emph{increasing in $\mathbf y$} if
+\[
+  \mathbf y\leq\mathbf z
+  \quad\Longrightarrow\quad
+  \mathbf f(x,\mathbf y)\leq\mathbf f(x,\mathbf z).
+\]
+
+It is \emph{quasimonotone increasing in $\mathbf y$} if, for each
+$i=1,\ldots,n$,
+\[
+  \mathbf y\leq\mathbf z,
+  \qquad
+  y_i=z_i,
+  \qquad
+  (x,\mathbf y),(x,\mathbf z)\in D
+\]
+imply
+\begin{equation}
+\label{eq:quasimonotone-definition}
+  f_i(x,\mathbf y)\leq f_i(x,\mathbf z).
+\end{equation}
+\end{definition}
+
+Thus the $i$th component need only be increasing in the variables
+$y_j$ with $j\neq i$.
+
+\begin{definition}[Positive matrices]
+A matrix
+\[
+  C=(c_{ij})_{i,j=1}^n
+\]
+is called \emph{positive} if
+\[
+  c_{ij}\geq0
+  \qquad\text{for all }i,j,
+\]
+and \emph{essentially positive} if
+\[
+  c_{ij}\geq0
+  \qquad\text{whenever }i\neq j.
+\]
+\end{definition}
+
+For a linear function
+\[
+  \mathbf f(x,\mathbf y)=C(x)\mathbf y,
+\]
+quasimonotonicity is therefore equivalent to essential positivity of $C(x)$.
+
+\begin{proposition}[Jacobian criterion]
+\label{prop:quasimonotone-jacobian}
+Let $D\subset\mathbb R^{n+1}$ be open and convex, and suppose that
+\[
+  \mathbf f,\ D_{\mathbf y}\mathbf f\in C(D).
+\]
+Then $\mathbf f$ is quasimonotone increasing in $\mathbf y$ if and only if
+\begin{equation}
+\label{eq:essentially-positive-jacobian}
+  \frac{\partial f_i}{\partial y_j}(x,\mathbf y)\geq0
+  \qquad
+  (i\neq j).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $\mathbf f$ is quasimonotone, vary only the variable $y_j$ with
+$j\neq i$ in \eqref{eq:quasimonotone-definition} and pass to the difference
+quotient.
+
+Conversely, suppose \eqref{eq:essentially-positive-jacobian} holds.
+If $\mathbf y\leq\mathbf z$ and $y_i=z_i$, the segment joining
+$\mathbf y$ and $\mathbf z$ remains in $D$, and
+\[
+  f_i(x,\mathbf z)-f_i(x,\mathbf y)
+  =
+  \int_0^1
+  \sum_{j\neq i}
+  \frac{\partial f_i}{\partial y_j}
+  \bigl(x,\mathbf y+s(\mathbf z-\mathbf y)\bigr)
+  (z_j-y_j)\,ds
+  \geq0.
+\]
+\end{proof}
+
+If a quasimonotone function is locally Lipschitz in $\mathbf y$, then on each
+compact set one may choose $\lambda>0$ so large that
+\[
+  \mathbf y\longmapsto
+  \mathbf f(x,\mathbf y)+\lambda\mathbf y
+\]
+is componentwise increasing.  This elementary device is the system analogue
+of adding a sufficiently large multiple of the identity to an essentially
+positive matrix.
+
+\begin{theorem}[Comparison theorem for quasimonotone systems]
+\label{thm:quasimonotone-comparison}
+Let
+\[
+  \mathbf f:D\to\mathbb R^n
+\]
+be quasimonotone increasing in $\mathbf y$, and let
+$\mathbf v,\mathbf w$ be differentiable on
+\[
+  J=[\xi,\xi+a].
+\]
+
+\begin{enumerate}
+  \item[(a)]
+  If
+  \[
+    \mathbf v(\xi)<\mathbf w(\xi),
+    \qquad
+    P\mathbf v<P\mathbf w
+    \quad\text{in }J,
+  \]
+  then
+  \[
+    \mathbf v<\mathbf w
+    \quad\text{in }J.
+  \]
+
+  \item[(b)]
+  Suppose in addition that $\mathbf f$ is locally Lipschitz in $\mathbf y$.
+  If
+  \[
+    \mathbf v(\xi)\leq\mathbf w(\xi),
+    \qquad
+    P\mathbf v\leq P\mathbf w
+    \quad\text{in }J,
+  \]
+  then
+  \[
+    \mathbf v\leq\mathbf w
+    \quad\text{in }J.
+  \]
+  Moreover, the index set $\{1,\ldots,n\}$ can be divided into two subsets
+  $\alpha$ and $\beta$ such that
+  \[
+    i\in\alpha
+    \quad\Longrightarrow\quad
+    v_i<w_i
+    \quad\text{in }(\xi,\xi+a],
+  \]
+  whereas for every $j\in\beta$ there is a $\delta_j>0$ such that
+  \[
+    v_j=w_j
+    \quad\text{in }[\xi,\xi+\delta_j],
+    \qquad
+    v_j<w_j
+    \quad\text{in }(\xi+\delta_j,\xi+a].
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), suppose that the conclusion fails.  Then there is a first point
+$x_0>\xi$ such that
+\[
+  \mathbf v(x)<\mathbf w(x)
+  \quad (\xi\leq x<x_0),
+\]
+while
+\[
+  v_i(x_0)=w_i(x_0)
+\]
+for some $i$.  Hence
+\[
+  v_i'(x_0)\geq w_i'(x_0).
+\]
+Since
+\[
+  \mathbf v(x_0)\leq\mathbf w(x_0),
+  \qquad
+  v_i(x_0)=w_i(x_0),
+\]
+quasimonotonicity gives
+\[
+  f_i(x_0,\mathbf v(x_0))
+  \leq
+  f_i(x_0,\mathbf w(x_0)).
+\]
+Therefore
+\begin{align*}
+  w_i'(x_0)-v_i'(x_0)
+  &=
+  f_i(x_0,\mathbf w)-f_i(x_0,\mathbf v)
+  +(P\mathbf w)_i-(P\mathbf v)_i\\
+  &>0,
+\end{align*}
+contradicting $v_i'(x_0)\geq w_i'(x_0)$.
+
+For the weak inequalities in (b), work on the compact set swept out between
+$\mathbf v$ and $\mathbf w$ and choose a Lipschitz constant $L$.  Put
+\[
+  p_\varepsilon(x)
+  =
+  \varepsilon e^{2L(x-\xi)},
+  \qquad
+  \mathbf h_\varepsilon
+  =
+  p_\varepsilon(1,\ldots,1)^{\mathsf T}.
+\]
+Then
+\[
+  P(\mathbf w+\mathbf h_\varepsilon)
+  >
+  P\mathbf w
+  \geq
+  P\mathbf v,
+\]
+and
+\[
+  \mathbf v(\xi)
+  <
+  \mathbf w(\xi)+\mathbf h_\varepsilon(\xi).
+\]
+Part (a) gives
+\[
+  \mathbf v<\mathbf w+\mathbf h_\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$ yields $\mathbf v\leq\mathbf w$.
+
+For the last assertion, choose $L>0$ so that
+\[
+  \mathbf z\longmapsto\mathbf f(x,\mathbf z)+L\mathbf z
+\]
+is increasing between $\mathbf v(x)$ and $\mathbf w(x)$, and set
+\[
+  \mathbf u=\mathbf w-\mathbf v\geq0.
+\]
+Then
+\begin{align*}
+  e^{-Lx}\bigl(e^{Lx}\mathbf u\bigr)'
+  &=
+  \mathbf u'+L\mathbf u\\
+  &=
+  \mathbf f(x,\mathbf w)+P\mathbf w
+  -
+  \mathbf f(x,\mathbf v)-P\mathbf v
+  +
+  L(\mathbf w-\mathbf v)\\
+  &\geq
+  \mathbf f(x,\mathbf w)+L\mathbf w
+  -
+  \bigl(\mathbf f(x,\mathbf v)+L\mathbf v\bigr)
+  \geq0.
+\end{align*}
+Thus each component of $e^{Lx}\mathbf u$ is increasing.  Its zero set is
+therefore either reduced to $\{\xi\}$ or is an initial interval, which gives the
+stated decomposition.
+\end{proof}
+
+\begin{corollary}[M.~Hirsch's strong comparison theorem]
+\label{cor:hirsch-strong-comparison}
+Let $\mathbf f\in C^1(G;\mathbb R^n)$ be autonomous and suppose that
+$D\mathbf f(\mathbf y)$ is essentially positive and irreducible for every
+$\mathbf y\in G$.  If $\mathbf v$ and $\mathbf w$ are solutions of
+\[
+  \mathbf y'=\mathbf f(\mathbf y)
+\]
+such that
+\[
+  \mathbf v(\xi)\leq\mathbf w(\xi),
+  \qquad
+  \mathbf v(\xi)\neq\mathbf w(\xi),
+\]
+then
+\[
+  \mathbf v(x)<\mathbf w(x)
+  \qquad (x>\xi)
+\]
+as long as both solutions exist.
+\end{corollary}
+
+The irreducibility hypothesis prevents a nonempty collection of components
+from remaining permanently equal while the others become strictly ordered.
+
+
+\subsection*{Sub- and Supersolutions and Extremal Solutions}
+
+The scalar notions extend verbatim once quasimonotonicity restores the order
+structure.
+
+\begin{definition}[Sub- and supersolutions]
+For
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta,
+\]
+a differentiable function $\mathbf v$ is a \emph{subsolution} if
+\[
+  \mathbf v' \leq \mathbf f(x,\mathbf v),
+  \qquad
+  \mathbf v(\xi)\leq\boldsymbol\eta,
+\]
+and $\mathbf w$ is a \emph{supersolution} if
+\[
+  \mathbf w'\geq\mathbf f(x,\mathbf w),
+  \qquad
+  \mathbf w(\xi)\geq\boldsymbol\eta.
+\]
+\end{definition}
+
+\begin{theorem}[Extremal solutions for quasimonotone systems]
+\label{thm:quasimonotone-extremal-solutions}
+Suppose that $\mathbf f$ is continuous and quasimonotone increasing in
+$\mathbf y$.  Whenever the initial value problem admits solutions on
+$J=[\xi,\xi+a]$, there exist a maximal solution $\mathbf y^*$ and a minimal
+solution $\mathbf y_*$ such that every solution $\mathbf y$ satisfies
+\[
+  \mathbf y_*\leq\mathbf y\leq\mathbf y^*.
+\]
+Moreover,
+\[
+  \mathbf v(\xi)\leq\boldsymbol\eta,
+  \qquad
+  \mathbf v'\leq\mathbf f(x,\mathbf v)
+  \quad\Longrightarrow\quad
+  \mathbf v\leq\mathbf y^*,
+\]
+and
+\[
+  \mathbf w(\xi)\geq\boldsymbol\eta,
+  \qquad
+  \mathbf w'\geq\mathbf f(x,\mathbf w)
+  \quad\Longrightarrow\quad
+  \mathbf w\geq\mathbf y_*.
+\]
+\end{theorem}
+
+The construction is the same monotone extremal-solution argument used for the
+scalar problem.  Quasimonotonicity is precisely what makes each comparison
+step survive componentwise.
+
+
+\subsection*{M.~Müller's Theorem and Invariant Rectangles}
+
+Quasimonotonicity is sufficient when one wishes to compare two arbitrary
+ordered functions.  For a general system there is another comparison device:
+one simultaneously controls a lower and an upper boundary.
+
+For
+\[
+  \mathbf a\leq\mathbf b,
+\]
+write
+\[
+  [\mathbf a,\mathbf b]
+  :=
+  \{
+    \mathbf z\in\mathbb R^n:
+    \mathbf a\leq\mathbf z\leq\mathbf b
+  \}.
+\]
+Its lower and upper $i$th faces are
+\[
+  I_i
+  =
+  \{
+    \mathbf z\in[\mathbf a,\mathbf b]:
+    z_i=a_i
+  \},
+  \qquad
+  I^i
+  =
+  \{
+    \mathbf z\in[\mathbf a,\mathbf b]:
+    z_i=b_i
+  \}.
+\]
+
+\begin{theorem}[M.~Müller's theorem]
+\label{thm:muller}
+Let
+\[
+  \mathbf f:D\to\mathbb R^n
+\]
+be locally Lipschitz in $\mathbf y$.  Let
+\[
+  \mathbf y,\mathbf v,\mathbf w:
+  J=[\xi,\xi+a]\to\mathbb R^n
+\]
+be differentiable and suppose
+\[
+  \mathbf v\leq\mathbf w,
+  \qquad
+  \mathbf v(\xi)\leq\mathbf y(\xi)\leq\mathbf w(\xi),
+  \qquad
+  \mathbf y'=\mathbf f(x,\mathbf y).
+\]
+Assume that for every $i=1,\ldots,n$,
+\begin{equation}
+\label{eq:muller-lower-face}
+  v_i'(x)
+  \leq
+  f_i(x,\mathbf z)
+\end{equation}
+for all $\mathbf z$ satisfying
+\[
+  \mathbf v(x)\leq\mathbf z\leq\mathbf w(x),
+  \qquad
+  z_i=v_i(x),
+\]
+and
+\begin{equation}
+\label{eq:muller-upper-face}
+  w_i'(x)
+  \geq
+  f_i(x,\mathbf z)
+\end{equation}
+for all $\mathbf z$ satisfying
+\[
+  \mathbf v(x)\leq\mathbf z\leq\mathbf w(x),
+  \qquad
+  z_i=w_i(x).
+\]
+Then
+\[
+  \mathbf v(x)\leq\mathbf y(x)\leq\mathbf w(x)
+  \qquad (x\in J).
+\]
+\end{theorem}
+
+\begin{proof}
+Assume first that the inequalities on all faces and at the initial point are
+strict.  If the conclusion fails, there is a first $x_0>\xi$ at which
+$\mathbf y$ touches one of the moving faces.  Suppose, for example,
+\[
+  y_i(x_0)=v_i(x_0).
+\]
+Then
+\[
+  v_i'(x_0)\geq y_i'(x_0).
+\]
+But $\mathbf y(x_0)$ lies in
+$[\mathbf v(x_0),\mathbf w(x_0)]$ and has $i$th component $v_i(x_0)$, so the
+strict version of \eqref{eq:muller-lower-face} gives
+\[
+  v_i'(x_0)
+  <
+  f_i(x_0,\mathbf y(x_0))
+  =
+  y_i'(x_0),
+\]
+a contradiction.  The upper face is treated identically.
+
+For weak inequalities, choose a Lipschitz constant on the compact region
+involved and perturb the moving box to
+\[
+  \mathbf v_\varepsilon
+  =
+  \mathbf v-\varepsilon\mathbf h,
+  \qquad
+  \mathbf w_\varepsilon
+  =
+  \mathbf w+\varepsilon\mathbf h,
+\]
+where
+\[
+  \mathbf h(x)
+  =
+  e^{2L(x-\xi)}(1,\ldots,1)^{\mathsf T}.
+\]
+The Lipschitz estimate makes the face inequalities strict for every
+$\varepsilon>0$.  The strict case gives
+\[
+  \mathbf v_\varepsilon<\mathbf y<\mathbf w_\varepsilon,
+\]
+and $\varepsilon\downarrow0$ yields the result.
+\end{proof}
+
+The geometric meaning is particularly transparent when $\mathbf v$ and
+$\mathbf w$ are constant.
+
+\begin{corollary}[Invariant intervals]
+\label{cor:invariant-interval}
+Let
+\[
+  I=[\mathbf v,\mathbf w].
+\]
+If
+\[
+  \mathbf y(\xi)\in I
+\]
+and, for every $i$,
+\begin{equation}
+\label{eq:invariant-rectangle-faces}
+  f_i(x,I_i)\geq0,
+  \qquad
+  f_i(x,I^i)\leq0,
+\end{equation}
+then
+\[
+  \mathbf y(x)\in I
+  \qquad (x\geq\xi)
+\]
+as long as the solution exists.
+\end{corollary}
+
+Thus on every face of the box the corresponding component of the vector field
+points inward or tangentially.  In dimension two such a set is an invariant
+rectangle.
+
+
+\subsection*{Planar Systems and the FitzHugh--Nagumo Example}
+
+Consider
+\begin{equation}
+\label{eq:planar-general-system}
+  y_1'=f_1(x,y_1,y_2),
+  \qquad
+  y_2'=f_2(x,y_1,y_2),
+\end{equation}
+with local Lipschitz continuity in $(y_1,y_2)$.
+
+Three basic monotonicity patterns occur.
+
+\begin{itemize}[leftmargin=3.4em,labelsep=.55em]
+  \item[(I,I)]
+  If $f_1$ is increasing in $y_2$ and $f_2$ is increasing in $y_1$, then
+  $\mathbf f$ is quasimonotone increasing and the ordinary componentwise
+  comparison theorem applies.
+
+  \item[(D,D)]
+  If $f_1$ is decreasing in $y_2$ and $f_2$ is decreasing in $y_1$, the
+  transformation
+  \[
+    \widetilde y_1=-y_1
+  \]
+  converts the system into a quasimonotone one.  In the original variables
+  this produces an upper--lower comparison.
+
+  \item[(D,I)]
+  If $f_1$ is decreasing in $y_2$ while $f_2$ is increasing in $y_1$,
+  a simple sign change does not make the system quasimonotone.  Müller's
+  theorem yields the conditions
+  \begin{align}
+    v_1'
+    &\leq
+    f_1(x,v_1,w_2),
+    &
+    w_1'
+    &\geq
+    f_1(x,w_1,v_2),
+    \label{eq:planar-mixed-1}\\
+    v_2'
+    &\leq
+    f_2(x,v_1,v_2),
+    &
+    w_2'
+    &\geq
+    f_2(x,w_1,w_2).
+    \label{eq:planar-mixed-2}
+  \end{align}
+\end{itemize}
+
+\begin{example}[The FitzHugh--Nagumo equations]
+\label{ex:fitzhugh-nagumo}
+A simplified model for signal transmission in a neuron is
+\begin{equation}
+\label{eq:fitzhugh-nagumo}
+  u'=\sigma v-\gamma u,
+  \qquad
+  v'=f(v)-u,
+\end{equation}
+where
+\[
+  \sigma,\gamma>0,
+  \qquad
+  f(v)=-v(v-\kappa)(v-1),
+  \qquad
+  0<\kappa<1.
+\]
+With
+\[
+  y_1=v,
+  \qquad
+  y_2=u,
+\]
+this becomes
+\[
+  y_1'=f(y_1)-y_2,
+  \qquad
+  y_2'=\sigma y_1-\gamma y_2.
+\]
+The first component is decreasing in $y_2$, while the second is increasing in
+$y_1$.  Hence \eqref{eq:planar-mixed-1}--\eqref{eq:planar-mixed-2} apply.
+
+Put
+\[
+  b=\frac{\sigma}{\gamma}>0.
+\]
+Choose
+\[
+  A=(\alpha,b\alpha),
+  \qquad
+  C=(\beta,b\beta),
+  \qquad
+  \alpha<0<\beta,
+\]
+on the nullcline
+\[
+  S_2:\quad y_2=by_1.
+\]
+The other corners of the rectangle are
+\[
+  B=(\beta,b\alpha),
+  \qquad
+  D=(\alpha,b\beta).
+\]
+The remaining inward-pointing conditions reduce to
+\begin{equation}
+\label{eq:fitzhugh-rectangle-condition}
+  f(\alpha)\geq b\beta,
+  \qquad
+  f(\beta)\leq b\alpha.
+\end{equation}
+For the cubic $f$, these conditions hold when
+\[
+  -\alpha=\beta
+\]
+is sufficiently large.  Hence arbitrarily large invariant rectangles exist.
+Every initial point is contained in one of them, and consequently every solution
+of \eqref{eq:fitzhugh-nagumo} exists for all $t\geq0$.
+\end{example}
+
+
+\subsection*{Invariant Sets and Tangent Conditions}
+
+Rectangles are only a special case of a more geometric invariance principle.
+
+\begin{definition}[Positive invariance]
+A set $M\subset\mathbb R^n$ is \emph{positively invariant}, or
+\emph{flow-invariant}, for
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y)
+\]
+if every solution satisfying
+\[
+  \mathbf y(a)\in M
+\]
+also satisfies
+\[
+  \mathbf y(x)\in M
+  \qquad (x>a)
+\]
+for as long as the solution exists.
+\end{definition}
+
+Let
+\[
+  \operatorname{dist}(\mathbf z,M)
+  =
+  \inf_{\mathbf m\in M}|\mathbf z-\mathbf m|_2.
+\]
+For a boundary point $\mathbf z\in\partial M$, a nonzero vector
+$\mathbf n(\mathbf z)$ is called an \emph{outer normal} if the open ball with
+center
+\[
+  \mathbf z+\mathbf n(\mathbf z)
+\]
+and radius $|\mathbf n(\mathbf z)|_2$ has no point in common with $M$.
+
+For $\mathbf f$ defined on $J\times\overline M$, Walter uses the following
+two tangent conditions:
+\begin{equation*}
+\label{eq:tangent-distance}
+  \lim_{h\downarrow0}
+  \frac{1}{h}
+  \operatorname{dist}
+  \bigl(
+    \mathbf z+h\mathbf f(x,\mathbf z),M
+  \bigr)
+  =
+  0,
+  \qquad
+  \mathbf z\in\overline M,
+  \quad
+  x\in J,
+  \tag{$T_d$}
+\end{equation*}
+and
+\begin{equation*}
+\label{eq:tangent-inner-product}
+  \langle
+    \mathbf n(\mathbf z),
+    \mathbf f(x,\mathbf z)
+  \rangle
+  \leq0,
+  \qquad
+  x\in J,
+  \quad
+  \mathbf z\in\partial M,
+  \tag{$T_i$}
+\end{equation*}
+for every outer normal $\mathbf n(\mathbf z)$.
+
+Condition $(T_d)$ says infinitesimally that one Euler step leaves $M$ only by
+$o(h)$; condition $(T_i)$ says that the vector field has no outward component.
+
+\begin{proposition}[Relation between the tangent conditions]
+\label{prop:tangent-condition-equivalence}
+The following statements hold.
+
+\begin{enumerate}
+  \item[(a)]
+  Condition $(T_d)$ implies $(T_i)$.
+
+  \item[(b)]
+  If $\mathbf f$ is continuous on $J\times\overline M$, then $(T_i)$ implies
+  $(T_d)$; moreover, $(T_d)$ holds uniformly on compact subsets of
+  $J\times\overline M$.
+\end{enumerate}
+\end{proposition}
+
+Walter states these geometric equivalences without proof; the point is that they
+do not require a smooth boundary.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=0.95]
+
+  % invariant rectangle
+  \draw[thick] (-4.5,-1.35) rectangle (-1.5,1.35);
+  \node at (-3,0) {$I$};
+
+  \draw[->,thick] (-4.5,0.45) -- (-4.0,0.45);
+  \draw[->,thick] (-1.5,-0.45) -- (-2.0,-0.45);
+  \draw[->,thick] (-3.5,-1.35) -- (-3.5,-0.85);
+  \draw[->,thick] (-2.5,1.35) -- (-2.5,0.85);
+
+  \node[left]  at (-4.5,0) {$I_1$};
+  \node[right] at (-1.5,0) {$I^1$};
+  \node[below] at (-3,-1.35) {$I_2$};
+  \node[above] at (-3,1.35) {$I^2$};
+
+  \node at (-3,-2.19) {invariant rectangle};
+
+  % general invariant set
+  \draw[thick]
+    plot[smooth cycle,tension=0.9]
+    coordinates{
+      (1.0,-0.75)
+      (1.5,-1.25)
+      (2.7,-1.05)
+      (3.25,-0.2)
+      (3.0,0.8)
+      (2.0,1.2)
+      (1.1,0.65)
+    };
+
+  \node at (1.95,-0.56) {$M$};
+  \fill (3.22,0.35) circle (1.5pt);
+  \node[below right] at (3.22,0.35) {$\mathbf z$};
+  \draw[->,thick] (3.22,0.35) -- (4.05,0.72)
+    node[right] {$\mathbf n(\mathbf z)$};
+  \draw[->,thick] (3.22,0.35) -- (2.15,0.55)
+    node[below] {$\mathbf f(x,\mathbf z)$};
+
+  \node at (2.05,-2.19) {tangent/inward condition};
+
+\end{tikzpicture}
+\caption{Invariant rectangles are the facewise form of the general
+inward-pointing tangent condition.}
+\label{fig:invariant-region-tangent-condition}
+\end{figure}
+
+\begin{theorem}[Invariance theorem with uniqueness condition]
+\label{thm:invariance-uniqueness}
+Let $M\subset\mathbb R^n$ be closed.  Suppose that $\mathbf f$ satisfies
+$(T_i)$ or $(T_d)$ and, for some $L\geq0$,
+\begin{equation}
+\label{eq:one-sided-lipschitz-invariance}
+  \left\langle
+    \mathbf y_1-\mathbf y_2,
+    \mathbf f(x,\mathbf y_1)-\mathbf f(x,\mathbf y_2)
+  \right\rangle
+  \leq
+  L|\mathbf y_1-\mathbf y_2|_2^2.
+\end{equation}
+Then $M$ is positively invariant.
+\end{theorem}
+
+\begin{proof}
+Let $\mathbf y$ be a solution with $\mathbf y(a)\in M$ and put
+\[
+  \rho(x)
+  =
+  \operatorname{dist}(\mathbf y(x),M).
+\]
+Suppose that $\rho(s)>0$ for some $s>a$.  Choose
+$\mathbf z\in\partial M$ such that
+\[
+  \rho(s)
+  =
+  |\mathbf y(s)-\mathbf z|_2.
+\]
+Define
+\[
+  \sigma(x)
+  =
+  |\mathbf y(x)-\mathbf z|_2.
+\]
+Since $\rho\leq\sigma$ and $\rho(s)=\sigma(s)$,
+\[
+  D^+\rho(s)\leq\sigma'(s).
+\]
+Moreover,
+\[
+  \frac12(\sigma^2)'
+  =
+  \left\langle
+    \mathbf y(x)-\mathbf z,
+    \mathbf f(x,\mathbf y(x))
+  \right\rangle.
+\]
+At $x=s$ the vector
+\[
+  \mathbf n(\mathbf z)
+  =
+  \mathbf y(s)-\mathbf z
+\]
+is an outer normal.  Hence $(T_i)$ gives
+\[
+  \langle
+    \mathbf n(\mathbf z),
+    \mathbf f(s,\mathbf z)
+  \rangle
+  \leq0.
+\]
+Using \eqref{eq:one-sided-lipschitz-invariance},
+\begin{align*}
+  \sigma(s)\sigma'(s)
+  &=
+  \langle
+    \mathbf n(\mathbf z),
+    \mathbf f(s,\mathbf y(s))
+  \rangle\\
+  &\leq
+  \left\langle
+    \mathbf n(\mathbf z),
+    \mathbf f(s,\mathbf y(s))-\mathbf f(s,\mathbf z)
+  \right\rangle\\
+  &\leq
+  L\sigma(s)^2.
+\end{align*}
+Thus, whenever $\rho>0$,
+\[
+  D^+\rho\leq L\rho.
+\]
+If the solution left $M$, there would be an interval $[b,c]$ with
+\[
+  \rho(b)=0,
+  \qquad
+  \rho>0
+  \quad\text{on }(b,c].
+\]
+The scalar differential inequality above forces $\rho\equiv0$ on $[b,c]$, a
+contradiction.
+\end{proof}
+
+Notice that \eqref{eq:one-sided-lipschitz-invariance} is weaker than an ordinary
+Lipschitz condition.  It is exactly the estimate needed by the distance
+argument.
+
+Walter also records the complementary existence result.
+
+\begin{theorem}[Nagumo invariance theorem]
+\label{thm:nagumo-invariance}
+Let $M\subset\mathbb R^n$ be closed and let
+\[
+  \mathbf f:[\xi,\xi+a]\times M\to\mathbb R^n
+\]
+be bounded and continuous.  Assume that $(T_i)$ or $(T_d)$ holds.  Then, for
+every $\boldsymbol\eta\in M$, the initial value problem
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta
+\]
+has at least one solution satisfying
+\[
+  \mathbf y(x)\in M,
+  \qquad
+  \xi\leq x\leq\xi+a.
+\]
+
+In particular, if $M$ is compact and $\mathbf f$ is continuous on
+$[\xi,\infty)\times M$, then there exists a global solution remaining in $M$
+for every $x\geq\xi$.
+\end{theorem}
+
+The distinction between
+\Cref{thm:invariance-uniqueness} and
+\Cref{thm:nagumo-invariance} is important.  Under uniqueness every solution
+starting in $M$ remains in $M$; without uniqueness, the tangent condition
+still guarantees the existence of at least one solution that remains in $M$.
+
+
+\subsection*{A Planar Application: Competing Species}
+
+Walter illustrates invariant-region arguments with
+\begin{equation}
+\label{eq:competing-species}
+  u'=u(3-u-2v),
+  \qquad
+  v'=v(4-3u-v),
+\end{equation}
+restricted to the first quadrant
+\[
+  Q=[0,\infty)^2.
+\]
+The coordinate axes are invariant, hence so is $Q$.  The nontrivial nullclines
+are
+\[
+  u+2v=3,
+  \qquad
+  3u+v=4,
+\]
+and the stationary points in $Q$ are
+\[
+  (0,0),
+  \qquad
+  B=(3,0),
+  \qquad
+  P=(1,1),
+  \qquad
+  C=(0,4).
+\]
+
+The nullclines divide the first quadrant into regions on which the signs of
+$u'$ and $v'$ are fixed.  Every orbit is eventually trapped in a region where
+both components are monotone; therefore
+\[
+  \lim_{t\to\infty}(u(t),v(t))
+\]
+exists.  Any such limit must be an equilibrium, so every nonzero solution
+converges to one of
+\[
+  B,\qquad C,\qquad P.
+\]
+The alternatives $B$ and $C$ correspond to extinction of one species, whereas
+$P$ represents coexistence.
+
+There is a unique orbit through $P$, up to time translation, whose two branches
+form a separatrix.  This curve divides $Q$ into two regions: initial data above
+the separatrix converge to $C$, while those below it converge to $B$.
+Walter leaves the nontrivial uniqueness argument for this separatrix to an
+exercise.
+
+
+\Needspace{46mm}
+\subsection*{Exercises}
+
+\begin{exercise}[Hirsch's theorem]
+Prove \Cref{cor:hirsch-strong-comparison}.  In particular, show that if some
+components of $\mathbf w-\mathbf v$ remained identically zero after $\xi$,
+irreducibility of $D\mathbf f$ would force a nonzero off-diagonal derivative
+connecting an equal component to a strictly ordered one, which is impossible.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+First use quasimonotonicity to obtain $\mathbf v\leq\mathbf w$.  Divide the
+indices into those for which $v_i<w_i$ immediately and those for which equality
+persists.  If the second class were nonempty, irreducibility supplies
+$i,j$ from different classes with
+\[
+  \frac{\partial f_i}{\partial y_j}>0.
+\]
+The mean-value formula then makes the corresponding component of
+$\mathbf f(\mathbf w)-\mathbf f(\mathbf v)$ strictly positive, contradicting
+persistence of equality.
+\end{proofidea}
+
+
+\begin{exercise}[Large invariant rectangles]
+Replace the cubic in the FitzHugh--Nagumo system by a continuous function
+$f$ satisfying
+\[
+  \frac{f(s)}{s}\longrightarrow-\infty
+  \qquad\text{as }s\to\pm\infty.
+\]
+Show that arbitrarily large invariant rectangles still exist.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Choose
+\[
+  \alpha=-R,
+  \qquad
+  \beta=R
+\]
+and $b=\sigma/\gamma$.  The required inequalities are
+\[
+  f(-R)\geq bR,
+  \qquad
+  f(R)\leq-bR.
+\]
+Both follow for sufficiently large $R$ from
+$f(s)/s\to-\infty$.
+\end{proofidea}
+
+
+\begin{exercise}[Invariant regions for competing species]
+For \eqref{eq:competing-species}:
+
+\begin{enumerate}
+  \item[(a)]
+  verify directly that the first quadrant is positively invariant;
+  \item[(b)]
+  determine the signs of $u'$ and $v'$ in the regions cut out by the two
+  nontrivial nullclines;
+  \item[(c)]
+  show that every orbit that eventually remains in one of these regions has a
+  limit as $t\to\infty$, and that the limit must be one of $B,C,P$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+On each axis the corresponding component derivative vanishes, so trajectories
+cannot cross out of $Q$.  The nullclines determine fixed signs of $u'$ and
+$v'$.  Once an orbit enters one of the invariant sign regions, each component
+is monotone and bounded.  Hence both have limits.  Apply
+\Cref{prop:autonomous-basic-geometry}(h) to conclude that the limiting point is
+an equilibrium.
+\end{proofidea}
+
+
+
+\pdfbookmark[1]{Supplement II: Differential Equations in the Sense of Carathéodory}{ode.supplement.3.2}
+\section*{Supplement II: Differential Equations\\in the Sense of Carathéodory}
+\phantomsection
+\label{supp:caratheodory-equations}
+
+Classical existence theory assumes continuity of the right-hand side in all
+variables.  Many later applications require less regularity in the independent
+variable.  Carathéodory's framework retains continuity in the state variable,
+but replaces continuity in time by measurability and integrable control.
+
+We write $L^1(J)$ for the class denoted by $L(J)$ in Walter, and
+$AC(J)$ for the absolutely continuous functions on $J$.
+
+
+\subsection*{Carathéodory Solutions and the Integral Formulation}
+
+\begin{definition}[Carathéodory solution]
+Let
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y)
+\]
+be defined on $D\subset\mathbb R^{n+1}$.
+A function
+\[
+  \mathbf y:J\to\mathbb R^n
+\]
+is a \emph{solution in the sense of Carathéodory}, abbreviated a
+\emph{C-solution}, if
+
+\begin{enumerate}
+  \item $\mathbf y\in AC(J;\mathbb R^n)$;
+  \item $(x,\mathbf y(x))\in D$ for every $x\in J$;
+  \item
+  \[
+    \mathbf y'(x)
+    =
+    \mathbf f(x,\mathbf y(x))
+    \qquad\text{for a.e. }x\in J.
+  \]
+\end{enumerate}
+
+If in addition
+\[
+  \mathbf y(\xi)=\boldsymbol\eta,
+\]
+then $\mathbf y$ is a C-solution of the corresponding initial value problem.
+\end{definition}
+
+\begin{definition}[Carathéodory condition]
+A function
+\[
+  \mathbf f:D\to\mathbb R^n
+\]
+satisfies the \emph{Carathéodory condition} if
+
+\[
+  \mathbf y\longmapsto\mathbf f(x,\mathbf y)
+\]
+is continuous for every fixed $x$, while
+\[
+  x\longmapsto\mathbf f(x,\mathbf y)
+\]
+is measurable for every fixed $\mathbf y$.
+\end{definition}
+
+The first technical point is that composition with a continuous trajectory
+remains measurable.
+
+\begin{lemma}[Measurable composition]
+\label{lem:caratheodory-composition}
+Suppose that $\mathbf f$ satisfies the Carathéodory condition on
+$J\times\mathbb R^n$, and let
+\[
+  \mathbf u\in C(J;\mathbb R^n).
+\]
+If the hypotheses below guarantee an integrable majorant, then
+\[
+  x\longmapsto
+  \mathbf f(x,\mathbf u(x))
+\]
+belongs to $L^1(J;\mathbb R^n)$.
+\end{lemma}
+
+\begin{proof}
+It is enough first to prove measurability.  For a constant $\mathbf u$ this is
+part of the Carathéodory condition, and therefore it also holds for step
+functions.  Choose step functions $\mathbf u_k$ such that
+\[
+  \mathbf u_k(x)\longrightarrow\mathbf u(x)
+\]
+pointwise.  Continuity of $\mathbf f(x,\cdot)$ gives
+\[
+  \mathbf f(x,\mathbf u_k(x))
+  \longrightarrow
+  \mathbf f(x,\mathbf u(x))
+\]
+for every $x$ for which the Carathéodory condition holds.  Hence the limit is
+measurable.  The assumed integrable bound then gives membership in $L^1$.
+\end{proof}
+
+The fundamental theorem of calculus for the Lebesgue integral gives
+\[
+  \boldsymbol\psi\in L^1(J;\mathbb R^n),
+  \qquad
+  \boldsymbol\phi(x)
+  =
+  \boldsymbol\phi(\xi)
+  +
+  \int_\xi^x\boldsymbol\psi(t)\,dt
+\]
+if and only if
+\[
+  \boldsymbol\phi\in AC(J;\mathbb R^n),
+  \qquad
+  \boldsymbol\phi'=\boldsymbol\psi
+  \quad\text{a.e.}
+\]
+Consequently a C-solution of
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta
+\]
+is equivalently a continuous solution of
+\begin{equation}
+\label{eq:caratheodory-integral-equation}
+  \mathbf y(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+  \mathbf f(t,\mathbf y(t))\,dt.
+\end{equation}
+
+
+\subsection*{Existence and Uniqueness under \(L^1\) Control}
+
+\begin{theorem}[Carathéodory existence and uniqueness theorem]
+\label{thm:caratheodory-strip}
+Let
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  S=J\times\mathbb R^n,
+\]
+and suppose that
+\[
+  \mathbf f:S\to\mathbb R^n
+\]
+satisfies the Carathéodory condition.
+
+\begin{itemize}
+  \item[(a)]
+  If there exists
+  \[
+    h\in L^1(J)
+  \]
+  such that
+  \begin{equation}
+  \label{eq:caratheodory-majorant}
+    |\mathbf f(x,\mathbf y)|
+    \leq
+    h(x)
+    \qquad\text{in }S,
+  \end{equation}
+  then every initial value problem has at least one C-solution on $J$.
+
+  \item[(b)]
+  Suppose that
+  \[
+    \mathbf f(\,\cdot\,,\mathbf y)\in L^1(J;\mathbb R^n)
+  \]
+  for every fixed $\mathbf y$, and that
+  \begin{equation}
+  \label{eq:caratheodory-l1-lipschitz}
+    |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|
+    \leq
+    l(x)|\mathbf y-\mathbf z|
+  \end{equation}
+  in $S$, where
+  \[
+    l\in L^1(J).
+  \]
+  Then the initial value problem has exactly one C-solution on $J$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+For uniqueness, define
+\[
+  (T\mathbf z)(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+  \mathbf f(t,\mathbf z(t))\,dt.
+\]
+By \Cref{lem:caratheodory-composition}, $T$ maps
+$C(J;\mathbb R^n)$ into itself.  Put
+\[
+  L(x)
+  =
+  \int_\xi^x l(t)\,dt
+\]
+and equip $C(J;\mathbb R^n)$ with
+\[
+  \|\mathbf z\|_*
+  =
+  \max_{x\in J}
+  |\mathbf z(x)|e^{-2L(x)}.
+\]
+Then
+\begin{align*}
+  e^{-2L(x)}
+  |T\mathbf u(x)-T\mathbf v(x)|
+  &\leq
+  e^{-2L(x)}
+  \int_\xi^x
+  l(t)|\mathbf u(t)-\mathbf v(t)|\,dt\\
+  &\leq
+  \|\mathbf u-\mathbf v\|_*
+  e^{-2L(x)}
+  \int_\xi^x
+  l(t)e^{2L(t)}\,dt\\
+  &=
+  \frac12
+  \bigl(1-e^{-2L(x)}\bigr)
+  \|\mathbf u-\mathbf v\|_*.
+\end{align*}
+Thus
+\[
+  \|T\mathbf u-T\mathbf v\|_*
+  \leq
+  \frac12\|\mathbf u-\mathbf v\|_*,
+\]
+and the contraction principle gives the unique fixed point.
+
+For existence under \eqref{eq:caratheodory-majorant}, one repeats the Peano
+approximation with a small delay.  Extend an approximation by
+$\mathbf z_\alpha(x)=\boldsymbol\eta$ for $x\leq\xi$ and define it recursively
+by
+\[
+  \mathbf z_\alpha(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+  \mathbf f
+  \bigl(t,\mathbf z_\alpha(t-\alpha)\bigr)\,dt.
+\]
+Then
+\[
+  |\mathbf z_\alpha(x_1)-\mathbf z_\alpha(x_0)|
+  \leq
+  \int_{x_0}^{x_1}h(t)\,dt.
+\]
+Since
+\[
+  H(x)=\int_\xi^xh(t)\,dt
+\]
+is uniformly continuous, the family $\{\mathbf z_\alpha\}$ is uniformly
+bounded and equicontinuous.  Arzelà--Ascoli yields a uniformly convergent
+subsequence
+\[
+  \mathbf z_{\alpha_k}\longrightarrow\mathbf y.
+\]
+Because
+\[
+  \mathbf z_{\alpha_k}(t-\alpha_k)
+  \longrightarrow
+  \mathbf y(t)
+\]
+and $\mathbf f(t,\cdot)$ is continuous for a.e. $t$,
+\[
+  \mathbf f
+  \bigl(t,\mathbf z_{\alpha_k}(t-\alpha_k)\bigr)
+  \longrightarrow
+  \mathbf f(t,\mathbf y(t))
+\]
+a.e.  The majorant $h$ permits passage to the limit by dominated convergence,
+and \eqref{eq:caratheodory-integral-equation} follows.
+\end{proof}
+
+The local theorem has the same continuation structure as in the classical
+case.
+
+\begin{theorem}[Local Carathéodory theorem and continuation]
+\label{thm:caratheodory-local}
+Let
+\[
+  D\subset\mathbb R^{n+1}
+\]
+be open.  Suppose that on every cylinder
+\[
+  S=J\times K\Subset D,
+\]
+where $J$ is a compact interval and $K\subset\mathbb R^n$ is a closed ball,
+the hypotheses of
+\Cref{thm:caratheodory-strip}(a) hold.
+
+Then every initial value problem with
+\[
+  (\xi,\boldsymbol\eta)\in D
+\]
+has at least one C-solution, and every solution can be extended to the left and
+right up to the boundary of $D$.
+
+If in addition the generalized Lipschitz condition
+\eqref{eq:caratheodory-l1-lipschitz} holds locally on such cylinders, the
+solution is unique.
+\end{theorem}
+
+The proof is the same localization-and-continuation argument used for classical
+solutions; the only change is that boundedness and Lipschitz constants are
+replaced by $L^1$ majorants.
+
+
+\subsection*{Differential Inequalities and Extremal C-Solutions}
+
+The following two results are scalar.  They are important because pointwise
+differential inequalities must now be interpreted almost everywhere.
+
+For an absolutely continuous function $\phi$, write
+\[
+  P\phi
+  =
+  \phi'-f(x,\phi).
+\]
+
+\begin{theorem}[Comparison for Carathéodory equations]
+\label{thm:caratheodory-comparison}
+Let
+\[
+  f:D\subset\mathbb R^2\to\mathbb R
+\]
+satisfy a local generalized Lipschitz condition in $y$: on every compact
+rectangle
+\[
+  R=J_x\times J_y\Subset D
+\]
+there exists
+\[
+  l\in L^1(J_x)
+\]
+such that
+\[
+  |f(x,y)-f(x,\bar y)|
+  \leq
+  l(x)|y-\bar y|.
+\]
+
+Suppose
+\[
+  \phi,\psi\in AC(J),
+  \qquad
+  J=[\xi,\xi+a],
+\]
+and
+\[
+  \phi(\xi)\leq\psi(\xi),
+  \qquad
+  P\phi\leq P\psi
+  \quad\text{a.e. in }J.
+\]
+Then either
+\[
+  \phi<\psi
+  \quad\text{in }J,
+\]
+or there exists
+\[
+  c\in[\xi,\xi+a]
+\]
+such that
+\[
+  \phi=\psi
+  \quad\text{on }[\xi,c],
+  \qquad
+  \phi<\psi
+  \quad\text{on }(c,\xi+a].
+\]
+
+For
+\[
+  J_-=[\xi-a,\xi]
+\]
+the corresponding statement holds with
+\[
+  P\phi\geq P\psi.
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  u=\psi-\phi.
+\]
+As long as $u\geq0$,
+\begin{align*}
+  u'
+  &=
+  f(x,\psi)-f(x,\phi)
+  +
+  P\psi-P\phi\\
+  &\geq
+  -l(x)u
+\end{align*}
+a.e.  Hence, with
+\[
+  L(x)=\int_\xi^x l(t)\,dt,
+\]
+\[
+  \bigl(e^{L(x)}u(x)\bigr)'
+  \geq0
+  \qquad\text{a.e.}
+\]
+Therefore $e^{L}u$ is nondecreasing.  It cannot cross from a nonnegative value
+to a negative one, so $\phi\leq\psi$.  Moreover its zero set is an initial
+interval; once $u$ becomes positive, it remains positive.  This gives the stated
+alternative.
+\end{proof}
+
+Upper and lower C-solutions are therefore defined exactly as in the classical
+case, with all differential inequalities understood a.e.
+
+For merely Carathéodory right-hand sides uniqueness may fail, but extremal
+solutions still exist under a global $L^1$ bound.
+
+\begin{theorem}[Maximal and minimal C-solutions]
+\label{thm:caratheodory-extremal}
+Let
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  S=J\times\mathbb R,
+\]
+and suppose that
+\[
+  f:S\to\mathbb R
+\]
+satisfies the Carathéodory condition and
+\[
+  |f(x,y)|\leq h(x),
+  \qquad
+  h\in L^1(J).
+\]
+Then
+\[
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta
+\]
+has a maximal solution $y^*$ and a minimal solution $y_*$ on $J$.
+
+Moreover, for $\phi,\psi\in AC(J)$,
+\[
+  \phi'
+  \leq
+  f(x,\phi)
+  \quad\text{a.e.},
+  \qquad
+  \phi(\xi)\leq\eta
+\]
+implies
+\[
+  \phi\leq y^*,
+\]
+while
+\[
+  \psi'
+  \geq
+  f(x,\psi)
+  \quad\text{a.e.},
+  \qquad
+  \psi(\xi)\geq\eta
+\]
+implies
+\[
+  \psi\geq y_*.
+\]
+In particular, every solution $y$ satisfies
+\[
+  y_*\leq y\leq y^*.
+\]
+\end{theorem}
+
+\begin{proof}
+Every solution satisfies
+\[
+  |y(x)-\eta|
+  \leq
+  \int_\xi^x h(t)\,dt.
+\]
+Put
+\[
+  H(x)
+  =
+  \int_\xi^x h(t)\,dt,
+  \qquad
+  C=3H(\xi+a)+2,
+\]
+and let
+\[
+  R=J\times[\eta-C,\eta+C].
+\]
+For $0<\alpha<1$, define the modulus
+\begin{equation}
+\label{eq:caratheodory-modulus}
+  \delta_\alpha(x)
+  =
+  \sup
+  \left\{
+    |f(x,y)-f(x,z)|:
+    y,z\in[\eta-C,\eta+C],\
+    |y-z|\leq\alpha
+  \right\}.
+\end{equation}
+Continuity in $y$ gives
+\[
+  \delta_\alpha(x)\longrightarrow0
+  \qquad
+  (\alpha\downarrow0)
+\]
+for a.e. $x$, while
+\[
+  0\leq\delta_\alpha(x)\leq2h(x).
+\]
+The function $\delta_\alpha$ is measurable; indeed, by continuity in $y$ the
+supremum in \eqref{eq:caratheodory-modulus} may be taken over a countable
+dense subset of the compact $y$-interval.
+
+Let $w_\alpha$ solve
+\begin{equation}
+\label{eq:caratheodory-perturbed-upper}
+  w_\alpha'
+  =
+  f(x,w_\alpha)+\delta_\alpha(x),
+  \qquad
+  w_\alpha(\xi)=\eta+\alpha.
+\end{equation}
+The preceding bounds give
+\[
+  \eta-C+2
+  \leq
+  w_\alpha(x)
+  \leq
+  \eta+C-1,
+\]
+so the solution remains inside $R$.
+
+Let $\phi$ be any subsolution with $\phi(\xi)\leq\eta$ and set
+\[
+  u=w_\alpha-\phi.
+\]
+Whenever $|u|<\alpha$, both arguments lie in $R$ and
+\[
+  u'
+  =
+  w_\alpha'-\phi'
+  \geq
+  f(x,w_\alpha)-f(x,\phi)+\delta_\alpha(x)
+  \geq0
+\]
+a.e.  Hence $u$ cannot cross zero, and
+\[
+  \phi<w_\alpha
+  \qquad\text{on }J.
+\]
+
+Furthermore,
+\[
+  |w_\alpha'|
+  \leq
+  3h
+  \quad\text{a.e.},
+\]
+so $\{w_\alpha\}$ is uniformly bounded and equicontinuous.  Choose
+$\alpha_k\downarrow0$ such that
+\[
+  w_{\alpha_k}\longrightarrow y^*
+\]
+uniformly.  The integral form of
+\eqref{eq:caratheodory-perturbed-upper}, together with
+\[
+  \delta_{\alpha_k}\to0
+  \quad\text{a.e.},
+  \qquad
+  \delta_{\alpha_k}\leq2h,
+\]
+allows passage to the limit by dominated convergence.  Thus $y^*$ solves the
+original initial value problem.  Since
+\[
+  \phi\leq y^*
+\]
+for every subsolution $\phi$, in particular for every solution, $y^*$ is maximal.
+
+Replacing $+\delta_\alpha$ by $-\delta_\alpha$ and
+$\eta+\alpha$ by $\eta-\alpha$ gives the minimal solution $y_*$.
+\end{proof}
+
+\begin{remark}
+Under the local assumptions of
+\Cref{thm:caratheodory-local}, scalar maximal and minimal solutions can be
+continued to the boundary of $D$.  Walter also observes that
+\Cref{thm:caratheodory-extremal} extends to quasimonotone systems; the
+first-contact step must then be applied componentwise.
+\end{remark}
+
+
+\subsection*{Solution Estimates}
+
+The norm of an absolutely continuous vector function is again absolutely
+continuous.
+
+\begin{lemma}[Derivative of the norm]
+\label{lem:ac-norm-derivative}
+If
+\[
+  \mathbf y\in AC(J;\mathbb R^n),
+\]
+then
+\[
+  \phi(x)=|\mathbf y(x)|
+\]
+belongs to $AC(J)$ and
+\begin{equation}
+\label{eq:norm-derivative-ac}
+  |\phi'(x)|
+  \leq
+  |\mathbf y'(x)|
+  \qquad\text{for a.e. }x\in J.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The reverse triangle inequality gives
+\[
+  |\phi(x_2)-\phi(x_1)|
+  \leq
+  |\mathbf y(x_2)-\mathbf y(x_1)|,
+\]
+so absolute continuity of $\mathbf y$ implies absolute continuity of $\phi$.
+At points where both derivatives exist, divide by $|x_2-x_1|$ and pass to the
+limit to obtain \eqref{eq:norm-derivative-ac}.
+\end{proof}
+
+\begin{theorem}[Scalar upper estimate for C-solutions]
+\label{thm:caratheodory-solution-estimate}
+Let $\mathbf y$ be a C-solution on
+\[
+  J=[\xi,\xi+a],
+\]
+and suppose
+\begin{equation}
+\label{eq:caratheodory-growth-modulus}
+  |\mathbf f(x,\mathbf y)|
+  \leq
+  \omega(x,|\mathbf y|),
+\end{equation}
+where
+\[
+  \omega:J\times[0,\infty)\to[0,\infty)
+\]
+satisfies a generalized local Lipschitz condition in its second variable.
+
+If
+\[
+  \rho\in AC(J)
+\]
+satisfies
+\[
+  \rho'
+  \geq
+  \omega(x,\rho)
+  \quad\text{a.e. in }J,
+  \qquad
+  \rho(\xi)\geq|\mathbf y(\xi)|,
+\]
+then
+\begin{equation}
+\label{eq:caratheodory-solution-bound}
+  |\mathbf y(x)|
+  \leq
+  \rho(x)
+  \qquad
+  (x\in J).
+\end{equation}
+
+On
+\[
+  J_-=[\xi-a,\xi],
+\]
+the corresponding estimate holds if
+\[
+  \rho'
+  \leq
+  -\omega(x,\rho)
+  \quad\text{a.e.},
+  \qquad
+  \rho(\xi)\geq|\mathbf y(\xi)|.
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  \phi(x)=|\mathbf y(x)|.
+\]
+By \Cref{lem:ac-norm-derivative},
+\[
+  \phi'
+  \leq
+  |\mathbf y'|
+  =
+  |\mathbf f(x,\mathbf y)|
+  \leq
+  \omega(x,\phi)
+  \quad\text{a.e.}
+\]
+Thus $\phi$ is a subsolution of
+\[
+  r'=\omega(x,r),
+\]
+whereas $\rho$ is a supersolution.  The scalar comparison theorem gives
+\[
+  \phi\leq\rho.
+\]
+The backward-time statement is analogous.
+\end{proof}
+
+This estimate reduces a vector growth problem to a scalar differential
+inequality.  The reduction will reappear later for linear systems and for
+stability estimates.
+
+
+\subsection*{Exercises}
+
+\begin{exercise}[A weaker Euclidean growth condition]
+Assume that the Euclidean norm is used.  Show that
+\Cref{thm:caratheodory-solution-estimate} remains valid under the weaker
+assumption
+\[
+  \bigl\langle
+    \mathbf y,\mathbf f(x,\mathbf y)
+  \bigr\rangle
+  \leq
+  |\mathbf y|_2
+  \,\omega(x,|\mathbf y|_2).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For $\mathbf y(x)\neq0$,
+\[
+  \frac{d}{dx}|\mathbf y|_2
+  =
+  \frac{
+    \langle\mathbf y,\mathbf y'\rangle
+  }{
+    |\mathbf y|_2
+  }
+  \leq
+  \omega(x,|\mathbf y|_2).
+\]
+At zeros use the general absolute-continuity estimate for the norm.  The scalar
+comparison argument then applies exactly as before.
+\end{proofidea}
+
+
+\begin{exercise}[Separated variables under \(L^1\) time dependence]
+Consider
+\[
+  y'=f(x)g(y),
+\]
+where
+\[
+  f\in L^1(J_x),
+  \qquad
+  g\in C(J_y).
+\]
+Show that the usual separated-variable representation remains valid in the
+Carathéodory sense on every interval on which $g(y)\neq0$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Define
+\[
+  G(s)
+  =
+  \int_{\eta}^{s}\frac{dr}{g(r)}.
+\]
+For an absolutely continuous solution, the chain rule for absolutely continuous
+functions gives
+\[
+  \frac{d}{dx}G(y(x))
+  =
+  f(x)
+  \quad\text{a.e.}
+\]
+Hence
+\[
+  G(y(x))
+  =
+  \int_\xi^x f(t)\,dt.
+\]
+Conversely, invert $G$ on an interval on which $g$ does not vanish and
+differentiate the identity a.e.
+\end{proofidea}
+
+
+\begin{exercise}[A boundary case for generalized Lipschitz comparison]
+Let $\xi=\eta=0$ and, for $0<x\leq1$, define
+\[
+  f(x,y)
+  =
+  \begin{cases}
+    0,
+      & y\geq0,\\[1mm]
+    y/x,
+      & x\log x\leq y\leq0,\\[1mm]
+    \log x,
+      & y\leq x\log x.
+  \end{cases}
+\]
+Determine the maximal and minimal solutions of
+\[
+  y'=f(x,y),
+  \qquad
+  y(0)=0,
+\]
+and find a negative function $\psi$ satisfying
+\[
+  \psi'=f(x,\psi)+1,
+  \qquad
+  \psi(0)=0.
+\]
+Explain why this does not contradict
+\Cref{thm:caratheodory-comparison}.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The maximal solution is
+\[
+  y^*(x)=0.
+\]
+For every $c\leq0$, the function
+\[
+  y_c(x)
+  =
+  \begin{cases}
+    cx,
+      & 0\leq x\leq e^c,\\[1mm]
+    x\log x-x+e^c,
+      & e^c\leq x\leq1
+  \end{cases}
+\]
+is a C-solution.  Letting $c\to-\infty$ gives the minimal solution
+\[
+  y_*(x)=x\log x-x.
+\]
+Moreover
+\[
+  \psi(x)=x\log x
+\]
+satisfies
+\[
+  \psi'=f(x,\psi)+1
+\]
+and is negative on $(0,1)$.  The apparent failure of strict comparison is
+explained by the coefficient $1/x$: the required generalized Lipschitz
+coefficient is not in $L^1$ near $x=0$.
+\end{proofidea}
+
+\section{Initial Value Problems for Equations of Higher Order}
+\label{sec:higher-order-initial-value-problems}
+
+
+\subsection{Reduction to First-Order Systems}
+
+Consider the scalar differential equation of order $n$
+\begin{equation}
+\label{eq:nth-order-explicit}
+  y^{(n)}
+  =
+  f\bigl(x,y,y',\ldots,y^{(n-1)}\bigr),
+  \qquad n\geq1.
+\end{equation}
+A solution on an interval $J$ is an $n$-times differentiable function
+satisfying \eqref{eq:nth-order-explicit} identically on $J$.
+
+Introduce
+\[
+  y_1=y,
+  \qquad
+  y_2=y',
+  \qquad
+  \ldots,
+  \qquad
+  y_n=y^{(n-1)}.
+\]
+Then \eqref{eq:nth-order-explicit} is equivalent to
+\begin{equation}
+\label{eq:nth-order-companion-system}
+\begin{aligned}
+  y_1' &= y_2,\\
+  y_2' &= y_3,\\
+       &\ \vdots\\
+  y_{n-1}' &= y_n,\\
+  y_n'
+  &=
+  f(x,y_1,\ldots,y_n).
+\end{aligned}
+\end{equation}
+
+\begin{proposition}[Equivalence with a first-order system]
+\label{prop:higher-order-system-equivalence}
+A function $y$ solves \eqref{eq:nth-order-explicit} on $J$ if and only if
+\[
+  \mathbf y
+  =
+  \bigl(
+    y,y',\ldots,y^{(n-1)}
+  \bigr)^{\mathsf T}
+\]
+solves \eqref{eq:nth-order-companion-system}. Consequently, the initial
+conditions
+\begin{equation}
+\label{eq:nth-order-initial-data}
+  y(\xi)=\eta_0,
+  \quad
+  y'(\xi)=\eta_1,
+  \quad\ldots,\quad
+  y^{(n-1)}(\xi)=\eta_{n-1}
+\end{equation}
+are precisely the initial condition
+\[
+  \mathbf y(\xi)
+  =
+  (\eta_0,\ldots,\eta_{n-1})^{\mathsf T}
+\]
+for the companion system.
+\end{proposition}
+
+\begin{proof}
+If $y$ solves \eqref{eq:nth-order-explicit}, the vector above plainly satisfies
+\eqref{eq:nth-order-companion-system}. Conversely, the first $n-1$ equations
+of \eqref{eq:nth-order-companion-system} successively imply
+\[
+  y_2=y_1',
+  \quad
+  y_3=y_1'',
+  \quad\ldots,\quad
+  y_n=y_1^{(n-1)}.
+\]
+Hence $y_1$ is $n$-times differentiable, and the last equation gives
+\eqref{eq:nth-order-explicit}.
+\end{proof}
+
+The same construction applies to systems of higher-order equations: one
+introduces one new unknown for every derivative below the highest order.
+
+For example, Newton's equation in $\mathbb R^3$,
+\[
+  \mathbf x''=\mathbf k(t,\mathbf x),
+\]
+becomes the six-dimensional system
+\[
+  \mathbf x'=\mathbf v,
+  \qquad
+  \mathbf v'=\mathbf k(t,\mathbf x).
+\]
+
+All existence results for first-order systems therefore transfer directly to
+higher-order equations.
+
+\begin{theorem}[Peano theorem for higher-order equations]
+\label{thm:higher-order-peano}
+Let
+\[
+  f=f(x,y_0,\ldots,y_{n-1})
+\]
+be continuous in a domain
+\[
+  D\subset\mathbb R^{n+1}.
+\]
+For every
+\[
+  (\xi,\eta_0,\ldots,\eta_{n-1})\in D,
+\]
+the initial value problem
+\[
+  y^{(n)}
+  =
+  f(x,y,\ldots,y^{(n-1)}),
+  \qquad
+  y^{(k)}(\xi)=\eta_k
+  \quad (k=0,\ldots,n-1)
+\]
+has at least one solution. Every solution can be continued until the
+corresponding companion-system trajectory approaches the boundary of $D$.
+\end{theorem}
+
+\begin{theorem}[Uniqueness theorem for higher-order equations]
+\label{thm:higher-order-uniqueness}
+Under the hypotheses of
+\Cref{thm:higher-order-peano}, suppose in addition that $f$ is locally
+Lipschitz in
+\[
+  (y_0,\ldots,y_{n-1}).
+\]
+Then the initial value problem has exactly one maximal solution.
+
+In particular, this holds if
+\[
+  \frac{\partial f}{\partial y_j}\in C(D),
+  \qquad
+  j=0,\ldots,n-1.
+\]
+\end{theorem}
+
+No new proof is required: both statements are the corresponding first-order
+system theorems applied to \eqref{eq:nth-order-companion-system}.
+
+The complex result transfers in the same manner.
+
+\begin{theorem}[Complex higher-order equations]
+\label{thm:complex-higher-order}
+Let
+\[
+  f(z,w_0,\ldots,w_{n-1})
+\]
+be holomorphic in a domain $D\subset\mathbb C^{n+1}$. For every
+\[
+  (z_0,c_0,\ldots,c_{n-1})\in D,
+\]
+the problem
+\[
+  w^{(n)}
+  =
+  f(z,w,\ldots,w^{(n-1)}),
+  \qquad
+  w^{(k)}(z_0)=c_k
+  \quad (k=0,\ldots,n-1)
+\]
+has a unique holomorphic solution in a neighborhood of $z_0$. In particular,
+\[
+  w(z)
+  =
+  \sum_{k=0}^{\infty}
+  a_k(z-z_0)^k
+\]
+there.
+\end{theorem}
+
+
+\subsection{Structural Reductions for Second-Order Equations}
+
+Several second-order equations admit reductions that are more efficient than
+passing through the full two-dimensional system.
+
+\paragraph{Equations independent of \(y\).}
+For
+\begin{equation}
+\label{eq:second-order-no-y}
+  y''=f(x,y'),
+\end{equation}
+set
+\[
+  z=y'.
+\]
+Then
+\[
+  z'=f(x,z)
+\]
+is a first-order equation, after which
+\begin{equation}
+\label{eq:recover-y-by-quadrature}
+  y(x)
+  =
+  \eta_0
+  +
+  \int_\xi^x z(t)\,dt.
+\end{equation}
+
+\paragraph{Autonomous second-order equations.}
+Consider
+\begin{equation}
+\label{eq:second-order-autonomous-general}
+  y''=f(y,y').
+\end{equation}
+On an interval on which $y'\neq0$, regard $x$ locally as a function of $y$ and
+define
+\[
+  p(y)
+  =
+  y'(x(y)).
+\]
+Then
+\[
+  y''
+  =
+  \frac{dp}{dy}\frac{dy}{dx}
+  =
+  p\frac{dp}{dy},
+\]
+so \eqref{eq:second-order-autonomous-general} becomes
+\begin{equation}
+\label{eq:autonomous-second-order-p-reduction}
+  p\frac{dp}{dy}
+  =
+  f(y,p).
+\end{equation}
+Once $p(y)$ has been found,
+\begin{equation}
+\label{eq:recover-x-from-p}
+  x-\xi
+  =
+  \int_{\eta_0}^{y}
+  \frac{ds}{p(s)},
+\end{equation}
+and $y(x)$ is obtained locally by inversion.
+
+The restriction $p\neq0$ is essential: the reduction is local on intervals of
+strict monotonicity of $y$.
+
+\paragraph{Equations depending only on \(y\).}
+For
+\begin{equation}
+\label{eq:second-order-force-equation}
+  y''=f(y),
+\end{equation}
+let
+\[
+  F(y)
+  =
+  \int^y f(s)\,ds.
+\]
+Multiplication by $2y'$ gives
+\[
+  \frac{d}{dx}(y')^2
+  =
+  2f(y)y'
+  =
+  \frac{d}{dx}\bigl(2F(y)\bigr),
+\]
+and hence
+\begin{equation}
+\label{eq:second-order-first-integral}
+  (y')^2
+  =
+  2F(y)+C.
+\end{equation}
+Thus the second-order equation has been reduced to a separable first-order
+equation.
+
+If the initial velocity is nonzero, the sign of $y'$ and the constant $C$ are
+fixed locally by the initial data. At a turning point $y'=0$, however, the
+first-order reduction alone need not determine uniqueness; one must return to
+the original second-order initial value problem.
+
+\begin{example}[The catenary]
+\label{ex:catenary}
+The equilibrium shape of a flexible homogeneous cable leads to
+\begin{equation}
+\label{eq:catenary-equation}
+  y''
+  =
+  c\sqrt{1+(y')^2},
+  \qquad
+  c>0.
+\end{equation}
+This is of the form \eqref{eq:second-order-no-y}. Setting $z=y'$ gives
+\[
+  z'
+  =
+  c\sqrt{1+z^2},
+\]
+and therefore
+\[
+  \operatorname{arsinh}z
+  =
+  c(x+A).
+\]
+Hence
+\[
+  y'
+  =
+  \sinh c(x+A),
+\]
+and a further quadrature gives
+\begin{equation}
+\label{eq:catenary-general-solution}
+  y(x)
+  =
+  B+\frac1c\cosh c(x+A).
+\end{equation}
+
+For a cable suspended at two prescribed endpoints with prescribed length, the
+remaining constants are determined by the geometric constraints. Walter reduces
+the resulting nonlinear scalar equation for $c$ to a fixed-point iteration; the
+ODE mechanism itself is already contained in
+\eqref{eq:catenary-equation}--\eqref{eq:catenary-general-solution}.
+\end{example}
+
+
+\subsection{Conservative Equations and Energy Geometry}
+
+The principal qualitative model is
+\begin{equation}
+\label{eq:nonlinear-oscillator}
+  x''+h(x)=0,
+\end{equation}
+where $h$ is locally Lipschitz on $\mathbb R$ and
+\begin{equation}
+\label{eq:restoring-force-assumptions}
+  h(0)=0,
+  \qquad
+  xh(x)>0
+  \quad (x\neq0).
+\end{equation}
+Define the potential
+\begin{equation}
+\label{eq:potential-H}
+  H(x)
+  =
+  \int_0^x h(s)\,ds
+\end{equation}
+and the energy
+\begin{equation}
+\label{eq:energy-function}
+  E(x,v)
+  =
+  \frac12v^2+H(x).
+\end{equation}
+
+\begin{proposition}[Conservation of energy]
+\label{prop:energy-conservation}
+If $x(t)$ solves \eqref{eq:nonlinear-oscillator}, then
+\[
+  E(x(t),x'(t))
+\]
+is constant.
+\end{proposition}
+
+\begin{proof}
+Along a solution,
+\[
+  \frac{d}{dt}
+  \left(
+    \frac12(x')^2+H(x)
+  \right)
+  =
+  x'x''+h(x)x'
+  =
+  x'\bigl(x''+h(x)\bigr)
+  =
+  0.
+\]
+\end{proof}
+
+Writing
+\[
+  v=x',
+\]
+equation \eqref{eq:nonlinear-oscillator} is the autonomous system
+\begin{equation}
+\label{eq:nonlinear-oscillator-system}
+  x'=v,
+  \qquad
+  v'=-h(x),
+\end{equation}
+and its trajectories lie on the energy levels
+\begin{equation}
+\label{eq:energy-level}
+  E(x,v)=a.
+\end{equation}
+
+If
+\[
+  x(0)=x_0,
+  \qquad
+  x'(0)=v_0,
+\]
+then
+\[
+  a
+  =
+  E(x_0,v_0).
+\]
+On a branch with positive velocity,
+\[
+  x'
+  =
+  \sqrt{2(a-H(x))},
+\]
+hence
+\begin{equation}
+\label{eq:oscillator-quadrature}
+  t
+  =
+  \int_{x_0}^{x(t)}
+  \frac{ds}
+       {\sqrt{2(a-H(s))}}.
+\end{equation}
+
+\begin{theorem}[Periodic nonlinear oscillations]
+\label{thm:periodic-nonlinear-oscillator}
+Assume \eqref{eq:restoring-force-assumptions} and
+\begin{equation}
+\label{eq:coercive-potential}
+  H(x)\longrightarrow+\infty
+  \qquad
+  \text{as }x\to\pm\infty.
+\end{equation}
+Then every nonstationary solution of
+\eqref{eq:nonlinear-oscillator} is periodic.
+
+Moreover, $x(t)$ attains its extrema exactly when
+\[
+  x'(t)=0,
+\]
+and $x'(t)$ attains its extrema when
+\[
+  x(t)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a nonstationary solution and write
+\[
+  E(x(t),x'(t))=a>0.
+\]
+By \eqref{eq:restoring-force-assumptions}, $H$ is strictly decreasing on
+$(-\infty,0]$ and strictly increasing on $[0,\infty)$. By
+\eqref{eq:coercive-potential}, there are unique
+\[
+  r_-<0<r_+
+\]
+such that
+\[
+  H(r_-)=H(r_+)=a.
+\]
+Consequently
+\[
+  E(x,v)=a
+\]
+is the closed curve
+\[
+  v
+  =
+  \pm\sqrt{2(a-H(x))},
+  \qquad
+  r_-\leq x\leq r_+.
+\]
+
+The trajectory is therefore contained in a compact subset of the phase plane,
+so the solution is global by the continuation theorem.
+
+It remains to exclude convergence to a proper arc of the energy curve.
+Suppose, for instance, that the orbit starts at $(r_+,0)$. Initially
+\[
+  v'=-h(r_+)<0.
+\]
+While $x>0$, $v$ is strictly decreasing. If the orbit never reached $x=0$,
+then either $v$ would remain bounded away from $0$, forcing $x$ to cross zero
+in finite time, or $v\to0$. In the latter case the orbit would converge to a
+point $(\ell,0)$ with $\ell>0$, which is impossible because such a limit would
+have to be an equilibrium, whereas $h(\ell)>0$.
+
+Hence the orbit reaches the $v$-axis, continues to $(r_-,0)$, and by the same
+argument returns through the lower half-plane to $(r_+,0)$. Uniqueness then
+implies periodicity.
+
+The statements on extrema follow directly from
+\[
+  x'=v,
+  \qquad
+  v'=-h(x).
+\]
+\end{proof}
+
+\subsection{Nonlinear Oscillations}
+
+\begin{example}[The harmonic oscillator]
+\label{ex:harmonic-oscillator-energy}
+For
+\[
+  h(x)=\omega^2x,
+  \qquad
+  \omega>0,
+\]
+equation \eqref{eq:nonlinear-oscillator} becomes
+\[
+  x''+\omega^2x=0.
+\]
+The energy is
+\[
+  E(x,v)
+  =
+  \frac12(v^2+\omega^2x^2),
+\]
+so the trajectories are ellipses
+\[
+  v^2+\omega^2x^2=2a.
+\]
+Every nonstationary solution has minimal period
+\[
+  T=\frac{2\pi}{\omega},
+\]
+independent of the amplitude.
+\end{example}
+
+\begin{example}[A mass on a rubber band]
+\label{ex:rubber-band}
+A rubber band produces a restoring force only while it is stretched. After
+shifting the equilibrium position by
+\[
+  r_0=\frac{mg}{k}
+\]
+and putting
+\[
+  b=\frac{k}{m},
+\]
+the displacement $x$ satisfies
+\[
+  x''+h(x)=0,
+\]
+with
+\[
+  h(x)
+  =
+  \begin{cases}
+    bx,
+      & x\geq-r_0,\\[1mm]
+    -br_0,
+      & x<-r_0.
+  \end{cases}
+\]
+Thus
+\[
+  H(x)
+  =
+  \begin{cases}
+    \dfrac b2x^2,
+      & x\geq-r_0,\\[2mm]
+    -br_0x-\dfrac b2r_0^2,
+      & x<-r_0.
+  \end{cases}
+\]
+For energy below $H(-r_0)$ the orbit is an ellipse and the system behaves as
+a harmonic oscillator. Once the energy crosses this threshold, part of the orbit
+lies in the slack regime and is parabolic rather than elliptic. Thus the linear
+small-oscillation model ceases to describe the global motion.
+\end{example}
+
+\begin{example}[The mathematical pendulum]
+\label{ex:mathematical-pendulum}
+For a pendulum of length $\ell$,
+\begin{equation}
+\label{eq:pendulum}
+  \phi''
+  +
+  a\sin\phi
+  =
+  0,
+  \qquad
+  a=\frac{g}{\ell}.
+\end{equation}
+For $|\phi|\ll1$,
+\[
+  \sin\phi\sim\phi,
+\]
+and the linearized equation is
+\[
+  \phi''+a\phi=0,
+\]
+with circular frequency
+\[
+  \omega=\sqrt a.
+\]
+
+The exact potential and energy are
+\[
+  H(\phi)
+  =
+  a(1-\cos\phi),
+\]
+and
+\begin{equation}
+\label{eq:pendulum-energy}
+  E(\phi,v)
+  =
+  \frac12v^2+a(1-\cos\phi).
+\end{equation}
+The phase portrait has three regimes:
+\[
+  0<E<2a
+  \quad\Longrightarrow\quad
+  \text{oscillation},
+\]
+\[
+  E=2a
+  \quad\Longrightarrow\quad
+  \text{separatrix},
+\]
+and
+\[
+  E>2a
+  \quad\Longrightarrow\quad
+  \text{continual rotation}.
+\]
+
+For example, on the upper separatrix the solution with
+\[
+  \phi(0)=0,
+  \qquad
+  \phi'(0)=2\sqrt a
+\]
+is strictly increasing and satisfies
+\[
+  \phi(t)\longrightarrow\pi
+  \qquad
+  \text{as }t\to+\infty.
+\]
+Thus the separatrix divides bounded oscillations from rotations.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.85cm,>=stealth]
+
+  \draw[->] (-3.7,0) -- (3.7,0)
+    node[right] {$\phi$};
+  \draw[->] (0,-3.0) -- (0,3.0)
+    node[above] {$\phi'$};
+
+  \node[below left] at (-3.1416,0) {$-\pi$};
+  \node[below right] at (3.1416,0) {$\pi$};
+  \node[below left] at (0,0) {$0$};
+
+  % closed oscillatory level
+  % Same orbit with both turning points included: phi'^2 = 2 cos(phi).
+  \draw[thick,smooth,samples=161,domain=0:360,variable=\t]
+    plot ({2*asin(sin(\t)/sqrt(2))*pi/180},{sqrt(2)*cos(\t)}) -- cycle;
+
+  % separatrix E=2
+  \draw[thick,smooth,samples=120,domain=-3.141:3.141,variable=\x]
+    plot ({\x},{2*cos(\x/2 r)});
+  \draw[thick,smooth,samples=120,domain=-3.141:3.141,variable=\x]
+    plot ({\x},{-2*cos(\x/2 r)});
+
+  % rotational levels
+  \draw[thick,smooth,samples=120,domain=-3.4:3.4,variable=\x]
+    plot ({\x},{sqrt(4+2*cos(\x r))});
+  \draw[thick,smooth,samples=120,domain=-3.4:3.4,variable=\x]
+    plot ({\x},{-sqrt(4+2*cos(\x r))});
+
+  \fill (0,0) circle (1.5pt);
+  \fill (-3.1416,0) circle (1.5pt);
+  \fill (3.1416,0) circle (1.5pt);
+
+  \node[font=\footnotesize] at (0.71,0.48) {oscillation};
+  \node[right] at (2.90,0.81) {\small separatrix};
+  \node[right] at (2.3,2.35) {\small rotation};
+
+\end{tikzpicture}
+\caption{Energy levels for the mathematical pendulum, shown after the
+normalization $a=1$. Closed trajectories represent oscillations, the energy
+level $E=2$ is the separatrix, and higher energy levels represent rotations.}
+\label{fig:pendulum-phase-portrait}
+\end{figure}
+
+The period is no longer independent of the amplitude. If $h$ is odd and
+$r>0$ is the positive turning point, the duration of one positive quarter
+oscillation is
+\begin{equation}
+\label{eq:quarter-period-general}
+  V(r)
+  =
+  \frac1{\sqrt2}
+  \int_0^r
+  \frac{ds}
+       {\sqrt{H(r)-H(s)}},
+\end{equation}
+and
+\[
+  T(r)=4V(r).
+\]
+For the pendulum this becomes a complete elliptic integral of the first kind.
+In particular,
+\[
+  T(r)
+  \longrightarrow
+  2\pi\sqrt{\frac{\ell}{g}}
+  \qquad
+  \text{as }r\downarrow0,
+\]
+recovering the linearized period only in the small-amplitude limit.
+
+\paragraph{Free fall and the energy threshold.}
+For radial free fall in the gravitational field of the earth,
+\[
+  r''
+  =
+  -\frac{\gamma M}{r^2},
+\]
+the conserved energy is
+\[
+  E(r,r')
+  =
+  \frac12(r')^2-\frac{\gamma M}{r}.
+\]
+Positive energy gives escape trajectories and negative energy gives return
+trajectories. The threshold $E=0$ gives
+\[
+  |r'|
+  =
+  \sqrt{\frac{2\gamma M}{r}},
+\]
+and at the earth's radius $R$ yields the classical escape velocity
+\[
+  v_{\mathrm{esc}}
+  =
+  \sqrt{\frac{2\gamma M}{R}}.
+\]
+Thus the same energy-level viewpoint that produces periodic oscillations also
+identifies the boundary between return and escape.
+
+
+\subsection{Second-Order Differential Inequalities}
+
+We now incorporate Walter's supplement into the main section.
+
+Consider
+\begin{equation}
+\label{eq:second-order-comparison-ivp}
+  y''
+  =
+  f(x,y,y'),
+  \qquad
+  x\in J=[\xi,b],
+\end{equation}
+and define
+\[
+  Pv
+  :=
+  v''-f(x,v,v').
+\]
+The associated first-order system is
+\[
+  y_1'=y_2,
+  \qquad
+  y_2'=f(x,y_1,y_2).
+\]
+It is quasimonotone increasing precisely when $f(x,y,p)$ is increasing in
+$y$.
+
+\begin{theorem}[Second-order comparison theorem]
+\label{thm:second-order-comparison}
+Assume that $f(x,y,p)$ is increasing in $y$, and let
+\[
+  v,w\in C^2(J).
+\]
+
+If
+\[
+  Pv<Pw
+  \qquad\text{in }J
+\]
+and
+\[
+  v(\xi)\leq w(\xi),
+  \qquad
+  v'(\xi)\leq w'(\xi),
+\]
+then
+\[
+  v<w,
+  \qquad
+  v'<w'
+  \qquad
+  \text{in }(\xi,b].
+\]
+
+If, in addition, $f$ is locally Lipschitz in $(y,p)$, then
+\[
+  Pv\leq Pw,
+  \qquad
+  v(\xi)\leq w(\xi),
+  \qquad
+  v'(\xi)\leq w'(\xi)
+\]
+imply
+\[
+  v\leq w,
+  \qquad
+  v'\leq w'
+  \qquad
+  \text{in }J.
+\]
+\end{theorem}
+
+\begin{proof}
+The weak version follows immediately from the quasimonotone comparison theorem
+for the companion system. For the strict statement it is useful to record the
+direct second-order argument.
+
+Assume the conclusion fails. Since equality of the initial derivatives together
+with $Pv<Pw$ implies strict ordering of the second derivatives at $\xi$, there
+is a largest interval
+\[
+  (\xi,c)
+\]
+on which
+\[
+  v'<w'.
+\]
+Then
+\[
+  v(c)<w(c),
+  \qquad
+  v'(c)=w'(c),
+\]
+and first contact gives
+\[
+  v''(c)\geq w''(c).
+\]
+Since $f$ is increasing in $y$,
+\[
+  f(c,v(c),v'(c))
+  \leq
+  f(c,w(c),w'(c)).
+\]
+Consequently
+\[
+  (Pv)(c)
+  =
+  v''(c)-f(c,v(c),v'(c))
+  \geq
+  w''(c)-f(c,w(c),w'(c))
+  =
+  (Pw)(c),
+\]
+contradicting $Pv<Pw$.
+\end{proof}
+
+\begin{corollary}[Upper and lower solutions]
+\label{cor:second-order-upper-lower}
+Suppose $f$ is increasing in $y$ and locally Lipschitz in $(y,p)$, and let $y$
+solve
+\[
+  y''=f(x,y,y'),
+  \qquad
+  y(\xi)=\eta_0,
+  \qquad
+  y'(\xi)=\eta_1.
+\]
+If $w\in C^2(J)$ satisfies
+\[
+  w''\geq f(x,w,w'),
+  \qquad
+  w(\xi)\geq\eta_0,
+  \qquad
+  w'(\xi)\geq\eta_1,
+\]
+then
+\[
+  y\leq w,
+  \qquad
+  y'\leq w'.
+\]
+The corresponding reversed inequalities hold for a lower solution.
+\end{corollary}
+
+If $f$ is merely continuous and increasing in $y$, maximal and minimal
+solutions exist. They may be constructed by replacing $f$ by
+\[
+  f+\frac1n
+  \qquad\text{or}\qquad
+  f-\frac1n
+\]
+and passing monotonically to the limit. The resulting extremal solutions satisfy
+the corresponding comparison inequalities for both $y$ and $y'$.
+
+Walter finally records a nonlinear version of the second derivative.
+
+\begin{proposition}[Nonlinear differential operator comparison]
+\label{prop:nonlinear-second-order-operator}
+Let
+\[
+  Lu
+  =
+  \bigl(\Phi(x,u')\bigr)',
+\]
+where $p\mapsto\Phi(x,p)$ is strictly increasing, and consider
+\[
+  Lu=f(x,u).
+\]
+Assume $f$ is increasing in $u$. If
+\[
+  Pv:=Lv-f(x,v)
+  <
+  Lw-f(x,w)=:Pw
+\]
+and
+\[
+  v(\xi)<w(\xi),
+  \qquad
+  v'(\xi)\leq w'(\xi),
+\]
+then
+\[
+  v<w,
+  \qquad
+  v'\leq w'
+\]
+to the right of $\xi$, as long as both functions are defined.
+\end{proposition}
+
+\begin{proof}
+As long as $v<w$, monotonicity of $f$ gives
+\[
+  Lv
+  <
+  Lw.
+\]
+Hence
+\[
+  \Phi(x,v')
+  <
+  \Phi(x,w'),
+\]
+so strict monotonicity of $\Phi$ yields
+\[
+  v'<w'.
+\]
+Thus $w-v$ is increasing and cannot return to zero.
+\end{proof}
+
+A principal example is
+\[
+  L_\alpha^p u
+  =
+  x^{-\alpha}
+  \left(
+    x^\alpha |u'|^{p-2}u'
+  \right)',
+  \qquad
+  p>1.
+\]
+For radial functions in $\mathbb R^n$,
+\[
+  \Delta_pu
+  =
+  r^{1-n}
+  \left(
+    r^{n-1}|u'|^{p-2}u'
+  \right)',
+\]
+so the radial $p$-Laplacian corresponds to
+\[
+  \alpha=n-1.
+\]
+
+Walter's existence result states that if $f$ is continuous and bounded on
+\[
+  [0,b]\times\mathbb R,
+\]
+then for $\alpha>0$, $p>1$ the singular problem
+\[
+  L_\alpha^p y=f(x,y)
+  \quad\text{in }(0,b],
+  \qquad
+  y(0)=\eta,
+  \qquad
+  y'(0)=0
+\]
+possesses a solution
+\[
+  y\in C^1[0,b],
+  \qquad
+  L_\alpha^p y\in C[0,b].
+\]
+If $f$ is increasing in $y$, the preceding comparison theorem remains valid
+for functions satisfying zero derivative at the singular endpoint. The existence
+proof uses Schauder's fixed-point theorem; we retain the result here as the
+ODE interface to radial nonlinear elliptic equations rather than redeveloping
+that functional-analytic argument.
+
+
+\subsection{Exercises}
+
+\begin{exercise}[Uniqueness for \(y''=f(y)\)]
+Let $f\in C(J)$ and consider
+\[
+  y''=f(y),
+  \qquad
+  y(0)=\eta,
+  \qquad
+  y'(0)=\mu.
+\]
+Prove local uniqueness in each of the following cases:
+
+\begin{enumerate}
+  \item[(a)] $\mu\neq0$;
+  \item[(b)] $\mu=0$ and $f(\eta)\neq0$;
+  \item[(c)] $\mu=0$, $f(\eta)=0$, and
+  \[
+    (y-\eta)f(y)>0
+  \]
+  for $y\neq\eta$ sufficiently close to $\eta$.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use the first integral
+\[
+  (y')^2
+  =
+  \mu^2+2\int_\eta^y f(s)\,ds.
+\]
+In (a) the right-hand side stays positive. In (b), although $y'(0)=0$, the
+nonzero acceleration makes the solution immediately monotone on one side of
+$0$. In (c), the potential integral has a definite sign and again determines a
+unique monotone branch. Once monotonicity is known, reduce to the separable
+first-order equation.
+\end{proofidea}
+
+
+\begin{exercise}[Period of a nonlinear oscillator]
+Assume $h$ is odd and satisfies the hypotheses of
+\Cref{thm:periodic-nonlinear-oscillator}. Let $r>0$ be the positive turning
+point. Derive
+\[
+  V(r)
+  =
+  \frac1{\sqrt2}
+  \int_0^r
+  \frac{ds}{\sqrt{H(r)-H(s)}}
+\]
+for the positive quarter-period and prove that the full period is
+\[
+  T(r)=4V(r).
+\]
+If
+\[
+  h'(0)=\omega^2>0,
+\]
+show that
+\[
+  T(r)\longrightarrow\frac{2\pi}{\omega}
+  \qquad
+  (r\downarrow0).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Use energy conservation on the branch where $x'>0$. Oddness of $h$ makes
+$H$ even, so time-reversal and reflection symmetries identify the four quarter
+oscillations. For the small-amplitude limit compare
+\[
+  H(r)-H(s)
+\]
+with
+\[
+  \frac{\omega^2}{2}(r^2-s^2)
+\]
+uniformly after the rescaling $s=ru$.
+\end{proofidea}
+
+
+\begin{exercise}[Zeros and extrema]
+Let $f\in C(J\times\mathbb R)$ satisfy
+\[
+  yf(x,y)>0
+  \qquad
+  (y\neq0).
+\]
+Consider
+\[
+  y''=-f(x,y).
+\]
+Show, under uniqueness for the relevant initial value problems, that between
+two successive zeros of a nontrivial solution there is exactly one extremum,
+that each zero is simple, and that the zeros have no accumulation point in
+$J$.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Between two consecutive zeros the solution has fixed sign. Hence $y''$ has
+the opposite sign, so $y'$ is strictly monotone and can vanish at most once.
+Rolle's theorem gives at least one zero of $y'$. If a zero of $y$ were also a
+zero of $y'$, uniqueness would force the solution to be identically zero.
+Accumulation of zeros would therefore contradict uniqueness at the limiting
+point.
+\end{proofidea}
+
+
+\begin{exercise}[Second-order comparison]
+Let
+\[
+  y''=f(x,y,y'),
+\]
+where $f$ is increasing in $y$ and locally Lipschitz in $(y,y')$. Suppose
+$v,w\in C^2[\xi,b]$ satisfy
+\[
+  Pv\leq Pw,
+  \qquad
+  v(\xi)\leq w(\xi),
+  \qquad
+  v'(\xi)\leq w'(\xi).
+\]
+Prove the weak comparison theorem by applying the quasimonotone system theorem
+directly to
+\[
+  (y,y').
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  \mathbf Y'
+  =
+  \begin{pmatrix}
+    Y_2\\
+    f(x,Y_1,Y_2)
+  \end{pmatrix}.
+\]
+The first component is increasing in $Y_2$, and the second is increasing in
+$Y_1$. Thus the companion system is quasimonotone. Apply the system comparison
+theorem to
+\[
+  (v,v')
+  \quad\text{and}\quad
+  (w,w').
+\]
+\end{proofidea}
+
+
+\begin{exercise}[A radial \(p\)-Laplacian identity]
+Let $u=u(r)$ be radial on $\mathbb R^n$. Verify that
+\[
+  \Delta_pu
+  =
+  \operatorname{div}
+  \bigl(
+    |\nabla u|^{p-2}\nabla u
+  \bigr)
+  =
+  r^{1-n}
+  \left(
+    r^{n-1}|u'|^{p-2}u'
+  \right)'.
+\]
+Explain why this is precisely the operator
+\[
+  L_{n-1}^p.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For radial $u$,
+\[
+  \nabla u
+  =
+  u'(r)\frac{x}{r}.
+\]
+Apply the standard divergence formula for a radial vector field
+\[
+  A(r)\frac{x}{r},
+\]
+namely
+\[
+  \operatorname{div}
+  \left(
+    A(r)\frac{x}{r}
+  \right)
+  =
+  r^{1-n}(r^{n-1}A(r))',
+\]
+with
+\[
+  A(r)=|u'|^{p-2}u'.
+\]
+\end{proofidea}
+
+
+
+\Needspace{45mm}
+\section{Continuous Dependence of Solutions}
+\label{sec:continuous-dependence-solutions}
+
+
+\subsection{Well-Posed Initial Value Problems}
+
+A mathematical problem intended to describe a uniquely determined process
+should satisfy three distinct requirements:
+
+\[
+  \boxed{
+  \text{existence}
+  \quad+\quad
+  \text{uniqueness}
+  \quad+\quad
+  \text{continuous dependence on the data}
+  }.
+\]
+
+A problem satisfying all three conditions is called \emph{well-posed}.
+For an initial value problem the data include both the initial value and the
+right-hand side of the differential equation. Thus continuous dependence asks
+whether small perturbations of these data produce uniformly small changes in
+the solution on a prescribed compact time interval.
+
+Existence and uniqueness have already been established. The purpose of this
+section is to quantify the third requirement.
+
+The estimates below apply without change to real or complex systems, provided
+the independent variable remains real. Indeed, if
+\[
+  \mathbf y=\mathbf u+i\mathbf v\in\mathbb C^n,
+\]
+then
+\[
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y)
+\]
+is equivalent to a real system in $\mathbb R^{2n}$ for
+$(\mathbf u,\mathbf v)$.
+
+\begin{proposition}[Complex-valued systems with real time]
+\label{prop:complex-system-real-time}
+Let
+\[
+  \mathbf f:J\times\mathbb C^n\to\mathbb C^n.
+\]
+Continuity and Lipschitz continuity of $\mathbf f$ in the complex state variable
+are equivalent to the corresponding properties of the associated real mapping
+on $\mathbb R^{2n}$. Consequently all real-system existence, uniqueness, and
+estimation theorems remain valid for complex-valued solutions when
+$x\in\mathbb R$.
+\end{proposition}
+
+This should be distinguished from the complex differential equations of
+Chapter~\ref{ch:theory-first-order-equations}, where the independent variable
+itself is complex.
+
+For example,
+\[
+  y'=\lambda y+g(x),
+  \qquad
+  \lambda\in\mathbb C,
+\]
+has
+\[
+  y(x)
+  =
+  Ce^{\lambda x}
+  +
+  \int_{\xi}^{x}
+    e^{\lambda(x-t)}g(t)\,dt.
+\]
+The complex notation is considerably more economical than the equivalent
+two-dimensional real system. It will also be essential in the next section,
+where parameters are allowed to vary holomorphically.
+
+
+\subsection{Differential Estimates for Approximate Solutions}
+
+Consider
+\begin{equation}
+\label{eq:continuous-dependence-reference-ivp}
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta.
+\end{equation}
+For a differentiable function $\mathbf z$, define its \emph{defect}
+\begin{equation}
+\label{eq:continuous-dependence-defect}
+  P\mathbf z
+  :=
+  \mathbf z'
+  -
+  \mathbf f(x,\mathbf z).
+\end{equation}
+The two quantities
+\[
+  |\mathbf z(\xi)-\mathbf y(\xi)|
+  \qquad\text{and}\qquad
+  |P\mathbf z(x)|
+\]
+measure respectively the error in the initial condition and the error in the
+differential equation.
+
+We first need a simple norm estimate.
+
+\begin{lemma}[Dini derivatives of a norm]
+\label{lem:dini-derivative-norm}
+Let
+\[
+  \mathbf g:J\to\mathbb R^n
+\]
+or $\mathbb C^n$ be differentiable at $x_0$, and put
+\[
+  \phi(x)=|\mathbf g(x)|.
+\]
+Then
+\[
+  D^-\phi(x_0)
+  \leq
+  |\mathbf g'(x_0)|,
+  \qquad
+  D^+\phi(x_0)
+  \leq
+  |\mathbf g'(x_0)|.
+\]
+\end{lemma}
+
+\begin{proof}
+For $h>0$, the reverse triangle inequality gives
+\[
+  \frac{
+    \phi(x_0)-\phi(x_0-h)
+  }{h}
+  \leq
+  \left|
+    \frac{
+      \mathbf g(x_0)-\mathbf g(x_0-h)
+    }{h}
+  \right|.
+\]
+Passing to the limit $h\downarrow0$ yields the first inequality. The second is
+obtained in the same way from the forward difference quotient.
+\end{proof}
+
+\begin{theorem}[General estimation theorem]
+\label{thm:general-estimation}
+Let $\mathbf y,\mathbf z$ be differentiable on
+\[
+  J=[\xi,\xi+a],
+\]
+and let
+\[
+  \rho:J\to\mathbb R,
+  \qquad
+  \delta:J\to[0,\infty),
+  \qquad
+  \omega:J\times[0,\infty)\to[0,\infty)
+\]
+be given. Suppose
+
+\begin{enumerate}
+  \item[(a)]
+  \[
+    |\mathbf z(\xi)-\mathbf y(\xi)|
+    <
+    \rho(\xi);
+  \]
+
+  \item[(b)]
+  \[
+    \mathbf y'=\mathbf f(x,\mathbf y),
+    \qquad
+    |\mathbf z'-\mathbf f(x,\mathbf z)|
+    \leq
+    \delta(x);
+  \]
+
+  \item[(c)]
+  \[
+    \rho'
+    >
+    \delta(x)+\omega(x,\rho)
+    \qquad\text{in }J;
+  \]
+
+  \item[(d)]
+  \[
+    |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|
+    \leq
+    \omega(x,|\mathbf y-\mathbf z|)
+    \qquad\text{in }J.
+  \]
+\end{enumerate}
+
+Then
+\begin{equation}
+\label{eq:general-estimation-conclusion}
+  |\mathbf z(x)-\mathbf y(x)|
+  <
+  \rho(x)
+  \qquad
+  (x\in J).
+\end{equation}
+
+If $\omega$ is continuous and locally Lipschitz in its second variable, all
+strict inequalities above may be replaced by weak inequalities.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  \phi(x)
+  =
+  |\mathbf z(x)-\mathbf y(x)|.
+\]
+By \Cref{lem:dini-derivative-norm},
+\begin{align*}
+  D^-\phi(x)
+  &\leq
+  |\mathbf z'(x)-\mathbf y'(x)|\\
+  &=
+  \left|
+    \mathbf z'-\mathbf f(x,\mathbf z)
+    +
+    \mathbf f(x,\mathbf z)-\mathbf f(x,\mathbf y)
+  \right|\\
+  &\leq
+  \delta(x)
+  +
+  \omega(x,\phi(x)).
+\end{align*}
+Thus $\phi$ is a subsolution of
+\[
+  u'
+  =
+  \delta(x)+\omega(x,u),
+\]
+while $\rho$ is a strict supersolution. The scalar comparison theorem gives
+\[
+  \phi<\rho.
+\]
+For the weak version, use the weak comparison theorem.
+\end{proof}
+
+The main quantitative consequence is obtained from the Lipschitz modulus.
+
+\begin{theorem}[Lipschitz error estimate]
+\label{thm:lipschitz-error-estimate}
+Suppose
+\begin{equation}
+\label{eq:continuous-dependence-lipschitz}
+  |\mathbf f(x,\mathbf y_1)-\mathbf f(x,\mathbf y_2)|
+  \leq
+  L|\mathbf y_1-\mathbf y_2|
+\end{equation}
+on the region under consideration. Let $\mathbf y$ solve
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y),
+\]
+and suppose $\mathbf z$ satisfies
+\begin{equation}
+\label{eq:approximate-solution-errors}
+  |\mathbf z(\xi)-\mathbf y(\xi)|
+  \leq
+  \gamma,
+  \qquad
+  |\mathbf z'-\mathbf f(x,\mathbf z)|
+  \leq
+  \delta
+\end{equation}
+on an interval $J\ni\xi$. Then, for $L>0$,
+\begin{equation}
+\label{eq:lipschitz-error-bound}
+  |\mathbf y(x)-\mathbf z(x)|
+  \leq
+  \gamma e^{L|x-\xi|}
+  +
+  \frac{\delta}{L}
+  \left(
+    e^{L|x-\xi|}-1
+  \right).
+\end{equation}
+For $L=0$ the limiting estimate is
+\[
+  |\mathbf y(x)-\mathbf z(x)|
+  \leq
+  \gamma+\delta|x-\xi|.
+\]
+\end{theorem}
+
+\begin{proof}
+Take
+\[
+  \omega(x,r)=Lr
+\]
+in \Cref{thm:general-estimation}. On the right of $\xi$, choose $\rho$ as the
+solution of
+\[
+  \rho'=\delta+L\rho,
+  \qquad
+  \rho(\xi)=\gamma.
+\]
+This gives
+\[
+  \rho(x)
+  =
+  \gamma e^{L(x-\xi)}
+  +
+  \frac{\delta}{L}
+  \left(
+    e^{L(x-\xi)}-1
+  \right).
+\]
+The interval to the left of $\xi$ is reduced to the same case by time
+reflection.
+\end{proof}
+
+When
+\[
+  \gamma=\delta=0,
+\]
+\eqref{eq:lipschitz-error-bound} immediately recovers uniqueness. Thus the
+same estimate controls uniqueness, perturbation of initial values, and defects
+of approximate solutions.
+
+
+\subsection{Continuous Dependence on the Data}
+
+Let
+\[
+  \mathbf y_0:J\to\mathbb R^n
+\]
+be a fixed solution of
+\begin{equation}
+\label{eq:continuous-dependence-reference}
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta,
+\end{equation}
+where $J$ is compact and $\xi\in J$.
+
+For $\alpha>0$ define the closed tube about the graph of $\mathbf y_0$ by
+\begin{equation}
+\label{eq:solution-tube}
+  S_\alpha
+  :=
+  \left\{
+    (x,\mathbf y):
+    x\in J,\ 
+    |\mathbf y-\mathbf y_0(x)|
+    \leq\alpha
+  \right\}.
+\end{equation}
+
+\begin{theorem}[Continuous dependence theorem]
+\label{thm:continuous-dependence}
+Suppose there exists $\alpha>0$ such that $\mathbf f$ is continuous on
+$S_\alpha$ and satisfies
+\[
+  |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|
+  \leq
+  L|\mathbf y-\mathbf z|
+\]
+there.
+
+Then $\mathbf y_0$ depends continuously, uniformly on $J$, on both the
+initial value and the right-hand side.
+
+More precisely, for every $\varepsilon>0$ there exists $\delta>0$ such that
+whenever $\mathbf g$ is continuous on $S_\alpha$ and
+\begin{equation}
+\label{eq:continuous-dependence-data-perturbation}
+  |\mathbf g(x,\mathbf y)-\mathbf f(x,\mathbf y)|
+  <
+  \delta
+  \qquad
+  \text{on }S_\alpha,
+\end{equation}
+and
+\[
+  |\boldsymbol\zeta-\boldsymbol\eta|
+  <
+  \delta,
+\]
+every solution $\mathbf z$ of
+\begin{equation}
+\label{eq:perturbed-ivp}
+  \mathbf z'
+  =
+  \mathbf g(x,\mathbf z),
+  \qquad
+  \mathbf z(\xi)=\boldsymbol\zeta
+\end{equation}
+extends over all of $J$ and satisfies
+\begin{equation}
+\label{eq:continuous-dependence-uniform}
+  |\mathbf z(x)-\mathbf y_0(x)|
+  <
+  \varepsilon
+  \qquad
+  (x\in J).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  T
+  =
+  \max_{x\in J}|x-\xi|.
+\]
+Choose $\delta>0$ so small that
+\begin{equation}
+\label{eq:continuous-dependence-delta-choice}
+  \delta e^{LT}
+  +
+  \frac{\delta}{L}
+  (e^{LT}-1)
+  <
+  \min\left\{
+    \frac{\alpha}{2},
+    \varepsilon
+  \right\},
+\end{equation}
+with the evident limiting interpretation when $L=0$.
+
+Let $\mathbf z$ be any local solution of
+\eqref{eq:perturbed-ivp}. As long as its graph remains in $S_\alpha$,
+\[
+  |\mathbf z'-\mathbf f(x,\mathbf z)|
+  =
+  |\mathbf g(x,\mathbf z)-\mathbf f(x,\mathbf z)|
+  <
+  \delta,
+\]
+and
+\[
+  |\mathbf z(\xi)-\mathbf y_0(\xi)|
+  <
+  \delta.
+\]
+Hence \Cref{thm:lipschitz-error-estimate} gives
+\begin{equation}
+\label{eq:tube-estimate}
+  |\mathbf z(x)-\mathbf y_0(x)|
+  <
+  \frac{\alpha}{2}.
+\end{equation}
+
+We now close the continuation argument. Suppose the solution could leave
+$S_\alpha$ to the right of $\xi$. Let $c$ be its first exit time. Then
+\[
+  |\mathbf z(x)-\mathbf y_0(x)|<\alpha
+  \qquad
+  (\xi\leq x<c),
+\]
+while continuity would give
+\[
+  |\mathbf z(c)-\mathbf y_0(c)|=\alpha.
+\]
+But \eqref{eq:tube-estimate} holds throughout $[\xi,c)$, and passage to the
+limit gives
+\[
+  |\mathbf z(c)-\mathbf y_0(c)|
+  \leq
+  \frac{\alpha}{2},
+\]
+a contradiction.
+
+If the maximal interval of $\mathbf z$ ended before the endpoint of $J$
+without an actual first exit, then its terminal graph would remain in the
+compact inner tube
+\[
+  \left\{
+    (x,\mathbf y):
+    x\in J,\
+    |\mathbf y-\mathbf y_0(x)|
+    \leq
+    \frac{\alpha}{2}
+  \right\}
+  \Subset S_\alpha.
+\]
+The continuation theorem would then extend $\mathbf z$ farther, again a
+contradiction.
+
+Thus $\mathbf z$ exists throughout $J$. The same argument to the left of
+$\xi$ gives global existence on the whole compact interval, and the stronger
+choice in \eqref{eq:continuous-dependence-delta-choice} yields
+\[
+  \sup_{x\in J}
+  |\mathbf z(x)-\mathbf y_0(x)|
+  <
+  \varepsilon.
+\]
+\end{proof}
+
+\begin{remark}[A convenient sufficient hypothesis]
+If $D\subset\mathbb R^{n+1}$ is open,
+\[
+  \mathbf f,\ D_{\mathbf y}\mathbf f\in C(D),
+\]
+and $\mathbf y_0$ is defined on a compact interval $J$, then a sufficiently
+small tube $S_\alpha$ is contained in $D$, and
+$D_{\mathbf y}\mathbf f$ is bounded on that compact tube. Thus
+\Cref{thm:continuous-dependence} applies automatically.
+\end{remark}
+
+
+\subsection{Defect Estimates and Approximate Solutions}
+
+The preceding theorem also controls functions that approximately satisfy the
+differential equation.
+
+Suppose
+\[
+  \mathbf z\in C^1(J;\mathbb R^n)
+\]
+has small defect
+\begin{equation}
+\label{eq:small-defect}
+  |P\mathbf z(x)|
+  =
+  |\mathbf z'(x)-\mathbf f(x,\mathbf z(x))|
+  \leq
+  \delta.
+\end{equation}
+Define
+\[
+  \mathbf g(x,\mathbf y)
+  :=
+  \mathbf f(x,\mathbf y)
+  +
+  P\mathbf z(x).
+\]
+Then $\mathbf z$ is an exact solution of
+\[
+  \mathbf z'
+  =
+  \mathbf g(x,\mathbf z).
+\]
+Moreover,
+\[
+  |\mathbf g(x,\mathbf y)-\mathbf f(x,\mathbf y)|
+  =
+  |P\mathbf z(x)|
+  \leq
+  \delta.
+\]
+Thus defect estimates are simply right-hand-side perturbation estimates.
+
+In particular, if $\mathbf y$ is the exact solution with
+\[
+  |\mathbf z(\xi)-\mathbf y(\xi)|
+  \leq
+  \gamma
+\]
+and $\mathbf f$ has Lipschitz constant $L$, then
+\[
+  |\mathbf z(x)-\mathbf y(x)|
+  \leq
+  \gamma e^{L|x-\xi|}
+  +
+  \frac{\delta}{L}
+  \left(
+    e^{L|x-\xi|}-1
+  \right).
+\]
+This estimate is independent of how the approximate solution was produced; it
+therefore applies equally to analytical approximations, perturbation arguments,
+and numerical approximations once a rigorous defect bound is available.
+
+
+\subsection{Exercises}
+
+\begin{exercise}[Complex systems as real systems]
+Let
+\[
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y\in\mathbb C^n.
+\]
+Write
+\[
+  \mathbf y=\mathbf u+i\mathbf v,
+  \qquad
+  \mathbf f=\mathbf g+i\mathbf h,
+\]
+and prove explicitly that the equation is equivalent to
+\[
+  \mathbf u'
+  =
+  \mathbf g(x,\mathbf u,\mathbf v),
+  \qquad
+  \mathbf v'
+  =
+  \mathbf h(x,\mathbf u,\mathbf v)
+\]
+in $\mathbb R^{2n}$. Show that a Lipschitz condition for $\mathbf f$ is
+equivalent, up to equivalent finite-dimensional norms, to a Lipschitz condition
+for the real system.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Identify $\mathbb C^n$ with $\mathbb R^{2n}$ by
+\[
+  \mathbf u+i\mathbf v
+  \longleftrightarrow
+  (\mathbf u,\mathbf v).
+\]
+Differentiation is componentwise. The Euclidean norm on $\mathbb C^n$ is
+exactly the Euclidean norm of the corresponding vector in $\mathbb R^{2n}$;
+other norms are equivalent by finite dimensionality.
+\end{proofidea}
+
+
+\begin{exercise}[Recovering Gronwall from the estimation theorem]
+Suppose
+\[
+  \mathbf y'=\mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf z'=\mathbf f(x,\mathbf z),
+\]
+and
+\[
+  |\mathbf f(x,\mathbf y)-\mathbf f(x,\mathbf z)|
+  \leq
+  L|\mathbf y-\mathbf z|.
+\]
+Use \Cref{thm:general-estimation} to prove
+\[
+  |\mathbf y(x)-\mathbf z(x)|
+  \leq
+  |\mathbf y(\xi)-\mathbf z(\xi)|
+  e^{L|x-\xi|}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Take
+\[
+  \delta\equiv0,
+  \qquad
+  \omega(x,r)=Lr,
+\]
+and choose
+\[
+  \rho(x)
+  =
+  |\mathbf y(\xi)-\mathbf z(\xi)|
+  e^{L(x-\xi)}
+\]
+to the right of $\xi$, with the reflected version to the left.
+\end{proofidea}
+
+
+\begin{exercise}[Perturbing both the equation and the initial value]
+Let $\mathbf y$ solve
+\[
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta,
+\]
+and $\mathbf z$ solve
+\[
+  \mathbf z'
+  =
+  \mathbf g(x,\mathbf z),
+  \qquad
+  \mathbf z(\xi)=\boldsymbol\zeta.
+\]
+Assume on a common region that
+\[
+  |\mathbf f(x,\mathbf u)-\mathbf f(x,\mathbf v)|
+  \leq
+  L|\mathbf u-\mathbf v|,
+\]
+\[
+  |\mathbf g(x,\mathbf u)-\mathbf f(x,\mathbf u)|
+  \leq
+  \delta,
+  \qquad
+  |\boldsymbol\eta-\boldsymbol\zeta|
+  \leq
+  \gamma.
+\]
+Derive the estimate
+\[
+  |\mathbf y(x)-\mathbf z(x)|
+  \leq
+  \gamma e^{L|x-\xi|}
+  +
+  \frac{\delta}{L}
+  \left(
+    e^{L|x-\xi|}-1
+  \right).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Viewed relative to the equation with right-hand side $\mathbf f$, the function
+$\mathbf z$ has defect
+\[
+  \mathbf z'-\mathbf f(x,\mathbf z)
+  =
+  \mathbf g(x,\mathbf z)-\mathbf f(x,\mathbf z),
+\]
+whose norm is bounded by $\delta$. Apply
+\Cref{thm:lipschitz-error-estimate}.
+\end{proofidea}
+
+
+\begin{exercise}[Why the tube argument is necessary]
+In the setting of \Cref{thm:continuous-dependence}, suppose the Lipschitz
+estimate for $\mathbf f$ is known only on $S_\alpha$, not globally. Explain why
+one cannot apply \Cref{thm:lipschitz-error-estimate} on all of $J$ before
+showing that $\mathbf z$ stays in $S_\alpha$. Reconstruct the first-exit
+argument that closes this apparent circularity.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The error estimate is valid only while the perturbed trajectory lies in the
+region where the Lipschitz bound is known. Apply it first on the maximal
+subinterval on which
+\[
+  |\mathbf z-\mathbf y_0|<\alpha.
+\]
+Choose the perturbation size so that the estimate actually gives the stronger
+bound
+\[
+  |\mathbf z-\mathbf y_0|\leq\alpha/2.
+\]
+A first boundary contact at distance $\alpha$ is then impossible. If the local
+solution ends earlier, compact containment in the inner tube allows
+continuation. Hence the estimate bootstraps itself to the entire interval.
+\end{proofidea}
+
+\pdfbookmark[1]{Supplement: General Uniqueness and Dependence Theorems}{ode.supplement.3.3}
+\section*{Supplement: General Uniqueness and Dependence Theorems}
+\phantomsection
+\label{supp:general-uniqueness-dependence}
+
+The Lipschitz condition is a convenient sufficient condition for uniqueness and
+continuous dependence, but it is far from necessary.  The estimation theorem
+of Section~\ref{sec:continuous-dependence-solutions} allows the linear modulus
+$Lr$ to be replaced by a much more general comparison function.
+
+Throughout this supplement,
+\[
+  J=[\xi,\xi+a],
+  \qquad
+  a>0.
+\]
+
+
+\subsection*{A General Modulus of Uniqueness}
+
+\begin{definition}[Property \texorpdfstring{$(U)$}{(U)}]
+\label{def:uniqueness-property-U}
+Let
+\[
+  \omega:J\times[0,\infty)\to[0,\infty)
+\]
+be real-valued.  We say that $\omega$ has \emph{property $(U)$} if, for every
+$\varepsilon>0$, there exist $\delta>0$ and a differentiable function
+\[
+  \rho:J\to(0,\infty)
+\]
+such that
+\begin{equation}
+\label{eq:property-U-differential}
+  \rho'(x)
+  >
+  \delta+\omega(x,\rho(x))
+  \qquad (x\in J),
+\end{equation}
+and
+\begin{equation}
+\label{eq:property-U-small}
+  0<\delta<\rho(x)<\varepsilon
+  \qquad (x\in J).
+\end{equation}
+\end{definition}
+
+The point of property $(U)$ is that arbitrarily small strict supersolutions can
+be constructed for the scalar comparison equation controlling the difference of
+two vector solutions.
+
+\begin{theorem}[General dependence and uniqueness theorem]
+\label{thm:general-uniqueness-dependence}
+Let $\omega$ satisfy property $(U)$, and suppose that
+\[
+  \mathbf f:D\to\mathbb R^n
+\]
+or
+\[
+  \mathbf f:D\to\mathbb C^n
+\]
+satisfies
+\begin{equation}
+\label{eq:general-uniqueness-modulus}
+  |\mathbf f(x,\mathbf y_1)-\mathbf f(x,\mathbf y_2)|
+  \leq
+  \omega\bigl(x,|\mathbf y_1-\mathbf y_2|\bigr)
+\end{equation}
+whenever the arguments involved belong to $D$.
+
+Then the initial value problem
+\begin{equation}
+\label{eq:general-uniqueness-ivp}
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta
+\end{equation}
+has at most one solution.
+
+Moreover, whenever a reference solution exists on a compact interval, it
+depends continuously on the initial value and on the right-hand side in the
+sense of the continuous-dependence theorem of
+Section~\ref{sec:continuous-dependence-solutions}.
+\end{theorem}
+
+\begin{proof}
+Let $\mathbf y$ be a solution and fix $\varepsilon>0$.  Choose $\delta>0$
+and $\rho$ according to property $(U)$.
+
+Suppose that $\mathbf z$ is a solution of the perturbed problem
+\[
+  \mathbf z'
+  =
+  \mathbf g(x,\mathbf z),
+  \qquad
+  \mathbf z(\xi)=\boldsymbol\zeta,
+\]
+with
+\[
+  |\boldsymbol\zeta-\boldsymbol\eta|<\delta
+\]
+and
+\[
+  |\mathbf g(x,\mathbf u)-\mathbf f(x,\mathbf u)|
+  <\delta
+\]
+on the region under consideration.  Relative to the equation with right-hand
+side $\mathbf f$,
+\[
+  |\mathbf z'-\mathbf f(x,\mathbf z)|
+  <
+  \delta.
+\]
+Together with \eqref{eq:general-uniqueness-modulus} and
+\eqref{eq:property-U-differential}, the general estimation theorem gives
+\[
+  |\mathbf y(x)-\mathbf z(x)|
+  <
+  \rho(x)
+  <
+  \varepsilon.
+\]
+This is the required continuous dependence.
+
+Taking
+\[
+  \mathbf g=\mathbf f,
+  \qquad
+  \boldsymbol\zeta=\boldsymbol\eta,
+\]
+and letting $\varepsilon>0$ be arbitrary shows that two solutions of
+\eqref{eq:general-uniqueness-ivp} must coincide.
+\end{proof}
+
+
+\subsection*{Classical Uniqueness Conditions}
+
+Walter records several important sufficient conditions for property $(U)$.
+
+\paragraph{The Lipschitz condition.}
+The classical case is
+\begin{equation}
+\label{eq:uniqueness-lipschitz-modulus}
+  \omega(x,r)=Lr,
+  \qquad
+  L\geq0.
+\end{equation}
+It is therefore only one member of the general theory.
+
+\paragraph{Osgood's condition.}
+Let
+\[
+  \omega(x,r)=q(r),
+\]
+where
+\[
+  q\in C[0,\infty),
+  \qquad
+  q(0)=0,
+  \qquad
+  q(r)>0
+  \quad (r>0),
+\]
+and assume
+\begin{equation}
+\label{eq:osgood-condition}
+  \int_{0}^{1}
+  \frac{dr}{q(r)}
+  =
+  \infty.
+\end{equation}
+Then $\omega$ satisfies property $(U)$.
+
+The divergence in \eqref{eq:osgood-condition} is exactly the condition that
+prevents a nontrivial solution of
+\[
+  u'=q(u),
+  \qquad
+  u(\xi)=0
+\]
+from leaving the zero solution.
+
+\paragraph{Bompiani's condition.}
+Suppose
+\[
+  \omega:J\times[0,\infty)\to[0,\infty)
+\]
+is continuous,
+\[
+  \omega(x,0)=0,
+\]
+and has the following property:
+
+if $\phi\geq0$ solves
+\begin{equation}
+\label{eq:bompiani-zero-problem}
+  \phi'
+  =
+  \omega(x,\phi),
+  \qquad
+  \phi(\xi)=0
+\end{equation}
+on an initial interval
+\[
+  J_1=[\xi,\xi+\alpha]\subset J,
+\]
+then
+\[
+  \phi\equiv0
+  \quad\text{on }J_1.
+\]
+
+This is Bompiani's uniqueness condition.
+
+\begin{proposition}[Bompiani's condition implies property \texorpdfstring{$(U)$}{(U)}]
+\label{prop:bompiani-implies-U}
+Every continuous nonnegative function $\omega$ satisfying Bompiani's condition
+also satisfies property $(U)$.
+\end{proposition}
+
+\begin{proof}
+First modify $\omega$ for $r\geq1$ by setting
+\[
+  \omega(x,r)=\omega(x,1),
+  \qquad
+  r\geq1.
+\]
+This does not affect the behavior near $r=0$, and the modified function is
+bounded on $J\times[0,\infty)$.
+
+For $n\geq1$, let $\rho_n$ solve
+\begin{equation}
+\label{eq:bompiani-rho-n}
+  \rho_n'
+  =
+  \omega(x,\rho_n)+\frac1n,
+  \qquad
+  \rho_n(\xi)=\frac1n.
+\end{equation}
+Since $\omega$ is bounded, $\rho_n$ exists on all of $J$.
+
+The scalar comparison theorem gives
+\[
+  \rho_{n+1}\leq\rho_n.
+\]
+Hence
+\[
+  \phi(x)
+  :=
+  \lim_{n\to\infty}\rho_n(x)
+\]
+exists pointwise.  The family $(\rho_n)$ is uniformly bounded and, by
+\eqref{eq:bompiani-rho-n}, equicontinuous.  Consequently the convergence is
+uniform on $J$.
+
+Writing \eqref{eq:bompiani-rho-n} in integral form and passing to the limit
+gives
+\[
+  \phi(x)
+  =
+  \int_\xi^x
+  \omega(t,\phi(t))\,dt.
+\]
+Thus
+\[
+  \phi'
+  =
+  \omega(x,\phi),
+  \qquad
+  \phi(\xi)=0.
+\]
+Bompiani's condition implies
+\[
+  \phi\equiv0.
+\]
+Therefore
+\[
+  \rho_n\longrightarrow0
+  \qquad\text{uniformly on }J.
+\]
+
+Given $\varepsilon>0$, choose $n$ so large that
+\[
+  \rho_n(x)<\varepsilon
+  \qquad (x\in J),
+\]
+and put
+\[
+  \delta=\frac1{2n},
+  \qquad
+  \rho=\rho_n.
+\]
+Then
+\[
+  \rho'
+  =
+  \omega(x,\rho)+\frac1n
+  >
+  \omega(x,\rho)+\delta,
+\]
+while
+\[
+  0<\delta<\rho(x)<\varepsilon.
+\]
+Hence property $(U)$ holds.
+\end{proof}
+
+Osgood's condition is a special case of Bompiani's condition, and the
+Lipschitz condition is in turn a special case of Osgood's condition.
+
+\paragraph{The Krasnosel'skii--Krein condition.}
+Another sufficient condition is
+\begin{equation}
+\label{eq:krasnoselskii-krein}
+  \omega(x,r)
+  =
+  \min
+  \left\{
+    Cr^\alpha,
+    \frac{kr}{x-\xi}
+  \right\},
+  \qquad
+  x>\xi,
+\end{equation}
+where
+\begin{equation}
+\label{eq:krasnoselskii-krein-parameters}
+  0<\alpha<1,
+  \qquad
+  0<k(1-\alpha)<1,
+  \qquad
+  C>0.
+\end{equation}
+This condition also implies Bompiani's condition and hence property $(U)$.
+Walter does not reproduce the verification here.
+
+\begin{remark}[The role of the modulus]
+The preceding hierarchy separates uniqueness from Lipschitz regularity.
+What is essential is not linear control of
+\[
+  |\mathbf f(x,\mathbf y_1)-\mathbf f(x,\mathbf y_2)|,
+\]
+but the impossibility of a positive comparison solution emerging from zero.
+Walter notes that still more general conditions due to Nagumo and Kamke can
+be reduced, in a precise sense, to a condition of the form used in
+\Cref{thm:general-uniqueness-dependence}.
+\end{remark}
+
+\begin{tcolorbox5}
+Uniqueness begins where zero cannot branch.
+\end{tcolorbox5}
+
+
+\subsection*{Exercises}
+
+\begin{exercise}[The Lipschitz modulus has property \texorpdfstring{$(U)$}{(U)}]
+Let
+\[
+  \omega(x,r)=Lr.
+\]
+Verify property $(U)$ directly.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Given $\varepsilon>0$, choose $\delta>0$ sufficiently small and solve
+\[
+  \rho'
+  =
+  2\delta+L\rho,
+  \qquad
+  \rho(\xi)=2\delta.
+\]
+Its explicit formula is uniformly $O(\delta)$ on the compact interval $J$.
+For sufficiently small $\delta$,
+\[
+  0<\delta<\rho<\varepsilon,
+  \qquad
+  \rho'>\delta+L\rho.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Osgood uniqueness]
+Assume
+\[
+  q\in C[0,\infty),
+  \qquad
+  q(0)=0,
+  \qquad
+  q(r)>0
+  \quad(r>0),
+\]
+and
+\[
+  \int_0^1\frac{dr}{q(r)}=\infty.
+\]
+Show that the only nonnegative solution of
+\[
+  \phi'=q(\phi),
+  \qquad
+  \phi(\xi)=0
+\]
+is $\phi\equiv0$.  Conclude that Osgood's condition is a special case of
+Bompiani's condition.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If $\phi$ became positive, choose $x_1>\xi$ with $\phi(x_1)>0$ and apply
+separation of variables on any interval on which $\phi>0$:
+\[
+  x_1-x_0
+  =
+  \int_{\phi(x_0)}^{\phi(x_1)}
+  \frac{dr}{q(r)}.
+\]
+Letting $x_0$ approach the first point at which $\phi$ leaves zero makes the
+right-hand side diverge, contradicting finiteness of $x_1-x_0$.
+\end{proofidea}
+
+
+
+\section{Dependence of Solutions on Initial Values and Parameters}
+\label{sec:dependence-initial-values-parameters}
+
+
+\subsection{Parameter-Dependent Volterra Integral Equations}
+
+The dependence theory of the preceding section becomes more transparent when
+the differential equation is placed in a slightly more general integral framework.
+
+A Volterra integral equation has the form
+\begin{equation}
+\label{eq:volterra-basic}
+  \mathbf y(x)
+  =
+  \mathbf g(x)
+  +
+  \int_{\alpha}^{x}
+    \mathbf k(x,t,\mathbf y(t))\,dt.
+\end{equation}
+The integral equation associated with an initial value problem is the special
+case in which $\mathbf g$ is constant and the kernel is independent of its first
+variable.
+
+The Volterra formulation can also retain the structure of higher-order
+equations without introducing a full companion system.
+
+\begin{example}[A second-order equation as a Volterra equation]
+\label{ex:second-order-volterra}
+The problem
+\[
+  y''=f(x,y),
+  \qquad
+  y(0)=\eta_0,
+  \qquad
+  y'(0)=\eta_1
+\]
+is equivalent to
+\begin{equation}
+\label{eq:second-order-volterra}
+  y(x)
+  =
+  \eta_0+\eta_1x
+  +
+  \int_0^x
+    (x-t)f(t,y(t))\,dt.
+\end{equation}
+\end{example}
+
+We now introduce parameters.  Let
+\[
+  \lambda\in K
+\]
+and consider
+\begin{equation}
+\label{eq:parameter-volterra}
+  \mathbf y(x;\lambda)
+  =
+  \mathbf g(x;\lambda)
+  +
+  \int_{\alpha(\lambda)}^x
+  \mathbf k
+  \bigl(
+    x,t,\mathbf y(t;\lambda);\lambda
+  \bigr)\,dt.
+\end{equation}
+The variables $x$ and $t$ are always real.  The functions
+$\mathbf g,\mathbf k,\mathbf y$ may, however, be real- or complex-valued, and
+$\lambda$ may consist of several real or complex parameters.  No assumption is
+made that
+\[
+  \alpha(\lambda)<x.
+\]
+
+
+\subsection{Continuous and Holomorphic Dependence}
+
+\begin{theorem}[Continuous dependence for Volterra equations]
+\label{thm:volterra-continuous-dependence}
+Let
+\[
+  J=[a,b]
+\]
+and let $K\subset\mathbb R^m$ be compact. Suppose
+\[
+  \mathbf g:J\times K\to\mathbb R^n,
+  \qquad
+  \alpha:K\to J,
+\]
+and
+\[
+  \mathbf k:
+  J^2\times\mathbb R^n\times K
+  \to
+  \mathbb R^n
+\]
+are continuous and that
+\begin{equation}
+\label{eq:volterra-kernel-lipschitz}
+  \bigl|
+    \mathbf k(x,t,\mathbf u;\lambda)
+    -
+    \mathbf k(x,t,\mathbf v;\lambda)
+  \bigr|
+  \leq
+  L|\mathbf u-\mathbf v|
+\end{equation}
+for all arguments.
+
+Then \eqref{eq:parameter-volterra} has exactly one solution for every
+$\lambda\in K$, and
+\[
+  \mathbf y\in C(J\times K;\mathbb R^n).
+\]
+The same theorem holds with $\mathbb R^n$ replaced by $\mathbb C^n$.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  B=C(J\times K;\mathbb R^n)
+\]
+with the weighted norm
+\begin{equation}
+\label{eq:volterra-weighted-norm}
+  \|\mathbf u\|_*
+  =
+  \sup_{(x,\lambda)\in J\times K}
+  |\mathbf u(x;\lambda)|
+  e^{-2L|x-\alpha(\lambda)|}.
+\end{equation}
+This norm is equivalent to the ordinary supremum norm, so $B$ is complete.
+
+Define
+\begin{equation}
+\label{eq:volterra-operator}
+  (T\mathbf u)(x;\lambda)
+  =
+  \mathbf g(x;\lambda)
+  +
+  \int_{\alpha(\lambda)}^x
+    \mathbf k
+    \bigl(
+      x,t,\mathbf u(t;\lambda);\lambda
+    \bigr)\,dt.
+\end{equation}
+Continuity of the data implies
+\[
+  T:B\to B.
+\]
+
+Using \eqref{eq:volterra-kernel-lipschitz},
+\begin{align*}
+  |(T\mathbf u-T\mathbf v)(x;\lambda)|
+  &\leq
+  L
+  \left|
+    \int_{\alpha(\lambda)}^x
+    |\mathbf u(t;\lambda)-\mathbf v(t;\lambda)|
+    \,dt
+  \right|\\
+  &\leq
+  L\|\mathbf u-\mathbf v\|_*
+  \left|
+    \int_{\alpha(\lambda)}^x
+    e^{2L|t-\alpha(\lambda)|}\,dt
+  \right|.
+\end{align*}
+After multiplication by
+\[
+  e^{-2L|x-\alpha(\lambda)|},
+\]
+the right-hand side is bounded by
+\[
+  \frac12\|\mathbf u-\mathbf v\|_*.
+\]
+Thus
+\[
+  \|T\mathbf u-T\mathbf v\|_*
+  \leq
+  \frac12\|\mathbf u-\mathbf v\|_*.
+\]
+The contraction principle yields a unique fixed point
+\[
+  \mathbf y\in C(J\times K).
+\]
+\end{proof}
+
+\begin{corollary}[Uniform successive approximation]
+\label{cor:volterra-successive-approximation}
+For every
+\[
+  \mathbf u_0\in C(J\times K),
+\]
+the sequence
+\[
+  \mathbf u_{k+1}=T\mathbf u_k
+\]
+converges uniformly on $J\times K$ to the solution of
+\eqref{eq:parameter-volterra}.
+\end{corollary}
+
+The same argument also transfers holomorphy in a parameter.
+
+\begin{theorem}[Holomorphic dependence on a parameter]
+\label{thm:volterra-holomorphic-parameter}
+Assume the complex version of
+\Cref{thm:volterra-continuous-dependence}, let
+\[
+  K\subset\mathbb C
+\]
+be compact with interior $K^\circ$, and suppose $\alpha$ is constant.
+
+Assume further that, for fixed $x\in J$,
+\[
+  \lambda\longmapsto\mathbf g(x;\lambda)
+\]
+is holomorphic in $K^\circ$, and that, for fixed $(x,t)\in J^2$,
+\[
+  (\mathbf y,\lambda)
+  \longmapsto
+  \mathbf k(x,t,\mathbf y;\lambda)
+\]
+is holomorphic on
+\[
+  \mathbb C^n\times K^\circ.
+\]
+Then, for every fixed $x\in J$,
+\[
+  \lambda\longmapsto\mathbf y(x;\lambda)
+\]
+is holomorphic in $K^\circ$.
+\end{theorem}
+
+\begin{proof}
+If $\mathbf u\in C(J\times K)$ is holomorphic in $\lambda$ on $K^\circ$,
+then the same is true of $T\mathbf u$. Start the successive approximations with
+a function holomorphic in $\lambda$. Every $\mathbf u_k$ is then holomorphic
+in $\lambda$, while
+\Cref{cor:volterra-successive-approximation} gives uniform convergence to
+$\mathbf y$. The Weierstrass theorem therefore implies that $\mathbf y$ is
+holomorphic in $\lambda$.
+\end{proof}
+
+The statement remains valid when real and complex parameters occur
+simultaneously: the real parameters are kept fixed while the successive
+approximations are considered as holomorphic functions of the chosen complex
+parameters.
+
+
+\subsection{Ostrowski's Approximate Iteration Theorem}
+
+For real parameters, differentiability of the solution does not follow merely
+by writing down the formally differentiated equation.  The derivatives of the
+successive approximations must themselves be shown to converge.
+
+The required tool is an extension of the contraction principle.
+
+\begin{theorem}[Ostrowski's theorem on approximate iteration]
+\label{thm:ostrowski-approximate-iteration}
+Let $D$ be a closed subset of a Banach space $B$, and let
+\[
+  R:D\to D
+\]
+be a contraction:
+\[
+  \|R\mathbf u-R\mathbf v\|
+  \leq
+  q\|\mathbf u-\mathbf v\|,
+  \qquad
+  q<1.
+\]
+Suppose a sequence $(\mathbf v_k)\subset D$ satisfies
+\begin{equation}
+\label{eq:ostrowski-iteration}
+  \mathbf v_{k+1}
+  =
+  R\mathbf v_k+\mathbf a_k,
+\end{equation}
+where
+\begin{equation}
+\label{eq:ostrowski-error}
+  \|\mathbf a_k\|
+  \leq
+  \alpha_k+\beta_k\|\mathbf v_k\|,
+\end{equation}
+and
+\[
+  \alpha_k\to0,
+  \qquad
+  \beta_k\to0.
+\]
+Then
+\[
+  \mathbf v_k\longrightarrow\mathbf z,
+\]
+where $\mathbf z$ is the unique fixed point of $R$.
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  \mathbf z=R\mathbf z,
+\]
+we have
+\[
+  \|\mathbf v_{k+1}-\mathbf z\|
+  \leq
+  q\|\mathbf v_k-\mathbf z\|
+  +
+  \|\mathbf a_k\|.
+\]
+Using
+\[
+  \|\mathbf v_k\|
+  \leq
+  \|\mathbf v_k-\mathbf z\|
+  +
+  \|\mathbf z\|,
+\]
+equation \eqref{eq:ostrowski-error} gives
+\[
+  \|\mathbf v_{k+1}-\mathbf z\|
+  \leq
+  (q+\beta_k)
+  \|\mathbf v_k-\mathbf z\|
+  +
+  \gamma_k,
+\]
+where
+\[
+  \gamma_k
+  =
+  \alpha_k+\beta_k\|\mathbf z\|
+  \longrightarrow0.
+\]
+
+Set
+\[
+  \varepsilon_k
+  =
+  \|\mathbf v_k-\mathbf z\|.
+\]
+Fix $\varepsilon>0$ and choose
+\[
+  q<r<1.
+\]
+For all sufficiently large $k$,
+\[
+  q+\beta_k\leq r,
+  \qquad
+  \gamma_k\leq\varepsilon(1-r),
+\]
+and hence
+\[
+  \varepsilon_{k+1}
+  \leq
+  r\varepsilon_k+\varepsilon(1-r).
+\]
+With
+\[
+  d_k=\varepsilon_k-\varepsilon,
+\]
+this becomes
+\[
+  d_{k+1}\leq rd_k.
+\]
+Therefore
+\[
+  \limsup_{k\to\infty}\varepsilon_k
+  \leq
+  \varepsilon.
+\]
+Since $\varepsilon>0$ was arbitrary,
+\[
+  \varepsilon_k\longrightarrow0.
+\]
+\end{proof}
+
+We shall also need the elementary limit principle used by Walter.
+
+\begin{lemma}[Uniform convergence of derivatives]
+\label{lem:uniform-convergence-derivatives}
+Let
+\[
+  \phi_k\in C^1[a,b],
+\]
+and suppose
+\[
+  \phi_k\to\phi,
+  \qquad
+  \phi_k'\to\psi
+\]
+uniformly on $[a,b]$. Then
+\[
+  \phi\in C^1[a,b],
+  \qquad
+  \phi'=\psi.
+\]
+\end{lemma}
+
+\begin{proof}
+For every $t\in[a,b]$,
+\[
+  \phi_k(t)
+  =
+  \phi_k(a)
+  +
+  \int_a^t\phi_k'(s)\,ds.
+\]
+Passing uniformly to the limit gives
+\[
+  \phi(t)
+  =
+  \phi(a)
+  +
+  \int_a^t\psi(s)\,ds,
+\]
+and hence $\phi'=\psi$.
+\end{proof}
+
+
+\subsection{Differentiability with Respect to Real Parameters}
+
+Let
+\[
+  \lambda=(\lambda',\lambda''),
+  \qquad
+  \lambda'\in\mathbb R,
+\]
+where all remaining real or complex parameters are collected in
+$\lambda''$.
+
+Formally differentiating \eqref{eq:volterra-operator} with respect to
+$\lambda'$ suggests the operator
+\begin{align}
+  S(\mathbf u,\mathbf v)(x;\lambda)
+  &=
+  \mathbf g_{\lambda'}(x;\lambda)
+  -
+  \alpha_{\lambda'}(\lambda)
+  \mathbf k
+  \bigl(
+    x,\alpha(\lambda),
+    \mathbf u(\alpha(\lambda);\lambda);
+    \lambda
+  \bigr)
+  \notag\\
+  &\quad
+  +
+  \int_{\alpha(\lambda)}^x
+  \Bigl[
+    \mathbf k_{\lambda'}
+    \bigl(
+      x,t,\mathbf u(t;\lambda);\lambda
+    \bigr)
+    \notag\\
+  &\hspace{42mm}
+    +
+    \mathbf k_{\mathbf y}
+    \bigl(
+      x,t,\mathbf u(t;\lambda);\lambda
+    \bigr)
+    \mathbf v(t;\lambda)
+  \Bigr]\,dt.
+\label{eq:parameter-derivative-operator-S}
+\end{align}
+
+\begin{theorem}[Differentiability of Volterra solutions]
+\label{thm:volterra-real-parameter-differentiability}
+Assume the hypotheses of
+\Cref{thm:volterra-continuous-dependence}. Suppose further that
+\[
+  \alpha_{\lambda'},
+  \qquad
+  \mathbf g_{\lambda'},
+  \qquad
+  \mathbf k_{\lambda'},
+  \qquad
+  \mathbf k_{\mathbf y}
+\]
+exist and are continuous on their natural domains over $K^\circ$.
+
+Then
+\[
+  \mathbf y_{\lambda'}
+\]
+exists and is continuous on
+\[
+  J\times K^\circ,
+\]
+and it is characterized by the linear integral equation
+\begin{equation}
+\label{eq:volterra-parameter-variational}
+  \mathbf y_{\lambda'}
+  =
+  S(\mathbf y,\mathbf y_{\lambda'}).
+\end{equation}
+Equivalently,
+\begin{align}
+  \mathbf y_{\lambda'}(x;\lambda)
+  &=
+  \mathbf g_{\lambda'}(x;\lambda)
+  -
+  \alpha_{\lambda'}(\lambda)
+  \mathbf k
+  \bigl(
+    x,\alpha(\lambda),
+    \mathbf y(\alpha(\lambda);\lambda);
+    \lambda
+  \bigr)
+  \notag\\
+  &\quad
+  +
+  \int_{\alpha(\lambda)}^x
+  \Bigl[
+    \mathbf k_{\lambda'}
+    \bigl(
+      x,t,\mathbf y(t;\lambda);\lambda
+    \bigr)
+    \notag\\
+  &\hspace{42mm}
+    +
+    \mathbf k_{\mathbf y}
+    \bigl(
+      x,t,\mathbf y(t;\lambda);\lambda
+    \bigr)
+    \mathbf y_{\lambda'}(t;\lambda)
+  \Bigr]\,dt.
+\label{eq:volterra-parameter-derivative}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Let $C^*$ denote the class of functions
+\[
+  \mathbf u\in C(J\times K)
+\]
+for which $\mathbf u_{\lambda'}$ exists and is continuous on
+$J\times K^\circ$.  If $\mathbf u\in C^*$, differentiation under the integral
+sign gives
+\[
+  (T\mathbf u)_{\lambda'}
+  =
+  S(\mathbf u,\mathbf u_{\lambda'}).
+\]
+
+Choose
+\[
+  \mathbf u_0\in C^*,
+  \qquad
+  \mathbf v_0=(\mathbf u_0)_{\lambda'},
+\]
+and define
+\[
+  \mathbf u_{k+1}=T\mathbf u_k,
+  \qquad
+  \mathbf v_{k+1}=S(\mathbf u_k,\mathbf v_k).
+\]
+Inductively,
+\[
+  \mathbf u_k\in C^*,
+  \qquad
+  \mathbf v_k=(\mathbf u_k)_{\lambda'}.
+\]
+By the successive-approximation theorem,
+\[
+  \mathbf u_k\longrightarrow\mathbf y
+\]
+uniformly.
+
+Now fix
+\[
+  K_1\Subset K^\circ
+\]
+and work in the weighted Banach space
+\[
+  B=C(J\times K_1)
+\]
+used in
+\Cref{thm:volterra-continuous-dependence}. Define
+\[
+  R\mathbf v
+  :=
+  S(\mathbf y,\mathbf v).
+\]
+Only the final term of
+\eqref{eq:parameter-derivative-operator-S} contains $\mathbf v$, and its
+kernel is
+\[
+  \mathbf k_{\mathbf y}
+  \bigl(
+    x,t,\mathbf y(t;\lambda);\lambda
+  \bigr)\mathbf v.
+\]
+Since $\mathbf k$ satisfies
+\eqref{eq:volterra-kernel-lipschitz}, differentiation in $\mathbf y$ gives the
+corresponding operator bound by $L$. The same weighted-norm estimate as before
+therefore yields
+\[
+  \|R\mathbf v-R\mathbf w\|_*
+  \leq
+  \frac12
+  \|\mathbf v-\mathbf w\|_*.
+\]
+Hence $R$ has a unique fixed point $\mathbf z$ satisfying
+\[
+  \mathbf z=S(\mathbf y,\mathbf z).
+\]
+
+Meanwhile,
+\[
+  \mathbf v_{k+1}
+  =
+  R\mathbf v_k+\mathbf a_k,
+  \qquad
+  \mathbf a_k
+  =
+  S(\mathbf u_k,\mathbf v_k)
+  -
+  S(\mathbf y,\mathbf v_k).
+\]
+Because
+\[
+  \mathbf u_k\to\mathbf y
+\]
+uniformly and all derivatives occurring in $S$ are continuous on the relevant
+compact sets, the terms in $\mathbf a_k$ that do not contain $\mathbf v_k$
+are bounded by a null sequence $\alpha_k$, whereas the coefficient of
+$\|\mathbf v_k\|_*$ is bounded by a null sequence $\beta_k$. Thus
+\[
+  \|\mathbf a_k\|_*
+  \leq
+  \alpha_k+\beta_k\|\mathbf v_k\|_*,
+  \qquad
+  \alpha_k,\beta_k\to0.
+\]
+Ostrowski's theorem gives
+\[
+  \mathbf v_k\longrightarrow\mathbf z
+\]
+uniformly on $J\times K_1$.
+
+For each parameter line parallel to the $\lambda'$-axis we therefore have
+uniform convergence of
+\[
+  \mathbf u_k
+  \quad\text{and}\quad
+  (\mathbf u_k)_{\lambda'}.
+\]
+By \Cref{lem:uniform-convergence-derivatives},
+\[
+  \mathbf y_{\lambda'}=\mathbf z.
+\]
+Since $K_1\Subset K^\circ$ was arbitrary,
+\eqref{eq:volterra-parameter-variational} holds throughout
+$J\times K^\circ$.
+\end{proof}
+
+The same mechanism may be iterated.
+
+\begin{theorem}[Higher parameter derivatives]
+\label{thm:volterra-higher-parameter-derivatives}
+Suppose the derivatives of $\alpha$ and $\mathbf g$ with respect to
+\[
+  \lambda_1,\ldots,\lambda_m,
+\]
+and the derivatives of $\mathbf k$ with respect to
+\[
+  t,\mathbf y,\lambda_1,\ldots,\lambda_m
+\]
+up to order $p$ exist and are continuous on the domains appearing in
+\Cref{thm:volterra-real-parameter-differentiability}.
+
+Then all derivatives of $\mathbf y$ with respect to
+$\lambda_1,\ldots,\lambda_m$ up to order $p$ exist and are continuous on
+$J\times K^\circ$. They are obtained by differentiating
+\eqref{eq:parameter-volterra} under the integral sign.
+\end{theorem}
+
+The reason no new mechanism is required is structural: every first parameter
+derivative already satisfies a \emph{linear} Volterra integral equation, to which
+the same dependence and differentiation theorems can be applied again.
+
+
+\subsection{Initial Values, Parameters, and the Variational System}
+
+Consider now the initial value problem
+\begin{equation}
+\label{eq:solution-map-ivp}
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta.
+\end{equation}
+Whenever this problem has a unique maximal solution, we write
+\[
+  \mathbf y(x;\xi,\boldsymbol\eta)
+\]
+to emphasize its dependence on the initial data.
+
+The integral equation is
+\begin{equation}
+\label{eq:solution-map-integral}
+  \mathbf y(x;\xi,\boldsymbol\eta)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+  \mathbf f
+  \bigl(
+    t,\mathbf y(t;\xi,\boldsymbol\eta)
+  \bigr)\,dt.
+\end{equation}
+Thus it is a special case of
+\eqref{eq:parameter-volterra} with
+\[
+  \lambda=(\xi,\boldsymbol\eta),
+  \qquad
+  \alpha(\lambda)=\xi,
+  \qquad
+  \mathbf g(x;\lambda)=\boldsymbol\eta.
+\]
+
+\begin{example}[An explicit solution map]
+\label{ex:explicit-solution-map}
+For
+\[
+  y'=2xy+1-2x^2,
+\]
+the general solution is
+\[
+  y=x+Ce^{x^2}.
+\]
+Hence
+\begin{equation}
+\label{eq:explicit-solution-map-formula}
+  y(x;\xi,\eta)
+  =
+  x
+  +
+  (\eta-\xi)e^{x^2-\xi^2}.
+\end{equation}
+\end{example}
+
+The Volterra results above are global in the state variable.  For a general ODE,
+however, $\mathbf f$ need only be defined on a domain.  Walter therefore
+localizes the theory around one reference trajectory.
+
+\begin{theorem}[Local differentiability of the solution map]
+\label{thm:local-differentiability-solution-map}
+Let
+\[
+  D\subset\mathbb R\times\mathbb R^n
+\]
+be a domain and assume
+\[
+  \mathbf f,\mathbf f_{\mathbf y}\in C(D).
+\]
+Fix
+\[
+  (\xi_0,\boldsymbol\eta_0)\in D,
+\]
+and suppose the reference solution
+\[
+  \mathbf y_0(x)
+  =
+  \mathbf y(x;\xi_0,\boldsymbol\eta_0)
+\]
+exists on a compact interval
+\[
+  J=[a,b].
+\]
+For $\alpha>0$ write
+\[
+  S_\alpha
+  =
+  \left\{
+    (x,\mathbf y):
+    x\in J,\ 
+    |\mathbf y-\mathbf y_0(x)|\leq\alpha
+  \right\}.
+\]
+
+Then there exists $\alpha>0$ such that
+\[
+  S_\alpha\subset D
+\]
+and, for every
+\[
+  (\xi,\boldsymbol\eta)\in S_\alpha,
+\]
+the solution
+\[
+  \mathbf y(x;\xi,\boldsymbol\eta)
+\]
+exists throughout $J$.
+
+Moreover,
+\[
+  \mathbf y,\quad
+  \mathbf y_\xi,\quad
+  \mathbf y_{\boldsymbol\eta},
+  \quad
+  \mathbf y',\quad
+  \mathbf y_\xi',\quad
+  \mathbf y_{\boldsymbol\eta}'
+\]
+are continuous on
+\[
+  J\times S_\alpha,
+\]
+and
+\begin{equation}
+\label{eq:solution-map-xi-integral}
+  \mathbf y_\xi(x;\xi,\boldsymbol\eta)
+  =
+  -
+  \mathbf f(\xi,\boldsymbol\eta)
+  +
+  \int_\xi^x
+  \mathbf f_{\mathbf y}
+  \bigl(
+    t,\mathbf y(t;\xi,\boldsymbol\eta)
+  \bigr)
+  \mathbf y_\xi(t;\xi,\boldsymbol\eta)\,dt,
+\end{equation}
+while
+\begin{equation}
+\label{eq:solution-map-eta-integral}
+  \mathbf y_{\boldsymbol\eta}(x;\xi,\boldsymbol\eta)
+  =
+  I
+  +
+  \int_\xi^x
+  \mathbf f_{\mathbf y}
+  \bigl(
+    t,\mathbf y(t;\xi,\boldsymbol\eta)
+  \bigr)
+  \mathbf y_{\boldsymbol\eta}
+  (t;\xi,\boldsymbol\eta)\,dt.
+\end{equation}
+Finally,
+\begin{equation}
+\label{eq:solution-map-initial-time-identity}
+  \mathbf y_\xi(x;\xi,\boldsymbol\eta)
+  +
+  \mathbf y_{\boldsymbol\eta}(x;\xi,\boldsymbol\eta)
+  \mathbf f(\xi,\boldsymbol\eta)
+  =
+  0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose $\beta>0$ such that
+\[
+  S_{2\beta}\subset D.
+\]
+Let
+\[
+  h\in C^1(\mathbb R)
+\]
+satisfy
+\[
+  h(s)=1
+  \quad (s\leq\beta),
+  \qquad
+  h(s)=0
+  \quad (s\geq2\beta),
+  \qquad
+  0\leq h\leq1.
+\]
+Define the extension
+\begin{equation}
+\label{eq:solution-map-extension}
+  \mathbf f^*(x,\mathbf y)
+  =
+  \mathbf f
+  \left(
+    x,
+    \mathbf y_0(x)
+    +
+    (\mathbf y-\mathbf y_0(x))
+    h(|\mathbf y-\mathbf y_0(x)|)
+  \right).
+\end{equation}
+The argument of $\mathbf f$ lies in $S_{2\beta}$ for every
+$(x,\mathbf y)\in J\times\mathbb R^n$, while
+\[
+  \mathbf f^*=\mathbf f
+  \quad\text{on }S_\beta.
+\]
+Furthermore, $\mathbf f^*$ and its derivatives with respect to $\mathbf y$
+are continuous and bounded on $J\times\mathbb R^n$. Hence
+$\mathbf f^*$ satisfies a global Lipschitz condition in $\mathbf y$.
+
+Apply the Volterra parameter theorem to
+\[
+  \mathbf y
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+  \mathbf f^*(t,\mathbf y(t))\,dt
+\]
+with parameters
+\[
+  (\xi,\boldsymbol\eta).
+\]
+The corresponding solution
+\[
+  \mathbf y^*(x;\xi,\boldsymbol\eta)
+\]
+exists on all of $J$ and depends continuously on all variables.
+
+If
+\[
+  (\xi,\boldsymbol\eta)
+  =
+  (\xi_0,\boldsymbol\eta_0),
+\]
+then
+\[
+  \mathbf y^*=\mathbf y_0.
+\]
+Uniform continuity therefore gives some
+\[
+  0<\alpha<\beta
+\]
+such that, whenever
+\[
+  (\xi,\boldsymbol\eta)\in S_\alpha,
+\]
+the entire trajectory $\mathbf y^*$ remains in $S_\beta$.  There
+\[
+  \mathbf f^*=\mathbf f,
+\]
+so
+\[
+  \mathbf y^*(x;\xi,\boldsymbol\eta)
+  =
+  \mathbf y(x;\xi,\boldsymbol\eta).
+\]
+
+The real-parameter differentiation theorem applied to
+\eqref{eq:solution-map-integral} now gives
+\eqref{eq:solution-map-xi-integral} and
+\eqref{eq:solution-map-eta-integral}.  Continuity of the integrands also gives
+continuity of the corresponding $x$-derivatives.
+
+Finally define
+\[
+  \mathbf v
+  =
+  \mathbf y_\xi
+  +
+  \mathbf y_{\boldsymbol\eta}
+  \mathbf f(\xi,\boldsymbol\eta).
+\]
+Using
+\eqref{eq:solution-map-xi-integral} and
+\eqref{eq:solution-map-eta-integral},
+\[
+  \mathbf v(x)
+  =
+  \int_\xi^x
+  \mathbf f_{\mathbf y}
+  \bigl(
+    t,\mathbf y(t;\xi,\boldsymbol\eta)
+  \bigr)
+  \mathbf v(t)\,dt.
+\]
+This homogeneous linear Volterra equation has only the zero solution. Hence
+\[
+  \mathbf v\equiv0,
+\]
+which proves
+\eqref{eq:solution-map-initial-time-identity}.
+\end{proof}
+
+Here
+\[
+  \mathbf y_{\boldsymbol\eta}
+\]
+is an $n\times n$ matrix; its $i$th column is
+\[
+  \frac{\partial\mathbf y}{\partial\eta_i}.
+\]
+Equation \eqref{eq:solution-map-eta-integral} is therefore a matrix-valued
+linear integral equation.
+
+We finally allow the differential equation itself to depend on parameters:
+\begin{equation}
+\label{eq:parameter-dependent-ode}
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y,\lambda).
+\end{equation}
+
+\begin{theorem}[Dependence on initial values and parameters]
+\label{thm:initial-data-parameter-dependence}
+Let
+\[
+  \mathbf f
+  =
+  \mathbf f(x,\mathbf y,\lambda)
+\]
+be defined on
+\[
+  D\times K^\circ,
+\]
+where
+\[
+  D\subset\mathbb R\times\mathbb R^n
+\]
+is a domain and $K^\circ$ is open in parameter space. Write
+\[
+  \lambda=(\lambda',\lambda''),
+\]
+where $\lambda'$ is a real or complex parameter.
+
+Assume
+\[
+  \mathbf f,\quad
+  \mathbf f_{\mathbf y},\quad
+  \mathbf f_{\lambda'}
+\]
+are continuous, and suppose the reference problem
+\[
+  \mathbf y_0(x)
+  =
+  \mathbf y
+  (x;\xi_0,\boldsymbol\eta_0,\lambda_0)
+\]
+has a solution on a compact interval $J$.
+
+Then, for some $\alpha>0$, the solution
+\[
+  \mathbf y(x;\xi,\boldsymbol\eta,\lambda)
+\]
+is defined on
+\[
+  J\times S_\alpha\times U_\alpha,
+\]
+where
+\[
+  U_\alpha
+  =
+  \{
+    \lambda:
+    |\lambda-\lambda_0|\leq\alpha
+  \}
+  \Subset K^\circ.
+\]
+All conclusions of
+\Cref{thm:local-differentiability-solution-map} remain valid, with $\lambda$
+included among the variables, and
+\[
+  \mathbf y_{\lambda'}
+\]
+is continuous and satisfies
+\begin{equation}
+\label{eq:ode-parameter-variational-integral}
+  \mathbf y_{\lambda'}
+  (x;\xi,\boldsymbol\eta,\lambda)
+  =
+  \int_\xi^x
+  \left[
+    \mathbf f_{\lambda'}
+    (t,\mathbf y(t),\lambda)
+    +
+    \mathbf f_{\mathbf y}
+    (t,\mathbf y(t),\lambda)
+    \mathbf y_{\lambda'}(t)
+  \right]dt.
+\end{equation}
+
+In the complex case, if $\mathbf f$ is holomorphic in
+$(\mathbf y,\lambda')$, then the solution is holomorphic in $\lambda'$.
+\end{theorem}
+
+\begin{proof}
+In the real case, extend $\mathbf f$ in the state variable exactly as in the
+proof of
+\Cref{thm:local-differentiability-solution-map}.  On every compact parameter
+set the extension and its $\mathbf y$-derivative are bounded, hence uniformly
+Lipschitz in $\mathbf y$. Apply
+\Cref{thm:volterra-real-parameter-differentiability} to the integral equation
+\[
+  \mathbf y(x)
+  =
+  \boldsymbol\eta
+  +
+  \int_\xi^x
+  \mathbf f^*(t,\mathbf y(t),\lambda)\,dt.
+\]
+For parameters sufficiently close to the reference data, continuity keeps the
+solutions in the smaller tube where
+\[
+  \mathbf f^*=\mathbf f.
+\]
+The asserted identities therefore hold for the original equation.
+
+For a complex parameter $\lambda'$, the cutoff extension need not be
+holomorphic in $\mathbf y$, so the holomorphic-dependence theorem cannot be
+applied directly to $\mathbf f^*$. Instead use the same successive
+approximations locally.  Once the iterates lie in the smaller tube, the cutoff
+is inactive and the original holomorphic vector field is being iterated.
+Uniform convergence then gives holomorphy of the limiting solution.
+\end{proof}
+
+All first derivatives have the same linear structure.  If
+\[
+  \mu=(\xi,\boldsymbol\eta,\lambda),
+\]
+then each derivative $\mathbf z$ satisfies
+\begin{equation}
+\label{eq:general-variational-integral}
+  \mathbf z(x;\mu)
+  =
+  \mathbf h(x;\mu)
+  +
+  \int_\xi^x
+  \mathbf f_{\mathbf y}
+  (t,\mathbf y(t;\mu),\lambda)
+  \mathbf z(t;\mu)\,dt,
+\end{equation}
+with
+\[
+  \mathbf z=\mathbf y_\xi,
+  \qquad
+  \mathbf h=-\mathbf f(\xi,\boldsymbol\eta,\lambda),
+\]
+or
+\[
+  \mathbf z
+  =
+  \frac{\partial\mathbf y}{\partial\eta_i},
+  \qquad
+  \mathbf h=\mathbf e_i,
+\]
+or
+\[
+  \mathbf z=\mathbf y_{\lambda'},
+  \qquad
+  \mathbf h(x;\mu)
+  =
+  \int_\xi^x
+  \mathbf f_{\lambda'}
+  (t,\mathbf y(t;\mu),\lambda)\,dt.
+\]
+
+Differentiating in $x$ gives the corresponding \emph{variational equation}
+\begin{equation}
+\label{eq:variational-equation-general}
+  \mathbf z'
+  =
+  \mathbf f_{\mathbf y}
+  (x,\mathbf y(x;\mu),\lambda)\mathbf z
+\end{equation}
+for derivatives with respect to the initial data, and
+\begin{equation}
+\label{eq:parameter-sensitivity-equation}
+  \mathbf z'
+  =
+  \mathbf f_{\mathbf y}
+  (x,\mathbf y(x;\mu),\lambda)\mathbf z
+  +
+  \mathbf f_{\lambda'}
+  (x,\mathbf y(x;\mu),\lambda)
+\end{equation}
+for
+\[
+  \mathbf z=\mathbf y_{\lambda'}.
+\]
+
+In particular,
+\begin{equation}
+\label{eq:initial-state-variational-system}
+  Y(x)
+  :=
+  \mathbf y_{\boldsymbol\eta}
+  (x;\xi,\boldsymbol\eta,\lambda)
+\end{equation}
+satisfies
+\begin{equation}
+\label{eq:initial-state-variational-system-ode}
+  Y'
+  =
+  \mathbf f_{\mathbf y}
+  (x,\mathbf y(x),\lambda)Y,
+  \qquad
+  Y(\xi)=I.
+\end{equation}
+
+The linear equation
+\eqref{eq:initial-state-variational-system-ode} is the direct bridge from
+nonlinear initial value theory to the linear systems of the next chapter.
+
+\begin{corollary}[Higher differentiability]
+\label{cor:solution-map-higher-differentiability}
+If $\mathbf f$ is $p$-times continuously differentiable with respect to all
+variables
+\[
+  x,\mathbf y,\lambda
+\]
+on the relevant domain, then the local solution
+\[
+  \mathbf y
+  =
+  \mathbf y(x;\xi,\boldsymbol\eta,\lambda)
+\]
+is $p$-times continuously differentiable with respect to
+\[
+  x,\xi,\boldsymbol\eta,\lambda.
+\]
+The same is true of $\mathbf y'$, by the differential equation.
+\end{corollary}
+
+\begin{proof}
+Every first derivative satisfies a linear integral equation of the form
+\eqref{eq:general-variational-integral}.  Repeated application of the Volterra
+differentiability theorem therefore permits successive differentiation whenever
+the formally occurring derivatives of $\mathbf f$ exist and are continuous.
+\end{proof}
+
+Walter concludes the chapter with a global statement about the natural domain
+of the solution map.
+
+\begin{theorem}[Domain of the maximal solution map]
+\label{thm:maximal-solution-map-domain}
+Suppose
+\[
+  \mathbf f:D\subset\mathbb R^{n+1}\to\mathbb R^n
+\]
+is locally Lipschitz in $\mathbf y$.  Let
+\[
+  \mathbf y(x;\xi,\boldsymbol\eta)
+\]
+denote the unique maximal solution of
+\[
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta.
+\]
+Define
+\[
+  E
+  =
+  \left\{
+    (x,\xi,\boldsymbol\eta)\in\mathbb R^{n+2}:
+    \mathbf y(x;\xi,\boldsymbol\eta)
+    \text{ exists}
+  \right\}.
+\]
+Then $E$ is open and
+\[
+  \mathbf y:E\to\mathbb R^n,
+  \qquad
+  (x,\xi,\boldsymbol\eta)
+  \longmapsto
+  \mathbf y(x;\xi,\boldsymbol\eta),
+\]
+is continuous.
+\end{theorem}
+
+\begin{proof}
+Fix
+\[
+  (x_0,\xi_0,\boldsymbol\eta_0)\in E.
+\]
+Assume, for definiteness, that
+\[
+  \xi_0\leq x_0.
+\]
+The reference solution exists on a slightly larger compact interval
+\[
+  J=[\xi_0-\varepsilon,x_0+\varepsilon]
+\]
+for some $\varepsilon>0$. Its graph is compact and contained in $D$.
+
+Choose a sufficiently small tube around this graph whose closure is contained
+in $D$. Since $\mathbf f$ is locally Lipschitz in $\mathbf y$, compactness
+provides one Lipschitz constant on this tube. The continuous-dependence theorem
+then shows that all initial data
+\[
+  (\xi,\boldsymbol\eta)
+\]
+sufficiently close to
+$(\xi_0,\boldsymbol\eta_0)$ generate solutions existing throughout $J$ and
+remaining uniformly close to the reference trajectory.
+
+Hence every
+\[
+  (x,\xi,\boldsymbol\eta)
+\]
+sufficiently close to
+$(x_0,\xi_0,\boldsymbol\eta_0)$ belongs to $E$, so $E$ is open. The same
+continuous-dependence estimate, together with continuity in the time variable,
+gives
+\[
+  \mathbf y(x;\xi,\boldsymbol\eta)
+  \longrightarrow
+  \mathbf y(x_0;\xi_0,\boldsymbol\eta_0)
+\]
+as
+\[
+  (x,\xi,\boldsymbol\eta)
+  \longrightarrow
+  (x_0,\xi_0,\boldsymbol\eta_0).
+\]
+Thus the maximal solution map is continuous on $E$.
+\end{proof}
+
+
+\Needspace{61mm}
+\subsection{Exercises}
+
+\begin{exercise}[Second-order Volterra formulation]
+Prove that
+\[
+  y''=f(x,y),
+  \qquad
+  y(0)=\eta_0,
+  \qquad
+  y'(0)=\eta_1
+\]
+is equivalent to
+\[
+  y(x)
+  =
+  \eta_0+\eta_1x
+  +
+  \int_0^x
+  (x-t)f(t,y(t))\,dt.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Integrate the differential equation once to obtain $y'$, and then integrate a
+second time.  Interchange the order of integration in
+\[
+  \int_0^x\int_0^s f(t,y(t))\,dt\,ds.
+\]
+Conversely, differentiate the Volterra equation twice.
+\end{proofidea}
+
+
+\begin{exercise}[Dependence for an equation with separated variables]
+Consider
+\[
+  y'=f(x)g(y),
+  \qquad
+  y(\xi)=\eta,
+\]
+where $f$ and $g$ are continuous and
+\[
+  g(\eta)\neq0.
+\]
+Show that
+\begin{equation}
+\label{eq:separated-y-xi}
+  y_\xi(x;\xi,\eta)
+  =
+  -f(\xi)\,
+  g\bigl(y(x;\xi,\eta)\bigr)
+\end{equation}
+and
+\begin{equation}
+\label{eq:separated-y-eta}
+  y_\eta(x;\xi,\eta)
+  =
+  \frac{
+    g\bigl(y(x;\xi,\eta)\bigr)
+  }{
+    g(\eta)
+  }.
+\end{equation}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+On a neighborhood where $g$ does not vanish, separation of variables gives
+\[
+  \int_\eta^{y(x;\xi,\eta)}
+  \frac{ds}{g(s)}
+  =
+  \int_\xi^x f(t)\,dt.
+\]
+Differentiate this identity first with respect to $\xi$ and then with respect to
+$\eta$.
+\end{proofidea}
+
+
+\begin{exercise}[Checking the initial-time identity]
+For the explicit solution
+\[
+  y(x;\xi,\eta)
+  =
+  x+(\eta-\xi)e^{x^2-\xi^2}
+\]
+from \Cref{ex:explicit-solution-map}, compute $y_\xi$ and $y_\eta$ directly
+and verify
+\[
+  y_\xi
+  +
+  y_\eta f(\xi,\eta)
+  =
+  0,
+\]
+where
+\[
+  f(x,y)=2xy+1-2x^2.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate the explicit formula:
+\[
+  y_\eta=e^{x^2-\xi^2}.
+\]
+Compute $y_\xi$ and use
+\[
+  f(\xi,\eta)
+  =
+  2\xi\eta+1-2\xi^2
+  =
+  1+2\xi(\eta-\xi).
+\]
+The terms cancel exactly.
+\end{proofidea}
+
+
+\begin{exercise}[Sensitivity with respect to a parameter]
+Let
+\[
+  \mathbf y'
+  =
+  \mathbf f(x,\mathbf y,\lambda),
+  \qquad
+  \mathbf y(\xi)=\boldsymbol\eta,
+\]
+where the initial value is independent of $\lambda$. Assuming the hypotheses
+of
+\Cref{thm:initial-data-parameter-dependence}, show directly from
+\eqref{eq:ode-parameter-variational-integral} that
+\[
+  \mathbf z
+  =
+  \frac{\partial\mathbf y}{\partial\lambda}
+\]
+satisfies
+\[
+  \mathbf z'
+  =
+  \mathbf f_{\mathbf y}(x,\mathbf y,\lambda)\mathbf z
+  +
+  \mathbf f_\lambda(x,\mathbf y,\lambda),
+  \qquad
+  \mathbf z(\xi)=0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate
+\eqref{eq:ode-parameter-variational-integral} with respect to $x$. Since the
+lower endpoint $\xi$ and the initial value are independent of $\lambda$, the
+integral vanishes at $x=\xi$, giving
+\[
+  \mathbf z(\xi)=0.
+\]
+\end{proofidea}

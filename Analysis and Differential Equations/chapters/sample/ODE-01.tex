@@ -1,0 +1,4228 @@
+\BAChapterSetup{
+  theme = shanhaijing,
+  image = {assets/cg/shanhaijing/chapter/ODE-ch1.jpg},
+  student = {Kokona},
+  quote = {Explicit formulas reveal the first signs of a deeper theory.},
+  mission = {Develop the principal integrable classes of first-order differential equations while introducing initial value problems, uniqueness, maximal intervals, first integrals, and qualitative behavior.},
+  label = {CHAPTER}
+}
+
+\chapter[First Order Equations: Some Integrable Cases]{First Order Equations: \mbox{Some Integrable Cases}}
+\label{ch:first-order-integrable-cases}
+
+
+\begin{tcolorbox5}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Seek, and ye shall find.
+\end{tcolorbox5}
+
+
+
+\BAChapterBriefing{
+  name = {Kokona},
+  school = {Shanhaijing},
+  role = {First-Order Equations Guide},
+  focus = {initial value problems, integrable first-order equations, first integrals, phase curves, and implicit equations},
+  advice = {Use explicit formulas to identify the structure of solutions, not merely to perform calculations.},
+  duty = {Track uniqueness, exceptional solutions, intervals of existence, and geometric information throughout every reduction.},
+  image = {assets/character/Kokona.png}
+}{
+  dossier = {SHANHAIJING DOSSIER},
+  title = {FIRST-ORDER EQUATION ROUTE},
+  objective = {Organize the principal explicitly integrable first-order equations into a small collection of reusable reductions, while exposing the qualitative phenomena that motivate the general theory of ordinary differential equations.},
+  prerequisites = {Single-variable calculus, elementary real analysis, basic linear algebra, and the inverse and implicit function theorems.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Introduce solutions, direction fields, initial value problems, separable equations, nonuniqueness, and maximal intervals.}
+    \BACheckpoint{02}{Develop first-order linear equations, variation of constants, Bernoulli reduction, and Riccati equations.}
+    \BACheckpoint{03}{Study exact equations, integrating factors, first integrals, phase curves, and the Lotka--Volterra model.}
+    \BACheckpoint{04}{Treat implicit first-order equations through regular line elements, slope parametrization, Clairaut equations, and d'Alembert equations.}
+  },
+  output = {A structural toolkit for first-order equations and a collection of explicit models illustrating the central questions of existence, uniqueness, continuation, and qualitative behavior.}
+}
+
+\section{Explicit First Order Equations}
+\label{sec:explicit-first-order-equations}
+
+We begin with the explicit first-order differential equation
+\begin{equation}
+  y'=f(x,y),
+  \label{eq:explicit-first-order}
+\end{equation}
+where the real-valued function \(f\) is defined on a set
+\(D\subseteq\mathbb{R}^2\).
+Although the present section is concerned mainly with equations that can be
+integrated explicitly, the examples already exhibit several phenomena that
+will later require a general theory: local uniqueness, nonuniqueness,
+continuation, maximal intervals of existence, and sensitive behavior in the
+large.
+
+
+\subsection{Solutions, Direction Fields, and Initial Value Problems}
+
+\begin{definition}[Solution]
+Let \(J\subseteq\mathbb{R}\) be an interval. A differentiable function
+\(y:J\to\mathbb{R}\) is a \emph{solution} of \eqref{eq:explicit-first-order}
+on \(J\) if
+\[
+  (x,y(x))\in D,
+  \qquad
+  y'(x)=f(x,y(x))
+\]
+for every \(x\in J\).
+Its graph is also called an \emph{integral curve} or \emph{solution curve}.
+\end{definition}
+
+The equation has an immediate geometric interpretation. At a point
+\((x_0,y_0)\in D\), every solution curve through that point must have slope
+\[
+  y'(x_0)=f(x_0,y_0).
+\]
+
+\Needspace{50mm}
+\begin{definition}[Line element and direction field]
+A triple
+\[
+  (x,y,p)\in\mathbb{R}^3
+\]
+is called a \emph{line element}: the pair \((x,y)\) specifies a point and
+\(p\) specifies the slope of a line through that point. The collection
+\[
+  \bigl\{(x,y,f(x,y)):(x,y)\in D\bigr\}
+\]
+is the \emph{direction field} determined by
+\eqref{eq:explicit-first-order}.
+\end{definition}
+
+Thus an integral curve is a curve whose tangent line at every point agrees
+with the corresponding line element of the direction field. Direction fields
+do not by themselves solve an equation, but they often reveal qualitative
+features of its solutions before any integration is performed.
+
+\begin{definition}[Initial value problem]
+Given \((\xi,\eta)\in D\), the \emph{initial value problem} associated with
+\eqref{eq:explicit-first-order} is
+\begin{equation}
+  y'=f(x,y),
+  \qquad
+  y(\xi)=\eta.
+  \label{eq:first-order-ivp}
+\end{equation}
+A solution is sought on an interval \(J\ni\xi\), with its graph contained in
+\(D\).
+\end{definition}
+
+\begin{remark}[Restrictions and uniqueness]
+If \(y\) is a solution on \(J\), then its restriction to every subinterval of
+\(J\) is again a solution. Such restrictions will not be regarded as genuinely
+new solutions. Consequently, saying that an IVP has exactly one solution on
+an interval means uniqueness up to restriction of a common solution.
+\end{remark}
+
+The geometric viewpoint can also be reversed. If a family of differentiable
+curves fills a region \(D\) without intersections, then the slope of the unique
+curve through each point defines a function \(f(x,y)\), and hence an equation
+\(y'=f(x,y)\) having precisely those curves as integral curves. This observation
+will reappear in Section~\ref{sec:differential-equations-families-exact}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.88]
+  \path[use as bounding box] (-2.3,-1.8) rectangle (2.9,2.5);
+  \draw[->] (-2.0,0)--(2.1,0) node[right] {$x$};
+  \draw[->] (0,-1.8)--(0,1.9) node[above] {$y$};
+
+  % Direction field for y'=-y
+  \foreach \xx in {-1.5,-1,-0.5,0,0.5,1,1.5}{
+    \foreach \yy in {-1.5,-1,-0.5,0,0.5,1,1.5}{
+      \draw
+        (\xx,\yy)
+        -- ++(0.28,{-0.28*\yy});
+    }
+  }
+
+  % One integral curve
+  \draw[thick,domain=-1.0:1.65,samples=70]
+    plot (\x,{0.55*exp(-\x)});
+
+  \node at (1.40,1.92) {$y'= -y$};
+\end{tikzpicture}
+
+\small Direction field and an integral curve.
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.88]
+  \path[use as bounding box] (-2.3,-1.8) rectangle (2.9,2.5);
+  \draw[->] (-2.2,0)--(2.3,0) node[right] {$x$};
+  \draw[->] (0,-1.55)--(0,1.65) node[above] {$y$};
+
+  \draw[thick] (-2.0,0)--(2.0,0);
+
+  % Negative branch
+  \draw[thick,domain=-2.0:-0.7,samples=50]
+    plot (\x,{-0.25*(\x+0.7)^2});
+
+  % Positive branches after waiting
+  \draw[thick,domain=-0.7:1.3,samples=50]
+    plot (\x,{0.25*(\x+0.7)^2});
+
+  \draw[thick,domain=0.45:2.0,samples=50]
+    plot (\x,{0.25*(\x-0.45)^2});
+
+  \fill (-0.7,0) circle (1.4pt);
+  \fill (0.45,0) circle (1.4pt);
+
+  \node[below] at (-0.7,0) {$a$};
+  \node[below] at (0.45,0) {$b$};
+  \node at (1.50,1.83)
+    {$y'=\sqrt{|y|}$};
+\end{tikzpicture}
+
+\small Branching through the equilibrium line.
+\end{minipage}
+\caption{Direction fields encode local slopes, while failure of uniqueness
+allows different integral curves to share the same initial data.}
+\label{fig:direction-field-and-branching}
+\end{figure}
+
+
+\subsection{Quadrature and Autonomous Scalar Equations}
+
+The simplest explicit equations already display two useful structural
+symmetries.
+
+\paragraph{Direct quadrature.}
+Suppose
+\[
+  y'=f(x),
+\]
+where \(f\in C(J)\) on an interval \(J\). Fix \(\xi\in J\). By the fundamental
+theorem of calculus,
+\[
+  \Phi(x)=\int_{\xi}^{x}f(t)\,dt
+\]
+satisfies \(\Phi'=f\), and hence every function
+\[
+  y(x)=\Phi(x)+C
+\]
+is a solution.
+
+\begin{proposition}[Direct quadrature]
+Let \(f\in C(J)\), \(\xi\in J\), and \(\eta\in\mathbb{R}\). Then
+\[
+  y'=f(x),
+  \qquad
+  y(\xi)=\eta
+\]
+has exactly one solution on all of \(J\), namely
+\begin{equation}
+  y(x)
+  =
+  \eta+\int_{\xi}^{x}f(t)\,dt.
+  \label{eq:direct-quadrature}
+\end{equation}
+\end{proposition}
+
+Notice that \(J\) need not be bounded. For each fixed \(x\in J\), the integral
+in \eqref{eq:direct-quadrature} is taken only over the compact interval joining
+\(\xi\) and \(x\).
+
+\begin{example}
+For
+\[
+  y'=x^3+\cos x
+\]
+the solutions are
+\[
+  y(x)=\frac{x^4}{4}+\sin x+C.
+\]
+The condition \(y(1)=1\) gives
+\[
+  y(x)
+  =
+  \frac{x^4}{4}
+  +\sin x-\sin 1+\frac34.
+\]
+\end{example}
+
+This elementary case explains the classical terminology
+\emph{integrating a differential equation}: finding the solutions has reduced
+entirely to finding an antiderivative.
+
+\paragraph{Autonomous scalar equations.}
+Consider now
+\begin{equation}
+  y'=g(y),
+  \label{eq:autonomous-scalar}
+\end{equation}
+where \(g\) is continuous on an interval \(J_y\). The direction field is
+independent of \(x\).
+
+Two structural features are immediate. First, every zero of \(g\) gives an
+equilibrium:
+\[
+  g(\eta)=0
+  \quad\Longrightarrow\quad
+  y(x)\equiv\eta.
+\]
+Second, autonomous equations are invariant under translation of the
+independent variable: if \(y\) is a solution, then
+\[
+  y_c(x):=y(x+c)
+\]
+is again a solution wherever it is defined.
+
+When \(g(y)\neq0\), the formal interchange of dependent and independent
+variables suggests
+\[
+  \frac{dx}{dy}=\frac1{g(y)},
+\]
+hence
+\[
+  x
+  =
+  \int\frac{dy}{g(y)}+C.
+\]
+The next subsection makes this procedure rigorous.
+
+\begin{example}
+For
+\[
+  y'=-2y
+\]
+one obtains
+\[
+  y(x)=Ce^{-2x}.
+\]
+Every initial condition \(y(\xi)=\eta\) therefore determines the unique
+solution
+\[
+  y(x)=\eta e^{-2(x-\xi)}
+\]
+on all of \(\mathbb{R}\).
+\end{example}
+
+
+\subsection{Separation of Variables and Local Uniqueness}
+
+Consider the separated equation
+\begin{equation}
+  y'=f(x)g(y),
+  \qquad
+  y(\xi)=\eta,
+  \label{eq:separated-ivp}
+\end{equation}
+under the hypotheses
+\[
+  f\in C(J_x),
+  \qquad
+  g\in C(J_y),
+  \qquad
+  \xi\in J_x,
+  \qquad
+  \eta\in J_y.
+\]
+
+Formally,
+\[
+  \frac{dy}{g(y)}=f(x)\,dx,
+\]
+and integration from the initial point suggests
+\begin{equation}
+  \int_{\eta}^{y(x)}
+  \frac{ds}{g(s)}
+  =
+  \int_{\xi}^{x}f(t)\,dt.
+  \label{eq:separation-implicit}
+\end{equation}
+The essential issue is whether the left-hand side can actually be inverted.
+
+\begin{theorem}[Separation of variables]
+\label{thm:separation-nonzero}
+Assume that \(\eta\) is an interior point of \(J_y\) and
+\[
+  g(\eta)\neq0.
+\]
+Then the initial value problem \eqref{eq:separated-ivp} has a unique solution
+in a neighborhood of \(\xi\). It is obtained from
+\eqref{eq:separation-implicit} by solving for \(y\).
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  F(x)=\int_{\xi}^{x}f(t)\,dt,
+  \qquad
+  G(y)=\int_{\eta}^{y}\frac{ds}{g(s)}.
+\]
+Since \(g(\eta)\neq0\), continuity gives a neighborhood \(V\) of \(\eta\)
+on which \(g\) does not vanish. Hence
+\[
+  G'(y)=\frac1{g(y)}
+\]
+is continuous and nonzero on a smaller neighborhood if necessary.
+The inverse function theorem therefore gives an interval \(W\ni0\) and a
+differentiable inverse
+\[
+  H:W\to V
+\]
+of \(G\).
+
+For \(x\) sufficiently close to \(\xi\), \(F(x)\in W\), and we define
+\[
+  y(x)=H(F(x)).
+\]
+Then \(G(y(x))=F(x)\), and differentiation gives
+\[
+  \frac{y'(x)}{g(y(x))}
+  =
+  f(x).
+\]
+Thus
+\[
+  y'(x)=f(x)g(y(x)).
+\]
+Moreover,
+\[
+  F(\xi)=0,
+  \qquad
+  G(\eta)=0,
+  \qquad
+  H(0)=\eta,
+\]
+so \(y(\xi)=\eta\).
+
+For uniqueness, let \(z\) be another solution on a sufficiently small
+interval about \(\xi\). By continuity, \(z(x)\in V\) there, and therefore
+\[
+  \frac{d}{dx}G(z(x))
+  =
+  \frac{z'(x)}{g(z(x))}
+  =
+  f(x).
+\]
+Since \(G(z(\xi))=0\), integration yields
+\[
+  G(z(x))=F(x).
+\]
+Applying \(H\) gives \(z(x)=H(F(x))=y(x)\).
+\end{proof}
+
+\begin{remark}[What may be lost by formal division]
+The condition \(g(\eta)\neq0\) is essential to the preceding argument.
+Whenever \(g(\eta)=0\), the constant function \(y\equiv\eta\) is already a
+solution. Dividing by \(g(y)\) may therefore remove precisely the solutions
+whose uniqueness must be examined separately.
+\end{remark}
+
+
+\subsection{Zeros of \(g\), Nonuniqueness, and Global Behavior}
+
+We now consider the delicate case
+\[
+  g(\eta)=0.
+\]
+The stationary solution
+\[
+  y(x)\equiv\eta
+\]
+always exists, but it need not be the only solution through
+\((\xi,\eta)\).
+
+The behavior is controlled by the time required for a nonstationary solution
+to reach the equilibrium level.
+
+\begin{theorem}[Integral barrier at an equilibrium]
+\label{thm:integral-barrier-equilibrium}
+Assume the hypotheses of \eqref{eq:separated-ivp}, let \(g(\eta)=0\), and
+suppose that for some \(a>0\)
+\[
+  g(y)\neq0
+  \qquad
+  \text{for }
+  \eta<y<\eta+a.
+\]
+If the improper integral
+\begin{equation}
+  \int_{\eta}^{\eta+a}\frac{ds}{g(s)}
+  \label{eq:osgood-upper}
+\end{equation}
+diverges at \(\eta\), then a solution which is strictly above the line
+\(y=\eta\) at one point cannot meet that line while it remains in the strip
+\(\eta<y<\eta+a\).
+
+The analogous statement holds below \(\eta\). In particular, if \(\eta\) is
+an interior point of \(J_y\), \(g\) has no other zero sufficiently close to
+\(\eta\), and both one-sided integrals
+\[
+  \int_{\eta}^{\eta+a}\frac{ds}{g(s)},
+  \qquad
+  \int_{\eta-a}^{\eta}\frac{ds}{g(s)}
+\]
+diverge at \(\eta\), then
+\[
+  y(x)\equiv\eta
+\]
+is the unique local solution through \((\xi,\eta)\).
+\end{theorem}
+
+\begin{proof}
+We prove the upper statement. Suppose that a solution \(y\) satisfies
+\(y(x_1)>\eta\) and reaches \(y=\eta\) at some finite point \(x_0\).
+Restricting to a subinterval if necessary, we may assume
+\[
+  \eta<y(x)<\eta+a
+  \qquad
+  \text{between }x_0\text{ and }x_1.
+\]
+For any point \(x\) between them,
+\[
+  \frac{d}{dx}
+  \left(
+    \int_{y(x_1)}^{y(x)}
+    \frac{ds}{g(s)}
+  \right)
+  =
+  \frac{y'(x)}{g(y(x))}
+  =
+  f(x).
+\]
+Hence
+\[
+  \int_{y(x_1)}^{y(x)}
+  \frac{ds}{g(s)}
+  =
+  \int_{x_1}^{x}f(t)\,dt.
+\]
+As \(x\to x_0\), the right-hand side remains finite because \(f\) is
+continuous on the compact interval joining \(x_0\) and \(x_1\), whereas the
+left-hand side diverges as \(y(x)\to\eta\). This contradiction proves the
+claim.
+
+If both one-sided integrals diverge, a nonconstant solution through
+\((\xi,\eta)\) would have to become strictly larger or strictly smaller than
+\(\eta\) at some nearby point, which the corresponding barrier statement
+excludes.
+\end{proof}
+
+A useful sufficient condition for divergence is
+\[
+  |g(y)|
+  \leq
+  K|y-\eta|
+\]
+near an isolated zero \(\eta\), since then
+\[
+  \frac1{|g(y)|}
+  \geq
+  \frac1{K|y-\eta|}.
+\]
+Thus a local Lipschitz estimate at an isolated equilibrium forces uniqueness.
+The next example shows what may happen when the integral is finite.
+
+\begin{example}[Waiting-time solutions and nonuniqueness]
+\label{ex:sqrt-nonuniqueness}
+Consider
+\begin{equation}
+  y'=\sqrt{|y|}.
+  \label{eq:sqrt-nonunique}
+\end{equation}
+Away from \(y=0\), separation gives the positive branches
+\[
+  y(x)=\frac{(x-C)^2}{4},
+  \qquad x>C,
+\]
+and the negative branches
+\[
+  y(x)=-\frac{(x-C)^2}{4},
+  \qquad x<C.
+\]
+The equilibrium \(y\equiv0\) is also a solution.
+
+For arbitrary \(a\leq b\), define
+\[
+  y_{a,b}(x)
+  =
+  \begin{cases}
+    -\dfrac{(x-a)^2}{4},
+      & x<a,\\[6pt]
+    0,
+      & a\leq x\leq b,\\[6pt]
+    \dfrac{(x-b)^2}{4},
+      & x>b.
+  \end{cases}
+\]
+At both splice points the one-sided derivatives are zero, so \(y_{a,b}\) is
+differentiable and satisfies \eqref{eq:sqrt-nonunique} everywhere.
+
+Hence every initial value problem with \(y(\xi)=0\) has infinitely many
+solutions: a solution may remain at the equilibrium for an arbitrary
+\emph{waiting time} before leaving it. If \(\eta\neq0\), the solution is
+locally unique, since \(g(y)=\sqrt{|y|}\) is nonzero near \(\eta\), but its
+extension may cease to be unique after the solution reaches \(y=0\).
+\end{example}
+
+Thus local uniqueness and uniqueness of a global extension are distinct
+questions.
+
+\begin{definition}[Maximal interval of existence]
+Let \(y\) solve an initial value problem on an interval \(I\ni\xi\).
+The interval \(I\) is called a \emph{maximal interval of existence} for
+\(y\) if \(y\) cannot be extended as a solution to any strictly larger interval
+containing \(I\).
+\end{definition}
+
+A finite maximal interval need not arise from a singularity in the
+differential equation itself.
+
+\begin{example}[Smooth equation with finite-time blow-up]
+\label{ex:ey-sinx}
+Consider
+\begin{equation}
+  y'=e^y\sin x.
+  \label{eq:ey-sinx}
+\end{equation}
+Separation gives
+\[
+  e^{-y}\,dy=\sin x\,dx,
+\]
+hence
+\[
+  e^{-y}=\cos x+C
+\]
+and therefore
+\begin{equation}
+  y(x;C)
+  =
+  -\log(\cos x+C),
+  \qquad
+  \cos x+C>0.
+  \label{eq:ey-sinx-solutions}
+\end{equation}
+
+For the initial condition \(y(0)=\eta\),
+\[
+  C=e^{-\eta}-1.
+\]
+The behavior changes at
+\[
+  \eta=-\log 2.
+\]
+
+If \(\eta<-\log2\), then \(C>1\), so the solution exists on all of
+\(\mathbb{R}\) and is bounded. If \(\eta=-\log2\), then \(C=1\) and
+\[
+  y(x)=-\log(1+\cos x),
+\]
+whose maximal interval containing \(0\) is
+\[
+  (-\pi,\pi),
+\]
+with
+\[
+  y(x)\longrightarrow+\infty
+  \qquad
+  \text{as }x\to\pm\pi.
+\]
+Finally, if \(\eta>-\log2\), then
+\[
+  -1<C<1
+\]
+and the maximal interval containing \(0\) is
+\[
+  (-\alpha,\alpha),
+  \qquad
+  \alpha
+  =
+  \arccos\!\left(1-e^{-\eta}\right).
+\]
+In particular,
+\[
+  \alpha\longrightarrow0
+  \qquad
+  \text{as }\eta\to+\infty.
+\]
+\end{example}
+
+\begin{tcolorbox5}
+Smoothness of the equation does not imply global existence of its solutions.
+\end{tcolorbox5}
+
+The example displays two facts that later become part of the general
+continuation theory. First, even a right-hand side that is smooth on all of
+\(\mathbb{R}^2\) may possess solutions whose maximal intervals are finite.
+Second, small changes of initial data may lead to very different behavior in
+the large, even when local behavior is completely regular.
+
+\begin{remark}[The integral criterion is not a converse]
+Divergence in Theorem~\ref{thm:integral-barrier-equilibrium} is a sufficient
+condition for uniqueness, not a necessary one. Walter's example
+\[
+  y'
+  =
+  -x\,\operatorname{sgn}(y)\sqrt{|y|}
+\]
+has the positive solutions
+\[
+  y_C(x)
+  =
+  \frac{(C-x^2)^2}{16},
+  \qquad
+  |x|<\sqrt C,
+  \qquad
+  C>0,
+\]
+which can be extended by \(0\) outside
+\((-\sqrt C,\sqrt C)\), together with their negatives and the zero solution.
+The improper integral associated with \(\sqrt{|y|}\) is finite, yet the IVP
+through \((0,0)\) is unique. For an initial condition \(y(\xi)=0\) with
+\(\xi\neq0\), uniqueness fails. Thus uniqueness depends on the full separated
+equation \(y'=f(x)g(y)\), not only on the behavior of \(g\).
+\end{remark}
+
+
+\subsection{Structural Reductions}
+
+Several further first-order equations are not separated in their original
+variables but become so after a natural change of variables. The point of the
+following reductions is the structure of the substitution rather than repeated
+integration.
+
+\paragraph{Affine substitution.}
+Consider
+\begin{equation}
+  y'=f(ax+by+c).
+  \label{eq:affine-substitution}
+\end{equation}
+If \(b\neq0\), set
+\[
+  u=ax+by+c.
+\]
+Then
+\[
+  u'
+  =
+  a+by'
+  =
+  a+bf(u),
+\]
+so the original equation reduces to the autonomous scalar equation
+\begin{equation}
+  u'=a+bf(u).
+  \label{eq:affine-reduced}
+\end{equation}
+Once \(u\) is known,
+\[
+  y=\frac{u-ax-c}{b}.
+\]
+When \(b=0\), the original equation is already of the form \(y'=F(x)\).
+
+\begin{example}
+For
+\[
+  y'=(x+y)^2,
+\]
+let
+\[
+  u=x+y.
+\]
+Then
+\[
+  u'=1+y'=1+u^2,
+\]
+so
+\[
+  u(x)=\tan(x+C)
+\]
+on every interval avoiding a pole of the tangent function. Hence
+\[
+  y(x)=\tan(x+C)-x.
+\]
+\end{example}
+
+\paragraph{Homogeneous substitution.}
+An equation of the form
+\begin{equation}
+  y'
+  =
+  f\!\left(\frac{y}{x}\right),
+  \qquad x\neq0,
+  \label{eq:homogeneous-first-order}
+\end{equation}
+is called homogeneous in this first-order sense. Set
+\[
+  u=\frac{y}{x},
+  \qquad
+  y=xu.
+\]
+Then
+\[
+  y'=u+xu',
+\]
+and therefore
+\begin{equation}
+  xu'=f(u)-u.
+  \label{eq:homogeneous-reduced}
+\end{equation}
+This is separable:
+\[
+  \frac{du}{f(u)-u}
+  =
+  \frac{dx}{x},
+\]
+provided \(f(u)-u\neq0\).
+
+The exceptional values must be checked before dividing. If
+\[
+  f(c)=c,
+\]
+then
+\[
+  u\equiv c,
+  \qquad
+  y=cx
+\]
+is a straight-line solution of the original equation.
+
+\paragraph{Ratios of affine forms.}
+Finally consider
+\begin{equation}
+  y'
+  =
+  f\!\left(
+    \frac{ax+by+c}
+         {\alpha x+\beta y+\gamma}
+  \right).
+  \label{eq:ratio-affine-equation}
+\end{equation}
+Let
+\[
+  \Delta
+  =
+  \begin{vmatrix}
+    a & b\\
+    \alpha & \beta
+  \end{vmatrix}
+  =
+  a\beta-\alpha b.
+\]
+
+If \(\Delta=0\), the linear parts of the two affine forms are dependent and
+the equation reduces, after an elementary rearrangement, to one of the
+preceding types. Assume therefore that
+\[
+  \Delta\neq0.
+\]
+The system
+\[
+  ax+by+c=0,
+  \qquad
+  \alpha x+\beta y+\gamma=0
+\]
+has a unique solution \((x_0,y_0)\). Introduce translated coordinates
+\[
+  X=x-x_0,
+  \qquad
+  Y=y-y_0.
+\]
+Then
+\[
+  \frac{ax+by+c}
+       {\alpha x+\beta y+\gamma}
+  =
+  \frac{aX+bY}
+       {\alpha X+\beta Y}
+  =
+  \frac{a+b(Y/X)}
+       {\alpha+\beta(Y/X)}
+\]
+whenever \(X\neq0\). Thus the translated equation is homogeneous and may be
+reduced by
+\[
+  u=\frac{Y}{X}.
+\]
+
+The three reductions may be summarized as
+{\small
+\[
+  \boxed{
+  \text{identify the invariant combination}
+  \;\longrightarrow\;
+  \text{differentiate it}
+  \;\longrightarrow\;
+  \text{reduce to a separated equation}.
+  }
+\]
+}
+
+
+\subsection{Logistic Growth as a Qualitative Model}
+
+A useful application of autonomous scalar equations is population growth.
+Let \(y(t)>0\) denote the size of a population and let \(r(y)\) denote its
+relative growth rate:
+\[
+  \frac{y'}{y}=r(y).
+\]
+If \(N\) is the carrying capacity, Walter considers the simple family
+\[
+  r(y)=a(N-y)^k,
+  \qquad
+  k=0,1,2.
+\]
+
+Let
+\[
+  y(0)=y_0,
+  \qquad
+  r(y_0)=c_0,
+\]
+and write
+\[
+  y(t)=y_0u(t),
+  \qquad
+  N=\beta y_0.
+\]
+Then
+\[
+  a=\frac{c_0}{(N-y_0)^k}
+\]
+and the normalized population satisfies
+\begin{equation}
+  u'
+  =
+  c_0
+  \left(
+    \frac{\beta-u}{\beta-1}
+  \right)^k
+  u,
+  \qquad
+  u(0)=1.
+  \label{eq:normalized-growth-model}
+\end{equation}
+For \(k=0\) this is exponential growth. The case \(k=1\) gives the classical
+logistic equation.
+
+\begin{definition}[Logistic equation]
+For constants \(b,c>0\), the equation
+\begin{equation}
+  u'=u(b-cu)
+  \label{eq:logistic-equation}
+\end{equation}
+is called the \emph{logistic equation}. Its equilibria are
+\[
+  u=0,
+  \qquad
+  u=\frac bc.
+\]
+The second equilibrium is the carrying capacity.
+\end{definition}
+
+For a nonstationary solution, separation gives
+\[
+  \frac{du}{u(b-cu)}=dt.
+\]
+Since
+\[
+  \frac1{u(b-cu)}
+  =
+  \frac1b\frac1u
+  +
+  \frac cb\frac1{b-cu},
+\]
+we obtain
+\[
+  \log\left|
+    \frac{u}{b-cu}
+  \right|
+  =
+  bt+C,
+\]
+and hence
+\begin{equation}
+  u_\gamma(t)
+  =
+  \frac{b/c}{1+\gamma e^{-bt}},
+  \label{eq:logistic-general-solution}
+\end{equation}
+on every interval on which the denominator does not vanish. The value
+\(\gamma=0\) gives the equilibrium \(u=b/c\); the equilibrium \(u=0\) must be
+listed separately.
+
+\begin{proposition}[Qualitative behavior of positive logistic solutions]
+\label{prop:logistic-qualitative}
+Let \(u\) solve \eqref{eq:logistic-equation} and suppose
+\[
+  u(t_0)>0.
+\]
+Then
+\[
+  u(t)>0
+  \qquad
+  \text{for every }t\geq t_0
+\]
+for which the solution is defined, and in fact the solution exists for all
+\(t\geq t_0\). Moreover,
+\[
+  \lim_{t\to\infty}u(t)=\frac bc.
+\]
+
+For every nonconstant solution,
+\[
+  u''
+  =
+  u'(b-2cu),
+\]
+so an inflection point can occur precisely at the level
+\[
+  u=\frac{b}{2c}.
+\]
+\end{proposition}
+
+\begin{proof}
+Using \(t_0\) as the origin of the representation,
+\[
+  u(t)
+  =
+  \frac{b/c}
+       {1+\gamma e^{-b(t-t_0)}},
+  \qquad
+  \gamma
+  =
+  \frac{b}{cu(t_0)}-1.
+\]
+Since \(u(t_0)>0\), one has \(\gamma>-1\). For \(t\geq t_0\),
+\[
+  e^{-b(t-t_0)}\leq1,
+\]
+and therefore
+\[
+  1+\gamma e^{-b(t-t_0)}>0.
+\]
+Thus no forward singularity occurs and \(u(t)>0\). Passing to the limit in
+the explicit formula gives
+\[
+  u(t)\longrightarrow\frac bc.
+\]
+
+Finally,
+\[
+  u''
+  =
+  u'(b-cu)-cuu'
+  =
+  u'(b-2cu),
+\]
+which gives the stated inflection criterion for nonconstant solutions.
+\end{proof}
+
+The formula also contains another instance of finite-time behavior. If
+\[
+  u(t_0)>\frac bc,
+\]
+then \(\gamma<0\); the solution remains regular for all future times but its
+denominator vanishes at a finite time in the past. Thus even this elementary
+model already distinguishes forward global existence from two-sided global
+existence.
+
+
+\Needspace{55mm}
+\subsection{Exercises}
+
+\begin{exercise}[Nonuniqueness along an equilibrium line]
+Determine all solutions of
+\[
+  y'=3|y|^{2/3},
+  \qquad y\in\mathbb{R}.
+\]
+Sketch the solution curves and determine all points
+\((\xi,\eta)\) for which the corresponding initial value problem is not
+locally unique.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Away from \(y=0\), put
+\[
+  z=\sqrt[3]{y}.
+\]
+Then
+\[
+  y=z^3,
+  \qquad
+  y'=3z^2z',
+\]
+so \(z'=1\) whenever \(z\neq0\). Hence the nonzero branches are cubic curves
+\[
+  y=(x-C)^3.
+\]
+At their zeros they may be joined to an arbitrary interval on which
+\(y\equiv0\), exactly as in
+Example~\ref{ex:sqrt-nonuniqueness}. Local nonuniqueness occurs precisely
+on the line \(\eta=0\).
+\end{proofidea}
+
+
+\begin{exercise}[A maximal interval]
+Solve
+\[
+  y'
+  =
+  \frac{y\log y}{\sin x},
+  \qquad
+  y\!\left(\frac{\pi}{2}\right)=e^e,
+\]
+and determine the maximal interval of existence of the solution.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The equation is separated on the domain
+\[
+  y>0,
+  \qquad
+  \sin x\neq0.
+\]
+Integrating gives
+\[
+  \log|\log y|
+  =
+  \log\left|\tan\frac{x}{2}\right|+C.
+\]
+Use the initial condition to determine \(C\). The component of the domain
+containing \(x=\pi/2\) is \((0,\pi)\); verify from the explicit formula that the
+solution cannot be extended through either endpoint as a solution of the
+given equation.
+\end{proofidea}
+
+
+\begin{exercise}[Affine reduction]
+Determine all solutions of
+\[
+  y'=(x-y+3)^2.
+\]
+Be careful to retain all solutions that might be lost during separation.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set
+\[
+  u=x-y+3.
+\]
+Then
+\[
+  u'=1-y'=1-u^2.
+\]
+The constant solutions \(u=\pm1\) must be recorded before dividing by
+\(1-u^2\). The remaining branches follow from
+\[
+  \frac{du}{1-u^2}=dx,
+\]
+after which one recovers
+\[
+  y=x+3-u.
+\]
+The ranges \(|u|<1\) and \(|u|>1\) lead to the hyperbolic tangent and
+hyperbolic cotangent branches, respectively.
+\end{proofidea}
+
+
+\begin{exercise}[Recovering an equation from a family of curves]
+Find a first-order differential equation whose complete family of solutions is
+\[
+  y=cx^2+c,
+  \qquad
+  c\in\mathbb{R}.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  y=c(x^2+1),
+  \qquad
+  y'=2cx.
+\]
+Eliminate the parameter \(c\) to obtain an equation involving only
+\(x,y,y'\). Conversely, solve the resulting equation or substitute the family
+back into it to verify that no additional solutions have been introduced.
+\end{proofidea}
+
+
+\begin{exercise}[The domain belongs to the equation]
+Consider the formal initial value problem
+\[
+  y'
+  =
+  \frac{e^{-y^2}}{y(2x+x^2)},
+  \qquad
+  y(2)=0.
+\]
+Does it possess a classical solution?
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Before separating variables, inspect the domain of the right-hand side.
+The vector field is not defined at \(y=0\), so the prescribed initial point
+does not belong to the domain of the differential equation. Consequently the
+problem has no solution in the sense of the definition at the beginning of
+this section.
+\end{proofidea}
+
+\section{The Linear Differential Equation. Related Equations}
+\label{sec:first-order-linear-related}
+
+A first-order linear differential equation has the form
+\begin{equation}
+  y'+g(x)y=h(x),
+  \label{eq:first-order-linear}
+\end{equation}
+where \(g,h\in C(J)\) on an interval \(J\subseteq\mathbb{R}\).
+When \(h\equiv0\), the equation is called \emph{homogeneous}; otherwise it is
+\emph{inhomogeneous} or \emph{nonhomogeneous}.
+
+It is convenient to introduce the differential operator
+\[
+  Ly:=y'+g(x)y.
+\]
+Thus
+\[
+  Ly=0
+  \qquad\text{or}\qquad
+  Ly=h.
+\]
+The map
+\[
+  L:C^1(J)\longrightarrow C(J)
+\]
+is linear:
+\[
+  L(au+bv)=aLu+bLv.
+\]
+This elementary observation contains the structural principle that will later
+govern linear systems and higher-order linear equations.
+
+
+\subsection{Homogeneous Linear Equations}
+
+Consider first
+\begin{equation}
+  y'+g(x)y=0.
+  \label{eq:first-order-homogeneous}
+\end{equation}
+Fix \(\xi\in J\) and set
+\begin{equation}
+  G(x):=\int_{\xi}^{x}g(t)\,dt.
+  \label{eq:first-order-G}
+\end{equation}
+Separation of variables gives
+\[
+  y(x)=Ce^{-G(x)},
+  \qquad C\in\mathbb{R}.
+\]
+
+The case \(C=0\) includes the zero solution, while every nonzero solution
+has constant sign on \(J\).
+
+\begin{proposition}[Homogeneous first-order equation]
+\label{prop:first-order-homogeneous}
+Let \(g\in C(J)\), \(\xi\in J\), and \(\eta\in\mathbb{R}\). Then
+\[
+  y'+g(x)y=0,
+  \qquad
+  y(\xi)=\eta
+\]
+has exactly one solution on all of \(J\), namely
+\begin{equation}
+  y(x)=\eta e^{-G(x)}.
+  \label{eq:first-order-homogeneous-ivp}
+\end{equation}
+Consequently, a solution of \eqref{eq:first-order-homogeneous} that vanishes
+at one point of \(J\) vanishes identically.
+\end{proposition}
+
+\begin{proof}
+Formula \eqref{eq:first-order-homogeneous-ivp} gives a solution directly.
+Conversely, if \(y\) solves \eqref{eq:first-order-homogeneous}, then
+\[
+  \frac{d}{dx}\bigl(e^{G(x)}y(x)\bigr)
+  =
+  e^{G(x)}\bigl(y'(x)+g(x)y(x)\bigr)
+  =
+  0.
+\]
+Hence \(e^{G(x)}y(x)\) is constant, and the initial condition determines that
+constant uniquely.
+\end{proof}
+
+Thus the homogeneous solution space is one-dimensional:
+\[
+  \ker L
+  =
+  \operatorname{span}\{e^{-G}\}.
+\]
+
+
+\subsection{Variation of Constants and the Linear IVP}
+
+We now consider the inhomogeneous equation
+\[
+  Ly=h.
+\]
+The homogeneous solution suggests the ansatz
+\begin{equation}
+  y(x)=C(x)e^{-G(x)},
+  \label{eq:variation-constants-ansatz}
+\end{equation}
+where the constant \(C\) is replaced by an unknown function.
+
+Differentiating,
+\[
+  y'
+  =
+  C'e^{-G}-gCe^{-G},
+\]
+and therefore
+\[
+  Ly
+  =
+  y'+gy
+  =
+  C'e^{-G}.
+\]
+Hence \(Ly=h\) is equivalent to
+\[
+  C'(x)=h(x)e^{G(x)}.
+\]
+For the initial value \(y(\xi)=\eta\),
+\[
+  C(x)
+  =
+  \eta+\int_{\xi}^{x}h(t)e^{G(t)}\,dt.
+\]
+
+\begin{theorem}[Variation of constants]
+\label{thm:first-order-variation-constants}
+Let \(g,h\in C(J)\), let \(\xi\in J\), and let \(\eta\in\mathbb{R}\).
+Then the initial value problem
+\begin{equation}
+  y'+g(x)y=h(x),
+  \qquad
+  y(\xi)=\eta
+  \label{eq:first-order-linear-ivp}
+\end{equation}
+has exactly one solution on all of \(J\), given by
+\begin{equation}
+  y(x)
+  =
+  e^{-G(x)}
+  \left[
+    \eta+
+    \int_{\xi}^{x}h(t)e^{G(t)}\,dt
+  \right].
+  \label{eq:first-order-variation-constants}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The preceding calculation proves existence. If \(y_1,y_2\) are two solutions
+of \eqref{eq:first-order-linear-ivp}, then
+\[
+  L(y_1-y_2)=0
+\]
+and
+\[
+  (y_1-y_2)(\xi)=0.
+\]
+Proposition~\ref{prop:first-order-homogeneous} therefore gives
+\(y_1-y_2\equiv0\).
+\end{proof}
+
+The same argument gives the basic affine structure of the solution set.
+
+\begin{corollary}[Homogeneous plus particular]
+\label{cor:homogeneous-plus-particular}
+Let \(y_p\) be one fixed solution of \(Ly=h\). Then every solution is of the
+form
+\begin{equation}
+  y=y_p+z,
+  \qquad
+  z\in\ker L.
+  \label{eq:linear-affine-solution-space}
+\end{equation}
+Equivalently,
+\[
+  y(x;C)=y_p(x)+Ce^{-G(x)}.
+\]
+In particular, two solutions of \(Ly=h\) that agree at one point of \(J\)
+agree everywhere on \(J\).
+\end{corollary}
+
+\begin{example}
+Consider Walter's equation
+\[
+  y'+y\sin x=\sin^3x.
+\]
+Since one may take
+\[
+  G(x)=-\cos x,
+\]
+the homogeneous solutions are
+\[
+  z(x)=Ce^{\cos x}.
+\]
+A particular solution obtained from
+Theorem~\ref{thm:first-order-variation-constants} simplifies to
+\[
+  y_p(x)
+  =
+  \sin^2x-2\cos x-2.
+\]
+Hence
+\[
+  y(x)
+  =
+  \sin^2x-2\cos x-2
+  +
+  Ce^{\cos x}.
+\]
+\end{example}
+
+\begin{remark}[Integrating factors]
+Multiplying \eqref{eq:first-order-linear} by \(e^{G(x)}\) gives
+\[
+  \bigl(e^{G(x)}y(x)\bigr)'
+  =
+  e^{G(x)}h(x).
+\]
+Thus the traditional integrating-factor method and variation of constants
+are two expressions of the same identity. The latter formulation is preferable
+for later linear systems, where the scalar exponential is replaced by a
+fundamental matrix.
+\end{remark}
+
+
+\subsection{Bernoulli Equations}
+
+A Bernoulli equation is
+\begin{equation}
+  y'+g(x)y+h(x)y^{\alpha}=0,
+  \qquad
+  \alpha\neq1,
+  \label{eq:bernoulli}
+\end{equation}
+with \(g,h\in C(J)\).
+
+Assume first that \(y>0\). Multiplication by
+\((1-\alpha)y^{-\alpha}\) gives
+\[
+  (1-\alpha)y^{-\alpha}y'
+  +(1-\alpha)g(x)y^{1-\alpha}
+  +(1-\alpha)h(x)=0.
+\]
+Since
+\[
+  \bigl(y^{1-\alpha}\bigr)'
+  =
+  (1-\alpha)y^{-\alpha}y',
+\]
+the substitution
+\begin{equation}
+  z=y^{1-\alpha}
+  \label{eq:bernoulli-substitution}
+\end{equation}
+reduces \eqref{eq:bernoulli} to the linear equation
+\begin{equation}
+  z'
+  +(1-\alpha)g(x)z
+  +(1-\alpha)h(x)
+  =
+  0.
+  \label{eq:bernoulli-linearized}
+\end{equation}
+
+Thus every positive Bernoulli solution is obtained by solving one first-order
+linear equation and then recovering \(y\) from \(z\).
+
+\begin{remark}[Domain and exceptional solutions]
+The substitution \eqref{eq:bernoulli-substitution} must be interpreted on
+intervals where the required power is defined. If \(\alpha>0\), the function
+\(y\equiv0\) is also a solution of \eqref{eq:bernoulli} and must be considered
+separately.
+
+When \(\alpha\in\mathbb{N}\), negative solutions are also meaningful. If
+\(\alpha\) is odd, the equation is invariant under \(y\mapsto-y\); if
+\(\alpha\) is even, then \(1-\alpha\) is odd, so the same linear substitution
+still distinguishes the sign of \(y\). One should therefore transform the
+equation only after the admissible sign and domain have been identified.
+\end{remark}
+
+The logistic equation from Section~\ref{sec:explicit-first-order-equations}
+is the special Bernoulli equation
+\[
+  u'-b u+c u^2=0.
+\]
+Its variable-coefficient version will be treated in the supplement following
+this section.
+
+
+\subsection{Riccati Equations and Their Linear Structure}
+
+The Riccati equation has the form
+\begin{equation}
+  y'+g(x)y+h(x)y^2=k(x),
+  \label{eq:riccati}
+\end{equation}
+where \(g,h,k\in C(J)\).
+
+Unlike a Bernoulli equation, a general Riccati equation does not reduce
+directly to a first-order linear equation. A single known particular solution,
+however, determines all remaining solutions.
+
+Let \(\phi\) be a solution of \eqref{eq:riccati} and write
+\[
+  y=\phi+u.
+\]
+Subtracting the equation for \(\phi\) from the equation for \(y\) yields
+\[
+  u'
+  +
+  \bigl(g+2h\phi\bigr)u
+  +
+  hu^2
+  =
+  0.
+\]
+This is a Bernoulli equation. For \(u\neq0\), set
+\[
+  z=\frac1u.
+\]
+Then
+\begin{equation}
+  z'
+  -
+  \bigl(g+2h\phi\bigr)z
+  =
+  h.
+  \label{eq:riccati-reduced-linear}
+\end{equation}
+
+\begin{proposition}[Riccati reduction from a known solution]
+\label{prop:riccati-known-solution}
+Suppose \(\phi\) is a known solution of
+\eqref{eq:riccati}. Then every solution distinct from \(\phi\) is locally of the
+form
+\begin{equation}
+  y=\phi+\frac1z,
+  \label{eq:riccati-known-solution-form}
+\end{equation}
+where \(z\) solves the linear equation
+\eqref{eq:riccati-reduced-linear}. Conversely, every nonvanishing solution
+\(z\) of \eqref{eq:riccati-reduced-linear} produces a Riccati solution through
+\eqref{eq:riccati-known-solution-form}.
+\end{proposition}
+
+The reduction is especially useful because the difficult nonlinear problem is
+replaced by a linear one as soon as one particular Riccati solution is known.
+
+There is a second and deeper relation, placed by Walter among the exercises
+but important enough to record as part of the main structure.
+
+\begin{theorem}[Riccati equation and a second-order linear equation]
+\label{thm:riccati-second-order}
+Assume
+\[
+  g,k\in C(J),
+  \qquad
+  h\in C^1(J),
+  \qquad
+  h(x)\neq0
+  \quad\text{for }x\in J.
+\]
+If \(y\) solves
+\eqref{eq:riccati}, define
+\begin{equation}
+  u(x)
+  =
+  \exp\left(
+    \int h(x)y(x)\,dx
+  \right).
+  \label{eq:riccati-to-second-order-sub}
+\end{equation}
+Then \(u>0\) and satisfies
+\begin{equation}
+  u''
+  +
+  \left(
+    g-\frac{h'}{h}
+  \right)u'
+  -
+  hk\,u
+  =
+  0.
+  \label{eq:riccati-second-order-linear}
+\end{equation}
+
+Conversely, every positive solution \(u\) of
+\eqref{eq:riccati-second-order-linear} produces a Riccati solution
+\begin{equation}
+  y
+  =
+  \frac1h\frac{u'}{u}
+  =
+  \frac{(\log u)'}{h}.
+  \label{eq:second-order-to-riccati}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+From \eqref{eq:riccati-to-second-order-sub},
+\[
+  \frac{u'}u=hy.
+\]
+Differentiating,
+\[
+  \left(\frac{u'}u\right)'
+  =
+  h'y+hy'.
+\]
+Using the Riccati equation,
+\[
+  y'
+  =
+  k-gy-hy^2,
+\]
+we obtain
+\[
+  \left(\frac{u'}u\right)'
+  =
+  hk+(h'-gh)y-h^2y^2.
+\]
+Since
+\[
+  hy=\frac{u'}u
+\]
+and
+\[
+  \left(\frac{u'}u\right)'
+  =
+  \frac{u''}{u}
+  -
+  \left(\frac{u'}u\right)^2,
+\]
+the quadratic terms cancel, leaving
+\[
+  \frac{u''}{u}
+  =
+  hk+
+  \left(
+    \frac{h'}h-g
+  \right)\frac{u'}u.
+\]
+This is precisely
+\eqref{eq:riccati-second-order-linear}.
+
+The converse follows by reversing the calculation with
+\(y=u'/(hu)\).
+\end{proof}
+
+\begin{tcolorbox5}
+A Riccati equation is nonlinear, but its nonlinearity can conceal a linear equation of second order.
+\end{tcolorbox5}
+
+
+\subsection{Exercises}
+
+\begin{exercise}[Zeros of Bernoulli solutions]
+Let
+\[
+  y'+g(x)y+h(x)y^\alpha=0
+\]
+on an interval \(J\), where \(g,h\in C(J)\) and
+\(\alpha\in\mathbb{N}\), \(\alpha\geq2\).
+Show directly that a solution which is not identically zero cannot have a
+zero in \(J\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+On every component where \(y\neq0\), use
+\[
+  z=y^{1-\alpha}.
+\]
+The transformed function satisfies the linear equation
+\eqref{eq:bernoulli-linearized}. If a nontrivial solution \(y\) reached zero at
+an interior point, then \(|z|\) would become unbounded there, whereas a
+solution of a linear equation with continuous coefficients remains finite on
+compact subintervals. This contradiction excludes such a zero.
+\end{proofidea}
+
+
+\begin{exercise}[A Riccati equation with a visible particular solution]
+Consider
+\[
+  y'=y^2+1-x^2.
+\]
+One solution is visible from the direction field.
+
+\begin{enumerate}
+  \item Find this solution.
+  \item Use Proposition~\ref{prop:riccati-known-solution} to determine all
+        remaining solutions.
+  \item Describe their maximal intervals of existence.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The evident solution is
+\[
+  \phi(x)=x.
+\]
+Set \(y=x+u\). Then
+\[
+  u'=2xu+u^2.
+\]
+For \(u\neq0\), let \(z=1/u\); then
+\[
+  z'+2xz=-1.
+\]
+Hence
+\[
+  \bigl(e^{x^2}z\bigr)'=-e^{x^2},
+\]
+so
+\[
+  z(x)
+  =
+  e^{-x^2}
+  \left(
+    C-\int_0^x e^{t^2}\,dt
+  \right).
+\]
+Therefore
+\[
+  y(x)
+  =
+  x+
+  \frac{e^{x^2}}
+       {C-\displaystyle\int_0^x e^{t^2}\,dt},
+\]
+together with \(y=x\). The zeros of the denominator determine the maximal
+intervals.
+\end{proofidea}
+
+
+\begin{exercise}[Order of two linear solutions]
+Let \(y_1,y_2\) solve
+\[
+  y'+g(x)y=h(x)
+\]
+on \(J\). Show that if
+\[
+  y_1(\xi)<y_2(\xi)
+\]
+at one point \(\xi\in J\), then
+\[
+  y_1(x)<y_2(x)
+\]
+for every \(x\in J\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The difference
+\[
+  w=y_2-y_1
+\]
+solves the homogeneous equation
+\[
+  w'+gw=0.
+\]
+Thus
+\[
+  w(x)
+  =
+  w(\xi)
+  \exp\left(
+    -\int_{\xi}^{x}g(t)\,dt
+  \right)>0.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Riccati-to-linear correspondence]
+Verify directly that if \(u>0\) solves
+\[
+  u''
+  +
+  \left(
+    g-\frac{h'}h
+  \right)u'
+  -
+  hku
+  =
+  0,
+\]
+then
+\[
+  y=\frac{u'}{hu}
+\]
+solves
+\[
+  y'+gy+hy^2=k.
+\]
+Explain why multiplying \(u\) by a positive constant does not change the
+corresponding Riccati solution.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Differentiate
+\[
+  y=\frac1h\frac{u'}u
+\]
+and substitute the second-order equation. The terms quadratic in \(u'/u\)
+combine into \(-hy^2\). Multiplication \(u\mapsto Cu\) leaves
+\((\log u)'\) unchanged.
+\end{proofidea}
+
+
+
+\pdfbookmark[1]{Supplement: The Generalized Logistic Equation}{ode.supplement.1.1}
+\section*{Supplement: The Generalized Logistic Equation}
+\phantomsection
+\label{supp:generalized-logistic-equation}
+
+We now replace the constant coefficients in the logistic equation by positive
+functions of time:
+\begin{equation}
+  u'
+  =
+  u\bigl(b(t)-c(t)u\bigr),
+  \label{eq:generalized-logistic}
+\end{equation}
+where
+\[
+  b,c\in C(\mathbb{R}),
+  \qquad
+  b(t)>0,
+  \quad
+  c(t)>0.
+\]
+Only positive solutions will be considered.
+
+The equation is Bernoulli, and the reciprocal substitution
+\begin{equation}
+  y=\frac1u
+  \label{eq:generalized-logistic-reciprocal}
+\end{equation}
+reduces it to
+\begin{equation}
+  y'=-b(t)y+c(t).
+  \label{eq:generalized-logistic-linear}
+\end{equation}
+Thus a nonlinear population equation inherits much of its global structure
+from a first-order linear equation.
+
+
+\subsection*{Reciprocal Linearization and Positive Solutions}
+
+Set
+\[
+  B(t):=\int_0^t b(s)\,ds.
+\]
+If
+\[
+  u(\tau)=u_0>0,
+  \qquad
+  y_0=\frac1{u_0},
+\]
+then variation of constants gives
+\begin{equation}
+  y(t)
+  =
+  e^{-B(t)}
+  \left[
+    e^{B(\tau)}y_0
+    +
+    \int_{\tau}^{t}
+    c(s)e^{B(s)}\,ds
+  \right].
+  \label{eq:generalized-logistic-representation}
+\end{equation}
+The corresponding logistic solution is
+\[
+  u(t)=\frac1{y(t)}
+\]
+as long as \(y(t)>0\).
+
+Two consequences are immediate.
+
+\begin{proposition}[Positivity and order]
+\label{prop:generalized-logistic-order}
+Let \(u\) be a positive solution of
+\eqref{eq:generalized-logistic} with \(u(\tau)>0\).
+
+\begin{enumerate}
+  \item The solution exists and remains positive for every \(t>\tau\).
+        To the left of \(\tau\), either it remains positive for all time or
+        there is a finite \(t_1<\tau\) such that
+        \[
+          u(t)\longrightarrow+\infty
+          \qquad\text{as }t\downarrow t_1.
+        \]
+
+  \item If \(u,v\) are positive solutions and
+        \[
+          u(\tau)<v(\tau),
+        \]
+        then
+        \[
+          u(t)<v(t)
+        \]
+        throughout their common interval of existence.
+
+  \item Two positive solutions that agree at one time are identical on their
+        common interval of existence.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For \(t>\tau\), every term inside the brackets in
+\eqref{eq:generalized-logistic-representation} is positive, hence
+\(y(t)>0\). Thus \(u=1/y\) exists and remains positive to the right.
+
+For two solutions \(u,v\), their reciprocals satisfy the same linear
+inhomogeneous equation, so
+\[
+  \frac1{u(t)}-\frac1{v(t)}
+  =
+  e^{B(\tau)-B(t)}
+  \left(
+    \frac1{u(\tau)}-\frac1{v(\tau)}
+  \right).
+\]
+The order statement follows immediately, as does uniqueness.
+
+To the left, the reciprocal solution can cease to be positive only by reaching
+zero. At its first zero \(t_1\),
+\[
+  u(t)=\frac1{y(t)}
+  \longrightarrow+\infty
+  \qquad
+  \text{as }t\downarrow t_1.
+\]
+\end{proof}
+
+
+\subsection*{Asymptotic and Periodic Solutions}
+
+The representation formula already contains useful information about the
+behavior as \(t\to\infty\).
+
+\begin{theorem}[Asymptotic carrying level]
+\label{thm:generalized-logistic-asymptotic}
+Assume
+\[
+  B(t)=\int_0^t b(s)\,ds
+  \longrightarrow+\infty
+  \qquad
+  \text{as }t\to\infty.
+\]
+If \(u\) is a positive solution of
+\eqref{eq:generalized-logistic} and the limit
+\[
+  \lim_{t\to\infty}\frac{b(t)}{c(t)}
+\]
+exists, then
+\begin{equation}
+  \lim_{t\to\infty}u(t)
+  =
+  \lim_{t\to\infty}\frac{b(t)}{c(t)}.
+  \label{eq:generalized-logistic-asymptotic-limit}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  y(t)=\frac{Z(t)}{N(t)},
+\]
+where
+\[
+  Z(t)
+  =
+  e^{B(\tau)}y(\tau)
+  +
+  \int_{\tau}^{t}c(s)e^{B(s)}\,ds,
+  \qquad
+  N(t)=e^{B(t)}.
+\]
+Then
+\[
+  \frac{Z'(t)}{N'(t)}
+  =
+  \frac{c(t)e^{B(t)}}
+       {b(t)e^{B(t)}}
+  =
+  \frac{c(t)}{b(t)}.
+\]
+Applying l'Hospital's rule to the representation of \(y=1/u\) gives
+\[
+  \lim_{t\to\infty}y(t)
+  =
+  \lim_{t\to\infty}\frac{c(t)}{b(t)}.
+\]
+Taking reciprocals yields
+\eqref{eq:generalized-logistic-asymptotic-limit}.
+\end{proof}
+
+We next turn to periodic coefficients.
+
+\begin{definition}[Periodic function]
+Let \(T>0\). A function \(f:\mathbb{R}\to\mathbb{R}\) is
+\emph{\(T\)-periodic} if
+\[
+  f(t+T)=f(t)
+  \qquad
+  \text{for every }t\in\mathbb{R}.
+\]
+\end{definition}
+
+\begin{theorem}[Periodic generalized logistic solution]
+\label{thm:generalized-logistic-periodic}
+Suppose \(b\) and \(c\) are positive \(T\)-periodic functions.
+Then \eqref{eq:generalized-logistic} has exactly one positive
+\(T\)-periodic solution.
+\end{theorem}
+
+\begin{proof}
+It is enough to determine a unique positive solution satisfying
+\[
+  u(0)=u(T).
+\]
+For \(y=1/u\), formula
+\eqref{eq:generalized-logistic-representation} with \(\tau=0\) gives
+\[
+  y(T)
+  =
+  e^{-B(T)}
+  \left[
+    y(0)+
+    \int_0^T c(s)e^{B(s)}\,ds
+  \right].
+\]
+The condition \(y(T)=y(0)=:y_0\) is therefore equivalent to
+\begin{equation}
+  y_0\bigl(e^{B(T)}-1\bigr)
+  =
+  \int_0^T c(s)e^{B(s)}\,ds.
+  \label{eq:periodic-logistic-initial-value}
+\end{equation}
+Since \(b>0\),
+\[
+  B(T)>0,
+\]
+and the right-hand side of
+\eqref{eq:periodic-logistic-initial-value} is positive. Hence there is exactly
+one \(y_0>0\), and therefore exactly one \(u_0=1/y_0>0\), satisfying the
+periodicity condition.
+
+Let \(u\) be the corresponding solution and define
+\[
+  v(t):=u(t+T).
+\]
+Periodicity of \(b\) and \(c\) implies that \(v\) also solves
+\eqref{eq:generalized-logistic}; moreover,
+\[
+  v(0)=u(T)=u(0).
+\]
+Uniqueness gives
+\[
+  v(t)=u(t),
+\]
+hence \(u(t+T)=u(t)\) for every \(t\).
+\end{proof}
+
+
+\subsection*{The Distinguished Positively Bounded Solution}
+
+The constant-coefficient logistic equation possesses a distinguished solution
+\(u=b/c\): it remains uniformly away from both \(0\) and \(+\infty\), and all
+positive solutions approach it as \(t\to\infty\).
+An analogous solution exists for variable coefficients.
+
+\begin{definition}[Positively bounded function]
+A function \(f:\mathbb{R}\to\mathbb{R}\) is called
+\emph{positively bounded} if there exist constants
+\[
+  0<m<M<\infty
+\]
+such that
+\[
+  m<f(t)<M
+  \qquad
+  \text{for all }t\in\mathbb{R}.
+\]
+\end{definition}
+
+Products, sums, and quotients of positively bounded positive functions are
+again positively bounded.
+
+\begin{theorem}[Distinguished bounded solution]
+\label{thm:generalized-logistic-distinguished}
+Assume that \(b\) and \(c\) are positively bounded on \(\mathbb{R}\).
+Then the generalized logistic equation
+\eqref{eq:generalized-logistic} possesses exactly one positively bounded
+solution
+\[
+  \phi:\mathbb{R}\to(0,\infty).
+\]
+Moreover, every positive solution \(u\) satisfies
+\begin{equation}
+  u(t)-\phi(t)\longrightarrow0
+  \qquad
+  \text{as }t\to\infty.
+  \label{eq:generalized-logistic-attraction}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It is enough to study the reciprocal linear equation
+\[
+  y'=-by+c.
+\]
+
+Choose constants
+\[
+  0<\alpha<\beta,
+  \qquad
+  0<\gamma<\delta,
+\]
+such that
+\[
+  \alpha<b(t)<\beta,
+  \qquad
+  \gamma<
+  \frac{c(t)}{b(t)}
+  <\delta
+\]
+for every \(t\in\mathbb{R}\). Then
+\[
+  \alpha t<B(t)<\beta t
+  \qquad (t>0),
+\]
+while the inequalities reverse in the appropriate order for \(t<0\).
+In particular,
+\[
+  e^{B(t)}\longrightarrow0
+  \qquad
+  \text{as }t\to-\infty.
+\]
+
+Define
+\begin{equation}
+  y_*(t)
+  :=
+  e^{-B(t)}
+  \int_{-\infty}^{t}
+  c(s)e^{B(s)}\,ds.
+  \label{eq:distinguished-reciprocal}
+\end{equation}
+The integral converges because \(B(s)\to-\infty\) at least linearly as
+\(s\to-\infty\). Moreover,
+\[
+  c(s)
+  <
+  \delta b(s),
+\]
+so
+\[
+  \int_{-\infty}^{t}
+  c(s)e^{B(s)}\,ds
+  <
+  \delta
+  \int_{-\infty}^{t}
+  b(s)e^{B(s)}\,ds
+  =
+  \delta e^{B(t)}.
+\]
+Similarly,
+\[
+  \int_{-\infty}^{t}
+  c(s)e^{B(s)}\,ds
+  >
+  \gamma e^{B(t)}.
+\]
+Hence
+\begin{equation}
+  \gamma<y_*(t)<\delta
+  \qquad
+  \text{for all }t\in\mathbb{R}.
+  \label{eq:ystar-positive-bounded}
+\end{equation}
+Thus
+\[
+  \phi(t):=\frac1{y_*(t)}
+\]
+is a positively bounded solution of
+\eqref{eq:generalized-logistic}.
+
+Every solution of the reciprocal linear equation has the form
+\begin{equation}
+  y(t)=y_*(t)+Ae^{-B(t)},
+  \qquad A\in\mathbb{R}.
+  \label{eq:all-reciprocal-generalized-logistic}
+\end{equation}
+If \(A\neq0\), then \(e^{-B(t)}\to\infty\) as \(t\to-\infty\). Consequently
+\(y\) cannot remain positively bounded on all of \(\mathbb{R}\). Thus
+\(y_*\), and hence \(\phi\), is the unique positively bounded solution.
+
+It remains to prove
+\eqref{eq:generalized-logistic-attraction}, a conclusion left by Walter as an
+exercise. Let \(u\) be any positive solution and write
+\[
+  y=\frac1u.
+\]
+By \eqref{eq:all-reciprocal-generalized-logistic},
+\[
+  y(t)-y_*(t)=Ae^{-B(t)}.
+\]
+Since \(b\) is bounded below by a positive constant,
+\[
+  B(t)\longrightarrow+\infty,
+\]
+and therefore
+\[
+  y(t)-y_*(t)\longrightarrow0.
+\]
+By \eqref{eq:ystar-positive-bounded}, \(y_*\geq\gamma>0\); hence for all
+sufficiently large \(t\),
+\[
+  y(t)\geq\frac{\gamma}{2}.
+\]
+Therefore
+\[
+  |u(t)-\phi(t)|
+  =
+  \left|
+    \frac1{y(t)}-\frac1{y_*(t)}
+  \right|
+  =
+  \frac{|y(t)-y_*(t)|}
+       {y(t)y_*(t)}
+  \leq
+  \frac{2}{\gamma^2}
+  |y(t)-y_*(t)|
+  \longrightarrow0.
+\]
+\end{proof}
+
+\section{Differential Equations for Families of Curves. Exact Equations}
+\label{sec:differential-equations-families-exact}
+
+The geometric interpretation of a first-order differential equation suggests a
+converse problem. Given a family of curves in the plane, can one construct a
+differential equation whose integral curves are precisely the members of that
+family?
+
+For curves that can everywhere be represented as graphs \(y=y(x)\), one may
+recover the differential equation by differentiating and eliminating the
+parameter. This representation becomes inadequate, however, when vertical
+tangents or closed curves occur. The symmetric form of a first-order equation
+removes this artificial distinction between \(x\) and \(y\).
+
+
+\subsection{Families of Curves and Symmetric Differential Equations}
+
+Suppose a family of differentiable curves covers a domain
+\(D\subseteq\mathbb{R}^2\) simply, in the sense that exactly one curve of the
+family passes through each point of \(D\). If the slope of this curve at
+\((x,y)\) is well defined and finite, it determines a function \(f(x,y)\), and
+the family may locally be described by
+\[
+  y'=f(x,y).
+\]
+
+The restriction to finite slopes is unnecessary. A more symmetric
+representation is
+\begin{equation}
+  g(x,y)\,dx+h(x,y)\,dy=0.
+  \label{eq:symmetric-first-order}
+\end{equation}
+For a parametrized curve
+\[
+  x=x(t),
+  \qquad
+  y=y(t),
+\]
+this means
+\begin{equation}
+  g(x,y)\dot x+h(x,y)\dot y=0.
+  \label{eq:symmetric-parametric}
+\end{equation}
+
+Throughout the geometric discussion we assume
+\begin{equation}
+  g(x,y)^2+h(x,y)^2>0
+  \qquad
+  \text{in }D,
+  \label{eq:symmetric-nondegenerate}
+\end{equation}
+and require a parametrized solution to be regular:
+\begin{equation}
+  \dot x(t)^2+\dot y(t)^2>0.
+  \label{eq:regular-parametric-curve}
+\end{equation}
+Thus neither the differential equation nor the parametrization degenerates.
+
+If \(\dot x(t_0)\neq0\), the inverse function theorem allows the curve to be
+written locally as \(y=y(x)\). Dividing
+\eqref{eq:symmetric-parametric} by \(\dot x\) gives
+\begin{equation}
+  g(x,y)+h(x,y)y'=0.
+  \label{eq:symmetric-y-form}
+\end{equation}
+Similarly, wherever \(\dot y\neq0\), one may write \(x=x(y)\) and obtain
+\begin{equation}
+  g(x,y)\frac{dx}{dy}+h(x,y)=0.
+  \label{eq:symmetric-x-form}
+\end{equation}
+
+Consequently, the parametric and explicit descriptions determine the same
+geometric curves; the representation \(y=y(x)\) merely omits points with
+vertical tangents, while \(x=x(y)\) omits points with horizontal tangents.
+
+\begin{example}[Concentric circles]
+The family
+\[
+  x^2+y^2=r^2,
+  \qquad r>0,
+\]
+satisfies
+\[
+  x\,dx+y\,dy=0.
+\]
+If one insists on the explicit form \(y=y(x)\), then
+\[
+  y'=-\frac{x}{y},
+\]
+which fails at the points \(y=0\), precisely where the circles have vertical
+tangents. The symmetric equation has no such defect away from the origin.
+\end{example}
+
+Another advantage of
+\eqref{eq:symmetric-parametric} is invariance under regular
+reparametrization. If
+\[
+  (x(t),y(t))
+\]
+is a solution and \(t=\theta(s)\) is a \(C^1\) change of parameter with
+\(\theta'(s)\neq0\), then
+\[
+  \bigl(x(\theta(s)),y(\theta(s))\bigr)
+\]
+represents the same solution curve and again satisfies
+\eqref{eq:symmetric-parametric}.
+
+Thus the symmetric equation describes the geometry of a curve independently
+of the choice of coordinate used to represent it and independently of the
+speed with which it is traversed.
+
+
+\subsection{Exact Equations and Potential Functions}
+
+Equation
+\eqref{eq:symmetric-first-order} is called \emph{exact} in \(D\) if the
+vector field
+\[
+  (g,h)
+\]
+is a gradient field.
+
+\begin{definition}[Exact differential equation]
+The differential equation
+\[
+  g(x,y)\,dx+h(x,y)\,dy=0
+\]
+is \emph{exact} in a domain \(D\) if there exists
+\(F\in C^1(D)\) such that
+\begin{equation}
+  F_x=g,
+  \qquad
+  F_y=h.
+  \label{eq:potential-gradient}
+\end{equation}
+The function \(F\) is called a \emph{potential function}.
+Equivalently,
+\[
+  dF=g\,dx+h\,dy,
+\]
+so the differential equation becomes
+\[
+  dF=0.
+\]
+\end{definition}
+
+Once a potential function has been found, integration of the differential
+equation is reduced to determining its level curves.
+
+\begin{theorem}[Exact equations and level curves]
+\label{thm:exact-level-curves}
+Let \(g,h\in C(D)\), and suppose
+\eqref{eq:symmetric-first-order} is exact with potential
+\(F\in C^1(D)\).
+
+A regular parametrized curve
+\[
+  (x(t),y(t))
+\]
+is a solution of
+\eqref{eq:symmetric-parametric} if and only if
+\[
+  F(x(t),y(t))
+\]
+is constant.
+
+Likewise, \(y=y(x)\) solves
+\eqref{eq:symmetric-y-form} if and only if
+\[
+  F(x,y(x))
+\]
+is constant, and the analogous statement holds for \(x=x(y)\).
+
+If, in addition,
+\[
+  g^2+h^2>0
+  \qquad\text{in }D,
+\]
+then the level sets
+\begin{equation}
+  F(x,y)=C
+  \label{eq:exact-level-family}
+\end{equation}
+give all solution curves, and locally exactly one such curve passes through
+every point of \(D\).
+\end{theorem}
+
+\begin{proof}
+Along a parametrized curve,
+\[
+  \frac{d}{dt}F(x(t),y(t))
+  =
+  F_x\dot x+F_y\dot y
+  =
+  g\dot x+h\dot y.
+\]
+Thus
+\eqref{eq:symmetric-parametric} holds exactly when
+\(F(x(t),y(t))\) is constant.
+
+The explicit cases follow in the same way. Finally,
+\[
+  \nabla F=(g,h)\neq0
+\]
+under \eqref{eq:symmetric-nondegenerate}. Hence the implicit function theorem
+shows that every level set through a point of \(D\) is locally a unique regular
+curve, representable either as \(y=y(x)\) or as \(x=x(y)\).
+\end{proof}
+
+The remaining question is how to recognize when a potential exists.
+
+\begin{theorem}[Potential criterion]
+\label{thm:potential-criterion}
+Let \(D\subseteq\mathbb{R}^2\) be simply connected and let
+\(g,h\in C^1(D)\). Then
+\[
+  g\,dx+h\,dy
+\]
+is exact in \(D\) if and only if
+\begin{equation}
+  g_y=h_x
+  \qquad
+  \text{in }D.
+  \label{eq:potential-cross-derivative}
+\end{equation}
+In that case, after fixing \(z_0\in D\), a potential can be obtained from
+\begin{equation}
+  F(z)
+  =
+  \int_{z_0}^{z}
+  g\,dx+h\,dy,
+  \label{eq:potential-line-integral}
+\end{equation}
+where the value is independent of the \(C^1\)-path joining \(z_0\) to \(z\).
+\end{theorem}
+
+The theorem is the standard potential-function theorem from multivariable
+analysis. Its topological hypothesis is essential: the equality
+\(g_y=h_x\) is a local condition, while the existence of a single-valued
+global potential is a global statement.
+
+
+\subsection{Integrating Factors}
+
+A nonexact equation may sometimes be converted into an exact one by
+multiplication by a nonvanishing scalar function.
+
+\begin{definition}[Integrating factor]
+Let \(g,h\in C(D)\). A continuous function
+\[
+  M:D\to\mathbb{R},
+  \qquad
+  M(x,y)\neq0,
+\]
+is called an \emph{integrating factor}, or \emph{Euler multiplier}, for
+\eqref{eq:symmetric-first-order} if
+\begin{equation}
+  M(x,y)g(x,y)\,dx
+  +
+  M(x,y)h(x,y)\,dy
+  =
+  0
+  \label{eq:multiplied-exact-equation}
+\end{equation}
+is exact.
+\end{definition}
+
+Because \(M\neq0\), multiplication does not change the solution curves.
+
+If \(D\) is simply connected and
+\[
+  g,h,M\in C^1(D),
+\]
+Theorem~\ref{thm:potential-criterion} gives the criterion
+\begin{equation}
+  (Mg)_y=(Mh)_x.
+  \label{eq:integrating-factor-pde}
+\end{equation}
+Equivalently,
+\begin{equation}
+  gM_y-hM_x
+  =
+  (h_x-g_y)M.
+  \label{eq:integrating-factor-expanded}
+\end{equation}
+
+In general this is itself a first-order partial differential equation for
+\(M\). Thus finding an integrating factor is not a universal algorithm.
+Two useful special ans\"atze, however, reduce the problem to quadrature.
+
+\paragraph{Integrating factors depending only on \(x\).}
+Suppose \(M=M(x)\). Wherever \(h\neq0\),
+\eqref{eq:integrating-factor-pde} becomes
+\[
+  Mg_y=M'h+Mh_x,
+\]
+hence
+\begin{equation}
+  \frac{M'}{M}
+  =
+  \frac{g_y-h_x}{h}.
+  \label{eq:multiplier-only-x}
+\end{equation}
+Therefore an integrating factor depending only on \(x\) exists whenever
+the right-hand side of
+\eqref{eq:multiplier-only-x} is a function of \(x\) alone.
+
+Similarly, if \(M=M(y)\) and \(g\neq0\),
+\begin{equation}
+  \frac{M'}{M}
+  =
+  \frac{h_x-g_y}{g},
+  \label{eq:multiplier-only-y}
+\end{equation}
+and the right-hand side must depend only on \(y\).
+
+\begin{example}[A multiplier depending only on \(x\)]
+Consider Walter's equation
+\begin{equation}
+  y\bigl(2x^2+2xy^2+1\bigr)\,dx
+  +
+  (3y^2+x)\,dy
+  =
+  0.
+  \label{eq:walter-integrating-factor-example}
+\end{equation}
+Here
+\[
+  g(x,y)=y(2x^2+2xy^2+1),
+  \qquad
+  h(x,y)=3y^2+x.
+\]
+The equation is not exact, but
+\[
+  \frac{g_y-h_x}{h}=2x.
+\]
+Hence
+\[
+  M(x)=e^{x^2}
+\]
+is an integrating factor.
+
+For the multiplied equation,
+\[
+  F_x
+  =
+  e^{x^2}y(2x^2+2xy^2+1),
+  \qquad
+  F_y
+  =
+  e^{x^2}(3y^2+x).
+\]
+Integration gives
+\[
+  F(x,y)
+  =
+  e^{x^2}(y^3+xy)
+  =
+  ye^{x^2}(x+y^2).
+\]
+Thus the solution curves are
+\begin{equation}
+  ye^{x^2}(x+y^2)=C.
+  \label{eq:walter-integrating-factor-solutions}
+\end{equation}
+\end{example}
+
+\begin{remark}[The domain belongs to the method]
+An integrating factor may be defined only on a proper subdomain of the
+original equation. Any solution curve lying outside that domain, or along a
+set where the multiplier becomes singular, must therefore be checked
+separately. Multiplying by a nonvanishing function preserves an equation;
+multiplying by a function that vanishes or blows up need not preserve its
+complete solution set.
+\end{remark}
+
+
+\subsection{Autonomous Systems, Phase Plane, and First Integrals}
+
+Associated with the symmetric equation
+\[
+  g(x,y)\,dx+h(x,y)\,dy=0
+\]
+is the autonomous system
+\begin{equation}
+  \dot x=h(x,y),
+  \qquad
+  \dot y=-g(x,y).
+  \label{eq:associated-autonomous-system}
+\end{equation}
+It is called autonomous because the independent variable \(t\) does not
+appear explicitly.
+
+If
+\[
+  (x(t),y(t))
+\]
+is a solution, then for every constant \(c\),
+\[
+  (x(t+c),y(t+c))
+\]
+is again a solution wherever it is defined.
+
+\begin{definition}[Phase plane and trajectory]
+For an autonomous system, the \(xy\)-plane is called the
+\emph{phase plane}. The curve traced by a solution
+\[
+  t\longmapsto(x(t),y(t))
+\]
+is called a \emph{trajectory} or \emph{orbit}. A collection of representative
+trajectories, together with their orientations, is called a
+\emph{phase portrait}.
+\end{definition}
+
+The phase portrait suppresses the explicit time dependence and records the
+geometry of the motion. In favorable cases this geometry can be determined
+without solving for \(x(t)\) and \(y(t)\).
+
+\begin{definition}[First integral]
+A function \(F:D\to\mathbb{R}\) is a \emph{first integral} of
+\eqref{eq:associated-autonomous-system} if
+\[
+  F(x(t),y(t))
+\]
+is constant along every solution.
+\end{definition}
+
+Thus the trajectories lie in level sets
+\[
+  F(x,y)=C.
+\]
+
+\begin{proposition}[Exact equations produce first integrals]
+\label{prop:exact-first-integral}
+Suppose \(M\neq0\) is an integrating factor for
+\[
+  g\,dx+h\,dy=0,
+\]
+and let \(F\) satisfy
+\[
+  \nabla F=(Mg,Mh).
+\]
+Then \(F\) is a first integral of the autonomous system
+\eqref{eq:associated-autonomous-system}.
+\end{proposition}
+
+\begin{proof}
+Along a solution,
+\[
+  \frac{dF}{dt}
+  =
+  Mg\,\dot x+Mh\,\dot y
+  =
+  Mg\,h+Mh(-g)
+  =
+  0.
+\]
+\end{proof}
+
+For example,
+\[
+  \dot x=y,
+  \qquad
+  \dot y=-x
+\]
+corresponds to
+\[
+  x\,dx+y\,dy=0.
+\]
+The function
+\[
+  F(x,y)=\frac12(x^2+y^2)
+\]
+is a first integral, and the nonstationary trajectories are circles centered
+at the origin.
+
+\begin{tcolorbox5}
+A trajectory can often be found before the functions that parametrize it.
+\end{tcolorbox5}
+
+There is an important distinction here. The equation
+\[
+  F(x,y)=C
+\]
+determines a geometric level set, but several questions remain:
+
+\begin{itemize}
+  \item Is the level set locally or globally a single curve?
+  \item Does one solution trace the entire level curve?
+  \item Does it do so in finite time?
+  \item What is the orientation of the trajectory?
+\end{itemize}
+
+Locally, regularity follows from
+\(\nabla F\neq0\) and the implicit function theorem. Global questions require
+additional information about the level sets together with existence,
+continuation, and uniqueness of the underlying ODE. The next example shows
+how these ingredients fit together.
+
+
+\subsection{The Lotka--Volterra Predator--Prey Model}
+
+Consider
+\begin{equation}
+  \dot x=x(a-by),
+  \qquad
+  \dot y=y(-c+dx),
+  \qquad
+  a,b,c,d>0.
+  \label{eq:lotka-volterra}
+\end{equation}
+Here \(x(t)\) denotes the prey population and \(y(t)\) the predator population.
+
+In the absence of predators,
+\[
+  y=0
+  \quad\Longrightarrow\quad
+  \dot x=ax,
+\]
+so the prey population grows exponentially. The factor
+\[
+  a-by
+\]
+models the reduction in its growth rate caused by predation.
+
+Similarly,
+\[
+  x=0
+  \quad\Longrightarrow\quad
+  \dot y=-cy,
+\]
+whereas the presence of prey changes the predator growth rate from
+\(-c\) to
+\[
+  -c+dx.
+\]
+
+The unique positive stationary point is
+\begin{equation}
+  (x_0,y_0)
+  =
+  \left(
+    \frac{c}{d},
+    \frac{a}{b}
+  \right).
+  \label{eq:lotka-positive-equilibrium}
+\end{equation}
+
+As Walter does at this point, we use the existence, uniqueness, and
+continuation theorem for systems that will be proved later in Chapter~III.
+In particular, positive initial data determine a unique solution, and the
+coordinate axes cannot be crossed.
+
+To find the trajectories, write
+\eqref{eq:lotka-volterra} in the form
+\[
+  \dot x=h(x,y),
+  \qquad
+  \dot y=-g(x,y),
+\]
+where
+\[
+  g(x,y)=y(c-dx),
+  \qquad
+  h(x,y)=x(a-by).
+\]
+On the positive quadrant
+\[
+  D_+
+  =
+  \{(x,y):x>0,\ y>0\},
+\]
+the function
+\begin{equation}
+  M(x,y)=\frac1{xy}
+  \label{eq:lotka-integrating-factor}
+\end{equation}
+is an integrating factor, since
+\[
+  Mg=\frac{c}{x}-d,
+  \qquad
+  Mh=\frac{a}{y}-b.
+\]
+A potential function is therefore
+\begin{equation}
+  F(x,y)
+  =
+  c\log x-dx
+  +
+  a\log y-by.
+  \label{eq:lotka-first-integral}
+\end{equation}
+
+It is useful to write
+\[
+  F(x,y)=G(x)+H(y),
+\]
+where
+\[
+  G(x)=c\log x-dx,
+  \qquad
+  H(y)=a\log y-by.
+\]
+Now
+\[
+  G'(x)=\frac{c}{x}-d,
+  \qquad
+  H'(y)=\frac{a}{y}-b.
+\]
+Hence \(G\) is strictly increasing on \((0,x_0)\) and strictly decreasing
+on \((x_0,\infty)\), while \(H\) behaves analogously about \(y_0\).
+Moreover,
+\[
+  G(x)\to-\infty
+  \quad
+  \text{as }x\to0^+\text{ or }x\to\infty,
+\]
+and
+\[
+  H(y)\to-\infty
+  \quad
+  \text{as }y\to0^+\text{ or }y\to\infty.
+\]
+Thus \(F\) has the unique maximum
+\begin{equation}
+  B
+  :=
+  F(x_0,y_0)
+  \label{eq:lotka-max-value}
+\end{equation}
+in the positive quadrant.
+
+\begin{theorem}[Lotka--Volterra phase portrait]
+\label{thm:lotka-volterra-periodic}
+For every
+\[
+  -\infty<\lambda<B,
+\]
+the level set
+\begin{equation}
+  K_\lambda
+  :=
+  \{(x,y)\in D_+:F(x,y)=\lambda\}
+  \label{eq:lotka-level-set}
+\end{equation}
+is a closed Jordan curve surrounding the stationary point
+\((x_0,y_0)\).
+
+Every nonstationary positive solution of
+\eqref{eq:lotka-volterra} is periodic and traces exactly one such curve.
+Along each periodic orbit,
+
+\[
+  x(t)
+  \text{ assumes its extrema when }y(t)=y_0,
+\]
+and
+\[
+  y(t)
+  \text{ assumes its extrema when }x(t)=x_0.
+\]
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  \nabla F(x,y)
+  =
+  \left(
+    \frac{c}{x}-d,
+    \frac{a}{y}-b
+  \right),
+\]
+the only critical point of \(F\) in \(D_+\) is
+\((x_0,y_0)\). Thus
+\[
+  \nabla F\neq0
+  \qquad
+  \text{on }K_\lambda
+\]
+whenever \(\lambda<B\), so each level set is locally a smooth curve.
+
+The behavior of \(G\) and \(H\) shows that \(K_\lambda\) remains a positive
+distance from both coordinate axes and from infinity; hence it is compact.
+For each admissible \(x\), the equation
+\[
+  H(y)=\lambda-G(x)
+\]
+has one solution below \(y_0\) and one above \(y_0\), except at the two
+points where the branches meet at \(y=y_0\). Thus these two branches form one
+closed Jordan curve surrounding \((x_0,y_0)\).
+
+By Proposition~\ref{prop:exact-first-integral},
+\[
+  F(x(t),y(t))
+\]
+is constant along every positive solution. A nonstationary solution therefore
+remains on one \(K_\lambda\).
+
+The vector field in \eqref{eq:lotka-volterra} does not vanish on
+\(K_\lambda\), since its only positive zero is
+\((x_0,y_0)\), which does not belong to \(K_\lambda\).
+The trajectory therefore cannot stop at an ordinary point of the curve.
+Because \(K_\lambda\) is compact, the continuation theorem gives existence
+for all time, and the solution successively traverses all four portions of the
+level curve.
+
+Indeed,\phantomsection
+\[
+  \operatorname{sgn}\dot x
+  =
+  \operatorname{sgn}(y_0-y),
+  \qquad
+  \operatorname{sgn}\dot y
+  =
+  \operatorname{sgn}(x-x_0).
+  \label{eq:lotka-signs}
+\]
+Hence the orbit is traversed counterclockwise:
+on the lower part \(x\) increases, on the right part \(y\) increases, on the
+upper part \(x\) decreases, and on the left part \(y\) decreases.
+
+Since the vector field is continuous and nonzero on the compact curve
+\(K_\lambda\), its norm has a positive minimum there. Thus the entire compact
+curve is traversed in finite time. Consequently there is a smallest \(T>0\)
+such that
+\[
+  (x(T),y(T))=(x(0),y(0)).
+\]
+Autonomy implies that
+\[
+  (x(t+T),y(t+T))
+\]
+is another solution with the same initial value. Uniqueness therefore gives
+\[
+  x(t+T)=x(t),
+  \qquad
+  y(t+T)=y(t),
+\]
+so the solution is periodic.
+
+Finally,
+\[
+  \dot x=0
+  \quad\Longleftrightarrow\quad
+  y=y_0
+\]
+for positive \(x\), and
+\[
+  \dot y=0
+  \quad\Longleftrightarrow\quad
+  x=x_0
+\]
+for positive \(y\). These are precisely the points at which the corresponding
+coordinate assumes its maximum or minimum.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+
+  \draw[->] (0,0) -- (5.6,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,4.5) node[above] {$y$};
+
+  % Positive equilibrium
+  \coordinate (E) at (2.8,2.1);
+
+  % Nullclines
+  \draw[dashed] (2.8,0.15) -- (2.8,4.05);
+  \draw[dashed] (0.15,2.1) -- (5.15,2.1);
+
+  \node[below] at (2.8,0) {$x_0$};
+  \node[left] at (0,2.1) {$y_0$};
+
+  % Schematic level curves
+  \draw[thick, smooth cycle]
+    plot coordinates {
+      (1.65,2.10)
+      (1.95,1.28)
+      (2.80,0.98)
+      (3.78,1.25)
+      (4.10,2.10)
+      (3.76,2.95)
+      (2.80,3.25)
+      (1.95,2.92)
+    };
+
+  \draw[thick, smooth cycle]
+    plot coordinates {
+      (0.95,2.10)
+      (1.30,0.80)
+      (2.80,0.42)
+      (4.45,0.78)
+      (4.95,2.10)
+      (4.45,3.42)
+      (2.80,3.88)
+      (1.30,3.42)
+    };
+
+  \fill (E) circle (1.6pt);
+  \node[above right,font=\small,inner sep=1.5pt] at (2.86,2.18) {$(x_0,y_0)$};
+
+  % Orientation arrows: counterclockwise
+  \draw[->,thick] (4.09,1.78) -- (4.09,2.35);
+  \draw[->,thick] (3.25,3.23) -- (2.60,3.25);
+  \draw[->,thick] (1.68,2.38) -- (1.68,1.80);
+  \draw[->,thick] (2.35,1.02) -- (3.05,1.02);
+
+  \node at (4.88,4.13) {$F(x,y)=\lambda$};
+
+\end{tikzpicture}
+\caption{Schematic phase portrait of the Lotka--Volterra system.  Positive
+nonstationary trajectories are closed level curves of the first integral and
+surround the positive stationary point.}
+\label{fig:lotka-volterra-phase-portrait}
+\end{figure}
+
+The figure summarizes the qualitative cycle. If the solution starts at
+\[
+  x=x_0,
+  \qquad
+  y<y_0,
+\]
+the predator population is initially minimal. The prey population increases,
+which eventually causes the predator population to increase; the growing
+predator population then suppresses the prey, after which the decrease in prey
+causes the predator population to decline. The process repeats periodically.
+
+The important point is not the ecological interpretation itself but the
+method:
+
+\[
+  \boxed{
+    \text{integrating factor}
+    \longrightarrow
+    \text{first integral}
+    \longrightarrow
+    \text{level-set geometry}
+    \longrightarrow
+    \text{qualitative dynamics}.
+  }
+\]
+
+
+\subsection{Exercises}
+
+\begin{exercise}[An exact equation]
+Determine all solution curves of
+\[
+  \bigl(\cos(x+y^2)+3y\bigr)\,dx
+  +
+  \bigl(2y\cos(x+y^2)+3x\bigr)\,dy
+  =
+  0.
+\]
+Describe the local geometry of the solution curve through the origin.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set
+\[
+  g(x,y)=\cos(x+y^2)+3y,
+  \qquad
+  h(x,y)=2y\cos(x+y^2)+3x.
+\]
+Check that
+\[
+  g_y=h_x.
+\]
+A potential is
+\[
+  F(x,y)
+  =
+  \sin(x+y^2)+3xy.
+\]
+Hence the solution curves are
+\[
+  \sin(x+y^2)+3xy=C.
+\]
+The curve through the origin has \(C=0\). Since
+\[
+  \nabla F(0,0)=(1,0),
+\]
+the level curve is regular there and has a vertical tangent.
+\end{proofidea}
+
+
+\begin{exercise}[A singular integrating factor and a missing solution]
+Consider
+\[
+  y(1+xy)\,dx=x\,dy.
+\]
+
+\begin{enumerate}
+  \item Find an integrating factor \(M=M(y)\) on the regions \(y>0\) and
+        \(y<0\).
+  \item Determine the corresponding implicit solution curves.
+  \item Check separately whether \(y=0\) is a solution curve.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  g=y(1+xy),
+  \qquad
+  h=-x.
+\]
+Then
+\[
+  \frac{h_x-g_y}{g}
+  =
+  -\frac{2}{y},
+\]
+so one may take
+\[
+  M(y)=y^{-2}.
+\]
+The multiplied form is exact:
+\[
+  \left(\frac1y+x\right)\,dx
+  -
+  \frac{x}{y^2}\,dy
+  =
+  0,
+\]
+with potential
+\[
+  F(x,y)
+  =
+  \frac{x}{y}+\frac{x^2}{2}.
+\]
+Thus
+\[
+  \frac{x}{y}+\frac{x^2}{2}=C
+\]
+gives the nonzero branches. Since the multiplier is singular at \(y=0\),
+that line must be checked in the original equation; it is indeed an additional
+solution curve.
+\end{proofidea}
+
+
+\begin{exercise}[Mean populations in a periodic Lotka--Volterra orbit]
+Let \((x(t),y(t))\) be a positive \(T\)-periodic solution of
+\eqref{eq:lotka-volterra}. Show that
+\[
+  \frac1T\int_0^T x(t)\,dt=x_0=\frac{c}{d},
+  \qquad
+  \frac1T\int_0^T y(t)\,dt=y_0=\frac{a}{b}.
+\]
+Thus the time average over one period equals the positive stationary
+population.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Divide the two equations by \(x\) and \(y\):
+\[
+  \frac{\dot x}{x}=a-by,
+  \qquad
+  \frac{\dot y}{y}=-c+dx.
+\]
+Integrate over one period. Periodicity gives
+\[
+  \int_0^T\frac{\dot x}{x}\,dt
+  =
+  \log x(T)-\log x(0)=0,
+\]
+and similarly for \(y\). The two asserted mean-value identities follow.
+\end{proofidea}
+
+
+\begin{exercise}[A generalized predator--prey first integral]
+Consider the autonomous system
+\[
+  \dot x=W(x,y)h(y),
+  \qquad
+  \dot y=-W(x,y)g(x),
+\]
+where \(W>0\), and where \(g,h\) are continuous and have positive zeros
+\[
+  g(x_0)=0,
+  \qquad
+  h(y_0)=0.
+\]
+
+\begin{enumerate}
+  \item Show that
+        \[
+          F(x,y)=G(x)+H(y),
+          \qquad
+          G(x)=\int_{x_0}^{x}g(s)\,ds,
+          \qquad
+          H(y)=\int_{y_0}^{y}h(s)\,ds,
+        \]
+        is constant along every solution.
+
+  \item Suppose \(g\) and \(h\) are strictly decreasing on
+        \((0,\infty)\), and
+        \[
+          G(0+)=H(0+)=-\infty,
+          \qquad
+          G(x),H(y)\to-\infty
+          \quad\text{as }x,y\to\infty.
+        \]
+        Explain why the nonstationary positive level curves have the same
+        closed-orbit structure as in the Lotka--Volterra model.
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Along a solution,
+\[
+  \frac{dF}{dt}
+  =
+  g(x)\dot x+h(y)\dot y
+  =
+  W(x,y)g(x)h(y)
+  -
+  W(x,y)h(y)g(x)
+  =
+  0.
+\]
+Under the additional hypotheses, \(G\) and \(H\) each have a unique maximum
+at their positive zero and tend to \(-\infty\) at both ends. Repeat the
+level-set argument used in
+Theorem~\ref{thm:lotka-volterra-periodic}: the noncritical level sets are
+compact closed curves surrounding \((x_0,y_0)\). Since \(W>0\), it changes
+only the speed along the orbit, not its orientation or its first integral.
+\end{proofidea}
+
+\section{Implicit First Order Differential Equations}
+\label{sec:implicit-first-order-equations}
+
+We now turn from equations already solved for the derivative to the general
+implicit first-order equation
+\begin{equation}
+  F(x,y,y')=0.
+  \label{eq:implicit-first-order}
+\end{equation}
+It is convenient to write
+\[
+  p=y'
+\]
+and regard
+\[
+  F(x,y,p)=0
+\]
+as a relation among the point \((x,y)\) and the slope \(p\).
+
+Throughout this section, \(F\) is assumed to be continuous on a domain
+\(D\subseteq\mathbb{R}^3\), with additional differentiability hypotheses stated
+when needed.
+
+Unlike an explicit equation
+\[
+  y'=f(x,y),
+\]
+an implicit equation may assign several slopes to the same point
+\((x,y)\). Thus the geometry of its direction field is naturally a geometry
+of \emph{line elements} rather than a single-valued slope field.
+
+
+\subsection{Regular and Singular Line Elements}
+
+A line element \((x,y,p)\in D\) belongs to the implicit differential equation
+if
+\[
+  F(x,y,p)=0.
+\]
+
+\begin{definition}[Regular and singular line elements]
+Let
+\[
+  F(x_0,y_0,p_0)=0.
+\]
+The line element
+\[
+  (x_0,y_0,p_0)
+\]
+is called \emph{regular} if there exists a neighborhood
+\(U\subseteq\mathbb{R}^3\) of \((x_0,y_0,p_0)\) in which the equation
+\(F(x,y,p)=0\) can be written uniquely in the form
+\begin{equation}
+  p=f(x,y),
+  \label{eq:implicit-locally-explicit}
+\end{equation}
+with \(f\) continuous.
+
+A line element that is not regular is called \emph{singular}.
+A solution curve is called regular, respectively singular, if all of its
+line elements are regular, respectively singular.
+
+A point \((x_0,y_0)\) in the \(xy\)-plane is called a
+\emph{singular point} of the differential equation if there exists at least one
+singular line element \((x_0,y_0,p_0)\).
+\end{definition}
+
+Thus regularity means precisely that, near the given line element, the
+implicit equation is locally an ordinary explicit differential equation.
+
+\begin{theorem}[Regular line elements]
+\label{thm:regular-line-element}
+Suppose \(F\) and \(F_p\) are continuous in a neighborhood of
+\[
+  (x_0,y_0,p_0),
+  \qquad
+  F(x_0,y_0,p_0)=0.
+\]
+If
+\begin{equation}
+  F_p(x_0,y_0,p_0)\neq0,
+  \label{eq:regular-line-element-condition}
+\end{equation}
+then \((x_0,y_0,p_0)\) is a regular line element.
+\end{theorem}
+
+\begin{proof}
+The implicit function theorem applied to
+\[
+  F(x,y,p)=0
+\]
+with \(p\) as the dependent variable gives neighborhoods of
+\((x_0,y_0)\) and \(p_0\), together with a unique continuously defined
+function
+\[
+  p=f(x,y)
+\]
+whose graph contains precisely the nearby solutions of \(F=0\).
+This is exactly the definition of regularity.
+\end{proof}
+
+Consequently, every singular line element necessarily satisfies
+\begin{equation}
+  F=0,
+  \qquad
+  F_p=0.
+  \label{eq:singular-candidate-condition}
+\end{equation}
+
+The converse is false.
+
+\begin{remark}[A necessary condition is not a criterion]
+The equations
+\[
+  F=F_p=0
+\]
+only identify candidates for singular line elements. For example, if
+\[
+  F(x,y,p)=\bigl(p-f(x,y)\bigr)^3,
+\]
+then
+\[
+  F=0
+  \quad\Longleftrightarrow\quad
+  p=f(x,y),
+\]
+so every line element is regular whenever \(f\) is continuous, even though
+\(F_p=0\) at every line element of the differential equation.
+\end{remark}
+
+\begin{example}[A genuinely singular direction field]
+Consider
+\begin{equation}
+  (y')^2=4x^2.
+  \label{eq:implicit-parabola-example}
+\end{equation}
+Here
+\[
+  F(x,y,p)=p^2-4x^2,
+\]
+and
+\[
+  F=0
+  \quad\Longleftrightarrow\quad
+  p=\pm2x.
+\]
+Thus the equation has two slope branches
+\[
+  y'=2x,
+  \qquad
+  y'=-2x,
+\]
+with solution families
+\begin{equation}
+  y=x^2+C,
+  \qquad
+  y=-x^2+C.
+  \label{eq:implicit-parabola-solutions}
+\end{equation}
+
+If \(x\neq0\), the two line elements have distinct nonzero values of
+\(F_p=2p\) and are regular. At \(x=0\), however, the two branches merge:
+\[
+  p=0,
+  \qquad
+  F_p=0.
+\]
+Hence every line element
+\[
+  (0,y,0)
+\]
+is singular, and every point on the \(y\)-axis is a singular point.
+\end{example}
+
+The example illustrates the characteristic feature of an implicit
+differential equation: different local slope branches may merge at singular
+line elements.
+
+
+\subsection{Parametrization by the Slope}
+
+Many solvable implicit equations admit a natural parametrization in which the
+slope itself is used as the parameter.
+
+Let
+\[
+  p=y'
+\]
+and consider a \(C^1\)-parametrized curve
+\[
+  p\longmapsto\bigl(x(p),y(p)\bigr).
+\]
+For this curve to have slope \(p\), the derivatives must satisfy
+\begin{equation}
+  y_p(p)=p\,x_p(p).
+  \label{eq:slope-parameter-condition}
+\end{equation}
+
+Indeed, if
+\[
+  x_p(p)\neq0,
+\]
+then the curve is locally expressible as \(y=\phi(x)\), and
+\[
+  \frac{dy}{dx}
+  =
+  \frac{y_p}{x_p}
+  =
+  p.
+\]
+
+Conversely, suppose a curve is given explicitly by
+\[
+  y=\phi(x).
+\]
+If
+\[
+  p=\phi'(x)
+\]
+can locally be solved for \(x=x(p)\), then
+\[
+  y(p)=\phi(x(p))
+\]
+satisfies
+\[
+  y_p
+  =
+  \phi'(x(p))x_p
+  =
+  p\,x_p.
+\]
+
+A sufficient local condition for this inversion is
+\[
+  \phi''(x)\neq0.
+\]
+
+\begin{remark}[What slope parametrization misses]
+The parameter \(p=y'\) can be used only where the slope varies sufficiently
+to serve as a local coordinate. In particular, a straight line
+\[
+  y=cx+d
+\]
+has constant slope \(p=c\) and cannot be represented by a nontrivial curve
+\((x(p),y(p))\) with \(p\) as parameter. Exceptional straight-line solutions
+must therefore always be checked separately.
+\end{remark}
+
+This is the main caution behind all of the reductions below.
+
+Suppose now that
+\[
+  F(x,y,p)=0.
+\]
+A slope-parametrized solution must satisfy the pair of equations
+\begin{equation}
+  F(x(p),y(p),p)=0,
+  \qquad
+  y_p=p\,x_p.
+  \label{eq:implicit-parametric-system}
+\end{equation}
+The problem is therefore reduced from finding a function \(y(x)\) directly
+to solving these two equations for \(x(p)\) and \(y(p)\).
+
+
+\subsection{Two Basic Parametric Reductions}
+
+Two simple classes illustrate the mechanism.
+
+\paragraph{The equation \(x=g(y')\).}
+Let
+\[
+  x=g(y'),
+  \qquad
+  g\in C^1(J).
+\]
+Setting \(p=y'\) gives
+\[
+  x(p)=g(p).
+\]
+Hence
+\[
+  x_p=g'(p),
+\]
+and \eqref{eq:slope-parameter-condition} yields
+\[
+  y_p=p\,g'(p).
+\]
+Therefore the parametric solution family is
+\begin{equation}
+  \boxed{
+  \begin{aligned}
+    x(p)&=g(p),\\
+    y(p)&=C+\int p\,g'(p)\,dp.
+  \end{aligned}}
+  \label{eq:x-g-yprime-parametric}
+\end{equation}
+
+As Walter emphasizes, this construction contains no straight-line segments;
+such solutions, if present for a particular equation, must be detected
+separately.
+
+\paragraph{The equation \(y=g(y')\).}
+Now consider
+\[
+  y=g(y'),
+  \qquad
+  g\in C^1(J).
+\]
+Then
+\[
+  y(p)=g(p),
+\]
+so
+\[
+  g'(p)
+  =
+  y_p
+  =
+  p\,x_p.
+\]
+On an interval on which \(p\neq0\),
+\begin{equation}
+  \boxed{
+  \begin{aligned}
+    y(p)&=g(p),\\
+    x(p)&=C+\int\frac{g'(p)}{p}\,dp.
+  \end{aligned}}
+  \label{eq:y-g-yprime-parametric}
+\end{equation}
+
+If
+\[
+  0\in J,
+\]
+the constant function
+\begin{equation}
+  y(x)\equiv g(0)
+  \label{eq:y-g-zero-slope-solution}
+\end{equation}
+is an additional solution and is lost if one divides by \(p\).
+
+\begin{tcolorbox5}
+A reduction is complete only after every divided factor has been checked for exceptional solutions.
+\end{tcolorbox5}
+
+
+\subsection{Clairaut Equations and Envelopes}
+
+A particularly important implicit equation is
+\begin{equation}
+  y=xy'+g(y'),
+  \label{eq:clairaut}
+\end{equation}
+where
+\[
+  g\in C^1(J).
+\]
+This is Clairaut's differential equation.
+
+Set
+\[
+  p=y'.
+\]
+A slope-parametrized branch must satisfy
+\[
+  y(p)=x(p)p+g(p).
+\]
+Differentiation gives
+\[
+  y_p
+  =
+  p\,x_p+x+g'(p).
+\]
+Using
+\[
+  y_p=p\,x_p,
+\]
+we obtain
+\[
+  x=-g'(p).
+\]
+Thus the distinguished parametric branch is
+\begin{equation}
+  \boxed{
+  \begin{aligned}
+    x(p)&=-g'(p),\\
+    y(p)&=g(p)-p\,g'(p).
+  \end{aligned}}
+  \label{eq:clairaut-envelope-parametric}
+\end{equation}
+
+This is not the whole solution set. For every constant \(c\in J\),
+\begin{equation}
+  y=cx+g(c)
+  \label{eq:clairaut-lines}
+\end{equation}
+is also a solution, since \(y'=c\).
+
+The relation between the two families is geometric.
+
+\begin{proposition}[Clairaut envelope]
+\label{prop:clairaut-envelope}
+For every \(c\in J\), the curve
+\eqref{eq:clairaut-envelope-parametric} passes through
+\[
+  \bigl(x(c),y(c)\bigr)
+  =
+  \bigl(-g'(c),\,g(c)-c g'(c)\bigr),
+\]
+and the line
+\[
+  y=cx+g(c)
+\]
+passes through the same point.
+
+Whenever the parametric curve is regular there, its slope is \(c\).
+Consequently the curve
+\eqref{eq:clairaut-envelope-parametric} is the envelope of the family of
+straight-line solutions \eqref{eq:clairaut-lines}.
+\end{proposition}
+
+\begin{proof}
+Substituting \(x=-g'(c)\) into the line gives
+\[
+  cx+g(c)
+  =
+  -c g'(c)+g(c)
+  =
+  y(c).
+\]
+Moreover,
+\[
+  y_p
+  =
+  -p g''(p),
+  \qquad
+  x_p
+  =
+  -g''(p).
+\]
+Thus, whenever \(g''(p)\neq0\),
+\[
+  \frac{dy}{dx}
+  =
+  \frac{y_p}{x_p}
+  =
+  p.
+\]
+At \(p=c\), the envelope and the line therefore have the same slope \(c\).
+\end{proof}
+
+If
+\[
+  g\in C^2(J),
+  \qquad
+  g''(p)\neq0
+  \quad\text{on }J,
+\]
+then
+\[
+  x_p=-g''(p)\neq0,
+\]
+so the envelope is locally a genuine \(C^1\) graph \(y=\phi(x)\) and is
+itself a solution of the Clairaut equation.
+
+Walter records a stronger classification under these hypotheses: every
+solution is obtained either from the envelope, from one of the straight lines
+\eqref{eq:clairaut-lines}, or by splicing a portion of the envelope to one of
+its tangent lines. The complete proof is substantially longer and is not
+reproduced here.
+
+\begin{example}[Walter's exponential Clairaut equation]
+\label{ex:clairaut-exponential}
+Consider
+\begin{equation}
+  y=xy'+e^{y'}.
+  \label{eq:clairaut-exponential}
+\end{equation}
+The straight-line solutions are
+\begin{equation}
+  y=cx+e^c,
+  \qquad c\in\mathbb{R}.
+  \label{eq:clairaut-exponential-lines}
+\end{equation}
+The envelope is
+\[
+  x=-e^p,
+  \qquad
+  y=(1-p)e^p.
+\]
+Since \(x<0\),
+\[
+  p=\log(-x),
+\]
+and the envelope can also be written explicitly as
+\begin{equation}
+  y
+  =
+  x\bigl(\log(-x)-1\bigr),
+  \qquad x<0.
+  \label{eq:clairaut-exponential-envelope}
+\end{equation}
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+
+  \draw[->] (-5.2,0) -- (1.7,0) node[right] {$x$};
+  \draw[->] (0,-1.5) -- (0,4.7) node[above] {$y$};
+
+  % Straight-line solutions y = c x + e^c
+  \draw[domain=-4.8:1.1,samples=2]
+    plot (\x,{-1*\x+exp(-1)});
+  \node[left] at (-4.8,{4.8+exp(-1)}) {$c=-1$};
+
+  \draw[domain=-4.8:1.1,samples=2]
+    plot (\x,{-0.5*\x+exp(-0.5)});
+  \node[left] at (-4.8,{2.4+exp(-0.5)}) {$c=-\frac12$};
+
+  \draw[domain=-4.8:1.1,samples=2]
+    plot (\x,{1}) node[right] {$c=0$};
+
+  \draw[domain=-4.8:1.1,samples=2]
+    plot (\x,{0.5*\x+exp(0.5)}) node[right] {$c=\frac12$};
+
+  \draw[domain=-3.8:0.75,samples=2]
+    plot (\x,{\x+exp(1)}) node[right] {$c=1$};
+
+  % Envelope
+  \draw[very thick,domain=-1.55:1.45,samples=100,smooth,variable=\p]
+    plot ({-exp(\p)},{(1-\p)*exp(\p)});
+
+  \draw[->,thin] (-4.65,-1.35) node[left] {\small envelope}
+    -- ({-exp(1.35)},{-0.35*exp(1.35)});
+
+  \fill (-1,1) circle (1.4pt);
+  \node[below] at (-1,0) {$-1$};
+
+\end{tikzpicture}
+\caption{The straight-line solutions of
+\(y=xy'+e^{y'}\) and their envelope
+\(y=x(\log(-x)-1)\), \(x<0\).}
+\label{fig:clairaut-envelope}
+\end{figure}
+
+The example makes visible why the slope-parametrization method and the
+exceptional straight-line branches must be considered simultaneously:
+the latter are precisely the tangent family from which the former arises as an
+envelope.
+
+
+\subsection{d'Alembert Equations and Integration by Differentiation}
+
+Clairaut's equation is generalized by
+\begin{equation}
+  y=x f(y')+g(y'),
+  \label{eq:dalembert}
+\end{equation}
+where
+\[
+  f,g\in C^1(J).
+\]
+This is d'Alembert's differential equation.
+
+Set again
+\[
+  p=y'.
+\]
+Then
+\[
+  y(p)=x(p)f(p)+g(p).
+\]
+Differentiating gives
+\[
+  y_p
+  =
+  x_p f(p)+x f'(p)+g'(p).
+\]
+Since \(y_p=p x_p\),
+\begin{equation}
+  \bigl(p-f(p)\bigr)x_p
+  =
+  x f'(p)+g'(p).
+  \label{eq:dalembert-linear-pre}
+\end{equation}
+
+On every interval on which
+\[
+  p-f(p)\neq0,
+\]
+this becomes the first-order linear equation
+\begin{equation}
+  x_p
+  -
+  \frac{f'(p)}{p-f(p)}x
+  =
+  \frac{g'(p)}{p-f(p)}.
+  \label{eq:dalembert-linear}
+\end{equation}
+Once \(x(p)\) has been found,
+\[
+  y(p)=x(p)f(p)+g(p).
+\]
+
+As before, the division by \(p-f(p)\) may lose special solutions.
+A straight line
+\[
+  y=cx+d
+\]
+solves \eqref{eq:dalembert} precisely when
+\begin{equation}
+  f(c)=c,
+  \qquad
+  d=g(c).
+  \label{eq:dalembert-line-condition}
+\end{equation}
+
+Thus the d'Alembert method consists of two logically separate tasks:
+solve the linear equation for the varying-slope branches, and separately
+inspect the roots of \(f(c)-c\).
+
+\begin{example}[A d'Alembert reduction]
+Walter considers
+\begin{equation}
+  y
+  =
+  x\left(
+    y'+\frac1{y'}
+  \right)
+  +(y')^4.
+  \label{eq:walter-dalembert-example}
+\end{equation}
+With \(p=y'\neq0\),
+\[
+  f(p)=p+\frac1p,
+  \qquad
+  g(p)=p^4.
+\]
+Equation \eqref{eq:dalembert-linear-pre} becomes
+\[
+  x_p
+  =
+  \left(
+    \frac1p-p
+  \right)x
+  -4p^4.
+\]
+The homogeneous equation has the solution
+\[
+  x_h(p)=p e^{-p^2/2}.
+\]
+Variation of constants gives the general solution
+\begin{equation}
+  x(p)
+  =
+  Cp e^{-p^2/2}
+  +8p-4p^3,
+  \qquad C\in\mathbb{R},
+  \label{eq:walter-dalembert-x}
+\end{equation}
+and therefore
+\begin{equation}
+  y(p)
+  =
+  x(p)\left(p+\frac1p\right)+p^4.
+  \label{eq:walter-dalembert-y}
+\end{equation}
+\end{example}
+
+The preceding calculations are instances of a more general procedure.
+
+\paragraph{Integration by differentiation.}
+Suppose
+\[
+  F(x,y,y')=0
+\]
+admits a slope-parametrized solution
+\[
+  (x(p),y(p)).
+\]
+Then
+\[
+  F(x(p),y(p),p)=0.
+\]
+Differentiating with respect to \(p\),
+\begin{equation}
+  F_x x_p+F_y y_p+F_p=0.
+  \label{eq:implicit-differentiate-F}
+\end{equation}
+Together with
+\[
+  y_p=p x_p,
+\]
+this gives, wherever
+\[
+  F_x+pF_y\neq0,
+\]
+the system
+\begin{equation}
+  \boxed{
+  x_p
+  =
+  -\frac{F_p}{F_x+pF_y},
+  \qquad
+  y_p
+  =
+  -\frac{pF_p}{F_x+pF_y}.
+  }
+  \label{eq:integration-by-differentiation}
+\end{equation}
+
+This is Walter's \emph{integration by differentiation}: differentiating the
+implicit relation produces a new differential equation for the
+slope-parametrized curve.
+
+Two frequently useful forms are especially simple.
+
+If
+\begin{equation}
+  y=G(x,y'),
+  \label{eq:y-G-x-p}
+\end{equation}
+then
+\begin{equation}
+  x_p
+  =
+  \frac{G_p(x,p)}
+       {p-G_x(x,p)},
+  \qquad
+  y(p)=G(x(p),p).
+  \label{eq:y-G-reduction}
+\end{equation}
+
+If
+\begin{equation}
+  x=H(y,y'),
+  \label{eq:x-H-y-p}
+\end{equation}
+then
+\begin{equation}
+  y_p
+  =
+  \frac{pH_p(y,p)}
+       {1-pH_y(y,p)},
+  \qquad
+  x(p)=H(y(p),p).
+  \label{eq:x-H-reduction}
+\end{equation}
+
+The earlier equations
+\[
+  x=g(y'),
+  \qquad
+  y=g(y'),
+\]
+and d'Alembert's equation are special cases in which the resulting equation
+for \(x(p)\) or \(y(p)\) is immediately integrable or linear.
+
+\begin{remark}[Degenerate denominators]
+The formulas
+\eqref{eq:integration-by-differentiation}--\eqref{eq:x-H-reduction}
+are valid only where the displayed denominators do not vanish. Their zeros
+are not algebraic nuisances: they often signal exceptional constant-slope
+branches, singular solutions, or a failure of \(p\) to be a valid local
+parameter. Such cases must be returned to the original implicit equation.
+\end{remark}
+
+
+\subsection{Exercises}
+
+\begin{exercise}[A Clairaut equation with a restricted slope]
+Determine all solutions of
+\begin{equation}
+  y
+  =
+  xy'
+  -
+  \sqrt{y'-1}.
+  \label{ex:clairaut-sqrt}
+\end{equation}
+Find the envelope and specify its domain.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Here
+\[
+  g(p)=-\sqrt{p-1},
+  \qquad
+  p\geq1.
+\]
+The straight-line solutions are
+\[
+  y=cx-\sqrt{c-1},
+  \qquad
+  c\geq1.
+\]
+For the envelope,
+\[
+  x=-g'(p)=\frac1{2\sqrt{p-1}},
+\]
+so \(x>0\) and
+\[
+  p=1+\frac1{4x^2}.
+\]
+Substitute this into
+\[
+  y=g(p)-pg'(p)
+\]
+to obtain the explicit envelope. Check separately the endpoint \(p=1\), where
+the parametrization degenerates.
+\end{proofidea}
+
+
+\begin{exercise}[A degenerate Clairaut family]
+Let \(a,b\in\mathbb{R}\) and consider
+\[
+  y=xy'+ay'+b.
+\]
+Show that every solution obtained from the constant-slope family is a line
+through one fixed point. What does the formal envelope
+\eqref{eq:clairaut-envelope-parametric} become? Is it itself a solution curve?
+\end{exercise}
+
+% Keep the two short, display-heavy derivations together on the same page.
+\begingroup
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\begin{proofidea}[Solution idea]
+Here
+\[
+  g(p)=ap+b,
+  \qquad
+  g'(p)=a,
+  \qquad
+  g''(p)=0.
+\]
+Thus the line family is
+\[
+  y=cx+ac+b
+  =
+  c(x+a)+b,
+\]
+so every line passes through
+\[
+  (-a,b).
+\]
+The formal envelope formula gives only the single point
+\[
+  x=-a,
+  \qquad
+  y=b.
+\]
+Since this is not a one-dimensional solution curve, it is not a solution of
+the differential equation. This is precisely where the condition
+\(g''\neq0\) in the regular-envelope discussion fails.
+\end{proofidea}
+
+
+\begin{exercise}[An exceptional straight line in slope parametrization]
+Determine the solutions in parametric form of Walter's equation
+\begin{equation}
+  y=x(y')^2+\log\bigl((y')^2\bigr).
+  \label{ex:parametric-log}
+\end{equation}
+Identify the solution that is lost when the reduction is divided by
+\(1-p\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Put
+\[
+  p=y'\neq0.
+\]
+Then
+\[
+  y=xp^2+\log(p^2),
+  \qquad
+  y_p=p x_p.
+\]
+Differentiation gives
+\[
+  (1-p)x_p
+  =
+  2x+\frac{2}{p^2}.
+\]
+For \(p\neq1\),
+\[
+  x_p-\frac{2}{1-p}x
+  =
+  \frac{2}{p^2(1-p)}.
+\]
+An integrating factor is
+\[
+  (1-p)^2,
+\]
+so
+\[
+  (1-p)^2x
+  =
+  C-\frac2p-2\log|p|.
+\]
+Hence
+\[
+  x(p)
+  =
+  \frac{C-\frac2p-2\log|p|}
+       {(1-p)^2},
+\]
+with
+\[
+  y(p)=p^2x(p)+\log(p^2).
+\]
+The excluded value \(p=1\) gives the additional straight-line solution
+\[
+  y=x.
+\]
+\end{proofidea}
+\endgroup
+
+
+\Needspace{150mm}
+\begin{exercise}[Integration by differentiation]
+Determine a slope-parametric reduction for
+\begin{equation}
+  x
+  =
+  y\left(
+    y'+\frac1{y'}
+  \right)
+  +(y')^5.
+  \label{ex:integration-by-differentiation}
+\end{equation}
+Do not attempt to eliminate the parameter unless this can be done naturally.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  p=y'\neq0,
+  \qquad
+  H(y,p)
+  =
+  y\left(p+\frac1p\right)+p^5.
+\]
+Use
+\[
+  y_p
+  =
+  \frac{pH_p}{1-pH_y}.
+\]
+Since
+\[
+  H_y=p+\frac1p,
+  \qquad
+  H_p
+  =
+  y\left(1-\frac1{p^2}\right)+5p^4,
+\]
+one obtains the linear equation
+\[
+  y_p
+  =
+  \left(
+    \frac1{p^3}-\frac1p
+  \right)y
+  -5p^3.
+\]
+Solve this equation on an interval avoiding \(p=0\), and then recover
+\[
+  x(p)
+  =
+  y(p)\left(p+\frac1p\right)+p^5.
+\]
+The point of the exercise is the reduction itself: the parameter \(p=y'\)
+turns the original implicit equation into a first-order linear equation.
+\end{proofidea}

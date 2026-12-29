@@ -1,0 +1,2830 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-9.jpg},
+  student = {Huuka},
+  quote = {Weak formulations preserve the equation when classical differentiability no longer survives.},
+  mission = {Develop weak derivatives and Sobolev spaces, formulate PDEs variationally, and open the functional-analytic route to modern existence theory.},
+  label = {CHAPTER}
+}
+
+\chapter[Weak Derivatives, Sobolev Spaces, and Weak Formulations]{Weak Derivatives, Sobolev Spaces,\\and Weak Formulations}
+\label{ch:weak-derivatives-sobolev}
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+For we walk by faith, not by sight.
+\end{tcolorbox4}
+
+\BAChapterBriefing{
+  name = {Huuka},
+  school = {Gehenna},
+  role = {Weak Theory Operations Officer},
+  focus = {Weak derivatives, distributions, Sobolev spaces, and variational formulations},
+  advice = {When pointwise derivatives fail, move the derivatives onto the test functions.},
+  duty = {Recast classical differential equations in forms that remain meaningful under low regularity.},
+  image = {assets/character/Huuka.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {WEAK THEORY BRIDGE},
+  objective = {Replace pointwise differentiability by distributional derivatives and organize the first functional framework for weak solutions of PDE.},
+  prerequisites = {$L^p$ spaces, Hilbert spaces, integration by parts, Fourier transform, and the classical PDE developed in the preceding chapters.},
+  route = {\raggedright\BACheckpoint{01}{Introduce test functions, distributions, and weak derivatives.}\BACheckpoint{02}{Build the basic Sobolev spaces and weak formulations of model equations.}\BACheckpoint{03}{Connect a priori estimates with functional-analytic existence of weak solutions.}},
+  output = {A compact bridge from classical PDE methods to Sobolev-space and variational methods of modern PDE.}
+}
+
+% ============================================================================
+\section{Why Classical Derivatives Are Too Restrictive}
+\label{sec:why-classical-derivatives-too-restrictive}
+
+The classical theory developed in the preceding chapters assumes enough differentiability for the equation to hold pointwise.  This is often the right starting point, but it is not stable under the natural limiting processes of PDE.  Smooth solutions may develop singularities, variational constructions may converge only in integral norms, and meaningful solutions may persist after classical derivatives cease to exist.
+
+The inviscid Burgers equation gives the simplest warning.  Along characteristics,
+\[
+  u(x(t),t)=u_0(\xi),
+  \qquad
+  x(t)=\xi+t u_0(\xi),
+\]
+and, while the characteristic map remains invertible,
+\[
+  u_x(x,t)=\frac{u_0'(\xi)}{1+t u_0'(\xi)}.
+\]
+If $u_0'<0$ somewhere, the denominator may vanish in finite time: $u$ remains bounded while $u_x$ blows up and characteristics intersect.  The conservation law still has a meaningful interpretation beyond this time, but not as a classical equation along a $C^1$ solution.
+
+The same need for lower regularity has appeared in several forms.  Hamilton--Jacobi variational formulas naturally produce nonsmooth functions; Dirichlet minimization controls quantities such as $\|u\|_{L^2}$ and $\|\nabla u\|_{L^2}$ rather than pointwise second derivatives; and wave propagation remains meaningful for rough travelling profiles.  Thus smoothness is frequently something to prove rather than something available at the outset.
+
+The elementary integration-by-parts identity suggests the correct replacement.  If $u\in C^1(a,b)$ and $\varphi$ is smooth with compact support, then
+\[
+  \int_a^b u'(x)\varphi(x)\,dx
+  =
+  -\int_a^b u(x)\varphi'(x)\,dx.
+\]
+The right-hand side requires no pointwise derivative of $u$.  In several variables,
+\[
+  \int_\Omega D^\alpha u\,\varphi\,dx
+  =
+  (-1)^{|\alpha|}\int_\Omega uD^\alpha\varphi\,dx,
+  \qquad
+  \varphi\in C_c^\infty(\Omega).
+\]
+This identity moves derivatives from the unknown to a smooth test function and remains meaningful for $u\in L^1_{\mathrm{loc}}$.  It is the basic mechanism behind weak differentiation and, later, weak formulations of PDE.
+
+% ============================================================================
+
+\section{Test Functions, Distributions, and Weak Derivatives}
+\label{sec:test-functions-distributions-weak-derivatives}
+
+The preceding discussion suggests that differentiation should be reformulated through
+integration against smooth auxiliary functions.  To make this idea precise, we first need a
+class of functions that can localize the equation without producing boundary terms.  This
+leads naturally to test functions and, by duality, to distributions.
+
+The guiding principle is simple.  Rather than describing a possibly rough function through
+its pointwise values, we study all quantities of the form
+\[
+  \int_\Omega u(x)\varphi(x)\,dx,
+\]
+where \(\varphi\) is smooth and supported in a compact subset of \(\Omega\).  The function
+\(\varphi\) probes \(u\) locally, while its compact support permits unrestricted integration
+by parts inside the domain.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Test Functions and Distributions}
+
+Let \(\Omega\subset\mathbb R^n\) be open.  For a function
+\(\varphi:\Omega\to\mathbb R\) or \(\mathbb C\), its support is
+\[
+  \operatorname{supp}\varphi
+  :=
+  \overline{\{x\in\Omega:\varphi(x)\neq0\}}.
+\]
+
+\begin{definition}[Test functions]
+The space of test functions on \(\Omega\) is
+\[
+  \mathcal D(\Omega)
+  :=
+  C_c^\infty(\Omega)
+  =
+  \left\{
+    \varphi\in C^\infty(\Omega):
+    \operatorname{supp}\varphi\Subset\Omega
+  \right\}.
+\]
+Here
+\[
+  K\Subset\Omega
+\]
+means that \(K\) is compact and contained in \(\Omega\).
+\end{definition}
+
+The compact-support condition is essential.  If
+\(\varphi\in\mathcal D(\Omega)\), then \(\varphi\) vanishes in a neighborhood of
+\(\partial\Omega\).  Thus integration by parts produces no boundary contribution.
+
+Test functions also provide a localization device.  A function supported in a small
+neighborhood probes only the behavior of the object under consideration in that
+neighborhood.
+
+The basic uniqueness principle is the following.
+
+\begin{proposition}[Localization principle]
+\label{prop:localization-test-functions}
+Let
+\[
+  f\in L_{\mathrm{loc}}^1(\Omega).
+\]
+If
+\[
+  \int_\Omega f(x)\varphi(x)\,dx=0
+\]
+for every \(\varphi\in\mathcal D(\Omega)\), then
+\[
+  f=0
+  \qquad\text{a.e. in }\Omega.
+\]
+More generally, if
+\[
+  \int_\Omega f\varphi\,dx
+  =
+  \int_\Omega g\varphi\,dx
+  \qquad
+  \text{for every }\varphi\in\mathcal D(\Omega),
+\]
+then
+\[
+  f=g
+  \qquad\text{a.e. in }\Omega.
+\]
+\end{proposition}
+
+Thus a locally integrable function is completely determined, up to sets of measure zero,
+by its action on test functions.
+
+A local version is equally important.  If \(U\Subset\Omega\) and
+\[
+  \int_\Omega f\varphi\,dx=0
+\]
+for every test function satisfying
+\[
+  \operatorname{supp}\varphi\subset U,
+\]
+then
+\[
+  f=0
+  \qquad\text{a.e. in }U.
+\]
+
+This is the precise sense in which test functions localize information.
+
+% ----------------------------------------------------------------------------
+
+To speak of continuous linear functionals on \(\mathcal D(\Omega)\), the space of test
+functions must be equipped with a topology.  A complete construction uses a locally
+convex inductive-limit topology.  For the purposes of this chapter, it is sufficient to
+record its sequential convergence.
+
+\begin{definition}[Convergence of test functions]
+A sequence
+\[
+  \{\varphi_k\}\subset\mathcal D(\Omega)
+\]
+is said to converge to
+\[
+  \varphi\in\mathcal D(\Omega)
+\]
+if there exists a compact set \(K\Subset\Omega\) such that
+\[
+  \operatorname{supp}\varphi_k
+  \cup
+  \operatorname{supp}\varphi
+  \subset K
+\]
+for every \(k\), and
+\[
+  D^\alpha\varphi_k
+  \longrightarrow
+  D^\alpha\varphi
+\]
+uniformly on \(K\) for every multi-index \(\alpha\).
+\end{definition}
+
+Thus convergence in \(\mathcal D(\Omega)\) requires two simultaneous properties:
+
+\begin{enumerate}
+  \item all functions eventually live inside one fixed compact subset of \(\Omega\);
+  \item every derivative converges uniformly on that compact set.
+\end{enumerate}
+
+In particular,
+\[
+  \varphi_k\to0
+  \quad\text{in }\mathcal D(\Omega)
+\]
+means that a single compact set contains all supports and
+\[
+  \sup_{x\in K}|D^\alpha\varphi_k(x)|
+  \longrightarrow0
+\]
+for every \(\alpha\).
+
+\begin{remark}
+The full topology of \(\mathcal D(\Omega)\) is more delicate than the topology of a Banach
+or Hilbert space.  In particular, \(\mathcal D(\Omega)\) is not naturally described by one
+norm.  Its locally convex topology is important in a systematic theory of distributions,
+but the sequential description above is sufficient for the present introduction.
+\end{remark}
+
+% ----------------------------------------------------------------------------
+
+Every locally integrable function determines a linear functional on
+\(\mathcal D(\Omega)\).
+
+Indeed, if
+\[
+  f\in L_{\mathrm{loc}}^1(\Omega),
+\]
+define
+\[
+  T_f(\varphi)
+  :=
+  \int_\Omega f(x)\varphi(x)\,dx.
+\]
+Since every test function has compact support, the integral is well defined.
+
+If
+\[
+  \varphi_k\to0
+  \quad\text{in }\mathcal D(\Omega),
+\]
+there is \(K\Subset\Omega\) containing all supports, and hence
+\[
+  |T_f(\varphi_k)|
+  \le
+  \|\varphi_k\|_{L^\infty(K)}
+  \int_K |f(x)|\,dx
+  \longrightarrow0.
+\]
+Thus \(T_f\) is continuous.
+
+This motivates the general definition.
+
+\begin{definition}[Distribution]
+A distribution on \(\Omega\) is a continuous linear functional
+\[
+  T:\mathcal D(\Omega)\longrightarrow\mathbb R
+\]
+or
+\[
+  T:\mathcal D(\Omega)\longrightarrow\mathbb C.
+\]
+The space of all distributions on \(\Omega\) is denoted by
+\[
+  \mathcal D'(\Omega).
+\]
+Thus
+\[
+  \mathcal D'(\Omega)
+  =
+  \bigl(\mathcal D(\Omega)\bigr)'.
+\]
+\end{definition}
+
+The continuity requirement means that
+\[
+  \varphi_k\to\varphi
+  \quad\text{in }\mathcal D(\Omega)
+\]
+implies
+\[
+  T(\varphi_k)\to T(\varphi).
+\]
+
+Whenever no confusion can arise, we identify a locally integrable function \(f\) with the
+distribution \(T_f\).  In this sense,
+\[
+  L_{\mathrm{loc}}^1(\Omega)
+  \subset
+  \mathcal D'(\Omega).
+\]
+
+The inclusion is strict.
+
+% ----------------------------------------------------------------------------
+
+\begin{example}[Locally integrable functions]
+Every
+\[
+  f\in L_{\mathrm{loc}}^1(\Omega)
+\]
+defines a distribution by
+\[
+  f(\varphi)
+  =
+  \int_\Omega f(x)\varphi(x)\,dx.
+\]
+In particular,
+\[
+  L^p(\Omega)\subset\mathcal D'(\Omega)
+\]
+for every \(1\le p\le\infty\), whenever the functions are interpreted locally.
+\end{example}
+
+The first genuinely new object is the Dirac mass.
+
+\begin{example}[Dirac delta]
+Let \(x_0\in\Omega\).  Define
+\[
+  \delta_{x_0}(\varphi)
+  :=
+  \varphi(x_0),
+  \qquad
+  \varphi\in\mathcal D(\Omega).
+\]
+Then
+\[
+  \delta_{x_0}\in\mathcal D'(\Omega).
+\]
+When \(x_0=0\), we usually write simply
+\[
+  \delta=\delta_0.
+\]
+\end{example}
+
+The Dirac distribution cannot be represented by a locally integrable function.
+
+Indeed, suppose that there existed
+\[
+  g\in L_{\mathrm{loc}}^1(\mathbb R)
+\]
+such that
+\[
+  \varphi(0)
+  =
+  \int_{\mathbb R}g(x)\varphi(x)\,dx
+\]
+for every \(\varphi\in\mathcal D(\mathbb R)\).
+
+Choose test functions \(\varphi_k\) satisfying
+\[
+  \operatorname{supp}\varphi_k
+  \subset
+  \left(-\frac1k,\frac1k\right),
+\]
+\[
+  \varphi_k(0)=1,
+  \qquad
+  |\varphi_k(x)|\le1.
+\]
+Such functions can be constructed from the mollifiers introduced earlier.  Then
+\[
+  1
+  =
+  |\varphi_k(0)|
+  =
+  \left|
+    \int_{\mathbb R}g(x)\varphi_k(x)\,dx
+  \right|
+  \le
+  \int_{-1/k}^{1/k}|g(x)|\,dx.
+\]
+Since \(g\) is locally integrable,
+\[
+  \int_{-1/k}^{1/k}|g(x)|\,dx
+  \longrightarrow0,
+\]
+which is impossible.
+
+Therefore
+\[
+  \boxed{
+  \delta_0\in\mathcal D'(\mathbb R),
+  \qquad
+  \delta_0\notin L_{\mathrm{loc}}^1(\mathbb R).
+  }
+\]
+
+More generally, measures also define distributions.
+
+\begin{example}[Radon measures]
+Let \(\mu\) be a Radon measure on \(\Omega\).  Then
+\[
+  T_\mu(\varphi)
+  :=
+  \int_\Omega\varphi\,d\mu
+\]
+defines a distribution.  Hence the space of Radon measures can be regarded as a subspace
+of \(\mathcal D'(\Omega)\).
+\end{example}
+
+Thus we have the hierarchy
+\[
+  L_{\mathrm{loc}}^1(\Omega)
+  \subset
+  \mathcal M(\Omega)
+  \subset
+  \mathcal D'(\Omega),
+\]
+where the inclusions are understood through their natural actions on test functions.
+
+The space of distributions is larger still: differentiation will immediately produce
+distributions that are not measures.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Distributional Derivatives}
+
+We now return to differentiation.
+
+Suppose first that
+\[
+  u\in C^1(\Omega).
+\]
+For every \(\varphi\in\mathcal D(\Omega)\), integration by parts gives
+\[
+  \int_\Omega
+  \frac{\partial u}{\partial x_i}\varphi\,dx
+  =
+  -
+  \int_\Omega
+  u\frac{\partial\varphi}{\partial x_i}\,dx.
+\]
+The right-hand side remains meaningful even if \(u\) has no classical derivative.
+
+The same idea applies directly to arbitrary distributions.
+
+\begin{definition}[Distributional derivative]
+\label{def:distributional-derivative}
+Let
+\[
+  T\in\mathcal D'(\Omega)
+\]
+and let
+\[
+  \alpha=(\alpha_1,\ldots,\alpha_n)
+\]
+be a multi-index.  The distributional derivative \(D^\alpha T\) is defined by
+\[
+  \boxed{
+  (D^\alpha T)(\varphi)
+  :=
+  (-1)^{|\alpha|}
+  T(D^\alpha\varphi),
+  \qquad
+  \varphi\in\mathcal D(\Omega).
+  }
+\]
+\end{definition}
+
+It follows immediately from the continuity of \(T\) that
+\[
+  D^\alpha T\in\mathcal D'(\Omega).
+\]
+
+Thus every distribution possesses derivatives of every order.
+
+This statement should be contrasted with classical differentiation: a continuous function
+may fail to have even one classical derivative, whereas the same function, regarded as a
+distribution, possesses distributional derivatives of arbitrary order.
+
+When \(u\in L_{\mathrm{loc}}^1(\Omega)\) and \(D^\alpha u\) happens to be represented by
+another locally integrable function \(v\), we say that \(v\) is the weak derivative of
+\(u\).  Equivalently,
+\[
+  v=D^\alpha u
+\]
+in the weak sense precisely when
+\[
+  \boxed{
+  \int_\Omega v\varphi\,dx
+  =
+  (-1)^{|\alpha|}
+  \int_\Omega uD^\alpha\varphi\,dx
+  }
+\]
+for every
+\[
+  \varphi\in C_c^\infty(\Omega).
+\]
+
+The localization principle implies that such a function \(v\), when it exists, is unique
+up to sets of measure zero.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The Functions \texorpdfstring{$|x|$ and $H$}{|x| and H}}
+
+The simplest example shows that failure of classical differentiability at an isolated
+point need not cause any serious difficulty.
+
+\begin{example}[The weak derivative of \( |x| \)]
+\label{ex:weak-derivative-absolute-value}
+Consider
+\[
+  u(x)=|x|,
+  \qquad
+  -1<x<1.
+\]
+The function is not classically differentiable at \(x=0\).  Let
+\[
+  \varphi\in\mathcal D(-1,1).
+\]
+Then
+\[
+  -\int_{-1}^1|x|\varphi'(x)\,dx
+  =
+  \int_{-1}^0x\varphi'(x)\,dx
+  -
+  \int_0^1x\varphi'(x)\,dx.
+\]
+Integration by parts gives
+\[
+  \int_{-1}^0x\varphi'(x)\,dx
+  =
+  -\int_{-1}^0\varphi(x)\,dx,
+\]
+and
+\[
+  -\int_0^1x\varphi'(x)\,dx
+  =
+  \int_0^1\varphi(x)\,dx.
+\]
+Hence
+\[
+  -\int_{-1}^1|x|\varphi'(x)\,dx
+  =
+  -\int_{-1}^0\varphi(x)\,dx
+  +
+  \int_0^1\varphi(x)\,dx.
+\]
+
+Define
+\[
+  g(x)
+  =
+  \begin{cases}
+    -1, & -1<x<0,\\
+    1,  & 0<x<1.
+  \end{cases}
+\]
+Then
+\[
+  -\int_{-1}^1|x|\varphi'(x)\,dx
+  =
+  \int_{-1}^1g(x)\varphi(x)\,dx.
+\]
+Therefore
+\[
+  D|x|
+  =
+  g
+  =
+  \operatorname{sgn}(x)
+  \qquad\text{a.e.}
+\]
+\end{example}
+
+The value assigned to \(g(0)\) is irrelevant, since weak derivatives represented by
+functions are determined only almost everywhere.
+
+This example exhibits the mildest possible departure from classical differentiability:
+although \(u'\) fails to exist at one point, its weak derivative is still an ordinary
+bounded function.
+
+% ----------------------------------------------------------------------------
+
+A more fundamental phenomenon occurs when the function has a jump.
+
+\begin{example}[The derivative of the Heaviside function]
+\label{ex:heaviside-weak-derivative}
+Let
+\[
+  H(x)
+  =
+  \begin{cases}
+    0, & x<0,\\
+    1, & x\ge0.
+  \end{cases}
+\]
+For every
+\[
+  \varphi\in\mathcal D(\mathbb R),
+\]
+we obtain
+\[
+  DH(\varphi)
+  =
+  -\int_{\mathbb R}H(x)\varphi'(x)\,dx.
+\]
+Since \(H=0\) on \((-\infty,0)\) and \(H=1\) on \((0,\infty)\),
+\[
+  DH(\varphi)
+  =
+  -\int_0^\infty\varphi'(x)\,dx.
+\]
+Because \(\varphi\) has compact support,
+\[
+  \lim_{x\to\infty}\varphi(x)=0,
+\]
+and therefore
+\[
+  DH(\varphi)
+  =
+  \varphi(0).
+\]
+Hence
+\[
+  \boxed{
+  DH=\delta_0.
+  }
+\]
+\end{example}
+
+This example marks an essential difference between almost-everywhere differentiation and
+weak differentiation.  The ordinary derivative of \(H\) exists almost everywhere and
+satisfies
+\[
+  H'(x)=0
+  \qquad\text{for a.e. }x.
+\]
+Nevertheless,
+\[
+  DH=\delta_0\neq0
+\]
+as a distribution.
+
+Thus
+\[
+  \boxed{
+  \text{an a.e. classical derivative need not coincide with the distributional derivative.}
+  }
+\]
+
+The jump at \(x=0\), which is invisible to the almost-everywhere derivative, is recorded
+exactly by the Dirac mass.
+
+This phenomenon is directly relevant to conservation laws.  Across a shock, derivatives
+of piecewise smooth solutions naturally acquire singular contributions concentrated on
+the discontinuity.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Dirac Masses and Singular Derivatives}
+
+Since every distribution can be differentiated, we may differentiate the Dirac mass
+itself.
+
+\begin{example}[Derivative of the Dirac distribution]
+For
+\[
+  \delta_0(\varphi)=\varphi(0),
+\]
+Definition~\ref{def:distributional-derivative} gives
+\[
+  D\delta_0(\varphi)
+  =
+  -\delta_0(\varphi')
+  =
+  -\varphi'(0).
+\]
+Thus
+\[
+  \boxed{
+  D\delta_0:\varphi\longmapsto-\varphi'(0).
+  }
+\]
+\end{example}
+
+Unlike \(\delta_0\), the distribution \(D\delta_0\) cannot be represented by a Radon
+measure.  Indeed, a measure acts on test functions through their values, whereas
+\(D\delta_0\) depends on the derivative of the test function at the origin.
+
+We therefore obtain a genuine hierarchy:
+\[
+  \text{functions}
+  \subsetneq
+  \text{measures}
+  \subsetneq
+  \text{distributions}.
+\]
+
+Differentiation is always possible in the largest space.
+
+% ----------------------------------------------------------------------------
+
+\section{Basic Calculus of Weak Derivatives}
+\label{sec:basic-calculus-weak-derivatives}
+
+\subsection{Elementary Properties}
+
+Weak differentiation agrees with classical differentiation whenever the latter is available.
+
+\begin{proposition}[Consistency]
+If $u\in C^1(\Omega)$, then the distributional derivative $D_i u$ is represented by the classical derivative $\partial_i u$.
+\end{proposition}
+
+\begin{proof}
+For every $\varphi\in C_c^\infty(\Omega)$,
+\[
+  (D_i u)(\varphi)
+  =
+  -\int_\Omega u\,\partial_i\varphi\,dx
+  =
+  \int_\Omega (\partial_i u)\varphi\,dx.
+\]
+The higher-order statement follows by iteration.
+\end{proof}
+
+Linearity is immediate:
+\[
+  D^\alpha(au+bv)
+  =
+  aD^\alpha u+bD^\alpha v.
+\]
+If two locally integrable functions represent the same weak derivative, their difference pairs to zero with every test function, so they agree a.e.  Repeated distributional derivatives also commute:
+\[
+  D^\alpha D^\beta T
+  =
+  D^{\alpha+\beta}T
+  =
+  D^\beta D^\alpha T,
+\]
+because the corresponding derivatives commute on smooth test functions.
+
+These elementary facts are enough for most manipulations in this chapter.  More delicate chain and composition rules belong to the systematic theory of Sobolev functions.
+
+\subsection{Multiplication by Smooth Functions}
+
+Localization repeatedly requires multiplication by a smooth cutoff.  Weak differentiation is compatible with this operation.
+
+\begin{proposition}[Product rule with a smooth factor]
+\label{prop:weak-product-rule-smooth-factor}
+Suppose $u\in L^1_{\mathrm{loc}}(\Omega)$ has weak derivative $D_i u=v\in L^1_{\mathrm{loc}}(\Omega)$ and let $\eta\in C^\infty(\Omega)$.  Then
+\[
+  D_i(\eta u)=\eta D_i u+uD_i\eta.
+\]
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in C_c^\infty(\Omega)$, the function $\eta\varphi$ is again a test function.  Hence
+\[
+  \int_\Omega v\eta\varphi\,dx
+  =
+  -\int_\Omega uD_i(\eta\varphi)\,dx
+  =
+  -\int_\Omega u(D_i\eta)\varphi\,dx
+  -\int_\Omega \eta uD_i\varphi\,dx.
+\]
+Rearranging gives the claimed identity.
+\end{proof}
+
+\subsection{Vanishing Weak Derivatives}
+
+The classical rigidity ``zero derivative implies constancy'' survives in the weak setting.
+
+\begin{theorem}[Vanishing weak derivative]
+\label{thm:zero-weak-derivative-constant}
+Let $u\in L^1_{\mathrm{loc}}(a,b)$.  If $Du=0$ in $\mathcal D'(a,b)$, then $u$ is constant a.e. on $(a,b)$.
+\end{theorem}
+
+\begin{proof}
+Choose $\eta\in C_c^\infty(a,b)$ with $\eta\ge0$ and
+\[
+  \int_a^b\eta=1.
+\]
+For arbitrary $\varphi\in C_c^\infty(a,b)$, set
+\[
+  c=\int_a^b\varphi(y)\,dy,
+  \qquad
+  \psi(x)=\int_a^x\bigl(\varphi(y)-c\eta(y)\bigr)\,dy.
+\]
+Since $\int_a^b(\varphi-c\eta)=0$, one has $\psi\in C_c^\infty(a,b)$ and
+\[
+  \psi'=\varphi-c\eta.
+\]
+Using $Du=0$,
+\[
+  0=\int_a^b u\psi'
+  =\int_a^b u\varphi-c\int_a^b u\eta.
+\]
+With
+\[
+  k:=\int_a^b u\eta,
+\]
+this becomes
+\[
+  \int_a^b(u-k)\varphi=0
+  \qquad\forall\varphi\in C_c^\infty(a,b).
+\]
+Hence $u=k$ a.e.
+\end{proof}
+
+The Heaviside function shows why the word \emph{weak} matters: existence of an ordinary derivative a.e. is not sufficient to identify the distributional derivative.  What matters is the integration-by-parts identity against every test function.
+
+% ============================================================================
+
+\section{Sobolev Spaces}
+\label{sec:sobolev-spaces}
+
+The theory of distributions allows every locally integrable function to be differentiated
+arbitrarily many times.  For partial differential equations, however, this enlargement is
+too large by itself.  A distributional derivative may be a measure, such as the derivative
+of the Heaviside function, or an even more singular distribution.  Energy estimates and
+variational formulations require a more quantitative condition: the weak derivatives
+should still be represented by functions belonging to suitable \(L^p\) spaces.
+
+This requirement leads to the Sobolev spaces.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The Spaces \texorpdfstring{$W^{k,p}(\Omega)$ and $H^k(\Omega)$}{Wkp and Hk}}
+
+Let \(\Omega\subset\mathbb R^n\) be open, let \(1\le p\le\infty\), and let \(k\) be a
+nonnegative integer.
+
+\begin{definition}[Sobolev spaces]
+For \(1\le p<\infty\), define
+\[
+  W^{k,p}(\Omega)
+  :=
+  \left\{
+    u\in L^p(\Omega):
+    D^\alpha u\in L^p(\Omega)
+    \text{ for every }|\alpha|\le k
+  \right\},
+\]
+where each derivative \(D^\alpha u\) is understood in the distributional sense.
+
+The norm is
+\[
+  \|u\|_{W^{k,p}(\Omega)}
+  :=
+  \left(
+    \sum_{|\alpha|\le k}
+    \|D^\alpha u\|_{L^p(\Omega)}^p
+  \right)^{1/p}.
+\]
+
+For \(p=\infty\),
+\[
+  W^{k,\infty}(\Omega)
+  :=
+  \left\{
+    u\in L^\infty(\Omega):
+    D^\alpha u\in L^\infty(\Omega)
+    \text{ for every }|\alpha|\le k
+  \right\},
+\]
+with norm
+\[
+  \|u\|_{W^{k,\infty}(\Omega)}
+  :=
+  \max_{|\alpha|\le k}
+  \|D^\alpha u\|_{L^\infty(\Omega)}.
+\]
+\end{definition}
+
+For \(k=0\),
+\[
+  W^{0,p}(\Omega)=L^p(\Omega).
+\]
+
+The first-order space takes the especially familiar form
+\[
+  W^{1,p}(\Omega)
+  =
+  \left\{
+    u\in L^p(\Omega):
+    D_i u\in L^p(\Omega),
+    \ 1\le i\le n
+  \right\}.
+\]
+
+The decisive point is that the derivatives are not required to exist classically.
+Instead, \(D_i u\) is first defined as a distribution and is then required to be represented
+by an \(L^p\) function.
+
+\begin{observation}[What a Sobolev assumption really says]
+The condition
+\[
+  u\in W^{1,p}(\Omega)
+\]
+contains two pieces of information:
+\[
+  u\in L^p(\Omega)
+  \qquad\text{and}\qquad
+  Du\in L^p(\Omega)
+\]
+in the weak sense.  It imposes quantitative integrability on both the function and its
+first-order distributional derivatives, without requiring pointwise differentiability.
+\end{observation}
+
+Sobolev spaces therefore lie between classical spaces and the full distribution space:
+\[
+  C^k(\Omega)
+  \quad\text{is much more restrictive than}\quad
+  W^{k,p}(\Omega),
+\]
+while
+\[
+  W^{k,p}(\Omega)
+  \quad\text{is far more restrictive than}\quad
+  \mathcal D'(\Omega).
+\]
+
+% ----------------------------------------------------------------------------
+
+The case \(p=2\) is particularly important in linear PDE because \(L^2\) is a Hilbert
+space.
+
+\begin{definition}[The spaces \(H^k\)]
+For \(k\in\mathbb N_0\), define
+\[
+  H^k(\Omega)
+  :=
+  W^{k,2}(\Omega).
+\]
+In particular,
+\[
+  H^1(\Omega)
+  =
+  \left\{
+    u\in L^2(\Omega):
+    D_i u\in L^2(\Omega),
+    \ 1\le i\le n
+  \right\}.
+\]
+\end{definition}
+
+The natural inner product on \(H^1(\Omega)\) is
+\[
+  (u,v)_{H^1(\Omega)}
+  :=
+  \int_\Omega u\overline{v}\,dx
+  +
+  \sum_{i=1}^n
+  \int_\Omega
+  D_i u\,\overline{D_i v}\,dx.
+\]
+For real-valued functions this becomes
+\[
+  (u,v)_{H^1(\Omega)}
+  =
+  \int_\Omega uv\,dx
+  +
+  \int_\Omega
+  \nabla u\cdot\nabla v\,dx.
+\]
+
+The corresponding norm is
+\[
+  \boxed{
+  \|u\|_{H^1(\Omega)}^2
+  =
+  \|u\|_{L^2(\Omega)}^2
+  +
+  \|\nabla u\|_{L^2(\Omega)}^2.
+  }
+\]
+
+This is exactly the energy norm that arises naturally for equations such as
+\[
+  -\Delta u+u=f.
+\]
+
+\begin{theorem}[Completeness of \(H^1(\Omega)\)]
+\label{thm:H1-complete}
+The space \(H^1(\Omega)\), equipped with the inner product above, is a Hilbert space.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \{u_j\}\subset H^1(\Omega)
+\]
+be Cauchy in the \(H^1\)-norm.  Then
+\[
+  \{u_j\}
+  \quad\text{and}\quad
+  \{D_i u_j\}
+\]
+are Cauchy in \(L^2(\Omega)\) for every \(1\le i\le n\).
+
+Since \(L^2(\Omega)\) is complete, there exist functions
+\[
+  u,v_i\in L^2(\Omega)
+\]
+such that
+\[
+  u_j\to u
+  \qquad\text{in }L^2(\Omega)
+\]
+and
+\[
+  D_i u_j\to v_i
+  \qquad\text{in }L^2(\Omega).
+\]
+
+It remains to identify \(v_i\) as the weak derivative of \(u\).
+For every
+\[
+  \varphi\in C_c^\infty(\Omega),
+\]
+we have
+\[
+  \int_\Omega
+  D_i u_j\,\varphi\,dx
+  =
+  -
+  \int_\Omega
+  u_jD_i\varphi\,dx.
+\]
+Passing to the limit in \(L^2\),
+\[
+  \int_\Omega
+  v_i\varphi\,dx
+  =
+  -
+  \int_\Omega
+  uD_i\varphi\,dx.
+\]
+Thus
+\[
+  D_i u=v_i
+\]
+in the weak sense.  Hence
+\[
+  u\in H^1(\Omega),
+\]
+and
+\[
+  u_j\to u
+  \qquad\text{in }H^1(\Omega).
+\]
+\end{proof}
+
+The proof illustrates a basic advantage of weak differentiation: it is compatible with
+\(L^2\)-limits.  A sequence of smooth functions may lose classical differentiability in the
+limit, but an \(L^2\)-bound on their derivatives can survive and produce a weak derivative
+of the limiting function.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The Space \texorpdfstring{$H_0^1(\Omega)$}{H01}}
+
+For boundary value problems we need a Sobolev space that incorporates homogeneous
+Dirichlet conditions.
+
+At first sight one might try to write
+\[
+  H_0^1(\Omega)
+  =
+  \left\{
+    u\in H^1(\Omega):
+    u=0\text{ on }\partial\Omega
+  \right\}.
+\]
+There is, however, an immediate difficulty.  An \(H^1\) function is defined only up to
+sets of Lebesgue measure zero, while the boundary \(\partial\Omega\) itself usually has
+\(n\)-dimensional measure zero.  Consequently the expression
+\[
+  u|_{\partial\Omega}
+\]
+does not automatically make sense.
+
+The correct elementary definition avoids this issue.
+
+\begin{definition}[The space \(H_0^1(\Omega)\)]
+Define
+\[
+  \boxed{
+  H_0^1(\Omega)
+  :=
+  \overline{C_c^\infty(\Omega)}^{\,H^1(\Omega)}.
+  }
+\]
+Thus \(u\in H_0^1(\Omega)\) if and only if there exists a sequence
+\[
+  u_j\in C_c^\infty(\Omega)
+\]
+such that
+\[
+  u_j\to u
+  \qquad\text{in }H^1(\Omega).
+\]
+\end{definition}
+
+Since \(H_0^1(\Omega)\) is a closed subspace of the Hilbert space \(H^1(\Omega)\), it is
+itself a Hilbert space.
+
+For sufficiently regular domains, the trace theorem gives a precise meaning to boundary
+values of Sobolev functions and identifies \(H_0^1(\Omega)\) with the class of
+\(H^1\)-functions whose trace vanishes on \(\partial\Omega\).
+
+\begin{remark}[Boundary values are not pointwise data]
+The notation
+\[
+  u=0\quad\text{on }\partial\Omega
+\]
+for \(u\in H_0^1(\Omega)\) should therefore be interpreted in the Sobolev sense rather than
+as an ordinary pointwise condition.  The rigorous bridge between these viewpoints is the
+trace theorem, which will belong to the systematic Sobolev theory developed later.
+\end{remark}
+
+This distinction is central in modern boundary value problems: weak solutions may satisfy
+boundary conditions even though pointwise boundary values are not defined.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Density, Extension, Trace, and Compactness}
+
+Many identities used in PDE are easiest to establish first for smooth functions.  To apply
+such identities to Sobolev functions, one needs approximation results.
+
+For example, on the whole space,
+\[
+  C_c^\infty(\mathbb R^n)
+\]
+is dense in
+\[
+  H^1(\mathbb R^n).
+\]
+More generally, by definition,
+\[
+  C_c^\infty(\Omega)
+\]
+is dense in
+\[
+  H_0^1(\Omega).
+\]
+
+Thus, if
+\[
+  u\in H_0^1(\Omega),
+\]
+there exists
+\[
+  u_j\in C_c^\infty(\Omega)
+\]
+such that
+\[
+  u_j\to u
+  \qquad\text{in }L^2(\Omega)
+\]
+and
+\[
+  \nabla u_j\to\nabla u
+  \qquad\text{in }L^2(\Omega).
+\]
+
+This allows one to prove an identity for the smooth \(u_j\), obtain an estimate independent
+of \(j\), and then pass to the limit.
+
+\begin{remark}
+In contrast,
+\[
+  C_c^\infty(\Omega)
+\]
+is generally not dense in the full space \(H^1(\Omega)\).  The obstruction is associated
+with boundary values: approximating by compactly supported smooth functions forces a
+zero boundary trace in the limit.  This is precisely why \(H_0^1(\Omega)\) is distinct
+from \(H^1(\Omega)\) on a bounded domain.
+\end{remark}
+
+Density arguments are among the basic mechanisms by which formulas established in
+classical calculus are transferred to weakly differentiable functions.
+
+% ----------------------------------------------------------------------------
+
+Working on the whole space \(\mathbb R^n\) is often technically advantageous.  Fourier
+transform, convolution, and mollification are most naturally formulated there.  One would
+therefore like to extend Sobolev functions from a domain \(\Omega\) to the whole space.
+
+For ordinary \(L^p\) functions the zero extension causes no difficulty.  If
+\[
+  u\in L^p(\Omega),
+\]
+define
+\[
+  \widetilde u(x)
+  =
+  \begin{cases}
+    u(x), & x\in\Omega,\\
+    0,    & x\notin\Omega.
+  \end{cases}
+\]
+Then
+\[
+  \widetilde u\in L^p(\mathbb R^n).
+\]
+
+The same statement is false in general for \(H^1\).
+
+\begin{example}[Zero extension may create singular derivatives]
+\label{ex:zero-extension-H1}
+Let
+\[
+  \Omega=(0,1)
+\]
+and
+\[
+  u(x)=1
+  \qquad
+  \text{for }0<x<1.
+\]
+Clearly
+\[
+  u\in H^1(0,1),
+\qquad
+  Du=0.
+\]
+
+Its zero extension is
+\[
+  \widetilde u(x)
+  =
+  \begin{cases}
+    1, & 0<x<1,\\
+    0, & x\le0\text{ or }x\ge1.
+  \end{cases}
+\]
+As a distribution,
+\[
+  D\widetilde u
+  =
+  \delta_0-\delta_1.
+\]
+Hence
+\[
+  D\widetilde u\notin L^2(\mathbb R),
+\]
+and therefore
+\[
+  \widetilde u\notin H^1(\mathbb R).
+\]
+\end{example}
+
+The failure occurs because the zero extension creates jumps at the boundary.
+
+For sufficiently regular domains there exist bounded extension operators
+\[
+  E:H^1(\Omega)\longrightarrow H^1(\mathbb R^n)
+\]
+satisfying
+\[
+  Eu=u
+  \qquad\text{a.e. in }\Omega.
+\]
+
+The construction and geometric assumptions on \(\partial\Omega\) belong to the extension
+theory of Sobolev spaces and will not be developed here.
+
+\begin{remark}
+For functions in \(H_0^1(\Omega)\), zero extension behaves substantially better.  This is
+another manifestation of the fact that \(H_0^1\) encodes vanishing boundary data.
+\end{remark}
+
+% ----------------------------------------------------------------------------
+
+Three further principles become indispensable in the modern theory of PDE.  We record
+their roles here without developing the corresponding theorems.
+
+\paragraph{Trace.}
+A Sobolev function need not possess ordinary pointwise values on the boundary.  For
+sufficiently regular domains, the trace operator provides a continuous map
+\[
+  \operatorname{Tr}:H^1(\Omega)
+  \longrightarrow
+  \text{a suitable boundary space},
+\]
+which agrees with classical restriction for smooth functions.
+
+Thus expressions such as
+\[
+  u|_{\partial\Omega}=g
+\]
+can be interpreted rigorously even when \(u\) is not continuous up to the boundary.
+
+\paragraph{Sobolev embedding.}
+Weak derivatives in \(L^p\) impose more regularity than the definition initially appears
+to contain.  Under suitable relations among the order of differentiation, the exponent
+\(p\), and the dimension \(n\), a Sobolev space embeds continuously into another
+\(L^q\)-space or even into a space of continuous functions.
+
+Schematically,
+\[
+  \text{integrability of derivatives}
+  \quad\Longrightarrow\quad
+  \text{improved regularity of the function}.
+\]
+
+This is one of the mechanisms through which a weak solution can eventually be shown to
+be classical.
+
+\paragraph{Compactness.}
+A bounded sequence in a Sobolev space may possess a strongly convergent subsequence in a
+weaker space.  This is the content of compact embedding results such as the
+Rellich--Kondrachov theorem.
+
+Their importance in existence arguments may be summarized by
+\[
+  \text{uniform estimate}
+  \quad\Longrightarrow\quad
+  \text{bounded sequence}
+  \quad\Longrightarrow\quad
+  \text{convergent subsequence}.
+\]
+
+\begin{observation}[The first Sobolev toolkit]
+The initial theory of Sobolev spaces is organized around four structural questions:
+\[
+  \boxed{
+  \text{density},
+  \qquad
+  \text{extension},
+  \qquad
+  \text{trace},
+  \qquad
+  \text{compactness}.
+  }
+\]
+They determine how weakly differentiable functions can be approximated, transported to
+larger domains, restricted to boundaries, and extracted from bounded sequences.
+\end{observation}
+
+These results require substantially more functional analysis than we need in the present
+chapter.  They will form part of the modern PDE theory developed later.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Fourier Characterization on \texorpdfstring{$\mathbb R^n$}{Rn}}
+
+On the whole space, Sobolev regularity has a particularly transparent description through
+the Fourier transform.
+
+Suppose first that
+\[
+  u\in\mathcal S(\mathbb R^n).
+\]
+With the Fourier-transform convention fixed in
+Chapter~\ref{ch:pde-introduction-preliminaries},
+\[
+  \widehat{D_j u}(\xi)
+  =
+  i\xi_j\widehat u(\xi).
+\]
+By Plancherel's theorem,
+\[
+  \|D_j u\|_{L^2(\mathbb R^n)}^2
+  =
+  \int_{\mathbb R^n}
+  |\xi_j|^2|\widehat u(\xi)|^2\,d\xi.
+\]
+Consequently,
+\[
+\begin{aligned}
+  \|u\|_{H^1(\mathbb R^n)}^2
+  &=
+  \|u\|_{L^2}^2
+  +
+  \sum_{j=1}^n
+  \|D_j u\|_{L^2}^2
+  \\
+  &=
+  \int_{\mathbb R^n}
+  \left(
+    1+|\xi|^2
+  \right)
+  |\widehat u(\xi)|^2\,d\xi.
+\end{aligned}
+\]
+
+This suggests the equivalent characterization
+
+\[
+  \boxed{
+  H^1(\mathbb R^n)
+  =
+  \left\{
+    u\in L^2(\mathbb R^n):
+    (1+|\xi|^2)^{1/2}\widehat u(\xi)
+    \in L^2(\mathbb R^n)
+  \right\}.
+  }
+\]
+
+Correspondingly,
+\[
+  \|u\|_{H^1(\mathbb R^n)}
+  =
+  \left\|
+    (1+|\xi|^2)^{1/2}\widehat u
+  \right\|_{L^2(\mathbb R^n)},
+\]
+up to the harmless normalization constants determined by the Fourier-transform
+convention.
+
+For integer \(k\ge0\), the same argument gives
+\[
+  H^k(\mathbb R^n)
+  =
+  \left\{
+    u\in L^2(\mathbb R^n):
+    (1+|\xi|^2)^{k/2}\widehat u(\xi)
+    \in L^2(\mathbb R^n)
+  \right\}.
+\]
+
+The Fourier description reveals the role of derivatives particularly clearly:
+high-frequency components are weighted increasingly strongly as the Sobolev order grows.
+
+% ----------------------------------------------------------------------------
+
+\section{Weak Formulations of Model PDE}
+\label{sec:weak-formulations-model-pde}
+
+The Sobolev spaces introduced in the preceding section provide the natural setting in
+which differential equations can be interpreted without requiring all derivatives to exist
+pointwise.  The basic mechanism is integration by parts: derivatives are transferred from
+the unknown function to smooth test functions, and the resulting identity continues to
+make sense under substantially weaker regularity assumptions.
+
+This procedure is not merely a convenient reformulation.  It changes the class of
+admissible solutions and, at the same time, reveals the energy structure of the equation.
+The resulting integral identity is called a \emph{weak formulation}.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The Poisson Equation}
+
+Consider first the Dirichlet problem
+\[
+  -\Delta u=f
+  \qquad\text{in }\Omega,
+\]
+together with
+\[
+  u=0
+  \qquad\text{on }\partial\Omega.
+\]
+
+Assume temporarily that
+\[
+  u\in C^2(\Omega)
+\]
+is sufficiently regular and let
+\[
+  \varphi\in C_c^\infty(\Omega).
+\]
+Multiplying the equation by \(\varphi\) and integrating over \(\Omega\), we obtain
+\[
+  -\int_\Omega
+  (\Delta u)\varphi\,dx
+  =
+  \int_\Omega
+  f\varphi\,dx.
+\]
+
+Integration by parts gives
+\[
+  -\int_\Omega
+  (\Delta u)\varphi\,dx
+  =
+  \int_\Omega
+  \nabla u\cdot\nabla\varphi\,dx,
+\]
+since the test function vanishes near \(\partial\Omega\).  Hence every classical solution
+satisfies
+\[
+  \boxed{
+  \int_\Omega
+  \nabla u\cdot\nabla\varphi\,dx
+  =
+  \int_\Omega
+  f\varphi\,dx
+  \qquad
+  \forall\varphi\in C_c^\infty(\Omega).
+  }
+\]
+
+The crucial point is that this identity requires only first-order derivatives of \(u\).
+Thus it continues to make sense for
+\[
+  u\in H^1(\Omega),
+\]
+even though \(\Delta u\) may not exist as an ordinary \(L^2\)-function.
+
+This reduction in the number of derivatives required from the unknown is one of the main
+reasons weak formulations are so effective.
+
+% ----------------------------------------------------------------------------
+
+The preceding calculation motivates the following definition.
+
+\begin{definition}[Weak solution of the Poisson equation]
+\label{def:weak-poisson-solution}
+Let
+\[
+  f\in L^2(\Omega).
+\]
+A function
+\[
+  u\in H_0^1(\Omega)
+\]
+is called a weak solution of
+\[
+  -\Delta u=f
+  \qquad\text{in }\Omega,
+\]
+with homogeneous Dirichlet boundary condition
+\[
+  u=0
+  \qquad\text{on }\partial\Omega,
+\]
+if
+\[
+  \boxed{
+  \int_\Omega
+  \nabla u\cdot\nabla v\,dx
+  =
+  \int_\Omega
+  fv\,dx
+  \qquad
+  \forall v\in H_0^1(\Omega).
+  }
+\]
+\end{definition}
+
+There are two changes from the original pointwise equation.
+
+First, the second derivatives of \(u\) no longer appear explicitly.  Only
+\[
+  \nabla u\in L^2(\Omega)
+\]
+is required.
+
+Second, the equation is no longer tested pointwise.  Instead, it is required to hold after
+pairing with every admissible test function \(v\).
+
+The boundary condition is encoded in the choice
+\[
+  u\in H_0^1(\Omega),
+\]
+rather than imposed pointwise.
+
+\begin{observation}[Differential order is transferred to the test function]
+The classical equation
+\[
+  -\Delta u=f
+\]
+contains second derivatives of \(u\), whereas its weak formulation involves only
+\[
+  \nabla u.
+\]
+Integration by parts has transferred one derivative away from the unknown, allowing the
+equation to be interpreted at lower regularity.
+\end{observation}
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The Model Problem \texorpdfstring{$-\Delta u+u=f$}{-Delta u + u = f}}
+
+The equation used in the original variational discussion is
+\[
+  -\Delta u+u=f
+  \qquad\text{in }\Omega,
+\]
+with
+\[
+  u=0
+  \qquad\text{on }\partial\Omega.
+\]
+
+For smooth \(u\) and \(v\), multiplying by \(v\) and integrating by parts gives
+\[
+  \int_\Omega
+  \nabla u\cdot\nabla v\,dx
+  +
+  \int_\Omega
+  uv\,dx
+  =
+  \int_\Omega
+  fv\,dx.
+\]
+
+Every term is well defined for
+\[
+  u,v\in H_0^1(\Omega).
+\]
+
+\begin{definition}[Weak formulation of \(-\Delta u+u=f\)]
+A function
+\[
+  u\in H_0^1(\Omega)
+\]
+is a weak solution of
+\[
+  -\Delta u+u=f
+  \]
+if
+\[
+  \boxed{
+  \int_\Omega
+  \nabla u\cdot\nabla v\,dx
+  +
+  \int_\Omega
+  uv\,dx
+  =
+  \int_\Omega
+  fv\,dx
+  \qquad
+  \forall v\in H_0^1(\Omega).
+  }
+\]
+\end{definition}
+
+The advantage of including the lower-order term \(u\) is immediately visible.  If we set
+\(v=u\), the left-hand side becomes
+\[
+  \int_\Omega
+  |\nabla u|^2\,dx
+  +
+  \int_\Omega
+  |u|^2\,dx
+  =
+  \|u\|_{H^1(\Omega)}^2.
+\]
+
+Thus the equation controls exactly the natural Hilbert norm of the space.
+
+This is the simplest example of the general principle that the weak formulation reveals
+the energy associated with a PDE.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Bilinear Forms and Energy Estimates}
+
+The preceding weak formulation can be written more abstractly.
+
+Define
+\[
+  a(u,v)
+  :=
+  \int_\Omega
+  \nabla u\cdot\nabla v\,dx
+  +
+  \int_\Omega
+  uv\,dx,
+\]
+and
+\[
+  F(v)
+  :=
+  \int_\Omega
+  fv\,dx.
+\]
+
+Then the weak problem becomes
+
+\[
+  \boxed{
+  \text{Find }u\in H_0^1(\Omega)
+  \text{ such that }
+  a(u,v)=F(v)
+  \quad
+  \forall v\in H_0^1(\Omega).
+  }
+\]
+
+A differential equation has therefore been transformed into an equation between a
+bilinear form and a linear functional.
+
+This change of language is fundamental.  Instead of attempting to solve
+\[
+  -\Delta u+u=f
+\]
+pointwise, one seeks an element \(u\) of a Hilbert space satisfying infinitely many scalar
+identities.
+
+For the present example,
+\[
+  a(u,u)
+  =
+  \|u\|_{H^1(\Omega)}^2,
+\]
+and
+\[
+  |F(v)|
+  \le
+  \|f\|_{L^2(\Omega)}
+  \|v\|_{L^2(\Omega)}
+  \le
+  \|f\|_{L^2(\Omega)}
+  \|v\|_{H^1(\Omega)}.
+\]
+
+Hence \(F\) is a bounded linear functional on \(H_0^1(\Omega)\), while \(a\) is a
+continuous bilinear form.
+
+These are precisely the types of objects to which Hilbert-space methods apply.
+
+\begin{remark}
+A general theorem converting appropriate bounded and coercive bilinear forms into
+existence and uniqueness of weak solutions is the Lax--Milgram theorem.  Its systematic
+use belongs to the modern variational theory and will be developed later.  At this stage,
+the important point is the structural transformation
+\[
+  \text{PDE}
+  \longrightarrow
+  \text{bilinear form}
+  +
+  \text{linear functional}.
+\]
+\end{remark}
+
+% ----------------------------------------------------------------------------
+
+Weak formulations are closely connected with energy methods.
+
+Suppose
+\[
+  u\in H_0^1(\Omega)
+\]
+satisfies
+\[
+  \int_\Omega
+  \nabla u\cdot\nabla v\,dx
+  +
+  \int_\Omega
+  uv\,dx
+  =
+  \int_\Omega
+  fv\,dx
+\]
+for every \(v\in H_0^1(\Omega)\).
+
+Choosing
+\[
+  v=u
+\]
+gives
+\[
+  \|u\|_{H^1(\Omega)}^2
+  =
+  \int_\Omega fu\,dx.
+\]
+By the Cauchy--Schwarz inequality,
+\[
+  \|u\|_{H^1(\Omega)}^2
+  \le
+  \|f\|_{L^2(\Omega)}
+  \|u\|_{L^2(\Omega)}.
+\]
+Since
+\[
+  \|u\|_{L^2(\Omega)}
+  \le
+  \|u\|_{H^1(\Omega)},
+\]
+we obtain
+\[
+  \boxed{
+  \|u\|_{H^1(\Omega)}
+  \le
+  \|f\|_{L^2(\Omega)}.
+  }
+\]
+
+This estimate is obtained without knowing an explicit formula for \(u\).
+
+It is an example of an \emph{a priori estimate}: assuming that a solution exists, the
+equation itself provides a bound on that solution in terms of the given data.
+
+Such estimates are among the central tools of modern PDE theory.
+
+\begin{observation}[The weak formulation exposes the estimate]
+The integral formulation is useful not merely because it allows rough solutions.  It also
+makes the natural choice of test function---often the solution itself---available, thereby
+turning the equation directly into an energy estimate.
+\end{observation}
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Brief Evolution Examples}
+
+The same principle applies to evolution equations, although the functional setting becomes
+more delicate.
+
+Consider formally
+\[
+  u_t-\Delta u=f
+  \qquad
+  \text{in }\Omega\times(0,T).
+\]
+Let
+\[
+  \varphi\in C_c^\infty(\Omega\times(0,T)).
+\]
+Multiplying by \(\varphi\) and integrating in space and time gives
+\[
+  \int_0^T\int_\Omega
+  \bigl(u_t-\Delta u\bigr)\varphi\,dx\,dt
+  =
+  \int_0^T\int_\Omega
+  f\varphi\,dx\,dt.
+\]
+
+Integrating by parts in both \(t\) and \(x\),
+\[
+  -\int_0^T\int_\Omega
+  u\,\varphi_t\,dx\,dt
+  +
+  \int_0^T\int_\Omega
+  \nabla u\cdot\nabla\varphi\,dx\,dt
+  =
+  \int_0^T\int_\Omega
+  f\varphi\,dx\,dt.
+\]
+
+Thus a distributional form of the heat equation is
+
+\[
+  \boxed{
+  -\int_0^T\int_\Omega
+  u\,\varphi_t\,dx\,dt
+  +
+  \int_0^T\int_\Omega
+  \nabla u\cdot\nabla\varphi\,dx\,dt
+  =
+  \int_0^T\int_\Omega
+  f\varphi\,dx\,dt.
+  }
+\]
+
+If initial data
+\[
+  u(x,0)=u_0(x)
+\]
+are included, one may instead allow test functions reaching \(t=0\).  Integration by
+parts in time then produces the initial term
+\[
+  \int_\Omega
+  u_0(x)\varphi(x,0)\,dx.
+\]
+
+A complete weak theory for the heat equation requires function spaces that distinguish
+time and space regularity.  We do not introduce that machinery here.
+
+% ----------------------------------------------------------------------------
+
+For the wave equation
+\[
+  u_{tt}-c^2\Delta u=f
+  \qquad
+  \text{in }\Omega\times(0,T),
+\]
+testing against
+\[
+  \varphi\in C_c^\infty(\Omega\times(0,T))
+\]
+and integrating twice in time and once in space gives formally
+\[
+  \int_0^T\int_\Omega
+  u\,\varphi_{tt}\,dx\,dt
+  +
+  c^2
+  \int_0^T\int_\Omega
+  \nabla u\cdot\nabla\varphi\,dx\,dt
+  =
+  \int_0^T\int_\Omega
+  f\varphi\,dx\,dt.
+\]
+
+Hence the wave equation can remain meaningful even when the classical second derivatives
+of \(u\) do not exist.
+
+With initial displacement and velocity,
+\[
+  u(x,0)=u_0(x),
+  \qquad
+  u_t(x,0)=u_1(x),
+\]
+additional boundary terms in time encode the initial data.
+
+The precise choice of solution space depends on the energy estimates available for the
+problem and will belong to the systematic theory of weak hyperbolic equations.
+
+% ----------------------------------------------------------------------------
+
+\section{Existence of an \texorpdfstring{$L^2$}{L2} Weak Solution}
+\label{sec:l2-weak-solution-existence}
+
+The preceding sections introduced weak derivatives and reformulated several model PDEs as
+integral identities.  We now turn to the basic existence question.  Even in a weak sense,
+the existence of a solution is not automatic: one must still find an argument that
+constructs an element of the chosen function space satisfying the required identities.
+
+For a general linear differential operator, there is a particularly transparent
+\(L^2\)-existence principle.  Its proof uses only two fundamental results from functional
+analysis: the Hahn--Banach theorem and the Riesz representation theorem.  More
+importantly, it exhibits a pattern that will recur throughout modern PDE:
+\[
+  \boxed{
+  \text{a priori estimate}
+  \quad\Longrightarrow\quad
+  \text{bounded functional}
+  \quad\Longrightarrow\quad
+  \text{existence of a weak solution}.
+  }
+\]
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The Formal Adjoint and Weak Solutions}
+
+Let
+\[
+  \Omega\subset\mathbb R^n
+\]
+be open and consider an \(m\)-th order linear partial differential operator
+\[
+  P(x,D)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)D^\alpha,
+\]
+where the coefficients
+\[
+  a_\alpha\in C^\infty(\Omega)
+\]
+may be real or complex valued, and at least one coefficient with
+\[
+  |\alpha|=m
+\]
+is not identically zero.
+
+For a sufficiently smooth function \(u\),
+\[
+  P(x,D)u
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)D^\alpha u.
+\]
+
+Associated with \(P\) are two polynomials in the frequency variable
+\(\xi\in\mathbb R^n\).
+
+\begin{definition}[Full and principal symbols]
+The \emph{full symbol} of \(P\) is
+\[
+  p(x,\xi)
+  :=
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)\xi^\alpha,
+\]
+while its \emph{principal symbol} is
+\[
+  p_m(x,\xi)
+  :=
+  \sum_{|\alpha|=m}
+  a_\alpha(x)\xi^\alpha.
+\]
+\end{definition}
+
+Only the principal symbol records the highest-order part of the operator.  As already
+seen in the classification of PDE, it is this part that governs much of the local geometry
+of the equation.
+
+For the weak formulation we also need the formal adjoint.
+
+\begin{definition}[Formal adjoint]
+\label{def:formal-adjoint}
+With the ordinary derivative convention used in this chapter, the formal adjoint of
+\[
+  P(x,D)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)D^\alpha
+\]
+is
+\[
+  P^*(x,D)
+  =
+  \sum_{|\alpha|\le m}
+  (-1)^{|\alpha|}
+  D^\alpha\!\left(\overline{a_\alpha(x)}\,\cdot\,\right).
+\]
+Thus
+\[
+  P^*\varphi
+  =
+  \sum_{|\alpha|\le m}
+  (-1)^{|\alpha|}
+  D^\alpha
+  \bigl(
+    \overline{a_\alpha}\,\varphi
+  \bigr).
+\]
+\end{definition}
+
+The terminology is justified by integration by parts:
+for compactly supported smooth functions,
+\[
+  (Pu,\varphi)_{L^2}
+  =
+  (u,P^*\varphi)_{L^2}.
+\]
+
+\begin{remark}
+Some PDE texts absorb signs into the notation \(D_j\), for example by taking
+\(D_j=-i\partial_{x_j}\).  In that convention the displayed formula for the formal
+adjoint changes accordingly.  The defining identity
+\[
+  (Pu,\varphi)=(u,P^*\varphi)
+\]
+is independent of this notational choice.
+\end{remark}
+
+% ----------------------------------------------------------------------------
+
+Let
+\[
+  f\in L^2(\Omega).
+\]
+Even if \(u\in L^2(\Omega)\) has no ordinary derivatives, the quantity
+\[
+  (u,P^*\varphi)_{L^2}
+\]
+is meaningful for every
+\[
+  \varphi\in C_c^\infty(\Omega).
+\]
+
+This leads to the following notion.
+
+\begin{definition}[\(L^2\) weak solution]
+\label{def:l2-weak-solution-general-operator}
+A function
+\[
+  u\in L^2(\Omega)
+\]
+is called an \(L^2\) weak solution of
+\[
+  P(x,D)u=f
+\]
+if
+\[
+  \boxed{
+  (u,P^*\varphi)_{L^2(\Omega)}
+  =
+  (f,\varphi)_{L^2(\Omega)}
+  \qquad
+  \forall\varphi\in C_c^\infty(\Omega).
+  }
+\]
+\end{definition}
+
+This is the distributional formulation of the equation.  All derivatives appearing in
+\(P\) have been transferred from the unknown \(u\) onto the smooth test function
+\(\varphi\).
+
+The solution space is therefore only
+\[
+  L^2(\Omega),
+\]
+which is considerably larger than the classical space required to interpret \(Pu\)
+pointwise.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{The \texorpdfstring{$L^2$}{L2} Existence Criterion}
+
+We now derive the basic necessary and sufficient condition for such a weak solution to
+exist.
+
+\begin{theorem}[\(L^2\) weak existence criterion]
+\label{thm:l2-weak-existence-criterion}
+Let
+\[
+  f\in L^2(\Omega).
+\]
+The equation
+\[
+  P(x,D)u=f
+\]
+has a weak solution
+\[
+  u\in L^2(\Omega)
+\]
+if and only if there exists a constant \(C>0\) such that
+\begin{equation}
+  \boxed{
+  |(f,\varphi)_{L^2}|
+  \le
+  C\|P^*\varphi\|_{L^2}
+  \qquad
+  \forall\varphi\in C_c^\infty(\Omega).
+  }
+  \label{eq:l2-existence-estimate}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose first that a weak solution
+\[
+  u\in L^2(\Omega)
+\]
+already exists.  Then
+\[
+  (f,\varphi)
+  =
+  (u,P^*\varphi)
+\]
+for every
+\[
+  \varphi\in C_c^\infty(\Omega).
+\]
+Hence, by the Cauchy--Schwarz inequality,
+\[
+  |(f,\varphi)|
+  =
+  |(u,P^*\varphi)|
+  \le
+  \|u\|_{L^2}
+  \|P^*\varphi\|_{L^2}.
+\]
+Thus \eqref{eq:l2-existence-estimate} holds with
+\[
+  C=\|u\|_{L^2}.
+\]
+
+Conversely, suppose that
+\[
+  |(f,\varphi)|
+  \le
+  C\|P^*\varphi\|_{L^2}
+\]
+for every
+\[
+  \varphi\in C_c^\infty(\Omega).
+\]
+
+Consider the subspace
+\[
+  W
+  :=
+  \left\{
+    P^*\varphi:
+    \varphi\in C_c^\infty(\Omega)
+  \right\}
+  \subset L^2(\Omega).
+\]
+
+Define a functional
+\[
+  T:W\longrightarrow\mathbb C
+\]
+by
+\[
+  T(P^*\varphi)
+  :=
+  (f,\varphi).
+\]
+
+We first verify that \(T\) is well defined.  Suppose
+\[
+  P^*\varphi_1
+  =
+  P^*\varphi_2.
+\]
+Then
+\[
+  P^*(\varphi_1-\varphi_2)=0.
+\]
+The assumed estimate gives
+\[
+\begin{aligned}
+  |(f,\varphi_1-\varphi_2)|
+  &\le
+  C
+  \|P^*(\varphi_1-\varphi_2)\|_{L^2}
+  \\
+  &=0.
+\end{aligned}
+\]
+Therefore
+\[
+  (f,\varphi_1)
+  =
+  (f,\varphi_2),
+\]
+so \(T\) is well defined.
+
+Moreover,
+\[
+  |T(P^*\varphi)|
+  =
+  |(f,\varphi)|
+  \le
+  C\|P^*\varphi\|_{L^2}.
+\]
+Hence \(T\) is a bounded linear functional on \(W\).
+
+By the Hahn--Banach theorem, \(T\) extends to a bounded linear functional
+\[
+  \widetilde T:L^2(\Omega)\longrightarrow\mathbb C
+\]
+with the same norm bound.
+
+Since \(L^2(\Omega)\) is a Hilbert space, the Riesz representation theorem provides a
+function
+\[
+  u\in L^2(\Omega)
+\]
+such that
+\[
+  \widetilde T(v)
+  =
+  (u,v)_{L^2}
+  \qquad
+  \forall v\in L^2(\Omega).
+\]
+
+In particular, for
+\[
+  v=P^*\varphi,
+\]
+we obtain
+\[
+  (u,P^*\varphi)
+  =
+  \widetilde T(P^*\varphi)
+  =
+  T(P^*\varphi)
+  =
+  (f,\varphi).
+\]
+Thus
+\[
+  (u,P^*\varphi)
+  =
+  (f,\varphi)
+  \qquad
+  \forall\varphi\in C_c^\infty(\Omega),
+\]
+and therefore \(u\) is an \(L^2\) weak solution.
+\end{proof}
+
+% ----------------------------------------------------------------------------
+
+The proof is worth isolating because it contains a pattern much more important than the
+particular theorem.
+
+The PDE estimate
+\[
+  |(f,\varphi)|
+  \le
+  C\|P^*\varphi\|
+\]
+allows us to define
+\[
+  T(P^*\varphi)=(f,\varphi).
+\]
+
+The argument then proceeds through four stages:
+\[
+  \boxed{
+  \begin{array}{c}
+    \text{a priori estimate}
+    \\[1mm]
+    \downarrow
+    \\[1mm]
+    T\text{ is well defined and bounded on }
+    P^*(C_c^\infty)
+    \\[1mm]
+    \downarrow
+    \\[1mm]
+    \text{Hahn--Banach extension to }L^2
+    \\[1mm]
+    \downarrow
+    \\[1mm]
+    \text{Riesz representation}
+    \\[1mm]
+    \downarrow
+    \\[1mm]
+    u\in L^2\text{ satisfying the weak equation}.
+  \end{array}
+  }
+\]
+
+\begin{observation}[Estimate first, solution second]
+The theorem reverses the naive order of attack.  Instead of first constructing \(u\) and
+then estimating it, one seeks an estimate on test functions that is strong enough to force
+the existence of \(u\).
+\end{observation}
+
+This principle---prove an estimate and then convert it into existence---is one of the
+central methodological ideas of modern PDE.
+
+% ----------------------------------------------------------------------------
+
+Theorem~\ref{thm:l2-weak-existence-criterion} provides only an element
+\[
+  u\in L^2(\Omega)
+\]
+satisfying the equation weakly.
+
+Several deeper questions remain.
+
+\paragraph{Regularity.}
+Is the weak solution more regular than \(L^2\)?  For example, can one prove
+\[
+  u\in H^1(\Omega),
+  \qquad
+  u\in H^2(\Omega),
+\]
+or eventually
+\[
+  u\in C^m(\Omega)?
+\]
+
+\paragraph{Classical solvability.}
+If additional regularity is available, does the weak equation imply
+\[
+  P(x,D)u=f
+\]
+pointwise?
+
+\paragraph{Uniqueness.}
+Could two different functions
+\[
+  u_1,u_2\in L^2(\Omega)
+\]
+satisfy the same weak equation?
+
+None of these issues follows automatically from the existence argument above.
+
+This separates three central problems:
+\[
+  \boxed{
+  \text{existence},
+  \qquad
+  \text{uniqueness},
+  \qquad
+  \text{regularity}.
+  }
+\]
+
+Much of modern PDE theory consists of determining when these properties hold and what
+additional assumptions on the operator, the domain, and the data are required.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Constant-Coefficient Operators}
+
+The existence criterion becomes useful only when one can verify the estimate
+\[
+  |(f,\varphi)|
+  \le
+  C\|P^*\varphi\|_{L^2}.
+\]
+
+For general variable-coefficient operators this can be a deep question.  For
+constant-coefficient operators, however, a fundamental estimate can be established
+directly.
+
+Let
+\[
+  P=P(D)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha D^\alpha,
+\]
+where all \(a_\alpha\) are constants.
+
+Its full symbol is the polynomial
+\[
+  p(\xi)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha\xi^\alpha.
+\]
+
+\begin{theorem}[Basic estimate for constant-coefficient operators]
+\label{thm:constant-coefficient-basic-estimate}
+Let \(\Omega\subset\mathbb R^n\) be bounded and let \(P(D)\) be a nonzero
+constant-coefficient differential operator of order \(m\).  Then there exists a constant
+\(C>0\) such that
+\[
+  \boxed{
+  \|\varphi\|_{L^2(\Omega)}
+  \le
+  C\|P(D)\varphi\|_{L^2(\Omega)}
+  }
+\]
+for every
+\[
+  \varphi\in C_c^\infty(\Omega).
+\]
+\end{theorem}
+
+Since the formal adjoint of a constant-coefficient operator is again a
+constant-coefficient operator of the same order, the same type of estimate applies to
+\(P^*\).
+
+Consequently,
+\[
+  |(f,\varphi)|
+  \le
+  \|f\|_{L^2}
+  \|\varphi\|_{L^2}
+  \le
+  C\|f\|_{L^2}
+  \|P^*\varphi\|_{L^2}.
+\]
+The existence criterion therefore gives immediately:
+
+\begin{corollary}[Weak solvability for constant coefficients]
+\label{cor:constant-coefficient-weak-solvability}
+Let \(\Omega\subset\mathbb R^n\) be bounded and let \(P(D)\) be a nonzero
+constant-coefficient differential operator.  Then for every
+\[
+  f\in L^2(\Omega)
+\]
+there exists
+\[
+  u\in L^2(\Omega)
+\]
+such that
+\[
+  P(D)u=f
+\]
+in the weak sense.
+\end{corollary}
+
+Thus every constant-coefficient linear PDE is locally compatible with a very weak
+\(L^2\)-solution theory on bounded domains.
+
+% ----------------------------------------------------------------------------
+
+We record the main mechanism in the proof of
+Theorem~\ref{thm:constant-coefficient-basic-estimate}.
+
+For the polynomial
+\[
+  p(\xi)
+  =
+  \sum_{|\alpha|\le m}a_\alpha\xi^\alpha,
+\]
+write
+\[
+  p^{(k)}(\xi)
+  :=
+  \frac{\partial p}{\partial\xi_k}(\xi),
+\]
+and let
+\[
+  P^{(k)}(D)
+\]
+denote the corresponding differential operator.
+
+The product rule gives the fundamental identity
+\begin{equation}
+  \boxed{
+  P(D)(x_k\varphi)
+  =
+  x_kP(D)\varphi
+  +
+  P^{(k)}(D)\varphi.
+  }
+  \label{eq:commutator-xk-P}
+\end{equation}
+
+Equivalently,
+\[
+  [P(D),x_k]\varphi
+  =
+  P^{(k)}(D)\varphi.
+\]
+
+This identity relates the operator \(P\) to derivatives of its symbol.  Since
+\(p^{(k)}\) has degree at most \(m-1\), it allows estimates to be obtained recursively in
+the order of the polynomial.
+
+Suppose, for simplicity, that
+\[
+  \Omega
+  \subset
+  \left\{
+    x:
+    |x_k-a_k|
+    \le
+    \frac{M_k}{2}
+  \right\}.
+\]
+After translation we may take \(a_k=0\), and multiplication by \(x_k\) is bounded on
+\(L^2(\Omega)\):
+\[
+  \|x_kv\|_{L^2}
+  \le
+  C M_k\|v\|_{L^2}.
+\]
+
+Combining this fact with
+\eqref{eq:commutator-xk-P} and induction on the degree of \(p\) gives the following
+estimate.
+
+\begin{lemma}[Derivative-of-symbol estimate]
+\label{lem:symbol-derivative-estimate}
+Let \(P(D)\) have order \(m\), and assume
+\[
+  \Omega
+  \subset
+  \left\{
+    x:
+    |x_k-a_k|
+    \le
+    \frac{M_k}{2}
+  \right\}.
+\]
+Then
+\[
+  \|P^{(k)}(D)\varphi\|_{L^2}
+  \le
+  mM_k\,
+  \|P(D)\varphi\|_{L^2}
+\]
+for every
+\[
+  \varphi\in C_c^\infty(\Omega),
+\]
+up to the harmless normalization associated with the chosen width parameter.
+\end{lemma}
+
+\begin{proof}
+The proof is by induction on the order \(m\).  The commutator identity gives
+\[
+  P^{(k)}(D)\varphi
+  =
+  P(D)(x_k\varphi)
+  -
+  x_kP(D)\varphi.
+\]
+Pairing this expression appropriately with \(P^{(k)}(D)\varphi\), moving \(P(D)\)
+between factors by the constant-coefficient adjoint relation, and using
+\[
+  P^{(k)}(D)(x_k\varphi)
+  =
+  x_kP^{(k)}(D)\varphi
+  +
+  P^{(kk)}(D)\varphi,
+\]
+one obtains
+\[
+  \|P^{(k)}(D)\varphi\|_{L^2}^2
+  \le
+  \|P(D)\varphi\|_{L^2}
+  \left(
+    M_k\|P^{(k)}(D)\varphi\|_{L^2}
+    +
+    \|P^{(kk)}(D)\varphi\|_{L^2}
+  \right).
+\]
+
+Now \(P^{(k)}\) has order at most \(m-1\), so the induction hypothesis applied to
+\(P^{(k)}\) controls
+\[
+  P^{(kk)}(D)\varphi
+\]
+by
+\[
+  (m-1)M_k
+  \|P^{(k)}(D)\varphi\|_{L^2}.
+\]
+Substitution gives the stated bound.  For \(m=1\),
+\[
+  P^{(kk)}=0,
+\]
+so the induction begins immediately.
+\end{proof}
+
+Repeated differentiation of the symbol yields the multi-index version.
+
+\begin{corollary}[Iterated symbol estimate]
+\label{cor:iterated-symbol-estimate}
+Suppose
+\[
+  \Omega
+  \subset
+  \left\{
+    x:
+    |x_k-a_k|
+    \le
+    \frac{M_k}{2},
+    \quad
+    1\le k\le n
+  \right\}.
+\]
+Then, for every multi-index \(\alpha\) with
+\[
+  |\alpha|\le m,
+\]
+one has an estimate of the form
+\[
+  \boxed{
+  \|P^{(\alpha)}(D)\varphi\|_{L^2}
+  \le
+  \frac{m!}{(m-|\alpha|)!}
+  M^\alpha
+  \|P(D)\varphi\|_{L^2},
+  }
+\]
+where
+\[
+  M^\alpha
+  =
+  M_1^{\alpha_1}\cdots M_n^{\alpha_n}.
+\]
+\end{corollary}
+
+The exact constants are less important than the mechanism: successive derivatives of the
+symbol are controlled by the original operator.
+
+% ----------------------------------------------------------------------------
+
+Since \(P\) has order \(m\), its symbol \(p\) contains at least one nonzero monomial of
+degree \(m\).  Consequently, there exists a multi-index \(\alpha\) with
+\[
+  |\alpha|=m
+\]
+such that
+\[
+  p^{(\alpha)}(\xi)
+\]
+is a nonzero constant.
+
+Therefore the corresponding operator
+\[
+  P^{(\alpha)}(D)
+\]
+is simply multiplication by a nonzero constant.  Corollary
+\ref{cor:iterated-symbol-estimate} then yields
+\[
+  c\|\varphi\|_{L^2}
+  \le
+  C\|P(D)\varphi\|_{L^2}
+\]
+for some \(c>0\).  Absorbing the constants gives
+\[
+  \|\varphi\|_{L^2}
+  \le
+  C\|P(D)\varphi\|_{L^2},
+\]
+which proves Theorem~\ref{thm:constant-coefficient-basic-estimate}.
+
+\begin{observation}[Why the polynomial symbol appears]
+For constant-coefficient operators, differentiation of the symbol corresponds directly
+to commutators of \(P(D)\) with coordinate multiplication.  Algebraic information about
+the polynomial \(p(\xi)\) can therefore be converted into analytic \(L^2\)-estimates for
+the differential operator.
+\end{observation}
+
+This is an elementary instance of a much broader theme: estimates for differential
+operators are closely tied to the geometry and algebra of their symbols.
+
+% ----------------------------------------------------------------------------
+
+% ----------------------------------------------------------------------------
+\subsection{Variable Coefficients: A Forward View}
+
+The constant-coefficient result should not suggest that the same argument extends easily
+to
+\[
+  P(x,D)
+  =
+  \sum_{|\alpha|\le m}
+  a_\alpha(x)D^\alpha.
+\]
+
+When the coefficients depend on \(x\), commutators generate additional terms involving
+their derivatives, and the geometry of the principal symbol becomes essential.  The
+question
+
+\[
+  P(x,D)u=f
+\]
+
+\emph{has a distributional solution for every smooth compactly supported \(f\)?}
+
+is known as a problem of local solvability and is substantially deeper.
+
+The original theory leads to necessary conditions involving the principal symbol
+\[
+  p_m(x,\xi)
+  =
+  \sum_{|\alpha|=m}
+  a_\alpha(x)\xi^\alpha
+\]
+and its variation in both \(x\) and \(\xi\).  Results of Hörmander and, in the
+first-order setting, Nirenberg and Trèves show that solvability is governed by subtle
+conditions along characteristic sets
+\[
+  p_m(x,\xi)=0.
+\]
+
+\begin{remark}[A forward view]
+The detailed local solvability theory belongs to a much more advanced part of PDE and
+ultimately leads toward microlocal analysis.  At the present level, the important contrast
+is simply
+\[
+  \text{constant coefficients}
+  \quad\Longrightarrow\quad
+  \text{comparatively robust weak solvability},
+\]
+whereas
+\[
+  \text{variable coefficients}
+  \;\Longrightarrow\;
+  \text{solvability may depend delicately on the principal symbol}.
+\]
+\end{remark}
+
+% ----------------------------------------------------------------------------
+
+\section{From Weak Solutions to Modern PDE}
+\label{sec:from-weak-solutions-to-modern-pde}
+
+\subsection{The Modern Existence--Regularity Program}
+
+Weak solutions separate three questions that explicit classical formulas often conceal:
+\[
+  \text{existence},
+  \qquad
+  \text{uniqueness},
+  \qquad
+  \text{regularity}.
+\]
+A solution may exist in $L^2$ or $H^1$ without being unique or classical.  The modern theory is therefore organized around estimates that control solutions independently of any explicit representation.
+
+\Needspace{13\baselineskip}
+A typical existence argument follows
+\[
+  \boxed{
+  \begin{aligned}
+  &\text{approximation} \longrightarrow \text{a priori estimates} \longrightarrow \text{compactness or weak convergence}\\
+  &\qquad\longrightarrow \text{passage to the limit} \longrightarrow \text{weak solution}.
+  \end{aligned}
+  }
+\]
+Weak formulations are adapted to this process because fixed test functions interact well with weak convergence.  Once existence is known, the equation may imply stronger estimates,
+\[
+  u\in H^1
+  \longrightarrow
+  u\in H^2
+  \longrightarrow
+  \cdots,
+\]
+and Sobolev embedding may eventually recover classical differentiability.  Thus the second major chain is
+\[
+  \boxed{
+  \text{weak solution}
+  \longrightarrow
+  \text{higher estimates}
+  \longrightarrow
+  \text{higher Sobolev regularity}
+  \longrightarrow
+  \text{classical solution}.
+  }
+\]
+
+The tools only previewed here---Poincar\'e inequalities, Sobolev embeddings, trace and extension theorems, Rellich--Kondrachov compactness, Lax--Milgram, and elliptic regularity---make these two schemes rigorous.  Their systematic development belongs to the next stage of PDE theory.
+
+\subsection{The Road Ahead}
+
+The path through this Part can now be read as one continuous transition.  Characteristics first turned PDE into ODE along special curves; Hamilton--Jacobi equations and conservation laws showed how classical differentiability can fail; Laplace, heat, and wave equations introduced representation formulas, maximum principles, and energy estimates; the Cauchy--Kovalevsky theorem displayed the strength and limitation of analytic existence theory.  The present chapter replaces pointwise differentiation by a framework stable under approximation and integral estimates:
+\[
+  \boxed{
+  \begin{aligned}
+  &\text{weak derivative} \longrightarrow \text{Sobolev space} \longrightarrow \text{weak formulation}\\
+  &\qquad\longrightarrow \text{energy, duality, and compactness}\\
+  &\qquad\qquad\longrightarrow \text{existence, uniqueness, and regularity}.
+  \end{aligned}
+  }
+\]
+
+At this point the central question of PDE begins to shift.  Instead of asking primarily for an explicit formula, one asks what estimates the equation forces on every admissible solution and what function space is stable under those estimates.  This is the starting point of modern PDE and the natural entrance to the more systematic theory developed in the next Part.

@@ -1,0 +1,2852 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-3.jpg},
+  student = {Iroi},
+  quote = {When classical solutions break down, the equation still remembers which nonsmooth solutions are admissible.},
+  mission = {Introduce Hamilton--Jacobi equations and scalar conservation laws through variational formulas, weak solutions, shocks, rarefaction waves, and admissibility principles.},
+  label = {CHAPTER}
+}
+
+\chapter[Hamilton--Jacobi Equations and Conservation Laws]{Hamilton--Jacobi Equations\\and Conservation Laws}
+\label{ch:hamilton-jacobi-conservation-laws}
+
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Prove all things; hold fast that which is good.
+\end{tcolorbox4}
+
+
+\BAChapterBriefing{
+  name = {Iroi},
+  school = {Gehenna},
+  role = {Admissibility Operations Officer},
+  focus = {Variational formulas, weak solutions, shocks, rarefaction waves, and entropy selection},
+  advice = {When smoothness fails, preserve the equation first and ask afterward which generalized solution should survive.},
+  duty = {Track how classical first-order solutions give way to variational and weak formulations, and identify the additional structure that restores a meaningful notion of solution.},
+  image = {assets/character/Iroi.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {NONSMOOTH FRONTIER},
+  objective = {Understand why first-order nonlinear PDE naturally produce nonsmooth solutions and how variational, weak, and admissibility principles extend the classical theory beyond characteristic breakdown.},
+  prerequisites = {The method of characteristics developed in Chapter~\ref{ch:first-order-pde-characteristics}, together with basic convexity, integration by parts, and the analytical preliminaries of Chapter~\ref{ch:pde-introduction-preliminaries}.},
+  route = {\raggedright\BACheckpoint{01}{Derive the Hopf--Lax representation and connect Hamilton--Jacobi equations with convex duality.}\BACheckpoint{02}{Formulate scalar conservation laws weakly and derive the Rankine--Hugoniot jump condition.}\BACheckpoint{03}{Distinguish shocks from rarefaction waves and introduce entropy admissibility as a selection principle.}},
+  output = {A concise first encounter with nonsmooth nonlinear PDE, preparing the reader for the later systematic theories of viscosity solutions and entropy solutions.}
+}
+
+% ============================================================================
+\section{Hamilton--Jacobi Equations and the Hopf--Lax Formula}
+\label{sec:hamilton-jacobi-hopf-lax}
+
+The method of characteristics gives a local description of smooth
+solutions of first-order equations.  Hamilton--Jacobi equations provide
+one of the first settings in which this classical description naturally
+leads beyond smooth solutions.  Their characteristic curves are closely
+related to Hamiltonian dynamics, while their distinguished solutions
+often arise from minimization rather than from a globally invertible
+characteristic map.
+
+The general Hamilton--Jacobi equation has the form
+\[
+  u_t+H(x,u,Du)=0,
+  \qquad
+  x\in\mathbb R^n,\quad t>0,
+\]
+where \(H\) is called the \emph{Hamiltonian}.  In this chapter we restrict
+attention to the simpler Cauchy problem
+\begin{equation}
+\label{eq:hj-cauchy-basic}
+  \begin{cases}
+    u_t+H(Du)=0,
+      & (x,t)\in\mathbb R^n\times(0,\infty),\\[1mm]
+    u(x,0)=g(x),
+      & x\in\mathbb R^n.
+  \end{cases}
+\end{equation}
+Although special, this model already displays the main transition from
+classical characteristics to nonsmooth solution theory.
+
+
+% ----------------------------------------------------------------------------
+\subsection{From Characteristics to a Variational Problem}
+
+For the slightly more general equation
+\[
+  u_t+H(x,Du)=0,
+\]
+the characteristic equations derived in the previous chapter reduce to
+the Hamiltonian system
+\begin{equation}
+\label{eq:hj-hamiltonian-characteristics}
+  \dot X(t)=D_pH(X(t),P(t)),
+  \qquad
+  \dot P(t)=-D_xH(X(t),P(t)),
+\end{equation}
+where
+\[
+  P(t)=Du(X(t),t)
+\]
+along a classical solution.
+
+In the model case \(H=H(p)\), this becomes
+\[
+  \dot X(t)=DH(P(t)),
+  \qquad
+  \dot P(t)=0.
+\]
+Thus the momentum \(P\) is constant and the characteristics are straight
+lines:
+\[
+  P(t)\equiv p_0,
+  \qquad
+  X(t)=x_0+t\,DH(p_0).
+\]
+The classical solution can therefore be reconstructed as long as the
+family of such curves remains a valid coordinate system.  As already
+seen for Burgers-type equations, this condition may fail in finite time.
+The Hamilton--Jacobi theory consequently seeks a representation that
+continues to make sense after classical differentiability has been lost.
+
+The relevant representation comes from a minimization problem.  Let
+\[
+  L:\mathbb R^n\longrightarrow\mathbb R
+\]
+be a function, called the \emph{Lagrangian}.  For \(x\in\mathbb R^n\) and
+\(t>0\), set
+\[
+  \mathcal A(x,t)
+  =
+  \left\{
+    w\in C^1([0,t];\mathbb R^n):
+    w(t)=x
+  \right\}.
+\]
+For \(w\in\mathcal A(x,t)\), define its cost by
+\begin{equation}
+\label{eq:hj-action-functional}
+  J_t(w)
+  =
+  \int_0^t L(\dot w(s))\,ds+g(w(0)).
+\end{equation}
+The integral term measures the running cost of the trajectory, while
+\(g(w(0))\) is the cost attached to its initial point.
+
+\begin{definition}[Value function]
+\label{def:hj-value-function}
+The value function associated with \(L\) and \(g\) is
+\begin{equation}
+\label{eq:hj-value-function}
+  u(x,t)
+  =
+  \inf_{w\in\mathcal A(x,t)}
+  \left\{
+    \int_0^t L(\dot w(s))\,ds+g(w(0))
+  \right\}.
+\end{equation}
+We set
+\[
+  u(x,0)=g(x).
+\]
+\end{definition}
+
+At first sight, \eqref{eq:hj-value-function} is an infinite-dimensional
+optimization problem, since the infimum is taken over curves.  Convexity
+of the Lagrangian reduces it to an ordinary minimization problem over
+\(\mathbb R^n\).
+
+\begin{assumption}[Convex superlinear Lagrangian]
+\label{ass:hj-lagrangian}
+Throughout this section, assume that
+\[
+  L:\mathbb R^n\longrightarrow\mathbb R
+\]
+is continuous and convex, and that
+\begin{equation}
+\label{eq:hj-superlinear}
+  \lim_{|q|\to\infty}\frac{L(q)}{|q|}=+\infty.
+\end{equation}
+We also assume that
+\[
+  g:\mathbb R^n\longrightarrow\mathbb R
+\]
+is Lipschitz continuous.
+\end{assumption}
+
+Condition \eqref{eq:hj-superlinear} is frequently called
+\emph{superlinear growth}.  It prevents arbitrarily large velocities
+from having only linear cost and is the coercivity needed in the
+minimization problem.
+
+\begin{lemma}[Existence of a minimizing point]
+\label{lem:hopf-lax-minimizer}
+Under Assumption~\ref{ass:hj-lagrangian}, for each \(x\in\mathbb R^n\)
+and \(t>0\), the function
+\[
+  y\longmapsto
+  tL\left(\frac{x-y}{t}\right)+g(y)
+\]
+attains its minimum in \(\mathbb R^n\).
+\end{lemma}
+
+\begin{proof}
+Let \(K\) be a Lipschitz constant for \(g\).  Then
+\[
+  g(y)
+  \ge
+  g(x)-K|x-y|.
+\]
+Writing
+\[
+  q=\frac{x-y}{t},
+\]
+we obtain
+\[
+  tL\left(\frac{x-y}{t}\right)+g(y)
+  \ge
+  g(x)+t\bigl(L(q)-K|q|\bigr).
+\]
+By the superlinear growth of \(L\),
+\[
+  L(q)-K|q|\longrightarrow+\infty
+  \qquad\text{as }|q|\to\infty.
+\]
+Hence the function being minimized tends to \(+\infty\) as
+\(|y|\to\infty\).  Since it is continuous, it attains its minimum on
+\(\mathbb R^n\).
+\end{proof}
+
+
+% ----------------------------------------------------------------------------
+\subsection{The Hopf--Lax Formula}
+
+The preceding variational problem has a particularly simple structure:
+among all curves joining two fixed endpoints, constant-velocity curves
+are optimal.
+
+\begin{theorem}[Hopf--Lax formula]
+\label{thm:hopf-lax}
+Under Assumption~\ref{ass:hj-lagrangian}, the value function
+\eqref{eq:hj-value-function} satisfies
+\begin{equation}
+\label{eq:hopf-lax}
+  \boxed{
+  u(x,t)
+  =
+  \min_{y\in\mathbb R^n}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+g(y)
+  \right\},
+  \qquad t>0.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(x\in\mathbb R^n\) and \(t>0\).
+
+For any \(y\in\mathbb R^n\), consider the affine trajectory
+\[
+  w_y(s)
+  =
+  y+\frac{s}{t}(x-y),
+  \qquad 0\le s\le t.
+\]
+Then
+\[
+  w_y(0)=y,
+  \qquad
+  w_y(t)=x,
+  \qquad
+  \dot w_y(s)=\frac{x-y}{t}.
+\]
+Therefore
+\[
+  J_t(w_y)
+  =
+  \int_0^t
+  L\left(\frac{x-y}{t}\right)\,ds+g(y)
+  =
+  tL\left(\frac{x-y}{t}\right)+g(y).
+\]
+Since \(u(x,t)\) is the infimum over all admissible trajectories,
+\[
+  u(x,t)
+  \le
+  tL\left(\frac{x-y}{t}\right)+g(y).
+\]
+Taking the infimum over \(y\) yields
+\begin{equation}
+\label{eq:hopf-lax-first-ineq}
+  u(x,t)
+  \le
+  \inf_{y\in\mathbb R^n}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+g(y)
+  \right\}.
+\end{equation}
+
+Conversely, let \(w\in\mathcal A(x,t)\) and write
+\[
+  y=w(0).
+\]
+By Jensen's inequality and the convexity of \(L\),
+\[
+  L\left(
+    \frac1t\int_0^t\dot w(s)\,ds
+  \right)
+  \le
+  \frac1t\int_0^tL(\dot w(s))\,ds.
+\]
+Since
+\[
+  \int_0^t\dot w(s)\,ds
+  =
+  w(t)-w(0)
+  =
+  x-y,
+\]
+we obtain
+\[
+  tL\left(\frac{x-y}{t}\right)
+  \le
+  \int_0^tL(\dot w(s))\,ds.
+\]
+Hence
+\[
+  tL\left(\frac{x-y}{t}\right)+g(y)
+  \le
+  \int_0^tL(\dot w(s))\,ds+g(w(0))
+  =
+  J_t(w).
+\]
+Taking the infimum over \(w\in\mathcal A(x,t)\) gives
+\[
+  \inf_{y\in\mathbb R^n}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+g(y)
+  \right\}
+  \le
+  u(x,t).
+\]
+Together with \eqref{eq:hopf-lax-first-ineq}, this proves
+\eqref{eq:hopf-lax}.  The minimum is attained by
+Lemma~\ref{lem:hopf-lax-minimizer}.
+\end{proof}
+
+\begin{observation}[Why straight lines appear]
+\label{obs:hopf-lax-straight-lines}
+The proof shows more than the formula itself.  Once the initial point
+\(y\) is fixed, convexity gives
+\[
+  \int_0^tL(\dot w(s))\,ds
+  \ge
+  tL\left(
+    \frac1t\int_0^t\dot w(s)\,ds
+  \right)
+  =
+  tL\left(\frac{x-y}{t}\right).
+\]
+Thus no trajectory joining \(y\) to \(x\) can have smaller running cost
+than the constant-velocity path
+\[
+  w(s)=y+\frac{s}{t}(x-y).
+\]
+The infinite-dimensional minimization over curves therefore collapses
+to a finite-dimensional minimization over their starting points.
+\end{observation}
+
+A useful prototype is obtained from the quadratic Lagrangian
+\[
+  L(q)=\frac12|q|^2.
+\]
+The Hopf--Lax formula then becomes
+\begin{equation}
+\label{eq:quadratic-hopf-lax}
+  u(x,t)
+  =
+  \min_{y\in\mathbb R^n}
+  \left\{
+    \frac{|x-y|^2}{2t}+g(y)
+  \right\}.
+\end{equation}
+Even for nonsmooth \(g\), the expression is meaningful for every
+\(t>0\).  The next section will explain why the quadratic cost
+corresponds to the Hamiltonian
+\[
+  H(p)=\frac12|p|^2.
+\]
+
+\begin{remark}[Representation rather than characteristics]
+\label{rem:hopf-lax-representation}
+Formula \eqref{eq:hopf-lax} does not require the characteristic map to
+remain invertible.  This is the essential advantage of the variational
+viewpoint: a global formula may continue to exist even after the
+classical characteristic construction ceases to produce a smooth
+solution.
+\end{remark}
+
+
+% ----------------------------------------------------------------------------
+\subsection{Dynamic Programming and the Semigroup Property}
+
+The value function also satisfies a time-consistency principle.  To
+reach \(x\) at time \(t\), one may first optimize up to an intermediate
+time \(s\), and then optimize from time \(s\) to time \(t\).  This is the
+simplest form of the \emph{dynamic programming principle}.
+
+\begin{theorem}[Dynamic programming identity]
+\label{thm:hj-dynamic-programming}
+Let \(u\) be given by the Hopf--Lax formula.  If
+\[
+  0<s<t,
+\]
+then
+\begin{equation}
+\label{eq:hj-dpp}
+  \boxed{
+  u(x,t)
+  =
+  \min_{y\in\mathbb R^n}
+  \left\{
+    (t-s)L\left(\frac{x-y}{t-s}\right)
+    +u(y,s)
+  \right\}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(x\in\mathbb R^n\) and \(0<s<t\).
+
+For arbitrary \(y,z\in\mathbb R^n\), observe that
+\[
+  \frac{x-z}{t}
+  =
+  \frac{t-s}{t}
+  \frac{x-y}{t-s}
+  +
+  \frac{s}{t}
+  \frac{y-z}{s}.
+\]
+By convexity of \(L\),
+\[
+  tL\left(\frac{x-z}{t}\right)
+  \le
+  (t-s)L\left(\frac{x-y}{t-s}\right)
+  +
+  sL\left(\frac{y-z}{s}\right).
+\]
+Adding \(g(z)\) gives
+\[
+  tL\left(\frac{x-z}{t}\right)+g(z)
+  \le
+  (t-s)L\left(\frac{x-y}{t-s}\right)
+  +
+  sL\left(\frac{y-z}{s}\right)+g(z).
+\]
+Taking the minimum over \(z\) on the right-hand side yields
+\[
+  u(x,t)
+  \le
+  (t-s)L\left(\frac{x-y}{t-s}\right)+u(y,s).
+\]
+Since \(y\) is arbitrary,
+\begin{equation}
+\label{eq:dpp-first-inequality}
+  u(x,t)
+  \le
+  \min_{y\in\mathbb R^n}
+  \left\{
+    (t-s)L\left(\frac{x-y}{t-s}\right)+u(y,s)
+  \right\}.
+\end{equation}
+
+For the reverse inequality, let \(z\) be a minimizing point in the
+Hopf--Lax formula for \(u(x,t)\):
+\[
+  u(x,t)
+  =
+  tL\left(\frac{x-z}{t}\right)+g(z).
+\]
+Choose the intermediate point
+\[
+  y
+  =
+  z+\frac{s}{t}(x-z).
+\]
+Then
+\[
+  \frac{y-z}{s}
+  =
+  \frac{x-y}{t-s}
+  =
+  \frac{x-z}{t}.
+\]
+Applying the Hopf--Lax formula at \((y,s)\),
+\[
+  u(y,s)
+  \le
+  sL\left(\frac{y-z}{s}\right)+g(z).
+\]
+Consequently,
+\begin{align*}
+  &(t-s)L\left(\frac{x-y}{t-s}\right)+u(y,s)
+  \\
+  &\qquad\le
+  (t-s)L\left(\frac{x-z}{t}\right)
+  +
+  sL\left(\frac{x-z}{t}\right)
+  +
+  g(z)
+  \\
+  &\qquad=
+  tL\left(\frac{x-z}{t}\right)+g(z)
+  =
+  u(x,t).
+\end{align*}
+Taking the minimum over \(y\) gives the reverse inequality to
+\eqref{eq:dpp-first-inequality}, and hence
+\eqref{eq:hj-dpp}.
+\end{proof}
+
+It is convenient to introduce the Hopf--Lax operator
+\[
+  T_tg(x)
+  =
+  \min_{y\in\mathbb R^n}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+g(y)
+  \right\},
+  \qquad t>0,
+\]
+with
+\[
+  T_0g=g.
+\]
+The dynamic programming identity can then be written simply as
+\begin{equation}
+\label{eq:hopf-lax-semigroup}
+  T_tg
+  =
+  T_{t-s}(T_sg),
+  \qquad
+  0<s<t,
+\end{equation}
+or, equivalently,
+\[
+  T_{t+r}=T_tT_r,
+  \qquad
+  t,r\ge0.
+\]
+
+\begin{remark}[The infinitesimal equation]
+\label{rem:dpp-to-hj}
+Identity \eqref{eq:hj-dpp} contains the Hamilton--Jacobi equation in
+finite-time form.  Roughly speaking, comparing \(u(x,t+h)\) with
+\(u(y,t)\) for \(y\) close to \(x\), dividing by \(h\), and letting
+\(h\downarrow0\) produces
+\[
+  u_t+H(Du)=0.
+\]
+Making this argument precise requires identifying the Hamiltonian
+associated with \(L\) and understanding the differentiability of the
+value function.  These are the subjects of the next section.
+\end{remark}
+
+The important point is already visible: the characteristic method has
+been replaced by an optimization principle that remains meaningful
+without assuming a globally smooth solution.  Convex duality will next
+show that the variational formula and the Hamilton--Jacobi equation are
+two descriptions of the same structure.
+
+% ============================================================================
+\section[Convex Duality and Generalized Hamilton--Jacobi Solutions]{Convex Duality and\\Generalized Hamilton--Jacobi Solutions}
+\label{sec:convex-duality-generalized-hj}
+
+The Hopf--Lax formula was obtained from a Lagrangian \(L\), whereas the
+Hamilton--Jacobi equation is written in terms of a Hamiltonian \(H\).
+The connection between these two objects is provided by convex duality.
+Once this relation is established, the dynamic programming identity of
+Section~\ref{sec:hamilton-jacobi-hopf-lax} yields the Hamilton--Jacobi
+equation at every point where the value function is differentiable.
+
+The remaining difficulty is intrinsic: the value function need not be
+smooth.  Thus the classical equation must eventually be replaced by a
+notion of solution that admits Lipschitz functions while retaining
+enough additional structure to recover uniqueness.
+
+
+% ----------------------------------------------------------------------------
+\subsection{Legendre Transform and Convex Duality}
+
+Let
+\[
+  L:\mathbb R^n\longrightarrow\mathbb R
+\]
+be continuous, convex, and superlinear as in
+Assumption~\ref{ass:hj-lagrangian}.
+
+\begin{definition}[Legendre transform]
+\label{def:legendre-transform}
+The \emph{Legendre transform}, or convex conjugate, of \(L\) is the
+function
+\[
+  L^*:\mathbb R^n\longrightarrow\mathbb R
+\]
+defined by
+\begin{equation}
+\label{eq:legendre-transform}
+  L^*(p)
+  =
+  \sup_{q\in\mathbb R^n}
+  \bigl\{
+    p\cdot q-L(q)
+  \bigr\}.
+\end{equation}
+The Hamiltonian associated with \(L\) is
+\begin{equation}
+\label{eq:hamiltonian-legendre}
+  H(p)=L^*(p).
+\end{equation}
+\end{definition}
+
+Superlinear growth guarantees that the supremum in
+\eqref{eq:legendre-transform} is finite and attained.
+
+\begin{proposition}[Existence of a dual maximizer]
+\label{prop:dual-maximizer}
+For every \(p\in\mathbb R^n\), there exists \(q_p\in\mathbb R^n\) such
+that
+\[
+  H(p)
+  =
+  p\cdot q_p-L(q_p).
+\]
+If \(L\) is differentiable and the maximizer is unique, then
+\begin{equation}
+\label{eq:legendre-critical}
+  p=DL(q_p).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For fixed \(p\), consider
+\[
+  F_p(q)=p\cdot q-L(q).
+\]
+Since
+\[
+  \frac{L(q)}{|q|}
+  \longrightarrow+\infty
+  \qquad\text{as }|q|\to\infty,
+\]
+we have
+\[
+  F_p(q)\longrightarrow-\infty
+  \qquad\text{as }|q|\to\infty.
+\]
+Hence the continuous function \(F_p\) attains its maximum.
+
+If \(L\) is differentiable and \(q_p\) is a maximizing point, then
+\[
+  0=DF_p(q_p)=p-DL(q_p),
+\]
+which gives \eqref{eq:legendre-critical}.
+\end{proof}
+
+The definition immediately gives the fundamental inequality
+\begin{equation}
+\label{eq:fenchel-inequality}
+  \boxed{
+  p\cdot q
+  \le
+  H(p)+L(q)
+  }
+\end{equation}
+for every \(p,q\in\mathbb R^n\).  Equality holds precisely at dual pairs
+under the usual differentiability and strict convexity assumptions.
+
+\begin{theorem}[Convex duality]
+\label{thm:convex-duality-hj}
+Suppose that \(L:\mathbb R^n\to\mathbb R\) is continuous, convex, and
+superlinear.  Then
+\[
+  H=L^*
+\]
+is convex.  Moreover,
+\begin{equation}
+\label{eq:biconjugate-hj}
+  L=H^*,
+\end{equation}
+that is,
+\[
+  L(q)
+  =
+  \sup_{p\in\mathbb R^n}
+  \bigl\{
+    p\cdot q-H(p)
+  \bigr\}.
+\]
+\end{theorem}
+
+\begin{proof}
+For each fixed \(q\), the function
+\[
+  p\longmapsto p\cdot q-L(q)
+\]
+is affine.  Since a supremum of affine functions is convex,
+\[
+  H(p)
+  =
+  \sup_q\{p\cdot q-L(q)\}
+\]
+is convex.
+
+By the definition of \(H\),
+\[
+  H(p)\ge p\cdot q-L(q)
+\]
+for every \(p,q\), hence
+\[
+  p\cdot q-H(p)\le L(q).
+\]
+Taking the supremum over \(p\) gives
+\[
+  H^*(q)\le L(q).
+\]
+
+Conversely, since \(L\) is finite, continuous, and convex, at every
+\(q\) there exists a supporting vector \(p\) such that
+\[
+  L(r)
+  \ge
+  L(q)+p\cdot(r-q)
+\]
+for all \(r\in\mathbb R^n\).  Equivalently,
+\[
+  p\cdot r-L(r)
+  \le
+  p\cdot q-L(q).
+\]
+Thus \(q\) maximizes the expression defining \(H(p)\), and
+\[
+  H(p)=p\cdot q-L(q).
+\]
+Therefore
+\[
+  H^*(q)
+  \ge
+  p\cdot q-H(p)
+  =
+  L(q).
+\]
+Combining the two inequalities gives \(H^*=L\).
+\end{proof}
+
+\begin{example}[Quadratic duality]
+\label{ex:quadratic-legendre}
+For
+\[
+  L(q)=\frac12|q|^2,
+\]
+we have
+\[
+  H(p)
+  =
+  \sup_q
+  \left\{
+    p\cdot q-\frac12|q|^2
+  \right\}.
+\]
+The maximizer satisfies \(q=p\), and therefore
+\[
+  H(p)=\frac12|p|^2.
+\]
+Hence the Hopf--Lax formula
+\[
+  u(x,t)
+  =
+  \min_y
+  \left\{
+    \frac{|x-y|^2}{2t}+g(y)
+  \right\}
+\]
+is naturally associated with
+\[
+  u_t+\frac12|Du|^2=0.
+\]
+\end{example}
+
+Thus the Hamiltonian and Lagrangian are two convex-dual descriptions of
+the same structure.
+
+
+% ----------------------------------------------------------------------------
+\subsection{The Hopf--Lax Formula Solves the Hamilton--Jacobi Equation}
+
+We now return to the value function
+\begin{equation}
+\label{eq:hopf-lax-second-section}
+  u(x,t)
+  =
+  \min_{y\in\mathbb R^n}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+g(y)
+  \right\},
+\end{equation}
+where
+\[
+  H=L^*.
+\]
+
+The first regularity property is particularly useful.
+
+\begin{proposition}[Spatial Lipschitz continuity]
+\label{prop:hopf-lax-lipschitz}
+Suppose that \(g\) is Lipschitz continuous with constant \(K\).  Then,
+for every \(t>0\),
+\[
+  |u(x_1,t)-u(x_2,t)|
+  \le
+  K|x_1-x_2|
+\]
+for all \(x_1,x_2\in\mathbb R^n\).
+\end{proposition}
+
+\begin{proof}
+Let \(y_1\) be a minimizing point for \(u(x_1,t)\).  Using
+\[
+  y=y_1+x_2-x_1
+\]
+as a competitor for \(u(x_2,t)\), we obtain
+\begin{align*}
+  u(x_2,t)
+  &\le
+  tL\left(
+    \frac{x_2-(y_1+x_2-x_1)}{t}
+  \right)
+  +g(y_1+x_2-x_1)
+  \\
+  &=
+  tL\left(\frac{x_1-y_1}{t}\right)
+  +g(y_1+x_2-x_1).
+\end{align*}
+Hence
+\[
+  u(x_2,t)-u(x_1,t)
+  \le
+  g(y_1+x_2-x_1)-g(y_1)
+  \le
+  K|x_2-x_1|.
+\]
+Interchanging \(x_1\) and \(x_2\) proves the claim.
+\end{proof}
+
+The initial condition is recovered continuously.
+
+\begin{proposition}[Initial trace]
+\label{prop:hopf-lax-initial-trace}
+Under the preceding assumptions,
+\[
+  u(x,t)\longrightarrow g(x)
+  \qquad\text{as }t\downarrow0
+\]
+uniformly in \(x\).
+\end{proposition}
+
+\begin{proof}
+Taking \(y=x\) in the Hopf--Lax formula gives
+\[
+  u(x,t)
+  \le
+  g(x)+tL(0).
+\]
+
+On the other hand, if \(K\) is a Lipschitz constant for \(g\), then
+\[
+  g(y)\ge g(x)-K|x-y|.
+\]
+Writing
+\[
+  q=\frac{x-y}{t},
+\]
+we find
+\[
+  tL\left(\frac{x-y}{t}\right)+g(y)
+  \ge
+  g(x)+t\bigl(L(q)-K|q|\bigr).
+\]
+Since \(L\) is superlinear,
+\[
+  C_K
+  :=
+  \sup_{q\in\mathbb R^n}
+  \bigl\{
+    K|q|-L(q)
+  \bigr\}
+  <\infty.
+\]
+Therefore
+\[
+  g(x)-C_Kt
+  \le
+  u(x,t)
+  \le
+  g(x)+tL(0),
+\]
+and hence
+\[
+  |u(x,t)-g(x)|
+  \le
+  Ct
+\]
+for a constant \(C\) independent of \(x\).
+\end{proof}
+
+Because Lipschitz functions need not be differentiable everywhere, the
+Hamilton--Jacobi equation cannot in general be interpreted pointwise.
+The following classical result identifies the natural first level of
+regularity.
+
+\begin{theorem}[Rademacher]
+\label{thm:rademacher-hj}
+Every Lipschitz function on an open subset of \(\mathbb R^m\) is
+differentiable almost everywhere.
+\end{theorem}
+
+We may therefore ask whether the Hopf--Lax value function satisfies its
+Hamilton--Jacobi equation at the points where it is differentiable.
+The answer is affirmative.
+
+\begin{theorem}[Hamilton--Jacobi equation at differentiability points]
+\label{thm:hopf-lax-solves-hj}
+Let \(L\) satisfy Assumption~\ref{ass:hj-lagrangian}, let
+\[
+  H=L^*,
+\]
+and let \(u\) be given by the Hopf--Lax formula.  If \(u\) is
+differentiable at \((x,t)\), with \(t>0\), then
+\begin{equation}
+\label{eq:hopf-lax-hj-pointwise}
+  u_t(x,t)+H(Du(x,t))=0.
+\end{equation}
+Consequently,
+\[
+  u_t+H(Du)=0
+\]
+almost everywhere wherever \(u\) is Lipschitz in the space--time
+variables.
+\end{theorem}
+
+\begin{proof}
+We first prove
+\[
+  u_t+H(Du)\le0.
+\]
+Fix \(q\in\mathbb R^n\) and \(h>0\).  Applying the dynamic programming
+identity over the interval \([t,t+h]\), and choosing \(y=x\), gives
+\[
+  u(x+hq,t+h)
+  \le
+  hL(q)+u(x,t).
+\]
+Thus
+\[
+  \frac{u(x+hq,t+h)-u(x,t)}{h}
+  \le
+  L(q).
+\]
+Letting \(h\downarrow0\) at a differentiability point yields
+\[
+  u_t(x,t)+Du(x,t)\cdot q
+  \le
+  L(q).
+\]
+Hence
+\[
+  u_t(x,t)
+  +
+  \sup_{q\in\mathbb R^n}
+  \bigl\{
+    Du(x,t)\cdot q-L(q)
+  \bigr\}
+  \le0.
+\]
+By the definition of \(H=L^*\),
+\begin{equation}
+\label{eq:hj-first-direction}
+  u_t(x,t)+H(Du(x,t))
+  \le0.
+\end{equation}
+
+For the reverse inequality, let \(y_*\) be a minimizing point in the
+Hopf--Lax formula at \((x,t)\), and put
+\[
+  q_*=\frac{x-y_*}{t}.
+\]
+Thus
+\[
+  u(x,t)
+  =
+  tL(q_*)+g(y_*).
+\]
+
+For \(0<h<t\), define
+\[
+  x_h=x-hq_*.
+\]
+Then
+\[
+  x_h
+  =
+  y_*+(t-h)q_*.
+\]
+Using \(y_*\) as a competitor in the Hopf--Lax formula for
+\(u(x_h,t-h)\),
+\[
+  u(x_h,t-h)
+  \le
+  (t-h)L(q_*)+g(y_*).
+\]
+Therefore
+\[
+  hL(q_*)+u(x_h,t-h)
+  \le
+  u(x,t).
+\]
+On the other hand, the dynamic programming identity gives
+\[
+  u(x,t)
+  \le
+  hL(q_*)+u(x_h,t-h).
+\]
+Hence equality holds:
+\[
+  u(x,t)
+  =
+  hL(q_*)+u(x-hq_*,t-h).
+\]
+Consequently,
+\[
+  \frac{
+    u(x,t)-u(x-hq_*,t-h)
+  }{h}
+  =
+  L(q_*).
+\]
+Passing to the limit \(h\downarrow0\),
+\[
+  u_t(x,t)+Du(x,t)\cdot q_*
+  =
+  L(q_*).
+\]
+Since
+\[
+  H(Du)
+  =
+  \sup_q
+  \bigl\{
+    Du\cdot q-L(q)
+  \bigr\},
+\]
+we obtain
+\[
+  u_t+H(Du)
+  \ge
+  u_t+Du\cdot q_*-L(q_*)
+  =
+  0.
+\]
+Together with \eqref{eq:hj-first-direction}, this proves
+\eqref{eq:hopf-lax-hj-pointwise}.
+\end{proof}
+
+\begin{remark}
+\label{rem:ae-hj-not-enough}
+It is tempting to define a generalized Hamilton--Jacobi solution simply
+as a Lipschitz function satisfying
+\[
+  u_t+H(Du)=0
+\]
+almost everywhere.  This condition is generally too weak: different
+Lipschitz functions may satisfy the same equation almost everywhere and
+the same initial condition.  Some additional admissibility principle is
+therefore required.
+\end{remark}
+
+
+% ----------------------------------------------------------------------------
+\subsection{Semi-Concavity and Generalized Solutions}
+
+For the Hopf--Lax value function, the relevant additional structure is
+a one-sided second-order estimate.
+
+\begin{definition}[Semi-concavity]
+\label{def:semiconcavity}
+A function
+\[
+  v:\mathbb R^n\longrightarrow\mathbb R
+\]
+is called \emph{semi-concave} if there exists \(C\ge0\) such that
+\[
+  x\longmapsto v(x)-C|x|^2
+\]
+is concave.
+\end{definition}
+
+Equivalently, after changing the constant if necessary, semi-concavity
+can be written as a finite-difference estimate.
+
+\begin{proposition}[Second-difference characterization]
+\label{prop:semiconcavity-second-difference}
+A continuous function \(v:\mathbb R^n\to\mathbb R\) is semi-concave if
+and only if there exists \(C\ge0\) such that
+\begin{equation}
+\label{eq:semiconcavity-second-difference}
+  v(x+h)-2v(x)+v(x-h)
+  \le
+  C|h|^2
+\end{equation}
+for every \(x,h\in\mathbb R^n\).
+\end{proposition}
+
+\begin{proof}
+If
+\[
+  w(x)=v(x)-C_0|x|^2
+\]
+is concave, then midpoint concavity gives
+\[
+  w(x)
+  \ge
+  \frac12w(x+h)+\frac12w(x-h).
+\]
+Rearranging,
+\[
+  v(x+h)-2v(x)+v(x-h)
+  \le
+  2C_0|h|^2.
+\]
+This is \eqref{eq:semiconcavity-second-difference} after renaming the
+constant.
+
+Conversely, the same computation shows that
+\[
+  v(x)-C|x|^2
+\]
+is midpoint concave for a suitable \(C\).  Continuity then upgrades
+midpoint concavity to concavity.
+\end{proof}
+
+Semi-concavity is naturally inherited by the Hopf--Lax evolution.
+
+\begin{proposition}[Propagation of semi-concavity]
+\label{prop:hopf-lax-semiconcavity-data}
+Suppose that \(g\) is semi-concave.  Then for each \(t>0\), the function
+\[
+  x\longmapsto u(x,t)
+\]
+defined by the Hopf--Lax formula is semi-concave.
+\end{proposition}
+
+\begin{proof}
+Let \(y_*\) minimize the Hopf--Lax expression at \(x\):
+\[
+  u(x,t)
+  =
+  tL\left(\frac{x-y_*}{t}\right)+g(y_*).
+\]
+For \(u(x+h,t)\), choose \(y_*+h\) as a competitor; for \(u(x-h,t)\),
+choose \(y_*-h\).  Since
+\[
+  x+h-(y_*+h)=x-y_*,
+\]
+and similarly for \(x-h\), we obtain
+\[
+  u(x+h,t)
+  \le
+  tL\left(\frac{x-y_*}{t}\right)+g(y_*+h),
+\]
+and
+\[
+  u(x-h,t)
+  \le
+  tL\left(\frac{x-y_*}{t}\right)+g(y_*-h).
+\]
+Subtracting twice the equality for \(u(x,t)\),
+\[
+  u(x+h,t)-2u(x,t)+u(x-h,t)
+  \le
+  g(y_*+h)-2g(y_*)+g(y_*-h).
+\]
+The right-hand side is bounded above by \(C|h|^2\) because \(g\) is
+semi-concave.
+\end{proof}
+
+A second mechanism for producing semi-concavity comes from strict
+convexity of the Hamiltonian.
+
+\begin{definition}[Uniform convexity]
+\label{def:uniform-convexity-hamiltonian}
+A function \(H\in C^2(\mathbb R^n)\) is \emph{uniformly convex} if there
+exists \(\theta>0\) such that
+\[
+  D^2H(p)\xi\cdot\xi
+  \ge
+  \theta|\xi|^2
+\]
+for every \(p,\xi\in\mathbb R^n\).
+\end{definition}
+
+\begin{theorem}[Semi-concavity from convexity]
+\label{thm:hopf-lax-semiconcavity}
+Let \(u\) be the Hopf--Lax value function.  If either
+
+\begin{enumerate}
+  \item the initial datum \(g\) is semi-concave, or
+  \item the Hamiltonian \(H\) is uniformly convex,
+\end{enumerate}
+
+then \(u(\cdot,t)\) is semi-concave for every \(t>0\).  In the uniformly
+convex case one obtains an estimate of the form
+\begin{equation}
+\label{eq:semiconcavity-hj-t}
+  u(x+h,t)-2u(x,t)+u(x-h,t)
+  \le
+  \frac{C}{t}|h|^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Idea of proof]
+The first statement is
+Proposition~\ref{prop:hopf-lax-semiconcavity-data}.
+
+For the second, uniform convexity of \(H\) yields, through convex
+duality, the corresponding quadratic upper estimate for its dual
+Lagrangian \(L=H^*\).  Applying this estimate to
+\[
+  L\left(\frac{x+h-y_*}{t}\right),
+  \qquad
+  L\left(\frac{x-y_*}{t}\right),
+  \qquad
+  L\left(\frac{x-h-y_*}{t}\right),
+\]
+where \(y_*\) minimizes the Hopf--Lax formula at \(x\), gives
+\eqref{eq:semiconcavity-hj-t}.
+\end{proof}
+
+The factor \(t^{-1}\) is important: the solution gains a one-sided
+second-order bound immediately for every \(t>0\), although the bound may
+degenerate as \(t\downarrow0\).
+
+We can now formulate the generalized solution concept used in this
+introductory treatment.
+
+\begin{definition}[Generalized Hamilton--Jacobi solution]
+\label{def:generalized-hj-solution}
+Let
+\[
+  u_t+H(Du)=0,
+  \qquad
+  u(x,0)=g(x).
+\]
+A Lipschitz function
+\[
+  u:\mathbb R^n\times[0,\infty)\longrightarrow\mathbb R
+\]
+is called a \emph{generalized solution} if
+
+\begin{enumerate}
+  \item
+  \[
+    u(x,0)=g(x);
+  \]
+
+  \item
+  \[
+    u_t(x,t)+H(Du(x,t))=0
+  \]
+  for almost every \((x,t)\in\mathbb R^n\times(0,\infty)\);
+
+  \item there exists \(C>0\) such that
+  \begin{equation}
+  \label{eq:generalized-hj-semiconcavity}
+    u(x+h,t)-2u(x,t)+u(x-h,t)
+    \le
+    C\left(1+\frac1t\right)|h|^2
+  \end{equation}
+  for every \(x,h\in\mathbb R^n\) and \(t>0\).
+\end{enumerate}
+\end{definition}
+
+Thus the generalized solution is not merely an almost-everywhere
+solution.  The one-sided second-order condition acts as an admissibility
+criterion.
+
+\begin{theorem}[Existence and uniqueness in the semi-concave class]
+\label{thm:generalized-hj-existence-uniqueness}
+Suppose that
+\[
+  H:\mathbb R^n\longrightarrow\mathbb R
+\]
+is convex and superlinear, and let \(g\) be Lipschitz continuous.
+Assume in addition that either \(g\) is semi-concave or \(H\) is
+uniformly convex.
+
+Let
+\[
+  L=H^*
+\]
+and define
+\begin{equation}
+\label{eq:generalized-hj-hopf-lax}
+  u(x,t)
+  =
+  \min_{y\in\mathbb R^n}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+g(y)
+  \right\}.
+\end{equation}
+Then \(u\) is the unique generalized solution of the Hamilton--Jacobi
+Cauchy problem.
+\end{theorem}
+
+\begin{proof}[Outline of the uniqueness argument]
+Existence follows from the Hopf--Lax formula, the Lipschitz estimate,
+Theorem~\ref{thm:hopf-lax-solves-hj}, and the semi-concavity estimate
+above.
+
+For uniqueness, suppose that \(u_1\) and \(u_2\) are two generalized
+solutions and write
+\[
+  w=u_1-u_2.
+\]
+At points where both functions are differentiable,
+\[
+  (u_1)_t+H(Du_1)=0,
+  \qquad
+  (u_2)_t+H(Du_2)=0.
+\]
+Subtracting gives
+\[
+  w_t+a(x,t)\cdot Dw=0,
+\]
+where
+\begin{equation}
+\label{eq:generalized-hj-linearized-field}
+  a(x,t)
+  =
+  \int_0^1
+  DH\bigl(
+    rDu_1+(1-r)Du_2
+  \bigr)\,dr.
+\end{equation}
+
+Thus the difference of two nonlinear Hamilton--Jacobi solutions
+satisfies a linear transport equation with a generally nonsmooth
+coefficient field.  The semi-concavity estimate supplies the required
+one-sided control on the derivatives of \(a\).
+
+One then regularizes the solutions by convolution, applies the
+transport estimate to the smooth approximations, and passes to the
+limit.  Since
+\[
+  u_1(x,0)=u_2(x,0),
+\]
+the resulting estimate forces
+\[
+  u_1=u_2.
+\]
+The technical mollification and Gronwall argument is omitted here, since
+the purpose of this chapter is only to introduce the mechanism behind
+the generalized theory.
+\end{proof}
+
+\begin{remark}[Toward viscosity solutions]
+\label{rem:hj-viscosity-preview}
+The preceding notion is sufficient for the convex Hamiltonians treated
+here, but it is not the modern general definition of a solution to a
+Hamilton--Jacobi equation.  For equations of the more general form
+\[
+  u_t+H(x,u,Du)=0,
+\]
+neither convexity nor an explicit Hopf--Lax representation need be
+available.  The appropriate framework is the theory of
+\emph{viscosity solutions}, which formulates the differential
+inequalities through smooth test functions touching the solution from
+above or below.
+
+That theory will be developed systematically later.  For the present
+chapter, the important lesson is simpler:
+\[
+  \text{classical differentiability}
+  \quad\longrightarrow\quad
+  \text{Lipschitz regularity}
+  \quad+\quad
+  \text{an admissibility condition}.
+\]
+This same pattern will reappear, in a different form, for scalar
+conservation laws.
+\end{remark}
+
+% ============================================================================
+\section{Scalar Conservation Laws, Weak Solutions, and Shocks}
+\label{sec:scalar-conservation-laws-weak-solutions}
+
+Conservation laws form one of the most important classes of nonlinear
+first-order partial differential equations.  Their origin is not a
+differential equation but an integral balance principle: the amount of
+a conserved quantity inside a region can change only through flux
+across its boundary.
+
+Even when the initial data are smooth, nonlinear conservation laws may
+develop discontinuities in finite time.  The classical equation then
+ceases to make pointwise sense, but the underlying integral conservation
+principle remains meaningful.  This leads naturally to weak solutions
+and, for piecewise smooth solutions, to the Rankine--Hugoniot jump
+condition.
+
+
+% ----------------------------------------------------------------------------
+\subsection{From Conservation Principles to Characteristics}
+
+Let \(u=u(x,t)\) denote the density of a conserved quantity and let
+\(F=F(x,t)\) denote its flux.  For a fixed bounded domain
+\(\Omega\subset\mathbb R^n\), conservation requires
+\begin{equation}
+\label{eq:integral-conservation-law}
+  \frac{d}{dt}\int_\Omega u(x,t)\,dx
+  =
+  -\int_{\partial\Omega}F(x,t)\cdot\nu\,dS,
+\end{equation}
+where \(\nu\) is the outward unit normal.
+
+If \(u\) and \(F\) are sufficiently smooth, the divergence theorem
+gives
+\[
+  \int_\Omega
+  \bigl(
+    u_t+\operatorname{div}F
+  \bigr)\,dx
+  =
+  0.
+\]
+Since \(\Omega\) is arbitrary,
+\begin{equation}
+\label{eq:differential-conservation-law}
+  \boxed{
+  u_t+\operatorname{div}F=0.
+  }
+\end{equation}
+
+In this chapter we restrict attention to a single scalar conservation
+law in one space dimension:
+\begin{equation}
+\label{eq:scalar-conservation-law}
+  \boxed{
+  u_t+\bigl(f(u)\bigr)_x=0,
+  \qquad
+  (x,t)\in\mathbb R\times(0,\infty).
+  }
+\end{equation}
+We prescribe the initial condition
+\begin{equation}
+\label{eq:scalar-conservation-initial}
+  u(x,0)=u_0(x).
+\end{equation}
+
+If \(u\) is smooth, then
+\[
+  \bigl(f(u)\bigr)_x
+  =
+  f'(u)u_x,
+\]
+so \eqref{eq:scalar-conservation-law} becomes the quasilinear equation
+\begin{equation}
+\label{eq:scalar-conservation-quasilinear}
+  u_t+f'(u)u_x=0.
+\end{equation}
+The characteristic system is therefore
+\begin{equation}
+\label{eq:conservation-characteristics}
+  \dot X(t)=f'(U(t)),
+  \qquad
+  \dot U(t)=0.
+\end{equation}
+Starting from \(X(0)=\xi\) and \(U(0)=u_0(\xi)\), we obtain
+\begin{equation}
+\label{eq:conservation-characteristic-solution}
+  X(t;\xi)
+  =
+  \xi+f'(u_0(\xi))t,
+  \qquad
+  U(t;\xi)=u_0(\xi).
+\end{equation}
+Thus, wherever the map
+\[
+  \xi\longmapsto X(t;\xi)
+\]
+is invertible,
+\[
+  u(X(t;\xi),t)=u_0(\xi).
+\]
+
+Differentiating \eqref{eq:conservation-characteristic-solution} with
+respect to \(\xi\),
+\begin{equation}
+\label{eq:conservation-characteristic-jacobian}
+  X_\xi(t;\xi)
+  =
+  1+t f''(u_0(\xi))u_0'(\xi).
+\end{equation}
+Consequently,
+\begin{equation}
+\label{eq:conservation-ux-formula}
+  u_x(X(t;\xi),t)
+  =
+  \frac{u_0'(\xi)}
+  {1+t f''(u_0(\xi))u_0'(\xi)}
+\end{equation}
+as long as the denominator is nonzero.
+
+For a convex flux,
+\[
+  f''>0,
+\]
+regions where \(u_0'<0\) therefore cause neighboring characteristics
+to converge.  If
+\[
+  1+t f''(u_0(\xi))u_0'(\xi)=0
+\]
+for some \((\xi,t)\), the spatial derivative becomes unbounded and the
+classical characteristic construction breaks down.
+
+\begin{example}[Burgers equation]
+\label{ex:burgers-characteristic-breakdown}
+For
+\[
+  f(u)=\frac12u^2,
+\]
+equation \eqref{eq:scalar-conservation-law} becomes
+\begin{equation}
+\label{eq:inviscid-burgers}
+  u_t+uu_x=0.
+\end{equation}
+Its characteristics are
+\[
+  X(t;\xi)=\xi+u_0(\xi)t,
+  \qquad
+  u(X(t;\xi),t)=u_0(\xi),
+\]
+and
+\[
+  u_x
+  =
+  \frac{u_0'(\xi)}
+  {1+t u_0'(\xi)}.
+\]
+Hence any point where \(u_0'(\xi)<0\) may produce finite-time gradient
+blow-up.  The solution itself need not become unbounded; rather, the
+smooth graph steepens until a discontinuity must be admitted.
+\end{example}
+
+\begin{remark}
+\label{rem:shock-not-failure-of-conservation}
+The formation of a discontinuity is not a failure of the conservation
+law.  What fails is only its differentiated pointwise form.  The
+original integral balance remains meaningful and will determine how the
+discontinuity propagates.
+\end{remark}
+
+
+% ----------------------------------------------------------------------------
+\subsection{Weak Solutions}
+
+We now derive a formulation of
+\eqref{eq:scalar-conservation-law} that does not require derivatives of
+\(u\).
+
+Let
+\[
+  \varphi\in C_c^1(\mathbb R\times[0,\infty))
+\]
+be a test function.  If \(u\) is a classical solution, multiply
+\eqref{eq:scalar-conservation-law} by \(\varphi\) and integrate:
+\[
+  \int_0^\infty\int_{\mathbb R}
+  \left(
+    u_t\varphi+
+    (f(u))_x\varphi
+  \right)
+  dx\,dt
+  =
+  0.
+\]
+Integration by parts in \(t\) and \(x\) gives
+\[
+  -\int_0^\infty\int_{\mathbb R}
+  \left(
+    u\varphi_t+
+    f(u)\varphi_x
+  \right)
+  dx\,dt
+  -
+  \int_{\mathbb R}
+  u_0(x)\varphi(x,0)\,dx
+  =
+  0.
+\]
+Equivalently,
+\begin{equation}
+\label{eq:weak-conservation-form}
+  \boxed{
+  \int_0^\infty\int_{\mathbb R}
+  \left(
+    u\varphi_t+
+    f(u)\varphi_x
+  \right)
+  dx\,dt
+  +
+  \int_{\mathbb R}
+  u_0(x)\varphi(x,0)\,dx
+  =
+  0.
+  }
+\end{equation}
+
+The important point is that derivatives now fall entirely on the smooth
+test function.
+
+\begin{definition}[Weak solution]
+\label{def:weak-solution-conservation-law}
+Let
+\[
+  u_0\in L^\infty(\mathbb R).
+\]
+A function
+\[
+  u\in L^\infty(\mathbb R\times(0,\infty))
+\]
+is called a \emph{weak solution} of
+\[
+  u_t+(f(u))_x=0,
+  \qquad
+  u(x,0)=u_0(x),
+\]
+if
+\begin{equation}
+\label{eq:weak-solution-definition-conservation}
+  \int_0^\infty\int_{\mathbb R}
+  \left(
+    u\varphi_t+
+    f(u)\varphi_x
+  \right)
+  dx\,dt
+  +
+  \int_{\mathbb R}
+  u_0(x)\varphi(x,0)\,dx
+  =
+  0
+\end{equation}
+for every
+\[
+  \varphi\in C_c^1(\mathbb R\times[0,\infty)).
+\]
+\end{definition}
+
+The inclusion of test functions that may be nonzero at \(t=0\) is what
+records the initial condition in the weak formulation.
+
+\begin{proposition}[Consistency with classical solutions]
+\label{prop:weak-classical-consistency-conservation}
+Every classical solution is a weak solution.  Conversely, if a weak
+solution belongs to \(C^1\), then it satisfies
+\[
+  u_t+(f(u))_x=0
+\]
+pointwise and has initial trace \(u_0\).
+\end{proposition}
+
+\begin{proof}
+The first statement is exactly the integration-by-parts argument above.
+
+Conversely, choose test functions supported inside
+\(\mathbb R\times(0,\infty)\).  Then
+\[
+  \int_0^\infty\int_{\mathbb R}
+  \bigl(
+    u_t+(f(u))_x
+  \bigr)\varphi\,dx\,dt
+  =
+  0.
+\]
+Since the integrand is continuous and \(\varphi\) is arbitrary,
+\[
+  u_t+(f(u))_x=0
+\]
+pointwise.  Allowing test functions meeting \(t=0\) then recovers the
+initial condition.
+\end{proof}
+
+Thus weak solutions genuinely extend classical solutions while
+preserving the original conservation principle.
+
+There is, however, a new difficulty:
+\[
+  \boxed{\text{weak solutions need not be unique}.}
+\]
+Before addressing this issue, we first determine the condition that a
+moving discontinuity must satisfy in order to be a weak solution.
+
+
+% ----------------------------------------------------------------------------
+\subsection{Jump Discontinuities and the Rankine--Hugoniot Condition}
+
+Suppose that \(u\) is piecewise \(C^1\) and has a jump discontinuity
+along a smooth curve
+\begin{equation}
+\label{eq:shock-curve}
+  x=s(t).
+\end{equation}
+Denote the traces on the two sides by
+\[
+  u_L(t)
+  =
+  \lim_{x\uparrow s(t)}u(x,t),
+  \qquad
+  u_R(t)
+  =
+  \lim_{x\downarrow s(t)}u(x,t),
+\]
+and introduce the jump notation
+\[
+  [u]
+  =
+  u_R-u_L,
+  \qquad
+  [f(u)]
+  =
+  f(u_R)-f(u_L).
+\]
+
+Away from the curve \(x=s(t)\), suppose that \(u\) satisfies the
+classical conservation law.
+
+\begin{theorem}[Rankine--Hugoniot condition]
+\label{thm:rankine-hugoniot}
+A piecewise \(C^1\) function with a jump across
+\[
+  x=s(t)
+\]
+can be a weak solution only if
+\begin{equation}
+\label{eq:rankine-hugoniot}
+  \boxed{
+  s'(t)[u]=[f(u)].
+  }
+\end{equation}
+If \(u_L\ne u_R\), the propagation speed of the discontinuity is
+therefore
+\begin{equation}
+\label{eq:shock-speed}
+  \boxed{
+  s'(t)
+  =
+  \frac{f(u_R)-f(u_L)}
+       {u_R-u_L}.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a test function \(\varphi\) supported in a neighborhood of a
+portion of the jump curve.  Let
+\[
+  \Omega_L
+  =
+  \{(x,t):x<s(t)\},
+  \qquad
+  \Omega_R
+  =
+  \{(x,t):x>s(t)\}.
+\]
+Since \(u\) is smooth on each side,
+\[
+  u_t+(f(u))_x=0
+\]
+holds classically in \(\Omega_L\) and \(\Omega_R\).
+
+Write the weak integral locally as
+\[
+  \iint_{\Omega_L}
+  \bigl(
+    u\varphi_t+f(u)\varphi_x
+  \bigr)\,dx\,dt
+  +
+  \iint_{\Omega_R}
+  \bigl(
+    u\varphi_t+f(u)\varphi_x
+  \bigr)\,dx\,dt.
+\]
+Integrating by parts separately on the two regions, the interior terms
+vanish by the classical equation.  Only the boundary contribution from
+the curve \(x=s(t)\) remains.
+
+A normal vector to this curve in the \((x,t)\)-plane is proportional to
+\[
+  (1,-s'(t)).
+\]
+Consequently the sum of the two boundary terms is
+\[
+  \int
+  \left(
+    [f(u)]-s'(t)[u]
+  \right)
+  \varphi(s(t),t)\,dt.
+\]
+For the weak formulation to hold for every test function \(\varphi\),
+we must have
+\[
+  [f(u)]-s'(t)[u]=0.
+\]
+This is precisely \eqref{eq:rankine-hugoniot}.
+\end{proof}
+
+\begin{remark}[Geometric meaning]
+\label{rem:rankine-hugoniot-geometric}
+The Rankine--Hugoniot relation is simply conservation across a moving
+interface.  If the density changes from \(u_L\) to \(u_R\), then the
+speed of the interface is not arbitrary: it is determined by the
+difference of the fluxes on its two sides.
+\end{remark}
+
+\begin{example}[A Burgers shock]
+\label{ex:burgers-shock-rh}
+Consider
+\[
+  u_t+\left(\frac12u^2\right)_x=0
+\]
+and the two constant states
+\[
+  u_L=1,
+  \qquad
+  u_R=0.
+\]
+The Rankine--Hugoniot speed is
+\[
+  \sigma
+  =
+  \frac{f(0)-f(1)}{0-1}
+  =
+  \frac{0-\frac12}{-1}
+  =
+  \frac12.
+\]
+Hence
+\begin{equation}
+\label{eq:simple-burgers-shock}
+  u(x,t)
+  =
+  \begin{cases}
+    1,
+      & x<\dfrac{t}{2},\\[2mm]
+    0,
+      & x>\dfrac{t}{2},
+  \end{cases}
+\end{equation}
+is a weak solution with discontinuity moving along
+\[
+  x=\frac{t}{2}.
+\]
+Although \(u\) is discontinuous, the jump moves at exactly the speed
+required by conservation.
+\end{example}
+
+\begin{remark}[The conservation form matters]
+\label{rem:conservation-form-matters}
+For smooth functions,
+\[
+  u_t+uu_x=0
+\]
+and
+\[
+  u_t+\left(\frac12u^2\right)_x=0
+\]
+are identical.  Once discontinuities are allowed, however, the weak
+formulation is tied to the divergence form in which the physical
+conservation law was originally stated.  Algebraic manipulations valid
+for smooth solutions must therefore not be used blindly to redefine a
+discontinuous solution.
+\end{remark}
+
+The Rankine--Hugoniot condition determines how an existing jump may
+propagate, but it does not determine whether such a jump is physically
+admissible.  Indeed, the weak formulation alone permits more than one
+solution for the same initial data.
+
+This is the second fundamental obstruction encountered in nonlinear
+first-order PDE:
+\[
+  \boxed{
+  \text{classical solutions may cease to exist, while weak solutions
+  may fail to be unique}.
+  }
+\]
+The additional selection principle is the entropy condition.  It
+distinguishes compressive shocks from nonphysical discontinuities and,
+together with rarefaction waves, leads to the correct solution of the
+Riemann problem.  This will be the subject of the next section.
+
+% ============================================================================
+\section{Entropy Solutions, Shocks, and Rarefaction Waves}
+\label{sec:entropy-shocks-rarefaction}
+
+The weak formulation preserves the conservation law after classical
+solutions develop discontinuities.  It does not, however, restore
+uniqueness.  A weak solution merely satisfies the integral balance;
+additional information is required to determine which discontinuities
+are dynamically admissible.
+
+For convex scalar conservation laws, this additional condition is an
+\emph{entropy condition}.  It excludes discontinuities whose
+characteristics move away from the jump and selects instead either a
+compressive shock or a continuous rarefaction wave.  The resulting
+theory is closely connected with the Hopf--Lax representation developed
+earlier for Hamilton--Jacobi equations.
+
+
+% ----------------------------------------------------------------------------
+\subsection{Weak Solutions Are Not Unique}
+
+Consider again Burgers' equation
+\begin{equation}
+\label{eq:burgers-entropy-section}
+  u_t+\left(\frac12u^2\right)_x=0
+\end{equation}
+with the Riemann initial data
+\begin{equation}
+\label{eq:burgers-upward-riemann-data}
+  u_0(x)
+  =
+  \begin{cases}
+    0, & x<0,\\
+    1, & x>0.
+  \end{cases}
+\end{equation}
+
+The Rankine--Hugoniot condition from
+Theorem~\ref{thm:rankine-hugoniot} permits the discontinuous function
+\begin{equation}
+\label{eq:burgers-nonphysical-shock}
+  u_{\mathrm{sh}}(x,t)
+  =
+  \begin{cases}
+    0, & x<\dfrac{t}{2},\\[2mm]
+    1, & x>\dfrac{t}{2},
+  \end{cases}
+\end{equation}
+because
+\[
+  \sigma
+  =
+  \frac{f(1)-f(0)}{1-0}
+  =
+  \frac12.
+\]
+Hence \(u_{\mathrm{sh}}\) is a weak solution.
+
+There is nevertheless another weak solution:
+\begin{equation}
+\label{eq:burgers-rarefaction-preview}
+  u_{\mathrm{rf}}(x,t)
+  =
+  \begin{cases}
+    0, & x<0,\\[1mm]
+    \dfrac{x}{t}, & 0<x<t,\\[2mm]
+    1, & x>t.
+  \end{cases}
+\end{equation}
+Indeed, inside the fan \(0<x<t\),
+\[
+  u_t=-\frac{x}{t^2},
+  \qquad
+  u_x=\frac1t,
+\]
+and therefore
+\[
+  u_t+uu_x
+  =
+  -\frac{x}{t^2}
+  +
+  \frac{x}{t}\frac1t
+  =
+  0.
+\]
+The function is continuous across the lines \(x=0\) and \(x=t\), so no
+jump terms occur there in the weak formulation.
+
+Thus the same initial data admit at least two weak solutions:
+\[
+  \boxed{
+  \text{weak solution}
+  \quad\not\Rightarrow\quad
+  \text{uniqueness}.
+  }
+\]
+
+The geometry of the characteristics distinguishes them.  For
+\eqref{eq:burgers-nonphysical-shock}, the characteristic speeds are
+\[
+  f'(0)=0,
+  \qquad
+  f'(1)=1,
+\]
+while the discontinuity moves with speed \(1/2\).  Characteristics
+therefore move \emph{away} from the discontinuity on both sides.  The
+jump is not generated by characteristic compression.
+
+By contrast, the region left empty by the diverging characteristics is
+filled continuously by the fan \eqref{eq:burgers-rarefaction-preview}.
+This is the physically relevant solution.
+
+\begin{observation}[Admissibility]
+\label{obs:entropy-admissibility}
+The Rankine--Hugoniot condition answers the question
+\[
+  \text{``At what speed may a jump move?''}
+\]
+but not
+\[
+  \text{``Should this jump be allowed?''}
+\]
+The second question requires an entropy condition.
+\end{observation}
+
+
+% ----------------------------------------------------------------------------
+\subsection{The Entropy Condition and the Lax--Oleinik Formula}
+
+From now on suppose
+\[
+  f\in C^2(\mathbb R)
+\]
+is uniformly convex:
+\begin{equation}
+\label{eq:uniform-convexity-flux}
+  f''(u)\ge\kappa>0
+  \qquad
+  \text{for all }u\in\mathbb R.
+\end{equation}
+Then \(f'\) is strictly increasing, and we denote its inverse by
+\begin{equation}
+\label{eq:G-inverse-f-prime}
+  G=(f')^{-1}.
+\end{equation}
+
+For a shock connecting constant states \(u_L\) and \(u_R\), the
+Rankine--Hugoniot speed is
+\[
+  \sigma
+  =
+  \frac{f(u_R)-f(u_L)}{u_R-u_L}.
+\]
+If
+\[
+  u_L>u_R,
+\]
+strict convexity and the mean value theorem imply
+\begin{equation}
+\label{eq:lax-entropy-shock}
+  \boxed{
+  f'(u_R)<\sigma<f'(u_L).
+  }
+\end{equation}
+Thus characteristics on both sides enter the shock.
+
+This is the classical Lax entropy inequality for a scalar convex
+conservation law.
+
+A convenient global formulation is the following one-sided estimate.
+
+\begin{definition}[Entropy solution]
+\label{def:entropy-solution-oleinik}
+Let \(f\) satisfy \eqref{eq:uniform-convexity-flux}.  A weak solution
+\[
+  u\in L^\infty(\mathbb R\times(0,\infty))
+\]
+of
+\[
+  u_t+(f(u))_x=0,
+  \qquad
+  u(x,0)=u_0(x),
+\]
+is called an \emph{entropy solution} in the present convex setting if
+there exists \(C>0\) such that
+\begin{equation}
+\label{eq:oleinik-entropy-condition}
+  \boxed{
+  u(x_2,t)-u(x_1,t)
+  \le
+  \frac{C}{t}(x_2-x_1)
+  }
+\end{equation}
+for every \(x_1<x_2\) and \(t>0\).
+\end{definition}
+
+Under \eqref{eq:uniform-convexity-flux}, one may take
+\[
+  C=\frac1\kappa.
+\]
+
+\begin{remark}[What the one-sided estimate excludes]
+\label{rem:oleinik-excludes-upward-jumps}
+Suppose a solution had an upward jump
+\[
+  u_L<u_R.
+\]
+Choosing \(x_1\) and \(x_2\) on opposite sides of the jump and letting
+\(x_2-x_1\downarrow0\) in
+\eqref{eq:oleinik-entropy-condition} would give
+\[
+  u_R-u_L\le0,
+\]
+a contradiction.
+
+Hence an entropy solution for a convex flux cannot contain an upward
+shock.  This immediately rules out
+\eqref{eq:burgers-nonphysical-shock}.
+\end{remark}
+
+There is a direct relation between this estimate and the semi-concavity
+encountered for Hamilton--Jacobi equations.  If
+\[
+  u=w_x,
+\]
+then
+\[
+  u_t+(f(u))_x=0
+\]
+is formally obtained by differentiating
+\begin{equation}
+\label{eq:hj-potential-conservation}
+  w_t+f(w_x)=0.
+\end{equation}
+Thus the one-sided first-order estimate for \(u\) is the differentiated
+counterpart of a one-sided second-order estimate for the
+Hamilton--Jacobi potential \(w\).
+
+This relation also produces an explicit solution formula.
+
+Let
+\begin{equation}
+\label{eq:w0-potential}
+  w_0(x)
+  =
+  \int_0^x u_0(y)\,dy.
+\end{equation}
+Since \(u_0\in L^\infty(\mathbb R)\), the function \(w_0\) is Lipschitz.
+Let
+\[
+  L=f^*
+\]
+be the Legendre transform of \(f\).  The Hopf--Lax formula for
+\eqref{eq:hj-potential-conservation} gives
+\begin{equation}
+\label{eq:hopf-lax-potential-conservation}
+  w(x,t)
+  =
+  \min_{y\in\mathbb R}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+w_0(y)
+  \right\}.
+\end{equation}
+
+At points where the minimizing point \(y=y(x,t)\) is suitably defined,
+the optimality condition gives
+\[
+  L'\left(\frac{x-y}{t}\right)
+  =
+  w_0'(y)
+  =
+  u_0(y).
+\]
+Since
+\[
+  L'=G=(f')^{-1},
+\]
+differentiating the value function with respect to \(x\) suggests the
+formula
+\[
+  u(x,t)
+  =
+  G\left(\frac{x-y(x,t)}{t}\right).
+\]
+
+\begin{theorem}[Lax--Oleinik formula]
+\label{thm:lax-oleinik}
+Assume
+\[
+  f\in C^2(\mathbb R),
+  \qquad
+  f''\ge\kappa>0,
+  \qquad
+  u_0\in L^\infty(\mathbb R).
+\]
+Let
+\[
+  w_0(x)=\int_0^x u_0(y)\,dy,
+  \qquad
+  L=f^*,
+  \qquad
+  G=(f')^{-1},
+\]
+and define
+\[
+  w(x,t)
+  =
+  \min_{y\in\mathbb R}
+  \left\{
+    tL\left(\frac{x-y}{t}\right)+w_0(y)
+  \right\}.
+\]
+Then
+\[
+  u=w_x
+\]
+exists almost everywhere and is a weak solution of
+\[
+  u_t+(f(u))_x=0.
+\]
+Moreover, for almost every \((x,t)\),
+\begin{equation}
+\label{eq:lax-oleinik-formula}
+  \boxed{
+  u(x,t)
+  =
+  G\left(
+    \frac{x-y(x,t)}{t}
+  \right),
+  }
+\end{equation}
+where \(y(x,t)\) is a minimizing point in the Hopf--Lax formula.
+\end{theorem}
+
+\begin{proof}
+By the Hamilton--Jacobi theory developed in
+Sections~\ref{sec:hamilton-jacobi-hopf-lax} and
+\ref{sec:convex-duality-generalized-hj}, the function \(w\) is
+Lipschitz and satisfies
+\[
+  w_t+f(w_x)=0
+\]
+almost everywhere.
+
+Set
+\[
+  u=w_x.
+\]
+Let
+\[
+  \varphi\in C_c^1(\mathbb R\times[0,\infty)).
+\]
+Multiply the Hamilton--Jacobi equation by \(\varphi_x\) and integrate:
+\[
+  \int_0^\infty\int_{\mathbb R}
+  \left(
+    w_t\varphi_x+f(w_x)\varphi_x
+  \right)
+  dx\,dt
+  =
+  0.
+\]
+Integrating the first term by parts in \(t\),
+\[
+  \int_0^\infty\int_{\mathbb R}
+  w_t\varphi_x\,dx\,dt
+  =
+  -\int_0^\infty\int_{\mathbb R}
+  w\varphi_{xt}\,dx\,dt
+  -
+  \int_{\mathbb R}
+  w_0(x)\varphi_x(x,0)\,dx.
+\]
+Since \(w(\cdot,t)\) and \(w_0\) are absolutely continuous in \(x\),
+integration by parts in \(x\) gives
+\[
+  \int_0^\infty\int_{\mathbb R}
+  u\varphi_t\,dx\,dt
+  +
+  \int_{\mathbb R}
+  u_0(x)\varphi(x,0)\,dx.
+\]
+Consequently,
+\[
+  \int_0^\infty\int_{\mathbb R}
+  \left(
+    u\varphi_t+f(u)\varphi_x
+  \right)
+  dx\,dt
+  +
+  \int_{\mathbb R}
+  u_0(x)\varphi(x,0)\,dx
+  =
+  0.
+\]
+Hence \(u\) is a weak solution.
+
+Finally, differentiating the Hopf--Lax expression at points of
+differentiability gives
+\[
+  u(x,t)
+  =
+  L'\left(\frac{x-y(x,t)}{t}\right).
+\]
+Convex duality gives
+\[
+  L'=(f')^{-1}=G,
+\]
+and therefore \eqref{eq:lax-oleinik-formula} follows.
+\end{proof}
+
+The minimizers in the Lax--Oleinik formula possess an important
+monotonicity property.
+
+\begin{lemma}[Monotonicity of minimizing points]
+\label{lem:lax-oleinik-minimizer-monotonicity}
+For fixed \(t>0\), minimizing points may be chosen so that
+\[
+  x_1<x_2
+  \qquad\Longrightarrow\qquad
+  y(x_1,t)\le y(x_2,t).
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  y_i=y(x_i,t),
+  \qquad
+  x_1<x_2.
+\]
+Suppose, to the contrary, that \(y_1>y_2\).
+Optimality gives
+\[
+  tL\left(\frac{x_1-y_1}{t}\right)+w_0(y_1)
+  \le
+  tL\left(\frac{x_1-y_2}{t}\right)+w_0(y_2)
+\]
+and
+\[
+  tL\left(\frac{x_2-y_2}{t}\right)+w_0(y_2)
+  \le
+  tL\left(\frac{x_2-y_1}{t}\right)+w_0(y_1).
+\]
+Adding eliminates \(w_0\).  Since \(L\) is strictly convex, uncrossing
+the ordered pairs
+\[
+  x_1<x_2,
+  \qquad
+  y_2<y_1
+\]
+strictly lowers the total convex cost, contradicting the two
+minimality inequalities.  Hence \(y_1\le y_2\).
+\end{proof}
+
+\begin{proposition}[Oleinik one-sided estimate]
+\label{prop:oleinik-one-sided-estimate}
+The Lax--Oleinik solution satisfies
+\begin{equation}
+\label{eq:oleinik-exact}
+  u(x_2,t)-u(x_1,t)
+  \le
+  \frac{1}{\kappa t}(x_2-x_1),
+  \qquad
+  x_1<x_2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  y_i=y(x_i,t),
+  \qquad
+  q_i=\frac{x_i-y_i}{t}.
+\]
+By Lemma~\ref{lem:lax-oleinik-minimizer-monotonicity},
+\[
+  y_2-y_1\ge0,
+\]
+and hence
+\[
+  q_2-q_1
+  =
+  \frac{(x_2-x_1)-(y_2-y_1)}{t}
+  \le
+  \frac{x_2-x_1}{t}.
+\]
+
+Since
+\[
+  G=(f')^{-1}
+\]
+and
+\[
+  f''\ge\kappa,
+\]
+the inverse function theorem gives
+\[
+  0<G'(q)
+  =
+  \frac{1}{f''(G(q))}
+  \le
+  \frac1\kappa.
+\]
+If \(q_2\le q_1\), then \(G(q_2)-G(q_1)\le0\), and the desired
+inequality is immediate.  If \(q_2>q_1\), then
+\[
+  G(q_2)-G(q_1)
+  \le
+  \frac1\kappa(q_2-q_1)
+  \le
+  \frac{x_2-x_1}{\kappa t}.
+\]
+Using the Lax--Oleinik formula proves
+\eqref{eq:oleinik-exact}.
+\end{proof}
+
+Thus the variational construction automatically selects an entropy
+solution.
+
+\begin{theorem}[Existence and uniqueness of the entropy solution]
+\label{thm:entropy-existence-uniqueness}
+Under the assumptions of Theorem~\ref{thm:lax-oleinik}, the solution
+given by the Lax--Oleinik formula is the unique weak solution satisfying
+the Oleinik entropy condition.
+\end{theorem}
+
+\begin{proof}[Idea of proof]
+Existence follows from Theorem~\ref{thm:lax-oleinik} and
+Proposition~\ref{prop:oleinik-one-sided-estimate}.
+
+The uniqueness argument is substantially more technical.  If \(u_1\)
+and \(u_2\) are two entropy solutions, then their difference satisfies,
+in the weak sense, a linear transport equation
+\[
+  w_t+a(x,t)w_x=0,
+  \qquad
+  w=u_1-u_2,
+\]
+where
+\[
+  a(x,t)
+  =
+  \int_0^1
+  f'\bigl(
+    \theta u_1+(1-\theta)u_2
+  \bigr)\,d\theta.
+\]
+The entropy estimate supplies one-sided control on the spatial
+variation of this coefficient.  After smoothing the coefficients with
+mollifiers, one solves an appropriate backward transport equation and
+passes to the limit.  The common initial data then force
+\[
+  u_1=u_2
+\]
+almost everywhere.
+
+The full regularization argument is omitted here; its purpose is to
+establish the selection principle rather than to introduce the
+technical uniqueness machinery.
+\end{proof}
+
+
+% ----------------------------------------------------------------------------
+\subsection{The Riemann Problem}
+
+The simplest discontinuous initial-value problem already contains the
+two basic nonlinear waves.
+
+\begin{definition}[Riemann problem]
+\label{def:scalar-riemann-problem}
+The \emph{Riemann problem} for a scalar conservation law is
+\[
+  u_t+(f(u))_x=0,
+\]
+with initial data
+\begin{equation}
+\label{eq:riemann-data}
+  u(x,0)
+  =
+  \begin{cases}
+    u_L, & x<0,\\
+    u_R, & x>0,
+  \end{cases}
+\end{equation}
+where \(u_L,u_R\in\mathbb R\) are constants.
+\end{definition}
+
+Because the equation and the data are invariant under the scaling
+\[
+  (x,t)\longmapsto(\lambda x,\lambda t),
+\]
+one naturally seeks self-similar solutions
+\[
+  u(x,t)=U\left(\frac{x}{t}\right).
+\]
+
+There are two distinct cases.
+
+% ............................................................................
+\paragraph{Case 1: \(u_L>u_R\) --- shock wave.}
+
+The Rankine--Hugoniot relation gives the constant shock speed
+\begin{equation}
+\label{eq:riemann-shock-speed}
+  \sigma
+  =
+  \frac{f(u_L)-f(u_R)}
+       {u_L-u_R}.
+\end{equation}
+Define
+\begin{equation}
+\label{eq:riemann-shock-solution}
+  u(x,t)
+  =
+  \begin{cases}
+    u_L, & x<\sigma t,\\
+    u_R, & x>\sigma t.
+  \end{cases}
+\end{equation}
+
+Since \(f\) is strictly convex and \(u_R<u_L\),
+\[
+  f'(u_R)
+  <
+  \frac{f(u_L)-f(u_R)}{u_L-u_R}
+  <
+  f'(u_L).
+\]
+Thus
+\begin{equation}
+\label{eq:riemann-lax-condition}
+  f'(u_R)<\sigma<f'(u_L).
+\end{equation}
+Characteristics from both sides enter the discontinuity.
+
+This is a \emph{compressive shock}.
+
+% ............................................................................
+\paragraph{Case 2: \(u_L<u_R\) --- rarefaction wave.}
+
+A shock would now violate the entropy condition.  Since
+\[
+  f'(u_L)<f'(u_R),
+\]
+the characteristics issuing from the origin diverge and leave the
+sector
+\[
+  f'(u_L)t<x<f'(u_R)t
+\]
+uncovered.
+
+Inside this sector, seek a self-similar solution
+\[
+  u(x,t)=U(\xi),
+  \qquad
+  \xi=\frac{x}{t}.
+\]
+Then
+\[
+  u_t
+  =
+  -\frac{\xi}{t}U'(\xi),
+  \qquad
+  u_x
+  =
+  \frac1tU'(\xi),
+\]
+so
+\[
+  u_t+f'(u)u_x
+  =
+  \frac1t
+  \bigl(
+    f'(U(\xi))-\xi
+  \bigr)U'(\xi).
+\]
+For a nonconstant solution,
+\[
+  f'(U(\xi))=\xi.
+\]
+Hence
+\[
+  U(\xi)=G(\xi)=(f')^{-1}(\xi).
+\]
+
+Therefore the rarefaction solution is
+\begin{equation}
+\label{eq:general-rarefaction-wave}
+  u(x,t)
+  =
+  \begin{cases}
+    u_L,
+      & \dfrac{x}{t}\le f'(u_L),\\[2mm]
+    G\left(\dfrac{x}{t}\right),
+      & f'(u_L)<\dfrac{x}{t}<f'(u_R),\\[3mm]
+    u_R,
+      & \dfrac{x}{t}\ge f'(u_R).
+  \end{cases}
+\end{equation}
+
+At the two boundaries of the fan,
+\[
+  G(f'(u_L))=u_L,
+  \qquad
+  G(f'(u_R))=u_R,
+\]
+so the solution is continuous.
+
+\begin{theorem}[Solution of the convex Riemann problem]
+\label{thm:convex-riemann-problem}
+Let \(f\in C^2(\mathbb R)\) satisfy
+\[
+  f''\ge\kappa>0.
+\]
+Then the Riemann problem \eqref{eq:riemann-data} has the following
+unique entropy solution.
+
+\begin{enumerate}
+  \item If \(u_L>u_R\), the solution is the shock
+  \[
+    u(x,t)
+    =
+    \begin{cases}
+      u_L, & x<\sigma t,\\
+      u_R, & x>\sigma t,
+    \end{cases}
+  \]
+  where
+  \[
+    \sigma
+    =
+    \frac{f(u_L)-f(u_R)}
+         {u_L-u_R}.
+  \]
+
+  \item If \(u_L<u_R\), the solution is the rarefaction wave
+  \[
+    u(x,t)
+    =
+    \begin{cases}
+      u_L,
+        & x<f'(u_L)t,\\[1mm]
+      (f')^{-1}(x/t),
+        & f'(u_L)t<x<f'(u_R)t,\\[1mm]
+      u_R,
+        & x>f'(u_R)t.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In the first case, the function is constant away from the line
+\(x=\sigma t\), and the choice of \(\sigma\) is precisely the
+Rankine--Hugoniot condition.  Hence it is a weak solution.
+Furthermore,
+\[
+  f'(u_R)<\sigma<f'(u_L),
+\]
+so the shock is compressive and satisfies the entropy requirement.
+
+In the second case, the preceding self-similar computation proves the
+PDE in the interior of the rarefaction fan.  The solution matches
+continuously with the constant states at
+\[
+  x=f'(u_L)t,
+  \qquad
+  x=f'(u_R)t.
+\]
+Moreover,
+\[
+  u_x
+  =
+  \frac1t
+  G'\left(\frac{x}{t}\right)
+  =
+  \frac{1}{
+    t f''(u(x,t))
+  }
+  \le
+  \frac1{\kappa t}
+\]
+inside the fan, while \(u_x=0\) in the constant regions.  Therefore
+\[
+  u(x_2,t)-u(x_1,t)
+  \le
+  \frac{x_2-x_1}{\kappa t},
+\]
+so the entropy condition holds.
+
+Uniqueness follows from
+Theorem~\ref{thm:entropy-existence-uniqueness}.
+\end{proof}
+
+\begin{example}[Burgers Riemann problem]
+\label{ex:burgers-riemann-final}
+For
+\[
+  f(u)=\frac12u^2,
+  \qquad
+  f'(u)=u,
+\]
+the two cases become especially transparent.
+
+If
+\[
+  u_L>u_R,
+\]
+then
+\[
+  \sigma
+  =
+  \frac{
+    \frac12u_L^2-\frac12u_R^2
+  }{
+    u_L-u_R
+  }
+  =
+  \frac{u_L+u_R}{2},
+\]
+and
+\[
+  u(x,t)
+  =
+  \begin{cases}
+    u_L,
+      & x<\dfrac{u_L+u_R}{2}t,\\[2mm]
+    u_R,
+      & x>\dfrac{u_L+u_R}{2}t.
+  \end{cases}
+\]
+
+If
+\[
+  u_L<u_R,
+\]
+then
+\[
+  G(\xi)=\xi,
+\]
+and the rarefaction fan is
+\[
+  u(x,t)
+  =
+  \begin{cases}
+    u_L, & x<u_Lt,\\[1mm]
+    \dfrac{x}{t},
+      & u_Lt<x<u_Rt,\\[2mm]
+    u_R, & x>u_Rt.
+  \end{cases}
+\]
+\end{example}
+
+
+% ----------------------------------------------------------------------------
+\subsection{Vanishing Viscosity and the Selection Principle}
+
+There is another way to understand why the entropy solution is the
+distinguished weak solution.  Introduce a small amount of diffusion:
+\begin{equation}
+\label{eq:viscous-conservation-law}
+  u_t+(f(u))_x
+  =
+  \varepsilon u_{xx},
+  \qquad
+  \varepsilon>0.
+\end{equation}
+For positive \(\varepsilon\), the equation is parabolic and
+discontinuities are replaced by thin smooth transition layers.
+
+One then studies the limit
+\[
+  \varepsilon\downarrow0.
+\]
+
+\begin{remark}[Vanishing viscosity]
+\label{rem:vanishing-viscosity-entropy}
+For scalar conservation laws, the limit of suitable solutions of
+\eqref{eq:viscous-conservation-law}, when it exists, selects the entropy
+solution of the inviscid equation
+\[
+  u_t+(f(u))_x=0.
+\]
+For Burgers' equation,
+\[
+  u_t+uu_x
+  =
+  \varepsilon u_{xx},
+\]
+the viscous problem can even be transformed into the linear heat
+equation by the Cole--Hopf transformation.
+
+The systematic analysis of vanishing viscosity belongs to the modern
+theory of conservation laws and will not be developed here.
+\end{remark}
+
+\Needspace{18\baselineskip}
+The structure developed in this chapter can now be summarized as
+\[
+\begin{array}{ccccc}
+  \text{characteristics}
+  &\longrightarrow&
+  \text{crossing}
+  &\longrightarrow&
+  \text{loss of classical smoothness},
+  \\[1mm]
+  &&
+  \downarrow
+  &&
+  \\[-1mm]
+  &&
+  \text{weak solutions}
+  &&
+  \\[1mm]
+  &&
+  \downarrow
+  &&
+  \\[-1mm]
+  &&
+  \text{nonuniqueness}
+  &&
+  \\[1mm]
+  &&
+  \downarrow
+  &&
+  \\[-1mm]
+  &&
+  \text{entropy admissibility}.
+\end{array}
+\]
+
+For Hamilton--Jacobi equations, the corresponding chain was
+\[
+  \text{Hopf--Lax}
+  \longrightarrow
+  \text{nonsmooth value function}
+  \longrightarrow
+  \text{admissibility / viscosity theory}.
+\]
+For conservation laws it is
+\[
+  \text{Lax--Oleinik}
+  \longrightarrow
+  \text{weak solution}
+  \longrightarrow
+  \text{entropy theory}.
+\]
+
+These two examples provide the first indication that the central
+question of nonlinear PDE is often not merely whether a generalized
+solution exists, but which generalized solution is selected by the
+underlying equation.

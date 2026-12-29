@@ -1,0 +1,2872 @@
+\HAChapter{03}{The Hilbert Transform}{\HABookSource{49--68}}
+\label{ch:hilbert-transform}
+
+\HABriefing{
+  focus={Principal values, the sign multiplier and maximal truncations.},
+  advice={Truncate symmetrically about zero. What cancels by oddness?},
+  duty={Check that $H^2f=-f$ on $L^2(\mathbb R)$.}
+}{
+  objective={Derive the multiplier $-i\,\mathrm{sgn}(\xi)$ from the principal value kernel $1/(\pi x)$ and use it to bound $H$ on $L^2$.},
+  prerequisites={Tempered distributions, Plancherel's identity and weak-type estimates.},
+  route={\HARoute
+    {Take the boundary limit of the conjugate Poisson kernel.}
+    {Read the $L^2$ isometry from the multiplier.}
+    {Use cancellation on bad intervals to prove the weak bound.}},
+  output={\textbf{Theorem~\ref{th:c3-riesz}.} On $\mathbb R$, $H$ has weak type $(1,1)$ and strong type $(p,p)$ for $1<p<\infty$.}
+}
+
+\clearpage
+% Theory. The numbered results follow Duoandikoetxea, Chapter 3.
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.4pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=7000
+\newcommand{\HTr}{\mathbb R}
+\newcommand{\HTs}{\mathcal S}
+\newcommand{\HTtor}{\mathbb T}
+\newcommand{\HTsign}{\operatorname{sgn}}
+\newcommand{\HTpv}{\operatorname{p.v.}}
+\newcommand{\HTlead}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\tcbset{ba theorem base/.append style={unbreakable}}
+
+% Textbook, p. 49
+\section{The conjugate Poisson kernel}\label{sec:conjugate-poisson-kernel}
+
+We know how to recover a function on the line from its harmonic
+extension to the upper half-plane. What boundary values does the
+harmonic conjugate have? The two functions come from the same
+Fourier integral. A change of sign on half the frequencies makes
+their behavior quite different.
+
+\HAIdea{Follow the two signs of a frequency}
+A mode of frequency $\xi$ at the boundary should acquire the
+damping factor $e^{-2\pi t|\xi|}$ at height $t$. Check the two
+possible complex arguments on the modes of frequencies $2$ and $-2$.
+\[
+ \begin{array}{c|cc}
+   &x+it&x-it\\ \hline
+ e^{4\pi ix} & e^{4\pi ix}e^{-4\pi t}&e^{4\pi ix}e^{4\pi t}\\
+ e^{-4\pi ix}& e^{-4\pi ix}e^{4\pi t}&e^{-4\pi ix}e^{-4\pi t}
+ \end{array}
+\]
+Read the descending factors along the diagonal. This table is an
+algebra check on the integrand. The individual modes have infinite
+$L^2(\HTr)$ norm, so the proof will integrate them against
+$\widehat f$ before invoking any norm estimate.
+
+Take $f\in\HTs(\HTr)$ and write $z=x+it$ with $t>0$. For positive
+frequencies the factor $e^{-2\pi t|\xi|}$ in \eqref{eq:c1-poissonhalf}
+comes from replacing $x$ by $z$. For negative frequencies we have to
+use $\bar z$ to get decay. Thus $u(x,t)=P_t*f(x)=A(z)+B(\bar z)$,
+where
+\[
+ A(z)=\int_0^\infty \widehat f(\xi)e^{2\pi iz\xi}\,d\xi,\qquad
+ B(\bar z)=\int_{-\infty}^0 \widehat f(\xi)e^{2\pi i\bar z\xi}\,d\xi .
+\]
+If $f$ is real, $\widehat f(-\xi)=\overline{\widehat f(\xi)}$ gives
+$B(\bar z)=\overline{A(z)}$. To make $u+iv$ analytic we want to
+remove the second integral. Put $iv=A-B$. Then $v$ is real and
+$u+iv=2A$ is analytic, since the differentiated integrand is bounded
+by $2\pi|\xi\widehat f(\xi)|$ on the positive half-line. In particular
+$u_x=v_t$ and $u_t=-v_x$. For complex data we use the same formula
+by linearity on the real and imaginary parts.
+
+\HARemark{Conjugation turns a cosine into a sine}
+For the real combination $\cos(4\pi x)$ the two surviving entries
+of the table each have weight $1/2$. Their sum gives $u$. Their
+difference divided by $i$ gives $v$. Thus
+\[
+ \begin{aligned}
+ u(x,t)&=e^{-4\pi t}\cos(4\pi x),\\
+ v(x,t)&=e^{-4\pi t}\sin(4\pi x),\\
+ u(x,t)+iv(x,t)&=e^{4\pi i(x+it)} .
+ \end{aligned}
+\]
+In particular, at $x=1/8$ the cosine vanishes and the conjugate
+takes the \emph{positive} value $e^{-4\pi t}$. This fixes the
+orientation before we differentiate the general integral.
+
+\HTlead{Checking the sign without complex differentiation.}
+Put $a=\widehat f(\xi)e^{2\pi ix\xi-2\pi t|\xi|}$. The integrands
+for $u$ and $v$ are $a$ and $-i\HTsign(\xi)a$. Differentiate the
+second integrand to get
+\[
+ \partial_t(-i\HTsign(\xi)a)=2\pi i\xi a,\qquad
+ \partial_x(-i\HTsign(\xi)a)=2\pi|\xi|a .
+\]
+These are exactly $\partial_x a$ and $-\partial_t a$.
+Differentiating twice in $x$ and twice in $t$ produces the opposite
+factors $-4\pi^2\xi^2$ and $4\pi^2|\xi|^2$. The rapid decrease of
+$\widehat f$ justifies all four derivatives under the integral.
+Thus the same sign choice gives both the first order equations and
+harmonicity. Changing the sign in front of $i$ in the definition of
+the Fourier transform would change the multiplier convention.
+
+
+The factor multiplying $\widehat f$ in $v$ is $-i$ times the Poisson
+factor on the positive half-line and $i$ times that factor on the
+negative half-line. Taking $\HTsign 0=0$, we obtain
+\begin{equation}\label{eq:c3-conjugate}
+ v(x,t)=Q_t*f(x),\qquad
+ \widehat Q_t(\xi)=-i\,\HTsign(\xi)e^{-2\pi t|\xi|},\qquad
+ Q_t(x)=\frac{x}{\pi(t^2+x^2)} .
+\end{equation}
+\HARemark{Integrate one half-line at a time}
+For the second half-line set $\eta=-\xi$. The reversal of limits
+cancels the minus sign in $d\xi=-d\eta$. With $t>0$ we have
+\[
+ \begin{aligned}
+ Q_t(x)
+ &=-i\int_0^\infty e^{-2\pi(t-ix)\xi}\,d\xi
+     +i\int_0^\infty e^{-2\pi(t+ix)\eta}\,d\eta\\
+ &=\frac1{2\pi}\left(\frac{-i}{t-ix}+\frac{i}{t+ix}\right)\\
+ &=\frac{-i(t+ix)+i(t-ix)}{2\pi(t^2+x^2)}
+   =\frac{x}{\pi(t^2+x^2)} .
+ \end{aligned}
+\]
+The endpoint at infinity contributes zero in both integrals
+because each exponential has modulus $e^{-2\pi t|\xi|}$.
+The frequency profile is in $L^1\cap L^2$, so inversion gives a
+continuous function with the indicated $L^2$ transform. Inserting its
+inverse integral in $Q_t*f$ costs at most $\|\widehat Q_t\|_1\|f\|_1$
+in absolute integral. The sign also agrees with the analytic identity
+\[
+ P_t(x)+iQ_t(x)=\frac{t+ix}{\pi(t^2+x^2)}=\frac{i}{\pi z}
+\]
+from \eqref{eq:c1-pkernel}. The factor $1/x$ is already visible in
+the tail of $Q_t$. Although $P_t$ has integral one, $\int|Q_t|=\infty$
+for every $t>0$. As $t\downarrow0$ the same obstruction moves into
+every neighborhood of zero. How much cancellation survives this limit?
+
+\input{figures/learn03-profiles}
+
+Rescale the two formulas by setting $s=x/t$. Then
+\[
+ \pi t P_t(ts)=\frac1{1+s^2},\qquad
+ \pi t Q_t(ts)=\frac{s}{1+s^2}.
+\]
+The derivative of the second profile is $(1-s^2)/(1+s^2)^2$.
+This explains the two turning points in the drawing. Restoring
+units puts the maximum at $x=t$ with value $1/(2\pi t)$.
+On the positive side, $Q_t(x)/P_t(x)=x/t$, so even at a fixed
+height the conjugate eventually dominates the positive kernel.
+
+To see the size of the obstruction, fix $b>0$ and integrate on just
+one side of the pole. Then
+\[
+ \int_0^b Q_t(y)\,dy
+   =\frac{1}{2\pi}\log\!\left(1+\frac{b^2}{t^2}\right).
+\]
+The integral over $(-b,0)$ is its negative. The unsigned mass on a
+fixed neighborhood goes to infinity even though the signed mass
+is always zero. A test function will weight these two halves
+differently. The proof needs a rate for that difference.
+
+% Textbook, p. 50
+\section{The principal value of \texorpdfstring{$1/x$}{1/x}}\label{sec:principal-value}
+
+\HAIdea{Pair equal distances before estimating}
+For a fixed cut there is no difficulty changing variables on the
+negative side. Over the interval $(-1,1)$ we get
+\[
+ \begin{aligned}
+ \int_{-1}^{-\varepsilon}\frac{\phi(y)}y\,dy
+     &=-\int_{\varepsilon}^{1}\frac{\phi(-s)}s\,ds,\\
+ \int_{\varepsilon<|y|<1}\frac{\phi(y)}y\,dy
+     &=\int_\varepsilon^1
+          \frac{\phi(s)-\phi(-s)}s\,ds .
+ \end{aligned}
+\]
+For $\phi(y)=1+3y$ on this interval the last integrand is $6$.
+Each separate half contains a divergent logarithm, while the paired
+integral has limit $6$. Subtracting $\phi(0)$ on both sides
+implements the same cancellation without changing variables.
+
+For $\phi\in\HTs(\HTr)$ and $0<\varepsilon<1$, oddness gives
+\[
+ \int_{|y|>\varepsilon}\frac{\phi(y)}{y}\,dy
+  =\int_{\varepsilon<|y|<1}\frac{\phi(y)-\phi(0)}{y}\,dy
+    +\int_{|y|\ge1}\frac{\phi(y)}{y}\,dy .
+\]
+The first integrand has modulus at most $\|\phi'\|_\infty$. In
+the second integral use $\|y\phi(y)\|_\infty/|y|^2$. Both bounds are
+integrable on their respective regions, independently of $\varepsilon$.
+Consequently
+\begin{equation}\label{eq:c3-principal}
+ \left\langle\HTpv\frac1y,\phi\right\rangle
+    =\lim_{\varepsilon\downarrow0}
+             \int_{|y|>\varepsilon}\frac{\phi(y)}{y}\,dy
+\end{equation}
+exists and has modulus at most
+$2(\|\phi'\|_\infty+\|y\phi(y)\|_\infty)$. This estimate by Schwartz
+seminorms makes the \emph{principal value} a tempered distribution.
+We use the bilinear distribution pairing here. The $L^2$ inner product
+below conjugates its second argument.
+
+\HARemark{Moving one endpoint leaves a point mass}
+The symmetry in \eqref{eq:c3-principal} specifies the distribution
+even at the origin. Delete $(-a\varepsilon,b\varepsilon)$, where
+$a,b>0$. For $\varepsilon<1/\max(a,b)$ the constant part yields
+\[
+ \begin{aligned}
+ \phi(0)\!\left(\int_{-1}^{-a\varepsilon}\frac{dy}y+
+               \int_{b\varepsilon}^{1}\frac{dy}y\right)
+ &=\phi(0)\big(\log(a\varepsilon)-\log(b\varepsilon)\big)\\
+ &=\phi(0)\log(a/b).
+ \end{aligned}
+\]
+For the difference $\phi(y)-\phi(0)$ the two deleted pieces cost
+at most $(a+b)\varepsilon\|\phi'\|_\infty$, which tends to zero.
+Thus the altered procedure adds $\log(a/b)\delta_0$ to the kernel.
+If $a=2$, $b=1$ and we test against $\phi(y)=f(x-y)$, the extra
+term in the normalized transform is $(\log 2)f(x)/\pi$. Its value
+can be detected at every point where $f$ is nonzero.
+
+\HTlead{What happens at an individual point?}
+One useful version of the same subtraction pairs positive and
+negative displacements. Suppose $f\in L^1(\HTr)$ and, for some
+representative and some $x$, write
+$\omega_x(s)=\sup_{|h|\le s}|f(x+h)-f(x)|$. The small-scale part of
+the symmetric transform, without $1/\pi$, is
+\[
+ \int_\varepsilon^1\!\frac{f(x-y)-f(x+y)}{y}\,dy,\qquad
+ \int_0^1\!\frac{|f(x-y)-f(x+y)|}{y}\,dy
+ \le 2\int_0^1\!\frac{\omega_x(y)}y\,dy .
+\]
+In particular $\omega_x(y)\le C y^\alpha$ near zero with $\alpha>0$
+gives a principal value there, with an error at most
+$2C\varepsilon^\alpha/(\pi\alpha)$ from the deleted part. Continuity
+at $x$ alone gives no such conclusion. Set $f(0)=0$ and take
+$f(y)=1/\log(1/y)$ on $(0,e^{-1})$, zero elsewhere. The function is
+continuous at zero but the contribution at zero is
+\[
+ -\frac1\pi\int_\varepsilon^{e^{-1}}\frac{dy}{y\log(1/y)}
+   =-\frac1\pi\log\log(1/\varepsilon)\longrightarrow-\infty .
+\]
+This is a failure at one specified point. We will prove convergence
+almost everywhere without any modulus of continuity.
+
+\begin{proposition}[The boundary distribution]\label{prop:c3-pv}
+As $t\downarrow0$, $Q_t\to K=\pi^{-1}\HTpv(1/x)$ in $\HTs'(\HTr)$.
+\end{proposition}
+\begin{proof}
+Compare the smooth kernel with the sharp deletion
+$K_t(y)=\mathbf1_{\{|y|>t\}}/(\pi y)$ at the same scale. Here the
+subscript on $K$ records the cutoff radius. Set
+\[
+ D(s)=\frac1\pi
+ \begin{cases}
+ s/(1+s^2),& |s|\le1,\\[2pt]
+ -1/(s(1+s^2)),& |s|>1.
+ \end{cases}
+\]
+Then $Q_t(y)-K_t(y)=t^{-1}D(y/t)$. This difference is integrable
+since $D$ is bounded near zero and decays as $|s|^{-3}$ at infinity.
+Its mass is zero by oddness. For each test function,
+\[
+  \langle Q_t-K_t,\phi\rangle
+      =\int D(s)\phi(ts)\,ds\longrightarrow\phi(0)\int D(s)\,ds=0
+\]
+by domination by $\|\phi\|_\infty|D|$. Now apply
+\eqref{eq:c3-principal} to $K_t$.
+\end{proof}
+
+\HARemark{A difference with fixed mass and shrinking width}
+The preceding test limit is consistent with an absolute integral
+which stays strictly positive. Indeed
+\[
+ \begin{aligned}
+ \int_0^1\frac{s}{1+s^2}\,ds&=\tfrac12\log 2,\\
+ \int_1^\infty\frac{ds}{s(1+s^2)}
+ &=\left[\log s-\tfrac12\log(1+s^2)\right]_1^\infty
+   =\tfrac12\log 2,\\
+ \|Q_t-K_t\|_1&=\int_{\HTr}|D(s)|\,ds=\frac{2\log 2}{\pi}.
+ \end{aligned}
+\]
+The two pieces on the positive half-line have opposite signs in
+$D$. We can also give a rate for convergence against a smooth test.
+The first moment of $|D|$ is finite because
+\[
+ \int |sD(s)|\,ds=\frac2\pi
+ \left(\int_0^1\frac{s^2}{1+s^2}\,ds+\int_1^\infty\frac{ds}{1+s^2}\right)
+ =\frac2\pi.
+\]
+Use the mean value estimate $|\phi(ts)-\phi(0)|\le
+t|s|\|\phi'\|_\infty$ after subtracting $\phi(0)\int D$. This gives
+$|\langle Q_t-K_t,\phi\rangle|\le2t\|\phi'\|_\infty/\pi$ even though
+the absolute mass above stays fixed.
+
+\HTlead{Three descriptions of one operator.}
+At a fixed $x$ use the test function $y\mapsto f(x-y)$ in the
+proposition. For $f\in\HTs$ the \emph{Hilbert transform} is
+\[
+ Hf(x)=(K*f)(x)=\lim_{t\downarrow0}Q_t*f(x)
+    =\lim_{\varepsilon\downarrow0}\frac1\pi
+      \int_{|y|>\varepsilon}\frac{f(x-y)}{y}\,dy .
+\]
+Theorem~\ref{th:c1-auto} permits transformation of the distributional
+limit. Pairing \eqref{eq:c3-conjugate} with a Schwartz function
+$\psi$ gives domination by $|\psi|$. Hence
+\begin{equation}\label{eq:c3-symbol}
+ \widehat K(\xi)=-i\,\HTsign\xi,\qquad
+ \widehat{Hf}(\xi)=-i\,\HTsign(\xi)\widehat f(\xi).
+\end{equation}
+One can check the second equality directly. In the inverse integral
+for $Q_t*f$, the error on removing the exponential damping is bounded
+uniformly in $x$ by
+$\int(1-e^{-2\pi t|\xi|})|\widehat f(\xi)|\,d\xi\to0$. Thus the
+continuous inverse integral and the pointwise principal value coincide.
+
+\HARemark{A direct computation at a smooth input}
+Take $f(x)=xe^{-\pi x^2}$ and evaluate at $x=0$.
+The reflection in convolution supplies a minus sign,
+\[
+ Hf(0)=\frac1\pi\lim_{\varepsilon\downarrow0}
+    \int_{|y|>\varepsilon}\frac{-ye^{-\pi y^2}}y\,dy=-\frac1\pi .
+\]
+Check the answer in frequency. Differentiating the transform of
+the Gaussian gives
+\[
+ \begin{aligned}
+ \widehat f(\xi)&=-\frac1{2\pi i}\frac{d}{d\xi}
+                           e^{-\pi\xi^2}=-i\xi e^{-\pi\xi^2},\\
+ Hf(0)&=\int_\HTr(-i\,\HTsign\xi)(-i\xi)e^{-\pi\xi^2}\,d\xi
+          =-2\int_0^\infty \xi e^{-\pi\xi^2}\,d\xi=-\frac1\pi .
+ \end{aligned}
+\]
+Both computations are pointwise here. For $L^2$ inputs the next
+definition initially identifies only an equivalence class.
+
+\HTlead{The first extension.}
+For arbitrary $f\in L^2(\HTr)$ the right side of \eqref{eq:c3-symbol}
+belongs to $L^2$. Define $Hf$ by Plancherel
+(Theorem~\ref{th:c1-plancherel}). Away from a single frequency the
+symbol has modulus one, its square is $-1$ and its conjugate is its
+negative. Each observation has an operator interpretation,
+\begin{equation}\label{eq:c3-l2}
+ \|Hf\|_2=\|f\|_2,\qquad H^2 f=-f,\qquad
+ \langle Hf,g\rangle=-\langle f,Hg\rangle\quad(f,g\in L^2).
+\end{equation}
+
+For instance, set $m=-i\,\HTsign$. The sign in the last equality
+is exactly the sign from complex conjugation.
+\[
+ \begin{aligned}
+ \langle f,Hg\rangle
+ &=\int\widehat f\,\overline{m\widehat g}
+   =\int\bar m\,\widehat f\,\overline{\widehat g}\\
+ &=-\int m\,\widehat f\,\overline{\widehat g}
+   =-\langle Hf,g\rangle .
+ \end{aligned}
+\]
+The integrals are absolutely convergent by Cauchy--Schwarz.
+
+In particular $H^*=-H$ denotes the adjoint. Also $Q_t*f\to Hf$ in
+$L^2$, by dominated convergence against $|\widehat f|^2$ in the
+squared error. For fixed $t$ the convolution makes sense at every
+point by Cauchy--Schwarz. Approximation by Schwartz functions in $L^2$
+therefore identifies it with the multiplier limit, since the
+convolutions then converge uniformly.
+
+\HTlead{Why almost everywhere needs a subsequence here.}
+Suppose $\|u_t-u\|_2\to0$ as $t\downarrow0$. We can choose decreasing
+$t_j<1/j$ so that $\|u_{t_j}-u\|_2\le2^{-2j}$. The exceptional set
+$E_j=\{|u_{t_j}-u|>2^{-j}\}$ has measure at most $2^{-2j}$ by
+Chebyshev. Hence
+\[
+ \left|\bigcap_{N=1}^\infty\bigcup_{j\ge N}E_j\right|
+ \le\lim_{N\to\infty}\sum_{j\ge N}2^{-2j}=0 .
+\]
+Outside this one null set all but finitely many errors are at most
+$2^{-j}$. In particular if we already know a formula for the limit
+of $u_t$ at every point of an open set, it must represent $u$ there
+almost everywhere. We apply this with $u_t=Q_t*h$.
+
+We can now use the kernel on rough functions before
+we know their pointwise behavior at the singularity. If $h\in L^2$
+is supported in a bounded interval $I$, then
+\begin{equation}\label{eq:c3-off}
+ Hh(x)=\frac1\pi\int_I\frac{h(y)}{x-y}\,dy
+             \qquad\text{for a.e. }x\notin\overline I .
+\end{equation}
+In fact, $h\in L^1$ and, for any such $x$,
+$|Q_t(x-y)|\le 1/(\pi\,\operatorname{dist}(x,I))$ on $I$.
+Dominated convergence yields the right side at every exterior point.
+An almost everywhere convergent subsequence of the $L^2$ limit
+identifies it with the left side. No deletion at $x$ is required here.
+
+\HTlead{A pair whose entire evolution can be computed.}
+Take $a>0$. Both $P_a$ and $Q_a$ are in $L^2$. Multiply their
+Fourier transforms by the sign multiplier to obtain
+\[
+ HP_a=Q_a,\qquad HQ_a=-P_a.
+\]
+What if one first moves up to height $t$? The product
+$e^{-2\pi t|\xi|}e^{-2\pi a|\xi|}=e^{-2\pi(t+a)|\xi|}$
+adds the heights. Keeping track of the sign factors gives
+\[
+ P_t*P_a=P_{t+a},\qquad Q_t*P_a=P_t*Q_a=Q_{t+a},\qquad
+ Q_t*Q_a=-P_{t+a}.
+\]
+In the last convolution neither factor is absolutely integrable.
+Here is the product rule we used. For $u,v\in L^2$ approximate both
+in $L^2$ by Schwartz functions $u_j,v_j$. Cauchy--Schwarz gives
+\[
+ \|u_j*v_j-u*v\|_\infty
+ \le\|u_j-u\|_2\|v_j\|_2+\|u\|_2\|v_j-v\|_2 .
+\]
+By Plancherel the same right side bounds
+$\|\widehat u_j\widehat v_j-\widehat u\widehat v\|_1$.
+Consequently $u*v$ is the continuous inverse transform of the
+product, with equality at \emph{every} point. In particular
+$\int Q_a(y)^2\,dy=P_{2a}(0)=1/(2\pi a)$ by oddness. This is also
+a check on the minus sign in the last formula.
+
+% Textbook, p. 51
+\section{The theorems of M.~Riesz and Kolmogorov}\label{sec:riesz-kolmogorov}
+
+Plancherel controls the integral of $|Hf|^2$. For a tall spike of small
+mass, $\|f\|_2^2$ can still be large. If we replace the spike
+by its average on a suitable interval, we can use $L^2$ on the new
+function. The error has integral zero, precisely what is needed to
+improve the decay of \eqref{eq:c3-off} far from the interval.
+
+\HAIdea{Use the height of the output to split the input}
+Fix a proposed output height $\lambda$. Suppose one can arrange
+$f=g+b$ with
+\[
+ \|g\|_2^2\le C\lambda\|f\|_1,\qquad
+ |D|\le C\lambda^{-1}\|f\|_1,\qquad
+ \int_{D^c}|Hb|\le C\|f\|_1.
+\]
+Separate three possible causes of $|Hf|>\lambda$. Either $x\in D$,
+or $|Hg|>\lambda/2$, or $x\notin D$ and $|Hb|>\lambda/2$.
+Consequently
+\[
+ |\{|Hf|>\lambda\}|
+ \le |D|+\frac4{\lambda^2}\|Hg\|_2^2+
+                 \frac2\lambda\int_{D^c}|Hb|.
+\]
+The isometry for $Hg$ makes each cost a multiple of
+$\|f\|_1/\lambda$. This explains the particular powers of $\lambda$
+we need to obtain below.
+
+\begin{theorem}[Kolmogorov and M.~Riesz]\label{th:c3-riesz}
+For $f\in\HTs(\HTr)$ we have
+\[
+ \begin{aligned}
+  |\{x:|Hf(x)|>\lambda\}|&\le C\lambda^{-1}\|f\|_1
+                      &&(\lambda>0),\\
+  \|Hf\|_p&\le C_p\|f\|_p &&(1<p<\infty).
+ \end{aligned}
+\]
+The first bound extends $H$ to $L^1$ by convergence in measure.
+The second gives a bounded extension on each $L^p$ in the indicated
+range. All these extensions agree on intersections.
+\end{theorem}
+\begin{proof}
+\emph{Choosing the intervals.}
+Start with $f\in L^1\cap L^2$, so that $Hf$ is available from
+\eqref{eq:c3-symbol}. Apply Theorem~\ref{th:c2-cz} to $|f|$ at height
+$\lambda$. With disjoint intervals $I_j$ and $\Omega=\bigcup_j I_j$,
+we have $|f|\le\lambda$ almost everywhere on $\Omega^c$ and
+\[
+ \lambda<\frac1{|I_j|}\int_{I_j}|f|\le2\lambda,\qquad
+ \sum_j |I_j|\le\lambda^{-1}\|f\|_1 .
+\]
+The height controls the modulus. To preserve cancellation we average
+the original, possibly complex, function. Write
+\[
+ f_j=\frac1{|I_j|}\int_{I_j} f,\qquad
+ g=f\mathbf1_{\Omega^c}+\sum_j f_j\mathbf1_{I_j},\qquad
+ b_j=(f-f_j)\mathbf1_{I_j},\qquad b=\sum_j b_j=f-g .
+\]
+Here $g$ is the good part. Since $|f_j||I_j|\le\int_{I_j}|f|$, we get
+\begin{equation}\label{eq:c3-good}
+ \|g\|_1\le\|f\|_1,\quad
+ \|g\|_\infty\le2\lambda,\quad
+ \int b_j=0,\quad
+ \sum_j\|b_j\|_1\le2\|f\|_1 .
+\end{equation}
+In particular $\|g\|_2^2\le2\lambda\|f\|_1$. Both $g$ and the bad
+part $b$ belong to $L^2$, and the disjoint supports give convergence
+of $\sum b_j$ there as well as in $L^1$.
+
+\HARemark{Two averages serve different purposes}
+For a model interval $I=(0,1)$, take $f=4$ on its left half and
+$f=-2$ on the right. At height $\lambda=2$ the relevant averages are
+\[
+ \int_I |f|=3,\qquad \int_I f=1.
+\]
+The first detects an interval above the threshold. The second gives
+$g=1$ there, leaving $b_I=3$ and $-3$ on the two halves.
+Subtracting $3$ instead would have left $\int_I b_I=-2$.
+In that case a term of size $1/|x|$ would still be present
+far from $I$.
+
+\smallskip
+\noindent\emph{The good part and the near region.}
+If $|Hf|>\lambda$, one of $|Hg|,|Hb|$ exceeds $\lambda/2$. By
+Chebyshev and the isometry,
+\[
+ |\{|Hg|>\lambda/2\}|\le4\lambda^{-2}\|g\|_2^2
+                        \le8\lambda^{-1}\|f\|_1 .
+\]
+
+Why pay for a larger set than $\Omega$? If $x$ is immediately to
+the right of $I_j$, the distance $x-y$ may be arbitrarily small
+even with $x$ outside $I_j$. Integrating the absolute kernel in $x$
+first would produce a logarithm depending on the distance from $y$
+to the right endpoint. The bound $\int |b_j|\le 2\int_{I_j}|f|$
+does not control such a logarithm. The extra half-length puts the
+distance on the same scale as the interval before we use its
+mean-zero property.
+
+For $Hb$ discard $\Omega^*=\bigcup_j 2I_j$, using concentric doubles.
+This costs at most $2\lambda^{-1}\|f\|_1$. In the remaining region we
+can use the distance to each interval.
+
+\smallskip
+\noindent\emph{Recovering an integrable tail.}
+Let $c_j$ be the center and $\ell_j$ the length of $I_j$. In
+\eqref{eq:c3-off} subtract the constant $1/(x-c_j)$ from the kernel
+inside the integral. Its contribution vanishes because $\int b_j=0$.
+For $x\notin 2I_j$ and $y\in I_j$,
+$|y-c_j|\le\ell_j/2$ and $|x-y|\ge |x-c_j|/2$. Therefore
+\begin{equation}\label{eq:c3-cancel}
+ \begin{aligned}
+ |Hb_j(x)|
+   &\le\frac1\pi\int_{I_j}
+          \left|\frac1{x-y}-\frac1{x-c_j}\right||b_j(y)|\,dy\\
+   &\le\frac{\ell_j}{\pi|x-c_j|^2}\|b_j\|_1 .
+ \end{aligned}
+\end{equation}
+
+\HARemark{Compute the tail left by a pair of opposite pulses}
+Return to the two halves of $(0,1)$. For $x>1$ one can integrate
+without an inner cutoff and see the cancellation quantitatively.
+\[
+ \begin{aligned}
+ \pi Hb_I(x)
+ &=3\log\frac{x}{x-1/2}-3\log\frac{x-1/2}{x-1}\\
+ &=3\log\!\left(1-\frac{1}{4(x-1/2)^2}\right).
+ \end{aligned}
+\]
+At $x\ge3/2$ the fraction lies in $[0,1/4]$. Since
+$-\log(1-u)=\int_0^u(1-s)^{-1}ds\le4u/3$ on that interval,
+$|\pi Hb_I(x)|\le(x-1/2)^{-2}$. This is the power predicted by
+\eqref{eq:c3-cancel}.
+
+\input{figures/learn03-pulses}
+
+The gain of one inverse power is decisive. After the change of
+variable $s=|x-c_j|$ the integral of $\ell_j/|x-c_j|^2$ outside
+$2I_j$ is $2\ell_j\int_{\ell_j}^\infty s^{-2}\,ds=2$, independent
+of the interval.
+
+Since $H$ is continuous on $L^2$, a subsequence of the transformed
+partial sums tends to $Hb$ almost everywhere. The exceptional sets
+for \eqref{eq:c3-cancel} have a null union since the intervals are
+countable. Thus $|Hb|\le\sum_j|Hb_j|$ almost everywhere and Tonelli
+gives
+\[
+ \int_{(\Omega^*)^c}|Hb|
+   \le\sum_j\int_{(2I_j)^c}|Hb_j|
+   \le\frac2\pi\sum_j\|b_j\|_1\le\frac4\pi\|f\|_1 .
+\]
+Chebyshev at $\lambda/2$ and the two previous costs prove Kolmogorov's
+bound on $L^1\cap L^2$.
+
+\smallskip
+\noindent\emph{Completing the weak endpoint.}
+For $f\in L^1$ choose $f_j\in\HTs$ tending to $f$ in $L^1$. The
+estimate for $f_j-f_k$ gives, for every $\eta>0$,
+\[
+ |\{|Hf_j-Hf_k|>\eta\}|\le C\eta^{-1}\|f_j-f_k\|_1\longrightarrow0 .
+\]
+This Cauchy condition gives convergence in measure even on the whole
+line. Indeed, choose a subsequence for which successive differences
+exceed $2^{-j}$ on sets of measure at most $2^{-j}$. Outside their
+limsup the values are Cauchy by the geometric series. Denote the
+almost everywhere limit by $h$. Fatou applied to
+$\mathbf1_{\{|Hf_k-Hf_j|>\eta\}}$ along the subsequence in $j$ gives
+\[
+ |\{|Hf_k-h|>\eta\}|\le C\eta^{-1}\|f_k-f\|_1 .
+\]
+Thus the whole sequence converges in measure. Interlacing two
+approximations gives independence of choice, and addition and scalar
+multiplication pass to limits in measure. Define $Hf=h$. Fatou on
+$\{|Hf_j|>\lambda\}$ along the subsequence preserves the weak
+inequality. If $f\in L^1\cap L^2$, the original weak inequality for
+$f_j-f$ identifies $h$ with the $L^2$ definition.
+
+\smallskip
+\noindent\emph{Interpolation and duality.}
+Agreement on the intersection defines one linear map on $L^1+L^2$
+by adding the outputs of any splitting. It has weak type $(1,1)$
+and, by \eqref{eq:c3-l2}, strong type $(2,2)$. Theorem~\ref{th:c2-marcinkiewicz}
+gives strong type $(p,p)$ for $1<p<2$.
+
+Here is how to see the full range of the interpolation step from
+the actual integrals. Write $f=f_{>\lambda}+f_{\le\lambda}$ by
+cutting where $|f|>\lambda$. For $f\in L^p$ the first piece is in
+$L^1$ because $|f|\le\lambda^{1-p}|f|^p$ there. The other piece is
+in $L^2$ since $|f|^2\le\lambda^{2-p}|f|^p$ there. If $W$ is the
+weak-type constant, the union bound at height $\lambda/2$ gives
+\[
+ |\{|Hf|>\lambda\}|\le
+ \frac{2W}{\lambda}\int_{|f|>\lambda}|f|
+ +\frac4{\lambda^2}\int_{|f|\le\lambda}|f|^2 .
+\]
+Multiply by $p\lambda^{p-1}$ and integrate over positive $\lambda$.
+For each nonzero value $s=|f(x)|$, Tonelli gives the two contributions
+\[
+ 2pWs\int_0^s\lambda^{p-2}\,d\lambda
+ +4ps^2\int_s^\infty\lambda^{p-3}\,d\lambda
+ =\left(\frac{2pW}{p-1}+\frac{4p}{2-p}\right)s^p .
+\]
+At $s=0$ both contributions vanish. Thus we have bounded
+$\|Hf\|_p^p$ without knowing in advance that this integral exists
+as a finite number. The divergence in the second term as $p\uparrow2$
+is an artifact of integrating the Chebyshev bound over all large
+levels. At $p=2$ we already know the exact norm.
+
+\HARemark{Track one input value through the layer integral}
+Take $p=3/2$. Suppose $|f(x)|=4$ at a particular $x$.
+The large-value part contributes at levels $0<\lambda<4$.
+The small-value part contributes at levels $\lambda\ge4$.
+The integrals after Tonelli at this point are
+\[
+ \begin{aligned}
+ 3W\cdot4\int_0^4 \lambda^{-1/2}\,d\lambda
+      &=12W[2\sqrt\lambda]_0^4=48W,\\
+ 6\cdot16\int_4^\infty \lambda^{-3/2}\,d\lambda
+      &=96[-2/\sqrt\lambda]_4^\infty=96.
+ \end{aligned}
+\]
+Dividing by $4^{3/2}=8$ leaves $6W+12$, exactly the coefficient
+in the general formula. This is a computation inside the integral
+over the input variable. It gives no pointwise estimate of $Hf(x)$
+in terms of $f(x)$ alone.
+
+For $p>2$ put $p'=p/(p-1)$,
+so $1<p'<2$. For $f,g\in\HTs$, skew-adjointness gives
+\[
+ |\langle Hf,g\rangle|=|\langle f,Hg\rangle|
+       \le \|f\|_p\|Hg\|_{p'}\le C_{p'}\|f\|_p\|g\|_{p'} .
+\]
+By density of $\HTs$ in $L^{p'}$ the pairing defines a bounded
+functional there, represented by an $L^p$ function. It equals $Hf$
+almost everywhere since both give the same integrals against smooth
+compactly supported tests. This proves the $L^p$ estimate without
+assuming beforehand that $Hf\in L^p$.
+
+Here is a direct way to perform the last duality step using only
+a truncated test. Put $u=Hf\in L^2$ and
+$A_N=\{|x|\le N,\ |u(x)|\le N\}$. Then
+$g_N=\mathbf1_{A_N}|u|^{p-2}u$ is in $L^{p'}\cap L^2$.
+Approximate $g_N$ by smooth functions in both norms to keep the
+pairing on the left and the bound on the right. Since $(p-1)p'=p$,
+\[
+ \int_{A_N}|u|^p
+    \le C_{p'}\|f\|_p
+       \left(\int_{A_N}|u|^p\right)^{1/p'} .
+\]
+If the integral is positive divide by its $1/p'$ power. If it is
+zero the desired bound holds already. The sets increase to a set
+of full measure, so monotone convergence gives
+$\|u\|_p\le C_{p'}\|f\|_p$. The same device works later for other
+operators first defined on $L^2$.
+
+Extend by norm completion from $\HTs$ at each finite $p>1$.
+For a function common to two of the spaces, cutting off large values
+and large $|x|$, then convolving with a smooth approximate identity,
+approximates in both norms at once. The outputs have the same limit
+in measure by uniqueness. This also gives uniqueness of each
+continuous extension.
+\end{proof}
+
+\HTlead{The endpoints and the zero frequency.}
+Approximation in both norms and \eqref{eq:c3-l2} give
+$H^2=-I$ on each $L^p$, $1<p<\infty$, and the pairing with $L^{p'}$
+shows that the optimal constants satisfy $C_p=C_{p'}$.
+For $f=\mathbf1_{(0,1)}$ the smooth boundary calculation is explicit,
+\[
+ Q_t*f(x)=\frac1{2\pi}\log\frac{x^2+t^2}{(x-1)^2+t^2}
+         \longrightarrow \frac1\pi\log\left|\frac{x}{x-1}\right|
+                      \qquad(x\ne0,1).
+\]
+The $L^2$ convergence identifies this limit with $Hf$. Its logarithmic
+singularities destroy boundedness, and its tail is asymptotic to
+$1/(\pi x)$, which prevents integrability in absolute value. Even a
+uniform $L^\infty$ estimate on Schwartz tests would apply to the limit
+of smooth mollifications of $f$ by $L^2$ subsequence convergence.
+
+The interval also describes a concentrating family. Set
+$f_h=h^{-1}\mathbf1_{(0,h)}$ with $h>0$. These functions all have
+integral one. A change of scale gives
+\[
+ Hf_h(x)=\frac1{\pi h}\log\left|\frac{x}{x-h}\right|
+      \longrightarrow\frac1{\pi x}\qquad(x\ne0).
+\]
+For $x>h$ and $v=e^{\pi h\lambda}$, the inequality $Hf_h(x)>\lambda$
+reduces to $x/(x-h)>v$, or $h<x<hv/(v-1)$. Hence even this one
+component of the level set has length $h/(v-1)$. Multiplying by
+$\lambda$ gives a limit of $1/\pi$ as $h\downarrow0$ for each
+fixed $\lambda>0$. This explains the power of $\lambda$ and the
+role of the $L^1$ mass in the weak estimate.
+
+For a Schwartz function $\phi$ the exact criterion is
+$H\phi\in L^1$ if and only if $\int\phi=0$
+(Exercise~\ref{fa:ex:3.7}). Indeed continuity of $\widehat{H\phi}$
+forces the two one-sided limits in \eqref{eq:c3-symbol} to agree at
+zero. Conversely, if $\widehat\phi(0)=0$, integrate the inverse
+transform by parts twice on the two half-lines. The first boundary terms vanish because $\widehat\phi(0)=0$.
+After the second integration the two boundary terms at zero each
+have modulus $|\widehat\phi'(0)|/(2\pi|x|)^2$, so
+\[
+ |H\phi(x)|\le
+ \frac{2|\widehat\phi'(0)|+\int_\HTr|\widehat\phi''(\xi)|\,d\xi}
+      {4\pi^2 |x|^2}\qquad (|x|\ge1).
+\] Near zero the inverse integral
+is bounded by $\|\widehat\phi\|_1$. This proves sufficiency. We will
+return to these endpoint phenomena in \S\ref{sec:atomic-h1} and
+\S\ref{sec:bmo}.
+
+% Textbook, p. 55
+\section{Truncated integrals and pointwise convergence}\label{sec:hilbert-truncations}
+
+For $1\le p<\infty$ we now have a measurable function $Hf$ for every
+$f\in L^p$. Can we evaluate it by deleting smaller and smaller
+intervals around the singularity? Write
+\begin{equation}\label{eq:c3-truncate}
+ H_\varepsilon f(x)=K_\varepsilon*f(x)
+  =\frac1\pi\int_{|x-y|>\varepsilon}\frac{f(y)}{x-y}\,dy,\qquad
+ H_{\natural}f(x)=\sup_{\varepsilon>0}|H_\varepsilon f(x)|.
+\end{equation}
+The subscript $\natural$ marks a maximal truncation. Each
+$K_\varepsilon$ belongs to $L^q$ for $1<q\le\infty$, so H\"older
+with $q=p'$ gives absolute convergence at every $x$, including when
+$p=1$. For $\varepsilon$ near $\varepsilon_0>0$ the integrand is
+dominated by $|K_{\varepsilon_0/2}(x-y)f(y)|$. As the boundary has
+measure zero, the integral is continuous in $\varepsilon$ for each
+$x$. Taking positive rational radii suffices for measurability of the
+supremum and for testing oscillation at zero.
+
+\HAIdea{Separate existence at a scale from control of all scales}
+For $1<q<\infty$ compute the kernel norm directly,
+\[
+ \begin{aligned}
+ \|K_\varepsilon\|_q^q
+ &=\frac2{\pi^q}\int_\varepsilon^\infty y^{-q}\,dy
+   =\frac{2\varepsilon^{1-q}}{\pi^q(q-1)},\\
+ \|K_\varepsilon\|_{p'}
+ &=\frac1\pi\left(\frac2{p'-1}\right)^{1/p'}
+         \varepsilon^{-1/p}\qquad(1<p<\infty).
+ \end{aligned}
+\]
+For $p=1$ we have $\|K_\varepsilon\|_\infty=1/(\pi\varepsilon)$.
+These numbers ensure finite values at a fixed cut. They grow as
+the cut shrinks. Even at $p=2$, the estimate
+$|H_\varepsilon f(x)|\le\sqrt{2/\varepsilon}\,\|f\|_2/\pi$
+offers no uniform pointwise control as $\varepsilon\downarrow0$.
+The next step is to exploit oscillation in frequency.
+
+\subsection{Bounds at a fixed scale}
+
+Start with the doubly cut kernel
+$K_{\varepsilon,R}=\mathbf1_{\{\varepsilon<|y|<R\}}/(\pi y)$.
+Oddness cancels the cosine in its transform. For $\xi\ne0$ we get
+\[
+ \widehat K_{\varepsilon,R}(\xi)
+   =-\frac{2i}{\pi}\HTsign(\xi)
+     \int_{2\pi\varepsilon|\xi|}^{2\pi R|\xi|}
+             \frac{\sin s}{s}\,ds .
+\]
+\HARemark{The distant oscillations have a uniform cost}
+For $0<s<1$ we have $|\sin s|/s\le1$. For $1\le a<b$ move the
+derivative from the sine primitive to the slowly varying factor,
+\[
+ \begin{aligned}
+ \int_a^b\frac{\sin s}{s}\,ds
+   &=\left[-\frac{\cos s}s\right]_a^b
+       -\int_a^b\frac{\cos s}{s^2}\,ds,\\
+ \left|\int_a^b\frac{\sin s}{s}\,ds\right|
+   &\le \frac1a+\frac1b+\left(\frac1a-\frac1b\right)=\frac2a .
+ \end{aligned}
+\]
+An interval crossing $1$ therefore costs at most $1+2=3$.
+Multiplying by $2/\pi$ gives the common symbol bound $6/\pi$,
+including at $\xi=0$ where the transform is zero.
+Plancherel gives a common $L^2$ bound. For $f\in L^2$ the integral
+over $|y|>R$ is at most $\|f\|_2(2/R)^{1/2}/\pi$, so Fatou as
+$R\to\infty$ gives the same bound for $H_\varepsilon$.
+
+\HTlead{Removing the cutoffs in frequency.}
+The calculation even recovers the exact limit of the symbol. For
+$\alpha>0$ let
+\[
+ J(\alpha)=\int_0^\infty e^{-\alpha s}\frac{\sin s}{s}\,ds .
+\]
+Near any $\alpha_0>0$ the differentiated integrand is bounded by
+$e^{-\alpha_0 s/2}$. Integrating $e^{(-\alpha+i)s}$ and taking
+imaginary parts gives
+\[
+ J'(\alpha)=-\int_0^\infty e^{-\alpha s}\sin s\,ds
+     =-\frac1{1+\alpha^2},\qquad
+ |J(\alpha)|\le\int_0^\infty e^{-\alpha s}\,ds=\frac1\alpha.
+\]
+Integration from $\alpha$ to infinity yields
+$J(\alpha)=\pi/2-\arctan\alpha$. To remove the damping we need a
+common tail estimate. With $w(s)=e^{-\alpha s}/s$ decreasing,
+integration by parts on $[A,B]$, $0<A<B$, yields
+\[
+ \begin{aligned}
+ \left|\int_A^B w(s)\sin s\,ds\right|
+ &\le w(A)+w(B)+\int_A^B|w'(s)|\,ds\\
+ &=w(A)+w(B)+w(A)-w(B)\le 2/A .
+ \end{aligned}
+\]
+The same calculation works at $\alpha=0$.
+Use domination on $[0,A]$, then let $A\to\infty$. We have proved
+$\int_0^\infty(\sin s)/s\,ds=\pi/2$ in the improper sense.
+Consequently the multipliers of the doubly cut kernels tend to
+$-i\HTsign(\xi)$ as $\varepsilon\downarrow0$ and $R\to\infty$.
+Their common bound permits dominated convergence in the squared
+Plancherel integral. This proves $L^2$ convergence even when the
+two cuts are removed at different rates.
+
+\HTlead{How a cut changes cancellation.}
+For fixed $\varepsilon$, form the decomposition
+\eqref{eq:c3-good} for any $f\in L^1$ at height $\lambda$.
+The good part is in $L^2$, so the preceding bound handles
+$|H_\varepsilon g|>\lambda/2$ at cost $C\|f\|_1/\lambda$.
+Outside $\Omega^*=\bigcup_j 2I_j$ a complication remains.
+An interval contributing only part of its mass may lose its zero
+average. Which intervals can do this?
+
+\input{figures/ch03-split}
+
+Fix $x\notin\Omega^*$. The series for $H_\varepsilon b(x)$ converges
+absolutely since $K_\varepsilon$ is bounded and $\sum_j\|b_j\|_1<\infty$.
+An interval in the deletion contributes zero. For one entirely
+outside the deletion the estimate in \eqref{eq:c3-cancel} holds
+directly for the ordinary integral. In the third row of
+Figure~\ref{fig:c3-split} one endpoint of the deletion belongs to
+$\overline I_j$. Hence
+\[
+ \ell_j\le |x-c_j|\le\varepsilon+\ell_j/2,\qquad
+ \ell_j\le2\varepsilon .
+\]
+Every $y\in I_j$ then satisfies $|x-y|\le\varepsilon+\ell_j
+\le3\varepsilon$. On the surviving portion $|x-y|\ge\varepsilon$.
+Disjointness lets us sum all split pieces at a cost of at most
+$(\pi\varepsilon)^{-1}\int_{|x-y|\le3\varepsilon}|b(y)|\,dy$.
+In particular, with $M$ the centered maximal function,
+\begin{equation}\label{eq:c3-badmax}
+ |H_\varepsilon b(x)|\le
+ \underbrace{\frac1\pi\sum_j\frac{\ell_j\|b_j\|_1}{|x-c_j|^2}}_{B(x)}
+                 +\frac6\pi Mb(x)\qquad (x\notin\Omega^*).
+\end{equation}
+As before $\int_{(\Omega^*)^c} B\le(2/\pi)\sum_j\|b_j\|_1$.
+Combining Chebyshev for $B$, Theorem~\ref{th:c2-hl-maximal} for
+$Mb$ and the size estimate for $\Omega^*$ gives the uniform weak
+$(1,1)$ bound. Interpolation with the uniform $L^2$ bound gives
+the $L^p$ estimates for $1<p<2$. Oddness gives
+$\langle H_\varepsilon f,g\rangle=-\langle f,H_\varepsilon g\rangle$
+by Fubini on Schwartz tests, so duality gives $2<p<\infty$.
+For fixed $\varepsilon$, H\"older against $K_\varepsilon$ shows that
+the extensions agree with the original integrals by uniform convergence
+along any norm approximation.
+
+\HTlead{Identification in norm or in measure.}
+For $h\in\HTs$ subtract $h(x)$ in the omitted interval. For every
+$1\le p<\infty$, Minkowski gives
+\[
+ \|Hh-H_\varepsilon h\|_p
+   \le\frac1\pi\int_{|y|<\varepsilon}
+                \frac{\|h(\cdot-y)-h\|_p}{|y|}\,dy
+   \le\frac{2\varepsilon}{\pi}\|h'\|_p ,
+\]
+since the difference is an integral of translates of $h'$ over a
+segment of length $|y|$. For $p>1$ use this middle estimate in
+\[
+ \|H_\varepsilon f-Hf\|_p
+   \le C_p\|f-h\|_p+\|H_\varepsilon h-Hh\|_p
+\]
+and take first $\varepsilon\downarrow0$, then the infimum over $h$.
+For $p=1$ split the error into
+$H_\varepsilon(f-h)$, $H_\varepsilon h-Hh$ and $H(h-f)$.
+If its modulus exceeds $\eta$, one term exceeds $\eta/3$ in modulus.
+The two uniform weak estimates and the preceding calculation give
+\[
+ |\{|H_\varepsilon f-Hf|>\eta\}|
+       \le C\eta^{-1}\big(\|f-h\|_1+\varepsilon\|h'\|_1\big).
+\]
+Taking limits in the same order proves convergence in measure. The
+$L^1$ estimate on the smooth difference does not require either
+individual transform to be integrable.
+
+\subsection{All scales at the same point}
+
+Convergence in measure supplies almost everywhere convergence along
+a subsequence. A point may still see excursions at intermediate
+scales. This is why the next two results belong together.
+
+For example, list the indicators of the half-open dyadic subintervals
+of $[0,1)$, first generation zero, then generation one, and so on.
+Every indicator from generation $j$ has $p$th power integral
+$2^{-j}$. Yet at every $x\in[0,1)$, exactly one term in each
+generation equals one and, for $j\ge1$, the others equal zero.
+
+All the norms tend to zero but the tail supremum stays equal to one
+on $[0,1)$. In the truncation problem we will bound the tail
+oscillation by applying a \emph{single} maximal estimate to the
+error of approximation.
+
+\input{figures/learn03-visits}
+
+\HARemark{Read the quantifiers on a single point}
+At $x=3/10$ the active interval in generation $j$ has index
+$\lfloor 2^j x\rfloor$ starting with index zero. It visits
+$[0,1/2)$, then $[1/4,1/2)$, then $[1/4,3/8)$. Given any
+tail of the list, both values $0$ and $1$ occur later. By contrast,
+for each fixed $\eta>0$ the measure of the set on which one term
+exceeds $\eta$ tends to zero. On writing $u_k$ for the terms,
+the loss in interchanging the operations is explicit,
+\[
+ \lim_{N\to\infty}\sup_{k\ge N}\int_0^1 |u_k|^p=0,\qquad
+ \lim_{N\to\infty}\int_0^1\sup_{k\ge N}|u_k|^p=1 .
+\]
+The second integral illustrates the type of estimate one needs to
+rule out late excursions.
+
+\begin{theorem}[Pointwise principal values]\label{th:c3-pv}
+For each $f\in L^p(\HTr)$, $1\le p<\infty$,
+$H_\varepsilon f(x)\to Hf(x)$ as $\varepsilon\downarrow0$
+for almost every $x$.
+\end{theorem}
+
+\begin{theorem}[Maximal Hilbert transform]\label{th:c3-maximal}
+For each $1<p<\infty$, $\|H_{\natural}f\|_p\le C_p\|f\|_p$.
+For $f\in L^1$ and $\lambda>0$,
+$|\{H_{\natural}f>\lambda\}|\le C\|f\|_1/\lambda$.
+\end{theorem}
+
+The right side of \eqref{eq:c3-badmax} already works at all scales
+at once. For the good part we need a bound for the supremum in
+$L^2$. The idea is to average the untruncated transform over a
+short interval, then estimate the error using averages of $|f|$.
+
+\begin{lemma}[Cotlar's inequality]\label{lem:c3-cotlar}
+For $f\in\HTs(\HTr)$,
+$H_{\natural}f(x)\le M(Hf)(x)+CMf(x)$.
+\end{lemma}
+\begin{proof}
+Choose $\phi\in C_c^\infty(-1/2,1/2)$ even, nonnegative,
+nonincreasing on the positive half-line and of integral one.
+Write $\phi_\varepsilon(y)=\varepsilon^{-1}\phi(y/\varepsilon)$.
+At unit scale set $E=K_1-H\phi$. For $|y|>1$ the denominator
+satisfies $|y-s|\ge |y|/2$ on the support, whence
+\[
+ |E(y)|\le\frac1\pi\int\phi(s)
+          \left|\frac1y-\frac1{y-s}\right|ds
+       \le \frac2{\pi|y|^2}\int|s|\phi(s)\,ds .
+\]
+For $|y|\le1$, all terms in $\phi(y-s)$ vanish when $|s|\ge2$.
+Subtracting the constant $\phi(y)$ within $|s|<2$ gives
+\[
+ |H\phi(y)|\le\frac1\pi\int_{|s|<2}
+              \frac{|\phi(y-s)-\phi(y)|}{|s|}\,ds
+              \le\frac4\pi\|\phi'\|_\infty .
+\]
+Thus $|E(y)|\le C/(1+y^2)$. The principal value formula scales by
+$H\phi_\varepsilon=(H\phi)_\varepsilon$, and the Fourier transform
+of $(H\phi_\varepsilon)*f$ equals that of $\phi_\varepsilon*(Hf)$
+by \eqref{eq:c3-symbol}. Both convolutions are continuous by
+Cauchy--Schwarz and translation continuity in $L^2$. We have proved
+\[
+ H_\varepsilon f=\phi_\varepsilon*(Hf)+E_\varepsilon*f .
+\]
+To check the rescaling in this decomposition directly, substitute
+$s=\varepsilon v$ in the principal value at a fixed point $y$.
+\[
+ \begin{aligned}
+ H\phi_\varepsilon(y)
+ &=\frac1{\pi\varepsilon}\lim_{\delta\downarrow0}
+       \int_{|v|>\delta/\varepsilon}
+             \phi(y/\varepsilon-v)\,\frac{dv}{v}\\
+ &=\varepsilon^{-1}(H\phi)(y/\varepsilon).
+ \end{aligned}
+\]
+Also $K_\varepsilon(y)=\varepsilon^{-1}K_1(y/\varepsilon)$.
+Consequently the bound on $E$ gives
+$|E_\varepsilon(y)|\le C\varepsilon/(\varepsilon^2+y^2)$.
+This kernel has integral $C\pi$, the same at every scale. An
+estimate by $C/|y|$ alone would have given a divergent integral
+at both ends.
+
+For a nonnegative even decreasing profile $w$, its superlevel sets
+are centered intervals. Proposition~\ref{prop:c2-radial} gives
+$w_\varepsilon*|h|(x)\le\|w\|_1Mh(x)$. Apply this first to $\phi$,
+then to $C/(1+y^2)$. The first constant is exactly one. Taking the
+supremum proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c3-maximal}]
+For $1<p<\infty$ the lemma, Theorem~\ref{th:c2-hl-maximal} and
+Theorem~\ref{th:c3-riesz} give $\|H_\natural f\|_p\le C_p\|f\|_p$
+on Schwartz tests. If $f_j\to f$ in $L^p$, then for every fixed
+$\varepsilon$ the integrals converge uniformly in $x$. It follows
+that $H_\natural f(x)\le\liminf_j H_\natural f_j(x)$, since the
+right side bounds each $|H_\varepsilon f(x)|$. Taking $f_j\in\HTs$
+and applying Fatou gives the full estimate.
+
+For $f\in L^1$ the weak $(1,1)$ estimate for $H$ alone gives no
+control of $\|Hf\|_1$, which we would need to apply the weak bound for
+$M$. Instead use \eqref{eq:c3-good} once more. The strong $L^2$
+estimate just proved gives
+\[
+ |\{H_\natural g>\lambda/2\}|
+ \le 4\|H_\natural\|_{2\to2}^2\lambda^{-2}\|g\|_2^2\le C\lambda^{-1}\|f\|_1 .
+\]
+Off $\Omega^*$ take the supremum in \eqref{eq:c3-badmax}. Where
+$H_\natural b>\lambda/2$, either $B>\lambda/4$ or
+$Mb>\pi\lambda/24$. The integrable bound for $B$ there, the weak
+bound for $M$ and $|\Omega^*|\le2\|f\|_1/\lambda$ finish the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:c3-pv}]
+We spell out the oscillation argument of
+Theorem~\ref{th:c2-density}. Write
+\[
+ \mathcal O f(x)=
+ \lim_{k\to\infty}\ \sup_{0<r,s<1/k}
+        |H_r f(x)-H_s f(x)|.
+\]
+The suprema decrease and are measurable by the rational-radius
+observation. Choose $h\in\HTs$. For fixed $r,s$ the three parts of
+the difference satisfy
+\[
+ \begin{aligned}
+ |H_r f-H_s f|
+ &\le |H_r(f-h)|+|H_r h-H_s h|+|H_s(h-f)|\\
+ &\le 2H_\natural(f-h)+|H_r h-H_s h|.
+ \end{aligned}
+\]
+Take the supremum in $r,s$ and then let $k\to\infty$. For each
+$x$ the last oscillation tends to zero by the existence of the
+principal value on smooth tests. Thus for fixed $\eta>0$,
+\[
+ |\{\mathcal O f>\eta\}|
+   \le|\{H_\natural(f-h)>\eta/2\}|
+   \le C_p\eta^{-p}\|f-h\|_p^p .
+\]
+Use the weak estimate for $p=1$ and Chebyshev for $p>1$.
+The set on the left is independent of $h$. Taking the infimum
+over $h$ shows it is null. The countable identity
+$\{\mathcal O f>0\}=\bigcup_{m\ge1}\{\mathcal O f>1/m\}$
+now gives the Cauchy criterion off a single null set. Completeness
+of $\mathbb C$ gives a finite limit there. The earlier convergence
+in measure provides an almost everywhere convergent subsequence
+with limit $Hf$, which identifies the full limit.
+\end{proof}
+
+\HTlead{Returning to the harmonic conjugate.}
+The profile $D$ in Proposition~\ref{prop:c3-pv} satisfies
+$|D(s)|\le C/(1+s^2)$ and $\int D=0$. Hence
+$Q_t*f-H_t f=D_t*f$ tends to zero at every Lebesgue point of $f$.
+For instance, if the averages of $|f(x-y)-f(x)|$ on $|y|<r$
+are at most $\eta$ for $r\le r_0$, layer integration on $|y|<r_0$
+against $Ct/(t^2+y^2)$ bounds the near part by $C'\eta$.
+The remaining integral is at most
+\[
+ Ct\int_{|y|\ge r_0}\frac{|f(x-y)|+|f(x)|}{y^2}\,dy,
+\]
+which tends to zero by H\"older. By Corollary~\ref{cor:c2-differentiation} and
+Theorem~\ref{th:c3-pv} we conclude that $Q_t*f\to Hf$ almost
+everywhere for $1\le p<\infty$. Also
+$\|D_t*f\|_p\le\int |D(s)|\,\|f(\cdot-ts)-f\|_p\,ds\to0$
+by translation continuity and domination by $2|D(s)|\|f\|_p$.
+The inequality uses the representation
+\[
+ D_t*f(x)=\int_{\HTr}D(s)\,[f(x-ts)-f(x)]\,ds .
+\]
+Indeed the term $f(x)\int D$ vanishes identically. In the earlier
+Lebesgue point argument the same subtraction was used before
+taking absolute values. To make its near estimate explicit, put
+$w_t(y)=Ct/(t^2+y^2)$ and let $I_\lambda$ be the intersection of
+$\{w_t>\lambda\}$ with $(-r_0,r_0)$. All these intervals are
+centered at zero. Tonelli gives
+\[
+ \begin{aligned}
+ \int_{|y|<r_0} w_t(y)|f(x-y)-f(x)|\,dy
+ &=\int_0^\infty\!\int_{I_\lambda}|f(x-y)-f(x)|\,dy\,d\lambda\\
+ &\le\eta\int_0^\infty |I_\lambda|\,d\lambda
+ \le C\pi\eta .
+ \end{aligned}
+\]
+Here the upper bound is independent of $t$. First let $t$ tend
+to zero with the chosen $r_0$, and only then let $\eta$ tend to zero.
+Thus both boundary procedures give the same norm limit for $p>1$
+and the same limit in measure for $p=1$.
+
+% Textbook, p. 58
+\section{Multipliers}\label{sec:hilbert-multipliers}
+
+In \S\ref{sec:fourier-integrals} we left open the uniform estimate
+for the sharp frequency cutoff $(-R,R)$. Its two endpoints are jumps.
+The symbol in \eqref{eq:c3-symbol} has exactly one jump, at zero.
+Moving that jump will give us all intervals at the same cost.
+
+\HAIdea{Split a signal according to frequency}
+Suppose $\widehat f$ is supported in $[-4,-3]\cup[1,2]$ and
+$f=f_-+f_+$ is obtained by inverting the two pieces separately.
+For now $f\in L^2$ suffices. The sign multiplier acts on the pieces
+by opposite constants. Thus
+\[
+ \begin{aligned}
+ Hf&=if_- -if_+,\qquad iHf=-f_-+f_+,\\
+ f_+&=\tfrac12(f+iHf),\qquad f_-=\tfrac12(f-iHf).
+ \end{aligned}
+\]
+This is a projection calculation. Applying the first formula for
+$f_+$ a second time gives $f_+$ again. In fact
+$(I+iH)^2=I+2iH-H^2=2(I+iH)$. Once $H$ is bounded on $L^p$, the
+formula also bounds the projection by $(1+C_p)/2$ without requiring
+the Fourier transform of every $L^p$ input to be a function.
+
+\HTlead{The operator attached to a symbol.}
+For $m\in L^\infty(\HTr^n)$ use Plancherel to define $T_m$ on $L^2$
+by $\widehat{T_m f}=m\widehat f$. Its norm is exactly
+$\|m\|_\infty$. The upper bound follows by integrating
+$|m|^2|\widehat f|^2$. For the lower bound choose a measurable set
+$A$ of positive finite measure on which $|m|>\|m\|_\infty-\eta$.
+We can intersect this level set with a sufficiently large ball.
+Taking $\widehat f=\mathbf1_A$ gives the reverse bound up to $\eta$.
+
+We call $m$ an \emph{$L^p$ multiplier} if
+\[
+ \|T_m\|_{p\to p}:=
+  \sup_{0\ne f\in\HTs}\frac{\|T_m f\|_p}{\|f\|_p}<\infty .
+\]
+For finite $p$ this gives a unique bounded extension, consistent with
+$L^2$ on the intersection by simultaneous approximation. Products of
+symbols correspond to compositions there, so their norms are at most
+the product of the norms. At $\infty$ pair a Schwartz function $g$ with $T_m f$ for smooth
+compactly supported $f$ with $\|f\|_\infty\le1$. We have
+\[
+ \begin{aligned}
+ |\langle f,T_{\bar m}g\rangle|
+ &=|\langle T_m f,g\rangle|\\
+ &\le\|T_m f\|_\infty\|g\|_1
+ \le\|T_m\|_{\infty\to\infty}\|g\|_1 .
+ \end{aligned}
+\]
+Taking the supremum over $f$ gives
+$\|T_{\bar m}g\|_1\le\|T_m\|_{\infty\to\infty}\|g\|_1$. Such tests recover the $L^1$ integral by
+approximating the phase in $L^1(|T_{\bar m}g|\,dx)$ on compacts.
+The adjoint of the resulting $L^1$ operator is the canonical
+weak-star continuous extension to $L^\infty$ used here.
+
+\HARemark{The essential supremum ignores exceptional points}
+For a concrete lower bound let $m(\xi)=e^{-|\xi|}$, and change the
+value at $\xi=0$ to $100$. A single point contributes nothing to
+a Lebesgue integral. The functions given by
+$\widehat f_h=(2h)^{-1/2}\mathbf1_{[-h,h]}$ have unit $L^2$ norm
+and satisfy
+\[
+ \|T_m f_h\|_2^2
+  =\frac1{2h}\int_{-h}^h e^{-2|\xi|}\,d\xi
+  =\frac{1-e^{-2h}}{2h}\longrightarrow1 .
+\]
+This calculation finds the norm even though the unchanged profile
+reaches its maximum only at a single frequency. We will have to
+revisit this distinction when we sample on the integers.
+
+\subsection{Moving a jump}
+
+On the line set $E_a f(x)=e^{2\pi iax}f(x)$. Its inverse is
+$E_{-a}$ and both have norm one on every $L^p$. The modulation rule
+in \eqref{eq:c1-rules} gives
+\[
+ \widehat{E_aHE_{-a}f}(\xi)
+      =-i\,\HTsign(\xi-a)\widehat{E_{-a}f}(\xi-a)
+      =-i\,\HTsign(\xi-a)\widehat f(\xi).
+\]
+Thus $iE_aHE_{-a}$ has symbol $s_a(\xi)=\HTsign(\xi-a)$.
+The values $-1$ and $1$ turn into $0$ and $1$ on adding one and
+dividing by two. What happens if we subtract the corresponding
+projection for a second endpoint $b>a$?
+
+\input{figures/ch03-interval}
+
+As Figure~\ref{fig:c3-interval} shows, only the interval between the
+two jumps survives. Write $S_{a,b}=T_{\mathbf1_{(a,b)}}$. We have
+the identities on $L^2$
+\begin{equation}\label{eq:c3-project}
+ S_{a,\infty}=\tfrac12(I+iE_aHE_{-a}),\qquad
+ S_{a,b}=\tfrac i2(E_aHE_{-a}-E_bHE_{-b}) .
+\end{equation}
+
+\begin{proposition}[Uniform interval projections]\label{prop:c3-interval}
+For $1<p<\infty$ and $-\infty\le a<b\le\infty$,
+$\|S_{a,b}f\|_p\le A_p\|f\|_p$ uniformly in $a,b$.
+\end{proposition}
+\begin{proof}
+For finite endpoints use \eqref{eq:c3-project} and
+Theorem~\ref{th:c3-riesz}. The norm is at most
+$C_p=\|H\|_{p\to p}$. The first identity and
+$S_{-\infty,b}=I-S_{b,\infty}$ give at most $(1+C_p)/2$
+for either half-line, using the formula with the opposite sign
+for the left half-line. The whole line gives the identity.
+The estimates extend from Schwartz functions by density.
+\end{proof}
+
+\begin{corollary}[Symmetric Fourier integrals]\label{cor:c3-cutoff}
+For $1<p<\infty$ and $f\in L^p(\HTr)$,
+$\|S_R f-f\|_p\to0$ as $R\to\infty$, where $S_R=S_{-R,R}$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:c1-sinc} this is convolution with $D_R$ on Schwartz
+functions and hence on $L^p$, since $D_R\in L^{p'}$ gives uniform
+convergence of the convolutions for each fixed $R$ along an $L^p$
+approximation.
+
+\HARemark{Choose the approximation before the radius}
+Given a desired error $\delta>0$, take a Schwartz function $h$ with
+compact Fourier support and
+$\|f-h\|_p<\delta/(A_p+1)$. These tests are dense by
+\S\ref{sec:fourier-integrals}. Pick $R_0$ with
+$\operatorname{supp}\widehat h\subset(-R_0,R_0)$.
+Then $S_Rh=h$ for all $R\ge R_0$, so
+\[
+ \begin{aligned}
+ \|S_R f-f\|_p
+ &\le \|S_R(f-h)\|_p+\|S_Rh-h\|_p+\|h-f\|_p\\
+ &\le A_p\|f-h\|_p+0+\|h-f\|_p<\delta .
+ \end{aligned}
+\]
+The uniform bound allows us to choose $h$ without knowing how large
+$R_0$ will be.
+\end{proof}
+
+At $p=1$ the second formula in \eqref{eq:c3-project} and the weak
+estimate for $H$ still give
+\[
+ |\{|S_R f|>\eta\}|\le C\eta^{-1}\|f\|_1 .
+\]
+Indeed one of the two modulated transforms must exceed $\eta$ in
+modulus. The formula passes to $L^1$ by convergence in measure on
+the right and by uniform convergence of $D_R*f$ on the left since
+$D_R$ is bounded. Splitting the error at a band-limited Schwartz
+function $h$ as above gives
+$|\{|S_Rf-f|>\eta\}|\le C'\eta^{-1}\|f-h\|_1$ once $S_R h=h$.
+Thus we have convergence in measure, even though $D_R\notin L^1$
+prevents a general norm theorem. In all these cases we can extract
+an almost everywhere convergent subsequence depending on $f$.
+
+A concrete obstruction to $L^1$ convergence is $f(x)=e^{-\pi x^2}$.
+If $S_Rf$ were integrable, its transform would be continuous.
+On the open interval $(-R,R)$ it would have to equal
+$e^{-\pi\xi^2}$ everywhere by continuity and the almost everywhere
+identity in $L^2$. On the exterior it would have to vanish.
+The one-sided limits at $R$ disagree for \emph{every} $R>0$,
+however small $e^{-\pi R^2}$ may be. Thus even $\|S_Rf-f\|_1$ is
+infinite at each finite radius.
+
+Control of $\sup_R|S_R f|$ would require an estimate simultaneous
+in the \emph{modulations} in \eqref{eq:c3-project}.
+Theorem~\ref{th:c3-maximal} takes a supremum over spatial deletions.
+
+\begin{corollary}[Bounded variation]\label{cor:c3-bv}
+Every complex function $m$ of finite total variation on $\HTr$ is
+an $L^p$ multiplier for $1<p<\infty$, with
+$\|T_m\|_{p\to p}\le |m(-\infty)|+A_p\operatorname{Var}(m)$.
+\end{corollary}
+\begin{proof}
+Finite variation gives limits at both ends by the Cauchy criterion.
+Choose the right-continuous representative, changing at most
+countably many values. Its Lebesgue--Stieltjes measure $\mu$ has
+$\mu((a,b])=m(b)-m(a)$ and total variation bounded by
+$\operatorname{Var}(m)$. Therefore
+\[
+ m(\xi)=m(-\infty)+\int\mathbf1_{[t,\infty)}(\xi)\,d\mu(t) .
+\]
+The closed endpoint accounts for atoms. For fixed $t$ it makes
+no difference under integration in $\xi$. For $f,g\in\HTs$ use
+Fubini, justified by $\|\widehat f\,\widehat g\|_1|\mu|(\HTr)<\infty$,
+to get
+\[
+ \langle T_m f,g\rangle
+  =m(-\infty)\langle f,g\rangle+
+       \int\langle S_{t,\infty}f,g\rangle\,d\mu(t).
+\]
+The proposition bounds each integrand by $A_p\|f\|_p\|g\|_{p'}$.
+Duality proves the estimate.
+\end{proof}
+
+\HARemark{Turn a staircase into a signed measure}
+Consider a multiplier which is $1$ on the far left, jumps to $3$
+at $-2$, drops to $-1$ at $0$, and returns to $0$ at $1$.
+The measure records successive changes, giving
+\[
+ \begin{aligned}
+ \mu&=2\delta_{-2}-4\delta_0+\delta_1,\qquad |\mu|(\HTr)=7,\\
+ T_m&=I+2S_{-2,\infty}-4S_{0,\infty}+S_{1,\infty}.
+ \end{aligned}
+\]
+At $\xi=1/2$ only the first two jumps have occurred, yielding
+$1+2-4=-1$. At $\xi=2$ the last jump cancels this value. The
+variation bound is $1+7A_p$. At $p=2$ the exact answer is $3$ by
+the essential supremum calculation. Variation controls the total
+cost of the separate projections and can overestimate their sum.
+
+\HTlead{A cutoff with a continuous edge.}
+Take $m_R(\xi)=(1-|\xi|/R)_+$ with $R>0$. Its Stieltjes measure
+has density $1/R$ on $(-R,0)$ and $-1/R$ on $(0,R)$, with no atoms.
+In this case pair the jumps at opposite endpoints to save a factor
+of two. Indeed
+\[
+ \frac1R\int_0^R\mathbf1_{(-u,u)}(\xi)\,du
+ =\frac{(R-|\xi|)_+}{R}.
+\]
+
+\input{figures/learn03-triangle}
+
+For instance, let $R=4$ and fix $\xi=1$. The contributing radii
+are $1<u\le4$, an interval of length $3$. Their proportion
+$3/4$ is the height of the triangular profile. At $\xi=-3$ only
+the last unit of radii contributes, and the average falls to $1/4$.
+
+Testing against $f,g\in\HTs$ as above gives
+$\|T_{m_R}\|_{p\to p}\le A_p$ for $1<p<\infty$. The averaging also
+explains why one may recover the missing strong endpoint in this
+example. The overlap of two intervals of length $R$ gives
+\[
+ m_R=\frac1R\mathbf1_{[-R/2,R/2]}*\mathbf1_{[-R/2,R/2]},\qquad
+ \check m_R(x)=\frac1R\left(\frac{\sin(\pi R x)}{\pi x}\right)^2 .
+\]
+Here the first convolution is in frequency. The second expression
+is nonnegative and has integral one by Plancherel. Further,
+$\int_{|x|>b}\check m_R(x)\,dx\le 2/(\pi^2 R b)$ for $b>0$.
+Thus $T_{m_R}$ is an $L^1$ contraction and converges strongly to the
+identity there by the approximate identity argument. The BV
+inequality alone would not have detected this improvement.
+
+\subsection{From intervals to polyhedra}
+
+\begin{proposition}[Changes of frequency coordinates]\label{prop:c3-affine}
+For $1\le p\le\infty$, an $L^p(\HTr^n)$ multiplier $m$ retains
+its norm under the changes
+$m(\xi+a)$, $m(\lambda\xi)$ and $m(\rho\xi)$, with $a\in\HTr^n$,
+$\lambda>0$ and $\rho$ orthogonal.
+\end{proposition}
+\begin{proof}
+In dimension $n$ write $E_a f(x)=e^{2\pi ia\cdot x}f(x)$.
+Conjugation by modulation gives $E_{-a}T_m E_a$ for the first
+symbol. For an invertible real matrix $A$ let $U_A f(x)=f(Ax)$.
+In the Fourier integral for $U_A f$ set $y=Ax$. The dot product
+changes by $(A^{-1}y)\cdot\xi=y\cdot(A^{-T}\xi)$ and the volume
+changes by $|\det A|^{-1}$. Thus
+\[
+ \begin{aligned}
+ \widehat{U_A f}(\xi)&=|\det A|^{-1}\widehat f(A^{-T}\xi),\\
+ \widehat{U_A^{-1}T_m U_A f}(\xi)
+ &=|\det A|\,m(A^T\xi)\,\widehat{U_A f}(A^T\xi)\\
+ &=m(A^T\xi)\widehat f(\xi).
+ \end{aligned}
+\]
+Here $A^{-T}=(A^{-1})^T$. Consequently
+\[
+ U_A^{-1}T_m U_A=T_{m(A^T\,\cdot)},\qquad
+ \|U_A f\|_p=|\det A|^{-1/p}\|f\|_p .
+\]
+The two factors from $U_A$ and $U_A^{-1}$ cancel. Applying the
+inverse change gives equality of the norms. Take $A=\lambda I$
+or $A=\rho^T$.
+\end{proof}
+
+To lift a one-dimensional multiplier to $m(\xi_1)$, apply $T_m$ in
+the first variable with $x'=(x_2,\ldots,x_n)$ fixed. On products
+of Schwartz functions the Fourier transform identifies this with
+the desired operator. For finite sums of such products and finite
+$p$, Fubini gives
+\[
+ \int_{\HTr^{n-1}}\|T_m[f(\cdot,x')]\|_p^p\,dx'
+      \le\|T_m\|_{p\to p}^p\int_{\HTr^{n-1}}\|f(\cdot,x')\|_p^p\,dx'.
+\]
+These sums approximate Schwartz data in both $L^p$ and $L^2$ by
+approximating first with step functions on boxes and smoothing each
+factor. This identifies the extension with the lifted multiplier.
+At infinity one may lift the preadjoint on $L^1$ and take its adjoint.
+
+\begin{corollary}[Polyhedral summation]\label{cor:c3-polyhedron}
+Let $P\subset\HTr^n$ be a convex polyhedron with $0$ in its interior.
+For $1<p<\infty$ and $f\in L^p(\HTr^n)$,
+$\|T_{\mathbf1_{\lambda P}}f-f\|_p\to0$ as $\lambda\to\infty$.
+\end{corollary}
+\begin{proof}
+Lift the half-line projection to $\xi_1>0$ and use
+Proposition~\ref{prop:c3-affine} to obtain any half-space.
+If $P$ is the intersection of $N$ half-spaces, its indicator is
+the product of their indicators up to boundary null sets. Composition
+gives a bound $A_p^N$ which is unchanged on dilation.
+
+Explicitly, if
+the $j$th face is given by $\xi\cdot\nu_j\le b_j$ with
+$|\nu_j|=1$, choose an orthogonal matrix $\rho_j$ whose first row
+is $\nu_j^T$. Since $(\rho_j\xi)_1=\xi\cdot\nu_j$, we obtain
+\[
+ \mathbf1_{\lambda P}(\xi)
+   =\prod_{j=1}^N
+     \mathbf1_{(-\infty,\lambda b_j)}((\rho_j\xi)_1)
+      \qquad\text{for almost every }\xi .
+\] Each
+hyperplane has zero measure by rotation and Fubini. Hence on
+$L^2\cap L^p$ we may multiply these factors in any order, applying
+one estimate at a time. A ball about
+zero lies in $P$, so each compact frequency support eventually lies
+in $\lambda P$. Apply the same density argument as in
+Corollary~\ref{cor:c3-cutoff}.
+\end{proof}
+
+\HARemark{Build a rhombus from four projections}
+Consider $P=\{|\xi_1|+|\xi_2|\le1\}$. For real $a,b$,
+$\max(|a+b|,|a-b|)=|a|+|b|$, with the larger absolute value
+selected by the signs of $a,b$. Thus after the orthogonal change
+\[
+ \eta_1=\frac{\xi_1+\xi_2}{\sqrt2},\qquad
+ \eta_2=\frac{\xi_1-\xi_2}{\sqrt2}
+\]
+the dilated rhombus is the box
+$|\eta_1|\le\lambda/\sqrt2$, $|\eta_2|\le\lambda/\sqrt2$.
+One may group opposite faces and apply the interval estimate twice
+for a bound $A_p^2$ instead of the four separate half-space bounds.
+For an input supported in frequency in $[-B,B]^2$, every
+$\lambda>2B$ already includes the whole support.
+
+Mere membership of $0$ in a closed polyhedron would allow
+$P=[0,1]$ on the line. A function supported in negative frequencies
+would then be lost for every dilation. Also, the bound just proved
+depends on $N$. Passing from polygons to a disk by adding sides
+offers no common estimate. The ball multiplier theorem discussed
+in \S\ref{sec:bochner-riesz} rules out the corresponding $L^p$
+bound in dimension at least two for $1<p<\infty$, $p\ne2$.
+
+% Textbook, p. 61
+\section{Notes and further results}\label{sec:hilbert-transform-notes}
+
+\subsection{References}
+
+Historically the circle came first. M.~Riesz announced his estimate
+for conjugate functions in 1924 and published the proof in 1927.
+Kolmogorov's weak endpoint appeared in 1925. The interpolation
+argument in \S\ref{sec:riesz-kolmogorov} uses tools that came later.
+The proof by cancellation on disjoint intervals follows the
+Calder\'on--Zygmund method of 1952. Its higher dimensional form
+will appear in \S\ref{sec:calderon-zygmund-theorem}.
+
+Cotlar's 1955
+paper on Hilbert transforms and ergodic theorems supplies both a
+pointwise estimate for truncations and an algebraic route to the
+norm estimates. For the original references and other proofs by
+Calder\'on, P.~Stein, Loomis and Carleson see Duoandikoetxea,
+pp.~61--64, and the discussions in Zygmund's \emph{Trigonometric
+Series} and Katznelson's \emph{An Introduction to Harmonic Analysis}.
+
+\subsection{The conjugate function and Fourier series}\label{sub:c3-circle}
+
+\HAIdea{Recover the periodic singularity locally}
+Choose a fundamental interval centered at the evaluation point.
+Two computations then have distinct roles. The first subtracts
+$1/(\pi t)$ from the cotangent near zero so that the real-line
+principal value theorem applies. The second computes the effect
+of each integer frequency, including the constant term.
+
+For example, on the circle the constant function belongs to $L^2$
+and its conjugate is zero by oddness. Applying conjugation twice to
+it still gives zero. Thus the line identity $H^2=-I$ needs a
+correction on constants before it can hold on the circle.
+
+On $\HTtor=\HTr/\mathbb Z$ take $e_k(x)=e^{2\pi ikx}$. The geometric
+series for $(1+z)/(1-z)$ at $z=re^{2\pi it}$ has real part $P_r(t)$
+from \eqref{eq:c1-disk}. Its imaginary part is
+\[
+ Q_r^{\HTtor}(t)=2\sum_{k\ge1}r^k\sin(2\pi kt)
+        =\frac{2r\sin(2\pi t)}{1-2r\cos(2\pi t)+r^2}.
+\]
+Convolving with real $f\in L^1(\HTtor)$ gives the harmonic conjugate
+of $P_r*f$ normalized to vanish at the center. The series converges
+absolutely for $r<1$, and its $k$th coefficient is
+$-i\,\HTsign(k)r^{|k|}$. For $t$ off the integers the kernel tends
+to $\cot(\pi t)$. This suggests the conjugate function
+\begin{equation}\label{eq:c3-circle}
+ \widetilde f(x)=\lim_{\varepsilon\downarrow0}
+ \int_\varepsilon^{1/2}
+       \big(f(x-t)-f(x+t)\big)\cot(\pi t)\,dt .
+\end{equation}
+Here the tilde means periodic conjugation.
+
+\HTlead{Local comparison with the real line.}
+Periodically extend $f$, and let $F$ be the extension restricted to
+$[-1/2,3/2]$ and zero elsewhere. For $0\le x\le1$ the principal
+part of \eqref{eq:c3-circle} over $|t|<1/2$ uses exactly $F(x-t)$.
+The function $d(t)=\cot(\pi t)-1/(\pi t)$ is bounded there, since
+Taylor expansion gives $d(t)=O(t)$ at zero. The part of $HF$ with
+$|t|\ge1/2$ is bounded by $2\|F\|_1/\pi$. Theorem~\ref{th:c3-pv}
+therefore gives existence almost everywhere and
+\[
+ \widetilde f(x)=HF(x)
+   +\int_{|t|<1/2}d(t)f(x-t)\,dt
+   -\int_{|t|\ge1/2}\frac{F(x-t)}{\pi t}\,dt .
+\]
+Both error terms are bounded by $C\|f\|_{L^1(\HTtor)}$ in total.
+Since the circle has measure one and
+$\|F\|_p=2^{1/p}\|f\|_{L^p(\HTtor)}$, Theorem~\ref{th:c3-riesz}
+gives strong $(p,p)$ for $1<p<\infty$ and weak $(1,1)$ here too.
+For the weak bound, if the error can exceed $\lambda/2$ then
+$1\le 2C\|f\|_1/\lambda$ already.
+
+The radial limit gives the same function. Set
+$a=(1-r)/(2\pi\sqrt r)$, so that
+\[
+ Q_r^{\HTtor}(t)=\frac{\sin(\pi t)\cos(\pi t)}
+                      {\sin^2(\pi t)+\pi^2a^2},
+ \qquad Q_a(t)=\frac{\pi t}{\pi^2t^2+\pi^2a^2}.
+\]
+\HARemark{How the two denominators compensate each other}
+Put $v=\pi t$, $c=\pi a$, $D_1=\sin^2v+c^2$ and $D_2=v^2+c^2$.
+For $|t|\le1/2$, $D_1\ge(4/\pi^2)D_2$ since
+$|\sin v|\ge 2|v|/\pi$. Taylor's formula gives
+$|\sin v\cos v-v|\le C|v|^3$ and
+$|v^2-\sin^2 v|\le C|v|^4$. Add and subtract $v/D_1$ to get
+\[
+ \begin{aligned}
+ \left|\frac{\sin v\cos v}{D_1}-\frac v{D_2}\right|
+ &\le\frac{|\sin v\cos v-v|}{D_1}
+            +\frac{|v|\,|D_2-D_1|}{D_1D_2}\\
+ &\le C\left(\frac{|v|^3}{v^2+c^2}
+           +\frac{|v|^5}{(v^2+c^2)^2}\right)
+ \le C'|t|.
+ \end{aligned}
+\]
+Each denominator absorbs two powers of $v$ even as $c$ tends to
+zero. The resulting bound is independent of the radial parameter.
+This difference converges to $d(t)$ off zero. Dominated convergence
+in the two error integrals above, using $|Q_a(t)|\le1/(\pi|t|)$
+on the tail, reduces the radial limit to $Q_a*F\to HF$.
+Thus $Q_r^{\HTtor}*f\to\widetilde f$ almost everywhere.
+
+\HTlead{The missing zero mode.}
+On trigonometric polynomials the radial computation gives
+$\widetilde e_k=-i\,\HTsign(k)e_k$. By density and boundedness,
+\[
+ \widehat{\widetilde f}(k)=-i\,\HTsign(k)\widehat f(k),\qquad
+ \widetilde{\widetilde f}=-f+\widehat f(0)
+                    \quad(1<p<\infty).
+\]
+For general $L^1$ data the coefficients on the right still define
+the formal conjugate series. A term $a_k\cos(2\pi kx)+b_k\sin(2\pi kx)$,
+$k>0$, becomes $a_k\sin(2\pi kx)-b_k\cos(2\pi kx)$.
+
+When $f,\widetilde f\in L^1$ this is the Fourier series of
+$\widetilde f$ by the conjugate-function theorem in
+Duoandikoetxea, p.~62. We give the argument below, since almost
+everywhere convergence alone would not justify passing a Fourier
+coefficient to the limit. The same discussion records a Baire
+category example of a continuous $f$ for
+which the absolute integral in \eqref{eq:c3-circle} diverges at
+every point.
+
+The projection onto $k\ge0$ is
+$P_{\ge0}f=(f+i\widetilde f+\widehat f(0))/2$. An individual
+frequency has positive counting measure, so the correction for
+$k=0$ matters. For integer $j$ let $E_j f=e_j f$. Then
+\[
+ S_N=E_{-N}P_{\ge0}E_N-
+                  E_{N+1}P_{\ge0}E_{-(N+1)} .
+\]
+The first term keeps $k\ge -N$ and the second removes $k\ge N+1$.
+Uniform $L^p$ boundedness follows for $1<p<\infty$. Since $S_N$
+eventually fixes each trigonometric polynomial, Corollary~\ref{cor:c1-density}
+and Lemma~\ref{lem:c1-density} give $S_Nf\to f$ in $L^p(\HTtor)$.
+This settles the norm question of \S\ref{sec:norm-convergence}.
+
+\HARemark{Check the projection on four modes}
+Take $f(x)=3+\cos(2\pi x)-2\sin(4\pi x)$. Its four nonconstant
+modes are $-2,-1,1,2$. With $e_k=e^{2\pi ikx}$ the action is
+\[
+ \begin{aligned}
+ \widetilde f&=\sin(2\pi x)+2\cos(4\pi x),\\
+ f+i\widetilde f&=3+e_1+2i e_2,\\
+ P_{\ge0}f&=3+\tfrac12 e_1+i e_2 .
+ \end{aligned}
+\]
+Without the extra $\widehat f(0)$ in the projection formula, the
+constant term would have become $3/2$. This also explains why a
+choice at a jump matters when restricting a symbol to integers.
+
+\HTlead{Passing a Fourier coefficient at the endpoint.}
+We prove the assertion for real $f\in L^1(\HTtor)$ with
+$\widetilde f\in L^1(\HTtor)$, then apply it to the real and imaginary
+parts. Write $F_r=P_r*f+iQ_r^{\HTtor}*f$ and
+$F_b=f+i\widetilde f$. The power series is analytic in the disk,
+with value $\widehat f(0)$ at the center. The radial limit is
+$F_b$ almost everywhere by the argument above and Poisson convergence
+at Lebesgue points. We shall prove the stronger statement
+$\|F_r-F_b\|_1\to0$.
+
+First, there is an integrable majorant for $|F_r|^{1/2}$, common to
+all $r$. To see this let $G$ denote the extension of $f$ cut to
+$[-1/2,3/2]$ as above. On $[0,1]$ the comparison with $Q_a*G$,
+Proposition~\ref{prop:c3-pv} and the radially decreasing bound for
+$|D|$ give
+\[
+ |Q_r^{\HTtor}*f|\le H_\natural G+C MG+C\|f\|_1 .
+\]
+For $r\ge1/2$, the inequalities
+$|\sin(\pi t)|\ge 2|t|$ on $|t|\le1/2$ and $1-r^2\le2(1-r)$ give
+\[
+ 0<P_r(t)\le C\frac{1-r}{(1-r)^2+t^2}.
+\]
+Convolving on $|t|\le1/2$ gives $C MG$. For $r\le1/2$ use $P_r\le3$.
+The resulting common bound $W$ for $|F_r|$ on the unit interval
+satisfies $|\{W>\lambda\}|\le C\|f\|_1/\lambda$. Hence
+\[
+ \int_0^1 W^{1/2}
+ =\int_0^\infty|\{W>s^2\}|\,ds
+ \le 1+C\|f\|_1\int_1^\infty s^{-2}\,ds<\infty .
+\]
+The exponent $1/2$ gives an integrable tail even at the weak endpoint.
+
+Next, for $0<r<R<1$ we claim
+\[
+ |F_r|^{1/2}\le P_{r/R}*|F_R|^{1/2}.
+\]
+Here are the details of the comparison with a harmonic function.
+For analytic $F$ put $v=|F|^2$ and
+$u_\delta=(v+\delta)^{1/4}$, $\delta>0$. The Cauchy--Riemann
+equations give $\Delta v=4|F'|^2$ and
+$|\nabla v|^2=4v|F'|^2$. The chain rule gives
+\[
+ \Delta u_\delta=(v+\delta)^{-7/4}(\delta+v/4)|F'|^2\ge0 .
+\]
+Subtract the harmonic Poisson extension of the boundary values
+of $u_\delta$ on the circle of radius $R$. The difference vanishes
+on the boundary and has nonnegative Laplacian. Adding
+$\eta(|z|^2-R^2)$ makes the Laplacian strictly positive for
+$\eta>0$, excluding an interior maximum by the second derivative
+test. Let $\eta$ and then $\delta$ decrease to zero. This proves the
+claim, including at zeros of $F$.
+
+For fixed $r$, the kernels $P_{r/R}$ stay bounded as $R\uparrow1$.
+Use the majorant $W^{1/2}$ and dominated convergence. Then square
+and use Cauchy--Schwarz for the probability density $P_r$ to get
+\[
+ |F_r|\le (P_r*|F_b|^{1/2})^2\le P_r*|F_b| .
+\]
+We now use the hypothesis $F_b\in L^1$. The last convolution tends
+to $|F_b|$ in $L^1$. With $U_r=P_r*|F_b|$ we have
+\[
+ |F_r-F_b|\le |U_r-|F_b||+
+       \min\{|F_r-F_b|,2|F_b|\}.
+\]
+Indeed the left side is bounded by $U_r+|F_b|$. The first term
+tends to zero in $L^1$, and the second does so by dominated convergence.
+The imaginary parts therefore converge in $L^1$. Testing against
+$e_{-k}$ proves the conjugate coefficient identity for every $k$.
+
+\subsection{Other proofs of the M.~Riesz theorem}
+
+\HTlead{Powers of an analytic function.}
+First take a real trigonometric polynomial $f$ of mean zero.
+With $u=P_r*f$ and $v=Q_r^{\HTtor}*f$, the function $F=u+iv$
+is analytic on the disk and $F(0)=0$. To see why
+$\int_\HTtor F(re^{2\pi ix})^{2k}\,dx=0$, expand the polynomial
+$F(z)=\sum_{j=1}^N c_jz^j$. Every product of $2k$ monomials has
+strictly positive degree. Its integral on the circle vanishes
+since $\int_0^1 e^{2\pi i m x}\,dx=0$ for $m\ne0$.
+
+\HARemark{Which terms survive the real part}
+Expand in powers of $u$ and $iv$. Since both $u$ and $v$ are real,
+all odd powers of $iv$ disappear on taking the real part. Thus
+\[
+ \begin{aligned}
+ 0&=\int_\HTtor\operatorname{Re}(u+iv)^{2k}\\
+ &=(-1)^k\int_\HTtor v^{2k}
+      +\sum_{j=1}^k(-1)^{k-j}\binom{2k}{2j}
+                        \int_\HTtor u^{2j}v^{2k-2j}.
+ \end{aligned}
+\]
+For $1\le j<k$, choose the two reciprocal exponents
+$j/k$ and $(k-j)/k$. Their sum is one and they give
+\[
+ \big\||u|^{2j}\big\|_{k/j}=\|u\|_{2k}^{2j},\qquad
+ \big\||v|^{2k-2j}\big\|_{k/(k-j)}=\|v\|_{2k}^{2k-2j}.
+\]
+Isolating the first integral and applying H\"older therefore gives
+\[
+ \|v\|_{2k}^{2k}
+  \le\sum_{j=1}^k \binom{2k}{2j}
+       \int |u|^{2j}|v|^{2k-2j}
+  \le\sum_{j=1}^k \binom{2k}{2j}
+           \|u\|_{2k}^{2j}\|v\|_{2k}^{2k-2j}.
+\]
+The last summand uses only $u$. If $\|v\|_{2k}>\|u\|_{2k}$,
+each product is bounded by $\|u\|_{2k}^2\|v\|_{2k}^{2k-2}$.
+In detail,
+\[
+ \begin{aligned}
+ \|u\|_{2k}^{2j}\|v\|_{2k}^{2k-2j}
+ &=\|u\|_{2k}^2\|v\|_{2k}^{2k-2}
+           \left(\frac{\|u\|_{2k}}{\|v\|_{2k}}\right)^{2j-2}\\
+ &\le\|u\|_{2k}^2\|v\|_{2k}^{2k-2}.
+ \end{aligned}
+\]
+The sum of the even binomial coefficients is bounded by the sum
+of all coefficients, $(1+1)^{2k}=4^k$. Dividing by
+$\|v\|_{2k}^{2k-2}$ and taking square roots gives
+$\|v\|_{2k}\le2^k\|u\|_{2k}$ in this case, and the
+same bound is immediate otherwise. Since $\|u\|_{2k}\le\|f\|_{2k}$,
+we can let $r\uparrow1$. Subtracting the mean costs at most a factor
+two and leaves the conjugate unchanged. Splitting into real and
+imaginary parts, completing by density and using
+Theorem~\ref{th:c1-rt} between successive even exponents gives every
+$p\ge2$ short of infinity. For instance $k=2$ gives the identity
+\[
+ \int_{\HTtor} v^4=6\int_{\HTtor}u^2v^2-\int_{\HTtor}u^4 .
+\]
+For $u\ne0$ divide by $\|u\|_4^4$ and set $X=\|v\|_4^2/\|u\|_4^2$.
+Cauchy--Schwarz gives $X^2-6X+1\le0$, so
+$X\le 3+2\sqrt2$ and $\|v\|_4\le(1+\sqrt2)\|u\|_4$ on this
+mean-zero class. The discarded sign in the general estimate matters
+if one seeks optimal constants.
+
+Skew-adjointness on polynomials, read
+from the symbol, gives the remaining exponents by duality.
+M.~Riesz originally had to handle nonintegral powers without this
+interpolation theorem. Positive real part allowed an analytic branch
+of the power (Duoandikoetxea, p.~63).
+
+\HTlead{Cotlar's quadratic identity.}
+On the line the corresponding product calculation gives
+\begin{equation}\label{eq:c3-quadratic}
+ (Hf)^2=f^2+2H(fHf),\qquad f\in\HTs .
+\end{equation}
+To check it, set $a=\HTsign\eta$, $b=\HTsign(\xi-\eta)$ and
+$c=\HTsign\xi$. For $\eta\notin\{0,\xi\}$ we have
+\[
+ -ab=1-c(a+b).
+\]
+Indeed opposite signs give $a+b=0$, while equal signs give $a=b=c$.
+Multiply by $\widehat f(\eta)\widehat f(\xi-\eta)$ and integrate.
+Interchanging $\eta$ and $\xi-\eta$ makes the terms involving
+$a$ and $b$ equal. This is the transformed identity in
+Exercise~\ref{fa:ex:3.5}. All products are legitimate since the two
+transforms are in $L^1\cap L^2$, and the product formula follows by
+Fubini in their inverse integrals.
+
+\HARemark{A numerical check of the quadratic identity}
+The sign calculation can be tested on $f=P_1$. This input lies
+outside the Schwartz class, so first check the product argument.
+The transforms $e^{-2\pi|\xi|}$ and
+$-i\,\HTsign(\xi)e^{-2\pi|\xi|}$ both belong to $L^1\cap L^2$.
+The same Fubini computation therefore applies to $P_1$ and $Q_1$.
+Solving \eqref{eq:c3-quadratic} for the transform of the product
+and substituting their exact formulas gives
+\[
+ \begin{aligned}
+ H(P_1Q_1)
+ &=\tfrac12(Q_1^2-P_1^2)
+   =\frac{x^2-1}{2\pi^2(1+x^2)^2},\\
+ H\left(\frac{x}{(1+x^2)^2}\right)
+ &=\frac{x^2-1}{2(1+x^2)^2}.
+ \end{aligned}
+\]
+At the origin the right side is $-1/2$. The principal value
+calculation at that point reduces to an ordinary integral,
+\[
+ -\frac1\pi\int_{-\infty}^{\infty}\frac{dy}{(1+y^2)^2}
+ =-\frac1\pi\int_{-\pi/2}^{\pi/2}\cos^2 t\,dt=-\tfrac12
+ \qquad (y=\tan t).
+\]
+Here the numerator in the reflected input cancels the singularity.
+The product calculation gives the pointwise representative since
+the inverse transforms are continuous and the principal value
+converges locally uniformly for this smooth decaying input.
+
+Assume a bound $C_p$ for $H$ at some $p\ge2$. For $f\in\HTs$,
+$Hf\in L^2\cap L^\infty$ by \eqref{eq:c3-symbol}, so the next
+calculation is finite even before we have a $2p$ estimate.
+H\"older in \eqref{eq:c3-quadratic} gives
+\[
+ \|Hf\|_{2p}^2\le\|f\|_{2p}^2+
+                   2C_p\|f\|_{2p}\|Hf\|_{2p}.
+\]
+For $f\ne0$ divide by $\|f\|_{2p}^2$ and solve the quadratic
+inequality for the nonnegative ratio. This yields
+$C_{2p}\le C_p+\sqrt{C_p^2+1}$. Starting from $C_2=1$ gives bounds
+at powers of two, then interpolation and duality suffice.
+
+\HTlead{An integral proof at exponent two.}
+One can even obtain the starting bound without Fourier analysis.
+Let $k(y)=\mathbf1_{\{|y|>1\}}/y$. Its convolution with itself is
+absolutely defined by Cauchy--Schwarz. For $s=|x|>0$,
+\[
+ (k*k)(x)=-\frac2s
+ \begin{cases}
+   \log(1+s), &0<s\le2,\\
+   \log((s+1)/(s-1)), &s>2 .
+ \end{cases}
+\]
+\HARemark{Write out the domain of convolution}
+The convolution is even by reflection. For $x=s>0$ its domain
+consists of $|y|>1$ and $|s-y|>1$. Truncate temporarily to
+$[-R,s+R]$ with $R>s+1$ and call what remains $D_R$.
+The substitution $y\mapsto s-y$ preserves $D_R$. Hence
+\[
+ \int_{D_R}\frac{dy}{y(s-y)}
+ =\frac1s\int_{D_R}\left(\frac1y+\frac1{s-y}\right)dy
+ =\frac2s\int_{D_R}\frac{dy}{y}.
+\]
+For $0<s\le2$ the forbidden intervals $[-1,1]$ and
+$[s-1,s+1]$ overlap or touch. Their union is $[-1,s+1]$, so
+\[
+ \int_{D_R}\frac{dy}{y}
+ =-\log R+\log(s+R)-\log(s+1)
+ \longrightarrow -\log(s+1).
+\]
+For $s>2$ the interval $(1,s-1)$ is also allowed. It contributes
+$\log(s-1)$ in addition to the previous terms. Thus the limit
+becomes $-\log((s+1)/(s-1))$. At $x=0$ the integral is directly
+$-\int_{|y|>1}y^{-2}\,dy=-2$, the limit of the first formula.
+
+Near zero use $\log(1+s)\le s$. For $s>2$ we have
+$\log((s+1)/(s-1))=\log(1+2/(s-1))\le4/s$.
+Thus $k*k$ is bounded near zero and $O(s^{-2})$ at infinity.
+Since $K_\varepsilon(y)=(\pi\varepsilon)^{-1}k(y/\varepsilon)$,
+\[
+ (K_\varepsilon*K_\varepsilon)(x)
+ =\frac1{\pi^2\varepsilon}(k*k)(x/\varepsilon),\qquad
+ \|K_\varepsilon*K_\varepsilon\|_1=\pi^{-2}\|k*k\|_1 .
+\]
+For $f\in\HTs$, expanding the square and using oddness gives
+\[
+ \|H_\varepsilon f\|_2^2
+   =-\langle (K_\varepsilon*K_\varepsilon)*f,f\rangle
+   \le \pi^{-2}\|k*k\|_1\|f\|_2^2 .
+\]
+Fubini here costs at most $\|K_\varepsilon\|_2^2\|f\|_1^2$
+at each fixed scale. Fatou yields the desired bound.
+Duoandikoetxea, p.~64, attributes this argument to Lusin.
+A different method based on almost orthogonality appears in
+\S\ref{sec:cotlar}.
+
+\subsection{The size of constants}
+
+We quote the sharp estimates as recorded in Duoandikoetxea,
+pp.~64--65. Pichorides' theorem gives
+\[
+ \|H\|_{p\to p}=
+  \begin{cases}
+   \tan(\pi/(2p)),&1<p\le2,\\
+   \cot(\pi/(2p)),&2\le p<\infty .
+  \end{cases}
+\]
+This has order $(p-1)^{-1}$ near one and order $p$ near infinity,
+in agreement with duality. The upper bounds obtained by doubling
+from $p=2$ are already sharp at $2^j$, $j\ge1$, as observed by
+Gohberg and Krupnik. In fact
+$\cot(\theta/2)=\cot\theta+\sqrt{1+\cot^2\theta}$ for
+$0<\theta\le\pi/2$. The best weak $(1,1)$ constant for real data,
+due to Davis, is
+\[
+ \sup_{f\ne0,\ \lambda>0}
+ \frac{\lambda|\{|Hf|>\lambda\}|}{\|f\|_1}
+  =\frac{\sum_{j\ge0}(2j+1)^{-2}}
+         {\sum_{j\ge0}(-1)^j(2j+1)^{-2}} .
+\]
+The interval argument above gives finiteness only. Davis' proof
+uses Brownian motion, and Baernstein later gave an analytic proof.
+
+\subsection{When the transform is integrable}
+
+Cancellation at infinity is possible even for discontinuous inputs.
+Subtract the two interval transforms from Exercise~\ref{fa:ex:3.1}.
+For $f=\mathbf1_{(0,1)}-\mathbf1_{(-1,0)}$ this gives
+\[
+ Hf(x)=\frac1\pi\log\frac{x^2}{|x^2-1|}
+        \qquad (x\notin\{-1,0,1\}).
+\]
+All three logarithmic singularities are integrable locally.
+For $|x|\ge2$ the logarithm is $-\log(1-x^{-2})=O(x^{-2})$.
+The two separate tails of order $1/x$ have canceled.
+
+For general $f\in L^1$, the additional hypothesis $Hf\in L^1$
+forces $\int f=0$. There is a subtlety in the Fourier argument.
+Convergence in measure in Theorem~\ref{th:c3-riesz} alone does
+not give convergence after pairing with tests. Here we prove the line version of the commutation result
+discussed on p.~65 of Duoandikoetxea, following the same analytic
+comparison just used on the circle.
+
+For real $f$ put $F_t=P_t*f+iQ_t*f$ and $F_b=f+iHf$. In the
+upper half-plane this is the analytic function
+\[
+ F(x+it)=\frac i\pi\int_{\HTr}\frac{f(y)}{x+it-y}\,dy .
+\]
+On $t\ge s>0$ the integrand and its derivative are dominated by
+$|f(y)|/(\pi s)$ and $|f(y)|/(\pi s^2)$ respectively. Moreover $F$
+tends uniformly to zero there as $|x+it|\to\infty$. Indeed the
+contribution of $|y|>A$ is bounded by
+$\|f\mathbf1_{\{|y|>A\}}\|_1/(\pi s)$, and on $|y|\le A$ the
+denominator is at least $|x+it|-A$.
+
+The disk comparison has the following half-plane form for $s,t>0$,
+\[
+ |F_{t+s}(x)|^{1/2}\le (P_t*|F_s|^{1/2})(x) .
+\]
+To verify it, compare $(|F|^2+\delta)^{1/4}$ to the harmonic Poisson
+extension of its boundary values at height $s$ in upper half-disks
+based on that line. Those boundary data are bounded and continuous,
+so the extension has the stated boundary values by the approximate
+identity property, and is at least $\delta^{1/4}$.
+
+On the large
+semicircle the excess over $\delta^{1/4}$ of the first function
+tends uniformly to zero by the preceding tail calculation. The same
+maximum argument applies inside. Let the radius go to infinity,
+then $\delta$ to zero.
+
+In passing to $s\downarrow0$, the line has infinite measure. At each
+fixed $(x,t)$ we integrate against $P_t(x-y)\,dy$, a probability
+measure with density at most $1/(\pi t)$. The bound
+$|F_s|\le W=C Mf+H_\natural f$ follows from the profile $D$ and
+the Poisson kernel. Write $d\mu(y)=P_t(x-y)\,dy$. Combining the density and weak-type
+bounds with $\mu(\HTr)=1$ gives
+\[
+ \begin{aligned}
+ \mu\{W>a^2\}&\le \min(1,C\|f\|_1/(ta^2)),\\
+ \int W^{1/2}d\mu
+ &\le\int_0^1 da+\frac{C\|f\|_1}t\int_1^\infty a^{-2}da
+ =1+\frac{C\|f\|_1}t .
+ \end{aligned}
+\]
+At this fixed $t$, $W^{1/2}$ is an integrable majorant. The boundary limits already
+proved give $F_s\to F_b$ almost everywhere. As on the circle we
+obtain $|F_t|\le P_t*|F_b|$ and thus $F_t\to F_b$ in $L^1$.
+Taking imaginary parts and splitting complex inputs into real and
+imaginary parts proves $Q_t*f\to Hf$ in $L^1$ under the two
+integrability assumptions.
+
+For $\phi\in\HTs$ we can now take limits in
+\[
+ \phi*(Q_t*f)=Q_t*(\phi*f).
+\]
+Fubini costs at most $\|Q_t\|_\infty\|\phi\|_1\|f\|_1$ at each
+positive height. The left side converges in $L^1$ to $\phi*(Hf)$
+and the right side in $L^2$ to $H(\phi*f)$, since $\phi*f\in L^2$.
+Uniqueness of limits in measure proves the commutation identity.
+Choose a Gaussian $\phi$ so that $\widehat\phi$ never vanishes.
+Young's inequality gives $\phi*f\in L^1\cap L^2$. Hence
+\[
+ \widehat\phi\,\widehat{Hf}
+  =-i\,\HTsign(\xi)\widehat\phi\,\widehat f
+                       \quad\text{a.e.}
+\]
+Cancel $\widehat\phi$ and use continuity on each open half-line,
+then take the two limits at zero. This gives
+$\widehat f(0)=\widehat{Hf}(0)=0$.
+
+Under the same two integrability assumptions, $H(Hf)=-f$.
+Indeed, for a smooth compactly supported approximate identity
+$\phi_j$, the commutation result and the $L^2$ identity give
+$H(\phi_j*Hf)=-(\phi_j*f)$. The left side converges in measure to
+$H(Hf)$ by the weak estimate, while the right side converges in
+$L^1$ to $-f$. Without $Hf\in L^1$ a second application of the
+$L^1$ extension need not make sense. See Hille and Tamarkin (1935)
+and Toland (1997), cited in the same note, for the history and other
+interpretations of iteration.
+
+\subsection{Local \texorpdfstring{$L\log L$}{L log L} estimates}
+
+Compare the local criterion for the maximal function in
+Theorem~\ref{th:c2-stein}. Here the converse estimate will use
+positivity of the input to control an analytic logarithm.
+Write $\log^+s=\max(0,\log s)$ for $s>0$ and use the value zero
+for $s\log^+s$ at zero.
+
+\begin{theorem}[Calder\'on--Zygmund and Stein]\label{th:c3-log}
+Let $f\in L^1(\HTr)$ and let $B,C$ be bounded open intervals with
+$\overline B\subset C$. If $|f|\log^+|f|\in L^1(C)$, then
+$Hf\in L^1(B)$. Conversely, if $f\ge0$ and $Hf\in L^1(C)$, then
+$f\log^+f\in L^1(B)$.
+\end{theorem}
+
+\begin{proof}
+For the first assertion the contribution of $f\mathbf1_{C^c}$ on $B$
+has modulus at most
+$\|f\|_1/(\pi\,\operatorname{dist}(\overline B,C^c))$ by
+Theorem~\ref{th:c3-pv}. Put $g=f\mathbf1_C$.
+For $\lambda\ge1$ split $g$ at $|g|=\lambda$, applying the weak
+$(1,1)$ estimate to the large values and the $L^2$ estimate to the
+rest. With an absolute constant $A$ we get
+\[
+ |\{x\in B:|Hg(x)|>\lambda\}|
+  \le\frac A\lambda\int_{|g|>\lambda}|g|
+     +\frac4{\lambda^2}\int_{|g|\le\lambda}|g|^2 .
+\]
+Integrate from $1$ to infinity. By Tonelli the first term gives
+$A\int |g|\log^+|g|$. The second gives
+$4\int |g|^2/\max(1,|g|)\le4\|g\|_1$.
+The interval $0<\lambda<1$ contributes at most $|B|$.
+The layer formula proves the claim.
+
+For Stein's converse we give a reduction to the periodic
+conjugate-function theorem proved in \S\ref{sub:c3-circle}.
+A translation and a positive change of scale let us assume
+$\overline C\subset(1/4,3/4)$, since the factors of scale cancel
+in the principal value integral. Take a smooth cutoff $0\le\psi\le1$
+supported in $C$, equal to one on $\overline B$. Put $g=\psi f$.
+For almost every $x$,
+\[
+ Hg(x)=\psi(x)Hf(x)+\frac1\pi
+     \int\frac{\psi(y)-\psi(x)}{x-y}f(y)\,dy .
+\]
+The integrand is bounded in modulus by $\|\psi'\|_\infty|f(y)|$,
+so this follows by subtracting truncated integrals and taking the
+limit. Thus $Hg$ is integrable on $[0,1]$. Periodize $g$ there.
+For $x\in[0,1]$ and $y\in\operatorname{supp} g$ the difference
+$\cot(\pi(x-y))-1/(\pi(x-y))$ stays bounded since $|x-y|\le3/4$.
+It follows from \eqref{eq:c3-circle}, written over one period in
+$y$, that $\widetilde g\in L^1(\HTtor)$.
+
+If $g$ vanishes almost everywhere there is nothing to prove.
+Otherwise $u=P_r*g$ is strictly positive. By the coefficient
+identity proved in \S\ref{sub:c3-circle}, the two functions
+$Q_r^{\HTtor}*g$ and $P_r*\widetilde g$ both have coefficients
+$-i\,\HTsign(k)r^{|k|}\widehat g(k)$. They are continuous, so
+uniqueness of Fourier coefficients gives pointwise equality.
+Writing $v=Q_r^{\HTtor}*g=P_r*\widetilde g$, we have
+$\|v\|_1\le\|\widetilde g\|_1$ for all $r$. The analytic function
+$F=u+iv$ takes values in the right half-plane. Choose the logarithm
+with $|\arg F|<\pi/2$. Since $F(0)=m=\int_{\HTtor}g>0$, the mean
+value identity for $F\log F$ gives
+\[
+ \int_{\HTtor}u\log u
+   \le\int_{\HTtor}u\log|F|
+   =m\log m+\int_{\HTtor}v\arg F
+   \le m\log m+\frac\pi2\|\widetilde g\|_1 .
+\]
+\HARemark{Why positivity of the input is needed}
+The real part of $F\log F$ comes from multiplying out
+\[
+ (u+iv)(\log|F|+i\arg F)
+  =(u\log|F|-v\arg F)+i(v\log|F|+u\arg F).
+\]
+Since $u>0$, the whole image lies in the right half-plane and one
+analytic branch of the logarithm works throughout the disk.
+Furthermore $0<u\le |F|$ implies $u\log u\le u\log |F|$.
+Both steps use positivity. For the last limit, the derivative
+of $s\log s$ is $1+\log s$, so the minimum is $-1/e$ at $s=e^{-1}$.
+Therefore
+\[
+ \int_\HTtor u\log^+u
+ \le \int_\HTtor u\log u+1/e
+ \le m\log m+\tfrac\pi2\|\widetilde g\|_1+1/e .
+\]
+This is a uniform bound for the positive part.
+By
+Theorem~\ref{th:c1-abel}, $u\to g$ in $L^1$ as $r\uparrow1$.
+Apply Fatou along an almost everywhere converging subsequence.
+We obtain $g\log^+ g\in L^1(\HTtor)$, which suffices on $B$.
+\end{proof}
+
+\HTlead{Locating the threshold on one family.}
+For $\alpha>1$ let
+$f_\alpha(y)=1/(y(\log(1/y))^\alpha)$ on $0<y<e^{-2}$ and zero
+elsewhere. With $s=\log(1/y)$ the $L^1$ integral becomes
+$\int_2^\infty s^{-\alpha}\,ds$. For large $s$ the additional
+factor $\log^+ f_\alpha$ is $s-\alpha\log s$, between $s/2$ and
+$s$. Hence $f_\alpha\log^+ f_\alpha$ is integrable near zero
+exactly when $\alpha>2$. In this case Theorem~\ref{th:c3-log}
+gives local integrability of $Hf_\alpha$. For $1<\alpha\le2$ we
+can see divergence on the \emph{other} side of the origin without
+the converse theorem. For $0<b<e^{-2}$ positivity and Tonelli give
+\[
+ \int_{-b}^0 |H f_\alpha(x)|\,dx
+  =\frac1\pi\int_0^{e^{-2}} f_\alpha(y)
+                  \log\!\left(1+\frac b y\right)\,dy .
+\]
+Indeed $\int_{-b}^0(y-x)^{-1}\,dx=\log(y+b)-\log y$. The logarithm
+differs from $\log(1/y)$ by a bounded term as $y\downarrow0$.
+The same threshold occurs, with logarithmic divergence at $\alpha=2$.
+
+This also distinguishes two kinds of cancellation. Let
+$h=f_2-(\int f_2)\mathbf1_{(2,3)}$. Now $\int h=0$ and $h$ is
+compactly supported. For $|x|>6$ subtraction of $1/x$ gives
+\[
+ |Hh(x)|\le \frac{2}{\pi |x|^2}\int |y h(y)|\,dy .
+\]
+The tail is integrable, but the correction supported on $(2,3)$
+has bounded transform on $(-b,0)$ by separation. It cannot cancel
+the local divergence of $Hf_2$. Thus the mean-zero criterion for
+Schwartz data fails as a sufficient condition for general
+integrable data, even with compact support.
+
+The global integrability assumption above ensures that the distant
+part of the integral is defined. The same proof works for locally
+integrable $f$ with $\int |f(y)|/(1+|y|)\,dy<\infty$ by cutting
+off outside a large interval first. The discarded transform is
+bounded on $C$. More refined Orlicz estimates and relaxations of
+positivity are discussed by Duoandikoetxea, p.~66, with references
+to Zygmund and to Brossard and Chevalier.
+
+\subsection{Translation invariance and multipliers}
+
+Write $\tau_h f(x)=f(x-h)$. Convolution commutes with each $\tau_h$.
+Can this symmetry alone produce a convolution kernel? Point evaluation
+of an $L^q$ equivalence class is unavailable, but for a smooth input
+the symmetry also controls the derivatives of the output.
+
+\begin{theorem}[Representation by a kernel]\label{th:c3-translation}
+Let $1\le p,q\le\infty$ and let $T:L^p(\HTr^n)\to L^q(\HTr^n)$
+be bounded and linear, with $T\tau_h=\tau_hT$ for every $h$.
+There is a unique $K\in\HTs'(\HTr^n)$ such that
+$Tf=K*f$ for $f\in\HTs(\HTr^n)$.
+\end{theorem}
+\begin{proof}
+For a smooth $u$ on the line,
+$|u(x)|\le\int_x^{x+1}(|u(s)|+|u'(s)|)\,ds$
+by averaging the fundamental theorem of calculus over the other
+endpoint. Apply this successively in all coordinates and use
+H\"older on a cube of volume one. The result is
+\[
+ \|u\|_\infty\le\sum_{\alpha\in\{0,1\}^n}
+              \|\partial^\alpha u\|_q .
+\]
+For example, in dimension two, first take the line estimate in $x_1$
+with $x_2$ fixed. At each $s_1\in[x_1,x_1+1]$ apply the same estimate
+in $x_2$ once to $u(s_1,\cdot)$ and once to
+$\partial_1u(s_1,\cdot)$. With $Q=x+[0,1]^2$ the result is
+\[
+ |u(x)|\le\int_Q\bigl(|u|+|\partial_1u|+|\partial_2u|
+                                +|\partial_2\partial_1u|\bigr).
+\]
+Each new direction doubles the terms by adding just one derivative
+in that direction. This explains the multi-indices with entries
+zero or one, and why there is no dependence on $x$ in the bound.
+
+Choose a nonnegative $\rho\in C_c^\infty$ of integral one and
+$\rho_t(x)=t^{-n}\rho(x/t)$. For $f\in\HTs$ we have
+\[
+ \rho_t*Tf=T(\rho_t*f),\qquad
+ \partial^\alpha(\rho_t*Tf)=T(\rho_t*\partial^\alpha f).
+\]
+Indeed the first convolution on the input side is an integral of
+translates of $f$ in $L^p$ norm, even for $p=\infty$ by uniform
+continuity. Approximation by finite sums and translation invariance
+allow $T$ to pass through this integral. Replacing $\rho_t$ by its
+derivatives proves the second identity by integration by parts.
+
+For clarity, at $q=\infty$ the integral of translates in the output
+space is justified by
+\[
+ \|\tau_hTf-\tau_kTf\|_q
+   \le\|T\|\,\|\tau_h f-\tau_k f\|_p\longrightarrow0
+           \quad\text{as }h-k\to0 .
+\]
+Thus we have norm continuity for \emph{this} output even though
+translations need not act continuously on an arbitrary $L^\infty$
+function. Concretely, partition the compact support of $\rho_t$
+into small boxes $B_j$, choose $h_j\in B_j$ and use weights
+$a_j=\int_{B_j}\rho_t$. The error in replacing the integral by
+$\sum_j a_j\tau_{h_j}Tf$ is at most
+\[
+ \sum_j a_j\sup_{h\in B_j}
+       \|\tau_hTf-\tau_{h_j}Tf\|_q ,
+\]
+by Minkowski, or by Fubini for essential suprema. This tends to
+zero with the mesh. With $\partial^\alpha\rho_t$ one uses
+$\int_{B_j}|\partial^\alpha\rho_t|$ for the error weights. All these
+approximations are taken at fixed $t>0$.
+
+The preceding supremum bound applied to differences of two such
+smooth outputs now shows that $\rho_t*Tf$ is uniformly Cauchy as
+$t\downarrow0$, since $\rho_t*\partial^\alpha f\to\partial^\alpha f$
+in $L^p$ for these tests. Its limit $U_f$ is continuous and equals
+$Tf$ almost everywhere by local differentiation. Moreover
+\[
+ \|U_f\|_\infty\le\|T\|\sum_{\alpha\in\{0,1\}^n}
+                                  \|\partial^\alpha f\|_p .
+\]
+The right side is controlled by Schwartz seminorms, using the
+integrable weight $(1+|x|)^{-n-1}$. Set
+$\langle K,\phi\rangle=U_{\phi(-\cdot)}(0)$.
+Then $K$ is tempered and, by uniqueness of continuous representatives,
+$U_{\tau_h f}=\tau_h U_f$. Consequently
+\[
+ \langle K,f(x-\cdot)\rangle=U_{\tau_{-x}f}(0)=U_f(x).
+\]
+Evaluation at zero on reflected tests recovers $K$ uniquely.
+\end{proof}
+
+\HTlead{Restrictions on the exponents.}
+Suppose $q<p$ and $f\in C_c^\infty$. Sum $N$ translates of $f$
+at points $jRe_1$, $1\le j\le N$. For large $R$ the input norm
+equals $N^{1/p}\|f\|_p$, with the factor one at infinity.
+To justify the limiting norm on the output side, keep $N$ fixed.
+Choose $v$ with bounded support and $\|Tf-v\|_q<\eta$.
+For all sufficiently large $R$, the $N$ translates of $v$ are
+disjoint. Put $a_j=jRe_1$. Then
+\[
+ \begin{aligned}
+ \left|\left\|\sum_{j=1}^N\tau_{a_j}Tf\right\|_q
+             -N^{1/q}\|Tf\|_q\right|
+ &\le \left\|\sum_{j=1}^N\tau_{a_j}(Tf-v)\right\|_q
+            +N^{1/q}|\|v\|_q-\|Tf\|_q|\\
+ &\le (N+N^{1/q})\eta .
+ \end{aligned}
+\]
+Let $\eta\downarrow0$ after taking the upper limit as $R\to\infty$.
+Translation invariance and boundedness applied to the sum of inputs
+therefore give
+$N^{1/q-1/p}\|Tf\|_q\le\|T\|\|f\|_p$ for every $N$. Letting $N$
+grow proves vanishing on such tests and hence on $\HTs$.
+For finite $p$ density gives $T=0$. At $p=\infty$ the conclusion
+on Schwartz tests alone does not determine a general extension
+(Exercises~\ref{fa:ex:3.9} and~\ref{fa:ex:3.10}).
+
+\begin{proposition}[Two kernel characterizations]\label{prop:c3-measure}
+For $K\in\HTs'$, initially take $Tf=K*f$ on $\HTs$.
+\begin{enumerate}
+ \item $T$ is bounded on $L^2$ exactly when $\widehat K\in L^\infty$,
+       with norm $\|\widehat K\|_\infty$.
+ \item $T$ is bounded on $L^1$ exactly when $K$ is a finite complex
+       Borel measure, with norm $|K|(\HTr^n)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The sufficient bounds are Plancherel and integration of translates
+against total variation, respectively. Suppose first that the $L^2$
+bound is $A$. For $\psi\in C_c^\infty$ the identity
+$\widehat{T\check\psi}=\widehat K\psi$ gives
+$\|\widehat K\psi\|_2\le A\|\psi\|_2$.
+
+\HARemark{Convert a distributional estimate to a pointwise bound}
+Choose cutoffs $\chi_j$ equal to one on $B(0,j)$. On this ball
+$\widehat K$ agrees with the $L^2$ function $\widehat K\chi_j$.
+These functions agree almost everywhere on the smaller balls,
+so they give a locally square-integrable function $m$.
+At a Lebesgue point $\xi_0$ of $|m|^2$ fix a nonzero smooth
+$\psi$ supported in $B(0,1)$ and test with
+$\psi((\xi-\xi_0)/t)$. The change $\xi=\xi_0+tz$ gives
+\[
+ \begin{aligned}
+ t^n\int |m(\xi_0+tz)|^2|\psi(z)|^2\,dz
+ &\le A^2 t^n\int |\psi(z)|^2\,dz .
+ \end{aligned}
+\]
+Divide by $t^n$. The error in replacing $|m(\xi_0+tz)|^2$
+by $|m(\xi_0)|^2$ in the integral on the left is at most
+\[
+ \frac{\|\psi\|_\infty^2}{t^n}
+ \int_{|\xi-\xi_0|<t}\big||m(\xi)|^2-|m(\xi_0)|^2\big|\,d\xi .
+\]
+This tends to zero by differentiation of integrals. Cancel the
+positive factor $\int|\psi|^2$ to get $|m(\xi_0)|\le A$.
+
+Now let $A$ be the $L^1$ bound. Then $\|K*\rho_t\|_1\le A$ with
+the preceding smooth approximate identity. For each $\phi\in\HTs$,
+\[
+ |\langle K,\phi\rangle|
+   =\lim_{t\downarrow0}|\langle K*\rho_t,\phi\rangle|
+   \le A\|\phi\|_\infty .
+\]
+Indeed, convolving $\phi$ with $\rho_t(-\cdot)$ converges to $\phi$
+in Schwartz seminorms by translation continuity there and the
+shrinking supports. Since $\HTs$ is uniformly dense in $C_0$,
+the Riesz representation theorem for $C_0^*$ yields a finite
+measure of total variation at most $A$. The upper bounds established
+first give both norm identities.
+\end{proof}
+
+The principal value $K=\pi^{-1}\HTpv(1/x)$ cannot be a finite measure,
+since its restriction to $(\varepsilon,1)$ has mass
+$\pi^{-1}\log(1/\varepsilon)$. This gives another explanation of
+the failed strong endpoint.
+
+Finally, let $1<p<\infty$ and $T$ be bounded on $L^p$ and commute
+with translations. For Schwartz $f,g$, the same integral of
+translates as above gives $g*Tf=f*Tg$. Evaluating the continuous
+convolutions at zero yields
+\[
+ \left|\int g(-y)Tf(y)\,dy\right|
+      \le\|f\|_{p'}\|Tg\|_p\le\|T\|\|f\|_{p'}\|g\|_p .
+\]
+Thus $T$ extends on tests to $L^{p'}$ with the same bound.
+Simultaneous approximation gives agreement on the intersection.
+Theorem~\ref{th:c1-rt} at the midpoint gives an $L^2$ bound, so
+Proposition~\ref{prop:c3-measure} implies $\widehat K\in L^\infty$.
+For $p=1$ this follows from the measure representation. For the
+canonical weak-star continuous case at $\infty$, apply the $L^1$
+result to the preadjoint. Translation invariance by itself need not
+give this continuity, as in Exercise~\ref{fa:ex:3.9}.
+
+\subsection{Multipliers of Fourier series}
+
+By Parseval, a bounded sequence $(\lambda_k)_{k\in\mathbb Z}$ defines
+an $L^2(\HTtor)$ operator
+\[
+ U_\lambda f=\sum_{k\in\mathbb Z}\lambda_k\widehat f(k)e_k
+ \quad\text{in }L^2,\qquad
+ \|U_\lambda\|_{2\to2}=\sup_k|\lambda_k| .
+\]
+Testing single characters proves necessity and the lower bound.
+The sequence gives a periodic distribution by
+$\phi\mapsto\sum_k\lambda_k\widehat\phi(-k)$ on smooth periodic
+tests, whose coefficients decay rapidly by integration by parts.
+Its convolution agrees with $U_\lambda$ on polynomials. The $L^1$
+characterization in Proposition~\ref{prop:c3-measure} carries over
+by testing on the Fej\'er kernels and passing to the limit on smooth
+tests. Indeed their convolutions converge uniformly with every
+derivative by Theorem~\ref{th:c1-fejer}. The representing measure
+has norm equal to the $L^1$ operator norm.
+
+A line multiplier is only specified almost everywhere. In particular
+we could change it at every integer without changing the operator.
+Continuity at the sampling points removes this ambiguity.
+
+\begin{theorem}[Restriction to the integers]\label{th:c3-sampling}
+Suppose $1<p<\infty$ and $m$ is an $L^p(\HTr)$ multiplier with
+a representative continuous at each integer. Then
+$\lambda_k=m(k)$ defines an $L^p(\HTtor)$ multiplier and
+$\|U_\lambda\|_{p\to p}\le\|T_m\|_{p\to p}$.
+\end{theorem}
+\begin{proof}
+Take trigonometric polynomials $P,Q$, viewed as periodic functions
+on the line. For a positive integer $N$ put $w=\mathbf1_{[0,1]}$,
+$f_N(x)=P(x)w(x/N)$, $g_N(x)=Q(x)w(x/N)$. Integrating over exactly
+$N$ periods gives
+\[
+ \frac1N|\langle T_m f_N,g_N\rangle|
+       \le\|T_m\|_{p\to p}\|P\|_{L^p(\HTtor)}
+                             \|Q\|_{L^{p'}(\HTtor)} .
+\]
+The pairing can also be computed in $L^2$. Each frequency $k$
+of $P$ contributes the profile $N\widehat w(N(\xi-k))$ multiplied
+by $\widehat P(k)$. For the pair $k,j$ from $P,Q$, the normalized
+integral multiplying $\widehat P(k)\overline{\widehat Q(j)}$ is
+\[
+ \int_{\HTr}m(k+s/N)\widehat w(s)
+                    \overline{\widehat w(s+N(k-j))}\,ds .
+\]
+In detail, the Fourier transform of $e_k w(\cdot/N)$ at $\xi$ is
+$\int_0^N e^{-2\pi ix(\xi-k)}\,dx=N\widehat w(N(\xi-k))$.
+The product of the two transformed packets contributes $N^2$.
+One factor $N$ disappears in the normalization, the other in
+$d\xi=ds/N$ with $s=N(\xi-k)$. The second packet then has argument
+$N(\xi-j)=s+N(k-j)$. This separation grows at every off-diagonal
+pair of integers.
+
+When $k=j$ this tends to $m(k)$ since $|\widehat w|^2$ has integral
+one and $m$ is bounded almost everywhere and continuous at $k$.
+When $k\ne j$ the absolute integral tends to zero. To see this,
+approximate $|\widehat w|$ by its restriction to $[-R,R]$ in $L^2$.
+Put $u=|\widehat w|$, $v=u\mathbf1_{[-R,R]}$ and $d=N(k-j)$.
+For $|d|>2R$ the product $v(s)v(s+d)$ vanishes. Thus
+\[
+ \begin{aligned}
+ \int u(s)u(s+d)\,ds
+ &=\int (u-v)(s)u(s+d)\,ds+\int v(s)(u-v)(s+d)\,ds\\
+ &\le2\|u\|_2\|u-v\|_2 .
+ \end{aligned}
+\]
+Multiply by $\|m\|_\infty$. The resulting bound can be made
+arbitrarily small by increasing $R$ and then $N$. Only finitely many pairs occur, so the limit of
+the normalized pairing is $\langle U_\lambda P,Q\rangle_{\HTtor}$.
+Duality and density of trigonometric polynomials finish the proof.
+\end{proof}
+
+\HARemark{Two packets and four terms}
+Choose $P=1+2e_1$ and $Q=1-ie_1$. In the normalized pairing the
+coefficient array $\widehat P(k)\overline{\widehat Q(j)}$ is
+\[
+ \begin{pmatrix}1&i\\2&2i\end{pmatrix}
+ \qquad(k,j\in\{0,1\}).
+\]
+The two off-diagonal terms involve translates by $N$ and $-N$,
+respectively. Given a tolerance, choose $R$ first to make the
+$L^2$ tail of $\widehat w$ small. Whenever $N>2R$ the truncated
+packets have no overlap. Passing to the limit leaves
+$m(0)+2i\,m(1)$. One can check the conjugation independently by
+integrating
+\[
+  (m(0)+2m(1)e_1)(1+i e_{-1})
+\]
+over a period. The two nonconstant terms vanish.
+
+
+With the window $\mathbf1_{[0,1]^n}$ the argument gives the same
+statement for $\mathbb Z^n$. For a direct application in dimension
+one take $m=\mathbf1_{(-L-1/2,L+1/2)}$ for an integer $L\ge0$.
+Both jumps lie strictly between integers, so the sampled operator
+is $S_L$. Proposition~\ref{prop:c3-interval} and
+Theorem~\ref{th:c3-sampling} give the uniform bounds from
+\S\ref{sub:c3-circle} a second way. See Exercise~\ref{fa:ex:3.14}
+for the reverse construction from all positive mesh sizes.
+
+\subsection{The Hilbert transform of characteristic functions}
+
+For a measurable $A\subset\HTr$ of finite measure the full distribution
+of $H\mathbf1_A$ depends only on $|A|$. The Stein--Weiss formula
+(Duoandikoetxea, p.~68) is
+\begin{equation}\label{eq:c3-indicator}
+ |\{x:|H\mathbf1_A(x)|>\lambda\}|
+             =\frac{2|A|}{\sinh(\pi\lambda)},\qquad \lambda>0 .
+\end{equation}
+The estimate near zero has exactly the order $1/\lambda$ of the weak
+bound. Large values have a much faster, exponential tail.
+
+\HARemark{Locate all four endpoints on the line}
+For $A=(0,1)$, write $v=e^{\pi\lambda}>1$. We want
+$\log|x/(x-1)|>\log v$ for the positive excursion.
+Split at the pole and the zero before clearing denominators.
+\[
+ \begin{array}{c|c|c}
+ \text{range}&\text{inequality}&\text{solution}\\ \hline
+ x<0 & -x>v(1-x)&\varnothing\\
+ 0<x<1 & x>v(1-x)& v/(v+1)<x<1\\
+ x>1 & x>v(x-1)&1<x<v/(v-1)
+ \end{array}
+\]
+The positive excursion therefore has length
+$1/(v+1)+1/(v-1)$. Reflection $x\mapsto1-x$ negates the logarithm
+and gives the negative excursion. Take $v=3$, so
+$\lambda=(\log 3)/\pi$. The two positive pieces have lengths $1/4$
+and $1/2$, giving total measure $2(1/4+1/2)=3/2$ for both signs.
+This exceeds $|A|$ because the external pieces count as well.
+
+\input{figures/learn03-levels}
+
+For several intervals the logarithms add and their zeros and poles
+interact. We will calculate the lengths without finding the roots
+individually.
+
+For a finite union of disjoint intervals $(a_j,b_j)$ with strictly
+separated endpoints, the interval calculation gives
+$\pi H\mathbf1_A(x)=\log|R(x)|$, where
+\[
+ R(x)=\prod_{j=1}^m\frac{x-a_j}{x-b_j}
+     =1+\sum_{j=1}^m\frac{c_j}{x-b_j}.
+\]
+Every $c_j$ is positive. In the residue at $b_j$, the factor
+$b_j-a_j$ is positive and each other numerator and denominator have
+the same sign. Comparing coefficients of $1/x$ at infinity gives
+$\sum_j c_j=|A|$. In particular $R$ decreases strictly between its
+poles.
+
+\HARemark{Check the residue computation with two intervals}
+For $A=(0,1)\cup(2,4)$ we have
+\[
+ R(x)=\frac{x(x-2)}{(x-1)(x-4)}
+     =1+\frac{1/3}{x-1}+\frac{8/3}{x-4}.
+\]
+The residues sum to $3=|A|$. At $v=3$, clearing $R=3$ gives
+$2x^2-13x+12=0$. Its roots have sum $13/2$.
+Subtracting the sum $1+4$ of the two poles leaves
+$3/2$ for the length of $\{R>3\}$. The equation $R=-3$ instead
+gives $4x^2-17x+12=0$. This time the roots come first, so
+$5-17/4=3/4$ is the length of $\{R<-3\}$. These subtractions are
+the reason only the leading two polynomial coefficients matter.
+
+For $v>1$, the set $R>v$ consists of the intervals from each pole
+to the next solution of $R=v$ on its right. The set $R<-v$ consists
+of the intervals from the solutions of $R=-v$ to the next poles
+on their right. To add these lengths, clear the denominator in
+$R=s$. The resulting polynomial has leading coefficient $1-s$
+and next coefficient $s\sum_j b_j-\sum_j a_j$, so the roots sum
+to $\sum_j b_j+|A|/(s-1)$. Substituting $s=v$ and $s=-v$ gives
+\[
+ |\{|R|>v\}|=|A|\left(\frac1{v-1}+\frac1{v+1}\right).
+\]
+Reflection replaces $R(x)$ by $1/R(-x)$ for $-A$, hence the same
+formula holds for $|\{|R|<1/v\}|$. Adding the two values and taking
+$v=e^{\pi\lambda}$ proves \eqref{eq:c3-indicator} in the finite case
+of Exercise~\ref{fa:ex:3.2}.
+
+For general $A$ take finite interval unions $A_j$ with
+$|A_j\mathbin{\triangle}A|\to0$ by regularity of Lebesgue measure.
+The $L^2$ isometry gives
+$\|H\mathbf1_{A_j}-H\mathbf1_A\|_2^2=|A_j\mathbin{\triangle}A|$.
+For $0<\eta<\lambda$ sandwich the desired measure between the
+corresponding measures at $\lambda+\eta$ and $\lambda-\eta$ for
+$A_j$, allowing an error $\eta^{-2}|A_j\mathbin{\triangle}A|$
+on each side. First let $j\to\infty$, then $\eta\downarrow0$.
+Continuity of the right side for positive thresholds proves the
+identity.
+
+There is a useful numerical check on the factors of two and $\pi$.
+The layer formula, the expansion of $1/\sinh u$ into a positive
+geometric series and Tonelli give
+\[
+ \begin{aligned}
+ \|H\mathbf1_A\|_2^2
+ &=4|A|\int_0^\infty\frac{\lambda}{\sinh(\pi\lambda)}\,d\lambda\\
+ &=8|A|\sum_{j\ge0}\int_0^\infty
+       \lambda e^{-(2j+1)\pi\lambda}\,d\lambda
+ =\frac{8|A|}{\pi^2}\sum_{j\ge0}\frac1{(2j+1)^2}.
+ \end{aligned}
+\]
+On the circle the coefficients of $\mathbf1_{(0,1/2)}$ are $1/2$
+at zero, $1/(\pi i k)$ for odd $k$, and zero at other integers.
+Parseval gives $1/2=1/4+(2/\pi^2)\sum_{j\ge0}(2j+1)^{-2}$.
+Substituting yields precisely $|A|$ as required by the isometry.
+
+On the line the two directions of approach to the origin contributed
+opposite signs. In higher dimensions we can still take Hilbert
+transforms along lines. The next chapter asks which cancellations
+on the sphere can be built out of these one-dimensional differences.
+
+\endgroup
+\clearpage
+
+\section{Exercises}\label{sec:exercises-03}\label{fa:set:3}
+\begin{HAexercises}
+Use $Hf=\pi^{-1}(\operatorname{p.v.}\,1/x)*f$, so $\widehat{Hf}=-i\,\operatorname{sgn}(\xi)\widehat f$.
+Multiplier norms are tested on Schwartz functions. At $p=\infty$ we
+use the canonical weak-star continuous extension when discussing $T_m$.
+
+% Source PDF, p. 30
+\begin{HAexercise}{3.1}{An interval}
+Find $H\mathbf{1}_{[a,b]}$, $a<b$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.1]
+Integrate $(x-y)^{-1}$ from $a$ to $b$, deleting a symmetric interval
+at $x$ when necessary. The two logarithms at the deletion cancel, giving
+$\pi^{-1}\log|(x-a)/(x-b)|$ off the endpoints. The principal value
+diverges at the endpoints.
+\end{solution}
+
+% Source PDF, p. 30
+\begin{HAexercise}{3.2}{Distribution of the transform of a finite union}
+For a finite union $A$ of intervals and $\lambda>0$, prove
+$|\{|H\mathbf{1}_A|>\lambda\}|=2|A|/\sinh(\pi\lambda)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.2]
+Read the intervals as bounded, or equivalently assume $|A|<\infty$.
+For a half-line the integral already has a logarithmically divergent
+tail, so the usual $L^p$ interpretation would be unavailable.
+Discard null intervals and ignore individual endpoints. If nothing
+remains both sides vanish. Otherwise merge intervals and order $a_1<b_1<\cdots<a_m<b_m$.
+Write $R(z)=\prod_j(z-a_j)/(z-b_j)=1+\sum_j c_j/(z-b_j)$.
+Indeed
+\[
+ c_j=(b_j-a_j)\prod_{k\ne j}\frac{b_j-a_k}{b_j-b_k}>0,
+\]
+since each numerator has the sign of its denominator. Comparison at
+infinity gives $\sum c_j=|A|$. By 3.1, $\pi H\mathbf{1}_A=\log|R|$.
+For $v>1$, $R$ decreases strictly between successive poles.
+The set $R>v$ consists of intervals from each pole to the root of $R=v$
+immediately to its right. Clearing denominators and using Vi\`ete's
+formula gives the sum of those roots as $\sum b_j+|A|/(v-1)$.
+For $R<-v$ the analogous intervals end at the poles, and the roots
+sum to $\sum b_j-|A|/(v+1)$. Hence
+\[
+ |\{|R|>v\}|=|A|\big((v-1)^{-1}+(v+1)^{-1}\big).
+\]
+The function $1/R(-z)$ is the corresponding rational function for $-A$.
+This gives the same measure for $|R|<1/v$. The two sets are disjoint.
+For $v=e^{\pi\lambda}$ the sum of their measures is
+$4|A|v/(v^2-1)=2|A|/\sinh(\pi\lambda)$.
+\end{solution}
+
+% Source PDF, p. 32
+\begin{HAexercise}{3.3}{The Poisson profile}
+Compute $Hf$ and $\widehat f$ for $f(x)=(1+x^2)^{-1}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.3]
+Integrating the two half-lines gives
+$\mathcal{F}^{-1}(e^{-2\pi|\xi|})(x)=1/(\pi(1+x^2))$.
+Inserting $-i\,\operatorname{sgn}\xi$ gives $x/(\pi(1+x^2))$.
+Thus $\widehat f=\pi e^{-2\pi|\xi|}$ and $Hf=x/(1+x^2)$.
+\end{solution}
+
+% Source PDF, p. 33
+\begin{HAexercise}{3.4}{Differentiating the Poisson profile}
+Compute $Hf$ and $\widehat f$ for $f(x)=x(1+x^2)^{-2}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.4]
+The function is $-1/2$ times the derivative of the profile in 3.3.
+Since differentiation commutes with $H$ here, we obtain
+\[
+ Hf(x)=\frac{x^2-1}{2(1+x^2)^2},\qquad
+ \widehat f(\xi)=-\pi^2 i\xi e^{-2\pi|\xi|}.
+\]
+\end{solution}
+
+% Source PDF, p. 33
+\begin{HAexercise}{3.5}{A quadratic Hilbert transform identity}
+For $f\in\mathcal{S}(\mathbb{R})$ prove, with $g=\widehat f$ and $h=\widehat{Hf}$,
+\[
+ (h*h)(\xi)=(g*g)(\xi)-2i\,\operatorname{sgn}(\xi)(g*h)(\xi).
+\]
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.5]
+Symmetrize the last convolution by swapping $\eta$ and $\xi-\eta$.
+With $a=\operatorname{sgn}\eta$, $b=\operatorname{sgn}(\xi-\eta)$ the scalar identity needed is
+$-ab=1-\operatorname{sgn}(\xi)(a+b)$. Opposite signs give one on both sides.
+For equal nonzero signs $\operatorname{sgn}\xi=a=b$. Exceptional integration points
+are null, and the products are integrable by Cauchy--Schwarz.
+\end{solution}
+
+% Source PDF, p. 34
+\begin{HAexercise}{3.6}{An oscillatory principal value}
+For $\phi\in\mathcal{S}(\mathbb{R})$ prove
+$\lim_{N\to+\infty}\operatorname{p.v.}\int e^{2\pi iNx}\phi(x)\,dx/x=i\pi\phi(0)$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.6]
+Subtract $\phi(0)\mathbf{1}_{(-1,1)}$ in the numerator. The quotient of the
+difference by $x$ is integrable, so this part tends to zero by
+Riemann--Lebesgue at $-N$. The remaining cosine term is odd and the sine
+quotient is even. Its contribution is
+$2i\phi(0)\int_0^{2\pi N}(\sin t)/t\,dt\to i\pi\phi(0)$.
+\end{solution}
+
+% Source PDF, p. 34
+\begin{HAexercise}{3.7}{The integrability obstruction}
+For $f\in\mathcal{S}(\mathbb{R})$ prove $Hf\in L^1$ exactly when $\int f=0$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.7]
+If $Hf\in L^1$, continuity of its transform forces the one-sided limits
+of $-i\,\operatorname{sgn}\xi\,\widehat f(\xi)$ at zero to coincide, giving $\widehat f(0)=0$.
+Conversely this vanishing makes the symbol times $\widehat f$ continuous,
+piecewise Schwartz, with second distributional derivative a finite measure
+(the first derivative can jump). Inversion gives $|x|^2|Hf(x)|\lesssim1$
+a.e. The local integral is finite by $L^2$ boundedness.
+\end{solution}
+
+% Source PDF, p. 35
+\begin{HAexercise}{3.8}{Translation invariance and duality}
+Let $T:L^p(\mathbb{R}^n)\to L^q(\mathbb{R}^n)$ be bounded, linear and translation
+invariant, $1\le p,q\le\infty$. For $f,g\in\mathcal{S}$ prove
+$T(f*g)=f*Tg$ and $\|Tf\|_{p'}\le\|T\|\|f\|_{q'}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.8]
+The map $y\mapsto\tau_y g=g(\cdot-y)$ is norm continuous even in
+$L^\infty$. Hence the same holds for $\tau_y Tg=T\tau_y g$ in $L^q$.
+Pass $T$ through the norm integral $\int f(y)\tau_y g\,dy$.
+This proves the first claim and $g*Tf=f*Tg$.
+Both convolutions have continuous representatives. At zero this gives
+\[
+ \left|\int g(-y)Tf(y)\,dy\right|
+ =\left|\int f(-y)Tg(y)\,dy\right|
+ \le\|f\|_{q'}\|T\|\|g\|_p .
+\]
+Take the supremum over smooth compactly supported tests. For $p=\infty$
+these tests still norm the $L^1$ integral on each compact set, by
+approximation of the conjugate phase in $L^1(|Tf|\,dy)$ there.
+\end{solution}
+
+% Source PDF, p. 36
+\begin{HAexercise}{3.9}{Translation-invariant operators and the endpoint}
+For $1\le p<\infty$ show that a bounded translation-invariant
+$T:L^p\to L^p$ has $\widehat{Tf}=m\widehat f$ on $L^2\cap L^p$ with
+$m\in L^\infty$. Examine $p=\infty$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.9]
+As usual the operator is linear. Put $A=\|T\|$. For $1<p<\infty$, 3.8 gives the same bound on
+Schwartz tests in $L^{p'}$. The two extensions agree on $L^p\cap L^{p'}$
+by simultaneous smooth approximation. Riesz--Thorin gives an $L^2$
+extension of norm at most $A$. For $p=1$ use the independent measure
+representation proved in 3.13 and Young's inequality.
+With $h=e^{-\pi|x|^2}$, Fourier transformation of $h*Tf=f*Th$ gives
+$m=\widehat{Th}/\widehat h$ on Schwartz inputs.
+For all $\psi\in C_c^\infty$, $\int |m|^2|\psi|^2\le A^2\int|\psi|^2$.
+Rescaling a smooth bump at Lebesgue points of $|m|^2$ yields $|m|\le A$
+a.e. Simultaneous approximation in $L^p$ and $L^2$ proves the claim.
+
+\HAExercisePart{The endpoint.}
+Weak-star continuity on $L^\infty$ suffices, since then a preadjoint
+on $L^1$ exists and 3.13 applies. Mere translation invariance is
+insufficient. Choose an open dense set $U$ of finite measure (small
+balls about a countable dense set). In the weak-star compact space of
+positive norm-one means on $L^\infty$, require
+$L(\mathbf{1}_{U+y})=1$ for every $y$. Every finite list is feasible by averaging
+over a ball in the intersection, so the resulting compact convex set
+is nonempty. Translations act by commuting continuous affine maps.
+To see compactness, impose positivity and $L(\mathbf1)=1$ as closed
+conditions in the weak-star compact dual unit ball. Each extra
+condition is also closed, and a translation permutes them.
+
+Fix finitely many translations $S_1,\ldots,S_d$ acting on these
+functionals by precomposition. Starting from any member $L_0$, put
+\[
+ L_N=N^{-d}\!\!\sum_{0\le k_1,\ldots,k_d<N}
+ S_1^{k_1}\cdots S_d^{k_d} L_0 .
+\]
+The averages stay in the set. Subtracting $L_N$ from $S_i L_N$
+cancels every term except two faces, each of size $N^{d-1}$.
+Thus $\|S_iL_N-L_N\|\le2/N$. Any weak-star cluster point is fixed
+by this finite list. The closed fixed point sets therefore have
+the finite intersection property. Compactness gives a common
+invariant member $L$.
+Now $Tf=L(f)\mathbf{1}$ commutes with translations but maps
+$\mathbf{1}_U\in L^2\cap L^\infty$ to $1\notin L^2$.
+\end{solution}
+
+% Source PDF, p. 38
+\begin{HAexercise}{3.10}{An impossible improvement of integrability}
+For $1\le q<p\le\infty$, prove that a bounded translation-invariant
+$T:L^p\to L^q$ annihilates $\mathcal{S}$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.10]
+Take $f\in C_c^\infty$. For fixed $N$, translates by $jRe_1$,
+$1\le j\le N$, eventually have disjoint supports. Their sum has norm
+$N^{1/p}\|f\|_p$. The $L^q$ norm of the output tends as $R\to\infty$
+to $N^{1/q}\|Tf\|_q$, by approximating $Tf$ in $L^q$ by compactly
+supported functions. Let $N\to\infty$ and then approximate Schwartz
+functions by cutoffs, also uniformly when $p=\infty$.
+\end{solution}
+
+% Source PDF, p. 38
+\begin{HAexercise}{3.11}{Two operations on multipliers}
+Let $m$ be an $L^p(\mathbb{R}^n)$ multiplier, $1\le p\le\infty$, and
+$\psi\in L^1(\mathbb{R}^n)$. Show that $m\widehat\psi$ and $m*\psi$ have
+multiplier norms at most $\|\psi\|_1\|T_m\|$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.11]
+The first operator is convolution by $\psi$ after $T_m$.
+With $E_y f(x)=e^{2\pi ix\cdot y}f(x)$, the second is
+$\int\psi(y)E_yT_m E_{-y}\,dy$. Test the latter identity against
+Schwartz functions and use Fourier inversion and Fubini.
+Each conjugate has the same norm. Dual pairing gives the stated
+bound also at infinity. Both convolutions require matching dimensions.
+\end{solution}
+
+% Source PDF, p. 39
+\begin{HAexercise}{3.12}{Convolution of conjugate-exponent symbols}
+Let $2\le q\le\infty$, $m_1\in L^q$, $m_2\in L^{q'}$.
+Prove that $m_1*m_2$ is an $L^p$ multiplier when $|1/p-1/2|\le1/q$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.12]
+At $q=2$ the inverse transform is $\check m_1\check m_2\in L^1$.
+Indeed, approximate each symbol in $L^2$ by Schwartz functions.
+The convolutions converge uniformly by Cauchy--Schwarz and the
+products of inverse transforms converge in $L^1$ by the same
+inequality and Plancherel. Thus Young gives every $p=r\in[1,\infty]$
+with bound $\|m_1\|_2\|m_2\|_2$. At $q=\infty$ the symbol has
+supremum norm at most $\|m_1\|_\infty\|m_2\|_1$, giving $p=2$.
+
+For $2<q<\infty$ put $\theta=2/q$ and choose $r$ so that
+\[
+ \frac1p=\frac{1-\theta}2+\frac{\theta}r .
+\]
+As $1/r$ runs from $0$ to $1$ this produces exactly the stated
+interval. For simple functions of finite support measure use the
+four-linear scalar form (no conjugation)
+\[
+ \Lambda(a,b,f,g)=\int T_{a*b}f(x)\,g(x)\,dx .
+\]
+The two bounds already proved estimate this by the product of the
+four norms with exponent lists
+$\mathbf s_0=(\infty,1,2,2)$ and $\mathbf s_1=(2,2,r,r')$.
+Interpolating the reciprocals gives $\mathbf s=(q,q',p,p')$.
+
+Here are the details. Normalize a nonzero input $h$ in each slot to
+have norm one with the corresponding exponent $s$ of $\mathbf s$.
+With $s_0,s_1$ from the same slot set
+\[
+ h_z(x)=\frac{h(x)}{|h(x)|}
+ |h(x)|^{s((1-z)/s_0+z/s_1)}\quad(h(x)\ne0)
+\]
+and set it to zero elsewhere. Then $h_\theta=h$. On $\Re z=j$
+the $s_j$-norm is one, since the $s_j$-th power integrates to
+$\int |h|^s$ for finite $s_j$, and the modulus is one on the
+support for $s_j=\infty$. Substituting all four inputs into
+$\Lambda$ gives a finite sum of exponentials bounded on the closed
+strip and analytic inside. Three lines bounds its value at $\theta$
+by one. Undoing the normalizations gives the required four norms.
+
+Finally, simple approximations to $a,b$ in $L^q,L^{q'}$ give uniform
+convergence of $a*b$ by H\"older, hence convergence of the operators
+on $L^2$ by Plancherel. Approximate $f,g$ simultaneously in $L^2$
+and their respective $L^p,L^{p'}$ norms by cutting off and quantizing
+values. This passes the scalar inequality to Schwartz tests. Duality
+and density finish the proof.
+\end{solution}
+
+% Source PDF, p. 40
+\begin{HAexercise}{3.13}{The measure algebra}
+Show that $T_m$ is bounded on $L^1(\mathbb{R}^n)$ exactly when $m=\widehat\mu$
+a.e. for a finite complex Borel measure $\mu$.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.13]
+A measure acts by convolution of norm at most $|\mu|(\mathbb{R}^n)$.
+Conversely take a smooth approximate identity $\rho_j$ of unit $L^1$
+norm. A subsequence of $T_m\rho_j\,dx$ converges weak-star in $C_0^*$
+to a finite measure $\mu$. For $h\in\mathcal{S}$, $T_m(\rho_j*h)$ tends to
+$T_mh$ in $L^1$ and equals $(T_m\rho_j)*h$ by translation invariance.
+The latter converges pointwise to $\mu*h$. Hence $T_mh=\mu*h$ a.e.
+Testing a Gaussian identifies the symbol. The argument also proves
+the convolution representation for any bounded translation-invariant
+operator on $L^1$.
+\end{solution}
+
+% Source PDF, p. 41
+\begin{HAexercise}{3.14}{Sampling a continuous multiplier}
+For $m\in C(\mathbb{R})$ and $1\le p\le\infty$, let $U_\lambda e_k=m(\lambda k)e_k$
+on $\mathbb{T}$. Prove $\|T_m\|_p=\sup_{\lambda>0}\|U_\lambda\|_p$, allowing infinity.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.14]
+Finiteness on the circle bounds $m$ by testing characters. On the
+line test the multiplier pairing on $f=g=e^{2\pi iux}a(x/R)$ with
+$0\ne\widehat a\in C_c^\infty$. Divide by $R$ and let $R\to\infty$.
+The left side tends to $m(u)\|a\|_2^2$ by continuity on a compact
+frequency interval. The bound is $\|T_m\|_p\|a\|_p\|a\|_{p'}$.
+Thus finiteness of either side implies boundedness of $m$.
+For trigonometric polynomials $P,Q$ put
+$f_R(x)=P(\lambda x)a(x/R)$ and $g_R(x)=Q(\lambda x)b(x/R)$,
+where $a,b$ are smooth compactly supported. Plancherel gives
+\[
+ R^{-1}\langle T_m f_R,g_R\rangle
+ \longrightarrow \langle U_\lambda P,Q\rangle_{\mathbb{T}}
+                    \int a\overline b .
+\]
+Indeed the diagonal terms follow by $v=R(\xi-\lambda k)$ and
+continuity, and the off-diagonal terms are overlaps of Schwartz
+profiles separated by $R\lambda|k-j|$. Periodic averaging gives
+$R^{-1/p}\|f_R\|_p\to\|P\|_p\|a\|_p$, with the analogous limit for
+$g_R$ (use density of periods on the rescaled support for sup norms).
+Choose cutoffs approaching the indicator of $[0,1]$, bounded by one.
+Duality gives $\|U_\lambda\|_p\le\|T_m\|_p$.
+
+Conversely take $f\in\mathcal{S}$ with compact Fourier support. Periodize $f$
+on an interval of length $L$ centered at zero. Its coefficients are
+$L^{-1}\widehat f(k/L)$. The sampled output converges pointwise to
+$T_mf$ by Riemann sums. The input norm with ordinary Lebesgue measure on
+this interval tends to $\|f\|_p$ since the other translates sum to
+$O_M(L^{-M})$ there. Fatou's lemma, or the supremum on fixed compact
+sets, gives the reverse bound. Smooth frequency cutoffs approximate
+every Schwartz test, proving the identity.
+\end{solution}
+
+% Source PDF, p. 42
+\begin{HAexercise}{3.15}{Continuity of radial multipliers}
+For $1<p<2n/(n+1)$ prove that a radial $L^p$ multiplier has a continuous
+representative off the origin.
+\end{HAexercise}
+\begin{solution}[Mission Report\enspace 3.15]
+On a compact annulus away from zero take a radial cutoff
+$\eta\in C_c^\infty$ equal to one there. Then $u=T_m\check\eta$ is
+radial in $L^p$. Stationary phase at the two poles gives
+$|\widehat\sigma(z)|\lesssim(1+|z|)^{-(n-1)/2}$ for sphere measure $\sigma$.
+On the annulus the integral
+$\int_0^\infty u(r)\widehat\sigma(r\xi)r^{n-1}\,dr$
+has a common integrable majorant by H\"older since $(n-1)p'/2>n$.
+It is continuous and represents $\widehat u=m\eta$, as seen by
+truncating $u$ on balls and passing to the distributional limit.
+These representatives agree on overlaps. Changes on a single sphere
+are invisible to the multiplier norm.
+\end{solution}
+\end{HAexercises}

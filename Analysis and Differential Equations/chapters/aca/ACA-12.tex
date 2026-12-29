@@ -1,0 +1,5212 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch12.jpg},
+  student = {Sakurako},
+  quote = {Approximation turns local holomorphic data into globally controlled rational structure.},
+  mission = {Develop Runge's theorem, Mergelyan's theorem, rational and polynomial approximation, pole placement, and the analytic-capacity viewpoint.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter{Rational Approximation Theory}
+\label{ch:rational-approximation}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Seek, and ye shall find.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Sakurako},
+  school = {Trinity},
+  role = {Approximation Strategist},
+  focus = {Runge approximation, prescribed poles, polynomial approximation, Mergelyan's theorem, Cauchy transforms, and analytic capacity},
+  advice = {Watch the complement of the compact set: its connected components determine where poles must be placed, while its local geometry controls whether boundary holomorphicity can be removed.},
+  duty = {Determine when continuous holomorphic data on a compact set can be uniformly reconstructed by polynomials or rational functions with controlled poles.},
+  image = {assets/character/Sakurako.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {RUNGE, MERGELYAN, AND ANALYTIC CAPACITY},
+  objective = {Develop the approximation theory that converts holomorphic data on compact sets into global polynomial and rational models and identify the geometric obstructions governing this process.},
+  prerequisites = {Cauchy's integral formula, uniform convergence, meromorphic functions, singularities at infinity, the Riemann mapping theorem, Montel's theorem, winding numbers, planar topology, Green's theorem, and Wirtinger derivatives},
+  route = {
+    \BACheckpoint{01}{Prove Runge's theorem by Cauchy representation and pole pushing, and relate polynomial approximation to connectedness of the complement.}
+    \BACheckpoint{02}{Prove Mergelyan's theorem by regularization, the Cauchy--Green formula, local kernel replacement, and a final application of Runge approximation.}
+    \BACheckpoint{03}{Introduce analytic capacity, compute its basic extremal properties, and reinterpret rational approximation through local capacity estimates.}
+    \BACheckpoint{04}{Consolidate the chapter through selected problems on Runge constructions, analytic capacity, removability, and limiting cases of rational approximation.}
+  },
+  output = {A unified approximation theory in which the topology and geometry of the complement determine whether holomorphic data can be uniformly represented by polynomials or rational functions.}
+}
+
+
+\section{Runge's Theorem}
+\label{sec:runge-theorem}
+
+\BALocalMission[SECTION MISSION]{
+Develop Runge's approximation theorem and expose the two mechanisms behind
+it: first convert Cauchy integral representations into rational approximants
+with uncontrolled poles, then move those poles through the connected
+components of the complement.  Deduce polynomial approximation when the
+complement is connected and use Runge approximation to construct sequences
+with sharply different limiting behavior on separated sets.
+}
+
+
+\subsection{The Rational Approximation Problem}
+
+A rational function is a quotient of two complex polynomials.  Equivalently,
+it is a meromorphic function on the Riemann sphere
+\[
+  \widehat{\mathbb C}
+  =
+  \mathbb C\cup\{\infty\}.
+\]
+In this language, polynomials are precisely those rational functions whose
+only possible pole on the sphere is at \(\infty\).
+
+Let \(K\subset\mathbb C\) be compact and let
+\[
+  f:K\longrightarrow\mathbb C.
+\]
+We ask when \(f\) can be approximated uniformly on \(K\) by rational
+functions whose poles lie outside \(K\).
+
+For later use, write
+\[
+  \|g\|_K
+  =
+  \sup_{z\in K}|g(z)|.
+\]
+
+Suppose that a sequence of rational functions \(r_j\), all having their poles
+in \(\widehat{\mathbb C}\setminus K\), converges uniformly to \(f\) on \(K\).
+Two necessary conditions are immediate:
+\[
+  f\in C(K)
+\]
+and
+\[
+  f\in H(K^\circ),
+\]
+where \(K^\circ\) denotes the interior of \(K\).
+
+Continuity follows from uniform convergence.  Holomorphicity on \(K^\circ\)
+follows locally from the theorem on uniform limits of holomorphic functions,
+because every point of \(K^\circ\) possesses a small closed disc on which all
+the approximating rational functions are holomorphic.
+
+The striking fact is that the geometry of
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+controls how much more is required.  Runge's theorem begins with the stronger
+assumption that \(f\) is holomorphic on a neighborhood of \(K\), but in return
+it allows the poles of the approximating rational functions to be prescribed
+component by component.
+
+
+\begin{theorem}[Runge's Theorem]
+\label{thm:runge}
+Let \(K\subset\mathbb C\) be compact, and let \(f\) be holomorphic on an
+open neighborhood of \(K\).  Suppose that
+\[
+  P\subset\widehat{\mathbb C}\setminus K
+\]
+contains at least one point from each connected component of
+\(\widehat{\mathbb C}\setminus K\).
+
+Then, for every \(\varepsilon>0\), there exists a rational function \(r\)
+whose poles lie in \(P\) such that
+\[
+  \boxed{
+  \|f-r\|_K<\varepsilon.
+  }
+\]
+\end{theorem}
+
+
+The theorem contains a particularly important polynomial case.
+
+\begin{corollary}[Runge Approximation by Polynomials]
+\label{cor:runge-polynomial}
+Let \(K\subset\mathbb C\) be compact and suppose that
+\[
+  \mathbb C\setminus K
+\]
+is connected.  If \(f\) is holomorphic on a neighborhood of \(K\), then for
+every \(\varepsilon>0\) there exists a polynomial \(p\) such that
+\[
+  \boxed{
+  \|f-p\|_K<\varepsilon.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Since \(K\) is compact, the point \(\infty\) belongs to the unique unbounded
+component of
+\[
+  \widehat{\mathbb C}\setminus K.
+\]
+Connectedness of \(\mathbb C\setminus K\) therefore implies that
+\(\widehat{\mathbb C}\setminus K\) has only one component.
+
+Apply \cref{thm:runge} with
+\[
+  P=\{\infty\}.
+\]
+A rational function having no finite poles is a polynomial.
+\end{proof}
+
+
+Thus the topology of the complement already distinguishes two approximation
+regimes:
+\[
+  \boxed{
+  \mathbb C\setminus K\ \text{connected}
+  \quad\Longrightarrow\quad
+  \text{polynomial approximation},
+  }
+\]
+whereas separate components of the complement may require separate pole
+locations.
+
+
+\subsection{Two Constructions from Runge Approximation}
+
+The power of Runge's theorem is visible even before its proof.  It allows
+different holomorphic models to be prescribed on separated pieces of a compact
+set and then replaced by a single entire function.
+
+
+\begin{example}[Different Limits in the Two Half-Planes]
+\label{ex:runge-three-limits}
+There exists a sequence of polynomials \((p_k)\) such that
+\[
+  p_k\longrightarrow 1
+\]
+normally in the upper half-plane,
+\[
+  p_k\longrightarrow -1
+\]
+normally in the lower half-plane, and
+\[
+  p_k\longrightarrow 0
+\]
+uniformly on compact subsets of the real axis.
+\end{example}
+
+\begin{proof}
+For \(k\ge1\), let
+\[
+  K_k
+  =
+  \left\{
+    z\in\mathbb C:
+    \frac1k\le |\Im z|\le k,\;
+    |\Re z|\le k
+  \right\}
+  \cup
+  \left\{
+    z\in\mathbb C:
+    \Im z=0,\;
+    |\Re z|\le k
+  \right\}.
+\]
+
+Define, on a neighborhood of \(K_k\),
+\[
+  f_k(z)
+  =
+  \begin{cases}
+    1,
+      & \Im z>\dfrac{1}{2k},
+      \\[6pt]
+    0,
+      & |\Im z|<\dfrac{1}{4k},
+      \\[6pt]
+    -1,
+      & \Im z<-\dfrac{1}{2k}.
+  \end{cases}
+\]
+The three regions on which these values are prescribed are disjoint near
+\(K_k\), so \(f_k\) is holomorphic on a neighborhood of \(K_k\).
+
+Moreover,
+\[
+  \mathbb C\setminus K_k
+\]
+is connected.  By \cref{cor:runge-polynomial}, there exists a polynomial
+\(p_k\) such that
+\[
+  \|p_k-f_k\|_{K_k}<2^{-k}.
+\]
+
+Now let \(L\) be a compact subset of the upper half-plane.  For all sufficiently
+large \(k\),
+\[
+  L\subset K_k
+\]
+and
+\[
+  f_k\equiv1
+  \quad\text{on }L.
+\]
+Hence
+\[
+  \sup_{z\in L}|p_k(z)-1|
+  \le 2^{-k}\longrightarrow0.
+\]
+Thus \(p_k\to1\) normally in the upper half-plane.
+
+The same argument gives normal convergence to \(-1\) in the lower half-plane
+and uniform convergence to \(0\) on every compact subset of \(\mathbb R\).
+\end{proof}
+
+
+The next construction shows that even pointwise convergence of polynomials can
+be extremely nonuniform.
+
+\begin{example}[A Pointwise Limit with a Distinguished Ray]
+\label{ex:runge-pointwise-ray}
+There exists a sequence of polynomials \((p_k)\) satisfying
+\[
+  p_k(0)=1
+  \qquad\text{for every }k,
+\]
+while
+\[
+  p_k(z)\longrightarrow0
+\]
+for every
+\[
+  z\in
+  \mathbb C
+  \setminus
+  \{x+i0:x\ge0\}.
+\]
+\end{example}
+
+\begin{proof}
+For \(k=1,2,\ldots\), set
+\[
+  L_k
+  =
+  \overline{D(0,k)}
+  \setminus
+  \left[
+    D\left(0,\frac{1}{2k}\right)
+    \cup
+    \left\{
+      z\in\mathbb C:
+      -\frac{1}{2k}<\Im z<0,\;
+      \Re z>0
+    \right\}
+  \right]
+\]
+and
+\[
+  K_k=L_k\cup\{0\}.
+\]
+
+The deleted thin corridor connects the small deleted disc to the positive
+real direction.  Consequently
+\[
+  \mathbb C\setminus K_k
+\]
+is connected.
+
+Define \(f_k\), on a neighborhood of \(K_k\), by
+\[
+  f_k(z)
+  =
+  \begin{cases}
+    1,
+      & |z|<\dfrac{1}{4k},
+      \\[6pt]
+    0,
+      & |z|>\dfrac{1}{3k}.
+  \end{cases}
+\]
+These prescriptions occur on disjoint neighborhoods of the two pieces of
+\(K_k\), so \(f_k\) is holomorphic near \(K_k\).
+
+By \cref{cor:runge-polynomial}, there exists a polynomial \(q_k\) satisfying
+\[
+  \|q_k-f_k\|_{K_k}<2^{-k}.
+\]
+Set
+\[
+  p_k(z)
+  =
+  q_k(z)+1-q_k(0).
+\]
+Then
+\[
+  p_k(0)=1.
+\]
+Furthermore, because \(f_k(0)=1\),
+\[
+  |1-q_k(0)|<2^{-k}.
+\]
+Hence
+\begin{align*}
+  \|p_k-f_k\|_{K_k}
+  &\le
+  |1-q_k(0)|
+  +
+  \|q_k-f_k\|_{K_k}
+  \\
+  &<
+  2^{-k+1}.
+\end{align*}
+
+If
+\[
+  z\notin\{x+i0:x\ge0\},
+\]
+then \(z\in L_k\) for all sufficiently large \(k\), and therefore
+\[
+  f_k(z)=0
+\]
+eventually.  Thus
+\[
+  |p_k(z)|
+  <
+  2^{-k+1}
+  \longrightarrow0.
+\]
+\end{proof}
+
+
+\begin{remark}[Runge Sequences and Montel's Theorem]
+\label{rem:runge-versus-montel}
+The preceding examples do not contradict the normal-family theory developed
+earlier.  Montel's theorem requires local uniform boundedness.  The polynomial
+sequences constructed above fail precisely this hypothesis.
+
+Thus pointwise convergence of holomorphic functions can be very far from normal
+convergence once local uniform boundedness is removed.
+\end{remark}
+
+
+We now turn to the proof of Runge's theorem.  Its structure is more important
+than any single estimate.
+
+\begin{proofidea}[Proof Architecture for Runge's Theorem]
+First ignore the desired locations of the poles.  A Cauchy representation of
+\(f\) around \(K\) is approximated by Riemann sums, producing a rational
+function with finitely many simple poles somewhere in
+\(\mathbb C\setminus K\).
+
+Then move each of these poles, without changing the function appreciably on
+\(K\), to the prescribed point lying in the same connected component of the
+complement.
+
+Schematically,
+\[
+  \boxed{
+  \text{Cauchy integral}
+  \longrightarrow
+  \text{rational Riemann sum}
+  \longrightarrow
+  \text{pole pushing}.
+  }
+\]
+\end{proofidea}
+
+
+\subsection{Cauchy Representation and Free Poles}
+
+The first stage is closely related to the square-mesh argument used in the
+multiply connected form of Cauchy's theorem.  Interior edges cancel, leaving
+only a finite contour in the region where \(f\) is holomorphic.
+
+
+\begin{proposition}[Rational Approximation with Unrestricted Exterior Poles]
+\label{prop:runge-free-poles}
+Let \(K\subset\mathbb C\) be compact, let \(U\subset\mathbb C\) be open with
+\[
+  K\subset U,
+\]
+and suppose that \(f\in H(U)\).
+
+Then, for every \(\varepsilon>0\), there exists a rational function \(r\)
+such that
+
+\begin{enumerate}
+  \item every pole of \(r\) lies in \(\mathbb C\setminus K\);
+  \item every pole is simple;
+  \item
+  \[
+    \lim_{z\to\infty}r(z)=0;
+  \]
+  \item
+  \[
+    \|f-r\|_K<\varepsilon.
+  \]
+\end{enumerate}
+\end{proposition}
+
+
+\begin{proof}
+By shrinking \(U\) if necessary, we may assume that \(U\) is bounded.
+Since \(K\) is compact and
+\[
+  K\subset U,
+\]
+we have
+\[
+  a
+  :=
+  \operatorname{dist}(K,\mathbb C\setminus U)
+  =
+  \inf
+  \{
+    |z-w|:
+    z\in K,\;
+    w\in\mathbb C\setminus U
+  \}
+  >0.
+\]
+
+Choose \(N\) sufficiently large that
+\[
+  2^{-N+1}<a.
+\]
+Consider the standard square mesh in \(\mathbb C\) whose squares have side
+length \(2^{-N}\), and let \(\mathcal Q\) denote the finite collection of
+closed squares meeting \(K\).
+
+Since every \(Q\in\mathcal Q\) has diameter
+\[
+  \sqrt2\,2^{-N}<2^{-N+1}<a,
+\]
+each such square lies entirely in \(U\).
+
+Equip every boundary \(\partial Q\) with counterclockwise orientation.
+For \(z\notin\partial Q\), Cauchy's integral formula gives
+\[
+  \frac{1}{2\pi i}
+  \int_{\partial Q}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  =
+  \begin{cases}
+    f(z),
+      & z\in Q^\circ,
+      \\[4pt]
+    0,
+      & z\notin Q.
+  \end{cases}
+\]
+
+Fix first a point \(z\in K\) which does not lie on an edge of the mesh.
+Exactly one square of \(\mathcal Q\) contains \(z\) in its interior.
+Therefore
+\[
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \sum_{Q\in\mathcal Q}
+  \int_{\partial Q}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+\]
+
+Every edge shared by two selected squares occurs twice with opposite
+orientations.  These interior contributions cancel.  Denote by \(\gamma\)
+the oriented union of the remaining edges.  Then
+\[
+  \gamma\subset U\setminus K
+\]
+and
+\begin{equation}
+\label{eq:runge-cauchy-grid}
+  \boxed{
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+  }
+\end{equation}
+
+The two sides of \cref{eq:runge-cauchy-grid} are continuous functions of
+\(z\in K\).  Hence the identity extends to those points of \(K\) lying on
+mesh edges as well.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.86]
+
+  % Background mesh
+  \draw[step=0.5, very thin,draw=black!35]
+    (-3.5,-2.5) grid (3.5,2.5);
+
+  % Compact set K
+  \draw[thick, smooth cycle]
+    plot coordinates{
+      (-1.85,-0.25)
+      (-1.25,-1.00)
+      (-0.20,-0.85)
+      (0.55,-1.20)
+      (1.65,-0.55)
+      (1.80,0.30)
+      (1.10,1.05)
+      (0.10,0.85)
+      (-0.75,1.15)
+      (-1.70,0.65)
+    };
+  \node[fill=white,inner sep=1pt] at (0.05,0.05) {$K$};
+
+  % Grid contour gamma, schematic union of remaining edges
+  \draw[very thick]
+    (-2.5,-1.5)
+    --(-1.5,-1.5)
+    --(-1.5,-2.0)
+    --(0.5,-2.0)
+    --(0.5,-1.5)
+    --(2.0,-1.5)
+    --(2.0,-1.0)
+    --(2.5,-1.0)
+    --(2.5,0.5)
+    --(2.0,0.5)
+    --(2.0,1.0)
+    --(1.5,1.0)
+    --(1.5,1.5)
+    --(0.5,1.5)
+    --(0.5,1.0)
+    --(-0.5,1.0)
+    --(-0.5,1.5)
+    --(-1.5,1.5)
+    --(-1.5,1.0)
+    --(-2.5,1.0)
+    --(-2.5,-1.5);
+
+  % Orientation arrows
+  \draw[->,very thick] (-1.05,-2.0)--(-0.25,-2.0);
+  \draw[->,very thick] (2.5,-0.65)--(2.5,0.05);
+  \draw[->,very thick] (0.95,1.5)--(0.55,1.5);
+  \draw[->,very thick] (-2.5,0.30)--(-2.5,-0.35);
+
+  \node[right,fill=white,inner sep=1pt] at (2.5,0.95) {$\gamma$};
+
+\end{tikzpicture}
+\caption{The square-mesh construction in the proof of
+\cref{prop:runge-free-poles}.  Contributions from common interior edges
+cancel; the remaining oriented edges form a finite contour
+\(\gamma\subset U\setminus K\).}
+\label{fig:runge-grid-cancellation}
+\end{figure}
+
+
+The contour \(\gamma\) is a finite union of oriented line segments.  Write
+these as
+\[
+  \gamma_j:[0,1]\longrightarrow\mathbb C,
+  \qquad
+  j=1,\ldots,n.
+\]
+Then \cref{eq:runge-cauchy-grid} becomes
+\begin{equation}
+\label{eq:runge-segment-integrals}
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \sum_{j=1}^{n}
+  \int_0^1
+  \frac{
+    f(\gamma_j(t))\gamma_j'(t)
+  }{
+    \gamma_j(t)-z
+  }
+  \,dt.
+\end{equation}
+
+The crucial point is that the Riemann sums may be chosen uniformly for
+\(z\in K\).  Indeed,
+\[
+  \gamma\cap K=\varnothing,
+\]
+so
+\[
+  d
+  :=
+  \operatorname{dist}(\gamma,K)>0.
+\]
+For each \(j\), the function
+\[
+  (t,z)
+  \longmapsto
+  \frac{
+    f(\gamma_j(t))\gamma_j'(t)
+  }{
+    \gamma_j(t)-z
+  }
+\]
+is continuous on the compact set
+\[
+  [0,1]\times K.
+\]
+It is therefore uniformly continuous.  Consequently the Riemann sums in
+\cref{eq:runge-segment-integrals} converge uniformly with respect to
+\(z\in K\).
+
+Thus, choosing sufficiently fine partitions
+\[
+  0=t_{j,0}<t_{j,1}<\cdots<t_{j,m_j}=1,
+\]
+and sample points
+\[
+  \tau_{j,\ell}
+  \in
+  [t_{j,\ell-1},t_{j,\ell}],
+\]
+we obtain
+\[
+  \sup_{z\in K}
+  \left|
+    f(z)
+    -
+    \frac{1}{2\pi i}
+    \sum_{j=1}^{n}
+    \sum_{\ell=1}^{m_j}
+    \frac{
+      f(\gamma_j(\tau_{j,\ell}))
+      \gamma_j'(\tau_{j,\ell})
+      (t_{j,\ell}-t_{j,\ell-1})
+    }{
+      \gamma_j(\tau_{j,\ell})-z
+    }
+  \right|
+  <
+  \varepsilon.
+\]
+
+Define
+\[
+  r(z)
+  =
+  \frac{1}{2\pi i}
+  \sum_{j=1}^{n}
+  \sum_{\ell=1}^{m_j}
+  \frac{
+    f(\gamma_j(\tau_{j,\ell}))
+    \gamma_j'(\tau_{j,\ell})
+    (t_{j,\ell}-t_{j,\ell-1})
+  }{
+    \gamma_j(\tau_{j,\ell})-z
+  }.
+\]
+
+Each summand is a rational function with a simple pole at
+\[
+  \gamma_j(\tau_{j,\ell})
+  \in
+  \gamma
+  \subset
+  \mathbb C\setminus K.
+\]
+Moreover each summand tends to \(0\) as \(z\to\infty\), and hence so does
+\(r\).  Finally,
+\[
+  \|f-r\|_K<\varepsilon.
+\]
+\end{proof}
+
+
+The proposition gives the analytic part of Runge's theorem.  Its poles are
+finite and remain outside \(K\), but their locations have not yet been
+controlled.  The rest of the argument is topological.
+
+
+\subsection{Pole Pushing and the Proof of Runge's Theorem}
+
+Recall the pole-pushing lemma from the Mittag--Leffler theory: a finite
+principal part at one point can be uniformly approximated, away from a
+suitable disc, by a finite Laurent expansion centered at a nearby point.
+Iterating this local operation allows poles to travel through a connected
+component of the complement.
+
+
+\begin{lemma}[Generalized Pole-Pushing]
+\label{lem:generalized-pole-pushing}
+Let \(K\subset\mathbb C\) be compact and let
+\[
+  P\in\mathbb C\setminus K.
+\]
+Let \(U\) be the connected component of
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+containing \(P\).
+
+If \(Q\in U\) and \(\varepsilon>0\), then there exists a rational function
+\(q\), whose only allowed pole is \(Q\), such that
+\[
+  \boxed{
+  \sup_{z\in K}
+  \left|
+    \frac{1}{z-P}-q(z)
+  \right|
+  <
+  \varepsilon.
+  }
+\]
+If \(Q=\infty\), the conclusion means that \(q\) may be chosen to be a
+polynomial.
+\end{lemma}
+
+
+\begin{proof}
+We first treat finite target points.
+
+Let \(G\subset U\cap\mathbb C\) consist of those points \(Q\) with the
+following property:
+
+for every \(\eta>0\), there exists a rational function \(q\), with its only
+finite pole at \(Q\), such that
+\[
+  \sup_{z\in K}
+  \left|
+    \frac{1}{z-P}-q(z)
+  \right|
+  <
+  \eta.
+\]
+
+Clearly
+\[
+  P\in G,
+\]
+so \(G\neq\varnothing\).
+
+We show that \(G\) is relatively open in \(U\cap\mathbb C\).
+Let \(Q\in G\), and put
+\[
+  d=\operatorname{dist}(Q,K)>0.
+\]
+If \(Q'\in U\) is sufficiently close to \(Q\), say
+\[
+  |Q-Q'|<\frac d2,
+\]
+then the pole-pushing lemma from the Mittag--Leffler theory may be applied
+between \(Q\) and \(Q'\).
+
+Given \(\eta>0\), first approximate
+\[
+  \frac{1}{z-P}
+\]
+on \(K\) within \(\eta/2\) by a rational function having its only finite
+pole at \(Q\).  Apply the local pole-pushing lemma to its principal part at
+\(Q\), with error less than \(\eta/2\), and retain its holomorphic part.
+This produces a rational function having its only finite pole at \(Q'\) and
+approximating \(1/(z-P)\) within \(\eta\) on \(K\).
+
+Thus \(Q'\in G\), and \(G\) is open.
+
+We next show that
+\[
+  (U\cap\mathbb C)\setminus G
+\]
+is open.  Suppose \(Q\notin G\).  Choose
+\[
+  0<\delta<
+  \frac12\operatorname{dist}(Q,K).
+\]
+If
+\[
+  |Q-Q'|<\delta
+\]
+and \(Q'\in G\), then
+\[
+  \operatorname{dist}(Q',K)
+  \ge
+  \operatorname{dist}(Q,K)-|Q-Q'|
+  >
+  \delta
+  >
+  |Q-Q'|.
+\]
+The same pole-pushing argument, now from \(Q'\) back to \(Q\), would imply
+that \(Q\in G\), a contradiction.  Hence every sufficiently near \(Q'\)
+also lies outside \(G\).
+
+Therefore \(G\) is both open and closed in the connected set
+\(U\cap\mathbb C\).  Since \(G\neq\varnothing\),
+\[
+  G=U\cap\mathbb C.
+\]
+
+It remains only to discuss the case
+\[
+  Q=\infty.
+\]
+This can occur only when \(U\) is the unbounded component of the complement.
+
+Choose \(R>0\) such that
+\[
+  K\subset D(0,R).
+\]
+Because \(U\) is the unbounded component, we may choose a finite point
+\[
+  Q_0\in U
+\]
+with
+\[
+  |Q_0|>2R.
+\]
+By what has already been proved, \(1/(z-P)\) can be approximated on \(K\)
+arbitrarily closely by a rational function \(h\) whose only finite pole is
+at \(Q_0\).
+
+Since \(h\) has no other finite poles and is holomorphic at infinity, it has
+the form
+\[
+  h(z)
+  =
+  c_0
+  +
+  \sum_{m=1}^{M}
+  \frac{c_m}{(z-Q_0)^m}.
+\]
+For \(|z|\le R<|Q_0|\),
+\[
+  \frac{1}{z-Q_0}
+  =
+  -\frac{1}{Q_0}
+  \frac{1}{1-z/Q_0}
+\]
+has a uniformly convergent power-series expansion in \(z\).  The same is
+true for every power
+\[
+  (z-Q_0)^{-m}.
+\]
+Hence \(h\) can itself be approximated uniformly on \(K\) by a polynomial.
+Combining the two approximations shows that
+\[
+  \frac{1}{z-P}
+\]
+can be approximated uniformly on \(K\) by polynomials.
+
+This is precisely the required conclusion when \(Q=\infty\).
+\end{proof}
+
+
+We can now finish the theorem stated at the beginning of the section.
+
+\begin{proof}[Proof of \cref{thm:runge}]
+Fix \(\varepsilon>0\).
+
+By \cref{prop:runge-free-poles}, there exists a rational function
+\(\widetilde r\) having only simple poles in \(\mathbb C\setminus K\),
+vanishing at infinity, and satisfying
+\[
+  \|f-\widetilde r\|_K
+  <
+  \frac{\varepsilon}{2}.
+\]
+Since \(\widetilde r(\infty)=0\), its partial-fraction decomposition has the
+form
+\[
+  \widetilde r(z)
+  =
+  \sum_{j=1}^{N}
+  \frac{a_j}{\beta_j-z},
+\]
+where
+\[
+  \beta_j\in\mathbb C\setminus K.
+\]
+Terms with \(a_j=0\) may of course be omitted.
+
+For each \(j\), let \(U_j\) be the connected component of
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+containing \(\beta_j\).  By hypothesis on \(P\), choose
+\[
+  p_j\in P\cap U_j.
+\]
+
+By \cref{lem:generalized-pole-pushing}, there exists a rational function
+\(q_j\), whose only allowed pole is \(p_j\), such that
+\[
+  \sup_{z\in K}
+  \left|
+    \frac{1}{\beta_j-z}-q_j(z)
+  \right|
+  <
+  \frac{\varepsilon}{2N|a_j|}.
+\]
+If \(p_j=\infty\), the function \(q_j\) is a polynomial.
+
+Define
+\[
+  r(z)
+  =
+  \sum_{j=1}^{N}a_jq_j(z).
+\]
+Every pole of \(r\) lies in \(P\).  Moreover,
+\begin{align*}
+  \|r-f\|_K
+  &\le
+  \|r-\widetilde r\|_K
+  +
+  \|\widetilde r-f\|_K
+  \\
+  &\le
+  \sum_{j=1}^{N}
+  |a_j|
+  \sup_{z\in K}
+  \left|
+    q_j(z)
+    -
+    \frac{1}{\beta_j-z}
+  \right|
+  +
+  \frac{\varepsilon}{2}
+  \\
+  &<
+  \sum_{j=1}^{N}
+  |a_j|
+  \frac{\varepsilon}{2N|a_j|}
+  +
+  \frac{\varepsilon}{2}
+  \\
+  &=
+  \varepsilon.
+\end{align*}
+Thus
+\[
+  \boxed{
+  \|f-r\|_K<\varepsilon,
+  }
+\]
+and the proof is complete.
+\end{proof}
+
+
+\begin{remark}[Topology Enters Through Pole Placement]
+\label{rem:runge-topology-poles}
+The proof separates cleanly into an analytic step and a topological step.
+
+The analytic step,
+\[
+  \text{Cauchy representation}
+  \longrightarrow
+  \text{Riemann sums},
+\]
+produces rational approximation without controlling the precise poles.
+
+The topological step moves each pole inside its connected component of
+\(\widehat{\mathbb C}\setminus K\).  Hence Runge's theorem does not require
+detailed information about the shape of the boundary of \(K\); what matters is
+the decomposition
+\[
+  \widehat{\mathbb C}\setminus K
+  =
+  \bigcup_\alpha U_\alpha
+\]
+into connected components.
+
+This classical ``free poles first, pole pushing second'' organization also
+clarifies the connection with the pole-pushing mechanism already used in the
+Mittag--Leffler theorem.
+\end{remark}
+
+
+\begin{exercise}[Separated Discs]
+\label{ex:runge-separated-discs}
+Let
+\[
+  K
+  =
+  D(4,1)\cup D(-4,1)
+\]
+and
+\[
+  L
+  =
+  D(4i,1)\cup D(-4i,1).
+\]
+Construct a sequence of entire functions \((f_j)\) such that
+\[
+  f_j\longrightarrow1
+\]
+uniformly on \(K\), while
+\[
+  f_j\longrightarrow-1
+\]
+uniformly on \(L\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The four closed discs
+\[
+  \overline{D(4,1)},
+  \qquad
+  \overline{D(-4,1)},
+  \qquad
+  \overline{D(4i,1)},
+  \qquad
+  \overline{D(-4i,1)}
+\]
+are pairwise disjoint.  Set
+\[
+  E
+  =
+  \overline{D(4,1)}
+  \cup
+  \overline{D(-4,1)}
+  \cup
+  \overline{D(4i,1)}
+  \cup
+  \overline{D(-4i,1)}.
+\]
+Its complement is connected.
+
+Choose disjoint open neighborhoods of the four closed discs and define a
+holomorphic function \(g\) there by
+\[
+  g\equiv1
+\]
+near the two discs centered at \(\pm4\), and
+\[
+  g\equiv-1
+\]
+near the two discs centered at \(\pm4i\).
+
+By \cref{cor:runge-polynomial}, for every \(j\ge1\) there exists a polynomial
+\(f_j\) such that
+\[
+  \|f_j-g\|_E<2^{-j}.
+\]
+Consequently,
+\[
+  \sup_{z\in K}|f_j(z)-1|
+  \le2^{-j}
+  \longrightarrow0
+\]
+and
+\[
+  \sup_{z\in L}|f_j(z)+1|
+  \le2^{-j}
+  \longrightarrow0.
+\]
+Since every polynomial is entire, the required sequence is obtained.
+\end{proofidea}
+
+
+
+\section{Mergelyan's Theorem}
+\label{sec:mergelyan-theorem}
+
+\BALocalMission[SECTION MISSION]{
+Remove the neighborhood-holomorphicity hypothesis from polynomial
+approximation.  Starting from continuous data on a compact set that is
+holomorphic only in its interior, regularize the data, represent the
+nonholomorphic defect by a Cauchy transform, replace the singular kernels
+near the boundary by holomorphic corrections, and return to Runge's theorem.
+}
+
+
+Runge's theorem requires the function being approximated to be holomorphic
+on a neighborhood of the compact set.  This hypothesis entered the proof in
+an essential way: the Cauchy contour had to lie outside \(K\), but still inside
+a region on which \(f\) was holomorphic.
+
+The natural question is therefore whether the two necessary conditions
+\[
+  f\in C(K),
+  \qquad
+  f\in H(K^\circ),
+\]
+are already sufficient for approximation.  When the complement is connected,
+the answer is yes.
+
+
+\begin{theorem}[Mergelyan's Theorem]
+\label{thm:mergelyan}
+Let \(K\subset\mathbb C\) be compact and suppose that
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+is connected.  Let
+\[
+  f\in C(K)
+\]
+and suppose that \(f\) is holomorphic on \(K^\circ\).
+
+Then, for every \(\varepsilon>0\), there exists a polynomial \(p\) such that
+\[
+  \boxed{
+  \sup_{z\in K}|p(z)-f(z)|<\varepsilon.
+  }
+\]
+\end{theorem}
+
+
+Thus Mergelyan's theorem removes precisely the extra regularity assumption
+in Runge's polynomial approximation theorem:
+\[
+  \boxed{
+  \begin{array}{c}
+  \text{Runge: } f\text{ holomorphic near }K
+  \\[2mm]
+  \Downarrow
+  \\[2mm]
+  \text{Mergelyan: }
+  f\in C(K)\cap H(K^\circ).
+  \end{array}}
+\]
+
+The proof is substantially more delicate than Runge's theorem because there
+is no longer a contour surrounding \(K\) on which the original function is
+known to be holomorphic.
+
+
+\begin{proofidea}[Architecture of the Mergelyan Proof]
+The proof proceeds through four transformations:
+\[
+  \boxed{
+  f
+  \longrightarrow
+  F
+  \longrightarrow
+  G
+  \longrightarrow
+  p.
+  }
+\]
+
+First smooth \(f\) by convolution to obtain a \(C^1\) function \(F\) which is
+uniformly close to \(f\) and agrees with \(f\) sufficiently deep inside
+\(K^\circ\).  Thus the defect
+\[
+  \frac{\partial F}{\partial\bar z}
+\]
+is concentrated near the boundary.
+
+Next represent \(F\) by a Cauchy--Green integral.  The kernel
+\[
+  \frac{1}{z-\zeta}
+\]
+is then replaced, near each part of the boundary, by a function holomorphic
+through that part of the compact set.  The resulting function \(G\) is
+holomorphic on a neighborhood of \(K\) and remains uniformly close to \(F\).
+
+Finally apply Runge's theorem to approximate \(G\) by a polynomial.
+\end{proofidea}
+
+
+\subsection{Derivative at Infinity and an Exterior Estimate}
+
+We first introduce the convention for differentiation at the point
+\(\infty\).  Suppose that \(f\) is holomorphic for
+\[
+  |z|>R
+\]
+and has a removable singularity at \(\infty\).  In the local coordinate
+\[
+  w=\frac1z
+\]
+we define
+\[
+  \boxed{
+  f'(\infty)
+  =
+  \left.
+  \frac{d}{dw}
+  f\!\left(\frac1w\right)
+  \right|_{w=0}.
+  }
+\]
+Higher derivatives at infinity are defined in the same way.
+
+Likewise, if \(f\) has a pole at \(P\), then, viewing \(f\) as a map to the
+Riemann sphere, we set
+\[
+  f'(P)
+  =
+  \left.
+  \frac{d}{dz}
+  \left(\frac1{f(z)}\right)
+  \right|_{z=P}.
+\]
+These conventions are compatible with the chain rule.
+
+For example,
+\[
+  f(z)=\frac1{2z}
+\]
+has
+\[
+  f'(\infty)=\frac12,
+\]
+while its inverse map
+\[
+  f^{-1}(w)=\frac1{2w}
+\]
+has derivative \(2\) at \(0\).
+
+
+Before proving the first quantitative lemma, we close a topological point
+that Greene--Krantz leaves to an exercise.
+
+\begin{proposition}[Conformal Exterior of a Continuum]
+\label{prop:continuum-exterior-disc}
+Let \(E\subset\mathbb C\) be compact and connected, containing more than one
+point, and suppose that
+\[
+  \widehat{\mathbb C}\setminus E
+\]
+is connected.
+
+Then
+\[
+  \widehat{\mathbb C}\setminus E
+\]
+is conformally equivalent to the unit disc.
+\end{proposition}
+
+\begin{proof}
+Choose \(\tau\in E\) and consider the Möbius transformation
+\[
+  T(z)=\frac1{z-\tau}.
+\]
+Since \(\tau\notin\widehat{\mathbb C}\setminus E\),
+\[
+  \Omega
+  =
+  T\bigl(\widehat{\mathbb C}\setminus E\bigr)
+\]
+is a domain in \(\mathbb C\).
+
+Its complement in the Riemann sphere is
+\[
+  T(E),
+\]
+which is connected.  By the planar characterization of simple connectivity
+proved in Chapter~\ref{ch:topology}, \(\Omega\) is simply connected.
+
+Because \(E\) contains more than one point, \(\Omega\neq\mathbb C\).
+The Riemann mapping theorem therefore gives a conformal map
+\[
+  \Omega\longrightarrow\mathbb D.
+\]
+Composing with \(T\), and then with a disc automorphism if necessary, gives
+a conformal map
+\[
+  \phi:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb D
+\]
+with
+\[
+  \phi(\infty)=0.
+\]
+\end{proof}
+
+
+The following estimate is the geometric input that later permits the Cauchy
+kernel to be modified without losing uniform control.
+
+\begin{lemma}[Exterior Conformal Estimate]
+\label{lem:mergelyan-exterior-estimate}
+Let \(E\subset\mathbb C\) be compact and connected, containing more than one
+point, and suppose that
+\[
+  \widehat{\mathbb C}\setminus E
+\]
+is connected.
+
+If
+\[
+  \phi:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb D
+\]
+is conformal and satisfies
+\[
+  \phi(\infty)=0,
+\]
+then
+\[
+  \boxed{
+  |\phi'(\infty)|
+  \ge
+  \frac{\operatorname{diam}E}{4}.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+  \alpha=\phi'(\infty)\neq0.
+\]
+By the chain rule,
+\[
+  (\phi^{-1})'(0)=\frac1\alpha.
+\]
+
+Fix \(\tau\in E\) and define
+\[
+  \psi(w)
+  =
+  \frac{\alpha}{\phi^{-1}(w)-\tau},
+  \qquad
+  w\in\mathbb D.
+\]
+The Laurent expansion of \(\phi^{-1}\) at \(0\) shows that
+\[
+  \psi(0)=0,
+  \qquad
+  \psi'(0)=1.
+\]
+Moreover, \(\psi\) is one-to-one and holomorphic on \(\mathbb D\).
+
+In Section~\ref{sec:schlicht-functions-bieberbach} we shall prove the Koebe one-quarter theorem, independently
+of the present argument: every univalent function
+\[
+  g:\mathbb D\to\mathbb C,
+  \qquad
+  g(0)=0,
+  \qquad
+  g'(0)=1,
+\]
+has image containing
+\[
+  D\left(0,\frac14\right).
+\]
+Applying this result to \(\psi\), we obtain
+\[
+  D\left(0,\frac14\right)
+  \subset
+  \psi(\mathbb D).
+\]
+
+Now let
+\[
+  \mu\in E,
+  \qquad
+  \mu\neq\tau.
+\]
+Since
+\[
+  \phi^{-1}(\mathbb D)
+  =
+  \widehat{\mathbb C}\setminus E,
+\]
+the point \(\mu\) does not lie in the image of \(\phi^{-1}\).  Hence
+\[
+  \frac{\alpha}{\mu-\tau}
+\notin
+\psi(\mathbb D).
+\]
+Therefore
+\[
+  \left|
+  \frac{\alpha}{\mu-\tau}
+  \right|
+  \ge
+  \frac14,
+\]
+and consequently
+\[
+  |\alpha|
+  \ge
+  \frac{|\mu-\tau|}{4}.
+\]
+Taking the supremum over \(\mu,\tau\in E\) yields
+\[
+  |\phi'(\infty)|
+  =
+  |\alpha|
+  \ge
+  \frac{\operatorname{diam}E}{4}.
+\]
+\end{proof}
+
+
+\begin{remark}[A Forward Input]
+\label{rem:mergelyan-koebe-forward-input}
+The only forward dependency in the proof of Mergelyan's theorem is the
+Koebe one-quarter theorem used above.  Its proof in the next chapter is
+independent of Mergelyan's theorem, so no circularity is introduced.
+
+The numerical constant \(1/4\) is not incidental: it will reappear in
+Section~\ref{sec:analytic-capacity} as a lower bound for the analytic capacity of a continuum.
+\end{remark}
+
+
+\subsection{Replacing the Cauchy Kernel}
+
+The next lemma is the technical heart of the argument.  Near a continuum
+lying outside \(K\), it constructs a bounded holomorphic replacement for
+the singular kernel
+\[
+  \frac1{z-\zeta}.
+\]
+
+\begin{lemma}[Local Replacement of the Cauchy Kernel]
+\label{lem:mergelyan-kernel-replacement}
+Let
+\[
+  E\subset D(P,r)
+\]
+be compact and connected, with
+\[
+  \operatorname{diam}E\ge\frac r2,
+\]
+and assume that
+\[
+  \widehat{\mathbb C}\setminus E
+\]
+is connected.
+
+Then, for every
+\[
+  \zeta\in D(P,r),
+\]
+there exists a holomorphic function
+\[
+  \phi_\zeta:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb C
+\]
+such that
+
+\begin{enumerate}
+  \item
+  \[
+    |\phi_\zeta(z)|
+    <
+    \frac{600}{r},
+    \qquad
+    z\in\widehat{\mathbb C}\setminus E;
+  \]
+
+  \item
+  \[
+    \left|
+      \phi_\zeta(z)-\frac1{z-\zeta}
+    \right|
+    \le
+    \frac{5000r^2}{|z-\zeta|^3},
+  \]
+  for
+  \[
+    z\in
+    \mathbb C\setminus(E\cup\{\zeta\});
+  \]
+
+  \item the function
+  \[
+    (\zeta,z)
+    \longmapsto
+    \phi_\zeta(z)
+  \]
+  is jointly continuous for
+  \[
+    \zeta\in D(P,r),
+    \qquad
+    z\in\widehat{\mathbb C}\setminus E.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Translation allows us to assume
+\[
+  P=0.
+\]
+By \cref{prop:continuum-exterior-disc}, choose a conformal map
+\[
+  \phi:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb D
+\]
+with
+\[
+  \phi(\infty)=0.
+\]
+Set
+\[
+  \alpha=\phi'(\infty)
+\]
+and define
+\[
+  h(z)
+  =
+  \frac1\alpha\phi(z).
+\]
+
+Since
+\[
+  \operatorname{diam}E\ge\frac r2,
+\]
+\cref{lem:mergelyan-exterior-estimate} gives
+\[
+  |\alpha|
+  \ge
+  \frac{\operatorname{diam}E}{4}
+  \ge
+  \frac r8.
+\]
+Therefore
+\[
+  |h(z)|
+  \le
+  \frac1{|\alpha|}
+  \le
+  \frac8r.
+\]
+
+Let
+\[
+  \beta=\frac{h''(\infty)}2.
+\]
+Because
+\[
+  E\subset D(0,r),
+\]
+the function
+\[
+  w\longmapsto h(1/w)
+\]
+is holomorphic in \(D(0,1/r)\) and bounded there by \(8/r\).
+The Cauchy estimates therefore give
+\[
+  |\beta|\le8r.
+\]
+
+For
+\[
+  \zeta\in D(0,r),
+\]
+define
+\[
+  \boxed{
+  \phi_\zeta(z)
+  =
+  h(z)+(\zeta-\beta)h(z)^2.
+  }
+\]
+
+Since
+\[
+  |\zeta-\beta|
+  \le
+  |\zeta|+|\beta|
+  <
+  9r,
+\]
+we have
+\begin{align*}
+  |\phi_\zeta(z)|
+  &\le
+  |h(z)|
+  +
+  |\zeta-\beta||h(z)|^2
+  \\
+  &\le
+  \frac8r
+  +
+  9r\left(\frac8r\right)^2
+  \\
+  &<
+  \frac{600}{r}.
+\end{align*}
+This proves property (1).
+
+To prove property (2), expand \(h\) at infinity in powers centered at
+\(\zeta\).  For
+\[
+  |z-\zeta|>2r,
+\]
+write
+\[
+  h(z)
+  =
+  \frac1{z-\zeta}
+  +
+  \frac{\mu}{(z-\zeta)^2}
+  +
+  O\!\left(\frac1{|z-\zeta|^3}\right).
+\]
+Since
+\[
+  h'(\infty)=1,
+\]
+the coefficient of \((z-\zeta)^{-1}\) is \(1\).
+
+Re-expanding about infinity,
+\[
+  \frac1{z-\zeta}
+  =
+  \frac1z+\frac{\zeta}{z^2}+O(z^{-3}),
+\]
+and hence
+\[
+  h(z)
+  =
+  \frac1z
+  +
+  \frac{\zeta+\mu}{z^2}
+  +
+  O(z^{-3}).
+\]
+By the definition of \(\beta\),
+\[
+  \zeta+\mu=\beta,
+\]
+so
+\[
+  \mu=\beta-\zeta.
+\]
+
+Consequently the choice
+\[
+  \phi_\zeta
+  =
+  h+(\zeta-\beta)h^2
+\]
+cancels the second-order term.  Thus
+\[
+  \eta(z)
+  =
+  \left(
+    \phi_\zeta(z)-\frac1{z-\zeta}
+  \right)(z-\zeta)^3
+\]
+is bounded near infinity.  The apparent singularity at \(z=\zeta\) is
+removable, so \(\eta\) is holomorphic on
+\[
+  \widehat{\mathbb C}\setminus E.
+\]
+
+If
+\[
+  z\in\widehat{\mathbb C}\setminus E,
+  \qquad
+  |z|<r,
+\]
+then
+\[
+  |z-\zeta|<2r.
+\]
+Hence, using property (1),
+\begin{align*}
+  |\eta(z)|
+  &\le
+  |\phi_\zeta(z)|\,|z-\zeta|^3
+  +
+  |z-\zeta|^2
+  \\
+  &<
+  \frac{600}{r}\,8r^3
+  +
+  4r^2
+  \\
+  &<
+  5000r^2.
+\end{align*}
+
+The maximum modulus principle on
+\(\widehat{\mathbb C}\setminus E\) therefore yields
+\[
+  |\eta(z)|
+  \le
+  5000r^2.
+\]
+Equivalently,
+\[
+  \left|
+    \phi_\zeta(z)-\frac1{z-\zeta}
+  \right|
+  \le
+  \frac{5000r^2}{|z-\zeta|^3}.
+\]
+This proves property (2).
+
+Finally,
+\[
+  \phi_\zeta(z)
+  =
+  h(z)+(\zeta-\beta)h(z)^2
+\]
+is manifestly jointly continuous in \((\zeta,z)\), proving property (3).
+\end{proof}
+
+
+\subsection{The Cauchy--Green Representation}
+
+We now introduce the analytic mechanism that measures the failure of a
+\(C^1\) function to be holomorphic.  Write
+\[
+  \zeta=\xi+i\eta,
+  \qquad
+  dA(\zeta)=d\xi\,d\eta,
+\]
+and recall
+\[
+  \frac{\partial}{\partial\bar\zeta}
+  =
+  \frac12
+  \left(
+    \frac{\partial}{\partial\xi}
+    +
+    i\frac{\partial}{\partial\eta}
+  \right).
+\]
+
+\begin{lemma}[Cauchy--Green Formula]
+\label{lem:cauchy-green-compact-support}
+Let
+\[
+  \varphi\in C^1(\mathbb C)
+\]
+vanish outside a compact set.  Then, for every \(z\in\mathbb C\),
+\[
+  \boxed{
+  \varphi(z)
+  =
+  -\frac1\pi
+  \iint_{\mathbb C}
+  \frac{
+    (\partial\varphi/\partial\bar\zeta)(\zeta)
+  }{
+    \zeta-z
+  }
+  \,dA(\zeta).
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(R>0\) so large that
+\[
+  \operatorname{supp}\varphi
+  \subset
+  D(0,R).
+\]
+Green's theorem, applied to
+\[
+  \frac{\varphi(\zeta)}{\zeta-z},
+\]
+gives
+\[
+  \varphi(z)
+  =
+  \frac1{2\pi i}
+  \int_{\partial D(0,R)}
+  \frac{\varphi(\zeta)}{\zeta-z}\,d\zeta
+  -
+  \frac1\pi
+  \iint_{D(0,R)}
+  \frac{
+    (\partial\varphi/\partial\bar\zeta)(\zeta)
+  }{
+    \zeta-z
+  }
+  \,dA(\zeta).
+\]
+The boundary integral vanishes because
+\[
+  \varphi\equiv0
+  \quad\text{on }\partial D(0,R).
+\]
+Since \(R\) may be chosen arbitrarily large beyond the support of
+\(\varphi\), the claimed formula follows.
+\end{proof}
+
+
+We next choose an explicit smoothing kernel whose estimates will remain
+uniform as its support shrinks.
+
+\begin{lemma}[A Compactly Supported Smoothing Kernel]
+\label{lem:mergelyan-mollifier}
+Define
+\[
+  \widetilde\lambda(z)
+  =
+  \begin{cases}
+    (1-|z|^2)^2,
+      & |z|\le1,
+      \\[4pt]
+    0,
+      & |z|>1.
+  \end{cases}
+\]
+For \(r>0\), set
+\[
+  \boxed{
+  \lambda_r(z)
+  =
+  \frac{3}{\pi r^2}
+  \widetilde\lambda\!\left(\frac zr\right).
+  }
+\]
+
+Then:
+
+\begin{enumerate}
+  \item
+  \[
+    \iint_{\mathbb C}
+    \lambda_r(\zeta)\,dA(\zeta)
+    =
+    1;
+  \]
+
+  \item
+  \[
+    \lambda_r\in C_c^1(\mathbb C);
+  \]
+
+  \item if \(P\in\mathbb C\) and \(f\) is holomorphic on \(D(P,r)\), then
+  \[
+    \iint_{\mathbb C}
+    f(P-\zeta)\lambda_r(\zeta)\,dA(\zeta)
+    =
+    f(P);
+  \]
+
+  \item
+  \[
+    |\nabla\lambda_r|
+    \le
+    \frac4{r^3};
+  \]
+
+  \item
+  \[
+    \iint_{\mathbb C}
+    \frac{\partial\lambda_r}{\partial\bar\zeta}(\zeta)
+    \,dA(\zeta)
+    =
+    0;
+  \]
+
+  \item
+  \[
+    \iint_{\mathbb C}
+    \left|
+      \frac{\partial\lambda_r}{\partial\bar\zeta}(\zeta)
+    \right|
+    \,dA(\zeta)
+    \le
+    \frac{2\pi}{r}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A polar-coordinate computation gives
+\[
+  \iint_{\mathbb C}
+  \widetilde\lambda(\zeta)\,dA(\zeta)
+  =
+  2\pi
+  \int_0^1
+  (1-s^2)^2s\,ds
+  =
+  \frac\pi3.
+\]
+Therefore the normalization constant in \(\lambda_r\) is exactly the one
+required in property (1).  Indeed, by the change of variables
+\[
+  \zeta=r\omega,
+\]
+\[
+  \iint_{\mathbb C}
+  \lambda_r(\zeta)\,dA(\zeta)
+  =
+  \frac3\pi
+  \iint_{\mathbb C}
+  \widetilde\lambda(\omega)\,dA(\omega)
+  =
+  1.
+\]
+
+Property (2) follows directly from the fact that both
+\[
+  \widetilde\lambda
+  \quad\text{and}\quad
+  \nabla\widetilde\lambda
+\]
+vanish on \(|z|=1\).
+
+For property (3), polar coordinates give
+\begin{align*}
+  &
+  \iint_{\mathbb C}
+  f(P-\zeta)\lambda_r(\zeta)\,dA(\zeta)
+  \\
+  &=
+  \frac{3}{\pi r^2}
+  \int_0^r
+  \left(1-\frac{s^2}{r^2}\right)^2
+  s
+  \left[
+    \int_0^{2\pi}
+    f(P-se^{i\theta})\,d\theta
+  \right]
+  ds.
+\end{align*}
+Since \(f\) is holomorphic on \(D(P,r)\), the mean-value formula gives
+\[
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  f(P-se^{i\theta})\,d\theta
+  =
+  f(P).
+\]
+The remaining radial integral is precisely the normalization integral from
+property (1).  Hence
+\[
+  \iint_{\mathbb C}
+  f(P-\zeta)\lambda_r(\zeta)\,dA(\zeta)
+  =
+  f(P).
+\]
+
+For \(|z|\le1\),
+\[
+  |\nabla\widetilde\lambda(z)|
+  \le
+  2(1-|z|^2)\cdot2|z|.
+\]
+Together with the chain rule and the scaling in the definition of
+\(\lambda_r\), this yields the convenient estimate
+\[
+  |\nabla\lambda_r|
+  \le
+  \frac4{r^3}.
+\]
+This is property (4).
+
+Because \(\lambda_r\) has compact support,
+\[
+  \iint_{\mathbb C}
+  \frac{\partial\lambda_r}{\partial x}\,dx\,dy
+  =
+  0
+\]
+and likewise
+\[
+  \iint_{\mathbb C}
+  \frac{\partial\lambda_r}{\partial y}\,dx\,dy
+  =
+  0.
+\]
+Hence
+\[
+  \iint_{\mathbb C}
+  \frac{\partial\lambda_r}{\partial\bar\zeta}\,dA
+  =
+  0,
+\]
+which is property (5).
+
+Finally,
+\[
+  \left|
+  \frac{\partial\lambda_r}{\partial\bar\zeta}
+  \right|
+  \le
+  \frac12|\nabla\lambda_r|,
+\]
+and the support of the derivative is contained in
+\[
+  \overline{D(0,r)}.
+\]
+Therefore
+\[
+  \iint_{\mathbb C}
+  \left|
+    \frac{\partial\lambda_r}{\partial\bar\zeta}
+  \right|
+  dA
+  \le
+  \frac12\frac4{r^3}\pi r^2
+  =
+  \frac{2\pi}{r}.
+\]
+\end{proof}
+
+
+\subsection{Regularization of the Boundary Data}
+
+Let
+\[
+  f\in C(K)\cap H(K^\circ).
+\]
+By the Tietze extension theorem, applied to the real and imaginary parts,
+\(f\) extends continuously to \(\mathbb C\).  Multiplying the extension by
+a compactly supported continuous cutoff which equals \(1\) on a
+neighborhood of \(K\), we may assume that the extension has compact support.
+We continue to denote it by \(f\).
+
+For \(\delta>0\), define the modulus of continuity
+\[
+  \boxed{
+  \omega(\delta)
+  =
+  \sup_{|z-w|\le\delta}
+  |f(z)-f(w)|.
+  }
+\]
+Since \(f\) has compact support, it is uniformly continuous, and hence
+\[
+  \lim_{\delta\to0^+}\omega(\delta)=0.
+\]
+
+For \(r>0\), define
+\[
+  F(z)
+  =
+  \iint_{\mathbb C}
+  \lambda_r(z-\zeta)f(\zeta)\,dA(\zeta).
+\]
+After the change of variables \(\zeta\mapsto z-\zeta\), this may also be
+written
+\[
+  F(z)
+  =
+  \iint_{\mathbb C}
+  f(z-\zeta)\lambda_r(\zeta)\,dA(\zeta).
+\]
+
+Set
+\[
+  U
+  =
+  \left\{
+    z\in K:
+    \operatorname{dist}(z,\mathbb C\setminus K)>r
+  \right\}
+\]
+and
+\[
+  H
+  =
+  (\operatorname{supp}F)\setminus U.
+\]
+
+Thus \(U\) consists of the points lying at least distance \(r\) inside
+\(K\), while \(H\) contains the region in which the smoothing procedure may
+fail to preserve holomorphicity.
+
+
+\begin{lemma}[Properties of the Regularization]
+\label{lem:mergelyan-regularization}
+The function \(F\) defined above satisfies:
+
+\begin{enumerate}
+  \item
+  \[
+    F\in C_c^1(\mathbb C);
+  \]
+
+  \item
+  \[
+    F(z)=f(z),
+    \qquad
+    z\in U;
+  \]
+
+  \item
+  \[
+    |F(z)-f(z)|
+    \le
+    \omega(r),
+    \qquad
+    z\in\mathbb C;
+  \]
+
+  \item
+  \[
+    \left|
+      \frac{\partial F}{\partial\bar z}(z)
+    \right|
+    \le
+    \frac{4\pi}{r}\omega(r),
+    \qquad
+    z\in\mathbb C;
+  \]
+
+  \item
+  \[
+    \boxed{
+    F(z)
+    =
+    -\frac1\pi
+    \iint_H
+    \frac{
+      (\partial F/\partial\bar\zeta)(\zeta)
+    }{
+      \zeta-z
+    }
+    \,dA(\zeta)
+    }
+  \]
+  for every \(z\in\mathbb C\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since both \(f\) and \(\lambda_r\) have compact support, so does \(F\).
+Differentiation under the integral sign is justified by the compact support
+and \(C^1\)-regularity of \(\lambda_r\), and gives
+\[
+  \frac{\partial F}{\partial x}(z)
+  =
+  \iint_{\mathbb C}
+  \frac{\partial\lambda_r}{\partial x}(z-\zeta)
+  f(\zeta)\,dA(\zeta),
+\]
+with the analogous formula for \(\partial F/\partial y\).
+Hence
+\[
+  F\in C_c^1(\mathbb C).
+\]
+
+If \(z\in U\), then
+\[
+  D(z,r)\subset K^\circ.
+\]
+Since the support of \(\lambda_r\) lies in \(\overline{D(0,r)}\), property
+(3) of \cref{lem:mergelyan-mollifier} gives
+\[
+  F(z)
+  =
+  \iint_{\mathbb C}
+  f(z-\zeta)\lambda_r(\zeta)\,dA(\zeta)
+  =
+  f(z).
+\]
+This proves property (2).
+
+Using the normalization of \(\lambda_r\),
+\begin{align*}
+  |F(z)-f(z)|
+  &=
+  \left|
+    \iint_{\mathbb C}
+    \bigl(f(z-\zeta)-f(z)\bigr)
+    \lambda_r(\zeta)\,dA(\zeta)
+  \right|
+  \\
+  &\le
+  \iint_{\mathbb C}
+  |f(z-\zeta)-f(z)|
+  \lambda_r(\zeta)\,dA(\zeta).
+\end{align*}
+The integrand vanishes outside \(|\zeta|\le r\), and therefore
+\[
+  |f(z-\zeta)-f(z)|
+  \le
+  \omega(r).
+\]
+Hence
+\[
+  |F(z)-f(z)|
+  \le
+  \omega(r)
+  \iint_{\mathbb C}\lambda_r(\zeta)\,dA(\zeta)
+  =
+  \omega(r).
+\]
+
+For the \(\bar\partial\)-estimate, write
+\begin{align*}
+  \frac{\partial F}{\partial\bar z}(z)
+  &=
+  \iint_{\mathbb C}
+  \frac{\partial\lambda_r}{\partial\bar\zeta}(\zeta)
+  f(z-\zeta)\,dA(\zeta)
+  \\
+  &=
+  \iint_{\mathbb C}
+  \frac{\partial\lambda_r}{\partial\bar\zeta}(\zeta)
+  \bigl(f(z-\zeta)-f(z)\bigr)
+  \,dA(\zeta),
+\end{align*}
+where property (5) of
+\cref{lem:mergelyan-mollifier} was used in the second line.
+
+Therefore
+\begin{align*}
+  \left|
+    \frac{\partial F}{\partial\bar z}(z)
+  \right|
+  &\le
+  \omega(r)
+  \iint_{\mathbb C}
+  \left|
+    \frac{\partial\lambda_r}{\partial\bar\zeta}(\zeta)
+  \right|
+  dA(\zeta)
+  \\
+  &\le
+  \frac{4\pi}{r}\omega(r).
+\end{align*}
+The final constant is deliberately nonsharp; only its independence of
+\(r\) and \(f\) matters.
+
+Finally, \cref{lem:cauchy-green-compact-support} gives
+\[
+  F(z)
+  =
+  -\frac1\pi
+  \iint_{\mathbb C}
+  \frac{
+    (\partial F/\partial\bar\zeta)(\zeta)
+  }{
+    \zeta-z
+  }
+  \,dA(\zeta).
+\]
+On \(U\), property (2) gives \(F=f\), and \(f\) is holomorphic there.
+Thus
+\[
+  \frac{\partial F}{\partial\bar\zeta}=0
+  \qquad\text{on }U.
+\]
+It also vanishes outside \(\operatorname{supp}F\).  Hence the integral may
+be restricted to
+\[
+  H=(\operatorname{supp}F)\setminus U,
+\]
+which proves property (5).
+\end{proof}
+
+
+The previous lemma isolates the essential difficulty:
+\[
+  \boxed{
+  \bar\partial F
+  \text{ is small and is supported only in the boundary region }H.
+  }
+\]
+We now remove this defect without changing \(F\) appreciably on \(K\).
+
+
+\subsection{Boundary Correction and the Proof of Mergelyan's Theorem}
+
+Because every point of \(H\) lies within distance \(r\) of
+\(\mathbb C\setminus K\), the compact set \(H\) can be covered by finitely
+many discs
+\[
+  D(P_1,r'),\ldots,D(P_k,r'),
+\]
+where
+\[
+  r'>r
+\]
+is chosen only slightly larger than \(r\), and
+\[
+  P_j\notin K.
+\]
+
+Since
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+is connected, for every \(j\) there is a piecewise linear path
+\[
+  \gamma_j
+  \subset
+  \widehat{\mathbb C}\setminus K
+\]
+joining \(P_j\) to \(\infty\).  Let \(\widetilde\gamma_j\) denote the image
+of the path and set
+\[
+  E_j
+  =
+  \widetilde\gamma_j
+  \cap
+  \overline{D(P_j,r/2)},
+\]
+taking the initial connected component if this intersection is not connected.
+
+Then
+\[
+  \operatorname{diam}E_j\ge\frac r2,
+  \qquad
+  E_j\cap K=\varnothing,
+\]
+and
+\[
+  \widehat{\mathbb C}\setminus E_j
+\]
+is connected.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.93]
+
+  % Compact set K
+  \draw[thick, smooth cycle]
+    plot coordinates{
+      (-2.8,-0.4)
+      (-2.1,-1.25)
+      (-0.9,-1.45)
+      (0.1,-1.15)
+      (1.15,-1.45)
+      (2.45,-0.75)
+      (2.75,0.30)
+      (2.05,1.20)
+      (0.95,1.42)
+      (-0.15,1.13)
+      (-1.30,1.42)
+      (-2.45,0.75)
+    };
+
+  \node at (0,-0.05) {$K$};
+
+  % Boundary layer indication
+  \draw[dashed, smooth cycle]
+    plot coordinates{
+      (-3.15,-0.50)
+      (-2.45,-1.58)
+      (-0.95,-1.82)
+      (0.10,-1.50)
+      (1.22,-1.82)
+      (2.82,-0.92)
+      (3.12,0.38)
+      (2.36,1.55)
+      (1.00,1.78)
+      (-0.18,1.48)
+      (-1.42,1.78)
+      (-2.82,0.94)
+    };
+
+  \node[right] at (2.95,1.15) {$H$};
+
+  % Local discs
+  \draw (-2.45,0.55) circle (0.72);
+  \fill (-2.75,0.70) circle (1.5pt);
+  \node at (-3.61,0.44) {$P_1$};
+
+  \draw (1.90,-0.95) circle (0.72);
+  \fill (2.20,-1.12) circle (1.5pt);
+  \node at (3.12,-0.99) {$P_2$};
+
+  \draw (1.65,1.12) circle (0.72);
+  \fill (1.90,1.43) circle (1.5pt);
+  \node at (2.71,1.62) {$P_3$};
+
+  % Paths to infinity
+  \draw[thick,->]
+    (-2.75,0.70)
+    .. controls (-3.45,1.05) and (-3.55,1.75) ..
+    (-4.00,2.35);
+
+  \draw[thick,->]
+    (2.20,-1.12)
+    .. controls (2.95,-1.55) and (3.40,-1.85) ..
+    (4.05,-2.30);
+
+  \draw[thick,->]
+    (1.90,1.43)
+    .. controls (2.35,1.90) and (2.85,2.10) ..
+    (3.55,2.42);
+
+  \node at (-2.95,1.94) {$E_1$};
+  \node at (3.74,-1.57) {$E_2$};
+  \node at (2.15,2.32) {$E_3$};
+
+\end{tikzpicture}
+\caption{The boundary correction in Mergelyan's theorem.  The region
+supporting \(\bar\partial F\) is covered by discs centered outside \(K\).
+Connectedness of the complement supplies paths from the centers to infinity;
+their initial pieces \(E_j\) provide the continua used in the kernel
+replacement lemma.}
+\label{fig:mergelyan-boundary-correction}
+\end{figure}
+
+
+By \cref{lem:mergelyan-kernel-replacement}, for every \(j\) there is a
+family
+\[
+  \phi_\zeta^j,
+  \qquad
+  \zeta\in D(P_j,r),
+\]
+holomorphic on
+\[
+  \widehat{\mathbb C}\setminus E_j,
+\]
+such that
+\begin{equation}
+\label{eq:mergelyan-kernel-bound-one}
+  |\phi_\zeta^j(z)|
+  <
+  \frac{600}{r}
+\end{equation}
+and
+\begin{equation}
+\label{eq:mergelyan-kernel-bound-two}
+  \left|
+    \phi_\zeta^j(z)
+    -
+    \frac1{z-\zeta}
+  \right|
+  \le
+  \frac{5000r^2}{|z-\zeta|^3}.
+\end{equation}
+
+Put
+\[
+  \widetilde H_j
+  =
+  H\cap D(P_j,r).
+\]
+Make these sets disjoint by defining
+\[
+  H_1=\widetilde H_1,
+\]
+\[
+  H_2=\widetilde H_2\setminus H_1,
+\]
+and, inductively,
+\[
+  H_j
+  =
+  \widetilde H_j
+  \setminus
+  \bigcup_{\ell<j}H_\ell.
+\]
+Then
+\[
+  H
+  =
+  \bigcup_{j=1}^k H_j
+\]
+up to irrelevant boundary sets.
+
+Define
+\begin{equation}
+\label{eq:mergelyan-G-definition}
+  \boxed{
+  G(z)
+  =
+  \sum_{j=1}^k
+  \frac1\pi
+  \iint_{H_j}
+  \frac{\partial F}{\partial\bar\zeta}(\zeta)
+  \phi_\zeta^j(z)
+  \,dA(\zeta).
+  }
+\end{equation}
+
+For fixed \(\zeta\in H_j\), the function
+\[
+  z\longmapsto\phi_\zeta^j(z)
+\]
+is holomorphic on
+\[
+  \widehat{\mathbb C}\setminus E_j.
+\]
+Joint continuity permits differentiation under the integral sign on compact
+subsets.  Therefore \(G\) is holomorphic on
+\[
+  \widehat{\mathbb C}
+  \setminus
+  \bigcup_{j=1}^kE_j.
+\]
+Since
+\[
+  E_j\cap K=\varnothing,
+\]
+there is an open neighborhood \(V\) of \(K\) on which \(G\) is holomorphic.
+
+It remains to compare \(G\) and \(F\).
+
+
+\begin{proof}[Proof of \cref{thm:mergelyan}]
+For \(z\in V\), property (5) of
+\cref{lem:mergelyan-regularization} gives
+\[
+  F(z)
+  =
+  \sum_{j=1}^k
+  \frac1\pi
+  \iint_{H_j}
+  \frac{\partial F}{\partial\bar\zeta}(\zeta)
+  \frac1{z-\zeta}
+  \,dA(\zeta).
+\]
+Hence
+\begin{align*}
+  |G(z)-F(z)|
+  &\le
+  \frac1\pi
+  \sum_{j=1}^k
+  \iint_{H_j}
+  \left|
+    \frac{\partial F}{\partial\bar\zeta}(\zeta)
+  \right|
+  \left|
+    \phi_\zeta^j(z)
+    -
+    \frac1{z-\zeta}
+  \right|
+  dA(\zeta)
+  \\
+  &\le
+  \frac{4\omega(r)}{r}
+  \sum_{j=1}^k
+  \iint_{H_j}
+  \left|
+    \phi_\zeta^j(z)
+    -
+    \frac1{z-\zeta}
+  \right|
+  dA(\zeta).
+\end{align*}
+
+We split each integral into the near region
+\[
+  H_j\cap D(z,2r)
+\]
+and the far region
+\[
+  H_j\setminus D(z,2r).
+\]
+
+On the near region, use
+\cref{eq:mergelyan-kernel-bound-one}.  Since the sets \(H_j\) are disjoint,
+\begin{align*}
+  &
+  \frac{4\omega(r)}{r}
+  \sum_{j=1}^k
+  \iint_{H_j\cap D(z,2r)}
+  |\phi_\zeta^j(z)|
+  \,dA(\zeta)
+  \\
+  &\le
+  \frac{2400\omega(r)}{r^2}
+  \operatorname{area}D(z,2r)
+  \\
+  &=
+  9600\pi\,\omega(r).
+\end{align*}
+
+The remaining near-field contribution from the Cauchy kernel satisfies
+\[
+  \iint_{|\zeta-z|<2r}
+  \frac1{|z-\zeta|}
+  \,dA(\zeta)
+  =
+  2\pi
+  \int_0^{2r}d\rho
+  =
+  4\pi r,
+\]
+and therefore contributes only
+\[
+  O(\omega(r)).
+\]
+
+On the far region,
+\cref{eq:mergelyan-kernel-bound-two} gives
+\begin{align*}
+  &
+  \frac{4\omega(r)}{r}
+  \sum_{j=1}^k
+  \iint_{H_j\setminus D(z,2r)}
+  \frac{5000r^2}{|z-\zeta|^3}
+  \,dA(\zeta)
+  \\
+  &\le
+  20000r\,\omega(r)
+  \iint_{|z-\zeta|\ge2r}
+  \frac1{|z-\zeta|^3}
+  \,dA(\zeta).
+\end{align*}
+Polar coordinates give
+\[
+  \iint_{|z-\zeta|\ge2r}
+  \frac1{|z-\zeta|^3}
+  \,dA(\zeta)
+  =
+  2\pi
+  \int_{2r}^{\infty}
+  \frac{d\rho}{\rho^2}
+  =
+  \frac{\pi}{r}.
+\]
+Hence the far-field contribution is at most
+\[
+  20000\pi\,\omega(r).
+\]
+
+Combining the estimates,
+\[
+  |G(z)-F(z)|
+  \le
+  29600\pi\,\omega(r)
+  +
+  O(\omega(r)),
+  \qquad
+  z\in V.
+\]
+In particular, there is a universal constant \(C>0\), independent of
+\(r\), such that for all sufficiently small \(r\),
+\[
+  \boxed{
+  \|G-F\|_K
+  \le
+  C\omega(r).
+  }
+\]
+
+On the other hand,
+\cref{lem:mergelyan-regularization} gives
+\[
+  \|F-f\|_K
+  \le
+  \omega(r).
+\]
+
+Now \(G\) is holomorphic on a neighborhood of \(K\), and
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+is connected.  By the polynomial form of Runge's theorem,
+\cref{cor:runge-polynomial}, there exists a polynomial \(p\) such that
+\[
+  \|G-p\|_K
+  <
+  \omega(r).
+\]
+Therefore
+\begin{align*}
+  \|f-p\|_K
+  &\le
+  \|f-F\|_K
+  +
+  \|F-G\|_K
+  +
+  \|G-p\|_K
+  \\
+  &\le
+  (C+2)\omega(r).
+\end{align*}
+
+Since
+\[
+  \omega(r)\longrightarrow0
+  \qquad
+  \text{as }r\to0^+,
+\]
+we may choose \(r\) sufficiently small that
+\[
+  (C+2)\omega(r)<\varepsilon.
+\]
+Thus
+\[
+  \|f-p\|_K<\varepsilon,
+\]
+which proves Mergelyan's theorem.
+\end{proof}
+
+
+\begin{remark}[What the Proof Actually Repairs]
+\label{rem:mergelyan-proof-mechanism}
+The passage from Runge to Mergelyan does not replace the approximation
+theorem at the end of the argument.  Runge remains the final step.
+
+The new work is entirely devoted to manufacturing a function \(G\) that
+\emph{is} holomorphic on a neighborhood of \(K\), starting from
+\[
+  f\in C(K)\cap H(K^\circ).
+\]
+The proof uses exactly three mechanisms:
+\[
+  \boxed{
+  \text{smoothing}
+  \;+\;
+  \bar\partial\text{-representation}
+  \;+\;
+  \text{local replacement of the Cauchy kernel}.
+  }
+\]
+Once these have produced \(G\), the original Runge theorem applies without
+further modification.
+\end{remark}
+
+
+\subsection{The Finitely Connected Version}
+
+The same proof yields a rational approximation theorem when the complement
+has finitely many components.
+
+\begin{theorem}[Mergelyan Approximation with Finitely Many Complement Components]
+\label{thm:mergelyan-finitely-connected}
+Let \(K\subset\mathbb C\) be compact and suppose that
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+has only finitely many connected components.
+
+If
+\[
+  f\in C(K)
+\]
+is holomorphic on \(K^\circ\), then, for every \(\varepsilon>0\), there
+exists a rational function \(r\), all of whose poles lie in
+\[
+  \widehat{\mathbb C}\setminus K,
+\]
+such that
+\[
+  \boxed{
+  \sup_{z\in K}|f(z)-r(z)|<\varepsilon.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+All analytic steps in the proof of \cref{thm:mergelyan} remain unchanged:
+the extension of \(f\), the regularization \(F\), the estimate for
+\(\bar\partial F\), and the Cauchy--Green representation require no
+connectedness assumption on the complement.
+
+Only the geometric boundary-correction step changes.  Since
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+has finitely many components, the discs covering the support of
+\(\bar\partial F\) can be grouped according to the component of the
+complement containing their centers.  In each component one chooses the
+corresponding continua \(E_j\), and
+\cref{lem:mergelyan-kernel-replacement} is applied componentwise.
+
+The resulting function \(G\) is again holomorphic on a neighborhood of
+\(K\) and satisfies
+\[
+  \|G-f\|_K\longrightarrow0
+  \qquad
+  \text{as }r\to0^+.
+\]
+Runge's theorem, now in its rational rather than polynomial form, approximates
+\(G\) uniformly on \(K\) by a rational function whose poles lie in the
+components of
+\[
+  \widehat{\mathbb C}\setminus K.
+\]
+The same triangle inequality as before completes the proof.
+\end{proof}
+
+
+\begin{exercise}[Tracing the Finite-Component Modification]
+\label{ex:mergelyan-finite-components-proof}
+In the proof of
+\cref{thm:mergelyan-finitely-connected}, verify explicitly that the sets
+\(E_j\) used in the boundary correction may be selected component by
+component so that each corresponding replacement kernel is holomorphic on a
+neighborhood of \(K\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Partition the centers \(P_j\) of the boundary-covering discs according to
+the connected component of
+\(\widehat{\mathbb C}\setminus K\) containing \(P_j\).
+Within each component join \(P_j\) to a fixed point of that component, or
+to \(\infty\) in the unbounded component, by paths avoiding \(K\).
+Take the initial pieces inside the relevant discs exactly as in the connected
+case.
+
+Each resulting \(E_j\) remains disjoint from \(K\), has diameter comparable
+to \(r\), and has connected complement.  The kernel replacement lemma
+therefore applies separately to every \(E_j\).  Since only finitely many
+components occur, the resulting finite sum defines a function holomorphic
+on a common neighborhood of \(K\).
+\end{proofidea}
+
+
+
+\section{Some Remarks about Analytic Capacity}
+\label{sec:analytic-capacity}
+
+\BALocalMission[SECTION MISSION]{
+Introduce analytic capacity as the extremal quantity naturally attached to
+bounded holomorphic functions on complements of compact sets.  Compute it
+for basic continua, relate it quantitatively to geometric diameter, and reinterpret
+the boundary-correction mechanism in Mergelyan's theorem as a local
+capacity condition for rational approximation.
+}
+
+
+The proof of Mergelyan's theorem in the preceding section contained a
+geometric ingredient that, at first sight, may have appeared merely technical.
+Near every relevant part of the boundary, we constructed a compact continuum
+\(E\) in the complement of \(K\) and used a bounded holomorphic function on
+\(\widehat{\mathbb C}\setminus E\) whose derivative at infinity was
+quantitatively large.
+
+This phenomenon is not accidental.
+
+The correct quantity that measures how strongly a compact set can support
+bounded holomorphic functions on its complement is its
+\emph{analytic capacity}.  Capacity theory therefore provides the natural
+language in which rational approximation and removability problems are
+formulated.
+
+
+\subsection{The Definition of Analytic Capacity}
+
+Recall from the preceding section that if \(f\) is holomorphic near
+\(\infty\), satisfies
+\[
+  f(\infty)=0,
+\]
+and has Laurent expansion
+\[
+  f(z)
+  =
+  \frac{a_1}{z}
+  +
+  \frac{a_2}{z^2}
+  +
+  \cdots
+\]
+near infinity, then
+\[
+  f'(\infty)=a_1.
+\]
+Equivalently,
+\[
+  \boxed{
+  f'(\infty)
+  =
+  \lim_{z\to\infty}zf(z).
+  }
+\]
+
+\begin{definition}[Analytic Capacity]
+\label{def:analytic-capacity}
+Let \(E\subset\mathbb C\) be compact.  Denote by
+\[
+  \mathcal U_E
+\]
+the family of functions \(f\) such that
+
+\begin{enumerate}
+  \item \(f\) is holomorphic on
+  \[
+    \widehat{\mathbb C}\setminus E;
+  \]
+
+  \item
+  \[
+    f(\infty)=0;
+  \]
+
+  \item
+  \[
+    |f(z)|\le1,
+    \qquad
+    z\in\widehat{\mathbb C}\setminus E.
+  \]
+\end{enumerate}
+
+The \emph{analytic capacity} of \(E\) is
+\[
+  \boxed{
+  \gamma(E)
+  =
+  \sup_{f\in\mathcal U_E}
+  |f'(\infty)|.
+  }
+\]
+\end{definition}
+
+
+The quantity \(\gamma(E)\) asks how large the first nontrivial coefficient at
+infinity can be among bounded holomorphic functions supported, in an analytic
+sense, by the obstruction \(E\).
+
+Thus
+\[
+  \gamma(E)=0
+\]
+means that \(E\) is too small to support any normalized bounded holomorphic
+function having nonzero first-order behavior at infinity.
+
+This immediately explains the simplest example.
+
+
+\begin{example}[A Single Point Has Zero Analytic Capacity]
+\label{ex:analytic-capacity-point}
+Let
+\[
+  E=\{z_0\}.
+\]
+Then
+\[
+  \boxed{
+  \gamma(E)=0.
+  }
+\]
+
+Indeed, if \(f\in\mathcal U_E\), then \(f\) is bounded and holomorphic on
+\[
+  \mathbb C\setminus\{z_0\}.
+\]
+The removable singularity theorem extends \(f\) holomorphically across
+\(z_0\).  The resulting entire function is bounded, and hence constant by
+Liouville's theorem.  Since \(f(\infty)=0\),
+\[
+  f\equiv0.
+\]
+Thus
+\[
+  f'(\infty)=0
+\]
+for every admissible \(f\).
+\end{example}
+
+
+Exactly the same argument gives the following consequence.
+
+\begin{corollary}[Finite Sets]
+\label{cor:finite-sets-zero-capacity}
+Every finite subset \(E\subset\mathbb C\) has
+\[
+  \boxed{
+  \gamma(E)=0.
+  }
+\]
+\end{corollary}
+
+
+\begin{remark}[Monotonicity versus Additivity]
+\label{rem:analytic-capacity-additivity}
+Analytic capacity behaves monotonically under inclusion, as we shall prove
+next.  Its behavior under unions is much subtler.
+
+In particular, one should not infer the finite-set result by formally assuming
+an inequality of the form
+\[
+  \gamma(E_1\cup E_2)
+  \le
+  \gamma(E_1)+\gamma(E_2).
+\]
+No such general exact subadditivity principle is needed in this chapter.
+\end{remark}
+
+
+\begin{proposition}[Monotonicity of Analytic Capacity]
+\label{prop:analytic-capacity-monotone}
+Let
+\[
+  E_1\subset E_2\subset\mathbb C
+\]
+be compact.  Then
+\[
+  \boxed{
+  \gamma(E_1)\le\gamma(E_2).
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+If
+\[
+  f\in\mathcal U_{E_1},
+\]
+then \(f\) is holomorphic on
+\[
+  \widehat{\mathbb C}\setminus E_1.
+\]
+Since
+\[
+  \widehat{\mathbb C}\setminus E_2
+  \subset
+  \widehat{\mathbb C}\setminus E_1,
+\]
+the restriction of \(f\) to
+\(\widehat{\mathbb C}\setminus E_2\) belongs to
+\(\mathcal U_{E_2}\).
+
+Hence
+\[
+  \mathcal U_{E_1}
+  \subset
+  \mathcal U_{E_2},
+\]
+and taking the supremum of \(|f'(\infty)|\) gives
+\[
+  \gamma(E_1)\le\gamma(E_2).
+\]
+\end{proof}
+
+
+For later local statements it is convenient to extend the notation slightly.
+
+\begin{definition}[Capacity of an Arbitrary Set]
+\label{def:analytic-capacity-arbitrary-set}
+If \(A\subset\mathbb C\) is not necessarily compact, define
+\[
+  \boxed{
+  \gamma(A)
+  =
+  \sup
+  \left\{
+    \gamma(F):
+    F\subset A,\;
+    F\text{ compact}
+  \right\}.
+  }
+\]
+For compact \(A\), this agrees with
+\cref{def:analytic-capacity}.
+\end{definition}
+
+
+\subsection{Continua and Extremal Conformal Maps}
+
+The class for which analytic capacity can be computed most directly is the
+class of compact sets whose complements are simply connected.
+
+\begin{definition}[Full Continuum]
+\label{def:analytic-capacity-continuum}
+A compact set
+\[
+  E\subset\mathbb C
+\]
+will be called a \emph{continuum} in the present discussion if
+
+\begin{enumerate}
+  \item \(E\) is connected;
+  \item \(E\) contains more than one point;
+  \item
+  \[
+    \widehat{\mathbb C}\setminus E
+  \]
+  is connected.
+\end{enumerate}
+\end{definition}
+
+Every nondegenerate compact convex set is a continuum.  Likewise, a simple
+compact arc is a continuum.
+
+By \cref{prop:continuum-exterior-disc}, if \(E\) is a continuum, there exists
+a conformal mapping
+\[
+  \Phi:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb D
+\]
+such that
+\[
+  \Phi(\infty)=0.
+\]
+
+The derivative of this normalized exterior map is exactly the analytic
+capacity.
+
+
+\begin{proposition}[Analytic Capacity of a Continuum]
+\label{prop:analytic-capacity-continuum}
+Let \(E\subset\mathbb C\) be a continuum, and let
+\[
+  \Phi:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb D
+\]
+be conformal with
+\[
+  \Phi(\infty)=0.
+\]
+Then
+\[
+  \boxed{
+  \gamma(E)
+  =
+  |\Phi'(\infty)|.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  |\Phi(z)|<1
+\]
+on \(\widehat{\mathbb C}\setminus E\) and
+\[
+  \Phi(\infty)=0,
+\]
+we have
+\[
+  \Phi\in\mathcal U_E.
+\]
+Therefore
+\[
+  \gamma(E)
+  \ge
+  |\Phi'(\infty)|.
+\]
+
+For the reverse inequality, let
+\[
+  g\in\mathcal U_E.
+\]
+Define
+\[
+  h
+  =
+  g\circ\Phi^{-1}.
+\]
+Then
+\[
+  h:\mathbb D\to\mathbb D
+\]
+is holomorphic and
+\[
+  h(0)=0.
+\]
+Schwarz's lemma therefore gives
+\[
+  |h(w)|
+  \le
+  |w|,
+  \qquad
+  w\in\mathbb D.
+\]
+Putting
+\[
+  w=\Phi(z),
+\]
+we obtain
+\[
+  |g(z)|
+  \le
+  |\Phi(z)|.
+\]
+
+Since both functions vanish at infinity,
+\[
+  |g'(\infty)|
+  =
+  \lim_{z\to\infty}|zg(z)|
+  \le
+  \lim_{z\to\infty}|z\Phi(z)|
+  =
+  |\Phi'(\infty)|.
+\]
+Taking the supremum over
+\(g\in\mathcal U_E\) yields
+\[
+  \gamma(E)
+  \le
+  |\Phi'(\infty)|.
+\]
+Combining the two inequalities proves the result.
+\end{proof}
+
+
+\begin{remark}[The Extremal Viewpoint]
+\label{rem:analytic-capacity-extremal-map}
+For a continuum, the Riemann map of the exterior is not merely one admissible
+function among many.  It is the extremal one.
+
+Thus the Riemann mapping theorem and Schwarz's lemma convert the variational
+definition
+\[
+  \sup |f'(\infty)|
+\]
+into a geometric conformal invariant.
+
+This is the same extremal philosophy that will appear again in the next
+chapter when normalized univalent functions are studied systematically.
+\end{remark}
+
+
+There is also a potential-theoretic interpretation.  For continua, the
+quantity appearing above coincides with the corresponding logarithmic
+capacity.  We shall not develop logarithmic potential theory here; the point
+for the present chapter is that analytic capacity is the version adapted
+directly to bounded holomorphic functions and rational approximation.
+
+
+\subsection{The Capacity of a Disc}
+
+The normalized exterior map of a disc is explicit.
+
+\begin{proposition}[Analytic Capacity of a Closed Disc]
+\label{prop:analytic-capacity-disc}
+Let
+\[
+  E=\overline{D(P,r)}.
+\]
+Then
+\[
+  \boxed{
+  \gamma(E)=r.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+The function
+\[
+  \Phi(z)
+  =
+  \frac{r}{z-P}
+\]
+is a conformal mapping
+\[
+  \widehat{\mathbb C}\setminus\overline{D(P,r)}
+  \longrightarrow
+  \mathbb D
+\]
+satisfying
+\[
+  \Phi(\infty)=0.
+\]
+
+Moreover,
+\[
+  \Phi(z)
+  =
+  \frac{r}{z}
+  +
+  O\left(\frac1{z^2}\right)
+  \qquad
+  (z\to\infty),
+\]
+and hence
+\[
+  \Phi'(\infty)=r.
+\]
+The conclusion follows from
+\cref{prop:analytic-capacity-continuum}.
+\end{proof}
+
+
+Thus analytic capacity has the dimension of length.  This observation will
+be made precise in a theoretical exercise below by proving the scaling law
+\[
+  \gamma(a+\lambda E)
+  =
+  |\lambda|\gamma(E).
+\]
+
+
+\subsection{Capacity and Diameter}
+
+The exterior estimate used in the proof of Mergelyan's theorem now acquires
+an intrinsic interpretation.
+
+\begin{theorem}[Diameter Bounds for Analytic Capacity]
+\label{thm:analytic-capacity-diameter}
+Let \(E\subset\mathbb C\) be a compact continuum.  Then
+\[
+  \boxed{
+  \frac{\operatorname{diam}E}{4}
+  \le
+  \gamma(E)
+  \le
+  \operatorname{diam}E.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \Phi:
+  \widehat{\mathbb C}\setminus E
+  \longrightarrow
+  \mathbb D
+\]
+be conformal with
+\[
+  \Phi(\infty)=0.
+\]
+By
+\cref{lem:mergelyan-exterior-estimate},
+\[
+  |\Phi'(\infty)|
+  \ge
+  \frac{\operatorname{diam}E}{4}.
+\]
+Using
+\cref{prop:analytic-capacity-continuum},
+\[
+  \gamma(E)
+  =
+  |\Phi'(\infty)|,
+\]
+so
+\[
+  \gamma(E)
+  \ge
+  \frac{\operatorname{diam}E}{4}.
+\]
+
+For the opposite inequality, let
+\[
+  r=\operatorname{diam}E.
+\]
+Choose any
+\[
+  P\in E.
+\]
+Then
+\[
+  E\subset\overline{D(P,r)}.
+\]
+By monotonicity and
+\cref{prop:analytic-capacity-disc},
+\[
+  \gamma(E)
+  \le
+  \gamma\bigl(\overline{D(P,r)}\bigr)
+  =
+  r.
+\]
+Hence
+\[
+  \gamma(E)
+  \le
+  \operatorname{diam}E.
+\]
+\end{proof}
+
+
+The lower estimate is precisely the estimate that appeared earlier in the
+construction of the replacement Cauchy kernels.  Capacity now explains why
+that estimate was useful.
+
+
+\subsection{What Analytic Capacity Was Measuring in Mergelyan's Proof}
+
+Return to the boundary-correction argument in
+Section~\ref{sec:mergelyan-theorem}.
+
+Near a point
+\[
+  P\in\partial K,
+\]
+the construction produced a compact continuum \(E_j\) contained in the
+complement of \(K\), with
+\[
+  \operatorname{diam}E_j
+  \ge
+  \frac r2,
+\]
+and lying inside a disc whose radius was comparable with \(r\).
+
+By
+\cref{thm:analytic-capacity-diameter},
+\[
+  \gamma(E_j)
+  \ge
+  \frac{\operatorname{diam}E_j}{4}
+  \ge
+  \frac r8.
+\]
+Consequently, after enlarging the local disc by only a fixed numerical factor,
+\[
+  \boxed{
+  \gamma\bigl(D(P,4r)\setminus K\bigr)
+  \ge
+  \gamma(E_j)
+  \ge
+  \frac r8.
+  }
+\]
+
+Thus the relevant part of the complement has analytic capacity comparable to
+the geometric scale \(r\).
+
+This is the real content of the geometric construction.
+
+
+\begin{observation}[Capacity Behind the Kernel Replacement]
+\label{obs:capacity-kernel-replacement}
+The proof of Mergelyan's theorem may now be read schematically as
+\[
+  \boxed{
+  \text{large local analytic capacity}
+  }
+  \]
+\[
+  \Downarrow
+\]
+\[
+  \boxed{
+  \text{bounded holomorphic functions with large }
+  f'(\infty)
+  }
+\]
+\[
+  \Downarrow
+\]
+\[
+  \boxed{
+  \text{replacement of }
+  \frac1{z-\zeta}
+  \text{ near the boundary}
+  }
+\]
+\[
+  \Downarrow
+\]
+\[
+  \boxed{
+  \text{holomorphic correction of the }
+  \bar\partial\text{-defect}
+  }
+\]
+\[
+  \Downarrow
+\]
+\[
+  \boxed{
+  \text{rational approximation}.
+  }
+\]
+
+Analytic capacity is therefore not an unrelated invariant appended to the end
+of the chapter.  It records quantitatively the exact geometric resource used
+in the proof of Mergelyan's theorem.
+\end{observation}
+
+
+This observation leads to a deeper version of the approximation theorem.
+
+
+\Needspace{18\baselineskip}
+\subsection{A Capacity-Theoretic Mergelyan Theorem}
+
+\begin{theorem}[Capacity Criterion for Rational Approximation]
+\label{thm:capacity-mergelyan}
+Let
+\[
+  K\subset\mathbb C
+\]
+be compact.  Suppose that there exists a constant
+\[
+  C>0
+\]
+such that, for every
+\[
+  P\in\partial K
+\]
+and every
+\[
+  \delta>0,
+\]
+one has
+\[
+  \boxed{
+  \gamma\bigl(D(P,\delta)\setminus K\bigr)
+  \ge
+  C\delta.
+  }
+\]
+
+Then every function
+\[
+  f\in C(K)
+  \]
+that is holomorphic on \(K^\circ\) can be uniformly approximated on \(K\)
+by rational functions whose poles lie in
+\[
+  \widehat{\mathbb C}\setminus K.
+\]
+\end{theorem}
+
+
+\begin{proofidea}[Capacity Replaces the Geometric Continua]
+The proof is a capacity-theoretic refinement of the argument in
+Section~\ref{sec:mergelyan-theorem}.
+
+There, the connectedness hypothesis on the complement was used to manufacture
+explicit continua \(E_j\) satisfying
+\[
+  \operatorname{diam}E_j
+  \asymp
+  \delta.
+\]
+The diameter estimate then supplied bounded holomorphic functions on
+\(\widehat{\mathbb C}\setminus E_j\) whose derivatives at infinity were of
+size comparable with \(\delta\).
+
+The present hypothesis assumes exactly this analytic information directly:
+\[
+  \gamma\bigl(D(P,\delta)\setminus K\bigr)
+  \gtrsim
+  \delta.
+\]
+Hence, at every boundary scale, one can choose normalized bounded
+holomorphic functions with enough first-order strength at infinity to carry
+out the local Cauchy-kernel correction.
+
+The smoothing and Cauchy--Green parts of the Mergelyan proof remain
+unchanged.  What changes is only the mechanism that supplies the correction
+functions.
+
+A full proof belongs to the deeper theory of analytic capacity and rational
+approximation; the present theorem is retained here to expose the structural
+meaning of the preceding elementary proof.
+\end{proofidea}
+
+
+The criterion immediately gives a useful geometric consequence.
+
+
+\begin{corollary}[Uniformly Large Complement Components]
+\label{cor:capacity-mergelyan-components}
+Let
+\[
+  K\subset\mathbb C
+\]
+be compact, and let
+\[
+  \{U_j\}
+\]
+be the connected components of
+\[
+  \widehat{\mathbb C}\setminus K.
+\]
+Suppose that there exists
+\[
+  \delta_0>0
+\]
+such that
+\[
+  \boxed{
+  \operatorname{diam}U_j
+  \ge
+  \delta_0
+  }
+\]
+for every component \(U_j\).
+
+Then every
+\[
+  f\in C(K)\cap H(K^\circ)
+\]
+can be uniformly approximated on \(K\) by rational functions with poles in
+\[
+  \widehat{\mathbb C}\setminus K.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix
+\[
+  P\in\partial K.
+\]
+For sufficiently small \(\delta>0\), choose
+\[
+  Q\in D(P,\delta/8)\setminus K.
+\]
+Let \(U_j\) be the complementary component containing \(Q\).
+
+Since
+\[
+  \operatorname{diam}U_j
+  \ge
+  \delta_0,
+\]
+and \(\delta\) is small compared with \(\delta_0\), there is a point of
+\(U_j\) lying outside \(D(P,\delta/2)\).  Because planar domains are
+arcwise connected, an arc in \(U_j\) joining these two points contains an
+initial compact subarc \(E\) satisfying
+\[
+  E\subset D(P,\delta)\setminus K
+\]
+and
+\[
+  \operatorname{diam}E
+  \ge
+  c\delta
+\]
+for a universal numerical constant \(c>0\).
+
+Taking a simple subarc if necessary, \(E\) is a continuum.  Hence
+\cref{thm:analytic-capacity-diameter} gives
+\[
+  \gamma\bigl(D(P,\delta)\setminus K\bigr)
+  \ge
+  \gamma(E)
+  \ge
+  \frac{c}{4}\delta.
+\]
+
+Thus the capacity condition of
+\cref{thm:capacity-mergelyan}
+holds at all sufficiently small scales.
+
+For the remaining bounded range of \(\delta\), monotonicity allows the
+constant to be decreased uniformly.  For sufficiently large \(\delta\),
+the disc contains a long continuum in the unbounded complementary
+component, giving the same linear lower bound after one further reduction
+of the constant.
+
+Hence there exists \(C>0\) such that
+\[
+  \gamma\bigl(D(P,\delta)\setminus K\bigr)
+  \ge
+  C\delta
+\]
+for all \(P\in\partial K\) and all \(\delta>0\).
+The conclusion now follows from
+\cref{thm:capacity-mergelyan}.
+\end{proof}
+
+
+\begin{remark}[From Topology to Quantitative Geometry]
+\label{rem:runge-mergelyan-capacity-progression}
+The three approximation results of this chapter may now be viewed as a
+progression.
+
+Runge's theorem uses the components of
+\[
+  \widehat{\mathbb C}\setminus K
+\]
+to determine where poles must be placed.
+
+Mergelyan's theorem replaces neighborhood holomorphicity by continuity on
+\(K\) and holomorphicity on \(K^\circ\), provided the complement has
+sufficiently simple topology.
+
+The capacity criterion goes further: it replaces the global topological
+condition by a quantitative local requirement measuring how much bounded
+holomorphic structure survives in the complement near every boundary point.
+\end{remark}
+
+
+\Needspace{18\baselineskip}
+\subsection{Two Short Theoretical Exercises}
+
+\begin{exercise}[Affine Covariance of Analytic Capacity]
+\label{ex:analytic-capacity-scaling}
+Let \(E\subset\mathbb C\) be compact,
+\(a\in\mathbb C\), and
+\(\lambda\in\mathbb C\setminus\{0\}\).
+Prove that
+\[
+  \boxed{
+  \gamma(a+\lambda E)
+  =
+  |\lambda|\gamma(E).
+  }
+\]
+In particular,
+\[
+  \gamma(2E)=2\gamma(E).
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If
+\[
+  f(z)
+  =
+  \frac{c}{z}+O(z^{-2})
+\]
+belongs to \(\mathcal U_E\), consider
+\[
+  g(z)
+  =
+  f\left(\frac{z-a}{\lambda}\right).
+\]
+Then
+\[
+  g\in\mathcal U_{a+\lambda E}
+\]
+and
+\[
+  g(z)
+  =
+  \frac{\lambda c}{z}
+  +
+  O(z^{-2}).
+\]
+Hence
+\[
+  |g'(\infty)|
+  =
+  |\lambda|
+  |f'(\infty)|.
+\]
+Taking suprema gives one inequality.  Apply the same argument to the inverse
+affine map
+\[
+  z\longmapsto\frac{z-a}{\lambda}
+\]
+to obtain the reverse inequality.
+\end{proofidea}
+
+
+\begin{exercise}[Capacity of a Half-Disc]
+\label{ex:analytic-capacity-half-disc}
+Let
+\[
+  E
+  =
+  \left\{
+    z\in\mathbb C:
+    |z|\le1,\;
+    \Re z\ge0
+  \right\}.
+\]
+Compute \(\gamma(E)\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The set \(E\) is a continuum, so
+\cref{prop:analytic-capacity-continuum}
+reduces the problem to determining the first Laurent coefficient at infinity
+of the normalized exterior Riemann map.
+
+A standard Schwarz--Christoffel construction for the exterior of a half-disc,
+normalized to send infinity to \(0\), gives
+\[
+  \Phi(z)
+  =
+  \frac{4}{3\sqrt3}\frac1z
+  +
+  O\left(\frac1{z^2}\right).
+\]
+Therefore
+\[
+  \boxed{
+  \gamma(E)
+  =
+  \frac{4}{3\sqrt3}.
+  }
+\]
+
+The important point is not the particular algebraic form of the conformal
+map, but the principle
+\[
+  \gamma(E)
+  =
+  |\Phi'(\infty)|.
+\]
+\end{proofidea}
+
+
+\begin{remark}[Bridge to Univalent Function Theory]
+\label{rem:capacity-to-schlicht}
+This chapter began with approximation by rational functions and ends with an
+extremal problem for normalized conformal maps.
+
+The decisive estimates involved
+\[
+  f(\infty)=0,
+  \qquad
+  f'(\infty),
+\]
+Schwarz's lemma, the Riemann mapping theorem, and ultimately the Koebe
+one-quarter phenomenon.
+
+The next chapter reverses the viewpoint.  Rather than using normalized
+univalent functions as auxiliary tools, we study them as objects in their own
+right: their coefficients, distortion, boundary behavior, and the function
+spaces naturally associated with them.
+\end{remark}
+
+
+
+\Needspace{19\baselineskip}
+\section{Exercises}
+\label{sec:rational-approximation-exercises}
+
+
+\begin{exercise}[A Function with Pathological Radial Behavior]
+\label{ex:ch12-pathological-radial-behavior}
+\ACACompactDisplays
+Let
+\[
+  0<R_1<R_2,
+  \qquad
+  \varepsilon>0,
+\]
+and suppose that \(f\) is holomorphic on a neighborhood of
+\(\overline{D(0,R_2)}\).
+
+\begin{enumerate}
+  \item[(a)]
+  Show that there exists a polynomial \(p\) such that
+  \[
+    |p(z)|<\varepsilon
+    \qquad
+    (|z|\le R_1),
+  \]
+  while, for every
+  \[
+    \theta\in[0,2\pi),
+  \]
+  there exist
+  \[
+    s_1,s_2\in[R_1,R_2]
+  \]
+  satisfying
+  \[
+    |f(s_1e^{i\theta})+p(s_1e^{i\theta})|
+    <
+    \varepsilon
+  \]
+  and
+  \[
+    |f(s_2e^{i\theta})+p(s_2e^{i\theta})|
+    >
+    \frac1{\varepsilon}.
+  \]
+
+  \item[(b)]
+  Let
+  \[
+    0<R_1<R_2<\cdots<1,
+    \qquad
+    R_j\longrightarrow1.
+  \]
+  Construct inductively polynomials \(p_j\) such that
+  \[
+    |p_j(z)|<2^{-j},
+    \qquad
+    |z|\le R_j,
+  \]
+  and, for every \(\theta\), there exist
+  \[
+    s_{j,1},s_{j,2}\in[R_j,R_{j+1}]
+  \]
+  such that
+  \[
+    \left|
+      \sum_{\ell=1}^{j}
+      p_\ell(s_{j,1}e^{i\theta})
+    \right|
+    <
+    2^{-j}
+  \]
+  and
+  \[
+    \left|
+      \sum_{\ell=1}^{j}
+      p_\ell(s_{j,2}e^{i\theta})
+    \right|
+    >
+    2^j.
+  \]
+
+  \item[(c)]
+  Prove that
+  \[
+    F(z)
+    =
+    \sum_{j=1}^{\infty}p_j(z)
+  \]
+  converges normally on \(\mathbb D\) and defines a holomorphic function
+  there.
+
+  \item[(d)]
+  Prove that for no
+  \[
+    \theta\in[0,2\pi)
+  \]
+  does the radial limit
+  \[
+    \lim_{r\to1^-}F(re^{i\theta})
+  \]
+  exist.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For part (a), choose numbers
+\[
+  R_1<a<b<c<d<R_2.
+\]
+Inside the annuli
+\[
+  a\le|z|\le b
+  \qquad\text{and}\qquad
+  c\le|z|\le d,
+\]
+choose two disjoint simple spiral arcs
+\[
+  \Gamma_0,
+  \qquad
+  \Gamma_M,
+\]
+each of which meets every ray
+\[
+  \{re^{i\theta}:r>0\}.
+\]
+They may be chosen so that
+\[
+  K
+  =
+  \overline{D(0,R_1)}
+  \cup
+  \Gamma_0
+  \cup
+  \Gamma_M
+\]
+has connected complement.
+
+Choose a constant \(M\) so large that
+\[
+  M-\varepsilon>\frac1{\varepsilon}.
+\]
+Define a continuous function \(g\) on \(K\) by
+\[
+  g(z)
+  =
+  \begin{cases}
+    0,
+      & z\in\overline{D(0,R_1)},
+      \\[4pt]
+    -f(z),
+      & z\in\Gamma_0,
+      \\[4pt]
+    M-f(z),
+      & z\in\Gamma_M.
+  \end{cases}
+\]
+The three pieces of \(K\) are separated, so \(g\) is continuous.
+Moreover, the only nonempty interior of \(K\) lies in
+\(\overline{D(0,R_1)}\), where \(g\equiv0\).  Hence
+\[
+  g\in C(K)\cap H(K^\circ).
+\]
+
+Mergelyan's theorem supplies a polynomial \(p\) such that
+\[
+  |p(z)-g(z)|<\varepsilon
+  \qquad
+  (z\in K).
+\]
+On \(\overline{D(0,R_1)}\),
+\[
+  |p(z)|<\varepsilon.
+\]
+Every ray meets \(\Gamma_0\), so for some
+\(s_1\in[R_1,R_2]\),
+\[
+  |f(s_1e^{i\theta})+p(s_1e^{i\theta})|
+  <
+  \varepsilon.
+\]
+Likewise every ray meets \(\Gamma_M\), so for some
+\(s_2\in[R_1,R_2]\),
+\[
+  |f(s_2e^{i\theta})+p(s_2e^{i\theta})-M|
+  <
+  \varepsilon.
+\]
+Therefore
+\[
+  |f(s_2e^{i\theta})+p(s_2e^{i\theta})|
+  >
+  M-\varepsilon
+  >
+  \frac1{\varepsilon}.
+\]
+This proves part (a).
+
+For part (b), suppose
+\[
+  p_1,\ldots,p_{j-1}
+\]
+have already been chosen and put
+\[
+  S_{j-1}
+  =
+  \sum_{\ell=1}^{j-1}p_\ell.
+\]
+Apply part (a) to
+\[
+  f=S_{j-1},
+  \qquad
+  R_1=R_j,
+  \qquad
+  R_2=R_{j+1},
+  \qquad
+  \varepsilon=2^{-j}.
+\]
+The resulting polynomial \(p_j\) satisfies
+\[
+  |p_j(z)|<2^{-j}
+  \qquad
+  (|z|\le R_j),
+\]
+and, for every \(\theta\), there are
+\[
+  s_{j,1},s_{j,2}\in[R_j,R_{j+1}]
+\]
+for which
+\[
+  |S_j(s_{j,1}e^{i\theta})|
+  <
+  2^{-j}
+\]
+and
+\[
+  |S_j(s_{j,2}e^{i\theta})|
+  >
+  2^j,
+\]
+where
+\[
+  S_j=\sum_{\ell=1}^{j}p_\ell.
+\]
+The induction is complete.
+
+For part (c), let
+\[
+  L\subset\mathbb D
+\]
+be compact.  Choose \(j_0\) such that
+\[
+  L\subset D(0,R_{j_0}).
+\]
+If \(j\ge j_0\), then
+\[
+  |p_j(z)|<2^{-j}
+  \qquad
+  (z\in L).
+\]
+Hence
+\[
+  \sum_{j=j_0}^{\infty}|p_j(z)|
+  \le
+  \sum_{j=j_0}^{\infty}2^{-j}
+\]
+uniformly on \(L\).
+The Weierstrass \(M\)-test shows that
+\[
+  \sum_{j=1}^{\infty}p_j
+\]
+converges uniformly on every compact subset of \(\mathbb D\).
+Therefore \(F\) is holomorphic on \(\mathbb D\).
+
+Finally fix \(\theta\).  Since
+\[
+  s_{j,k}\in[R_j,R_{j+1}],
+\]
+we have
+\[
+  s_{j,k}\longrightarrow1
+  \qquad
+  (k=1,2).
+\]
+For \(m>j\),
+\[
+  s_{j,k}\le R_{j+1}\le R_m,
+\]
+and hence
+\[
+  |p_m(s_{j,k}e^{i\theta})|
+  <
+  2^{-m}.
+\]
+Thus
+\[
+  \left|
+    F(s_{j,k}e^{i\theta})
+    -
+    S_j(s_{j,k}e^{i\theta})
+  \right|
+  \le
+  \sum_{m=j+1}^{\infty}2^{-m}
+  =
+  2^{-j}.
+\]
+
+At the first sequence of points,
+\[
+  |F(s_{j,1}e^{i\theta})|
+  <
+  2^{1-j}
+  \longrightarrow0.
+\]
+At the second sequence,
+\[
+  |F(s_{j,2}e^{i\theta})|
+  >
+  2^j-2^{-j}
+  \longrightarrow\infty.
+\]
+Thus the values along the same radius have two incompatible subsequential
+behaviors.  Therefore
+\[
+  \lim_{r\to1^-}F(re^{i\theta})
+\]
+does not exist for any \(\theta\).
+\end{solution}
+
+
+\begin{exercise}[Runge Approximation on an Arbitrary Open Set]
+\label{ex:ch12-runge-open-set}
+Let
+\[
+  \Omega\subset\mathbb C
+\]
+be open and let
+\[
+  f\in H(\Omega).
+\]
+Prove that there exists a sequence of rational functions
+\[
+  \{r_n\}
+\]
+whose poles all lie in
+\[
+  \widehat{\mathbb C}\setminus\Omega
+\]
+such that
+\[
+  r_n\longrightarrow f
+\]
+uniformly on compact subsets of \(\Omega\).
+\end{exercise}
+
+\begin{solution}
+We first construct an exhaustion adapted to Runge's theorem.
+
+For \(n\ge1\), set
+\[
+  L_n
+  =
+  \left\{
+    z\in\Omega:
+    |z|\le n,\;
+    \operatorname{dist}(z,\mathbb C\setminus\Omega)
+    \ge
+    \frac1n
+  \right\}.
+\]
+Each \(L_n\) is compact and
+\[
+  \bigcup_{n=1}^{\infty}L_n=\Omega.
+\]
+
+Enlarge \(L_n\), if necessary, by adjoining every bounded component of
+\[
+  \mathbb C\setminus L_n
+\]
+whose closure lies entirely in \(\Omega\).  Denote the resulting compact set
+by \(K_n\).  The construction may be arranged so that
+\[
+  K_n\subset K_{n+1},
+  \qquad
+  \bigcup_{n=1}^{\infty}K_n=\Omega,
+\]
+and every connected component of
+\[
+  \widehat{\mathbb C}\setminus K_n
+\]
+contains a point of
+\[
+  \widehat{\mathbb C}\setminus\Omega.
+\]
+
+Choose one such point from every complementary component.  Runge's theorem,
+with these points as permitted pole locations, gives a rational function
+\(r_n\) whose poles lie in
+\[
+  \widehat{\mathbb C}\setminus\Omega
+\]
+and such that
+\[
+  \sup_{z\in K_n}|r_n(z)-f(z)|
+  <
+  2^{-n}.
+\]
+
+Now let
+\[
+  L\subset\Omega
+\]
+be compact.  Since the \(K_n\) exhaust \(\Omega\), there exists \(N\) such
+that
+\[
+  L\subset K_n
+  \qquad
+  (n\ge N).
+\]
+Therefore
+\[
+  \sup_{z\in L}|r_n(z)-f(z)|
+  \le
+  2^{-n}
+  \longrightarrow0.
+\]
+Thus
+\[
+  r_n\longrightarrow f
+\]
+normally on \(\Omega\).
+
+When
+\[
+  \Omega=\mathbb C,
+\]
+the only permitted pole is \(\infty\), and the approximants are polynomials.
+\end{solution}
+
+
+\begin{exercise}[Analytic Capacity of a Line Segment]
+\label{ex:ch12-capacity-segment}
+Let
+\[
+  E=[a,b]\subset\mathbb R,
+  \qquad
+  a<b.
+\]
+Compute \(\gamma(E)\).
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  c=\frac{a+b}{2},
+  \qquad
+  \ell=\frac{b-a}{2},
+\]
+and introduce
+\[
+  w=\frac{z-c}{\ell}.
+\]
+Then \(E\) is transformed into
+\[
+  [-1,1].
+\]
+
+Choose the branch of
+\[
+  \sqrt{w^2-1}
+\]
+on
+\[
+  \widehat{\mathbb C}\setminus[-1,1]
+\]
+satisfying
+\[
+  \sqrt{w^2-1}
+  \sim
+  w
+  \qquad
+  (w\to\infty).
+\]
+The function
+\[
+  \psi(w)
+  =
+  w-\sqrt{w^2-1}
+\]
+maps
+\[
+  \widehat{\mathbb C}\setminus[-1,1]
+\]
+conformally onto \(\mathbb D\), with
+\[
+  \psi(\infty)=0.
+\]
+
+Hence
+\[
+  \Phi(z)
+  =
+  \psi\left(\frac{z-c}{\ell}\right)
+\]
+is the normalized exterior Riemann map for \(E\).
+
+As \(w\to\infty\),
+\[
+  \sqrt{w^2-1}
+  =
+  w\sqrt{1-\frac1{w^2}}
+  =
+  w-\frac1{2w}+O(w^{-3}).
+\]
+Therefore
+\[
+  \psi(w)
+  =
+  \frac1{2w}
+  +
+  O(w^{-3}).
+\]
+Substituting
+\[
+  w=\frac{z-c}{\ell},
+\]
+we obtain
+\[
+  \Phi(z)
+  =
+  \frac{\ell}{2(z-c)}
+  +
+  O(z^{-3})
+  =
+  \frac{\ell}{2z}
+  +
+  O(z^{-2}).
+\]
+Thus
+\[
+  \Phi'(\infty)
+  =
+  \frac{\ell}{2}
+  =
+  \frac{b-a}{4}.
+\]
+
+By
+\cref{prop:analytic-capacity-continuum},
+\[
+  \boxed{
+  \gamma([a,b])
+  =
+  \frac{b-a}{4}.
+  }
+\]
+\end{solution}
+
+
+\begin{exercise}[Existence of an Extremal Function]
+\label{ex:ch12-ahlfors-extremal}
+Let
+\[
+  E\subset\mathbb C
+\]
+be a nonempty compact set.  Prove that there exists
+\[
+  f\in\mathcal U_E
+\]
+such that
+\[
+  \boxed{
+  |f'(\infty)|=\gamma(E).
+  }
+\]
+\end{exercise}
+
+\begin{solution}
+If
+\[
+  \gamma(E)=0,
+\]
+the zero function is an extremal function.  Assume therefore that
+\[
+  \gamma(E)>0.
+\]
+
+By the definition of the supremum, choose
+\[
+  f_n\in\mathcal U_E
+\]
+such that
+\[
+  |f_n'(\infty)|
+  \longrightarrow
+  \gamma(E).
+\]
+Multiplying \(f_n\) by unimodular constants does not change membership in
+\(\mathcal U_E\), so we may assume
+\[
+  f_n'(\infty)\ge0
+\]
+and
+\[
+  f_n'(\infty)
+  \longrightarrow
+  \gamma(E).
+\]
+
+Since
+\[
+  |f_n|\le1
+\]
+on
+\[
+  \widehat{\mathbb C}\setminus E,
+\]
+the family \(\{f_n\}\) is normal there.  Passing to a subsequence, we may
+assume that
+\[
+  f_n\longrightarrow f
+\]
+uniformly on compact subsets of
+\[
+  \widehat{\mathbb C}\setminus E.
+\]
+The limit \(f\) is holomorphic and satisfies
+\[
+  |f|\le1.
+\]
+
+Near infinity use the coordinate
+\[
+  w=\frac1z.
+\]
+Set
+\[
+  F_n(w)=f_n(1/w).
+\]
+Then \(F_n\) is holomorphic in a fixed neighborhood of \(0\),
+\[
+  F_n(0)=0,
+\]
+and
+\[
+  F_n\longrightarrow F
+\]
+uniformly on compact subsets, where
+\[
+  F(w)=f(1/w).
+\]
+The theorem on convergence of derivatives therefore gives
+\[
+  F_n'(0)\longrightarrow F'(0).
+\]
+But
+\[
+  F_n'(0)=f_n'(\infty),
+  \qquad
+  F'(0)=f'(\infty).
+\]
+Hence
+\[
+  f'(\infty)
+  =
+  \gamma(E).
+\]
+
+Thus
+\[
+  f\in\mathcal U_E
+\]
+and
+\[
+  |f'(\infty)|=\gamma(E).
+\]
+
+Such an extremal function is usually called an
+\emph{Ahlfors function} of \(E\), after an appropriate normalization.
+\end{solution}
+
+
+\begin{exercise}[A Baire-Category Obstruction]
+\label{ex:ch12-baire-pointwise-limit}
+Prove that there is no sequence of polynomials
+\[
+  \{p_n\}
+\]
+which converges pointwise on all of \(\mathbb C\) to a function \(g\) such
+that
+
+\begin{enumerate}
+  \item \(g=0\) on one dense subset of \(\mathbb C\);
+  \item \(g=1\) on another dense subset of \(\mathbb C\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+We use the standard Baire-category fact that a pointwise limit of continuous
+functions on a complete metric space has points of continuity on a dense set.
+
+For completeness, we indicate the mechanism.
+
+Suppose
+\[
+  p_n(z)\longrightarrow g(z)
+\]
+pointwise.  Fix \(k\ge1\).  For \(N\ge1\), define
+\[
+  F_{N,k}
+  =
+  \bigcap_{m,n\ge N}
+  \left\{
+    z\in\mathbb C:
+    |p_m(z)-p_n(z)|
+    \le
+    \frac1k
+  \right\}.
+\]
+Every \(F_{N,k}\) is closed because the polynomials are continuous.
+
+Pointwise convergence implies that for every \(z\in\mathbb C\) there is some
+\(N\) such that
+\[
+  z\in F_{N,k}.
+\]
+Hence
+\[
+  \mathbb C
+  =
+  \bigcup_{N=1}^{\infty}F_{N,k}.
+\]
+
+By the Baire category theorem, inside every nonempty open set there is a
+smaller nonempty open set on which the tail of the sequence has uniformly
+small oscillation.  Passing to the pointwise limit shows that \(g\) has
+arbitrarily small oscillation on arbitrarily small open sets.
+
+Applying this argument successively for
+\[
+  k=1,2,3,\ldots
+\]
+shows that the set of continuity points of \(g\) contains a dense
+\(G_\delta\) subset of \(\mathbb C\).
+
+On the other hand, suppose that
+\[
+  g=0
+\]
+on a dense set \(A\) and
+\[
+  g=1
+\]
+on a dense set \(B\).
+Fix any \(z_0\in\mathbb C\).  There are sequences
+\[
+  a_n\in A,
+  \qquad
+  b_n\in B
+\]
+such that
+\[
+  a_n\to z_0,
+  \qquad
+  b_n\to z_0.
+\]
+But
+\[
+  g(a_n)=0,
+  \qquad
+  g(b_n)=1.
+\]
+Thus \(g\) cannot be continuous at \(z_0\).
+
+Since \(z_0\) was arbitrary, \(g\) is nowhere continuous, contradicting the
+Baire-category conclusion.
+
+Therefore no such sequence of polynomials exists.
+\end{solution}
+
+
+\begin{exercise}[Analytic Capacity and Removable Sets]
+\label{ex:ch12-capacity-removability}
+Let
+\[
+  U\subset\mathbb C
+\]
+be open and let
+\[
+  E\subset U
+\]
+be compact.  Suppose that
+\[
+  f\in H(U\setminus E)
+\]
+is bounded.
+
+Find a capacity-theoretic condition on \(E\) which guarantees that \(f\)
+extends holomorphically to all of \(U\).
+\end{exercise}
+
+\begin{solution}
+The correct condition is
+\[
+  \boxed{
+  \gamma(E)=0.
+  }
+\]
+
+We explain why this is the natural removability condition.
+
+First observe that
+\[
+  \gamma(E)=0
+\]
+forces
+\[
+  \widehat{\mathbb C}\setminus E
+\]
+to be connected.
+
+Indeed, suppose that \(V\) were a bounded component of
+\(\mathbb C\setminus E\).  Choose
+\[
+  a\in V.
+\]
+On the unbounded component define
+\[
+  h(z)=\frac1{z-a},
+\]
+and define \(h\) to be \(0\) on \(V\) and on all other complementary
+components.
+
+Because the components are disjoint open sets, \(h\) is holomorphic on
+\[
+  \widehat{\mathbb C}\setminus E.
+\]
+Furthermore \(h\) is bounded: the point \(a\) has positive distance from
+the other complementary components.  At infinity,
+\[
+  h(z)=\frac1z+O(z^{-2}),
+\]
+so after multiplication by a suitable constant we obtain an element of
+\(\mathcal U_E\) with nonzero derivative at infinity.  This contradicts
+\[
+  \gamma(E)=0.
+\]
+
+Thus the complement is connected.
+
+We next record a standard Cauchy decomposition.  Since \(E\Subset U\), a
+finite Jordan system in \(U\setminus E\) surrounding \(E\), together with
+the Cauchy integral formula, decomposes \(f\) on \(U\setminus E\) as
+\[
+  \boxed{
+  f=f_0+f_\infty,
+  }
+\]
+where
+\[
+  f_0\in H(U)
+\]
+and
+\[
+  f_\infty
+  \in
+  H(\widehat{\mathbb C}\setminus E),
+  \qquad
+  f_\infty(\infty)=0.
+\]
+Since \(f\) is bounded near \(E\) and \(f_0\) is holomorphic there,
+\(f_\infty=f-f_0\) is bounded near \(E\).  Away from \(E\) it is continuous
+on compact sets and tends to \(0\) at infinity.  Hence \(f_\infty\) is bounded
+on
+\[
+  \widehat{\mathbb C}\setminus E.
+\]
+
+We claim that
+\[
+  f_\infty\equiv0.
+\]
+Suppose otherwise.  Since the complement of \(E\) is connected,
+\(f_\infty\) is nonzero on the unbounded component.  Write its Laurent
+expansion at infinity as
+\[
+  f_\infty(z)
+  =
+  \frac{a_m}{z^m}
+  +
+  \frac{a_{m+1}}{z^{m+1}}
+  +
+  \cdots,
+\]
+where
+\[
+  a_m\neq0
+\]
+and \(m\ge1\).
+
+Define
+\[
+  g(z)
+  =
+  z^{m-1}f_\infty(z).
+\]
+Because \(E\) is compact, multiplication by \(z^{m-1}\) preserves boundedness
+on bounded subsets of the complement, while near infinity
+\[
+  g(z)
+  =
+  \frac{a_m}{z}
+  +
+  O(z^{-2}).
+\]
+Thus \(g\) is bounded and holomorphic on
+\[
+  \widehat{\mathbb C}\setminus E,
+\]
+satisfies
+\[
+  g(\infty)=0,
+\]
+and
+\[
+  g'(\infty)=a_m\neq0.
+\]
+After dividing by its supremum norm, \(g\) becomes an admissible function
+for analytic capacity having nonzero derivative at infinity.  Hence
+\[
+  \gamma(E)>0,
+\]
+a contradiction.
+
+Therefore
+\[
+  f_\infty\equiv0,
+\]
+and consequently
+\[
+  f=f_0
+\]
+on \(U\setminus E\).
+Since \(f_0\in H(U)\), it is the desired holomorphic extension of \(f\).
+
+Thus
+\[
+  \boxed{
+  \gamma(E)=0
+  }
+\]
+is precisely the capacity-theoretic removability condition for bounded
+holomorphic functions.
+\end{solution}
+
+
+\begin{exercise}[An Entire Function with Four Different Asymptotic Behaviors]
+\label{ex:ch12-entire-four-asymptotics}
+Construct an entire function \(f\) such that
+\[
+  \lim_{x\to+\infty}f(x)=+\infty,
+\]
+\[
+  \lim_{x\to-\infty}f(x)=-\infty,
+\]
+while
+\[
+  \lim_{y\to+\infty}f(iy)=1
+\]
+and
+\[
+  \lim_{y\to-\infty}f(iy)=-1.
+\]
+\end{exercise}
+
+\begin{solution}
+Introduce the entire error function
+\[
+  \operatorname{erf}(w)
+  =
+  \frac{2}{\sqrt\pi}
+  \int_0^w e^{-\zeta^2}\,d\zeta.
+\]
+The integral is path independent because
+\[
+  e^{-\zeta^2}
+\]
+is entire.
+
+On the real axis,
+\[
+  \operatorname{erf}(t)
+  \longrightarrow1
+  \qquad
+  (t\to+\infty)
+\]
+and
+\[
+  \operatorname{erf}(t)
+  \longrightarrow-1
+  \qquad
+  (t\to-\infty),
+\]
+by the Gaussian integral.
+
+Define
+\[
+  \boxed{
+  f(z)
+  =
+  ze^{z^2}
+  +
+  \operatorname{erf}(-iz)
+  \exp\!\left(-e^{z^2}\right).
+  }
+\]
+Each factor is entire, so \(f\) is entire.
+
+Consider first \(z=iy\).  Then
+\[
+  ze^{z^2}
+  =
+  iy\,e^{-y^2}
+  \longrightarrow0.
+\]
+Moreover,
+\[
+  -i(iy)=y
+\]
+and
+\[
+  \exp\!\left(-e^{(iy)^2}\right)
+  =
+  \exp(-e^{-y^2})
+  \longrightarrow1.
+\]
+Hence
+\[
+  f(iy)
+  =
+  iy\,e^{-y^2}
+  +
+  \operatorname{erf}(y)e^{-e^{-y^2}},
+\]
+so
+\[
+  \lim_{y\to+\infty}f(iy)=1
+\]
+and
+\[
+  \lim_{y\to-\infty}f(iy)=-1.
+\]
+
+Now let \(z=x\in\mathbb R\).  The first term satisfies
+\[
+  xe^{x^2}
+  \longrightarrow
+  \begin{cases}
+    +\infty,
+      & x\to+\infty,
+      \\[4pt]
+    -\infty,
+      & x\to-\infty.
+  \end{cases}
+\]
+
+It remains to show that the second term tends to zero.
+Along the segment from \(0\) to \(-ix\),
+\[
+  \operatorname{erf}(-ix)
+  =
+  -\frac{2i}{\sqrt\pi}
+  \int_0^x e^{t^2}\,dt.
+\]
+Therefore
+\[
+  |\operatorname{erf}(-ix)|
+  \le
+  \frac{2}{\sqrt\pi}
+  |x|e^{x^2}.
+\]
+Consequently,
+\[
+  \left|
+    \operatorname{erf}(-ix)
+    e^{-e^{x^2}}
+  \right|
+  \le
+  \frac{2}{\sqrt\pi}
+  |x|e^{x^2-e^{x^2}}
+  \longrightarrow0.
+\]
+
+Thus the first term determines the behavior on the real axis, while the
+second term determines the behavior on the imaginary axis.  Hence \(f\)
+has all four required limits.
+\end{solution}
+
+
+\begin{exercise}[A Swiss-Cheese Obstruction to Rational Approximation]
+\label{ex:ch12-swiss-cheese}
+Show that there exist pairwise disjoint open discs
+\[
+  D(a_j,r_j)
+  \Subset
+  \mathbb D
+\]
+with pairwise disjoint closures such that
+
+\begin{enumerate}
+  \item
+  \[
+    \bigcup_{j=1}^{\infty}D(a_j,r_j)
+  \]
+  is dense in \(\mathbb D\);
+
+  \item
+  \[
+    \sum_{j=1}^{\infty}r_j<1;
+  \]
+
+  \item if
+  \[
+    K
+    =
+    \overline{\mathbb D}
+    \setminus
+    \bigcup_{j=1}^{\infty}D(a_j,r_j),
+  \]
+  then there exists
+  \[
+    f\in C(K)\cap H(K^\circ)
+  \]
+  which cannot be uniformly approximated on \(K\) by rational functions
+  whose poles lie in
+  \[
+    \widehat{\mathbb C}\setminus K.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+We first construct the holes.
+
+Let
+\[
+  \{B_j\}_{j=1}^{\infty}
+\]
+be a countable basis of open discs for \(\mathbb D\), for instance discs
+with rational centers and rational radii whose closures lie in
+\(\mathbb D\).
+
+Proceed inductively.
+
+At stage \(j\), if \(B_j\) already meets one of the previously chosen
+holes, no new condition is needed.  Otherwise choose
+\[
+  a_j\in B_j
+\]
+outside the previously chosen closed discs, and choose \(r_j>0\) so small
+that
+\[
+  \overline{D(a_j,r_j)}
+  \subset
+  B_j,
+\]
+\[
+  \overline{D(a_j,r_j)}
+  \cap
+  \overline{D(a_k,r_k)}
+  =
+  \varnothing
+  \qquad
+  (k<j),
+\]
+and
+\[
+  r_j<2^{-j-2}.
+\]
+After relabeling the nonempty choices, we obtain a sequence of pairwise
+disjoint discs such that every basic open set meets one of the holes.
+Therefore
+\[
+  \bigcup_jD(a_j,r_j)
+\]
+is dense in \(\mathbb D\).
+
+Furthermore,
+\[
+  \sum_{j=1}^{\infty}r_j
+  <
+  \sum_{j=1}^{\infty}2^{-j-2}
+  <
+  1.
+\]
+
+Now define
+\[
+  K
+  =
+  \overline{\mathbb D}
+  \setminus
+  \bigcup_{j=1}^{\infty}D(a_j,r_j).
+\]
+Since the removed set is open,
+\(K\) is compact.  The density of the holes implies
+\[
+  K^\circ=\varnothing.
+\]
+Thus every continuous function on \(K\) is vacuously holomorphic on
+\(K^\circ\).
+
+We shall construct a continuous linear functional on \(C(K)\) which
+annihilates every rational function with poles off \(K\), but does not
+annihilate the function
+\[
+  z\longmapsto\overline z.
+\]
+
+For \(g\in C(K)\), define
+\[
+  \boxed{
+  \Lambda(g)
+  =
+  \int_{|z|=1}g(z)\,dz
+  -
+  \sum_{j=1}^{\infty}
+  \int_{|z-a_j|=r_j}g(z)\,dz.
+  }
+\]
+The series is absolutely convergent because
+\begin{align*}
+  \sum_{j=1}^{\infty}
+  \left|
+    \int_{|z-a_j|=r_j}g(z)\,dz
+  \right|
+  &\le
+  \sum_{j=1}^{\infty}
+  2\pi r_j\|g\|_K
+  \\
+  &=
+  2\pi
+  \left(
+    \sum_{j=1}^{\infty}r_j
+  \right)
+  \|g\|_K.
+\end{align*}
+Hence \(\Lambda\) is a bounded linear functional on \(C(K)\).
+
+Let \(q\) be a rational function whose poles lie outside \(K\).
+There are only finitely many poles.  Those lying in \(\mathbb D\) must lie
+inside finitely many of the removed discs.  Applying the residue theorem to
+the region bounded by the unit circle and those finitely many hole
+boundaries gives
+\[
+  \int_{|z|=1}q(z)\,dz
+  =
+  \sum_j
+  \int_{|z-a_j|=r_j}q(z)\,dz,
+\]
+where every hole containing no pole contributes zero.  Thus
+\[
+  \boxed{
+  \Lambda(q)=0.
+  }
+\]
+
+Now consider
+\[
+  g(z)=\overline z.
+\]
+On the unit circle,
+\[
+  \overline z=\frac1z,
+\]
+so
+\[
+  \int_{|z|=1}\overline z\,dz
+  =
+  2\pi i.
+\]
+
+For a hole boundary
+\[
+  z=a_j+r_je^{it},
+\]
+we have
+\[
+  \overline z
+  =
+  \overline{a_j}
+  +
+  r_je^{-it},
+\]
+and
+\[
+  dz
+  =
+  ir_je^{it}\,dt.
+\]
+Hence
+\begin{align*}
+  \int_{|z-a_j|=r_j}
+  \overline z\,dz
+  &=
+  \int_0^{2\pi}
+  \left(
+    \overline{a_j}
+    +
+    r_je^{-it}
+  \right)
+  ir_je^{it}\,dt
+  \\
+  &=
+  2\pi i\,r_j^2.
+\end{align*}
+Therefore
+\[
+  \Lambda(\overline z)
+  =
+  2\pi i
+  \left(
+    1-
+    \sum_{j=1}^{\infty}r_j^2
+  \right).
+\]
+Since
+\[
+  0<r_j<1
+\]
+and
+\[
+  \sum_jr_j<1,
+\]
+we have
+\[
+  \sum_jr_j^2
+  <
+  1.
+\]
+Consequently,
+\[
+  \boxed{
+  \Lambda(\overline z)\neq0.
+  }
+\]
+
+Suppose now that rational functions \(q_n\), with all poles off \(K\),
+converged uniformly on \(K\) to \(\overline z\).  Continuity of \(\Lambda\)
+would imply
+\[
+  \Lambda(\overline z)
+  =
+  \lim_{n\to\infty}\Lambda(q_n)
+  =
+  0,
+\]
+contradicting the preceding calculation.
+
+Hence
+\[
+  \overline z
+  \in
+  C(K)\cap H(K^\circ)
+\]
+cannot be uniformly approximated by rational functions with poles off \(K\).
+
+Thus
+\[
+  \boxed{
+  R(K)\neq C(K)=A(K).
+  }
+\]
+
+This is the classical Swiss-cheese phenomenon: when infinitely many
+complementary components accumulate at arbitrarily small scales, the
+finite-component form of Mergelyan's theorem can fail dramatically.
+\end{solution}

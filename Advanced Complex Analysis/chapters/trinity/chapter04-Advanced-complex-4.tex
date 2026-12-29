@@ -1,0 +1,5634 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch4.jpg},
+  student = {Hifumi},
+  quote = {Laurent expansions turn singular behavior into precise local data.},
+  mission = {Classify isolated singularities, develop Laurent expansions and residues, establish the residue theorem, and introduce meromorphic functions and singularities at infinity.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter{Meromorphic Functions and Residues}
+\label{ch:meromorphic-functions-residues}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+The light shines in the darkness.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Hifumi},
+  school = {Trinity},
+  role = {Singularity Theory Navigator},
+  focus = {Isolated singularities, Laurent expansions, principal parts, residues, meromorphic functions, contour methods, and singularities at infinity},
+  advice = {Read singularities through their Laurent expansions: the principal part determines the local type, while one coefficient---the residue---controls global contour integrals.},
+  duty = {Develop the local structure of singularities and convert it into the residue calculus governing meromorphic functions and contour integration.},
+  image = {assets/character/Hifumi.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {SINGULARITIES AND RESIDUES},
+  objective = {Build the Laurent and residue theory of isolated singularities and place meromorphic functions naturally on the extended complex plane.},
+  prerequisites = {Holomorphic functions, Cauchy integral theory, power-series expansions, Cauchy estimates, isolated zeros, and compact convergence.},
+  route = {
+    \BACheckpoint{01}{Classify isolated singularities and prove the removable singularity theorem and the Casorati--Weierstrass theorem.}
+    \BACheckpoint{02}{Develop Laurent series and their convergence theory on annuli.}
+    \BACheckpoint{03}{Prove the existence and uniqueness of Laurent expansions and characterize singularities through their principal parts.}
+    \BACheckpoint{04}{Extract principal parts and Laurent coefficients and establish practical formulas for poles and residues.}
+    \BACheckpoint{05}{Define winding numbers and residues and prove the residue theorem.}
+    \BACheckpoint{06}{Organize the principal contour methods for evaluating definite integrals and infinite sums by residues.}
+    \BACheckpoint{07}{Develop meromorphic functions, singularities at infinity, and the meromorphic structure of the Riemann sphere.}
+  },
+  output = {A structural theory of isolated singularities in which Laurent expansions encode local behavior, residues convert local data into global integral information, and meromorphic functions extend holomorphic function theory naturally to the Riemann sphere.}
+}
+
+% ============================================================
+% Chapter 4, Section 4.1
+% Greene--Krantz, Section 4.1
+% ============================================================
+
+\section[The Behavior of a Holomorphic Function Near an Isolated Singularity]{The Behavior of a Holomorphic Function\\Near an Isolated Singularity}
+\label{sec:behavior-near-isolated-singularity}
+
+\BALocalMission[SECTION MISSION]{
+Classify the possible local behavior of a holomorphic function at an isolated
+singularity.  Prove Riemann's removable singularity theorem, contrast the
+holomorphic situation with the smooth one, and show through the
+Casorati--Weierstrass theorem that an essential singularity forces arbitrarily
+complicated local value behavior.
+}
+
+Let \(U\subset\mathbb C\) be open, let \(P\in U\), and suppose that
+\[
+  f:U\setminus\{P\}\longrightarrow\mathbb C
+\]
+is holomorphic.  In studying the behavior of \(f\) at \(P\), the precise
+choice of the ambient set \(U\) is secondary; what matters is the behavior of
+\(f\) on sufficiently small deleted neighborhoods of \(P\).
+
+\begin{definition}[Isolated singularity]
+\label{def:isolated-singularity}
+Let \(f\) be holomorphic on \(U\setminus\{P\}\), where \(U\) is an open
+neighborhood of \(P\).  Then \(P\) is called an
+\emph{isolated singularity} of \(f\).
+\end{definition}
+
+There are three fundamentally different possibilities.
+
+\begin{definition}[Three types of isolated singularities]
+\label{def:three-isolated-singularity-types}
+Suppose that \(f\) is holomorphic on a deleted neighborhood of \(P\).
+
+\begin{enumerate}
+  \item The point \(P\) is a \emph{removable singularity} if \(f\) is bounded
+  on some deleted disk
+  \[
+    D(P,r)\setminus\{P\}.
+  \]
+
+  \item The point \(P\) is a \emph{pole} if
+  \[
+    \lim_{z\to P}|f(z)|=+\infty.
+  \]
+
+  \item The point \(P\) is an \emph{essential singularity} if neither of the
+  preceding alternatives holds.
+\end{enumerate}
+\end{definition}
+
+At this stage these are classifications by local behavior.  Laurent theory
+will later convert them into an algebraic classification by the negative-power
+part of the local expansion.
+
+
+\subsection{Riemann's Removable Singularity Theorem}
+
+The first case is much more rigid than the definition suggests: boundedness on
+a punctured neighborhood forces not merely continuity at the missing point,
+but a holomorphic extension across it.
+
+\begin{theorem}[Riemann removable singularity theorem]
+\label{thm:riemann-removable-singularity}
+Let
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic and bounded.  Then the limit
+\[
+  \lim_{z\to P}f(z)
+\]
+exists, and the function
+\[
+  \widetilde f(z)
+  =
+  \begin{cases}
+    f(z), & z\neq P,\\[3pt]
+    \displaystyle\lim_{\zeta\to P}f(\zeta), & z=P,
+  \end{cases}
+\]
+is holomorphic on \(D(P,r)\).
+\end{theorem}
+
+\begin{proof}
+Choose \(M>0\) such that
+\[
+  |f(z)|\le M,
+  \qquad
+  z\in D(P,r)\setminus\{P\},
+\]
+and define
+\[
+  g(z)
+  =
+  \begin{cases}
+    (z-P)^2f(z), & z\neq P,\\
+    0, & z=P.
+  \end{cases}
+\]
+
+We first verify that \(g\in C^1(D(P,r))\).  Away from \(P\) there is nothing
+to prove, since \(g\) is holomorphic there.  Along the real direction,
+\[
+  \frac{\partial g}{\partial x}(P)
+  =
+  \lim_{h\to0}
+  \frac{g(P+h)-g(P)}{h}
+  =
+  \lim_{h\to0}h\,f(P+h)
+  =
+  0,
+\]
+and similarly
+\[
+  \frac{\partial g}{\partial y}(P)=0.
+\]
+
+It remains to prove that the first derivatives approach these values as
+\(z\to P\).  Let
+\[
+  z_0\in D(P,r/2)\setminus\{P\}.
+\]
+For every
+\[
+  0<\rho<|z_0-P|,
+\]
+the disk \(D(z_0,\rho)\) is contained in
+\(D(P,r)\setminus\{P\}\).  Cauchy's estimate gives
+\[
+  |f'(z_0)|
+  \le
+  \frac{M}{\rho}.
+\]
+Letting \(\rho\uparrow|z_0-P|\), we obtain
+\[
+  |f'(z_0)|
+  \le
+  \frac{M}{|z_0-P|}.
+\]
+Hence, since \(g\) is holomorphic away from \(P\),
+\begin{align*}
+  \left|
+  \frac{\partial g}{\partial x}(z_0)
+  \right|
+  &=
+  |g'(z_0)|\\
+  &=
+  \left|
+  2(z_0-P)f(z_0)
+  +(z_0-P)^2f'(z_0)
+  \right|\\
+  &\le
+  2M|z_0-P|
+  +
+  |z_0-P|^2
+  \frac{M}{|z_0-P|}\\
+  &\le
+  3M|z_0-P|
+  \longrightarrow0.
+\end{align*}
+The same conclusion follows for
+\(\partial g/\partial y\).  Therefore \(g\in C^1(D(P,r))\).
+
+On \(D(P,r)\setminus\{P\}\),
+\[
+  \frac{\partial g}{\partial\overline z}=0.
+\]
+By continuity of the first derivatives,
+\[
+  \frac{\partial g}{\partial\overline z}(P)=0
+\]
+as well.  Thus \(g\) is holomorphic on \(D(P,r)\).
+
+Moreover,
+\[
+  |g(z)|
+  \le
+  M|z-P|^2.
+\]
+Consequently
+\[
+  g(P)=0,
+  \qquad
+  g'(P)=0,
+\]
+and the power-series expansion of \(g\) about \(P\) has the form
+\[
+  g(z)
+  =
+  \sum_{j=2}^{\infty}
+  a_j(z-P)^j.
+\]
+Its radius of convergence is at least \(r\).  Define
+\[
+  H(z)
+  =
+  \sum_{j=2}^{\infty}
+  a_j(z-P)^{j-2}.
+\]
+Then \(H\) is holomorphic on \(D(P,r)\), and for \(z\neq P\),
+\[
+  H(z)
+  =
+  \frac{g(z)}{(z-P)^2}
+  =
+  f(z).
+\]
+Thus \(H\) is the required holomorphic extension of \(f\).  In particular,
+\[
+  \lim_{z\to P}f(z)=H(P).
+\]
+\end{proof}
+
+\begin{remark}[The role of holomorphicity]
+\label{rem:removable-holomorphic-rigidity}
+Boundedness near a missing point is far from sufficient in the smooth
+category.  The conclusion of the theorem is therefore not a continuity
+phenomenon but a consequence of complex analyticity.
+\end{remark}
+
+\begin{example}[A smooth bounded singularity that is not removable]
+\label{ex:smooth-bounded-nonremovable}
+Consider
+\[
+  f(z)
+  =
+  \sin\!\left(\frac{1}{|z|}\right),
+  \qquad z\neq0.
+\]
+Then
+\[
+  f\in C^\infty(\mathbb C\setminus\{0\})
+\]
+and \(f\) is bounded.  Nevertheless,
+\[
+  \lim_{z\to0}f(z)
+\]
+does not exist, so \(f\) cannot even be extended continuously across \(0\).
+
+This contrasts directly with
+\cref{thm:riemann-removable-singularity}.
+\end{example}
+
+
+\subsection{Essential Singularities}
+
+The essential case behaves in the opposite direction: instead of boundedness
+forcing rigidity, the function oscillates through arbitrarily large portions
+of the complex plane.
+
+\begin{example}[The essential behavior of \(e^{1/z}\)]
+\label{ex:essential-e-one-over-z}
+Consider
+\[
+  f(z)=e^{1/z},
+  \qquad z\neq0.
+\]
+Let \(\alpha\in\mathbb C\setminus\{0\}\) and \(\varepsilon>0\).  Choose
+\(w\in\mathbb C\) such that
+\[
+  e^w=\alpha.
+\]
+Then
+\[
+  e^{w+2\pi i k}=\alpha,
+  \qquad
+  k\in\mathbb Z.
+\]
+For sufficiently large positive \(k\),
+\[
+  z_k
+  =
+  \frac{1}{w+2\pi i k}
+\]
+is well defined and satisfies
+\[
+  z_k\longrightarrow0.
+\]
+Moreover,
+\[
+  e^{1/z_k}
+  =
+  e^{w+2\pi i k}
+  =
+  \alpha.
+\]
+Hence every nonzero complex value is assumed infinitely often in every
+sufficiently small deleted neighborhood of the origin.
+\end{example}
+
+This phenomenon is a special case of a general theorem.
+
+\begin{theorem}[Casorati--Weierstrass theorem]
+\label{thm:casorati-weierstrass}
+Let
+\[
+  f:D(P,r_0)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic, and suppose that \(P\) is an essential singularity of \(f\).
+Then, for every
+\[
+  0<r<r_0,
+\]
+the set
+\[
+  f\bigl(D(P,r)\setminus\{P\}\bigr)
+\]
+is dense in \(\mathbb C\).
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the result for an arbitrary deleted neighborhood, so fix
+\(r\in(0,r_0)\).
+
+Suppose, to the contrary, that
+\[
+  f\bigl(D(P,r)\setminus\{P\}\bigr)
+\]
+is not dense in \(\mathbb C\).  Then there exist
+\[
+  \lambda\in\mathbb C,
+  \qquad
+  \varepsilon>0,
+\]
+such that
+\[
+  |f(z)-\lambda|
+  \ge
+  \varepsilon
+\]
+for all
+\[
+  z\in D(P,r)\setminus\{P\}.
+\]
+Define
+\[
+  g(z)
+  =
+  \frac{1}{f(z)-\lambda}.
+\]
+Then \(g\) is holomorphic on the deleted disk and satisfies
+\[
+  |g(z)|
+  \le
+  \frac1{\varepsilon}.
+\]
+By
+\cref{thm:riemann-removable-singularity},
+\(g\) extends to a holomorphic function
+\[
+  \widetilde g:D(P,r)\longrightarrow\mathbb C.
+\]
+
+The function \(\widetilde g\) has no zeros away from \(P\).  On the punctured
+disk,
+\[
+  f(z)
+  =
+  \lambda+\frac{1}{\widetilde g(z)}.
+\]
+
+There are now two possibilities.
+
+If
+\[
+  \widetilde g(P)\neq0,
+\]
+then \(1/\widetilde g\) is holomorphic near \(P\), and the preceding identity
+gives a holomorphic extension of \(f\) across \(P\).  Thus \(P\) is removable.
+
+If
+\[
+  \widetilde g(P)=0,
+\]
+then
+\[
+  \frac{1}{|\widetilde g(z)|}
+  \longrightarrow+\infty
+  \qquad
+  (z\to P),
+\]
+and therefore
+\[
+  |f(z)|
+  =
+  \left|
+  \lambda+\frac1{\widetilde g(z)}
+  \right|
+  \longrightarrow+\infty.
+\]
+Thus \(P\) is a pole.
+
+Both alternatives contradict the assumption that \(P\) is an essential
+singularity.  Therefore the image of every deleted neighborhood of \(P\) is
+dense in \(\mathbb C\).
+\end{proof}
+
+The theorem gives the first general description of essential singularities.
+A considerably sharper value-distribution statement will appear much later;
+for the present chapter, density is the structural fact required for the
+three-way classification.
+
+
+% ------------------------------------------------------------
+% Section exercises
+% ------------------------------------------------------------
+
+\begin{exercise}[Where the smooth analogue fails]
+\label{ex:smooth-removable-proof-failure}
+Suppose one attempts to replace ``holomorphic'' by \(C^\infty\) in
+Riemann's removable singularity theorem and to imitate the preceding proof.
+At what first essential step does the argument fail?
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For
+\[
+  g(z)=(z-P)^2f(z),
+\]
+the proof of Riemann's theorem requires
+\[
+  \frac{\partial g}{\partial\overline z}
+  =
+  (z-P)^2
+  \frac{\partial f}{\partial\overline z}
+  =
+  0
+\]
+away from \(P\).  This is precisely where holomorphicity enters.
+For a general \(C^\infty\) function,
+\[
+  \frac{\partial f}{\partial\overline z}
+\]
+need not vanish, so one cannot conclude that \(g\) is holomorphic.
+\end{proofidea}
+
+
+\begin{exercise}[A refined removability criterion]
+\label{ex:refined-removability-zpf}
+Let
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic.  Assume that
+\[
+  \lim_{z\to P}(z-P)f(z)=0.
+\]
+Prove that \(f\) extends holomorphically across \(P\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Set
+\[
+  g(z)=(z-P)f(z),
+  \qquad z\neq P.
+\]
+The hypothesis implies that \(g\) is bounded near \(P\), so Riemann's theorem
+extends \(g\) holomorphically to \(P\), with \(g(P)=0\).
+
+By the local factorization theorem for zeros,
+\[
+  g(z)
+  =
+  (z-P)^m h(z)
+\]
+for some \(m\ge1\), where \(h\) is holomorphic near \(P\).  Hence, for
+\(z\neq P\),
+\[
+  f(z)
+  =
+  (z-P)^{m-1}h(z),
+\]
+and the right-hand side extends holomorphically across \(P\).
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 4, Section 4.2
+% Greene--Krantz, Section 4.2
+% ============================================================
+
+\section{Expansion around Singular Points}
+\label{sec:expansion-around-singular-points}
+
+\BALocalMission[SECTION MISSION]{
+Develop the convergence theory of Laurent series as doubly infinite power
+series.  Show that their natural domains of convergence are annuli, establish
+uniform absolute convergence on compact subannuli, and prove that a Laurent
+representation on a fixed annulus is unique.
+}
+
+Ordinary power series cannot represent a genuinely singular function in a full
+neighborhood of the singular point.  The natural enlargement is to permit
+negative as well as nonnegative powers of \(z-P\).
+
+\begin{definition}[Laurent series]
+\label{def:laurent-series}
+A \emph{Laurent series about \(P\)} is a formal doubly infinite series
+\[
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j.
+\]
+It is naturally separated into
+\[
+  \sum_{j=0}^{\infty}
+  a_j(z-P)^j
+  +
+  \sum_{j=1}^{\infty}
+  a_{-j}(z-P)^{-j}.
+\]
+\end{definition}
+
+
+\subsection{Doubly Infinite Series and Annular Convergence}
+
+Before discussing Laurent series, one must specify what convergence of a
+two-sided series means.
+
+\begin{definition}[Convergence of a doubly infinite series]
+\label{def:doubly-infinite-series-convergence}
+The series
+\[
+  \sum_{j=-\infty}^{\infty}a_j
+\]
+is said to converge if both
+\[
+  \sum_{j=0}^{\infty}a_j
+  \qquad\text{and}\qquad
+  \sum_{j=1}^{\infty}a_{-j}
+\]
+converge in the usual sense.  In that case,
+\[
+  \sum_{j=-\infty}^{\infty}a_j
+  =
+  \sum_{j=0}^{\infty}a_j
+  +
+  \sum_{j=1}^{\infty}a_{-j}.
+\]
+\end{definition}
+
+Equivalently, the doubly infinite series converges to \(\alpha\) if and only if
+for every \(\varepsilon>0\) there exists \(N\) such that
+\[
+  \left|
+  \sum_{j=-k}^{\ell}a_j-\alpha
+  \right|
+  <
+  \varepsilon
+\]
+whenever
+\[
+  k>N,
+  \qquad
+  \ell>N.
+\]
+The two indices \(k\) and \(\ell\) are independent.
+
+\begin{remark}[Symmetric partial sums are not enough]
+\label{rem:symmetric-partial-sums-laurent}
+The existence of
+\[
+  \lim_{N\to\infty}
+  \sum_{j=-N}^{N}a_j
+\]
+does not by itself imply convergence of the doubly infinite series.  The
+positive and negative tails must converge independently.
+\end{remark}
+
+The two halves of a Laurent series are ordinary power series after using
+\(z-P\) and \(1/(z-P)\) as variables.  This immediately produces annular
+geometry.
+
+\begin{lemma}[Intermediate convergence for Laurent series]
+\label{lem:laurent-intermediate-convergence}
+Suppose that
+\[
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j
+\]
+converges at two points \(z_1,z_2\neq P\) satisfying
+\[
+  |z_1-P|<|z_2-P|.
+\]
+Then the series converges for every \(z\) such that
+\[
+  |z_1-P|
+  <
+  |z-P|
+  <
+  |z_2-P|.
+\]
+\end{lemma}
+
+\begin{proof}
+Since the Laurent series converges at \(z_2\), its nonnegative-power part
+\[
+  \sum_{j=0}^{\infty}
+  a_j(z_2-P)^j
+\]
+converges.  The ordinary power-series convergence theorem therefore implies
+that
+\[
+  \sum_{j=0}^{\infty}
+  a_j(z-P)^j
+\]
+converges whenever
+\[
+  |z-P|<|z_2-P|.
+\]
+
+Likewise, convergence at \(z_1\) implies convergence of
+\[
+  \sum_{j=1}^{\infty}
+  a_{-j}(z_1-P)^{-j}.
+\]
+Introduce
+\[
+  w=\frac1{z-P},
+  \qquad
+  w_1=\frac1{z_1-P}.
+\]
+If
+\[
+  |z_1-P|<|z-P|,
+\]
+then
+\[
+  |w|<|w_1|.
+\]
+Applying the ordinary power-series theorem to
+\[
+  \sum_{j=1}^{\infty}a_{-j}w^j
+\]
+shows that the negative-power part converges at \(z\).
+
+Thus both halves converge whenever
+\[
+  |z_1-P|<|z-P|<|z_2-P|,
+\]
+and hence so does the Laurent series.
+\end{proof}
+
+\begin{definition}[Annulus]
+\label{def:annulus-centered-at-p}
+For
+\[
+  0\le r_1<r_2\le+\infty,
+\]
+the set
+\[
+  A(P;r_1,r_2)
+  =
+  \bigl\{
+  z\in\mathbb C:
+  r_1<|z-P|<r_2
+  \bigr\}
+\]
+is called an \emph{annulus centered at \(P\)}.
+
+The limiting cases \(r_1=0\) and \(r_2=+\infty\) are allowed.
+\end{definition}
+
+\begin{lemma}[Annulus of convergence]
+\label{lem:laurent-annulus-of-convergence}
+Let
+\[
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j
+\]
+be a Laurent series that converges at at least one point.  Then there exist
+unique numbers
+\[
+  0\le r_1<r_2\le+\infty
+\]
+such that:
+
+\begin{enumerate}
+  \item the series converges absolutely whenever
+  \[
+    r_1<|z-P|<r_2;
+  \]
+
+  \item the series diverges whenever
+  \[
+    |z-P|<r_1
+    \qquad\text{or}\qquad
+    |z-P|>r_2;
+  \]
+
+  \item if
+  \[
+    r_1<\rho_1<\rho_2<r_2,
+  \]
+  then
+  \[
+    \sum_{j=-\infty}^{\infty}
+    |a_j(z-P)^j|
+  \]
+  converges uniformly on the closed annulus
+  \[
+    \rho_1\le|z-P|\le\rho_2.
+  \]
+\end{enumerate}
+
+Consequently the Laurent series converges uniformly and absolutely on every
+compact subannulus of its annulus of convergence.
+\end{lemma}
+
+\begin{proof}
+Write the Laurent series as
+\[
+  \sum_{j=0}^{\infty}a_j(z-P)^j
+  +
+  \sum_{j=1}^{\infty}a_{-j}(z-P)^{-j}.
+\]
+
+The first is an ordinary power series in \(z-P\), and hence has some radius of
+convergence \(r_2\in[0,+\infty]\).  The second becomes the ordinary power
+series
+\[
+  \sum_{j=1}^{\infty}a_{-j}w^j,
+  \qquad
+  w=\frac1{z-P}.
+\]
+If its radius in the \(w\)-plane is \(R\), then its region of convergence in
+the \(z\)-plane is
+\[
+  |z-P|>\frac1R.
+\]
+With the usual conventions at \(0\) and \(+\infty\), set
+\[
+  r_1=\frac1R.
+\]
+The common region of convergence of the two series is therefore exactly
+\[
+  r_1<|z-P|<r_2.
+\]
+
+Uniqueness of \(r_1\) and \(r_2\) follows from the uniqueness of the radii of
+convergence of the two ordinary power series.
+
+Finally, if
+\[
+  r_1<\rho_1<\rho_2<r_2,
+\]
+the positive-power part converges uniformly and absolutely for
+\[
+  |z-P|\le\rho_2,
+\]
+while the negative-power part, regarded as a power series in
+\(1/(z-P)\), converges uniformly and absolutely for
+\[
+  |z-P|\ge\rho_1.
+\]
+Hence their sum converges uniformly and absolutely on
+\[
+  \rho_1\le|z-P|\le\rho_2.
+\]
+\end{proof}
+
+The preceding theorem determines the open annular part of the convergence
+set.  As with ordinary power series, convergence on the boundary circles must
+be investigated separately.
+
+\begin{example}[Three Laurent convergence patterns]
+\label{ex:three-laurent-convergence-patterns}
+The following examples are those occurring in the basic convergence analysis.
+
+First,
+\[
+  \sum_{\substack{j=-10\\ j\neq0}}^{\infty}
+  \frac{z^j}{j^2}
+\]
+converges absolutely for
+\[
+  0<|z|<1,
+\]
+diverges for
+\[
+  |z|>1,
+\]
+and converges absolutely at every point of the unit circle.
+
+By contrast,
+\[
+  \sum_{\substack{j=-\infty\\ j\neq0}}^{\infty}
+  \frac{z^j}{j^2}
+\]
+converges only on
+\[
+  |z|=1.
+\]
+Indeed, the positive-power half requires \(|z|\le1\), while the
+negative-power half requires \(|z|\ge1\).
+
+Finally,
+\[
+  \sum_{j=-\infty}^{50}
+  2^j(z+i)^j
+\]
+converges absolutely precisely when
+\[
+  |z+i|>\frac12.
+\]
+It diverges both in
+\[
+  D\!\left(-i,\frac12\right)
+\]
+and on the boundary circle
+\[
+  |z+i|=\frac12.
+\]
+\end{example}
+
+A Laurent series on its annulus of convergence is, on every compact
+subannulus, the uniform limit of finite sums of holomorphic functions.
+Therefore, by the compact-uniform limit theorem established in the preceding
+chapter, its sum is holomorphic on the annulus.
+
+
+\subsection{Uniqueness of the Laurent Expansion}
+
+The converse problem---whether every holomorphic function on an annulus
+possesses a Laurent expansion---will be settled in the next section.  Before
+addressing existence, we prove that such an expansion, if it exists, is
+unique.
+
+\begin{proposition}[Uniqueness of the Laurent expansion]
+\label{prop:uniqueness-laurent-expansion}
+Let
+\[
+  0\le r_1<r_2\le+\infty,
+\]
+and suppose that
+\[
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j
+\]
+converges on
+\[
+  A(P;r_1,r_2)
+\]
+to a function \(f\).
+
+Then for every
+\[
+  r_1<r<r_2
+\]
+and every \(j\in\mathbb Z\),
+\[
+  \boxed{
+  a_j
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=r}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta.
+  }
+\]
+In particular, the coefficients \(a_j\) are uniquely determined by \(f\).
+\end{proposition}
+
+\begin{proof}
+Fix
+\[
+  r_1<r<r_2.
+\]
+By
+\cref{lem:laurent-annulus-of-convergence},
+the Laurent series converges uniformly on the circle
+\[
+  |\zeta-P|=r.
+\]
+Hence term-by-term integration is legitimate, and
+\begin{align*}
+  \int_{|\zeta-P|=r}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta
+  &=
+  \int_{|\zeta-P|=r}
+  \sum_{k=-\infty}^{\infty}
+  a_k(\zeta-P)^{k-j-1}
+  \,d\zeta\\
+  &=
+  \sum_{k=-\infty}^{\infty}
+  a_k
+  \int_{|\zeta-P|=r}
+  (\zeta-P)^{k-j-1}
+  \,d\zeta.
+\end{align*}
+
+For every integer \(m\),
+\[
+  \int_{|\zeta-P|=r}
+  (\zeta-P)^m\,d\zeta
+  =
+  \begin{cases}
+    2\pi i, & m=-1,\\
+    0, & m\neq-1.
+  \end{cases}
+\]
+Thus every term in the preceding sum vanishes except the one for which
+\[
+  k-j-1=-1,
+\]
+that is, \(k=j\).  Therefore
+\[
+  \int_{|\zeta-P|=r}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta
+  =
+  2\pi i\,a_j,
+\]
+which proves the coefficient formula and hence uniqueness.
+\end{proof}
+
+\begin{remark}[The annulus is part of the data]
+\label{rem:laurent-uniqueness-fixed-annulus}
+A function may possess different Laurent expansions about the same center on
+different annuli.  Uniqueness means that once the annulus of representation is
+fixed, the coefficients are uniquely determined.
+
+The next section will prove the complementary existence theorem: every
+function holomorphic on an annulus admits such a Laurent representation.
+\end{remark}
+
+
+% ------------------------------------------------------------
+% Section exercises
+% ------------------------------------------------------------
+
+\begin{exercise}[Symmetric sums and genuine two-sided convergence]
+\label{ex:symmetric-vs-two-sided-convergence}
+Give a doubly infinite series
+\[
+  \sum_{j=-\infty}^{\infty}a_j
+\]
+for which
+\[
+  \lim_{N\to\infty}
+  \sum_{j=-N}^{N}a_j
+\]
+exists, but the doubly infinite series does not converge in the sense of
+\cref{def:doubly-infinite-series-convergence}.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Take
+\[
+  a_0=0,
+  \qquad
+  a_j=1,
+  \qquad
+  a_{-j}=-1
+  \quad (j\ge1).
+\]
+Then every symmetric partial sum is \(0\), whereas
+\[
+  \sum_{j=1}^{\infty}a_j
+\]
+and
+\[
+  \sum_{j=1}^{\infty}a_{-j}
+\]
+both diverge.  Thus symmetric cancellation does not constitute convergence of
+a genuinely two-sided series.
+\end{proofidea}
+
+
+\begin{exercise}[Boundary behavior of Laurent series]
+\label{ex:laurent-boundary-behavior}
+Construct examples showing that the convergence set of a Laurent series may
+contain none, some, or all of the boundary of its open annulus of convergence.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+The phenomenon is already present for ordinary power series and hence for
+Laurent series.
+
+For example,
+\[
+  \sum_{n=0}^{\infty}z^n
+\]
+has radius \(1\) and diverges at every point of \(|z|=1\), since its terms do
+not tend to zero.
+
+The series
+\[
+  \sum_{n=1}^{\infty}\frac{z^n}{n^2}
+\]
+converges absolutely at every point of \(|z|=1\).
+
+Finally,
+\[
+  \sum_{n=1}^{\infty}\frac{z^n}{n}
+\]
+converges on \(|z|=1\) for \(z\neq1\), but diverges at \(z=1\).
+These examples may be combined with finite or convergent negative-power parts
+to obtain genuine Laurent-series examples with the same boundary behavior.
+\end{proofidea}
+
+% ============================================================
+% Chapter 4, Section 4.3
+% Greene--Krantz, Section 4.3
+% ============================================================
+
+\section{Existence of Laurent Expansions}
+\label{sec:existence-laurent-expansions}
+
+\BALocalMission[SECTION MISSION]{
+Prove that every function holomorphic on an annulus possesses a unique
+Laurent expansion.  Derive the expansion from an annular form of the Cauchy
+integral formula, specialize the result to punctured disks, and identify the
+three types of isolated singularities exactly through the negative-power
+structure of their Laurent series.
+}
+
+The preceding section established the convergence and uniqueness theory of
+Laurent series.  We now prove the converse statement: holomorphic functions on
+annuli actually possess Laurent expansions.
+
+The essential new ingredient is an annular version of the Cauchy integral
+formula.  It separates the value of a holomorphic function into contributions
+from an outer and an inner circle; these two contributions will become,
+respectively, the nonnegative and negative powers of the Laurent expansion.
+
+
+\Needspace{18\baselineskip}
+\subsection{The Cauchy Integral Formula on an Annulus}
+
+\begin{theorem}[Cauchy integral formula for an annulus]
+\label{thm:cauchy-integral-formula-annulus}
+Let
+\[
+  0<r_1<r_2<+\infty,
+\]
+and let
+\[
+  f:A(P;r_1,r_2)\longrightarrow\mathbb C
+\]
+be holomorphic, where
+\[
+  A(P;r_1,r_2)
+  =
+  \{z\in\mathbb C:r_1<|z-P|<r_2\}.
+\]
+Choose
+\[
+  r_1<s_1<s_2<r_2.
+\]
+Then, for every
+\[
+  z\in A(P;s_1,s_2),
+\]
+we have
+\[
+  \boxed{
+  f(z)
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=s_2}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  -
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=s_1}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+  }
+\]
+Both circles are positively oriented.
+\end{theorem}
+
+\begin{proof}
+Fix
+\[
+  z\in A(P;s_1,s_2).
+\]
+Define
+\[
+  g_z(\zeta)
+  =
+  \begin{cases}
+    \displaystyle
+    \frac{f(\zeta)-f(z)}{\zeta-z},
+    & \zeta\neq z,\\[8pt]
+    f'(z),
+    & \zeta=z.
+  \end{cases}
+\]
+The apparent singularity at \(\zeta=z\) is removable, so
+\[
+  g_z\in\mathcal O\bigl(A(P;r_1,r_2)\bigr).
+\]
+
+By the contour-deformation principle established for complex line integrals,
+the integrals of \(g_z\) over the circles
+\[
+  |\zeta-P|=s_1
+  \qquad\text{and}\qquad
+  |\zeta-P|=s_2
+\]
+are equal.  Hence
+\[
+  0
+  =
+  \int_{|\zeta-P|=s_2}g_z(\zeta)\,d\zeta
+  -
+  \int_{|\zeta-P|=s_1}g_z(\zeta)\,d\zeta.
+\]
+Expanding \(g_z\), we obtain
+\begin{align*}
+  0
+  &=
+  \int_{|\zeta-P|=s_2}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  -
+  f(z)
+  \int_{|\zeta-P|=s_2}
+  \frac{d\zeta}{\zeta-z}
+  \\
+  &\quad
+  -
+  \int_{|\zeta-P|=s_1}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  +
+  f(z)
+  \int_{|\zeta-P|=s_1}
+  \frac{d\zeta}{\zeta-z}.
+\end{align*}
+
+Since
+\[
+  |z-P|<s_2,
+\]
+the ordinary Cauchy integral formula applied to the constant function \(1\)
+gives
+\[
+  \int_{|\zeta-P|=s_2}
+  \frac{d\zeta}{\zeta-z}
+  =
+  2\pi i.
+\]
+On the other hand,
+\[
+  s_1<|z-P|,
+\]
+so the function
+\[
+  \zeta\longmapsto\frac1{\zeta-z}
+\]
+is holomorphic on the disk \(|\zeta-P|<|z-P|\), which contains the circle
+\(|\zeta-P|=s_1\) and its interior.  Therefore
+\[
+  \int_{|\zeta-P|=s_1}
+  \frac{d\zeta}{\zeta-z}
+  =
+  0.
+\]
+Substitution gives
+\[
+  2\pi i\,f(z)
+  =
+  \int_{|\zeta-P|=s_2}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  -
+  \int_{|\zeta-P|=s_1}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta,
+\]
+which is the desired formula.
+\end{proof}
+
+The two terms in
+\cref{thm:cauchy-integral-formula-annulus}
+have different geometric expansions.  On the outer circle,
+\[
+  \left|
+  \frac{z-P}{\zeta-P}
+  \right|
+  <
+  1,
+\]
+whereas on the inner circle,
+\[
+  \left|
+  \frac{\zeta-P}{z-P}
+  \right|
+  <
+  1.
+\]
+This simple reversal is exactly what produces the two halves of a Laurent
+series.
+
+
+\Needspace{18\baselineskip}
+\subsection{The Laurent Expansion Theorem}
+
+\begin{theorem}[Existence of Laurent expansions]
+\label{thm:existence-laurent-expansion}
+Let
+\[
+  0<r_1<r_2<+\infty,
+\]
+and let
+\[
+  f:A(P;r_1,r_2)\longrightarrow\mathbb C
+\]
+be holomorphic.  Then there exist unique coefficients
+\[
+  \{a_j\}_{j\in\mathbb Z}\subset\mathbb C
+\]
+such that
+\[
+  \boxed{
+  f(z)
+  =
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j,
+  \qquad
+  r_1<|z-P|<r_2.
+  }
+\]
+
+The convergence is absolute and uniform on every closed subannulus
+\[
+  s_1\le |z-P|\le s_2,
+  \qquad
+  r_1<s_1<s_2<r_2.
+\]
+
+Moreover, for every \(j\in\mathbb Z\),
+\[
+  \boxed{
+  a_j
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta,
+  }
+\]
+where
+\[
+  r_1<s<r_2.
+\]
+The value of the integral is independent of the choice of \(s\).
+\end{theorem}
+
+\begin{proof}
+Fix
+\[
+  r_1<s_1<|z-P|<s_2<r_2.
+\]
+By
+\cref{thm:cauchy-integral-formula-annulus},
+\[
+  2\pi i\,f(z)
+  =
+  \int_{|\zeta-P|=s_2}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  -
+  \int_{|\zeta-P|=s_1}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta.
+\]
+
+For the outer integral,
+\[
+  \zeta-z
+  =
+  (\zeta-P)-(z-P),
+\]
+so
+\[
+  \frac1{\zeta-z}
+  =
+  \frac1{\zeta-P}
+  \frac1{1-(z-P)/(\zeta-P)}.
+\]
+Since
+\[
+  \left|
+  \frac{z-P}{\zeta-P}
+  \right|
+  =
+  \frac{|z-P|}{s_2}
+  <
+  1
+\]
+on \(|\zeta-P|=s_2\), the geometric series converges uniformly there:
+\[
+  \frac1{\zeta-z}
+  =
+  \sum_{j=0}^{\infty}
+  \frac{(z-P)^j}
+       {(\zeta-P)^{j+1}}.
+\]
+Hence term-by-term integration yields
+\[
+  \int_{|\zeta-P|=s_2}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  =
+  \sum_{j=0}^{\infty}
+  \left[
+    \int_{|\zeta-P|=s_2}
+    \frac{f(\zeta)}
+         {(\zeta-P)^{j+1}}
+    \,d\zeta
+  \right]
+  (z-P)^j.
+\]
+
+For the inner integral, write
+\[
+  \frac1{\zeta-z}
+  =
+  -\frac1{z-P}
+  \frac1{1-(\zeta-P)/(z-P)}.
+\]
+Since
+\[
+  \left|
+  \frac{\zeta-P}{z-P}
+  \right|
+  =
+  \frac{s_1}{|z-P|}
+  <
+  1
+\]
+on \(|\zeta-P|=s_1\),
+\[
+  \frac1{\zeta-z}
+  =
+  -
+  \sum_{n=0}^{\infty}
+  \frac{(\zeta-P)^n}
+       {(z-P)^{n+1}},
+\]
+uniformly on that circle.  Therefore
+\[
+  -
+  \int_{|\zeta-P|=s_1}
+  \frac{f(\zeta)}{\zeta-z}\,d\zeta
+  =
+  \sum_{n=0}^{\infty}
+  \left[
+    \int_{|\zeta-P|=s_1}
+    f(\zeta)(\zeta-P)^n
+    \,d\zeta
+  \right]
+  (z-P)^{-n-1}.
+\]
+Putting
+\[
+  j=-n-1,
+\]
+this becomes
+\[
+  \sum_{j=-\infty}^{-1}
+  \left[
+    \int_{|\zeta-P|=s_1}
+    \frac{f(\zeta)}
+         {(\zeta-P)^{j+1}}
+    \,d\zeta
+  \right]
+  (z-P)^j.
+\]
+
+Combining the positive- and negative-power pieces gives
+\[
+  f(z)
+  =
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j,
+\]
+with
+\[
+  a_j
+  =
+  \frac1{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta.
+\]
+
+For fixed \(j\), the integrand
+\[
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+\]
+is holomorphic throughout the annulus.  The contour-deformation theorem
+therefore shows that the integral has the same value on any circle
+\[
+  |\zeta-P|=s,
+  \qquad
+  r_1<s<r_2.
+\]
+Thus the coefficients are independent of the auxiliary radii \(s_1,s_2\).
+
+Finally, the convergence statement follows from the Laurent-series convergence
+theory of
+\cref{lem:laurent-annulus-of-convergence}: the positive-power and
+negative-power series converge absolutely and uniformly on every compact
+subannulus.
+
+Uniqueness follows from
+\cref{prop:uniqueness-laurent-expansion}.
+\end{proof}
+
+\begin{remark}[Outer and inner boundaries]
+\label{rem:outer-inner-boundary-laurent}
+The proof contains the entire geometry of Laurent expansion:
+\[
+  \text{outer boundary}
+  \quad\longrightarrow\quad
+  (z-P)^0,(z-P)^1,(z-P)^2,\ldots,
+\]
+while
+\[
+  \text{inner boundary}
+  \quad\longrightarrow\quad
+  (z-P)^{-1},(z-P)^{-2},\ldots.
+\]
+The negative powers are therefore not formal additions to Taylor theory;
+they encode the inner boundary of an annular domain.
+\end{remark}
+
+
+\subsection{Laurent Expansions at Isolated Singularities}
+
+The annular theorem specializes immediately to a punctured disk.
+
+\begin{proposition}[Laurent expansion at an isolated singularity]
+\label{prop:laurent-isolated-singularity}
+Let
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic.  Then \(f\) has a unique Laurent expansion
+\[
+  \boxed{
+  f(z)
+  =
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j,
+  \qquad
+  0<|z-P|<r.
+  }
+\]
+The series converges absolutely throughout the punctured disk and uniformly
+on compact subsets.  Moreover,
+\[
+  \boxed{
+  a_j
+  =
+  \frac{1}{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta,
+  \qquad
+  j\in\mathbb Z,
+  }
+\]
+for every
+\[
+  0<s<r.
+\]
+\end{proposition}
+
+The Laurent expansion now converts the qualitative classification of
+\cref{def:three-isolated-singularity-types}
+into an exact algebraic one.
+
+\begin{theorem}[Laurent classification of isolated singularities]
+\label{thm:laurent-classification-singularities}
+Let
+\[
+  f(z)
+  =
+  \sum_{j=-\infty}^{\infty}
+  a_j(z-P)^j
+\]
+be the Laurent expansion of \(f\) on
+\[
+  0<|z-P|<r.
+\]
+Exactly one of the following occurs.
+
+\begin{enumerate}
+  \item \(P\) is removable if and only if
+  \[
+    a_j=0
+    \qquad
+    \text{for every }j<0.
+  \]
+
+  \item \(P\) is a pole if and only if there exists \(k\ge1\) such that
+  \[
+    a_{-k}\neq0,
+    \qquad
+    a_j=0
+    \quad
+    \text{for every }j<-k.
+  \]
+
+  \item \(P\) is essential if and only if infinitely many negative-power
+  coefficients are nonzero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose first that
+\[
+  a_j=0
+  \qquad
+  (j<0).
+\]
+Then
+\[
+  f(z)
+  =
+  \sum_{j=0}^{\infty}
+  a_j(z-P)^j
+\]
+is an ordinary power series that defines a holomorphic function at \(P\).
+Thus the singularity is removable.
+
+Conversely, if \(P\) is removable, let \(\widetilde f\) be the holomorphic
+extension to \(D(P,r)\).  Its Taylor expansion about \(P\) contains only
+nonnegative powers.  By uniqueness of Laurent expansion, this Taylor series
+must coincide with the Laurent expansion of \(f\), so
+\[
+  a_j=0
+  \qquad
+  (j<0).
+\]
+
+Next suppose that, for some \(k\ge1\),
+\[
+  f(z)
+  =
+  \sum_{j=-k}^{\infty}
+  a_j(z-P)^j,
+  \qquad
+  a_{-k}\neq0.
+\]
+Factor the leading negative power:
+\[
+  f(z)
+  =
+  (z-P)^{-k}
+  \left[
+    a_{-k}
+    +
+    \sum_{j=-k+1}^{\infty}
+    a_j(z-P)^{j+k}
+  \right].
+\]
+The series inside brackets is an ordinary power series, and
+\[
+  \sum_{j=-k+1}^{\infty}
+  a_j(z-P)^{j+k}
+  \longrightarrow0
+  \qquad
+  (z\to P).
+\]
+Hence, for \(z\) sufficiently close to \(P\),
+\[
+  \left|
+    a_{-k}
+    +
+    \sum_{j=-k+1}^{\infty}
+    a_j(z-P)^{j+k}
+  \right|
+  \ge
+  \frac{|a_{-k}|}{2}.
+\]
+Therefore
+\[
+  |f(z)|
+  \ge
+  \frac{|a_{-k}|}{2}|z-P|^{-k}
+  \longrightarrow+\infty,
+\]
+so \(P\) is a pole.
+
+Conversely, suppose that \(P\) is a pole.  Then
+\[
+  |f(z)|\longrightarrow+\infty
+  \qquad
+  (z\to P),
+\]
+so there exists \(0<s<r\) such that \(f\) has no zeros on
+\[
+  0<|z-P|<s.
+\]
+Define
+\[
+  g(z)=\frac1{f(z)}.
+\]
+Then
+\[
+  g(z)\longrightarrow0
+  \qquad
+  (z\to P).
+\]
+By Riemann's removable singularity theorem, \(g\) extends holomorphically
+to \(P\), with
+\[
+  g(P)=0.
+\]
+Since \(g\not\equiv0\), its zero at \(P\) has some finite order \(k\ge1\).
+Thus
+\[
+  g(z)
+  =
+  (z-P)^kQ(z),
+\]
+where \(Q\) is holomorphic near \(P\) and
+\[
+  Q(P)\neq0.
+\]
+After decreasing \(s\) if necessary, \(Q\) has no zeros in \(D(P,s)\), so
+\(1/Q\) is holomorphic there.  Write
+\[
+  \frac1{Q(z)}
+  =
+  \sum_{n=0}^{\infty}
+  b_n(z-P)^n.
+\]
+Then
+\[
+  f(z)
+  =
+  (z-P)^{-k}
+  \sum_{n=0}^{\infty}
+  b_n(z-P)^n,
+\]
+which is a Laurent series containing only finitely many negative powers.
+Since
+\[
+  b_0=\frac1{Q(P)}\neq0,
+\]
+its lowest exponent is exactly \(-k\).
+
+The remaining Laurent possibility is precisely the case in which neither a
+removable singularity nor a pole occurs; hence it is equivalent to an
+essential singularity.
+\end{proof}
+
+\begin{definition}[Order of a pole]
+\label{def:order-of-pole}
+Suppose that
+\[
+  f(z)
+  =
+  \sum_{j=-k}^{\infty}
+  a_j(z-P)^j,
+  \qquad
+  a_{-k}\neq0,
+\]
+for some \(k\ge1\).  Then \(P\) is called a \emph{pole of order \(k\)} of
+\(f\).
+\end{definition}
+
+The argument in the preceding proof gives several equivalent forms of this
+definition.
+
+\begin{proposition}[Equivalent characterizations of the order of a pole]
+\label{prop:pole-order-characterizations}
+Let
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic and let \(k\ge1\).  The following are equivalent.
+
+\begin{enumerate}
+  \item \(f\) has a pole of order \(k\) at \(P\).
+
+  \item The function
+  \[
+    (z-P)^k f(z)
+  \]
+  extends holomorphically across \(P\), and the extended value at \(P\)
+  is nonzero.
+
+  \item The function
+  \[
+    (z-P)^k f(z)
+  \]
+  is bounded near \(P\), whereas
+  \[
+    (z-P)^{k-1}f(z)
+  \]
+  is not bounded near \(P\).
+
+  \item \(k\) is the least positive integer \(m\) for which
+  \[
+    (z-P)^m f(z)
+  \]
+  is bounded near \(P\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If
+\[
+  f(z)
+  =
+  (z-P)^{-k}
+  \left(
+    a_{-k}
+    +
+    a_{-k+1}(z-P)
+    +\cdots
+  \right),
+\]
+then multiplication by \((z-P)^k\) produces a holomorphic function whose
+value at \(P\) is
+\[
+  a_{-k}\neq0.
+\]
+This proves \((1)\Rightarrow(2)\), and \((2)\) immediately implies
+\((3)\) and \((4)\).
+
+Conversely, if \(k\) is the least positive integer such that
+\[
+  (z-P)^k f(z)
+\]
+is bounded, then Riemann's theorem extends this product holomorphically across
+\(P\).  Minimality forces its value at \(P\) to be nonzero; otherwise one
+could factor out another \(z-P\), contradicting minimality.  Dividing its
+Taylor expansion by \((z-P)^k\) gives a Laurent expansion beginning with a
+nonzero multiple of \((z-P)^{-k}\).  Thus \(f\) has a pole of order \(k\).
+\end{proof}
+
+
+% ------------------------------------------------------------
+% Section exercises
+% ------------------------------------------------------------
+
+\begin{exercise}[Singularity type under compact convergence]
+\label{ex:singularity-type-compact-convergence}
+Let
+\[
+  f_n:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic and suppose that \(f_n\to f\) uniformly on compact subsets.
+
+Investigate separately whether the following properties must pass from every
+\(f_n\) to \(f\):
+
+\begin{enumerate}
+  \item having a pole at \(P\);
+  \item having a removable singularity at \(P\);
+  \item having an essential singularity at \(P\).
+\end{enumerate}
+Give counterexamples whenever the answer is negative.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+None of the three singularity types is stable without additional uniform
+control near \(P\).
+
+For poles, consider
+\[
+  f_n(z)=\frac1{nz};
+\]
+each has a pole at \(0\), while \(f_n\to0\) locally uniformly on the punctured
+disk.
+
+For removable singularities, polynomial or holomorphic approximations on
+compact subsets of a punctured domain may converge to a function having a
+nonremovable singularity; the point is that compact convergence away from
+\(P\) gives no uniform information as \(z\to P\).
+
+Similarly, essential singularities may disappear in the limit.  The Laurent
+coefficients are controlled on each fixed circle, but the singularity type
+depends on the entire negative tail, which need not behave uniformly with
+respect to \(n\).
+\end{proofidea}
+
+
+\begin{exercise}[Essential singularities survive multiplication by powers]
+\label{ex:essential-times-power}
+Suppose that \(f\) is holomorphic on
+\[
+  D(P,r)\setminus\{P\}
+\]
+and has an essential singularity at \(P\).  Prove that, for every
+\(m\in\mathbb Z\),
+\[
+  (z-P)^m f(z)
+\]
+also has an essential singularity at \(P\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Multiplication by \((z-P)^m\) merely shifts every Laurent exponent by \(m\).
+An essential singularity is characterized by infinitely many nonzero
+negative-power coefficients.  A finite shift cannot turn an infinite
+negative tail into a finite one or eliminate it altogether.
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 4, Section 4.4
+% Greene--Krantz, Section 4.4
+% ============================================================
+
+\section{Examples of Laurent Expansions}
+\label{sec:examples-laurent-expansions}
+
+\BALocalMission[SECTION MISSION]{
+Translate the structural Laurent theory into an efficient local calculus.
+Introduce principal parts, derive the derivative formula for Laurent
+coefficients at a pole, and illustrate the method with representative simple
+and higher-order poles while avoiding repetitive coefficient computations.
+}
+
+
+\Needspace{18\baselineskip}
+\subsection{Principal Parts and Coefficient Extraction}
+
+\begin{definition}[Principal part]
+\label{def:principal-part}
+Suppose that \(f\) has a pole of order \(k\) at \(P\), with Laurent expansion
+\[
+  f(z)
+  =
+  \sum_{j=-k}^{\infty}
+  a_j(z-P)^j.
+\]
+The finite negative-power sum
+\[
+  \boxed{
+  \operatorname{PP}_P f(z)
+  =
+  \sum_{j=-k}^{-1}
+  a_j(z-P)^j
+  }
+\]
+is called the \emph{principal part} of \(f\) at \(P\).
+\end{definition}
+
+For a pole, the Laurent coefficients may be computed from an ordinary Taylor
+expansion after the singular factor is removed.
+
+\begin{proposition}[Laurent coefficients at a pole]
+\label{prop:laurent-coefficients-pole}
+Let
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic and suppose that \(f\) has a pole of order \(k\) at \(P\).
+Then, for
+\[
+  j=-k,-k+1,-k+2,\ldots,
+\]
+the Laurent coefficients are
+\[
+  \boxed{
+  a_j
+  =
+  \frac{1}{(k+j)!}
+  \left.
+  \frac{d^{\,k+j}}{dz^{\,k+j}}
+  \left[
+    (z-P)^k f(z)
+  \right]
+  \right|_{z=P}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  g(z)=(z-P)^k f(z).
+\]
+By
+\cref{prop:pole-order-characterizations},
+\(g\) extends holomorphically across \(P\).  Its Taylor expansion is
+\[
+  g(z)
+  =
+  \sum_{n=0}^{\infty}
+  \frac{g^{(n)}(P)}{n!}
+  (z-P)^n.
+\]
+Dividing by \((z-P)^k\),
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  \frac{g^{(n)}(P)}{n!}
+  (z-P)^{n-k}.
+\]
+Putting
+\[
+  j=n-k
+\]
+gives
+\[
+  a_j
+  =
+  \frac{g^{(k+j)}(P)}
+       {(k+j)!},
+\]
+which is the stated formula.
+\end{proof}
+
+\begin{remark}[Remove the pole before differentiating]
+\label{rem:remove-pole-before-differentiating}
+For a pole of known order \(k\), the efficient procedure is not to reconstruct
+the entire Laurent series.  First form
+\[
+  (z-P)^k f(z),
+\]
+which is holomorphic at \(P\), and compute only the Taylor coefficients
+required for the desired part of the Laurent expansion.
+\end{remark}
+
+
+\Needspace{18\baselineskip}
+\subsection{Representative Computations}
+
+\begin{example}[A simple pole]
+\label{ex:z-over-z-minus-one-laurent}
+Consider
+\[
+  f(z)=\frac{z}{z-1}
+\]
+on
+\[
+  D(1,2)\setminus\{1\}.
+\]
+Multiplying by \(z-1\) gives
+\[
+  (z-1)f(z)=z=1+(z-1).
+\]
+Hence
+\[
+  \boxed{
+  f(z)
+  =
+  \frac1{z-1}+1.
+  }
+\]
+Thus
+\[
+  \operatorname{PP}_1 f(z)
+  =
+  \frac1{z-1}.
+\]
+
+The same coefficients can be recovered from the integral formula of
+\cref{prop:laurent-isolated-singularity}.  Indeed,
+\[
+  a_j
+  =
+  \frac1{2\pi i}
+  \int_{|\zeta-1|=1}
+  \frac{\zeta}
+       {(\zeta-1)^{j+2}}
+  \,d\zeta,
+\]
+which gives
+\[
+  a_{-1}=1,
+  \qquad
+  a_0=1,
+  \qquad
+  a_j=0
+\]
+for all other \(j\).
+\end{example}
+
+
+\begin{example}[A pole of higher order]
+\label{ex:high-order-pole-principal-part}
+Consider
+\[
+  f(z)
+  =
+  \frac{e^z}
+       {(z-i)^3(z+2)^2}.
+\]
+The function is holomorphic away from
+\[
+  z=i,
+  \qquad
+  z=-2.
+\]
+Since
+\[
+  (z-i)^3f(z)
+  =
+  \frac{e^z}{(z+2)^2}
+\]
+is holomorphic and nonzero at \(z=i\), the point \(i\) is a pole of order
+\(3\).  Similarly, \(-2\) is a pole of order \(2\).
+
+To obtain the principal part at \(i\), set
+\[
+  g(z)
+  =
+  (z-i)^3f(z)
+  =
+  \frac{e^z}{(z+2)^2}.
+\]
+By
+\cref{prop:laurent-coefficients-pole},
+\[
+  a_{-3}=g(i)
+  =
+  \frac{e^i}{(2+i)^2}.
+\]
+Next,
+\[
+  a_{-2}
+  =
+  g'(i).
+\]
+Since
+\[
+  g'(z)
+  =
+  \frac{e^z}{(z+2)^2}
+  -
+  \frac{2e^z}{(z+2)^3},
+\]
+we obtain
+\[
+  a_{-2}
+  =
+  \frac{i e^i}{(2+i)^3}.
+\]
+
+Finally,
+\[
+  a_{-1}
+  =
+  \frac12 g''(i).
+\]
+A short calculation gives
+\[
+  g''(z)
+  =
+  e^z
+  \left[
+    \frac1{(z+2)^2}
+    -
+    \frac4{(z+2)^3}
+    +
+    \frac6{(z+2)^4}
+  \right],
+\]
+and hence
+\[
+  g''(i)
+  =
+  \frac{e^i}{(2+i)^4}.
+\]
+Therefore
+\[
+  a_{-1}
+  =
+  \frac{e^i}{2(2+i)^4}.
+\]
+
+Thus
+\[
+  \boxed{
+  \operatorname{PP}_i f(z)
+  =
+  \frac{e^i}{(2+i)^2}(z-i)^{-3}
+  +
+  \frac{i e^i}{(2+i)^3}(z-i)^{-2}
+  +
+  \frac{e^i}{2(2+i)^4}(z-i)^{-1}.
+  }
+\]
+\end{example}
+
+
+\begin{example}[A quotient with a simple zero in the denominator]
+\label{ex:exp-over-sin-principal-part}
+Consider
+\[
+  f(z)
+  =
+  \frac{e^z}{\sin z}.
+\]
+Near \(0\), the only zero of \(\sin z\) is \(0\).  Indeed,
+\[
+  \sin z
+  =
+  \frac{e^{iz}-e^{-iz}}{2i},
+\]
+and if \(z=x+iy\) and \(\sin z=0\), then
+\[
+  e^{iz}=e^{-iz}.
+\]
+Taking moduli gives
+\[
+  e^{-y}=e^y,
+\]
+hence
+\[
+  y=0.
+\]
+For \(|x|<1\), the real function \(\sin x\) vanishes only at \(x=0\).
+
+Moreover,
+\[
+  (\sin z)'_{z=0}
+  =
+  \cos0
+  =
+  1\neq0,
+\]
+so \(\sin z\) has a zero of order \(1\) at \(0\).  Since
+\[
+  e^0=1,
+\]
+the quotient \(e^z/\sin z\) has a simple pole there.
+
+Its principal coefficient is
+\begin{align*}
+  a_{-1}
+  &=
+  \lim_{z\to0}
+  z\frac{e^z}{\sin z}
+  \\
+  &=
+  \lim_{z\to0}
+  \frac{z(1+z+\cdots)}
+       {z-z^3/3!+\cdots}
+  \\
+  &=1.
+\end{align*}
+Therefore
+\[
+  \boxed{
+  \operatorname{PP}_0
+  \left(
+    \frac{e^z}{\sin z}
+  \right)
+  =
+  \frac1z.
+  }
+\]
+\end{example}
+
+The last example illustrates a pattern that will recur repeatedly: when the
+denominator has a simple zero while the numerator remains nonzero, the quotient
+has a simple pole.  The residue calculus of the next section will isolate the
+coefficient of this pole as the only local coefficient relevant to a closed
+contour integral.
+
+
+% ------------------------------------------------------------
+% Section exercises
+% ------------------------------------------------------------
+
+\begin{exercise}[Laurent coefficients and the regularized function]
+\label{ex:laurent-taylor-shift-pole}
+Suppose that \(f\) is holomorphic on
+\[
+  D(P,r)\setminus\{P\}
+\]
+and has a pole of order exactly \(k\) at \(P\).  Let
+\[
+  g(z)=(z-P)^k f(z).
+\]
+Describe explicitly the relation between the Taylor coefficients of \(g\) at
+\(P\) and the Laurent coefficients of \(f\) at \(P\).
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+If
+\[
+  g(z)
+  =
+  \sum_{n=0}^{\infty}b_n(z-P)^n,
+\]
+then
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  b_n(z-P)^{n-k}.
+\]
+Hence
+\[
+  a_j=b_{j+k},
+  \qquad
+  j\ge-k.
+\]
+In particular,
+\[
+  a_{-k}=b_0=g(P)\neq0.
+\]
+Thus the Laurent expansion of \(f\) is simply the Taylor expansion of its
+regularization \(g\), shifted downward by \(k\) powers.
+\end{proofidea}
+
+
+\begin{exercise}[Recovering the derivative formula from Cauchy theory]
+\label{ex:derive-laurent-pole-formula-cauchy}
+Derive
+\cref{prop:laurent-coefficients-pole}
+directly from the Laurent coefficient formula
+\[
+  a_j
+  =
+  \frac1{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{j+1}}
+  \,d\zeta
+\]
+and the higher-order Cauchy integral formula.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  g(\zeta)
+  =
+  (\zeta-P)^k f(\zeta),
+\]
+which is holomorphic at \(P\).  Then
+\[
+  a_j
+  =
+  \frac1{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{g(\zeta)}
+       {(\zeta-P)^{k+j+1}}
+  \,d\zeta.
+\]
+The higher-order Cauchy formula gives
+\[
+  a_j
+  =
+  \frac{g^{(k+j)}(P)}
+       {(k+j)!},
+\]
+which is precisely the desired expression.
+\end{proofidea}
+
+% ============================================================
+% Chapter 4, Section 4.5
+% Greene--Krantz, Section 4.5
+% ============================================================
+
+\section{The Calculus of Residues}
+\label{sec:calculus-of-residues}
+
+\BALocalMission[SECTION MISSION]{
+Pass from the local Laurent expansion at a single isolated singularity to a
+global contour formula involving finitely many singular points.  Introduce
+holomorphic simple connectivity and winding number, prove the residue theorem
+directly from principal parts, and extract the residue formulas needed for
+later applications.
+}
+
+The Laurent expansion associates to each isolated singularity a distinguished
+coefficient, namely the coefficient of \((z-P)^{-1}\).  The purpose of the
+present section is to show that, among all coefficients in all the Laurent
+expansions of a function, precisely these coefficients govern integration
+around closed curves.
+
+We begin with the domain condition under which the holomorphic part of the
+integrand contributes nothing to a closed contour integral.
+
+
+\Needspace{18\baselineskip}
+\subsection{Holomorphic Simple Connectivity}
+
+\begin{definition}[Holomorphically simply connected domain]
+\label{def:holomorphically-simply-connected}
+A connected open set \(U\subseteq\mathbb C\) is called
+\emph{holomorphically simply connected}, abbreviated \emph{h.s.c.}, if every
+holomorphic function
+\[
+  f:U\longrightarrow\mathbb C
+\]
+possesses a holomorphic antiderivative on \(U\); that is, there exists
+\(F\in\mathcal O(U)\) such that
+\[
+  F'=f.
+\]
+\end{definition}
+
+\begin{lemma}[Closed-integral characterization]
+\label{lem:hsc-closed-integrals}
+Let \(U\subseteq\mathbb C\) be connected and open.  Then \(U\) is
+holomorphically simply connected if and only if
+\[
+  \int_\gamma f(z)\,dz=0
+\]
+for every \(f\in\mathcal O(U)\) and every closed piecewise \(C^1\) curve
+\(\gamma\) in \(U\).
+\end{lemma}
+
+\begin{proof}
+If \(U\) is h.s.c., write
+\[
+  f=F'
+\]
+with \(F\in\mathcal O(U)\).  The fundamental theorem for complex line
+integrals gives
+\[
+  \int_\gamma f(z)\,dz
+  =
+  F(\gamma(b))-F(\gamma(a))
+  =
+  0
+\]
+for every closed curve \(\gamma:[a,b]\to U\).
+
+Conversely, suppose that every such closed integral vanishes.  Fix
+\(z_0\in U\).  Since a connected open subset of \(\mathbb C\) is path
+connected, define
+\[
+  F(z)
+  =
+  \int_{\gamma_z}f(\zeta)\,d\zeta,
+\]
+where \(\gamma_z\) is any piecewise \(C^1\) path in \(U\) from \(z_0\) to
+\(z\).  The hypothesis on closed curves makes this definition independent
+of the chosen path.  The usual local line-segment argument then yields
+\[
+  F'(z)=f(z).
+\]
+Thus \(U\) is h.s.c.
+\end{proof}
+
+\begin{remark}[Topology is deliberately postponed]
+\label{rem:hsc-topology-postponed}
+The terminology ``holomorphically simply connected'' is temporary.  Later,
+in the systematic treatment of planar topology, it will be proved that this
+analytic condition is equivalent to the usual topological notion of simple
+connectivity.  At the present stage the distinction prevents any circular
+use of that later theorem.
+
+Discs, squares, and \(\mathbb C\) are h.s.c.; the punctured disc
+\[
+  D(0,1)\setminus\{0\}
+\]
+is not, since \(1/z\) has no holomorphic antiderivative there.
+\end{remark}
+
+
+\subsection{The Residue Theorem}
+
+We now allow finitely many points to be removed from an h.s.c. domain.
+
+\begin{theorem}[Residue theorem: Laurent form]
+\label{thm:residue-theorem-laurent-form}
+Let \(U\subseteq\mathbb C\) be h.s.c., and let
+\[
+  P_1,\ldots,P_n\in U
+\]
+be distinct.  Suppose that
+\[
+  f:U\setminus\{P_1,\ldots,P_n\}\longrightarrow\mathbb C
+\]
+is holomorphic and that \(\gamma\) is a closed piecewise \(C^1\) curve in
+\[
+  U\setminus\{P_1,\ldots,P_n\}.
+\]
+
+For each \(j\), let \(R_j\) denote the coefficient of
+\[
+  (z-P_j)^{-1}
+\]
+in the Laurent expansion of \(f\) about \(P_j\).  Then
+\[
+  \boxed{
+  \int_\gamma f(z)\,dz
+  =
+  \sum_{j=1}^{n}
+  R_j
+  \int_\gamma
+  \frac{dz}{z-P_j}.
+  }
+\]
+\end{theorem}
+
+The two quantities appearing on the right-hand side deserve their standard
+names.
+
+\begin{definition}[Residue]
+\label{def:residue}
+Let \(P\) be an isolated singularity of \(f\), and suppose
+\[
+  f(z)
+  =
+  \sum_{k=-\infty}^{\infty}
+  a_k(z-P)^k
+\]
+is its Laurent expansion near \(P\).  The coefficient
+\[
+  \boxed{
+  \operatorname{Res}(f;P)
+  =
+  a_{-1}
+  }
+\]
+is called the \emph{residue of \(f\) at \(P\)}.
+\end{definition}
+
+Thus the residue is completely local: it depends only on the behavior of
+\(f\) in an arbitrarily small punctured neighborhood of \(P\).
+
+\begin{definition}[Index or winding number]
+\label{def:index-winding-number}
+Let
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C
+\]
+be a closed piecewise \(C^1\) curve and let
+\[
+  P\notin\gamma([a,b]).
+\]
+The \emph{index} of \(\gamma\) with respect to \(P\) is
+\[
+  \boxed{
+  \operatorname{Ind}_{\gamma}(P)
+  =
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{dz}{z-P}.
+  }
+\]
+It is also called the \emph{winding number} of \(\gamma\) about \(P\).
+\end{definition}
+
+The terminology becomes meaningful because the index is always an integer.
+
+\begin{lemma}[Integrality of the index]
+\label{lem:index-integer}
+Let
+\[
+  \gamma:[a,b]\longrightarrow\mathbb C\setminus\{P\}
+\]
+be a closed piecewise \(C^1\) curve.  Then
+\[
+  \operatorname{Ind}_{\gamma}(P)\in\mathbb Z.
+\]
+\end{lemma}
+
+\begin{proof}
+Define
+\[
+  G(t)
+  =
+  \bigl(\gamma(t)-P\bigr)
+  \exp\left(
+    -\int_a^t
+    \frac{\gamma'(s)}
+         {\gamma(s)-P}
+    \,ds
+  \right).
+\]
+The function \(G\) is continuous and piecewise \(C^1\).  Wherever
+\(\gamma'\) exists continuously, differentiation gives
+\begin{align*}
+  G'(t)
+  &=
+  \gamma'(t)
+  \exp\left(
+    -\int_a^t
+    \frac{\gamma'(s)}
+         {\gamma(s)-P}
+    \,ds
+  \right)
+  \\
+  &\quad
+  -
+  \bigl(\gamma(t)-P\bigr)
+  \frac{\gamma'(t)}
+       {\gamma(t)-P}
+  \exp\left(
+    -\int_a^t
+    \frac{\gamma'(s)}
+         {\gamma(s)-P}
+    \,ds
+  \right)
+  \\
+  &=0.
+\end{align*}
+Hence \(G\) is constant on \([a,b]\).
+
+Since \(\gamma(a)=\gamma(b)\),
+\[
+  G(a)=G(b)
+\]
+implies
+\[
+  \exp\left(
+    -\int_a^b
+    \frac{\gamma'(s)}
+         {\gamma(s)-P}
+    \,ds
+  \right)
+  =
+  1.
+\]
+Therefore
+\[
+  \int_a^b
+  \frac{\gamma'(s)}
+       {\gamma(s)-P}
+  \,ds
+  \in
+  2\pi i\,\mathbb Z.
+\]
+Equivalently,
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{dz}{z-P}
+  \in\mathbb Z.
+\]
+\end{proof}
+
+For example, a circle traversed \(k\) times counterclockwise has index
+\(k\) with respect to its center, while \(k\) clockwise traversals give
+index \(-k\).
+
+With this notation,
+\cref{thm:residue-theorem-laurent-form}
+takes its familiar form.
+
+\begin{theorem}[Residue theorem]
+\label{thm:residue-theorem}
+Under the hypotheses of
+\cref{thm:residue-theorem-laurent-form},
+\[
+  \boxed{
+  \int_\gamma f(z)\,dz
+  =
+  2\pi i
+  \sum_{j=1}^{n}
+  \operatorname{Res}(f;P_j)
+  \operatorname{Ind}_{\gamma}(P_j).
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+For each \(j\), expand \(f\) in a Laurent series about \(P_j\), and let
+\[
+  s_j(z)
+  =
+  \sum_{k=1}^{\infty}
+  a_{-k}^{(j)}
+  (z-P_j)^{-k}
+\]
+denote its principal part.
+
+Because the Laurent expansion at \(P_j\) has inner radius \(0\), the series
+defining \(s_j\) is a convergent power series in \((z-P_j)^{-1}\).  Hence
+\[
+  s_j\in\mathcal O(\mathbb C\setminus\{P_j\}).
+\]
+
+Set
+\[
+  h
+  =
+  f-\sum_{j=1}^{n}s_j.
+\]
+Near \(P_j\), the function \(f-s_j\) has no negative Laurent powers, while
+every \(s_k\), \(k\neq j\), is holomorphic at \(P_j\).  Thus \(h\) has a
+removable singularity at every \(P_j\).  After filling in these singularities,
+\(h\) extends to a holomorphic function on all of \(U\).
+
+Since \(U\) is h.s.c.,
+\[
+  \int_\gamma h(z)\,dz=0.
+\]
+Consequently,
+\[
+  \int_\gamma f(z)\,dz
+  =
+  \sum_{j=1}^{n}
+  \int_\gamma s_j(z)\,dz.
+\]
+
+Fix \(j\).  The image of \(\gamma\) is compact and does not contain \(P_j\),
+so the Laurent principal part converges uniformly on \(\gamma\).  We may
+therefore integrate term by term:
+\[
+  \int_\gamma s_j(z)\,dz
+  =
+  \sum_{k=1}^{\infty}
+  a_{-k}^{(j)}
+  \int_\gamma
+  (z-P_j)^{-k}\,dz.
+\]
+For \(k\ge2\),
+\[
+  (z-P_j)^{-k}
+\]
+has the holomorphic antiderivative
+\[
+  -\frac{1}{k-1}(z-P_j)^{-k+1}
+\]
+on \(\mathbb C\setminus\{P_j\}\), and hence its integral over the closed
+curve \(\gamma\) vanishes.  Therefore only \(k=1\) survives:
+\begin{align*}
+  \int_\gamma s_j(z)\,dz
+  &=
+  a_{-1}^{(j)}
+  \int_\gamma
+  \frac{dz}{z-P_j}
+  \\
+  &=
+  2\pi i
+  \operatorname{Res}(f;P_j)
+  \operatorname{Ind}_{\gamma}(P_j).
+\end{align*}
+Summing over \(j\) proves the theorem.
+\end{proof}
+
+\begin{remark}[Why only one Laurent coefficient survives]
+\label{rem:why-residue-survives}
+The residue theorem is, at its core, a projection onto the coefficient of
+\((z-P)^{-1}\).  Every holomorphic term has a primitive, and every negative
+power
+\[
+  (z-P)^{-k},
+  \qquad k\ge2,
+\]
+also has a primitive on the punctured plane.  The single exceptional term
+\[
+  \frac1{z-P}
+\]
+is therefore responsible for the entire local contribution to a closed
+contour integral.
+\end{remark}
+
+
+\subsection{Calculating Residues}
+
+The residue theorem becomes effective once the coefficient \(a_{-1}\) can be
+found without computing an entire Laurent expansion.
+
+\begin{proposition}[Residue at a pole]
+\label{prop:residue-pole-order}
+Suppose that \(f\) has a pole of order \(k\ge1\) at \(P\).  Then
+\[
+  \boxed{
+  \operatorname{Res}(f;P)
+  =
+  \frac{1}{(k-1)!}
+  \left.
+  \frac{d^{\,k-1}}{dz^{\,k-1}}
+  \left[
+    (z-P)^k f(z)
+  \right]
+  \right|_{z=P}.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+This is the case \(j=-1\) of
+\cref{prop:laurent-coefficients-pole}.
+\end{proof}
+
+The case \(k=1\) is especially useful.
+
+\begin{corollary}[Simple-pole formula]
+\label{cor:simple-pole-residue}
+If \(P\) is a simple pole of \(f\), then
+\[
+  \boxed{
+  \operatorname{Res}(f;P)
+  =
+  \lim_{z\to P}(z-P)f(z).
+  }
+\]
+\end{corollary}
+
+A frequently occurring specialization arises from a quotient.
+
+\begin{corollary}[Residue of a quotient at a simple zero]
+\label{cor:quotient-simple-zero-residue}
+Let \(g\) and \(h\) be holomorphic near \(P\), and suppose
+\[
+  h(P)=0,
+  \qquad
+  h'(P)\neq0.
+\]
+Then \(h\) has a simple zero at \(P\).  If \(g(P)\neq0\), the quotient
+\[
+  \frac{g}{h}
+\]
+has a simple pole at \(P\), and
+\[
+  \boxed{
+  \operatorname{Res}
+  \left(
+    \frac{g}{h};P
+  \right)
+  =
+  \frac{g(P)}{h'(P)}.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Factor
+\[
+  h(z)=(z-P)q(z),
+\]
+where \(q\) is holomorphic and
+\[
+  q(P)=h'(P)\neq0.
+\]
+Then
+\[
+  \operatorname{Res}
+  \left(
+    \frac{g}{h};P
+  \right)
+  =
+  \lim_{z\to P}
+  \frac{(z-P)g(z)}{h(z)}
+  =
+  \frac{g(P)}{q(P)}
+  =
+  \frac{g(P)}{h'(P)}.
+\]
+\end{proof}
+
+
+\begin{example}[Residues with nontrivial winding numbers]
+\label{ex:residue-nontrivial-indices}
+Consider
+\[
+  f(z)
+  =
+  \frac{z}
+  {(z+3i)^3(z+2)^2}.
+\]
+The function has a pole of order \(3\) at \(-3i\) and a pole of order \(2\)
+at \(-2\).
+
+Using
+\cref{prop:residue-pole-order},
+\[
+  \operatorname{Res}(f;-3i)
+  =
+  \frac{1}{2!}
+  \left.
+  \frac{d^2}{dz^2}
+  \left[
+    \frac{z}{(z+2)^2}
+  \right]
+  \right|_{z=-3i}
+  =
+  \frac{-6i-8}
+       {2(2-3i)^4},
+\]
+whereas
+\[
+  \operatorname{Res}(f;-2)
+  =
+  \left.
+  \frac{d}{dz}
+  \left[
+    \frac{z}{(z+3i)^3}
+  \right]
+  \right|_{z=-2}
+  =
+  \frac{4+3i}
+       {(3i-2)^4}.
+\]
+
+Suppose now that the closed curve \(\gamma\) satisfies
+\[
+  \operatorname{Ind}_{\gamma}(-3i)=3,
+  \qquad
+  \operatorname{Ind}_{\gamma}(-2)=-2.
+\]
+Then the residue theorem gives
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma f(z)\,dz
+  =
+  3\operatorname{Res}(f;-3i)
+  -
+  2\operatorname{Res}(f;-2),
+\]
+and therefore
+\[
+  \boxed{
+  \frac{1}{2\pi i}
+  \int_\gamma f(z)\,dz
+  =
+  \frac{-20-15i}{(3i-2)^4}.
+  }
+\]
+
+The example is more important for its indices than for its arithmetic:
+the residue is local, while the index records how the global contour sees
+that local singularity.
+\end{example}
+
+
+% ------------------------------------------------------------
+% Section exercises
+% ------------------------------------------------------------
+
+\begin{exercise}[Zeros of the denominator]
+\label{ex:residue-quotient-multiple-zeros}
+Let \(f\) and \(g\) be holomorphic on a neighborhood of
+\(\overline{D(P,r)}\), and suppose that \(g\) has zeros
+\[
+  P_1,\ldots,P_N
+\]
+inside \(D(P,r)\), with no zeros on the boundary.
+
+\begin{enumerate}
+  \item If all these zeros are simple, prove that
+  \[
+    \frac{1}{2\pi i}
+    \int_{\partial D(P,r)}
+    \frac{f(z)}{g(z)}\,dz
+    =
+    \sum_{j=1}^{N}
+    \frac{f(P_j)}{g'(P_j)}.
+  \]
+
+  \item Formulate the corresponding residue formula when a zero \(P_j\)
+  has multiplicity \(m_j>1\).
+\end{enumerate}
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For a simple zero, apply
+\cref{cor:quotient-simple-zero-residue}
+at each \(P_j\), and then use the residue theorem.
+
+If \(g\) has a zero of order \(m_j\) at \(P_j\), then \(f/g\) has a pole
+of order at most \(m_j\).  Apply
+\cref{prop:residue-pole-order}
+to obtain
+\[
+  \operatorname{Res}
+  \left(
+    \frac{f}{g};P_j
+  \right)
+  =
+  \frac{1}{(m_j-1)!}
+  \left.
+  \frac{d^{\,m_j-1}}{dz^{\,m_j-1}}
+  \left[
+    (z-P_j)^{m_j}
+    \frac{f(z)}{g(z)}
+  \right]
+  \right|_{z=P_j}.
+\]
+\end{proofidea}
+
+
+\begin{exercise}[Residues determine Taylor coefficients]
+\label{ex:residues-determine-taylor-coefficients}
+Let \(f\) be holomorphic near \(0\), and for \(k=0,1,2,\ldots\) define
+\[
+  g_k(z)=z^{-k}f(z).
+\]
+Suppose
+\[
+  \operatorname{Res}(g_k;0)=0
+\]
+for every \(k\ge0\).  Prove that
+\[
+  f\equiv0
+\]
+near \(0\), and hence on every connected domain to which \(f\) extends
+holomorphically.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Write
+\[
+  f(z)=\sum_{n=0}^{\infty}a_nz^n.
+\]
+For \(k\ge1\),
+\[
+  z^{-k}f(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^{n-k},
+\]
+so
+\[
+  \operatorname{Res}(g_k;0)=a_{k-1}.
+\]
+The hypothesis therefore forces every Taylor coefficient of \(f\) to vanish.
+\end{proofidea}
+
+
+
+% ============================================================
+% Chapter 4, Section 4.6
+% Greene--Krantz, Section 4.6
+% ============================================================
+
+\section[Applications of the Calculus of Residues to Definite Integrals and Sums]{Applications of the Calculus of Residues\\to Definite Integrals and Sums}
+\label{sec:applications-residues-integrals-sums}
+
+\BALocalMission[SECTION MISSION]{
+Organize the computational use of residues by contour mechanism rather than
+by accumulating examples.  Treat rational real-line integrals, oscillatory
+integrals, poles on the contour, branch-cut integrals, logarithmic jumps, and
+meromorphic summation kernels through one representative calculation of each
+genuinely different type.
+}
+
+The evaluation of definite integrals by residues is not governed by a single
+universal contour.  The essential problem is instead to construct a
+holomorphic or meromorphic function whose contour integral simultaneously
+
+\[
+  \text{captures the desired real quantity}
+\]
+and
+\[
+  \text{has controllable auxiliary contour pieces}.
+\]
+
+Thus the main work generally occurs before the residue theorem is applied:
+one must choose the complexification, the branch, and the contour so that
+the unwanted pieces either vanish or contribute a quantity that can be
+explicitly understood.
+
+In what follows, one representative example is retained for each distinct
+mechanism.
+
+
+\subsection{Rational Integrals on the Real Line}
+
+The most direct situation occurs when a rational function decays sufficiently
+rapidly in the upper or lower half-plane.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+
+  % Axes
+  \draw[->] (-4.0,0) -- (4.2,0) node[right] {$\Re z$};
+  \draw[->] (0,-0.55) -- (0,3.55) node[above] {$\Im z$};
+
+  % Real segment
+  \draw[very thick,->]
+    (-3.3,0) -- (3.3,0);
+
+  % Upper semicircle, split to make orientation visible
+  \draw[very thick]
+    (3.3,0) arc[start angle=0,end angle=75,radius=3.3];
+  \draw[very thick,->]
+    ({3.3*cos(75)},{3.3*sin(75)})
+    arc[start angle=75,end angle=120,radius=3.3];
+  \draw[very thick]
+    ({3.3*cos(120)},{3.3*sin(120)})
+    arc[start angle=120,end angle=180,radius=3.3];
+
+  % Endpoints
+  \fill (-3.3,0) circle (1.4pt);
+  \fill (3.3,0) circle (1.4pt);
+
+  \node[below] at (-3.3,0) {$-R$};
+  \node[below] at (3.3,0) {$R$};
+
+  % Typical enclosed poles
+  \fill (1.15,1.25) circle (2pt);
+  \fill (-1.15,1.25) circle (2pt);
+
+  \node[right] at (1.15,1.25) {$P_1$};
+  \node[left] at (-1.15,1.25) {$P_2$};
+
+  % Labels
+  \node at (2.90,2.55) {$C_R$};
+  \node[below] at (0.9,-0.15) {$[-R,R]$};
+
+\end{tikzpicture}
+
+\caption{The standard upper semicircular contour
+\(\Gamma_R=[-R,R]\cup C_R\).
+The residue theorem accounts for the poles in the upper half-plane, while
+the analytic estimate on \(C_R\) determines whether the real-line limit may
+be extracted.}
+\label{fig:upper-semicircle-residue}
+\end{figure}
+
+\begin{example}[Upper semicircle: a rational integral]
+\label{ex:residue-integral-one-over-one-plus-x4}
+Evaluate
+\[
+  I
+  =
+  \int_{-\infty}^{\infty}
+  \frac{dx}{1+x^4}.
+\]
+
+Set
+\[
+  f(z)=\frac{1}{1+z^4}
+\]
+and let \(\Gamma_R\) be the positively oriented contour consisting of
+\[
+  [-R,R]
+\]
+and the upper semicircle
+\[
+  C_R=\{Re^{it}:0\le t\le\pi\}.
+\]
+
+The poles of \(f\) in the upper half-plane are
+\[
+  P_1=e^{i\pi/4}
+  =
+  \frac{1+i}{\sqrt2},
+  \qquad
+  P_2=e^{3i\pi/4}
+  =
+  \frac{-1+i}{\sqrt2}.
+\]
+Both are simple, and
+\[
+  \operatorname{Res}(f;P_j)
+  =
+  \frac{1}{4P_j^3}.
+\]
+Hence
+\[
+  \operatorname{Res}(f;P_1)
+  +
+  \operatorname{Res}(f;P_2)
+  =
+  -\frac{i}{2\sqrt2}.
+\]
+Therefore
+\[
+  \int_{\Gamma_R}f(z)\,dz
+  =
+  2\pi i
+  \left(
+    -\frac{i}{2\sqrt2}
+  \right)
+  =
+  \frac{\pi}{\sqrt2}.
+\]
+
+It remains to remove the semicircle.  On \(C_R\),
+\[
+  |1+z^4|
+  \ge
+  |z|^4-1
+  =
+  R^4-1,
+\]
+and so
+\[
+  \left|
+  \int_{C_R}
+  \frac{dz}{1+z^4}
+  \right|
+  \le
+  \frac{\pi R}{R^4-1}
+  \longrightarrow0.
+\]
+Meanwhile,
+\[
+  \int_{-R}^{R}
+  \frac{dx}{1+x^4}
+  \longrightarrow
+  \int_{-\infty}^{\infty}
+  \frac{dx}{1+x^4}.
+\]
+Consequently,
+\[
+  \boxed{
+  \int_{-\infty}^{\infty}
+  \frac{dx}{1+x^4}
+  =
+  \frac{\pi}{\sqrt2}.
+  }
+\]
+\end{example}
+
+\begin{remark}[The rational-integral template]
+\label{rem:rational-residue-template}
+For an integral
+\[
+  \int_{-\infty}^{\infty}R(x)\,dx
+\]
+with \(R\) rational, the basic questions are:
+
+\[
+  \text{Which half-plane contains the convenient poles?}
+\]
+and
+\[
+  \text{Does the degree difference force the large arc to vanish?}
+\]
+
+Once these are settled, the residue theorem itself is usually the shortest
+part of the argument.
+\end{remark}
+
+
+\subsection{Oscillatory Integrals and Exponential Complexification}
+
+A trigonometric integrand often should not be complexified by replacing
+\(\cos x\) with the full expression
+\[
+  \frac{e^{ix}+e^{-ix}}{2}.
+\]
+The two exponential terms behave in opposite ways in a half-plane.
+
+\begin{example}[Choosing the correct exponential]
+\label{ex:cos-over-one-plus-x2-residue}
+Evaluate
+\[
+  I
+  =
+  \int_{-\infty}^{\infty}
+  \frac{\cos x}{1+x^2}\,dx.
+\]
+
+The naive complexification
+\[
+  \frac{e^{iz}+e^{-iz}}{1+z^2}
+\]
+is poorly adapted to the upper half-plane, because
+\[
+  |e^{-iz}|=e^{\operatorname{Im}z}
+\]
+grows there.  Instead set
+\[
+  g(z)
+  =
+  \frac{e^{iz}}{1+z^2}.
+\]
+
+Use the upper semicircular contour \(\Gamma_R\).  The only pole enclosed is
+\(z=i\), and
+\[
+  \operatorname{Res}(g;i)
+  =
+  \frac{e^{ii}}{2i}
+  =
+  \frac{e^{-1}}{2i}.
+\]
+Hence
+\[
+  \int_{\Gamma_R}g(z)\,dz
+  =
+  \frac{\pi}{e}.
+\]
+
+For \(z\) in the upper half-plane,
+\[
+  |e^{iz}|
+  =
+  e^{-\operatorname{Im}z}
+  \le1.
+\]
+Thus, on the large semicircle,
+\[
+  |g(z)|
+  \le
+  \frac1{R^2-1},
+\]
+and
+\[
+  \left|
+  \int_{C_R}g(z)\,dz
+  \right|
+  \le
+  \frac{\pi R}{R^2-1}
+  \longrightarrow0.
+\]
+Therefore
+\[
+  \int_{-\infty}^{\infty}
+  \frac{e^{ix}}{1+x^2}\,dx
+  =
+  \frac{\pi}{e}.
+\]
+Taking real parts gives
+\[
+  \boxed{
+  \int_{-\infty}^{\infty}
+  \frac{\cos x}{1+x^2}\,dx
+  =
+  \frac{\pi}{e}.
+  }
+\]
+\end{example}
+
+The structural lesson is more important than the particular value:
+\[
+  e^{iaz}
+\]
+should be paired with the half-plane in which its modulus decays or remains
+bounded.  Sometimes the correct move is therefore to change the
+\emph{complexification}, not the contour.
+
+
+\subsection{A Singularity on the Real Axis: Indentation}
+
+A new issue appears when the useful complexification itself has a singularity
+on the real line.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.08]
+
+  % Axes
+  \draw[->] (-4.1,0) -- (4.25,0) node[right] {$\Re z$};
+  \draw[->] (0,-1.15) -- (0,3.55) node[above] {$\Im z$};
+
+  % Left real segment
+  \draw[very thick,->]
+    (-3.4,0) -- (-0.68,0);
+
+  % Small lower indentation
+  \draw[very thick]
+    (-0.68,0)
+    arc[start angle=180,end angle=245,radius=0.68];
+
+  \draw[very thick,->]
+    ({0.68*cos(245)},{0.68*sin(245)})
+    arc[start angle=245,end angle=300,radius=0.68];
+
+  \draw[very thick]
+    ({0.68*cos(300)},{0.68*sin(300)})
+    arc[start angle=300,end angle=360,radius=0.68];
+
+  % Right real segment
+  \draw[very thick,->]
+    (0.68,0) -- (3.4,0);
+
+  % Large upper semicircle
+  \draw[very thick]
+    (3.4,0) arc[start angle=0,end angle=70,radius=3.4];
+
+  \draw[very thick,->]
+    ({3.4*cos(70)},{3.4*sin(70)})
+    arc[start angle=70,end angle=115,radius=3.4];
+
+  \draw[very thick]
+    ({3.4*cos(115)},{3.4*sin(115)})
+    arc[start angle=115,end angle=180,radius=3.4];
+
+  % Pole at the origin
+  \fill (0,0) circle (2.3pt);
+  \node[above right] at (0.05,0.10) {$0$};
+
+  % Endpoints
+  \node[below] at (-3.4,0) {$-R$};
+  \node[below] at (3.4,0) {$R$};
+
+  \node[above left] at (-0.68,0) {$-1/R$};
+  \node[above right] at (0.68,0) {$1/R$};
+
+  % Piece labels
+  \node[below] at (-1.85,-0.05) {$\gamma_{1,R}$};
+  \node[below] at (0.49,-0.83) {$\gamma_{2,R}$};
+  \node[below] at (1.85,-0.05) {$\gamma_{3,R}$};
+  \node at (3.05,2.50) {$\gamma_{4,R}$};
+
+\end{tikzpicture}
+
+\caption{The indented contour used for
+\(\int_0^\infty (\sin x)/x\,dx\).
+The small semicircle passes below the pole at \(0\), so that the origin lies
+inside the contour.  Unlike the large arc, the indentation has a nonzero
+limiting contribution.}
+\label{fig:dirichlet-indented-contour}
+\end{figure}
+
+\begin{example}[An indented contour and the Dirichlet integral]
+\label{ex:dirichlet-integral-residue}
+Evaluate
+\[
+  I
+  =
+  \int_{0}^{\infty}
+  \frac{\sin x}{x}\,dx.
+\]
+
+Consider
+\[
+  g(z)
+  =
+  \frac{e^{iz}}{z}.
+\]
+The usual upper semicircle cannot be used directly because \(g\) has a pole
+at \(0\), which lies on the real axis.
+
+For \(R>1\), let \(\Gamma_R\) consist of the four pieces
+\[
+  \gamma_{1,R}(t)=t,
+  \qquad
+  -R\le t\le-\frac1R,
+\]
+\[
+  \gamma_{2,R}(t)
+  =
+  \frac{e^{it}}{R},
+  \qquad
+  \pi\le t\le2\pi,
+\]
+\[
+  \gamma_{3,R}(t)=t,
+  \qquad
+  \frac1R\le t\le R,
+\]
+and
+\[
+  \gamma_{4,R}(t)
+  =
+  Re^{it},
+  \qquad
+  0\le t\le\pi.
+\]
+Thus the contour passes below the origin along a small semicircle.  The
+point \(0\) lies inside \(\Gamma_R\), with index \(1\).  Since
+\[
+  \operatorname{Res}(g;0)=1,
+\]
+the residue theorem gives
+\[
+  \int_{\Gamma_R}g(z)\,dz
+  =
+  2\pi i.
+\]
+
+We analyze the auxiliary arcs separately.
+
+On the small semicircle,
+\[
+  z=\frac{e^{it}}{R},
+  \qquad
+  \pi\le t\le2\pi,
+\]
+and therefore
+\[
+  g(z)\,dz
+  =
+  i
+  \exp\left(
+    \frac{i e^{it}}{R}
+  \right)\,dt.
+\]
+Hence
+\[
+  \int_{\gamma_{2,R}}g(z)\,dz
+  \longrightarrow
+  i\int_\pi^{2\pi}dt
+  =
+  \pi i.
+\]
+
+For the large semicircle, write \(z=x+iy\).  Split it into the portions
+\[
+  y<\sqrt R
+  \qquad\text{and}\qquad
+  y\ge\sqrt R.
+\]
+On the first part,
+\[
+  |g(z)|\le\frac1R,
+\]
+while the total length of the two short end pieces is \(O(\sqrt R)\);
+their contribution therefore tends to zero.  On the second part,
+\[
+  |g(z)|
+  =
+  \frac{e^{-y}}{R}
+  \le
+  \frac{e^{-\sqrt R}}{R},
+\]
+and its length is at most \(\pi R\).  Hence this contribution also tends
+to zero.  Thus
+\[
+  \int_{\gamma_{4,R}}g(z)\,dz
+  \longrightarrow0.
+\]
+
+The two real-line pieces satisfy
+\[
+  \operatorname{Im}
+  \left[
+    \int_{\gamma_{1,R}}g(z)\,dz
+    +
+    \int_{\gamma_{3,R}}g(z)\,dz
+  \right]
+  =
+  \int_{-R}^{-1/R}\frac{\sin x}{x}\,dx
+  +
+  \int_{1/R}^{R}\frac{\sin x}{x}\,dx.
+\]
+Since \(\sin x/x\) is even, this tends to
+\[
+  2I.
+\]
+
+Taking imaginary parts in
+\[
+  \int_{\Gamma_R}g(z)\,dz=2\pi i
+\]
+and passing to the limit yields
+\[
+  2\pi
+  =
+  2I+\pi.
+\]
+Therefore
+\[
+  \boxed{
+  \int_{0}^{\infty}
+  \frac{\sin x}{x}\,dx
+  =
+  \frac{\pi}{2}.
+  }
+\]
+\end{example}
+
+Here the small arc does \emph{not} disappear.  Its limiting contribution is
+part of the answer.  This is the characteristic feature of indentation
+arguments.
+
+
+\subsection{Branch Cuts and Fractional Powers}
+
+Residue calculations involving fractional powers require a branch to be
+chosen before the contour is chosen.
+
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+
+  % Axes
+  \draw[->] (-3.4,0) -- (3.55,0) node[right] {$\Re z$};
+  \draw[->] (0,-3.2) -- (0,3.4) node[above] {$\Im z$};
+
+  % Branch cut: negative imaginary axis
+  \draw[dashed,very thick]
+    (0,-3.0) -- (0,-0.05);
+
+  \node[right] at (0.10,-2.15) {branch cut};
+
+  % Large upper semicircle
+  \draw[very thick]
+    (3,0) arc[start angle=0,end angle=70,radius=3];
+
+  \draw[very thick,->]
+    ({3*cos(70)},{3*sin(70)})
+    arc[start angle=70,end angle=115,radius=3];
+
+  \draw[very thick]
+    ({3*cos(115)},{3*sin(115)})
+    arc[start angle=115,end angle=180,radius=3];
+
+  % Real segments
+  \draw[very thick,->] (-3,0) -- (-0.55,0);
+
+  % Small upper indentation, clockwise
+  \draw[very thick]
+    (-0.55,0)
+    arc[start angle=180,end angle=115,radius=0.55];
+
+  \draw[very thick,->]
+    ({0.55*cos(115)},{0.55*sin(115)})
+    arc[start angle=115,end angle=65,radius=0.55];
+
+  \draw[very thick]
+    ({0.55*cos(65)},{0.55*sin(65)})
+    arc[start angle=65,end angle=0,radius=0.55];
+
+  \draw[very thick,->] (0.55,0) -- (3,0);
+
+  % Pole i
+  \fill (0,1.35) circle (2.3pt);
+  \node[right] at (0.06,1.35) {$i$};
+
+  \node at (0,-3.55) {\small
+    \(\displaystyle -\frac{\pi}{2}<\arg z<\frac{3\pi}{2}\)};
+
+\end{tikzpicture}
+
+\small (a) Fractional-power branch
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+
+  % Axes
+  \draw[->] (-3.4,0) -- (3.55,0) node[right] {$\Re z$};
+  \draw[->] (0,-3.2) -- (0,3.4) node[above] {$\Im z$};
+
+  % Positive real axis branch cut
+  \draw[dashed,very thick]
+    (0.1,0) -- (3.05,0);
+
+  \node[above,font=\small] at (1.62,0.25) {branch cut};
+
+  % Keyhole outer circle
+  \draw[very thick]
+    (3,0.22)
+    arc[start angle=4.2,end angle=175,radius=3];
+
+  \draw[very thick,->]
+    ({3*cos(175)},{3*sin(175)})
+    arc[start angle=175,end angle=250,radius=3];
+
+  \draw[very thick]
+    ({3*cos(250)},{3*sin(250)})
+    arc[start angle=250,end angle=355.8,radius=3];
+
+  % Upper bank
+  \draw[very thick,->]
+    (0.55,0.22) -- (2.95,0.22);
+
+  % Lower bank
+  \draw[very thick,->]
+    (2.95,-0.22) -- (0.55,-0.22);
+
+  % Inner circle
+  \draw[very thick,->]
+    (0.55,-0.22)
+    arc[start angle=-22,end angle=-200,radius=0.59];
+
+  \draw[very thick]
+    ({0.59*cos(-200)},{0.59*sin(-200)})
+    arc[start angle=-200,end angle=-338,radius=0.59];
+
+  % Example poles
+  \fill (-1.15,0) circle (2pt);
+  \fill (-2.05,0) circle (2pt);
+  \node[above] at (-1.15,0.05) {$-2$};
+  \node[above] at (-2.05,0.05) {$-4$};
+
+  \node at (0,-3.55) {\small
+    \(\displaystyle 0<\arg z<2\pi\)};
+
+\end{tikzpicture}
+
+\small (b) Logarithmic keyhole contour
+\end{minipage}
+
+\caption{Two branch-cut geometries used in residue calculations.
+In (a), the cut along the negative imaginary axis makes
+\(z^{1/3}=r^{1/3}e^{i\theta/3}\) single-valued while leaving the upper
+half-plane available for the contour.  In (b), the two banks of the positive
+real axis carry boundary values of \(\log z\) differing by \(2\pi i\).}
+\label{fig:branch-cut-residue-geometries}
+\end{figure}
+
+\begin{example}[A fractional power and a branch-cut contour]
+\label{ex:x-one-third-over-one-plus-x2}
+Evaluate
+\[
+  I
+  =
+  \int_0^\infty
+  \frac{x^{1/3}}{1+x^2}\,dx.
+\]
+
+Consider
+\[
+  f(z)
+  =
+  \frac{z^{1/3}}{1+z^2}.
+\]
+We work on
+\[
+  U
+  =
+  \mathbb C
+  \setminus
+  \{iy:y<0\}
+\]
+and choose the branch
+\[
+  z^{1/3}
+  =
+  r^{1/3}e^{i\theta/3},
+  \qquad
+  z=re^{i\theta},
+  \qquad
+  -\frac{\pi}{2}
+  <
+  \theta
+  <
+  \frac{3\pi}{2}.
+\]
+
+Use the upper-half-plane contour with a small upper semicircular indentation
+around \(0\).  The small arc tends to zero because
+\[
+  f(z)=O(|z|^{1/3})
+  \qquad
+  (z\to0),
+\]
+while the large semicircle tends to zero since
+\[
+  f(z)=O(|z|^{-5/3})
+  \qquad
+  (|z|\to\infty).
+\]
+
+On the positive real axis,
+\[
+  z^{1/3}=x^{1/3}.
+\]
+On the negative real axis our branch has argument \(\pi\), so
+\[
+  (-x)^{1/3}
+  =
+  e^{i\pi/3}x^{1/3}.
+\]
+Consequently the two straight portions combine, in the limit, to
+\[
+  \left(
+    1+e^{i\pi/3}
+  \right)I.
+\]
+
+Only the pole \(z=i\) lies inside the contour.  Since
+\[
+  i^{1/3}
+  =
+  e^{i\pi/6},
+\]
+we have
+\[
+  \operatorname{Res}(f;i)
+  =
+  \frac{i^{1/3}}{2i}
+  =
+  \frac{e^{i\pi/6}}{2i}.
+\]
+Hence
+\[
+  \int_{\Gamma_R}f(z)\,dz
+  \longrightarrow
+  2\pi i
+  \frac{e^{i\pi/6}}{2i}
+  =
+  \pi e^{i\pi/6}.
+\]
+Therefore
+\[
+  \left(
+    1+e^{i\pi/3}
+  \right)I
+  =
+  \pi e^{i\pi/6}.
+\]
+But
+\[
+  1+e^{i\pi/3}
+  =
+  \sqrt3\,e^{i\pi/6},
+\]
+and hence
+\[
+  \boxed{
+  \int_0^\infty
+  \frac{x^{1/3}}{1+x^2}\,dx
+  =
+  \frac{\pi}{\sqrt3}.
+  }
+\]
+\end{example}
+
+\begin{remark}[Logarithmic jump as a branch-cut variant]
+\label{rem:logarithmic-jump-residue-method}
+A closely related device replaces a fractional power by a branch of
+\(\log z\).  For example, choose
+\[
+  \log(re^{i\theta})
+  =
+  \log r+i\theta,
+  \qquad
+  0<\theta<2\pi,
+\]
+on
+\[
+  \mathbb C\setminus[0,\infty).
+\]
+Integrating
+\[
+  \frac{\log z}{z^2+6z+8}
+\]
+around a contour running along the two sides of the positive real axis
+produces the jump
+\[
+  \log(x+i0)-\log(x-i0)
+  =
+  -2\pi i.
+\]
+The residues at \(-2\) and \(-4\) then give
+\[
+  \boxed{
+  \int_0^\infty
+  \frac{dx}{x^2+6x+8}
+  =
+  \frac12\log2.
+  }
+\]
+
+The point of the example is the jump relation, not the elementary value of
+the integral: a branch discontinuity can be engineered so that the unknown
+real integral appears as the difference of the two boundary values.
+\end{remark}
+
+
+\subsection{Residues as a Summation Method}
+
+Residues can also convert the poles of a meromorphic kernel into a discrete
+sum.  The cotangent is the basic model because
+\[
+  \cot z
+\]
+has simple poles at
+\[
+  z=k\pi,
+  \qquad
+  k\in\mathbb Z,
+\]
+each with residue \(1\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+
+  % Axes
+  \draw[->] (-4.35,0) -- (4.45,0) node[right] {$\Re z$};
+  \draw[->] (0,-3.45) -- (0,3.55) node[above] {$\Im z$};
+
+  % Square contour
+  \draw[very thick,->]
+    (-3.5,-2.7) -- (3.5,-2.7);
+
+  \draw[very thick,->]
+    (3.5,-2.7) -- (3.5,2.7);
+
+  \draw[very thick,->]
+    (3.5,2.7) -- (-3.5,2.7);
+
+  \draw[very thick,->]
+    (-3.5,2.7) -- (-3.5,-2.7);
+
+  % Integer lattice poles k pi
+  \foreach \x/\lab in {
+    -2.7/{-2\pi},
+    -1.35/{-\pi},
+    0/{0},
+    1.35/{\pi},
+    2.7/{2\pi}
+  }{
+    \fill (\x,0) circle (2pt);
+    \node[below,fill=white,inner sep=1.5pt] at (\x,-0.10) {$\lab$};
+  }
+
+  % arbitrary a
+  \fill (0.72,0) circle (2.3pt);
+  \node[above] at (0.72,0.10) {$a$};
+
+  % Labels
+  \node at (2.75,2.28) {$\Gamma_n$};
+
+  \node[right] at (3.5,-2.95)
+    {\(\left(n+\frac12\right)\pi\)};
+
+  \node[left] at (-3.5,-2.95)
+    {\(-\left(n+\frac12\right)\pi\)};
+
+\end{tikzpicture}
+
+\caption{The square contour \(\Gamma_n\) for the cotangent kernel.
+The poles of \(\cot\zeta\) occur at the lattice points
+\(k\pi\) on the real axis; choosing the vertical sides halfway between
+successive poles keeps the contour uniformly separated from them.}
+\label{fig:cotangent-square-contour}
+\end{figure}
+
+\begin{example}[Cotangent kernel and a partial-fraction identity]
+\label{ex:cotangent-residue-summation}
+Fix
+\[
+  a\in\mathbb C\setminus\pi\mathbb Z.
+\]
+Consider
+\[
+  F_a(\zeta)
+  =
+  \frac{\cot\zeta}
+       {\zeta(\zeta-a)}.
+\]
+
+
+For \(n=1,2,\ldots\), let \(\Gamma_n\) be the positively oriented square
+with vertices
+\[
+  (\pm1\pm i)
+  \left(n+\frac12\right)\pi.
+\]
+
+For \(n\) sufficiently large, the poles inside \(\Gamma_n\) occur at
+\[
+  \zeta=\pm j\pi,
+  \qquad
+  1\le j\le n,
+\]
+together with \(\zeta=0\) and \(\zeta=a\).
+
+At \(\zeta=j\pi\),
+\[
+  \operatorname{Res}(F_a;j\pi)
+  =
+  \frac{1}{j\pi(j\pi-a)},
+\]
+while
+\[
+  \operatorname{Res}(F_a;-j\pi)
+  =
+  \frac{1}{j\pi(j\pi+a)}.
+\]
+At \(\zeta=a\),
+\[
+  \operatorname{Res}(F_a;a)
+  =
+  \frac{\cot a}{a},
+\]
+and the Laurent expansion near \(0\) gives
+\[
+  \operatorname{Res}(F_a;0)
+  =
+  -\frac1{a^2}.
+\]
+
+Hence
+\begin{align*}
+  \frac{1}{2\pi i}
+  \int_{\Gamma_n}F_a(\zeta)\,d\zeta
+  &=
+  \sum_{j=1}^{n}
+  \frac{1}{j\pi(j\pi-a)}
+  \\
+  &\quad
+  +
+  \sum_{j=1}^{n}
+  \frac{1}{j\pi(j\pi+a)}
+  +
+  \frac{\cot a}{a}
+  -
+  \frac1{a^2}.
+\end{align*}
+
+On the chosen squares, \(\cot\zeta\) remains uniformly bounded.  Since the
+length of \(\Gamma_n\) is \(O(n)\), whereas
+\[
+  |\zeta(\zeta-a)|=O(n^2)
+\]
+uniformly on the contour, we obtain
+\[
+  \int_{\Gamma_n}F_a(\zeta)\,d\zeta
+  \longrightarrow0.
+\]
+Passing to the limit yields
+\[
+  \sum_{j=1}^{\infty}
+  \left[
+    \frac{1}{j\pi(j\pi-a)}
+    +
+    \frac{1}{j\pi(j\pi+a)}
+  \right]
+  =
+  \frac1{a^2}
+  -
+  \frac{\cot a}{a}.
+\]
+Since
+\[
+  \frac{1}{j\pi(j\pi-a)}
+  +
+  \frac{1}{j\pi(j\pi+a)}
+  =
+  \frac{2}{j^2\pi^2-a^2},
+\]
+we conclude that
+\[
+  \boxed{
+  \sum_{j=1}^{\infty}
+  \frac{a}{j^2\pi^2-a^2}
+  =
+  \frac{1}{2a}
+  -
+  \frac12\cot a.
+  }
+\]
+Equivalently,
+\[
+  \boxed{
+  \cot a
+  =
+  \frac1a
+  -
+  2a
+  \sum_{j=1}^{\infty}
+  \frac{1}{j^2\pi^2-a^2}.
+  }
+\]
+\end{example}
+
+\begin{remark}[The meromorphic-kernel principle]
+\label{rem:meromorphic-kernel-principle}
+For summation problems, one chooses a meromorphic kernel whose poles occur
+at the desired sampling set and whose residues are known.  The contour
+integral then turns a collection of local residues into a finite partial sum;
+a large-contour estimate converts that identity into an infinite series.
+
+The cotangent kernel is only the first example of this general principle.
+\end{remark}
+
+
+\begin{observation}[A contour-selection checklist]
+\label{obs:residue-contour-selection-checklist}
+The examples above should be read as a decision tree rather than as six
+formulas to memorize.
+
+\[
+\boxed{
+\begin{array}{ccl}
+\text{rational decay}
+&\Longrightarrow&
+\text{large semicircle},
+\\[4pt]
+\text{oscillation}
+&\Longrightarrow&
+e^{iaz}\text{ and a decay half-plane},
+\\[4pt]
+\text{pole on the path}
+&\Longrightarrow&
+\text{small indentation},
+\\[4pt]
+\text{fractional power}
+&\Longrightarrow&
+\text{choose a branch and a branch-cut contour},
+\\[4pt]
+\text{logarithmic jump}
+&\Longrightarrow&
+\text{compare the two boundary values of }\log,
+\\[4pt]
+\text{infinite sum}
+&\Longrightarrow&
+\text{choose a meromorphic sampling kernel}.
+\end{array}
+}
+\]
+
+In each case the residue theorem itself is unchanged.  What changes is the
+analytic design of the auxiliary function and contour.
+\end{observation}
+
+
+% ------------------------------------------------------------
+% Section exercise
+% ------------------------------------------------------------
+
+\begin{exercise}[The indentation may lie on the other side]
+\label{ex:alternate-indentation-dirichlet}
+In
+\cref{ex:dirichlet-integral-residue},
+replace the small lower semicircle by the small upper semicircle from
+\(-1/R\) to \(1/R\).  Then the origin lies outside the resulting contour, so
+there is no enclosed pole.
+
+Show nevertheless that the same method still gives
+\[
+  \int_0^\infty
+  \frac{\sin x}{x}\,dx
+  =
+  \frac{\pi}{2}.
+\]
+Explain precisely how the change in winding number is compensated by the
+change in the limiting contribution of the small semicircle.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+With the upper indentation,
+\[
+  \operatorname{Ind}_{\Gamma_R}(0)=0,
+\]
+so the contour integral is \(0\).  The small semicircle is now traversed in
+the opposite local orientation and contributes
+\[
+  -\pi i
+\]
+in the limit.  The large arc still tends to zero.  The real-line contribution
+therefore satisfies
+\[
+  0
+  =
+  2i
+  \int_0^\infty
+  \frac{\sin x}{x}\,dx
+  -
+  \pi i,
+\]
+which again yields the desired value.
+\end{proofidea}
+
+% ============================================================
+% Chapter 4, Section 4.7
+% Greene--Krantz, Section 4.7
+% ============================================================
+
+\section{Meromorphic Functions and Singularities at Infinity}
+\label{sec:meromorphic-functions-singularities-infinity}
+
+\BALocalMission[SECTION MISSION]{
+Extend the local theory of isolated poles to meromorphic functions with
+discrete pole sets, transport singularity theory to the point at infinity,
+characterize entire and rational functions by their behavior there, and
+interpret meromorphic functions naturally as holomorphic mappings into the
+Riemann sphere.
+}
+
+Thus far singularities have usually been considered one at a time.
+To pass from isolated local behavior to a global class of functions, we first
+specify the type of sets on which poles may occur.
+
+\begin{definition}[Discrete set]
+\label{def:discrete-subset-complex-plane}
+A subset \(S\subseteq\mathbb C\) is called \emph{discrete} if for every
+\(z\in S\) there exists \(r>0\) such that
+\[
+  S\cap D(z,r)=\{z\}.
+\]
+Equivalently, every point of \(S\) is isolated in \(S\).
+\end{definition}
+
+The additional requirement that the singular set be closed in the ambient
+domain prevents poles from accumulating at an interior point of that domain.
+
+\begin{definition}[Meromorphic function]
+\label{def:meromorphic-function}
+Let \(U\subseteq\mathbb C\) be open.  A function \(f\) is
+\emph{meromorphic on \(U\)} with singular set \(S\subseteq U\) if
+
+\begin{enumerate}
+  \item \(S\) is closed in \(U\) and discrete;
+
+  \item
+  \[
+    f:U\setminus S\longrightarrow\mathbb C
+  \]
+  is holomorphic;
+
+  \item every \(P\in S\) is a finite-order pole of \(f\).
+\end{enumerate}
+\end{definition}
+
+Informally, a meromorphic function is holomorphic except for isolated poles.
+The definition permits infinitely many poles, provided they have no
+accumulation point in the domain.
+
+The most fundamental source of meromorphic functions is reciprocation.
+
+\begin{lemma}[Reciprocals of holomorphic functions]
+\label{lem:reciprocal-holomorphic-meromorphic}
+Let \(U\subseteq\mathbb C\) be connected and open, and let
+\[
+  f\in\mathcal O(U),
+  \qquad
+  f\not\equiv0.
+\]
+Then
+\[
+  \frac1f
+\]
+is meromorphic on \(U\), and its pole set is precisely
+\[
+  Z(f)
+  =
+  \{z\in U:f(z)=0\}.
+\]
+Moreover, if \(P\) is a zero of \(f\) of order \(m\), then \(P\) is a pole
+of \(1/f\) of order \(m\).
+\end{lemma}
+
+\begin{proof}
+Since \(f\) is continuous,
+\[
+  Z(f)=f^{-1}(\{0\})
+\]
+is closed in \(U\).  Because \(f\not\equiv0\) and \(U\) is connected, the
+isolated-zero theorem implies that \(Z(f)\) is discrete.
+
+Clearly
+\[
+  \frac1f
+\]
+is holomorphic on \(U\setminus Z(f)\).
+
+If \(P\in Z(f)\) is a zero of order \(m\), then
+\[
+  f(z)
+  =
+  (z-P)^m g(z),
+\]
+where \(g\) is holomorphic near \(P\) and
+\[
+  g(P)\neq0.
+\]
+Hence
+\[
+  \frac1{f(z)}
+  =
+  \frac1{(z-P)^m}
+  \frac1{g(z)},
+\]
+and \(1/g\) is holomorphic and nonzero near \(P\).  Thus \(1/f\) has a pole
+of order \(m\) at \(P\).
+\end{proof}
+
+\begin{remark}[Local algebra of zeros and poles]
+\label{rem:zeros-poles-reciprocal}
+The preceding lemma gives the basic local duality
+\[
+  \boxed{
+  \text{zero of order }m
+  \quad\longleftrightarrow\quad
+  \text{pole of order }m
+  }
+\]
+under reciprocation.
+
+This relation will become one of the principal mechanisms in the next
+chapter, where zeros and poles are counted simultaneously by contour
+integrals.
+\end{remark}
+
+For example,
+\[
+  \frac1{\sin z}
+\]
+is meromorphic on \(\mathbb C\), with simple poles at
+\[
+  z=k\pi,
+  \qquad
+  k\in\mathbb Z.
+\]
+Thus a meromorphic function on an unbounded domain may certainly possess
+infinitely many poles.
+
+
+% ------------------------------------------------------------
+% Singularities at infinity
+% ------------------------------------------------------------
+
+\subsection{Singularities at Infinity}
+
+The point at infinity is treated by the change of coordinate
+\[
+  w=\frac1z.
+\]
+Large values of \(|z|\) correspond exactly to small values of \(|w|\).
+
+\begin{definition}[Singularity at infinity]
+\label{def:singularity-at-infinity}
+Let \(U\subseteq\mathbb C\) be open and suppose that, for some \(R>0\),
+\[
+  \{z:|z|>R\}\subseteq U.
+\]
+Let \(f\in\mathcal O(U)\), and define
+\[
+  G(w)
+  =
+  f\!\left(\frac1w\right),
+  \qquad
+  0<|w|<\frac1R.
+\]
+
+We say that \(f\) has
+
+\begin{enumerate}
+  \item a \emph{removable singularity at \(\infty\)} if \(G\) has a
+  removable singularity at \(0\);
+
+  \item a \emph{pole at \(\infty\)} if \(G\) has a pole at \(0\);
+
+  \item an \emph{essential singularity at \(\infty\)} if \(G\) has an
+  essential singularity at \(0\).
+\end{enumerate}
+\end{definition}
+
+If
+\[
+  G(w)
+  =
+  \sum_{n=-\infty}^{\infty}
+  a_nw^n,
+\]
+then
+\[
+  f(z)
+  =
+  G(1/z)
+  =
+  \sum_{n=-\infty}^{\infty}
+  a_nz^{-n}.
+\]
+Equivalently,
+\[
+  f(z)
+  =
+  \sum_{n=-\infty}^{\infty}
+  a_{-n}z^n,
+  \qquad
+  |z|>R.
+\]
+
+\begin{definition}[Laurent expansion at infinity]
+\label{def:laurent-expansion-at-infinity}
+The series
+\[
+  \boxed{
+  f(z)
+  =
+  \sum_{n=-\infty}^{\infty}
+  c_nz^n
+  }
+\]
+obtained from the Laurent expansion of \(f(1/w)\) at \(w=0\) is called the
+\emph{Laurent expansion of \(f\) at infinity}.
+\end{definition}
+
+The ordinary classification is reversed in exponent direction:
+
+\[
+\boxed{
+\begin{array}{ccl}
+\infty\text{ removable}
+&\Longleftrightarrow&
+c_n=0\quad(n>0),
+\\[4pt]
+\infty\text{ a pole}
+&\Longleftrightarrow&
+\text{only finitely many }c_n,\ n>0,\text{ are nonzero},
+\\[4pt]
+\infty\text{ essential}
+&\Longleftrightarrow&
+\text{infinitely many positive-power coefficients occur}.
+\end{array}
+}
+\]
+
+Thus positive powers of \(z\) play at infinity exactly the role played by
+negative powers of \(z-P\) at a finite singularity.
+
+
+\Needspace{18\baselineskip}
+\subsection{Entire Functions and Infinity}
+
+\begin{theorem}[Entire functions viewed from infinity]
+\label{thm:entire-functions-infinity}
+Let
+\[
+  f:\mathbb C\longrightarrow\mathbb C
+\]
+be entire.
+
+\begin{enumerate}
+  \item \(f\) has a pole at \(\infty\) if and only if \(f\) is a
+  nonconstant polynomial.
+
+  \item \(f\) has a removable singularity at \(\infty\) if and only if
+  \(f\) is constant.
+
+  \item Consequently, a nonpolynomial entire function has an essential
+  singularity at \(\infty\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since \(f\) is entire, its Taylor series at \(0\),
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^n,
+\]
+converges on all of \(\mathbb C\).  Therefore
+\[
+  G(w)
+  =
+  f(1/w)
+  =
+  \sum_{n=0}^{\infty}
+  a_nw^{-n},
+  \qquad
+  w\neq0.
+\]
+By uniqueness of Laurent expansions, this is the Laurent expansion of \(G\)
+at \(0\), and equivalently
+\[
+  \sum_{n=0}^{\infty}a_nz^n
+\]
+is the Laurent expansion of \(f\) at \(\infty\).
+
+The point \(\infty\) is a pole precisely when only finitely many positive
+powers occur and at least one positive power occurs.  This is equivalent to
+\(f\) being a nonconstant polynomial.
+
+Likewise, \(\infty\) is removable precisely when no positive powers occur,
+which means
+\[
+  f(z)=a_0.
+\]
+
+The remaining nonconstant entire functions therefore have essential
+singularities at infinity.
+\end{proof}
+
+\begin{corollary}[Transcendental entire functions]
+\label{cor:transcendental-entire-essential-infinity}
+An entire function is transcendental if and only if it has an essential
+singularity at \(\infty\).
+\end{corollary}
+
+
+% ------------------------------------------------------------
+% Meromorphic at infinity
+% ------------------------------------------------------------
+
+\Needspace{18\baselineskip}
+\subsection{Meromorphic Functions at Infinity}
+
+\begin{definition}[Meromorphic at infinity]
+\label{def:meromorphic-at-infinity}
+Let \(f\) be meromorphic on an open set \(U\subseteq\mathbb C\), and suppose
+that
+\[
+  \{z:|z|>R\}\subseteq U
+\]
+for some \(R>0\).
+
+We say that \(f\) is \emph{meromorphic at \(\infty\)} if
+\[
+  G(w)
+  =
+  f\!\left(\frac1w\right)
+\]
+is meromorphic on a neighborhood of \(w=0\).
+\end{definition}
+
+Thus \(f\) has no sequence of poles escaping to infinity.  Near infinity it
+has either a finite value or a pole.
+
+The global consequence is extremely rigid.
+
+\begin{theorem}[Meromorphic functions on the extended plane]
+\label{thm:meromorphic-sphere-rational}
+A function meromorphic on \(\mathbb C\) and meromorphic at \(\infty\) is
+rational.
+
+Conversely, every rational function is meromorphic on \(\mathbb C\) and at
+\(\infty\).
+\end{theorem}
+
+\begin{proof}
+Suppose first that \(f\) is meromorphic on \(\mathbb C\) and at infinity.
+
+Because \(f\) is meromorphic at \(\infty\), there exists \(R>0\) such that
+\(f\) has no poles in
+\[
+  \{z:|z|>R\}.
+\]
+Hence every finite pole of \(f\) lies in the compact disk
+\[
+  \overline{D(0,R)}.
+\]
+
+The pole set is closed and discrete.  A closed discrete subset of a compact
+set must be finite: otherwise compactness would produce an accumulation
+point, contradicting discreteness.
+
+Let the finite poles be
+\[
+  P_1,\ldots,P_k
+\]
+with respective orders
+\[
+  n_1,\ldots,n_k.
+\]
+Define
+\[
+  F(z)
+  =
+  \prod_{j=1}^{k}(z-P_j)^{n_j}f(z).
+\]
+Every finite singularity of \(F\) is removable, so after filling them in,
+\(F\) is entire.
+
+Moreover, multiplication by a polynomial changes the Laurent expansion at
+infinity only by a finite shift of powers.  Since \(f\) is meromorphic at
+infinity, its Laurent expansion there has only finitely many positive powers.
+The same is therefore true of \(F\).  Hence \(F\) cannot have an essential
+singularity at infinity.
+
+By
+\cref{thm:entire-functions-infinity},
+\(F\) is a polynomial.  Consequently,
+\[
+  f(z)
+  =
+  \frac{F(z)}
+       {\prod_{j=1}^{k}(z-P_j)^{n_j}}
+\]
+is rational.
+
+Conversely, let
+\[
+  f(z)=\frac{p(z)}{q(z)}
+\]
+with \(p,q\) polynomials and \(q\not\equiv0\).  The finite singularities are
+the finitely many zeros of \(q\), and after cancellation each is a pole.
+Thus \(f\) is meromorphic on \(\mathbb C\).
+
+Furthermore,
+\[
+  f(1/w)
+  =
+  \frac{p(1/w)}{q(1/w)}
+\]
+is a quotient of finite Laurent polynomials in \(w\), and multiplication of
+numerator and denominator by a sufficiently large power of \(w\) expresses
+it as a quotient of ordinary polynomials near \(0\).  Hence it is
+meromorphic at \(0\), so \(f\) is meromorphic at \(\infty\).
+\end{proof}
+
+\begin{remark}[Compactness forces rationality]
+\label{rem:compactness-rationality-sphere}
+The theorem may be summarized as
+\[
+  \boxed{
+  \text{meromorphic on }\widehat{\mathbb C}
+  \quad\Longleftrightarrow\quad
+  \text{rational}.
+  }
+\]
+Allowing poles does not create arbitrary global behavior once the domain has
+been compactified by adding \(\infty\).
+\end{remark}
+
+
+% ------------------------------------------------------------
+% Residue at infinity -- promoted from Exercises 41--42
+% ------------------------------------------------------------
+
+\subsection{Residue at Infinity}
+
+The residue calculus also has a natural formulation at the added point.
+
+\begin{definition}[Residue at infinity]
+\label{def:residue-at-infinity}
+Suppose that \(f\) is holomorphic on
+\[
+  \{z:|z|>R\}.
+\]
+The \emph{residue of \(f\) at infinity} is defined by
+\[
+  \boxed{
+  \operatorname{Res}(f;\infty)
+  =
+  -
+  \operatorname{Res}
+  \left(
+    \frac{1}{w^2}
+    f\!\left(\frac1w\right);
+    0
+  \right).
+  }
+\]
+\end{definition}
+
+If
+\[
+  f(z)
+  =
+  \sum_{n=-\infty}^{\infty}
+  c_nz^n
+\]
+near infinity, then
+\[
+  \boxed{
+  \operatorname{Res}(f;\infty)
+  =
+  -c_{-1}.
+  }
+\]
+
+Equivalently, for \(R\) sufficiently large,
+\[
+  \boxed{
+  \operatorname{Res}(f;\infty)
+  =
+  -\frac1{2\pi i}
+  \int_{|z|=R}f(z)\,dz.
+  }
+\]
+
+The minus sign reflects the reversal of orientation under
+\[
+  w=\frac1z.
+\]
+
+\begin{corollary}[Sum of residues on the Riemann sphere]
+\label{cor:sum-residues-sphere-zero}
+Let \(f\) be meromorphic on
+\[
+  \widehat{\mathbb C}.
+\]
+Then
+\[
+  \boxed{
+  \sum_{P\in\widehat{\mathbb C}}
+  \operatorname{Res}(f;P)
+  =
+  0.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  P_1,\ldots,P_k
+\]
+be the finite poles of \(f\).  Choose \(R\) so large that all of them lie in
+\(D(0,R)\).  By the residue theorem,
+\[
+  \frac1{2\pi i}
+  \int_{|z|=R}f(z)\,dz
+  =
+  \sum_{j=1}^{k}
+  \operatorname{Res}(f;P_j).
+\]
+By the definition of residue at infinity,
+\[
+  \frac1{2\pi i}
+  \int_{|z|=R}f(z)\,dz
+  =
+  -\operatorname{Res}(f;\infty).
+\]
+Combining the identities gives
+\[
+  \sum_{j=1}^{k}
+  \operatorname{Res}(f;P_j)
+  +
+  \operatorname{Res}(f;\infty)
+  =
+  0.
+\]
+\end{proof}
+
+
+% ------------------------------------------------------------
+% Extended plane and Riemann sphere
+% ------------------------------------------------------------
+
+\subsection{The Extended Complex Plane and the Riemann Sphere}
+
+Define
+\[
+  \widehat{\mathbb C}
+  =
+  \mathbb C\cup\{\infty\}.
+\]
+
+A subset \(V\subseteq\widehat{\mathbb C}\) is declared open if
+
+\begin{enumerate}
+  \item
+  \[
+    V\cap\mathbb C
+  \]
+  is open in \(\mathbb C\);
+
+  \item whenever
+  \[
+    \infty\in V,
+  \]
+  there exists \(R>0\) such that
+  \[
+    \{z\in\mathbb C:|z|>R\}
+    \subseteq V.
+  \]
+\end{enumerate}
+
+Thus neighborhoods of infinity are complements of sufficiently large compact
+subsets of the finite plane.
+
+The mapping
+\[
+  J:\widehat{\mathbb C}
+  \longrightarrow
+  \widehat{\mathbb C},
+  \qquad
+  J(z)=\frac1z,
+\]
+with
+\[
+  J(0)=\infty,
+  \qquad
+  J(\infty)=0,
+\]
+is a homeomorphism and satisfies
+\[
+  J^{-1}=J.
+\]
+
+This makes the coordinate
+\[
+  w=\frac1z
+\]
+a genuine local coordinate near infinity rather than merely a computational
+trick.
+
+A pole can now be interpreted as an ordinary value of a
+sphere-valued holomorphic map.  If \(f\) has a pole at \(P\), set
+\[
+  f(P)=\infty.
+\]
+Then
+\[
+  f:D(P,r)\longrightarrow\widehat{\mathbb C}
+\]
+is continuous at \(P\), while
+\[
+  \frac1f
+\]
+is an ordinary holomorphic function near \(P\).
+
+Thus it is natural to regard a meromorphic function as a holomorphic mapping
+\[
+  \boxed{
+  f:U\longrightarrow\widehat{\mathbb C}.
+  }
+\]
+
+
+\subsection{Stereographic Projection}
+
+The topology just introduced has a concrete geometric realization.
+
+Let
+\[
+  S^2
+  =
+  \left\{
+  (X,Y,T)\in\mathbb R^3:
+  X^2+Y^2+T^2=1
+  \right\},
+\]
+and let
+\[
+  N=(0,0,1)
+\]
+be the north pole.
+
+For \(z=x+iy\in\mathbb C\), consider the straight line joining
+\[
+  (x,y,0)
+\]
+to \(N\).  It intersects \(S^2\) at exactly one point other than \(N\);
+denote this point by \(\pi(z)\).  Extend the mapping by
+\[
+  \pi(\infty)=N.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+
+  % sphere
+  \draw[thick] (0,1.8) circle (1.6);
+  \draw[dashed] (-1.6,1.8) arc[start angle=180,end angle=360,
+    x radius=1.6,y radius=0.45];
+  \draw (1.6,1.8) arc[start angle=0,end angle=180,
+    x radius=1.6,y radius=0.45];
+
+  % plane
+  \draw[->] (-3.4,-0.2) -- (3.6,-0.2) node[right] {$\mathbb C$};
+
+  % north pole
+  \fill (0,3.4) circle (2pt);
+  \node[above] at (0,3.4) {$N=\infty$};
+
+  % point z on plane
+  \fill (2.75,-0.2) circle (2pt);
+  \node[below] at (2.75,-0.2) {$z$};
+
+  % projection line
+  \draw[dashed] (0,3.4) -- (2.75,-0.2);
+
+  % approximate intersection
+  \fill (1.00,2.09) circle (2pt);
+  \node[below left,inner sep=2pt] at (1.00,2.09) {$\pi(z)$};
+
+\end{tikzpicture}
+
+\caption{Schematic stereographic projection.  Points with large modulus in
+the complex plane are mapped close to the north pole \(N\), which represents
+the point at infinity.}
+\label{fig:stereographic-projection}
+\end{figure}
+
+The map
+\[
+  \pi:
+  \widehat{\mathbb C}
+  \longrightarrow
+  S^2
+\]
+is a homeomorphism.  Consequently,
+\[
+  \widehat{\mathbb C}
+\]
+is topologically a sphere and is therefore called the
+\emph{Riemann sphere}.
+
+\begin{remark}[Infinity is no longer exceptional]
+\label{rem:infinity-not-exceptional}
+On the Riemann sphere, the distinction between a finite point and infinity is
+coordinate-dependent.  The transformation
+\[
+  z\longmapsto\frac1z
+\]
+simply exchanges the two points
+\[
+  0
+  \qquad\text{and}\qquad
+  \infty.
+\]
+This viewpoint will become increasingly important when holomorphic functions
+are studied as geometric mappings.
+\end{remark}
+
+The present chapter therefore ends with three equivalent ways to view the
+same local data:
+\[
+  \boxed{
+  \text{poles}
+  \quad\leftrightarrow\quad
+  \text{finite Laurent principal parts}
+  \quad\leftrightarrow\quad
+  \text{the value }\infty\text{ on }\widehat{\mathbb C}.
+  }
+\]
+
+The next chapter will exploit this structure quantitatively.  In particular,
+zeros and poles will be counted by applying the residue theorem to logarithmic
+derivatives such as
+\[
+  \frac{f'}{f}.
+\]
+
+
+
+% ============================================================
+% Chapter 4 Exercises
+% Selected Greene--Krantz Exercises:
+% 1, 8(b), 9, 14, 25, 35, 39, 45
+% ============================================================
+
+\section{Exercises}
+\label{sec:meromorphic-residues-exercises}
+
+The following problems emphasize the theoretical structure of isolated
+singularities, Laurent expansions, residues, meromorphic functions, and
+holomorphic simple connectivity.  Routine residue arithmetic and standard
+definite-integral calculations are deliberately omitted.
+
+
+% ------------------------------------------------------------
+% Exercise 1
+% ------------------------------------------------------------
+
+\begin{exercise}[Rational domination and global rigidity]
+\label{ex:chapter4-rational-domination}
+Let
+\[
+  R(z)=\frac{p(z)}{q(z)}
+\]
+be a rational function, where \(p\) and \(q\) are polynomials.  Let
+\[
+  P_1,\ldots,P_k\in\mathbb C,
+\]
+and suppose that
+\[
+  f:
+  \mathbb C\setminus\{P_1,\ldots,P_k\}
+  \longrightarrow\mathbb C
+\]
+is holomorphic and has a pole at each \(P_j\).
+
+Assume that
+\[
+  |f(z)|\le |R(z)|
+\]
+at every point where both sides are defined.
+
+Prove that \(f\) is a constant multiple of \(R\).  In particular, \(f\) is
+rational.
+\end{exercise}
+
+\begin{solution}
+Consider
+\[
+  h(z)=\frac{f(z)}{R(z)}
+\]
+at every point where this quotient is defined.  By hypothesis,
+\[
+  |h(z)|\le1.
+\]
+
+We claim that every apparent singularity of \(h\) is removable.
+
+First suppose that \(a\) is a zero of \(R\) at which \(f\) is holomorphic.
+Write
+\[
+  R(z)=(z-a)^mR_0(z),
+  \qquad
+  R_0(a)\neq0.
+\]
+The inequality
+\[
+  |f(z)|
+  \le
+  |z-a|^m|R_0(z)|
+\]
+implies
+\[
+  f(z)=O(|z-a|^m).
+\]
+Hence the zero of \(f\) at \(a\) has order at least \(m\), so \(f/R\)
+extends holomorphically across \(a\).
+
+Next let \(a=P_j\) be a pole of \(f\), of order \(s\).  Write locally
+\[
+  f(z)
+  =
+  (z-a)^{-s}f_0(z),
+  \qquad
+  f_0(a)\neq0.
+\]
+The inequality \(|f|\le|R|\) forces \(R\) to have a pole at \(a\) of order
+at least \(s\); otherwise
+\[
+  \frac{|f(z)|}{|R(z)|}
+\]
+would tend to infinity.  Therefore \(f/R\) again has a removable
+singularity at \(a\).
+
+At a pole of \(R\) which is not a pole of \(f\), the quotient \(f/R\)
+tends to \(0\), so the singularity is removable as well.
+
+Thus \(h\) extends to an entire function on \(\mathbb C\), still satisfying
+\[
+  |h(z)|\le1.
+\]
+Liouville's theorem implies that
+\[
+  h\equiv c
+\]
+for some \(c\in\mathbb C\).  Consequently
+\[
+  f=cR.
+\]
+Since \(R\) is rational, so is \(f\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 8(b)
+% ------------------------------------------------------------
+
+\begin{exercise}[\(L^2\)-integrability and removability]
+\label{ex:chapter4-l2-removable}
+Let
+\[
+  U=D(P,r)\setminus\{P\},
+\]
+and let \(f\in\mathcal O(U)\).  Suppose that
+\[
+  \int_U |f(z)|^2\,dx\,dy<\infty.
+\]
+Prove that \(f\) extends holomorphically across \(P\).
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  A
+  =
+  \int_U|f(z)|^2\,dx\,dy
+  <
+  \infty.
+\]
+
+We first establish a pointwise estimate.  If \(F\) is holomorphic on
+\(D(Q,\rho)\), then applying the Cauchy integral formula to \(F^2\) gives
+\[
+  F(Q)^2
+  =
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  F(Q+se^{i\theta})^2\,d\theta
+\]
+for every \(0<s<\rho\).  Hence
+\[
+  |F(Q)|^2
+  \le
+  \frac1{2\pi}
+  \int_0^{2\pi}
+  |F(Q+se^{i\theta})|^2\,d\theta.
+\]
+Multiplying by \(2s\) and integrating from \(0\) to \(\rho\) yields
+\[
+  \rho^2|F(Q)|^2
+  \le
+  \frac1\pi
+  \int_{D(Q,\rho)}
+  |F(z)|^2\,dx\,dy.
+\]
+Thus
+\[
+  |F(Q)|^2
+  \le
+  \frac1{\pi\rho^2}
+  \int_{D(Q,\rho)}
+  |F(z)|^2\,dx\,dy.
+\]
+
+Now take \(Q\) sufficiently close to \(P\), \(Q\neq P\), and choose
+\[
+  \rho=\frac{|Q-P|}{2}.
+\]
+Then
+\[
+  D(Q,\rho)\subset U.
+\]
+Therefore
+\[
+  |f(Q)|^2
+  \le
+  \frac{4A}{\pi|Q-P|^2},
+\]
+so
+\[
+  |(Q-P)f(Q)|
+  \le
+  2\sqrt{\frac{A}{\pi}}.
+\]
+
+Hence
+\[
+  (z-P)f(z)
+\]
+is bounded near \(P\).  By the classification of isolated singularities,
+\(f\) cannot have an essential singularity at \(P\); it is either removable
+or has at most a simple pole.
+
+Suppose for contradiction that \(P\) is a simple pole.  Then
+\[
+  f(z)
+  =
+  \frac{a_{-1}}{z-P}
+  +
+  h(z),
+  \qquad
+  a_{-1}\neq0,
+\]
+where \(h\) is holomorphic near \(P\).  Therefore, after decreasing
+\(\delta>0\) if necessary,
+\[
+  |f(z)|
+  \ge
+  \frac{|a_{-1}|}{2|z-P|}
+\]
+whenever
+\[
+  0<|z-P|<\delta.
+\]
+Consequently
+\begin{align*}
+  \int_{0<|z-P|<\delta}
+  |f(z)|^2\,dx\,dy
+  &\ge
+  \frac{|a_{-1}|^2}{4}
+  \int_0^{2\pi}
+  \int_0^\delta
+  \frac1{\rho^2}\rho\,d\rho\,d\theta
+  \\
+  &=
+  \frac{\pi|a_{-1}|^2}{2}
+  \int_0^\delta\frac{d\rho}{\rho}
+  \\
+  &=+\infty,
+\end{align*}
+contradicting the hypothesis.
+
+Thus \(P\) is removable.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 9
+% ------------------------------------------------------------
+
+\begin{exercise}[Arbitrarily strong blow-up near an essential singularity]
+\label{ex:chapter4-essential-blowup}
+Let
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+be holomorphic and suppose that \(P\) is an essential singularity.
+
+Prove that for every positive integer \(N\) there exists a sequence
+\[
+  z_n\longrightarrow P
+\]
+such that
+\[
+  \bigl|(z_n-P)^Nf(z_n)\bigr|
+  \longrightarrow+\infty.
+\]
+\end{exercise}
+
+\begin{solution}
+Fix \(N\ge1\), and define
+\[
+  g(z)
+  =
+  (z-P)^Nf(z).
+\]
+
+We claim that \(g\) is unbounded in every deleted neighborhood of \(P\).
+Indeed, if \(g\) were bounded near \(P\), then Riemann's removable
+singularity theorem would extend \(g\) holomorphically across \(P\).
+Writing
+\[
+  f(z)
+  =
+  \frac{g(z)}{(z-P)^N}
+\]
+would then show that \(f\) has either a removable singularity or a pole of
+order at most \(N\), contradicting the assumption that \(P\) is essential.
+
+Hence, for each \(n\ge1\), we may choose
+\[
+  z_n
+  \in
+  D\!\left(P,\min\left\{\frac rn,\frac1n\right\}\right)
+  \setminus\{P\}
+\]
+such that
+\[
+  |g(z_n)|>n.
+\]
+Then
+\[
+  z_n\to P
+\]
+and
+\[
+  |(z_n-P)^Nf(z_n)|
+  =
+  |g(z_n)|
+  >n
+  \longrightarrow+\infty.
+\]
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 14
+% ------------------------------------------------------------
+
+\begin{exercise}[Singularity type under compact convergence]
+\label{ex:chapter4-singularity-compact-limits}
+Let
+\[
+  f_1,f_2,\ldots
+\]
+be holomorphic on
+\[
+  D(P,r)\setminus\{P\}
+\]
+and suppose that
+\[
+  f_j\longrightarrow f
+\]
+uniformly on compact subsets of the punctured disk.
+
+Determine whether the following properties necessarily pass from every
+\(f_j\) to \(f\):
+
+\begin{enumerate}
+  \item having a pole at \(P\);
+  \item having a removable singularity at \(P\);
+  \item having an essential singularity at \(P\).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+The answers are respectively
+
+\[
+  \boxed{\text{no},\qquad \text{yes},\qquad \text{no}.}
+\]
+
+For poles, consider
+\[
+  f_j(z)
+  =
+  \frac1{j(z-P)}.
+\]
+Every \(f_j\) has a simple pole at \(P\), but
+\[
+  f_j\longrightarrow0
+\]
+uniformly on compact subsets of the punctured disk.  The limit has a
+removable singularity.
+
+Indeed, poles may even converge to an essential singularity.  The functions
+\[
+  f_j(z)
+  =
+  \sum_{k=1}^{j}
+  \frac1{k!(z-P)^k}
+\]
+have poles at \(P\), whereas
+\[
+  f_j(z)
+  \longrightarrow
+  e^{1/(z-P)}-1
+\]
+uniformly on compact subsets, and the limit has an essential singularity.
+
+Now suppose every \(f_j\) has a removable singularity at \(P\).  Fix
+\[
+  0<s<r.
+\]
+For every negative integer \(m<0\), the Laurent coefficient of \(f_j\)
+at \(P\) is
+\[
+  a_m^{(j)}
+  =
+  \frac1{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{f_j(\zeta)}
+       {(\zeta-P)^{m+1}}
+  \,d\zeta.
+\]
+Since the singularity is removable,
+\[
+  a_m^{(j)}=0.
+\]
+Compact uniform convergence on the circle permits passage to the limit:
+\[
+  a_m
+  =
+  \frac1{2\pi i}
+  \int_{|\zeta-P|=s}
+  \frac{f(\zeta)}
+       {(\zeta-P)^{m+1}}
+  \,d\zeta
+  =
+  \lim_{j\to\infty}
+  a_m^{(j)}
+  =
+  0.
+\]
+Thus every negative Laurent coefficient of \(f\) vanishes, so \(P\) is
+removable for \(f\).
+
+Finally, essential singularities are not stable.  For example,
+\[
+  f_j(z)
+  =
+  \frac1j e^{1/(z-P)}
+\]
+has an essential singularity at \(P\) for every \(j\), but
+\[
+  f_j\longrightarrow0
+\]
+uniformly on compact subsets of the punctured disk.
+
+Hence only removability is preserved under arbitrary compact-uniform limits
+of this type.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 25
+% ------------------------------------------------------------
+
+\begin{exercise}[Essential singularities and multiplication by powers]
+\label{ex:chapter4-essential-power-shift}
+Suppose that
+\[
+  f:D(P,r)\setminus\{P\}\longrightarrow\mathbb C
+\]
+is holomorphic and has an essential singularity at \(P\).
+
+Prove that for every integer \(m\),
+\[
+  (z-P)^m f(z)
+\]
+also has an essential singularity at \(P\).
+\end{exercise}
+
+\begin{solution}
+Write the Laurent expansion
+\[
+  f(z)
+  =
+  \sum_{n=-\infty}^{\infty}
+  a_n(z-P)^n.
+\]
+Because \(P\) is an essential singularity, infinitely many coefficients
+\[
+  a_n,
+  \qquad n<0,
+\]
+are nonzero.
+
+Multiplication by \((z-P)^m\) gives
+\[
+  (z-P)^mf(z)
+  =
+  \sum_{n=-\infty}^{\infty}
+  a_n(z-P)^{n+m}.
+\]
+The operation merely shifts every Laurent exponent by the finite integer
+\(m\).  Infinitely many exponents remain negative.  Hence the resulting
+Laurent expansion has an infinite principal part.
+
+Therefore
+\[
+  (z-P)^mf(z)
+\]
+has an essential singularity at \(P\).
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 35
+% ------------------------------------------------------------
+
+\begin{exercise}[Prescribing finitely many poles and residues]
+\label{ex:chapter4-prescribed-residues}
+Let
+\[
+  P_1,\ldots,P_k
+\]
+be distinct points of an open set \(U\subseteq\mathbb C\), and let
+\[
+  a_1,\ldots,a_k\in\mathbb C.
+\]
+Prove that there exists a meromorphic function \(f\) on \(U\) whose poles
+are precisely
+\[
+  P_1,\ldots,P_k
+\]
+and such that
+\[
+  \operatorname{Res}(f;P_j)=a_j,
+  \qquad
+  j=1,\ldots,k.
+\]
+\end{exercise}
+
+\begin{solution}
+Define
+\[
+  f(z)
+  =
+  \sum_{j=1}^{k}
+  \left[
+    \frac{a_j}{z-P_j}
+    +
+    \frac1{(z-P_j)^2}
+  \right].
+\]
+
+The function is holomorphic on
+\[
+  U\setminus\{P_1,\ldots,P_k\}.
+\]
+Fix \(j\).  All terms with index \(\ell\neq j\) are holomorphic near
+\(P_j\), while the \(j\)-th term has Laurent expansion
+\[
+  \frac1{(z-P_j)^2}
+  +
+  \frac{a_j}{z-P_j}.
+\]
+Thus \(P_j\) is always a pole---even when \(a_j=0\)---and
+\[
+  \operatorname{Res}(f;P_j)=a_j.
+\]
+
+There are no other singularities.  Hence \(f\) has precisely the required
+pole set and prescribed residues.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 39
+% ------------------------------------------------------------
+
+\begin{exercise}[Residues recover Taylor data]
+\label{ex:chapter4-residues-taylor-data}
+Let \(f\) be holomorphic in a neighborhood of \(0\), and define
+\[
+  g_k(z)
+  =
+  z^{-k}f(z),
+  \qquad
+  k=0,1,2,\ldots.
+\]
+Suppose that
+\[
+  \operatorname{Res}(g_k;0)=0
+\]
+for every \(k\ge0\).
+
+Prove that
+\[
+  f\equiv0.
+\]
+\end{exercise}
+
+\begin{solution}
+Write the Taylor expansion
+\[
+  f(z)
+  =
+  \sum_{n=0}^{\infty}a_nz^n.
+\]
+For \(k\ge1\),
+\[
+  g_k(z)
+  =
+  z^{-k}f(z)
+  =
+  \sum_{n=0}^{\infty}
+  a_nz^{n-k}.
+\]
+The coefficient of \(z^{-1}\) occurs precisely when
+\[
+  n-k=-1,
+\]
+that is,
+\[
+  n=k-1.
+\]
+Therefore
+\[
+  \operatorname{Res}(g_k;0)
+  =
+  a_{k-1}.
+\]
+The hypothesis gives
+\[
+  a_{k-1}=0
+  \qquad
+  \text{for every }k\ge1.
+\]
+Hence
+\[
+  a_n=0
+  \qquad
+  \text{for every }n\ge0,
+\]
+and therefore
+\[
+  f\equiv0
+\]
+in a neighborhood of \(0\).  By the identity theorem, the same conclusion
+holds on every connected domain to which \(f\) is holomorphically defined.
+\end{solution}
+
+
+% ------------------------------------------------------------
+% Exercise 45
+% ------------------------------------------------------------
+
+\begin{exercise}[Increasing unions of h.s.c.\ domains]
+\label{ex:chapter4-increasing-union-hsc}
+Suppose
+\[
+  U_1\subseteq U_2\subseteq U_3\subseteq\cdots
+\]
+and every \(U_j\) is holomorphically simply connected.
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    U
+    =
+    \bigcup_{j=1}^{\infty}U_j
+  \]
+  is holomorphically simply connected.
+
+  \item Deduce that every half-plane in \(\mathbb C\) is holomorphically
+  simply connected.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  f\in\mathcal O(U).
+\]
+Since \(U_1\) is h.s.c., there exists
+\[
+  G_1\in\mathcal O(U_1)
+\]
+such that
+\[
+  G_1'=f.
+\]
+
+Since \(U_2\) is h.s.c., choose an antiderivative
+\[
+  H_2\in\mathcal O(U_2),
+  \qquad
+  H_2'=f.
+\]
+On the connected set \(U_1\),
+\[
+  (H_2-G_1)'=0,
+\]
+so
+\[
+  H_2-G_1
+\]
+is constant there.  Subtracting that constant from \(H_2\), we obtain an
+antiderivative \(G_2\) on \(U_2\) satisfying
+\[
+  G_2|_{U_1}=G_1.
+\]
+
+Proceed inductively.  We obtain functions
+\[
+  G_j\in\mathcal O(U_j)
+\]
+such that
+\[
+  G_j'=f
+\]
+and
+\[
+  G_{j+1}|_{U_j}=G_j.
+\]
+
+Define
+\[
+  G(z)=G_j(z)
+\]
+whenever \(z\in U_j\).  Compatibility makes this definition independent of
+the chosen \(j\).  Every point of \(U\) lies in some \(U_j\), and locally
+\(G\) agrees with the holomorphic function \(G_j\).  Hence
+\[
+  G\in\mathcal O(U)
+\]
+and
+\[
+  G'=f.
+\]
+Therefore \(U\) is h.s.c.
+
+For part (b), after an affine change of coordinates it suffices to consider
+the right half-plane
+\[
+  H
+  =
+  \{z\in\mathbb C:\operatorname{Re}z>0\}.
+\]
+For \(n\ge1\), define
+\[
+  U_n
+  =
+  D\!\left(
+    n,\,
+    n-\frac1n
+  \right).
+\]
+Each \(U_n\) is a disk and hence h.s.c.  Its leftmost point has real
+coordinate
+\[
+  n-\left(n-\frac1n\right)
+  =
+  \frac1n>0,
+\]
+so
+\[
+  U_n\subset H.
+\]
+
+Moreover,
+\[
+  \left(n+1-\frac1{n+1}\right)
+  -
+  \left(n-\frac1n\right)
+  =
+  1+\frac1n-\frac1{n+1}
+  >
+  1,
+\]
+which is greater than the distance between the centers \(n\) and \(n+1\).
+Thus
+\[
+  U_n\subset U_{n+1}.
+\]
+
+Finally, let
+\[
+  z=x+iy\in H,
+  \qquad
+  x>0.
+\]
+For sufficiently large \(n\),
+\[
+  |z-n|^2
+  =
+  (n-x)^2+y^2
+  <
+  \left(n-\frac1n\right)^2,
+\]
+because this inequality is equivalent, up to terms bounded independently of
+\(n\), to
+\[
+  2nx>x^2+y^2+2,
+\]
+which holds for large \(n\).
+
+Hence
+\[
+  H
+  =
+  \bigcup_{n=1}^{\infty}U_n.
+\]
+Part (a) now implies that \(H\) is h.s.c.  Every other half-plane is the
+image of \(H\) under an affine biholomorphic map, so every half-plane is
+holomorphically simply connected.
+\end{solution}

@@ -1,0 +1,6128 @@
+\BAChapterSetup{
+  image = {assets/cg/millennium/chapter/MA-ch15.jpg},
+  student = {Toki},
+  quote = {A parameter turns a single integral into a family of functions, and uniform control determines which analytic operations remain valid.},
+  mission = {Develop integrals depending on parameters, extend the theory to improper integrals, and apply it to Eulerian integrals and Fourier analysis.},
+  label = {CHAPTER}
+}
+
+\chapter{Integrals Depending on a Parameter}
+\label{ch:parameter-integrals}
+
+
+\begin{tcolorbox2}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Prove all things; hold fast that which is good.
+\end{tcolorbox2}
+
+
+\BAChapterBriefing{
+  name = {Toki},
+  school = {Millennium},
+  role = {Parametric Integral Analyst},
+  focus = {Proper and improper integrals depending on parameters, uniform convergence, differentiation and integration under the integral sign, Eulerian integrals, and the Fourier transform},
+  advice = {Before moving a limit, derivative, or integral through an integral sign, identify the estimate that controls the entire parameter family rather than a single parameter value.},
+  duty = {Use uniform convergence to control parameter-dependent integrals, derive the Beta and Gamma functions as canonical examples, and develop the Fourier transform as an integral operator with structural analytic properties.},
+  image = {assets/character/Toki.png}
+}{
+  dossier = {MILLENNIUM DOSSIER},
+  title = {PARAMETERS, SPECIAL FUNCTIONS, AND FOURIER ANALYSIS},
+  objective = {Develop a systematic theory of parameter-dependent integration and use it to construct special functions, justify interchange of analytic operations, and introduce the Fourier transform.},
+  prerequisites = {Riemann and improper integration, uniform convergence, differentiation, multiple integrals, interchange of limiting operations, and elementary differential equations.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Develop proper integrals depending on a parameter and establish continuity, differentiation under the integral sign, and the Leibniz rule for variable limits.}
+    \BACheckpoint{02}{Extend the theory to improper integrals through uniform convergence, convergence tests, limiting operations, differentiation, and interchange of improper integrals.}
+    \BACheckpoint{03}{Study the Beta and Gamma functions, derive their fundamental identities and mutual relation, and obtain classical formulas including the reflection and Stirling formulas.}
+    \BACheckpoint{04}{Develop Fourier integral representations and the Fourier transform, establish inversion, Plancherel and convolution formulas, and derive fundamental integral kernels.}
+  },
+  output = {A unified analytic framework in which uniform convergence governs parameter-dependent integration, Eulerian integrals provide canonical special functions, and Fourier transformation converts integral structure into an effective tool for analysis and differential equations.}
+}
+
+\section{Proper Integrals Depending on a Parameter}
+\label{sec:proper-parameter-integrals}
+
+A definite integral may itself generate a new function.  Let
+\[
+  f:[a,b]\times[c,d]\longrightarrow\mathbb{R},
+\]
+and suppose that, for every fixed $y\in[c,d]$, the function
+\[
+  x\longmapsto f(x,y)
+\]
+is Riemann integrable on $[a,b]$.  We may then define
+\[
+  I(y):=\int_a^b f(x,y)\,dx,
+  \qquad y\in[c,d].
+\]
+The variable $x$ is the variable of integration, whereas $y$ plays the role of a
+\emph{parameter}.
+
+The central problem of this section is to determine how the analytic properties of
+$f(x,y)$ with respect to the parameter $y$ are inherited by the function $I(y)$.
+In particular, we shall study when the operations
+\[
+  \lim_{y\to y_0},
+  \qquad
+  \frac{d}{dy},
+  \qquad
+  \int
+\]
+may be interchanged with the integration in $x$.
+
+The essential mechanism is uniformity with respect to the variable of integration.
+
+
+% ----------------------------------------------------------------
+\subsection{Integrals Depending on a Parameter}
+\label{subsec:proper-parametric-definition}
+
+\begin{definition}[Proper integral depending on a parameter]
+\label{def:proper-parameter-integral}
+Let $f$ be defined on $[a,b]\times[c,d]$, and assume that
+$f(\,\cdot\,,y)$ is Riemann integrable on $[a,b]$ for every $y\in[c,d]$.
+The function
+\[
+  I(y):=\int_a^b f(x,y)\,dx,
+  \qquad y\in[c,d],
+\]
+is called a \emph{proper integral depending on the parameter $y$}.
+\end{definition}
+
+Thus a parameter-dependent integral should be regarded as a family of Riemann
+integrals indexed by $y$.  The important point is that conclusions about the
+resulting function $I$ require estimates that hold simultaneously for all
+$x\in[a,b]$.
+
+
+\begin{definition}[Uniform convergence with respect to the integration variable]
+\label{def:uniform-parameter-limit}
+Let $y_0\in[c,d]$, and let $\varphi:[a,b]\to\mathbb{R}$.
+We say that
+\[
+  \lim_{y\to y_0}f(x,y)=\varphi(x)
+\]
+\emph{uniformly for $x\in[a,b]$} if for every $\varepsilon>0$ there exists
+$\delta>0$ such that
+\[
+  0<|y-y_0|<\delta
+  \quad\Longrightarrow\quad
+  |f(x,y)-\varphi(x)|<\varepsilon
+\]
+for every $x\in[a,b]$.
+\end{definition}
+
+Equivalently,
+\[
+  \sup_{x\in[a,b]}
+  |f(x,y)-\varphi(x)|
+  \longrightarrow 0
+  \qquad (y\to y_0).
+\]
+
+This is precisely the uniform convergence of a family of functions studied in the
+preceding chapter, with $y$ replacing the discrete index of a sequence.
+
+
+\begin{proposition}[Uniform Cauchy criterion]
+\label{prop:parametric-uniform-cauchy}
+The limit
+\[
+  \lim_{y\to y_0}f(x,y)
+\]
+exists uniformly for $x\in[a,b]$ if and only if for every $\varepsilon>0$
+there exists $\delta>0$ such that
+\[
+  0<|y_1-y_0|<\delta,
+  \qquad
+  0<|y_2-y_0|<\delta
+\]
+imply
+\[
+  |f(x,y_1)-f(x,y_2)|<\varepsilon
+  \qquad
+  \text{for every }x\in[a,b].
+\]
+\end{proposition}
+
+This is the uniform Cauchy criterion for the family
+\[
+  \{f(\,\cdot\,,y)\}_{y\in[c,d]}.
+\]
+
+
+\begin{proposition}[Continuity of a uniform parameter limit]
+\label{prop:parametric-uniform-limit-continuous}
+Suppose that, for every $y\in[c,d]$, the function $f(\,\cdot\,,y)$ is
+continuous on $[a,b]$.  If
+\[
+  f(x,y)\longrightarrow\varphi(x)
+  \qquad (y\to y_0)
+\]
+uniformly for $x\in[a,b]$, then $\varphi$ is continuous on $[a,b]$.
+\end{proposition}
+
+This is the ordinary uniform-limit theorem applied to the family
+$f(\,\cdot\,,y)$.
+
+
+\begin{observation}[Continuous functions on compact rectangles]
+\label{obs:compact-rectangle-uniform-parameter}
+If
+\[
+  f\in C([a,b]\times[c,d]),
+\]
+then for every $y_0\in[c,d]$,
+\[
+  f(x,y)\longrightarrow f(x,y_0)
+  \qquad (y\to y_0)
+\]
+uniformly for $x\in[a,b]$.
+
+Indeed, continuity on the compact rectangle
+$[a,b]\times[c,d]$ implies uniform continuity.
+\end{observation}
+
+
+% ----------------------------------------------------------------
+\subsection{Continuity Under the Integral Sign}
+\label{subsec:continuity-under-integral-sign}
+
+We now establish the first fundamental interchange principle.
+
+\begin{theorem}[Interchange of limit and integration]
+\label{thm:limit-under-proper-integral}
+Suppose that, for every $y\in[c,d]$, the function
+$f(\,\cdot\,,y)$ is Riemann integrable on $[a,b]$, and suppose that
+\[
+  f(x,y)\longrightarrow\varphi(x)
+  \qquad (y\to y_0)
+\]
+uniformly for $x\in[a,b]$.
+
+Then $\varphi$ is Riemann integrable on $[a,b]$, and
+\[
+  \boxed{
+  \int_a^b\varphi(x)\,dx
+  =
+  \lim_{y\to y_0}
+  \int_a^b f(x,y)\,dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+We first prove that $\varphi$ is Riemann integrable.
+
+Let $\varepsilon>0$.  By uniform convergence, there exists $\delta>0$ such that
+\[
+  0<|y-y_0|<\delta
+  \quad\Longrightarrow\quad
+  |f(x,y)-\varphi(x)|
+  <
+  \frac{\varepsilon}{4(b-a)}
+\]
+for every $x\in[a,b]$.
+
+Choose one $y_1$ satisfying
+\[
+  0<|y_1-y_0|<\delta.
+\]
+Since $f(\,\cdot\,,y_1)$ is Riemann integrable, there exists a partition
+\[
+  P:\quad
+  a=x_0<x_1<\cdots<x_n=b
+\]
+such that
+\[
+  \sum_{i=1}^n
+  \omega_i\!\left(f(\,\cdot\,,y_1)\right)\Delta x_i
+  <
+  \frac{\varepsilon}{2},
+\]
+where $\omega_i(g)$ denotes the oscillation of $g$ on
+$[x_{i-1},x_i]$.
+
+For $x',x''\in[x_{i-1},x_i]$,
+\[
+\begin{aligned}
+  |\varphi(x')-\varphi(x'')|
+  &\leq
+  |\varphi(x')-f(x',y_1)|
+  +
+  |f(x',y_1)-f(x'',y_1)|   \\
+  &\qquad
+  +
+  |f(x'',y_1)-\varphi(x'')|.
+\end{aligned}
+\]
+Hence
+\[
+  \omega_i(\varphi)
+  \leq
+  \omega_i\!\left(f(\,\cdot\,,y_1)\right)
+  +
+  \frac{\varepsilon}{2(b-a)}.
+\]
+Therefore
+\[
+\begin{aligned}
+  \sum_{i=1}^n\omega_i(\varphi)\Delta x_i
+  &\leq
+  \sum_{i=1}^n
+  \omega_i\!\left(f(\,\cdot\,,y_1)\right)\Delta x_i
+  +
+  \frac{\varepsilon}{2(b-a)}
+  \sum_{i=1}^n\Delta x_i                                      \\
+  &<
+  \frac{\varepsilon}{2}
+  +
+  \frac{\varepsilon}{2}
+  =
+  \varepsilon.
+\end{aligned}
+\]
+The Darboux criterion therefore shows that $\varphi$ is Riemann integrable.
+
+Finally, whenever $0<|y-y_0|<\delta$,
+\[
+\begin{aligned}
+  \left|
+  \int_a^b f(x,y)\,dx
+  -
+  \int_a^b\varphi(x)\,dx
+  \right|
+  &\leq
+  \int_a^b|f(x,y)-\varphi(x)|\,dx        \\
+  &\leq
+  (b-a)
+  \sup_{x\in[a,b]}|f(x,y)-\varphi(x)|.
+\end{aligned}
+\]
+The right-hand side tends to zero as $y\to y_0$.  Thus
+\[
+  \lim_{y\to y_0}
+  \int_a^b f(x,y)\,dx
+  =
+  \int_a^b\varphi(x)\,dx.
+\]
+\end{proof}
+
+
+\begin{corollary}[Continuity under the integral sign]
+\label{cor:continuity-proper-parameter-integral}
+If
+\[
+  f\in C([a,b]\times[c,d]),
+\]
+then
+\[
+  I(y):=\int_a^b f(x,y)\,dx
+\]
+is continuous on $[c,d]$.
+\end{corollary}
+
+\begin{proof}
+Fix $y_0\in[c,d]$.  By uniform continuity of $f$ on the compact rectangle,
+\[
+  f(x,y)\longrightarrow f(x,y_0)
+\]
+uniformly for $x\in[a,b]$.  Hence
+Theorem~\ref{thm:limit-under-proper-integral} gives
+\[
+\begin{aligned}
+  \lim_{y\to y_0}I(y)
+  &=
+  \lim_{y\to y_0}
+  \int_a^b f(x,y)\,dx                           \\
+  &=
+  \int_a^b f(x,y_0)\,dx
+  =
+  I(y_0).
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{remark}[The decisive estimate]
+\label{rem:parametric-integral-continuity-estimate}
+The proof may be summarized by the inequality
+\[
+  |I(y)-I(y_0)|
+  \leq
+  (b-a)
+  \sup_{x\in[a,b]}
+  |f(x,y)-f(x,y_0)|.
+\]
+Thus uniform control of the integrand immediately produces control of the
+integral.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{Differentiation Under the Integral Sign}
+\label{subsec:differentiation-under-integral-sign}
+
+The same interchange principle applies to difference quotients.
+
+\begin{theorem}[Differentiation under the integral sign]
+\label{thm:differentiation-under-proper-integral}
+Let
+\[
+  I(y):=\int_a^b f(x,y)\,dx.
+\]
+Suppose that the partial derivative
+\[
+  \frac{\partial f}{\partial y}(x,y_0)
+\]
+exists for every $x\in[a,b]$, and that
+\[
+  \frac{f(x,y)-f(x,y_0)}{y-y_0}
+  \longrightarrow
+  \frac{\partial f}{\partial y}(x,y_0)
+  \qquad (y\to y_0)
+\]
+uniformly for $x\in[a,b]$.
+
+Then $I$ is differentiable at $y_0$, and
+\[
+  \boxed{
+  I'(y_0)
+  =
+  \int_a^b
+  \frac{\partial f}{\partial y}(x,y_0)\,dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+For $y\neq y_0$,
+\[
+\begin{aligned}
+  \frac{I(y)-I(y_0)}{y-y_0}
+  &=
+  \frac{1}{y-y_0}
+  \int_a^b
+  \bigl(f(x,y)-f(x,y_0)\bigr)\,dx                  \\
+  &=
+  \int_a^b
+  \frac{f(x,y)-f(x,y_0)}{y-y_0}\,dx.
+\end{aligned}
+\]
+By the assumed uniform convergence of the difference quotients and
+Theorem~\ref{thm:limit-under-proper-integral},
+\[
+\begin{aligned}
+  I'(y_0)
+  &=
+  \lim_{y\to y_0}
+  \frac{I(y)-I(y_0)}{y-y_0}                        \\
+  &=
+  \int_a^b
+  \lim_{y\to y_0}
+  \frac{f(x,y)-f(x,y_0)}{y-y_0}\,dx                \\
+  &=
+  \int_a^b
+  \frac{\partial f}{\partial y}(x,y_0)\,dx.
+\end{aligned}
+\]
+\end{proof}
+
+
+The preceding theorem is especially convenient when the partial derivative is
+continuous on the whole rectangle.
+
+\begin{corollary}[Continuous partial derivative criterion]
+\label{cor:continuous-partial-derivative-integral}
+Suppose that
+\[
+  f,\frac{\partial f}{\partial y}
+  \in C([a,b]\times[c,d]).
+\]
+Then
+\[
+  I(y):=\int_a^b f(x,y)\,dx
+\]
+is continuously differentiable on $(c,d)$ and
+\[
+  \boxed{
+  I'(y)
+  =
+  \int_a^b
+  \frac{\partial f}{\partial y}(x,y)\,dx
+  }.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $y_0\in(c,d)$.  By the mean-value theorem, for $y$ sufficiently close to
+$y_0$ and every $x\in[a,b]$, there exists a point $\xi=\xi(x,y)$ between
+$y$ and $y_0$ such that
+\[
+  \frac{f(x,y)-f(x,y_0)}{y-y_0}
+  =
+  \frac{\partial f}{\partial y}(x,\xi).
+\]
+Since $\partial f/\partial y$ is uniformly continuous on the compact rectangle,
+\[
+  \frac{\partial f}{\partial y}(x,\xi)
+  \longrightarrow
+  \frac{\partial f}{\partial y}(x,y_0)
+\]
+uniformly in $x$.  Hence
+Theorem~\ref{thm:differentiation-under-proper-integral} applies.
+\end{proof}
+
+
+\begin{remark}[A practical principle]
+\label{rem:feynman-parameter-principle}
+An integral that is difficult to evaluate directly may become simple after
+introducing a parameter and differentiating with respect to that parameter.
+One first determines $I'(y)$, integrates the resulting expression in $y$, and
+then fixes the constant from a convenient parameter value.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{A Smoothing Effect of Integration}
+\label{subsec:smoothing-convolution-proper}
+
+The following example is an important prototype for the use of
+parameter-dependent integrals in analysis.
+
+\begin{example}[Smoothness produced by convolution]
+\label{ex:compact-support-convolution-smoothing}
+Let
+\[
+  f\in C_c^\infty(\mathbb{R}),
+\]
+and suppose that $g$ is integrable on every bounded interval.  Define
+\[
+  h(x)
+  :=
+  \int_{-\infty}^{\infty}
+  f(x-y)g(y)\,dy.
+\]
+Then $h\in C^\infty(\mathbb{R})$, and for every $n\geq0$,
+\[
+  \boxed{
+  h^{(n)}(x)
+  =
+  \int_{-\infty}^{\infty}
+  f^{(n)}(x-y)g(y)\,dy
+  }.
+\]
+\end{example}
+
+\begin{proof}
+Since $f$ has compact support, there exists $M>0$ such that
+\[
+  f(t)=0
+  \qquad
+  \text{whenever }|t|\geq M.
+\]
+Fix $A>0$.  If $x\in[-A,A]$ and $f(x-y)\neq0$, then
+\[
+  |x-y|<M,
+\]
+and hence
+\[
+  |y|<M+A.
+\]
+Therefore, for $x\in[-A,A]$,
+\[
+  h(x)
+  =
+  \int_{-M-A}^{M+A}
+  f(x-y)g(y)\,dy.
+\]
+
+The interval of integration is now finite.  Repeated application of
+Corollary~\ref{cor:continuous-partial-derivative-integral} gives
+\[
+  h^{(n)}(x)
+  =
+  \int_{-M-A}^{M+A}
+  f^{(n)}(x-y)g(y)\,dy.
+\]
+Since the integrand vanishes outside the same bounded region,
+\[
+  h^{(n)}(x)
+  =
+  \int_{-\infty}^{\infty}
+  f^{(n)}(x-y)g(y)\,dy.
+\]
+Because $A>0$ was arbitrary, the conclusion holds on all of $\mathbb{R}$.
+\end{proof}
+
+\begin{remark}[Smooth approximation]
+\label{rem:bump-smoothing}
+If $f$ is chosen to be a smooth bump function, the preceding construction
+provides the elementary prototype of smoothing by convolution: integration
+against a smooth compactly supported kernel produces a smooth function even
+when $g$ itself has much weaker regularity.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{Evaluation of Integrals by Differentiation with Respect to a Parameter}
+\label{subsec:parameter-differentiation-examples}
+
+\begin{example}[A logarithmic integral]
+\label{ex:parameter-logarithmic-power-integral}
+Let
+\[
+  0<a\leq b.
+\]
+Evaluate
+\[
+  I
+  :=
+  \int_0^1
+  \frac{x^b-x^a}{\ln x}\,dx.
+\]
+\end{example}
+
+\begin{solution}
+Keep $a$ fixed and regard $b$ as the parameter:
+\[
+  I(b)
+  :=
+  \int_0^1
+  \frac{x^b-x^a}{\ln x}\,dx.
+\]
+Differentiating under the integral sign gives
+\[
+\begin{aligned}
+  I'(b)
+  &=
+  \int_0^1
+  \frac{\partial}{\partial b}
+  \left(
+  \frac{x^b-x^a}{\ln x}
+  \right)\,dx                                       \\
+  &=
+  \int_0^1 x^b\,dx
+  =
+  \frac{1}{b+1}.
+\end{aligned}
+\]
+Hence
+\[
+  I(b)=\ln(1+b)+C.
+\]
+Since
+\[
+  I(a)=0,
+\]
+we obtain
+\[
+  C=-\ln(1+a).
+\]
+Therefore
+\[
+  \boxed{
+  \int_0^1
+  \frac{x^b-x^a}{\ln x}\,dx
+  =
+  \ln\frac{1+b}{1+a}
+  }.
+\]
+\end{solution}
+
+
+\begin{example}[A trigonometric logarithmic integral]
+\label{ex:log-one-plus-lambda-cos}
+For $|\lambda|<1$, evaluate
+\[
+  I(\lambda)
+  :=
+  \int_0^\pi
+  \ln(1+\lambda\cos x)\,dx.
+\]
+\end{example}
+
+\begin{solution}
+Fix $0<r<1$ and first restrict $\lambda$ to $[-r,r]$.
+The functions
+\[
+  f(x,\lambda)
+  =
+  \ln(1+\lambda\cos x)
+\]
+and
+\[
+  \frac{\partial f}{\partial\lambda}(x,\lambda)
+  =
+  \frac{\cos x}{1+\lambda\cos x}
+\]
+are continuous on the compact rectangle
+\[
+  [0,\pi]\times[-r,r].
+\]
+Hence differentiation under the integral sign is valid:
+\[
+  I'(\lambda)
+  =
+  \int_0^\pi
+  \frac{\cos x}{1+\lambda\cos x}\,dx.
+\]
+For $\lambda\neq0$,
+\[
+  \frac{\cos x}{1+\lambda\cos x}
+  =
+  \frac1\lambda
+  \left(
+    1-\frac1{1+\lambda\cos x}
+  \right),
+\]
+so
+\[
+  I'(\lambda)
+  =
+  \frac{\pi}{\lambda}
+  -
+  \frac1\lambda
+  \int_0^\pi
+  \frac{dx}{1+\lambda\cos x}.
+\]
+Using
+\[
+  \int_0^\pi
+  \frac{dx}{1+\lambda\cos x}
+  =
+  \frac{\pi}{\sqrt{1-\lambda^2}},
+\]
+we obtain
+\[
+  I'(\lambda)
+  =
+  \frac{\pi}{\lambda}
+  \left(
+    1-\frac{1}{\sqrt{1-\lambda^2}}
+  \right).
+\]
+An antiderivative is
+\[
+  \pi\ln\!\left(1+\sqrt{1-\lambda^2}\right),
+\]
+and therefore
+\[
+  I(\lambda)
+  =
+  \pi\ln\!\left(1+\sqrt{1-\lambda^2}\right)+C.
+\]
+Since
+\[
+  I(0)=0,
+\]
+we find
+\[
+  C=-\pi\ln2.
+\]
+Thus
+\[
+  \boxed{
+  \int_0^\pi
+  \ln(1+\lambda\cos x)\,dx
+  =
+  \pi
+  \ln
+  \frac{1+\sqrt{1-\lambda^2}}{2}
+  },
+  \qquad |\lambda|<1.
+\]
+Since $r<1$ was arbitrary, the formula holds throughout $(-1,1)$.
+\end{solution}
+
+
+% ----------------------------------------------------------------
+\subsection{Variable Limits and the Leibniz Integral Rule}
+\label{subsec:variable-limits-leibniz}
+
+We now allow the limits of integration themselves to depend on the parameter.
+Consider
+\[
+  F(y)
+  :=
+  \int_{\alpha(y)}^{\beta(y)}
+  f(x,y)\,dx,
+\]
+where
+\[
+  a\leq\alpha(y)\leq b,
+  \qquad
+  a\leq\beta(y)\leq b.
+\]
+
+Both the interval of integration and the integrand may now vary with $y$.
+
+
+\begin{theorem}[Continuity with variable limits]
+\label{thm:continuity-variable-limits}
+Suppose that
+\[
+  f\in C([a,b]\times[c,d]),
+\]
+and that
+\[
+  \alpha,\beta:[c,d]\to[a,b]
+\]
+are continuous.  Then
+\[
+  F(y)
+  :=
+  \int_{\alpha(y)}^{\beta(y)}
+  f(x,y)\,dx
+\]
+is continuous on $[c,d]$.
+\end{theorem}
+
+\begin{proof}
+Fix $y_0\in[c,d]$.  Write
+\[
+\begin{aligned}
+  F(y)-F(y_0)
+  &=
+  \int_{\alpha(y)}^{\beta(y)}
+  f(x,y)\,dx
+  -
+  \int_{\alpha(y_0)}^{\beta(y_0)}
+  f(x,y_0)\,dx                                      \\
+  &=
+  \int_{\alpha(y)}^{\alpha(y_0)}
+  f(x,y)\,dx
+  +
+  \int_{\beta(y_0)}^{\beta(y)}
+  f(x,y)\,dx                                        \\
+  &\qquad
+  +
+  \int_{\alpha(y_0)}^{\beta(y_0)}
+  \bigl(f(x,y)-f(x,y_0)\bigr)\,dx.
+\end{aligned}
+\]
+
+Since $f$ is continuous on a compact rectangle, there exists $M>0$ such that
+\[
+  |f(x,y)|\leq M
+\]
+throughout $[a,b]\times[c,d]$.  Hence
+\[
+\begin{aligned}
+  |F(y)-F(y_0)|
+  &\leq
+  M|\alpha(y)-\alpha(y_0)|
+  +
+  M|\beta(y)-\beta(y_0)|                            \\
+  &\qquad
+  +
+  (b-a)
+  \sup_{x\in[a,b]}
+  |f(x,y)-f(x,y_0)|.
+\end{aligned}
+\]
+The first two terms tend to zero by continuity of $\alpha$ and $\beta$.
+The last term tends to zero by uniform continuity of $f$ on the compact
+rectangle.  Therefore
+\[
+  F(y)\longrightarrow F(y_0)
+  \qquad (y\to y_0).
+\]
+\end{proof}
+
+
+\begin{theorem}[Leibniz integral rule]
+\label{thm:leibniz-integral-rule}
+Suppose that
+\[
+  f,\frac{\partial f}{\partial y}
+  \in C([a,b]\times[c,d]),
+\]
+and that
+\[
+  \alpha,\beta:(c,d)\to[a,b]
+\]
+are differentiable.  Then
+\[
+  F(y)
+  :=
+  \int_{\alpha(y)}^{\beta(y)}
+  f(x,y)\,dx
+\]
+is differentiable, and
+\[
+  \boxed{
+  F'(y)
+  =
+  \int_{\alpha(y)}^{\beta(y)}
+  \frac{\partial f}{\partial y}(x,y)\,dx
+  +
+  f(\beta(y),y)\beta'(y)
+  -
+  f(\alpha(y),y)\alpha'(y)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose a fixed point $x_0\in[a,b]$ and define
+\[
+  G(t,y)
+  :=
+  \int_{x_0}^{t}f(x,y)\,dx.
+\]
+Then
+\[
+  F(y)
+  =
+  G(\beta(y),y)-G(\alpha(y),y).
+\]
+
+By the fundamental theorem of calculus,
+\[
+  \frac{\partial G}{\partial t}(t,y)=f(t,y),
+\]
+while differentiation under the integral sign gives
+\[
+  \frac{\partial G}{\partial y}(t,y)
+  =
+  \int_{x_0}^{t}
+  \frac{\partial f}{\partial y}(x,y)\,dx.
+\]
+Applying the chain rule,
+\[
+\begin{aligned}
+  \frac{d}{dy}G(\beta(y),y)
+  &=
+  f(\beta(y),y)\beta'(y)
+  +
+  \int_{x_0}^{\beta(y)}
+  \frac{\partial f}{\partial y}(x,y)\,dx,
+\end{aligned}
+\]
+and similarly,
+\[
+\begin{aligned}
+  \frac{d}{dy}G(\alpha(y),y)
+  &=
+  f(\alpha(y),y)\alpha'(y)
+  +
+  \int_{x_0}^{\alpha(y)}
+  \frac{\partial f}{\partial y}(x,y)\,dx.
+\end{aligned}
+\]
+Subtracting yields
+\[
+\begin{aligned}
+  F'(y)
+  &=
+  f(\beta(y),y)\beta'(y)
+  -
+  f(\alpha(y),y)\alpha'(y)                         \\
+  &\qquad
+  +
+  \int_{\alpha(y)}^{\beta(y)}
+  \frac{\partial f}{\partial y}(x,y)\,dx,
+\end{aligned}
+\]
+as required.
+\end{proof}
+
+
+\begin{remark}[Three sources of variation]
+\label{rem:leibniz-three-variations}
+The Leibniz rule separates the variation of $F$ into three contributions:
+{\small
+\[
+  \boxed{
+  \text{change of integrand}
+  +
+  \text{motion of the upper boundary}
+  -
+  \text{motion of the lower boundary}.
+  }
+\]
+}
+The formula therefore combines differentiation under the integral sign with the
+ordinary fundamental theorem of calculus.
+\end{remark}
+
+
+\begin{example}[A parameter in both the integrand and the upper limit]
+\label{ex:parameter-upper-limit-log}
+For $a\geq0$, evaluate
+\[
+  I(a)
+  :=
+  \int_0^a
+  \frac{\ln(1+ax)}{1+x^2}\,dx.
+\]
+\end{example}
+
+\begin{solution}
+By the Leibniz rule,
+\[
+\begin{aligned}
+  I'(a)
+  &=
+  \frac{\ln(1+a^2)}{1+a^2}
+  +
+  \int_0^a
+  \frac{x}{(1+ax)(1+x^2)}\,dx.
+\end{aligned}
+\]
+The integrand satisfies
+\[
+  \frac{x}{(1+ax)(1+x^2)}
+  =
+  \frac{1}{1+a^2}
+  \left(
+    \frac{x+a}{1+x^2}
+    -
+    \frac{a}{1+ax}
+  \right).
+\]
+Consequently,
+\[
+\begin{aligned}
+  \int_0^a
+  \frac{x}{(1+ax)(1+x^2)}\,dx
+  &=
+  \frac{1}{1+a^2}
+  \left[
+    \frac12\ln(1+x^2)
+    +
+    a\arctan x
+    -
+    \ln(1+ax)
+  \right]_0^a                                      \\
+  &=
+  \frac{a}{1+a^2}\arctan a
+  -
+  \frac{\ln(1+a^2)}{2(1+a^2)}.
+\end{aligned}
+\]
+Hence
+\[
+  I'(a)
+  =
+  \frac{a}{1+a^2}\arctan a
+  +
+  \frac{\ln(1+a^2)}{2(1+a^2)}.
+\]
+But
+\[
+  \frac{d}{da}
+  \left[
+    \frac12\ln(1+a^2)\arctan a
+  \right]
+  =
+  \frac{a}{1+a^2}\arctan a
+  +
+  \frac{\ln(1+a^2)}{2(1+a^2)}.
+\]
+Therefore
+\[
+  I(a)
+  =
+  \frac12\ln(1+a^2)\arctan a+C.
+\]
+Since $I(0)=0$, we have $C=0$.  Thus
+\[
+  \boxed{
+  \int_0^a
+  \frac{\ln(1+ax)}{1+x^2}\,dx
+  =
+  \frac12\ln(1+a^2)\arctan a
+  }.
+\]
+\end{solution}
+
+
+% ----------------------------------------------------------------
+\subsection{Selected Problems}
+\label{subsec:proper-parametric-selected-problems}
+
+The following problems illustrate two important uses of differentiation under the
+integral sign: constructing special functions satisfying differential equations and
+verifying integral representations of solutions of partial differential equations.
+
+
+\begin{exercise}[An integral representation of the Bessel function]
+\label{ex:bessel-integral-ode}
+For $n\in\mathbb{N}_0$, define
+\[
+  J_n(x)
+  :=
+  \frac1\pi
+  \int_0^\pi
+  \cos\bigl(n\phi-x\sin\phi\bigr)\,d\phi.
+\]
+Prove that $J_n$ satisfies Bessel's differential equation
+\[
+  x^2J_n''(x)
+  +
+  xJ_n'(x)
+  +
+  (x^2-n^2)J_n(x)
+  =
+  0.
+\]
+\end{exercise}
+
+\begin{solution}
+Since the integrand and all of its $x$-derivatives are continuous on every
+compact rectangle in $(x,\phi)$, differentiation under the integral sign gives
+\[
+  J_n'(x)
+  =
+  \frac1\pi
+  \int_0^\pi
+  \sin\bigl(n\phi-x\sin\phi\bigr)\sin\phi\,d\phi
+\]
+and
+\[
+  J_n''(x)
+  =
+  -\frac1\pi
+  \int_0^\pi
+  \cos\bigl(n\phi-x\sin\phi\bigr)\sin^2\phi\,d\phi.
+\]
+Set
+\[
+  \theta(\phi)
+  :=
+  n\phi-x\sin\phi.
+\]
+Then
+\[
+  \theta'(\phi)=n-x\cos\phi.
+\]
+Substituting the integral expressions for $J_n$, $J_n'$, and $J_n''$ gives
+\[
+\begin{aligned}
+  &x^2J_n''(x)+xJ_n'(x)+(x^2-n^2)J_n(x)               \\
+  &\qquad=
+  \frac1\pi
+  \int_0^\pi
+  \left[
+    (x^2\cos^2\phi-n^2)\cos\theta
+    +
+    x\sin\phi\sin\theta
+  \right]d\phi.
+\end{aligned}
+\]
+But
+\[
+\begin{aligned}
+  \frac{d}{d\phi}
+  \left[
+    (n+x\cos\phi)\sin\theta
+  \right]
+  &=
+  -x\sin\phi\sin\theta
+  +
+  (n+x\cos\phi)(n-x\cos\phi)\cos\theta              \\
+  &=
+  -x\sin\phi\sin\theta
+  +
+  (n^2-x^2\cos^2\phi)\cos\theta.
+\end{aligned}
+\]
+Therefore
+\[
+\begin{aligned}
+  &(x^2\cos^2\phi-n^2)\cos\theta
+  +
+  x\sin\phi\sin\theta                                  \\
+  &\qquad=
+  -
+  \frac{d}{d\phi}
+  \left[
+    (n+x\cos\phi)\sin\theta
+  \right].
+\end{aligned}
+\]
+Hence
+\[
+\begin{aligned}
+  &x^2J_n''(x)+xJ_n'(x)+(x^2-n^2)J_n(x)                 \\
+  &\qquad=
+  -\frac1\pi
+  \left[
+    (n+x\cos\phi)
+    \sin\bigl(n\phi-x\sin\phi\bigr)
+  \right]_{\phi=0}^{\phi=\pi}.
+\end{aligned}
+\]
+Both boundary terms vanish because
+\[
+  \sin0=0,
+  \qquad
+  \sin(n\pi)=0.
+\]
+Thus
+\[
+  x^2J_n''(x)
+  +
+  xJ_n'(x)
+  +
+  (x^2-n^2)J_n(x)
+  =
+  0.
+\]
+\end{solution}
+
+
+\begin{exercise}[d'Alembert's formula]
+\label{ex:dalembert-parameter-integral}
+Let $\varphi\in C^2(\mathbb{R})$ and $\psi\in C^1(\mathbb{R})$.  For $a>0$ define
+\[
+  u(x,t)
+  :=
+  \frac12
+  \bigl[
+    \varphi(x-at)+\varphi(x+at)
+  \bigr]
+  +
+  \frac1{2a}
+  \int_{x-at}^{x+at}\psi(s)\,ds.
+\]
+Prove that
+\[
+  \frac{\partial^2u}{\partial t^2}
+  =
+  a^2
+  \frac{\partial^2u}{\partial x^2}.
+\]
+\end{exercise}
+
+\begin{solution}
+By the Leibniz rule,
+\[
+\begin{aligned}
+  u_x(x,t)
+  &=
+  \frac12
+  \bigl[
+    \varphi'(x-at)+\varphi'(x+at)
+  \bigr]                                             \\
+  &\qquad
+  +
+  \frac1{2a}
+  \bigl[
+    \psi(x+at)-\psi(x-at)
+  \bigr],
+\end{aligned}
+\]
+and therefore
+\[
+\begin{aligned}
+  u_{xx}(x,t)
+  &=
+  \frac12
+  \bigl[
+    \varphi''(x-at)+\varphi''(x+at)
+  \bigr]                                             \\
+  &\qquad
+  +
+  \frac1{2a}
+  \bigl[
+    \psi'(x+at)-\psi'(x-at)
+  \bigr].
+\end{aligned}
+\]
+
+Similarly,
+\[
+\begin{aligned}
+  u_t(x,t)
+  &=
+  \frac{a}{2}
+  \bigl[
+    -\varphi'(x-at)+\varphi'(x+at)
+  \bigr]                                             \\
+  &\qquad
+  +
+  \frac12
+  \bigl[
+    \psi(x+at)+\psi(x-at)
+  \bigr],
+\end{aligned}
+\]
+so that
+\[
+\begin{aligned}
+  u_{tt}(x,t)
+  &=
+  \frac{a^2}{2}
+  \bigl[
+    \varphi''(x-at)+\varphi''(x+at)
+  \bigr]                                             \\
+  &\qquad
+  +
+  \frac{a}{2}
+  \bigl[
+    \psi'(x+at)-\psi'(x-at)
+  \bigr].
+\end{aligned}
+\]
+Comparing the last expression with $a^2u_{xx}$ gives
+\[
+  u_{tt}=a^2u_{xx}.
+\]
+\end{solution}
+
+\section{Improper Integrals Depending on a Parameter}
+\label{sec:improper-parameter-integrals}
+
+For a proper integral over a fixed compact interval, uniform convergence in the
+variable of integration controls the passage of limits and derivatives through the
+integral sign.  For an improper integral, a new difficulty appears: one must also
+control the part of the integral lying arbitrarily far in the tail.
+
+Let
+\[
+  f:[a,\infty)\times[c,d]\longrightarrow\mathbb{R},
+\]
+and suppose that, for every fixed $y\in[c,d]$, the improper integral
+\[
+  I(y)
+  :=
+  \int_a^\infty f(x,y)\,dx
+\]
+converges.
+
+The central question is no longer merely whether every individual integral
+converges.  We must determine whether the tails
+\[
+  \int_A^\infty f(x,y)\,dx
+\]
+can be made small by choosing one value of $A$ that works simultaneously for
+the entire parameter set.
+
+
+% ----------------------------------------------------------------
+\subsection{Uniform Convergence of Improper Integrals}
+\label{subsec:uniform-convergence-improper-integrals}
+
+\begin{definition}[Uniform convergence of an improper integral]
+\label{def:uniform-improper-integral}
+Suppose that
+\[
+  \int_a^\infty f(x,y)\,dx
+\]
+converges for every $y\in E$, where $E$ is a parameter set.
+
+The integral is said to \emph{converge uniformly with respect to $y\in E$} if
+for every $\varepsilon>0$ there exists $A_0>a$, independent of $y$, such that
+\[
+  A'>A>A_0
+  \quad\Longrightarrow\quad
+  \left|
+    \int_A^{A'} f(x,y)\,dx
+  \right|
+  <\varepsilon
+\]
+for every $y\in E$.
+\end{definition}
+
+Equivalently, since the individual improper integrals are assumed to converge,
+uniform convergence may be expressed by
+\[
+  \forall\varepsilon>0
+  \quad
+  \exists A_0>a
+\]
+such that
+\[
+  A>A_0
+  \quad\Longrightarrow\quad
+  \left|
+    \int_A^\infty f(x,y)\,dx
+  \right|
+  <\varepsilon
+\]
+for every $y\in E$.
+
+\begin{observation}[Uniformity concerns the tail]
+\label{obs:uniform-improper-tail}
+Pointwise convergence permits the truncation point $A_0$ to depend on the
+parameter:
+\[
+  A_0=A_0(\varepsilon,y).
+\]
+Uniform convergence requires the stronger condition
+\[
+  A_0=A_0(\varepsilon),
+\]
+independent of $y$.
+
+Thus the distinction between pointwise and uniform convergence of improper
+integrals lies entirely in the control of their tails.
+\end{observation}
+
+
+The same idea applies to improper integrals with a finite singular endpoint.
+For example, suppose that
+\[
+  \int_a^b f(x,y)\,dx
+\]
+has a singularity at $x=b$.  Uniform convergence with respect to $y\in E$
+means that the contribution near the singular point can be made uniformly
+small:
+\[
+  \forall\varepsilon>0
+  \quad
+  \exists\delta_0>0
+\]
+such that
+\[
+  0<\eta<\delta_0
+  \quad\Longrightarrow\quad
+  \left|
+    \int_{b-\eta}^b f(x,y)\,dx
+  \right|
+  <\varepsilon
+\]
+for all $y\in E$.
+
+In what follows we shall concentrate on infinite intervals; the corresponding
+statements for finite singularities are obtained in the same way.
+
+
+\begin{example}[A first failure of uniform convergence]
+\label{ex:y-exp-minus-xy-uniform}
+Consider
+\[
+  I(y)
+  :=
+  \int_0^\infty ye^{-xy}\,dx,
+  \qquad y\geq0.
+\]
+For $y>0$,
+\[
+  I(y)=1,
+\]
+whereas for $y=0$ the integrand vanishes identically and hence
+\[
+  I(0)=0.
+\]
+
+Moreover,
+\[
+  \int_A^\infty ye^{-xy}\,dx
+  =
+  e^{-Ay}.
+\]
+If $y\geq\delta>0$, then
+\[
+  e^{-Ay}\leq e^{-A\delta}\longrightarrow0
+  \qquad(A\to\infty),
+\]
+so the convergence is uniform on every interval
+\[
+  [\delta,\infty),
+  \qquad \delta>0.
+\]
+
+It is not uniform on $[0,\infty)$, since
+\[
+  \sup_{y>0}e^{-Ay}=1
+\]
+for every $A>0$.
+\end{example}
+
+
+% ----------------------------------------------------------------
+\subsection{Uniform Convergence Tests}
+\label{subsec:improper-uniform-convergence-tests}
+
+The convergence tests for parameter-dependent improper integrals closely
+parallel those for series of functions.
+
+
+\begin{theorem}[Weierstrass test]
+\label{thm:weierstrass-improper-parameter}
+Suppose that
+\[
+  |f(x,y)|\leq F(x)
+  \qquad
+  \text{for all }x\geq a,\ y\in E,
+\]
+and that
+\[
+  \int_a^\infty F(x)\,dx
+\]
+converges.
+
+Then
+\[
+  \int_a^\infty f(x,y)\,dx
+\]
+converges uniformly with respect to $y\in E$.
+\end{theorem}
+
+\begin{proof}
+Since
+\[
+  \left|
+    \int_A^{A'}f(x,y)\,dx
+  \right|
+  \leq
+  \int_A^{A'}|f(x,y)|\,dx
+  \leq
+  \int_A^{A'}F(x)\,dx,
+\]
+the Cauchy criterion for the convergent improper integral
+\[
+  \int_a^\infty F(x)\,dx
+\]
+provides a value $A_0$ that is independent of $y$.  Hence the integral of
+$f$ converges uniformly.
+\end{proof}
+
+
+\begin{example}[Exponential damping]
+\label{ex:exp-damping-sine-uniform}
+Consider
+\[
+  I(\alpha)
+  :=
+  \int_0^\infty e^{-\alpha x}\sin x\,dx,
+  \qquad \alpha>0.
+\]
+For every $\delta>0$ and $\alpha\geq\delta$,
+\[
+  |e^{-\alpha x}\sin x|
+  \leq
+  e^{-\delta x}.
+\]
+Since
+\[
+  \int_0^\infty e^{-\delta x}\,dx
+  <\infty,
+\]
+the Weierstrass test shows that $I(\alpha)$ converges uniformly on
+\[
+  [\delta,\infty).
+\]
+
+It does not converge uniformly on $(0,\infty)$.  Indeed, for fixed
+$A<A'$,
+\[
+  \int_A^{A'}e^{-\alpha x}\sin x\,dx
+  \longrightarrow
+  \int_A^{A'}\sin x\,dx
+  =
+  \cos A-\cos A'
+\]
+as $\alpha\to0^+$.
+
+Taking
+\[
+  A=2n\pi,
+  \qquad
+  A'=2n\pi+\frac{\pi}{2},
+\]
+gives
+\[
+  \cos A-\cos A'=1
+\]
+for arbitrarily large $A$.  Hence the uniform Cauchy criterion fails.
+\end{example}
+
+
+We now turn to conditionally convergent integrals.
+
+\begin{theorem}[Dirichlet test]
+\label{thm:dirichlet-improper-parameter}
+Suppose that $f(x,y)$ and $g(x,y)$ satisfy the following conditions.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The primitives of $f$ are uniformly bounded: there exists $K>0$ such
+  that
+  \[
+    \left|
+      \int_a^A f(x,y)\,dx
+    \right|
+    \leq K
+  \]
+  for every $A\geq a$ and every $y\in E$.
+
+  \item For every fixed $y\in E$, the function
+  \[
+    x\longmapsto g(x,y)
+  \]
+  is monotone, and
+  \[
+    g(x,y)\longrightarrow0
+    \qquad(x\to\infty)
+  \]
+  uniformly with respect to $y\in E$.
+\end{enumerate}
+
+Then
+\[
+  \int_a^\infty f(x,y)g(x,y)\,dx
+\]
+converges uniformly with respect to $y\in E$.
+\end{theorem}
+
+\begin{proof}
+For $A,A'\geq a$,
+\[
+\begin{aligned}
+  \left|
+    \int_A^{A'}f(x,y)\,dx
+  \right|
+  &\leq
+  \left|
+    \int_a^{A'}f(x,y)\,dx
+  \right|
+  +
+  \left|
+    \int_a^Af(x,y)\,dx
+  \right|                     \\
+  &\leq2K.
+\end{aligned}
+\]
+By the second mean-value theorem for integrals, for $A<A'$ there exists
+$\xi=\xi(y)\in[A,A']$ such that
+\[
+\begin{aligned}
+  \int_A^{A'}f(x,y)g(x,y)\,dx
+  &=
+  g(A,y)\int_A^\xi f(x,y)\,dx
+  +
+  g(A',y)\int_\xi^{A'}f(x,y)\,dx,
+\end{aligned}
+\]
+up to the usual equivalent form corresponding to the direction of monotonicity
+of $g$.
+
+Hence
+\[
+  \left|
+    \int_A^{A'}f(x,y)g(x,y)\,dx
+  \right|
+  \leq
+  2K|g(A,y)|
+  +
+  2K|g(A',y)|.
+\]
+Since $g(x,y)\to0$ uniformly in $y$, the right-hand side can be made
+arbitrarily small by taking $A,A'$ sufficiently large.  The uniform Cauchy
+criterion proves the result.
+\end{proof}
+
+
+\begin{example}[Dirichlet control]
+\label{ex:sin-alpha-x-over-alpha-plus-x}
+Consider
+\[
+  I(\alpha)
+  :=
+  \int_0^\infty
+  \frac{\sin(\alpha x)}{\alpha+x}\,dx,
+  \qquad \alpha>0.
+\]
+Fix $\delta>0$ and suppose $\alpha\geq\delta$.  Then
+\[
+  \left|
+    \int_0^A\sin(\alpha x)\,dx
+  \right|
+  =
+  \left|
+    \frac{1-\cos(\alpha A)}{\alpha}
+  \right|
+  \leq
+  \frac{2}{\delta}.
+\]
+Moreover,
+\[
+  x\longmapsto\frac1{\alpha+x}
+\]
+is decreasing, and
+\[
+  \sup_{\alpha\geq\delta}
+  \frac1{\alpha+x}
+  \leq
+  \frac1{\delta+x}
+  \longrightarrow0.
+\]
+The Dirichlet test therefore gives uniform convergence on
+\[
+  [\delta,\infty).
+\]
+The convergence is not uniform on $(0,\infty)$.
+\end{example}
+
+
+\begin{theorem}[Abel test]
+\label{thm:abel-improper-parameter}
+Suppose that
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    \int_a^\infty f(x,y)\,dx
+  \]
+  converges uniformly with respect to $y\in E$;
+
+  \item for every $y\in E$, the function $g(\,\cdot\,,y)$ is monotone in
+  $x$, and the family $g$ is uniformly bounded:
+  \[
+    |g(x,y)|\leq M
+  \]
+  for all $x\geq a$ and $y\in E$.
+\end{enumerate}
+
+Then
+\[
+  \int_a^\infty f(x,y)g(x,y)\,dx
+\]
+converges uniformly with respect to $y\in E$.
+\end{theorem}
+
+\begin{proof}
+Let $\varepsilon>0$.  Since
+\[
+  \int_a^\infty f(x,y)\,dx
+\]
+converges uniformly, there exists $A_0>a$ such that whenever
+\[
+  A'>A>A_0,
+\]
+one has
+\[
+  \left|
+    \int_A^{A'}f(x,y)\,dx
+  \right|
+  <
+  \frac{\varepsilon}{2M+1}
+\]
+for every $y\in E$.
+
+Applying the second mean-value theorem to the product $fg$ on $[A,A']$
+and using the uniform bound $|g|\leq M$ yields
+\[
+  \left|
+    \int_A^{A'}f(x,y)g(x,y)\,dx
+  \right|
+  \leq
+  2M
+  \sup_{A\leq u<v\leq A'}
+  \left|
+    \int_u^v f(x,y)\,dx
+  \right|.
+\]
+The right-hand side is smaller than $\varepsilon$ for sufficiently large
+$A,A'$, uniformly in $y$.  Hence the product integral converges uniformly.
+\end{proof}
+
+
+\begin{example}[Abel damping]
+\label{ex:abel-damped-dirichlet-integral}
+Consider
+\[
+  I(\alpha)
+  :=
+  \int_0^\infty
+  e^{-\alpha x}\frac{\sin x}{x}\,dx,
+  \qquad \alpha\geq0.
+\]
+The integral
+\[
+  \int_0^\infty\frac{\sin x}{x}\,dx
+\]
+converges and contains no parameter.  Thus it may be regarded as a uniformly
+convergent parameter family.
+
+For every $\alpha\geq0$,
+\[
+  0\leq e^{-\alpha x}\leq1,
+\]
+and $e^{-\alpha x}$ is monotone in $x$.  Therefore the Abel test shows that
+\[
+  \int_0^\infty
+  e^{-\alpha x}\frac{\sin x}{x}\,dx
+\]
+converges uniformly for
+\[
+  \alpha\in[0,\infty).
+\]
+\end{example}
+
+
+\begin{remark}[Three tests, three mechanisms]
+\label{rem:three-improper-tests}
+The three tests correspond to three different kinds of control:
+\[
+\begin{array}{ccl}
+  \text{Weierstrass}
+  &:&
+  \text{absolute domination},\\[2mm]
+  \text{Dirichlet}
+  &:&
+  \text{bounded oscillation}\times\text{uniform decay},\\[2mm]
+  \text{Abel}
+  &:&
+  \text{uniform convergence}\times\text{bounded monotonicity}.
+\end{array}
+\]
+The same structures appear repeatedly in Fourier analysis.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{Limits and Continuity}
+\label{subsec:improper-limits-continuity}
+
+The next theorem extends the interchange
+\[
+  \lim\int=\int\lim
+\]
+from finite intervals to improper integrals.  Two forms of uniformity are
+required: uniform convergence on bounded intervals controls the finite part,
+whereas uniform convergence of the improper integral controls the tail.
+
+
+\begin{theorem}[Passage to the limit under an improper integral]
+\label{thm:limit-under-improper-integral}
+Suppose that
+\[
+  \int_a^\infty f(x,y)\,dx
+\]
+converges uniformly for $y$ in a neighborhood of $y_0$, and suppose that
+\[
+  f(x,y)\longrightarrow\varphi(x)
+  \qquad(y\to y_0)
+\]
+uniformly on every finite interval $[a,A]$.
+
+Then
+\[
+  \int_a^\infty\varphi(x)\,dx
+\]
+converges, and
+\[
+  \boxed{
+  \lim_{y\to y_0}
+  \int_a^\infty f(x,y)\,dx
+  =
+  \int_a^\infty\varphi(x)\,dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\varepsilon>0$.  Uniform convergence of the improper integral gives
+$A_0>a$ such that, for all sufficiently large $A<A'$,
+\[
+  \left|
+    \int_A^{A'}f(x,y)\,dx
+  \right|
+  <\varepsilon
+\]
+uniformly for $y$ near $y_0$.
+
+Fix such $A,A'$.  Since
+\[
+  f(x,y)\longrightarrow\varphi(x)
+\]
+uniformly on $[A,A']$, the result of the preceding section gives
+\[
+  \int_A^{A'}f(x,y)\,dx
+  \longrightarrow
+  \int_A^{A'}\varphi(x)\,dx.
+\]
+Passing to the limit in $y$ therefore yields
+\[
+  \left|
+    \int_A^{A'}\varphi(x)\,dx
+  \right|
+  \leq\varepsilon.
+\]
+The Cauchy criterion shows that
+\[
+  \int_a^\infty\varphi(x)\,dx
+\]
+converges.
+
+Moreover, after increasing $A$ if necessary, the tails satisfy
+\[
+  \left|
+    \int_A^\infty f(x,y)\,dx
+  \right|
+  <\varepsilon,
+  \qquad
+  \left|
+    \int_A^\infty \varphi(x)\,dx
+  \right|
+  <2\varepsilon.
+\]
+On the fixed interval $[a,A]$, uniform convergence gives
+\[
+  \left|
+    \int_a^A
+    \bigl(f(x,y)-\varphi(x)\bigr)\,dx
+  \right|
+  <\varepsilon
+\]
+for $y$ sufficiently close to $y_0$.  Hence
+\[
+\begin{aligned}
+  \left|
+    \int_a^\infty f(x,y)\,dx
+    -
+    \int_a^\infty\varphi(x)\,dx
+  \right|
+  &\leq
+  \left|
+    \int_a^A(f-\varphi)\,dx
+  \right|                                            \\
+  &\qquad+
+  \left|
+    \int_A^\infty f(x,y)\,dx
+  \right|
+  +
+  \left|
+    \int_A^\infty\varphi(x)\,dx
+  \right|                                            \\
+  &<4\varepsilon.
+\end{aligned}
+\]
+This proves the claimed limit relation.
+\end{proof}
+
+
+\begin{corollary}[Continuity of an improper integral]
+\label{cor:continuity-improper-parameter}
+Suppose that
+\[
+  f\in C([a,\infty)\times[c,d])
+\]
+and that
+\[
+  I(y)
+  :=
+  \int_a^\infty f(x,y)\,dx
+\]
+converges uniformly with respect to $y\in[c,d]$.
+
+Then $I$ is continuous on $[c,d]$.
+\end{corollary}
+
+\begin{proof}
+Fix $y_0\in[c,d]$.  On every finite rectangle
+\[
+  [a,A]\times[c,d],
+\]
+the function $f$ is uniformly continuous.  Hence
+\[
+  f(x,y)\longrightarrow f(x,y_0)
+\]
+uniformly for $x\in[a,A]$ as $y\to y_0$.
+Theorem~\ref{thm:limit-under-improper-integral} therefore gives
+\[
+  I(y)\longrightarrow I(y_0).
+\]
+\end{proof}
+
+
+\begin{example}[Discontinuity detects failure of uniform convergence]
+\label{ex:dirichlet-integral-discontinuity-zero}
+Consider
+\[
+  I(\alpha)
+  :=
+  \int_0^\infty
+  \frac{\sin(\alpha x)}{x}\,dx,
+  \qquad \alpha\geq0.
+\]
+For $\alpha=0$,
+\[
+  I(0)=0.
+\]
+For $\alpha>0$, the substitution
+\[
+  t=\alpha x
+\]
+gives
+\[
+  I(\alpha)
+  =
+  \int_0^\infty\frac{\sin t}{t}\,dt
+  =
+  \frac{\pi}{2}.
+\]
+Thus $I$ is discontinuous at $\alpha=0$.
+
+Since the integrand is continuous in $(x,\alpha)$ away from the harmless
+removable value at $x=0$, the preceding continuity theorem implies that the
+integral cannot converge uniformly on any parameter interval containing
+$\alpha=0$.
+
+For every $\delta>0$, however, it does converge uniformly on
+\[
+  [\delta,\infty).
+\]
+\end{example}
+
+
+The nonnegative case admits a useful partial converse.
+
+\begin{theorem}[Dini-type criterion for improper integrals]
+\label{thm:dini-improper-integrals}
+Let
+\[
+  f(x,y)\geq0
+\]
+be continuous on
+\[
+  [a,\infty)\times[c,d].
+\]
+Suppose that
+\[
+  I(y)
+  :=
+  \int_a^\infty f(x,y)\,dx
+\]
+exists for every $y\in[c,d]$ and defines a continuous function on $[c,d]$.
+
+Then the improper integral converges uniformly with respect to
+$y\in[c,d]$.
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+  I(y)
+  =
+  \sum_{n=0}^\infty a_n(y),
+\]
+where
+\[
+  a_n(y)
+  :=
+  \int_{a+n}^{a+n+1}f(x,y)\,dx.
+\]
+Each $a_n$ is continuous and nonnegative.  The partial sums
+\[
+  S_N(y)
+  :=
+  \sum_{n=0}^{N-1}a_n(y)
+  =
+  \int_a^{a+N}f(x,y)\,dx
+\]
+form an increasing sequence of continuous functions converging pointwise to
+the continuous function $I(y)$.
+
+By Dini's theorem,
+\[
+  S_N\longrightarrow I
+\]
+uniformly on $[c,d]$.  Hence for sufficiently large $N$,
+\[
+  \int_{a+N}^\infty f(x,y)\,dx
+  =
+  I(y)-S_N(y)
+  <\varepsilon
+\]
+for every $y\in[c,d]$.
+
+If $A>a+N$, then by nonnegativity,
+\[
+  0
+  \leq
+  \int_A^\infty f(x,y)\,dx
+  \leq
+  \int_{a+N}^\infty f(x,y)\,dx
+  <\varepsilon.
+\]
+Thus the convergence is uniform.
+\end{proof}
+
+
+% ----------------------------------------------------------------
+\subsection{Differentiation Under the Integral Sign}
+\label{subsec:differentiation-improper-integrals}
+
+For an improper integral, the correct hypothesis is uniform convergence of the
+integral of the partial derivative.
+
+
+\begin{theorem}[Differentiation under an improper integral]
+\label{thm:differentiation-improper-integral}
+Suppose that
+\[
+  f,
+  \frac{\partial f}{\partial y}
+  \in C([a,\infty)\times[c,d]).
+\]
+Assume that
+\[
+  \int_a^\infty
+  \frac{\partial f}{\partial y}(x,y)\,dx
+\]
+converges uniformly with respect to $y\in[c,d]$, and that for at least one
+$y_0\in[c,d]$ the integral
+\[
+  \int_a^\infty f(x,y_0)\,dx
+\]
+converges.
+
+Then
+\[
+  I(y)
+  :=
+  \int_a^\infty f(x,y)\,dx
+\]
+converges uniformly on $[c,d]$, is differentiable on $(c,d)$, and
+\[
+  \boxed{
+  I'(y)
+  =
+  \int_a^\infty
+  \frac{\partial f}{\partial y}(x,y)\,dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+For each $n\geq0$, define
+\[
+  a_n(y)
+  :=
+  \int_{a+n}^{a+n+1}f(x,y)\,dx.
+\]
+By the proper differentiation theorem,
+\[
+  a_n'(y)
+  =
+  \int_{a+n}^{a+n+1}
+  \frac{\partial f}{\partial y}(x,y)\,dx.
+\]
+The uniform convergence of
+\[
+  \int_a^\infty f_y(x,y)\,dx
+\]
+implies the uniform convergence of
+\[
+  \sum_{n=0}^\infty a_n'(y).
+\]
+Moreover,
+\[
+  \sum_{n=0}^\infty a_n(y_0)
+  =
+  \int_a^\infty f(x,y_0)\,dx
+\]
+converges.
+
+The theorem on termwise differentiation of a series of functions therefore gives
+uniform convergence of
+\[
+  \sum_{n=0}^\infty a_n(y)
+\]
+and
+\[
+  \frac{d}{dy}
+  \sum_{n=0}^\infty a_n(y)
+  =
+  \sum_{n=0}^\infty a_n'(y).
+\]
+Hence
+\[
+  I'(y)
+  =
+  \int_a^\infty f_y(x,y)\,dx.
+\]
+\end{proof}
+
+
+\begin{remark}[Local form of the theorem]
+\label{rem:local-improper-differentiation}
+In applications the parameter interval need not be fixed globally.  It is often
+enough to establish uniform convergence on every compact parameter interval.
+Then the differentiation formula holds at every interior parameter value.
+
+This local form is particularly useful when a derivative integral fails to be
+uniform near a boundary value of the parameter.
+\end{remark}
+
+
+\begin{example}[The Gaussian cosine integral]
+\label{ex:gaussian-cosine-parametric}
+Evaluate
+\[
+  I(\alpha)
+  :=
+  \int_0^\infty
+  e^{-x^2}\cos(2\alpha x)\,dx.
+\]
+\end{example}
+
+\begin{solution}
+Let
+\[
+  f(x,\alpha)
+  :=
+  e^{-x^2}\cos(2\alpha x).
+\]
+Then
+\[
+  \frac{\partial f}{\partial\alpha}(x,\alpha)
+  =
+  -2xe^{-x^2}\sin(2\alpha x),
+\]
+and
+\[
+  \left|
+    \frac{\partial f}{\partial\alpha}(x,\alpha)
+  \right|
+  \leq
+  2xe^{-x^2}.
+\]
+Since
+\[
+  \int_0^\infty2xe^{-x^2}\,dx<\infty,
+\]
+the Weierstrass test permits differentiation under the integral sign:
+\[
+  I'(\alpha)
+  =
+  -2
+  \int_0^\infty
+  xe^{-x^2}\sin(2\alpha x)\,dx.
+\]
+
+Using
+\[
+  d(e^{-x^2})=-2xe^{-x^2}\,dx,
+\]
+integration by parts gives
+\[
+\begin{aligned}
+  I'(\alpha)
+  &=
+  \int_0^\infty
+  \sin(2\alpha x)\,d(e^{-x^2})                           \\
+  &=
+  -2\alpha
+  \int_0^\infty
+  e^{-x^2}\cos(2\alpha x)\,dx                           \\
+  &=
+  -2\alpha I(\alpha).
+\end{aligned}
+\]
+Hence
+\[
+  I'=-2\alpha I,
+\]
+and therefore
+\[
+  I(\alpha)=Ce^{-\alpha^2}.
+\]
+At $\alpha=0$,
+\[
+  I(0)
+  =
+  \int_0^\infty e^{-x^2}\,dx
+  =
+  \frac{\sqrt{\pi}}{2}.
+\]
+Thus
+\[
+  \boxed{
+  \int_0^\infty
+  e^{-x^2}\cos(2\alpha x)\,dx
+  =
+  \frac{\sqrt{\pi}}{2}e^{-\alpha^2}
+  }.
+\]
+\end{solution}
+
+
+\begin{example}[A damped Dirichlet integral]
+\label{ex:damped-dirichlet-evaluation}
+For $\alpha\geq0$, define
+\[
+  I(\alpha)
+  :=
+  \int_0^\infty
+  e^{-\alpha x}\frac{\sin x}{x}\,dx.
+\]
+Then
+\[
+  \boxed{
+  I(\alpha)
+  =
+  \frac{\pi}{2}-\arctan\alpha
+  }.
+\]
+\end{example}
+
+\begin{solution}
+We already know from
+\cref{ex:abel-damped-dirichlet-integral} that $I(\alpha)$ converges uniformly
+for $\alpha\in[0,\infty)$.
+
+Fix $\delta>0$.  For $\alpha\geq\delta$,
+\[
+  \frac{\partial}{\partial\alpha}
+  \left(
+    e^{-\alpha x}\frac{\sin x}{x}
+  \right)
+  =
+  -e^{-\alpha x}\sin x.
+\]
+Moreover,
+\[
+  |e^{-\alpha x}\sin x|
+  \leq e^{-\delta x},
+\]
+so the derivative integral converges uniformly on
+$[\delta,\infty)$.  Hence
+\[
+\begin{aligned}
+  I'(\alpha)
+  &=
+  -\int_0^\infty e^{-\alpha x}\sin x\,dx             \\
+  &=
+  -\frac1{1+\alpha^2}.
+\end{aligned}
+\]
+Therefore
+\[
+  I(\alpha)=C-\arctan\alpha.
+\]
+
+For $\alpha>0$,
+\[
+  |I(\alpha)|
+  \leq
+  \int_0^\infty e^{-\alpha x}\,dx
+  =
+  \frac1\alpha,
+\]
+and hence
+\[
+  I(\alpha)\longrightarrow0
+  \qquad(\alpha\to\infty).
+\]
+Since
+\[
+  \arctan\alpha\longrightarrow\frac{\pi}{2},
+\]
+we obtain
+\[
+  C=\frac{\pi}{2}.
+\]
+Thus
+\[
+  I(\alpha)
+  =
+  \frac{\pi}{2}-\arctan\alpha
+\]
+for $\alpha>0$.  Uniform convergence and continuity at $\alpha=0$ give
+\[
+  I(0)=\frac{\pi}{2}.
+\]
+\end{solution}
+
+
+% ----------------------------------------------------------------
+\subsection{Passage to the Limit for Sequences of Improper Integrals}
+\label{subsec:sequences-improper-integrals}
+
+The same tail principle applies when the parameter is discrete.
+
+\begin{theorem}[Limit under a sequence of improper integrals]
+\label{thm:sequence-limit-improper-integrals}
+Suppose that
+\[
+  f_n\longrightarrow f
+\]
+uniformly on every finite interval $[a,A]$.  If
+\[
+  \int_a^\infty f_n(x)\,dx
+\]
+converges uniformly with respect to $n$, then
+\[
+  \int_a^\infty f(x)\,dx
+\]
+converges and
+\[
+  \boxed{
+  \int_a^\infty f(x)\,dx
+  =
+  \lim_{n\to\infty}
+  \int_a^\infty f_n(x)\,dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+The proof is the discrete version of
+\cref{thm:limit-under-improper-integral}.  Choose $A$ so large that the tails
+of all $f_n$ are uniformly small.  Uniform convergence on $[a,A]$ controls
+the finite part and also implies, by the Cauchy criterion, convergence of the
+tail of $f$.  Splitting
+\[
+  \int_a^\infty
+  =
+  \int_a^A+\int_A^\infty
+\]
+then gives the desired limit.
+\end{proof}
+
+
+The source also records a useful monotone version.
+
+\begin{theorem}[Monotone passage under an improper integral]
+\label{thm:monotone-improper-integrals}
+Let $\{f_n\}$ be a monotone sequence of continuous functions on
+$(a,\infty)$ converging pointwise to a continuous function $f$.
+Suppose that
+\[
+  \int_a^\infty f(x)\,dx
+  \qquad\text{and}\qquad
+  \int_a^\infty f_1(x)\,dx
+\]
+both converge.
+
+Then
+\[
+  \boxed{
+  \lim_{n\to\infty}
+  \int_a^\infty f_n(x)\,dx
+  =
+  \int_a^\infty f(x)\,dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume for definiteness that
+\[
+  f_n(x)\uparrow f(x).
+\]
+Then
+\[
+  0\leq f(x)-f_n(x)\leq f(x)-f_1(x).
+\]
+Since
+\[
+  \int_a^\infty
+  \bigl(f(x)-f_1(x)\bigr)\,dx
+\]
+converges, the contributions near the improper endpoint and in the far tail
+may be made arbitrarily small.
+
+On every compact interval separated from the improper endpoints, the functions
+\[
+  f-f_n
+\]
+decrease continuously to zero.  Dini's theorem therefore gives uniform
+convergence there.  Splitting the integral into the two small end pieces and
+one compact middle interval yields
+\[
+  \int_a^\infty
+  \bigl(f(x)-f_n(x)\bigr)\,dx
+  \longrightarrow0.
+\]
+The conclusion follows.
+\end{proof}
+
+
+\begin{remark}
+The preceding theorem also applies when $a$ is itself a singular endpoint,
+provided all integrals are interpreted improperly.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{Integration with Respect to the Parameter}
+\label{subsec:integration-parameter-improper}
+
+Uniform convergence also allows integration with respect to the parameter.
+
+\begin{theorem}[Integration of an improper integral with respect to a parameter]
+\label{thm:parameter-integration-improper}
+Suppose that
+\[
+  f\in C([a,\infty)\times[c,d])
+\]
+and that
+\[
+  I(y)
+  :=
+  \int_a^\infty f(x,y)\,dx
+\]
+converges uniformly for $y\in[c,d]$.
+
+Then
+\[
+  \int_c^d I(y)\,dy
+\]
+exists, the improper integral
+\[
+  \int_a^\infty
+  \left(
+    \int_c^d f(x,y)\,dy
+  \right)dx
+\]
+converges, and
+\[
+  \boxed{
+  \int_c^d
+  \left(
+    \int_a^\infty f(x,y)\,dx
+  \right)dy
+  =
+  \int_a^\infty
+  \left(
+    \int_c^d f(x,y)\,dy
+  \right)dx
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose any increasing sequence
+\[
+  A_n\longrightarrow\infty
+\]
+and set
+\[
+  I_n(y)
+  :=
+  \int_a^{A_n}f(x,y)\,dx.
+\]
+Uniform convergence of the improper integral gives
+\[
+  I_n\longrightarrow I
+\]
+uniformly on $[c,d]$.  Hence
+\[
+  \int_c^dI(y)\,dy
+  =
+  \lim_{n\to\infty}
+  \int_c^dI_n(y)\,dy.
+\]
+For every $n$, the domain
+\[
+  [a,A_n]\times[c,d]
+\]
+is compact, so the finite-interval Fubini theorem gives
+\[
+\begin{aligned}
+  \int_c^dI_n(y)\,dy
+  &=
+  \int_c^d
+  \int_a^{A_n}f(x,y)\,dx\,dy                          \\
+  &=
+  \int_a^{A_n}
+  \int_c^d f(x,y)\,dy\,dx.
+\end{aligned}
+\]
+Passing to the limit $n\to\infty$ proves the result.
+\end{proof}
+
+
+\begin{example}[An integral obtained by changing the order]
+\label{ex:cosine-difference-over-x-square}
+Let $\alpha,\beta>0$.  Then
+\[
+  \boxed{
+  \int_0^\infty
+  \frac{\cos(\alpha x)-\cos(\beta x)}{x^2}\,dx
+  =
+  \frac{\pi}{2}(\beta-\alpha)
+  }.
+\]
+\end{example}
+
+\begin{solution}
+Since
+\[
+  \frac{\partial}{\partial y}\cos(yx)
+  =
+  -x\sin(yx),
+\]
+we have
+\[
+  \cos(\alpha x)-\cos(\beta x)
+  =
+  x\int_\alpha^\beta\sin(yx)\,dy.
+\]
+Therefore
+\[
+  \frac{\cos(\alpha x)-\cos(\beta x)}{x^2}
+  =
+  \frac1x
+  \int_\alpha^\beta\sin(yx)\,dy.
+\]
+Hence
+\[
+\begin{aligned}
+  \int_0^\infty
+  \frac{\cos(\alpha x)-\cos(\beta x)}{x^2}\,dx
+  &=
+  \int_0^\infty
+  \frac1x
+  \int_\alpha^\beta\sin(yx)\,dy\,dx.
+\end{aligned}
+\]
+
+The integral
+\[
+  \int_0^\infty\frac{\sin(yx)}{x}\,dx
+\]
+converges uniformly when $y$ ranges over the compact interval between the
+positive numbers $\alpha$ and $\beta$.  We may therefore interchange the order:
+\[
+\begin{aligned}
+  \int_0^\infty
+  \frac{\cos(\alpha x)-\cos(\beta x)}{x^2}\,dx
+  &=
+  \int_\alpha^\beta
+  \left(
+    \int_0^\infty
+    \frac{\sin(yx)}{x}\,dx
+  \right)dy                                          \\
+  &=
+  \int_\alpha^\beta\frac{\pi}{2}\,dy                 \\
+  &=
+  \frac{\pi}{2}(\beta-\alpha).
+\end{aligned}
+\]
+\end{solution}
+
+
+% ----------------------------------------------------------------
+\subsection{Interchange of Two Improper Integrals}
+\label{subsec:interchange-two-improper-integrals}
+
+The preceding theorem deals with one infinite interval and one finite parameter
+interval.  We now consider two infinite intervals.
+
+The nonnegative case is especially simple because no cancellation is needed.
+
+
+\begin{theorem}[Interchange for nonnegative improper integrals]
+\label{thm:nonnegative-double-improper}
+Let
+\[
+  f(x,y)\geq0
+\]
+be continuous on
+\[
+  (a,\infty)\times(c,\infty).
+\]
+Suppose that
+\[
+  \phi(y)
+  :=
+  \int_a^\infty f(x,y)\,dx,
+  \qquad
+  \psi(x)
+  :=
+  \int_c^\infty f(x,y)\,dy
+\]
+are continuous wherever they are defined.
+
+If either one of the iterated integrals
+\[
+  \int_c^\infty\phi(y)\,dy,
+  \qquad
+  \int_a^\infty\psi(x)\,dx
+\]
+converges, then so does the other, and
+\[
+  \boxed{
+  \int_a^\infty
+  \left(
+    \int_c^\infty f(x,y)\,dy
+  \right)dx
+  =
+  \int_c^\infty
+  \left(
+    \int_a^\infty f(x,y)\,dx
+  \right)dy
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume, for example, that
+\[
+  \int_c^\infty\phi(y)\,dy
+\]
+converges.
+
+Because $f\geq0$, truncating either variable produces an increasing family of
+integrals.  For finite rectangles,
+\[
+  [a_1,A]\times[c_1,C],
+\]
+ordinary Fubini gives
+\[
+  \int_{a_1}^A
+  \int_{c_1}^C f(x,y)\,dy\,dx
+  =
+  \int_{c_1}^C
+  \int_{a_1}^A f(x,y)\,dx\,dy.
+\]
+The right-hand side is bounded above by
+\[
+  \int_c^\infty\phi(y)\,dy.
+\]
+Letting first $C\to\infty$ and then allowing
+$a_1\downarrow a$ and $A\to\infty$, monotonicity shows that
+\[
+  \int_a^\infty\psi(x)\,dx
+  \leq
+  \int_c^\infty\phi(y)\,dy.
+\]
+Repeating the same argument with the roles of $x$ and $y$ interchanged gives
+the reverse inequality.  Therefore the two iterated integrals are equal.
+\end{proof}
+
+
+\begin{example}[The Gaussian integral from a double integral]
+\label{ex:gaussian-double-improper}
+Let
+\[
+  J
+  :=
+  \int_0^\infty e^{-x^2}\,dx.
+\]
+Then
+\[
+  J=\frac{\sqrt{\pi}}{2}.
+\]
+\end{example}
+
+\begin{solution}
+For $u>0$, substitute
+\[
+  x=ut
+\]
+in the definition of $J$:
+\[
+  J
+  =
+  u\int_0^\infty e^{-u^2t^2}\,dt.
+\]
+Multiplying by $e^{-u^2}$ and integrating in $u$ gives
+\[
+\begin{aligned}
+  J^2
+  &=
+  \int_0^\infty Je^{-u^2}\,du                         \\
+  &=
+  \int_0^\infty
+  ue^{-u^2}
+  \left(
+    \int_0^\infty e^{-u^2t^2}\,dt
+  \right)du.
+\end{aligned}
+\]
+The integrand is nonnegative, so the preceding theorem permits interchange of
+the integrals:
+\[
+\begin{aligned}
+  J^2
+  &=
+  \int_0^\infty
+  \left(
+    \int_0^\infty
+    u e^{-(1+t^2)u^2}\,du
+  \right)dt                                          \\
+  &=
+  \frac12
+  \int_0^\infty
+  \frac{dt}{1+t^2}                                   \\
+  &=
+  \frac{\pi}{4}.
+\end{aligned}
+\]
+Since $J>0$,
+\[
+  \boxed{
+  J=\frac{\sqrt{\pi}}{2}
+  }.
+\]
+\end{solution}
+
+
+For functions of changing sign, absolute convergence provides the natural
+replacement for nonnegativity.
+
+\begin{theorem}[Interchange under absolute integrability]
+\label{thm:absolute-double-improper}
+Let $f$ be continuous on
+\[
+  [a,\infty)\times[c,\infty).
+\]
+Suppose that the one-variable improper integrals in either direction converge
+uniformly on every compact interval of the remaining variable.
+
+Assume, in addition, that at least one of the absolute iterated integrals
+\[
+  \int_a^\infty
+  \left(
+    \int_c^\infty |f(x,y)|\,dy
+  \right)dx,
+\]
+or
+\[
+  \int_c^\infty
+  \left(
+    \int_a^\infty |f(x,y)|\,dx
+  \right)dy
+\]
+converges.
+
+Then both iterated integrals of $f$ exist and
+\[
+  \boxed{
+  \int_a^\infty
+  \int_c^\infty f(x,y)\,dy\,dx
+  =
+  \int_c^\infty
+  \int_a^\infty f(x,y)\,dx\,dy
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume
+\[
+  \int_a^\infty
+  \int_c^\infty|f(x,y)|\,dy\,dx
+  <\infty.
+\]
+Choose $A_0$ so large that
+\[
+  \int_{A_0}^\infty
+  \int_c^\infty|f(x,y)|\,dy\,dx
+  <\varepsilon.
+\]
+
+Let $C_n\to\infty$ and define
+\[
+  f_n(x)
+  :=
+  \int_c^{C_n}f(x,y)\,dy.
+\]
+On every finite interval $[a,A]$, the assumed uniform convergence in the
+$y$-integration gives
+\[
+  f_n(x)
+  \longrightarrow
+  \int_c^\infty f(x,y)\,dy
+\]
+uniformly in $x$.
+
+Moreover,
+\[
+\begin{aligned}
+  \left|
+    \int_A^\infty f_n(x)\,dx
+  \right|
+  &\leq
+  \int_A^\infty
+  \int_c^\infty|f(x,y)|\,dy\,dx
+  <\varepsilon
+\end{aligned}
+\]
+for $A>A_0$, uniformly in $n$.
+Hence
+\cref{thm:sequence-limit-improper-integrals} allows the limit
+$n\to\infty$ to pass through the improper integral:
+\[
+\begin{aligned}
+  \int_a^\infty
+  \int_c^\infty f(x,y)\,dy\,dx
+  &=
+  \lim_{n\to\infty}
+  \int_a^\infty
+  \int_c^{C_n}f(x,y)\,dy\,dx                         \\
+  &=
+  \lim_{n\to\infty}
+  \int_c^{C_n}
+  \int_a^\infty f(x,y)\,dx\,dy                       \\
+  &=
+  \int_c^\infty
+  \int_a^\infty f(x,y)\,dx\,dy.
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{remark}[Why absolute convergence matters]
+\label{rem:absolute-convergence-double-improper}
+For conditionally convergent integrals, cancellation may depend on the order in
+which an unbounded domain is exhausted.  Absolute convergence removes this
+dependence and is therefore the natural hypothesis for freely interchanging
+two improper integrations.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{A Classical Application: Fresnel Integrals}
+\label{subsec:fresnel-integrals-application}
+
+The machinery developed above can be used to evaluate oscillatory integrals
+that are not absolutely convergent.
+
+\begin{example}[Fresnel integrals]
+\label{ex:fresnel-integrals}
+The Fresnel integrals satisfy
+\[
+  \boxed{
+  \int_0^\infty\sin(x^2)\,dx
+  =
+  \int_0^\infty\cos(x^2)\,dx
+  =
+  \sqrt{\frac{\pi}{8}}
+  }.
+\]
+\end{example}
+
+\begin{solution}
+Set
+\[
+  x^2=t.
+\]
+Then
+\[
+  dx=\frac{dt}{2\sqrt{t}},
+\]
+so
+\[
+  \int_0^\infty\sin(x^2)\,dx
+  =
+  \frac12
+  \int_0^\infty\frac{\sin t}{\sqrt{t}}\,dt,
+\]
+and
+\[
+  \int_0^\infty\cos(x^2)\,dx
+  =
+  \frac12
+  \int_0^\infty\frac{\cos t}{\sqrt{t}}\,dt.
+\]
+
+We use the Gaussian identity
+\[
+  \frac1{\sqrt{t}}
+  =
+  \frac{2}{\sqrt{\pi}}
+  \int_0^\infty e^{-tu^2}\,du,
+  \qquad t>0.
+\]
+Introduce a damping factor $e^{-\alpha t}$ with $\alpha>0$.  Then
+\[
+\begin{aligned}
+  \int_0^\infty
+  \frac{\sin t}{\sqrt{t}}e^{-\alpha t}\,dt
+  &=
+  \frac{2}{\sqrt{\pi}}
+  \int_0^\infty
+  \int_0^\infty
+  e^{-(\alpha+u^2)t}\sin t\,dt\,du.
+\end{aligned}
+\]
+For $\alpha>0$ the required interchange is justified by the preceding absolute
+convergence theorem.  Since
+\[
+  \int_0^\infty e^{-pt}\sin t\,dt
+  =
+  \frac1{1+p^2},
+  \qquad p>0,
+\]
+we obtain
+\[
+  \int_0^\infty
+  \frac{\sin t}{\sqrt{t}}e^{-\alpha t}\,dt
+  =
+  \frac{2}{\sqrt{\pi}}
+  \int_0^\infty
+  \frac{du}{1+(\alpha+u^2)^2}.
+\]
+Passing to $\alpha\to0^+$ gives
+\[
+  \int_0^\infty
+  \frac{\sin t}{\sqrt{t}}\,dt
+  =
+  \frac{2}{\sqrt{\pi}}
+  \int_0^\infty
+  \frac{du}{1+u^4}.
+\]
+Using
+\[
+  \int_0^\infty\frac{du}{1+u^4}
+  =
+  \frac{\pi}{2\sqrt2},
+\]
+we find
+\[
+  \int_0^\infty
+  \frac{\sin t}{\sqrt{t}}\,dt
+  =
+  \sqrt{\frac{\pi}{2}}.
+\]
+Therefore
+\[
+  \int_0^\infty\sin(x^2)\,dx
+  =
+  \sqrt{\frac{\pi}{8}}.
+\]
+
+A parallel argument applied to the cosine integral yields
+\[
+  \int_0^\infty
+  \frac{\cos t}{\sqrt{t}}\,dt
+  =
+  \sqrt{\frac{\pi}{2}},
+\]
+and hence
+\[
+  \int_0^\infty\cos(x^2)\,dx
+  =
+  \sqrt{\frac{\pi}{8}}.
+\]
+\end{solution}
+
+\begin{remark}[Regularization before interchange]
+\label{rem:fresnel-regularization}
+The damping parameter $\alpha>0$ is not cosmetic.  It converts an oscillatory
+integral into one for which the interchange of integrations is justified.
+Only after the computation has been performed do we let
+\[
+  \alpha\to0^+.
+\]
+This pattern---regularize, compute, then remove the regularization---will
+reappear naturally in Fourier analysis.
+\end{remark}
+
+
+% ----------------------------------------------------------------
+\subsection{Selected Problems}
+\label{subsec:improper-parameter-selected-problems}
+
+\begin{exercise}[Uniform convergence and a missing endpoint]
+\label{ex:improper-missing-endpoint}
+Suppose that $f$ is continuous and that
+\[
+  I(y)
+  :=
+  \int_a^\infty f(x,y)\,dx
+\]
+converges for
+\[
+  y\in[c,d),
+\]
+whereas
+\[
+  \int_a^\infty f(x,d)\,dx
+\]
+diverges.
+
+Prove that $I(y)$ cannot converge uniformly with respect to
+$y\in[c,d)$.
+\end{exercise}
+
+\begin{solution}
+Assume, to the contrary, that the convergence is uniform on $[c,d)$.
+Since $f$ is continuous, for every finite $A$,
+\[
+  f(x,y)\longrightarrow f(x,d)
+  \qquad(y\to d^-)
+\]
+uniformly for $x\in[a,A]$.
+
+Theorem~\ref{thm:limit-under-improper-integral} would then imply that
+\[
+  \int_a^\infty f(x,d)\,dx
+\]
+converges, contradicting the hypothesis.  Hence the convergence cannot be
+uniform.
+\end{solution}
+
+
+\begin{exercise}[A general Abel consequence]
+\label{ex:abel-consequence-improper}
+Suppose that
+\[
+  \int_a^\infty f(x)\,dx
+\]
+converges.  Let $g(x,y)$ be monotone in $x$ for every $y\in[c,d]$ and suppose
+that
+\[
+  |g(x,y)|\leq M
+\]
+uniformly in $(x,y)$.
+
+Prove that
+\[
+  \int_a^\infty f(x)g(x,y)\,dx
+\]
+converges uniformly for $y\in[c,d]$.
+\end{exercise}
+
+\begin{solution}
+The integral
+\[
+  \int_a^\infty f(x)\,dx
+\]
+contains no parameter and is therefore trivially uniformly convergent with
+respect to $y$.  The conclusion follows immediately from the Abel test,
+\cref{thm:abel-improper-parameter}.
+\end{solution}
+
+
+\begin{exercise}[Differentiating classical parameter integrals]
+\label{ex:classical-parameter-differentiation-improper}
+Starting from the known formulas
+\[
+  \int_0^\infty e^{-ax^2}\,dx
+  =
+  \frac12\sqrt{\frac{\pi}{a}},
+  \qquad a>0,
+\]
+and
+\[
+  \int_0^\infty\frac{dx}{a+x^2}
+  =
+  \frac{\pi}{2\sqrt a},
+  \qquad a>0,
+\]
+derive formulas for
+\[
+  \int_0^\infty x^{2n}e^{-ax^2}\,dx
+\]
+and
+\[
+  \int_0^\infty\frac{dx}{(a+x^2)^{n+1}}
+\]
+by repeated differentiation with respect to $a$.
+\end{exercise}
+
+\begin{solution}
+Repeated differentiation of
+\[
+  \int_0^\infty e^{-ax^2}\,dx
+  =
+  \frac{\sqrt{\pi}}{2}a^{-1/2}
+\]
+gives
+\[
+  (-1)^n
+  \int_0^\infty x^{2n}e^{-ax^2}\,dx
+  =
+  \frac{\sqrt{\pi}}{2}
+  \frac{d^n}{da^n}a^{-1/2}.
+\]
+Since
+\[
+  \frac{d^n}{da^n}a^{-1/2}
+  =
+  (-1)^n
+  \frac{(2n-1)!!}{2^n}
+  a^{-n-\frac12},
+\]
+we obtain
+\[
+  \boxed{
+  \int_0^\infty x^{2n}e^{-ax^2}\,dx
+  =
+  \frac{(2n-1)!!}{2^{n+1}}
+  \sqrt{\pi}\,
+  a^{-n-\frac12}
+  }.
+\]
+
+Likewise,
+\[
+  \frac{d^n}{da^n}\frac1{a+x^2}
+  =
+  (-1)^n n!
+  \frac1{(a+x^2)^{n+1}}.
+\]
+Therefore
+\[
+  (-1)^n n!
+  \int_0^\infty
+  \frac{dx}{(a+x^2)^{n+1}}
+  =
+  \frac{\pi}{2}
+  \frac{d^n}{da^n}a^{-1/2},
+\]
+which yields
+\[
+  \boxed{
+  \int_0^\infty
+  \frac{dx}{(a+x^2)^{n+1}}
+  =
+  \frac{\pi(2n-1)!!}
+       {2^{n+1}n!}\,
+  a^{-n-\frac12}
+  }.
+\]
+\end{solution}
+
+
+\begin{remark}[Section summary]
+\label{rem:improper-parameter-summary}
+For improper integrals, pointwise convergence of every member of the parameter
+family is not enough.  The decisive requirement is uniform control of the
+tails:
+\[
+  \sup_{y\in E}
+  \left|
+    \int_A^\infty f(x,y)\,dx
+  \right|
+  \longrightarrow0.
+\]
+
+Once this control is available, the familiar operations of analysis regain
+their stability:
+\[
+  \lim\int=\int\lim,
+  \qquad
+  \frac{d}{dy}\int
+  =
+  \int\frac{\partial}{\partial y},
+  \qquad
+  \int\!\!\int
+  =
+  \int\!\!\int
+\]
+under the corresponding hypotheses.
+
+The Weierstrass, Dirichlet, and Abel tests provide the principal practical
+criteria for establishing this uniformity.  Together they form the analytic
+machinery required in the next sections for Eulerian integrals and Fourier
+integrals.
+\end{remark}
+
+\section{Eulerian Integrals: The Beta and Gamma Functions}
+\label{sec:eulerian-integrals-beta-gamma}
+
+The theory developed in the preceding sections now produces two of the most
+important special functions of analysis.  They arise from improper integrals
+depending on parameters and, at the same time, provide a systematic extension
+of many elementary integral formulas.
+
+\begin{definition}[Eulerian integrals]
+\label{def:eulerian-integrals}
+For $p,q>0$, the \emph{Beta function} is defined by
+\[
+  B(p,q)
+  :=
+  \int_0^1
+  x^{p-1}(1-x)^{q-1}\,dx.
+\]
+For $s>0$, the \emph{Gamma function} is defined by
+\[
+  \Gamma(s)
+  :=
+  \int_0^\infty
+  x^{s-1}e^{-x}\,dx.
+\]
+These two integrals are traditionally called the \emph{Eulerian integrals}.
+\end{definition}
+
+The parameters in these definitions determine the strength of the singularity
+or decay of the integrand.  Consequently, the theory of improper integrals
+depending on parameters developed in
+\cref{sec:improper-parameter-integrals}
+is exactly the tool required to study them.
+
+
+% ================================================================
+\subsection{The Beta Function}
+\label{subsec:beta-function}
+
+The possible singularities in
+\[
+  B(p,q)
+  =
+  \int_0^1x^{p-1}(1-x)^{q-1}\,dx
+\]
+occur only at the endpoints $0$ and $1$.
+
+Near $x=0$, the integrand behaves like $x^{p-1}$, while near $x=1$ it
+behaves like $(1-x)^{q-1}$.  Hence the defining integral converges exactly in
+the range relevant here:
+\[
+  p>0,
+  \qquad
+  q>0.
+\]
+
+
+\begin{proposition}[Continuity and smoothness of the Beta function]
+\label{prop:beta-continuity-smoothness}
+The function
+\[
+  B:(0,\infty)^2\longrightarrow(0,\infty)
+\]
+is continuous.  In fact,
+\[
+  B\in C^\infty\bigl((0,\infty)^2\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\delta,\eta>0$.  If
+\[
+  p\geq\delta,
+  \qquad
+  q\geq\eta,
+\]
+then for $0<x<1$,
+\[
+  0
+  \leq
+  x^{p-1}(1-x)^{q-1}
+  \leq
+  x^{\delta-1}(1-x)^{\eta-1}.
+\]
+The function on the right is integrable on $(0,1)$.  Hence the defining
+improper integral converges uniformly on every parameter rectangle of the
+form
+\[
+  [\delta,P]\times[\eta,Q]
+  \subset(0,\infty)^2.
+\]
+The continuity theorem for parameter-dependent improper integrals therefore
+shows that $B$ is continuous.
+
+Repeated differentiation with respect to $p$ and $q$ introduces only powers
+of $\ln x$ and $\ln(1-x)$.  On every compact subset of $(0,\infty)^2$ these
+factors are still dominated by integrable functions near $0$ and $1$.
+Thus differentiation under the integral sign may be repeated arbitrarily many
+times.
+\end{proof}
+
+
+\begin{proposition}[Symmetry of the Beta function]
+\label{prop:ma:beta-symmetry}
+For all $p,q>0$,
+\[
+  \boxed{
+  B(p,q)=B(q,p)
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  x=1-t.
+\]
+Then
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \int_0^1
+  x^{p-1}(1-x)^{q-1}\,dx                                  \\
+  &=
+  \int_0^1
+  (1-t)^{p-1}t^{q-1}\,dt                                  \\
+  &=
+  B(q,p).
+\end{aligned}
+\]
+\end{proof}
+
+
+The Beta function also satisfies simple recurrence relations.
+
+\begin{proposition}[Recurrence relations for the Beta function]
+\label{prop:beta-recurrence}
+For $p>0$ and $q>1$,
+\[
+  \boxed{
+  B(p,q)
+  =
+  \frac{q-1}{p+q-1}
+  B(p,q-1)
+  }.
+\]
+By symmetry, for $p>1$ and $q>0$,
+\[
+  \boxed{
+  B(p,q)
+  =
+  \frac{p-1}{p+q-1}
+  B(p-1,q)
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+For $p>0$ and $q>1$, write
+\[
+  x^{p-1}\,dx
+  =
+  \frac1p\,d(x^p).
+\]
+Integration by parts gives
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \frac1p
+  \int_0^1
+  (1-x)^{q-1}\,d(x^p)                                     \\
+  &=
+  \frac{q-1}{p}
+  \int_0^1
+  x^p(1-x)^{q-2}\,dx.
+\end{aligned}
+\]
+Since
+\[
+  x^p
+  =
+  x^{p-1}\bigl[1-(1-x)\bigr],
+\]
+we obtain
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \frac{q-1}{p}
+  \left[
+    B(p,q-1)-B(p,q)
+  \right].
+\end{aligned}
+\]
+Therefore
+\[
+  (p+q-1)B(p,q)
+  =
+  (q-1)B(p,q-1),
+\]
+which proves the first formula.
+
+The second follows from
+\[
+  B(p,q)=B(q,p).
+\]
+\end{proof}
+
+
+\begin{corollary}
+\label{cor:beta-shift-relations}
+For $p,q>0$,
+\[
+  B(p+1,q)
+  =
+  \frac{p}{p+q}B(p,q),
+\]
+and
+\[
+  B(p,q+1)
+  =
+  \frac{q}{p+q}B(p,q).
+\]
+\end{corollary}
+
+
+The definition on $(0,1)$ is not the only useful integral representation.
+
+\begin{proposition}[Alternative representations of the Beta function]
+\label{prop:beta-alternative-representations}
+For $p,q>0$,
+\[
+  \boxed{
+  B(p,q)
+  =
+  \int_0^\infty
+  \frac{t^{p-1}}{(1+t)^{p+q}}\,dt
+  }.
+\]
+Equivalently,
+\[
+  B(p,q)
+  =
+  \int_0^\infty
+  \frac{t^{q-1}}{(1+t)^{p+q}}\,dt.
+\]
+Moreover,
+\[
+  \boxed{
+  B(p,q)
+  =
+  2
+  \int_0^{\pi/2}
+  \sin^{2p-1}\theta
+  \cos^{2q-1}\theta\,d\theta
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+In the defining integral make the substitution
+\[
+  x=\frac{t}{1+t},
+  \qquad
+  dx=\frac{dt}{(1+t)^2}.
+\]
+Then
+\[
+  1-x=\frac1{1+t},
+\]
+and therefore
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \int_0^\infty
+  \left(
+    \frac{t}{1+t}
+  \right)^{p-1}
+  \left(
+    \frac1{1+t}
+  \right)^{q-1}
+  \frac{dt}{(1+t)^2}                                    \\
+  &=
+  \int_0^\infty
+  \frac{t^{p-1}}{(1+t)^{p+q}}\,dt.
+\end{aligned}
+\]
+The second representation follows either from symmetry or from the analogous
+substitution for $1-x$.
+
+Finally, put
+\[
+  x=\sin^2\theta,
+  \qquad
+  dx
+  =
+  2\sin\theta\cos\theta\,d\theta.
+\]
+Then
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  2
+  \int_0^{\pi/2}
+  \sin^{2p-1}\theta
+  \cos^{2q-1}\theta\,d\theta.
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{remark}[A useful recognition rule]
+\label{rem:recognizing-beta}
+Whenever an integral contains powers of two complementary factors,
+\[
+  x^{p-1}(1-x)^{q-1},
+\]
+or powers of $\sin\theta$ and $\cos\theta$ on $[0,\pi/2]$, one should test
+whether it is a disguised Beta integral.
+\end{remark}
+
+
+% ================================================================
+\subsection{The Gamma Function}
+\label{subsec:gamma-function}
+
+The Gamma integral
+\[
+  \Gamma(s)
+  =
+  \int_0^\infty x^{s-1}e^{-x}\,dx
+\]
+contains two different convergence mechanisms.  Splitting the integral at
+$x=1$ gives
+\[
+  \Gamma(s)
+  =
+  \int_0^1x^{s-1}e^{-x}\,dx
+  +
+  \int_1^\infty x^{s-1}e^{-x}\,dx.
+\]
+The first part requires
+\[
+  s>0,
+\]
+whereas the exponential factor guarantees convergence of the second part for
+every fixed real $s$.  Thus the Euler integral itself naturally defines
+$\Gamma(s)$ for $s>0$.
+
+
+\begin{proposition}[Continuity and smoothness of the Gamma function]
+\label{prop:gamma-continuity-smoothness}
+The Gamma function
+\[
+  \Gamma:(0,\infty)\longrightarrow(0,\infty)
+\]
+is infinitely differentiable.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  0<\delta\leq s\leq\eta.
+\]
+For $0<x\leq1$,
+\[
+  x^{s-1}e^{-x}
+  \leq
+  x^{\delta-1},
+\]
+while for $x\geq1$,
+\[
+  x^{s-1}e^{-x}
+  \leq
+  x^{\eta-1}e^{-x}.
+\]
+Both majorants are integrable on their respective intervals.  Hence the
+Gamma integral converges uniformly for $s$ in every compact subinterval of
+$(0,\infty)$.
+
+The same argument remains valid after differentiating with respect to $s$,
+since
+\[
+  \frac{\partial^n}{\partial s^n}
+  \bigl(x^{s-1}e^{-x}\bigr)
+  =
+  x^{s-1}e^{-x}(\ln x)^n.
+\]
+Thus differentiation under the integral sign may be repeated and
+\[
+  \Gamma^{(n)}(s)
+  =
+  \int_0^\infty
+  x^{s-1}e^{-x}(\ln x)^n\,dx.
+\]
+\end{proof}
+
+
+The fundamental identity of the Gamma function is its recurrence relation.
+
+\begin{theorem}[Gamma recurrence]
+\label{thm:gamma-recurrence}
+For every $s>0$,
+\[
+  \boxed{
+  \Gamma(s+1)=s\Gamma(s)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Integration by parts gives
+\[
+\begin{aligned}
+  \Gamma(s+1)
+  &=
+  \int_0^\infty x^se^{-x}\,dx                              \\
+  &=
+  -x^se^{-x}\bigg|_0^\infty
+  +
+  s\int_0^\infty x^{s-1}e^{-x}\,dx.
+\end{aligned}
+\]
+Since
+\[
+  x^se^{-x}\longrightarrow0
+  \qquad(x\to\infty)
+\]
+and $x^s\to0$ as $x\to0^+$, the boundary term vanishes.  Hence
+\[
+  \Gamma(s+1)=s\Gamma(s).
+\]
+\end{proof}
+
+
+Since
+\[
+  \Gamma(1)
+  =
+  \int_0^\infty e^{-x}\,dx
+  =
+  1,
+\]
+successive application of the recurrence yields the fundamental connection
+with factorials.
+
+\begin{corollary}[Gamma function at positive integers]
+\label{cor:gamma-factorial}
+For every integer $n\geq1$,
+\[
+  \boxed{
+  \Gamma(n)=(n-1)!
+  }.
+\]
+Equivalently,
+\[
+  \Gamma(n+1)=n!.
+\]
+\end{corollary}
+
+
+\begin{remark}[Extension beyond the defining interval]
+\label{rem:gamma-real-extension}
+The recurrence relation may be read in the reverse direction:
+\[
+  \Gamma(s)
+  =
+  \frac{\Gamma(s+1)}{s}.
+\]
+Consequently, the Gamma function can be continued from $(0,\infty)$ to
+negative noninteger real arguments.  The exceptional values
+\[
+  0,-1,-2,\ldots
+\]
+appear as singular points.  In the present chapter, however, the Euler
+integral itself will remain our primary definition.
+\end{remark}
+
+
+The Gamma integral is particularly flexible under changes of variables.
+
+\begin{proposition}[Scaled and Gaussian representations]
+\label{prop:gamma-alternative-representations}
+For $s>0$ and $\alpha>0$,
+\[
+  \boxed{
+  \Gamma(s)
+  =
+  \alpha^s
+  \int_0^\infty
+  t^{s-1}e^{-\alpha t}\,dt
+  }.
+\]
+Also,
+\[
+  \boxed{
+  \Gamma(s)
+  =
+  2
+  \int_0^\infty
+  t^{2s-1}e^{-t^2}\,dt
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+In the defining integral, set
+\[
+  x=\alpha t.
+\]
+Then
+\[
+  dx=\alpha\,dt,
+\]
+and
+\[
+\begin{aligned}
+  \Gamma(s)
+  &=
+  \int_0^\infty
+  (\alpha t)^{s-1}e^{-\alpha t}\alpha\,dt                \\
+  &=
+  \alpha^s
+  \int_0^\infty
+  t^{s-1}e^{-\alpha t}\,dt.
+\end{aligned}
+\]
+
+For the second formula, put
+\[
+  x=t^2,
+  \qquad
+  dx=2t\,dt.
+\]
+Then
+\[
+  \Gamma(s)
+  =
+  2
+  \int_0^\infty
+  t^{2s-1}e^{-t^2}\,dt.
+\]
+\end{proof}
+
+
+Taking $s=\frac12$ immediately connects the Gamma function with the Gaussian
+integral.
+
+\begin{corollary}[The value $\Gamma(1/2)$]
+\label{cor:ma:gamma-one-half}
+One has
+\[
+  \boxed{
+  \Gamma\left(\frac12\right)=\sqrt{\pi}
+  }.
+\]
+\end{corollary}
+
+\begin{proof}
+By the Gaussian representation,
+\[
+  \Gamma\left(\frac12\right)
+  =
+  2
+  \int_0^\infty e^{-t^2}\,dt.
+\]
+The Gaussian integral evaluated in
+\cref{ex:gaussian-double-improper} gives
+\[
+  \int_0^\infty e^{-t^2}\,dt
+  =
+  \frac{\sqrt{\pi}}2.
+\]
+Therefore
+\[
+  \Gamma\left(\frac12\right)=\sqrt{\pi}.
+\]
+\end{proof}
+
+
+A less obvious property is the convexity of the logarithm of $\Gamma$.
+
+\begin{theorem}[Log-convexity of the Gamma function]
+\label{thm:gamma-log-convex}
+The function
+\[
+  s\longmapsto\ln\Gamma(s)
+\]
+is convex on $(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Since $\Gamma$ is positive and continuous, it is enough to prove midpoint
+convexity.  Let $s_1,s_2>0$.  Then
+\[
+\begin{aligned}
+  \Gamma\left(\frac{s_1+s_2}{2}\right)
+  &=
+  \int_0^\infty
+  t^{(s_1+s_2)/2-1}e^{-t}\,dt                             \\
+  &=
+  \int_0^\infty
+  \left(
+    t^{(s_1-1)/2}e^{-t/2}
+  \right)
+  \left(
+    t^{(s_2-1)/2}e^{-t/2}
+  \right)dt.
+\end{aligned}
+\]
+By the Cauchy--Schwarz inequality,
+\[
+\begin{aligned}
+  \Gamma\left(\frac{s_1+s_2}{2}\right)
+  &\leq
+  \left(
+    \int_0^\infty t^{s_1-1}e^{-t}\,dt
+  \right)^{1/2}
+  \left(
+    \int_0^\infty t^{s_2-1}e^{-t}\,dt
+  \right)^{1/2}                                         \\
+  &=
+  \sqrt{\Gamma(s_1)\Gamma(s_2)}.
+\end{aligned}
+\]
+Taking logarithms gives
+\[
+  \ln\Gamma\left(\frac{s_1+s_2}{2}\right)
+  \leq
+  \frac12\ln\Gamma(s_1)
+  +
+  \frac12\ln\Gamma(s_2).
+\]
+A continuous midpoint-convex function is convex, so the result follows.
+\end{proof}
+
+
+% ================================================================
+\subsection{The Beta--Gamma Relation}
+\label{subsec:beta-gamma-relation}
+
+Although the Beta and Gamma functions arise from rather different looking
+integrals, they are not independent.  The following identity is their central
+connection.
+
+\begin{theorem}[Beta--Gamma relation]
+\label{thm:ma:beta-gamma-relation}
+For all $p,q>0$,
+\[
+  \boxed{
+  B(p,q)
+  =
+  \frac{\Gamma(p)\Gamma(q)}
+       {\Gamma(p+q)}
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+From the scaled representation of the Gamma function,
+\[
+  \Gamma(p+q)
+  =
+  (1+y)^{p+q}
+  \int_0^\infty
+  x^{p+q-1}e^{-(1+y)x}\,dx,
+\]
+and hence
+\[
+  \frac1{(1+y)^{p+q}}
+  =
+  \frac1{\Gamma(p+q)}
+  \int_0^\infty
+  x^{p+q-1}e^{-(1+y)x}\,dx.
+\]
+Using the infinite-interval representation of the Beta function,
+\[
+  B(p,q)
+  =
+  \int_0^\infty
+  \frac{y^{p-1}}{(1+y)^{p+q}}\,dy,
+\]
+we obtain
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \frac1{\Gamma(p+q)}
+  \int_0^\infty
+  y^{p-1}\,dy
+  \int_0^\infty
+  x^{p+q-1}e^{-(1+y)x}\,dx.
+\end{aligned}
+\]
+The integrand is nonnegative, so the interchange of the two improper
+integrations is justified by
+\cref{thm:nonnegative-double-improper}.  Therefore
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \frac1{\Gamma(p+q)}
+  \int_0^\infty
+  x^{q-1}e^{-x}
+  \left[
+    \int_0^\infty
+    (xy)^{p-1}e^{-xy}x\,dy
+  \right]dx.
+\end{aligned}
+\]
+In the inner integral set
+\[
+  t=xy.
+\]
+Then
+\[
+  x\,dy=dt,
+\]
+and
+\[
+  \int_0^\infty
+  (xy)^{p-1}e^{-xy}x\,dy
+  =
+  \int_0^\infty t^{p-1}e^{-t}\,dt
+  =
+  \Gamma(p).
+\]
+Consequently,
+\[
+\begin{aligned}
+  B(p,q)
+  &=
+  \frac{\Gamma(p)}{\Gamma(p+q)}
+  \int_0^\infty x^{q-1}e^{-x}\,dx                         \\
+  &=
+  \frac{\Gamma(p)\Gamma(q)}
+       {\Gamma(p+q)}.
+\end{aligned}
+\]
+\end{proof}
+
+
+The identity immediately converts the recurrence structure of $\Gamma$ into
+that of $B$, and conversely.
+
+\begin{corollary}[Beta values at positive integers]
+\label{cor:beta-positive-integers}
+If $m,n\in\mathbb{N}$, then
+\[
+  \boxed{
+  B(m,n)
+  =
+  \frac{(m-1)!(n-1)!}
+       {(m+n-1)!}
+  }.
+\]
+\end{corollary}
+
+
+% ================================================================
+\subsection{The Bohr--Mollerup Characterization}
+\label{subsec:bohr-mollerup}
+
+The recurrence
+\[
+  \Gamma(s+1)=s\Gamma(s)
+\]
+alone does not characterize the Gamma function: one could multiply $\Gamma$
+by a positive periodic function of period $1$.  Log-convexity eliminates this
+freedom.
+
+\begin{theorem}[Bohr--Mollerup theorem]
+\label{thm:ma:bohr-mollerup}
+Let
+\[
+  f:(0,\infty)\longrightarrow(0,\infty)
+\]
+satisfy
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item
+  \[
+    f(s+1)=sf(s)
+    \qquad(s>0);
+  \]
+
+  \item
+  \[
+    f(1)=1;
+  \]
+
+  \item $\ln f$ is convex on $(0,\infty)$.
+\end{enumerate}
+
+Then
+\[
+  \boxed{
+  f(s)=\Gamma(s)
+  \qquad(s>0)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+The Gamma function itself satisfies all three conditions, so it is enough to
+prove uniqueness.
+
+Conditions~\textup{(i)} and~\textup{(ii)} determine $f$ at every positive
+integer:
+\[
+  f(n)=(n-1)!.
+\]
+They also determine $f$ on all of $(0,\infty)$ once its values on $(0,1]$ are
+known.  We therefore fix
+\[
+  0<s<1.
+\]
+
+Let $n>1$ be an integer.  Since $\ln f$ is convex, the secant slopes satisfy
+\[
+  \frac{
+    \ln f(n)-\ln f(n-1)
+  }{
+    n-(n-1)
+  }
+  \leq
+  \frac{
+    \ln f(n+s)-\ln f(n)
+  }{
+    s
+  }
+  \leq
+  \frac{
+    \ln f(n+1)-\ln f(n)
+  }{
+    1
+  }.
+\]
+Using
+\[
+  f(n-1)=(n-2)!,
+  \qquad
+  f(n)=(n-1)!,
+  \qquad
+  f(n+1)=n!,
+\]
+we obtain
+\[
+  \ln(n-1)
+  \leq
+  \frac{
+    \ln f(n+s)-\ln (n-1)!
+  }{
+    s
+  }
+  \leq
+  \ln n.
+\]
+Exponentiation gives
+\[
+  (n-1)^s(n-1)!
+  \leq
+  f(n+s)
+  \leq
+  n^s(n-1)!.
+\]
+
+Repeated use of the recurrence gives
+\[
+  f(n+s)
+  =
+  s(s+1)\cdots(s+n-1)f(s).
+\]
+Hence
+\[
+  \frac{
+    (n-1)^s(n-1)!
+  }{
+    s(s+1)\cdots(s+n-1)
+  }
+  \leq
+  f(s)
+  \leq
+  \frac{
+    n^s(n-1)!
+  }{
+    s(s+1)\cdots(s+n-1)
+  }.
+\]
+Replacing $n-1$ by $n$ in the left-hand estimate and rearranging yields
+\[
+  \frac{n}{n+s}f(s)
+  \leq
+  \frac{
+    n!n^s
+  }{
+    s(s+1)\cdots(s+n)
+  }
+  \leq
+  f(s).
+\]
+Since
+\[
+  \frac{n}{n+s}\longrightarrow1,
+\]
+the squeeze theorem gives
+\[
+  f(s)
+  =
+  \lim_{n\to\infty}
+  \frac{
+    n!n^s
+  }{
+    s(s+1)\cdots(s+n)
+  }.
+\]
+Thus $f(s)$ is uniquely determined for $0<s<1$, and therefore for every
+$s>0$.  Since $\Gamma$ satisfies the three stated properties, necessarily
+\[
+  f=\Gamma.
+\]
+\end{proof}
+
+
+An immediate consequence is one of the classical limit representations of the
+Gamma function.
+
+\begin{theorem}[Euler--Gauss limit formula]
+\label{thm:euler-gauss-gamma}
+For every $s>0$,
+\[
+  \boxed{
+  \Gamma(s)
+  =
+  \lim_{n\to\infty}
+  \frac{
+    n!n^s
+  }{
+    s(s+1)\cdots(s+n)
+  }
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+This is precisely the limit obtained in the proof of
+\cref{thm:ma:bohr-mollerup}, applied to $f=\Gamma$.
+\end{proof}
+
+
+% ================================================================
+\subsection{The Weierstrass Product}
+\label{subsec:gamma-weierstrass-product}
+
+The Euler--Gauss limit can be reorganized into an infinite product.
+
+\begin{theorem}[Weierstrass product for the Gamma function]
+\label{thm:ma:gamma-weierstrass-product}
+Let
+\[
+  \gamma
+  :=
+  \lim_{n\to\infty}
+  \left(
+    \sum_{k=1}^n\frac1k-\ln n
+  \right)
+\]
+be Euler's constant.  Then for every $s>0$,
+\[
+  \boxed{
+  \Gamma(s)
+  =
+  e^{-\gamma s}
+  \frac1s
+  \prod_{n=1}^\infty
+  \frac{e^{s/n}}
+       {1+s/n}
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+  c_n
+  :=
+  1+\frac12+\cdots+\frac1n-\ln n.
+\]
+Then
+\[
+  c_n\longrightarrow\gamma.
+\]
+Since
+\[
+  \ln n
+  =
+  \sum_{k=1}^n\frac1k-c_n,
+\]
+we have
+\[
+  n^s
+  =
+  e^{s\ln n}
+  =
+  e^{-sc_n}
+  \prod_{k=1}^n e^{s/k}.
+\]
+Substituting this into the Euler--Gauss formula gives
+\[
+\begin{aligned}
+  \Gamma(s)
+  &=
+  \lim_{n\to\infty}
+  \frac{
+    n!e^{-sc_n}
+    \prod_{k=1}^ne^{s/k}
+  }{
+    s(s+1)\cdots(s+n)
+  }                                                    \\
+  &=
+  \lim_{n\to\infty}
+  e^{-sc_n}
+  \frac1s
+  \prod_{k=1}^n
+  \frac{e^{s/k}}{1+s/k}.
+\end{aligned}
+\]
+Passing to the limit yields
+\[
+  \Gamma(s)
+  =
+  e^{-\gamma s}
+  \frac1s
+  \prod_{k=1}^\infty
+  \frac{e^{s/k}}{1+s/k}.
+\]
+\end{proof}
+
+
+\begin{remark}
+The reciprocal form
+\[
+  \frac1{\Gamma(s)}
+  =
+  se^{\gamma s}
+  \prod_{n=1}^\infty
+  \left(
+    1+\frac{s}{n}
+  \right)e^{-s/n}
+\]
+will later become particularly convenient when the Gamma function is extended
+to complex arguments.
+\end{remark}
+
+
+% ================================================================
+\subsection{Duplication and Reflection Formulas}
+\label{subsec:gamma-duplication-reflection}
+
+Two classical identities reveal further structure of the Gamma function.
+
+
+\begin{theorem}[Legendre duplication formula]
+\label{thm:legendre-duplication}
+For every $s>0$,
+\[
+  \boxed{
+  \Gamma(2s)
+  =
+  \frac{2^{2s-1}}{\sqrt{\pi}}
+  \Gamma(s)
+  \Gamma\left(s+\frac12\right)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+  f(s)
+  :=
+  \frac{2^{s-1}}{\sqrt{\pi}}
+  \Gamma\left(\frac{s}{2}\right)
+  \Gamma\left(\frac{s+1}{2}\right),
+  \qquad s>0.
+\]
+We verify the three conditions of the Bohr--Mollerup theorem.
+
+First,
+\[
+\begin{aligned}
+  f(s+1)
+  &=
+  \frac{2^s}{\sqrt{\pi}}
+  \Gamma\left(\frac{s+1}{2}\right)
+  \Gamma\left(\frac{s+2}{2}\right)                       \\
+  &=
+  \frac{2^s}{\sqrt{\pi}}
+  \Gamma\left(\frac{s+1}{2}\right)
+  \frac{s}{2}
+  \Gamma\left(\frac{s}{2}\right)                         \\
+  &=
+  sf(s).
+\end{aligned}
+\]
+Second,
+\[
+\begin{aligned}
+  f(1)
+  &=
+  \frac1{\sqrt{\pi}}
+  \Gamma\left(\frac12\right)\Gamma(1)
+  =
+  1.
+\end{aligned}
+\]
+Finally,
+\[
+  \ln f(s)
+  =
+  (s-1)\ln2
+  -
+  \frac12\ln\pi
+  +
+  \ln\Gamma\left(\frac{s}{2}\right)
+  +
+  \ln\Gamma\left(\frac{s+1}{2}\right).
+\]
+Since $\ln\Gamma$ is convex, $\ln f$ is convex.
+
+The Bohr--Mollerup theorem therefore gives
+\[
+  f(s)=\Gamma(s).
+\]
+Thus
+\[
+  \Gamma(s)
+  =
+  \frac{2^{s-1}}{\sqrt{\pi}}
+  \Gamma\left(\frac{s}{2}\right)
+  \Gamma\left(\frac{s+1}{2}\right).
+\]
+Replacing $s$ by $2s$ yields
+\[
+  \Gamma(2s)
+  =
+  \frac{2^{2s-1}}{\sqrt{\pi}}
+  \Gamma(s)
+  \Gamma\left(s+\frac12\right).
+\]
+\end{proof}
+
+
+\begin{remark}[A Beta-function proof]
+\label{rem:duplication-beta-proof}
+The same identity can be obtained directly from the Beta function.  By symmetry,
+\[
+\begin{aligned}
+  B(s,s)
+  &=
+  2
+  \int_0^{1/2}
+  t^{s-1}(1-t)^{s-1}\,dt                                \\
+  &=
+  2
+  \int_0^{1/2}
+  \left[
+    \frac14-
+    \left(
+      \frac12-t
+    \right)^2
+  \right]^{s-1}dt.
+\end{aligned}
+\]
+Set
+\[
+  t
+  =
+  \frac12-\frac12\sqrt{x}.
+\]
+Then
+\[
+  B(s,s)
+  =
+  \frac1{2^{2s-1}}
+  B\left(\frac12,s\right).
+\]
+Using the Beta--Gamma relation and
+\[
+  \Gamma\left(\frac12\right)=\sqrt{\pi}
+\]
+gives the duplication formula once again.
+\end{remark}
+
+
+The second classical formula connects values symmetric about $1/2$.
+
+\begin{theorem}[Euler reflection formula]
+\label{thm:euler-reflection-gamma}
+For
+\[
+  0<s<1,
+\]
+one has
+\[
+  \boxed{
+  \Gamma(s)\Gamma(1-s)
+  =
+  \frac{\pi}{\sin\pi s}
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Apply the Euler--Gauss formula to $s$ and $1-s$:
+\[
+\begin{aligned}
+  \Gamma(s)\Gamma(1-s)
+  &=
+  \lim_{n\to\infty}
+  \frac{n^sn!}
+       {s(s+1)\cdots(s+n)}
+  \frac{n^{1-s}n!}
+       {(1-s)(2-s)\cdots(n+1-s)}.
+\end{aligned}
+\]
+After pairing corresponding factors,
+\[
+\begin{aligned}
+  \Gamma(s)\Gamma(1-s)
+  &=
+  \frac1s
+  \prod_{n=1}^\infty
+  \left(
+    1-\frac{s^2}{n^2}
+  \right)^{-1}.
+\end{aligned}
+\]
+Using Euler's product for the sine function,
+\[
+  \sin\pi s
+  =
+  \pi s
+  \prod_{n=1}^\infty
+  \left(
+    1-\frac{s^2}{n^2}
+  \right),
+\]
+we obtain
+\[
+  \Gamma(s)\Gamma(1-s)
+  =
+  \frac{\pi}{\sin\pi s}.
+\]
+\end{proof}
+
+
+\begin{remark}
+Taking $s=\frac12$ gives
+\[
+  \Gamma\left(\frac12\right)^2=\pi,
+\]
+and therefore recovers
+\[
+  \Gamma\left(\frac12\right)=\sqrt{\pi}.
+\]
+\end{remark}
+
+
+% ================================================================
+\subsection{Evaluation of Classical Integrals}
+\label{subsec:beta-gamma-classical-integrals}
+
+The principal practical use of the Eulerian integrals is to convert apparently
+different definite integrals into evaluations of $B$ and $\Gamma$.
+
+
+\begin{example}[Powers of sine and cosine]
+\label{ex:beta-trigonometric-powers}
+Let $a,b>0$.  Evaluate
+\[
+  I
+  :=
+  \int_0^{\pi/2}
+  \sin^{a-1}t
+  \cos^{b-1}t\,dt.
+\]
+\end{example}
+
+\begin{solution}
+Set
+\[
+  x=\sin^2t.
+\]
+Then
+\[
+  dx
+  =
+  2\sin t\cos t\,dt,
+\]
+and
+\[
+  \sin t=\sqrt{x},
+  \qquad
+  \cos t=\sqrt{1-x}.
+\]
+Thus
+\[
+\begin{aligned}
+  I
+  &=
+  \frac12
+  \int_0^1
+  x^{a/2-1}
+  (1-x)^{b/2-1}\,dx                                     \\
+  &=
+  \frac12
+  B\left(\frac a2,\frac b2\right).
+\end{aligned}
+\]
+By the Beta--Gamma relation,
+\[
+  \boxed{
+  I
+  =
+  \frac12
+  \frac{
+    \Gamma(a/2)\Gamma(b/2)
+  }{
+    \Gamma((a+b)/2)
+  }
+  }.
+\]
+\end{solution}
+
+
+Taking $b=1$ gives the frequently used formula
+\[
+  \boxed{
+  \int_0^{\pi/2}
+  \sin^{a-1}t\,dt
+  =
+  \frac{\sqrt{\pi}}2
+  \frac{
+    \Gamma(a/2)
+  }{
+    \Gamma((a+1)/2)
+  }
+  }.
+\]
+
+
+\begin{example}[A power of the tangent]
+\label{ex:tangent-power-beta-gamma}
+Let
+\[
+  |\alpha|<1.
+\]
+Then
+\[
+  \boxed{
+  \int_0^{\pi/2}
+  \tan^\alpha t\,dt
+  =
+  \frac{\pi}
+       {2\cos(\pi\alpha/2)}
+  }.
+\]
+\end{example}
+
+\begin{solution}
+Write
+\[
+  \tan^\alpha t
+  =
+  \sin^\alpha t
+  \cos^{-\alpha}t.
+\]
+In \cref{ex:beta-trigonometric-powers}, take
+\[
+  a=\alpha+1,
+  \qquad
+  b=1-\alpha.
+\]
+Then
+\[
+\begin{aligned}
+  I
+  &=
+  \frac12
+  \Gamma\left(\frac{\alpha+1}{2}\right)
+  \Gamma\left(\frac{1-\alpha}{2}\right),
+\end{aligned}
+\]
+because
+\[
+  \Gamma\left(\frac{a+b}{2}\right)
+  =
+  \Gamma(1)
+  =
+  1.
+\]
+Set
+\[
+  s=\frac{\alpha+1}{2}.
+\]
+Then
+\[
+  1-s=\frac{1-\alpha}{2},
+\]
+so Euler's reflection formula gives
+\[
+\begin{aligned}
+  I
+  &=
+  \frac12
+  \frac{\pi}{\sin(\pi(\alpha+1)/2)}                     \\
+  &=
+  \frac{\pi}
+       {2\cos(\pi\alpha/2)}.
+\end{aligned}
+\]
+\end{solution}
+
+
+In particular, taking $\alpha=\frac12$ gives
+\[
+  \boxed{
+  \int_0^{\pi/2}\sqrt{\tan t}\,dt
+  =
+  \frac{\pi}{\sqrt2}
+  }.
+\]
+
+
+\begin{example}[Generalized Gaussian integrals]
+\label{ex:generalized-gaussian-gamma}
+Let $a>0$, $m>0$, and $r>0$.  Then
+\[
+  \boxed{
+  \int_0^\infty
+  x^{r-1}e^{-ax^m}\,dx
+  =
+  \frac1m
+  a^{-r/m}
+  \Gamma\left(\frac rm\right)
+  }.
+\]
+\end{example}
+
+\begin{solution}
+Set
+\[
+  t=ax^m.
+\]
+Then
+\[
+  x
+  =
+  \left(\frac ta\right)^{1/m},
+\]
+and
+\[
+  dx
+  =
+  \frac1m
+  a^{-1/m}
+  t^{1/m-1}\,dt.
+\]
+Therefore
+\[
+\begin{aligned}
+  \int_0^\infty
+  x^{r-1}e^{-ax^m}\,dx
+  &=
+  \frac1m
+  a^{-r/m}
+  \int_0^\infty
+  t^{r/m-1}e^{-t}\,dt                                  \\
+  &=
+  \frac1m
+  a^{-r/m}
+  \Gamma\left(\frac rm\right).
+\end{aligned}
+\]
+\end{solution}
+
+
+% ================================================================
+\subsection{Stirling's Formula for the Gamma Function}
+\label{subsec:gamma-stirling}
+
+The Gamma function extends the factorial relation
+\[
+  \Gamma(n+1)=n!.
+\]
+It is therefore natural to seek an analogue of Stirling's formula for general
+positive arguments.
+
+Recall the factorial form
+\[
+  n!
+  =
+  \sqrt{2\pi n}
+  \left(
+    \frac ne
+  \right)^n
+  e^{\delta_n},
+\]
+where
+\[
+  \delta_n
+  =
+  \frac{\theta_n}{12n},
+  \qquad
+  0<\theta_n<1.
+\]
+
+For $s>0$, define
+\[
+  r(s)
+  :=
+  \ln
+  \frac{
+    \Gamma(s)e^s
+  }{
+    \sqrt{2\pi}\,s^{s-1/2}
+  }.
+\]
+Thus
+\[
+  r(s)
+  =
+  \ln\Gamma(s)
+  +
+  s
+  -
+  \left(
+    s-\frac12
+  \right)\ln s
+  -
+  \frac12\ln(2\pi).
+\]
+
+The difference between two consecutive values is especially simple.
+
+\begin{lemma}
+\label{lem:stirling-g-function}
+Let
+\[
+  g(s):=r(s)-r(s+1).
+\]
+Then
+\[
+  g(s)
+  =
+  \left(
+    s+\frac12
+  \right)
+  \ln\left(1+\frac1s\right)
+  -1,
+\]
+and
+\[
+  0<g(s)<\frac1{12s(s+1)}
+  \qquad(s>0).
+\]
+\end{lemma}
+
+\begin{proof}
+Using
+\[
+  \Gamma(s+1)=s\Gamma(s),
+\]
+direct simplification gives
+\[
+  g(s)
+  =
+  \left(
+    s+\frac12
+  \right)
+  \ln\left(1+\frac1s\right)
+  -1.
+\]
+
+To estimate it, set
+\[
+  t=\frac1{2s+1}.
+\]
+Then
+\[
+  \frac{1+t}{1-t}
+  =
+  1+\frac1s.
+\]
+Using the expansion
+\[
+  \ln\frac{1+t}{1-t}
+  =
+  2
+  \left(
+    t+\frac{t^3}{3}
+    +\frac{t^5}{5}
+    +\cdots
+  \right),
+  \qquad |t|<1,
+\]
+we obtain
+\[
+  g(s)
+  =
+  \frac1{3(2s+1)^2}
+  +
+  \frac1{5(2s+1)^4}
+  +
+  \frac1{7(2s+1)^6}
+  +
+  \cdots.
+\]
+Hence
+\[
+  g(s)>0.
+\]
+
+The same expansion yields the classical estimate
+\[
+  g(s)
+  <
+  \frac1{12s(s+1)}.
+\]
+\end{proof}
+
+
+Now define
+\[
+  \mu(s)
+  :=
+  \sum_{n=0}^\infty g(s+n).
+\]
+
+\begin{proposition}
+\label{prop:stirling-mu}
+The series defining $\mu(s)$ converges locally uniformly on $(0,\infty)$.
+Moreover,
+\[
+  0<\mu(s)<\frac1{12s}.
+\]
+The function $\mu$ is convex.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:stirling-g-function},
+\[
+  0
+  <
+  g(s+n)
+  <
+  \frac1{
+    12(s+n)(s+n+1)
+  }.
+\]
+Therefore
+\[
+\begin{aligned}
+  0<\mu(s)
+  &<
+  \frac1{12}
+  \sum_{n=0}^\infty
+  \left(
+    \frac1{s+n}
+    -
+    \frac1{s+n+1}
+  \right)                                               \\
+  &=
+  \frac1{12s}.
+\end{aligned}
+\]
+The same estimate gives local uniform convergence.
+
+Furthermore,
+\[
+  g''(s)
+  =
+  \frac1{
+    2s^2(s+1)^2
+  }
+  >0,
+\]
+so $g$ is convex.  A locally uniformly convergent sum of these convex
+functions is convex, and hence $\mu$ is convex.
+\end{proof}
+
+
+For positive integers,
+\[
+  r(n)
+  =
+  \ln
+  \frac{
+    (n-1)!e^n
+  }{
+    \sqrt{2\pi}\,n^{n-1/2}
+  },
+\]
+and the ordinary Stirling formula implies
+\[
+  r(n)\longrightarrow0.
+\]
+Since
+\[
+  g(n)=r(n)-r(n+1),
+\]
+we obtain
+\[
+\begin{aligned}
+  \mu(1)
+  &=
+  \sum_{n=1}^\infty g(n)                                \\
+  &=
+  r(1)
+  =
+  1-\frac12\ln(2\pi).
+\end{aligned}
+\]
+
+We can now identify the Gamma function.
+
+\begin{theorem}[Stirling formula for the Gamma function]
+\label{thm:gamma-stirling}
+For every $s>0$,
+\[
+  \boxed{
+  \Gamma(s)
+  =
+  \sqrt{2\pi}\,
+  s^{\,s-\frac12}e^{-s}
+  e^{\mu(s)}
+  },
+\]
+where
+\[
+  0<\mu(s)<\frac1{12s}.
+\]
+Equivalently,
+\[
+  \boxed{
+  \Gamma(s)
+  =
+  \sqrt{2\pi}\,
+  s^{\,s-\frac12}e^{-s}
+  e^{\theta/(12s)},
+  \qquad
+  0<\theta<1
+  }.
+\]
+In particular,
+\[
+  \boxed{
+  \Gamma(s)
+  \sim
+  \sqrt{2\pi}\,
+  s^{\,s-\frac12}e^{-s}
+  \qquad(s\to\infty)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+  F(s)
+  :=
+  \sqrt{2\pi}\,
+  s^{s-1/2}e^{-s}e^{\mu(s)}.
+\]
+We verify the Bohr--Mollerup conditions.
+
+First, since
+\[
+  \mu(s)-\mu(s+1)=g(s),
+\]
+we have
+\[
+\begin{aligned}
+  \frac{F(s+1)}{F(s)}
+  &=
+  \frac{
+    (s+1)^{s+1/2}e^{-(s+1)}
+  }{
+    s^{s-1/2}e^{-s}
+  }
+  e^{\mu(s+1)-\mu(s)}                                  \\
+  &=
+  s
+  \left(
+    1+\frac1s
+  \right)^{s+1/2}
+  e^{-1}
+  e^{-g(s)}.
+\end{aligned}
+\]
+By the definition of $g$,
+\[
+  e^{g(s)}
+  =
+  \left(
+    1+\frac1s
+  \right)^{s+1/2}e^{-1},
+\]
+so
+\[
+  F(s+1)=sF(s).
+\]
+
+Second,
+\[
+\begin{aligned}
+  F(1)
+  &=
+  \sqrt{2\pi}\,e^{-1}e^{\mu(1)}                       \\
+  &=
+  \sqrt{2\pi}\,e^{-1}
+  e^{1-\frac12\ln(2\pi)}                              \\
+  &=
+  1.
+\end{aligned}
+\]
+
+Finally,
+\[
+  \ln F(s)
+  =
+  \frac12\ln(2\pi)
+  +
+  \left(
+    s-\frac12
+  \right)\ln s
+  -
+  s
+  +
+  \mu(s).
+\]
+The function
+\[
+  \left(
+    s-\frac12
+  \right)\ln s-s
+\]
+is convex, since
+\[
+  \frac{d^2}{ds^2}
+  \left[
+    \left(
+      s-\frac12
+    \right)\ln s-s
+  \right]
+  =
+  \frac1s+\frac1{2s^2}>0.
+\]
+The function $\mu$ is also convex.  Hence $\ln F$ is convex.
+
+Thus $F$ satisfies all three conditions of the Bohr--Mollerup theorem, and
+therefore
+\[
+  F(s)=\Gamma(s).
+\]
+The estimate
+\[
+  0<\mu(s)<\frac1{12s}
+\]
+gives the stated remainder form.  Since
+\[
+  \mu(s)\longrightarrow0
+  \qquad(s\to\infty),
+\]
+the asymptotic relation follows.
+\end{proof}
+
+
+\begin{remark}[A direct route to the Stirling remainder]
+\label{rem:direct-stirling-gamma}
+The preceding proof uses the Bohr--Mollerup characterization.  The same
+conclusion can also be obtained directly.
+
+From the Weierstrass product,
+\[
+  \ln\Gamma(s)
+  =
+  -\gamma s-\ln s
+  +
+  \sum_{n=1}^\infty
+  \left[
+    \frac{s}{n}
+    -
+    \ln\left(1+\frac{s}{n}\right)
+  \right].
+\]
+Termwise differentiation gives
+\[
+  (\ln\Gamma(s))'
+  =
+  -\gamma-\frac1s
+  +
+  \sum_{n=1}^\infty
+  \left(
+    \frac1n-\frac1{s+n}
+  \right).
+\]
+Comparing the corresponding sums with
+\[
+  \int\frac{dt}{t+s}
+\]
+shows that the function
+\[
+  r(s)
+  =
+  \ln
+  \frac{
+    \Gamma(s)e^s
+  }{
+    \sqrt{2\pi}s^{s-1/2}
+  }
+\]
+is decreasing.  Together with its recurrence and the duplication formula, this
+determines its limiting constant and again yields
+\[
+  r(s)=\mu(s),
+  \qquad
+  0<r(s)<\frac1{12s}.
+\]
+Thus the same Stirling formula follows without invoking the uniqueness theorem.
+\end{remark}
+
+
+% ================================================================
+\subsection{Selected Problems}
+\label{subsec:beta-gamma-selected-problems}
+
+\begin{exercise}[A rational integral]
+\label{ex:beta-rational-integral}
+For $p>1$, prove that
+\[
+  \boxed{
+  \int_0^\infty
+  \frac{dx}{1+x^p}
+  =
+  \frac{\pi}
+       {p\sin(\pi/p)}
+  }.
+\]
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  t=x^p.
+\]
+Then
+\[
+  dx
+  =
+  \frac1p
+  t^{1/p-1}\,dt.
+\]
+Hence
+\[
+\begin{aligned}
+  \int_0^\infty
+  \frac{dx}{1+x^p}
+  &=
+  \frac1p
+  \int_0^\infty
+  \frac{
+    t^{1/p-1}
+  }{
+    1+t
+  }\,dt.
+\end{aligned}
+\]
+By the infinite-interval representation of the Beta function,
+\[
+  \int_0^\infty
+  \frac{
+    t^{1/p-1}
+  }{
+    1+t
+  }\,dt
+  =
+  B\left(
+    \frac1p,
+    1-\frac1p
+  \right).
+\]
+Therefore
+\[
+\begin{aligned}
+  \int_0^\infty
+  \frac{dx}{1+x^p}
+  &=
+  \frac1p
+  \Gamma\left(\frac1p\right)
+  \Gamma\left(1-\frac1p\right).
+\end{aligned}
+\]
+Euler's reflection formula gives
+\[
+  \Gamma\left(\frac1p\right)
+  \Gamma\left(1-\frac1p\right)
+  =
+  \frac{\pi}{\sin(\pi/p)},
+\]
+and the result follows.
+\end{solution}
+
+
+\begin{exercise}[Half-integer Gamma values]
+\label{ex:gamma-half-integers}
+Prove that for every $n\in\mathbb{N}$,
+\[
+  \boxed{
+  \Gamma\left(n+\frac12\right)
+  =
+  \frac{(2n-1)!!}{2^n}\sqrt{\pi}
+  }.
+\]
+\end{exercise}
+
+\begin{solution}
+Repeated use of the recurrence relation gives
+\[
+\begin{aligned}
+  \Gamma\left(n+\frac12\right)
+  &=
+  \left(
+    n-\frac12
+  \right)
+  \left(
+    n-\frac32
+  \right)
+  \cdots
+  \frac12
+  \Gamma\left(\frac12\right)                           \\
+  &=
+  \frac{
+    (2n-1)(2n-3)\cdots1
+  }{
+    2^n
+  }
+  \sqrt{\pi}.
+\end{aligned}
+\]
+Thus
+\[
+  \Gamma\left(n+\frac12\right)
+  =
+  \frac{(2n-1)!!}{2^n}\sqrt{\pi}.
+\]
+\end{solution}
+
+
+\begin{exercise}[Gauss multiplication formula]
+\label{ex:gauss-multiplication-gamma}
+Let $n\geq2$ be an integer.  Prove that for $s>0$,
+\[
+  \boxed{
+  \prod_{k=0}^{n-1}
+  \Gamma\left(
+    s+\frac{k}{n}
+  \right)
+  =
+  (2\pi)^{\frac{n-1}{2}}
+  n^{\frac12-ns}
+  \Gamma(ns)
+  }.
+\]
+
+\textit{Hint.}
+Construct a suitable positive function from the quotient of the two sides and
+apply the Bohr--Mollerup theorem.  Legendre's duplication formula is the case
+$n=2$.
+\end{exercise}
+
+
+\begin{remark}[Section summary]
+\label{rem:beta-gamma-section-summary}
+The Beta and Gamma functions arise from two elementary-looking improper
+integrals,
+\[
+  B(p,q)
+  =
+  \int_0^1
+  x^{p-1}(1-x)^{q-1}\,dx,
+\]
+and
+\[
+  \Gamma(s)
+  =
+  \int_0^\infty
+  x^{s-1}e^{-x}\,dx,
+\]
+but their structure is remarkably rich.
+
+The central chain of identities is
+\[
+  B(p,q)
+  =
+  \frac{\Gamma(p)\Gamma(q)}
+       {\Gamma(p+q)},
+\]
+\[
+  \Gamma(s+1)=s\Gamma(s),
+\]
+\[
+  \Gamma(2s)
+  =
+  \frac{2^{2s-1}}{\sqrt{\pi}}
+  \Gamma(s)
+  \Gamma\left(s+\frac12\right),
+\]
+and
+\[
+  \Gamma(s)\Gamma(1-s)
+  =
+  \frac{\pi}{\sin\pi s}.
+\]
+The Bohr--Mollerup theorem explains why the Gamma function is the natural
+log-convex extension of the factorial, while Stirling's formula describes its
+large-parameter growth:
+\[
+  \Gamma(s)
+  \sim
+  \sqrt{2\pi}\,
+  s^{s-\frac12}e^{-s}.
+\]
+
+Thus the Eulerian integrals form a bridge between improper integration,
+factorials, infinite products, classical trigonometric integrals, and
+asymptotic analysis.
+\end{remark}
+
+\section{Fourier Integrals and the Fourier Transform}
+\label{sec:fourier-integrals-transform}
+
+Fourier series represent periodic functions by discrete frequencies.
+For functions defined on the whole real line, the corresponding frequency
+parameter becomes continuous, and the sum over integers is replaced by an
+integral.
+
+In the present section we give only a classical introduction to this idea.
+Our purpose is not to develop the full theory of Fourier analysis, but to
+record the Fourier integral, the Fourier transform, and several structural
+formulas that will later reappear in a more natural function-space setting.
+
+
+% ================================================================
+\subsection{Fourier Integral Representation}
+\label{subsec:fourier-integral-representation}
+
+Let $f$ be absolutely integrable on $\mathbb{R}$.  Define
+\[
+  a(\lambda)
+  :=
+  \frac{1}{\pi}
+  \int_{-\infty}^{\infty}
+  f(t)\cos(\lambda t)\,dt,
+\]
+and
+\[
+  b(\lambda)
+  :=
+  \frac{1}{\pi}
+  \int_{-\infty}^{\infty}
+  f(t)\sin(\lambda t)\,dt.
+\]
+The corresponding Fourier integral is formally written as
+\[
+  f(x)
+  \sim
+  \int_0^\infty
+  \bigl[
+    a(\lambda)\cos(\lambda x)
+    +
+    b(\lambda)\sin(\lambda x)
+  \bigr]\,d\lambda.
+\]
+
+Using
+\[
+  \cos(\lambda x)\cos(\lambda t)
+  +
+  \sin(\lambda x)\sin(\lambda t)
+  =
+  \cos\lambda(x-t),
+\]
+this becomes
+\[
+  f(x)
+  \sim
+  \frac1\pi
+  \int_0^\infty
+  d\lambda
+  \int_{-\infty}^{\infty}
+  f(t)\cos\lambda(x-t)\,dt.
+\]
+
+The question is whether the formal symbol $\sim$ may be replaced by equality.
+
+
+\begin{theorem}[Fourier integral theorem]
+\label{thm:fourier-integral}
+Suppose that $f$ is continuous and piecewise differentiable on
+$\mathbb{R}$ and that
+\[
+  \int_{-\infty}^{\infty}|f(t)|\,dt<\infty.
+\]
+Then for every $x\in\mathbb{R}$,
+\[
+  \boxed{
+  f(x)
+  =
+  \frac1\pi
+  \int_0^\infty
+  d\lambda
+  \int_{-\infty}^{\infty}
+  f(t)\cos\lambda(x-t)\,dt
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+For $A>0$, set
+\[
+  S_A(x)
+  :=
+  \frac1\pi
+  \int_0^A
+  d\lambda
+  \int_{-\infty}^{\infty}
+  f(t)\cos\lambda(x-t)\,dt.
+\]
+Absolute integrability of $f$ permits the order of integration to be
+interchanged on the finite $\lambda$-interval:
+\[
+\begin{aligned}
+  S_A(x)
+  &=
+  \frac1\pi
+  \int_{-\infty}^{\infty}
+  f(t)
+  \frac{\sin A(x-t)}{x-t}\,dt                          \\
+  &=
+  \frac1\pi
+  \int_0^\infty
+  \bigl[
+    f(x+t)+f(x-t)
+  \bigr]
+  \frac{\sin At}{t}\,dt.
+\end{aligned}
+\]
+Subtract
+\[
+  f(x)
+  =
+  \frac{2f(x)}{\pi}
+  \int_0^\infty\frac{\sin At}{t}\,dt.
+\]
+Then $S_A(x)-f(x)$ is split into a neighborhood of $t=0$ and its complement.
+
+Near $t=0$, piecewise differentiability implies that
+\[
+  \frac{
+    f(x+t)+f(x-t)-2f(x)
+  }{t}
+\]
+is locally integrable.  Away from $0$, absolute integrability of $f$ gives an
+integrable coefficient.  The Riemann--Lebesgue lemma therefore implies that
+both oscillatory contributions tend to zero as $A\to\infty$.
+
+Hence
+\[
+  \lim_{A\to\infty}S_A(x)=f(x).
+\]
+\end{proof}
+
+
+\begin{remark}[A jump discontinuity]
+\label{rem:fourier-integral-jump}
+At a point where the one-sided limits exist but $f$ is discontinuous, the
+corresponding Fourier integral converges to
+\[
+  \frac{f(x-0)+f(x+0)}{2}.
+\]
+This is the continuous-frequency analogue of the familiar convergence rule for
+Fourier series.
+\end{remark}
+
+
+For even and odd functions the formula simplifies considerably.
+
+\begin{corollary}[Cosine and sine forms]
+\label{cor:fourier-cosine-sine-integrals}
+If $f$ is even, then
+\[
+  \boxed{
+  f(x)
+  =
+  \frac{2}{\pi}
+  \int_0^\infty
+  \cos(\lambda x)
+  \left[
+    \int_0^\infty
+    f(t)\cos(\lambda t)\,dt
+  \right]d\lambda
+  }.
+\]
+
+If $f$ is odd, then
+\[
+  \boxed{
+  f(x)
+  =
+  \frac{2}{\pi}
+  \int_0^\infty
+  \sin(\lambda x)
+  \left[
+    \int_0^\infty
+    f(t)\sin(\lambda t)\,dt
+  \right]d\lambda
+  }.
+\]
+\end{corollary}
+
+
+\begin{example}[An elementary Fourier cosine integral]
+\label{ex:fourier-exp-decay}
+Let
+\[
+  f(x)=e^{-\beta x},
+  \qquad
+  \beta>0,
+  \qquad x>0.
+\]
+Since
+\[
+  \int_0^\infty
+  e^{-\beta t}\cos(\lambda t)\,dt
+  =
+  \frac{\beta}{\beta^2+\lambda^2},
+\]
+the cosine representation gives
+\[
+  \boxed{
+  e^{-\beta x}
+  =
+  \frac{2\beta}{\pi}
+  \int_0^\infty
+  \frac{\cos(\lambda x)}
+       {\beta^2+\lambda^2}\,d\lambda
+  }.
+\]
+In particular,
+\[
+  \boxed{
+  \int_0^\infty
+  \frac{\cos(\alpha t)}
+       {1+t^2}\,dt
+  =
+  \frac{\pi}{2}e^{-\alpha},
+  \qquad
+  \alpha>0
+  }.
+\]
+\end{example}
+
+
+% ================================================================
+\subsection{The Fourier Transform}
+\label{subsec:fourier-transform-definition}
+
+The Fourier integral takes a particularly symmetric form after introducing a
+complex exponential.
+
+\begin{definition}[Fourier transform]
+\label{def:fourier-transform}
+Let $f$ be absolutely integrable on $\mathbb{R}$.  Its
+\emph{Fourier transform} is
+\[
+  \boxed{
+  \widehat f(\omega)
+  :=
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  f(t)e^{-i\omega t}\,dt
+  },
+  \qquad
+  \omega\in\mathbb{R}.
+\]
+\end{definition}
+
+With this normalization, the corresponding inverse formula has the symmetric
+form
+\[
+  \boxed{
+  f(x)
+  =
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  \widehat f(\omega)e^{i\omega x}\,d\omega
+  }.
+\]
+
+At this stage the formula should not be read formally: additional hypotheses
+are required to justify it.
+
+
+\begin{proposition}[Basic properties]
+\label{prop:fourier-basic-properties}
+Suppose all functions occurring below satisfy the integrability conditions
+required for their Fourier transforms.
+
+For $h\in\mathbb{R}$,
+\[
+  f(x+h)
+  \longmapsto
+  e^{i\omega h}\widehat f(\omega),
+\]
+and
+\[
+  e^{-ihx}f(x)
+  \longmapsto
+  \widehat f(\omega+h).
+\]
+
+For $\delta>0$,
+\[
+  f(\delta x)
+  \longmapsto
+  \frac1\delta
+  \widehat f\left(\frac{\omega}{\delta}\right).
+\]
+
+Moreover, $\widehat f$ is continuous and
+\[
+  \boxed{
+  \widehat f(\omega)\longrightarrow0
+  \qquad
+  (|\omega|\to\infty)
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+The translation, modulation, and scaling identities follow immediately from
+changes of variables in the defining integral.
+
+Continuity follows from uniform convergence of the parameter-dependent
+integral on compact frequency intervals.  The decay at infinity is the
+Riemann--Lebesgue lemma.
+\end{proof}
+
+
+The transform also converts differentiation into multiplication.
+
+\begin{proposition}[Differentiation and the Fourier transform]
+\label{prop:fourier-derivative}
+Suppose that $f$ is continuous and piecewise differentiable and that both
+$f$ and $f'$ are absolutely integrable on $\mathbb{R}$.  Then
+\[
+  \boxed{
+  \widehat{f'}(\omega)
+  =
+  i\omega\,\widehat f(\omega)
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+The assumptions imply
+\[
+  f(x)\longrightarrow0
+  \qquad
+  (x\to\pm\infty).
+\]
+Integration by parts therefore gives
+\[
+\begin{aligned}
+  \widehat{f'}(\omega)
+  &=
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  f'(x)e^{-i\omega x}\,dx                             \\
+  &=
+  i\omega
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  f(x)e^{-i\omega x}\,dx                              \\
+  &=
+  i\omega\widehat f(\omega).
+\end{aligned}
+\]
+\end{proof}
+
+
+Similarly, if $xf(x)$ is absolutely integrable, differentiation under the
+integral sign gives
+\[
+  \boxed{
+  \widehat f'(\omega)
+  =
+  \widehat{-ixf(x)}(\omega)
+  }.
+\]
+
+Thus, at the formal level,
+\[
+  \boxed{
+  \text{differentiation in }x
+  \quad\longleftrightarrow\quad
+  \text{multiplication by }i\omega.
+  }
+\]
+
+
+\begin{example}[The Gaussian]
+\label{ex:fourier-transform-gaussian}
+For
+\[
+  f(x)=e^{-x^2},
+\]
+one has
+\[
+  \boxed{
+  \widehat f(\omega)
+  =
+  \frac1{\sqrt2}e^{-\omega^2/4}
+  }.
+\]
+More generally, for $\delta>0$,
+\[
+  \boxed{
+  e^{-\delta^2x^2/2}
+  \longmapsto
+  \frac1\delta
+  e^{-\omega^2/(2\delta^2)}
+  }.
+\]
+\end{example}
+
+\begin{proof}
+The first formula is exactly the Gaussian cosine integral already obtained by
+differentiation with respect to a parameter.  The general formula follows from
+the scaling property.
+\end{proof}
+
+
+% ================================================================
+\subsection{Inversion and the Plancherel Formula}
+\label{subsec:fourier-inversion-plancherel}
+
+We record only a convenient classical version of the inversion theorem.
+
+\begin{theorem}[Fourier inversion]
+\label{thm:fourier-inversion}
+Suppose that $f$ is continuous and that both
+\[
+  f
+  \qquad\text{and}\qquad
+  \widehat f
+\]
+are absolutely integrable on $\mathbb{R}$.  Then
+\[
+  \boxed{
+  f(x)
+  =
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  \widehat f(\omega)e^{i\omega x}\,d\omega
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Introduce the Gaussian kernel associated with
+\[
+  e^{-\delta^2x^2/2},
+\]
+and use the product formula for Fourier transforms.  As $\delta\to0^+$, the
+Gaussian family forms an approximate identity.  Consequently,
+\[
+  \sqrt{2\pi}\,f(0)
+  =
+  \int_{-\infty}^{\infty}
+  \widehat f(\omega)\,d\omega.
+\]
+Applying this identity to the translated function $f(x+h)$ gives
+\[
+  f(h)
+  =
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  \widehat f(\omega)e^{i\omega h}\,d\omega.
+\]
+\end{proof}
+
+
+In the same classical setting one obtains the energy identity.
+
+\begin{theorem}[Plancherel formula under classical hypotheses]
+\label{thm:plancherel-classical}
+Under sufficient hypotheses ensuring the Fourier inversion formula and the
+integrability of the expressions involved,
+\[
+  \boxed{
+  \int_{-\infty}^{\infty}
+  |f(x)|^2\,dx
+  =
+  \int_{-\infty}^{\infty}
+  |\widehat f(\omega)|^2\,d\omega
+  }.
+\]
+\end{theorem}
+
+\begin{remark}[Scope of the present theorem]
+\label{rem:plancherel-riemann-scope}
+The identity above is the continuous analogue of Parseval's equality for
+Fourier series.
+
+Its natural setting is the Hilbert space $L^2(\mathbb{R})$, where the Fourier
+transform extends far beyond absolutely integrable functions.  Developing that
+theory requires the Lebesgue integral and the structure of $L^p$ spaces.
+Here we record only the classical form needed to display the structure of the
+transform.
+\end{remark}
+
+
+% ================================================================
+\subsection{Convolution}
+\label{subsec:fourier-convolution}
+
+The interaction between convolution and Fourier transformation is one of the
+main reasons for the importance of the transform.
+
+\begin{definition}[Convolution]
+\label{def:normalized-convolution}
+Whenever the integral exists, define
+\[
+  \boxed{
+  (f*g)(x)
+  :=
+  \frac1{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}
+  f(x-t)g(t)\,dt
+  }.
+\]
+\end{definition}
+
+The normalization is chosen so that the convolution theorem takes its simplest
+form.
+
+\begin{theorem}[Convolution theorem]
+\label{thm:fourier-convolution}
+Under hypotheses that justify the interchange of the two improper integrals,
+\[
+  \boxed{
+  \widehat{f*g}(\omega)
+  =
+  \widehat f(\omega)\widehat g(\omega)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Using the definition,
+\[
+\begin{aligned}
+  \widehat{f*g}(\omega)
+  &=
+  \frac1{2\pi}
+  \int_{-\infty}^{\infty}
+  e^{-i\omega x}
+  \int_{-\infty}^{\infty}
+  f(x-t)g(t)\,dt\,dx.
+\end{aligned}
+\]
+Interchanging the order of integration and setting
+\[
+  y=x-t,
+\]
+we obtain
+\[
+\begin{aligned}
+  \widehat{f*g}(\omega)
+  &=
+  \frac1{2\pi}
+  \int_{-\infty}^{\infty}
+  g(t)e^{-i\omega t}\,dt
+  \int_{-\infty}^{\infty}
+  f(y)e^{-i\omega y}\,dy                         \\
+  &=
+  \widehat f(\omega)\widehat g(\omega).
+\end{aligned}
+\]
+\end{proof}
+
+
+\begin{observation}[Why convolution matters]
+\label{obs:convolution-fourier-diagonalization}
+The Fourier transform converts two important analytic operations into
+multiplication:
+\[
+  f'
+  \longmapsto
+  i\omega\widehat f,
+  \qquad
+  f*g
+  \longmapsto
+  \widehat f\,\widehat g.
+\]
+This algebraic simplification is the basic mechanism behind many applications
+of Fourier analysis to differential equations.
+\end{observation}
+
+
+% ================================================================
+\subsection{Two Fundamental Kernels}
+\label{subsec:heat-poisson-kernels}
+
+We conclude with two formulas from the source that illustrate how Fourier
+transformation produces integral kernels for partial differential equations.
+We record the formulas without developing the general PDE theory.
+
+
+\subsubsection*{The heat kernel}
+
+Consider the heat equation on the real line
+\[
+  u_t=u_{xx},
+  \qquad
+  x\in\mathbb{R},
+  \quad t>0,
+\]
+with initial condition
+\[
+  u(x,0)=f(x).
+\]
+
+Formally taking the Fourier transform in the $x$-variable gives
+\[
+  \frac{\partial}{\partial t}
+  \widehat u(\omega,t)
+  =
+  -\omega^2\widehat u(\omega,t).
+\]
+Hence
+\[
+  \widehat u(\omega,t)
+  =
+  e^{-\omega^2t}\widehat f(\omega).
+\]
+Using the Gaussian transform and the convolution theorem gives
+
+\begin{theorem}[Heat kernel representation]
+\label{thm:heat-kernel-real-line}
+For continuous and absolutely integrable initial data $f$, the function
+\[
+  \boxed{
+  u(x,t)
+  =
+  \frac1{\sqrt{4\pi t}}
+  \int_{-\infty}^{\infty}
+  e^{-(x-y)^2/(4t)}
+  f(y)\,dy
+  },
+  \qquad t>0,
+\]
+satisfies
+\[
+  u_t=u_{xx}.
+\]
+Moreover,
+\[
+  u(x,t)\longrightarrow f(x)
+  \qquad
+  (t\to0^+)
+\]
+at every point of continuity of $f$.
+\end{theorem}
+
+The kernel
+\[
+  G_t(x)
+  :=
+  \frac1{\sqrt{4\pi t}}
+  e^{-x^2/(4t)}
+\]
+is called the \emph{heat kernel}.  It is another fundamental example of an
+approximate identity.
+
+
+\subsubsection*{The Poisson kernel for the upper half-plane}
+
+Consider the Dirichlet problem
+\[
+  \Delta u=0,
+  \qquad
+  (x,y)\in\mathbb{R}\times(0,\infty),
+\]
+with boundary condition
+\[
+  u(x,0)=f(x).
+\]
+Taking the Fourier transform in $x$ leads formally to
+\[
+  \frac{\partial^2\widehat u}{\partial y^2}
+  -
+  \omega^2\widehat u
+  =
+  0.
+\]
+Discarding the exponentially growing solution gives
+\[
+  \widehat u(\omega,y)
+  =
+  e^{-|\omega|y}\widehat f(\omega).
+\]
+
+The inverse transform yields the classical Poisson integral.
+
+\begin{theorem}[Poisson integral for the upper half-plane]
+\label{thm:poisson-upper-half-plane}
+Let $f$ be continuous and absolutely integrable on $\mathbb{R}$.  Then
+\[
+  \boxed{
+  u(x,y)
+  =
+  \frac1\pi
+  \int_{-\infty}^{\infty}
+  \frac{y}
+       {(x-t)^2+y^2}
+  f(t)\,dt
+  },
+  \qquad y>0,
+\]
+is harmonic in the upper half-plane and satisfies
+\[
+  u(x,y)\longrightarrow f(x)
+  \qquad
+  (y\to0^+).
+\]
+\end{theorem}
+
+The function
+\[
+  P_y(x)
+  :=
+  \frac1\pi
+  \frac{y}{x^2+y^2}
+\]
+is the \emph{Poisson kernel for the upper half-plane}.
+
+
+\begin{remark}[Heat and Poisson kernels]
+\label{rem:heat-poisson-kernel-comparison}
+Both formulas have the same analytic structure:
+\[
+  u(\,\cdot\,,s)
+  =
+  K_s*f.
+\]
+The parameter-dependent kernels concentrate near the origin as
+$s$ approaches the boundary value.  Their convolutions therefore recover the
+original function.
+
+This approximate-identity viewpoint is more fundamental than the particular
+formulas and will be developed more systematically in later analysis.
+\end{remark}
+
+
+% ================================================================
+\subsection{Concluding Remarks}
+\label{subsec:fourier-concluding-remarks}
+
+The Fourier transform should be viewed as more than a technique for evaluating
+oscillatory integrals.  Even at the elementary level, three structural
+principles are already visible:
+\[
+  \boxed{
+  \begin{aligned}
+    \text{differentiation}
+    &\longleftrightarrow
+    \text{multiplication},\\
+    \text{convolution}
+    &\longleftrightarrow
+    \text{multiplication},\\
+    \text{local concentration of kernels}
+    &\longrightarrow
+    \text{approximation of functions}.
+  \end{aligned}
+  }
+\]
+
+A complete treatment requires a substantially richer integration and
+function-space theory.  In particular, the natural formulations of Fourier
+inversion and Plancherel's theorem belong to the Lebesgue spaces
+$L^1(\mathbb{R})$ and $L^2(\mathbb{R})$.
+
+For the present chapter, however, the classical Riemann and improper-integral
+framework already reveals the essential idea: an integral depending on a
+frequency parameter transforms a function into a new function whose algebraic
+properties encode differentiation, convolution, and fundamental differential
+operators.

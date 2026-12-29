@@ -1,0 +1,6015 @@
+\BAChapterSetup{
+  theme = hyakkiyako,
+  image = {assets/cg/hyakkiyako/chapter/F-ch6.jpg},
+  student = {Tsubaki},
+  quote = {$L^p$ spaces turn integration into geometry, duality, and compactness.},
+  mission = {Develop the Banach-space structure, duality, regularization, and strong compactness theory of $L^p$ spaces.},
+  label = {CHAPTER}
+}
+
+\chapter{\texorpdfstring{$L^p$}{Lᵖ} Spaces}
+\label{ch:lp-spaces-functional-analysis}
+
+
+\begin{tcolorbox6}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Love never fails.
+\end{tcolorbox6}
+
+
+\BAChapterBriefing{
+  name = {Tsubaki},
+  school = {Hyakkiyako},
+  role = {$L^p$ Structure Guide},
+  focus = {Banach structure, reflexivity, duality, convolution, regularization, and strong compactness},
+  advice = {Treat $L^p$ spaces not merely as integration spaces, but as concrete models of Banach-space geometry and compactness.},
+  duty = {Connect the abstract functional analysis of the preceding chapters with the approximation and compactness methods used throughout PDE.},
+  image = {assets/character/Tsubaki.png}
+}{
+  dossier = {HYAKKIYAKO DOSSIER},
+  title = {$L^p$ STRUCTURE ROUTE},
+  objective = {Develop the functional-analytic structure of $L^p$ spaces and the regularization and compactness mechanisms built upon it.},
+  prerequisites = {Lebesgue integration, Banach spaces, duality, weak topologies, reflexivity, separability, and uniform convexity.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Recall the essential integration tools and establish the Banach-space structure of $L^p$.}
+    \BACheckpoint{02}{Determine reflexivity, separability, and the dual spaces of $L^p$.}
+    \BACheckpoint{03}{Develop convolution, mollification, and smooth approximation.}
+    \BACheckpoint{04}{Establish translation criteria for strong compactness in $L^p$.}
+  },
+  output = {A functional-analytic $L^p$ toolkit linking duality and Banach geometry with regularization and compactness.}
+}
+
+\section[Some Results about Integration That Everyone Must Know]{Some Results about Integration\\That Everyone Must Know}
+\label{sec:lp-integration-review}
+
+Throughout this chapter, $(\Omega,\mathcal M,\mu)$ denotes a $\sigma$-finite
+measure space. We write $|A|=\mu(A)$ for $A\in\mathcal M$, identify functions
+that agree almost everywhere, and use the abbreviations
+\[
+  \int f=\int_\Omega f\,d\mu,
+  \qquad
+  \|f\|_1=\int_\Omega |f|\,d\mu.
+\]
+The measure-theoretic results below have already been established in the
+Measure and Integration part. We record precisely the forms that will be used
+throughout this chapter.
+
+\begin{theorem}[Monotone convergence theorem---Beppo Levi]
+\label{thm:ch6-monotone-convergence}
+Let $(f_n)\subset L^1(\Omega)$ satisfy
+\[
+  f_1\le f_2\le\cdots\le f_n\le f_{n+1}\le\cdots
+  \qquad\text{a.e. on }\Omega,
+\]
+and
+\[
+  \sup_n\int_\Omega f_n\,d\mu<\infty.
+\]
+Then $f_n(x)$ converges for a.e. $x\in\Omega$ to a finite limit $f(x)$.
+Moreover,
+\[
+  f\in L^1(\Omega),
+  \qquad
+  \|f_n-f\|_1\longrightarrow0.
+\]
+\end{theorem}
+
+\begin{theorem}[Dominated convergence theorem---Lebesgue]
+\label{thm:ch6-dominated-convergence}
+Let $(f_n)\subset L^1(\Omega)$ and assume that
+\[
+  f_n(x)\longrightarrow f(x)
+  \qquad\text{for a.e. }x\in\Omega.
+\]
+If there exists $g\in L^1(\Omega)$ such that
+\[
+  |f_n(x)|\le g(x)
+  \qquad\text{for every }n,\ \text{a.e. on }\Omega,
+\]
+then
+\[
+  f\in L^1(\Omega),
+  \qquad
+  \|f_n-f\|_1\longrightarrow0.
+\]
+In particular,
+\[
+  \int_\Omega f_n\,d\mu\longrightarrow\int_\Omega f\,d\mu.
+\]
+\end{theorem}
+
+\begin{lemma}[Fatou's lemma]
+\label{lem:ch6-fatou}
+Let $(f_n)\subset L^1(\Omega)$ satisfy
+\[
+  f_n\ge0
+  \qquad\text{a.e. on }\Omega,
+\]
+and
+\[
+  \sup_n\int_\Omega f_n\,d\mu<\infty.
+\]
+Set
+\[
+  f(x)=\liminf_{n\to\infty}f_n(x).
+\]
+Then $f<\infty$ a.e., $f\in L^1(\Omega)$, and
+\[
+  \int_\Omega f\,d\mu
+  \le
+  \liminf_{n\to\infty}\int_\Omega f_n\,d\mu.
+\]
+\end{lemma}
+
+For Euclidean spaces we use
+\[
+  C_c(\mathbb R^N)
+  =
+  \left\{
+    f\in C(\mathbb R^N):
+    \operatorname{supp}f\ \text{is compact}
+  \right\}.
+\]
+
+\begin{theorem}[Density of compactly supported continuous functions]
+\label{thm:ch6-cc-dense-l1}
+The space $C_c(\mathbb R^N)$ is dense in $L^1(\mathbb R^N)$. Equivalently,
+for every $f\in L^1(\mathbb R^N)$ and every $\varepsilon>0$, there exists
+$f_1\in C_c(\mathbb R^N)$ such that
+\[
+  \|f-f_1\|_1<\varepsilon.
+\]
+\end{theorem}
+
+Let $(\Omega_i,\mathcal M_i,\mu_i)$, $i=1,2$, be $\sigma$-finite measure
+spaces, and equip $\Omega_1\times\Omega_2$ with the corresponding product
+measure.
+
+\begin{theorem}[Tonelli]
+\label{thm:ch6-tonelli}
+Let
+\[
+  F:\Omega_1\times\Omega_2\longrightarrow\mathbb R
+\]
+be measurable. Assume that
+\[
+  \int_{\Omega_2}|F(x,y)|\,d\mu_2(y)<\infty
+  \qquad\text{for a.e. }x\in\Omega_1,
+\]
+and
+\[
+  \int_{\Omega_1}
+  \left(
+    \int_{\Omega_2}|F(x,y)|\,d\mu_2(y)
+  \right)
+  d\mu_1(x)
+  <\infty.
+\]
+Then
+\[
+  F\in L^1(\Omega_1\times\Omega_2).
+\]
+\end{theorem}
+
+\begin{theorem}[Fubini]
+\label{thm:ch6-fubini}
+Assume that
+\[
+  F\in L^1(\Omega_1\times\Omega_2).
+\]
+Then, for a.e. $x\in\Omega_1$, the function $y\mapsto F(x,y)$ belongs to
+$L^1(\Omega_2)$, and
+\[
+  x\longmapsto
+  \int_{\Omega_2}F(x,y)\,d\mu_2(y)
+\]
+belongs to $L^1(\Omega_1)$. Similarly, for a.e. $y\in\Omega_2$,
+$x\mapsto F(x,y)$ belongs to $L^1(\Omega_1)$ and its integral defines an
+$L^1(\Omega_2)$ function. Moreover,
+\[
+\begin{aligned}
+  \int_{\Omega_1}
+  \left(
+    \int_{\Omega_2}F(x,y)\,d\mu_2(y)
+  \right)d\mu_1(x)
+  &=
+  \int_{\Omega_2}
+  \left(
+    \int_{\Omega_1}F(x,y)\,d\mu_1(x)
+  \right)d\mu_2(y)
+  \\
+  &=
+  \int_{\Omega_1\times\Omega_2}
+  F(x,y)\,d(\mu_1\otimes\mu_2)(x,y).
+\end{aligned}
+\]
+\end{theorem}
+
+These results will be used repeatedly without further comment. In particular,
+dominated convergence will control approximation processes, while
+Tonelli--Fubini will underlie the convolution estimates developed later in
+this chapter.
+
+
+\begin{exercise}[Truncation in $L^1$]
+Let $f\in L^1(\Omega)$ and define
+\[
+  T_n f(x)
+  =
+  \begin{cases}
+    f(x), & |f(x)|\le n,\\[2mm]
+    n\,\dfrac{f(x)}{|f(x)|}, & |f(x)|>n.
+  \end{cases}
+\]
+Prove that $T_n f\in L^1(\Omega)\cap L^\infty(\Omega)$ and
+\[
+  \|T_n f-f\|_1\longrightarrow0.
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+We have $T_n f(x)\to f(x)$ a.e. and
+\[
+  |T_n f-f|\le |f|.
+\]
+Since $f\in L^1(\Omega)$, the conclusion follows directly from the dominated
+convergence theorem.
+\end{solution}
+
+
+\begin{exercise}[Absolutely summable $L^1$ series]
+Let $(f_n)\subset L^1(\Omega)$ satisfy
+\[
+  \sum_{n=1}^{\infty}\|f_n\|_1<\infty.
+\]
+Show that
+\[
+  \sum_{n=1}^{\infty}|f_n(x)|<\infty
+  \qquad\text{for a.e. }x\in\Omega,
+\]
+and that the series $\sum_{n=1}^{\infty}f_n$ converges in $L^1(\Omega)$.
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Set
+\[
+  g_m=\sum_{n=1}^{m}|f_n|.
+\]
+Then $(g_m)$ is increasing and
+\[
+  \int_\Omega g_m\,d\mu
+  =
+  \sum_{n=1}^{m}\|f_n\|_1
+  \le
+  \sum_{n=1}^{\infty}\|f_n\|_1.
+\]
+Apply the monotone convergence theorem to obtain an integrable finite a.e.
+limit $g$. Hence $\sum |f_n(x)|$ converges a.e. For the partial sums $s_m$,
+use
+\[
+  \|s_m-s_n\|_1
+  \le
+  \sum_{k=n+1}^{m}\|f_k\|_1.
+\]
+\end{solution}
+
+
+\begin{exercise}[Product functions]
+Let $f\in L^1(\Omega_1)$ and $g\in L^1(\Omega_2)$, and define
+\[
+  F(x,y)=f(x)g(y).
+\]
+Prove that $F\in L^1(\Omega_1\times\Omega_2)$ and
+\[
+  \int_{\Omega_1\times\Omega_2}F(x,y)\,
+  d(\mu_1\otimes\mu_2)(x,y)
+  =
+  \left(\int_{\Omega_1}f\,d\mu_1\right)
+  \left(\int_{\Omega_2}g\,d\mu_2\right).
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+First apply Tonelli to $|F|$:
+\[
+  \int_{\Omega_1}\int_{\Omega_2}
+  |f(x)g(y)|\,d\mu_2(y)\,d\mu_1(x)
+  =
+  \|f\|_{L^1(\Omega_1)}
+  \|g\|_{L^1(\Omega_2)}
+  <\infty.
+\]
+Thus $F\in L^1(\Omega_1\times\Omega_2)$, and Fubini then gives the stated
+factorization.
+\end{solution}
+
+% Primary: Brezis, Chapter 4, Section 4.2
+% Supplementary background: Folland, Chapter 6, Section 6.1
+% Local exercises: Brezis Exercises 4.2--4.4 (selected)
+
+\section{Definition and Elementary Properties of \texorpdfstring{$L^p$}{Lᵖ} Spaces}
+\label{sec:lp-elementary-properties}
+
+We now regard the spaces $L^p$ not merely as classes of integrable
+functions, but as normed spaces. Throughout,
+\[
+  1\le p\le\infty,
+\]
+and functions that agree almost everywhere are identified.
+
+For $1\le p<\infty$, we set
+\[
+  L^p(\Omega)
+  =
+  \left\{
+    f:\Omega\to\mathbb R:
+    f\text{ is measurable and }
+    \int_\Omega |f|^p\,d\mu<\infty
+  \right\},
+\]
+with
+\[
+  \|f\|_p
+  =
+  \left(
+    \int_\Omega |f(x)|^p\,d\mu(x)
+  \right)^{1/p}.
+\]
+For $p=\infty$, we define
+\[
+  L^\infty(\Omega)
+  =
+  \left\{
+    f:\Omega\to\mathbb R:
+    f\text{ is measurable and essentially bounded}
+  \right\},
+\]
+with
+\[
+  \|f\|_\infty
+  =
+  \inf
+  \left\{
+    C\ge0:
+    |f(x)|\le C\quad\text{a.e. on }\Omega
+  \right\}.
+\]
+
+\begin{remark}
+If $f\in L^\infty(\Omega)$, then
+\[
+  |f(x)|\le \|f\|_\infty
+  \qquad\text{for a.e. }x\in\Omega.
+\]
+Indeed, choose $C_n\downarrow\|f\|_\infty$ such that
+$|f|\le C_n$ outside a null set $E_n$. Outside the null set
+$E=\bigcup_nE_n$, the inequalities hold simultaneously for every $n$,
+and passage to the limit gives the claim.
+\end{remark}
+
+For $1\le p\le\infty$, the \emph{conjugate exponent} $p'$ is determined by
+\[
+  \frac1p+\frac1{p'}=1,
+\]
+with the conventions
+\[
+  1'=\infty,
+  \qquad
+  \infty'=1.
+\]
+
+
+\begin{theorem}[Hölder's inequality]
+\label{thm:holder-lp}
+Let $1\le p\le\infty$, $f\in L^p(\Omega)$, and
+$g\in L^{p'}(\Omega)$. Then $fg\in L^1(\Omega)$ and
+\[
+  \int_\Omega |fg|\,d\mu
+  \le
+  \|f\|_p\|g\|_{p'}.
+\]
+\end{theorem}
+
+\begin{proof}
+The endpoint cases $p=1$ and $p=\infty$ follow directly from the definition
+of the $L^\infty$ norm. Assume therefore that
+\[
+  1<p<\infty.
+\]
+We use Young's inequality
+\[
+  ab
+  \le
+  \frac{a^p}{p}
+  +
+  \frac{b^{p'}}{p'},
+  \qquad a,b\ge0.
+\]
+It follows pointwise that
+\[
+  |f(x)g(x)|
+  \le
+  \frac{|f(x)|^p}{p}
+  +
+  \frac{|g(x)|^{p'}}{p'},
+\]
+so $fg\in L^1(\Omega)$ and
+\[
+  \int_\Omega |fg|
+  \le
+  \frac1p\|f\|_p^p
+  +
+  \frac1{p'}\|g\|_{p'}^{p'}.
+\]
+
+Replacing $f$ by $\lambda f$, $\lambda>0$, and dividing by $\lambda$ gives
+\[
+  \int_\Omega |fg|
+  \le
+  \frac{\lambda^{p-1}}{p}\|f\|_p^p
+  +
+  \frac{1}{\lambda p'}\|g\|_{p'}^{p'}.
+\]
+If $f$ and $g$ are nonzero, choose
+\[
+  \lambda
+  =
+  \frac{\|g\|_{p'}^{p'/p}}{\|f\|_p}.
+\]
+The two terms then combine to give
+\[
+  \int_\Omega |fg|
+  \le
+  \|f\|_p\|g\|_{p'}.
+\]
+The cases $f=0$ or $g=0$ are immediate.
+\end{proof}
+
+\begin{remark}
+The following two consequences of Hölder's inequality will be used repeatedly.
+If
+\[
+  f_i\in L^{p_i}(\Omega),
+  \qquad
+  \sum_{i=1}^k\frac1{p_i}=\frac1p\le1,
+\]
+then
+\[
+  \prod_{i=1}^k f_i\in L^p(\Omega),
+  \qquad
+  \left\|
+    \prod_{i=1}^k f_i
+  \right\|_p
+  \le
+  \prod_{i=1}^k\|f_i\|_{p_i}.
+\]
+In particular, if $f\in L^p(\Omega)\cap L^q(\Omega)$ and
+$p\le r\le q$, then
+\[
+  \|f\|_r
+  \le
+  \|f\|_p^\alpha
+  \|f\|_q^{1-\alpha},
+  \qquad
+  \frac1r
+  =
+  \frac{\alpha}{p}
+  +
+  \frac{1-\alpha}{q},
+  \qquad
+  0\le\alpha\le1.
+\]
+This elementary estimate is often referred to as an interpolation inequality.
+\end{remark}
+
+
+\begin{theorem}[Minkowski inequality]
+\label{thm:minkowski-lp}
+For every $1\le p\le\infty$, the space $L^p(\Omega)$ is a vector space and
+$\|\cdot\|_p$ is a norm. In particular,
+\[
+  \|f+g\|_p
+  \le
+  \|f\|_p+\|g\|_p
+  \qquad
+  \forall f,g\in L^p(\Omega).
+\]
+\end{theorem}
+
+\begin{proof}
+The cases $p=1$ and $p=\infty$ are immediate. Let $1<p<\infty$.
+First,
+\[
+  |f+g|^p
+  \le
+  2^{p-1}\bigl(|f|^p+|g|^p\bigr),
+\]
+so $f+g\in L^p(\Omega)$ whenever $f,g\in L^p(\Omega)$.
+
+Since
+\[
+  (p-1)p'=p,
+\]
+we have
+\[
+  |f+g|^{p-1}\in L^{p'}(\Omega).
+\]
+Hence, by Hölder's inequality,
+\begin{align*}
+  \|f+g\|_p^p
+  &=
+  \int_\Omega |f+g|^{p-1}|f+g|
+  \\
+  &\le
+  \int_\Omega |f+g|^{p-1}|f|
+  +
+  \int_\Omega |f+g|^{p-1}|g|
+  \\
+  &\le
+  \bigl\||f+g|^{p-1}\bigr\|_{p'}
+  \bigl(\|f\|_p+\|g\|_p\bigr)
+  \\
+  &=
+  \|f+g\|_p^{p-1}
+  \bigl(\|f\|_p+\|g\|_p\bigr).
+\end{align*}
+If $\|f+g\|_p\neq0$, division by
+$\|f+g\|_p^{p-1}$ yields
+\[
+  \|f+g\|_p
+  \le
+  \|f\|_p+\|g\|_p.
+\]
+The remaining norm axioms are immediate.
+\end{proof}
+
+
+\begin{theorem}[Fischer--Riesz]
+\label{thm:fischer-riesz}
+For every $1\le p\le\infty$, the space $L^p(\Omega)$ is a Banach space.
+\end{theorem}
+
+\begin{proof}
+We distinguish the cases $p=\infty$ and $1\le p<\infty$.
+
+\medskip
+
+\noindent
+\textbf{Case 1: $p=\infty$.}
+Let $(f_n)$ be a Cauchy sequence in $L^\infty(\Omega)$. For every
+integer $k\ge1$, choose $N_k$ such that
+\[
+  \|f_m-f_n\|_\infty
+  \le
+  \frac1k
+  \qquad
+  \forall m,n\ge N_k.
+\]
+There is a null set $E_k$ such that
+\[
+  |f_m(x)-f_n(x)|
+  \le
+  \frac1k
+  \qquad
+  \forall x\in\Omega\setminus E_k,
+  \quad
+  \forall m,n\ge N_k.
+\]
+Set
+\[
+  E=\bigcup_{k=1}^\infty E_k.
+\]
+Then $\mu(E)=0$, and for every $x\in\Omega\setminus E$ the sequence
+$(f_n(x))$ is Cauchy in $\mathbb R$. Define
+\[
+  f(x)=\lim_{n\to\infty}f_n(x)
+  \qquad
+  (x\in\Omega\setminus E),
+\]
+and define $f$ arbitrarily on $E$. Passing to the limit as $m\to\infty$
+gives
+\[
+  |f(x)-f_n(x)|
+  \le
+  \frac1k
+  \qquad
+  \forall x\in\Omega\setminus E,
+  \quad n\ge N_k.
+\]
+Thus
+\[
+  \|f-f_n\|_\infty\le\frac1k
+  \qquad
+  \forall n\ge N_k,
+\]
+and therefore $f_n\to f$ in $L^\infty(\Omega)$.
+
+\medskip
+
+\noindent
+\textbf{Case 2: $1\le p<\infty$.}
+Let $(f_n)$ be Cauchy in $L^p(\Omega)$. It is enough to find a subsequence
+converging in $L^p$. Choose $(f_{n_k})$ such that
+\[
+  \|f_{n_{k+1}}-f_{n_k}\|_p
+  \le
+  2^{-k},
+  \qquad
+  k\ge1.
+\]
+For simplicity write $f_k=f_{n_k}$ and set
+\[
+  g_n(x)
+  =
+  \sum_{k=1}^n
+  |f_{k+1}(x)-f_k(x)|.
+\]
+By Minkowski's inequality,
+\[
+  \|g_n\|_p
+  \le
+  \sum_{k=1}^n
+  \|f_{k+1}-f_k\|_p
+  \le1.
+\]
+Since $g_n^p$ increases pointwise and
+\[
+  \int_\Omega g_n^p\,d\mu\le1,
+\]
+the monotone convergence theorem yields a measurable function
+$g\in L^p(\Omega)$ such that
+\[
+  g_n(x)\uparrow g(x)<\infty
+  \qquad\text{for a.e. }x.
+\]
+
+For $m\ge n$,
+\[
+  |f_m(x)-f_n(x)|
+  \le
+  \sum_{k=n}^{m-1}|f_{k+1}(x)-f_k(x)|.
+\]
+Hence $(f_n(x))$ is Cauchy for almost every $x$; denote its limit by
+$f(x)$. Moreover,
+\[
+  |f(x)-f_n(x)|
+  \le
+  g(x)
+  \qquad
+  \text{a.e.},\quad n\ge2.
+\]
+Since also
+\[
+  |f_n-f|^p\longrightarrow0
+  \qquad\text{a.e.}
+\]
+and
+\[
+  |f_n-f|^p\le g^p\in L^1(\Omega),
+\]
+the dominated convergence theorem gives
+\[
+  \|f_n-f\|_p\longrightarrow0.
+\]
+Thus the selected subsequence converges in $L^p$.
+
+Finally, since the original sequence is Cauchy, convergence of one subsequence
+to $f$ implies
+\[
+  f_n\longrightarrow f
+  \qquad\text{in }L^p(\Omega).
+\]
+Therefore $L^p(\Omega)$ is complete.
+\end{proof}
+
+\begin{remark}
+The key device in the preceding proof is worth retaining: from an arbitrary
+Cauchy sequence one extracts a subsequence whose successive increments are
+summable in norm,
+\[
+  \sum_k\|f_{k+1}-f_k\|_p<\infty.
+\]
+The resulting pointwise majorant converts norm information into almost
+everywhere convergence. This argument will reappear in approximation and
+compactness questions.
+\end{remark}
+
+
+\begin{theorem}[Almost-everywhere convergence of a dominated subsequence]
+\label{thm:lp-strong-subsequence}
+Let $1\le p\le\infty$ and suppose that
+\[
+  f_n\longrightarrow f
+  \qquad\text{in }L^p(\Omega).
+\]
+Then there exist a subsequence $(f_{n_k})$ and a function
+$h\in L^p(\Omega)$ such that
+\[
+  f_{n_k}(x)\longrightarrow f(x)
+  \qquad\text{for a.e. }x\in\Omega,
+\]
+and
+\[
+  |f_{n_k}(x)|\le h(x)
+  \qquad
+  \forall k,\ \text{for a.e. }x\in\Omega.
+\]
+\end{theorem}
+
+\begin{proof}
+For $p=\infty$ the conclusion follows directly from convergence in the
+$L^\infty$ norm. Assume $1\le p<\infty$.
+
+Since $(f_n)$ is Cauchy, we may extract a subsequence, denoted again by
+$(f_k)$, such that
+\[
+  \|f_{k+1}-f_k\|_p\le2^{-k}.
+\]
+As in the proof of the Fischer--Riesz theorem, the function
+\[
+  g
+  =
+  \sum_{k=1}^{\infty}|f_{k+1}-f_k|
+\]
+belongs to $L^p(\Omega)$, and $(f_k)$ converges almost everywhere to some
+$\widetilde f\in L^p(\Omega)$ with
+\[
+  |f_k-\widetilde f|\le g
+  \qquad\text{a.e.}
+\]
+The same argument gives $f_k\to\widetilde f$ in $L^p$. But $f_k$ is also a
+subsequence of a sequence converging to $f$ in $L^p$, hence
+\[
+  \widetilde f=f
+  \qquad\text{a.e.}
+\]
+Therefore
+\[
+  |f_k|
+  \le
+  |f|+g
+  \qquad\text{a.e.}
+\]
+and it suffices to take
+\[
+  h=|f|+g\in L^p(\Omega).
+\]
+\end{proof}
+
+
+\begin{exercise}[Finite-measure inclusions]
+Assume that $\mu(\Omega)<\infty$ and
+\[
+  1\le p\le q\le\infty.
+\]
+Prove that
+\[
+  L^q(\Omega)\subset L^p(\Omega)
+\]
+continuously and, more precisely,
+\[
+  \|f\|_p
+  \le
+  \mu(\Omega)^{\,\frac1p-\frac1q}
+  \|f\|_q
+  \qquad
+  \forall f\in L^q(\Omega),
+\]
+with the usual convention when $q=\infty$.
+\end{exercise}
+
+\begin{solution}[Solution idea]
+For $q<\infty$, write
+\[
+  \int_\Omega |f|^p
+  =
+  \int_\Omega |f|^p\cdot1
+\]
+and apply Hölder with exponents $q/p$ and $q/(q-p)$. The case
+$q=\infty$ follows immediately from
+$|f|\le\|f\|_\infty$ a.e.
+\end{solution}
+
+
+\begin{exercise}[Stability of the maximum]
+Let $1\le p\le\infty$ and $f,g\in L^p(\Omega)$. Show that
+\[
+  \max\{f,g\}\in L^p(\Omega).
+\]
+Moreover, if
+\[
+  f_n\to f,
+  \qquad
+  g_n\to g
+  \qquad\text{in }L^p(\Omega),
+\]
+prove that
+\[
+  \max\{f_n,g_n\}
+  \longrightarrow
+  \max\{f,g\}
+  \qquad\text{in }L^p(\Omega).
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Use the elementary identities and estimates
+\[
+  \max\{a,b\}
+  =
+  \frac{a+b+|a-b|}{2},
+\]
+and
+\[
+  \bigl|
+    \max\{a,b\}-\max\{c,d\}
+  \bigr|
+  \le
+  |a-c|+|b-d|.
+\]
+The $L^p$ conclusions then follow directly from the norm properties.
+\end{solution}
+
+
+\begin{exercise}[Generalized Hölder and interpolation]
+Let
+\[
+  f_i\in L^{p_i}(\Omega),
+  \qquad
+  1\le p_i\le\infty,
+  \qquad
+  \sum_{i=1}^k\frac1{p_i}\le1.
+\]
+Set
+\[
+  \frac1p=\sum_{i=1}^k\frac1{p_i}.
+\]
+Prove that
+\[
+  \prod_{i=1}^k f_i\in L^p(\Omega)
+\]
+and
+\[
+  \left\|
+    \prod_{i=1}^k f_i
+  \right\|_p
+  \le
+  \prod_{i=1}^k\|f_i\|_{p_i}.
+\]
+Deduce that, if $f\in L^p(\Omega)\cap L^q(\Omega)$ and
+\[
+  \frac1r
+  =
+  \frac{\alpha}{p}
+  +
+  \frac{1-\alpha}{q},
+  \qquad
+  0\le\alpha\le1,
+\]
+then
+\[
+  \|f\|_r
+  \le
+  \|f\|_p^\alpha
+  \|f\|_q^{1-\alpha}.
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Prove the product estimate first for two factors by applying Hölder to the
+$p$-th powers, and then proceed by induction. For interpolation, write
+\[
+  |f|^r
+  =
+  |f|^{\alpha r}
+  |f|^{(1-\alpha)r}
+\]
+and choose the two Hölder exponents so that the corresponding powers become
+$p$ and $q$.
+\end{solution}
+
+% Primary: Brezis, Chapter 4, Section 4.3
+% Secondary: previous chapter on weak topology, reflexivity, separability,
+%            and uniform convexity
+% Local exercises: elementary consequences of Brezis Exercises 4.15--4.16
+% Comments audited: yes
+
+\section{Reflexivity, Separability, and Duality of \texorpdfstring{$L^p$}{Lᵖ}}
+\label{sec:lp-reflexivity-duality}
+
+The structure of $L^p(\Omega)$ changes substantially at the endpoint
+exponents. We therefore distinguish three cases:
+\[
+  1<p<\infty,
+  \qquad
+  p=1,
+  \qquad
+  p=\infty.
+\]
+The range $1<p<\infty$ is the most favorable: $L^p$ is reflexive, and under
+the usual separability assumptions it is separable, while its dual is
+identified canonically with $L^{p'}$.
+
+
+\subsection{The case \texorpdfstring{$1<p<\infty$}{1 < p < ∞}}
+
+We begin by applying the geometric theory developed in the preceding chapter.
+
+\begin{theorem}[Reflexivity of $L^p$]
+\label{thm:lp-reflexive}
+For every
+\[
+  1<p<\infty,
+\]
+the Banach space $L^p(\Omega)$ is reflexive.
+\end{theorem}
+
+\begin{proof}
+The argument proceeds in three steps.
+
+\medskip
+
+\noindent
+\textbf{Step 1: Clarkson's first inequality.}
+Assume $2\le p<\infty$. We claim that
+\begin{equation}
+\label{eq:clarkson-first}
+  \left\|
+    \frac{f+g}{2}
+  \right\|_p^p
+  +
+  \left\|
+    \frac{f-g}{2}
+  \right\|_p^p
+  \le
+  \frac12
+  \left(
+    \|f\|_p^p+\|g\|_p^p
+  \right)
+\end{equation}
+for all $f,g\in L^p(\Omega)$.
+
+It suffices to establish the scalar inequality
+\[
+  \left|\frac{a+b}{2}\right|^p
+  +
+  \left|\frac{a-b}{2}\right|^p
+  \le
+  \frac12\bigl(|a|^p+|b|^p\bigr).
+\]
+For $\alpha,\beta\ge0$ and $p\ge2$,
+\[
+  \alpha^p+\beta^p
+  \le
+  (\alpha^2+\beta^2)^{p/2}.
+\]
+Taking
+\[
+  \alpha=\left|\frac{a+b}{2}\right|,
+  \qquad
+  \beta=\left|\frac{a-b}{2}\right|,
+\]
+and using the parallelogram identity,
+\begin{align*}
+  \left|\frac{a+b}{2}\right|^p
+  +
+  \left|\frac{a-b}{2}\right|^p
+  &\le
+  \left(
+    \frac{|a|^2+|b|^2}{2}
+  \right)^{p/2}
+  \\
+  &\le
+  \frac12
+  \left(
+    |a|^p+|b|^p
+  \right),
+\end{align*}
+where the last inequality follows from the convexity of
+$t\mapsto t^{p/2}$. Integration gives \eqref{eq:clarkson-first}.
+
+\medskip
+
+\noindent
+\textbf{Step 2: uniform convexity for $2\le p<\infty$.}
+Let $\varepsilon>0$ and suppose that
+\[
+  \|f\|_p\le1,
+  \qquad
+  \|g\|_p\le1,
+  \qquad
+  \|f-g\|_p>\varepsilon.
+\]
+By \eqref{eq:clarkson-first},
+\[
+  \left\|
+    \frac{f+g}{2}
+  \right\|_p^p
+  <
+  1-\left(\frac{\varepsilon}{2}\right)^p.
+\]
+Hence
+\[
+  \left\|
+    \frac{f+g}{2}
+  \right\|_p
+  \le
+  1-\delta,
+\]
+where
+\[
+  \delta
+  =
+  1-
+  \left[
+    1-\left(\frac{\varepsilon}{2}\right)^p
+  \right]^{1/p}
+  >0.
+\]
+Thus $L^p(\Omega)$ is uniformly convex for $2\le p<\infty$, and therefore
+reflexive by the uniform convexity theorem of the preceding chapter.
+
+\medskip
+
+\noindent
+\textbf{Step 3: the range $1<p\le2$.}
+For $1<p<\infty$, define
+\[
+  T:L^p(\Omega)\longrightarrow
+  \bigl(L^{p'}(\Omega)\bigr)^*
+\]
+by
+\[
+  \langle Tu,v\rangle
+  =
+  \int_\Omega uv\,d\mu,
+  \qquad
+  v\in L^{p'}(\Omega).
+\]
+Hölder's inequality gives
+\[
+  \|Tu\|_{(L^{p'})^*}
+  \le
+  \|u\|_p.
+\]
+For $u\neq0$, set
+\[
+  v_0=|u|^{p-2}u.
+\]
+Then
+\[
+  v_0\in L^{p'}(\Omega),
+  \qquad
+  \|v_0\|_{p'}
+  =
+  \|u\|_p^{p-1},
+\]
+and
+\[
+  \langle Tu,v_0\rangle
+  =
+  \int_\Omega |u|^p\,d\mu
+  =
+  \|u\|_p^p.
+\]
+Consequently,
+\[
+  \|Tu\|_{(L^{p'})^*}
+  \ge
+  \frac{\langle Tu,v_0\rangle}{\|v_0\|_{p'}}
+  =
+  \|u\|_p.
+\]
+Thus
+\[
+  \|Tu\|_{(L^{p'})^*}
+  =
+  \|u\|_p,
+\]
+so $T$ is an isometry. Since $L^p$ is complete, $T(L^p)$ is a closed
+subspace of $(L^{p'})^*$.
+
+Now assume $1<p\le2$. Then $p'\ge2$, so $L^{p'}$ is reflexive by Step~2.
+Therefore $(L^{p'})^*$ is reflexive, and every closed subspace of
+$(L^{p'})^*$ is reflexive. Hence $T(L^p)$ is reflexive, and since $T$ is an
+isometric isomorphism onto its range, $L^p$ is reflexive.
+\end{proof}
+
+\begin{remark}
+In fact, $L^p(\Omega)$ is uniformly convex for the whole range
+$1<p<\infty$. For $1<p\le2$ this follows from Clarkson's second inequality,
+\[
+  \left\|
+    \frac{f+g}{2}
+  \right\|_p^{p'}
+  +
+  \left\|
+    \frac{f-g}{2}
+  \right\|_p^{p'}
+  \le
+  \left[
+    \frac12\|f\|_p^p
+    +
+    \frac12\|g\|_p^p
+  \right]^{1/(p-1)}.
+\]
+Its proof is more delicate and is not needed for the reflexivity argument
+above.
+\end{remark}
+
+
+\begin{theorem}[Riesz representation theorem for $L^p$]
+\label{thm:riesz-representation-lp}
+Let $1<p<\infty$ and let
+\[
+  \varphi\in\bigl(L^p(\Omega)\bigr)^*.
+\]
+Then there exists a unique $u\in L^{p'}(\Omega)$ such that
+\[
+  \langle\varphi,f\rangle
+  =
+  \int_\Omega uf\,d\mu
+  \qquad
+  \forall f\in L^p(\Omega).
+\]
+Moreover,
+\[
+  \|u\|_{p'}
+  =
+  \|\varphi\|_{(L^p)^*}.
+\]
+Thus, isometrically,
+\[
+  \boxed{
+    \bigl(L^p(\Omega)\bigr)^*
+    =
+    L^{p'}(\Omega)
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+  T:L^{p'}(\Omega)\longrightarrow
+  \bigl(L^p(\Omega)\bigr)^*
+\]
+by
+\[
+  \langle Tu,f\rangle
+  =
+  \int_\Omega uf\,d\mu.
+\]
+The argument in the proof of Theorem~\ref{thm:lp-reflexive} gives
+\[
+  \|Tu\|_{(L^p)^*}
+  =
+  \|u\|_{p'}.
+\]
+Thus $T$ is an isometry and
+\[
+  E:=T(L^{p'})
+\]
+is a closed subspace of $(L^p)^*$.
+
+It remains to prove that $E=(L^p)^*$. Since $E$ is closed, it suffices to
+show that it is dense. Let
+\[
+  \Phi\in (L^p)^{**}
+\]
+vanish on $E$. Since $L^p$ is reflexive, we may identify $\Phi$ with some
+$h\in L^p(\Omega)$. Then
+\[
+  0
+  =
+  \langle\Phi,Tu\rangle
+  =
+  \int_\Omega uh\,d\mu
+  \qquad
+  \forall u\in L^{p'}(\Omega).
+\]
+Taking
+\[
+  u=|h|^{p-2}h
+\]
+gives
+\[
+  \int_\Omega |h|^p\,d\mu=0,
+\]
+so $h=0$ a.e. Hence the annihilator of $E$ is trivial, and therefore $E$ is
+dense in $(L^p)^*$. Since $E$ is already closed,
+\[
+  E=(L^p)^*.
+\]
+Uniqueness follows immediately: if
+\[
+  \int_\Omega (u-v)f\,d\mu=0
+  \qquad
+  \forall f\in L^p,
+\]
+choose
+\[
+  f=|u-v|^{p'-2}(u-v).
+\]
+\end{proof}
+
+
+\begin{theorem}[Density of $C_c(\mathbb R^N)$]
+\label{thm:cc-dense-lp}
+For every
+\[
+  1\le p<\infty,
+\]
+the space $C_c(\mathbb R^N)$ is dense in $L^p(\mathbb R^N)$.
+\end{theorem}
+
+\begin{proof}
+Let $f\in L^p(\mathbb R^N)$ and $\varepsilon>0$. Denote by $T_n$ the
+truncation
+\[
+  T_n r
+  =
+  \begin{cases}
+    r, & |r|\le n,\\[1mm]
+    n\,\dfrac{r}{|r|}, & |r|>n.
+  \end{cases}
+\]
+Let $\chi_n=\chi_{B(0,n)}$ and set
+\[
+  f_n=\chi_n T_n f.
+\]
+Since
+\[
+  |f_n-f|^p\longrightarrow0
+  \qquad\text{a.e.},
+\]
+and
+\[
+  |f_n-f|^p\le C_p|f|^p,
+\]
+dominated convergence yields
+\[
+  \|f_n-f\|_p\longrightarrow0.
+\]
+Hence we may choose a bounded function $g$ with compact support such that
+\[
+  \|f-g\|_p<\varepsilon.
+\]
+
+By the density of $C_c(\mathbb R^N)$ in $L^1(\mathbb R^N)$, for every
+$\delta>0$ there exists $g_1\in C_c(\mathbb R^N)$ such that
+\[
+  \|g-g_1\|_1<\delta.
+\]
+After truncating $g_1$ if necessary, we may assume
+\[
+  \|g_1\|_\infty\le\|g\|_\infty.
+\]
+Therefore
+\[
+  \|g-g_1\|_\infty\le2\|g\|_\infty.
+\]
+Using the elementary interpolation estimate,
+\[
+  \|g-g_1\|_p
+  \le
+  \|g-g_1\|_1^{1/p}
+  \|g-g_1\|_\infty^{1-1/p},
+\]
+we obtain
+\[
+  \|g-g_1\|_p
+  \le
+  \delta^{1/p}
+  (2\|g\|_\infty)^{1-1/p}.
+\]
+Choosing $\delta$ sufficiently small gives
+\[
+  \|g-g_1\|_p<\varepsilon,
+\]
+and hence
+\[
+  \|f-g_1\|_p<2\varepsilon.
+\]
+\end{proof}
+
+
+\begin{definition}
+A measure space $(\Omega,\mathcal M,\mu)$ is called \emph{separable} if
+there exists a countable family $(E_n)_{n\ge1}\subset\mathcal M$ such that
+\[
+  \mathcal M=\sigma(E_1,E_2,\ldots).
+\]
+\end{definition}
+
+Every separable metric space endowed with its Borel $\sigma$-algebra is a
+separable measure space. In particular, $\mathbb R^N$ is separable.
+
+\begin{theorem}[Separability of $L^p$]
+\label{thm:lp-separable}
+Assume that $(\Omega,\mathcal M,\mu)$ is a separable measure space. Then
+\[
+  L^p(\Omega)
+\]
+is separable for every
+\[
+  1\le p<\infty.
+\]
+\end{theorem}
+
+Following Brezis, we give the proof in the Euclidean case, which is the form
+most frequently needed below.
+
+\begin{proof}[Proof for $\Omega=\mathbb R^N$]
+Let $\mathcal R$ be the countable collection of rectangles
+\[
+  R=\prod_{j=1}^N(a_j,b_j),
+  \qquad
+  a_j,b_j\in\mathbb Q.
+\]
+Let $\mathcal E$ be the vector space over $\mathbb Q$ generated by the
+characteristic functions $\chi_R$, $R\in\mathcal R$. Then $\mathcal E$ is
+countable.
+
+We claim that $\mathcal E$ is dense in $L^p(\mathbb R^N)$. Let
+$f\in L^p(\mathbb R^N)$ and $\varepsilon>0$. By
+Theorem~\ref{thm:cc-dense-lp}, choose
+\[
+  f_1\in C_c(\mathbb R^N)
+\]
+such that
+\[
+  \|f-f_1\|_p<\varepsilon.
+\]
+Choose a rational rectangle $R$ containing $\operatorname{supp}f_1$.
+Since $f_1$ is uniformly continuous on $R$, we may partition $R$ into
+finitely many rational rectangles on each of which the oscillation of
+$f_1$ is less than $\delta$. Approximating the corresponding function
+values by rational numbers produces $f_2\in\mathcal E$ such that
+\[
+  \|f_1-f_2\|_\infty<\delta
+\]
+and $f_2=0$ outside $R$. Hence
+\[
+  \|f_1-f_2\|_p
+  \le
+  \delta |R|^{1/p}.
+\]
+Choosing $\delta$ so that
+\[
+  \delta |R|^{1/p}<\varepsilon
+\]
+gives
+\[
+  \|f-f_2\|_p<2\varepsilon.
+\]
+Thus $\mathcal E$ is countable and dense.
+\end{proof}
+
+In particular, if $\Omega\subset\mathbb R^N$ is measurable, extension by zero
+identifies $L^p(\Omega)$ isometrically with a closed subspace of
+$L^p(\mathbb R^N)$; therefore $L^p(\Omega)$ is separable for
+$1\le p<\infty$.
+
+
+\subsection{The endpoint \texorpdfstring{$p=1$}{p = 1}}
+
+The dual space of $L^1$ still admits a concrete integral representation, but
+reflexivity fails in every genuinely infinite-dimensional case.
+
+\begin{theorem}[Riesz representation theorem for $L^1$]
+\label{thm:dual-l1}
+Let
+\[
+  \varphi\in\bigl(L^1(\Omega)\bigr)^*.
+\]
+Then there exists a unique
+\[
+  u\in L^\infty(\Omega)
+\]
+such that
+\[
+  \langle\varphi,f\rangle
+  =
+  \int_\Omega uf\,d\mu
+  \qquad
+  \forall f\in L^1(\Omega).
+\]
+Moreover,
+\[
+  \|u\|_\infty
+  =
+  \|\varphi\|_{(L^1)^*}.
+\]
+Consequently,
+\[
+  \boxed{
+    (L^1(\Omega))^*
+    =
+    L^\infty(\Omega)
+  }
+\]
+isometrically.
+\end{theorem}
+
+\begin{proof}
+Choose an increasing sequence of measurable sets $(\Omega_n)$ such that
+\[
+  \Omega=\bigcup_{n=1}^\infty\Omega_n,
+  \qquad
+  \mu(\Omega_n)<\infty.
+\]
+Write $\chi_n=\chi_{\Omega_n}$.
+
+\medskip
+
+\noindent
+\textbf{Uniqueness.}
+Suppose $u\in L^\infty$ satisfies
+\[
+  \int_\Omega uf\,d\mu=0
+  \qquad
+  \forall f\in L^1.
+\]
+Taking
+\[
+  f=\chi_n\,\operatorname{sign}u
+\]
+gives
+\[
+  \int_{\Omega_n}|u|\,d\mu=0.
+\]
+Thus $u=0$ a.e. on each $\Omega_n$, hence on $\Omega$.
+
+\medskip
+
+\noindent
+\textbf{Existence.}
+We first construct $\theta\in L^2(\Omega)$ such that
+\[
+  \theta(x)>0\quad\text{a.e. on }\Omega
+\]
+and, for each $n$,
+\[
+  \theta\ge\varepsilon_n>0
+  \qquad\text{on }\Omega_n.
+\]
+Indeed, with
+\[
+  A_1=\Omega_1,
+  \qquad
+  A_n=\Omega_n\setminus\Omega_{n-1},
+\]
+choose $\alpha_n>0$ so that
+\[
+  \sum_{n=1}^\infty
+  \alpha_n^2\mu(A_n)<\infty,
+\]
+and set
+\[
+  \theta=\sum_{n=1}^\infty\alpha_n\chi_{A_n}.
+\]
+
+The map
+\[
+  f\longmapsto\langle\varphi,\theta f\rangle
+\]
+is a continuous linear functional on $L^2(\Omega)$, since
+\[
+  |\langle\varphi,\theta f\rangle|
+  \le
+  \|\varphi\|\,\|\theta f\|_1
+  \le
+  \|\varphi\|\,\|\theta\|_2\|f\|_2.
+\]
+By Theorem~\ref{thm:riesz-representation-lp} with $p=2$, there exists
+$v\in L^2(\Omega)$ such that
+\begin{equation}
+\label{eq:l1-dual-l2-representation}
+  \langle\varphi,\theta f\rangle
+  =
+  \int_\Omega vf\,d\mu
+  \qquad
+  \forall f\in L^2(\Omega).
+\end{equation}
+Set
+\[
+  u=\frac{v}{\theta}.
+\]
+For $g\in L^\infty(\Omega)$, the function
+\[
+  f=\frac{\chi_n g}{\theta}
+\]
+belongs to $L^2(\Omega)$. Substituting it into
+\eqref{eq:l1-dual-l2-representation} gives
+\begin{equation}
+\label{eq:l1-local-representation}
+  \langle\varphi,\chi_n g\rangle
+  =
+  \int_\Omega u\chi_n g\,d\mu.
+\end{equation}
+
+We claim that
+\[
+  u\in L^\infty(\Omega),
+  \qquad
+  \|u\|_\infty\le\|\varphi\|.
+\]
+Fix $C>\|\varphi\|$ and let
+\[
+  A=\{x\in\Omega:|u(x)|>C\}.
+\]
+Taking
+\[
+  g=\chi_A\,\operatorname{sign}u
+\]
+in \eqref{eq:l1-local-representation} yields
+\[
+  \int_{A\cap\Omega_n}|u|\,d\mu
+  \le
+  \|\varphi\|\,\mu(A\cap\Omega_n).
+\]
+But
+\[
+  \int_{A\cap\Omega_n}|u|\,d\mu
+  \ge
+  C\,\mu(A\cap\Omega_n),
+\]
+so
+\[
+  \mu(A\cap\Omega_n)=0
+  \qquad
+  \forall n.
+\]
+Thus $\mu(A)=0$, proving the claim.
+
+Finally, let $h\in L^1(\Omega)$. Since
+\[
+  \chi_n T_n h\longrightarrow h
+  \qquad\text{in }L^1(\Omega),
+\]
+passing to the limit in \eqref{eq:l1-local-representation} gives
+\[
+  \langle\varphi,h\rangle
+  =
+  \int_\Omega uh\,d\mu.
+\]
+Hence
+\[
+  \|\varphi\|
+  \le
+  \|u\|_\infty.
+\]
+Combined with the reverse inequality already proved,
+\[
+  \|\varphi\|=\|u\|_\infty.
+\]
+\end{proof}
+
+
+\begin{remark}[Failure of reflexivity at $p=1$]
+\label{rem:l1-not-reflexive}
+Except when $\Omega$ consists of finitely many atoms, $L^1(\Omega)$ is not
+reflexive.
+
+Indeed, suppose first that measurable sets of arbitrarily small positive
+measure exist. Choose a decreasing sequence $(\omega_n)$ such that
+\[
+  \mu(\omega_n)>0,
+  \qquad
+  \mu(\omega_n)\longrightarrow0,
+\]
+and define
+\[
+  u_n=\frac{\chi_{\omega_n}}{\mu(\omega_n)}.
+\]
+Then
+\[
+  \|u_n\|_1=1.
+\]
+If $L^1$ were reflexive, a subsequence would converge weakly to some
+$u\in L^1$. For fixed $j$ and $n>j$,
+\[
+  \int_\Omega u_n\chi_{\omega_j}\,d\mu=1,
+\]
+hence
+\[
+  \int_\Omega u\chi_{\omega_j}\,d\mu=1
+  \qquad
+  \forall j.
+\]
+But $\chi_{\omega_j}\to0$ a.e. after discarding a null intersection, and
+dominated convergence gives
+\[
+  \int_\Omega u\chi_{\omega_j}\,d\mu\longrightarrow0,
+\]
+a contradiction.
+
+In the remaining infinite atomic case, $L^1(\Omega)$ is isomorphic to
+$\ell^1$. If $(e_n)$ is the canonical basis of $\ell^1$, reflexivity would
+yield a weakly convergent subsequence $e_{n_k}\rightharpoonup x$. Testing
+against
+\[
+  \phi_j=(0,\ldots,0,1,1,\ldots)\in\ell^\infty
+\]
+gives
+\[
+  \langle\phi_j,x\rangle=1
+  \qquad
+  \forall j,
+\]
+whereas $\langle\phi_j,x\rangle\to0$ because $x\in\ell^1$. Again this is a
+contradiction.
+\end{remark}
+
+
+\subsection{The endpoint \texorpdfstring{$p=\infty$}{p = ∞}}
+
+Since
+\[
+  L^\infty(\Omega)=(L^1(\Omega))^*,
+\]
+the weak-* theory from the preceding chapter applies immediately.
+
+\begin{proposition}[Weak-* compactness in $L^\infty$]
+\label{prop:linfty-weakstar-compact}
+The closed unit ball of $L^\infty(\Omega)$ is compact for the weak-* topology
+\[
+  \sigma(L^\infty,L^1).
+\]
+If $\Omega\subset\mathbb R^N$ is measurable and $(f_n)$ is bounded in
+$L^\infty(\Omega)$, then there exist a subsequence $(f_{n_k})$ and
+$f\in L^\infty(\Omega)$ such that
+\[
+  f_{n_k}\overset{*}{\rightharpoonup}f
+  \qquad\text{in }L^\infty(\Omega),
+\]
+that is,
+\[
+  \int_\Omega f_{n_k}g\,d\mu
+  \longrightarrow
+  \int_\Omega fg\,d\mu
+  \qquad
+  \forall g\in L^1(\Omega).
+\]
+\end{proposition}
+
+\begin{proof}
+The compactness of the unit ball is the Banach--Alaoglu theorem. For
+$\Omega\subset\mathbb R^N$, the space $L^1(\Omega)$ is separable by
+Theorem~\ref{thm:lp-separable}; therefore bounded subsets of its dual have
+the required weak-* sequential compactness.
+\end{proof}
+
+
+The space $L^\infty(\Omega)$ is not reflexive unless $\Omega$ consists of
+finitely many atoms. Indeed, if $L^\infty=(L^1)^*$ were reflexive, then
+$L^1$ would also be reflexive, contradicting
+Remark~\ref{rem:l1-not-reflexive}.
+
+Furthermore,
+\[
+  L^1(\Omega)
+  \subset
+  (L^\infty(\Omega))^*,
+\]
+but this inclusion is generally strict.
+
+\begin{proposition}[The dual of $L^\infty$ is larger than $L^1$]
+\label{prop:linfty-dual-larger}
+On $\mathbb R^N$ there exist bounded linear functionals on
+$L^\infty(\mathbb R^N)$ which cannot be represented in the form
+\[
+  f\longmapsto
+  \int_{\mathbb R^N}uf\,dx
+\]
+with $u\in L^1(\mathbb R^N)$.
+\end{proposition}
+
+\begin{proof}
+Define
+\[
+  \varphi_0:C_c(\mathbb R^N)\longrightarrow\mathbb R,
+  \qquad
+  \varphi_0(f)=f(0).
+\]
+With the supremum norm,
+\[
+  |\varphi_0(f)|\le\|f\|_\infty.
+\]
+By Hahn--Banach, $\varphi_0$ extends to some
+\[
+  \varphi\in(L^\infty(\mathbb R^N))^*
+\]
+such that
+\[
+  \langle\varphi,f\rangle=f(0)
+  \qquad
+  \forall f\in C_c(\mathbb R^N).
+\]
+
+Suppose that
+\[
+  \langle\varphi,f\rangle
+  =
+  \int_{\mathbb R^N}uf\,dx
+  \qquad
+  \forall f\in L^\infty(\mathbb R^N)
+\]
+for some $u\in L^1(\mathbb R^N)$. Then
+\[
+  \int_{\mathbb R^N}uf\,dx=0
+\]
+for every $f\in C_c(\mathbb R^N)$ satisfying $f(0)=0$. By the fundamental
+lemma established in the next section, applied on
+$\mathbb R^N\setminus\{0\}$,
+\[
+  u=0
+  \qquad\text{a.e. on }\mathbb R^N\setminus\{0\}.
+\]
+Hence $u=0$ a.e. on $\mathbb R^N$, so $\varphi=0$, contradicting
+\[
+  \varphi(f)=f(0)
+\]
+for functions with $f(0)\neq0$.
+\end{proof}
+
+A more complete description of $(L^\infty)^*$ can be obtained by viewing
+complex $L^\infty$ as a commutative Banach algebra and invoking Gelfand
+theory; this leads to Radon measures on the spectrum of the algebra. We do
+not pursue this representation here.
+
+
+\begin{lemma}
+\label{lem:uncountable-open-family}
+Let $E$ be a Banach space. Suppose there exists an uncountable family
+$(O_i)_{i\in I}$ of pairwise disjoint nonempty open subsets of $E$. Then
+$E$ is not separable.
+\end{lemma}
+
+\begin{proof}
+Suppose that $(u_n)_{n\ge1}$ is a countable dense subset of $E$. For every
+$i\in I$, choose $n(i)$ such that
+\[
+  u_{n(i)}\in O_i.
+\]
+Since the sets $O_i$ are pairwise disjoint, the map
+\[
+  i\longmapsto n(i)
+\]
+is injective. This would embed the uncountable set $I$ into $\mathbb N$, a
+contradiction.
+\end{proof}
+
+\begin{proposition}[Nonseparability of $L^\infty$]
+\label{prop:linfty-nonseparable}
+The space $L^\infty(\Omega)$ is not separable unless $\Omega$ consists of
+finitely many atoms.
+\end{proposition}
+
+\begin{proof}
+It suffices to construct an uncountable family of measurable sets
+$(\omega_i)_{i\in I}$ such that
+\[
+  \mu(\omega_i\triangle\omega_j)>0
+  \qquad
+  (i\neq j).
+\]
+Indeed,
+\[
+  \|\chi_{\omega_i}-\chi_{\omega_j}\|_\infty=1.
+\]
+Hence the open balls
+\[
+  O_i
+  =
+  B_{L^\infty}
+  \left(
+    \chi_{\omega_i},\frac12
+  \right)
+\]
+are pairwise disjoint, and
+Lemma~\ref{lem:uncountable-open-family} applies.
+
+For a nonatomic part of positive measure, the standard divisibility property
+of nonatomic measures provides measurable sets of continuously varying
+measure and hence an uncountable family of distinct measurable sets. If the
+space is purely atomic but has infinitely many atoms $(A_n)$, then
+\[
+  \omega_J=\bigcup_{n\in J}A_n,
+  \qquad
+  J\subset\mathbb N,
+\]
+gives an uncountable family indexed by the power set of $\mathbb N$.
+\end{proof}
+
+
+For measurable subsets of $\mathbb R^N$, the principal structural properties
+may therefore be summarized as follows:
+\[
+\begin{array}{c|c|c|c}
+  \text{Space}
+  &
+  \text{Reflexive}
+  &
+  \text{Separable}
+  &
+  \text{Dual space}
+  \\ \hline
+  L^p,\ 1<p<\infty
+  &
+  \text{Yes}
+  &
+  \text{Yes}
+  &
+  L^{p'}
+  \\
+  L^1
+  &
+  \text{No}
+  &
+  \text{Yes}
+  &
+  L^\infty
+  \\
+  L^\infty
+  &
+  \text{No}
+  &
+  \text{No}
+  &
+  \text{strictly larger than }L^1
+\end{array}
+\]
+
+
+\begin{exercise}[A basic dual functional]
+Let $1<p<\infty$ and let $E\subset\Omega$ be measurable with
+$\mu(E)<\infty$. Define
+\[
+  \Lambda_E(f)
+  =
+  \int_E f\,d\mu,
+  \qquad
+  f\in L^p(\Omega).
+\]
+Show that $\Lambda_E\in(L^p)^*$ and compute its norm.
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Write
+\[
+  \Lambda_E(f)
+  =
+  \int_\Omega \chi_E f\,d\mu
+\]
+and use the identification
+\[
+  (L^p)^*=L^{p'}.
+\]
+Since
+\[
+  \|\chi_E\|_{p'}
+  =
+  \mu(E)^{1/p'},
+\]
+the representation theorem gives the answer directly. To verify sharpness
+without invoking the norm identity abstractly, test against a suitable multiple
+of $\chi_E$.
+\end{solution}
+
+
+\begin{exercise}[A concrete weakly convergent sequence]
+Let $\Omega=(0,1)$, $1<p<\infty$, and
+\[
+  g_n(x)=n^{1/p}e^{-nx}.
+\]
+Show that
+\[
+  g_n(x)\longrightarrow0
+  \qquad\text{for every }x>0,
+\]
+that $(g_n)$ is bounded in $L^p(0,1)$, but does not converge strongly to
+$0$ in $L^p(0,1)$. Prove nevertheless that
+\[
+  g_n\rightharpoonup0
+  \qquad\text{in }L^p(0,1).
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Compute
+\[
+  \|g_n\|_p^p
+  =
+  n\int_0^1e^{-npx}\,dx,
+\]
+which converges to a positive constant. Thus strong convergence fails.
+
+For weak convergence, use the boundedness of $(g_n)$ and the a.e. convergence
+to $0$. Reflexivity gives weakly convergent subsequences; any such weak limit
+must coincide a.e. with the pointwise limit. Hence every weakly convergent
+subsequence has limit $0$, which forces the whole sequence to converge weakly
+to $0$.
+\end{solution}
+
+
+\begin{exercise}[Boundedness plus a.e. convergence]
+Let $1<p<\infty$ and let $(f_n)$ be bounded in $L^p(\Omega)$. Assume that
+\[
+  f_n(x)\longrightarrow f(x)
+  \qquad\text{a.e. on }\Omega.
+\]
+Prove that
+\[
+  f\in L^p(\Omega)
+\]
+and
+\[
+  f_n\rightharpoonup f
+  \qquad\text{in }L^p(\Omega).
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Fatou's lemma first gives
+\[
+  \|f\|_p
+  \le
+  \liminf_{n\to\infty}\|f_n\|_p,
+\]
+so $f\in L^p$.
+
+By reflexivity, every subsequence has a further subsequence
+$f_{n_j}\rightharpoonup g$. By Exercise~\ref{ex:mazur-tail-convex-combinations},
+choose $h_k\in\operatorname{conv}\{f_{n_j}:j\ge k\}$ with $h_k\to g$ in $L^p$.
+These tail convex combinations converge to $f$ wherever $f_n\to f$.
+By Theorem~\ref{thm:lp-strong-subsequence}, a subsequence of $(h_k)$ converges
+to $g$ a.e. Thus $g=f$ a.e., so $f_n\rightharpoonup f$ by the subsequence
+criterion. One can also identify $g$ by testing against bounded functions
+supported on sets of finite measure.
+\end{solution}
+
+% Primary: Brezis, Chapter 4, Section 4.4
+% Secondary: Folland, L^p/integration background;
+%            Bressan, Appendix A.5, for mollification cross-checks
+% Promoted exercises: none
+% Comments audited: deferred to the chapter Comments section
+
+\section{Convolution and Regularization}
+\label{sec:convolution-regularization}
+
+Convolution combines the translation structure of $\mathbb R^N$ with the
+$L^p$ estimates developed above. Its most important role here is that it
+provides a systematic way to replace rough functions by smooth ones without
+losing control of the relevant norms.
+
+We begin with the basic $L^1$--$L^p$ estimate.
+
+\begin{theorem}[Young's inequality for convolution]
+\label{thm:young-convolution-l1-lp}
+Let
+\[
+  f\in L^1(\mathbb R^N),
+  \qquad
+  g\in L^p(\mathbb R^N),
+  \qquad
+  1\le p\le\infty.
+\]
+Then, for almost every $x\in\mathbb R^N$, the function
+\[
+  y\longmapsto f(x-y)g(y)
+\]
+is integrable. We define
+\[
+  (f*g)(x)
+  =
+  \int_{\mathbb R^N}f(x-y)g(y)\,dy.
+\]
+Moreover,
+\[
+  f*g\in L^p(\mathbb R^N)
+\]
+and
+\begin{equation}
+\label{eq:young-l1-lp}
+  \boxed{
+  \|f*g\|_p
+  \le
+  \|f\|_1\|g\|_p.
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The case $p=\infty$ follows directly from
+\[
+  |(f*g)(x)|
+  \le
+  \|g\|_\infty
+  \int_{\mathbb R^N}|f(x-y)|\,dy
+  =
+  \|f\|_1\|g\|_\infty.
+\]
+
+Assume first that $p=1$. Set
+\[
+  F(x,y)=f(x-y)g(y).
+\]
+For almost every $y$,
+\[
+  \int_{\mathbb R^N}|F(x,y)|\,dx
+  =
+  |g(y)|
+  \int_{\mathbb R^N}|f(x-y)|\,dx
+  =
+  |g(y)|\|f\|_1.
+\]
+Hence
+\[
+  \int_{\mathbb R^N}\int_{\mathbb R^N}
+  |F(x,y)|\,dx\,dy
+  =
+  \|f\|_1\|g\|_1.
+\]
+Tonelli's and Fubini's theorems therefore imply that $f*g$ is defined
+a.e. and
+\[
+  \|f*g\|_1
+  \le
+  \|f\|_1\|g\|_1.
+\]
+
+Now let $1<p<\infty$. Applying the case $p=1$ to $|f|$ and $|g|^p$, we
+know that
+\[
+  (|f|*|g|^p)(x)<\infty
+\]
+for a.e. $x$. For such $x$, Hölder's inequality gives
+\begin{align*}
+  \int_{\mathbb R^N}|f(x-y)||g(y)|\,dy
+  &=
+  \int_{\mathbb R^N}
+  |f(x-y)|^{1/p'}
+  |f(x-y)|^{1/p}|g(y)|\,dy
+  \\
+  &\le
+  \left(
+    \int_{\mathbb R^N}|f(x-y)|\,dy
+  \right)^{1/p'}
+  \left(
+    \int_{\mathbb R^N}
+    |f(x-y)||g(y)|^p\,dy
+  \right)^{1/p}.
+\end{align*}
+Consequently,
+\[
+  |(f*g)(x)|^p
+  \le
+  \|f\|_1^{p/p'}
+  (|f|*|g|^p)(x).
+\]
+Integrating and using the $L^1$ case once more,
+\begin{align*}
+  \|f*g\|_p^p
+  &\le
+  \|f\|_1^{p/p'}
+  \bigl\||f|*|g|^p\bigr\|_1
+  \\
+  &\le
+  \|f\|_1^{p/p'}
+  \|f\|_1
+  \|g\|_p^p
+  =
+  \|f\|_1^p\|g\|_p^p.
+\end{align*}
+Taking the $p$th root proves \eqref{eq:young-l1-lp}.
+\end{proof}
+
+
+For a function $f$ on $\mathbb R^N$, we write
+\[
+  \check f(x)=f(-x).
+\]
+
+\begin{proposition}[Duality formula for convolution]
+\label{prop:convolution-duality}
+Let
+\[
+  f\in L^1(\mathbb R^N),
+  \qquad
+  g\in L^p(\mathbb R^N),
+  \qquad
+  h\in L^{p'}(\mathbb R^N),
+\]
+where $1\le p\le\infty$. Then
+\begin{equation}
+\label{eq:convolution-duality}
+  \int_{\mathbb R^N}(f*g)(x)h(x)\,dx
+  =
+  \int_{\mathbb R^N}
+  g(y)(\check f*h)(y)\,dy.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:young-convolution-l1-lp} and Hölder's inequality,
+\[
+  \int_{\mathbb R^N}
+  |h(x)|
+  \int_{\mathbb R^N}
+  |f(x-y)||g(y)|\,dy\,dx
+  \le
+  \|f\|_1\|g\|_p\|h\|_{p'}.
+\]
+Hence Fubini's theorem applies. Therefore
+\begin{align*}
+  \int_{\mathbb R^N}(f*g)(x)h(x)\,dx
+  &=
+  \int_{\mathbb R^N}
+  g(y)
+  \left(
+    \int_{\mathbb R^N}
+    f(x-y)h(x)\,dx
+  \right)dy
+  \\
+  &=
+  \int_{\mathbb R^N}
+  g(y)(\check f*h)(y)\,dy.
+\end{align*}
+\end{proof}
+
+\begin{remark}
+For fixed $f\in L^1$, convolution defines a bounded operator
+\[
+  C_f:L^p\longrightarrow L^p,
+  \qquad
+  C_fg=f*g,
+\]
+with
+\[
+  \|C_f\|\le\|f\|_1.
+\]
+Proposition~\ref{prop:convolution-duality} says that, under the
+$L^p$--$L^{p'}$ duality pairing, the transpose operation replaces $f$ by
+$\check f$. Thus even the elementary convolution estimate already fits the
+operator-theoretic viewpoint of the preceding chapters.
+\end{remark}
+
+
+\subsection{Support and Local Regularity}
+
+For continuous functions the support is defined pointwise. For $L^p$
+functions, however, representatives differing on a null set must have the
+same support. We therefore use an essential notion.
+
+\begin{proposition}[Essential support]
+\label{prop:essential-support}
+Let $f:\mathbb R^N\to\mathbb R$ be measurable, and consider the family
+$\mathcal O$ of all open sets $U\subset\mathbb R^N$ such that
+\[
+  f=0
+  \qquad
+  \text{a.e. on }U.
+\]
+Set
+\[
+  \omega=\bigcup_{U\in\mathcal O}U.
+\]
+Then
+\[
+  f=0
+  \qquad
+  \text{a.e. on }\omega.
+\]
+We define
+\[
+  \operatorname{supp}f
+  =
+  \mathbb R^N\setminus\omega.
+\]
+\end{proposition}
+
+\begin{proof}
+The only point requiring attention is that $\mathcal O$ may be uncountable.
+Since $\mathbb R^N$ has a countable basis $(O_j)_{j\ge1}$, the open set
+$\omega$ can be written as a countable union of basis elements $O_j$, each
+contained in some $U\in\mathcal O$. Hence $f=0$ a.e. on every such $O_j$,
+and therefore $f=0$ a.e. on their union $\omega$.
+\end{proof}
+
+This definition depends only on the equivalence class of $f$: if
+$f_1=f_2$ a.e., then
+\[
+  \operatorname{supp}f_1
+  =
+  \operatorname{supp}f_2.
+\]
+If $f$ is continuous, it coincides with the usual support
+\[
+  \overline{\{x\in\mathbb R^N:f(x)\neq0\}}.
+\]
+
+For sets $A,B\subset\mathbb R^N$, write
+\[
+  A+B
+  =
+  \{a+b:a\in A,\ b\in B\}.
+\]
+
+\begin{proposition}[Support of a convolution]
+\label{prop:support-convolution}
+Let
+\[
+  f\in L^1(\mathbb R^N),
+  \qquad
+  g\in L^p(\mathbb R^N),
+  \qquad
+  1\le p\le\infty.
+\]
+Then
+\begin{equation}
+\label{eq:support-convolution}
+  \operatorname{supp}(f*g)
+  \subset
+  \overline{
+    \operatorname{supp}f+\operatorname{supp}g
+  }.
+\end{equation}
+In particular, if one of the two supports is compact, the Minkowski sum on
+the right is closed and the closure may be omitted.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  x\notin
+  \overline{
+    \operatorname{supp}f+\operatorname{supp}g
+  }.
+\]
+Then $x$ belongs to an open neighborhood disjoint from
+$\operatorname{supp}f+\operatorname{supp}g$. For almost every point $z$ in
+this neighborhood and almost every $y$, either
+\[
+  y\notin\operatorname{supp}g
+\]
+or
+\[
+  z-y\notin\operatorname{supp}f.
+\]
+Thus
+\[
+  f(z-y)g(y)=0
+  \qquad
+  \text{for a.e. }y,
+\]
+and therefore
+\[
+  (f*g)(z)=0
+  \qquad
+  \text{a.e. in that neighborhood}.
+\]
+The definition of essential support gives
+\eqref{eq:support-convolution}.
+\end{proof}
+
+In particular, if both $f$ and $g$ have compact support, then $f*g$ also
+has compact support.
+
+
+\begin{definition}
+Let $\Omega\subset\mathbb R^N$ be open and let $1\le p\le\infty$. We say
+that
+\[
+  f\in L^p_{\mathrm{loc}}(\Omega)
+\]
+if
+\[
+  f\chi_K\in L^p(\Omega)
+\]
+for every compact set $K\subset\Omega$.
+\end{definition}
+
+Since every compact subset of $\mathbb R^N$ has finite measure,
+\[
+  L^p_{\mathrm{loc}}(\Omega)
+  \subset
+  L^1_{\mathrm{loc}}(\Omega),
+  \qquad
+  1\le p\le\infty.
+\]
+
+\begin{proposition}[Continuity created by convolution]
+\label{prop:convolution-continuity}
+Let
+\[
+  f\in C_c(\mathbb R^N),
+  \qquad
+  g\in L^1_{\mathrm{loc}}(\mathbb R^N).
+\]
+Then $(f*g)(x)$ is defined for every $x\in\mathbb R^N$ and
+\[
+  f*g\in C(\mathbb R^N).
+\]
+\end{proposition}
+
+\begin{proof}
+For fixed $x$, the function $y\mapsto f(x-y)g(y)$ is supported in the
+compact set
+\[
+  x-\operatorname{supp}f,
+\]
+so it is integrable.
+
+Let $x_n\to x$. Choose a compact set $K$ containing
+\[
+  x_n-\operatorname{supp}f
+\]
+for every $n$, as well as $x-\operatorname{supp}f$. Since $f$ is uniformly
+continuous, there exists $\varepsilon_n\to0$ such that
+\[
+  |f(x_n-y)-f(x-y)|
+  \le
+  \varepsilon_n\chi_K(y).
+\]
+Consequently,
+\[
+  |(f*g)(x_n)-(f*g)(x)|
+  \le
+  \varepsilon_n
+  \int_K|g(y)|\,dy
+  \longrightarrow0.
+\]
+\end{proof}
+
+
+We use the standard notation
+\[
+  C_c^k(\Omega)
+  =
+  C^k(\Omega)\cap C_c(\Omega),
+  \qquad
+  C_c^\infty(\Omega)
+  =
+  \bigcap_{k\ge0}C_c^k(\Omega).
+\]
+For a multi-index
+\[
+  \alpha=(\alpha_1,\ldots,\alpha_N),
+  \qquad
+  |\alpha|=\alpha_1+\cdots+\alpha_N,
+\]
+we write
+\[
+  D^\alpha
+  =
+  \frac{\partial^{|\alpha|}}
+  {\partial x_1^{\alpha_1}\cdots\partial x_N^{\alpha_N}}.
+\]
+
+\begin{proposition}[Differentiation under convolution]
+\label{prop:differentiate-convolution}
+Let $k\ge1$,
+\[
+  f\in C_c^k(\mathbb R^N),
+  \qquad
+  g\in L^1_{\mathrm{loc}}(\mathbb R^N).
+\]
+Then
+\[
+  f*g\in C^k(\mathbb R^N)
+\]
+and
+\begin{equation}
+\label{eq:differentiate-convolution}
+  D^\alpha(f*g)
+  =
+  (D^\alpha f)*g,
+  \qquad
+  |\alpha|\le k.
+\end{equation}
+In particular,
+\[
+  f\in C_c^\infty(\mathbb R^N)
+  \quad\Longrightarrow\quad
+  f*g\in C^\infty(\mathbb R^N).
+\]
+\end{proposition}
+
+\begin{proof}
+By induction it suffices to prove the result for first derivatives. Fix
+$x\in\mathbb R^N$. For $|h|<1$, the fundamental theorem of calculus gives
+\begin{align*}
+  &f(x+h-y)-f(x-y)-h\cdot\nabla f(x-y)
+  \\
+  &\qquad
+  =
+  \int_0^1
+  h\cdot
+  \bigl[
+    \nabla f(x+sh-y)-\nabla f(x-y)
+  \bigr]\,ds.
+\end{align*}
+Since $\nabla f$ is uniformly continuous,
+\[
+  |f(x+h-y)-f(x-y)-h\cdot\nabla f(x-y)|
+  \le
+  |h|\varepsilon(|h|)
+\]
+with
+\[
+  \varepsilon(r)\longrightarrow0
+  \qquad
+  (r\to0).
+\]
+
+Choose a compact set $K$ containing
+\[
+  x+\overline{B(0,1)}-\operatorname{supp}f.
+\]
+The expression on the left vanishes for $y\notin K$, and hence
+\begin{align*}
+  &\left|
+    (f*g)(x+h)-(f*g)(x)
+    -
+    h\cdot((\nabla f)*g)(x)
+  \right|
+  \\
+  &\qquad\le
+  |h|\varepsilon(|h|)
+  \int_K|g(y)|\,dy.
+\end{align*}
+Dividing by $|h|$ and letting $h\to0$ yields
+\[
+  \nabla(f*g)
+  =
+  (\nabla f)*g.
+\]
+Iteration gives \eqref{eq:differentiate-convolution}.
+\end{proof}
+
+The essential mechanism is worth retaining: the rough function $g$ is never
+differentiated; all derivatives fall on the smooth convolution kernel.
+
+
+\subsection{Mollifiers and Approximation}
+
+\begin{definition}[Mollifiers]
+\label{def:mollifier}
+A sequence $(\rho_n)_{n\ge1}$ is called a sequence of \emph{mollifiers} if
+\[
+  \rho_n\in C_c^\infty(\mathbb R^N),
+  \qquad
+  \rho_n\ge0,
+  \qquad
+  \int_{\mathbb R^N}\rho_n(x)\,dx=1,
+\]
+and
+\[
+  \operatorname{supp}\rho_n
+  \subset
+  \overline{B(0,1/n)}.
+\]
+\end{definition}
+
+A standard construction starts from
+\[
+  \rho(x)
+  =
+  C
+  \begin{cases}
+    \exp\!\left(\dfrac{1}{|x|^2-1}\right),
+      & |x|<1,\\[2mm]
+    0,
+      & |x|\ge1,
+  \end{cases}
+\]
+where $C>0$ is chosen so that
+\[
+  \int_{\mathbb R^N}\rho=1.
+\]
+Then
+\[
+  \rho_n(x)
+  =
+  n^N\rho(nx)
+\]
+is a sequence of mollifiers.
+
+
+\begin{proposition}[Approximation of continuous functions]
+\label{prop:mollifier-continuous}
+Let $f\in C(\mathbb R^N)$. Then
+\[
+  \rho_n*f\longrightarrow f
+\]
+uniformly on every compact subset of $\mathbb R^N$.
+\end{proposition}
+
+\begin{proof}
+Let $K\subset\mathbb R^N$ be compact. Given $\varepsilon>0$, continuity
+of $f$ and compactness imply that there exists $\delta>0$ such that
+\[
+  |f(x-y)-f(x)|<\varepsilon
+\]
+whenever
+\[
+  x\in K,
+  \qquad
+  |y|<\delta.
+\]
+For $n>1/\delta$,
+\begin{align*}
+  |(\rho_n*f)(x)-f(x)|
+  &=
+  \left|
+    \int_{\mathbb R^N}
+    [f(x-y)-f(x)]\rho_n(y)\,dy
+  \right|
+  \\
+  &\le
+  \int_{B(0,1/n)}
+  |f(x-y)-f(x)|\rho_n(y)\,dy
+  \\
+  &\le
+  \varepsilon
+  \int_{\mathbb R^N}\rho_n
+  =
+  \varepsilon
+\end{align*}
+for every $x\in K$.
+\end{proof}
+
+
+\begin{theorem}[$L^p$ approximation by mollifiers]
+\label{thm:mollifier-lp}
+Let
+\[
+  f\in L^p(\mathbb R^N),
+  \qquad
+  1\le p<\infty.
+\]
+Then
+\begin{equation}
+\label{eq:mollifier-lp-convergence}
+  \boxed{
+  \rho_n*f\longrightarrow f
+  \quad\text{strongly in }L^p(\mathbb R^N).
+  }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\varepsilon>0$. By the density of $C_c(\mathbb R^N)$ in
+$L^p(\mathbb R^N)$, choose $f_1\in C_c(\mathbb R^N)$ such that
+\[
+  \|f-f_1\|_p<\varepsilon.
+\]
+By Proposition~\ref{prop:mollifier-continuous},
+\[
+  \rho_n*f_1\longrightarrow f_1
+\]
+uniformly on compact sets. Moreover,
+Proposition~\ref{prop:support-convolution} gives
+\[
+  \operatorname{supp}(\rho_n*f_1)
+  \subset
+  \overline{B(0,1/n)}
+  +
+  \operatorname{supp}f_1
+  \subset
+  \overline{B(0,1)}
+  +
+  \operatorname{supp}f_1,
+\]
+and the last set is a fixed compact set. Therefore
+\[
+  \|\rho_n*f_1-f_1\|_p
+  \longrightarrow0.
+\]
+
+Finally,
+\[
+  \rho_n*f-f
+  =
+  \rho_n*(f-f_1)
+  +
+  (\rho_n*f_1-f_1)
+  +
+  (f_1-f).
+\]
+Young's inequality and $\|\rho_n\|_1=1$ yield
+\[
+  \|\rho_n*f-f\|_p
+  \le
+  2\|f-f_1\|_p
+  +
+  \|\rho_n*f_1-f_1\|_p.
+\]
+Hence
+\[
+  \limsup_{n\to\infty}
+  \|\rho_n*f-f\|_p
+  \le
+  2\varepsilon.
+\]
+Since $\varepsilon>0$ is arbitrary,
+\[
+  \|\rho_n*f-f\|_p\longrightarrow0.
+\]
+\end{proof}
+
+
+\begin{corollary}[Density of smooth compactly supported functions]
+\label{cor:cc-infty-dense-lp}
+Let $\Omega\subset\mathbb R^N$ be open and
+\[
+  1\le p<\infty.
+\]
+Then
+\begin{equation}
+\label{eq:cc-infty-dense}
+  \boxed{
+  \overline{C_c^\infty(\Omega)}^{\,L^p(\Omega)}
+  =
+  L^p(\Omega).
+  }
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $f\in L^p(\Omega)$ and extend it by zero:
+\[
+  \bar f(x)
+  =
+  \begin{cases}
+    f(x), & x\in\Omega,\\
+    0, & x\notin\Omega.
+  \end{cases}
+\]
+Then
+\[
+  \bar f\in L^p(\mathbb R^N).
+\]
+
+Choose compact sets
+\[
+  K_n
+  =
+  \left\{
+    x\in\Omega:
+    |x|\le n,\ 
+    \operatorname{dist}(x,\Omega^c)\ge\frac{2}{n}
+  \right\}.
+\]
+Then
+\[
+  K_n\subset\Omega,
+  \qquad
+  \bigcup_{n=1}^\infty K_n=\Omega.
+\]
+Set
+\[
+  g_n=\chi_{K_n}\bar f,
+  \qquad
+  f_n=\rho_n*g_n.
+\]
+By the support estimate,
+\[
+  \operatorname{supp}f_n
+  \subset
+  K_n+\overline{B(0,1/n)}
+  \subset\Omega,
+\]
+while Proposition~\ref{prop:differentiate-convolution} gives
+\[
+  f_n\in C_c^\infty(\Omega).
+\]
+
+Furthermore,
+\begin{align*}
+  \|f_n-\bar f\|_{L^p(\mathbb R^N)}
+  &\le
+  \|\rho_n*(g_n-\bar f)\|_p
+  +
+  \|\rho_n*\bar f-\bar f\|_p
+  \\
+  &\le
+  \|g_n-\bar f\|_p
+  +
+  \|\rho_n*\bar f-\bar f\|_p.
+\end{align*}
+The first term tends to zero by dominated convergence, and the second by
+Theorem~\ref{thm:mollifier-lp}. Therefore
+\[
+  f_n\longrightarrow f
+  \qquad
+  \text{in }L^p(\Omega).
+\]
+\end{proof}
+
+
+The preceding density theorem leads to a basic uniqueness principle that
+will later underlie the definition of weak derivatives.
+
+\begin{corollary}[Fundamental lemma for test functions]
+\label{cor:fundamental-lemma-test-functions}
+Let $\Omega\subset\mathbb R^N$ be open and
+\[
+  u\in L^1_{\mathrm{loc}}(\Omega).
+\]
+Assume that
+\begin{equation}
+\label{eq:test-functions-zero}
+  \int_\Omega u\varphi\,dx
+  =
+  0
+  \qquad
+  \forall\varphi\in C_c^\infty(\Omega).
+\end{equation}
+Then
+\[
+  u=0
+  \qquad
+  \text{a.e. on }\Omega.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $g\in L^\infty(\mathbb R^N)$ have compact support contained in
+$\Omega$, and set
+\[
+  g_n=\rho_n*g.
+\]
+For $n$ sufficiently large,
+\[
+  g_n\in C_c^\infty(\Omega),
+\]
+so \eqref{eq:test-functions-zero} gives
+\[
+  \int_\Omega ug_n\,dx=0.
+\]
+
+By Theorem~\ref{thm:mollifier-lp}, applied with $p=1$,
+\[
+  g_n\longrightarrow g
+  \qquad
+  \text{in }L^1(\mathbb R^N).
+\]
+After passing to a subsequence,
+\[
+  g_n(x)\longrightarrow g(x)
+  \qquad
+  \text{a.e.}
+\]
+Moreover, Young's inequality gives
+\[
+  \|g_n\|_\infty
+  \le
+  \|g\|_\infty.
+\]
+For large $n$, all the supports of $g_n$ lie in a fixed compact subset of
+$\Omega$. Since $u$ is locally integrable, dominated convergence therefore
+yields
+\[
+  \int_\Omega ug\,dx=0.
+\]
+
+Now let $K\subset\Omega$ be compact and choose
+\[
+  g(x)
+  =
+  \chi_K(x)\operatorname{sign}u(x).
+\]
+Then
+\[
+  0
+  =
+  \int_\Omega ug\,dx
+  =
+  \int_K|u|\,dx.
+\]
+Thus $u=0$ a.e. on every compact subset of $\Omega$. Taking a countable
+compact exhaustion of $\Omega$ proves
+\[
+  u=0
+  \qquad
+  \text{a.e. on }\Omega.
+\]
+\end{proof}
+
+\begin{remark}
+The restriction $p<\infty$ in
+Theorem~\ref{thm:mollifier-lp} is essential. Mollification does not in
+general converge in the $L^\infty$ norm. At the endpoint $p=\infty$, the
+natural replacement is weak-* convergence. This distinction will recur
+whenever regularization is combined with compactness arguments.
+\end{remark}
+
+
+\begin{exercise}[Local mollification]
+Let $\Omega\subset\mathbb R^N$ be open,
+$1\le p<\infty$, and
+\[
+  u\in L^p_{\mathrm{loc}}(\Omega).
+\]
+Set
+\[
+  \Omega_{1/n}
+  =
+  \left\{
+    x\in\Omega:
+    \operatorname{dist}(x,\Omega^c)>\frac1n
+  \right\},
+\]
+and define
+\[
+  u_n(x)
+  =
+  \int_\Omega\rho_n(x-y)u(y)\,dy,
+  \qquad
+  x\in\Omega_{1/n}.
+\]
+Prove that
+\[
+  u_n\in C^\infty(\Omega_{1/n})
+\]
+and that
+\[
+  u_n\longrightarrow u
+  \qquad
+  \text{in }L^p_{\mathrm{loc}}(\Omega).
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Fix $K\Subset\Omega$ and choose a compact neighborhood
+$K_1\Subset\Omega$. For large $n$, convolution on $K$ only sees the values
+of $u$ in $K_1$. Multiply $u$ by a compactly supported cutoff equal to $1$
+near $K$, extend the resulting function by zero to $\mathbb R^N$, and apply
+Proposition~\ref{prop:differentiate-convolution} together with
+Theorem~\ref{thm:mollifier-lp}.
+\end{solution}
+
+
+\begin{exercise}[Weak-* regularization in $L^\infty$]
+Let
+\[
+  u\in L^\infty(\mathbb R^N)
+\]
+and set
+\[
+  u_n=\rho_n*u.
+\]
+Prove that
+\[
+  \|u_n\|_\infty\le\|u\|_\infty
+\]
+and
+\[
+  u_n\overset{*}{\rightharpoonup}u
+  \qquad
+  \text{in }L^\infty(\mathbb R^N).
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+The norm estimate is Young's inequality. For $\varphi\in L^1$, use
+Proposition~\ref{prop:convolution-duality}:
+\[
+  \int_{\mathbb R^N}u_n\varphi
+  =
+  \int_{\mathbb R^N}
+  u(\check\rho_n*\varphi).
+\]
+The sequence $(\check\rho_n)$ is again an approximate identity, so
+\[
+  \check\rho_n*\varphi\longrightarrow\varphi
+  \qquad
+  \text{in }L^1.
+\]
+The desired weak-* convergence follows immediately.
+\end{solution}
+
+
+\begin{exercise}[Positivity detected by test functions]
+Let
+\[
+  u\in L^1_{\mathrm{loc}}(\Omega).
+\]
+Assume that
+\[
+  \int_\Omega u\varphi\,dx\ge0
+\]
+for every
+\[
+  \varphi\in C_c^\infty(\Omega),
+  \qquad
+  \varphi\ge0.
+\]
+Prove that
+\[
+  u\ge0
+  \qquad
+  \text{a.e. on }\Omega.
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Repeat the argument of
+Corollary~\ref{cor:fundamental-lemma-test-functions}, now starting from an
+arbitrary nonnegative bounded function $g$ with compact support in $\Omega$.
+Since
+\[
+  \rho_n*g\ge0,
+\]
+pass to the limit to obtain
+\[
+  \int_\Omega ug\,dx\ge0.
+\]
+Finally localize to a compact set $K\Subset\Omega$ and choose
+\[
+  g
+  =
+  \chi_K\chi_{\{u<0\}}.
+\]
+This forces the negative part of $u$ to vanish on $K$; exhaust $\Omega$ by
+compact sets.
+\end{solution}
+
+% Primary: Brezis, Chapter 4, Section 4.5
+% Secondary: previous section on convolution and mollification
+% Promoted exercises: none
+% Comments audited: yes
+
+\section{Criterion for Strong Compactness in \texorpdfstring{$L^p$}{Lᵖ}}
+\label{sec:strong-compactness-lp}
+
+Weak compactness is supplied by reflexivity when $1<p<\infty$, but many
+applications require convergence in the strong $L^p$ topology. The purpose
+of this section is to give a practical criterion for such compactness.
+
+We begin with the classical model in spaces of continuous functions.
+
+\begin{theorem}[Ascoli--Arzelà]
+\label{thm:ascoli-arzela}
+Let $K$ be a compact metric space and let
+\[
+  \mathcal H\subset C(K)
+\]
+be bounded. Assume that $\mathcal H$ is uniformly equicontinuous, namely,
+for every $\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  d(x_1,x_2)<\delta
+  \quad\Longrightarrow\quad
+  |f(x_1)-f(x_2)|<\varepsilon
+\]
+for every $f\in\mathcal H$. Then $\mathcal H$ has compact closure in
+$C(K)$.
+\end{theorem}
+
+The theorem will not be reproved here. Its $L^p$ analogue replaces pointwise
+equicontinuity by uniform control of translations.
+
+\begin{definition}[Translation operator]
+For $h\in\mathbb R^N$ and a measurable function $f$ on $\mathbb R^N$, set
+\[
+  (\tau_hf)(x)=f(x+h).
+\]
+\end{definition}
+
+Notice that
+\[
+  \|\tau_hf\|_p=\|f\|_p,
+  \qquad
+  1\le p\le\infty.
+\]
+
+
+\begin{theorem}[Kolmogorov--Riesz--Fréchet]
+\label{thm:kolmogorov-riesz-frechet}
+Let
+\[
+  1\le p<\infty
+\]
+and let $\mathcal F$ be a bounded subset of
+$L^p(\mathbb R^N)$. Assume that
+\begin{equation}
+\label{eq:uniform-translation-condition}
+  \lim_{|h|\to0}
+  \|\tau_hf-f\|_p
+  =
+  0
+  \qquad
+  \text{uniformly for }f\in\mathcal F.
+\end{equation}
+Equivalently, for every $\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  \|\tau_hf-f\|_p<\varepsilon
+\]
+whenever
+\[
+  f\in\mathcal F,
+  \qquad
+  |h|<\delta.
+\]
+
+Then, for every measurable set
+\[
+  \Omega\subset\mathbb R^N,
+  \qquad
+  |\Omega|<\infty,
+\]
+the family of restrictions
+\[
+  \mathcal F|_\Omega
+  =
+  \{f|_\Omega:f\in\mathcal F\}
+\]
+has compact closure in $L^p(\Omega)$.
+\end{theorem}
+
+\begin{proof}
+Fix $\varepsilon>0$. Since $\mathcal F$ is bounded, set
+\[
+  M=\sup_{f\in\mathcal F}\|f\|_p<\infty.
+\]
+Let $(\rho_n)$ be the sequence of mollifiers introduced in the preceding
+section. The proof proceeds in four steps.
+
+\medskip
+
+\noindent
+\textbf{Step 1: uniform approximation by mollification.}
+By \eqref{eq:uniform-translation-condition}, there exists $\delta>0$ such
+that
+\[
+  \|\tau_hf-f\|_p<\varepsilon
+  \qquad
+  \forall f\in\mathcal F,\quad |h|<\delta.
+\]
+Choose $n$ so large that
+\[
+  \frac1n<\delta.
+\]
+Since
+\[
+  (\rho_n*f)(x)-f(x)
+  =
+  \int_{\mathbb R^N}
+  \rho_n(y)
+  \bigl[f(x-y)-f(x)\bigr]\,dy,
+\]
+Hölder's inequality with respect to the probability measure
+$\rho_n(y)\,dy$ gives
+\[
+  |(\rho_n*f)(x)-f(x)|^p
+  \le
+  \int_{\mathbb R^N}
+  |f(x-y)-f(x)|^p\rho_n(y)\,dy.
+\]
+Integrating in $x$ and applying Fubini,
+\begin{align*}
+  \|\rho_n*f-f\|_p^p
+  &\le
+  \int_{\mathbb R^N}
+  \rho_n(y)
+  \int_{\mathbb R^N}
+  |f(x-y)-f(x)|^p\,dx\,dy
+  \\
+  &=
+  \int_{B(0,1/n)}
+  \rho_n(y)
+  \|\tau_{-y}f-f\|_p^p\,dy
+  \\
+  &<
+  \varepsilon^p.
+\end{align*}
+Hence
+\begin{equation}
+\label{eq:uniform-mollifier-approximation}
+  \|\rho_n*f-f\|_p<\varepsilon
+  \qquad
+  \forall f\in\mathcal F.
+\end{equation}
+
+\medskip
+
+\noindent
+\textbf{Step 2: uniform boundedness and equicontinuity after regularization.}
+For fixed $n$, Hölder's inequality gives
+\begin{equation}
+\label{eq:mollified-family-linfty}
+  \|\rho_n*f\|_\infty
+  \le
+  \|\rho_n\|_{p'}\|f\|_p
+  \le
+  C_nM,
+  \qquad
+  f\in\mathcal F,
+\end{equation}
+where
+\[
+  C_n=\|\rho_n\|_{p'}.
+\]
+Moreover,
+\[
+  \nabla(\rho_n*f)
+  =
+  (\nabla\rho_n)*f,
+\]
+so
+\[
+  \|\nabla(\rho_n*f)\|_\infty
+  \le
+  \|\nabla\rho_n\|_{p'}\|f\|_p
+  \le
+  C_n' M.
+\]
+Therefore
+\begin{equation}
+\label{eq:mollified-family-lipschitz}
+  |(\rho_n*f)(x_1)-(\rho_n*f)(x_2)|
+  \le
+  C_n'M|x_1-x_2|
+\end{equation}
+for every $f\in\mathcal F$ and every
+$x_1,x_2\in\mathbb R^N$.
+
+Thus the regularized family
+\[
+  \rho_n*\mathcal F
+  =
+  \{\rho_n*f:f\in\mathcal F\}
+\]
+is uniformly bounded and uniformly equicontinuous on bounded sets.
+
+\medskip
+
+\noindent
+\textbf{Step 3: reduction to a bounded subset of $\Omega$.}
+We claim that there exists a bounded measurable set
+\[
+  \omega\subset\Omega
+\]
+such that
+\begin{equation}
+\label{eq:small-tail-inside-omega}
+  \|f\|_{L^p(\Omega\setminus\omega)}
+  <2\varepsilon
+  \qquad
+  \forall f\in\mathcal F.
+\end{equation}
+Indeed, by \eqref{eq:uniform-mollifier-approximation},
+\begin{align*}
+  \|f\|_{L^p(\Omega\setminus\omega)}
+  &\le
+  \|f-\rho_n*f\|_{L^p(\mathbb R^N)}
+  +
+  \|\rho_n*f\|_{L^p(\Omega\setminus\omega)}
+  \\
+  &<
+  \varepsilon
+  +
+  \|\rho_n*f\|_\infty
+  |\Omega\setminus\omega|^{1/p}.
+\end{align*}
+By \eqref{eq:mollified-family-linfty},
+\[
+  \|\rho_n*f\|_\infty\le C_nM
+\]
+uniformly in $f$. Since $|\Omega|<\infty$, we may choose a bounded measurable
+$\omega\subset\Omega$ such that
+\[
+  C_nM|\Omega\setminus\omega|^{1/p}<\varepsilon.
+\]
+This proves \eqref{eq:small-tail-inside-omega}.
+
+\medskip
+
+\noindent
+\textbf{Step 4: total boundedness.}
+Since $L^p(\Omega)$ is complete, it is enough to prove that
+$\mathcal F|_\Omega$ is totally bounded.
+
+Consider
+\[
+  \mathcal H
+  =
+  \left\{
+    (\rho_n*f)|_{\overline\omega}:
+    f\in\mathcal F
+  \right\}
+  \subset
+  C(\overline\omega).
+\]
+The set $\overline\omega$ is compact, and by
+\eqref{eq:mollified-family-linfty}--\eqref{eq:mollified-family-lipschitz},
+$\mathcal H$ is uniformly bounded and uniformly equicontinuous. Hence
+Theorem~\ref{thm:ascoli-arzela} implies that $\mathcal H$ has compact
+closure in $C(\overline\omega)$.
+
+Since
+\[
+  \|v\|_{L^p(\omega)}
+  \le
+  |\omega|^{1/p}\|v\|_{C(\overline\omega)},
+\]
+the family $\mathcal H$ also has compact closure in $L^p(\omega)$.
+Therefore there exist
+\[
+  g_1,\ldots,g_m\in L^p(\omega)
+\]
+such that
+\[
+  \mathcal H
+  \subset
+  \bigcup_{i=1}^m
+  B_{L^p(\omega)}(g_i,\varepsilon).
+\]
+
+Extend each $g_i$ by zero to $\Omega$:
+\[
+  \bar g_i(x)
+  =
+  \begin{cases}
+    g_i(x), & x\in\omega,\\
+    0, & x\in\Omega\setminus\omega.
+  \end{cases}
+\]
+Given $f\in\mathcal F$, choose $i$ such that
+\[
+  \|\rho_n*f-g_i\|_{L^p(\omega)}
+  <\varepsilon.
+\]
+Then
+\begin{align*}
+  \|f-\bar g_i\|_{L^p(\Omega)}
+  &\le
+  \|f\|_{L^p(\Omega\setminus\omega)}
+  +
+  \|f-g_i\|_{L^p(\omega)}
+  \\
+  &\le
+  2\varepsilon
+  +
+  \|f-\rho_n*f\|_{L^p(\omega)}
+  +
+  \|\rho_n*f-g_i\|_{L^p(\omega)}
+  \\
+  &<
+  4\varepsilon.
+\end{align*}
+Thus $\mathcal F|_\Omega$ can be covered by finitely many
+$L^p(\Omega)$-balls of arbitrarily small radius. Hence it is totally
+bounded, and its closure is compact.
+\end{proof}
+
+\begin{remark}
+Condition~\eqref{eq:uniform-translation-condition} is the $L^p$ analogue
+of equicontinuity in Ascoli--Arzelà. The proof converts this ``integral
+equicontinuity'' into ordinary equicontinuity by mollification:
+\[
+\begin{gathered}
+  \text{translation control}
+  \longrightarrow
+  \text{uniform mollification}
+\\[2pt]
+{}\longrightarrow
+  \text{Ascoli--Arzelà}
+  \longrightarrow
+  \text{strong compactness}.\end{gathered}
+\]
+For a bounded domain, this is often applied after extending the functions
+to all of $\mathbb R^N$.
+\end{remark}
+
+
+The preceding theorem only gives compactness after restriction to a
+finite-measure set. On all of $\mathbb R^N$, mass may escape to infinity;
+one therefore needs an additional tightness condition.
+
+\begin{corollary}[Global strong compactness]
+\label{cor:global-kolmogorov-riesz}
+Let
+\[
+  1\le p<\infty
+\]
+and let $\mathcal F$ be a bounded subset of $L^p(\mathbb R^N)$. Assume
+\eqref{eq:uniform-translation-condition} and, in addition, that
+\begin{equation}
+\label{eq:lp-tightness}
+  \forall\varepsilon>0\quad
+  \exists\,\Omega\subset\mathbb R^N
+  \text{ bounded and measurable}
+\end{equation}
+such that
+\[
+  \|f\|_{L^p(\mathbb R^N\setminus\Omega)}
+  <\varepsilon
+  \qquad
+  \forall f\in\mathcal F.
+\]
+Then $\mathcal F$ has compact closure in $L^p(\mathbb R^N)$.
+\end{corollary}
+
+\begin{proof}
+Fix $\varepsilon>0$ and choose a bounded measurable set $\Omega$ satisfying
+\eqref{eq:lp-tightness}. By
+Theorem~\ref{thm:kolmogorov-riesz-frechet},
+$\mathcal F|_\Omega$ has compact closure in $L^p(\Omega)$. Hence there exist
+\[
+  g_1,\ldots,g_m\in L^p(\Omega)
+\]
+such that
+\[
+  \mathcal F|_\Omega
+  \subset
+  \bigcup_{i=1}^m
+  B_{L^p(\Omega)}(g_i,\varepsilon).
+\]
+Extend each $g_i$ by zero outside $\Omega$, obtaining
+$\bar g_i\in L^p(\mathbb R^N)$. For every $f\in\mathcal F$, some $i$
+satisfies
+\[
+  \|f-g_i\|_{L^p(\Omega)}<\varepsilon,
+\]
+and therefore
+\[
+  \|f-\bar g_i\|_{L^p(\mathbb R^N)}
+  \le
+  \|f-g_i\|_{L^p(\Omega)}
+  +
+  \|f\|_{L^p(\mathbb R^N\setminus\Omega)}
+  <2\varepsilon.
+\]
+Thus $\mathcal F$ is totally bounded in $L^p(\mathbb R^N)$, and the
+conclusion follows from completeness.
+\end{proof}
+
+\begin{remark}
+The converse is also true: a relatively compact subset of
+$L^p(\mathbb R^N)$ is bounded, satisfies uniform translation continuity,
+and is uniformly tight in the sense of \eqref{eq:lp-tightness}. Hence these
+conditions give a complete characterization of relatively compact subsets
+of $L^p(\mathbb R^N)$. The converse direction will be treated in the
+chapter-end exercises.
+\end{remark}
+
+
+We conclude with an important application to convolution families. First we
+record the translation-continuity fact used in the proof.
+
+\begin{lemma}[Continuity of translations in $L^q$]
+\label{lem:translation-continuity-lq}
+Let
+\[
+  G\in L^q(\mathbb R^N),
+  \qquad
+  1\le q<\infty.
+\]
+Then
+\[
+  \lim_{h\to0}
+  \|\tau_hG-G\|_q
+  =
+  0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\varepsilon>0$. By the density of $C_c(\mathbb R^N)$ in
+$L^q(\mathbb R^N)$, choose
+\[
+  G_1\in C_c(\mathbb R^N)
+\]
+such that
+\[
+  \|G-G_1\|_q<\varepsilon.
+\]
+Using translation invariance of the $L^q$ norm,
+\begin{align*}
+  \|\tau_hG-G\|_q
+  &\le
+  \|\tau_hG-\tau_hG_1\|_q
+  +
+  \|\tau_hG_1-G_1\|_q
+  +
+  \|G_1-G\|_q
+  \\
+  &\le
+  2\varepsilon
+  +
+  \|\tau_hG_1-G_1\|_q.
+\end{align*}
+Since $G_1$ is continuous and compactly supported,
+\[
+  \|\tau_hG_1-G_1\|_q\longrightarrow0.
+\]
+Hence
+\[
+  \limsup_{h\to0}\|\tau_hG-G\|_q
+  \le
+  2\varepsilon.
+\]
+Since $\varepsilon>0$ is arbitrary, the result follows.
+\end{proof}
+
+
+\begin{corollary}[Compactness of convolution families]
+\label{cor:convolution-family-compact}
+Let
+\[
+  G\in L^1(\mathbb R^N)
+\]
+be fixed, and let
+\[
+  \mathcal B\subset L^p(\mathbb R^N),
+  \qquad
+  1\le p<\infty,
+\]
+be bounded. Define
+\[
+  \mathcal F
+  =
+  G*\mathcal B
+  =
+  \{G*u:u\in\mathcal B\}.
+\]
+Then, for every measurable set
+\[
+  \Omega\subset\mathbb R^N,
+  \qquad
+  |\Omega|<\infty,
+\]
+the family $\mathcal F|_\Omega$ has compact closure in $L^p(\Omega)$.
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  M=\sup_{u\in\mathcal B}\|u\|_p<\infty.
+\]
+Young's inequality gives
+\[
+  \|G*u\|_p
+  \le
+  \|G\|_1\|u\|_p
+  \le
+  M\|G\|_1,
+\]
+so $\mathcal F$ is bounded in $L^p(\mathbb R^N)$.
+
+If
+\[
+  f=G*u,
+  \qquad
+  u\in\mathcal B,
+\]
+then
+\[
+  \tau_hf-f
+  =
+  (\tau_hG-G)*u.
+\]
+Hence
+\[
+  \|\tau_hf-f\|_p
+  \le
+  \|\tau_hG-G\|_1\|u\|_p
+  \le
+  M\|\tau_hG-G\|_1.
+\]
+By Lemma~\ref{lem:translation-continuity-lq},
+\[
+  \|\tau_hG-G\|_1\longrightarrow0.
+\]
+Thus the translation condition
+\eqref{eq:uniform-translation-condition} holds uniformly on $\mathcal F$,
+and Theorem~\ref{thm:kolmogorov-riesz-frechet} applies.
+\end{proof}
+
+
+\begin{exercise}[Translations of a characteristic function]
+Let
+\[
+  Q=(0,1)^N,
+  \qquad
+  f=\chi_Q,
+\]
+and let $1\le p<\infty$. Show that
+\[
+  \|\tau_hf-f\|_p^p
+  =
+  |(Q-h)\triangle Q|,
+\]
+where $\triangle$ denotes the symmetric difference. Deduce directly that
+\[
+  \|\tau_hf-f\|_p\longrightarrow0
+  \qquad
+  \text{as }h\to0.
+\]
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Since the difference of two characteristic functions takes only the values
+$0,\pm1$,
+\[
+  |\chi_{Q-h}-\chi_Q|^p
+  =
+  \chi_{(Q-h)\triangle Q}.
+\]
+It remains to estimate the measure of the thin boundary strips created by
+translating the cube. Their total measure tends to zero with $|h|$.
+\end{solution}
+
+
+\begin{exercise}[Escape to infinity]
+Let $0\neq f\in C_c(\mathbb R^N)$ and define
+\[
+  f_n(x)=f(x-ne_1),
+  \qquad
+  n\ge1,
+\]
+where $e_1=(1,0,\ldots,0)$. Prove that $(f_n)$ is bounded in
+$L^p(\mathbb R^N)$ and satisfies
+\[
+  \lim_{|h|\to0}
+  \|\tau_hf_n-f_n\|_p
+  =
+  0
+\]
+uniformly in $n$, but $(f_n)$ has no strongly convergent subsequence in
+$L^p(\mathbb R^N)$.
+
+Explain which hypothesis of
+Corollary~\ref{cor:global-kolmogorov-riesz} fails.
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Translation invariance gives
+\[
+  \|f_n\|_p=\|f\|_p
+\]
+and
+\[
+  \|\tau_hf_n-f_n\|_p
+  =
+  \|\tau_hf-f\|_p.
+\]
+For indices sufficiently far apart, the compact supports of $f_n$ and
+$f_m$ are disjoint, so
+\[
+  \|f_n-f_m\|_p^p
+  =
+  2\|f\|_p^p.
+\]
+Thus no subsequence can be Cauchy. The missing property is uniform
+tightness: the mass of $f_n$ moves arbitrarily far from every fixed bounded
+set.
+\end{solution}
+
+
+\begin{exercise}[A globally compact convolution family]
+Let
+\[
+  G\in C_c(\mathbb R^N),
+  \qquad
+  1\le p<\infty,
+\]
+and let $\mathcal B\subset L^p(\mathbb R^N)$ be bounded. Assume that there
+exists a fixed compact set $K$ such that
+\[
+  \operatorname{supp}u\subset K
+  \qquad
+  \forall u\in\mathcal B.
+\]
+Prove that
+\[
+  G*\mathcal B
+\]
+has compact closure in $L^p(\mathbb R^N)$.
+\end{exercise}
+
+\begin{solution}[Solution idea]
+Corollary~\ref{cor:convolution-family-compact} gives uniform translation
+control. Moreover,
+\[
+  \operatorname{supp}(G*u)
+  \subset
+  \operatorname{supp}G+K
+\]
+for every $u\in\mathcal B$, and the right-hand side is a fixed compact set.
+Thus the tightness condition is automatic. Apply
+Corollary~\ref{cor:global-kolmogorov-riesz}.
+\end{solution}
+
+\section{Comments on Chapter 6}
+\label{sec:lp-comments}
+
+The theory developed in this chapter is only the beginning of the role played
+by $L^p$ spaces in analysis. We collect here several directions that extend
+the preceding results. They will not be developed systematically, but each
+will reappear naturally in later parts of analysis and partial differential
+equations.
+
+\paragraph{1. Egorov's theorem.}
+Almost-everywhere convergence is substantially weaker than uniform
+convergence. On a set of finite measure, however, the difference can be made
+arbitrarily small in measure.
+
+Let $|\Omega|<\infty$ and let $(f_n)$ be measurable functions such that
+\[
+  f_n(x)\longrightarrow f(x)
+  \qquad
+  \text{a.e. on }\Omega,
+\]
+with $|f|<\infty$ a.e. Then, for every $\varepsilon>0$, there exists a
+measurable set $A\subset\Omega$ such that
+\[
+  |\Omega\setminus A|<\varepsilon
+\]
+and
+\[
+  f_n\longrightarrow f
+  \qquad
+  \text{uniformly on }A.
+\]
+
+Thus almost-everywhere convergence may be viewed as ``almost uniform''
+convergence on finite-measure spaces. Together with Fatou's lemma, dominated
+convergence, and Vitali's theorem, Egorov's theorem belongs to the basic
+collection of tools for passing between pointwise and integral convergence.
+
+For proofs and further discussion, see Folland,
+\emph{Real Analysis}; Halmos, \emph{Measure Theory}; or Royden--Fitzpatrick,
+\emph{Real Analysis}.
+
+
+\paragraph{2. Weak compactness in $L^1$: the Dunford--Pettis theorem.}
+The endpoint space $L^1$ is not reflexive, so boundedness alone does not
+produce weak compactness. The missing property is uniform control against
+concentration.
+
+Let $\mathcal F$ be a bounded subset of $L^1(\Omega)$. The
+Dunford--Pettis theorem states that $\mathcal F$ has relatively compact
+closure for the weak topology
+\[
+  \sigma(L^1,L^\infty)
+\]
+if and only if $\mathcal F$ is equi-integrable, namely:
+for every $\varepsilon>0$ there exists $\delta>0$ such that
+\[
+  \int_A |f|\,d\mu<\varepsilon
+\]
+for every $f\in\mathcal F$ and every measurable $A$ with
+\[
+  |A|<\delta,
+\]
+and, in addition, for every $\varepsilon>0$ there exists a measurable
+$\omega\subset\Omega$ with $|\omega|<\infty$ such that
+\[
+  \int_{\Omega\setminus\omega}|f|\,d\mu<\varepsilon
+  \qquad
+  \forall f\in\mathcal F.
+\]
+
+The two conditions rule out two distinct defects: concentration on sets of
+small measure and escape of mass to infinity. This should be compared with
+the translation and tightness conditions in the
+Kolmogorov--Riesz--Fréchet theorem.
+
+A classical reference is Dunford--Schwartz,
+\emph{Linear Operators, Part I}. See also Diestel's work on weak compactness
+and Brezis' Problem~23 for a functional-analytic treatment.
+
+
+\paragraph{3. Radon measures and concentration.}
+Another way to deal with the lack of weak compactness in $L^1$ is to enlarge
+the ambient space.
+
+Let $\Omega\subset\mathbb R^N$ be bounded and open. Set
+\[
+  E=C(\overline\Omega),
+  \qquad
+  \mathcal M(\overline\Omega)=E^*.
+\]
+Elements of $\mathcal M(\overline\Omega)$ are Radon measures. Every
+$f\in L^1(\Omega)$ determines an element of $\mathcal M(\overline\Omega)$
+through
+\[
+  \langle T_f,\varphi\rangle
+  =
+  \int_\Omega f\varphi\,dx,
+  \qquad
+  \varphi\in C(\overline\Omega).
+\]
+Moreover,
+\[
+  \|T_f\|_{\mathcal M(\overline\Omega)}
+  =
+  \|f\|_{L^1(\Omega)}.
+\]
+
+Thus $L^1(\Omega)$ embeds isometrically into the larger dual space
+$\mathcal M(\overline\Omega)$. Since $C(\overline\Omega)$ is separable,
+bounded sequences of Radon measures possess weak-* convergent subsequences.
+The limit need not belong to $L^1$: concentration may produce a singular
+measure, for instance a Dirac mass.
+
+The Riesz representation theorem identifies
+$\mathcal M(\overline\Omega)$ with finite signed Borel measures:
+for every $\mu\in\mathcal M(\overline\Omega)$ there exists a unique finite
+signed Borel measure $\nu$ such that
+\[
+  \langle\mu,\varphi\rangle
+  =
+  \int_{\overline\Omega}\varphi\,d\nu
+  \qquad
+  \forall\varphi\in C(\overline\Omega).
+\]
+
+This viewpoint is fundamental in the calculus of variations, geometric
+measure theory, conservation laws, and concentration phenomena. For the
+measure-theoretic theory see Folland, \emph{Real Analysis}, or Rudin,
+\emph{Real and Complex Analysis}.
+
+
+\paragraph{4. Vector-valued $L^p$ spaces and the Bochner integral.}
+Let $E$ be a Banach space. One may consider functions
+\[
+  u:\Omega\longrightarrow E
+\]
+and define the Bochner spaces
+\[
+  L^p(\Omega;E)
+\]
+by requiring an appropriate strong measurability condition together with
+\[
+  \int_\Omega \|u(x)\|_E^p\,d\mu(x)<\infty
+\]
+when $p<\infty$.
+
+Many scalar results extend to this setting. In particular, if $E$ is
+reflexive and
+\[
+  1<p<\infty,
+\]
+then $L^p(\Omega;E)$ is reflexive; under the standard hypotheses one has
+\[
+  \bigl(L^p(\Omega;E)\bigr)^*
+  \simeq
+  L^{p'}(\Omega;E^*).
+\]
+
+These spaces are indispensable for evolution equations. A typical unknown
+is a trajectory
+\[
+  t\longmapsto u(t)\in E,
+\]
+and spaces such as
+\[
+  L^p(0,T;E)
+\]
+provide the natural setting for estimates in time with values in a spatial
+Banach space.
+
+Classical references include Yosida, \emph{Functional Analysis}, and
+Dunford--Schwartz. For a modern Banach-space treatment see
+Hytönen--van Neerven--Veraar--Weis,
+\emph{Analysis in Banach Spaces}.
+
+
+\paragraph{5. Interpolation.}
+The elementary interpolation inequality
+\[
+  \|f\|_r
+  \le
+  \|f\|_p^\theta
+  \|f\|_q^{1-\theta}
+\]
+is the simplest manifestation of a much broader principle: operator bounds
+at two endpoint spaces often imply bounds at all intermediate exponents.
+
+A basic form is the Schur--M.~Riesz--Thorin theorem. Suppose
+$|\Omega|<\infty$ and
+\[
+  T:L^1(\Omega)\longrightarrow L^1(\Omega),
+  \qquad
+  T:L^\infty(\Omega)\longrightarrow L^\infty(\Omega)
+\]
+are bounded realizations of the same linear operator, with
+\[
+  \|T\|_{L^1\to L^1}\le M_1,
+  \qquad
+  \|T\|_{L^\infty\to L^\infty}\le M_\infty.
+\]
+Then, for every $1<p<\infty$,
+\[
+  T:L^p(\Omega)\longrightarrow L^p(\Omega)
+\]
+is bounded and
+\[
+  \|T\|_{L^p\to L^p}
+  \le
+  M_1^{1/p}M_\infty^{1/p'}.
+\]
+
+Interpolation subsequently developed into several theories, including
+complex interpolation, real interpolation, and interpolation of Sobolev
+and Besov spaces. Standard references are Bergh--Löfström,
+\emph{Interpolation Spaces}, and Stein--Weiss,
+\emph{Introduction to Fourier Analysis on Euclidean Spaces}. For applications
+in harmonic analysis, see also Grafakos, \emph{Classical Fourier Analysis}.
+
+
+\paragraph{6. The general Young inequality.}
+The convolution estimate proved in Section~\ref{sec:convolution-regularization}
+has the following more symmetric form. Let
+\[
+  1\le p,q,r\le\infty,
+  \qquad
+  \frac1r
+  =
+  \frac1p+\frac1q-1
+  \ge0.
+\]
+Then
+\[
+  f\in L^p(\mathbb R^N),
+  \qquad
+  g\in L^q(\mathbb R^N)
+\]
+imply
+\[
+  f*g\in L^r(\mathbb R^N)
+\]
+and
+\[
+  \boxed{
+  \|f*g\|_r
+  \le
+  \|f\|_p\|g\|_q.
+  }
+\]
+The proof is included among the chapter exercises.
+
+
+\paragraph{7. Convolution and distributions.}
+The usefulness of convolution becomes substantially greater after passing
+from functions to distributions. If $P(D)$ is a constant-coefficient
+differential operator, a distribution $E$ satisfying
+\[
+  P(D)E=\delta_0
+\]
+is called a fundamental solution. Whenever the convolution is meaningful,
+\[
+  u=E*f
+\]
+then satisfies
+\[
+  P(D)u=f.
+\]
+
+The Malgrange--Ehrenpreis theorem asserts that every nonzero
+constant-coefficient differential operator possesses a fundamental solution.
+For example, in dimension three,
+\[
+  E(x)
+  =
+  -\frac{1}{4\pi|x|}
+\]
+is a fundamental solution of the Laplacian.
+
+This observation is one of the principal bridges from functional analysis
+to distribution theory and PDE. The systematic theory belongs to the theory
+of distributions; classical references are Schwartz,
+\emph{Théorie des distributions}, and Hörmander,
+\emph{The Analysis of Linear Partial Differential Operators I}.
+
+
+\begin{remark}[Further references]
+The references emphasized by Brezis for the topics above include
+Halmos, Folland, Hewitt--Stromberg, Dunford--Schwartz, Yosida,
+Bergh--Löfström, Stein--Weiss, Lions--Magenes, and Schwartz.
+
+For the particular viewpoint of these notes, the following division is
+especially useful:
+\[
+\setlength{\arraycolsep}{2.5pt}
+\begin{array}{c|l}
+  \text{Topic} & \text{Suggested reference} \\ \hline
+  \text{Measure and Radon measures}
+    & \text{Folland, \emph{Real Analysis}}\\
+  L^1\text{ weak compactness}
+    & \text{Dunford--Schwartz, \emph{Linear Operators I}}\\
+  \text{Interpolation}
+    & \text{Bergh--Löfström, \emph{Interpolation Spaces}}\\
+  \text{Harmonic-analysis applications}
+    & \text{Stein--Weiss or Grafakos}\\
+  \text{Vector-valued }L^p
+    & \text{Yosida; Hytönen--van Neerven--Veraar--Weis}\\
+  \text{Distributions and fundamental solutions}
+    & \text{Schwartz; Hörmander}
+\end{array}
+\]
+The latter modern references supplement, rather than replace, the references
+listed by Brezis.
+\end{remark}
+
+\section{Exercises}
+\label{sec:lp-exercises}
+
+The following problems emphasize the structural aspects of $L^p$ spaces:
+operator-theoretic arguments, convexity, weak convergence, nonlinear maps,
+convolution, and compactness.
+
+
+% ============================================================
+% Exercise 1: Brezis 4.7
+% ============================================================
+
+\begin{exercise}[Multiplication operators]
+Let
+\[
+  1\le q\le p\le\infty
+\]
+and let $a:\Omega\to\mathbb R$ be measurable. Assume that
+\[
+  au\in L^q(\Omega)
+  \qquad
+  \forall u\in L^p(\Omega).
+\]
+Prove that $a\in L^r(\Omega)$, where
+\[
+  \frac1r=\frac1q-\frac1p,
+\]
+with the usual conventions. Thus
+\[
+  r=
+  \begin{cases}
+    \dfrac{pq}{p-q}, & q<p<\infty,\\[2mm]
+    \infty, & q=p<\infty,\\
+    q, & p=\infty.
+  \end{cases}
+\]
+\end{exercise}
+
+\begin{solution}
+Consider
+\[
+  T:L^p(\Omega)\longrightarrow L^q(\Omega),
+  \qquad
+  Tu=au.
+\]
+We first show that $T$ has closed graph. Suppose
+\[
+  u_n\to u
+  \quad\text{in }L^p,
+  \qquad
+  au_n\to v
+  \quad\text{in }L^q.
+\]
+Passing to subsequences,
+\[
+  u_n(x)\to u(x)
+  \qquad\text{a.e.}
+\]
+and
+\[
+  a(x)u_n(x)\to v(x)
+  \qquad\text{a.e.}
+\]
+Hence
+\[
+  v=au
+  \qquad\text{a.e.}
+\]
+Therefore the graph is closed. By the closed graph theorem,
+\begin{equation}
+\label{eq:multiplier-bound}
+  \|au\|_q
+  \le
+  C\|u\|_p
+  \qquad
+  \forall u\in L^p.
+\end{equation}
+
+Assume first that
+\[
+  q<p<\infty.
+\]
+Then
+\[
+  r=\frac{pq}{p-q}.
+\]
+Let $E\subset\Omega$ have finite measure and let $a$ be bounded on $E$.
+Set
+\[
+  u=\chi_E|a|^{r/p}.
+\]
+Then $u\in L^p$ and
+\[
+  \|u\|_p^p
+  =
+  \int_E|a|^r.
+\]
+Moreover,
+\[
+  \|au\|_q^q
+  =
+  \int_E
+  |a|^{q(1+r/p)}.
+\]
+Since
+\[
+  q\left(1+\frac rp\right)=r,
+\]
+we obtain from \eqref{eq:multiplier-bound}
+\[
+  \left(
+    \int_E|a|^r
+  \right)^{1/q}
+  \le
+  C
+  \left(
+    \int_E|a|^r
+  \right)^{1/p}.
+\]
+Hence
+\[
+  \left(
+    \int_E|a|^r
+  \right)^{1/r}
+  \le C.
+\]
+Applying this to
+\[
+  E_{m,n}
+  =
+  \Omega_m\cap\{|a|\le n\},
+\]
+where $(\Omega_m)$ is a finite-measure exhaustion of $\Omega$, and then
+letting $m,n\to\infty$, monotone convergence yields
+\[
+  \|a\|_r\le C.
+\]
+
+Now assume $p=q<\infty$. If
+\[
+  A_\varepsilon
+  =
+  \{|a|>C+\varepsilon\}
+\]
+had positive measure, $\sigma$-finiteness would give a measurable
+$E\subset A_\varepsilon$ with
+\[
+  0<|E|<\infty.
+\]
+Taking $u=\chi_E$ in \eqref{eq:multiplier-bound},
+\[
+  (C+\varepsilon)|E|^{1/p}
+  <
+  \|a\chi_E\|_p
+  \le
+  C|E|^{1/p},
+\]
+a contradiction. Hence
+\[
+  \|a\|_\infty\le C.
+\]
+
+Finally, if $p=\infty$, the constant function $1$ belongs to $L^\infty$.
+Thus
+\[
+  a=T1\in L^q.
+\]
+\end{solution}
+
+
+% ============================================================
+% Exercise 2: Brezis 4.8
+% ============================================================
+
+\begin{exercise}[A Baire-category argument]
+Let $X$ be a closed vector subspace of $L^1(\Omega)$. Assume that
+\[
+  X
+  \subset
+  \bigcup_{1<q\le\infty}L^q(\Omega).
+\]
+Prove that there exists $p>1$ such that
+\[
+  X\subset L^p(\Omega).
+\]
+Moreover, prove that there exists $C>0$ such that
+\[
+  \|f\|_p
+  \le
+  C\|f\|_1
+  \qquad
+  \forall f\in X.
+\]
+\end{exercise}
+
+\begin{solution}
+For $n\ge1$, put
+\[
+  p_n=1+\frac1n
+\]
+and define
+\[
+  X_n
+  =
+  \left\{
+    f\in X\cap L^{p_n}(\Omega):
+    \|f\|_{p_n}\le n
+  \right\}.
+\]
+
+We claim that
+\[
+  X=\bigcup_{n=1}^\infty X_n.
+\]
+Indeed, let $f\in X$. By assumption $f\in L^q$ for some $q>1$. Since also
+$f\in L^1$, interpolation gives
+\[
+  f\in L^{p_n}
+\]
+for all sufficiently large $n$. Moreover,
+\[
+  \|f\|_{p_n}
+\]
+remains bounded as $p_n\downarrow1$, so for sufficiently large $n$,
+\[
+  \|f\|_{p_n}\le n.
+\]
+
+Each $X_n$ is closed in $X$ with respect to the $L^1$ norm. Indeed, suppose
+$f_k\in X_n$ and
+\[
+  f_k\to f
+  \qquad\text{in }L^1.
+\]
+After passing to a subsequence,
+\[
+  f_k\to f
+  \qquad\text{a.e.}
+\]
+Fatou's lemma gives
+\[
+  \|f\|_{p_n}^{p_n}
+  \le
+  \liminf_{k\to\infty}\|f_k\|_{p_n}^{p_n}
+  \le
+  n^{p_n}.
+\]
+Thus $f\in X_n$.
+
+Since $X$ is a Banach space for the $L^1$ norm, Baire's theorem implies that
+some $X_n$ has nonempty interior in $X$. Hence there exist
+$f_0\in X$ and $\rho>0$ such that
+\[
+  B_X(f_0,\rho)\subset X_n.
+\]
+In particular,
+\[
+  \|f_0\|_{p_n}\le n.
+\]
+If $h\in X$ and
+\[
+  \|h\|_1<\rho,
+\]
+then $f_0+h\in X_n$, so
+\[
+  \|h\|_{p_n}
+  \le
+  \|f_0+h\|_{p_n}+\|f_0\|_{p_n}
+  \le
+  2n.
+\]
+
+For arbitrary $h\neq0$, apply the preceding estimate to
+\[
+  \lambda h,
+  \qquad
+  \lambda=\frac{\rho}{2\|h\|_1}.
+\]
+Then
+\[
+  \|\lambda h\|_1=\frac\rho2<\rho,
+\]
+and therefore
+\[
+  \lambda\|h\|_{p_n}\le2n.
+\]
+Hence
+\[
+  \|h\|_{p_n}
+  \le
+  \frac{4n}{\rho}\|h\|_1.
+\]
+Taking
+\[
+  p=p_n
+\]
+proves both assertions.
+\end{solution}
+
+
+% ============================================================
+% Exercise 3: Brezis 4.10
+% ============================================================
+
+\begin{exercise}[Convex integrands]
+Assume $|\Omega|<\infty$, let $1\le p<\infty$, and let
+\[
+  j:\mathbb R\longrightarrow\mathbb R
+\]
+be convex and continuous. Define
+\[
+  J:L^p(\Omega)\longrightarrow(-\infty,+\infty]
+\]
+by
+\[
+  J(u)
+  =
+  \begin{cases}
+    \displaystyle\int_\Omega j(u(x))\,dx,
+      & j(u)\in L^1(\Omega),\\[3mm]
+    +\infty,
+      & \text{otherwise}.
+  \end{cases}
+\]
+
+\begin{enumerate}
+  \item Prove that $J$ is convex.
+  \item Prove that $J$ is lower semicontinuous.
+  \item Prove that, for $f\in L^{p'}(\Omega)$,
+  \[
+    J^*(f)
+    =
+    \begin{cases}
+      \displaystyle\int_\Omega j^*(f(x))\,dx,
+        & j^*(f)\in L^1(\Omega),\\[3mm]
+      +\infty,
+        & \text{otherwise}.
+    \end{cases}
+  \]
+  \item Prove that
+  \[
+    f\in\partial J(u)
+    \quad\Longleftrightarrow\quad
+    f(x)\in\partial j(u(x))
+    \quad\text{for a.e. }x.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+For $\theta\in[0,1]$,
+\[
+  j(\theta u+(1-\theta)v)
+  \le
+  \theta j(u)+(1-\theta)j(v)
+\]
+pointwise. Integration gives
+\[
+  J(\theta u+(1-\theta)v)
+  \le
+  \theta J(u)+(1-\theta)J(v),
+\]
+so $J$ is convex.
+
+For lower semicontinuity, let
+\[
+  u_n\to u
+  \qquad\text{in }L^p.
+\]
+If $\liminf J(u_n)=+\infty$, there is nothing to prove. Otherwise pass to a
+subsequence such that
+\[
+  J(u_n)\to\liminf_kJ(u_k)
+\]
+and
+\[
+  u_n(x)\to u(x)
+  \qquad\text{a.e.}
+\]
+A finite continuous convex function has an affine minorant, so there exist
+$\alpha,\beta\in\mathbb R$ such that
+\[
+  j(t)\ge\alpha t+\beta.
+\]
+Set
+\[
+  \widetilde j(t)=j(t)-\alpha t-\beta\ge0.
+\]
+Since $|\Omega|<\infty$,
+\[
+  u_n\to u
+  \qquad\text{in }L^1.
+\]
+Fatou's lemma gives
+\[
+  \int_\Omega\widetilde j(u)
+  \le
+  \liminf_{n\to\infty}
+  \int_\Omega\widetilde j(u_n).
+\]
+Adding back the affine term yields
+\[
+  J(u)
+  \le
+  \liminf_{n\to\infty}J(u_n).
+\]
+
+Now define
+\[
+  j^*(s)
+  =
+  \sup_{t\in\mathbb R}\{st-j(t)\}.
+\]
+For every $u\in L^p$,
+\[
+  f(x)u(x)-j(u(x))
+  \le
+  j^*(f(x))
+\]
+a.e.; hence
+\[
+  J^*(f)
+  \le
+  \int_\Omega j^*(f).
+\]
+
+For the reverse inequality, enumerate $\mathbb Q$ as $(r_k)_{k\ge1}$ and set
+\[
+  m_n(s)
+  =
+  \max_{1\le k\le n}
+  \{sr_k-j(r_k)\}.
+\]
+Since $t\mapsto st-j(t)$ is continuous,
+\[
+  m_n(s)\uparrow j^*(s).
+\]
+Choose measurably an index $k_n(x)$ attaining the maximum and set
+\[
+  u_n(x)=r_{k_n(x)}.
+\]
+Then $u_n$ is a bounded simple function, hence $u_n\in L^p$, and
+\[
+  f(x)u_n(x)-j(u_n(x))
+  =
+  m_n(f(x)).
+\]
+Therefore
+\[
+  J^*(f)
+  \ge
+  \int_\Omega m_n(f).
+\]
+Since
+\[
+  m_n(f)+j(0)\ge0,
+\]
+monotone convergence yields
+\[
+  J^*(f)
+  \ge
+  \int_\Omega j^*(f).
+\]
+Thus equality holds, including the case when the right-hand side is
+$+\infty$.
+
+Finally,
+\[
+  f\in\partial J(u)
+\]
+is equivalent to the Fenchel equality
+\[
+  J(u)+J^*(f)
+  =
+  \int_\Omega fu.
+\]
+Pointwise Fenchel's inequality gives
+\[
+  j(u(x))+j^*(f(x))-f(x)u(x)\ge0.
+\]
+The integral of this nonnegative function vanishes exactly when
+\[
+  j(u(x))+j^*(f(x))
+  =
+  f(x)u(x)
+\]
+a.e. By the scalar Fenchel equality, this is equivalent to
+\[
+  f(x)\in\partial j(u(x))
+\]
+for almost every $x$.
+\end{solution}
+
+
+% ============================================================
+% Exercise 4: Brezis 4.12
+% ============================================================
+
+\begin{exercise}[Uniform convexity for $1<p\le2$]
+Let $1<p\le2$ and set
+\[
+  s=\frac p2.
+\]
+
+\begin{enumerate}
+  \item Prove that there exists $C=C_p$ such that
+  \[
+    |a-b|^p
+    \le
+    C
+    (|a|^p+|b|^p)^{1-s}
+    \left(
+      |a|^p+|b|^p
+      -
+      2\left|\frac{a+b}{2}\right|^p
+    \right)^s.
+  \]
+  \item Deduce that $L^p(\Omega)$ is uniformly convex.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Set
+\[
+  S=|a|^p+|b|^p,
+  \qquad
+  D=
+  |a|^p+|b|^p
+  -
+  2\left|\frac{a+b}{2}\right|^p.
+\]
+Both sides of the desired inequality are homogeneous of degree $p$, so it
+suffices to work on
+\[
+  S=1.
+\]
+
+On this compact set, $D\ge0$ by convexity, and
+\[
+  D=0
+  \quad\Longleftrightarrow\quad
+  a=b.
+\]
+Near the two points on $S=1$ satisfying $a=b$, a second-order expansion of
+$t\mapsto|t|^p$ gives
+\[
+  D\ge c_p|a-b|^2.
+\]
+Away from the diagonal the same inequality follows by compactness.
+Therefore
+\[
+  |a-b|^2\le C_pD.
+\]
+Raising to the power $p/2$ gives, when $S=1$,
+\[
+  |a-b|^p\le C_pD^{p/2}.
+\]
+Restoring the homogeneity yields
+\[
+  |a-b|^p
+  \le
+  C_p
+  S^{1-p/2}D^{p/2}.
+\]
+
+Now let $u,v\in L^p$ satisfy
+\[
+  \|u\|_p\le1,
+  \qquad
+  \|v\|_p\le1.
+\]
+Applying the scalar inequality pointwise and Hölder's inequality,
+\begin{align*}
+  \|u-v\|_p^p
+  &\le
+  C
+  \left(
+    \int_\Omega(|u|^p+|v|^p)
+  \right)^{1-s}
+  \\
+  &\qquad\times
+  \left[
+    \int_\Omega
+    \left(
+      |u|^p+|v|^p
+      -
+      2\left|\frac{u+v}{2}\right|^p
+    \right)
+  \right]^s
+  \\
+  &\le
+  C
+  \left[
+    2-
+    2\left\|
+      \frac{u+v}{2}
+    \right\|_p^p
+  \right]^s.
+\end{align*}
+Hence, if
+\[
+  \|u-v\|_p\ge\varepsilon,
+\]
+then
+\[
+  1-
+  \left\|
+    \frac{u+v}{2}
+  \right\|_p^p
+  \ge
+  c_p\varepsilon^2.
+\]
+Thus
+\[
+  \left\|
+    \frac{u+v}{2}
+  \right\|_p
+  \le
+  (1-c_p\varepsilon^2)^{1/p}
+  =
+  1-\delta_p(\varepsilon)
+\]
+for some $\delta_p(\varepsilon)>0$. This is uniform convexity.
+\end{solution}
+
+
+% ============================================================
+% Exercise 5: Brezis 4.17
+% ============================================================
+
+\begin{exercise}[Brezis--Lieb lemma]
+Let $1<p<\infty$.
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    \left|
+      |a+b|^p-|a|^p-|b|^p
+    \right|
+    \le
+    C_p
+    \left(
+      |a|^{p-1}|b|
+      +
+      |a||b|^{p-1}
+    \right).
+  \]
+
+  \item Let $(f_n)$ be bounded in $L^p(\Omega)$ and assume
+  \[
+    f_n\to f
+    \qquad\text{a.e.}
+  \]
+  Prove that
+  \[
+    \int_\Omega
+    \left(
+      |f_n|^p-|f_n-f|^p
+    \right)
+    \longrightarrow
+    \int_\Omega|f|^p.
+  \]
+
+  \item Deduce that if
+  \[
+    f_n\to f\quad\text{a.e.},
+    \qquad
+    \|f_n\|_p\to\|f\|_p,
+  \]
+  then
+  \[
+    f_n\to f
+    \qquad\text{strongly in }L^p.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+The scalar inequality follows from homogeneity and the mean-value theorem.
+Indeed, after normalization to
+\[
+  |a|+|b|=1,
+\]
+the quotient of the left-hand side by
+\[
+  |a|^{p-1}|b|+|a||b|^{p-1}
+\]
+extends continuously across the two axes and is bounded on the resulting
+compact set.
+
+Now put
+\[
+  g_n=f_n-f.
+\]
+Fatou's lemma gives $f\in L^p$, hence $(g_n)$ is bounded in $L^p$ and
+\[
+  g_n\to0
+  \qquad\text{a.e.}
+\]
+By the weak-convergence criterion for bounded a.e.-convergent sequences,
+\[
+  |g_n|\rightharpoonup0
+  \qquad\text{in }L^p
+\]
+and
+\[
+  |g_n|^{p-1}
+  \rightharpoonup0
+  \qquad\text{in }L^{p'}.
+\]
+Applying the scalar estimate with $a=g_n$ and $b=f$,
+\begin{align*}
+ &\left|
+   |f_n|^p-|g_n|^p-|f|^p
+ \right|
+ \\
+ &\qquad\le
+ C_p
+ \left(
+   |g_n|^{p-1}|f|
+   +
+   |g_n||f|^{p-1}
+ \right).
+\end{align*}
+Integrating,
+\[
+  \int_\Omega |g_n|^{p-1}|f|
+  \longrightarrow0
+\]
+because $|g_n|^{p-1}\rightharpoonup0$ in $L^{p'}$ and $f\in L^p$, while
+\[
+  \int_\Omega |g_n||f|^{p-1}
+  \longrightarrow0
+\]
+because $|g_n|\rightharpoonup0$ in $L^p$. Hence
+\[
+  \int_\Omega
+  \left|
+    |f_n|^p-|f_n-f|^p-|f|^p
+  \right|
+  \longrightarrow0.
+\]
+This proves the Brezis--Lieb identity.
+
+If now
+\[
+  \|f_n\|_p\to\|f\|_p,
+\]
+then
+\[
+  \|f_n-f\|_p^p
+  =
+  \|f_n\|_p^p-\|f\|_p^p+o(1)
+  \longrightarrow0.
+\]
+Thus $f_n\to f$ strongly.
+
+Alternatively, boundedness together with a.e. convergence gives
+$f_n\rightharpoonup f$, and the conclusion follows from the
+Radon--Riesz property of uniformly convex spaces.
+\end{solution}
+
+
+% ============================================================
+% Exercise 6: Brezis 4.18
+% ============================================================
+
+\begin{exercise}[Periodic oscillations and Rademacher functions]
+\label{ex:fa-periodic-oscillations}
+Let $1\le p\le\infty$ and let
+\[
+  f\in L^p_{\mathrm{loc}}(\mathbb R)
+\]
+be $T$-periodic. Set
+\[
+  \overline f
+  =
+  \frac1T\int_0^T f(t)\,dt
+\]
+and
+\[
+  u_n(x)=f(nx),
+  \qquad
+  x\in(0,1).
+\]
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    u_n\rightharpoonup\overline f
+  \]
+  with respect to the natural $L^p$--$L^{p'}$ pairing
+  (weak-* when $p=\infty$).
+
+  \item Determine
+  \[
+    \lim_{n\to\infty}
+    \|u_n-\overline f\|_p.
+  \]
+
+  \item Apply the result to $f(t)=\sin t$ and to a $1$-periodic function
+  taking the values $\alpha$ and $\beta$ on the two halves of a period.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+We first establish the periodic averaging formula
+\begin{equation}
+\label{eq:periodic-averaging}
+  \int_0^1 f(nx)\varphi(x)\,dx
+  \longrightarrow
+  \overline f
+  \int_0^1\varphi(x)\,dx
+\end{equation}
+for every $\varphi\in C([0,1])$.
+
+Divide $(0,1)$ into complete intervals of length $T/n$ and a remainder.
+On a complete interval,
+\[
+  x\in
+  \left[
+    \frac{kT}{n},
+    \frac{(k+1)T}{n}
+  \right],
+\]
+the substitution
+\[
+  t=nx-kT
+\]
+gives
+\[
+  \frac1n
+  \int_0^T
+  f(t)
+  \varphi\!\left(\frac{kT+t}{n}\right)dt.
+\]
+Uniform continuity of $\varphi$ allows replacement of the last factor by
+$\varphi(kT/n)$ with an error tending uniformly to zero. The resulting sum
+is a Riemann sum, and the remainder interval contributes $o(1)$.
+This proves \eqref{eq:periodic-averaging}.
+
+For $1<p<\infty$, the sequence $(u_n)$ is bounded in $L^p(0,1)$, and
+$C([0,1])$ is dense in $L^{p'}(0,1)$. Hence
+\eqref{eq:periodic-averaging} extends to every $L^{p'}$ test function.
+
+For $p=\infty$, the same argument applies because
+$C([0,1])$ is dense in $L^1(0,1)$.
+
+For $p=1$, let
+\[
+  f_M=T_Mf.
+\]
+The functions $f_M$ are bounded and periodic, so the preceding argument
+applies to $f_M(nx)$ against every $L^\infty$ test function, since
+$L^\infty(0,1)\subset L^1(0,1)$. Moreover,
+\[
+  \limsup_{n\to\infty}
+  \int_0^1
+  |f(nx)-f_M(nx)|\,dx
+  \le
+  \frac1T
+  \int_0^T|f-f_M|.
+\]
+Letting $M\to\infty$ completes the $p=1$ case.
+
+For $p<\infty$, apply periodic averaging to
+\[
+  |f-\overline f|^p.
+\]
+We obtain
+\[
+  \boxed{
+  \lim_{n\to\infty}
+  \|u_n-\overline f\|_p
+  =
+  \left(
+    \frac1T
+    \int_0^T|f(t)-\overline f|^p\,dt
+  \right)^{1/p}.
+  }
+\]
+For $p=\infty$,
+\[
+  \lim_{n\to\infty}
+  \|u_n-\overline f\|_\infty
+  =
+  \|f-\overline f\|_{L^\infty(0,T)}.
+\]
+
+If
+\[
+  f(t)=\sin t,
+\]
+then $\overline f=0$, so
+\[
+  \sin(nx)\rightharpoonup0
+\]
+and, for $p<\infty$,
+\[
+  \|\sin(nx)\|_p
+  \longrightarrow
+  \left(
+    \frac1{2\pi}
+    \int_0^{2\pi}|\sin t|^p\,dt
+  \right)^{1/p}.
+\]
+
+For the two-valued periodic function,
+\[
+  \overline f=\frac{\alpha+\beta}{2},
+\]
+and
+\[
+  \left|
+    f-\overline f
+  \right|
+  =
+  \frac{|\alpha-\beta|}{2}
+\]
+a.e. Hence
+\[
+  \|u_n-\overline f\|_p
+  \longrightarrow
+  \frac{|\alpha-\beta|}{2}
+\]
+for every $1\le p\le\infty$.
+\end{solution}
+
+
+% ============================================================
+% Exercise 7: Brezis 4.19
+% ============================================================
+
+\begin{exercise}[Weak convergence plus convergence of norms]
+Let $1<p<\infty$.
+
+\begin{enumerate}
+  \item Suppose
+  \[
+    f_n\rightharpoonup f
+    \qquad\text{in }L^p
+  \]
+  and
+  \[
+    \|f_n\|_p\longrightarrow\|f\|_p.
+  \]
+  Prove that
+  \[
+    f_n\longrightarrow f
+    \qquad\text{strongly in }L^p.
+  \]
+
+  \item Show that the corresponding statement fails in $L^1(0,1)$, even for
+  nonnegative functions.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+If $f=0$, the conclusion follows directly from
+\[
+  \|f_n\|_p\to0.
+\]
+Assume $\|f\|_p>0$. Set
+\[
+  u_n=\frac{f_n}{\|f_n\|_p},
+  \qquad
+  u=\frac{f}{\|f\|_p}.
+\]
+Then
+\[
+  u_n\rightharpoonup u,
+  \qquad
+  \|u_n\|_p=\|u\|_p=1.
+\]
+
+Suppose $u_n$ does not converge strongly to $u$. Then, after passing to a
+subsequence,
+\[
+  \|u_n-u\|_p\ge\varepsilon>0.
+\]
+Uniform convexity gives
+\[
+  \left\|
+    \frac{u_n+u}{2}
+  \right\|_p
+  \le
+  1-\delta
+\]
+for some $\delta>0$. But
+\[
+  \frac{u_n+u}{2}
+  \rightharpoonup u.
+\]
+Weak lower semicontinuity of the norm gives
+\[
+  1=\|u\|_p
+  \le
+  \liminf_{n\to\infty}
+  \left\|
+    \frac{u_n+u}{2}
+  \right\|_p
+  \le
+  1-\delta,
+\]
+a contradiction.
+
+For the endpoint counterexample, let $r$ be the $1$-periodic function
+\[
+  r(x)
+  =
+  \begin{cases}
+    1, & 0<x<1/2,\\
+    -1, & 1/2<x<1,
+  \end{cases}
+\]
+and set
+\[
+  r_n(x)=r(nx),
+  \qquad
+  f_n=1+r_n.
+\]
+Then
+\[
+  f_n\ge0,
+\]
+and \hyperref[ex:fa-periodic-oscillations]{Exercise~4.18} gives
+\[
+  f_n\rightharpoonup1
+  \qquad\text{in }L^1(0,1).
+\]
+Moreover,
+\[
+  \|f_n\|_1
+  =
+  \int_0^1f_n
+  =
+  1
+  =
+  \|1\|_1,
+\]
+whereas
+\[
+  \|f_n-1\|_1
+  =
+  \|r_n\|_1
+  =
+  1.
+\]
+Thus strong convergence fails.
+\end{solution}
+
+
+% ============================================================
+% Exercise 8: Brezis 4.20
+% ============================================================
+
+\begin{exercise}[Nemytskii operators]
+Assume $|\Omega|<\infty$, let
+\[
+  1\le p,q<\infty,
+\]
+and let $a:\mathbb R\to\mathbb R$ be continuous with
+\[
+  |a(t)|
+  \le
+  C\bigl(|t|^{p/q}+1\bigr).
+\]
+Define
+\[
+  A:L^p(\Omega)\longrightarrow L^q(\Omega),
+  \qquad
+  Au=a\circ u.
+\]
+
+\begin{enumerate}
+  \item Prove that $A$ is strongly continuous.
+  \item Let $\Omega=(0,1)$. Assume that
+  \[
+    u_n\rightharpoonup u\text{ in }L^p
+    \quad\Longrightarrow\quad
+    Au_n\rightharpoonup Au\text{ in }L^q.
+  \]
+  Prove that $a$ is affine.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  u_n\to u
+  \qquad\text{in }L^p.
+\]
+It is enough to prove that every subsequence has a further subsequence along
+which
+\[
+  Au_n\to Au
+  \qquad\text{in }L^q.
+\]
+By the subsequence theorem for strong $L^p$ convergence, after extraction
+there exists $h\in L^p$ such that
+\[
+  u_n(x)\to u(x)
+  \qquad\text{a.e.}
+\]
+and
+\[
+  |u_n(x)|\le h(x)
+  \qquad\text{a.e.}
+\]
+Continuity of $a$ yields
+\[
+  a(u_n)\to a(u)
+  \qquad\text{a.e.}
+\]
+while the growth condition gives
+\[
+  |a(u_n)-a(u)|^q
+  \le
+  C'
+  \bigl(
+    h^p+|u|^p+1
+  \bigr).
+\]
+The right-hand side belongs to $L^1$ because $|\Omega|<\infty$.
+Dominated convergence therefore gives
+\[
+  \|Au_n-Au\|_q\to0.
+\]
+
+For the second assertion, fix arbitrary $\alpha,\beta\in\mathbb R$ and let
+$u_n$ oscillate periodically between $\alpha$ and $\beta$ on intervals of
+length $1/(2n)$. By \hyperref[ex:fa-periodic-oscillations]{Exercise~4.18},
+\[
+  u_n
+  \rightharpoonup
+  \frac{\alpha+\beta}{2}
+  \qquad\text{in }L^p.
+\]
+By assumption,
+\[
+  a(u_n)
+  \rightharpoonup
+  a\!\left(\frac{\alpha+\beta}{2}\right).
+\]
+But $a(u_n)$ oscillates between $a(\alpha)$ and $a(\beta)$, so another
+application of \hyperref[ex:fa-periodic-oscillations]{Exercise~4.18} gives
+\[
+  a(u_n)
+  \rightharpoonup
+  \frac{a(\alpha)+a(\beta)}2.
+\]
+Uniqueness of the weak limit yields
+\[
+  a\!\left(\frac{\alpha+\beta}{2}\right)
+  =
+  \frac{a(\alpha)+a(\beta)}2
+  \qquad
+  \forall\alpha,\beta\in\mathbb R.
+\]
+Thus $a$ satisfies the midpoint Jensen equation. Since $a$ is continuous,
+it follows that
+\[
+  a(t)=ct+d
+\]
+for some constants $c,d$.
+\end{solution}
+
+
+% ============================================================
+% Exercise 9: Brezis 4.22
+% ============================================================
+
+\begin{exercise}[Characterization of weak convergence]
+Let $(f_n)\subset L^p(\Omega)$ and $f\in L^p(\Omega)$.
+
+\begin{enumerate}
+  \item If $1<p\le\infty$, prove that
+  \[
+    f_n\rightharpoonup f
+  \]
+  in the $L^p$--$L^{p'}$ pairing if and only if
+  \[
+    \sup_n\|f_n\|_p<\infty
+  \]
+  and
+  \[
+    \int_E f_n\,d\mu
+    \longrightarrow
+    \int_E f\,d\mu
+  \]
+  for every measurable $E$ with $|E|<\infty$.
+
+  \item Prove the same equivalence for $p=1$ when $|\Omega|<\infty$.
+
+  \item Show that for $p=1$ and $|\Omega|=\infty$, the latter conditions need
+  not imply weak convergence.
+
+  \item Assume $f_n,f\ge0$, $f_n,f\in L^1(\Omega)$,
+  \[
+    \int_\Omega f_n\to\int_\Omega f,
+  \]
+  and
+  \[
+    \int_Ef_n\to\int_Ef
+  \]
+  for every finite-measure $E$. Prove that
+  \[
+    f_n\rightharpoonup f
+    \qquad\text{in }L^1.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Weak convergence immediately implies boundedness by the uniform boundedness
+principle. Since
+\[
+  \chi_E\in L^{p'}
+\]
+whenever $|E|<\infty$, it also implies convergence of the integrals over
+$E$.
+
+Conversely, assume the two stated conditions. Simple functions supported on
+sets of finite measure are dense in $L^{p'}$ when $1<p\le\infty$. Hence,
+for every such simple function $\varphi$,
+\[
+  \int_\Omega f_n\varphi
+  \longrightarrow
+  \int_\Omega f\varphi.
+\]
+The uniform $L^p$ bound and Hölder's inequality allow passage from simple
+functions to arbitrary $\varphi\in L^{p'}$. Thus
+\[
+  f_n\rightharpoonup f.
+\]
+
+When $p=1$ and $|\Omega|<\infty$, every measurable subset has finite
+measure. Simple functions are uniformly dense in $L^\infty$, and the same
+argument applies using the uniform $L^1$ bound.
+
+For the infinite-measure counterexample, take $\Omega=\mathbb R$ and
+\[
+  f_n=\chi_{(n,n+1)}.
+\]
+Then
+\[
+  \|f_n\|_1=1.
+\]
+For every finite-measure set $E$,
+\[
+  |E\cap(n,n+1)|\longrightarrow0,
+\]
+so
+\[
+  \int_Ef_n\longrightarrow0.
+\]
+Nevertheless $f_n$ does not converge weakly to $0$, since testing against
+the constant function $1\in L^\infty$ gives
+\[
+  \int_{\mathbb R}f_n=1.
+\]
+
+Finally assume the hypotheses of part~4. Let $\varepsilon>0$. Choose a
+finite-measure set $E$ such that
+\[
+  \int_{\Omega\setminus E}f<\varepsilon.
+\]
+Since
+\[
+  \int_\Omega f_n\to\int_\Omega f
+\]
+and
+\[
+  \int_Ef_n\to\int_Ef,
+\]
+we obtain
+\[
+  \int_{\Omega\setminus E}f_n
+  \longrightarrow
+  \int_{\Omega\setminus E}f.
+\]
+Hence
+\[
+  \int_{\Omega\setminus E}f_n<2\varepsilon
+\]
+for large $n$.
+
+For an arbitrary measurable $F$,
+\[
+  F=(F\cap E)\cup(F\setminus E).
+\]
+The first part has finite measure, while the second contributes at most
+$2\varepsilon$ for $f_n$ and $\varepsilon$ for $f$. Thus
+\[
+  \int_Ff_n\to\int_Ff.
+\]
+By linearity the same holds for all simple bounded functions, and uniform
+approximation then gives
+\[
+  \int_\Omega f_n\varphi
+  \longrightarrow
+  \int_\Omega f\varphi
+  \qquad
+  \forall\varphi\in L^\infty.
+\]
+\end{solution}
+
+
+% ============================================================
+% Exercise 10: Brezis 4.30
+% ============================================================
+
+\begin{exercise}[General Young inequality]
+Let
+\[
+  1\le p,q\le\infty,
+  \qquad
+  \frac1p+\frac1q\ge1,
+\]
+and define
+\[
+  \frac1r
+  =
+  \frac1p+\frac1q-1.
+\]
+Let
+\[
+  f\in L^p(\mathbb R^N),
+  \qquad
+  g\in L^q(\mathbb R^N).
+\]
+
+\begin{enumerate}
+  \item Prove that $f*g$ is defined a.e.
+  \item Prove
+  \[
+    \|f*g\|_r
+    \le
+    \|f\|_p\|g\|_q.
+  \]
+  \item If $1/p+1/q=1$, prove
+  \[
+    f*g\in C(\mathbb R^N)\cap L^\infty(\mathbb R^N).
+  \]
+  If $1<p<\infty$, prove additionally that
+  \[
+    (f*g)(x)\to0
+    \qquad
+    \text{as }|x|\to\infty.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+If $r=\infty$, then $p$ and $q$ are conjugate exponents. Hölder's inequality
+gives, for every $x$,
+\[
+  |(f*g)(x)|
+  \le
+  \|f(x-\cdot)\|_p\|g\|_q
+  =
+  \|f\|_p\|g\|_q.
+\]
+
+Assume now $r<\infty$. Then $p,q<\infty$ and
+\[
+  p\le r,
+  \qquad
+  q\le r.
+\]
+For fixed $x$, write
+\begin{align*}
+ |f(x-y)g(y)|
+ &=
+ \bigl(
+   |f(x-y)|^p|g(y)|^q
+ \bigr)^{1/r}
+ \\
+ &\qquad\times
+ |f(x-y)|^{1-p/r}
+ |g(y)|^{1-q/r}.
+\end{align*}
+The three reciprocal Hölder exponents are
+\[
+  \frac1r,
+  \qquad
+  \frac{1-p/r}{p},
+  \qquad
+  \frac{1-q/r}{q},
+\]
+and their sum equals
+\[
+  \frac1p+\frac1q-\frac1r=1.
+\]
+Hence
+\[
+  |(f*g)(x)|
+  \le
+  \left(
+    \int
+    |f(x-y)|^p|g(y)|^q\,dy
+  \right)^{1/r}
+  \|f\|_p^{1-p/r}
+  \|g\|_q^{1-q/r}.
+\]
+Therefore
+\[
+  |(f*g)(x)|^r
+  \le
+  \|f\|_p^{r-p}
+  \|g\|_q^{r-q}
+  \int
+  |f(x-y)|^p|g(y)|^q\,dy.
+\]
+Integrating in $x$ and applying Fubini,
+\begin{align*}
+  \|f*g\|_r^r
+  &\le
+  \|f\|_p^{r-p}
+  \|g\|_q^{r-q}
+  \int
+  |g(y)|^q
+  \int|f(x-y)|^p\,dx\,dy
+  \\
+  &=
+  \|f\|_p^r\|g\|_q^r.
+\end{align*}
+This also proves the a.e. existence required in part~1.
+
+Assume now
+\[
+  \frac1p+\frac1q=1.
+\]
+If $p<\infty$, then
+\[
+  (f*g)(x+h)-(f*g)(x)
+  =
+  ((\tau_hf)-f)*g(x),
+\]
+so
+\[
+  \|(f*g)(\cdot+h)-(f*g)\|_\infty
+  \le
+  \|\tau_hf-f\|_p\|g\|_q
+  \longrightarrow0.
+\]
+The endpoint case $p=\infty$, $q=1$ follows by translating $g$ instead.
+Thus $f*g$ is continuous.
+
+If $1<p<\infty$, both $p$ and $q$ are finite. Choose
+\[
+  f_k,g_k\in C_c^\infty
+\]
+such that
+\[
+  f_k\to f\text{ in }L^p,
+  \qquad
+  g_k\to g\text{ in }L^q.
+\]
+Then
+\[
+  f_k*g_k\in C_c(\mathbb R^N),
+\]
+and
+\[
+  \|f*g-f_k*g_k\|_\infty
+  \le
+  \|f-f_k\|_p\|g\|_q
+  +
+  \|f_k\|_p\|g-g_k\|_q
+  \longrightarrow0.
+\]
+Hence $f*g$ is a uniform limit of functions vanishing at infinity and
+therefore
+\[
+  (f*g)(x)\to0.
+\]
+\end{solution}
+
+
+% ============================================================
+% Exercise 11: Brezis 4.32
+% ============================================================
+
+\begin{exercise}[The convolution algebra and convolution operators]
+\begin{enumerate}
+  \item Let $f,g\in L^1(\mathbb R^N)$ and $h\in L^p(\mathbb R^N)$.
+  Prove
+  \[
+    f*g=g*f,
+    \qquad
+    (f*g)*h=f*(g*h).
+  \]
+
+  \item Let $f\in L^1(\mathbb R^N)$ and assume
+  \[
+    f*\varphi=0
+    \qquad
+    \forall\varphi\in C_c^\infty(\mathbb R^N).
+  \]
+  Prove that $f=0$ a.e. Extend the conclusion to
+  $f\in L^1_{\mathrm{loc}}$.
+
+  \item For $a\in L^1(\mathbb R^N)$ define
+  \[
+    T_a:L^2\to L^2,
+    \qquad
+    T_au=a*u.
+  \]
+  Compute $T_aT_b$, $T_a^*$, and determine when $T_a$ is self-adjoint.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Commutativity follows from the substitution $z=x-y$:
+\[
+  (f*g)(x)
+  =
+  \int f(x-y)g(y)\,dy
+  =
+  \int g(x-z)f(z)\,dz.
+\]
+Associativity follows from Fubini:
+\begin{align*}
+  ((f*g)*h)(x)
+  &=
+  \int\!\!\int
+  f(x-y-z)g(z)h(y)\,dz\,dy
+  \\
+  &=
+  (f*(g*h))(x).
+\end{align*}
+The required absolute integrability follows from Young's inequality.
+
+For part~2, let $(\rho_n)$ be mollifiers. Since
+\[
+  \rho_n\in C_c^\infty,
+\]
+the assumption gives
+\[
+  f*\rho_n=0.
+\]
+But
+\[
+  f*\rho_n\to f
+  \qquad
+  \text{in }L^1,
+\]
+hence $f=0$.
+
+If $f\in L^1_{\mathrm{loc}}$, the same argument gives
+\[
+  f*\rho_n=0
+\]
+wherever the convolution is defined, while
+\[
+  f*\rho_n\to f
+  \qquad
+  \text{in }L^1_{\mathrm{loc}}.
+\]
+Hence again $f=0$ a.e.
+
+Young's inequality gives
+\[
+  \|T_au\|_2
+  \le
+  \|a\|_1\|u\|_2,
+\]
+so
+\[
+  \|T_a\|\le\|a\|_1.
+\]
+Associativity gives
+\[
+  T_aT_b=T_{a*b}=T_bT_a.
+\]
+
+For real-valued functions,
+\begin{align*}
+  \langle T_au,v\rangle
+  &=
+  \int_{\mathbb R^N}
+  (a*u)(x)v(x)\,dx
+  \\
+  &=
+  \int_{\mathbb R^N}
+  u(y)(\check a*v)(y)\,dy,
+\end{align*}
+where
+\[
+  \check a(x)=a(-x).
+\]
+Thus
+\[
+  T_a^*=T_{\check a}.
+\]
+Consequently,
+\[
+  T_aT_a^*
+  =
+  T_{a*\check a}
+  =
+  T_{\check a*a}
+  =
+  T_a^*T_a.
+\]
+Hence every convolution operator of this form is normal.
+
+Moreover,
+\[
+  T_a=T_a^*
+\]
+if and only if
+\[
+  T_{a-\check a}=0.
+\]
+Applying part~2 to $a-\check a$ gives
+\[
+  a=\check a
+  \qquad\text{a.e.}
+\]
+Thus $T_a$ is self-adjoint exactly when $a$ is even.
+
+For complex-valued functions the condition becomes
+\[
+  a(x)=\overline{a(-x)}.
+\]
+\end{solution}
+
+
+% ============================================================
+% Exercise 12: Brezis 4.34
+% ============================================================
+
+\begin{exercise}[Necessity in the Kolmogorov--Riesz criterion]
+Let
+\[
+  1\le p<\infty
+\]
+and let $\mathcal F\subset L^p(\mathbb R^N)$ be compact.
+
+\begin{enumerate}
+  \item Prove that $\mathcal F$ is bounded.
+  \item Prove that translations are uniformly continuous on $\mathcal F$:
+  for every $\varepsilon>0$ there exists $\delta>0$ such that
+  \[
+    \|\tau_hf-f\|_p<\varepsilon
+  \]
+  for all $f\in\mathcal F$ and $|h|<\delta$.
+  \item Prove that $\mathcal F$ is uniformly tight:
+  for every $\varepsilon>0$ there exists a bounded open
+  $\Omega\subset\mathbb R^N$ such that
+  \[
+    \|f\|_{L^p(\mathbb R^N\setminus\Omega)}
+    <\varepsilon
+    \qquad
+    \forall f\in\mathcal F.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Every compact subset of a normed space is bounded, proving part~1.
+
+Fix $\varepsilon>0$. Since $\mathcal F$ is compact, choose
+\[
+  f_1,\ldots,f_m\in\mathcal F
+\]
+such that
+\[
+  \mathcal F
+  \subset
+  \bigcup_{j=1}^m
+  B(f_j,\varepsilon/3).
+\]
+For each $j$,
+\[
+  \|\tau_hf_j-f_j\|_p\to0.
+\]
+Since only finitely many $f_j$ occur, there exists $\delta>0$ such that
+\[
+  \|\tau_hf_j-f_j\|_p<\varepsilon/3
+\]
+for every $j$ whenever $|h|<\delta$.
+
+If
+\[
+  \|f-f_j\|_p<\varepsilon/3,
+\]
+then
+\begin{align*}
+  \|\tau_hf-f\|_p
+  &\le
+  \|\tau_h(f-f_j)\|_p
+  +
+  \|\tau_hf_j-f_j\|_p
+  +
+  \|f_j-f\|_p
+  \\
+  &<
+  \varepsilon.
+\end{align*}
+
+For tightness use the same finite net, now with radius $\varepsilon/2$.
+For every $j$, choose $R_j$ such that
+\[
+  \|f_j\|_{L^p(\mathbb R^N\setminus B(0,R_j))}
+  <\frac{\varepsilon}{2}.
+\]
+Let
+\[
+  R=\max_jR_j.
+\]
+If $\|f-f_j\|_p<\varepsilon/2$, then
+\begin{align*}
+  \|f\|_{L^p(\mathbb R^N\setminus B(0,R))}
+  &\le
+  \|f-f_j\|_p
+  +
+  \|f_j\|_{L^p(\mathbb R^N\setminus B(0,R))}
+  \\
+  &<
+  \varepsilon.
+\end{align*}
+Thus the three conditions appearing in the global
+Kolmogorov--Riesz theorem are also necessary.
+\end{solution}
+
+
+% ============================================================
+% Exercise 13: Brezis 4.36
+% ============================================================
+
+\begin{exercise}[Equi-integrable families]
+Let $\mathcal F\subset L^1(\Omega)$. Let $(\Omega_n)$ be increasing,
+\[
+  |\Omega_n|<\infty,
+  \qquad
+  \Omega=\bigcup_{n=1}^\infty\Omega_n.
+\]
+Recall that $\mathcal F$ is equi-integrable if it is bounded in $L^1$ and
+
+\[
+  \forall\varepsilon>0\ 
+  \exists\delta>0:
+  \quad
+  |E|<\delta
+  \Longrightarrow
+  \int_E|f|<\varepsilon
+  \quad
+  \forall f\in\mathcal F,
+\]
+and
+\[
+  \forall\varepsilon>0\ 
+  \exists\omega,\ |\omega|<\infty:
+  \quad
+  \int_{\Omega\setminus\omega}|f|<\varepsilon
+  \quad
+  \forall f\in\mathcal F.
+\]
+
+Prove that this is equivalent to
+\[
+  \lim_{t\to\infty}
+  \sup_{f\in\mathcal F}
+  \int_{\{|f|>t\}}|f|
+  =
+  0
+\]
+and
+\[
+  \lim_{n\to\infty}
+  \sup_{f\in\mathcal F}
+  \int_{\Omega\setminus\Omega_n}|f|
+  =
+  0.
+\]
+Show also that every compact subset of $L^1$ is equi-integrable. Is the
+converse true?
+\end{exercise}
+
+\begin{solution}
+Assume first that $\mathcal F$ is equi-integrable and let
+\[
+  M=\sup_{f\in\mathcal F}\|f\|_1.
+\]
+For
+\[
+  E_{f,t}=\{|f|>t\},
+\]
+Chebyshev's inequality gives
+\[
+  |E_{f,t}|
+  \le
+  \frac{M}{t}.
+\]
+For $t$ sufficiently large, this is smaller than the $\delta$ in the
+small-set condition. Hence
+\[
+  \sup_{f\in\mathcal F}
+  \int_{\{|f|>t\}}|f|
+  \longrightarrow0.
+\]
+
+Next choose $\omega$ of finite measure such that
+\[
+  \int_{\Omega\setminus\omega}|f|
+  <\frac\varepsilon2
+  \qquad
+  \forall f\in\mathcal F.
+\]
+Since
+\[
+  |\omega\setminus\Omega_n|\to0,
+\]
+the small-set condition gives
+\[
+  \int_{\omega\setminus\Omega_n}|f|
+  <\frac\varepsilon2
+\]
+for large $n$, uniformly in $f$. Therefore
+\[
+  \int_{\Omega\setminus\Omega_n}|f|
+  <\varepsilon.
+\]
+
+Conversely, assume the two limit conditions. Choose $t$ so large that
+\[
+  \sup_{f\in\mathcal F}
+  \int_{\{|f|>t\}}|f|<1,
+\]
+and then choose $n$ so large that
+\[
+  \sup_{f\in\mathcal F}
+  \int_{\Omega\setminus\Omega_n}|f|<1.
+\]
+Then
+\[
+  \|f\|_1
+  \le
+  t|\Omega_n|+2,
+\]
+so $\mathcal F$ is bounded in $L^1$.
+
+Given $\varepsilon>0$, choose $t$ so that
+\[
+  \sup_{f\in\mathcal F}
+  \int_{\{|f|>t\}}|f|
+  <\frac\varepsilon2.
+\]
+If
+\[
+  |E|<\frac{\varepsilon}{2t},
+\]
+then
+\begin{align*}
+  \int_E|f|
+  &\le
+  \int_{E\cap\{|f|\le t\}}|f|
+  +
+  \int_{\{|f|>t\}}|f|
+  \\
+  &<
+  t|E|+\frac\varepsilon2
+  <
+  \varepsilon.
+\end{align*}
+This is the small-set condition. The second limit condition gives the
+tail condition directly by taking $\omega=\Omega_n$.
+
+Now let $\mathcal F$ be compact in $L^1$. Given $\varepsilon>0$, choose a
+finite $\varepsilon$-net
+\[
+  f_1,\ldots,f_m.
+\]
+Each individual $f_j\in L^1$ has absolutely continuous integral and small
+tails. Since there are only finitely many $j$, the corresponding constants
+may be chosen uniformly. The $\varepsilon$-net then transfers these
+estimates to every $f\in\mathcal F$. Thus $\mathcal F$ is equi-integrable.
+
+The converse is false. On $(0,1)$ consider the standard Rademacher functions
+\[
+  r_k(x)=r(2^kx),
+\]
+where $r$ takes the values $\pm1$ on the two halves of a period. The family
+$(r_k)$ is bounded in $L^\infty$, hence equi-integrable in $L^1(0,1)$.
+However,
+\[
+  \|r_k-r_j\|_1=1
+  \qquad
+  (k\neq j),
+\]
+so it has no strongly convergent subsequence.
+
+Equi-integrability characterizes weak rather than strong compactness in
+$L^1$; this is precisely the content of the Dunford--Pettis theorem.
+\end{solution}
+
+
+% ============================================================
+% Exercise 14: Brezis 4.37
+% ============================================================
+
+\begin{exercise}[Concentration in $L^1$]
+Let $f\in L^1(\mathbb R)$ satisfy
+\[
+  \int_{\mathbb R}f(t)\,dt=0,
+  \qquad
+  \int_0^\infty f(t)\,dt>0.
+\]
+Set
+\[
+  I=(-1,1),
+  \qquad
+  u_n(x)=nf(nx).
+\]
+
+\begin{enumerate}
+  \item Prove that
+  \[
+    \int_Iu_n(x)\varphi(x)\,dx\longrightarrow0
+    \qquad
+    \forall\varphi\in C([-1,1]).
+  \]
+
+  \item Prove that $(u_n)$ is bounded in $L^1(I)$ but no subsequence is
+  equi-integrable.
+
+  \item Prove that $(u_n)$ has no weakly convergent subsequence in $L^1(I)$.
+
+  \item Compare the result with the Dunford--Pettis theorem.
+
+  \item Prove that some subsequence satisfies
+  \[
+    u_{n_k}(x)\longrightarrow0
+    \qquad
+    \text{for a.e. }x\in I.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+By the substitution $t=nx$,
+\[
+  \int_{-1}^1u_n(x)\varphi(x)\,dx
+  =
+  \int_{-n}^n
+  f(t)\varphi(t/n)\,dt.
+\]
+The integrand
+\[
+  \chi_{[-n,n]}(t)f(t)\varphi(t/n)
+\]
+converges pointwise to
+\[
+  f(t)\varphi(0)
+\]
+and is dominated by
+\[
+  \|\varphi\|_\infty|f(t)|.
+\]
+Dominated convergence gives
+\[
+  \int_Iu_n\varphi
+  \longrightarrow
+  \varphi(0)\int_{\mathbb R}f
+  =
+  0.
+\]
+
+Moreover,
+\[
+  \|u_n\|_{L^1(I)}
+  =
+  \int_{-n}^n|f(t)|\,dt
+  \le
+  \|f\|_{L^1(\mathbb R)},
+\]
+so $(u_n)$ is bounded.
+
+Set
+\[
+  c=\int_0^\infty f(t)\,dt>0.
+\]
+For every $\delta>0$,
+\[
+  \int_0^\delta u_n(x)\,dx
+  =
+  \int_0^{n\delta}f(t)\,dt
+  \longrightarrow c.
+\]
+Hence for all sufficiently large $n$,
+\[
+  \int_0^\delta|u_n(x)|\,dx
+  \ge
+  \left|
+    \int_0^\delta u_n(x)\,dx
+  \right|
+  \ge
+  \frac c2.
+\]
+Thus arbitrarily small sets can carry a fixed positive amount of $L^1$
+mass. No subsequence is equi-integrable.
+
+Suppose, contrary to part~3, that
+\[
+  u_{n_k}\rightharpoonup u
+  \qquad
+  \text{in }L^1(I).
+\]
+Part~1 gives
+\[
+  \int_Iu\varphi=0
+  \qquad
+  \forall\varphi\in C([-1,1]).
+\]
+Hence $u=0$ a.e. But testing the assumed weak convergence against
+\[
+  \chi_{(0,1)}\in L^\infty(I)
+\]
+would give
+\[
+  \int_0^1u_{n_k}(x)\,dx\longrightarrow0.
+\]
+On the other hand,
+\[
+  \int_0^1u_n(x)\,dx
+  =
+  \int_0^nf(t)\,dt
+  \longrightarrow c>0,
+\]
+a contradiction.
+
+Thus the sequence is bounded but possesses no weakly convergent subsequence.
+This is exactly consistent with Dunford--Pettis: the obstruction is the
+failure of equi-integrability.
+
+For the final assertion, observe that
+\begin{align*}
+  \int_{\{n^{-1/2}<|x|<1\}}
+  |u_n(x)|\,dx
+  &=
+  \int_{\{\sqrt n<|t|<n\}}
+  |f(t)|\,dt
+  \\
+  &\longrightarrow0.
+\end{align*}
+Choose a subsequence $(n_k)$ such that
+\[
+  \int_{\{n_k^{-1/2}<|x|<1\}}
+  |u_{n_k}(x)|\,dx
+  \le
+  2^{-k}.
+\]
+Set
+\[
+  v_k
+  =
+  u_{n_k}
+  \chi_{\{|x|>n_k^{-1/2}\}}.
+\]
+Then
+\[
+  \sum_{k=1}^\infty\|v_k\|_1<\infty.
+\]
+Hence
+\[
+  \sum_{k=1}^\infty|v_k(x)|<\infty
+  \qquad
+  \text{for a.e. }x,
+\]
+so
+\[
+  v_k(x)\to0
+  \qquad
+  \text{a.e.}
+\]
+For every fixed $x\neq0$,
+\[
+  |x|>n_k^{-1/2}
+\]
+for all sufficiently large $k$, and therefore
+\[
+  u_{n_k}(x)=v_k(x)
+\]
+eventually. Hence
+\[
+  u_{n_k}(x)\to0
+  \qquad
+  \text{for a.e. }x\in(-1,1).
+\]
+\end{solution}

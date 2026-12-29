@@ -1,0 +1,4425 @@
+\BAChapterSetup{
+  image = {assets/cg/trinity/chapter/A-C-ch6.jpg},
+  student = {Hanako},
+  quote = {Conformal maps turn geometry into analytic equivalence.},
+  mission = {Classify basic biholomorphic mappings, develop linear fractional transformations and normal families, and prove the analytic Riemann mapping theorem by an extremal argument.},
+  label = {Advanced Complex Analysis}
+}
+
+\chapter[Holomorphic Functions as Geometric Mappings]{Holomorphic Functions \mbox{as Geometric Mappings}}
+\label{ch:holomorphic-geometric-mappings}
+
+
+\begin{tcolorbox3}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+Seek, and ye shall find.
+\end{tcolorbox3}
+
+
+\BAChapterBriefing{
+  name = {Hanako},
+  school = {Trinity},
+  role = {Conformal Geometry Navigator},
+  focus = {Biholomorphic mappings, automorphism groups, linear fractional transformations, normal families, holomorphic simple connectivity, and the Riemann mapping theorem},
+  advice = {Normalize first, then use compactness: symmetry reduces the geometry, normal families produce extremal maps, and rigidity forces the extremal map to be onto.},
+  duty = {Turn geometric equivalence of planar domains into an analytic theory governed by automorphisms, compactness, and extremal principles.},
+  image = {assets/character/Hanako.png}
+}{
+  dossier = {TRINITY DOSSIER},
+  title = {CONFORMAL GEOMETRY AND RIEMANN MAPPING},
+  objective = {Understand biholomorphic equivalence of planar domains and develop the compactness and extremal machinery leading to the Riemann mapping theorem.},
+  prerequisites = {Holomorphic and meromorphic functions, singularities at infinity, local mapping theory, maximum principles, the Schwarz--Pick theorem, Hurwitz's theorem, and locally uniform convergence},
+  route = {
+    \BACheckpoint{01}{Classify the biholomorphic self-maps of the complex plane and the unit disc and introduce automorphism groups.}
+    \BACheckpoint{02}{Develop linear fractional transformations on the Riemann sphere and their basic geometric action on circles, lines, and standard domains.}
+    \BACheckpoint{03}{Formulate the Riemann mapping problem and reduce it to a normalized extremal problem for holomorphic maps into the unit disc.}
+    \BACheckpoint{04}{Develop normal families and Montel's theorem and use compactness to obtain extremal holomorphic mappings.}
+    \BACheckpoint{05}{Introduce holomorphic simple connectivity, construct logarithms and roots, and prove the analytic Riemann mapping theorem by normalization and extremality.}
+  },
+  output = {A compact geometric function theory in which automorphisms provide normalization, normal families provide compactness, and extremal rigidity yields biholomorphic equivalence with the unit disc.}
+}
+
+%========================================================
+% Chapter 6, Section 6.1
+% Biholomorphic Mappings of the Complex Plane to Itself
+%========================================================
+
+\section{Biholomorphic Mappings of the Complex Plane to Itself}
+\label{sec:biholomorphic-complex-plane}
+
+\BALocalMission[SECTION MISSION]{
+Begin the study of biholomorphic equivalence by classifying the automorphisms
+of the complex plane.  The essential mechanism is to convert injectivity at
+large scale into precise information at the point at infinity, and then use
+entire-function growth to force linearity.
+}
+
+Let \(U,V\subseteq\mathbb C\) be open.  A holomorphic map
+\[
+  h:U\longrightarrow V
+\]
+that is one-to-one and onto will be called a \emph{biholomorphic}, or
+\emph{conformal}, mapping in this chapter.
+
+If \(h\) is biholomorphic, then
+\[
+  h'(z)\neq0
+  \qquad
+  (z\in U),
+\]
+for otherwise the local mapping theorem would imply that \(h\) is
+multiple-to-one in every sufficiently small neighborhood of a critical point.
+Consequently the inverse map
+\[
+  h^{-1}:V\longrightarrow U
+\]
+is holomorphic.
+
+Thus biholomorphic equivalence preserves the full holomorphic function theory
+of the domains involved.  If \(h:U\to V\) is biholomorphic, then
+\[
+  f\in\mathcal O(V)
+  \quad\Longleftrightarrow\quad
+  f\circ h\in\mathcal O(U),
+\]
+and similarly
+\[
+  g\in\mathcal O(U)
+  \quad\Longleftrightarrow\quad
+  g\circ h^{-1}\in\mathcal O(V).
+\]
+The first model domain to consider is therefore the simplest possible one,
+namely \(\mathbb C\) itself.
+
+\begin{theorem}[Biholomorphic Self-Maps of the Complex Plane]
+\label{thm:automorphisms-complex-plane}
+A function
+\[
+  f:\mathbb C\longrightarrow\mathbb C
+\]
+is biholomorphic if and only if
+\[
+  \boxed{
+  f(z)=az+b
+  }
+\]
+for some \(a,b\in\mathbb C\) with \(a\neq0\).
+\end{theorem}
+
+The forward implication is the substantive one.  We first isolate the
+behavior of a biholomorphism near the point at infinity.
+
+\begin{lemma}[Escape to Infinity]
+\label{lem:plane-automorphism-escape-infinity}
+Let
+\[
+  f:\mathbb C\longrightarrow\mathbb C
+\]
+be biholomorphic.  Then
+\[
+  \boxed{
+  \lim_{|z|\to\infty}|f(z)|=\infty.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(R>0\).  Since \(f^{-1}\) is continuous and
+\[
+  \overline{D(0,R)}
+\]
+is compact, the set
+\[
+  K_R
+  =
+  f^{-1}\bigl(\overline{D(0,R)}\bigr)
+\]
+is compact and hence bounded.
+
+Thus there exists \(C_R>0\) such that
+\[
+  K_R\subset D(0,C_R).
+\]
+Consequently,
+\[
+  |z|>C_R
+  \quad\Longrightarrow\quad
+  z\notin K_R
+  \quad\Longrightarrow\quad
+  |f(z)|>R.
+\]
+Since \(R>0\) was arbitrary, the conclusion follows.
+\end{proof}
+
+The lemma says precisely that, when \(f\) is regarded on the extended plane,
+its behavior at infinity is
+\[
+  f(\infty)=\infty.
+\]
+To extract quantitative information, invert both the source and target near
+that point.
+
+Choose \(C>0\) such that
+\[
+  |f(z)|>1
+  \qquad
+  (|z|>C),
+\]
+and define
+\[
+  g(z)
+  =
+  \frac{1}{f(1/z)}
+\]
+for
+\[
+  0<|z|<\frac1C.
+\]
+Then
+\[
+  |g(z)|<1.
+\]
+Hence the removable singularity theorem extends \(g\) holomorphically across
+\(0\), and \cref{lem:plane-automorphism-escape-infinity} gives
+\[
+  g(0)=0.
+\]
+
+Since inversion and reciprocation are one-to-one away from their exceptional
+points and \(f\) is one-to-one, the extended function \(g\) is one-to-one in a
+sufficiently small disk about the origin.  Therefore
+\[
+  g'(0)\neq0.
+\]
+
+\begin{lemma}[Linear Growth at Infinity]
+\label{lem:plane-automorphism-linear-growth}
+Let
+\[
+  f:\mathbb C\longrightarrow\mathbb C
+\]
+be biholomorphic.  Then there exist constants \(B,D>0\) such that
+\[
+  \boxed{
+  |f(z)|\le B|z|
+  }
+  \qquad
+  (|z|>D).
+\]
+\end{lemma}
+
+\begin{proof}
+For the function \(g\) constructed above,
+\[
+  g(0)=0,
+  \qquad
+  g'(0)\neq0.
+\]
+Hence
+\[
+  \frac{g(z)}{z}\longrightarrow g'(0)
+  \qquad
+  (z\to0).
+\]
+There therefore exist \(A,\delta>0\) such that
+\[
+  |g(z)|\ge A|z|
+  \qquad
+  (|z|<\delta).
+\]
+
+If
+\[
+  |w|>\frac1\delta,
+\]
+then
+\[
+  \left|\frac1w\right|<\delta,
+\]
+and hence
+\[
+  |f(w)|
+  =
+  \frac{1}{|g(1/w)|}
+  \le
+  \frac{1}{A|1/w|}
+  =
+  \frac1A|w|.
+\]
+Thus the assertion holds with
+\[
+  B=\frac1A,
+  \qquad
+  D=\frac1\delta.
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:automorphisms-complex-plane}]
+If
+\[
+  f(z)=az+b,
+  \qquad
+  a\neq0,
+\]
+then
+\[
+  f^{-1}(w)=\frac{w-b}{a},
+\]
+so \(f\) is biholomorphic.
+
+Conversely, suppose that \(f:\mathbb C\to\mathbb C\) is biholomorphic.
+By \cref{lem:plane-automorphism-linear-growth},
+\[
+  |f(z)|\le B|z|
+\]
+for all sufficiently large \(|z|\).  Enlarging the constant if necessary,
+\[
+  |f(z)|
+  \le
+  C(1+|z|)
+  \qquad
+  (z\in\mathbb C).
+\]
+The polynomial-growth consequence of the Cauchy estimates therefore implies
+that \(f\) is a polynomial of degree at most \(1\).  Hence
+\[
+  f(z)=az+b.
+\]
+Since \(f\) is one-to-one and onto, necessarily \(a\neq0\).
+\end{proof}
+
+\begin{remark}[The Point at Infinity]
+\label{rem:plane-automorphism-infinity}
+The preceding argument is a special case of the singularity theory at infinity.
+More generally, suppose that \(h\) is holomorphic for
+\[
+  |z|>\alpha
+\]
+and satisfies
+\[
+  |h(z)|\longrightarrow\infty
+  \qquad
+  (|z|\to\infty).
+\]
+Then
+\[
+  g(z)=\frac1{h(1/z)}
+\]
+extends holomorphically across \(0\) with \(g(0)=0\).
+
+If the zero of \(g\) at \(0\) has order \(m\ge1\), then for sufficiently small
+\(z\),
+\[
+  |g(z)|\ge A|z|^m
+\]
+for some \(A>0\).  Returning to \(h\) gives
+\[
+  |h(z)|
+  \le
+  \frac1A|z|^m
+\]
+for sufficiently large \(|z|\).  When \(h\) is entire, the Cauchy estimates
+then force \(h\) to be a polynomial.
+
+For a biholomorphism of \(\mathbb C\), injectivity improves the zero at the
+origin to order \(1\), which is exactly what forces an affine map.
+\end{remark}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Selected theoretical exercise}
+
+\begin{exercise}[Injective Entire Functions]
+\label{ex:injective-entire-affine}
+Let
+\[
+  f:\mathbb C\longrightarrow\mathbb C
+\]
+be entire and one-to-one.  Prove that \(f\) is affine:
+\[
+  f(z)=az+b,
+  \qquad
+  a\neq0.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Analyze the isolated singularity of
+\[
+  F(\zeta)=f(1/\zeta)
+\]
+at \(\zeta=0\).
+
+A removable singularity would make \(f\) bounded near infinity and hence
+bounded on \(\mathbb C\), while an essential singularity is incompatible with
+injectivity.  Thus infinity is a pole, so \(f\) is a polynomial.
+
+Finally, an injective polynomial cannot have degree greater than \(1\):
+if \(f'\) vanished somewhere, the local mapping theorem would make \(f\)
+multiple-to-one near that point.  Hence \(f'\) is a polynomial with no zeros,
+which forces \(f'\) to be constant.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 6, Section 6.2
+% Biholomorphic Mappings of the Unit Disc to Itself
+%========================================================
+
+\section{Biholomorphic Mappings of the Unit Disc to Itself}
+\label{sec:biholomorphic-unit-disc}
+
+\BALocalMission[SECTION MISSION]{
+Classify the biholomorphic self-maps of the unit disc.  First normalize a map
+to fix the origin and invoke Schwarz rigidity; then move arbitrary points to
+the origin by the canonical disc automorphisms.  The resulting formulas form
+the automorphism group that will drive the normalization arguments used later
+in the Riemann mapping theorem.
+}
+
+Write
+\[
+  \mathbb D
+  =
+  \{z\in\mathbb C:|z|<1\}.
+\]
+Unlike the complex plane, the disc has a nontrivial family of biholomorphic
+self-maps moving the origin.  The classification begins with the isotropy of
+the origin.
+
+\begin{lemma}[Disc Automorphisms Fixing the Origin]
+\label{lem:disc-automorphism-fixing-zero}
+Let
+\[
+  f:\mathbb D\longrightarrow\mathbb D
+\]
+be holomorphic and satisfy
+\[
+  f(0)=0.
+\]
+Then \(f\) is a biholomorphic self-map of \(\mathbb D\) if and only if
+\[
+  \boxed{
+  f(z)=\omega z
+  }
+\]
+for some \(\omega\in\mathbb C\) with
+\[
+  |\omega|=1.
+\]
+\end{lemma}
+
+\begin{proof}
+If \(|\omega|=1\), then
+\[
+  z\longmapsto\omega z
+\]
+is plainly a biholomorphic self-map of \(\mathbb D\), with inverse
+\[
+  z\longmapsto\overline{\omega}z.
+\]
+
+Conversely, suppose that \(f\) is biholomorphic and let
+\[
+  g=f^{-1}.
+\]
+Then
+\[
+  g(0)=0.
+\]
+Applying the Schwarz lemma to \(f\) and \(g\) gives
+\[
+  |f'(0)|\le1,
+  \qquad
+  |g'(0)|\le1.
+\]
+Since
+\[
+  f\circ g=\operatorname{id}_{\mathbb D},
+\]
+the chain rule yields
+\[
+  1
+  =
+  (f\circ g)'(0)
+  =
+  f'(0)g'(0).
+\]
+Therefore
+\[
+  |f'(0)|=|g'(0)|=1.
+\]
+The equality case of the Schwarz lemma now implies
+\[
+  f(z)=f'(0)z.
+\]
+Putting
+\[
+  \omega=f'(0)
+\]
+gives the required form.
+\end{proof}
+
+To move an arbitrary point of the disc to the origin, introduce the maps
+\[
+  \phi_a(z)
+  =
+  \frac{z-a}{1-\overline a z},
+  \qquad
+  a\in\mathbb D.
+\]
+
+\begin{lemma}[Canonical Automorphisms of the Disc]
+\label{lem:canonical-disc-automorphisms}
+For every \(a\in\mathbb D\), the function
+\[
+  \boxed{
+  \phi_a(z)
+  =
+  \frac{z-a}{1-\overline a z}
+  }
+\]
+is a biholomorphic self-map of \(\mathbb D\).  Moreover,
+\[
+  \phi_a(a)=0
+\]
+and
+\[
+  \boxed{
+  \phi_a^{-1}=\phi_{-a}.
+  }
+\]
+\end{lemma}
+
+\begin{proof}
+For \(z,a\in\mathbb D\),
+\begin{align*}
+  |1-\overline a z|^2-|z-a|^2
+  &=
+  (1-|a|^2)(1-|z|^2).
+\end{align*}
+Hence
+\[
+  1-|\phi_a(z)|^2
+  =
+  \frac{(1-|a|^2)(1-|z|^2)}
+       {|1-\overline a z|^2}
+  >0.
+\]
+Thus
+\[
+  \phi_a(\mathbb D)\subseteq\mathbb D.
+\]
+
+A direct calculation gives
+\[
+  \phi_{-a}\circ\phi_a
+  =
+  \operatorname{id}_{\mathbb D}
+  =
+  \phi_a\circ\phi_{-a}.
+\]
+Therefore \(\phi_a\) is one-to-one and onto, with inverse
+\(\phi_{-a}\).
+\end{proof}
+
+The preceding two lemmas already contain the complete classification:
+an arbitrary automorphism first moves its value at \(0\) back to the origin,
+after which Schwarz rigidity leaves only a rotation.
+
+\begin{theorem}[Automorphisms of the Unit Disc]
+\label{thm:automorphisms-unit-disc}
+Let
+\[
+  f:\mathbb D\longrightarrow\mathbb D
+\]
+be holomorphic.  Then \(f\) is biholomorphic if and only if there exist
+\(a\in\mathbb D\) and \(\omega\in\mathbb C\) with
+\[
+  |\omega|=1
+\]
+such that
+\[
+  \boxed{
+  f(z)
+  =
+  \omega
+  \frac{z-a}{1-\overline a z}.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+Every function of the displayed form is a composition of the automorphism
+\(\phi_a\) with the rotation
+\[
+  z\longmapsto\omega z,
+\]
+and is therefore a biholomorphic self-map of \(\mathbb D\).
+
+Conversely, let \(f\) be an arbitrary biholomorphic self-map and set
+\[
+  b=f(0).
+\]
+Then
+\[
+  \phi_b\circ f:\mathbb D\longrightarrow\mathbb D
+\]
+is biholomorphic and
+\[
+  (\phi_b\circ f)(0)=0.
+\]
+By \cref{lem:disc-automorphism-fixing-zero}, there exists
+\(\omega\in\mathbb C\), \(|\omega|=1\), such that
+\[
+  \phi_b(f(z))
+  =
+  \omega z.
+\]
+Therefore
+\[
+  f(z)
+  =
+  \phi_b^{-1}(\omega z)
+  =
+  \phi_{-b}(\omega z)
+  =
+  \frac{\omega z+b}
+       {1+\overline b\,\omega z}.
+\]
+
+Set
+\[
+  a=-b\omega^{-1}.
+\]
+Since \(|\omega|=1\),
+\[
+  |a|=|b|<1
+\]
+and
+\[
+  \overline a
+  =
+  -\overline b\,\omega.
+\]
+Hence
+\[
+  f(z)
+  =
+  \omega
+  \frac{z-a}{1-\overline a z},
+\]
+as claimed.
+\end{proof}
+
+The calculation above exhibits the normalization mechanism that will recur
+throughout the chapter:
+\[
+  \boxed{
+  \text{move a distinguished point to }0
+  \quad\Longrightarrow\quad
+  \text{apply Schwarz rigidity}.
+  }
+\]
+In particular, the subgroup fixing the origin consists exactly of rotations.
+
+\begin{definition}[Automorphism Group]
+\label{def:automorphism-group}
+Let \(U\subseteq\mathbb C\) be a domain.  The collection of all
+biholomorphic self-maps of \(U\) is denoted by
+\[
+  \operatorname{Aut}(U)
+\]
+and is called the \emph{automorphism group} of \(U\), with group operation
+given by composition.
+\end{definition}
+
+Indeed, the identity belongs to \(\operatorname{Aut}(U)\), compositions of
+biholomorphic self-maps are biholomorphic, and every element has its
+biholomorphic inverse.
+
+For the disc,
+\[
+  \boxed{
+  \operatorname{Aut}(\mathbb D)
+  =
+  \left\{
+  z\longmapsto
+  \omega\frac{z-a}{1-\overline a z}
+  :
+  a\in\mathbb D,\ |\omega|=1
+  \right\}.
+  }
+\]
+These automorphisms are Möbius transformations; their more general
+linear-fractional form will be studied in the next section.
+
+\begin{proposition}[Automorphism Groups and Biholomorphic Equivalence]
+\label{prop:automorphism-groups-conjugate}
+Let \(U,V\subseteq\mathbb C\) be domains and suppose that
+\[
+  F:U\longrightarrow V
+\]
+is biholomorphic.  Then
+\[
+  \Psi_F:
+  \operatorname{Aut}(U)
+  \longrightarrow
+  \operatorname{Aut}(V),
+  \qquad
+  \Psi_F(\varphi)
+  =
+  F\circ\varphi\circ F^{-1},
+\]
+is a group isomorphism.
+\end{proposition}
+
+\begin{proof}
+For every \(\varphi\in\operatorname{Aut}(U)\),
+\[
+  F\circ\varphi\circ F^{-1}
+\]
+is a biholomorphic self-map of \(V\).  Moreover,
+\begin{align*}
+  \Psi_F(\varphi_1\circ\varphi_2)
+  &=
+  F\circ\varphi_1\circ\varphi_2\circ F^{-1}
+  \\
+  &=
+  (F\circ\varphi_1\circ F^{-1})
+  \circ
+  (F\circ\varphi_2\circ F^{-1}),
+\end{align*}
+so \(\Psi_F\) is a homomorphism.
+
+Its inverse is
+\[
+  \Psi_{F^{-1}},
+\]
+hence \(\Psi_F\) is an isomorphism.
+\end{proof}
+
+\begin{remark}[Normalization by Disc Automorphisms]
+\label{rem:disc-automorphism-normalization}
+The group \(\operatorname{Aut}(\mathbb D)\) acts transitively on
+\(\mathbb D\).  Indeed, for \(a,b\in\mathbb D\),
+\[
+  \phi_b^{-1}\circ\phi_a
+\]
+is an automorphism sending \(a\) to \(b\).
+
+Thus any distinguished point in the disc may be moved to the origin before
+applying the Schwarz lemma.  This normalization principle is more important
+than the explicit formula itself and will reappear in the extremal proof of
+the Riemann mapping theorem.
+\end{remark}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Selected theoretical exercise}
+
+\begin{exercise}[Automorphisms with Prescribed Source and Target]
+\label{ex:disc-automorphism-prescribed-points}
+Let \(a,b\in\mathbb D\).  Determine all
+\[
+  f\in\operatorname{Aut}(\mathbb D)
+\]
+such that
+\[
+  f(a)=b.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Normalize both distinguished points to the origin.  If \(f(a)=b\), then
+\[
+  \phi_b\circ f\circ\phi_a^{-1}
+\]
+is an automorphism of \(\mathbb D\) fixing \(0\).  By
+\cref{lem:disc-automorphism-fixing-zero}, it must be a rotation:
+\[
+  \phi_b\circ f\circ\phi_a^{-1}(z)
+  =
+  \omega z,
+  \qquad
+  |\omega|=1.
+\]
+Consequently every such \(f\) has the form
+\[
+  f
+  =
+  \phi_b^{-1}
+  \circ
+  (\omega\,\operatorname{id})
+  \circ
+  \phi_a,
+  \qquad
+  |\omega|=1.
+\]
+Conversely, every map of this form belongs to
+\(\operatorname{Aut}(\mathbb D)\) and sends \(a\) to \(b\).
+\end{proofidea}
+
+%========================================================
+% Chapter 6, Section 6.3
+% Linear Fractional Transformations
+%========================================================
+
+\section{Linear Fractional Transformations}
+\label{sec:linear-fractional-transformations}
+
+\BALocalMission[SECTION MISSION]{
+Develop linear fractional transformations as the natural automorphisms of the
+Riemann sphere.  Establish their algebraic closure under inversion and
+composition, identify all conformal self-maps of the sphere, and use their
+action on generalized circles to understand the geometry of standard
+biholomorphic mappings.
+}
+
+The automorphisms of the unit disc obtained in
+\cref{sec:biholomorphic-unit-disc} are special cases of rational functions of
+the form
+\[
+  z
+  \longmapsto
+  \frac{az+b}{cz+d}.
+\]
+Such maps become especially natural when the finite complex plane is enlarged
+by the point at infinity.
+
+If
+\[
+  ad-bc=0,
+\]
+then the two linear polynomials
+\[
+  az+b,
+  \qquad
+  cz+d
+\]
+are proportional whenever the denominator is not identically zero.  The
+corresponding quotient is therefore constant, or else is not meaningfully
+defined.  The nondegenerate condition
+\[
+  ad-bc\neq0
+\]
+is consequently essential.
+
+\begin{definition}[Linear Fractional Transformation]
+\label{def:linear-fractional-transformation}
+Let
+\[
+  a,b,c,d\in\mathbb C
+\]
+satisfy
+\[
+  ad-bc\neq0.
+\]
+A function formally given by
+\[
+  \boxed{
+  T(z)
+  =
+  \frac{az+b}{cz+d}
+  }
+\]
+is called a \emph{linear fractional transformation}.
+\end{definition}
+
+
+\subsection{Extension to the Riemann Sphere}
+
+Write
+\[
+  \widehat{\mathbb C}
+  =
+  \mathbb C\cup\{\infty\}.
+\]
+The point \(\infty\) allows every linear fractional transformation to be
+viewed as a globally defined map on a single compactified complex plane.
+
+\begin{definition}[Linear Fractional Transformations on
+\(\widehat{\mathbb C}\)]
+\label{def:lft-riemann-sphere}
+Let
+\[
+  T(z)=\frac{az+b}{cz+d},
+  \qquad
+  ad-bc\neq0.
+\]
+
+If \(c=0\), define
+\[
+  T(\infty)=\infty.
+\]
+
+If \(c\neq0\), define
+\[
+  \boxed{
+  T(\infty)=\frac ac,
+  \qquad
+  T\left(-\frac dc\right)=\infty,
+  }
+\]
+and retain
+\[
+  T(z)=\frac{az+b}{cz+d}
+\]
+at every other finite point.
+\end{definition}
+
+These conventions agree with the ordinary limiting behavior:
+when \(c\neq0\),
+\[
+  \lim_{|z|\to\infty}T(z)=\frac ac,
+\]
+while
+\[
+  \lim_{z\to-d/c}|T(z)|=\infty.
+\]
+
+Thus the apparently exceptional pole of a linear fractional map is absorbed
+into the geometry of the extended plane.
+
+\begin{definition}[Convergence on the Extended Plane]
+\label{def:convergence-riemann-sphere}
+Let \((z_n)\) be a sequence in \(\widehat{\mathbb C}\).
+
+We say that
+\[
+  z_n\longrightarrow\infty
+\]
+if
+\[
+  |z_n|\longrightarrow\infty
+\]
+along those terms for which \(z_n\in\mathbb C\).
+
+If \(z_0\in\mathbb C\), then
+\[
+  z_n\longrightarrow z_0
+\]
+means that all but finitely many \(z_n\) are finite and that the sequence
+converges to \(z_0\) in the ordinary complex-plane sense.
+\end{definition}
+
+Under stereographic projection,
+\[
+  \widehat{\mathbb C}
+\]
+is identified topologically with the two-dimensional sphere.  This is the
+\emph{Riemann sphere}.  In particular, the conventions in
+\cref{def:lft-riemann-sphere} make linear fractional transformations
+continuous at the point at infinity as well as at finite points.
+
+
+\subsection{Algebraic Structure}
+
+The usefulness of \(\widehat{\mathbb C}\) becomes apparent immediately:
+inverse and composition formulas no longer require a collection of exceptional
+cases.
+
+\begin{theorem}[Inverse and Composition of Linear Fractional Transformations]
+\label{thm:lft-inverse-composition}
+Every linear fractional transformation
+\[
+  T:\widehat{\mathbb C}
+  \longrightarrow
+  \widehat{\mathbb C}
+\]
+is one-to-one, onto, and continuous.  Its inverse is again a linear fractional
+transformation.
+
+Moreover, the composition of two linear fractional transformations is again
+linear fractional.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  T(z)
+  =
+  \frac{az+b}{cz+d},
+  \qquad
+  ad-bc\neq0.
+\]
+Formally solving
+\[
+  w=\frac{az+b}{cz+d}
+\]
+for \(z\) gives
+\[
+  z
+  =
+  \frac{dw-b}{-cw+a}.
+\]
+Hence
+\[
+  \boxed{
+  T^{-1}(w)
+  =
+  \frac{dw-b}{-cw+a}.
+  }
+\]
+The determinant of the coefficients of this inverse is
+\[
+  da-(-b)(-c)
+  =
+  ad-bc
+  \neq0.
+\]
+With the conventions at infinity from
+\cref{def:lft-riemann-sphere}, direct substitution verifies
+\[
+  T^{-1}\circ T
+  =
+  \operatorname{id}_{\widehat{\mathbb C}}
+  =
+  T\circ T^{-1}.
+\]
+Thus \(T\) is one-to-one and onto, and both \(T\) and \(T^{-1}\) are
+continuous on the sphere.
+
+Now let
+\[
+  S(z)
+  =
+  \frac{Az+B}{Cz+D},
+  \qquad
+  AD-BC\neq0.
+\]
+Then
+\begin{align*}
+  (S\circ T)(z)
+  &=
+  \frac{
+    A\dfrac{az+b}{cz+d}+B
+  }{
+    C\dfrac{az+b}{cz+d}+D
+  }
+  \\[4pt]
+  &=
+  \frac{
+    (Aa+Bc)z+(Ab+Bd)
+  }{
+    (Ca+Dc)z+(Cb+Dd)
+  }.
+\end{align*}
+Its determinant is
+\[
+  (AD-BC)(ad-bc),
+\]
+which is nonzero.  Therefore \(S\circ T\) is again a linear fractional
+transformation.
+\end{proof}
+
+The extended-plane formulation is doing genuine work here: without the point
+at infinity, every composition would require separate discussion according
+to whether a denominator vanishes or whether a finite point is sent to
+infinity.
+
+
+\begin{theorem}[Automorphisms of the Riemann Sphere]
+\label{thm:automorphisms-riemann-sphere}
+A map
+\[
+  F:\widehat{\mathbb C}
+  \longrightarrow
+  \widehat{\mathbb C}
+\]
+is a conformal self-map of the Riemann sphere if and only if \(F\) is a
+linear fractional transformation.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:lft-inverse-composition}, every linear fractional
+transformation is a conformal self-map of
+\(\widehat{\mathbb C}\).
+
+Conversely, suppose that
+\[
+  F\in\operatorname{Aut}(\widehat{\mathbb C}).
+\]
+Set
+\[
+  q=F(\infty).
+\]
+Choose a linear fractional transformation \(L\) satisfying
+\[
+  L(q)=\infty.
+\]
+For instance, if \(q\in\mathbb C\), one may take
+\[
+  L(z)=\frac1{z-q},
+\]
+while if \(q=\infty\), take \(L\) to be the identity.
+
+Then
+\[
+  G=L\circ F
+\]
+is a conformal self-map of the sphere satisfying
+\[
+  G(\infty)=\infty.
+\]
+Since \(G\) is one-to-one, no finite point can be mapped to \(\infty\).
+Consequently
+\[
+  G|_{\mathbb C}:\mathbb C\longrightarrow\mathbb C
+\]
+is biholomorphic.
+
+By \cref{thm:automorphisms-complex-plane},
+\[
+  G(z)=\alpha z+\beta,
+  \qquad
+  \alpha\neq0.
+\]
+Thus \(G\) is linear fractional.  Since \(L^{-1}\) is also linear fractional,
+\[
+  F=L^{-1}\circ G
+\]
+is linear fractional by
+\cref{thm:lft-inverse-composition}.
+\end{proof}
+
+Hence
+\[
+  \boxed{
+  \operatorname{Aut}(\widehat{\mathbb C})
+  =
+  \left\{
+  z\longmapsto
+  \frac{az+b}{cz+d}
+  :
+  ad-bc\neq0
+  \right\}.
+  }
+\]
+
+
+\subsection{The Cayley Transform}
+
+The most useful elementary example converts the upper half-plane
+\[
+  \mathbb H
+  =
+  \{z\in\mathbb C:\operatorname{Im}z>0\}
+\]
+into the unit disc.
+
+\begin{theorem}[The Inverse Cayley Transform]
+\label{thm:inverse-cayley-transform}
+The linear fractional transformation
+\[
+  \boxed{
+  C(z)
+  =
+  \frac{z-i}{z+i}
+  }
+\]
+maps the upper half-plane \(\mathbb H\) biholomorphically onto
+\(\mathbb D\).
+\end{theorem}
+
+\begin{proof}
+For \(z\neq-i\),
+\[
+  |C(z)|<1
+\]
+if and only if
+\[
+  |z-i|<|z+i|.
+\]
+Writing
+\[
+  z=x+iy,
+\]
+this is equivalent to
+\[
+  x^2+(y-1)^2
+  <
+  x^2+(y+1)^2,
+\]
+and hence to
+\[
+  y>0.
+\]
+Therefore
+\[
+  C(\mathbb H)=\mathbb D.
+\]
+
+Since \(C\) is a linear fractional transformation, it is one-to-one on
+\(\widehat{\mathbb C}\), and its inverse is again linear fractional.
+Thus its restriction
+\[
+  C:\mathbb H\longrightarrow\mathbb D
+\]
+is biholomorphic.
+\end{proof}
+
+The inverse map is
+\[
+  \boxed{
+  C^{-1}(w)
+  =
+  i\,\frac{1+w}{1-w}.
+  }
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+
+  % Upper half-plane
+  \begin{scope}[xshift=-3.6cm]
+    \draw[->] (-2.0,0) -- (2.0,0) node[right] {$\mathbb R$};
+    \draw[->] (0,-0.35) -- (0,2.2);
+    \node at (0.9,1.35) {$\mathbb H$};
+    \fill (0,1) circle (1.5pt);
+    \node[left] at (0,1) {$i$};
+    \node[below right] at (0,0) {$0$};
+  \end{scope}
+
+  % Arrow
+  \draw[->,thick]
+    (-1.0,1.05)
+    --
+    (1.0,1.05)
+    node[midway,above] {$C(z)=\dfrac{z-i}{z+i}$};
+
+  % Unit disk
+  \begin{scope}[xshift=3.6cm,yshift=1.0cm]
+    \draw (0,0) circle (1.45);
+    \draw[->] (-1.8,0) -- (1.8,0);
+    \draw[->] (0,-1.8) -- (0,1.8);
+    \fill (0,0) circle (1.5pt);
+    \node[below right] at (0,0) {$0$};
+    \node at (0.55,0.75) {$\mathbb D$};
+    \fill (1.45,0) circle (1.5pt);
+    \node[above right] at (1.45,0) {$1$};
+  \end{scope}
+
+\end{tikzpicture}
+\caption{The Cayley transform sends the upper half-plane to the unit disc,
+with \(i\mapsto0\) and \(\infty\mapsto1\).}
+\label{fig:cayley-half-plane-disc}
+\end{figure}
+
+
+\subsection{Generalized Circles}
+
+The preceding computation proves the Cayley transform directly.  Linear
+fractional transformations admit a more geometric method for analyzing such
+images.
+
+\begin{definition}[Generalized Circle]
+\label{def:generalized-circle}
+A \emph{generalized circle} in \(\widehat{\mathbb C}\) is either
+
+\[
+  \text{an ordinary circle in }\mathbb C,
+\]
+or a set of the form
+\[
+  L\cup\{\infty\},
+\]
+where \(L\subset\mathbb C\) is a straight line.
+\end{definition}
+
+The following elementary decomposition isolates the only nonlinear operation
+that must be understood.
+
+\begin{lemma}[Elementary Decomposition of a Linear Fractional Map]
+\label{lem:lft-elementary-decomposition}
+Every linear fractional transformation is a finite composition of maps of the
+forms
+\[
+  z\longmapsto az,
+  \qquad
+  z\longmapsto z+b,
+  \qquad
+  z\longmapsto\frac1z,
+\]
+with \(a\neq0\).
+\end{lemma}
+
+\begin{proof}
+If \(c=0\), then
+\[
+  T(z)
+  =
+  \frac ad z+\frac bd,
+\]
+so \(T\) is a dilation followed by a translation.
+
+Suppose \(c\neq0\).  Then
+\begin{align*}
+  \frac{az+b}{cz+d}
+  &=
+  \frac ac
+  -
+  \frac{ad-bc}{c(cz+d)}
+  \\[4pt]
+  &=
+  \frac ac
+  -
+  \frac{ad-bc}{c^2}
+  \frac{1}{z+d/c}.
+\end{align*}
+Thus \(T\) is obtained successively by a translation, inversion, dilation,
+and translation.
+\end{proof}
+
+\begin{theorem}[Linear Fractional Transformations Preserve Generalized Circles]
+\label{thm:lft-preserves-generalized-circles}
+Every linear fractional transformation maps generalized circles to generalized
+circles.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:lft-elementary-decomposition}, it is enough to consider
+translations, dilations, and inversion.
+
+Translations and nonzero dilations plainly carry circles to circles and lines
+to lines.  Thus only
+\[
+  I(z)=\frac1z
+\]
+requires attention.
+
+Consider first a circle
+\[
+  x^2+y^2+\alpha x+\beta y+\gamma=0.
+\]
+Put
+\[
+  w=u+iv=\frac1z.
+\]
+Then
+\[
+  z=\frac1w
+  =
+  \frac{u-iv}{u^2+v^2},
+\]
+so
+\[
+  x=\frac{u}{u^2+v^2},
+  \qquad
+  y=-\frac{v}{u^2+v^2}.
+\]
+Substitution gives
+\[
+  1+\alpha u-\beta v+\gamma(u^2+v^2)=0.
+\]
+If \(\gamma\neq0\), this is the equation of a circle.  If
+\(\gamma=0\), it is the equation of a line.  The latter case corresponds
+precisely to an original circle passing through the origin; inversion sends
+that point to \(\infty\).
+
+Similarly, a line
+\[
+  \alpha x+\beta y+\gamma=0
+\]
+is transformed into
+\[
+  \alpha u-\beta v+\gamma(u^2+v^2)=0.
+\]
+If \(\gamma\neq0\), this is a circle passing through the origin; if
+\(\gamma=0\), it remains a line through the origin.
+
+Hence inversion preserves generalized circles, and therefore so does every
+linear fractional transformation.
+\end{proof}
+
+This theorem gives a geometric reconstruction of
+\cref{thm:inverse-cayley-transform}.  Indeed,
+\[
+  C(\infty)=1,
+  \qquad
+  C(1)=-i,
+  \qquad
+  C(-1)=i.
+\]
+Thus the generalized circle
+\[
+  \mathbb R\cup\{\infty\}
+\]
+is mapped to the unique generalized circle through
+\[
+  1,\,-i,\,i,
+\]
+namely
+\[
+  \partial\mathbb D.
+\]
+Since
+\[
+  C(i)=0,
+\]
+the upper half-plane must be mapped to the interior of this circle rather than
+to the exterior.
+
+\begin{remark}[Boundary First, Interior Second]
+\label{rem:lft-boundary-first}
+For regions whose boundaries consist of circular arcs and line segments,
+\cref{thm:lft-preserves-generalized-circles} often replaces a long
+coordinate calculation by two steps:
+\[
+  \boxed{
+  \text{identify the image of the boundary}
+  \quad\Longrightarrow\quad
+  \text{test one interior point}.
+  }
+\]
+This is the main geometric utility of generalized circles in the present
+chapter.
+\end{remark}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Selected theoretical exercise}
+
+\begin{exercise}[Three-Point Normalization]
+\label{ex:lft-three-point-normalization}
+Let
+\[
+  z_1,z_2,z_3
+  \in
+  \widehat{\mathbb C}
+\]
+be three distinct points.  Show that there is a unique linear fractional
+transformation \(T\) satisfying
+\[
+  T(z_1)=0,
+  \qquad
+  T(z_2)=1,
+  \qquad
+  T(z_3)=\infty.
+\]
+First treat the case in which all three points are finite.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+For finite \(z_1,z_2,z_3\), consider
+\[
+  T(z)
+  =
+  \frac{(z-z_1)(z_2-z_3)}
+       {(z-z_3)(z_2-z_1)}.
+\]
+The required values follow immediately, and the determinant is nonzero
+because the three prescribed points are distinct.
+
+For uniqueness, suppose \(T_1\) and \(T_2\) have the required property.
+Then
+\[
+  S=T_2\circ T_1^{-1}
+\]
+is a linear fractional transformation fixing
+\[
+  0,\qquad1,\qquad\infty.
+\]
+Writing
+\[
+  S(z)=\frac{az+b}{cz+d},
+\]
+the conditions \(S(0)=0\) and \(S(\infty)=\infty\) force
+\[
+  b=c=0,
+\]
+and \(S(1)=1\) then gives \(a=d\).  Hence \(S\) is the identity and
+\(T_1=T_2\).
+
+The cases involving \(\infty\) are obtained from the same formula by the
+extended-plane conventions.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 6, Section 6.4
+% The Riemann Mapping Theorem: Statement and Idea of Proof
+%========================================================
+
+\section[The Riemann Mapping Theorem: Statement and Idea of Proof]{The Riemann Mapping Theorem:\\Statement and Idea of Proof}
+\label{sec:riemann-mapping-statement-idea}
+
+\BALocalMission[SECTION MISSION]{
+Formulate the Riemann mapping theorem and isolate the two mechanisms required
+for its proof.  Separate the topological reduction from the analytic extremal
+problem, establish an a priori bound for the normalized derivatives, and
+identify compactness of holomorphic families as the missing existence
+principle.
+}
+
+Linear fractional transformations provide explicit biholomorphic equivalences
+between several standard domains, but explicit formulas rapidly become
+unavailable for more general regions.
+
+For example, the interior of a square is conformally equivalent to the unit
+disc, yet writing down such an equivalence is far less elementary than the
+Cayley transformation.  The central problem is therefore not merely to
+\emph{calculate} conformal maps, but to prove their \emph{existence}.
+
+We ask:
+
+\[
+  \boxed{
+  \text{When is an open set }U\subseteq\mathbb C
+  \text{ biholomorphically equivalent to }\mathbb D?
+  }
+\]
+
+Two necessary restrictions appear immediately.
+
+First,
+\[
+  U\neq\mathbb C.
+\]
+Indeed, if
+\[
+  f:\mathbb C\longrightarrow\mathbb D
+\]
+were holomorphic, then \(f\) would be bounded and hence constant by
+Liouville's theorem.
+
+Second, \(U\) must have the same underlying topological structure as the
+disc.  A biholomorphic map is in particular a homeomorphism, so a domain
+with a genuine hole, such as
+\[
+  \{z\in\mathbb C:1<|z|<2\},
+\]
+cannot be biholomorphically equivalent to \(\mathbb D\).
+
+
+\begin{definition}[Homeomorphic Open Sets]
+\label{def:homeomorphic-open-sets}
+Two open sets
+\[
+  U,V\subseteq\mathbb C
+\]
+are \emph{homeomorphic} if there exists a one-to-one, onto, continuous map
+\[
+  h:U\longrightarrow V
+\]
+whose inverse
+\[
+  h^{-1}:V\longrightarrow U
+\]
+is also continuous.  Such a map is called a \emph{homeomorphism}.
+\end{definition}
+
+For open subsets of \(\mathbb R^2\), continuity of the inverse is in fact a
+consequence of continuity, injectivity, and surjectivity.  This is a
+nontrivial topological result and is not needed in what follows, so we retain
+the symmetric definition above.
+
+
+\begin{theorem}[Riemann Mapping Theorem]
+\label{thm:riemann-mapping-topological-form}
+Let
+\[
+  U\subsetneq\mathbb C
+\]
+be an open set.  If \(U\) is homeomorphic to the unit disc
+\(\mathbb D\), then \(U\) is conformally equivalent to \(\mathbb D\).
+
+Equivalently, there exists a biholomorphic mapping
+\[
+  F:U\longrightarrow\mathbb D.
+\]
+\end{theorem}
+
+The remarkable point is that the two obvious restrictions are sufficient:
+apart from the exceptional domain \(\mathbb C\), the relevant topological
+condition already forces a holomorphic equivalence with the disc.
+
+
+\subsection{Two Parts of the Proof}
+
+The proof naturally separates into a topological part and an analytic part.
+
+The first step is to show that if \(U\) is homeomorphic to the disc, then
+every holomorphic function on \(U\) possesses a holomorphic antiderivative.
+In the terminology introduced earlier, \(U\) is then
+\emph{holomorphically simply connected}.
+
+Schematically,
+\[
+  \boxed{
+  U\cong_{\mathrm{top}}\mathbb D
+  \quad\Longrightarrow\quad
+  \text{every }f\in\mathcal O(U)
+  \text{ has an antiderivative}.
+  }
+\]
+
+This implication is essentially topological.  Its complete topological
+justification will be deferred until the systematic treatment of simple
+connectivity in a later chapter.
+
+The second step is analytic.  Assuming the antiderivative property, one first
+constructs a one-to-one holomorphic mapping
+\[
+  f:U\longrightarrow\mathbb D.
+\]
+Such an embedding need not yet be onto.  Surjectivity will be forced by
+choosing, among all suitably normalized injective maps into the disc, one
+that is extremal.
+
+Thus the analytic part has the form
+\[
+  \boxed{
+  \begin{gathered}
+  \text{holomorphic simple connectivity}
+  \Longrightarrow
+  \text{injective map into }\mathbb D \\[2pt]
+  \Longrightarrow
+  \text{extremal map}
+  \Longrightarrow
+  \text{biholomorphism onto }\mathbb D.
+  \end{gathered}
+  }
+\]
+
+
+\subsection{The Extremal Problem}
+
+Fix a point
+\[
+  P\in U.
+\]
+Once injective holomorphic maps from \(U\) into the disc are known to exist,
+we normalize them by requiring
+\[
+  f(P)=0.
+\]
+Define
+\[
+  \mathcal F_P
+  =
+  \left\{
+  f:U\longrightarrow\mathbb D:
+  f\text{ holomorphic and one-to-one},\
+  f(P)=0
+  \right\}.
+\]
+
+The quantity to be maximized is
+\[
+  |f'(P)|.
+\]
+Set
+\[
+  M
+  =
+  \sup_{f\in\mathcal F_P}|f'(P)|.
+\]
+
+Before asking whether the supremum is attained, one must first know that it is
+finite.
+
+\begin{proposition}[A Priori Bound for the Extremal Derivative]
+\label{prop:rmt-extremal-derivative-bound}
+Choose \(r>0\) such that
+\[
+  \overline{D(P,r)}
+  \subset U.
+\]
+Then every holomorphic map
+\[
+  f:U\longrightarrow\mathbb D
+\]
+satisfies
+\[
+  \boxed{
+  |f'(P)|
+  \le
+  \frac1r.
+  }
+\]
+In particular, whenever \(\mathcal F_P\neq\varnothing\),
+\[
+  M<\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  |f(z)|<1
+  \qquad
+  (z\in U),
+\]
+the Cauchy estimate on the circle
+\[
+  |z-P|=r
+\]
+gives
+\[
+  |f'(P)|
+  \le
+  \frac1r
+  \max_{|z-P|=r}|f(z)|
+  \le
+  \frac1r.
+\]
+\end{proof}
+
+Thus a maximizing sequence may be chosen:
+\[
+  f_n\in\mathcal F_P,
+  \qquad
+  |f_n'(P)|
+  \longrightarrow
+  M.
+\]
+
+The decisive difficulty is that a supremum need not automatically be achieved.
+To finish the extremal argument one would like to extract a subsequence
+\[
+  f_{n_k}
+\]
+converging on compact subsets of \(U\) to a holomorphic function
+\(f_0\), and then prove
+\[
+  |f_0'(P)|=M.
+\]
+
+This is exactly the compactness problem that motivates the next section.
+
+\begin{remark}[Why Normal Families Enter]
+\label{rem:why-normal-families-enter-rmt}
+The extremal problem itself produces only a sequence
+\[
+  |f_n'(P)|\to M.
+\]
+What is missing is an existence principle converting this approximate
+maximization into an actual extremizer.
+
+The role of normal-family theory is therefore precise:
+\[
+  \boxed{
+  \begin{gathered}
+  \text{bounded holomorphic family}
+  \quad\Longrightarrow\quad
+  \text{compactness on compact subsets} \\[2pt]
+  \quad\Longrightarrow\quad
+  \text{extremal map}.
+  \end{gathered}
+  }
+\]
+The analytic heart of the Riemann mapping theorem begins with this
+compactness mechanism.
+\end{remark}
+
+
+\subsection{A Historical Point}
+
+Riemann's original approach to the mapping theorem relied on a variational
+argument associated with the Dirichlet principle.  The existence step in
+that argument was not initially justified with the required rigor.  Modern
+proofs replace this difficulty by a compactness argument for holomorphic
+functions: an extremizing sequence is constructed first, and normal-family
+theory is then used to extract a holomorphic limit.
+
+The issue is therefore not the existence of maps that come arbitrarily close
+to the extremal value; it is the existence of a limiting map that actually
+attains it.
+
+
+\Needspace{18\baselineskip}
+\subsection*{Selected theoretical exercise}
+
+\begin{exercise}[Normalization at a Base Point]
+\label{ex:rmt-base-point-normalization}
+Let
+\[
+  g:U\longrightarrow\mathbb D
+\]
+be one-to-one and holomorphic, and fix \(P\in U\).  Show that there exists
+an automorphism \(\Phi\in\operatorname{Aut}(\mathbb D)\) such that
+\[
+  f=\Phi\circ g
+\]
+is one-to-one and holomorphic,
+\[
+  f(P)=0,
+\]
+and
+\[
+  \boxed{
+  |f'(P)|
+  =
+  \frac{|g'(P)|}
+       {1-|g(P)|^2}.
+  }
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Take
+\[
+  a=g(P)
+\]
+and use the canonical disc automorphism
+\[
+  \Phi=\phi_a,
+  \qquad
+  \phi_a(w)
+  =
+  \frac{w-a}{1-\overline a\,w}.
+\]
+Then
+\[
+  \phi_a(a)=0,
+\]
+so
+\[
+  f(P)=0.
+\]
+Since both \(g\) and \(\phi_a\) are one-to-one and holomorphic, so is
+\(f=\phi_a\circ g\).
+
+Differentiate:
+\[
+  f'(P)
+  =
+  \phi_a'(a)g'(P).
+\]
+From
+\[
+  \phi_a'(w)
+  =
+  \frac{1-|a|^2}
+       {(1-\overline a\,w)^2}
+\]
+we obtain
+\[
+  |\phi_a'(a)|
+  =
+  \frac1{1-|a|^2}.
+\]
+Therefore
+\[
+  |f'(P)|
+  =
+  \frac{|g'(P)|}
+       {1-|g(P)|^2}.
+\]
+
+Thus the condition \(f(P)=0\) imposes no real loss of generality: the
+automorphism group of the disc supplies the required normalization.
+\end{proofidea}
+
+%========================================================
+% Chapter 6, Section 6.5
+% Normal Families
+%========================================================
+
+\section{Normal Families}
+\label{sec:normal-families}
+
+\BALocalMission[SECTION MISSION]{
+Develop the compactness principle required by the extremal approach to the
+Riemann mapping theorem.  Introduce normal convergence, prove Montel's
+theorem from Cauchy estimates and the Arzelà--Ascoli theorem, and use the
+result to show that derivative extremals for normalized holomorphic maps into
+the unit disc are actually attained.
+}
+
+The extremal problem from the preceding section produces, almost
+automatically, sequences of holomorphic functions that approach the optimal
+value.  What is not automatic is the existence of a limiting holomorphic
+function that attains that value.
+
+Normal-family theory provides precisely this missing compactness principle.
+
+\begin{definition}[Normal Convergence]
+\label{def:normal-convergence}
+Let
+\[
+  U\subseteq\mathbb C
+\]
+be open.  A sequence of functions
+\[
+  f_j:U\longrightarrow\mathbb C
+\]
+is said to \emph{converge normally} to \(f_0\) on \(U\) if
+\[
+  f_j\longrightarrow f_0
+\]
+uniformly on every compact subset of \(U\).
+
+Equivalently, for every compact set
+\[
+  K\subset U
+\]
+and every \(\varepsilon>0\), there exists \(J\) such that
+\[
+  |f_j(z)-f_0(z)|<\varepsilon
+\]
+for all \(z\in K\) whenever \(j\ge J\).
+\end{definition}
+
+This is also called \emph{locally uniform convergence} or
+\emph{uniform convergence on compact subsets}.
+
+\begin{example}[Normal but Not Uniform Convergence]
+\label{ex:zn-normal-convergence}
+On the unit disc,
+\[
+  f_j(z)=z^j
+\]
+converges normally to \(0\).
+
+Indeed, if \(K\subset\mathbb D\) is compact, then for some \(0<r<1\),
+\[
+  K\subset\overline{D(0,r)},
+\]
+and therefore
+\[
+  \sup_{z\in K}|z^j|
+  \le
+  r^j
+  \longrightarrow0.
+\]
+On the other hand,
+\[
+  \sup_{z\in\mathbb D}|z^j|=1
+\]
+for every \(j\), so the convergence is not uniform on all of
+\(\mathbb D\).
+\end{example}
+
+
+\begin{theorem}[Montel's Theorem, First Version]
+\label{thm:montel-first-version}
+Let
+\[
+  \mathcal F\subset\mathcal O(U)
+\]
+be a family of holomorphic functions on an open set
+\(U\subseteq\mathbb C\).  Suppose that there exists \(M>0\) such that
+\[
+  |f(z)|\le M
+\]
+for every
+\[
+  f\in\mathcal F,
+  \qquad
+  z\in U.
+\]
+Then every sequence in \(\mathcal F\) has a subsequence that converges
+normally on \(U\) to a holomorphic function.
+\end{theorem}
+
+Before proving the theorem, we record the terminology it motivates.
+
+\begin{definition}[Normal Family]
+\label{def:normal-family}
+A family
+\[
+  \mathcal F\subset\mathcal O(U)
+\]
+is called a \emph{normal family} if every sequence
+\[
+  (f_j)\subset\mathcal F
+\]
+has a subsequence that converges normally on \(U\) to a holomorphic
+function.
+\end{definition}
+
+\begin{proof}[Proof of \cref{thm:montel-first-version}]
+The argument has two components: compactness on one fixed compact set and
+then a diagonal extraction over an exhaustion of \(U\).
+
+\medskip
+
+\noindent
+\textbf{Step 1. Uniform derivative control on compact subsets.}
+
+Fix a compact set
+\[
+  K\subset U.
+\]
+Choose a compact set \(L\subset U\) such that
+\[
+  K\subset\operatorname{int}L.
+\]
+Since \(L\) is compact and contained in the open set \(U\), there exists
+\(\rho>0\) such that
+\[
+  \overline{D(\zeta,\rho)}
+  \subset U
+\]
+for every \(\zeta\in L\).
+
+By the Cauchy estimate,
+\[
+  |f'(\zeta)|
+  \le
+  \frac{M}{\rho}
+  \qquad
+  (\zeta\in L,\ f\in\mathcal F).
+\]
+Thus the derivative bound is uniform both in the point \(\zeta\) and in
+the function \(f\).
+
+Since \(K\) lies in the interior of \(L\), there exists
+\(\eta>0\) such that whenever
+\[
+  z,w\in K,
+  \qquad
+  |z-w|<\eta,
+\]
+the line segment joining \(z\) to \(w\) lies in \(L\).  Hence
+\begin{align*}
+  |f(z)-f(w)|
+  &=
+  \left|
+  \int_{[w,z]} f'(\zeta)\,d\zeta
+  \right|
+  \\
+  &\le
+  \frac{M}{\rho}|z-w|.
+\end{align*}
+Therefore \(\mathcal F\) is equicontinuous on \(K\).
+
+Since the family is also uniformly bounded on \(K\), the
+Arzelà--Ascoli theorem implies that every sequence in \(\mathcal F\)
+possesses a subsequence converging uniformly on \(K\).
+
+\medskip
+
+\noindent
+\textbf{Step 2. Diagonal extraction.}
+
+Choose a compact exhaustion
+\[
+  K_1\subset K_2\subset\cdots\subset U,
+  \qquad
+  \bigcup_{m=1}^{\infty}K_m=U,
+\]
+with each compact subset of \(U\) contained in some \(K_m\).
+
+Starting from a sequence
+\[
+  (f_j)\subset\mathcal F,
+\]
+extract a subsequence
+\[
+  (f_j^{(1)})
+\]
+converging uniformly on \(K_1\).  From this sequence extract a further
+subsequence
+\[
+  (f_j^{(2)})
+\]
+converging uniformly on \(K_2\).  Continue inductively.
+
+Now choose the diagonal sequence
+\[
+  g_j=f_j^{(j)}.
+\]
+For every fixed \(m\), the tail of \((g_j)\) is a subsequence of
+\((f_j^{(m)})\), so \((g_j)\) converges uniformly on \(K_m\).
+
+Every compact subset \(K\subset U\) lies in some \(K_m\); hence
+\((g_j)\) converges uniformly on \(K\).  Thus
+\[
+  g_j\longrightarrow g
+\]
+normally on \(U\).
+
+By the theorem on locally uniform limits of holomorphic functions,
+\(g\) is holomorphic on \(U\).
+\end{proof}
+
+\begin{remark}[The Compactness Mechanism]
+\label{rem:montel-compactness-mechanism}
+The proof of Montel's theorem consists of the chain
+\[
+  \boxed{
+  \begin{gathered}
+  \text{uniform bounds}
+  \Longrightarrow
+  \text{Cauchy derivative bounds}
+  \Longrightarrow
+  \text{equicontinuity} \\[2pt]
+  \Longrightarrow
+  \text{Arzelà--Ascoli}
+  \Longrightarrow
+  \text{diagonal compactness}.
+  \end{gathered}
+  }
+\]
+The specifically complex-analytic input is the Cauchy estimate: boundedness of
+the functions automatically controls their derivatives on smaller compact
+sets.
+\end{remark}
+
+
+The global bound in
+\cref{thm:montel-first-version} is stronger than necessary.  The proof only
+uses bounds on compact subsets.
+
+\begin{definition}[Boundedness on Compact Sets]
+\label{def:bounded-on-compact-sets}
+Let
+\[
+  \mathcal F\subset\mathcal O(U).
+\]
+We say that \(\mathcal F\) is \emph{bounded on compact sets} if for every
+compact set
+\[
+  K\subset U
+\]
+there exists a constant \(M_K>0\) such that
+\[
+  |f(z)|\le M_K
+\]
+for every
+\[
+  f\in\mathcal F,
+  \qquad
+  z\in K.
+\]
+\end{definition}
+
+\begin{theorem}[Montel's Theorem, Second Version]
+\label{thm:montel-second-version}
+Let
+\[
+  U\subseteq\mathbb C
+\]
+be open and let
+\[
+  \mathcal F\subset\mathcal O(U)
+\]
+be bounded on compact sets.  Then \(\mathcal F\) is a normal family.
+\end{theorem}
+
+\begin{proof}
+Fix a compact set \(K\subset U\).  Choose a slightly larger compact set
+\(L\subset U\) with
+\[
+  K\subset\operatorname{int}L.
+\]
+By hypothesis there exists \(M_L\) such that
+\[
+  |f(z)|\le M_L
+  \qquad
+  (z\in L,\ f\in\mathcal F).
+\]
+The proof of
+\cref{thm:montel-first-version}, applied with this local bound, yields
+equicontinuity and subsequential compactness on \(K\).
+
+The same compact exhaustion and diagonal argument then produce a subsequence
+converging uniformly on every compact subset of \(U\).
+\end{proof}
+
+The second version is the form of Montel's theorem that will be used most
+often.
+
+\begin{proposition}[Normality and Local Boundedness]
+\label{prop:normal-family-local-boundedness}
+For a family
+\[
+  \mathcal F\subset\mathcal O(U),
+\]
+the following are equivalent:
+\begin{enumerate}
+  \item \(\mathcal F\) is normal;
+  \item \(\mathcal F\) is bounded on compact subsets of \(U\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implication
+\[
+  (2)\Longrightarrow(1)
+\]
+is precisely
+\cref{thm:montel-second-version}.
+
+Conversely, suppose that \(\mathcal F\) is normal but is not bounded on
+compact sets.  Then there is a compact set \(K\subset U\) and a sequence
+\[
+  f_j\in\mathcal F
+\]
+such that
+\[
+  \sup_{z\in K}|f_j(z)|\ge j.
+\]
+By normality, some subsequence \(f_{j_k}\) converges uniformly on \(K\) to a
+holomorphic function \(f\).  Uniform convergence implies that
+\[
+  \sup_{z\in K}|f_{j_k}(z)|
+\]
+is bounded for all sufficiently large \(k\), contradicting
+\[
+  \sup_{z\in K}|f_{j_k}(z)|
+  \ge j_k.
+\]
+\end{proof}
+
+\begin{example}[Why Compact-Set Boundedness Is the Natural Condition]
+\label{ex:z-over-j-normal-family}
+Consider
+\[
+  f_j(z)=\frac zj,
+  \qquad
+  z\in\mathbb C.
+\]
+There is no constant \(M\) satisfying
+\[
+  |f_j(z)|\le M
+\]
+for every \(z\in\mathbb C\) and every \(j\).  Thus
+\cref{thm:montel-first-version} does not apply.
+
+If \(K\subset\mathbb C\) is compact, however, then
+\[
+  |f_j(z)|
+  \le
+  \sup_{\zeta\in K}|\zeta|
+  \qquad
+  (z\in K).
+\]
+Hence the family is bounded on compact sets, and
+\cref{thm:montel-second-version} applies.  In fact,
+\[
+  \frac zj\longrightarrow0
+\]
+normally on \(\mathbb C\).
+\end{example}
+
+
+We now return to the extremal problem from
+\cref{sec:riemann-mapping-statement-idea}.
+
+\begin{proposition}[Existence of a Derivative-Maximizing Map]
+\label{prop:derivative-maximizing-map}
+Let
+\[
+  U\subseteq\mathbb C
+\]
+be open, fix \(P\in U\), and let \(\mathcal F\) be a nonempty family of
+holomorphic maps
+\[
+  f:U\longrightarrow\mathbb D
+\]
+such that
+\[
+  f(P)=0.
+\]
+Then there exists a holomorphic map
+\[
+  f_0:U\longrightarrow\mathbb D
+\]
+which is the normal limit of a sequence from \(\mathcal F\) and satisfies
+\[
+  \boxed{
+  |f_0'(P)|
+  =
+  \sup_{f\in\mathcal F}|f'(P)|.
+  }
+\]
+In particular,
+\[
+  |f_0'(P)|
+  \ge
+  |f'(P)|
+\]
+for every \(f\in\mathcal F\).
+\end{proposition}
+
+\begin{proof}
+Choose \(r>0\) such that
+\[
+  \overline{D(P,r)}\subset U.
+\]
+Since every \(f\in\mathcal F\) maps into \(\mathbb D\), the Cauchy estimate
+gives
+\[
+  |f'(P)|\le\frac1r.
+\]
+Thus
+\[
+  A
+  =
+  \sup_{f\in\mathcal F}|f'(P)|
+  <\infty.
+\]
+
+Choose a sequence
+\[
+  f_j\in\mathcal F
+\]
+such that
+\[
+  |f_j'(P)|
+  \longrightarrow A.
+\]
+Since
+\[
+  |f_j(z)|<1
+\]
+for every \(j\) and \(z\in U\), Montel's theorem provides a subsequence,
+still denoted by \(f_j\), that converges normally on \(U\) to a holomorphic
+function \(f_0\).
+
+Normal convergence gives
+\[
+  f_j(P)\longrightarrow f_0(P),
+\]
+and therefore
+\[
+  f_0(P)=0.
+\]
+Moreover, locally uniform convergence of holomorphic functions implies
+locally uniform convergence of their derivatives.  Hence
+\[
+  f_j'(P)\longrightarrow f_0'(P),
+\]
+so
+\[
+  |f_0'(P)|=A.
+\]
+
+For each \(z\in U\),
+\[
+  |f_0(z)|
+  =
+  \lim_{j\to\infty}|f_j(z)|
+  \le1.
+\]
+Thus a priori
+\[
+  f_0(U)\subseteq\overline{\mathbb D}.
+\]
+If there were a point \(z_0\in U\) with
+\[
+  |f_0(z_0)|=1,
+\]
+the maximum modulus principle would force \(f_0\) to be constant of modulus
+\(1\).  This is impossible because
+\[
+  f_0(P)=0.
+\]
+Therefore
+\[
+  f_0(U)\subset\mathbb D.
+\]
+\end{proof}
+
+The proposition establishes existence of an extremal map.  For the Riemann
+mapping theorem, two additional issues remain: the limiting extremal map must
+remain one-to-one, and it must map onto the entire disc.  These are the tasks
+of \cref{sec:proof-analytic-riemann-mapping}.
+
+
+\Needspace{18\baselineskip}
+\subsection*{Selected theoretical exercise}
+
+\begin{exercise}[Derivatives of a Normal Family]
+\label{ex:derivatives-normal-family}
+Let
+\[
+  \mathcal F\subset\mathcal O(U)
+\]
+be a normal family.  Show that
+\[
+  \mathcal F'
+  =
+  \{f':f\in\mathcal F\}
+\]
+is also a normal family.
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Take any sequence
+\[
+  f_j'\in\mathcal F'.
+\]
+Choose the corresponding sequence \(f_j\in\mathcal F\).  By normality, after
+passing to a subsequence,
+\[
+  f_j\longrightarrow f
+\]
+uniformly on compact subsets of \(U\).
+
+Use the Cauchy integral formula for derivatives on a slightly larger compact
+neighborhood to obtain
+\[
+  f_j'\longrightarrow f'
+\]
+uniformly on each compact subset.  Thus every sequence in
+\(\mathcal F'\) has a normally convergent subsequence.
+\end{proofidea}
+
+
+
+%========================================================
+% Chapter 6, Section 6.6
+% Holomorphically Simply Connected Domains
+%========================================================
+
+\section{Holomorphically Simply Connected Domains}
+\label{sec:holomorphically-simply-connected-domains}
+
+\BALocalMission[SECTION MISSION]{
+Introduce the analytic form of simple connectivity needed in the Riemann
+mapping argument.  Show that nonvanishing holomorphic functions on such
+domains possess global holomorphic logarithms and square roots, thereby
+providing the global branch constructions required in the extremal proof.
+}
+
+The extremal map supplied by
+\cref{prop:derivative-maximizing-map} acquires much stronger properties when
+the domain permits global antiderivatives.
+
+This analytic condition has already appeared naturally in the theory of
+contour integration.
+
+\begin{definition}[Holomorphically Simply Connected Domain]
+\label{def:geometric-mappings-holomorphically-simply-connected}
+A connected open set
+\[
+  U\subseteq\mathbb C
+\]
+is called \emph{holomorphically simply connected} if every holomorphic
+function
+\[
+  f:U\longrightarrow\mathbb C
+\]
+has a holomorphic antiderivative on \(U\); that is, there exists
+\[
+  F\in\mathcal O(U)
+\]
+such that
+\[
+  F'=f.
+\]
+\end{definition}
+
+The adjective ``holomorphically'' is important at this stage.  The standard
+topological notion of simple connectivity will be developed later, where it
+will be shown that for planar domains the topological condition implies the
+antiderivative property above.
+
+Open discs and open rectangles are holomorphically simply connected.
+
+The class is also stable under increasing unions.
+
+\begin{proposition}[Increasing Unions]
+\label{prop:increasing-union-hsc}
+Suppose
+\[
+  U_1\subset U_2\subset\cdots
+\]
+are holomorphically simply connected domains and
+\[
+  U
+  =
+  \bigcup_{n=1}^{\infty}U_n.
+\]
+Then \(U\) is holomorphically simply connected.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  f\in\mathcal O(U)
+\]
+and choose a point
+\[
+  z_0\in U_1.
+\]
+For each \(n\), the restriction \(f|_{U_n}\) has a holomorphic primitive
+\(F_n\) on \(U_n\).  Normalize these primitives by requiring
+\[
+  F_n(z_0)=0.
+\]
+
+If \(m>n\), then on \(U_n\),
+\[
+  (F_m-F_n)'=0.
+\]
+Since \(U_n\) is connected and
+\[
+  F_m(z_0)=F_n(z_0)=0,
+\]
+we have
+\[
+  F_m=F_n
+  \qquad
+  \text{on }U_n.
+\]
+The functions therefore patch together to define
+\[
+  F\in\mathcal O(U)
+\]
+satisfying
+\[
+  F'=f.
+\]
+\end{proof}
+
+Taking an increasing sequence of discs whose union is \(\mathbb C\) shows, in
+particular, that
+\[
+  \mathbb C
+\]
+is holomorphically simply connected.  This explains why the exclusion
+\(U\neq\mathbb C\) remains essential in the Riemann mapping theorem.
+
+
+\begin{theorem}[Riemann Mapping Theorem: Analytic Form]
+\label{thm:riemann-mapping-analytic-form}
+Let
+\[
+  U\subsetneq\mathbb C
+\]
+be holomorphically simply connected.  Then \(U\) is conformally equivalent
+to the unit disc.
+
+Equivalently, there exists a biholomorphic mapping
+\[
+  F:U\longrightarrow\mathbb D.
+\]
+\end{theorem}
+
+The proof will occupy the next section.  Its construction requires the
+ability to choose global holomorphic logarithms and roots of nonvanishing
+functions.
+
+
+\Needspace{18\baselineskip}
+\subsection{Holomorphic Logarithms}
+
+\begin{lemma}[Holomorphic Logarithm Lemma]
+\label{lem:holomorphic-logarithm-hsc}
+Let \(U\) be holomorphically simply connected and let
+\[
+  f:U\longrightarrow\mathbb C
+\]
+be holomorphic and nowhere zero.  Then there exists
+\[
+  h\in\mathcal O(U)
+\]
+such that
+\[
+  \boxed{
+  e^{h(z)}=f(z)
+  }
+\]
+for every \(z\in U\).
+\end{lemma}
+
+\begin{proof}
+Since \(f\) has no zeros,
+\[
+  \frac{f'}{f}
+\]
+is holomorphic on \(U\).  By holomorphic simple connectivity there exists
+\(h_0\in\mathcal O(U)\) such that
+\[
+  h_0'
+  =
+  \frac{f'}{f}.
+\]
+
+Fix \(z_0\in U\).  By adding a constant to \(h_0\), choose \(h\) satisfying
+\[
+  h'
+  =
+  \frac{f'}{f}
+\]
+and
+\[
+  e^{h(z_0)}=f(z_0).
+\]
+
+Consider
+\[
+  g(z)
+  =
+  f(z)e^{-h(z)}.
+\]
+Then
+\begin{align*}
+  g'(z)
+  &=
+  f'(z)e^{-h(z)}
+  -
+  f(z)e^{-h(z)}h'(z)
+  \\
+  &=
+  e^{-h(z)}
+  \left(
+    f'(z)
+    -
+    f(z)\frac{f'(z)}{f(z)}
+  \right)
+  \\
+  &=0.
+\end{align*}
+Since \(U\) is connected, \(g\) is constant.  Our normalization gives
+\[
+  g(z_0)=1,
+\]
+so
+\[
+  g\equiv1.
+\]
+Therefore
+\[
+  f=e^h
+\]
+throughout \(U\).
+\end{proof}
+
+
+\begin{corollary}[Holomorphic Square Roots]
+\label{cor:holomorphic-square-root-hsc}
+Let \(U\) be holomorphically simply connected and let
+\[
+  f:U\longrightarrow\mathbb C\setminus\{0\}
+\]
+be holomorphic.  Then there exists a nowhere-vanishing holomorphic function
+\[
+  g:U\longrightarrow\mathbb C
+\]
+such that
+\[
+  \boxed{
+  g(z)^2=f(z)
+  }
+\]
+for every \(z\in U\).
+\end{corollary}
+
+\begin{proof}
+By
+\cref{lem:holomorphic-logarithm-hsc}, choose \(h\in\mathcal O(U)\) such
+that
+\[
+  e^h=f.
+\]
+Set
+\[
+  g=e^{h/2}.
+\]
+Then \(g\) is holomorphic, nowhere zero, and
+\[
+  g^2=e^h=f.
+\]
+\end{proof}
+
+The square-root conclusion is exactly the form that will be used in the
+proof of the Riemann mapping theorem.
+
+
+\begin{example}[The Annulus Obstruction]
+\label{ex:annulus-no-global-logarithm}
+Let
+\[
+  A
+  =
+  \{z\in\mathbb C:1<|z|<2\}
+\]
+and consider the nowhere-vanishing holomorphic function
+\[
+  f(z)=z.
+\]
+
+There is no holomorphic function \(h\) on \(A\) satisfying
+\[
+  e^h=z.
+\]
+Indeed, differentiating would give
+\[
+  h'(z)=\frac1z.
+\]
+If
+\[
+  \gamma(t)=\frac32 e^{it},
+  \qquad
+  0\le t\le2\pi,
+\]
+then
+\[
+  \int_\gamma h'(z)\,dz=0
+\]
+because \(h'\) has the global primitive \(h\), whereas
+\[
+  \int_\gamma\frac{dz}{z}=2\pi i,
+\]
+a contradiction.
+
+Nor can \(z\) possess a holomorphic square root on \(A\).  If
+\[
+  g^2=z,
+\]
+then \(g\) is nowhere zero and
+\[
+  2\frac{g'}g=\frac1z.
+\]
+The argument principle gives
+\[
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{g'(z)}{g(z)}\,dz
+  \in\mathbb Z,
+\]
+while integration of the displayed identity would imply
+\[
+  2
+  \left(
+  \frac{1}{2\pi i}
+  \int_\gamma
+  \frac{g'(z)}{g(z)}\,dz
+  \right)
+  =1,
+\]
+which is impossible.
+
+Thus global logarithms and roots are genuinely controlled by the topology of
+the domain.
+\end{example}
+
+\begin{remark}[Why the Terminology Is Temporary]
+\label{rem:hsc-versus-simple-connectivity}
+Holomorphic simple connectivity is formulated entirely in analytic language:
+it asserts the existence of primitives.  The usual notion of simple
+connectivity is topological and concerns contraction of closed curves.
+
+For planar domains these viewpoints ultimately agree in the form needed for
+complex analysis, but proving this requires the topological machinery
+developed later.  Until then,
+\cref{def:geometric-mappings-holomorphically-simply-connected} is exactly the hypothesis required
+for the analytic Riemann mapping argument.
+\end{remark}
+
+
+\Needspace{18\baselineskip}
+\subsection*{Selected theoretical exercise}
+
+\begin{exercise}[Holomorphic \(n\)-th Roots]
+\label{ex:holomorphic-nth-root-hsc}
+Let \(U\) be holomorphically simply connected and let
+\[
+  f\in\mathcal O(U)
+\]
+be nowhere zero.  Show that for every integer \(n\ge2\) there exists a
+nowhere-vanishing function
+\[
+  g\in\mathcal O(U)
+\]
+such that
+\[
+  g^n=f.
+\]
+\end{exercise}
+
+\begin{proofidea}[Solution idea]
+Apply
+\cref{lem:holomorphic-logarithm-hsc} to write
+\[
+  f=e^h
+\]
+for some \(h\in\mathcal O(U)\).  Then define
+\[
+  g=e^{h/n}.
+\]
+The point is not the algebraic identity but the existence of the
+\emph{global} logarithm \(h\); without holomorphic simple connectivity the
+same construction may fail.
+\end{proofidea}
+
+%========================================================
+% Chapter 6, Section 6.7
+% The Proof of the Analytic Form of the Riemann Mapping Theorem
+%========================================================
+
+\section[The Proof of the Analytic Form of the Riemann Mapping Theorem]{The Proof of the Analytic Form of the\\Riemann Mapping Theorem}
+\label{sec:proof-analytic-riemann-mapping}
+
+\BALocalMission[SECTION MISSION]{
+Complete the analytic Riemann mapping theorem by combining normalization,
+normal-family compactness, Hurwitz stability, global square roots, and the
+Schwarz lemma.  Construct an extremal injective map into the disc and prove
+that omission of any point would permit a strict improvement of its derivative.
+}
+
+Let
+\[
+  U\subsetneq\mathbb C
+\]
+be holomorphically simply connected, and fix a point
+\[
+  P\in U.
+\]
+Consider the normalized family
+\[
+  \mathcal F
+  =
+  \left\{
+  f\in\mathcal O(U):
+  f:U\to\mathbb D,\;
+  f\text{ is one-to-one},\;
+  f(P)=0
+  \right\}.
+\]
+
+To prove
+\cref{thm:riemann-mapping-analytic-form}, it is enough to establish the
+following three assertions:
+\begin{enumerate}
+  \item \(\mathcal F\neq\varnothing\);
+  \item there exists \(f_0\in\mathcal F\) such that
+  \[
+    |f_0'(P)|
+    =
+    \sup_{f\in\mathcal F}|f'(P)|;
+  \]
+  \item every \(g\in\mathcal F\) attaining this supremum maps \(U\) onto
+  \(\mathbb D\).
+\end{enumerate}
+
+The first assertion constructs a normalized embedding into the disc.  The
+second uses compactness, together with Hurwitz's theorem to preserve
+injectivity.  The third is the extremal step: if a maximizing map omitted a
+point of the disc, a square-root construction would produce another normalized
+embedding with strictly larger derivative.
+
+
+\begin{proof}[Proof of \cref{thm:riemann-mapping-analytic-form}]
+
+\medskip
+\noindent
+\textbf{Step 1. The family \(\mathcal F\) is nonempty.}
+
+Suppose first that \(U\) is bounded.  Let
+\[
+  M=\sup_{z\in U}|z|.
+\]
+Since \(P\in U\), the affine function
+\[
+  f(z)
+  =
+  \frac{z-P}{2M}
+\]
+is one-to-one and satisfies
+\[
+  f(P)=0.
+\]
+Moreover,
+\[
+  |f(z)|
+  =
+  \frac{|z-P|}{2M}
+  \le
+  \frac{|z|+|P|}{2M}
+  <1,
+\]
+so
+\[
+  f(U)\subset\mathbb D.
+\]
+Hence
+\[
+  f\in\mathcal F.
+\]
+
+Now suppose that \(U\) is unbounded.  Since
+\[
+  U\neq\mathbb C,
+\]
+choose
+\[
+  Q\in\mathbb C\setminus U.
+\]
+The function
+\[
+  \Phi(z)=z-Q
+\]
+is holomorphic and nowhere zero on \(U\).  By
+\cref{cor:holomorphic-square-root-hsc}, there exists
+\[
+  h\in\mathcal O(U)
+\]
+such that
+\[
+  h(z)^2=z-Q.
+\]
+
+The function \(h\) is one-to-one.  Indeed,
+\[
+  h(z_1)=h(z_2)
+\]
+implies
+\[
+  z_1-Q=h(z_1)^2=h(z_2)^2=z_2-Q,
+\]
+hence \(z_1=z_2\).
+
+Furthermore, \(h(U)\) cannot contain both \(w\) and \(-w\).  Otherwise
+\[
+  h(z_1)=w,
+  \qquad
+  h(z_2)=-w
+\]
+would give
+\[
+  z_1-Q=w^2=(-w)^2=z_2-Q,
+\]
+and therefore \(z_1=z_2\); but then
+\[
+  h(z_1)=-h(z_1),
+\]
+forcing \(h(z_1)=0\), which is impossible since \(Q\notin U\).
+
+Since \(h\) is nonconstant, the open mapping theorem implies that
+\(h(U)\) is open.  Choose
+\[
+  b\in h(U)
+\]
+and \(r>0\) such that
+\[
+  D(b,r)\subset h(U).
+\]
+The preceding observation implies
+\[
+  h(U)\cap D(-b,r)=\varnothing.
+\]
+Indeed, if \(w\in h(U)\cap D(-b,r)\), then
+\[
+  -w\in D(b,r)\subset h(U),
+\]
+contradicting the fact that \(h(U)\) cannot contain a pair \(w,-w\).
+
+Consequently
+\[
+  |h(z)+b|\ge r
+  \qquad
+  (z\in U).
+\]
+Define
+\[
+  F(z)
+  =
+  \frac{r}{2(h(z)+b)}.
+\]
+Then
+\[
+  |F(z)|
+  \le
+  \frac12,
+\]
+so
+\[
+  F(U)\subset\mathbb D.
+\]
+The function \(F\) is one-to-one because it is the composition of the
+one-to-one function \(h\) with the one-to-one map
+\[
+  w\longmapsto\frac{r}{2(w+b)}.
+\]
+
+Finally, let
+\[
+  a=F(P).
+\]
+The disc automorphism
+\[
+  \phi_a(w)
+  =
+  \frac{w-a}{1-\overline a\,w}
+\]
+sends \(a\) to \(0\).  Thus
+\[
+  f=\phi_a\circ F
+\]
+belongs to \(\mathcal F\).  Hence
+\[
+  \boxed{
+  \mathcal F\neq\varnothing.
+  }
+\]
+
+
+\medskip
+\noindent
+\textbf{Step 2. An extremal element of \(\mathcal F\) exists.}
+
+Set
+\[
+  M
+  =
+  \sup_{f\in\mathcal F}|f'(P)|.
+\]
+The Cauchy estimate from
+\cref{prop:rmt-extremal-derivative-bound}
+shows that
+\[
+  M<\infty.
+\]
+Choose a sequence
+\[
+  f_j\in\mathcal F
+\]
+such that
+\[
+  |f_j'(P)|
+  \longrightarrow M.
+\]
+
+Since
+\[
+  |f_j(z)|<1
+\]
+for every \(j\) and every \(z\in U\), Montel's theorem yields a subsequence,
+still denoted by \(f_j\), such that
+\[
+  f_j\longrightarrow f_0
+\]
+uniformly on compact subsets of \(U\).
+
+By
+\cref{prop:derivative-maximizing-map},
+\[
+  f_0:U\longrightarrow\mathbb D,
+  \qquad
+  f_0(P)=0,
+\]
+and
+\[
+  |f_0'(P)|=M.
+\]
+
+It remains only to prove that \(f_0\) is one-to-one.
+
+Fix
+\[
+  b\in U
+\]
+and define
+\[
+  g_j(z)
+  =
+  f_j(z)-f_j(b)
+\]
+on
+\[
+  U\setminus\{b\}.
+\]
+Since each \(f_j\) is one-to-one,
+\[
+  g_j(z)\neq0
+  \qquad
+  (z\in U\setminus\{b\}).
+\]
+Moreover,
+\[
+  g_j(z)
+  \longrightarrow
+  f_0(z)-f_0(b)
+\]
+normally on \(U\setminus\{b\}\).
+
+Hurwitz's theorem therefore implies that either
+\[
+  f_0(z)-f_0(b)
+\]
+is nowhere zero on \(U\setminus\{b\}\), or it vanishes identically there.
+
+The second possibility would make \(f_0\) constant.  But every
+\(f\in\mathcal F\) is one-to-one, hence
+\[
+  f'(P)\neq0.
+\]
+Since \(\mathcal F\neq\varnothing\),
+\[
+  M>0,
+\]
+and therefore
+\[
+  |f_0'(P)|=M>0.
+\]
+Thus \(f_0\) is not constant.
+
+Consequently
+\[
+  f_0(z)\neq f_0(b)
+  \qquad
+  (z\neq b).
+\]
+Since \(b\in U\) was arbitrary, \(f_0\) is one-to-one.  Hence
+\[
+  \boxed{
+  f_0\in\mathcal F,
+  \qquad
+  |f_0'(P)|
+  =
+  \sup_{f\in\mathcal F}|f'(P)|.
+  }
+\]
+
+
+\medskip
+\noindent
+\textbf{Step 3. Every extremal element maps onto the disc.}
+
+Let
+\[
+  g\in\mathcal F
+\]
+satisfy
+\[
+  |g'(P)|=M.
+\]
+Suppose, toward a contradiction, that
+\[
+  g(U)\neq\mathbb D.
+\]
+Choose
+\[
+  R\in\mathbb D\setminus g(U).
+\]
+Since
+\[
+  g(P)=0,
+\]
+we necessarily have
+\[
+  R\neq0.
+\]
+
+Let
+\[
+  \mu_R(w)
+  =
+  \frac{w-R}{1-\overline R\,w}.
+\]
+Then
+\[
+  \mu_R\in\operatorname{Aut}(\mathbb D),
+\]
+and the function
+\[
+  \Phi
+  =
+  \mu_R\circ g
+\]
+is holomorphic, one-to-one, and nowhere zero on \(U\).
+
+Since \(U\) is holomorphically simply connected,
+\cref{cor:holomorphic-square-root-hsc} gives a holomorphic function
+\[
+  \psi:U\longrightarrow\mathbb C
+\]
+such that
+\[
+  \psi^2=\Phi.
+\]
+Because
+\[
+  |\psi(z)|^2
+  =
+  |\Phi(z)|
+  <1,
+\]
+we have
+\[
+  \psi(U)\subset\mathbb D.
+\]
+Moreover, \(\psi\) is one-to-one: if
+\[
+  \psi(z_1)=\psi(z_2),
+\]
+then
+\[
+  \Phi(z_1)=\Phi(z_2),
+\]
+and the injectivity of \(\Phi\) gives \(z_1=z_2\).
+
+Set
+\[
+  a=\psi(P)
+\]
+and define
+\[
+  T(w)
+  =
+  \phi_a(w)
+  =
+  \frac{w-a}{1-\overline a\,w}.
+\]
+Then
+\[
+  p
+  =
+  T\circ\psi
+\]
+is one-to-one,
+\[
+  p:U\longrightarrow\mathbb D,
+\]
+and
+\[
+  p(P)=0.
+\]
+Thus
+\[
+  p\in\mathcal F.
+\]
+
+Now introduce
+\[
+  S(w)=w^2.
+\]
+Since
+\[
+  \mu_R\circ g
+  =
+  \Phi
+  =
+  \psi^2
+  =
+  S\circ\psi
+  =
+  S\circ T^{-1}\circ p,
+\]
+we obtain
+\[
+  g
+  =
+  \mu_R^{-1}
+  \circ
+  S
+  \circ
+  T^{-1}
+  \circ
+  p.
+\]
+Define
+\[
+  H
+  =
+  \mu_R^{-1}
+  \circ
+  S
+  \circ
+  T^{-1}.
+\]
+Then
+\[
+  H:\mathbb D\longrightarrow\mathbb D
+\]
+is holomorphic and
+\[
+  g=H\circ p.
+\]
+Since
+\[
+  p(P)=0
+  \qquad\text{and}\qquad
+  g(P)=0,
+\]
+we have
+\[
+  H(0)=0.
+\]
+
+The map \(H\) is not an automorphism of the disc: the squaring map
+\[
+  S(w)=w^2
+\]
+is not one-to-one on \(\mathbb D\), while \(T^{-1}\) and
+\(\mu_R^{-1}\) are automorphisms.  Hence the equality case of the Schwarz
+lemma cannot occur, and therefore
+\[
+  |H'(0)|<1.
+\]
+
+Using
+\[
+  g=H\circ p
+\]
+and the chain rule,
+\[
+  |g'(P)|
+  =
+  |H'(0)|\,|p'(P)|
+  <
+  |p'(P)|.
+\]
+But
+\[
+  p\in\mathcal F,
+\]
+so this contradicts the maximality of
+\[
+  |g'(P)|=M.
+\]
+
+Therefore \(g\) cannot omit any point of \(\mathbb D\).  Hence
+\[
+  g(U)=\mathbb D.
+\]
+Since \(g\) is already one-to-one and holomorphic, it is biholomorphic.
+
+The analytic form of the Riemann mapping theorem follows.
+\end{proof}
+
+
+The third step may be summarized by the factorization
+\[
+  U
+  \xrightarrow{\;p\;}
+  \mathbb D
+  \xrightarrow{\;T^{-1}\;}
+  \mathbb D
+  \xrightarrow{\;w\mapsto w^2\;}
+  \mathbb D
+  \xrightarrow{\;\mu_R^{-1}\;}
+  \mathbb D,
+\]
+for which
+\[
+  g=H\circ p.
+\]
+The omitted value produces a nontrivial square root, and hence a
+nonautomorphic self-map \(H\) of the disc fixing \(0\).  Schwarz rigidity then
+forces a strict loss in derivative, so the normalized map \(p\) improves the
+supposed extremizer.
+
+
+\begin{corollary}[Riemann Maps Differ by a Disc Automorphism]
+\label{cor:riemann-maps-differ-automorphism}
+Let
+\[
+  U\subsetneq\mathbb C
+\]
+be holomorphically simply connected, and let
+\[
+  F,G:U\longrightarrow\mathbb D
+\]
+be biholomorphic mappings.  Then there exists
+\[
+  \Phi\in\operatorname{Aut}(\mathbb D)
+\]
+such that
+\[
+  \boxed{
+  G=\Phi\circ F.
+  }
+\]
+\end{corollary}
+
+\begin{proof}
+The map
+\[
+  \Phi
+  =
+  G\circ F^{-1}
+\]
+is a biholomorphic self-map of \(\mathbb D\).  Thus
+\[
+  \Phi\in\operatorname{Aut}(\mathbb D),
+\]
+and
+\[
+  G=\Phi\circ F.
+\]
+\end{proof}
+
+
+\begin{corollary}[Normalized Riemann Map]
+\label{cor:normalized-riemann-map}
+Let
+\[
+  U\subsetneq\mathbb C
+\]
+be holomorphically simply connected and fix \(P\in U\).  There exists a
+unique biholomorphic map
+\[
+  F:U\longrightarrow\mathbb D
+\]
+such that
+\[
+  \boxed{
+  F(P)=0,
+  \qquad
+  F'(P)>0.
+  }
+\]
+Here \(F'(P)>0\) means that \(F'(P)\) is a positive real number.
+\end{corollary}
+
+\begin{proof}
+Start with any Riemann map
+\[
+  G:U\longrightarrow\mathbb D.
+\]
+Composing with
+\[
+  \phi_{G(P)}
+\]
+gives a Riemann map \(G_1\) satisfying
+\[
+  G_1(P)=0.
+\]
+Since \(G_1'(P)\neq0\), compose once more with a suitable rotation to arrange
+\[
+  F'(P)>0.
+\]
+
+For uniqueness, suppose that \(F_1,F_2\) satisfy the same normalization.
+Then
+\[
+  F_2\circ F_1^{-1}
+\]
+is an automorphism of the disc fixing \(0\), hence
+\[
+  F_2\circ F_1^{-1}(z)
+  =
+  \omega z
+\]
+for some \(|\omega|=1\).  Therefore
+\[
+  F_2'(P)
+  =
+  \omega F_1'(P).
+\]
+Both derivatives are positive real numbers, so
+\[
+  \omega=1.
+\]
+Hence
+\[
+  F_1=F_2.
+\]
+\end{proof}
+
+
+\begin{corollary}[Extremal Characterization of the Riemann Map]
+\label{cor:riemann-map-extremal-derivative}
+Let
+\[
+  F:U\longrightarrow\mathbb D
+\]
+be biholomorphic and suppose that
+\[
+  F(P)=0.
+\]
+If
+\[
+  f:U\longrightarrow\mathbb D
+\]
+is holomorphic with
+\[
+  f(P)=0,
+\]
+then
+\[
+  \boxed{
+  |f'(P)|
+  \le
+  |F'(P)|.
+  }
+\]
+Equality holds if and only if
+\[
+  f=\omega F
+\]
+for some \(|\omega|=1\).
+\end{corollary}
+
+\begin{proof}
+The function
+\[
+  h
+  =
+  f\circ F^{-1}
+\]
+is a holomorphic self-map of \(\mathbb D\) satisfying
+\[
+  h(0)=0.
+\]
+By the Schwarz lemma,
+\[
+  |h'(0)|\le1.
+\]
+But
+\[
+  h'(0)
+  =
+  \frac{f'(P)}{F'(P)},
+\]
+so
+\[
+  |f'(P)|
+  \le
+  |F'(P)|.
+\]
+
+Equality occurs precisely in the equality case of the Schwarz lemma, that is,
+when
+\[
+  h(z)=\omega z,
+  \qquad
+  |\omega|=1.
+\]
+Equivalently,
+\[
+  f=\omega F.
+\]
+\end{proof}
+
+
+\begin{remark}[The Architecture of the Proof]
+\label{rem:rmt-proof-architecture}
+The proof uses four mechanisms already developed in earlier chapters:
+\[
+  \boxed{
+  \begin{gathered}
+  \text{normalization by }\operatorname{Aut}(\mathbb D),\\
+  \text{Montel compactness},\\
+  \text{Hurwitz stability of zeros},\\
+  \text{Schwarz rigidity}.
+  \end{gathered}
+  }
+\]
+Holomorphic simple connectivity enters only where a global square root is
+required.  Thus the Riemann mapping theorem is not an isolated existence
+result: it is the point at which the local rigidity, zero theory, compactness,
+and global branch constructions developed so far finally meet.
+\end{remark}
+
+
+
+%========================================================
+% Chapter 6
+% Selected Exercises
+%========================================================
+
+\section{Exercises}
+\label{sec:holomorphic-geometric-mappings-exercises}
+
+The following problems are selected from the exercises accompanying
+Greene--Krantz Chapter~6.  They emphasize automorphism structure, rigidity,
+normal-family compactness, Möbius invariants, and alternative forms of the
+arguments used in the Riemann mapping theorem.
+
+
+%--------------------------------------------------------
+% Exercise 1
+% Greene--Krantz, Chapter 6, Exercise 8
+%--------------------------------------------------------
+
+\begin{exercise}[Automorphisms of the Upper Half-Plane]
+\label{ex:chapter6-aut-upper-half-plane}
+Let
+\[
+  \mathbb H
+  =
+  \{z\in\mathbb C:\operatorname{Im}z>0\}.
+\]
+Determine all biholomorphic self-maps of \(\mathbb H\).
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  C(z)
+  =
+  \frac{z-i}{z+i}
+\]
+be the Cayley transform.  By
+\cref{thm:inverse-cayley-transform},
+\[
+  C:\mathbb H\longrightarrow\mathbb D
+\]
+is biholomorphic.
+
+Thus
+\[
+  F\in\operatorname{Aut}(\mathbb H)
+\]
+if and only if
+\[
+  C\circ F\circ C^{-1}
+  \in
+  \operatorname{Aut}(\mathbb D).
+\]
+Since every automorphism of \(\mathbb D\) is linear fractional,
+\(F\) must also be linear fractional.
+
+Because \(F\) maps \(\mathbb H\) onto itself, it maps the generalized
+boundary
+\[
+  \mathbb R\cup\{\infty\}
+\]
+onto itself.  Consequently its coefficients may be normalized to be real:
+\[
+  F(z)
+  =
+  \frac{az+b}{cz+d},
+  \qquad
+  a,b,c,d\in\mathbb R,
+\]
+with
+\[
+  ad-bc\neq0.
+\]
+
+For real coefficients,
+\begin{align*}
+  \operatorname{Im}
+  \frac{az+b}{cz+d}
+  &=
+  \frac{(ad-bc)\operatorname{Im}z}
+       {|cz+d|^2}.
+\end{align*}
+Hence
+\[
+  F(\mathbb H)\subseteq\mathbb H
+\]
+if and only if
+\[
+  ad-bc>0.
+\]
+The inverse
+\[
+  F^{-1}(w)
+  =
+  \frac{dw-b}{-cw+a}
+\]
+has the same positive determinant, so it also maps
+\(\mathbb H\) into itself.  Therefore
+\[
+  F(\mathbb H)=\mathbb H.
+\]
+
+Thus
+\[
+  \boxed{
+  \operatorname{Aut}(\mathbb H)
+  =
+  \left\{
+  z\longmapsto
+  \frac{az+b}{cz+d}
+  :
+  a,b,c,d\in\mathbb R,\;
+  ad-bc>0
+  \right\},
+  }
+\]
+where multiplying all four coefficients by the same nonzero real number
+does not change the transformation.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 2
+% Greene--Krantz, Chapter 6, Exercise 17
+%--------------------------------------------------------
+
+\begin{exercise}[Rigidity of a Bounded-Domain Automorphism]
+\label{ex:chapter6-bounded-domain-rigidity}
+Let \(\Omega\subset\mathbb C\) be a bounded domain and let
+\[
+  \Phi\in\operatorname{Aut}(\Omega).
+\]
+Suppose that for some \(P\in\Omega\),
+\[
+  \Phi(P)=P,
+  \qquad
+  \Phi'(P)=1.
+\]
+Prove that
+\[
+  \Phi=\operatorname{id}_{\Omega}.
+\]
+\end{exercise}
+
+\begin{solution}
+Expand \(\Phi\) at \(P\):
+\[
+  \Phi(z)
+  =
+  P+(z-P)
+  +
+  \sum_{k=2}^{\infty}
+  a_k(z-P)^k.
+\]
+Suppose that \(\Phi\) is not the identity.  Let \(m\ge2\) be the smallest
+index such that
+\[
+  a_m\neq0.
+\]
+Then
+\[
+  \Phi(z)
+  =
+  P+(z-P)+a_m(z-P)^m+O((z-P)^{m+1}).
+\]
+
+A straightforward composition calculation shows inductively that the
+\(n\)-fold iterate satisfies
+\[
+  \Phi^{\circ n}(z)
+  =
+  P+(z-P)
+  +
+  n a_m(z-P)^m
+  +
+  O((z-P)^{m+1}).
+\]
+Indeed, the first nonlinear coefficient simply adds under composition because
+all lower nonlinear coefficients vanish.
+
+Choose \(r>0\) such that
+\[
+  \overline{D(P,r)}
+  \subset\Omega.
+\]
+Since \(\Omega\) is bounded, there exists \(M>0\) such that
+\[
+  |w-P|\le M
+  \qquad
+  (w\in\Omega).
+\]
+Every iterate
+\[
+  \Phi^{\circ n}
+\]
+maps \(\Omega\) into itself.  Hence
+\[
+  |\Phi^{\circ n}(z)-P|
+  \le M
+\]
+for
+\[
+  |z-P|\le r.
+\]
+
+Applying the Cauchy estimate to the coefficient of
+\((z-P)^m\) gives
+\[
+  |n a_m|
+  \le
+  \frac{M}{r^m}
+\]
+for every \(n\ge1\).  Letting \(n\to\infty\) forces
+\[
+  a_m=0,
+\]
+a contradiction.
+
+Thus no nonlinear coefficient can occur, and
+\[
+  \Phi(z)=z
+\]
+in a neighborhood of \(P\).  The identity theorem then gives
+\[
+  \boxed{
+  \Phi=\operatorname{id}_{\Omega}.
+  }
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 3
+% Greene--Krantz, Chapter 6, Exercise 22
+%--------------------------------------------------------
+
+\begin{exercise}[Normal Families with Values in the Upper Half-Plane]
+\label{ex:chapter6-normal-upper-half-plane}
+Let \(\Omega\subset\mathbb C\) be a domain and let
+\[
+  \mathcal F
+  =
+  \{f_\alpha\}
+\]
+be a family of holomorphic maps
+\[
+  f_\alpha:\Omega\longrightarrow\mathbb H.
+\]
+Show that every sequence in \(\mathcal F\) has a subsequence converging
+uniformly on compact subsets either to a holomorphic function or to the
+constant value \(\infty\).
+\end{exercise}
+
+\begin{solution}
+Let
+\[
+  C(z)
+  =
+  \frac{z-i}{z+i}
+\]
+be the Cayley transform.  For each \(f_\alpha\), define
+\[
+  g_\alpha
+  =
+  C\circ f_\alpha.
+\]
+Then
+\[
+  g_\alpha:\Omega\longrightarrow\mathbb D,
+\]
+so
+\[
+  |g_\alpha(z)|<1.
+\]
+Hence \(\{g_\alpha\}\) is a normal family by Montel's theorem.
+
+Given a sequence \((f_j)\subset\mathcal F\), pass to a subsequence such that
+\[
+  g_j=C\circ f_j
+  \longrightarrow g
+\]
+uniformly on compact subsets of \(\Omega\), where
+\[
+  |g|\le1.
+\]
+
+If \(g\) is not identically a boundary point of the disc, the maximum modulus
+principle gives
+\[
+  g(\Omega)\subset\mathbb D.
+\]
+Therefore
+\[
+  f_j
+  =
+  C^{-1}\circ g_j
+  \longrightarrow
+  C^{-1}\circ g
+\]
+uniformly on compact subsets.
+
+If instead
+\[
+  g\equiv\zeta,
+  \qquad
+  |\zeta|=1,
+\]
+then when \(\zeta\neq1\),
+\[
+  C^{-1}(\zeta)
+\]
+is a finite real constant and
+\[
+  f_j\longrightarrow C^{-1}(\zeta)
+\]
+normally.
+
+Finally, if
+\[
+  g\equiv1,
+\]
+then
+\[
+  C^{-1}(w)
+  =
+  i\,\frac{1+w}{1-w}.
+\]
+On every compact \(K\subset\Omega\),
+\[
+  g_j\to1
+\]
+uniformly, so
+\[
+  |1-g_j(z)|\to0
+\]
+uniformly on \(K\), while
+\[
+  |1+g_j(z)|\to2.
+\]
+Thus
+\[
+  |f_j(z)|
+  =
+  \left|
+  i\frac{1+g_j(z)}{1-g_j(z)}
+  \right|
+  \longrightarrow\infty
+\]
+uniformly on \(K\).
+
+Hence the family is normal in the extended sense.
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 4
+% Greene--Krantz, Chapter 6, Exercise 23
+%--------------------------------------------------------
+
+\begin{exercise}[Uniqueness of Normal Limits]
+\label{ex:chapter6-normal-limit-uniqueness}
+Let \((f_n)\) be a uniformly bounded sequence of holomorphic functions on
+a domain \(\Omega\).  Suppose
+\[
+  z_k\longrightarrow z_0\in\Omega
+\]
+and, for every fixed \(k\),
+\[
+  \lim_{n\to\infty}f_n(z_k)
+\]
+exists.  Prove that the entire sequence \((f_n)\) converges uniformly on
+compact subsets of \(\Omega\).
+\end{exercise}
+
+\begin{solution}
+Since the sequence is uniformly bounded, Montel's theorem implies that it is
+a normal family.  Hence some subsequence
+\[
+  f_{n_j}
+\]
+converges normally to a holomorphic function \(f\).
+
+For each fixed \(k\),
+\[
+  f(z_k)
+  =
+  \lim_{j\to\infty}f_{n_j}(z_k)
+  =
+  \lim_{n\to\infty}f_n(z_k).
+\]
+Therefore every normally convergent subsequence of \((f_n)\) has the same
+values at all points \(z_k\).
+
+If \(g\) is the normal limit of another subsequence, then
+\[
+  f(z_k)=g(z_k)
+\]
+for all \(k\).  Since
+\[
+  z_k\to z_0\in\Omega,
+\]
+the identity theorem implies
+\[
+  f=g.
+\]
+Thus every convergent subsequence has the same holomorphic limit \(f\).
+
+We now prove that the full sequence converges normally to \(f\).  Suppose not.
+Then there exist a compact set
+\[
+  K\subset\Omega,
+\]
+an \(\varepsilon>0\), and a subsequence \(f_{m_j}\) such that
+\[
+  \sup_{z\in K}|f_{m_j}(z)-f(z)|
+  \ge\varepsilon
+\]
+for every \(j\).
+
+By Montel's theorem, \((f_{m_j})\) has a normally convergent subsequence.
+Its limit must be \(f\), by the uniqueness already proved.  In particular it
+converges uniformly to \(f\) on \(K\), contradicting the displayed
+inequality.
+
+Therefore
+\[
+  \boxed{
+  f_n\longrightarrow f
+  }
+\]
+uniformly on every compact subset of \(\Omega\).
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 5
+% Greene--Krantz, Chapter 6, Exercise 24
+%--------------------------------------------------------
+
+\begin{exercise}[\(L^2\)-Bounds and Normality]
+\label{ex:chapter6-l2-normal-family}
+Let \(\Omega\subset\mathbb C\) be bounded and let
+\[
+  f_j\in\mathcal O(\Omega).
+\]
+Suppose that
+\[
+  \int_\Omega |f_j(z)|^2\,dx\,dy
+  \le C
+\]
+for every \(j\), where \(C\) is independent of \(j\).  Prove that
+\((f_j)\) is a normal family.
+\end{exercise}
+
+\begin{solution}
+Fix a compact set
+\[
+  K\subset\Omega.
+\]
+Set
+\[
+  \delta
+  =
+  \operatorname{dist}(K,\mathbb C\setminus\Omega)>0
+\]
+and choose
+\[
+  r=\frac{\delta}{2}.
+\]
+Then
+\[
+  \overline{D(z,r)}
+  \subset\Omega
+\]
+for every \(z\in K\).
+
+For a holomorphic function \(f\), the mean-value inequality for
+\(|f|^2\) gives
+\[
+  |f(z)|^2
+  \le
+  \frac{1}{\pi r^2}
+  \int_{D(z,r)}
+  |f(w)|^2\,dA(w).
+\]
+Applying this to \(f_j\),
+\[
+  |f_j(z)|^2
+  \le
+  \frac{1}{\pi r^2}
+  \int_\Omega|f_j(w)|^2\,dA(w)
+  \le
+  \frac{C}{\pi r^2}.
+\]
+Therefore
+\[
+  |f_j(z)|
+  \le
+  \frac{\sqrt C}{\sqrt\pi\,r}
+\]
+for every
+\[
+  z\in K
+\]
+and every \(j\).
+
+Thus the family is bounded on every compact subset of \(\Omega\).
+By
+\cref{thm:montel-second-version},
+\[
+  \boxed{
+  (f_j)\text{ is a normal family}.
+  }
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 6
+% Greene--Krantz, Chapter 6, Exercises 27--28
+%--------------------------------------------------------
+
+\begin{exercise}[Cross Ratio and Generalized Circles]
+\label{ex:chapter6-cross-ratio-invariance}
+For four distinct points
+\[
+  z_1,z_2,z_3,z_4
+  \in
+  \widehat{\mathbb C},
+\]
+define the cross ratio by
+\[
+  [z_1,z_2;z_3,z_4]
+  =
+  \frac{(z_1-z_3)(z_2-z_4)}
+       {(z_1-z_4)(z_2-z_3)},
+\]
+with the usual limiting interpretation when one point is \(\infty\).
+
+\begin{enumerate}
+  \item Prove that every linear fractional transformation \(T\) preserves
+  the cross ratio:
+  \[
+    [Tz_1,Tz_2;Tz_3,Tz_4]
+    =
+    [z_1,z_2;z_3,z_4].
+  \]
+
+  \item Prove that
+  \[
+    [z_1,z_2;z_3,z_4]\in\mathbb R
+  \]
+  if and only if the four points lie on one generalized circle.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Let \(L\) be the unique linear fractional transformation satisfying
+\[
+  L(z_2)=1,
+  \qquad
+  L(z_3)=0,
+  \qquad
+  L(z_4)=\infty.
+\]
+Then by definition,
+\[
+  [z_1,z_2;z_3,z_4]
+  =
+  L(z_1).
+\]
+
+For a linear fractional transformation \(T\), let \(\widetilde L\) be the
+unique LFT satisfying
+\[
+  \widetilde L(Tz_2)=1,
+  \qquad
+  \widetilde L(Tz_3)=0,
+  \qquad
+  \widetilde L(Tz_4)=\infty.
+\]
+Both
+\[
+  \widetilde L\circ T
+  \qquad\text{and}\qquad
+  L
+\]
+send
+\[
+  z_2,z_3,z_4
+\]
+to
+\[
+  1,0,\infty,
+\]
+respectively.  By uniqueness of the three-point normalization,
+\[
+  \widetilde L\circ T=L.
+\]
+Evaluating at \(z_1\) gives
+\[
+  [Tz_1,Tz_2;Tz_3,Tz_4]
+  =
+  [z_1,z_2;z_3,z_4].
+\]
+
+For the second part, let \(\Gamma\) be the unique generalized circle through
+the three distinct points
+\[
+  z_2,z_3,z_4.
+\]
+By
+\cref{thm:lft-preserves-generalized-circles},
+\[
+  L(\Gamma)
+\]
+is a generalized circle containing
+\[
+  1,0,\infty.
+\]
+The unique such generalized circle is
+\[
+  \mathbb R\cup\{\infty\}.
+\]
+Hence
+\[
+  z_1\in\Gamma
+\]
+if and only if
+\[
+  L(z_1)\in\mathbb R.
+\]
+Since
+\[
+  L(z_1)
+  =
+  [z_1,z_2;z_3,z_4],
+\]
+we obtain
+\[
+  \boxed{
+  [z_1,z_2;z_3,z_4]\in\mathbb R
+  \iff
+  z_1,z_2,z_3,z_4
+  \text{ lie on a generalized circle}.
+  }
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 7
+% Greene--Krantz, Chapter 6, Exercise 31
+%--------------------------------------------------------
+
+\begin{exercise}[A Möbius Invariant for Concentric Circles]
+\label{ex:chapter6-concentric-circle-ratio}
+Let \(C_1,C_2\) be two concentric circles with distinct radii.  Suppose a
+linear fractional transformation \(T\) maps them to two concentric circles.
+Prove that
+\[
+  \boxed{
+  \frac{\text{larger radius}}{\text{smaller radius}}
+  }
+\]
+is unchanged by \(T\).
+\end{exercise}
+
+\begin{solution}
+After an affine change of coordinates, assume that the original circles are
+centered at \(0\) and have radii
+\[
+  0<r<R.
+\]
+Choose a diameter line \(L\) through the origin.  It intersects the two circles
+at
+\[
+  -R,\,-r,\,r,\,R.
+\]
+
+The line \(L\) meets both circles orthogonally.  Since linear fractional
+transformations are conformal,
+\[
+  T(L\cup\{\infty\})
+\]
+meets both image circles orthogonally.
+
+Let the image circles have common center \(c\) and radii
+\[
+  0<\rho<\mathcal R.
+\]
+The generalized circle
+\[
+  T(L\cup\{\infty\})
+\]
+must be a straight line through \(c\).  Indeed, if it were an ordinary circle
+with center \(q\) and radius \(s\), orthogonality to the two concentric image
+circles would give
+\[
+  |q-c|^2=s^2+\rho^2
+\]
+and simultaneously
+\[
+  |q-c|^2=s^2+\mathcal R^2,
+\]
+which is impossible because
+\[
+  \rho\neq\mathcal R.
+\]
+
+Thus, after translating the image center to \(0\) and rotating the line to the
+real axis, the four image points are
+\[
+  -\mathcal R,\,-\rho,\,\rho,\,\mathcal R,
+\]
+possibly with the two circles interchanged.
+
+By cross-ratio invariance,
+\[
+  [R,r;-r,-R]
+  =
+  [\mathcal R,\rho;-\rho,-\mathcal R].
+\]
+Now
+\[
+  [R,r;-r,-R]
+  =
+  \frac{(R+r)^2}{4Rr},
+\]
+while
+\[
+  [\mathcal R,\rho;-\rho,-\mathcal R]
+  =
+  \frac{(\mathcal R+\rho)^2}
+       {4\mathcal R\rho}.
+\]
+Hence
+\[
+  \frac{(R/r)+2+(r/R)}{4}
+  =
+  \frac{(\mathcal R/\rho)+2+(\rho/\mathcal R)}{4}.
+\]
+
+Set
+\[
+  x=\frac{R}{r}>1,
+  \qquad
+  y=\frac{\mathcal R}{\rho}>1.
+\]
+Then
+\[
+  x+\frac1x
+  =
+  y+\frac1y.
+\]
+The function
+\[
+  t\longmapsto t+\frac1t
+\]
+is strictly increasing for \(t>1\).  Therefore
+\[
+  x=y.
+\]
+Thus
+\[
+  \boxed{
+  \frac{R}{r}
+  =
+  \frac{\mathcal R}{\rho}.
+  }
+\]
+\end{solution}
+
+
+%--------------------------------------------------------
+% Exercise 8
+% Greene--Krantz, Chapter 6, Exercise 34
+%--------------------------------------------------------
+
+\begin{exercise}[Montel's Theorem Without Arzelà--Ascoli]
+\label{ex:chapter6-alternative-montel}
+Let \(\mathcal F\subset\mathcal O(\Omega)\) be uniformly bounded:
+\[
+  |f(z)|\le M
+  \qquad
+  (f\in\mathcal F,\ z\in\Omega).
+\]
+Give an alternative proof of Montel's theorem using power-series
+coefficients and a diagonal argument, without invoking the
+Arzelà--Ascoli theorem.
+\end{exercise}
+
+\begin{solution}
+Take an arbitrary sequence
+\[
+  (f_j)\subset\mathcal F.
+\]
+Fix a point
+\[
+  z_0\in\Omega
+\]
+and choose \(R>0\) such that
+\[
+  \overline{D(z_0,R)}
+  \subset\Omega.
+\]
+
+For each \(j\), write the Taylor expansion
+\[
+  f_j(z)
+  =
+  \sum_{n=0}^{\infty}
+  a_{j,n}(z-z_0)^n
+\]
+on \(D(z_0,R)\).  By the Cauchy estimates,
+\[
+  |a_{j,n}|
+  \le
+  \frac{M}{R^n}.
+\]
+Thus for each fixed \(n\), the sequence
+\[
+  (a_{j,n})_{j=1}^{\infty}
+\]
+is bounded.
+
+Choose a subsequence along which \(a_{j,0}\) converges.  From it choose a
+further subsequence along which \(a_{j,1}\) converges, and continue
+inductively.  Taking the diagonal subsequence, which we again denote by
+\(f_j\), we obtain numbers \(a_n\) such that
+\[
+  a_{j,n}\longrightarrow a_n
+\]
+for every fixed \(n\).
+
+Fix
+\[
+  0<r<R.
+\]
+The bounds
+\[
+  |a_{j,n}|
+  \le
+  \frac{M}{R^n}
+\]
+give, uniformly in \(j\),
+\[
+  |a_{j,n}(z-z_0)^n|
+  \le
+  M\left(\frac rR\right)^n
+\]
+whenever
+\[
+  |z-z_0|\le r.
+\]
+The geometric majorant is summable.  Hence the tails of the power series are
+uniformly small on \(\overline{D(z_0,r)}\), independently of \(j\).
+Since the first finitely many coefficients converge, it follows that
+\[
+  f_j
+  \longrightarrow
+  f(z)
+  =
+  \sum_{n=0}^{\infty}
+  a_n(z-z_0)^n
+\]
+uniformly on
+\[
+  \overline{D(z_0,r)}.
+\]
+Thus a subsequence converges normally in a neighborhood of \(z_0\).
+
+We now spread the construction through the connected domain \(\Omega\).
+Choose a countable collection of relatively compact discs
+\[
+  D_1,D_2,\ldots
+\]
+such that
+\[
+  \Omega=\bigcup_{m=1}^{\infty}D_m
+\]
+and such that the discs may be ordered so that each new disc can be joined
+to \(D_1\) by a finite chain of overlapping discs.  Such a collection exists
+because \(\Omega\) is connected and second countable.
+
+Starting with the subsequence already obtained on \(D_1\), apply the same
+coefficient argument on \(D_2\) to extract a further subsequence converging
+normally there.  Continue inductively.  At the \(m\)-th stage we have a
+subsequence converging normally on
+\[
+  D_1\cup\cdots\cup D_m.
+\]
+
+Take the diagonal subsequence.  For every fixed \(m\), its tail lies in the
+\(m\)-th subsequence, and therefore converges uniformly on compact subsets of
+\(D_m\).  Hence it converges uniformly on every compact subset of
+\[
+  \Omega.
+\]
+
+The locally defined limits agree on overlaps, either directly from the common
+sequence or by the identity theorem, so they determine a single holomorphic
+function
+\[
+  f\in\mathcal O(\Omega).
+\]
+
+Thus every sequence in \(\mathcal F\) contains a subsequence converging
+uniformly on compact subsets of \(\Omega\).  Therefore
+\[
+  \boxed{
+  \mathcal F\text{ is normal}.
+  }
+\]
+\end{solution}

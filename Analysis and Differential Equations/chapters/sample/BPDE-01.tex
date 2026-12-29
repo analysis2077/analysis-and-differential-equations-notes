@@ -1,0 +1,1833 @@
+\BAChapterSetup{
+  image = {assets/cg/gehenna/chapter/B-PDE-1.jpg},
+  student = {Hina},
+  quote = {The equation determines not only the solution, but also what data may be prescribed.},
+  mission = {Introduce the basic language of partial differential equations and assemble the analytical tools required for characteristics, integral identities, and Fourier methods.},
+  label = {CHAPTER}
+}
+
+\chapter[Introduction and Analytical Preliminaries]{Introduction and \mbox{Analytical Preliminaries}}
+\label{ch:pde-introduction-preliminaries}
+
+\begin{tcolorbox4}[
+  fontupper=\normalfont\large\bfseries\itshape
+]
+To every thing there is a season,\\
+and a time to every purpose.
+\end{tcolorbox4}
+
+\BAChapterBriefing{
+  name = {Hina},
+  school = {Gehenna},
+  role = {PDE Operations Coordinator},
+  focus = {PDE structure, analytical identities, characteristics, and Fourier tools},
+  advice = {Before solving an equation, determine what kind of problem it is asking you to solve.},
+  duty = {Organize the basic notation and analytical tools that will be reused throughout the PDE theory.},
+  image = {assets/character/hina.png}
+}{
+  dossier = {GEHENNA DOSSIER},
+  title = {PDE ENTRY ROUTE},
+  objective = {Distinguish the basic structures of partial differential equations and prepare a compact analytical toolkit for the chapters ahead.},
+  prerequisites = {Multivariable calculus, ordinary differential equations, integration by parts, and elementary Fourier analysis.},
+  route = {
+    \raggedright
+    \BACheckpoint{01}{Identify equations, data, and solution concepts.}
+    \BACheckpoint{02}{Record the differential and integral identities used throughout PDE.}
+    \BACheckpoint{03}{Prepare the ODE and Fourier tools required later.}
+  },
+  output = {A unified language and reusable analytical toolkit for classical partial differential equations.}
+}
+
+% ============================================================================
+\section{What Is a Partial Differential Equation?}
+\label{sec:what-is-a-pde}
+
+A partial differential equation relates an unknown function of several independent variables to its partial derivatives.  The variables may represent position and time, but the same formal structures arise in geometry, continuum mechanics, probability, and many other areas.  Our first concern is not where a particular model comes from, but how the differential operator constrains the possible solutions and the data that may be prescribed.
+
+The contrast with ordinary differential equations appears immediately.  For a first-order ODE system, a broad local existence and uniqueness theory is organized around initial values.  Even second-order linear PDE do not fit into an analogous single framework: Laplace, heat, and wave equations require different data and exhibit different propagation and regularity.  This structural diversity motivates essentially all later classification.
+
+% ----------------------------------------------------------------------------
+\subsection{Basic Language and Classification}
+
+Let \(\Omega\subset\mathbb{R}^{n}\) be open and let
+\[
+  u:\Omega\longrightarrow\mathbb{R}
+\]
+be an unknown scalar function.  For a multi-index
+\[
+  \alpha=(\alpha_1,\ldots,\alpha_n)\in\mathbb{N}_0^n,
+\]
+write
+\[
+  |\alpha|=\alpha_1+\cdots+\alpha_n,
+  \qquad
+  D^\alpha u
+  =
+  \frac{\partial^{|\alpha|}u}
+  {\partial x_1^{\alpha_1}\cdots\partial x_n^{\alpha_n}}.
+\]
+We also use
+\[
+  Du=\nabla u,
+  \qquad
+  D^2u=(u_{x_i x_j})_{1\le i,j\le n}.
+\]
+A scalar PDE of order \(m\) can be written schematically as
+\[
+  F\bigl(x,u,Du,D^2u,\ldots,D^m u\bigr)=0,
+  \qquad x\in\Omega,
+\]
+where the order is the highest derivative occurring in the equation.  Vector-valued unknowns give systems of PDE; the scalar case already contains most of the phenomena developed in this Part.
+
+For example,
+\[
+  a(x,y)u_x+b(x,y)u_y=c(x,y,u)
+\]
+is first order, while
+\[
+  A(x,y)u_{xx}+2B(x,y)u_{xy}+C(x,y)u_{yy}
+  +D(x,y)u_x+E(x,y)u_y+F(x,y)u=G(x,y)
+\]
+is a general linear second-order equation in two variables.  The coefficient functions may vary with position, so even within the linear theory one must distinguish constant- and variable-coefficient operators.
+
+For a vector-valued unknown
+\[
+  U=(u^1,\ldots,u^N):\Omega\to\mathbb{R}^N,
+\]
+a system may be written as
+\[
+  F^a\bigl(x,U,DU,\ldots,D^mU\bigr)=0,
+  \qquad a=1,\ldots,M.
+\]
+Fluid mechanics, elasticity, Maxwell equations, and many geometric systems naturally have this form.  The scalar theory developed first will supply methods that later extend to systems with additional algebraic structure.
+
+\begin{definition}[Linear differential operator]
+A differential operator \(L\) of order \(m\) is linear if
+\[
+  Lu
+  =
+  \sum_{|\alpha|\le m}a_\alpha(x)D^\alpha u,
+\]
+where the coefficients \(a_\alpha\) are prescribed independently of \(u\).  A linear PDE has the form
+\[
+  Lu=f.
+\]
+\end{definition}
+
+A typical second-order linear equation is
+\[
+  \sum_{i,j=1}^{n}a_{ij}(x)u_{x_i x_j}
+  +
+  \sum_{i=1}^{n}b_i(x)u_{x_i}
+  +c(x)u
+  =f(x).
+\]
+For nonlinear equations it is useful to distinguish the way the highest derivatives enter.
+
+\begin{definition}[Semilinear, quasilinear, and fully nonlinear equations]
+An equation of order \(m\) is
+\begin{itemize}
+  \item \emph{semilinear} if its derivatives of order \(m\) occur linearly with coefficients depending only on the independent variables;
+  \item \emph{quasilinear} if its derivatives of order \(m\) occur linearly but the corresponding coefficients may depend on \(x,u,Du,\ldots,D^{m-1}u\);
+  \item \emph{fully nonlinear} if the derivatives of order \(m\) themselves occur nonlinearly.
+\end{itemize}
+\end{definition}
+
+Thus
+\[
+  u_t-\Delta u+u^3=0,
+  \qquad
+  u_t+u\,u_x=0,
+  \qquad
+  \det D^2u=f
+\]
+are respectively semilinear, quasilinear, and fully nonlinear.  These terms describe nonlinearity, not the later elliptic--parabolic--hyperbolic classification.
+
+For a linear operator of order \(m\), its \emph{principal part} is
+\[
+  L_{\mathrm{prin}}
+  =
+  \sum_{|\alpha|=m}a_\alpha(x)D^\alpha.
+\]
+Lower-order terms remain important in estimates and boundary-value problems, but the principal part is the starting point for classification and characteristic geometry.
+
+In two variables, the second-order principal part
+\[
+  A u_{xx}+2B u_{xy}+C u_{yy}
+\]
+corresponds to the symmetric matrix
+\[
+  \begin{pmatrix}
+    A & B\\
+    B & C
+  \end{pmatrix}
+\]
+and to the quadratic form
+\[
+  A\xi_1^2+2B\xi_1\xi_2+C\xi_2^2.
+\]
+The discriminant \(B^2-AC\) will later distinguish the classical types in two dimensions.  At this stage we use the principal part only as a reminder that two operators of the same formal order can behave very differently.
+
+\begin{example}[A quick structural classification]
+The equations
+\[
+  u_t+xu_x=0,
+  \qquad
+  u_t-\Delta u+\sin u=0,
+  \qquad
+  (1+u^2)u_{xx}+u_{yy}=0
+\]
+are respectively linear first-order, semilinear second-order, and quasilinear second-order equations.  The Monge--Amp\`ere equation
+\[
+  \det D^2u=f
+\]
+is fully nonlinear because the highest derivatives occur through a determinant.  The point of these labels is not taxonomy for its own sake: they indicate which parts of the equation may be handled by linear theory and which must be treated as genuinely nonlinear.
+\end{example}
+
+
+
+\begin{example}[Recognizing the level of nonlinearity]
+Consider
+\[
+  (1+u^2)u_{xx}+u_{yy}=0.
+\]
+The highest derivatives occur linearly, but the coefficient of \(u_{xx}\) depends on \(u\); the equation is therefore quasilinear.  By contrast,
+\[
+  u_{xx}+u_{yy}+|\nabla u|^2=0
+\]
+is semilinear, because the second derivatives enter linearly with fixed coefficients and the nonlinearity appears only in lower-order derivatives.  The distinction is useful because many local arguments are controlled primarily by the highest-order terms.
+\end{example}
+
+For second-order equations in two variables it is often convenient to display the principal part as
+\[
+  A(x,y)u_{xx}+2B(x,y)u_{xy}+C(x,y)u_{yy}.
+\]
+The sign of the associated quadratic form
+\[
+  A\xi_1^2+2B\xi_1\xi_2+C\xi_2^2
+\]
+will later lead to the discriminant \(B^2-AC\) and the classical second-order classification.  We do not use that theory yet; the point here is simply that the highest-order structure carries information not visible from the order alone.
+
+% ----------------------------------------------------------------------------
+\subsection{Four Prototype Equations}
+
+A small family of equations supplies the main prototypes for classical PDE.
+
+The constant-coefficient transport equation is
+\[
+  u_t+b\cdot\nabla u=0,
+  \qquad b\in\mathbb{R}^n.
+\]
+Its solutions move along straight characteristic curves.  With initial data \(u(x,0)=u_0(x)\), one expects
+\[
+  u(x,t)=u_0(x-bt).
+\]
+The method behind this formula will be generalized in Chapter~\BPDEChapterNumber{2}{ch:first-order-pde-characteristics}.
+
+The Laplace and Poisson equations are
+\[
+  \Delta u=0,
+  \qquad
+  -\Delta u=f.
+\]
+They contain no distinguished time variable and are naturally associated with equilibrium and boundary-value problems.  Solutions of \(\Delta u=0\) are harmonic functions; their strong mean-value and maximum properties will be central in Chapter~\BPDEChapterNumber{5}{ch:laplace-poisson-equations}.
+
+The heat equation is
+\[
+  u_t-\kappa\Delta u=f,
+  \qquad \kappa>0.
+\]
+It singles out a time direction and models diffusion.  The fundamental solution spreads mass and damps high frequencies, leading to strong smoothing for positive time.
+
+The wave equation is
+\[
+  u_{tt}-c^2\Delta u=f,
+  \qquad c>0.
+\]
+It describes propagation rather than diffusion.  The second time derivative requires two initial data, and disturbances propagate with finite speed inside characteristic cones.
+
+The equations therefore represent four distinct mechanisms:
+\[
+\begin{array}{ccl}
+  \text{transport} &:& \text{motion along characteristics},\\
+  \text{Laplace/Poisson} &:& \text{equilibrium and boundary control},\\
+  \text{heat} &:& \text{diffusion and smoothing},\\
+  \text{wave} &:& \text{propagation and finite-speed influence}.
+\end{array}
+\]
+They should not be viewed merely as four formulas requiring four computational tricks; each carries its own geometry and natural notion of data.
+
+\begin{example}[Typical model problems]
+The four prototypes naturally lead to different problem statements:
+\[
+  \begin{cases}
+    u_t+b\cdot\nabla u=0,\\
+    u(x,0)=u_0(x),
+  \end{cases}
+\]
+for transport;
+\[
+  \begin{cases}
+    -\Delta u=f & \text{in }\Omega,\\
+    u=g & \text{on }\partial\Omega,
+  \end{cases}
+\]
+for a Dirichlet Poisson problem;
+\[
+  \begin{cases}
+    u_t-\kappa\Delta u=f & \text{in }\Omega\times(0,T),\\
+    u(x,0)=u_0(x),\\
+    u=g & \text{on }\partial\Omega\times(0,T),
+  \end{cases}
+\]
+for an initial-boundary heat problem; and
+\[
+  \begin{cases}
+    u_{tt}-c^2\Delta u=f,\\
+    u(x,0)=u_0(x),\\
+    u_t(x,0)=u_1(x),
+  \end{cases}
+\]
+for a wave Cauchy problem in the whole space.  The formulas already display the different roles of boundary and initial data.
+\end{example}
+
+The distinction can also be seen from simple ansatzes.  For transport, substituting
+\[
+  u(x,t)=v(x-bt)
+\]
+annihilates the operator \(\partial_t+b\cdot\nabla\).  For the heat equation, spatial Fourier modes
+\[
+  e^{ix\cdot\xi}
+\]
+are damped by a factor of the form \(e^{-\kappa t|\xi|^2}\).  For the wave equation, the same spatial mode oscillates in time instead of decaying.  Laplace's equation has no time evolution at all; its basic structure is spatial and global.  These elementary observations already predict transport, smoothing, oscillation, and equilibrium before any detailed solution theory is built.
+
+% ----------------------------------------------------------------------------
+\subsection{Initial, Boundary, and Cauchy Data}
+
+A differential expression does not by itself determine a problem.  One must specify suitable data.  Common boundary conditions are
+\[
+  u=g
+  \qquad\text{on }\partial\Omega
+\]
+for Dirichlet data and
+\[
+  \frac{\partial u}{\partial\nu}=g
+  \qquad\text{on }\partial\Omega
+\]
+for Neumann data, where \(\nu\) is the outward unit normal.  Evolution equations also carry initial conditions such as
+\[
+  u(x,0)=u_0(x).
+\]
+A Cauchy problem prescribes the appropriate values of the unknown and its derivatives on an initial hypersurface.
+
+The number of initial conditions is tied to the time structure.  The transport and heat equations are first order in time and use one initial profile.  The wave equation is second order in time and uses
+\[
+  u(x,0)=u_0(x),
+  \qquad
+  u_t(x,0)=u_1(x).
+\]
+The Laplace equation is not an evolution problem in time; its basic classical formulation instead prescribes information on the boundary of a spatial region.
+
+
+
+The same differential equation may also admit several mathematically meaningful boundary conditions.  For Poisson's equation one commonly studies
+\[
+  -\Delta u=f
+\]
+with Dirichlet data \(u=g\), Neumann data \(\partial_\nu u=g\), or mixed conditions on different portions of the boundary.  These are different problems: existence, uniqueness, compatibility conditions, and the appropriate estimates depend on the chosen data.  In particular, the pure Neumann problem requires a compatibility condition obtained by integrating the equation and using the divergence theorem.
+
+For evolution equations the geometry of the data is equally important.  Prescribing heat data at both \(t=0\) and \(t=T\) is not analogous to prescribing two wave data at \(t=0\); the former is typically an overdetermined or backward-type problem, whereas the latter is the natural Cauchy problem for a second-order time evolution.  Thus the phrase ``boundary condition'' should never be interpreted independently of the operator.
+
+Even when the type of boundary condition is natural, the data may be subject to compatibility restrictions.  If a sufficiently smooth solution of
+\[
+  -\Delta u=f
+  \qquad\text{in }\Omega,
+  \qquad
+  \frac{\partial u}{\partial\nu}=g
+  \qquad\text{on }\partial\Omega
+\]
+exists, integration of the equation and the divergence theorem give
+\[
+  \int_\Omega f\,dx
+  =
+  -\int_{\partial\Omega}g\,dS.
+\]
+Thus arbitrary \(f\) and \(g\) cannot be prescribed independently.  Such compatibility conditions are a recurring feature of boundary-value problems.
+
+% ----------------------------------------------------------------------------
+\subsection{Why PDE Require Different Theories}
+
+The difference can be seen in the three operators emphasized in the original text:
+\[
+  L_1=\partial_t^2+\partial_x^2,
+  \qquad
+  L_2=\partial_t-\partial_x^2,
+  \qquad
+  L_3=\partial_t^2-\partial_x^2.
+\]
+They are the two-dimensional Laplace operator, the one-dimensional heat operator, and the one-dimensional wave operator.  All have constant coefficients and are among the simplest linear PDE, yet their natural data are incompatible with a single initial-value framework.
+
+On a rectangle
+\[
+  Q=(a,b)\times(0,T),
+\]
+a standard Laplace problem prescribes
+\[
+  u=g
+  \qquad\text{on }\partial Q.
+\]
+A heat problem instead takes an initial value and lateral boundary values,
+\[
+  u(x,0)=u_0(x),
+  \qquad
+  u(a,t)=g_a(t),
+  \qquad
+  u(b,t)=g_b(t),
+\]
+with no independent final-time condition at \(t=T\).  A wave problem uses two initial values,
+\[
+  u(x,0)=u_0(x),
+  \qquad
+  u_t(x,0)=u_1(x),
+\]
+together with appropriate lateral boundary conditions on a bounded interval.
+
+The contrast is structural rather than accidental.  The Laplace equation couples the solution to the surrounding boundary; the heat equation evolves forward and dissipates spatial oscillations; the wave equation transports information according to characteristic geometry.  Even the notion of influence is different.  Elliptic problems are intrinsically global on the spatial domain, parabolic problems have a preferred time direction, and hyperbolic problems possess characteristic domains of dependence.
+
+This is also why explicit formulas, when they exist, have different shapes.  Harmonic functions are represented by boundary or potential kernels, heat solutions by a rapidly spreading Gaussian kernel, and wave solutions by formulas supported on or inside characteristic regions.  These representation mechanisms will be derived from the equations themselves rather than imposed in advance.  Later they will be organized by the classical elliptic, parabolic, and hyperbolic classifications.
+
+\begin{observation}[The first rule of PDE]
+The equation, the location of the data, and the type of data form a single mathematical problem.  Before attempting a solution, identify the principal structure of the operator and the data naturally compatible with it.
+\end{observation}
+
+% ============================================================================
+\section[Classical Solutions and the First Glimpse of Weak Solutions]{Classical Solutions and\\the First Glimpse of Weak Solutions}
+\label{sec:classical-and-weak-solutions}
+
+The classical formulation of a PDE is pointwise and therefore requires the derivatives appearing in the equation to exist.  This is often the correct starting point, but not always the correct final notion of solution.  Nonlinear evolution can destroy differentiability, and hyperbolic equations naturally propagate low-regularity profiles.  Weak formulations keep the equation meaningful after the pointwise derivative has ceased to exist.
+
+% ----------------------------------------------------------------------------
+\subsection{Classical Solutions}
+
+\begin{definition}[Classical solution]
+A function \(u\) is a \emph{classical solution} of
+\[
+  F(x,u,Du,\ldots,D^m u)=0
+  \qquad\text{in }\Omega
+\]
+if it possesses the derivatives required by the equation and satisfies the PDE pointwise at every point of \(\Omega\).
+\end{definition}
+
+Thus a classical harmonic function is at least \(C^2\) and satisfies
+\[
+  \Delta u(x)=0
+\]
+pointwise.  For the heat equation one needs \(u_t\) and the second spatial derivatives; for the wave equation one also needs \(u_{tt}\).
+
+The regularity assumption is part of the definition, not merely an estimate proved afterward.  If a derivative required by the PDE becomes singular, the classical formulation itself breaks down.  For a quasilinear equation such as
+\[
+  u_t+u\,u_x=0,
+\]
+characteristics may intersect and produce
+\[
+  |u_x(x,t)|\longrightarrow\infty
+\]
+in finite time even when \(u\) remains bounded.  Conservation laws may then continue naturally through discontinuities.  We postpone that phenomenon to Chapters~\BPDEChapterNumber{2}{ch:first-order-pde-characteristics} and~\BPDEChapterNumber{3}{ch:hamilton-jacobi-conservation-laws}, but it explains why a larger notion of solution is needed.
+
+There are therefore two conceptually different reasons to leave the classical category.  First, the equation itself may create singularities from smooth data, as in nonlinear transport and conservation laws.  Second, the natural data may already be rough; for example, wave propagation makes sense for initial profiles that are not twice differentiable.  A useful notion of solution should accommodate both situations while agreeing with the classical definition whenever sufficient regularity is present.
+
+% ----------------------------------------------------------------------------
+\subsection{Test Functions and Weak Formulations}
+
+Let
+\[
+  C_c^\infty(\Omega)
+\]
+be the space of smooth functions whose support is compactly contained in \(\Omega\).  Compact support removes boundary terms when integrating by parts.  This allows derivatives to be transferred from the solution to a smooth test function.
+
+Suppose, for example, that \(u\in C^2(\Omega)\) solves the one-dimensional wave equation
+\[
+  u_{tt}-u_{xx}=0.
+\]
+For \(\varphi\in C_c^\infty(\Omega)\),
+\[
+  \int_\Omega(u_{tt}-u_{xx})\varphi\,dx\,dt=0.
+\]
+Integrating twice by parts in \(t\) and \(x\) yields
+\[
+  \int_\Omega u(\varphi_{tt}-\varphi_{xx})\,dx\,dt=0.
+\]
+The last identity requires only local integrability of \(u\); all second derivatives fall on the test function.
+
+\begin{definition}[Weak wave solution: preliminary form]
+Let \(\Omega\subset\mathbb{R}^2\) be open.  A function \(u\in L^1_{\mathrm{loc}}(\Omega)\) is a weak solution of
+\[
+  u_{tt}-u_{xx}=0
+\]
+if
+\[
+  \boxed{
+  \int_\Omega u(\varphi_{tt}-\varphi_{xx})\,dx\,dt=0
+  }
+\]
+for every \(\varphi\in C_c^\infty(\Omega)\).
+\end{definition}
+
+\begin{proposition}
+Every classical \(C^2\) solution of the wave equation is a weak solution in the above sense.
+\end{proposition}
+
+\begin{proof}
+Multiply the pointwise equation by \(\varphi\in C_c^\infty(\Omega)\), integrate, and integrate twice by parts.  Compact support removes all boundary terms.
+\end{proof}
+
+Every classical solution is therefore a weak solution.  The converse requires additional regularity and depends strongly on the operator.  For a general linear operator, repeated integration by parts leads to its formal adjoint; the full distributional formulation will be developed only when weak derivatives are introduced in Chapter~\BPDEChapterNumber{9}{ch:weak-derivatives-sobolev}.
+
+For a first derivative, the basic model is
+\[
+  \int_\Omega (\partial_i u)\varphi\,dx
+  =
+  -\int_\Omega u\,\partial_i\varphi\,dx,
+  \qquad
+  \varphi\in C_c^\infty(\Omega).
+\]
+If the right-hand side is meaningful but \(\partial_i u\) does not exist classically, this identity suggests how the derivative should be interpreted weakly.  Repeating the procedure for higher derivatives gives the general distributional viewpoint.
+
+For a linear operator
+\[
+  L=\sum_{|\alpha|\le m}a_\alpha(x)D^\alpha,
+\]
+its formal adjoint is the operator \(L^*\) satisfying
+\[
+  \int_\Omega(Lu)\varphi\,dx
+  =
+  \int_\Omega uL^*\varphi\,dx
+\]
+for smooth compactly supported functions.  Constant-coefficient operators with only even-order terms, such as \(\Delta\) and \(\partial_t^2-\partial_x^2\), are formally self-adjoint, while the first time derivative changes sign under integration by parts.  This distinction will matter when weak formulations of evolution equations are written carefully.
+
+For a differential operator
+\[
+  L=\sum_{|\alpha|\le m}a_\alpha(x)D^\alpha,
+\]
+repeated integration by parts formally gives
+\[
+  \int_\Omega (Lu)\varphi\,dx
+  =
+  \int_\Omega uL^*\varphi\,dx
+\]
+when \(\varphi\) has compact support, where \(L^*\) is the formal adjoint.  The wave operator is formally self-adjoint, so the same operator appears on the test function.  Evolution operators such as \(\partial_t-\Delta\) require the corresponding adjoint sign in the time derivative.  We will not develop the general adjoint formalism here, but this identity explains the structure of weak definitions used later.
+
+The gain is substantial: a second-order equation can be interpreted using only integrability of \(u\), or a first-order weak formulation may require only first derivatives in an integral sense.  The price is that one must later recover uniqueness, admissibility, or regularity by additional arguments.
+
+% ----------------------------------------------------------------------------
+\subsection{Weak Travelling Waves and Regularity Contrast}
+
+For a smooth profile \(v\), the travelling functions
+\[
+  u(x,t)=v(x-t),
+  \qquad
+  u(x,t)=v(x+t)
+\]
+solve
+\[
+  u_{tt}-u_{xx}=0.
+\]
+The same formulas remain weak solutions for \(v\in L^1_{\mathrm{loc}}(\mathbb{R})\).  To see the mechanism, set
+\[
+  r=x-t,
+  \qquad s=t,
+  \qquad
+  \psi(r,s)=\varphi(r+s,s).
+\]
+Then
+\[
+  \varphi_{tt}-\varphi_{xx}
+  =
+  \psi_{ss}-2\psi_{rs}.
+\]
+Hence
+\[
+  \int_{\mathbb{R}^2}
+  v(x-t)(\varphi_{tt}-\varphi_{xx})\,dx\,dt
+  =
+  \int_{\mathbb{R}^2}
+  v(r)(\psi_{ss}-2\psi_{rs})\,dr\,ds.
+\]
+For each fixed \(r\), both \(\psi_s\) and \(\psi_r\) have compact support in \(s\), so integration in \(s\) gives zero.  No derivative of \(v\) is required.  The argument is short but important: the characteristic structure of the wave operator survives at low regularity.
+
+A simple example is
+\[
+  u(x,t)=|x-t|.
+\]
+It is not \(C^2\) across the characteristic line \(x=t\), so it is not a classical solution on any region crossing that line, but it satisfies the wave equation weakly.
+
+The original comparison of
+\[
+  L_1=\partial_t^2+\partial_x^2,
+  \qquad
+  L_2=\partial_t-\partial_x^2,
+  \qquad
+  L_3=\partial_t^2-\partial_x^2
+\]
+also has a regularity aspect.  The wave operator can carry low regularity along characteristics, whereas weak solutions of elliptic and parabolic equations often become much smoother than their weak definition initially requires.  Thus ``weak'' does not describe the quality of a solution; it describes how the differential equation is interpreted.  The central questions are then whether weak solutions exist, whether they are unique, and whether the equation forces additional regularity.
+
+% ============================================================================
+\section{Multivariable Differential Tools}
+\label{sec:multivariable-differential-tools}
+
+The characteristic method repeatedly uses parametrized curves, changes of variables, and local coordinate inversion.  These are standard consequences of multivariable differential calculus, so only the statements and the PDE interfaces are recorded here.
+
+% ----------------------------------------------------------------------------
+\subsection{Fr\'echet Derivative, Jacobian, and Chain Rule}
+
+Let \(U\subset\mathbb{R}^n\) be open and let
+\[
+  F:U\longrightarrow\mathbb{R}^m.
+\]
+
+\begin{definition}[Fr\'echet derivative]
+The map \(F\) is differentiable at \(x\in U\) if there exists a linear map
+\[
+  DF(x):\mathbb{R}^n\to\mathbb{R}^m
+\]
+such that
+\[
+  F(x+h)=F(x)+DF(x)h+o(|h|)
+  \qquad\text{as }h\to0.
+\]
+\end{definition}
+
+With respect to the standard bases,
+\[
+  DF(x)
+  =
+  \left(\frac{\partial F^i}{\partial x_j}(x)\right)_{m\times n}
+\]
+is the Jacobian matrix.  When \(m=n\), its determinant \(\det DF(x)\) measures local nondegeneracy.  For scalar \(u\), the directional derivative in a vector \(v\) is
+\[
+  D_vu(x)=Du(x)v=\nabla u(x)\cdot v.
+\]
+
+\begin{theorem}[Chain rule]
+If \(F:U\to V\) is differentiable at \(x\) and \(G:V\to\mathbb{R}^k\) is differentiable at \(F(x)\), then
+\[
+  D(G\circ F)(x)
+  =
+  DG(F(x))DF(x).
+\]
+\end{theorem}
+
+The main PDE use is differentiation along a curve.  If \(\gamma:I\to\Omega\) is \(C^1\), then
+\[
+  \frac{d}{dt}u(\gamma(t))
+  =
+  \nabla u(\gamma(t))\cdot\gamma'(t).
+\]
+Thus, for a first-order equation containing \(b(x)\cdot\nabla u\), choosing
+\[
+  \gamma'(t)=b(\gamma(t))
+\]
+converts the directional derivative into an ordinary derivative along \(\gamma\).  This one-line identity is the analytic core of characteristics.
+
+For the constant transport equation
+\[
+  u_t+c\,u_x=0,
+\]
+set
+\[
+  x(s,t)=s+ct.
+\]
+Then
+\[
+  \frac{d}{dt}u(x(s,t),t)
+  =u_t+c\,u_x=0,
+\]
+so
+\[
+  u(s+ct,t)=u_0(s).
+\]
+Since \(s=x-ct\),
+\[
+  u(x,t)=u_0(x-ct).
+\]
+This elementary computation is the prototype for the general characteristic construction.
+
+For example, along a curve satisfying \(x'(t)=b(x(t))\), the transport equation
+\[
+  u_t+b(x)\cdot\nabla u=0
+\]
+may be regarded in space--time as differentiation of \(u\) along the vector \((b,1)\).  If
+\[
+  X'(t)=b(X(t)),
+\]
+then
+\[
+  \frac{d}{dt}u(X(t),t)
+  =
+  u_t(X(t),t)+b(X(t))\cdot\nabla u(X(t),t)=0.
+\]
+Thus \(u\) is constant along the characteristic.  Chapter~\BPDEChapterNumber{2}{ch:first-order-pde-characteristics} will replace this simple constant-coefficient picture by nonlinear characteristic systems.
+
+% ----------------------------------------------------------------------------
+\subsection{Inverse and Implicit Function Theorems}
+
+The characteristic equations usually produce the solution first in parameters.  To return to the original independent variables, one needs local invertibility.
+
+\begin{theorem}[Inverse function theorem]
+Let \(F:U\subset\mathbb{R}^n\to\mathbb{R}^n\) be \(C^1\).  If
+\[
+  \det DF(x_0)\neq0,
+\]
+then there exist neighborhoods \(U_0\) of \(x_0\) and \(V_0\) of \(F(x_0)\) such that
+\[
+  F:U_0\to V_0
+\]
+is a \(C^1\) diffeomorphism.  Moreover,
+\[
+  D(F^{-1})(y)
+  =
+  \bigl(DF(F^{-1}(y))\bigr)^{-1}.
+\]
+\end{theorem}
+
+The theorem is local: nonvanishing of one Jacobian does not imply global injectivity.  This is exactly the scale required for local characteristic theory.
+
+If \(y=F(x)\) is such a local coordinate change and \(u(x)=v(F(x))\), the chain rule gives
+\[
+  \nabla_x u
+  =
+  DF(x)^T\nabla_y v.
+\]
+Thus first-order differential operators transform by the transpose Jacobian.  For second-order operators one differentiates once more, producing transformed principal coefficients together with lower-order terms.  Chapter~\BPDEChapterNumber{4}{ch:classification-second-order-pde} will use this mechanism to reduce second-order equations to canonical forms.
+
+\begin{theorem}[Implicit function theorem]
+Let
+\[
+  F:U\subset\mathbb{R}^n\times\mathbb{R}^m\to\mathbb{R}^n
+\]
+be \(C^1\), suppose \(F(a,b)=0\), and assume that the block \(D_xF(a,b)\) is invertible.  Then near \((a,b)\), the equation
+\[
+  F(x,y)=0
+\]
+can be solved uniquely as
+\[
+  x=g(y)
+\]
+for a \(C^1\) function \(g\).
+\end{theorem}
+
+In particular, if \(F:\mathbb{R}^n\to\mathbb{R}\) and \(\nabla F(x_0)\neq0\), then the level set \(F=0\) is locally a smooth hypersurface.  This is the standard local description of an initial surface in a Cauchy problem.
+
+If, for instance, \(\partial_{x_n}F(x_0)\neq0\), the hypersurface may be written locally as
+\[
+  x_n=g(x_1,\ldots,x_{n-1}).
+\]
+This representation is often used to flatten an initial or boundary surface by a local coordinate change.  The theorem does not supply the PDE solution; it supplies the coordinate system in which the Cauchy data can be handled cleanly.
+
+% ----------------------------------------------------------------------------
+\subsection{Characteristic Coordinates and Noncharacteristic Data}
+
+Suppose the characteristic construction produces
+\[
+  \Phi(s,t)
+  =
+  \bigl(x(s,t),y(s,t)\bigr),
+\]
+where \(s\) labels the initial point and \(t\) moves along the characteristic.  The PDE is first solved as a function of \((s,t)\).  To obtain \(u=u(x,y)\), we need to recover \((s,t)\) from \((x,y)\).  In two dimensions the inverse function theorem gives local invertibility whenever
+\[
+  J(s,t)
+  =
+  \det D\Phi(s,t)
+  =
+  x_s y_t-x_t y_s
+  \neq0.
+\]
+
+For
+\[
+  a(x,y)u_x+b(x,y)u_y=c(x,y,u),
+\]
+and an initial curve
+\[
+  \gamma(s)
+  =
+  (x_0(s),y_0(s)),
+\]
+the characteristic direction at the initial curve is \((a,b)\).  At \(t=0\), the relevant Jacobian is
+\[
+  \det
+  \begin{pmatrix}
+    x_0'(s) & a(\gamma(s))\\
+    y_0'(s) & b(\gamma(s))
+  \end{pmatrix}
+  =
+  x_0'(s)b(\gamma(s))-y_0'(s)a(\gamma(s)).
+\]
+Nonvanishing means that the characteristic direction is transverse to the initial curve.  Such data are called \emph{noncharacteristic}.  If the determinant vanishes, characteristics may run along the initial set and the Cauchy data need not determine a local solution in the usual way.
+
+Geometrically, the two columns of \(D\Phi(s,0)\) are the tangent to the initial curve and the initial characteristic velocity.  Their determinant is nonzero exactly when they span the plane.  Analytically, the same condition ensures that \((s,t)\) can be used as local coordinates.  This equivalence between transversality and invertibility is one of the recurring geometric themes of first-order PDE.
+
+As a simple model, if the initial curve is \(\gamma(s)=(s,0)\), then
+\[
+  \det D\Phi(s,0)=b(s,0).
+\]
+Hence the line \(y=0\) is noncharacteristic precisely when the coefficient multiplying \(u_y\) does not vanish there.  In that case characteristics cross the initial line rather than remain tangent to it.
+
+For a simple transport equation
+\[
+  a(x,y)u_x+b(x,y)u_y=0,
+\]
+the characteristic equations are
+\[
+  \dot x=a(x,y),
+  \qquad
+  \dot y=b(x,y).
+\]
+If the initial curve is tangent to \((a,b)\), the characteristics initially run along the curve and the prescribed values cannot be propagated transversely into a neighborhood by the usual construction.  If the determinant above is nonzero, the family leaves the initial curve and generates a two-dimensional coordinate patch.
+
+The same idea extends to higher dimensions: local solvability is tied to a nondegenerate change of variables adapted to the characteristic geometry.  We shall use these calculus results as tools and leave their proofs to the preceding analysis course.
+
+% ============================================================================
+\section{Integral Identities for PDE}
+\label{sec:integral-identities-for-pde}
+
+Differential equations are local, but many of their decisive estimates are integral.  In several variables, the divergence theorem is the basic mechanism that moves derivatives and produces boundary terms.  Its consequences for the Laplacian---Green's identities---will be used for representation formulas, uniqueness, energy estimates, and weak formulations.
+
+% ----------------------------------------------------------------------------
+\subsection{Divergence Theorem and Normal Derivative}
+
+Let \(\Omega\subset\mathbb{R}^n\) be a bounded domain with sufficiently smooth boundary and let \(\nu\) denote the outward unit normal.  For a differentiable scalar function \(u\), define
+\[
+  \frac{\partial u}{\partial\nu}
+  =
+  \nabla u\cdot\nu.
+\]
+This is the natural flux quantity appearing in Neumann boundary conditions.
+
+For a ball \(B_R(a)\),
+\[
+  \nu(x)=\frac{x-a}{R}
+  \qquad (x\in\partial B_R(a)),
+\]
+so
+\[
+  \frac{\partial u}{\partial\nu}
+  =
+  \nabla u(x)\cdot\frac{x-a}{R}.
+\]
+The sign convention matters: throughout the notes \(\nu\) is the outward normal.
+
+For a vector field \(F=(F_1,\ldots,F_n)\),
+\[
+  \operatorname{div}F
+  =
+  \sum_{i=1}^{n}\partial_iF_i.
+\]
+
+\begin{theorem}[Divergence theorem]
+For a sufficiently smooth vector field \(F\),
+\[
+  \boxed{
+  \int_\Omega\operatorname{div}F\,dx
+  =
+  \int_{\partial\Omega}F\cdot\nu\,dS.
+  }
+\]
+\end{theorem}
+
+We use the theorem as a standard result from multivariable calculus.  Taking \(F=uv\,e_i\) gives
+\[
+  \operatorname{div}(uv\,e_i)
+  =
+  u\,\partial_i v+v\,\partial_i u,
+\]
+and hence
+\[
+  \boxed{
+  \int_\Omega u\,\partial_i v\,dx
+  =
+  -\int_\Omega v\,\partial_i u\,dx
+  +\int_{\partial\Omega}uv\,\nu_i\,dS.
+  }
+\]
+If \(v\in C_c^\infty(\Omega)\), then the boundary term vanishes.  This formula is the multidimensional version of ordinary integration by parts.
+
+More generally, for vector-valued quantities it is often useful to write the same principle in divergence form.  If \(A=(a_{ij})\) is a matrix field and
+\[
+  F=vA\nabla u,
+\]
+then
+\[
+  \operatorname{div}(vA\nabla u)
+  =
+  \nabla v\cdot A\nabla u
+  +v\operatorname{div}(A\nabla u).
+\]
+This is the natural integration-by-parts identity for divergence-form elliptic operators.  We do not develop that general theory yet, but the Laplacian corresponds to \(A=I\).
+
+In applications one should always inspect the boundary contribution rather than discard it mechanically.  It may vanish because of compact support, homogeneous Dirichlet data, or homogeneous Neumann data; in other problems it represents the prescribed boundary flux and carries essential information.  The boundary term is therefore part of the PDE, not a nuisance left over from calculus.
+
+% ----------------------------------------------------------------------------
+\subsection{Green's Identities}
+
+Since
+\[
+  \Delta u=\operatorname{div}(\nabla u),
+\]
+the divergence theorem immediately yields
+\[
+  \int_\Omega\Delta u\,dx
+  =
+  \int_{\partial\Omega}\frac{\partial u}{\partial\nu}\,dS.
+\]
+The more useful form is obtained from the vector field \(v\nabla u\).
+
+\begin{theorem}[Green's identities]
+For sufficiently smooth functions \(u,v\),
+\[
+  \boxed{
+  \int_\Omega v\Delta u\,dx
+  =
+  -\int_\Omega\nabla u\cdot\nabla v\,dx
+  +\int_{\partial\Omega}
+  v\frac{\partial u}{\partial\nu}\,dS
+  }
+\]
+and
+\[
+  \boxed{
+  \int_\Omega(v\Delta u-u\Delta v)\,dx
+  =
+  \int_{\partial\Omega}
+  \left(
+    v\frac{\partial u}{\partial\nu}
+    -u\frac{\partial v}{\partial\nu}
+  \right)dS.
+  }
+\]
+\end{theorem}
+
+\begin{proof}
+The product rule gives
+\[
+  \operatorname{div}(v\nabla u)
+  =
+  \nabla v\cdot\nabla u+v\Delta u.
+\]
+Integrating over \(\Omega\) and applying the divergence theorem gives
+\[
+  \int_\Omega\nabla u\cdot\nabla v\,dx
+  +
+  \int_\Omega v\Delta u\,dx
+  =
+  \int_{\partial\Omega}v\nabla u\cdot\nu\,dS,
+\]
+which is the first identity.  Interchanging \(u\) and \(v\) and subtracting cancels the gradient terms and gives the second.
+\end{proof}
+
+Green's first identity reduces a second-order interior term to first derivatives plus a boundary flux.  Green's second identity compares two functions and is the basic starting point for Green functions and representation formulas.  Both will be invoked repeatedly without further derivation.
+
+Two useful special cases should be recorded.  If \(v\in C_c^\infty(\Omega)\), then
+\[
+  \int_\Omega v\Delta u\,dx
+  =
+  -\int_\Omega\nabla u\cdot\nabla v\,dx,
+\]
+and, if \(u\) is smooth enough to integrate by parts once more,
+\[
+  \int_\Omega v\Delta u\,dx
+  =
+  \int_\Omega u\Delta v\,dx.
+\]
+The latter formula is the elementary precursor of the distributional identity defining the Laplacian of a nonsmooth function.
+
+If \(u=v=0\) on \(\partial\Omega\), Green's second identity also gives the formal symmetry
+\[
+  \int_\Omega v(-\Delta u)\,dx
+  =
+  \int_\Omega u(-\Delta v)\,dx.
+\]
+Together with
+\[
+  \int_\Omega u(-\Delta u)\,dx
+  =
+  \int_\Omega|\nabla u|^2\,dx\ge0,
+\]
+this explains the standard sign convention that regards \(-\Delta\) as a positive elliptic operator.
+
+Boundary conditions determine which term survives.  If \(u=0\) on \(\partial\Omega\), the factor \(u\partial_\nu u\) disappears in the basic energy identity.  If \(\partial_\nu u=0\), the same happens for homogeneous Neumann data.  With nonhomogeneous data, the boundary integral is retained and estimated or used as prescribed flux information.  This is why integration by parts must always be read together with the boundary conditions.
+
+\begin{proposition}[Neumann compatibility condition]
+If a sufficiently smooth solution of
+\[
+  -\Delta u=f
+  \qquad\text{in }\Omega,
+  \qquad
+  \frac{\partial u}{\partial\nu}=g
+  \qquad\text{on }\partial\Omega
+\]
+exists, then necessarily
+\[
+  \boxed{
+  \int_\Omega f\,dx
+  +
+  \int_{\partial\Omega}g\,dS
+  =0.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Integrating \(-\Delta u=f\) over \(\Omega\) and applying the divergence theorem gives
+\[
+  \int_\Omega f\,dx
+  =
+  -\int_{\partial\Omega}
+  \frac{\partial u}{\partial\nu}\,dS
+  =
+  -\int_{\partial\Omega}g\,dS.
+\]
+\end{proof}
+
+Green's second identity has another useful schematic consequence.  If \(u\) solves \(-\Delta u=f\) and \(v\) is harmonic, then
+\[
+  -\int_\Omega vf\,dx
+  =
+  \int_{\partial\Omega}
+  \left(
+    v\frac{\partial u}{\partial\nu}
+    -u\frac{\partial v}{\partial\nu}
+  \right)dS.
+\]
+Choosing special harmonic or singular functions \(v\) will later produce boundary representation formulas and Green functions.
+
+% ----------------------------------------------------------------------------
+\subsection{Energy and Weak-Formulation Prototypes}
+
+Taking \(v=u\) in Green's first identity gives
+\[
+  \int_\Omega|\nabla u|^2\,dx
+  =
+  -\int_\Omega u\Delta u\,dx
+  +\int_{\partial\Omega}u\frac{\partial u}{\partial\nu}\,dS.
+\]
+For homogeneous Dirichlet data \(u=0\) on \(\partial\Omega\), the boundary term disappears.  Hence a solution of
+\[
+  -\Delta u=f,
+  \qquad
+  u|_{\partial\Omega}=0,
+\]
+satisfies
+\[
+  \boxed{
+  \int_\Omega|\nabla u|^2\,dx
+  =
+  \int_\Omega fu\,dx.
+  }
+\]
+This is the simplest model of the energy method: multiply the equation by a carefully chosen quantity, integrate, use integration by parts, and estimate the resulting terms.
+
+The same identity gives a short uniqueness argument for the homogeneous Dirichlet problem.  If
+\[
+  \Delta u=0,
+  \qquad
+  u|_{\partial\Omega}=0,
+\]
+then
+\[
+  \int_\Omega|\nabla u|^2\,dx=0.
+\]
+Thus \(\nabla u=0\), so \(u\) is constant on every connected component; the boundary condition forces \(u=0\).  Later the maximum principle will provide another, more specifically elliptic, uniqueness argument.
+
+\begin{example}[Energy uniqueness for Dirichlet data]
+If \(u_1\) and \(u_2\) satisfy
+\[
+  -\Delta u_1=-\Delta u_2=f
+  \qquad\text{in }\Omega,
+\]
+and agree on \(\partial\Omega\), then \(w=u_1-u_2\) satisfies
+\[
+  \Delta w=0,
+  \qquad
+  w|_{\partial\Omega}=0.
+\]
+The preceding energy identity gives \(\int_\Omega|\nabla w|^2=0\), hence \(w=0\).  Thus the solution is unique within the classical class.
+\end{example}
+
+For homogeneous Neumann data the conclusion is slightly different.  If
+\[
+  \Delta w=0,
+  \qquad
+  \frac{\partial w}{\partial\nu}=0
+  \quad\text{on }\partial\Omega,
+\]
+then Green's first identity gives
+\[
+  \int_\Omega|\nabla w|^2\,dx=0.
+\]
+Hence \(w\) is constant on each connected component of \(\Omega\).  The Neumann problem therefore determines a solution only up to an additive constant unless an additional normalization, such as
+\[
+  \int_\Omega u\,dx=0,
+\]
+is imposed.  This distinction between Dirichlet uniqueness and Neumann uniqueness modulo constants will reappear in Chapter~\BPDEChapterNumber{5}{ch:laplace-poisson-equations}.
+
+For a test function \(\varphi\in C_c^\infty(\Omega)\), Green's identity removes the boundary term and gives
+\[
+  -\int_\Omega(\Delta u)\varphi\,dx
+  =
+  \int_\Omega\nabla u\cdot\nabla\varphi\,dx.
+\]
+Consequently, a classical solution of
+\[
+  -\Delta u=f
+\]
+satisfies
+\[
+  \boxed{
+  \int_\Omega\nabla u\cdot\nabla\varphi\,dx
+  =
+  \int_\Omega f\varphi\,dx.
+  }
+\]
+Only first derivatives of \(u\) remain.  In Chapter~\BPDEChapterNumber{9}{ch:weak-derivatives-sobolev} this identity will become the standard weak formulation of Poisson's equation in Sobolev spaces.
+
+The same integration-by-parts mechanism produces different structures for different PDE: coercive identities for elliptic equations, dissipation for the heat equation, and conserved energy for the wave equation.  The formulas change, but the method is the same.
+
+For the heat equation with homogeneous Dirichlet boundary data,
+\[
+  u_t-\Delta u=0,
+\]
+multiplication by \(u\) gives formally
+\[
+  \frac12\frac{d}{dt}\int_\Omega u^2\,dx
+  +
+  \int_\Omega|\nabla u|^2\,dx
+  =0.
+\]
+Thus the \(L^2\) energy decreases.  For the wave equation, multiplication by \(u_t\) instead produces
+\[
+  \frac{d}{dt}
+  \frac12\int_\Omega
+  \bigl(|u_t|^2+c^2|\nabla u|^2\bigr)\,dx
+  =0
+\]
+under compatible homogeneous boundary conditions.  These identities will be derived carefully in the corresponding chapters; here they only show how the same integration-by-parts principle detects dissipation or conservation according to the operator.
+
+A useful habit is therefore to identify the correct multiplier before estimating.  In elliptic problems it is often the solution itself or a test function; for the heat equation one commonly uses \(u\); for the wave equation, \(u_t\) exposes the natural conserved energy.  This multiplier viewpoint is one of the main bridges from classical calculations to modern a priori estimates.
+
+% ============================================================================
+\section{ODE Results Used in Characteristics}
+\label{sec:ode-results-for-characteristics}
+
+The local theory of first-order PDE is built from systems of ODE.  We need only a compact version of that theory: local existence and uniqueness, continuous dependence, maximal intervals of existence, and the geometric interpretation of autonomous systems.
+
+% ----------------------------------------------------------------------------
+\subsection{Local Existence, Uniqueness, and Dependence}
+
+Consider
+\[
+  \dot y=f(t,y),
+  \qquad
+  y(t_0)=y_0,
+  \qquad
+  y(t)\in\mathbb{R}^n.
+\]
+
+\begin{theorem}[Local existence and uniqueness]
+Suppose \(f\) is continuous and locally Lipschitz in \(y\).  Then every initial point \((t_0,y_0)\) in the domain of \(f\) has a unique local solution.
+\end{theorem}
+
+Equivalently, the solution satisfies the integral equation
+\[
+  y(t)
+  =
+  y_0+\int_{t_0}^{t}f(s,y(s))\,ds.
+\]
+The standard proof uses the contraction mapping theorem; it is not repeated here.
+
+Under the same local hypotheses, solutions depend continuously on the initial data on every compact time interval where the compared trajectories remain in a common region.  Quantitative forms follow from Gronwall's inequality.  For characteristics this means that a parametrized initial curve produces a continuously varying family of ODE trajectories rather than unrelated individual curves.
+
+A standard estimate illustrates the mechanism.  Suppose \(f\) is Lipschitz in \(y\) with constant \(L\) on the relevant region, and let \(y,z\) solve the same ODE with initial values \(y_0,z_0\) at the same time.  Then
+\[
+  |y(t)-z(t)|
+  \le
+  |y_0-z_0|
+  +
+  L\int_{\min\{t_0,t\}}^{\max\{t_0,t\}}|y(s)-z(s)|\,ds,
+\]
+so Gronwall's inequality gives
+\[
+  |y(t)-z(t)|
+  \le
+  e^{L|t-t_0|}|y_0-z_0|.
+\]
+The estimate shows both uniqueness and stability with respect to initial data.  We will normally invoke the conclusion without repeating the Gronwall argument.
+
+% ----------------------------------------------------------------------------
+\subsection{Maximal Intervals and Finite-Time Breakdown}
+
+The unique local solution extends to a maximal open interval
+\[
+  I_{\max}=(\alpha,\beta),
+  \qquad
+  -\infty\le\alpha<t_0<\beta\le+\infty.
+\]
+If \(\beta<\infty\) and the trajectory remains in a compact subset of the region where \(f\) is regular, the local theorem can be restarted near the endpoint and the solution can be continued.  Thus a finite endpoint of a maximal interval requires the trajectory to leave every such compact set.
+
+In the common case where \(f\) is defined on all of \(\mathbb{R}\times\mathbb{R}^n\), this criterion says that a finite maximal endpoint must be accompanied by loss of boundedness of the trajectory.  The criterion is often more useful than an explicit solution: a priori bounds on \(y(t)\) can prevent finite-time breakdown and hence extend the solution.
+
+The scalar equation
+\[
+  y'=y^2,
+  \qquad
+  y(0)=y_0>0
+\]
+has the explicit solution
+\[
+  y(t)=\frac{y_0}{1-y_0t}.
+\]
+It becomes unbounded at
+\[
+  T_*=\frac1{y_0},
+\]
+although the vector field \(f(y)=y^2\) is smooth on all of \(\mathbb{R}\).  Local existence therefore does not imply global existence.  In nonlinear PDE a related mechanism may act on derivatives of the solution along characteristics, producing finite-time gradient blow-up even while the characteristic ODE themselves continue to exist.
+
+% ----------------------------------------------------------------------------
+\subsection{Autonomous Systems and Integral Curves}
+
+For an autonomous system
+\[
+  \dot x=f(x),
+\]
+a solution is an \emph{integral curve} of the vector field \(f\).  At each point,
+\[
+  x'(t)=f(x(t))
+\]
+says that the tangent to the trajectory equals the vector field.  Uniqueness has a useful geometric consequence: two distinct integral curves cannot cross in phase space.  If two solutions meet at one point, then after a translation of the time parameter they are the same trajectory.
+
+If \(x(t_0)=x_0\), the image
+\[
+  \mathcal O(x_0)
+  =
+  \{x(t):t\in I_{\max}\}
+\]
+is the orbit through \(x_0\).  For autonomous systems, time translation preserves solutions: \(x(t+c)\) solves the same equation wherever defined.  Therefore the orbit is a geometric object independent of the chosen origin of time.  These elementary facts are enough for the phase-space interpretation of characteristic systems.
+
+\begin{proposition}[Integral curves do not cross]
+Let \(x(t)\) and \(y(t)\) solve the same autonomous system \(\dot z=f(z)\) under hypotheses guaranteeing uniqueness.  If
+\[
+  x(t_0)=y(t_1),
+\]
+then the two solutions trace the same orbit.
+\end{proposition}
+
+\begin{proof}
+The shifted curve \(z(t)=x(t+t_0-t_1)\) solves the same autonomous system and satisfies \(z(t_1)=y(t_1)\).  Uniqueness gives \(z=y\) on their common interval of existence.
+\end{proof}
+
+When solutions exist uniquely for initial points in a common neighborhood, they define a local flow
+\[
+  \Phi_t(x_0)=x(t;x_0),
+  \qquad
+  \Phi_0(x_0)=x_0.
+\]
+For autonomous systems, uniqueness yields
+\[
+  \Phi_{t+s}(x_0)=\Phi_t(\Phi_s(x_0))
+\]
+whenever both sides are defined.  No dynamical-systems theory beyond this local flow viewpoint is required for the characteristic method.
+
+For an autonomous system, if \(x(t)\) is a solution then \(x(t+c)\) is also a solution wherever defined.  This time-translation property means that the geometric orbit does not depend on which point is chosen as time zero.  Uniqueness then implies that an orbit is unambiguously determined by any one of its points.
+
+For a quasilinear first-order equation
+\[
+  a(x,y,u)u_x+b(x,y,u)u_y=c(x,y,u),
+\]
+the characteristic system takes the form
+\[
+  \dot x=a(x,y,u),
+  \qquad
+  \dot y=b(x,y,u),
+  \qquad
+  \dot u=c(x,y,u).
+\]
+Thus the characteristic curve lives naturally in \((x,y,u)\)-space, not merely in the \((x,y)\)-plane.  ODE uniqueness applies in this enlarged phase space.  Its projection to the physical plane may nevertheless lose invertibility when distinct characteristic labels reach the same point, which is the mechanism behind classical breakdown in Burgers-type equations.
+
+Characteristic systems are ODE systems of precisely this kind, sometimes in an enlarged space containing the independent variables together with the value of \(u\).  The ODE theorem supplies the characteristic curves; continuous dependence organizes them into a family; the inverse function theorem decides whether the family gives valid local coordinates.  These are the only ODE facts needed before the detailed characteristic theory of Chapter~\BPDEChapterNumber{2}{ch:first-order-pde-characteristics}.
+
+% ============================================================================
+\section{Fourier Transform, Convolution, and Mollifiers}
+\label{sec:fourier-convolution-mollifiers}
+
+Fourier analysis provides a complementary viewpoint to characteristics and Green identities.  It decomposes functions into frequencies and converts constant-coefficient differentiation into algebraic multiplication.  Convolution then describes many integral representations, while mollifiers provide smooth approximations of rough functions.  This subsection is kept more substantial because these tools recur in the Laplace, heat, conservation-law, and weak-solution chapters.
+
+% ----------------------------------------------------------------------------
+\subsection{Function Spaces and the Fourier Transform}
+
+For \(1\le p<\infty\),
+\[
+  \|f\|_{L^p(\mathbb{R}^n)}
+  =
+  \left(
+    \int_{\mathbb{R}^n}|f(x)|^p\,dx
+  \right)^{1/p},
+\]
+while
+\[
+  \|f\|_{L^\infty}
+  =
+  \operatorname*{ess\,sup}_{x\in\mathbb{R}^n}|f(x)|.
+\]
+The space \(C_c^\infty(\Omega)\) will be used for test functions.  For Fourier analysis on all of \(\mathbb{R}^n\), the most convenient class is the Schwartz space.
+
+\begin{definition}[Schwartz class]
+The Schwartz space \(\mathcal S(\mathbb{R}^n)\) consists of all \(f\in C^\infty(\mathbb{R}^n)\) such that
+\[
+  \sup_{x\in\mathbb{R}^n}
+  |x^\alpha D^\beta f(x)|<\infty
+\]
+for every pair of multi-indices \(\alpha,\beta\).
+\end{definition}
+
+Schwartz functions and all their derivatives decay faster than any negative power of \(|x|\).  In particular,
+\[
+  \mathcal S(\mathbb{R}^n)
+  \subset
+  L^p(\mathbb{R}^n)
+  \qquad
+  (1\le p\le\infty),
+\]
+and integrations by parts produce no boundary terms at infinity.
+
+We use the symmetric Fourier normalization throughout this Part.
+
+\begin{definition}[Fourier transform]
+For \(f\in\mathcal S(\mathbb{R}^n)\), define
+\[
+  \boxed{
+  \widehat f(\xi)
+  =
+  \mathcal Ff(\xi)
+  =
+  \frac{1}{(2\pi)^{n/2}}
+  \int_{\mathbb{R}^n}
+  e^{-ix\cdot\xi}f(x)\,dx.
+  }
+\]
+\end{definition}
+
+The same integral is meaningful for \(f\in L^1(\mathbb{R}^n)\), and
+\[
+  |\widehat f(\xi)|
+  \le
+  (2\pi)^{-n/2}\|f\|_{L^1}.
+\]
+\begin{theorem}[Riemann--Lebesgue lemma]
+If \(f\in L^1(\mathbb{R}^n)\), then \(\widehat f\) is bounded and uniformly continuous, and
+\[
+  \widehat f(\xi)\longrightarrow0
+  \qquad\text{as }|\xi|\to\infty.
+\]
+\end{theorem}
+We will use this and the inversion theorem as standard Fourier-analysis results rather than prove the general theory here.
+
+The transform of an \(L^1\) function is therefore bounded and continuous, but need not belong to \(L^1\).  This is one reason the Schwartz class is convenient: it is preserved by Fourier transform and supports inversion without additional hypotheses.  The space \(C_c^\infty\) is excellent for local test functions but is not preserved by Fourier transform; compact support in physical space generally becomes global analytic behavior in frequency space.
+
+The Schwartz class is chosen because it is stable under both differentiation and multiplication by polynomials, and the Fourier transform preserves the class.  Thus every formal manipulation used for constant-coefficient PDE can first be carried out in \(\mathcal S\), where convergence is harmless, and later extended by density or approximation when the problem requires a larger space.
+
+% ----------------------------------------------------------------------------
+\subsection{Inversion, Differentiation, and Plancherel}
+
+\begin{theorem}[Fourier inversion on the Schwartz class]
+If \(f\in\mathcal S(\mathbb{R}^n)\), then \(\widehat f\in\mathcal S(\mathbb{R}^n)\) and
+\[
+  \boxed{
+  f(x)
+  =
+  \frac{1}{(2\pi)^{n/2}}
+  \int_{\mathbb{R}^n}
+  e^{ix\cdot\xi}\widehat f(\xi)\,d\xi.
+  }
+\]
+Thus \(\mathcal F\) is an isomorphism of \(\mathcal S(\mathbb{R}^n)\) onto itself.
+\end{theorem}
+
+A model Schwartz function is the Gaussian.  With the present normalization,
+\[
+  f(x)=e^{-|x|^2/2}
+\]
+is mapped to another Gaussian,
+\[
+  \widehat f(\xi)=e^{-|\xi|^2/2}.
+\]
+The precise constants depend on normalization, but the stability of Gaussian profiles under Fourier transform is fundamental for the heat kernel developed later.
+
+The central identity for PDE is the transform of a derivative.
+
+\begin{proposition}[Differentiation and multiplication]
+For \(f\in\mathcal S(\mathbb{R}^n)\) and every multi-index \(\alpha\),
+\[
+  \boxed{
+  \widehat{D^\alpha f}(\xi)
+  =
+  (i\xi)^\alpha\widehat f(\xi).
+  }
+\]
+Moreover,
+\[
+  \boxed{
+  \widehat{x^\alpha f}
+  =
+  i^{|\alpha|}D_\xi^\alpha\widehat f.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+For one derivative,
+\[
+\begin{aligned}
+  \widehat{\partial_jf}(\xi)
+  &=(2\pi)^{-n/2}
+    \int_{\mathbb{R}^n}
+    e^{-ix\cdot\xi}\partial_jf(x)\,dx\\
+  &=-(2\pi)^{-n/2}
+    \int_{\mathbb{R}^n}
+    \partial_j(e^{-ix\cdot\xi})f(x)\,dx\\
+  &=i\xi_j\widehat f(\xi),
+\end{aligned}
+\]
+where the boundary term vanishes by rapid decay.  Iteration gives the first formula.  Differentiating the defining integral with respect to \(\xi\) gives the second.
+\end{proof}
+
+Hence a constant-coefficient operator
+\[
+  P(D)=\sum_{|\alpha|\le m}a_\alpha D^\alpha
+\]
+becomes multiplication by its symbol:
+\[
+  \widehat{P(D)u}(\xi)
+  =
+  P(i\xi)\widehat u(\xi).
+\]
+For the Laplacian,
+\[
+  \boxed{
+  \widehat{-\Delta u}(\xi)
+  =
+  |\xi|^2\widehat u(\xi).
+  }
+\]
+Thus the formal equation
+\[
+  -\Delta u+u=f
+\]
+becomes
+\[
+  (1+|\xi|^2)\widehat u(\xi)=\widehat f(\xi).
+\]
+This illustrates the general principle without developing the later elliptic theory.
+
+The factor \(P(i\xi)\) is called the Fourier multiplier associated with the differential operator.  Zeros or growth of this multiplier reflect important analytic features of the PDE.  For example, dividing by \(|\xi|^2\) in Poisson's equation is singular at \(\xi=0\), so the formal algebra alone does not settle existence or integrability; one still needs the appropriate functional setting.
+
+Fourier transform also preserves the natural quadratic norm.
+
+\begin{theorem}[Parseval--Plancherel]
+For \(f,g\in\mathcal S(\mathbb{R}^n)\),
+\[
+  \int_{\mathbb{R}^n}
+  \widehat f(\xi)\overline{\widehat g(\xi)}\,d\xi
+  =
+  \int_{\mathbb{R}^n}
+  f(x)\overline{g(x)}\,dx.
+\]
+In particular,
+\[
+  \boxed{
+  \|\widehat f\|_{L^2}
+  =
+  \|f\|_{L^2}.
+  }
+\]
+By density, \(\mathcal F\) extends uniquely to a unitary operator on \(L^2(\mathbb{R}^n)\).
+\end{theorem}
+
+This identity is why Fourier methods interact so naturally with energy estimates: the total \(L^2\) size is unchanged when one passes from physical space to frequency space.
+
+Combining Plancherel with differentiation yields useful identities such as
+\[
+  \|\nabla f\|_{L^2}^2
+  =
+  \int_{\mathbb{R}^n}|\xi|^2|\widehat f(\xi)|^2\,d\xi
+\]
+for Schwartz functions.  Thus spatial derivatives correspond to weighted frequency energy.  This viewpoint will later motivate Sobolev norms and the use of Fourier multipliers in regularity theory, although the full functional-analytic framework belongs to PDE II.
+
+% ----------------------------------------------------------------------------
+\subsection{Convolution and Young's Inequality}
+
+\begin{definition}[Convolution]
+For suitable functions \(f,g\) on \(\mathbb{R}^n\), define
+\[
+  \boxed{
+  (f*g)(x)
+  =
+  \int_{\mathbb{R}^n}f(x-y)g(y)\,dy.
+  }
+\]
+\end{definition}
+
+Whenever both sides are defined,
+\[
+  f*g=g*f.
+\]
+If \(f,g\in L^1(\mathbb{R}^n)\), then
+\[
+  f*g\in L^1(\mathbb{R}^n),
+  \qquad
+  \|f*g\|_{L^1}
+  \le
+  \|f\|_{L^1}\|g\|_{L^1}.
+\]
+More generally:
+
+\begin{theorem}[Young's convolution inequality]
+Let \(1\le p,q,r\le\infty\) satisfy
+\[
+  1+\frac1r
+  =
+  \frac1p+\frac1q.
+\]
+Then
+\[
+  \boxed{
+  \|f*g\|_{L^r}
+  \le
+  \|f\|_{L^p}\|g\|_{L^q}.
+  }
+\]
+\end{theorem}
+
+Two cases will be used especially often:
+\[
+  \|f*g\|_{L^p}
+  \le
+  \|f\|_{L^1}\|g\|_{L^p},
+\]
+and
+\[
+  \|f*g\|_{L^\infty}
+  \le
+  \|f\|_{L^p}\|g\|_{L^q},
+  \qquad
+  \frac1p+\frac1q=1.
+\]
+The first says that convolution with an \(L^1\) kernel is bounded on every \(L^p\) space; it is the estimate behind many kernel representations and mollifier bounds.
+
+Convolution also controls support:
+\[
+  \operatorname{supp}(f*g)
+  \subset
+  \overline{\operatorname{supp}f+\operatorname{supp}g}.
+\]
+Under the standard differentiability assumptions,
+\[
+  D^\alpha(f*g)
+  =
+  (D^\alpha f)*g
+  =
+  f*(D^\alpha g).
+\]
+This simple rule is one reason convolution can simultaneously represent solutions and smooth functions.
+
+For instance, if \(f\in C^1\) and one factor has compact support, differentiation under the integral gives
+\[
+  \partial_i(f*g)(x)
+  =
+  \int \partial_i f(x-y)g(y)\,dy.
+\]
+If both functions are smooth and decay sufficiently, a change of variables or integration by parts moves the derivative to the second factor as well.  Iterating yields the multi-index formula.
+
+For Schwartz functions, convolution becomes multiplication after Fourier transform.  With the symmetric normalization fixed above,
+\[
+  \boxed{
+  \widehat{f*g}
+  =
+  (2\pi)^{n/2}\widehat f\,\widehat g.
+  }
+\]
+Indeed, Fubini's theorem and the substitution \(z=x-y\) give
+\[
+\begin{aligned}
+  \widehat{f*g}(\xi)
+  &=(2\pi)^{-n/2}
+    \int\!\int
+    e^{-ix\cdot\xi}f(x-y)g(y)\,dy\,dx\\
+  &=(2\pi)^{-n/2}
+    \left(\int e^{-iz\cdot\xi}f(z)\,dz\right)
+    \left(\int e^{-iy\cdot\xi}g(y)\,dy\right)\\
+  &=(2\pi)^{n/2}\widehat f(\xi)\widehat g(\xi).
+\end{aligned}
+\]
+The factor \((2\pi)^{n/2}\) is a consequence of our normalization and will be retained consistently.
+
+% ----------------------------------------------------------------------------
+\subsection{Friedrichs Mollifiers}
+
+Convolution becomes a smoothing device when one factor is a concentrated smooth kernel.  Choose \(\rho\in C_c^\infty(\mathbb{R}^n)\) with
+\[
+  \rho\ge0,
+  \qquad
+  \operatorname{supp}\rho\subset\overline{B_1(0)},
+  \qquad
+  \int_{\mathbb{R}^n}\rho(x)\,dx=1.
+\]
+A standard model is
+\[
+  \rho(x)
+  =
+  \begin{cases}
+    C\exp\!\left(-\dfrac{1}{1-|x|^2}\right),&|x|<1,\\[1.1ex]
+    0,&|x|\ge1,
+  \end{cases}
+\]
+where \(C\) normalizes the integral.  For \(\varepsilon>0\), set
+\[
+  \boxed{
+  \rho_\varepsilon(x)
+  =
+  \varepsilon^{-n}\rho(x/\varepsilon).
+  }
+\]
+Then
+\[
+  \int\rho_\varepsilon=1,
+  \qquad
+  \operatorname{supp}\rho_\varepsilon
+  \subset\overline{B_\varepsilon(0)}.
+\]
+Thus the mass becomes concentrated near the origin as \(\varepsilon\to0\).
+
+For \(f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)\), define
+\[
+  f_\varepsilon
+  =
+  \rho_\varepsilon*f.
+\]
+Equivalently,
+\[
+  f_\varepsilon(x)
+  =
+  \int_{\mathbb{R}^n}
+  \rho(z)f(x-\varepsilon z)\,dz,
+\]
+so \(f_\varepsilon(x)\) is a weighted local average of \(f\) on the scale \(\varepsilon\).
+
+Because \(\rho_\varepsilon\) is supported in \(B_\varepsilon(0)\), the value \(f_\varepsilon(x)\) depends only on values of \(f\) within distance \(\varepsilon\) of \(x\).  Positivity and unit mass imply that mollification is genuinely an averaging operation rather than an arbitrary smoothing procedure.  In particular, if \(f\in L^\infty\), then
+\[
+  |f_\varepsilon(x)|
+  \le
+  \|f\|_{L^\infty}.
+\]
+More generally Young's inequality gives
+\[
+  \|f_\varepsilon\|_{L^p}
+  \le
+  \|\rho_\varepsilon\|_{L^1}\|f\|_{L^p}
+  =
+  \|f\|_{L^p}.
+\]
+
+\begin{proposition}[Smoothing by mollification]
+If \(f\in L^1_{\mathrm{loc}}(\mathbb{R}^n)\), then
+\[
+  f_\varepsilon\in C^\infty(\mathbb{R}^n)
+\]
+for every \(\varepsilon>0\), and
+\[
+  \boxed{
+  D^\alpha f_\varepsilon
+  =
+  (D^\alpha\rho_\varepsilon)*f.
+  }
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(\varepsilon>0\).  Since \(\rho_\varepsilon\) has compact support, for \(x\) in a compact set the integral defining \(f_\varepsilon(x)\) only samples \(f\) on a slightly larger compact set.  Hence local integrability is sufficient.  Differentiating under the integral sign gives
+\[
+  \partial_i f_\varepsilon(x)
+  =
+  \int_{\mathbb{R}^n}
+  \partial_i\rho_\varepsilon(x-y)f(y)\,dy.
+\]
+Repeating the argument yields the formula for every multi-index \(\alpha\).
+\end{proof}
+
+All derivatives fall on the smooth kernel; no classical derivative of \(f\) is required.  This observation is indispensable when a formal calculation is first justified for smooth functions and then transferred to rougher solutions by approximation.
+
+\begin{example}[Smoothing a jump]
+Let \(f=\chi_{(0,1)}\) on \(\mathbb{R}\).  The function is discontinuous at \(0\) and \(1\), but
+\[
+  f_\varepsilon
+  =
+  \rho_\varepsilon*\chi_{(0,1)}
+\]
+is \(C^\infty\) for every \(\varepsilon>0\).  If \(x\in(\varepsilon,1-\varepsilon)\), then the averaging ball lies entirely inside \((0,1)\), so
+\[
+  f_\varepsilon(x)=1.
+\]
+Likewise, sufficiently far outside the interval the mollification vanishes.  The only transition occurs in layers of width \(O(\varepsilon)\) near the jump points.  As \(\varepsilon\to0\), these smooth transition layers collapse and \(f_\varepsilon\to f\) in every \(L^p\), \(1\le p<\infty\).
+\end{example}
+
+% ----------------------------------------------------------------------------
+\subsection{Approximation by Mollifiers}
+
+The smoothing is useful because the regularized functions converge back to the original one.
+
+\begin{theorem}[Mollifier approximation]
+Let \(\rho_\varepsilon\) be a Friedrichs mollifier.
+\begin{enumerate}
+  \item If \(f\in C_c(\mathbb{R}^n)\), then
+  \[
+    \rho_\varepsilon*f\longrightarrow f
+    \qquad\text{uniformly as }\varepsilon\to0.
+  \]
+  \item If \(1\le p<\infty\) and \(f\in L^p(\mathbb{R}^n)\), then
+  \[
+    \boxed{
+    \rho_\varepsilon*f\longrightarrow f
+    \qquad\text{in }L^p(\mathbb{R}^n).
+    }
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For continuous compactly supported \(f\),
+\[
+  f_\varepsilon(x)-f(x)
+  =
+  \int\rho(z)
+  \bigl[f(x-\varepsilon z)-f(x)\bigr]dz.
+\]
+Since \(|z|\le1\) on the support of \(\rho\), uniform continuity of \(f\) makes the integrand uniformly small for small \(\varepsilon\), proving uniform convergence.
+
+For \(f\in L^p\), Minkowski's integral inequality gives
+\[
+  \|f_\varepsilon-f\|_{L^p}
+  \le
+  \int\rho(z)
+  \|f(\cdot-\varepsilon z)-f\|_{L^p}\,dz.
+\]
+Translations are continuous in \(L^p\) for \(1\le p<\infty\), so the integrand tends to zero for each fixed \(z\); dominated convergence completes the proof.
+\end{proof}
+
+The support is also controlled.  If \(f\) has compact support \(K\), then
+\[
+  \operatorname{supp}(\rho_\varepsilon*f)
+  \subset
+  K+\overline{B_\varepsilon(0)},
+\]
+so mollification enlarges the support only by a distance of order \(\varepsilon\).
+
+The family \(\{\rho_\varepsilon\}\) is therefore an \emph{approximate identity}: each kernel has mass one, its \(L^1\)-norm is uniformly bounded, and its mass concentrates near the origin.  Many approximation theorems for convolutions are consequences of these three properties rather than the particular explicit formula chosen for \(\rho\).
+
+The normalization also explains why constants are preserved:
+\[
+  \rho_\varepsilon*1=1.
+\]
+More generally, if \(f\) is continuous near \(x\), then the values sampled by \(\rho_\varepsilon\) approach \(f(x)\) as the support shrinks to \(x\).  Mollification is therefore local in the limit even though convolution is written as an integral over all of \(\mathbb{R}^n\).
+
+For continuous compactly supported \(f\), uniform convergence follows directly from uniform continuity:
+\[
+  f_\varepsilon(x)-f(x)
+  =
+  \int\rho(z)
+  \bigl[f(x-\varepsilon z)-f(x)\bigr]dz.
+\]
+For \(L^p\), the same representation is combined with continuity of translations in \(L^p\).
+
+Indeed, Minkowski's integral inequality yields
+\[
+  \|\rho_\varepsilon*f-f\|_{L^p}
+  \le
+  \int\rho(z)
+  \|f(\cdot-\varepsilon z)-f\|_{L^p}\,dz,
+\]
+and the integrand tends to zero for each fixed \(z\).  This proof pattern will reappear whenever a local average is used to approximate a rough function.
+
+To work on an open set \(\Omega\), one first removes a thin neighborhood of the boundary and cuts off the function on a compact subset of \(\Omega\).  Mollification is then performed with \(\varepsilon\) smaller than the distance of that compact set from \(\partial\Omega\).  This keeps the approximation smooth and compactly supported inside \(\Omega\).
+
+A standard cutoff followed by mollification gives the density result needed later.
+
+\begin{theorem}[Density of smooth compactly supported functions]
+Let \(\Omega\subset\mathbb{R}^n\) be open and \(1\le p<\infty\).  Then
+\[
+  \boxed{
+  C_c^\infty(\Omega)
+  \text{ is dense in }
+  L^p(\Omega).
+  }
+\]
+\end{theorem}
+
+A convenient proof scheme is worth remembering.  Given \(f\in L^p(\Omega)\), first choose compact sets \(K_j\Subset\Omega\) exhausting \(\Omega\) and cutoff functions \(\chi_j\in C_c^\infty(\Omega)\) with \(\chi_j=1\) on \(K_j\).  Then
+\[
+  \chi_j f\longrightarrow f
+  \qquad\text{in }L^p(\Omega).
+\]
+For each fixed \(j\), extend \(\chi_j f\) by zero and choose \(\varepsilon_j\) smaller than the distance from its support to \(\partial\Omega\).  The mollified function
+\[
+  f_j=\rho_{\varepsilon_j}*(\chi_j f)
+\]
+belongs to \(C_c^\infty(\Omega)\), and \(\varepsilon_j\) can be chosen so that
+\[
+  \|f_j-\chi_j f\|_{L^p}<2^{-j}.
+\]
+The triangle inequality then gives \(f_j\to f\) in \(L^p\).  This cutoff--mollify argument will be used repeatedly in weak-solution theory.
+
+A final frequency-space calculation illustrates why these tools are useful.  Taking the spatial Fourier transform of the homogeneous heat equation
+\[
+  u_t-\Delta u=0
+\]
+formally gives, for each \(\xi\),
+\[
+  \partial_t\widehat u(\xi,t)
+  +|\xi|^2\widehat u(\xi,t)=0.
+\]
+Hence
+\[
+  \widehat u(\xi,t)
+  =
+  e^{-t|\xi|^2}\widehat u_0(\xi).
+\]
+Large frequencies are suppressed rapidly.  The detailed inversion of this expression and the resulting Gaussian heat kernel are postponed to the heat-equation chapter.
+
+The same calculation also gives an immediate \(L^2\) estimate.  By Plancherel,
+\[
+  \|u(\cdot,t)\|_{L^2}^2
+  =
+  \int e^{-2t|\xi|^2}|\widehat u_0(\xi)|^2\,d\xi
+  \le
+  \|u_0\|_{L^2}^2.
+\]
+Thus frequency damping and energy dissipation are two descriptions of the same parabolic mechanism.
+
+This section leaves us with three reusable interfaces:
+\[
+  \text{differentiation}
+  \xleftrightarrow{\ \mathcal F\ }
+  \text{frequency multiplication},
+\]
+\[
+  \text{convolution}
+  \longleftrightarrow
+  \text{integral representation},
+\]
+and
+\[
+  \text{rough function}
+  \xrightarrow{\ *\rho_\varepsilon\ }
+  \text{smooth approximation}.
+\]
+They will be invoked when the relevant PDE appears, rather than redeveloped each time.  We are now ready to leave the preliminaries and begin the method of characteristics.
