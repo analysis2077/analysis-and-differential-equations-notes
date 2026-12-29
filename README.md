@@ -36,7 +36,7 @@
 | VI | [Functional Analysis / 泛函分析](Functional%20Analysis/) | 762 | [Functional-Analysis.tex](Functional%20Analysis/Functional-Analysis.tex) |
 | VII | [Harmonic Analysis / 调和分析](Harmonic%20Analysis/) | 453 | [Harmonic-Analysis.tex](Harmonic%20Analysis/Harmonic-Analysis.tex) |
 
-页数为对应独立成书 PDF 的页数。七部合计 4,080 页；合订版另含总序、总目录等前置内容，共约 4,102 页。
+页数为对应独立成书版本的页数。七部合计 4,080 页；合订版另含总序、总目录等前置内容，共约 4,102 页。
 
 ## 构建
 
